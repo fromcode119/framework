@@ -13,7 +13,7 @@ export class EmailNames {
   private constructor(
     private readonly templates: Map<string, string>,
     private readonly senders: Record<string, string>,
-    private readonly categories: Record<string, string>,
+    private readonly categories: Record<string, { label?: string; labelKey?: string }>,
   ) {}
 
   /** From a catalog response: its entries and the `names` the api sent with them. */
@@ -47,6 +47,8 @@ export class EmailNames {
   /** A stream's label; transactional when the email belongs to none. */
   category(key: unknown): string {
     const value = String(key ?? '').trim();
-    return value ? (this.categories[value] || value) : AdminI18n.t('emails.transactional');
+    if (!value) return AdminI18n.t('emails.transactional');
+    const stream = this.categories[value];
+    return stream?.label || AdminI18n.optional(String(stream?.labelKey || '')) || value;
   }
 }
