@@ -9,7 +9,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import { EmailSenderText } from '@/app/emails/email-sender-text';
+import { EmailNames } from '@/app/emails/email-names';
 import { EmailColumns } from '@/app/emails/email-columns';
 import { EmailCatalogText } from '@/app/emails/email-catalog-text';
 
@@ -20,6 +20,7 @@ import { EmailCatalogText } from '@/app/emails/email-catalog-text';
  */
 export class EmailCatalogPage extends AdminComponent {
   @state private templates: any[] = [];
+  @state private names = EmailNames.EMPTY;
   @state private loading = true;
   @state private failed = false;
 
@@ -31,7 +32,8 @@ export class EmailCatalogPage extends AdminComponent {
     try {
       const response = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.EMAILS.CATALOG);
       const rows = Array.isArray(response?.templates) ? response.templates : [];
-      this.templates = rows.sort((a: any, b: any) => EmailSenderText.of(a.sender).localeCompare(EmailSenderText.of(b.sender)) || EmailCatalogText.label(a).localeCompare(EmailCatalogText.label(b)));
+      const names = this.names = EmailNames.from(response);
+      this.templates = rows.sort((a: any, b: any) => names.sender(a.sender).localeCompare(names.sender(b.sender)) || EmailCatalogText.label(a).localeCompare(EmailCatalogText.label(b)));
     } catch {
       this.failed = true;
     } finally {
@@ -47,8 +49,8 @@ export class EmailCatalogPage extends AdminComponent {
     return [
       { header: AdminI18n.t('emails.catalog.columns.email'), id: 'email', accessor: (row) => <span className="fc-dt-strong">{EmailCatalogText.label(row)}</span> },
       { header: AdminI18n.t('emails.catalog.columns.when'), id: 'when', className: 'fc-dt-fill fc-dt-wrap', accessor: (row) => EmailCatalogText.trigger(row) },
-      { header: AdminI18n.t('emails.columns.sender'), id: 'sender', accessor: (row) => EmailSenderText.of(row.sender) },
-      { header: AdminI18n.t('emails.fields.category'), id: 'category', accessor: (row) => row.category || AdminI18n.t('emails.transactional') },
+      { header: AdminI18n.t('emails.columns.sender'), id: 'sender', accessor: (row) => this.names.sender(row.sender) },
+      { header: AdminI18n.t('emails.fields.category'), id: 'category', accessor: (row) => this.names.category(row.category) },
       { header: AdminI18n.t('emails.catalog.columns.sent', { days: 30 }), id: 'sent', accessor: (row) => String(row.sentLastWindow ?? 0) },
       { header: AdminI18n.t('emails.catalog.columns.lastSent'), id: 'last', accessor: (row) => (row.lastSentAt ? EmailColumns.time(row.lastSentAt) : <span className="fc-dt-quiet">{AdminI18n.t('emails.catalog.neverSent')}</span>) },
     ];
