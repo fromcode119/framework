@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { BaseController, CoercionUtils, EmailGateway, Logger, SystemConstants } from '@fromcode119/core';
 import { EmailLogOverviewService } from '@api/services/system/email-log-overview-service';
 import { EmailCatalogService } from '@api/services/system/email-catalog-service';
+import { EmailNamesService } from '@api/services/system/email-names-service';
 
 /**
  * HTTP for the Emails page: what mail this scope sent, one email, and "send it again".
@@ -13,17 +14,19 @@ export class EmailLogAdminController extends BaseController {
   private readonly logger = new Logger({ namespace: 'email-log-admin' });
   private readonly overview: EmailLogOverviewService;
   private readonly catalogService: EmailCatalogService;
+  private readonly names: EmailNamesService;
 
   constructor(private readonly manager: any) {
     super();
     this.overview = new EmailLogOverviewService(manager.db);
     const translate = (key: string, fallback: string) => manager.i18n?.translateOrFallback?.(key, fallback) ?? fallback;
     this.catalogService = new EmailCatalogService(manager.db, translate);
+    this.names = new EmailNamesService(manager, translate);
   }
 
   async catalog(req: Request, res: Response): Promise<void> {
     try {
-      res.json({ templates: await this.read(req, () => this.catalogService.list()) });
+      res.json({ templates: await this.read(req, () => this.catalogService.list()), names: this.names.read() });
     } catch (error) {
       this.logger.error('Reading the email catalog failed', error);
       res.status(500).json({ error: 'emails_unavailable' });
@@ -82,7 +85,7 @@ export class EmailLogAdminController extends BaseController {
         until: CoercionUtils.toString(q.until),
         before: EmailLogOverviewService.id(q.before) || undefined,
       }));
-      res.json({ scope: EmailLogAdminController.tenantOf(req) ? 'site' : 'platform', ...result, bounceMailbox: await this.bounceMailbox() });
+      res.json({ scope: EmailLogAdminController.tenantOf(req) ? 'site' : 'platform', ...result, names: this.names.read(), bounceMailbox: await this.bounceMailbox() });
     } catch (error) {
       this.logger.error('Reading the email log failed', error);
       res.status(500).json({ error: 'emails_unavailable' });

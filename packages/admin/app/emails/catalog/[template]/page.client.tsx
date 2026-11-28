@@ -15,7 +15,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import { EmailSenderText } from '@/app/emails/email-sender-text';
+import { EmailNames } from '@/app/emails/email-names';
 import { EmailColumns } from '@/app/emails/email-columns';
 import { EmailCatalogText } from '@/app/emails/email-catalog-text';
 
@@ -28,6 +28,7 @@ export class EmailTemplatePage extends AdminComponent {
 
   @state private id = '';
   @state private entry: any = null;
+  @state private names = EmailNames.EMPTY;
   @state private preview: any = null;
   @state private error = '';
   @state private phone = false;
@@ -37,6 +38,7 @@ export class EmailTemplatePage extends AdminComponent {
     this.id = decodeURIComponent((await this.params).template);
     try {
       const list = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.EMAILS.CATALOG);
+      this.names = EmailNames.from(list);
       this.entry = (Array.isArray(list?.templates) ? list.templates : []).find((row: any) => row.id === this.id) ?? null;
       if (!this.entry) {
         this.error = AdminI18n.t('emails.catalog.notFound');
@@ -70,8 +72,8 @@ export class EmailTemplatePage extends AdminComponent {
     const entry = this.entry;
     return [
       { key: 'when', label: AdminI18n.t('emails.catalog.columns.when'), value: EmailCatalogText.trigger(entry) },
-      { key: 'sender', label: AdminI18n.t('emails.columns.sender'), value: EmailSenderText.of(entry.sender) },
-      { key: 'category', label: AdminI18n.t('emails.fields.category'), value: entry.category || AdminI18n.t('emails.transactional') },
+      { key: 'sender', label: AdminI18n.t('emails.columns.sender'), value: this.names.sender(entry.sender) },
+      { key: 'category', label: AdminI18n.t('emails.fields.category'), value: this.names.category(entry.category) },
       { key: 'sent', label: AdminI18n.t('emails.catalog.columns.sent', { days: entry.windowDays }), value: String(entry.sentLastWindow ?? 0) },
       { key: 'last', label: AdminI18n.t('emails.catalog.columns.lastSent'), value: entry.lastSentAt ? EmailColumns.time(entry.lastSentAt) : AdminI18n.t('emails.catalog.neverSent') },
       { key: 'id', label: AdminI18n.t('emails.columns.template'), value: entry.id },

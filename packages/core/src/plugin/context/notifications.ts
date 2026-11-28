@@ -13,6 +13,7 @@ import { NotificationCategory } from '@core/notifications/enums/notification-cat
 import { FrameworkEmailLayout } from '@core/email/framework-email-layout';
 import { EmailSuppressionService } from '@core/email/email-suppression-service';
 import { EmailCategoryAudience } from '@core/email/enums/email-category-audience.enum';
+import { EmailTemplateRegistry } from '@core/email/email-template-registry';
 
 /**
  * Framework-owned notification dispatch. Generic cross-cutting work — "who are the platform admins"
@@ -171,7 +172,7 @@ export class NotificationsContextProxy {
 
       async notifyAdmins(
         message: { subject: string; html?: string; text?: string },
-        options: { extraRecipients?: string[]; category?: string } = {},
+        options: { extraRecipients?: string[]; category?: string; template?: string } = {},
       ): Promise<{ recipients: number; sent: number }> {
         // Arbitrary addresses make this a way to send the platform's mail to anyone, so they need the
         // same capability as sending mail directly. Admin recipients need nothing extra.
@@ -212,10 +213,14 @@ export class NotificationsContextProxy {
         const html = NotificationsContextProxy.FRAMED_SOURCES.includes(sourceSlug)
           ? await FrameworkEmailLayout.wrap(manager, message).catch(() => message.html)
           : message.html;
+        // The email log names who sent this and which catalog entry it is, like `context.email.send` does;
+        // the framework's own alerts are the platform's (no sender).
+        const sender = NotificationsContextProxy.FRAMED_SOURCES.includes(sourceSlug) ? undefined : sourceSlug;
+        const template = options.template ? EmailTemplateRegistry.idOf(sender || '', String(options.template)) : undefined;
         let sent = 0;
         for (const to of list) {
           try {
-            await email.send({ to, subject: message.subject, html, text: message.text, ...(stream ? { category: stream } : {}) });
+            await email.send({ to, subject: message.subject, html, text: message.text, sender, template, ...(stream ? { category: stream } : {}) });
             sent += 1;
           } catch { /* best-effort per recipient — one failure never blocks the rest */ }
         }

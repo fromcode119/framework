@@ -25,7 +25,8 @@ export interface IPluginContextNotifications {
   registerAdminAlert(alert: { key: string; labelKey: string; descriptionKey: string; locked?: boolean }): void;
   notifyAdmins(
     message: { subject: string; html?: string; text?: string },
-    options?: { extraRecipients?: string[]; category?: string },
+    /** `template`: the key this plugin registered with `context.email.registerTemplate`, for the email log. */
+    options?: { extraRecipients?: string[]; category?: string; template?: string },
   ): Promise<{ recipients: number; sent: number }>;
   /**
    * Persist an in-app inbox notification for ONE user (framework `_system_notifications`; surfaced by
