@@ -14,7 +14,7 @@ function setup(muted: Record<string, string[]>) {
     { id: 1, email: 'owner@site.test', roles: ['admin'] },
     { id: 2, email: 'ops@site.test', roles: ['admin'] },
   ];
-  const sent: Array<{ to: string; category?: string }> = [];
+  const sent: Array<{ to: string; category?: string; sender?: string; template?: string }> = [];
   const inbox: number[] = [];
   const registry = new EmailCategoryRegistry();
   registry.register({ key: 'admin-low-stock', labelKey: 'a', descriptionKey: 'b', pluginSlug: 'shop', audience: EmailCategoryAudience.ADMIN });
@@ -37,7 +37,7 @@ function setup(muted: Record<string, string[]>) {
   const manager = {
     db,
     emailCategories: registry,
-    integrations: { email: { send: vi.fn(async (m: any) => { sent.push({ to: m.to, category: m.category }); }) } },
+    integrations: { email: { send: vi.fn(async (m: any) => { sent.push({ to: m.to, category: m.category, sender: m.sender, template: m.template }); }) } },
     writeLog: vi.fn(async () => undefined),
   } as any;
   return { notifications: NotificationsContextProxy.createNotificationsProxy(manager, 'shop'), sent, inbox };
@@ -48,6 +48,12 @@ describe('notifyAdmins category', () => {
     const { notifications, sent } = setup({});
     await notifications.notifyAdmins({ subject: 'Low stock' }, { category: 'admin-low-stock' });
     expect(sent.map((m) => m.category)).toEqual(['admin-low-stock', 'admin-low-stock']);
+  });
+
+  it('names the plugin as the sender and its catalog entry in the email log', async () => {
+    const { notifications, sent } = setup({});
+    await notifications.notifyAdmins({ subject: 'Low stock' }, { category: 'admin-low-stock', template: 'low-stock' });
+    expect(sent.map((m) => [m.sender, m.template])).toEqual([['shop', 'shop:low-stock'], ['shop', 'shop:low-stock']]);
   });
 
   it('withholds the bell from an administrator who muted it, and only from them', async () => {
