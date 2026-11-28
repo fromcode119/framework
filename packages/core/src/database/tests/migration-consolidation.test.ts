@@ -37,6 +37,7 @@ import { EventDedupeMigration } from '@core/database/migrations/071_event_dedupe
 import { SourcesRequiredCoreMigration } from '@core/database/migrations/072_sources_required_core';
 import { EdgeStopsMigration } from '@core/database/migrations/073_edge_stops';
 import { EdgeIdentityMigration } from '@core/database/migrations/074_edge_identity';
+import { EmailLogMigration } from '@core/database/migrations/075_email_log';
 
 /** `MigrationLoader` requires compiled files at runtime; under vitest the set is handed over directly. */
 const MIGRATIONS = [
@@ -65,6 +66,7 @@ const MIGRATIONS = [
   new SourcesRequiredCoreMigration(),
   new EdgeStopsMigration(),
   new EdgeIdentityMigration(),
+  new EmailLogMigration(),
 ];
 
 /** The consolidated nine, then everything written after the consolidation. */
