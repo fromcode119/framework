@@ -253,7 +253,8 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
       const sessions = await this.db.find(SystemConstants.TABLE.SESSIONS, {
         where: { userId }, orderBy: { createdAt: 'desc' }, limit: 500,
       });
-      return KnownSignInSource.includes(sessions, req.headers['user-agent'], NetworkAddressUtils.resolveClientIp(req));
+      const passwordChange = await this.readMetaRow(this.getPasswordChangedAtKey(userId));
+      return KnownSignInSource.includes(sessions, req.headers['user-agent'], NetworkAddressUtils.resolveClientIp(req), passwordChange?.value);
     } catch (error) {
       this.logger.warn(`[AuthController] Sign-in history read failed: ${error}`);
       return false;

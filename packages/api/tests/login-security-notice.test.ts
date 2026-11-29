@@ -13,12 +13,12 @@ describe('the new-login security email', () => {
   const CHROME_UPDATED = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
   const FIREFOX = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:143.0) Gecko/20100101 Firefox/143.0';
 
-  const signIn = async (history: Array<{ userAgent: string; ipAddress: string }>, userAgent: string, address: string) => {
+  const signIn = async (history: Array<{ userAgent: string; ipAddress: string; createdAt?: string }>, userAgent: string, address: string, passwordChangedAt = '') => {
     const db = {
       findOne: vi.fn(async () => ({ id: 5, email: EMAIL, password: 'stored-hash' })),
       // The shape this connection really returns for a system table: column names, not camelCase.
       find: vi.fn(async (table: string) => (table === SystemConstants.TABLE.SESSIONS
-        ? history.map(({ userAgent, ipAddress }) => ({ user_agent: userAgent, ip_address: ipAddress }))
+        ? history.map(({ userAgent, ipAddress, createdAt }) => ({ user_agent: userAgent, ip_address: ipAddress, created_at: createdAt, is_revoked: true }))
         : [])),
       update: vi.fn(async () => ({})),
     } as any;
@@ -30,7 +30,7 @@ describe('the new-login security email', () => {
     const sendSecurityNotification = vi.fn(async () => {});
     Object.assign(controller, {
       sendSecurityNotification,
-      readMetaRow: vi.fn(async () => null),
+      readMetaRow: vi.fn(async (key: string) => (passwordChangedAt && key.endsWith(':password_changed_at') ? { value: passwordChangedAt } : null)),
       deleteMeta: vi.fn(async () => {}),
       getLoginThrottleSettings: vi.fn(async () => ({ threshold: 5, windowMinutes: 15, lockoutMinutes: 30, captchaEnabled: false, captchaThreshold: 3, addressThreshold: 30, passwordResetLimit: 5 })),
       getUserAccountStatus: vi.fn(async () => null),
@@ -58,9 +58,19 @@ describe('the new-login security email', () => {
     expect(await signIn([{ userAgent: CHROME, ipAddress: '203.0.113.7' }], CHROME_UPDATED, '203.0.113.7')).not.toHaveBeenCalled();
   });
 
-  it('knows a device and an address seen in different earlier sign-ins', async () => {
+  it('is sent when the device and the address were only seen in different sign-ins', async () => {
     const history = [{ userAgent: CHROME, ipAddress: '198.51.100.4' }, { userAgent: FIREFOX, ipAddress: '203.0.113.7' }];
-    expect(await signIn(history, CHROME, '203.0.113.7')).not.toHaveBeenCalled();
+    expect(await signIn(history, CHROME, '203.0.113.7')).toHaveBeenCalledTimes(1);
+  });
+
+  it('never matches a missing device', async () => {
+    expect(await signIn([{ userAgent: '', ipAddress: '203.0.113.7' }], '', '203.0.113.7')).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts the history again after a password change', async () => {
+    const history = [{ userAgent: CHROME, ipAddress: '203.0.113.7', createdAt: '2026-11-01T10:00:00.000Z' }];
+    expect(await signIn(history, CHROME, '203.0.113.7', '2026-11-02T10:00:00.000Z')).toHaveBeenCalledTimes(1);
+    expect(await signIn(history, CHROME, '203.0.113.7', '2026-10-30T10:00:00.000Z')).not.toHaveBeenCalled();
   });
 
   it('treats a rotated IPv6 address inside the same /64 as the same address', async () => {
