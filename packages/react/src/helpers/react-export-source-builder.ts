@@ -30,6 +30,7 @@ export class ReactExportSourceBuilder {
     'AccountSectionIcons',
     'AccountShellSkeleton',
     'AccountShellPlaceholder',
+    'PushDevice',
     'AccountClass',
     'AuthMode',
     'AuthShell',
