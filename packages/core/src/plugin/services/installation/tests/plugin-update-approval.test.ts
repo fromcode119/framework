@@ -68,4 +68,9 @@ describe('PluginUpdateApproval', () => {
     PluginUpdateApproval.clear('shop', '0.1.1');
     expect(PluginUpdateApproval.waiting('shop')?.version).toBe('0.1.2');
   });
+
+  it('does not let a package exempt itself by declaring bundled', async () => {
+    const { approval } = setup();
+    await expect(approval.checkBeforeReplace({ ...next, bundled: true }, packageDir())).rejects.toSatisfy((error: unknown) => PluginConsentRequiredError.is(error));
+  });
 });

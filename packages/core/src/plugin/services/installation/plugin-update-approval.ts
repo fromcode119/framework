@@ -50,7 +50,8 @@ export class PluginUpdateApproval {
    */
   async checkBeforeReplace(manifest: IPluginManifest, contentDir: string): Promise<void> {
     const plugin = this.plugins.get(manifest.slug);
-    if (!plugin || plugin.manifest?.bundled === true || manifest.bundled === true) return;
+    // Only the INSTALLED plugin says whether it is bundled: a package cannot exempt itself by declaring it.
+    if (!plugin || plugin.manifest?.bundled === true) return;
     const approved = await this.gate.carryForward(manifest.slug, manifest, plugin.approvedCapabilities || []);
     plugin.approvedCapabilities = approved;
     if (PluginConsentSet.covers(manifest, approved)) return;
