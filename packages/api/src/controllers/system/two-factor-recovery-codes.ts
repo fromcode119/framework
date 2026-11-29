@@ -114,7 +114,7 @@ export class TwoFactorRecoveryCodes {
         event: options.event,
         facts: {},
       });
-      await this.emailGetter().send({ to: recipient, from: sender.identity, ...email });
+      await this.emailGetter().send({ to: recipient, from: sender.identity, ...email, template: 'security-notification' });
     } catch (error: any) {
       this.logger.error(`[System2FA] Security notification error (non-blocking): ${error?.message || error}`);
     }
