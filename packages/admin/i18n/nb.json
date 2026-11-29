@@ -1580,7 +1580,12 @@
       "tabUpdates": "Med oppdatering",
       "tabErrors": "Med feil",
       "details": "Detaljer",
-      "platformNote": "Installering for alle nettsteder gjøres i plattformen."
+      "platformNote": "Installering for alle nettsteder gjøres i plattformen.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Navn: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Utvidelse venter på godkjenning",
           "trigger": "Når en utvidelse ber om tilgang som ingen har godkjent ennå."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Utvidelsestilgang godkjent automatisk",

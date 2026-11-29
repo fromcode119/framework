@@ -38,7 +38,6 @@ import { OopGuardCommand } from './oop-guard-command';
 import { PluginAliasCommand } from './plugin-alias-command';
 import { PluginArchitectureCommand } from './plugin-architecture-command';
 import { PluginRawSqlCommand } from './plugin-raw-sql-command';
-import { PluginCapabilityUseCommand } from './plugin-capability-use-command';
 import { PluginMigrationOptInCommand } from './plugin-migration-opt-in-command';
 import { PluginAdminControlsCommand } from './plugin-admin-controls-command';
 import { AdminPaletteCommand } from './admin-palette-command';
@@ -111,7 +110,6 @@ export class GuardRegistry {
     ['plugin-alias', PluginAliasCommand],
     ['plugin-architecture', PluginArchitectureCommand],
     ['plugin-raw-sql', PluginRawSqlCommand],
-    ['plugin-capability-use', PluginCapabilityUseCommand],
     ['plugin-migrations', PluginMigrationOptInCommand],
     ['plugin-admin-controls', PluginAdminControlsCommand],
     ['admin-palette', AdminPaletteCommand],

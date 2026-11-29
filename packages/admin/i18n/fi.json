@@ -1580,7 +1580,12 @@
       "tabUpdates": "Päivitys saatavilla",
       "tabErrors": "Virheellisiä",
       "details": "Tiedot",
-      "platformNote": "Asennus kaikille sivustoille tehdään alustalla."
+      "platformNote": "Asennus kaikille sivustoille tehdään alustalla.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Nimi: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Laajennus odottaa hyväksyntää",
           "trigger": "Kun laajennus pyytää käyttöoikeutta, jota kukaan ei ole vielä hyväksynyt."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Laajennuksen oikeus hyväksytty automaattisesti",

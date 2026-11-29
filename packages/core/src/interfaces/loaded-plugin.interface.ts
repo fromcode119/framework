@@ -32,6 +32,8 @@ export interface ILoadedPlugin extends IFromcodePlugin {
   registrationDeferred?: { isFreshInstall: boolean; savedVersion?: string };
   /** A capability it used without declaring while it was starting; its start fails even if the hook caught the refusal. */
   securityViolation?: string;
+  /** A newer version that asks for more than was approved; not installed until it is (PluginUpdateApproval). */
+  waitingUpdate?: { version: string; missing: string[] } | null;
   error?: string; // Error message when state is PluginState.ERROR
   /**
    * Its code never loaded (the scan or the registration failed): this record is only the manifest,

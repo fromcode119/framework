@@ -71,6 +71,12 @@ export class InstalledPluginCard extends PureReactor {
     if (this.hasUpdate) {
       out.push(<AdminLink key="u" href={AdminConstants.ROUTES.PLUGINS.MARKETPLACE_DETAIL(this.slug)}><Badge variant={BadgeVariant.WARNING}>{AdminI18n.t('plugins.list.update')}</Badge></AdminLink>);
     }
+    if (plugin.waitingUpdate) {
+      // The version that runs keeps running; the newer one is installed once what it asks for is approved.
+      out.push(<Tooltip key="w" content={AdminI18n.t('plugins.list.updateWaitingAsks', { missing: plugin.waitingUpdate.missing.join(', ') })}>
+        <Badge variant={BadgeVariant.WARNING}>{AdminI18n.t('plugins.list.updateWaiting', { version: plugin.waitingUpdate.version })}</Badge>
+      </Tooltip>);
+    }
     if (PluginListFilter.failed(plugin)) {
       out.push(<Badge key="e" variant={BadgeVariant.DANGER}>{AdminI18n.t('plugins.list.error')}</Badge>);
     } else if (plugin.healthStatus === PluginRegistryHealth.ERROR) {

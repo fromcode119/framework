@@ -1580,7 +1580,12 @@
       "tabUpdates": "Le nuashonrú",
       "tabErrors": "Le hearráidí",
       "details": "Sonraí",
-      "platformNote": "Is san ardán a dhéantar suiteáil do gach suíomh."
+      "platformNote": "Is san ardán a dhéantar suiteáil do gach suíomh.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Ainm: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Breiseán ag fanacht le ceadú",
           "trigger": "Nuair a iarrann breiseán rochtain nár cheadaigh aon duine fós."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Rochtain breiseáin ceadaithe go huathoibríoch",

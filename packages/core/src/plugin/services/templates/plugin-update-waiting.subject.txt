@@ -1,0 +1,1 @@
+[Fromcode Framework] "{{slug}}" v{{version}} waits for your approval

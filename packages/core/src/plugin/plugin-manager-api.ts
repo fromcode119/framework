@@ -1,3 +1,6 @@
+import { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
+import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
+import { PluginConsentSummary } from '@core/plugin/consent/plugin-consent-summary';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
@@ -34,6 +37,8 @@ export abstract class PluginManagerApi extends PluginManagerExtensions {
   async runPluginSeedsForCurrentSite(): Promise<string[]> { return this.lifecycle.runSeedsForCurrentSite(); }
   /** `approve` is the exact consent list the operator was shown; required when the plugin asks for anything not approved yet. */
   async enable(slug: string, options: { force?: boolean, recursive?: boolean, approve?: readonly string[] } = {}) {
+    // Approving the version that waits for approval installs it; the version that runs kept running until now.
+    if (options.approve && PluginUpdateApproval.waiting(slug)) return this.installApprovedUpdate(slug, options.approve);
     // A plugin whose code never loaded (its host was mid-restart during a core update, say) is LOADED
     // again first: the rescan registers it and enables it if its saved state is active. Enabling the
     // bare manifest instead used to report it ACTIVE with no collections, and every later rescan then
@@ -47,10 +52,22 @@ export abstract class PluginManagerApi extends PluginManagerExtensions {
   abstract discoverPlugins(): Promise<void>;
   /** New files ask for more than was approved: stop and hold the plugin for approval. True when held. */
   async holdIfUnapproved(slug: string, manifest: IPluginManifest): Promise<boolean> { return this.lifecycle.approval.holdIfUnapproved(slug, manifest); }
-  /** What the consent dialog shows for an installed plugin, or null when there is no such plugin. */
+  /** The version of `slug` that waits for approval before it is installed, or null. */
+  waitingUpdate(slug: string): { version: string; missing: string[] } | null {
+    const manifest = PluginUpdateApproval.waiting(slug);
+    return manifest ? { version: String(manifest.version || ''), missing: PluginConsentSet.missing(manifest, this.plugins.get(slug)?.approvedCapabilities || []) } : null;
+  }
+  private async installApprovedUpdate(slug: string, approve: readonly string[]): Promise<void> {
+    const dir = await this.updateApproval.approve(slug, approve);
+    if (!dir) return;
+    await this.installPluginDirectory(dir, { enable: this.plugins.get(slug)?.state === PluginState.ACTIVE });
+  }
+  /** What the consent dialog shows for an installed plugin — for the version waiting for approval when there is one. */
   consentSummary(slug: string): IPluginConsentSummary | null {
     const plugin = this.plugins.get(slug);
     if (!plugin) return null;
+    const waiting = PluginUpdateApproval.waiting(slug);
+    if (waiting) return PluginConsentSummary.of(waiting, plugin.approvedCapabilities || []);
     const registered = [...this.registeredCollections.entries()].filter(([, entry]) => entry.pluginSlug === slug).map(([collection]) => collection);
     return PluginApprovalGate.summaryOf(plugin, registered);
   }

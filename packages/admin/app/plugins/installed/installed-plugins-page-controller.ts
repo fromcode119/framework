@@ -115,6 +115,11 @@ export class InstalledPluginsPageController {
    * not among them: no approval turns it on, its row says what it needs, and it comes back by itself
    * once the platform is updated.
    */
+  /** Running plugins whose newer version waits for approval before it is installed. */
+  static waitingUpdateSlugs(plugins: ILoadedPlugin[]): string[] {
+    return plugins.filter((plugin) => Boolean(plugin.waitingUpdate)).map((plugin) => plugin.manifest.slug);
+  }
+
   static heldSlugs(plugins: ILoadedPlugin[]): string[] {
     return plugins
       .filter((plugin) => plugin.healthStatus === PluginRegistryHealth.WARNING || Boolean(plugin.heldReason))

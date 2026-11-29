@@ -19,7 +19,7 @@ export class ExtensionDirectorySwap {
     try {
       await fill(swap.staging);
     } catch (error) {
-      fs.rmSync(swap.staging, { recursive: true, force: true });
+      ExtensionDirectorySwap.discard(swap.staging);
       throw error;
     }
     ExtensionDirectorySwap.commit(targetDir, swap);
@@ -31,10 +31,19 @@ export class ExtensionDirectorySwap {
     try {
       fill(swap.staging);
     } catch (error) {
-      fs.rmSync(swap.staging, { recursive: true, force: true });
+      ExtensionDirectorySwap.discard(swap.staging);
       throw error;
     }
     ExtensionDirectorySwap.commit(targetDir, swap);
+  }
+
+  /** Removes a staging directory; a failure to clean up never replaces the error that made it necessary. */
+  private static discard(stagingDir: string): void {
+    try {
+      fs.rmSync(stagingDir, { recursive: true, force: true, maxRetries: 3 });
+    } catch {
+      // Left behind under a hidden name, which every scanner skips; the next swap uses a new name.
+    }
   }
 
   private static stage(targetDir: string): { staging: string; previous: string } {
@@ -51,7 +60,7 @@ export class ExtensionDirectorySwap {
       ExtensionDirectorySwap.rename(targetDir, swap);
     } catch (error) {
       if (!ExtensionDirectorySwap.isMountPoint(error)) {
-        fs.rmSync(swap.staging, { recursive: true, force: true });
+        ExtensionDirectorySwap.discard(swap.staging);
         throw error;
       }
       // The directory is a mount point (a bind-mounted extension): it cannot be renamed, so its
@@ -82,7 +91,7 @@ export class ExtensionDirectorySwap {
       for (const entry of fs.readdirSync(targetDir)) fs.rmSync(path.join(targetDir, entry), { recursive: true, force: true });
       ExtensionDirectorySwap.copyTree(stagingDir, targetDir);
     } finally {
-      fs.rmSync(stagingDir, { recursive: true, force: true });
+      ExtensionDirectorySwap.discard(stagingDir);
     }
   }
 

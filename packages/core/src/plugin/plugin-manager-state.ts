@@ -19,6 +19,7 @@ import { PluginDiscoveryCoordinatorService } from '@core/plugin/services/install
 import { PluginExtensionArchiveInstaller } from '@core/plugin/services/installation/plugin-extension-archive-installer';
 import { PluginHostRegistry } from '@core/plugin/host/plugin-host-registry';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
+import type { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
 import { PluginManagerInitService } from '@core/plugin/services/runtime/plugin-manager-init-service';
 import { PluginManagerQueryService } from '@core/plugin/services/runtime/plugin-manager-query-service';
 import { PluginManagerShutdownService } from '@core/plugin/services/runtime/plugin-manager-shutdown-service';
@@ -82,6 +83,7 @@ export abstract class PluginManagerState {
   protected declare scaffold: PluginScaffoldService;
   protected declare adminRuntime: PluginAdminRuntimeService;
   protected declare installation: PluginInstallationService;
+  protected declare updateApproval: PluginUpdateApproval;
   protected declare runtimeState: PluginRuntimeStateService;
   protected declare bootstrap: PluginManagerInitService;
   protected declare discoveryCoordinator: PluginDiscoveryCoordinatorService;

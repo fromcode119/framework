@@ -1580,7 +1580,12 @@
       "tabUpdates": "अपडेट के साथ",
       "tabErrors": "त्रुटि के साथ",
       "details": "विवरण",
-      "platformNote": "सभी साइटों के लिए इंस्टॉल करना प्लेटफ़ॉर्म में होता है।"
+      "platformNote": "सभी साइटों के लिए इंस्टॉल करना प्लेटफ़ॉर्म में होता है।",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "नाम: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "प्लगइन अनुमोदन की प्रतीक्षा में",
           "trigger": "जब कोई प्लगइन ऐसी पहुँच माँगे जिसे अभी किसी ने अनुमोदित नहीं किया।"
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "प्लगइन पहुँच स्वतः अनुमोदित",

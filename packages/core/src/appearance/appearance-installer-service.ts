@@ -99,7 +99,7 @@ export class AppearanceInstallerService {
     ExtensionVendorGuard.refuse(targetDir, 'appearance.json', { slug, namespace: manifest.namespace }, 'appearance');
     // Swapped in whole: a console loading this appearance never meets it half-written.
     ExtensionDirectorySwap.replaceSync(targetDir, (stagingDir) => {
-      if (options.keepSource) fs.cpSync(contentDir, stagingDir, { recursive: true });
+      if (options.keepSource) ExtensionDirectorySwap.copyTree(contentDir, stagingDir);
       else this.moveDir(contentDir, stagingDir);
     });
     this.logger.info(`Appearance "${slug}" installed to ${targetDir}.`);

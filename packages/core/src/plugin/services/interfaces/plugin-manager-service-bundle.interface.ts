@@ -1,3 +1,4 @@
+import type { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
 import { MarketplaceCatalogService } from '@core/marketplace/marketplace-catalog-service';
 import { CoreExtensionManager } from '@core/extensions/extension-manager';
 import { RuntimeService } from '@core/plugin/services/runtime/runtime-service';
@@ -25,6 +26,7 @@ export interface IPluginManagerServiceBundle {
   adminRuntime: PluginAdminRuntimeService;
   runtimeState: PluginRuntimeStateService;
   installation: PluginInstallationService;
+  updateApproval: PluginUpdateApproval;
   telemetry: PluginTelemetryService;
   scaffold: PluginScaffoldService;
   extensions: CoreExtensionManager;

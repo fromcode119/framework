@@ -183,6 +183,7 @@ export class PluginManager extends PluginManagerApi implements IPluginManagerInt
     this.adminRuntime = services.adminRuntime;
     this.runtimeState = services.runtimeState;
     this.installation = services.installation;
+    this.updateApproval = services.updateApproval;
     this.telemetry = services.telemetry;
     this.scaffold = services.scaffold;
     this.extensions = services.extensions;

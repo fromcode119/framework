@@ -1,3 +1,4 @@
+import { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
 import { MarketplaceOfferMatch } from '@core/marketplace/marketplace-offer-match';
 import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum';
 import { ExtensionVendorGuard } from '@core/extensions/extension-vendor-guard';
@@ -29,6 +30,9 @@ export class PluginArchiveInstallerService {
     /** The core version this installation runs. Lazy by default to keep the engine out of the module graph (no cycle). */
     private readonly coreVersion: () => string | Promise<string> = async () => (await import('@core/management/system-update-service')).SystemUpdateService.installedVersion(),
   ) {}
+
+  /** Asked before an installed plugin's files are replaced; throws to keep the version that runs (PluginUpdateApproval). */
+  beforeReplace: (manifest: IPluginManifest, contentDir: string) => Promise<void> = async () => undefined;
 
   public findManifestDir(dir: string): string | null {
     if (fs.existsSync(path.join(dir, 'manifest.json'))) return dir;
@@ -186,18 +190,20 @@ export class PluginArchiveInstallerService {
       // upload over a mounted repo. Source is updated from its repository, never from a package.
       PluginArchiveInstallerService.refuseSourceCheckout(targetDir, manifest.slug, PluginDirectoryAction.REPLACE);
       PluginArchiveInstallerService.refuseOtherVendor(targetDir, manifest);
+      await this.beforeReplace(manifest, contentDir);
       await BackupService.create(manifest.slug, targetDir, BackupSectionKey.PLUGINS);
     }
 
     // Built beside the live directory and swapped in whole: a reader never sees it half-written.
     await ExtensionDirectorySwap.replace(targetDir, async (stagingDir) => {
       if (options.keepSource) {
-        fs.cpSync(contentDir, stagingDir, { recursive: true });
+        ExtensionDirectorySwap.copyTree(contentDir, stagingDir);
       } else {
         this.moveDir(contentDir, stagingDir);
       }
       await this.dependencyInstaller.ensureInstalled(stagingDir);
     });
+    PluginUpdateApproval.clear(manifest.slug, String(manifest.version || ''));
     return manifest;
   }
 }
