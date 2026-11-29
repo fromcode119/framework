@@ -30,4 +30,11 @@ describe('ContextSecurityProxy.handleViolation', () => {
     expect(manager.audit.logAction).toHaveBeenCalledWith('demo', 'Capability Check', 'email', 'violation');
     expect(manager.disableWithError).not.toHaveBeenCalled();
   });
+
+  it('records the violation of a starting plugin, so catching the refusal does not let it start', () => {
+    const plugin = { manifest: { slug: 'demo', capabilities: [] }, approvedCapabilities: [], state: PluginState.INACTIVE } as any;
+    const security = ContextSecurityProxy.createSecurityHelpers(plugin, { audit: { logAction: vi.fn() }, disableWithError: vi.fn() } as any, logger);
+    try { security.handleViolation('email'); } catch { /* the plugin swallows it */ }
+    expect(plugin.securityViolation).toBe('email');
+  });
 });

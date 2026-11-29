@@ -190,6 +190,15 @@ export class LifecycleService {
     }
     if (plugin.onInit) await plugin.onInit(ctx);
     await PluginSiteDataReplay.run(plugin, ctx, this.manager.db, this.logger);
+    LifecycleService.refuseViolation(plugin);
+  }
+
+  /** A start that used an undeclared capability fails, even when the plugin caught the refusal itself. */
+  private static refuseViolation(plugin: ILoadedPlugin): void {
+    const capability = plugin.securityViolation;
+    if (!capability) return;
+    plugin.securityViolation = undefined;
+    throw new Error(`Security Violation: Missing "${capability}" capability.`);
   }
 
   /**
@@ -264,6 +273,7 @@ export class LifecycleService {
       plugin.state = PluginState.LOADING;
       // An isolated plugin's `onEnable` is a forwarding stub (T5): it runs in the plugin's own process.
       if (plugin.onEnable) await plugin.onEnable(ctx);
+      LifecycleService.refuseViolation(plugin);
       await this.activation.autoDiscoverCollections(plugin, ctx);
       await this.activation.syncPluginCollections(slug);
       await this.activation.runSeeds(slug);

@@ -28,7 +28,9 @@ export class ContextSecurityProxy {
         // with this error, and the start's own failure path decides what happens to it — rolling a new
         // version back to the one that worked. Stopping it here as well marked it stopped by the platform,
         // so nothing would load it again until somebody enabled it by hand.
+        // The violation is recorded too, so a hook that catches this error still cannot finish starting.
         if (plugin.state === PluginState.ACTIVE) manager.disableWithError(plugin.manifest.slug, `Security Violation: Missing "${cap}" capability.`);
+        else plugin.securityViolation ??= cap;
         throw new Error(`Security Violation: Missing "${cap}" capability.`);
       };
 
