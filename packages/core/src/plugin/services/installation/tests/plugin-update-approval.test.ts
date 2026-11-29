@@ -13,10 +13,10 @@ describe('PluginUpdateApproval', () => {
   const logger: any = { warn: vi.fn(), info: vi.fn() };
   const running = { manifest: { slug: 'shop', version: '0.1.1', capabilities: ['database'] }, approvedCapabilities: ['database'] } as any;
   const next = { slug: 'shop', version: '0.1.2', capabilities: ['database', 'email'] } as any;
-  const packageDir = () => {
+  const packageDir = (manifest: Record<string, unknown> = next) => {
     const dir = path.join(root, 'package');
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(next));
+    fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
     fs.writeFileSync(path.join(dir, 'index.js'), 'new');
     return dir;
   };
@@ -40,6 +40,18 @@ describe('PluginUpdateApproval', () => {
     expect(PluginUpdateApproval.waiting('shop')?.version).toBe('0.1.2');
     expect(gate.notify).toHaveBeenCalledTimes(1);
     expect(gate.notify).toHaveBeenCalledWith(PluginUpdateApproval.TEMPLATE, expect.objectContaining({ version: '0.1.2', running: '0.1.1', missing: 'email' }));
+  });
+
+  it('ten versions waiting in a row: the newest waits, approving installs it, and the admins got one email', async () => {
+    const { approval, gate } = setup();
+    for (let patch = 2; patch <= 11; patch++) {
+      const release = { ...next, version: `0.1.${patch}` };
+      await approval.checkBeforeReplace(release, packageDir(release)).catch(() => undefined);
+    }
+    expect(PluginUpdateApproval.waiting('shop')?.version).toBe('0.1.11');
+    expect(gate.notify).toHaveBeenCalledTimes(1);
+    const dir = await approval.approve('shop', PluginConsentSet.of(next));
+    expect(JSON.parse(fs.readFileSync(path.join(dir!, 'manifest.json'), 'utf8')).version).toBe('0.1.11');
   });
 
   it('lets an update through that asks for nothing new', async () => {
