@@ -1,0 +1,5 @@
+Plugin "{{slug}}" v{{failedVersion}} could not start, so the platform put v{{previousVersion}} back. Nothing that depends on it was stopped.
+
+Why it could not start: {{reason}}
+
+Automatic updates will not install v{{failedVersion}} again; a newer release is installed as usual.

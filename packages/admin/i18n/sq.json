@@ -5139,6 +5139,10 @@
           "label": "Shtojca kërkon platformë më të re",
           "trigger": "Kur një shtojcë kërkon version më të ri të platformës se ky."
         },
+        "pluginRolledBack": {
+          "label": "Plugin rolled back to its previous version",
+          "trigger": "When a new plugin version cannot start and the platform puts the previous one back by itself."
+        },
         "monitoringIncident": {
           "label": "Sinjalizim mbikëqyrjeje",
           "trigger": "Kur mbikëqyrja gjen një shtojcë të ndalur, një faqe jashtë funksionit, disk ose memorie të plotë ose gabime API, dhe kur zgjidhet."

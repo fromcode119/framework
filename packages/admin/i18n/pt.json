@@ -5139,6 +5139,10 @@
           "label": "O plugin precisa de uma plataforma mais recente",
           "trigger": "Quando um plugin precisa de uma versão da plataforma mais recente do que esta."
         },
+        "pluginRolledBack": {
+          "label": "Plugin rolled back to its previous version",
+          "trigger": "When a new plugin version cannot start and the platform puts the previous one back by itself."
+        },
         "monitoringIncident": {
           "label": "Alerta de monitorização",
           "trigger": "Quando a monitorização encontra um plugin parado, um site em baixo, disco ou memória cheios ou erros da API, e quando é resolvido."

@@ -5139,6 +5139,10 @@
           "label": "外掛需要更新的平台",
           "trigger": "當外掛需要比目前更新的平台版本時。"
         },
+        "pluginRolledBack": {
+          "label": "Plugin rolled back to its previous version",
+          "trigger": "When a new plugin version cannot start and the platform puts the previous one back by itself."
+        },
         "monitoringIncident": {
           "label": "監控警示",
           "trigger": "當監控發現外掛停止、網站中斷、磁碟或記憶體已滿或 API 錯誤時,以及問題解決時。"

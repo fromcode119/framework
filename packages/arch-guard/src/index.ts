@@ -16,6 +16,7 @@ export type { IWorkspaceSlugResult } from './interfaces/workspace-slug-result.in
 export { AppTypecheck } from './app-typecheck';
 export { DialectSqlConfinementGuard } from './dialect-sql-confinement-guard';
 export { PluginRawSqlGuard } from './plugin-raw-sql-guard';
+export { PluginCapabilityUseGuard } from './plugin-capability-use-guard';
 export { SrcArtifactGuard } from './src-artifact-guard';
 export { PluginAdminControlsGuard } from './plugin-admin-controls-guard';
 export { PluginUiHookGuard } from './plugin-ui-hook-guard';

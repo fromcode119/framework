@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
 import { PluginCoreIncompatibleError } from '@core/plugin/services/installation/plugin-core-incompatible-error';
+import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin-release-rollback';
 
 /**
  * The install/update path must refuse a version this core cannot run BEFORE it replaces the working
@@ -66,6 +67,22 @@ describe('PluginInstallationService — core compatibility gate', () => {
     expect(result.heldForCore[0]).toMatchObject({ required: '>=0.2.603' });
     expect(install).toHaveBeenCalledTimes(1);
     expect(install.mock.calls[0][0]).toBe('sample-courses');
+    expect(result.updated).toEqual(['sample-courses']);
+  });
+
+  it('updateAll does not install again a version that was rolled back, but does install the next one', async () => {
+    const plugins = new Map<string, any>([
+      ['sample-shop', { manifest: { slug: 'sample-shop', version: '0.1.480' } }],
+      ['sample-courses', { manifest: { slug: 'sample-courses', version: '0.1.0' } }],
+    ]);
+    const marketplace: any = { fetchCatalog: vi.fn(async () => [{ slug: 'sample-shop', version: '0.1.481' }, { slug: 'sample-courses', version: '0.1.5' }]) };
+    vi.spyOn(PluginReleaseRollback, 'isRejected').mockImplementation((slug, version) => slug === 'sample-shop' && version === '0.1.481');
+    const svc = service(marketplace, '0.2.700', plugins);
+    const install = vi.spyOn(svc, 'installOrUpdateFromMarketplace').mockResolvedValue({} as never);
+
+    const result = await svc.updateAllFromMarketplace();
+
+    expect(install.mock.calls.map((call) => call[0])).toEqual(['sample-courses']);
     expect(result.updated).toEqual(['sample-courses']);
   });
 });

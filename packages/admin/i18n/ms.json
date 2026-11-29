@@ -5139,6 +5139,10 @@
           "label": "Pemalam memerlukan platform lebih baharu",
           "trigger": "Apabila pemalam memerlukan versi platform yang lebih baharu daripada ini."
         },
+        "pluginRolledBack": {
+          "label": "Plugin rolled back to its previous version",
+          "trigger": "When a new plugin version cannot start and the platform puts the previous one back by itself."
+        },
         "monitoringIncident": {
           "label": "Amaran pemantauan",
           "trigger": "Apabila pemantauan menemui pemalam terhenti, laman tidak berfungsi, cakera atau memori penuh, atau ralat API, dan apabila ia selesai."

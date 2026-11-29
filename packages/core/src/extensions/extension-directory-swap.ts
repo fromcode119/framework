@@ -47,15 +47,57 @@ export class ExtensionDirectorySwap {
   }
 
   private static commit(targetDir: string, swap: { staging: string; previous: string }): void {
+    try {
+      ExtensionDirectorySwap.rename(targetDir, swap);
+    } catch (error) {
+      if (!ExtensionDirectorySwap.isMountPoint(error)) {
+        fs.rmSync(swap.staging, { recursive: true, force: true });
+        throw error;
+      }
+      // The directory is a mount point (a bind-mounted extension): it cannot be renamed, so its
+      // contents are replaced instead. Not atomic, but the only way to replace it at all.
+      ExtensionDirectorySwap.replaceContents(targetDir, swap.staging);
+    }
+  }
+
+  private static rename(targetDir: string, swap: { staging: string; previous: string }): void {
     const hadPrevious = fs.existsSync(targetDir);
     if (hadPrevious) fs.renameSync(targetDir, swap.previous);
     try {
       fs.renameSync(swap.staging, targetDir);
     } catch (error) {
       if (hadPrevious) fs.renameSync(swap.previous, targetDir);
-      fs.rmSync(swap.staging, { recursive: true, force: true });
       throw error;
     }
     if (hadPrevious) fs.rmSync(swap.previous, { recursive: true, force: true });
+  }
+
+  private static isMountPoint(error: unknown): boolean {
+    const code = (error as NodeJS.ErrnoException)?.code;
+    return code === 'EBUSY' || code === 'EXDEV';
+  }
+
+  private static replaceContents(targetDir: string, stagingDir: string): void {
+    try {
+      for (const entry of fs.readdirSync(targetDir)) fs.rmSync(path.join(targetDir, entry), { recursive: true, force: true });
+      ExtensionDirectorySwap.copyTree(stagingDir, targetDir);
+    } finally {
+      fs.rmSync(stagingDir, { recursive: true, force: true });
+    }
+  }
+
+  /**
+   * Copies a directory tree file by file. `fs.cpSync` is refused with EACCES on some bind-mounted file
+   * systems (Docker Desktop's virtiofs) where creating each directory and copying each file works.
+   */
+  static copyTree(from: string, to: string): void {
+    fs.mkdirSync(to, { recursive: true });
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      const source = path.join(from, entry.name);
+      const destination = path.join(to, entry.name);
+      if (entry.isDirectory()) ExtensionDirectorySwap.copyTree(source, destination);
+      else if (entry.isSymbolicLink()) fs.symlinkSync(fs.readlinkSync(source), destination);
+      else fs.copyFileSync(source, destination);
+    }
   }
 }

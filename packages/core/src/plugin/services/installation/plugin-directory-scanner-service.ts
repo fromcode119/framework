@@ -46,10 +46,15 @@ export class PluginDirectoryScannerService {
     private logger: Logger,
     private dependencyInstaller: PluginDependencyInstallerService,
     /** T5: when present, isolated plugins are DESCRIBED by their own process instead of required here. */
-    private hosts: { isIsolated(sandbox: unknown, bundled?: boolean): Promise<boolean>; isolatesIdentity(siteOwned?: boolean): boolean; describe(slug: string, dir: string, entry: string, manifest: Record<string, unknown>, active: boolean): Promise<Record<string, unknown>> } | null = null,
+    private hosts: { isIsolated(sandbox: unknown, bundled?: boolean): Promise<boolean>; isolatesIdentity(siteOwned?: boolean): boolean; describe(slug: string, dir: string, entry: string, manifest: Record<string, unknown>, active: boolean): Promise<Record<string, unknown>>; stop?(slug: string): Promise<void> } | null = null,
   ) {
     this.moduleLoader = new PluginModuleLoader(projectRoot, pluginsRoot);
     this.moduleLoader.ensureSharedModuleResolution();
+  }
+
+  /** Stops the process an isolated plugin runs in, so loading it again starts one on the files now on disk. */
+  async releaseLoaded(slug: string): Promise<void> {
+    await this.hosts?.stop?.(slug);
   }
 
   /** @see PluginModuleLoader.loadPluginModule */
@@ -59,7 +64,9 @@ export class PluginDirectoryScannerService {
 
   public async discoverPlugins(
     existingPlugins: Map<string, ILoadedPlugin>,
-    installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {}
+    installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {},
+    /** Load only this plugin — used to load a plugin again after its files were put back. */
+    onlySlug?: string,
   ): Promise<{
     discovered: { plugin: any, path: string }[],
     errored: { manifest: any, path: string, error: string }[]
@@ -127,6 +134,7 @@ export class PluginDirectoryScannerService {
               continue;
             }
 
+            if (onlySlug && manifest.slug !== onlySlug) continue;
             if (seenSlugs.has(manifest.slug)) {
               this.logger.debug(`Skipping duplicate plugin slug "${manifest.slug}" found at ${pluginPath}`);
               continue;

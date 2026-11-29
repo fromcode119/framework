@@ -5139,6 +5139,10 @@
           "label": "Плагіну потрібна новіша платформа",
           "trigger": "Коли плагіну потрібна новіша версія платформи, ніж ця."
         },
+        "pluginRolledBack": {
+          "label": "Plugin rolled back to its previous version",
+          "trigger": "When a new plugin version cannot start and the platform puts the previous one back by itself."
+        },
         "monitoringIncident": {
           "label": "Сигнал моніторингу",
           "trigger": "Коли моніторинг знаходить зупинений плагін, недоступний сайт, заповнений диск чи пам’ять або помилки API, і коли це виправлено."
