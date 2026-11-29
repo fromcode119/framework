@@ -37,6 +37,7 @@ describe('push delivery', () => {
     const { headers, redirect } = calls[0].init;
     expect(redirect).toBe('error');
     expect(headers['Content-Encoding']).toBe('aes128gcm');
+    expect(headers.Urgency).toBe('high');
     const [, token, key] = /^vapid t=([^,]+), k=(.+)$/.exec(headers.Authorization)!;
     const [head, claims, signature] = token.split('.');
     expect(JSON.parse(Buffer.from(claims, 'base64url').toString())).toMatchObject({ aud: 'https://push.example' });
