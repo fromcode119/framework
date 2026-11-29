@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Er is een bestand met je gedeeld",
           "trigger": "Wanneer iemand een bestand uit Media per e-mail deelt."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanners gestopt",
+          "trigger": "Hoogstens één keer per dag, wanneer de gateway adressen heeft gestopt die de sites scannen (Instellingen → Beveiliging → Gestopte adressen)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway herstart",
+          "trigger": "Wanneer de gateway-bewaking hem herstart omdat de sites niet meer reageren."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge-certificaat verloopt",
+          "trigger": "30 en 14 dagen voordat het certificaat verloopt waartegen elke edge wordt gecontroleerd."
         }
       }
     },

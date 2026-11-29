@@ -1,4 +1,4 @@
-{{#if isSingle}}The gateway stopped {{address}}: it kept asking for things no visitor asks for (an attack, a blocked path or a blocked tool).{{else}}The gateway stopped {{count}} addresses in the last {{windowMinutes}} minutes: each kept asking for things no visitor asks for (an attack, a blocked path or a blocked tool).{{/if}}
+{{#if isSingle}}The gateway stopped {{address}}: it kept asking for things no visitor asks for (an attack, a blocked path or a blocked tool).{{else}}The gateway stopped {{count}} addresses in the last {{windowHours}} hours: each kept asking for things no visitor asks for (an attack, a blocked path or a blocked tool).{{/if}}
 
 Every request from a stopped address is refused on every site until its stop ends.
 
@@ -7,4 +7,4 @@ Every request from a stopped address is refused on every site until its stop end
 {{/each}}
 
 See them, release one, or block one for good in the admin, under Settings - Security - Stopped addresses.
-At most one of these messages is sent every {{windowMinutes}} minutes; the list in the admin is always complete.
+At most one of these messages is sent every {{windowHours}} hours; the list in the admin is always complete.

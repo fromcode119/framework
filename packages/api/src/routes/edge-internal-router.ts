@@ -51,7 +51,7 @@ export class EdgeInternalRouter {
         });
         recorded = stop !== null;
         if (stop?.isNew) {
-          void this.alerts.scannerStopped(stop);
+          void this.alerts.scannerStopped();
           void this.gateway.notify();
         }
       }

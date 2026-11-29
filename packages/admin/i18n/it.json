@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "È stato condiviso un file con te",
           "trigger": "Quando qualcuno condivide un file da Media via email."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanner bloccati",
+          "trigger": "Al massimo una volta al giorno, quando il gateway ha bloccato indirizzi che scansionano i siti (Impostazioni → Sicurezza → Indirizzi bloccati)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway riavviato",
+          "trigger": "Quando il controllo del gateway lo riavvia perché i siti non rispondono più."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certificato edge in scadenza",
+          "trigger": "30 e 14 giorni prima della scadenza del certificato con cui viene verificato ogni edge."
         }
       }
     },

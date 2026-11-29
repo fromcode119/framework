@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "A file was shared with you",
           "trigger": "When someone shares a file from Media by email."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanners stopped",
+          "trigger": "At most once a day, when the gateway has stopped addresses that scan the sites (Settings → Security → Stopped addresses)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway restarted",
+          "trigger": "When the gateway watchdog restarts it because the sites stopped answering."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge certificate expiring",
+          "trigger": "30 and 14 days before the certificate every edge is checked against runs out."
         }
       }
     },

@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "有人與你分享了檔案",
           "trigger": "有人透過郵件分享媒體中的檔案時。"
+        },
+        "edgeScannerStopped": {
+          "label": "已攔截掃描器",
+          "trigger": "每天最多一次,當閘道攔截了掃描網站的位址時(設定 → 安全 → 已攔截位址)。"
+        },
+        "gatewayRestarted": {
+          "label": "閘道已重新啟動",
+          "trigger": "當閘道監控因網站停止回應而將其重新啟動時。"
+        },
+        "edgeAuthorityExpiring": {
+          "label": "edge 憑證即將到期",
+          "trigger": "在用於驗證每個 edge 的憑證到期前 30 天和 14 天。"
         }
       }
     },

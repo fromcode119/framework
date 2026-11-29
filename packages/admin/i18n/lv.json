@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Ar jums ir kopīgots fails",
           "trigger": "Kad kāds ar e-pastu kopīgo failu no Multivides."
+        },
+        "edgeScannerStopped": {
+          "label": "Skeneri apturēti",
+          "trigger": "Ne biežāk kā reizi dienā, kad vārteja ir apturējusi adreses, kas skenē vietnes (Iestatījumi → Drošība → Apturētās adreses)."
+        },
+        "gatewayRestarted": {
+          "label": "Vārteja restartēta",
+          "trigger": "Kad vārtejas uzraudzība to restartē, jo vietnes pārstāja atbildēt."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge sertifikāts beidzas",
+          "trigger": "30 un 14 dienas pirms beidzas sertifikāts, pēc kura tiek pārbaudīts katrs edge."
         }
       }
     },

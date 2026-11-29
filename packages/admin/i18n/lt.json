@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Su jumis pasidalyta failu",
           "trigger": "Kai kas nors el. paštu pasidalija failu iš Medijos."
+        },
+        "edgeScannerStopped": {
+          "label": "Skeneriai sustabdyti",
+          "trigger": "Ne dažniau kaip kartą per dieną, kai šliuzas sustabdė svetaines skenuojančius adresus (Nustatymai → Sauga → Sustabdyti adresai)."
+        },
+        "gatewayRestarted": {
+          "label": "Šliuzas paleistas iš naujo",
+          "trigger": "Kai šliuzo priežiūra jį paleidžia iš naujo, nes svetainės nustojo atsakyti."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge sertifikatas baigia galioti",
+          "trigger": "Likus 30 ir 14 dienų iki sertifikato, pagal kurį tikrinamas kiekvienas edge, galiojimo pabaigos."
         }
       }
     },

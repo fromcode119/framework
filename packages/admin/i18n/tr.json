@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Sizinle bir dosya paylaşıldı",
           "trigger": "Biri Medya'dan e-posta ile dosya paylaştığında."
+        },
+        "edgeScannerStopped": {
+          "label": "Tarayıcılar durduruldu",
+          "trigger": "Günde en fazla bir kez, ağ geçidi siteleri tarayan adresleri durdurduğunda (Ayarlar → Güvenlik → Durdurulan adresler)."
+        },
+        "gatewayRestarted": {
+          "label": "Ağ geçidi yeniden başlatıldı",
+          "trigger": "Siteler yanıt vermeyi bıraktığı için ağ geçidi denetimi onu yeniden başlattığında."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge sertifikasının süresi doluyor",
+          "trigger": "Her edge’in doğrulandığı sertifikanın süresi dolmadan 30 ve 14 gün önce."
         }
       }
     },

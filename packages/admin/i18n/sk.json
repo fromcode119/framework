@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "S vami bol zdieľaný súbor",
           "trigger": "Keď niekto zdieľa súbor z Médií e-mailom."
+        },
+        "edgeScannerStopped": {
+          "label": "Skenery zastavené",
+          "trigger": "Najviac raz denne, keď brána zastavila adresy, ktoré skenujú weby (Nastavenia → Zabezpečenie → Zastavené adresy)."
+        },
+        "gatewayRestarted": {
+          "label": "Brána reštartovaná",
+          "trigger": "Keď ju dohľad brány reštartuje, pretože weby prestali odpovedať."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certifikát edge vyprší",
+          "trigger": "30 a 14 dní pred vypršaním certifikátu, podľa ktorého sa overuje každý edge."
         }
       }
     },

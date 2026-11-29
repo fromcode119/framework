@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Un fișier a fost partajat cu tine",
           "trigger": "Când cineva partajează prin e-mail un fișier din Media."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanere oprite",
+          "trigger": "Cel mult o dată pe zi, când gateway-ul a oprit adrese care scanează site-urile (Setări → Securitate → Adrese oprite)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway repornit",
+          "trigger": "Când supravegherea gateway-ului îl repornește pentru că site-urile nu mai răspund."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certificat edge pe cale să expire",
+          "trigger": "Cu 30 și 14 zile înainte să expire certificatul după care este verificat fiecare edge."
         }
       }
     },

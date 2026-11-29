@@ -123,6 +123,11 @@ export class EdgeStopStore {
     return true;
   }
 
+  /** Marks stops as announced. */
+  async markAlerted(ids: readonly number[], at: Date): Promise<void> {
+    for (const id of ids) await this.db.update(EdgeStopStore.TABLE, { id }, { alerted_at: at.toISOString() });
+  }
+
   private toRecord(row: any): IEdgeStopRecord {
     const until = EdgeStopStore.iso(row.until_at);
     const releasedAt = EdgeStopStore.iso(row.released_at);
@@ -139,6 +144,7 @@ export class EdgeStopStore {
       releasedAt,
       releasedBy: String(row.released_by ?? ''),
       releaseAction: String(row.release_action ?? ''),
+      alertedAt: EdgeStopStore.iso(row.alerted_at),
       active: !releasedAt && Date.parse(until) > this.now(),
     };
   }

@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Ġie maqsum fajl miegħek",
           "trigger": "Meta xi ħadd jaqsam fajl minn Midja bl-email."
+        },
+        "edgeScannerStopped": {
+          "label": "Skaners imwaqqfa",
+          "trigger": "L-aktar darba kuljum, meta l-gateway waqqaf indirizzi li jiskennjaw is-siti (Settings → Sigurtà → Indirizzi mwaqqfa)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway reġa’ beda",
+          "trigger": "Meta s-sorveljanza tal-gateway terġa’ tibdih għax is-siti waqfu jwieġbu."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Ċertifikat edge se jiskadi",
+          "trigger": "30 u 14-il jum qabel jiskadi ċ-ċertifikat li miegħu jiġi ċċekkjat kull edge."
         }
       }
     },

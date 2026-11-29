@@ -30,7 +30,9 @@ export class EdgeRoutesMount {
   mount(api: express.Router, stopsPath: string, edgesPath: string): EdgeStopStore {
     api.use(stopsPath, new EdgeStopAdminRouter(new EdgeStopAdminService(this.manager, this.stops), this.auth, this.platformAdmin).router);
     api.use(edgesPath, new EdgeAdminRouter(new EdgeAdminService(this.manager, this.identity, this.settingsCache), this.auth, this.platformAdmin).router);
-    const alerts = new EdgeAlerts(this.manager);
+    const alerts = new EdgeAlerts(this.manager, this.stops);
+    alerts.start();
+    EdgeAlerts.registerCatalog();
     api.use(new EdgeInternalRouter(this.stops, alerts).router);
     this.watchAuthority(alerts);
     api.use(new EdgeIdentityInternalRouter(this.manager, this.identity).router);

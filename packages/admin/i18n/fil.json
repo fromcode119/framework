@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "May ibinahaging file sa iyo",
           "trigger": "Kapag may nag-share ng file mula sa Media sa pamamagitan ng email."
+        },
+        "edgeScannerStopped": {
+          "label": "Mga scanner na pinahinto",
+          "trigger": "Hanggang isang beses sa isang araw, kapag pinahinto ng gateway ang mga address na nag-i-scan ng mga site (Settings → Seguridad → Mga pinahintong address)."
+        },
+        "gatewayRestarted": {
+          "label": "Na-restart ang gateway",
+          "trigger": "Kapag ni-restart ito ng bantay ng gateway dahil tumigil sa pagsagot ang mga site."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Mag-e-expire ang edge certificate",
+          "trigger": "30 at 14 na araw bago mag-expire ang certificate na pinagbabatayan ng bawat edge."
         }
       }
     },

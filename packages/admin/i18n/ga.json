@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Roinneadh comhad leat",
           "trigger": "Nuair a roinneann duine comhad ó Meáin trí ríomhphost."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanóirí stoptha",
+          "trigger": "Uair sa lá ar a mhéad, nuair a stop an geata seoltaí a scanann na suíomhanna (Socruithe → Slándáil → Seoltaí stoptha)."
+        },
+        "gatewayRestarted": {
+          "label": "Geata atosaithe",
+          "trigger": "Nuair a atosaíonn faireachán an gheata é mar gur stop na suíomhanna ag freagairt."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Deimhniú edge ag dul in éag",
+          "trigger": "30 agus 14 lá sula dtéann an deimhniú in éag a ndéantar gach edge a sheiceáil ina choinne."
         }
       }
     },

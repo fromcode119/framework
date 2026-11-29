@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Một tệp đã được chia sẻ với bạn",
           "trigger": "Khi ai đó chia sẻ tệp từ Thư viện qua email."
+        },
+        "edgeScannerStopped": {
+          "label": "Đã chặn trình quét",
+          "trigger": "Tối đa một lần mỗi ngày, khi cổng đã chặn các địa chỉ quét trang web (Cài đặt → Bảo mật → Địa chỉ bị chặn)."
+        },
+        "gatewayRestarted": {
+          "label": "Cổng đã khởi động lại",
+          "trigger": "Khi giám sát cổng khởi động lại nó vì các trang web ngừng phản hồi."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Chứng chỉ edge sắp hết hạn",
+          "trigger": "30 và 14 ngày trước khi chứng chỉ dùng để kiểm tra mọi edge hết hạn."
         }
       }
     },

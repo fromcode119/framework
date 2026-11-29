@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Eine Datei wurde mit Ihnen geteilt",
           "trigger": "Wenn jemand eine Datei aus Medien per E-Mail teilt."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanner gestoppt",
+          "trigger": "Höchstens einmal am Tag, wenn das Gateway Adressen gestoppt hat, die die Websites scannen (Einstellungen → Sicherheit → Gestoppte Adressen)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway neu gestartet",
+          "trigger": "Wenn die Gateway-Überwachung es neu startet, weil die Websites nicht mehr antworten."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge-Zertifikat läuft ab",
+          "trigger": "30 und 14 Tage bevor das Zertifikat abläuft, gegen das jeder Edge geprüft wird."
         }
       }
     },

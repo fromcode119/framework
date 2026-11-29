@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Z vami je bila deljena datoteka",
           "trigger": "Ko nekdo po e-pošti deli datoteko iz Medijev."
+        },
+        "edgeScannerStopped": {
+          "label": "Skenerji ustavljeni",
+          "trigger": "Največ enkrat na dan, ko je prehod ustavil naslove, ki skenirajo spletna mesta (Nastavitve → Varnost → Ustavljeni naslovi)."
+        },
+        "gatewayRestarted": {
+          "label": "Prehod znova zagnan",
+          "trigger": "Ko ga nadzor prehoda znova zažene, ker spletna mesta ne odgovarjajo več."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Potrdilo edge poteka",
+          "trigger": "30 in 14 dni preden poteče potrdilo, s katerim se preverja vsak edge."
         }
       }
     },
