@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.668] - 2026-11-29
+
+### Added
+
+- **plugins**: choose which version of a plugin runs, from the marketplace, kept versions or a source's releases ([#1686](https://github.com/fromcode119/framework/pull/1686))
+
 ## [0.2.667] - 2026-11-29
 
 ### Added
