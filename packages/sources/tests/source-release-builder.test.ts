@@ -44,6 +44,12 @@ describe('SourceReleaseBuilder', () => {
     expect(fs.existsSync(checkout)).toBe(false);
   });
 
+  it('refuses a name the repository does not list as a release, such as a branch', async () => {
+    const { builder, provider } = make();
+    await expect(builder.buildRelease(identity, 'feature/unreviewed')).rejects.toThrow('is not a release');
+    expect(provider.fetchRelease).not.toHaveBeenCalled();
+  });
+
   it('refuses an empty release name', async () => {
     const { builder } = make();
     await expect(builder.buildRelease(identity, ' ')).rejects.toThrow('No release');

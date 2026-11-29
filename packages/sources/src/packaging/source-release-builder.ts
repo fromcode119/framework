@@ -34,6 +34,11 @@ export class SourceReleaseBuilder {
     const wanted = CoercionUtils.toString(release).trim();
     if (!wanted) throw new Error('No release was given.');
     const { entry, provider } = await this.resolve(identity);
+    // Only a release the repository lists: `clone --branch` takes a branch name just as well, and an
+    // unreviewed branch is not a release.
+    if (!(await provider.listReleases({ location: entry.gitUrl, secret: entry.gitSecret || undefined })).includes(wanted)) {
+      throw new Error(`"${wanted}" is not a release of ${identity.key}.`);
+    }
     const fetched = await provider.fetchRelease({
       location: entry.gitUrl, release: wanted, secret: entry.gitSecret || undefined, slug: identity.slug, kind: this.kindDirectory(identity.type),
     });
