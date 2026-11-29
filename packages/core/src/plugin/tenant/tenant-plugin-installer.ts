@@ -13,6 +13,7 @@ import { TenantPluginRefusal } from '@core/plugin/tenant/tenant-plugin-refusal';
 import { TenantPluginRefusalReason } from '@core/plugin/tenant/enums/tenant-plugin-refusal-reason.enum';
 import { PluginConsentRequiredError } from '@core/plugin/consent/plugin-consent-required-error';
 import { ProcessScratchDirectory } from '@core/management/process-scratch-directory';
+import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';
 
 /**
  * A SITE installing and removing a plugin of its own.
@@ -182,7 +183,7 @@ export class TenantPluginInstaller {
     // A dot-directory: discovery skips those, so a scan mid-copy never meets a half-written plugin.
     const incoming = path.join(path.dirname(target), `.incoming-${path.basename(target)}`);
     fs.rmSync(incoming, { recursive: true, force: true });
-    fs.cpSync(sourceDir, incoming, { recursive: true });
+    ExtensionDirectorySwap.copyTree(sourceDir, incoming);
     fs.rmSync(target, { recursive: true, force: true });
     fs.renameSync(incoming, target);
   }

@@ -197,7 +197,7 @@ export class PluginArchiveInstallerService {
     // Built beside the live directory and swapped in whole: a reader never sees it half-written.
     await ExtensionDirectorySwap.replace(targetDir, async (stagingDir) => {
       if (options.keepSource) {
-        fs.cpSync(contentDir, stagingDir, { recursive: true });
+        ExtensionDirectorySwap.copyTree(contentDir, stagingDir);
       } else {
         this.moveDir(contentDir, stagingDir);
       }

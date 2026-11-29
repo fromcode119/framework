@@ -198,7 +198,7 @@ export class ThemeInstallerService {
       await BackupService.create(manifest.slug, targetDir, BackupSectionKey.THEMES);
     }
     ExtensionDirectorySwap.replaceSync(targetDir, (stagingDir) => {
-      if (options.keepSource) fs.cpSync(contentDir, stagingDir, { recursive: true });
+      if (options.keepSource) ExtensionDirectorySwap.copyTree(contentDir, stagingDir);
       else this.moveDir(contentDir, stagingDir);
     });
 
