@@ -72,11 +72,15 @@ export class McpToolRegistry {
       const name = String(tool?.tool || '').trim();
       if (!name) throw new Error(`Owner "${owner}" registered a tool with no name.`);
       this.assertNamespace(owner, name);
-      if (this.tools.has(name)) {
+      // The same owner registering the same name again is that plugin loading a new release (or
+      // re-running onInit) in a context that already holds its previous boot: the new definition
+      // replaces its own old one. Only a DIFFERENT owner's name is a collision.
+      if (this.tools.has(name) && this.toolOwners.get(name) !== owner) {
         throw new Error(`MCP tool "${name}" is already registered; owner "${owner}" cannot re-register it.`);
       }
       this.tools.set(name, tool);
       this.toolOwners.set(name, owner);
+      this.skipped = this.skipped.filter((skipped) => skipped !== name);
       if (!tool.inputSchema || !tool.permission) this.skipped.push(name);
     }
   }
