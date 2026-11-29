@@ -120,6 +120,8 @@ export class PluginDiscoveryCoordinatorService {
       const reason = String(error?.message || error);
       this.logger.warn(`Rolled back "${slug}" from v${failedVersion} to v${previousVersion} because v${failedVersion} could not start: ${reason}`);
       this.plugins.delete(slug);
+      // An isolated plugin's process still runs the failed code: it is stopped, and starts again on the restored files.
+      await this.discovery.releaseLoaded(slug);
       await this.registry.setPluginVersion(slug, previousVersion);
       const again = (await this.discovery.discoverPlugins(this.plugins, installedState, slug)).discovered.find((d) => d.plugin.manifest.slug === slug);
       if (!again) throw error;

@@ -74,7 +74,7 @@ export class PluginInstallRollback {
       const version = fs.existsSync(manifestFile) ? String(JSON.parse(fs.readFileSync(manifestFile, 'utf8'))?.version ?? '') : '';
       if (!accept(version)) return null;
       await ExtensionDirectorySwap.replace(targetDir, async (stagingDir) => {
-        fs.cpSync(restored, stagingDir, { recursive: true });
+        ExtensionDirectorySwap.copyTree(restored, stagingDir);
       });
       return version;
     } finally {

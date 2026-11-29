@@ -36,6 +36,11 @@ export class DiscoveryService {
     return this.scanner.discoverPlugins(existingPlugins, installedState, onlySlug);
   }
 
+  /** @see PluginDirectoryScannerService.releaseLoaded */
+  releaseLoaded(slug: string): Promise<void> {
+    return this.scanner.releaseLoaded(slug);
+  }
+
   /**
    * Plugins in the order their dependencies need. `reportMissing` is for a list that IS everything installed
    * (discovery): a dependency absent from it is then not installed, and worth a warning. A subset (one site's

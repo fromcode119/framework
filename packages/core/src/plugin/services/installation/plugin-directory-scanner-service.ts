@@ -46,10 +46,15 @@ export class PluginDirectoryScannerService {
     private logger: Logger,
     private dependencyInstaller: PluginDependencyInstallerService,
     /** T5: when present, isolated plugins are DESCRIBED by their own process instead of required here. */
-    private hosts: { isIsolated(sandbox: unknown, bundled?: boolean): Promise<boolean>; isolatesIdentity(siteOwned?: boolean): boolean; describe(slug: string, dir: string, entry: string, manifest: Record<string, unknown>, active: boolean): Promise<Record<string, unknown>> } | null = null,
+    private hosts: { isIsolated(sandbox: unknown, bundled?: boolean): Promise<boolean>; isolatesIdentity(siteOwned?: boolean): boolean; describe(slug: string, dir: string, entry: string, manifest: Record<string, unknown>, active: boolean): Promise<Record<string, unknown>>; stop?(slug: string): Promise<void> } | null = null,
   ) {
     this.moduleLoader = new PluginModuleLoader(projectRoot, pluginsRoot);
     this.moduleLoader.ensureSharedModuleResolution();
+  }
+
+  /** Stops the process an isolated plugin runs in, so loading it again starts one on the files now on disk. */
+  async releaseLoaded(slug: string): Promise<void> {
+    await this.hosts?.stop?.(slug);
   }
 
   /** @see PluginModuleLoader.loadPluginModule */

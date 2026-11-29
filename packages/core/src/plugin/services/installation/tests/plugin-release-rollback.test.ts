@@ -74,6 +74,7 @@ describe('PluginReleaseRollback', () => {
           errored: [],
         })),
         resolveDependencies: (list: any[]) => list,
+        releaseLoaded: vi.fn(async () => undefined),
       };
       const notify = vi.fn(async () => undefined);
       const lifecycle: any = { register, approval: { notify }, materializeDefaultPagesFinalPass: vi.fn(), reportBootPluginHealth: vi.fn() };
@@ -96,6 +97,7 @@ describe('PluginReleaseRollback', () => {
       expect(register.mock.calls[1][0].manifest.version).toBe('0.1.1');
       expect(discovery.discoverPlugins).toHaveBeenLastCalledWith(expect.anything(), expect.anything(), 'shop');
       expect(registry.setPluginVersion).toHaveBeenCalledWith('shop', '0.1.1');
+      expect(discovery.releaseLoaded).toHaveBeenCalledWith('shop');
       expect(notify).toHaveBeenCalledWith(PluginReleaseRollback.TEMPLATE, expect.objectContaining({ slug: 'shop', failedVersion: '0.1.2', previousVersion: '0.1.1' }));
     });
 
