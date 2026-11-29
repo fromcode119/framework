@@ -6,6 +6,7 @@ import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-s
 import { DiscoveryService } from '@core/plugin/services/installation/discovery-service';
 import { LifecycleService } from '@core/plugin/services/runtime/lifecycle-service';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
+import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin-release-rollback';
 
 /**
  * PluginDiscoveryCoordinatorService
@@ -25,6 +26,7 @@ export class PluginDiscoveryCoordinatorService {
     private coordinator: MigrationCoordinator,
     private lifecycle: LifecycleService,
     private succession: PluginSuccessionService,
+    private releaseRollback: PluginReleaseRollback = new PluginReleaseRollback(logger),
   ) {}
 
   async discoverPlugins(): Promise<void> {
@@ -69,16 +71,18 @@ export class PluginDiscoveryCoordinatorService {
         }
 
         try {
-          await this.lifecycle.register(plugin, stage.path);
+          await this.registerOrRollBack(plugin, stage.path, installedState);
         } catch (err: any) {
           this.logger.error(`Failed to register plugin "${slug}": ${err.message}`);
-          // Mark as errored in the local registry so it shows up in UI
+          // Mark as errored in the local registry so it shows up in UI. Its approval travels with it: a
+          // placeholder with none would read as never approved, and the next install would HOLD it.
           this.plugins.set(slug, {
             manifest: plugin.manifest,
             path: stage.path,
             state: PluginState.ERROR,
             error: err.message,
             loadFailed: true,
+            approvedCapabilities: installedState[slug.toLowerCase()]?.approvedCapabilities || [],
             instanceId: `err-reg-${slug}-${Date.now()}`
           } as any);
         }
@@ -95,6 +99,34 @@ export class PluginDiscoveryCoordinatorService {
       await this.lifecycle.reportBootPluginHealth();
     } catch (err: any) {
       this.logger.error(`Plugin discovery coordination failed: ${err.message}`);
+    }
+  }
+
+  /**
+   * Registers a plugin; when a version that was just installed cannot start, puts the previous one back
+   * and registers that instead — in this same pass, so the plugins after it in dependency order (its
+   * dependents) still find it. The operator is told which version was rolled back and why.
+   */
+  private async registerOrRollBack(plugin: any, pluginPath: string, installedState: Record<string, any>): Promise<void> {
+    const slug = plugin.manifest.slug;
+    const failedVersion = String(plugin.manifest.version || '');
+    try {
+      await this.lifecycle.register(plugin, pluginPath);
+      PluginReleaseRollback.recordStarted(slug, failedVersion);
+      return;
+    } catch (error: any) {
+      const previousVersion = await this.releaseRollback.restorePrevious(slug, failedVersion, pluginPath);
+      if (!previousVersion) throw error;
+      const reason = String(error?.message || error);
+      this.logger.warn(`Rolled back "${slug}" from v${failedVersion} to v${previousVersion} because v${failedVersion} could not start: ${reason}`);
+      this.plugins.delete(slug);
+      await this.registry.setPluginVersion(slug, previousVersion);
+      const again = (await this.discovery.discoverPlugins(this.plugins, installedState, slug)).discovered.find((d) => d.plugin.manifest.slug === slug);
+      if (!again) throw error;
+      await this.lifecycle.register(again.plugin, again.path);
+      PluginReleaseRollback.recordStarted(slug, previousVersion);
+      await this.registry.writeLog('WARN', `Rolled back "${slug}" from v${failedVersion} to v${previousVersion}: ${reason}`, slug);
+      await this.lifecycle.approval.notify(PluginReleaseRollback.TEMPLATE, { slug, failedVersion, previousVersion, reason });
     }
   }
 }

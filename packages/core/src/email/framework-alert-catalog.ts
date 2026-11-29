@@ -20,6 +20,7 @@ export class FrameworkAlertCatalog {
     ['plugin-approval-waiting', 'pluginApprovalWaiting', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', missing: 'network, files' }],
     ['plugin-capabilities-auto-approved', 'pluginAutoApproved', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', missing: 'network' }],
     ['plugin-core-too-old', 'pluginCoreTooOld', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', message: '"shop" needs platform 0.3.0 or newer; this installation runs 0.2.661.' }],
+    ['plugin-rolled-back', 'pluginRolledBack', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', failedVersion: '0.1.12', previousVersion: '0.1.11', reason: 'Security Violation: Missing "email" capability.' }],
     ['plugin-network-narrowed', 'pluginNetworkNarrowed', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', hosts: 'api.example.com, maps.example.com' }],
     ['monitoring-incident', 'monitoringIncident', FrameworkAdminAlerts.MONITORING, { isPluginUnhealthy: true, subject: 'shop', reason: 'held', openedAt: FrameworkAlertCatalog.AT }],
     ['certificate-expiry', 'certificateExpiry', FrameworkAdminAlerts.CERTIFICATE_EXPIRY, { host: 'shop.example.com', siteSlug: 'shop', issuer: 'Example CA', notAfter: '2026-12-08', daysRemaining: 14 }],

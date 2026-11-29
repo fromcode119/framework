@@ -95,6 +95,11 @@ export class PluginStateService {
     }
   }
 
+  /** Records which version is installed and nothing else — state, approval and health stay as they are. */
+  async setPluginVersion(slug: string, version: string): Promise<void> {
+    await this.db.update(SystemConstants.TABLE.PLUGINS, { slug: slug.toLowerCase() }, { version, updated_at: new Date() });
+  }
+
   async savePluginState(slug: string, state: PluginState, capabilities?: string[], version?: string) {
     const normSlug = slug.toLowerCase();
     try {

@@ -57,16 +57,28 @@ export class PluginInstallRollback {
       this.logger.warn(`Install of "${slug}" failed; its files were removed, as it was not installed before.`);
       return;
     }
+    await PluginInstallRollback.restoreBackup(backup, slug, targetDir);
+    this.logger.warn(`Install of "${slug}" failed; the previous files were put back from ${path.basename(backup)}.`);
+  }
+
+  /**
+   * Puts `backup` back as `targetDir`. `accept` sees the backed-up manifest first: returning false leaves
+   * the directory untouched. Resolves to the restored manifest's version, or null when nothing was put back.
+   */
+  static async restoreBackup(backup: string, slug: string, targetDir: string, accept: (version: string) => boolean = () => true): Promise<string | null> {
     const scratch = ProcessScratchDirectory.make('fromcode-plugin-restore-');
     try {
       await BackupService.restore(backup, scratch);
-      const restored = path.join(scratch, slug);
+      const restored = fs.existsSync(path.join(scratch, slug)) ? path.join(scratch, slug) : scratch;
+      const manifestFile = path.join(restored, 'manifest.json');
+      const version = fs.existsSync(manifestFile) ? String(JSON.parse(fs.readFileSync(manifestFile, 'utf8'))?.version ?? '') : '';
+      if (!accept(version)) return null;
       await ExtensionDirectorySwap.replace(targetDir, async (stagingDir) => {
-        fs.cpSync(fs.existsSync(restored) ? restored : scratch, stagingDir, { recursive: true });
+        fs.cpSync(restored, stagingDir, { recursive: true });
       });
+      return version;
     } finally {
       fs.rmSync(scratch, { recursive: true, force: true });
     }
-    this.logger.warn(`Install of "${slug}" failed; the previous files were put back from ${path.basename(backup)}.`);
   }
 }

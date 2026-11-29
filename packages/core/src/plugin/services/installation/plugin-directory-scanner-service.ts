@@ -59,7 +59,9 @@ export class PluginDirectoryScannerService {
 
   public async discoverPlugins(
     existingPlugins: Map<string, ILoadedPlugin>,
-    installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {}
+    installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {},
+    /** Load only this plugin — used to load a plugin again after its files were put back. */
+    onlySlug?: string,
   ): Promise<{
     discovered: { plugin: any, path: string }[],
     errored: { manifest: any, path: string, error: string }[]
@@ -127,6 +129,7 @@ export class PluginDirectoryScannerService {
               continue;
             }
 
+            if (onlySlug && manifest.slug !== onlySlug) continue;
             if (seenSlugs.has(manifest.slug)) {
               this.logger.debug(`Skipping duplicate plugin slug "${manifest.slug}" found at ${pluginPath}`);
               continue;

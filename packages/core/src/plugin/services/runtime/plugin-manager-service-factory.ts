@@ -1,3 +1,4 @@
+import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin-release-rollback';
 import { PluginSuccessionService } from '@core/plugin/services/installation/plugin-succession-service';
 import { ProjectPaths } from '@core/config/paths';
 import { MarketplaceCatalogService } from '@core/marketplace/marketplace-catalog-service';
@@ -89,6 +90,8 @@ export class PluginManagerServiceFactory {
       (manifest) => PluginSchemaDatabaseProxy.create({ manifest }, manager) as IDatabaseManager,
       (slug: string, manifest) => lifecycle.approval.holdIfUnapproved(slug, manifest),
       (manifest, pluginPath: string) => succession.adopt(manifest, pluginPath),
+      undefined,
+      (data) => lifecycle.approval.notify(PluginReleaseRollback.TEMPLATE, data),
     );
 
     // Telemetry & scaffold services (email getter deferred so integrations are ready)

@@ -19,6 +19,7 @@ import { PluginPackageLayout } from '@core/plugin/plugin-package-layout';
 import { InstalledPluginManifestService } from '@core/plugin/services/installation/installed-plugin-manifest-service';
 import { PluginConsentRequiredError } from '@core/plugin/consent/plugin-consent-required-error';
 import { PluginInstallRollback } from '@core/plugin/services/installation/plugin-install-rollback';
+import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin-release-rollback';
 import { PluginCoreCompatibility } from '@core/plugin/services/runtime/plugin-core-compatibility';
 import { PluginCoreIncompatibleError } from '@core/plugin/services/installation/plugin-core-incompatible-error';
 
@@ -48,6 +49,8 @@ export class PluginInstallationService {
     private readonly adoptPredecessors: (manifest: IPluginManifest, pluginPath: string) => Promise<unknown> = async () => undefined,
     /** The core version this installation runs. Lazy by default to keep the engine out of the module graph (no cycle). */
     private readonly coreVersion: () => string | Promise<string> = async () => (await import('@core/management/system-update-service')).SystemUpdateService.installedVersion(),
+    /** Tells the admins a release was rolled back (PluginReleaseRollback.TEMPLATE). */
+    private readonly notifyRolledBack: (data: Record<string, unknown>) => Promise<void> = async () => undefined,
   ) {
     this.migrations = new PluginMigrationRunner(migrationManager, migrationDatabaseFor);
     this.rollback = new PluginInstallRollback(pluginsRoot, logger);
@@ -141,6 +144,12 @@ export class PluginInstallationService {
       const installed = this.plugins.get(entry.slug);
       return Boolean(installed && VersionComparisonService.isGreater(entry.version, installed.manifest?.version));
     });
+    // A version that was rolled back because it could not start is not installed again by itself; the
+    // next release is. (Installing it by hand still works — that is the operator's own call.)
+    for (const entry of newer.filter((candidate) => PluginReleaseRollback.isRejected(candidate.slug, candidate.version))) {
+      this.logger.warn(`Update for "${entry.slug}" to v${entry.version} skipped: that version was rolled back because it could not start.`);
+    }
+    newer.splice(0, newer.length, ...newer.filter((candidate) => !PluginReleaseRollback.isRejected(candidate.slug, candidate.version)));
 
     // Leave behind every newer version this core cannot run: taking it would replace the working plugin
     // with one whose bundle fails to load. The operator updates the core, then these land on the next run.
@@ -193,6 +202,25 @@ export class PluginInstallationService {
     return { updated, failed, heldForCore };
   }
 
+  /**
+   * The plugin's process could not start on the new files. The previous files go back and its process
+   * is started on them again, so the running plugin — and everything depending on it — never goes down
+   * for a release that cannot start. The failure is still thrown: the update did not happen.
+   */
+  private async rollBackFailedSwap(slug: string, pluginPath: string, manifest: IPluginManifest, previousManifest: IPluginManifest, plugin: ILoadedPlugin, error: unknown): Promise<never> {
+    plugin.manifest = previousManifest;
+    const reason = String((error as Error)?.message || error);
+    const restored = await new PluginReleaseRollback(this.logger).restorePrevious(slug, String(manifest.version || ''), pluginPath);
+    if (!restored) throw error;
+    await this.registry.setPluginVersion(slug, restored);
+    await this.reloadHost(slug, previousManifest);
+    const message = `Rolled back "${slug}" from v${manifest.version} to v${restored} because v${manifest.version} could not start: ${reason}`;
+    this.logger.warn(message);
+    await this.registry.writeLog('WARN', message, slug);
+    await this.notifyRolledBack({ slug, failedVersion: manifest.version, previousVersion: restored, reason });
+    throw new Error(message);
+  }
+
   async finalizeInstalledPlugin(
     slug: string,
     options: { enable?: boolean; progressReporter?: IPluginInstallProgressReporter; deferRestart?: boolean; startedAt?: number } = {},
@@ -238,7 +266,7 @@ export class PluginInstallationService {
       // The new process registers as it starts, checked against THIS manifest (`platform` routes): set it first.
       const previousManifest = existingPlugin.manifest;
       existingPlugin.manifest = manifest;
-      if (await this.reloadHost(slug, manifest).catch((error) => { existingPlugin.manifest = previousManifest; throw error; })) {
+      if (await this.reloadHost(slug, manifest).catch((error) => this.rollBackFailedSwap(slug, pluginPath, manifest, previousManifest, existingPlugin, error))) {
         // Sync tables + default pages now: a release adding a field or a required page otherwise waits for a boot.
         if (desiredState === PluginState.ACTIVE && !held) await this.refreshActivePlugin(slug);
         options.progressReporter?.({ phase: 'plugin-reloaded', message: `Plugin "${slug}" was replaced and its process restarted on the new code. No API restart needed.`, messageKey: 'pluginReloaded', messageParams: { pluginSlug: slug }, pluginSlug: slug });

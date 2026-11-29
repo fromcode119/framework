@@ -27,12 +27,13 @@ export class DiscoveryService {
 
   public async discoverPlugins(
     existingPlugins: Map<string, ILoadedPlugin>,
-    installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {}
+    installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {},
+    onlySlug?: string,
   ): Promise<{
     discovered: { plugin: any, path: string }[],
     errored: { manifest: any, path: string, error: string }[]
   }> {
-    return this.scanner.discoverPlugins(existingPlugins, installedState);
+    return this.scanner.discoverPlugins(existingPlugins, installedState, onlySlug);
   }
 
   /**

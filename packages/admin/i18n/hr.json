@@ -5139,6 +5139,10 @@
           "label": "Dodatak treba noviju platformu",
           "trigger": "Kada dodatak treba noviju verziju platforme od ove."
         },
+        "pluginRolledBack": {
+          "label": "Plugin rolled back to its previous version",
+          "trigger": "When a new plugin version cannot start and the platform puts the previous one back by itself."
+        },
         "monitoringIncident": {
           "label": "Upozorenje nadzora",
           "trigger": "Kada nadzor pronađe zaustavljen dodatak, nedostupnu stranicu, pun disk ili memoriju ili pogreške API-ja, i kada se riješi."
