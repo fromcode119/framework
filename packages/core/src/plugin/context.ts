@@ -128,14 +128,23 @@ export class PluginContextFactory {
           return IntegrationsContextProxy.createStorageProxy(plugin, manager, security) as any;
         },
         get email() {
-          if (!security.hasCapability('email')) security.handleViolation('email');
-          return EmailContextProxy.createEmailProxy(plugin, manager, () => pathContext.resolveActiveThemeSlug(), async (target: string) => {
+          const email = EmailContextProxy.createEmailProxy(plugin, manager, () => pathContext.resolveActiveThemeSlug(), async (target: string) => {
             // Reading a mailbox is egress like `fetch`: the same capability, the same refusal on a
             // non-production site, and the same audit trail.
             if (!security.hasCapability('network')) security.handleViolation('network');
             PluginNetworkDeclaration.assertReachable(plugin, target, () => manager.audit.logAction(plugin.manifest.slug, 'Mailbox Read', target, 'denied'));
             await new TenantEnvironmentGate(manager.db, manager.audit).assert('network', target, plugin.manifest.slug);
             manager.audit.logAction(plugin.manifest.slug, 'Mailbox Read', target, 'allowed');
+          });
+          if (security.hasCapability('email')) return email;
+          // Declaring an email for the catalog sends nothing, so a plugin that mails only its
+          // administrators (through notifications, which needs no capability) may still declare it.
+          // Everything else on `email` sends or reads mail and keeps the capability check.
+          // Only the declaring member is handed over: the sending object itself never reaches the plugin.
+          const registerTemplate = email.registerTemplate.bind(email);
+          return Object.freeze({
+            registerTemplate,
+            get send() { return security.handleViolation('email'); },
           });
         },
         get cache() {
