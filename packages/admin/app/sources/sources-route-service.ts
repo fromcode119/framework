@@ -45,6 +45,16 @@ export class SourcesRouteService {
     return `${SourcesRouteService.one(type, slug)}${SourcesRouteService.ENDPOINTS.INSTALL_SUFFIX}`;
   }
 
+  /** The releases (tags) the source's repository has. */
+  static releases(type: string, slug: string): string {
+    return `${SourcesRouteService.one(type, slug)}${SourcesRouteService.ENDPOINTS.RELEASES_SUFFIX}`;
+  }
+
+  /** Builds one release into staging. */
+  static buildRelease(type: string, slug: string): string {
+    return `${SourcesRouteService.one(type, slug)}${SourcesRouteService.ENDPOINTS.BUILD_RELEASE_SUFFIX}`;
+  }
+
   /** The built package as a downloadable archive, zipped on request. */
   static packageArchive(type: string, slug: string): string {
     return `${SourcesRouteService.one(type, slug)}${SourcesRouteService.ENDPOINTS.PACKAGE_SUFFIX}`;

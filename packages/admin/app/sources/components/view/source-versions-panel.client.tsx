@@ -65,6 +65,30 @@ export class SourceVersionsPanel extends SourceVersionsActions {
     );
   }
 
+  /** Any release the repository has, built on request into the list above. */
+  private renderReleases(): ReactNode {
+    if (this.releases === null) {
+      return (
+        <div>
+          <Button onClick={this.loadReleases} disabled={this.loadingReleases} variant={ButtonVariant.GHOST}>
+            {this.loadingReleases ? AdminI18n.t('sources.readingReleases') : AdminI18n.t('sources.olderReleases')}
+          </Button>
+        </div>
+      );
+    }
+    if (!this.releases.length) return <span className="fc-tone-muted">{AdminI18n.t('sources.noReleases')}</span>;
+    return (
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="fc-tone-muted">{AdminI18n.t('sources.buildRelease')}</label>
+        <Select value={this.chosenRelease} options={this.releases.map((release) => ({ value: release, label: release }))} onChange={this.chooseRelease} size={FieldSize.SM} className="w-44" />
+        <Button onClick={this.buildChosenRelease} disabled={Boolean(this.buildingRelease) || !this.chosenRelease} variant={ButtonVariant.OUTLINE}>
+          {this.buildingRelease ? AdminI18n.t('sources.buildingRelease', { release: this.buildingRelease }) : AdminI18n.t('sources.build')}
+        </Button>
+        <span className="fc-tone-muted">{AdminI18n.t('sources.buildReleaseHint')}</span>
+      </div>
+    );
+  }
+
   render(): ReactNode {
     if (this.loadingVersions) return <span className="fc-size-xs fc-tone-muted">{AdminI18n.t('sources.readingVersions')}</span>;
     return (
@@ -80,6 +104,7 @@ export class SourceVersionsPanel extends SourceVersionsActions {
           description={AdminI18n.t('sources.replaceTheRunningVersionWhenever')}
         />
         {this.renderInstall()}
+        {this.renderReleases()}
         {this.versionError ? <span className="fc-tone-danger">{this.versionError}</span> : null}
       </div>
     );

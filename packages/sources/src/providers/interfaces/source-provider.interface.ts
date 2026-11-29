@@ -55,6 +55,12 @@ export interface ISourceProvider {
     version: string;
   } | null>;
 
+  /** The released versions (for git: tags) the source has, newest first as the provider lists them. */
+  listReleases(input: { location: string; secret?: string }): Promise<string[]>;
+
+  /** Places one release on disk in a directory of its own, which the caller removes. */
+  fetchRelease(input: { location: string; release: string; secret?: string; slug: string; kind: string }): Promise<ISourceRevision>;
+
   /** The changes between two revisions, newest first. Empty when there is nothing to report. */
   changesSince(input: { directory: string; previousRevision: string }): Promise<string[]>;
 }

@@ -1,4 +1,6 @@
 import { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
+import { PluginVersionHistory } from '@core/plugin/services/installation/plugin-version-history';
+import { VersionComparisonService } from '@core/services/version-comparison-service';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
 import { PluginConsentSummary } from '@core/plugin/consent/plugin-consent-summary';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
@@ -61,6 +63,27 @@ export abstract class PluginManagerApi extends PluginManagerExtensions {
     const dir = await this.updateApproval.approve(slug, approve);
     if (!dir) return;
     await this.installPluginDirectory(dir, { enable: this.plugins.get(slug)?.state === PluginState.ACTIVE });
+  }
+  /**
+   * Every version of `slug` this installation can put in place: what the marketplace offers and what was
+   * kept here when it was replaced — whichever way it arrived. A marketplace that cannot be reached is
+   * reported, not shown as having no versions.
+   */
+  async versions(slug: string): Promise<{ installed: string | null; marketplace: string[]; marketplaceError: string | null; kept: { version: string; savedAt: string }[] }> {
+    let marketplace: string[] = [];
+    let marketplaceError: string | null = null;
+    try {
+      marketplace = [...new Set((await this.marketplace.fetchCatalog()).filter((entry) => entry.slug === slug).map((entry) => String(entry.version)))]
+        .sort((a, b) => (VersionComparisonService.isGreater(a, b) ? -1 : VersionComparisonService.isGreater(b, a) ? 1 : 0));
+    } catch (error: any) {
+      marketplaceError = String(error?.message || error);
+    }
+    return { installed: this.plugins.get(slug)?.manifest?.version ?? null, marketplace, marketplaceError, kept: await PluginVersionHistory.kept(slug) };
+  }
+  /** Puts a kept earlier version of `slug` back, through the same install path (and approval) as any version. */
+  async installKeptVersion(slug: string, version: string): Promise<void> {
+    const enable = this.plugins.get(slug)?.state === PluginState.ACTIVE;
+    await PluginVersionHistory.useKept(slug, version, (dir) => this.installPluginDirectory(dir, { enable }));
   }
   /** What the consent dialog shows for an installed plugin — for the version waiting for approval when there is one. */
   consentSummary(slug: string): IPluginConsentSummary | null {

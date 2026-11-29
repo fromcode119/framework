@@ -1804,6 +1804,23 @@
       "refreshingRegistry": "Qed jiġi aġġornat ir-reġistru tal-plugins għal \"{{pluginSlug}}\"...",
       "activating": "Qed jiġi attivat \"{{pluginSlug}}\"...",
       "ready": "Il-plugin \"{{pluginSlug}}\" lest."
+    },
+    "versions": {
+      "menu": "Versions…",
+      "title": "Versions of {{name}}",
+      "description": "Choose which version runs. A version that asks for more than was approved waits for your approval; the current one keeps running.",
+      "reading": "Reading versions…",
+      "marketplace": "From the marketplace",
+      "marketplaceNone": "The marketplace offers no version of this plugin.",
+      "marketplaceUnavailable": "The marketplace could not be reached: {{reason}}",
+      "kept": "Kept on this installation",
+      "keptNone": "No earlier version is kept yet. One is kept every time the plugin is replaced.",
+      "savedAt": "kept {{date}}",
+      "running": "Running",
+      "install": "Install",
+      "installing": "Installing…",
+      "couldNotRead": "Could not read the versions.",
+      "couldNotInstall": "Could not install that version."
     }
   },
   "settings": {
@@ -4751,7 +4768,15 @@
     "tokenEntered": "ddaħħal token ġdid",
     "tokenStored": "token maħżun",
     "noToken": "l-ebda token tiegħu",
-    "pasteARepositoryUrl": "Waħħal il-URL ta' repożitorju. L-isem, it-tip u l-bejjiegħ jinqraw mir-repożitorju."
+    "pasteARepositoryUrl": "Waħħal il-URL ta' repożitorju. L-isem, it-tip u l-bejjiegħ jinqraw mir-repożitorju.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Ma setgħux jitgħabbew iċ-ċertifikati.",

@@ -62,7 +62,9 @@ export class PluginUpdateApproval {
     });
     const missing = PluginConsentSet.missing(manifest, approved);
     this.logger.warn(`Update of "${manifest.slug}" to v${manifest.version} waits for approval: it asks for ${missing.join(', ')}. v${plugin.manifest.version} keeps running.`);
-    if (before !== manifest.version) {
+    // One email while something waits: a release train of ten versions replaces the waiting one ten
+    // times, and the screen always shows the newest, so the admins are told once, not ten times.
+    if (!before) {
       await this.gate.notify(PluginUpdateApproval.TEMPLATE, { slug: manifest.slug, version: manifest.version, running: plugin.manifest.version, missing: missing.join(', ') });
     }
     throw new PluginConsentRequiredError(PluginConsentSummary.of(manifest, approved));

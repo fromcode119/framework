@@ -28,7 +28,7 @@ import { PluginListFilter } from '@/app/plugins/installed/enums/plugin-list-filt
 
 export class InstalledPluginsView extends Reactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<InstalledPluginsView, 'canManage' | 'siteScope' | 'closeDeleteConfirm' | 'closeDependencyConfirm' | 'closeUploadPreview' | 'confirmUploadPreview' | 'deleteConfirmDescription' | 'dependencyIssues' | 'failedPluginsCount' | 'heldPluginsCount' | 'waitingUpdatesCount' | 'onReapproveAll' | 'filteredPlugins' | 'fileInputRef' | 'handleDragLeave' | 'handleDragOver' | 'handleDrop' | 'handleFileChange' | 'hasPluginUpdate' | 'handleToggle' | 'handleUploadClick' | 'imageErrors' | 'isActivating' | 'isDeleting' | 'isDropActive' | 'isInspectingUpload' | 'isUploading' | 'loading' | 'operationStatus' | 'markImageError' | 'onNavigate' | 'onDeleteConfirm' | 'onDeletePrompt' | 'searchQuery' | 'setSearchQuery' | 'showDeleteConfirm' | 'showDependencyConfirm' | 'showUploadPreview' | 'targetPlugin' | 'theme' | 'toggleDependencies' | 'uploadProgressLabel' | 'uploadProgressPercent' | 'uploadPreviewDescription' | 'uploadPreviewSections' | 'uploadPreviewTitle'>;
+  declare props: Pick<InstalledPluginsView, 'canManage' | 'siteScope' | 'closeDeleteConfirm' | 'closeDependencyConfirm' | 'closeUploadPreview' | 'confirmUploadPreview' | 'deleteConfirmDescription' | 'dependencyIssues' | 'failedPluginsCount' | 'heldPluginsCount' | 'waitingUpdatesCount' | 'onReapproveAll' | 'filteredPlugins' | 'fileInputRef' | 'handleDragLeave' | 'handleDragOver' | 'handleDrop' | 'handleFileChange' | 'hasPluginUpdate' | 'handleToggle' | 'handleUploadClick' | 'imageErrors' | 'isActivating' | 'isDeleting' | 'isDropActive' | 'isInspectingUpload' | 'isUploading' | 'loading' | 'operationStatus' | 'markImageError' | 'onNavigate' | 'onDeleteConfirm' | 'onDeletePrompt' | 'onVersions' | 'searchQuery' | 'setSearchQuery' | 'showDeleteConfirm' | 'showDependencyConfirm' | 'showUploadPreview' | 'targetPlugin' | 'theme' | 'toggleDependencies' | 'uploadProgressLabel' | 'uploadProgressPercent' | 'uploadPreviewDescription' | 'uploadPreviewSections' | 'uploadPreviewTitle'>;
 
   @prop declare closeDeleteConfirm: () => void;
   @prop declare closeDependencyConfirm: () => void;
@@ -65,6 +65,7 @@ export class InstalledPluginsView extends Reactor {
   @prop declare onNavigate: (href: string) => void;
   @prop declare onDeleteConfirm: () => Promise<void>;
   @prop declare onDeletePrompt: (slug: string) => void;
+  @prop declare onVersions: (slug: string) => void;
   @prop declare searchQuery: string;
   @prop declare setSearchQuery: (value: string) => void;
   @prop declare showDeleteConfirm: boolean;
@@ -179,7 +180,7 @@ export class InstalledPluginsView extends Reactor {
       <div className={AdminClass.of('ext-list')}>
         {shown.map((plugin) => (
           <InstalledPluginCard key={plugin.manifest.slug} hasImageError={this.imageErrors[plugin.manifest.slug] ?? false}
-            hasUpdate={this.hasPluginUpdate(plugin)} isDark={this.theme === ThemeMode.DARK} onDelete={this.onDeletePrompt}
+            hasUpdate={this.hasPluginUpdate(plugin)} isDark={this.theme === ThemeMode.DARK} onDelete={this.onDeletePrompt} onVersions={this.onVersions}
             onImageError={this.markImageError} onNavigate={this.onNavigate} onToggle={this.handleToggle} plugin={plugin} canManage={this.canManage} />
         ))}
       </div>

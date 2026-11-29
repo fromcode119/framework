@@ -1804,6 +1804,23 @@
       "refreshingRegistry": "Refreshing plugin registry for \"{{pluginSlug}}\"...",
       "activating": "Activating \"{{pluginSlug}}\"...",
       "ready": "Plugin \"{{pluginSlug}}\" is ready."
+    },
+    "versions": {
+      "menu": "Versions…",
+      "title": "Versions of {{name}}",
+      "description": "Choose which version runs. A version that asks for more than was approved waits for your approval; the current one keeps running.",
+      "reading": "Reading versions…",
+      "marketplace": "From the marketplace",
+      "marketplaceNone": "The marketplace offers no version of this plugin.",
+      "marketplaceUnavailable": "The marketplace could not be reached: {{reason}}",
+      "kept": "Kept on this installation",
+      "keptNone": "No earlier version is kept yet. One is kept every time the plugin is replaced.",
+      "savedAt": "kept {{date}}",
+      "running": "Running",
+      "install": "Install",
+      "installing": "Installing…",
+      "couldNotRead": "Could not read the versions.",
+      "couldNotInstall": "Could not install that version."
     }
   },
   "settings": {
@@ -4751,7 +4768,15 @@
     "tokenEntered": "new token entered",
     "tokenStored": "token stored",
     "noToken": "no token of its own",
-    "pasteARepositoryUrl": "Paste a repository URL. Its name, type and vendor are read from the repository."
+    "pasteARepositoryUrl": "Paste a repository URL. Its name, type and vendor are read from the repository.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Could not load certificates.",

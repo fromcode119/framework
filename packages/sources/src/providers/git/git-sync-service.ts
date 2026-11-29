@@ -215,6 +215,33 @@ export class GitSyncService {
     }
   }
 
+  /**
+   * The tags a remote has — its released versions — without cloning it. Same allow-list and argument
+   * rules as `listBranches`; a failure is git's own reason, redacted, never an empty list.
+   */
+  async listTags(gitUrl: string, token?: string): Promise<string[]> {
+    const safeUrl = GitUrlPolicy.assertAllowed(gitUrl);
+    try {
+      const { stdout } = await this.runGit(['ls-remote', '--tags', '--refs', '--sort=-v:refname', '--', safeUrl], { timeout: 30000 }, token, safeUrl);
+      return GitErrorReader.parseTagRefs(stdout);
+    } catch (err) {
+      throw new Error(GitErrorReader.explain(err));
+    }
+  }
+
+  /**
+   * One tag of a repository, cloned into its own directory beside — never into — the source's checkout,
+   * so building an old release leaves the tracked branch, its last revision and its changelog alone.
+   * The caller removes the directory when it is done.
+   */
+  async checkoutRelease(gitUrl: string, tag: string, type: string, slug: string, token?: string): Promise<{ directory: string; revision: string | null }> {
+    const safeUrl = GitUrlPolicy.assertAllowed(gitUrl);
+    const safeTag = GitBranchPolicy.assertAllowed(tag);
+    const directory = path.join(this.sourceDir, '.releases', type, `${slug}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    await this.clone(safeUrl, safeTag, directory, token);
+    return { directory, revision: await this.getLatestCommitSha(directory) };
+  }
+
   /** @see GitCommandRunner.clone */
   clone(...args: Parameters<GitCommandRunner["clone"]>): ReturnType<GitCommandRunner["clone"]> {
     return this.git.clone(...args);

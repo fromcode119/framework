@@ -1804,6 +1804,23 @@
       "refreshingRegistry": "正在为“{{pluginSlug}}”刷新插件注册表...",
       "activating": "正在启用“{{pluginSlug}}”...",
       "ready": "插件“{{pluginSlug}}”已就绪。"
+    },
+    "versions": {
+      "menu": "Versions…",
+      "title": "Versions of {{name}}",
+      "description": "Choose which version runs. A version that asks for more than was approved waits for your approval; the current one keeps running.",
+      "reading": "Reading versions…",
+      "marketplace": "From the marketplace",
+      "marketplaceNone": "The marketplace offers no version of this plugin.",
+      "marketplaceUnavailable": "The marketplace could not be reached: {{reason}}",
+      "kept": "Kept on this installation",
+      "keptNone": "No earlier version is kept yet. One is kept every time the plugin is replaced.",
+      "savedAt": "kept {{date}}",
+      "running": "Running",
+      "install": "Install",
+      "installing": "Installing…",
+      "couldNotRead": "Could not read the versions.",
+      "couldNotInstall": "Could not install that version."
     }
   },
   "settings": {
@@ -4751,7 +4768,15 @@
     "tokenEntered": "已输入新令牌",
     "tokenStored": "已存储令牌",
     "noToken": "无专属令牌",
-    "pasteARepositoryUrl": "粘贴仓库 URL。其名称、类型和供应商将从仓库中读取。"
+    "pasteARepositoryUrl": "粘贴仓库 URL。其名称、类型和供应商将从仓库中读取。",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "无法加载证书。",

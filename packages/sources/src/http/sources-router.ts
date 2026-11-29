@@ -62,6 +62,9 @@ export class SourcesRouter extends BaseRouter {
     this.get(`${ONE}${S.VERSIONS}`, this.adminGuard, this.listVersions);
     // Puts one of those staged versions in place. POST: it replaces code that is serving.
     this.post(`${ONE}${S.SOURCES_INSTALL}`, this.adminGuard, this.installVersion);
+    // Every release the repository has, and building one into staging so it can be installed again.
+    this.get(`${ONE}${S.SOURCES_RELEASES}`, this.adminGuard, this.listReleases);
+    this.post(`${ONE}${S.SOURCES_BUILD_RELEASE}`, this.adminGuard, this.buildRelease);
   }
 
   /**
@@ -100,6 +103,33 @@ export class SourcesRouter extends BaseRouter {
       res.download(archive.filePath, archive.fileName);
     } catch (err: any) {
       res.status(500).json({ success: false, error: 'Could not package this build: ' + err.message });
+    }
+  }
+
+  private async listReleases(req: Request, res: Response): Promise<void> {
+    const identity = this.identityFrom(req, res);
+    if (!identity) return;
+    try {
+      res.json({ releases: await this.buildService.releases.listReleases(identity) });
+    } catch (err: any) {
+      res.status(502).json({ error: String(err?.message || err) });
+    }
+  }
+
+  /** Builds a named release into staging and answers with the versions, the new one among them. */
+  private async buildRelease(req: Request, res: Response): Promise<void> {
+    const identity = this.identityFrom(req, res);
+    if (!identity) return;
+    const release = CoercionUtils.toString((req.body as any)?.release).trim();
+    if (!release) {
+      res.status(400).json({ error: 'A release is required.' });
+      return;
+    }
+    try {
+      const built = await this.buildService.releases.buildRelease(identity, release);
+      res.json({ ...built, ...(await this.buildService.listVersions(identity)) });
+    } catch (err: any) {
+      res.status(500).json({ error: String(err?.message || err) });
     }
   }
 

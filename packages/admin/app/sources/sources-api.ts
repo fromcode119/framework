@@ -34,6 +34,13 @@ export class SourcesApi {
     return AdminApi.post(SourcesRouteService.install(type, slug), { version });
   }
 
+  /** The releases (tags) the repository has. Asks the remote, so it is read when the operator asks. */
+  static releases(type: string, slug: string): Promise<any> { return AdminApi.get(SourcesRouteService.releases(type, slug)); }
+  /** Builds a release into staging; answers with the versions, the built one among them. */
+  static buildRelease(type: string, slug: string, release: string): Promise<any> {
+    return AdminApi.post(SourcesRouteService.buildRelease(type, slug), { release });
+  }
+
   /**
    * Downloads the built package.
    *

@@ -26,6 +26,7 @@ import { BuiltPackageService } from '@sources/packaging/built-package-service';
 import { SourceRepositoryService } from '@sources/packaging/source-repository-service';
 import { SourceBuildRunner } from '@sources/packaging/source-build-runner';
 import { StagedBuildOffer } from '@sources/packaging/staged-build-offer';
+import { SourceReleaseBuilder } from '@sources/packaging/source-release-builder';
 
 /**
  * Orchestrates the full build pipeline: read from DB → git sync →
@@ -78,6 +79,10 @@ export class BuildService {
       this.builtPackageInstaller,
       (identity) => this.buildSourceService.recordAutoUpdateFailure(identity, ''),
     );
+    this.releases = new SourceReleaseBuilder(
+      (identity) => this.buildSourceService.getRawSource(identity), (entry) => this.providerFor(entry),
+      (type) => this.resolveSourceDirectory(type), packageBuilder, buildsUnverifiedCommits,
+    );
     this.buildRunner = new SourceBuildRunner(
       db,
       this.logger,
@@ -99,6 +104,8 @@ export class BuildService {
   private readonly repository: SourceRepositoryService;
   private readonly buildRunner: SourceBuildRunner;
   private readonly stagedBuildOffer: StagedBuildOffer;
+  /** Earlier releases (tags), built into staging so the version panel can install them. */
+  readonly releases: SourceReleaseBuilder;
 
   /** The provider a row names, or null when this installation does not have it. */
   private providerFor(entry: { provider?: unknown }): ISourceProvider | null {
@@ -186,11 +193,6 @@ export class BuildService {
     return results;
   }
 
-  /** A stored boolean, however the driver returned it. */
-  private static readFlag(value: unknown): boolean {
-    return value === true || value === 1 || value === 't' || value === 'true';
-  }
-
   async getStatus(): Promise<any[]> {
     const results = await this.buildSourceService.listSanitizedSources();
     this.logger.debug(`getStatus: results count=${results.length}, first entry keys: ${Object.keys(results[0] || {})}`);
@@ -271,12 +273,6 @@ export class BuildService {
     return this.buildRunner.buildOne(...args);
   }
 
-  /**
-   * The branches a remote has, for the form that asks which one to track.
-   *
-   * Goes through the same git service as every other remote call, so the URL allow-list applies
-   * here too — this endpoint must not become a way to make the server contact arbitrary hosts.
-   */
   /** @see SourceRepositoryService.resolveStoredToken */
   resolveStoredToken(...args: Parameters<SourceRepositoryService["resolveStoredToken"]>): ReturnType<SourceRepositoryService["resolveStoredToken"]> {
     return this.repository.resolveStoredToken(...args);

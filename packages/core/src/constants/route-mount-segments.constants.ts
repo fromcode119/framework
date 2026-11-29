@@ -37,6 +37,9 @@ export class RouteMountSegments {
   SOURCES_BUILD: '/build',
   SOURCES_PACKAGE: '/package',
   SOURCES_INSTALL: '/install',
+  /** The released versions (git tags) a source has, and building one of them. */
+  SOURCES_RELEASES: '/releases',
+  SOURCES_BUILD_RELEASE: '/build-release',
   /** ONE source, by KIND and slug — a slug names an extension only within its kind. */
   SOURCES_ONE: '/:type/:slug',
   APPEARANCES_CATALOG: '/catalog',

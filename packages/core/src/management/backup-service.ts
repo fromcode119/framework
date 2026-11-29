@@ -267,28 +267,28 @@ export class BackupService {
   }
 
   /**
-   * Cleans up old backups for a specific slug, keeping only the most recent N
+   * The backups of exactly `slug`, newest first. A backup is `<slug>-<ISO timestamp>.tar.gz`, so a bare
+   * prefix match took `finance-payment-stripe-…` for a backup of `finance`, and cleaning up after one
+   * plugin deleted another's backups.
    */
-  private static cleanupOld(slug: string, type: string, keep: number = 3) {
+  static listBackups(slug: string, type: string): { file: string; time: number }[] {
     const dir = path.join(this.getBackupsDir(), type);
-    if (!fs.existsSync(dir)) return;
-
-    const files = fs.readdirSync(dir)
-      .filter(f => f.startsWith(`${slug}-`) && f.endsWith('.tar.gz'))
-      .map(f => ({
-        name: f,
-        time: fs.statSync(path.join(dir, f)).mtime.getTime()
-      }))
+    if (!fs.existsSync(dir)) return [];
+    const own = new RegExp(`^${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-\\d{4}-\\d{2}-\\d{2}T[\\d-]+Z\\.tar\\.gz$`);
+    return fs.readdirSync(dir)
+      .filter((name) => own.test(name))
+      .map((name) => ({ file: path.join(dir, name), time: fs.statSync(path.join(dir, name)).mtime.getTime() }))
       .sort((a, b) => b.time - a.time);
+  }
 
-    if (files.length > keep) {
-      files.slice(keep).forEach(f => {
-        try {
-          fs.unlinkSync(path.join(dir, f.name));
-        } catch (e) {
-          // Ignore errors during cleanup
-        }
-      });
+  /** Keeps the newest `keep` backups of `slug` and removes the rest. */
+  private static cleanupOld(slug: string, type: string, keep: number = 3) {
+    for (const old of this.listBackups(slug, type).slice(keep)) {
+      try {
+        fs.unlinkSync(old.file);
+      } catch {
+        // A backup that cannot be removed now is removed by the next one.
+      }
     }
   }
 

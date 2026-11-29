@@ -1804,6 +1804,23 @@
       "refreshingRegistry": "正在為「{{pluginSlug}}」重新整理外掛登錄...",
       "activating": "正在啟用「{{pluginSlug}}」...",
       "ready": "外掛「{{pluginSlug}}」已就緒。"
+    },
+    "versions": {
+      "menu": "Versions…",
+      "title": "Versions of {{name}}",
+      "description": "Choose which version runs. A version that asks for more than was approved waits for your approval; the current one keeps running.",
+      "reading": "Reading versions…",
+      "marketplace": "From the marketplace",
+      "marketplaceNone": "The marketplace offers no version of this plugin.",
+      "marketplaceUnavailable": "The marketplace could not be reached: {{reason}}",
+      "kept": "Kept on this installation",
+      "keptNone": "No earlier version is kept yet. One is kept every time the plugin is replaced.",
+      "savedAt": "kept {{date}}",
+      "running": "Running",
+      "install": "Install",
+      "installing": "Installing…",
+      "couldNotRead": "Could not read the versions.",
+      "couldNotInstall": "Could not install that version."
     }
   },
   "settings": {
@@ -4751,7 +4768,15 @@
     "tokenEntered": "已輸入新權杖",
     "tokenStored": "已儲存權杖",
     "noToken": "沒有專屬權杖",
-    "pasteARepositoryUrl": "請貼上儲存庫網址。名稱、類型與供應商會從儲存庫讀取。"
+    "pasteARepositoryUrl": "請貼上儲存庫網址。名稱、類型與供應商會從儲存庫讀取。",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "無法載入憑證。",

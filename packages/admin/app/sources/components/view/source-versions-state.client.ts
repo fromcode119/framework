@@ -23,6 +23,11 @@ export abstract class SourceVersionsState extends AdminComponent {
   /** Mirrors the source's own setting so the toggle reflects a save without refetching the list. */
   @state autoUpdating: boolean | null = null;
   @state savingAutoUpdate = false;
+  /** The repository's releases, null until the operator asks for them (it is a call to the remote). */
+  @state releases: string[] | null = null;
+  @state loadingReleases = false;
+  @state chosenRelease = '';
+  @state buildingRelease: string | null = null;
 
   protected get type(): string {
     return String(this.build?.type ?? '');

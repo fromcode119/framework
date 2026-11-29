@@ -7,6 +7,7 @@ import { PluginManager } from '@fromcode119/core';
 import { PluginController } from '@api/controllers/plugins/plugin-controller';
 import { PluginUploadController } from '@api/controllers/plugins/plugin-upload-controller';
 import { PluginLifecycleController } from '@api/controllers/plugins/plugin-lifecycle-controller';
+import { PluginVersionsController } from '@api/controllers/plugins/plugin-versions-controller';
 import { RouteConstants } from '@fromcode119/core';
 import { PlatformAdminGuard } from '@api/middlewares/platform-admin-guard';
 import { PluginRuntimeController } from '@api/controllers/plugins/plugin-runtime-controller';
@@ -58,6 +59,9 @@ export class PluginRouter extends BaseRouter {
     this.post(RouteConstants.SEGMENTS.PLUGINS_SLUG_TOGGLE, this.auth.guard(['admin']), platform, this.lifecycleController.toggle);
     this.post(RouteConstants.SEGMENTS.PLUGINS_REAPPROVE_ALL, this.auth.guard(['admin']), platform, this.lifecycleController.reapproveAll);
     this.get(RouteConstants.SEGMENTS.PLUGINS_SLUG_CONSENT, this.auth.guard(['admin']), platform, this.lifecycleController.consent);
+    const versions = new PluginVersionsController(this.manager);
+    this.get(RouteConstants.SEGMENTS.PLUGINS_SLUG_VERSIONS, this.auth.guard(['admin']), platform, versions.versions);
+    this.post(RouteConstants.SEGMENTS.PLUGINS_SLUG_VERSIONS_INSTALL, this.auth.guard(['admin']), platform, versions.installKept);
     // Health is a SITE screen: a site on this platform behaves like its own installation, so it can
     // see whether the plugins IT runs are healthy. The controller filters the report to the bound
     // site's assignment, which is what makes this safe to open — without that filter it would hand
