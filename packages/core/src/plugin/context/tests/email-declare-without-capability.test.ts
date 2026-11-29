@@ -41,3 +41,18 @@ describe('context.email without the email capability', () => {
     expect(typeof context.email.send).toBe('function');
   });
 });
+
+describe('context.email without the capability hands over no sending object', () => {
+  const logger: any = { child: () => ({ info() {}, warn() {}, error() {}, debug() {} }), info() {}, warn() {}, error() {}, debug() {} };
+  it('exposes nothing but registerTemplate, even through property descriptors', () => {
+    const plugin: any = { manifest: { slug: 'ledger', capabilities: ['hooks'] }, approvedCapabilities: ['hooks'], state: 'active' };
+    const manager: any = {
+      hooks: new HookManager(), plugins: new Map([['ledger', plugin]]), db: {}, jobs: {}, logger: { child: () => ({}) },
+      middlewares: new MiddlewareManager(), registeredCollections: new Map(), audit: { logAction() {} }, disableWithError() {},
+    };
+    const email = (PluginContextFactory.createPluginContext(plugin, manager, logger) as any).email;
+    expect(Object.keys(email).sort()).toEqual(['registerTemplate', 'send']);
+    expect(() => Object.getOwnPropertyDescriptor(email, 'send')!.get!()).toThrow(/email/);
+    expect(Object.getOwnPropertyDescriptor(email, 'readMailbox')).toBeUndefined();
+  });
+});

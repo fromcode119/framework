@@ -140,12 +140,11 @@ export class PluginContextFactory {
           // Declaring an email for the catalog sends nothing, so a plugin that mails only its
           // administrators (through notifications, which needs no capability) may still declare it.
           // Everything else on `email` sends or reads mail and keeps the capability check.
-          return new Proxy(email, {
-            get(target, member) {
-              if (member === 'registerTemplate') return target.registerTemplate;
-              security.handleViolation('email');
-              return undefined;
-            },
+          // Only the declaring member is handed over: the sending object itself never reaches the plugin.
+          const registerTemplate = email.registerTemplate.bind(email);
+          return Object.freeze({
+            registerTemplate,
+            get send() { return security.handleViolation('email'); },
           });
         },
         get cache() {
