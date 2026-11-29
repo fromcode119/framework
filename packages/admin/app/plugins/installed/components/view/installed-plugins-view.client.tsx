@@ -28,7 +28,7 @@ import { PluginListFilter } from '@/app/plugins/installed/enums/plugin-list-filt
 
 export class InstalledPluginsView extends Reactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<InstalledPluginsView, 'canManage' | 'siteScope' | 'closeDeleteConfirm' | 'closeDependencyConfirm' | 'closeUploadPreview' | 'confirmUploadPreview' | 'deleteConfirmDescription' | 'dependencyIssues' | 'failedPluginsCount' | 'heldPluginsCount' | 'onReapproveAll' | 'filteredPlugins' | 'fileInputRef' | 'handleDragLeave' | 'handleDragOver' | 'handleDrop' | 'handleFileChange' | 'hasPluginUpdate' | 'handleToggle' | 'handleUploadClick' | 'imageErrors' | 'isActivating' | 'isDeleting' | 'isDropActive' | 'isInspectingUpload' | 'isUploading' | 'loading' | 'operationStatus' | 'markImageError' | 'onNavigate' | 'onDeleteConfirm' | 'onDeletePrompt' | 'searchQuery' | 'setSearchQuery' | 'showDeleteConfirm' | 'showDependencyConfirm' | 'showUploadPreview' | 'targetPlugin' | 'theme' | 'toggleDependencies' | 'uploadProgressLabel' | 'uploadProgressPercent' | 'uploadPreviewDescription' | 'uploadPreviewSections' | 'uploadPreviewTitle'>;
+  declare props: Pick<InstalledPluginsView, 'canManage' | 'siteScope' | 'closeDeleteConfirm' | 'closeDependencyConfirm' | 'closeUploadPreview' | 'confirmUploadPreview' | 'deleteConfirmDescription' | 'dependencyIssues' | 'failedPluginsCount' | 'heldPluginsCount' | 'waitingUpdatesCount' | 'onReapproveAll' | 'filteredPlugins' | 'fileInputRef' | 'handleDragLeave' | 'handleDragOver' | 'handleDrop' | 'handleFileChange' | 'hasPluginUpdate' | 'handleToggle' | 'handleUploadClick' | 'imageErrors' | 'isActivating' | 'isDeleting' | 'isDropActive' | 'isInspectingUpload' | 'isUploading' | 'loading' | 'operationStatus' | 'markImageError' | 'onNavigate' | 'onDeleteConfirm' | 'onDeletePrompt' | 'searchQuery' | 'setSearchQuery' | 'showDeleteConfirm' | 'showDependencyConfirm' | 'showUploadPreview' | 'targetPlugin' | 'theme' | 'toggleDependencies' | 'uploadProgressLabel' | 'uploadProgressPercent' | 'uploadPreviewDescription' | 'uploadPreviewSections' | 'uploadPreviewTitle'>;
 
   @prop declare closeDeleteConfirm: () => void;
   @prop declare closeDependencyConfirm: () => void;
@@ -42,6 +42,7 @@ export class InstalledPluginsView extends Reactor {
   @prop declare dependencyIssues: IDependencyIssue[];
   @prop declare failedPluginsCount: number;
   @prop declare heldPluginsCount: number;
+  @prop declare waitingUpdatesCount: number;
   @prop declare onReapproveAll: () => Promise<void>;
   @prop declare filteredPlugins: ILoadedPlugin[];
   @prop declare fileInputRef: Ref<HTMLInputElement>;
@@ -121,6 +122,13 @@ export class InstalledPluginsView extends Reactor {
             ? <PlatformScopeGate what={AdminI18n.t('plugins.list.approvingHeldPlugins')}>{null}</PlatformScopeGate>
             : <Button variant={ButtonVariant.SECONDARY} onClick={this.onReapproveAll} isLoading={this.isActivating}>{AdminI18n.t('plugins.list.reApproveAllHeld')}</Button>}>
             {AdminI18n.t(held === 1 ? 'plugins.list.heldOne' : 'plugins.list.heldMany', { count: held })}
+          </Alert>
+        ) : null}
+        {this.waitingUpdatesCount > 0 ? (
+          <Alert tone="warning" className="mb-3" action={this.siteScope
+            ? <PlatformScopeGate what={AdminI18n.t('plugins.list.approvingHeldPlugins')}>{null}</PlatformScopeGate>
+            : <Button variant={ButtonVariant.SECONDARY} onClick={this.onReapproveAll} isLoading={this.isActivating}>{AdminI18n.t('plugins.list.reviewWaitingUpdates')}</Button>}>
+            {AdminI18n.t(this.waitingUpdatesCount === 1 ? 'plugins.list.updatesWaitingOne' : 'plugins.list.updatesWaitingMany', { count: this.waitingUpdatesCount })}
           </Alert>
         ) : null}
       </>

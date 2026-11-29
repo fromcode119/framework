@@ -1580,7 +1580,12 @@
       "tabUpdates": "Me përditësim",
       "tabErrors": "Me gabime",
       "details": "Detaje",
-      "platformNote": "Instalimi për të gjitha sajtet bëhet në platformë."
+      "platformNote": "Instalimi për të gjitha sajtet bëhet në platformë.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Emri: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Shtojca pret miratim",
           "trigger": "Kur një shtojcë kërkon qasje që ende s’e ka miratuar askush."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Qasja e shtojcës u miratua automatikisht",

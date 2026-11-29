@@ -1580,7 +1580,12 @@
       "tabUpdates": "بها تحديث",
       "tabErrors": "بها أخطاء",
       "details": "التفاصيل",
-      "platformNote": "يتم التثبيت لكل المواقع من المنصة."
+      "platformNote": "يتم التثبيت لكل المواقع من المنصة.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "الاسم: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "إضافة بانتظار الموافقة",
           "trigger": "عندما تطلب إضافة وصولًا لم يوافق عليه أحد بعد."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "تمت الموافقة تلقائيًا على وصول إضافة",

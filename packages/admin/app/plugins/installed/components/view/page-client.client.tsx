@@ -133,6 +133,7 @@ export class InstalledPluginsPageClient
         dependencyIssues={this.dependencyIssues}
         failedPluginsCount={InstalledPluginsPageController.countFailed(this.plugins)}
         heldPluginsCount={InstalledPluginsPageController.countHeld(this.plugins)}
+        waitingUpdatesCount={InstalledPluginsPageController.waitingUpdateSlugs(this.plugins).length}
         onReapproveAll={async () => this.actions.reapproveAll()}
         filteredPlugins={InstalledPluginsPageController.filterPlugins(this.plugins, this.searchQuery)}
         fileInputRef={this.fileInputRef}

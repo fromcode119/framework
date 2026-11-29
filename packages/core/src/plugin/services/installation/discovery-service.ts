@@ -25,6 +25,11 @@ export class DiscoveryService {
     this.scanner = new PluginDirectoryScannerService(pluginsRoot, projectRoot, this.logger, this.dependencyInstaller, hosts);
   }
 
+  /** @see PluginArchiveInstallerService.beforeReplace */
+  set beforeReplace(check: PluginArchiveInstallerService['beforeReplace']) {
+    this.archiveInstaller.beforeReplace = check;
+  }
+
   public async discoverPlugins(
     existingPlugins: Map<string, ILoadedPlugin>,
     installedState: Record<string, { sandboxConfig?: any; state?: unknown }> = {},

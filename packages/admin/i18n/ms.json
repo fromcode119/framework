@@ -1580,7 +1580,12 @@
       "tabUpdates": "Ada kemas kini",
       "tabErrors": "Ada ralat",
       "details": "Butiran",
-      "platformNote": "Pemasangan untuk semua laman dibuat dalam platform."
+      "platformNote": "Pemasangan untuk semua laman dibuat dalam platform.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Nama: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Pemalam menunggu kelulusan",
           "trigger": "Apabila pemalam meminta akses yang belum diluluskan sesiapa."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Akses pemalam diluluskan secara automatik",

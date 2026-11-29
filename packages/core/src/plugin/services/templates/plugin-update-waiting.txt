@@ -1,0 +1,5 @@
+Version {{version}} of "{{slug}}" asks for: {{missing}}.
+
+It is not installed until you approve it. v{{running}} keeps running, and nothing that depends on it was stopped.
+
+Approve it in Plugins to install it.

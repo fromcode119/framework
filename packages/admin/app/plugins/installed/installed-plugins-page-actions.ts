@@ -152,9 +152,10 @@ export class InstalledPluginsPageActions {
     }
   }
 
-  /** One consent dialog per held plugin, in turn. */
+  /** One consent dialog per held plugin and per waiting update, in turn. */
   reapproveAll(): void {
-    this.host.patch({ consentSlugs: InstalledPluginsPageController.heldSlugs(this.host.state.plugins), consentInitial: null });
+    const plugins = this.host.state.plugins;
+    this.host.patch({ consentSlugs: [...new Set([...InstalledPluginsPageController.heldSlugs(plugins), ...InstalledPluginsPageController.waitingUpdateSlugs(plugins)])], consentInitial: null });
   }
 
   /** The consent dialogs are done: show what is now running. */

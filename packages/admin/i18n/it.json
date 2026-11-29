@@ -1580,7 +1580,12 @@
       "tabUpdates": "Con aggiornamento",
       "tabErrors": "Con errori",
       "details": "Dettagli",
-      "platformNote": "L’installazione per tutti i siti si fa nella piattaforma."
+      "platformNote": "L’installazione per tutti i siti si fa nella piattaforma.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Nome: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Plugin in attesa di approvazione",
           "trigger": "Quando un plugin chiede un accesso che nessuno ha ancora approvato."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Accesso del plugin approvato automaticamente",

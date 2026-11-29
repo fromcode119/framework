@@ -1580,7 +1580,12 @@
       "tabUpdates": "Με ενημέρωση",
       "tabErrors": "Με σφάλματα",
       "details": "Λεπτομέρειες",
-      "platformNote": "Η εγκατάσταση για όλους τους ιστότοπους γίνεται στην πλατφόρμα."
+      "platformNote": "Η εγκατάσταση για όλους τους ιστότοπους γίνεται στην πλατφόρμα.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Όνομα: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Πρόσθετο σε αναμονή έγκρισης",
           "trigger": "Όταν ένα πρόσθετο ζητά πρόσβαση που δεν έχει εγκρίνει ακόμη κανείς."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Πρόσβαση πρόσθετου εγκρίθηκε αυτόματα",

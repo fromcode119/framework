@@ -1,3 +1,4 @@
+import { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
 import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin-release-rollback';
 import { PluginSuccessionService } from '@core/plugin/services/installation/plugin-succession-service';
 import { ProjectPaths } from '@core/config/paths';
@@ -48,6 +49,9 @@ export class PluginManagerServiceFactory {
     const marketplace = new MarketplaceCatalogService(discovery);
     const admin = new AdminMetadataService();
     const lifecycle = new LifecycleService(manager, registry, discovery, manager.schemaManager);
+    // A new version asking for more than was approved waits for the approval; the one that runs keeps running.
+    const updateApproval = new PluginUpdateApproval(manager.plugins, manager.db, lifecycle.approval, manager.logger);
+    discovery.beforeReplace = (manifest, contentDir) => updateApproval.checkBeforeReplace(manifest, contentDir);
     // A renamed plugin takes over its old name's data; a running plugin of the old name is stopped first, unrecorded.
     const succession = new PluginSuccessionService(manager.schemaDb, async (slug: string) => {
       await lifecycle.disable(slug, { persistState: false, ignoreDependents: true });
@@ -140,6 +144,7 @@ export class PluginManagerServiceFactory {
       adminRuntime,
       runtimeState,
       installation,
+      updateApproval,
       telemetry,
       scaffold,
       extensions,

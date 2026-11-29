@@ -1580,7 +1580,12 @@
       "tabUpdates": "更新あり",
       "tabErrors": "エラーあり",
       "details": "詳細",
-      "platformNote": "すべてのサイトへのインストールはプラットフォームで行います。"
+      "platformNote": "すべてのサイトへのインストールはプラットフォームで行います。",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "名前: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "プラグインが承認待ち",
           "trigger": "まだ誰も承認していないアクセスをプラグインが求めたとき。"
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "プラグインのアクセスを自動承認",

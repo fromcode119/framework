@@ -1580,7 +1580,12 @@
       "tabUpdates": "업데이트 있음",
       "tabErrors": "오류 있음",
       "details": "세부 정보",
-      "platformNote": "모든 사이트용 설치는 플랫폼에서 합니다."
+      "platformNote": "모든 사이트용 설치는 플랫폼에서 합니다.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "이름: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "플러그인 승인 대기",
           "trigger": "아직 아무도 승인하지 않은 접근을 플러그인이 요청할 때."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "플러그인 접근 자동 승인",

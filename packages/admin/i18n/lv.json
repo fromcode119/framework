@@ -1580,7 +1580,12 @@
       "tabUpdates": "Ar atjauninājumu",
       "tabErrors": "Ar kļūdām",
       "details": "Detaļas",
-      "platformNote": "Instalēšana visām vietnēm notiek platformā."
+      "platformNote": "Instalēšana visām vietnēm notiek platformā.",
+      "updateWaiting": "v{{version}} waits for approval",
+      "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
+      "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
+      "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
+      "reviewWaitingUpdates": "Review"
     },
     "upload": {
       "name": "Nosaukums: {{value}}",
@@ -5130,6 +5135,10 @@
         "pluginApprovalWaiting": {
           "label": "Spraudnis gaida apstiprinājumu",
           "trigger": "Kad spraudnis prasa piekļuvi, ko vēl neviens nav apstiprinājis."
+        },
+        "pluginUpdateWaiting": {
+          "label": "New plugin version waits for approval",
+          "trigger": "When a new plugin version asks for more access; the running version keeps running until you approve it."
         },
         "pluginAutoApproved": {
           "label": "Spraudņa piekļuve apstiprināta automātiski",
