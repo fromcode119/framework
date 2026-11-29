@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "S vama je podijeljena datoteka",
           "trigger": "Kada netko podijeli datoteku iz Medija e-poštom."
+        },
+        "edgeScannerStopped": {
+          "label": "Skeneri zaustavljeni",
+          "trigger": "Najviše jednom dnevno, kada je pristupnik zaustavio adrese koje skeniraju stranice (Postavke → Sigurnost → Zaustavljene adrese)."
+        },
+        "gatewayRestarted": {
+          "label": "Pristupnik ponovno pokrenut",
+          "trigger": "Kada ga nadzor pristupnika ponovno pokrene jer stranice više ne odgovaraju."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge certifikat istječe",
+          "trigger": "30 i 14 dana prije isteka certifikata prema kojem se provjerava svaki edge."
         }
       }
     },

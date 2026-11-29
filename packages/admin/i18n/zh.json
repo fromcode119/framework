@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "有人与你分享了文件",
           "trigger": "有人通过邮件分享媒体中的文件时。"
+        },
+        "edgeScannerStopped": {
+          "label": "已拦截扫描器",
+          "trigger": "每天最多一次,当网关拦截了扫描网站的地址时(设置 → 安全 → 已拦截地址)。"
+        },
+        "gatewayRestarted": {
+          "label": "网关已重启",
+          "trigger": "当网关监控因网站停止响应而将其重启时。"
+        },
+        "edgeAuthorityExpiring": {
+          "label": "edge 证书即将过期",
+          "trigger": "在用于校验每个 edge 的证书过期前 30 天和 14 天。"
         }
       }
     },

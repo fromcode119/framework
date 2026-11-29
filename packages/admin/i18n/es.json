@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Se ha compartido un archivo contigo",
           "trigger": "Cuando alguien comparte por correo un archivo de Medios."
+        },
+        "edgeScannerStopped": {
+          "label": "Escáneres detenidos",
+          "trigger": "Como máximo una vez al día, cuando la pasarela ha detenido direcciones que escanean los sitios (Ajustes → Seguridad → Direcciones detenidas)."
+        },
+        "gatewayRestarted": {
+          "label": "Pasarela reiniciada",
+          "trigger": "Cuando la vigilancia de la pasarela la reinicia porque los sitios dejaron de responder."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certificado edge por caducar",
+          "trigger": "30 y 14 días antes de que caduque el certificado con el que se comprueba cada edge."
         }
       }
     },

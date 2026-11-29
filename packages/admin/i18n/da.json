@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "En fil er blevet delt med dig",
           "trigger": "Når nogen deler en fil fra Medier via e-mail."
+        },
+        "edgeScannerStopped": {
+          "label": "Scannere stoppet",
+          "trigger": "Højst én gang om dagen, når gatewayen har stoppet adresser, der scanner siderne (Indstillinger → Sikkerhed → Stoppede adresser)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway genstartet",
+          "trigger": "Når gatewayens overvågning genstarter den, fordi siderne er holdt op med at svare."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge-certifikat udløber",
+          "trigger": "30 og 14 dage før det certifikat, som hver edge kontrolleres mod, udløber."
         }
       }
     },

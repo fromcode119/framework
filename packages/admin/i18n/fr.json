@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Un fichier a été partagé avec vous",
           "trigger": "Quand quelqu'un partage un fichier depuis Médias par e-mail."
+        },
+        "edgeScannerStopped": {
+          "label": "Scanners arrêtés",
+          "trigger": "Au plus une fois par jour, lorsque la passerelle a arrêté des adresses qui scannent les sites (Paramètres → Sécurité → Adresses arrêtées)."
+        },
+        "gatewayRestarted": {
+          "label": "Passerelle redémarrée",
+          "trigger": "Lorsque la surveillance de la passerelle la redémarre parce que les sites ne répondent plus."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certificat edge bientôt expiré",
+          "trigger": "30 et 14 jours avant l’expiration du certificat utilisé pour vérifier chaque edge."
         }
       }
     },

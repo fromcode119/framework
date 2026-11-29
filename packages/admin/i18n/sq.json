@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "U nda një skedar me ty",
           "trigger": "Kur dikush ndan një skedar nga Media me email."
+        },
+        "edgeScannerStopped": {
+          "label": "Skanerët u ndalën",
+          "trigger": "Më së shumti një herë në ditë, kur porta ka ndalur adresa që skanojnë faqet (Cilësimet → Siguria → Adresat e ndalura)."
+        },
+        "gatewayRestarted": {
+          "label": "Porta u rinis",
+          "trigger": "Kur mbikëqyrja e portës e rinis sepse faqet nuk përgjigjen më."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certifikata edge po skadon",
+          "trigger": "30 dhe 14 ditë para se të skadojë certifikata me të cilën kontrollohet çdo edge."
         }
       }
     },

@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Kanssasi on jaettu tiedosto",
           "trigger": "Kun joku jakaa tiedoston Mediasta sähköpostilla."
+        },
+        "edgeScannerStopped": {
+          "label": "Skannerit pysäytetty",
+          "trigger": "Enintään kerran päivässä, kun yhdyskäytävä on pysäyttänyt sivustoja skannaavia osoitteita (Asetukset → Tietoturva → Pysäytetyt osoitteet)."
+        },
+        "gatewayRestarted": {
+          "label": "Yhdyskäytävä käynnistetty uudelleen",
+          "trigger": "Kun yhdyskäytävän valvonta käynnistää sen uudelleen, koska sivustot lakkasivat vastaamasta."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge-varmenne vanhenee",
+          "trigger": "30 ja 14 päivää ennen kuin varmenne, jolla jokainen edge tarkistetaan, vanhenee."
         }
       }
     },

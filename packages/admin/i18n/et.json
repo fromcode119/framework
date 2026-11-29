@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Teiega jagati faili",
           "trigger": "Kui keegi jagab faili Meediast e-kirjaga."
+        },
+        "edgeScannerStopped": {
+          "label": "Skannerid peatatud",
+          "trigger": "Kõige rohkem kord päevas, kui lüüs on peatanud saite skannivad aadressid (Seaded → Turvalisus → Peatatud aadressid)."
+        },
+        "gatewayRestarted": {
+          "label": "Lüüs taaskäivitatud",
+          "trigger": "Kui lüüsi järelevalve taaskäivitab selle, sest saidid lakkasid vastamast."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Edge-sertifikaat aegub",
+          "trigger": "30 ja 14 päeva enne sertifikaadi aegumist, mille järgi iga edge’i kontrollitakse."
         }
       }
     },

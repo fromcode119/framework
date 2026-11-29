@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Udostępniono Ci plik",
           "trigger": "Gdy ktoś udostępnia e-mailem plik z Multimediów."
+        },
+        "edgeScannerStopped": {
+          "label": "Skanery zatrzymane",
+          "trigger": "Najwyżej raz dziennie, gdy brama zatrzymała adresy skanujące strony (Ustawienia → Bezpieczeństwo → Zatrzymane adresy)."
+        },
+        "gatewayRestarted": {
+          "label": "Brama uruchomiona ponownie",
+          "trigger": "Gdy nadzór bramy uruchamia ją ponownie, bo strony przestały odpowiadać."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Certyfikat edge wygasa",
+          "trigger": "30 i 14 dni przed wygaśnięciem certyfikatu, według którego sprawdzany jest każdy edge."
         }
       }
     },

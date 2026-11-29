@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Satu fail telah dikongsi dengan anda",
           "trigger": "Apabila seseorang berkongsi fail dari Media melalui e-mel."
+        },
+        "edgeScannerStopped": {
+          "label": "Pengimbas dihentikan",
+          "trigger": "Paling banyak sekali sehari, apabila get laluan menghentikan alamat yang mengimbas laman (Tetapan → Keselamatan → Alamat dihentikan)."
+        },
+        "gatewayRestarted": {
+          "label": "Get laluan dimulakan semula",
+          "trigger": "Apabila pemantau get laluan memulakannya semula kerana laman berhenti bertindak balas."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Sijil edge akan tamat",
+          "trigger": "30 dan 14 hari sebelum sijil yang digunakan untuk memeriksa setiap edge tamat."
         }
       }
     },

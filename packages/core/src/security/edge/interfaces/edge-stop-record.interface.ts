@@ -15,6 +15,8 @@ export interface IEdgeStopRecord {
   releasedBy: string;
   /** `released` or `blocked`. */
   releaseAction: string;
+  /** When the administrators were told about it; empty until the next daily message. */
+  alertedAt: string;
   /** Not released and not yet ended. */
   active: boolean;
   /** Set by `record`: whether this report started a new stop. */

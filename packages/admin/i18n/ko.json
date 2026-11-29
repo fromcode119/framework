@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "파일이 공유되었습니다",
           "trigger": "누군가 미디어에서 이메일로 파일을 공유할 때."
+        },
+        "edgeScannerStopped": {
+          "label": "스캐너 차단됨",
+          "trigger": "하루 최대 한 번, 게이트웨이가 사이트를 스캔하는 주소를 차단했을 때 (설정 → 보안 → 차단된 주소)."
+        },
+        "gatewayRestarted": {
+          "label": "게이트웨이 재시작됨",
+          "trigger": "사이트가 응답하지 않아 게이트웨이 감시가 재시작했을 때."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "edge 인증서 만료 예정",
+          "trigger": "모든 edge를 확인하는 인증서가 만료되기 30일 전과 14일 전."
         }
       }
     },

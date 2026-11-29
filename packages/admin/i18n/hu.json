@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Valaki megosztott Önnel egy fájlt",
           "trigger": "Amikor valaki e-mailben megoszt egy fájlt a Médiából."
+        },
+        "edgeScannerStopped": {
+          "label": "Leállított szkennerek",
+          "trigger": "Legfeljebb naponta egyszer, amikor az átjáró leállította a webhelyeket pásztázó címeket (Beállítások → Biztonság → Leállított címek)."
+        },
+        "gatewayRestarted": {
+          "label": "Átjáró újraindítva",
+          "trigger": "Amikor az átjáró felügyelete újraindítja, mert a webhelyek nem válaszolnak."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Lejáró edge-tanúsítvány",
+          "trigger": "30 és 14 nappal annak a tanúsítványnak a lejárta előtt, amellyel minden edge ellenőrzésre kerül."
         }
       }
     },

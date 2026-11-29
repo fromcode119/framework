@@ -5110,6 +5110,18 @@
         "fileShare": {
           "label": "Sebuah file dibagikan kepada Anda",
           "trigger": "Saat seseorang membagikan file dari Media lewat email."
+        },
+        "edgeScannerStopped": {
+          "label": "Pemindai dihentikan",
+          "trigger": "Paling banyak sekali sehari, saat gateway menghentikan alamat yang memindai situs (Pengaturan → Keamanan → Alamat dihentikan)."
+        },
+        "gatewayRestarted": {
+          "label": "Gateway dimulai ulang",
+          "trigger": "Saat pengawas gateway memulainya ulang karena situs berhenti merespons."
+        },
+        "edgeAuthorityExpiring": {
+          "label": "Sertifikat edge akan kedaluwarsa",
+          "trigger": "30 dan 14 hari sebelum sertifikat yang dipakai memeriksa setiap edge kedaluwarsa."
         }
       }
     },
