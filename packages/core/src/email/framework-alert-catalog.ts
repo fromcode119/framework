@@ -20,9 +20,9 @@ export class FrameworkAlertCatalog {
     ['plugin-approval-waiting', 'pluginApprovalWaiting', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', missing: 'network, files' }],
     ['plugin-capabilities-auto-approved', 'pluginAutoApproved', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', missing: 'network' }],
     ['plugin-core-too-old', 'pluginCoreTooOld', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', message: '"shop" needs platform 0.3.0 or newer; this installation runs 0.2.661.' }],
-    ['plugin-network-narrowed', 'pluginNetworkNarrowed', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', hosts: 'api.stripe.com, api.econt.com' }],
+    ['plugin-network-narrowed', 'pluginNetworkNarrowed', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', hosts: 'api.example.com, maps.example.com' }],
     ['monitoring-incident', 'monitoringIncident', FrameworkAdminAlerts.MONITORING, { isPluginUnhealthy: true, subject: 'shop', reason: 'held', openedAt: FrameworkAlertCatalog.AT }],
-    ['certificate-expiry', 'certificateExpiry', FrameworkAdminAlerts.CERTIFICATE_EXPIRY, { host: 'shop.example.com', siteSlug: 'shop', issuer: "Let's Encrypt", notAfter: '2026-12-08', daysRemaining: 14 }],
+    ['certificate-expiry', 'certificateExpiry', FrameworkAdminAlerts.CERTIFICATE_EXPIRY, { host: 'shop.example.com', siteSlug: 'shop', issuer: 'Example CA', notAfter: '2026-12-08', daysRemaining: 14 }],
     ['edge-scanner-stopped', 'edgeScannerStopped', FrameworkAdminAlerts.EDGE_SECURITY, {
       isSingle: false, address: '203.0.113.30', count: 2, windowHours: 24,
       stops: [
