@@ -50,6 +50,16 @@ export class GitErrorReader {
   }
 
   /** `<sha>\trefs/heads/<name>` per line. Names are returned as the remote spells them. */
+  /** Tag names from `ls-remote --tags --refs` output, as git lists them. */
+  static parseTagRefs(stdout: string): string[] {
+    return stdout
+      .split('\n')
+      .map((line) => line.split('\t')[1] || '')
+      .filter((ref) => ref.startsWith('refs/tags/'))
+      .map((ref) => ref.slice('refs/tags/'.length).trim())
+      .filter((name) => name !== '');
+  }
+
   static parseBranchRefs(stdout: string): string[] {
     return stdout
       .split('\n')

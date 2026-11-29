@@ -4751,7 +4751,15 @@
     "tokenEntered": "הוזן אסימון חדש",
     "tokenStored": "אסימון שמור",
     "noToken": "אין אסימון משלו",
-    "pasteARepositoryUrl": "הדביקו כתובת URL של מאגר. השם, הסוג והספק נקראים מהמאגר."
+    "pasteARepositoryUrl": "הדביקו כתובת URL של מאגר. השם, הסוג והספק נקראים מהמאגר.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "לא ניתן לטעון את האישורים.",

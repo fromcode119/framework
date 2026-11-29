@@ -4751,7 +4751,15 @@
     "tokenEntered": "унет нови токен",
     "tokenStored": "токен сачуван",
     "noToken": "нема сопствени токен",
-    "pasteARepositoryUrl": "Налепите URL репозиторијума. Назив, тип и издавач се читају из репозиторијума."
+    "pasteARepositoryUrl": "Налепите URL репозиторијума. Назив, тип и издавач се читају из репозиторијума.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Учитавање сертификата није успело.",

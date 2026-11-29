@@ -62,6 +62,14 @@ export class GitSourceProvider implements ISourceProvider {
     return this.git.inspect(input.location, input.ref, input.secret);
   }
 
+  listReleases(input: { location: string; secret?: string }): Promise<string[]> {
+    return this.git.listTags(input.location, input.secret);
+  }
+
+  fetchRelease(input: { location: string; release: string; secret?: string; slug: string; kind: string }): Promise<ISourceRevision> {
+    return this.git.checkoutRelease(input.location, input.release, input.kind, input.slug, input.secret);
+  }
+
   changesSince(input: { directory: string; previousRevision: string }): Promise<string[]> {
     return this.git.changesSince(input.directory, input.previousRevision);
   }

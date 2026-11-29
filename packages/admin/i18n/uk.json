@@ -4751,7 +4751,15 @@
     "tokenEntered": "введено новий токен",
     "tokenStored": "токен збережено",
     "noToken": "без власного токена",
-    "pasteARepositoryUrl": "Вставте URL репозиторію. Назву, тип і постачальника буде зчитано з репозиторію."
+    "pasteARepositoryUrl": "Вставте URL репозиторію. Назву, тип і постачальника буде зчитано з репозиторію.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Не вдалося завантажити сертифікати.",

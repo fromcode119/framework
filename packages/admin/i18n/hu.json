@@ -4751,7 +4751,15 @@
     "tokenEntered": "új token megadva",
     "tokenStored": "token tárolva",
     "noToken": "nincs saját tokenje",
-    "pasteARepositoryUrl": "Illesszen be egy tároló-URL-t. A nevet, a típust és a gyártót a rendszer a tárolóból olvassa ki."
+    "pasteARepositoryUrl": "Illesszen be egy tároló-URL-t. A nevet, a típust és a gyártót a rendszer a tárolóból olvassa ki.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Nem sikerült betölteni a tanúsítványokat.",

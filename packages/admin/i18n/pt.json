@@ -4751,7 +4751,15 @@
     "tokenEntered": "novo token introduzido",
     "tokenStored": "token guardado",
     "noToken": "sem token próprio",
-    "pasteARepositoryUrl": "Cole o URL de um repositório. O nome, o tipo e o fornecedor são lidos a partir do repositório."
+    "pasteARepositoryUrl": "Cole o URL de um repositório. O nome, o tipo e o fornecedor são lidos a partir do repositório.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Não foi possível carregar os certificados.",

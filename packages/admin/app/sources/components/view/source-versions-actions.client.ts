@@ -57,6 +57,47 @@ export abstract class SourceVersionsActions extends SourceVersionsState {
     }
   }
 
+  /** Asks the repository which releases it has. */
+  @bound
+  async loadReleases(): Promise<void> {
+    if (this.loadingReleases) return;
+    this.loadingReleases = true;
+    this.versionError = '';
+    try {
+      const answer = await SourcesApi.releases(this.type, this.slug);
+      const releases: string[] = Array.isArray(answer?.releases) ? answer.releases : [];
+      this.releases = releases;
+      this.chosenRelease = releases[0] ?? '';
+    } catch (err: any) {
+      this.versionError = String(err?.message || AdminI18n.t('sources.couldNotReadReleases'));
+    } finally {
+      this.loadingReleases = false;
+    }
+  }
+
+  @bound
+  chooseRelease(release: string): void {
+    this.chosenRelease = release;
+  }
+
+  /** Builds the chosen release into staging and selects it, so Install is the next press. */
+  @bound
+  async buildChosenRelease(): Promise<void> {
+    const release = this.chosenRelease;
+    if (!release || this.buildingRelease) return;
+    this.buildingRelease = release;
+    this.versionError = '';
+    try {
+      const answer = await SourcesApi.buildRelease(this.type, this.slug, release);
+      await this.loadVersions();
+      if (answer?.version) this.chosenVersion = String(answer.version);
+    } catch (err: any) {
+      this.versionError = String(err?.message || AdminI18n.t('sources.couldNotBuildRelease'));
+    } finally {
+      this.buildingRelease = null;
+    }
+  }
+
   /** Reads the three facts fresh. Separate from the toggle so both open and failure can call it. */
   protected async loadVersions(): Promise<void> {
     try {

@@ -4751,7 +4751,15 @@
     "tokenEntered": "新しいトークンが入力されました",
     "tokenStored": "トークン保存済み",
     "noToken": "専用のトークンなし",
-    "pasteARepositoryUrl": "リポジトリの URL を貼り付けてください。名前、種類、ベンダーはリポジトリから読み取られます。"
+    "pasteARepositoryUrl": "リポジトリの URL を貼り付けてください。名前、種類、ベンダーはリポジトリから読み取られます。",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "証明書を読み込めませんでした。",

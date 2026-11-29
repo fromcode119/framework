@@ -4751,7 +4751,15 @@
     "tokenEntered": "تم إدخال رمز جديد",
     "tokenStored": "الرمز محفوظ",
     "noToken": "لا يوجد رمز خاص به",
-    "pasteARepositoryUrl": "الصق عنوان URL لمستودع. يُقرأ اسمه ونوعه والجهة المطوِّرة له من المستودع."
+    "pasteARepositoryUrl": "الصق عنوان URL لمستودع. يُقرأ اسمه ونوعه والجهة المطوِّرة له من المستودع.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "تعذّر تحميل الشهادات.",

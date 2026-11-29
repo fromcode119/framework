@@ -4751,7 +4751,15 @@
     "tokenEntered": "nieuw token ingevoerd",
     "tokenStored": "token opgeslagen",
     "noToken": "geen eigen token",
-    "pasteARepositoryUrl": "Plak een repository-URL. Naam, type en leverancier worden uit de repository gelezen."
+    "pasteARepositoryUrl": "Plak een repository-URL. Naam, type en leverancier worden uit de repository gelezen.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Kan certificaten niet laden.",

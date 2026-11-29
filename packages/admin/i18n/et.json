@@ -4751,7 +4751,15 @@
     "tokenEntered": "uus tõend sisestatud",
     "tokenStored": "tõend salvestatud",
     "noToken": "oma tõend puudub",
-    "pasteARepositoryUrl": "Kleepige repositooriumi URL. Selle nimi, tüüp ja tarnija loetakse repositooriumist."
+    "pasteARepositoryUrl": "Kleepige repositooriumi URL. Selle nimi, tüüp ja tarnija loetakse repositooriumist.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Sertifikaate ei õnnestunud laadida.",

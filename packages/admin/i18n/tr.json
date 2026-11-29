@@ -4751,7 +4751,15 @@
     "tokenEntered": "yeni token girildi",
     "tokenStored": "token kayıtlı",
     "noToken": "kendine ait token yok",
-    "pasteARepositoryUrl": "Bir depo URL'si yapıştırın. Adı, türü ve sağlayıcısı depodan okunur."
+    "pasteARepositoryUrl": "Bir depo URL'si yapıştırın. Adı, türü ve sağlayıcısı depodan okunur.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Sertifikalar yüklenemedi.",

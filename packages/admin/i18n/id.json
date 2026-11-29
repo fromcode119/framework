@@ -4751,7 +4751,15 @@
     "tokenEntered": "token baru dimasukkan",
     "tokenStored": "token tersimpan",
     "noToken": "tidak punya token sendiri",
-    "pasteARepositoryUrl": "Tempel URL repositori. Nama, jenis, dan vendornya dibaca dari repositori."
+    "pasteARepositoryUrl": "Tempel URL repositori. Nama, jenis, dan vendornya dibaca dari repositori.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Tidak dapat memuat sertifikat.",

@@ -4751,7 +4751,15 @@
     "tokenEntered": "may bagong token na inilagay",
     "tokenStored": "naka-imbak ang token",
     "noToken": "walang sariling token",
-    "pasteARepositoryUrl": "Mag-paste ng URL ng repository. Babasahin mula sa repository ang pangalan, uri at vendor nito."
+    "pasteARepositoryUrl": "Mag-paste ng URL ng repository. Babasahin mula sa repository ang pangalan, uri at vendor nito.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Hindi ma-load ang mga certificate.",

@@ -4751,7 +4751,15 @@
     "tokenEntered": "nouveau jeton saisi",
     "tokenStored": "jeton enregistré",
     "noToken": "aucun jeton propre",
-    "pasteARepositoryUrl": "Collez l’URL d’un dépôt. Son nom, son type et son éditeur sont lus depuis le dépôt."
+    "pasteARepositoryUrl": "Collez l’URL d’un dépôt. Son nom, son type et son éditeur sont lus depuis le dépôt.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Impossible de charger les certificats.",

@@ -40,6 +40,8 @@ export class SystemApiPaths {
       PACKAGE_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.SOURCES_PACKAGE,
       VERSIONS_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.VERSIONS,
       INSTALL_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.SOURCES_INSTALL,
+      RELEASES_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.SOURCES_RELEASES,
+      BUILD_RELEASE_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.SOURCES_BUILD_RELEASE,
     },
     /**
      * The first-run wizard. Both of these are answered by an UNCONFIGURED process too — they are what

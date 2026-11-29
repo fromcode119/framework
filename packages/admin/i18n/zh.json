@@ -4751,7 +4751,15 @@
     "tokenEntered": "已输入新令牌",
     "tokenStored": "已存储令牌",
     "noToken": "无专属令牌",
-    "pasteARepositoryUrl": "粘贴仓库 URL。其名称、类型和供应商将从仓库中读取。"
+    "pasteARepositoryUrl": "粘贴仓库 URL。其名称、类型和供应商将从仓库中读取。",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "无法加载证书。",

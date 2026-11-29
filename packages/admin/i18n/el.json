@@ -4751,7 +4751,15 @@
     "tokenEntered": "εισήχθη νέο token",
     "tokenStored": "το token έχει αποθηκευτεί",
     "noToken": "χωρίς δικό του token",
-    "pasteARepositoryUrl": "Επικολλήστε το URL ενός αποθετηρίου. Το όνομα, ο τύπος και ο προμηθευτής διαβάζονται από το αποθετήριο."
+    "pasteARepositoryUrl": "Επικολλήστε το URL ενός αποθετηρίου. Το όνομα, ο τύπος και ο προμηθευτής διαβάζονται από το αποθετήριο.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Δεν ήταν δυνατή η φόρτωση των πιστοποιητικών.",

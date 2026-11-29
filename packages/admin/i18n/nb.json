@@ -4751,7 +4751,15 @@
     "tokenEntered": "nytt token angitt",
     "tokenStored": "token lagret",
     "noToken": "ikke eget token",
-    "pasteARepositoryUrl": "Lim inn en repository-URL. Navn, type og leverandør leses fra repositoryet."
+    "pasteARepositoryUrl": "Lim inn en repository-URL. Navn, type og leverandør leses fra repositoryet.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Kunne ikke laste inn sertifikater.",

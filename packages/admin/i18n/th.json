@@ -4751,7 +4751,15 @@
     "tokenEntered": "ป้อนโทเค็นใหม่แล้ว",
     "tokenStored": "จัดเก็บโทเค็นแล้ว",
     "noToken": "ไม่มีโทเค็นของตัวเอง",
-    "pasteARepositoryUrl": "วาง URL ของรีโพสิทอรี ระบบจะอ่านชื่อ ประเภท และผู้พัฒนาจากรีโพสิทอรี"
+    "pasteARepositoryUrl": "วาง URL ของรีโพสิทอรี ระบบจะอ่านชื่อ ประเภท และผู้พัฒนาจากรีโพสิทอรี",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "ไม่สามารถโหลดใบรับรองได้",

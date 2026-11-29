@@ -4751,7 +4751,15 @@
     "tokenEntered": "새 토큰 입력됨",
     "tokenStored": "토큰 저장됨",
     "noToken": "자체 토큰 없음",
-    "pasteARepositoryUrl": "저장소 URL을 붙여넣으세요. 이름, 유형, 공급업체는 저장소에서 읽어옵니다."
+    "pasteARepositoryUrl": "저장소 URL을 붙여넣으세요. 이름, 유형, 공급업체는 저장소에서 읽어옵니다.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "인증서를 불러올 수 없습니다.",

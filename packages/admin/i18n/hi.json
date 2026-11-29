@@ -4751,7 +4751,15 @@
     "tokenEntered": "नया टोकन दर्ज किया गया",
     "tokenStored": "टोकन सहेजा गया है",
     "noToken": "इसका अपना कोई टोकन नहीं",
-    "pasteARepositoryUrl": "रिपॉज़िटरी URL पेस्ट करें। इसका नाम, प्रकार और वेंडर रिपॉज़िटरी से पढ़े जाते हैं।"
+    "pasteARepositoryUrl": "रिपॉज़िटरी URL पेस्ट करें। इसका नाम, प्रकार और वेंडर रिपॉज़िटरी से पढ़े जाते हैं।",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "प्रमाणपत्र लोड नहीं हो सके।",

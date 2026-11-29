@@ -4751,7 +4751,15 @@
     "tokenEntered": "已輸入新權杖",
     "tokenStored": "已儲存權杖",
     "noToken": "沒有專屬權杖",
-    "pasteARepositoryUrl": "請貼上儲存庫網址。名稱、類型與供應商會從儲存庫讀取。"
+    "pasteARepositoryUrl": "請貼上儲存庫網址。名稱、類型與供應商會從儲存庫讀取。",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "無法載入憑證。",

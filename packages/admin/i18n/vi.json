@@ -4751,7 +4751,15 @@
     "tokenEntered": "đã nhập token mới",
     "tokenStored": "đã lưu token",
     "noToken": "không có token riêng",
-    "pasteARepositoryUrl": "Dán URL kho mã. Tên, loại và nhà cung cấp sẽ được đọc từ kho mã."
+    "pasteARepositoryUrl": "Dán URL kho mã. Tên, loại và nhà cung cấp sẽ được đọc từ kho mã.",
+    "olderReleases": "Older releases…",
+    "readingReleases": "Reading releases…",
+    "noReleases": "The repository has no releases (tags).",
+    "buildRelease": "Build release",
+    "buildingRelease": "Building {{release}}…",
+    "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
+    "couldNotReadReleases": "Could not read the repository's releases.",
+    "couldNotBuildRelease": "Could not build that release."
   },
   "certificates": {
     "couldNotLoadCertificates": "Không thể tải chứng chỉ.",
