@@ -137,3 +137,9 @@ describe('the sdk/react import-map module exports every public component the bri
     expect(unbacked).toEqual([]);
   });
 });
+
+describe('what a storefront bundle may import', () => {
+  it('includes PushDevice, so a plugin can offer notifications from its own page', () => {
+    expect(KeyParityFixture.exportedNames(BridgeObjectBuilder.build(KeyParityFixture.preBootArgs()))).toContain('PushDevice');
+  });
+});
