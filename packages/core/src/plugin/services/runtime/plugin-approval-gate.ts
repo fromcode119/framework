@@ -40,7 +40,11 @@ export class PluginApprovalGate {
   /** What the consent dialog shows for an installed plugin; `registered` are the collections its code registered. */
   static summaryOf(plugin: ILoadedPlugin, registered: string[] = []): IPluginConsentSummary {
     const declared = (plugin.manifest.admin?.collections || []).map((collection) => String(collection?.slug || '')).filter(Boolean);
-    return PluginConsentSummary.of(plugin.manifest, plugin.approvedCapabilities || [], [...declared, ...registered]);
+    const summary = PluginConsentSummary.of(plugin.manifest, plugin.approvedCapabilities || [], [...declared, ...registered]);
+    // A held plugin waits for an admin even when everything it asks for is already approved (it was held
+    // after a violation, or its approval was carried in from another release). Without this the dialog
+    // saw nothing to approve and closed, so "Approve & enable" left the plugin off.
+    return plugin.heldReason ? { ...summary, requiresApproval: true } : summary;
   }
 
   /**
