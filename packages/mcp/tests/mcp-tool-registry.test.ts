@@ -35,10 +35,12 @@ describe('McpToolRegistry', () => {
     expect(registry.resolve('content.update')).not.toBeNull();
   });
 
-  it('throws on a duplicate tool name instead of overwriting', () => {
-    registry.register('alpha', [tool('alpha.products.list')]);
-    expect(() => registry.register('alpha', [tool('alpha.products.list')]))
-      .toThrow(/already registered/i);
+  it('lets the owner replace its own tool when it loads again (a new release in the same process)', () => {
+    const first = tool('alpha.products.list');
+    const second = tool('alpha.products.list');
+    registry.register('alpha', [first]);
+    expect(() => registry.register('alpha', [second])).not.toThrow();
+    expect(registry.resolve('alpha.products.list')).toBe(second);
   });
 
   it('hides a tool with no inputSchema but still resolves it', () => {
