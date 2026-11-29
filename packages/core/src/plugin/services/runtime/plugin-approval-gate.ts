@@ -1,3 +1,4 @@
+import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
@@ -25,6 +26,10 @@ import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
  * renders. A plugin that grows past its approval while running is stopped and held.
  */
 export class PluginApprovalGate {
+  static readonly WAITING_TEMPLATE = 'plugin-approval-waiting';
+  static readonly AUTO_APPROVED_TEMPLATE = 'plugin-capabilities-auto-approved';
+  static readonly CORE_TOO_OLD_TEMPLATE = 'plugin-core-too-old';
+  static readonly NETWORK_NARROWED_TEMPLATE = 'plugin-network-narrowed';
   constructor(
     private readonly manager: IPluginManagerInterface,
     private readonly registry: PluginStateService,
@@ -49,10 +54,10 @@ export class PluginApprovalGate {
     const next = [...new Set([...approved, ...tokens])].sort();
     await this.saveApproved(slug, next);
     await this.registry.writeLog('INFO', `Carried "${slug}"'s network approval over to the hosts it declares: ${tokens.join(', ')}`, slug);
-    await this.notify(
-      `[Fromcode Framework] "${slug}" may now reach only the hosts it declares`,
-      `"${slug}" was approved to reach the internet before plugins declared their hosts. It is now limited to: ${tokens.map((token) => token.replace(PluginNetworkDeclaration.HOST_TOKEN_PREFIX, '')).join(', ')}. Review it in Plugins.`,
-    );
+    await this.notify(PluginApprovalGate.NETWORK_NARROWED_TEMPLATE, {
+      slug,
+      hosts: tokens.map((token) => token.replace(PluginNetworkDeclaration.HOST_TOKEN_PREFIX, '')).join(', '),
+    });
     return next;
   }
 
@@ -93,7 +98,7 @@ export class PluginApprovalGate {
    * Stops a plugin that asks for more than it was approved for, and marks it held so the console shows
    * the approval it waits on. Active plugins that depend on it answer as if it were missing.
    */
-  async hold(slug: string, reason: PluginHeldReason, notice?: { subject: string; text: string; logLine: string }): Promise<void> {
+  async hold(slug: string, reason: PluginHeldReason, notice?: { template: string; data: Record<string, unknown>; logLine: string }): Promise<void> {
     const plugin = this.manager.plugins.get(slug);
     if (!plugin) return;
     if (plugin.state === PluginState.ACTIVE) await this.teardown.disable(slug, { ignoreDependents: true });
@@ -105,15 +110,12 @@ export class PluginApprovalGate {
     // below is only right for an approval hold and would mislead for anything else.
     if (notice) {
       this.logger.warn(notice.logLine);
-      await this.notify(notice.subject, notice.text);
+      await this.notify(notice.template, notice.data);
       return;
     }
     const missing = PluginConsentSet.missing(plugin.manifest, plugin.approvedCapabilities);
     this.logger.warn(`Plugin "${slug}" HELD for approval: it asks for ${missing.join(', ')}.`);
-    await this.notify(
-      `[Fromcode Framework] "${slug}" is waiting for your approval`,
-      `"${slug}" asks for ${missing.join(', ')}, which nobody approved. It stays off until an admin approves it in Plugins.`,
-    );
+    await this.notify(PluginApprovalGate.WAITING_TEMPLATE, { slug, missing: missing.join(', ') });
   }
 
   /** Records what is approved and nothing else: `savePluginState` would also reset its health, clearing a hold. */
@@ -121,9 +123,11 @@ export class PluginApprovalGate {
     await this.manager.db.update(SystemConstants.TABLE.PLUGINS, { slug: slug.toLowerCase() }, { capabilities: JSON.stringify(approved), updated_at: new Date() });
   }
 
-  private async notify(subject: string, text: string): Promise<void> {
+  /** Sends one approval alert, rendered from its template file. */
+  async notify(template: string, data: Record<string, unknown>): Promise<void> {
     try {
-      await NotificationsContextProxy.createNotificationsProxy(this.manager, 'core').notifyAdmins({ subject, text }, { category: FrameworkAdminAlerts.PLUGIN_APPROVAL });
+      const message = PluginEmailTemplateFileService.renderEmail(template, data);
+      await NotificationsContextProxy.createNotificationsProxy(this.manager, 'core').notifyAdmins(message, { category: FrameworkAdminAlerts.PLUGIN_APPROVAL, template });
     } catch {
       // Best effort: the hold itself is recorded, and the console shows it whether or not mail goes out.
     }

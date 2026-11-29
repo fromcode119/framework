@@ -1,4 +1,3 @@
-import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 import { PluginApprovalMode } from '@core/plugin/services/enums/plugin-approval-mode.enum';
 import { PluginBootHealthReporter } from '@core/plugin/services/runtime/plugin-boot-health-reporter';
 import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
@@ -6,8 +5,7 @@ import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
 import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
-import type { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
-import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
+import { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
 
 /**
  * What state a plugin should come back in, given what the registry saved and what the plugin now
@@ -106,13 +104,7 @@ export class PluginRegistrationState {
         this.logger.warn(`Plugin "${slug}" AUTO-APPROVED [${missing.join(', ')}] — AUTO_APPROVE_PLUGIN_CAPABILITIES is on and the plugin is trusted.`);
         await this.registry.savePluginState(slug, PluginState.ACTIVE, approved, plugin.manifest.version);
         await this.registry.writeLog('WARN', `Auto-approved for "${slug}": [${missing.join(', ')}]`, slug);
-        try {
-          const notifications = NotificationsContextProxy.createNotificationsProxy(this.manager, 'core');
-          await notifications.notifyAdmins({
-            subject: `[Fromcode Framework] Auto-approved new capabilities for "${slug}"`,
-            text: `"${slug}" now asks for [${missing.join(', ')}] and was auto-approved (AUTO_APPROVE_PLUGIN_CAPABILITIES on, plugin trusted). Review in Admin -> Plugins if unexpected.`,
-          }, { category: FrameworkAdminAlerts.PLUGIN_APPROVAL });
-        } catch { /* best-effort */ }
+        await this.gate.notify(PluginApprovalGate.AUTO_APPROVED_TEMPLATE, { slug, missing: missing.join(', ') });
       } else {
         // It asks for more than was approved. Do NOT silently deactivate (that looked like a deliberate
         // disable and caused a prod outage): hold it, so the admin sees what it waits on and approves it.

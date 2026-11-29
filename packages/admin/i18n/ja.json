@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "edge 証明書の期限切れが近い",
           "trigger": "すべての edge の確認に使う証明書の期限が切れる30日前と14日前。"
+        },
+        "pluginHealth": {
+          "label": "プラグインの確認が必要",
+          "trigger": "起動後、プラグインが保留中または起動しなかったとき。"
+        },
+        "pluginApprovalWaiting": {
+          "label": "プラグインが承認待ち",
+          "trigger": "まだ誰も承認していないアクセスをプラグインが求めたとき。"
+        },
+        "pluginAutoApproved": {
+          "label": "プラグインのアクセスを自動承認",
+          "trigger": "信頼済みプラグインの新しいアクセスが自動承認されたとき。"
+        },
+        "pluginCoreTooOld": {
+          "label": "プラグインには新しいプラットフォームが必要",
+          "trigger": "プラグインがこれより新しいプラットフォームのバージョンを必要とするとき。"
+        },
+        "monitoringIncident": {
+          "label": "監視アラート",
+          "trigger": "監視が停止したプラグイン、ダウンしたサイト、ディスクやメモリの不足、APIエラーを見つけたとき、および解消したとき。"
+        },
+        "certificateExpiry": {
+          "label": "証明書の期限切れが近い",
+          "trigger": "サイトのHTTPS証明書の期限が切れる前。"
+        },
+        "telemetryCritical": {
+          "label": "重大なエラー",
+          "trigger": "重大なエラーが記録されたとき(メールテレメトリが有効な場合、同じエラーは10分に1回)。"
+        },
+        "telemetryDigest": {
+          "label": "週次ログ概要",
+          "trigger": "週に1回、メールテレメトリが有効な場合。"
+        },
+        "telemetryTest": {
+          "label": "テレメトリのテスト",
+          "trigger": "管理者が 設定 → 一般 からテストを送ったとき。"
+        },
+        "pluginNetworkNarrowed": {
+          "label": "プラグインを宣言済みホストに制限",
+          "trigger": "ホスト宣言の導入前にインターネット接続を承認されたプラグインが、現在宣言しているホストに制限されたとき。"
         }
       }
     },

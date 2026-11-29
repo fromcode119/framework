@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certificat edge pe cale să expire",
           "trigger": "Cu 30 și 14 zile înainte să expire certificatul după care este verificat fiecare edge."
+        },
+        "pluginHealth": {
+          "label": "Pluginuri care cer atenție",
+          "trigger": "După o pornire, când un plugin este reținut sau nu a pornit."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin în așteptarea aprobării",
+          "trigger": "Când un plugin cere un acces pe care nu l-a aprobat încă nimeni."
+        },
+        "pluginAutoApproved": {
+          "label": "Acces plugin aprobat automat",
+          "trigger": "Când noul acces al unui plugin de încredere este aprobat automat."
+        },
+        "pluginCoreTooOld": {
+          "label": "Pluginul cere o platformă mai nouă",
+          "trigger": "Când un plugin cere o versiune a platformei mai nouă decât aceasta."
+        },
+        "monitoringIncident": {
+          "label": "Alertă de monitorizare",
+          "trigger": "Când monitorizarea găsește un plugin oprit, un site căzut, disc sau memorie pline ori erori API, și când se rezolvă."
+        },
+        "certificateExpiry": {
+          "label": "Certificat pe cale să expire",
+          "trigger": "Înainte să expire certificatul HTTPS al unui site."
+        },
+        "telemetryCritical": {
+          "label": "Eroare critică",
+          "trigger": "Când se înregistrează o eroare critică, dacă telemetria prin email este activă (o dată la 10 minute pentru aceeași eroare)."
+        },
+        "telemetryDigest": {
+          "label": "Rezumat săptămânal al jurnalului",
+          "trigger": "O dată pe săptămână, dacă telemetria prin email este activă."
+        },
+        "telemetryTest": {
+          "label": "Test de telemetrie",
+          "trigger": "Când un admin trimite un test din Setări → General."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin limitat la gazdele declarate",
+          "trigger": "Când un plugin aprobat pentru internet înainte de declararea gazdelor este limitat la gazdele pe care le declară acum."
         }
       }
     },

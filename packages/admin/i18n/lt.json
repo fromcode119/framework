@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge sertifikatas baigia galioti",
           "trigger": "Likus 30 ir 14 dienų iki sertifikato, pagal kurį tikrinamas kiekvienas edge, galiojimo pabaigos."
+        },
+        "pluginHealth": {
+          "label": "Įskiepiams reikia dėmesio",
+          "trigger": "Po paleidimo, kai įskiepis sulaikytas arba nepasileido."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Įskiepis laukia patvirtinimo",
+          "trigger": "Kai įskiepis prašo prieigos, kurios dar niekas nepatvirtino."
+        },
+        "pluginAutoApproved": {
+          "label": "Įskiepio prieiga patvirtinta automatiškai",
+          "trigger": "Kai patikimo įskiepio nauja prieiga patvirtinama automatiškai."
+        },
+        "pluginCoreTooOld": {
+          "label": "Įskiepiui reikia naujesnės platformos",
+          "trigger": "Kai įskiepiui reikia naujesnės platformos versijos nei ši."
+        },
+        "monitoringIncident": {
+          "label": "Stebėsenos įspėjimas",
+          "trigger": "Kai stebėsena randa sustojusį įskiepį, neveikiančią svetainę, pilną diską ar atmintį arba API klaidas, ir kai tai išsprendžiama."
+        },
+        "certificateExpiry": {
+          "label": "Sertifikatas baigia galioti",
+          "trigger": "Prieš baigiantis svetainės HTTPS sertifikatui."
+        },
+        "telemetryCritical": {
+          "label": "Kritinė klaida",
+          "trigger": "Kai užregistruojama kritinė klaida, jei el. pašto telemetrija įjungta (kartą per 10 minučių tai pačiai klaidai)."
+        },
+        "telemetryDigest": {
+          "label": "Savaitinė žurnalo santrauka",
+          "trigger": "Kartą per savaitę, jei el. pašto telemetrija įjungta."
+        },
+        "telemetryTest": {
+          "label": "Telemetrijos testas",
+          "trigger": "Kai administratorius siunčia testą iš Nustatymai → Bendrieji."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Įskiepis apribotas deklaruotais serveriais",
+          "trigger": "Kai įskiepis, patvirtintas internetui prieš deklaruojant serverius, apribojamas serveriais, kuriuos dabar deklaruoja."
         }
       }
     },

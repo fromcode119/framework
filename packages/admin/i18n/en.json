@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge certificate expiring",
           "trigger": "30 and 14 days before the certificate every edge is checked against runs out."
+        },
+        "pluginHealth": {
+          "label": "Plugins need attention",
+          "trigger": "After a start, when a plugin is held or failed to start."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin waits for approval",
+          "trigger": "When a plugin asks for access nobody has approved yet."
+        },
+        "pluginAutoApproved": {
+          "label": "Plugin access approved automatically",
+          "trigger": "When a trusted plugin's new access is approved automatically."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin needs a newer platform",
+          "trigger": "When a plugin needs a newer platform version than this one runs."
+        },
+        "monitoringIncident": {
+          "label": "Monitoring alert",
+          "trigger": "When monitoring finds a stopped plugin, a site down, a full disk or memory, or API errors, and when it is resolved."
+        },
+        "certificateExpiry": {
+          "label": "Certificate expiring",
+          "trigger": "Before a site's HTTPS certificate runs out."
+        },
+        "telemetryCritical": {
+          "label": "Critical error",
+          "trigger": "When a critical error is logged, if email telemetry is on (once per 10 minutes for the same error)."
+        },
+        "telemetryDigest": {
+          "label": "Weekly log summary",
+          "trigger": "Once a week, if email telemetry is on."
+        },
+        "telemetryTest": {
+          "label": "Telemetry test",
+          "trigger": "When an admin sends a test from Settings → General."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin limited to its declared hosts",
+          "trigger": "When a plugin approved for the internet before hosts were declared is limited to the hosts it now declares."
         }
       }
     },

@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge certifikat istječe",
           "trigger": "30 i 14 dana prije isteka certifikata prema kojem se provjerava svaki edge."
+        },
+        "pluginHealth": {
+          "label": "Dodaci traže pažnju",
+          "trigger": "Nakon pokretanja, kada je dodatak zadržan ili se nije pokrenuo."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Dodatak čeka odobrenje",
+          "trigger": "Kada dodatak traži pristup koji još nitko nije odobrio."
+        },
+        "pluginAutoApproved": {
+          "label": "Pristup dodatka automatski odobren",
+          "trigger": "Kada je novi pristup pouzdanog dodatka automatski odobren."
+        },
+        "pluginCoreTooOld": {
+          "label": "Dodatak treba noviju platformu",
+          "trigger": "Kada dodatak treba noviju verziju platforme od ove."
+        },
+        "monitoringIncident": {
+          "label": "Upozorenje nadzora",
+          "trigger": "Kada nadzor pronađe zaustavljen dodatak, nedostupnu stranicu, pun disk ili memoriju ili pogreške API-ja, i kada se riješi."
+        },
+        "certificateExpiry": {
+          "label": "Certifikat istječe",
+          "trigger": "Prije isteka HTTPS certifikata stranice."
+        },
+        "telemetryCritical": {
+          "label": "Kritična pogreška",
+          "trigger": "Kada se zabilježi kritična pogreška, ako je telemetrija e-poštom uključena (jednom u 10 minuta za istu pogrešku)."
+        },
+        "telemetryDigest": {
+          "label": "Tjedni pregled dnevnika",
+          "trigger": "Jednom tjedno, ako je telemetrija e-poštom uključena."
+        },
+        "telemetryTest": {
+          "label": "Test telemetrije",
+          "trigger": "Kada administrator pošalje test iz Postavke → Općenito."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Dodatak ograničen na prijavljene adrese",
+          "trigger": "Kada se dodatak odobren za internet prije prijave adresa ograniči na adrese koje sada prijavljuje."
         }
       }
     },

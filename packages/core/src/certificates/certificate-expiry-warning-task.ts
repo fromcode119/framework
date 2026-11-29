@@ -66,7 +66,7 @@ export class CertificateExpiryWarningTask {
     });
 
     try {
-      await NotificationsContextProxy.createNotificationsProxy(this.manager, 'system').notifyAdmins(message, { category: FrameworkAdminAlerts.CERTIFICATE_EXPIRY });
+      await NotificationsContextProxy.createNotificationsProxy(this.manager, 'system').notifyAdmins(message, { category: FrameworkAdminAlerts.CERTIFICATE_EXPIRY, template: CertificateExpiryWarningTask.TEMPLATE_BASE });
     } catch (error: any) {
       // A failed send must not stop the sweep: the next certificate in the list may be the one
       // expiring today.

@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certificato edge in scadenza",
           "trigger": "30 e 14 giorni prima della scadenza del certificato con cui viene verificato ogni edge."
+        },
+        "pluginHealth": {
+          "label": "Plugin da controllare",
+          "trigger": "Dopo un avvio, quando un plugin è sospeso o non si è avviato."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin in attesa di approvazione",
+          "trigger": "Quando un plugin chiede un accesso che nessuno ha ancora approvato."
+        },
+        "pluginAutoApproved": {
+          "label": "Accesso del plugin approvato automaticamente",
+          "trigger": "Quando il nuovo accesso di un plugin attendibile viene approvato automaticamente."
+        },
+        "pluginCoreTooOld": {
+          "label": "Il plugin richiede una piattaforma più recente",
+          "trigger": "Quando un plugin richiede una versione della piattaforma più recente di questa."
+        },
+        "monitoringIncident": {
+          "label": "Avviso di monitoraggio",
+          "trigger": "Quando il monitoraggio trova un plugin fermo, un sito non raggiungibile, disco o memoria pieni o errori API, e quando è risolto."
+        },
+        "certificateExpiry": {
+          "label": "Certificato in scadenza",
+          "trigger": "Prima che scada il certificato HTTPS di un sito."
+        },
+        "telemetryCritical": {
+          "label": "Errore critico",
+          "trigger": "Quando viene registrato un errore critico, se la telemetria via email è attiva (una volta ogni 10 minuti per errore)."
+        },
+        "telemetryDigest": {
+          "label": "Riepilogo settimanale del registro",
+          "trigger": "Una volta a settimana, se la telemetria via email è attiva."
+        },
+        "telemetryTest": {
+          "label": "Test della telemetria",
+          "trigger": "Quando un admin invia un test da Impostazioni → Generali."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin limitato agli host dichiarati",
+          "trigger": "Quando un plugin approvato per internet prima della dichiarazione degli host viene limitato agli host che ora dichiara."
         }
       }
     },

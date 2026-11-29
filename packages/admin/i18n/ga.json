@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Deimhniú edge ag dul in éag",
           "trigger": "30 agus 14 lá sula dtéann an deimhniú in éag a ndéantar gach edge a sheiceáil ina choinne."
+        },
+        "pluginHealth": {
+          "label": "Breiseáin a dteastaíonn aird uathu",
+          "trigger": "Tar éis tosú, nuair atá breiseán coinnithe siar nó nár thosaigh sé."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Breiseán ag fanacht le ceadú",
+          "trigger": "Nuair a iarrann breiseán rochtain nár cheadaigh aon duine fós."
+        },
+        "pluginAutoApproved": {
+          "label": "Rochtain breiseáin ceadaithe go huathoibríoch",
+          "trigger": "Nuair a cheadaítear rochtain nua breiseáin iontaofa go huathoibríoch."
+        },
+        "pluginCoreTooOld": {
+          "label": "Teastaíonn ardán níos nuaí ón mbreiseán",
+          "trigger": "Nuair a theastaíonn leagan níos nuaí den ardán ó bhreiseán ná an ceann seo."
+        },
+        "monitoringIncident": {
+          "label": "Foláireamh faireacháin",
+          "trigger": "Nuair a aimsíonn faireachán breiseán stoptha, suíomh síos, diosca nó cuimhne lán, nó earráidí API, agus nuair a réitítear é."
+        },
+        "certificateExpiry": {
+          "label": "Deimhniú ag dul in éag",
+          "trigger": "Sula dtéann deimhniú HTTPS suímh in éag."
+        },
+        "telemetryCritical": {
+          "label": "Earráid chriticiúil",
+          "trigger": "Nuair a logáiltear earráid chriticiúil, má tá teiliméadracht ríomhphoist ar siúl (uair in aghaidh 10 nóiméad don earráid chéanna)."
+        },
+        "telemetryDigest": {
+          "label": "Achoimre sheachtainiúil ar an loga",
+          "trigger": "Uair sa tseachtain, má tá teiliméadracht ríomhphoist ar siúl."
+        },
+        "telemetryTest": {
+          "label": "Tástáil teiliméadrachta",
+          "trigger": "Nuair a sheolann riarthóir tástáil ó Socruithe → Ginearálta."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Breiseán teoranta dá óstaigh fógartha",
+          "trigger": "Nuair a theorannaítear breiseán a ceadaíodh don idirlíon roimh óstaigh a fhógairt do na hóstaigh a fhógraíonn sé anois."
         }
       }
     },

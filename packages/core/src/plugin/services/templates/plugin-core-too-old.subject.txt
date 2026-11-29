@@ -1,0 +1,1 @@
+[Fromcode Framework] "{{slug}}" needs a newer platform

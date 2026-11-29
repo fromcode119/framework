@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certifikát edge vyprší",
           "trigger": "30 a 14 dní před vypršením certifikátu, podle kterého se ověřuje každý edge."
+        },
+        "pluginHealth": {
+          "label": "Pluginy vyžadují pozornost",
+          "trigger": "Po spuštění, když je plugin pozastaven nebo se nespustil."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin čeká na schválení",
+          "trigger": "Když plugin žádá o přístup, který zatím nikdo neschválil."
+        },
+        "pluginAutoApproved": {
+          "label": "Přístup pluginu schválen automaticky",
+          "trigger": "Když je nový přístup důvěryhodného pluginu schválen automaticky."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin potřebuje novější platformu",
+          "trigger": "Když plugin potřebuje novější verzi platformy než tuto."
+        },
+        "monitoringIncident": {
+          "label": "Upozornění monitoringu",
+          "trigger": "Když monitoring najde zastavený plugin, nedostupný web, plný disk či paměť nebo chyby API, a když je to vyřešeno."
+        },
+        "certificateExpiry": {
+          "label": "Certifikát brzy vyprší",
+          "trigger": "Před vypršením HTTPS certifikátu webu."
+        },
+        "telemetryCritical": {
+          "label": "Kritická chyba",
+          "trigger": "Když je zaznamenána kritická chyba, pokud je e-mailová telemetrie zapnutá (jednou za 10 minut pro stejnou chybu)."
+        },
+        "telemetryDigest": {
+          "label": "Týdenní přehled protokolu",
+          "trigger": "Jednou týdně, pokud je e-mailová telemetrie zapnutá."
+        },
+        "telemetryTest": {
+          "label": "Test telemetrie",
+          "trigger": "Když admin odešle test z Nastavení → Obecné."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin omezen na deklarované hostitele",
+          "trigger": "Když je plugin schválený pro internet před deklarací hostitelů omezen na hostitele, které nyní deklaruje."
         }
       }
     },

@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certyfikat edge wygasa",
           "trigger": "30 i 14 dni przed wygaśnięciem certyfikatu, według którego sprawdzany jest każdy edge."
+        },
+        "pluginHealth": {
+          "label": "Wtyczki wymagają uwagi",
+          "trigger": "Po uruchomieniu, gdy wtyczka jest wstrzymana lub się nie uruchomiła."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Wtyczka czeka na zatwierdzenie",
+          "trigger": "Gdy wtyczka prosi o dostęp, którego nikt jeszcze nie zatwierdził."
+        },
+        "pluginAutoApproved": {
+          "label": "Dostęp wtyczki zatwierdzony automatycznie",
+          "trigger": "Gdy nowy dostęp zaufanej wtyczki zostaje zatwierdzony automatycznie."
+        },
+        "pluginCoreTooOld": {
+          "label": "Wtyczka wymaga nowszej platformy",
+          "trigger": "Gdy wtyczka wymaga nowszej wersji platformy niż ta."
+        },
+        "monitoringIncident": {
+          "label": "Alert monitoringu",
+          "trigger": "Gdy monitoring wykryje zatrzymaną wtyczkę, niedostępną stronę, pełny dysk lub pamięć albo błędy API, oraz gdy problem zniknie."
+        },
+        "certificateExpiry": {
+          "label": "Certyfikat wygasa",
+          "trigger": "Przed wygaśnięciem certyfikatu HTTPS strony."
+        },
+        "telemetryCritical": {
+          "label": "Błąd krytyczny",
+          "trigger": "Gdy zostanie zapisany błąd krytyczny, jeśli telemetria e-mail jest włączona (raz na 10 minut dla tego samego błędu)."
+        },
+        "telemetryDigest": {
+          "label": "Tygodniowe podsumowanie dziennika",
+          "trigger": "Raz w tygodniu, jeśli telemetria e-mail jest włączona."
+        },
+        "telemetryTest": {
+          "label": "Test telemetrii",
+          "trigger": "Gdy administrator wyśle test z Ustawienia → Ogólne."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Wtyczka ograniczona do zadeklarowanych hostów",
+          "trigger": "Gdy wtyczka zatwierdzona do internetu przed deklarowaniem hostów zostaje ograniczona do hostów, które teraz deklaruje."
         }
       }
     },

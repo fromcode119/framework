@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Sertifikat edge akan kedaluwarsa",
           "trigger": "30 dan 14 hari sebelum sertifikat yang dipakai memeriksa setiap edge kedaluwarsa."
+        },
+        "pluginHealth": {
+          "label": "Plugin perlu perhatian",
+          "trigger": "Setelah mulai, saat plugin ditahan atau gagal mulai."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin menunggu persetujuan",
+          "trigger": "Saat plugin meminta akses yang belum disetujui siapa pun."
+        },
+        "pluginAutoApproved": {
+          "label": "Akses plugin disetujui otomatis",
+          "trigger": "Saat akses baru plugin tepercaya disetujui otomatis."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin memerlukan platform lebih baru",
+          "trigger": "Saat plugin memerlukan versi platform yang lebih baru dari ini."
+        },
+        "monitoringIncident": {
+          "label": "Peringatan pemantauan",
+          "trigger": "Saat pemantauan menemukan plugin berhenti, situs mati, disk atau memori penuh, atau galat API, dan saat sudah teratasi."
+        },
+        "certificateExpiry": {
+          "label": "Sertifikat akan kedaluwarsa",
+          "trigger": "Sebelum sertifikat HTTPS sebuah situs kedaluwarsa."
+        },
+        "telemetryCritical": {
+          "label": "Galat kritis",
+          "trigger": "Saat galat kritis dicatat, jika telemetri email aktif (sekali per 10 menit untuk galat yang sama)."
+        },
+        "telemetryDigest": {
+          "label": "Ringkasan log mingguan",
+          "trigger": "Seminggu sekali, jika telemetri email aktif."
+        },
+        "telemetryTest": {
+          "label": "Uji telemetri",
+          "trigger": "Saat admin mengirim uji dari Pengaturan → Umum."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin dibatasi ke host yang dideklarasikan",
+          "trigger": "Saat plugin yang disetujui untuk internet sebelum host dideklarasikan dibatasi ke host yang kini dideklarasikannya."
         }
       }
     },

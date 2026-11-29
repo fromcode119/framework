@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-sertifikat utløper",
           "trigger": "30 og 14 dager før sertifikatet hver edge kontrolleres mot utløper."
+        },
+        "pluginHealth": {
+          "label": "Utvidelser trenger oppmerksomhet",
+          "trigger": "Etter en start, når en utvidelse holdes tilbake eller ikke startet."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Utvidelse venter på godkjenning",
+          "trigger": "Når en utvidelse ber om tilgang som ingen har godkjent ennå."
+        },
+        "pluginAutoApproved": {
+          "label": "Utvidelsestilgang godkjent automatisk",
+          "trigger": "Når ny tilgang for en klarert utvidelse godkjennes automatisk."
+        },
+        "pluginCoreTooOld": {
+          "label": "Utvidelsen trenger nyere plattform",
+          "trigger": "Når en utvidelse trenger en nyere plattformversjon enn denne."
+        },
+        "monitoringIncident": {
+          "label": "Overvåkingsvarsel",
+          "trigger": "Når overvåkingen finner en stoppet utvidelse, et nettsted nede, full disk eller minne eller API-feil, og når det er løst."
+        },
+        "certificateExpiry": {
+          "label": "Sertifikat utløper",
+          "trigger": "Før et nettsteds HTTPS-sertifikat utløper."
+        },
+        "telemetryCritical": {
+          "label": "Kritisk feil",
+          "trigger": "Når en kritisk feil logges, hvis e-posttelemetri er på (én gang per 10 minutter for samme feil)."
+        },
+        "telemetryDigest": {
+          "label": "Ukentlig loggoversikt",
+          "trigger": "Én gang i uken, hvis e-posttelemetri er på."
+        },
+        "telemetryTest": {
+          "label": "Telemetritest",
+          "trigger": "Når en administrator sender en test fra Innstillinger → Generelt."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Utvidelse begrenset til oppgitte verter",
+          "trigger": "Når en utvidelse som ble godkjent for internett før verter ble oppgitt, begrenses til vertene den nå oppgir."
         }
       }
     },

@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-certifikat går ut",
           "trigger": "30 och 14 dagar innan certifikatet som varje edge kontrolleras mot går ut."
+        },
+        "pluginHealth": {
+          "label": "Tillägg behöver uppmärksamhet",
+          "trigger": "Efter en start, när ett tillägg hålls kvar eller inte startade."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Tillägg väntar på godkännande",
+          "trigger": "När ett tillägg begär åtkomst som ingen har godkänt än."
+        },
+        "pluginAutoApproved": {
+          "label": "Tilläggets åtkomst godkänd automatiskt",
+          "trigger": "När ny åtkomst för ett betrott tillägg godkänns automatiskt."
+        },
+        "pluginCoreTooOld": {
+          "label": "Tillägget kräver nyare plattform",
+          "trigger": "När ett tillägg kräver en nyare plattformsversion än denna."
+        },
+        "monitoringIncident": {
+          "label": "Övervakningslarm",
+          "trigger": "När övervakningen hittar ett stoppat tillägg, en webbplats som ligger nere, full disk eller minne eller API-fel, och när det är löst."
+        },
+        "certificateExpiry": {
+          "label": "Certifikat går ut",
+          "trigger": "Innan en webbplats HTTPS-certifikat går ut."
+        },
+        "telemetryCritical": {
+          "label": "Kritiskt fel",
+          "trigger": "När ett kritiskt fel loggas, om e-posttelemetri är på (en gång per 10 minuter för samma fel)."
+        },
+        "telemetryDigest": {
+          "label": "Veckosammanfattning av loggen",
+          "trigger": "En gång i veckan, om e-posttelemetri är på."
+        },
+        "telemetryTest": {
+          "label": "Telemetritest",
+          "trigger": "När en administratör skickar ett test från Inställningar → Allmänt."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Tillägg begränsat till angivna värdar",
+          "trigger": "När ett tillägg som godkändes för internet innan värdar angavs begränsas till de värdar det nu anger."
         }
       }
     },

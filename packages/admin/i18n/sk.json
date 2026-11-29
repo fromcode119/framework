@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certifikát edge vyprší",
           "trigger": "30 a 14 dní pred vypršaním certifikátu, podľa ktorého sa overuje každý edge."
+        },
+        "pluginHealth": {
+          "label": "Pluginy vyžadujú pozornosť",
+          "trigger": "Po spustení, keď je plugin pozastavený alebo sa nespustil."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin čaká na schválenie",
+          "trigger": "Keď plugin žiada o prístup, ktorý zatiaľ nikto neschválil."
+        },
+        "pluginAutoApproved": {
+          "label": "Prístup pluginu schválený automaticky",
+          "trigger": "Keď je nový prístup dôveryhodného pluginu schválený automaticky."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin potrebuje novšiu platformu",
+          "trigger": "Keď plugin potrebuje novšiu verziu platformy než túto."
+        },
+        "monitoringIncident": {
+          "label": "Upozornenie monitoringu",
+          "trigger": "Keď monitoring nájde zastavený plugin, nedostupný web, plný disk či pamäť alebo chyby API, a keď je to vyriešené."
+        },
+        "certificateExpiry": {
+          "label": "Certifikát čoskoro vyprší",
+          "trigger": "Pred vypršaním HTTPS certifikátu webu."
+        },
+        "telemetryCritical": {
+          "label": "Kritická chyba",
+          "trigger": "Keď sa zaznamená kritická chyba, ak je e-mailová telemetria zapnutá (raz za 10 minút pre rovnakú chybu)."
+        },
+        "telemetryDigest": {
+          "label": "Týždenný prehľad protokolu",
+          "trigger": "Raz týždenne, ak je e-mailová telemetria zapnutá."
+        },
+        "telemetryTest": {
+          "label": "Test telemetrie",
+          "trigger": "Keď admin odošle test z Nastavenia → Všeobecné."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin obmedzený na deklarovaných hostiteľov",
+          "trigger": "Keď je plugin schválený pre internet pred deklaráciou hostiteľov obmedzený na hostiteľov, ktorých teraz deklaruje."
         }
       }
     },

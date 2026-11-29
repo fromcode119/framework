@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Chứng chỉ edge sắp hết hạn",
           "trigger": "30 và 14 ngày trước khi chứng chỉ dùng để kiểm tra mọi edge hết hạn."
+        },
+        "pluginHealth": {
+          "label": "Plugin cần chú ý",
+          "trigger": "Sau khi khởi động, khi một plugin bị giữ lại hoặc không khởi động được."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin chờ phê duyệt",
+          "trigger": "Khi một plugin yêu cầu quyền truy cập chưa ai phê duyệt."
+        },
+        "pluginAutoApproved": {
+          "label": "Quyền của plugin được duyệt tự động",
+          "trigger": "Khi quyền mới của một plugin tin cậy được duyệt tự động."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin cần nền tảng mới hơn",
+          "trigger": "Khi một plugin cần phiên bản nền tảng mới hơn bản này."
+        },
+        "monitoringIncident": {
+          "label": "Cảnh báo giám sát",
+          "trigger": "Khi giám sát phát hiện plugin dừng, trang web sập, ổ đĩa hoặc bộ nhớ đầy, hoặc lỗi API, và khi đã khắc phục."
+        },
+        "certificateExpiry": {
+          "label": "Chứng chỉ sắp hết hạn",
+          "trigger": "Trước khi chứng chỉ HTTPS của một trang web hết hạn."
+        },
+        "telemetryCritical": {
+          "label": "Lỗi nghiêm trọng",
+          "trigger": "Khi một lỗi nghiêm trọng được ghi lại, nếu bật đo từ xa qua email (mỗi 10 phút một lần cho cùng lỗi)."
+        },
+        "telemetryDigest": {
+          "label": "Tóm tắt nhật ký hằng tuần",
+          "trigger": "Mỗi tuần một lần, nếu bật đo từ xa qua email."
+        },
+        "telemetryTest": {
+          "label": "Kiểm tra đo từ xa",
+          "trigger": "Khi quản trị viên gửi thử từ Cài đặt → Chung."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin bị giới hạn ở các máy chủ đã khai báo",
+          "trigger": "Khi một plugin được duyệt truy cập internet trước khi khai báo máy chủ bị giới hạn ở các máy chủ nó khai báo hiện nay."
         }
       }
     },

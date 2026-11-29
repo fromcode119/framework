@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Sijil edge akan tamat",
           "trigger": "30 dan 14 hari sebelum sijil yang digunakan untuk memeriksa setiap edge tamat."
+        },
+        "pluginHealth": {
+          "label": "Pemalam perlu perhatian",
+          "trigger": "Selepas permulaan, apabila pemalam ditahan atau gagal bermula."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Pemalam menunggu kelulusan",
+          "trigger": "Apabila pemalam meminta akses yang belum diluluskan sesiapa."
+        },
+        "pluginAutoApproved": {
+          "label": "Akses pemalam diluluskan secara automatik",
+          "trigger": "Apabila akses baharu pemalam dipercayai diluluskan secara automatik."
+        },
+        "pluginCoreTooOld": {
+          "label": "Pemalam memerlukan platform lebih baharu",
+          "trigger": "Apabila pemalam memerlukan versi platform yang lebih baharu daripada ini."
+        },
+        "monitoringIncident": {
+          "label": "Amaran pemantauan",
+          "trigger": "Apabila pemantauan menemui pemalam terhenti, laman tidak berfungsi, cakera atau memori penuh, atau ralat API, dan apabila ia selesai."
+        },
+        "certificateExpiry": {
+          "label": "Sijil akan tamat",
+          "trigger": "Sebelum sijil HTTPS sesebuah laman tamat."
+        },
+        "telemetryCritical": {
+          "label": "Ralat kritikal",
+          "trigger": "Apabila ralat kritikal direkodkan, jika telemetri e-mel dihidupkan (sekali setiap 10 minit bagi ralat yang sama)."
+        },
+        "telemetryDigest": {
+          "label": "Ringkasan log mingguan",
+          "trigger": "Seminggu sekali, jika telemetri e-mel dihidupkan."
+        },
+        "telemetryTest": {
+          "label": "Ujian telemetri",
+          "trigger": "Apabila pentadbir menghantar ujian dari Tetapan → Umum."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Pemalam dihadkan kepada hos yang diisytiharkan",
+          "trigger": "Apabila pemalam yang diluluskan untuk internet sebelum hos diisytiharkan dihadkan kepada hos yang kini diisytiharkannya."
         }
       }
     },

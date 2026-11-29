@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Potrdilo edge poteka",
           "trigger": "30 in 14 dni preden poteče potrdilo, s katerim se preverja vsak edge."
+        },
+        "pluginHealth": {
+          "label": "Vtičniki zahtevajo pozornost",
+          "trigger": "Po zagonu, ko je vtičnik zadržan ali se ni zagnal."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Vtičnik čaka na odobritev",
+          "trigger": "Ko vtičnik zahteva dostop, ki ga še nihče ni odobril."
+        },
+        "pluginAutoApproved": {
+          "label": "Dostop vtičnika samodejno odobren",
+          "trigger": "Ko je nov dostop zaupanja vrednega vtičnika samodejno odobren."
+        },
+        "pluginCoreTooOld": {
+          "label": "Vtičnik potrebuje novejšo platformo",
+          "trigger": "Ko vtičnik potrebuje novejšo različico platforme od te."
+        },
+        "monitoringIncident": {
+          "label": "Opozorilo nadzora",
+          "trigger": "Ko nadzor najde ustavljen vtičnik, nedosegljivo spletno mesto, poln disk ali pomnilnik ali napake API, in ko je odpravljeno."
+        },
+        "certificateExpiry": {
+          "label": "Potrdilo poteka",
+          "trigger": "Preden poteče potrdilo HTTPS spletnega mesta."
+        },
+        "telemetryCritical": {
+          "label": "Kritična napaka",
+          "trigger": "Ko se zabeleži kritična napaka, če je telemetrija po e-pošti vklopljena (enkrat na 10 minut za isto napako)."
+        },
+        "telemetryDigest": {
+          "label": "Tedenski povzetek dnevnika",
+          "trigger": "Enkrat na teden, če je telemetrija po e-pošti vklopljena."
+        },
+        "telemetryTest": {
+          "label": "Preizkus telemetrije",
+          "trigger": "Ko skrbnik pošlje preizkus iz Nastavitve → Splošno."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Vtičnik omejen na prijavljene gostitelje",
+          "trigger": "Ko je vtičnik, odobren za internet pred prijavo gostiteljev, omejen na gostitelje, ki jih zdaj prijavlja."
         }
       }
     },

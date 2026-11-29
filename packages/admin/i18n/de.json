@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-Zertifikat läuft ab",
           "trigger": "30 und 14 Tage bevor das Zertifikat abläuft, gegen das jeder Edge geprüft wird."
+        },
+        "pluginHealth": {
+          "label": "Plugins brauchen Aufmerksamkeit",
+          "trigger": "Nach einem Start, wenn ein Plugin angehalten ist oder nicht startete."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin wartet auf Freigabe",
+          "trigger": "Wenn ein Plugin Zugriff verlangt, den noch niemand freigegeben hat."
+        },
+        "pluginAutoApproved": {
+          "label": "Plugin-Zugriff automatisch freigegeben",
+          "trigger": "Wenn neuer Zugriff eines vertrauenswürdigen Plugins automatisch freigegeben wird."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin braucht neuere Plattform",
+          "trigger": "Wenn ein Plugin eine neuere Plattformversion braucht als diese."
+        },
+        "monitoringIncident": {
+          "label": "Überwachungsalarm",
+          "trigger": "Wenn die Überwachung ein gestopptes Plugin, eine ausgefallene Website, vollen Speicher oder API-Fehler findet, und wenn es behoben ist."
+        },
+        "certificateExpiry": {
+          "label": "Zertifikat läuft ab",
+          "trigger": "Bevor das HTTPS-Zertifikat einer Website abläuft."
+        },
+        "telemetryCritical": {
+          "label": "Kritischer Fehler",
+          "trigger": "Wenn ein kritischer Fehler protokolliert wird, falls E-Mail-Telemetrie an ist (einmal pro 10 Minuten je Fehler)."
+        },
+        "telemetryDigest": {
+          "label": "Wöchentliche Protokollübersicht",
+          "trigger": "Einmal pro Woche, falls E-Mail-Telemetrie an ist."
+        },
+        "telemetryTest": {
+          "label": "Telemetrietest",
+          "trigger": "Wenn ein Admin einen Test unter Einstellungen → Allgemein sendet."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin auf erklärte Hosts beschränkt",
+          "trigger": "Wenn ein Plugin, das vor der Host-Angabe für das Internet freigegeben war, auf die nun erklärten Hosts beschränkt wird."
         }
       }
     },
