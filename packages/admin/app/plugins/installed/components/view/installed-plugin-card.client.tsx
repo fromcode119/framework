@@ -34,6 +34,8 @@ export class InstalledPluginCard extends PureReactor {
   @prop declare hasUpdate: boolean;
   @prop declare isDark: boolean;
   @prop declare onDelete: (slug: string) => void;
+  /** Opens the choice of which version runs. */
+  @prop declare onVersions: (slug: string) => void;
   @prop declare onImageError: (slug: string) => void;
   @prop declare onNavigate: (href: string) => void;
   @prop declare onToggle: (slug: string, currentEnabled: boolean, options?: { force?: boolean; recursive?: boolean }) => Promise<void>;
@@ -59,6 +61,7 @@ export class InstalledPluginCard extends PureReactor {
       { label: AdminI18n.t('plugins.list.details'), icon: <FrameworkIcons.Info size={14} />, onClick: () => this.onNavigate(AdminConstants.ROUTES.PLUGINS.DETAIL(this.slug)) },
     ];
     if (this.canManage) {
+      items.push({ label: AdminI18n.t('plugins.versions.menu'), icon: <FrameworkIcons.Clock size={14} />, onClick: () => this.onVersions(this.slug) });
       items.push({ label: AdminI18n.t('plugins.list.remove'), icon: <FrameworkIcons.Trash size={14} />, variant: DropdownItemVariant.DANGER, onClick: () => this.onDelete(this.slug) });
     }
     return items;

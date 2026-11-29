@@ -16,6 +16,7 @@ import type { IInstalledPluginsPageClientState } from '@/app/plugins/installed/i
 import type { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
+import { PluginVersionsDialog } from '@/components/plugins/view/plugin-versions-dialog.client';
 import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 
 export class InstalledPluginsPageClient
@@ -57,6 +58,8 @@ export class InstalledPluginsPageClient
   @state imageErrors: Record<string, boolean> = {};
   @state pendingUploadSlug: string | null = null;
   @state consentSlugs: string[] = [];
+  /** The plugin whose versions are being chosen. */
+  @state versionsSlug: string | null = null;
   @state consentInitial: IPluginConsentSummary | null = null;
 
   get notify(): INotificationContextType {
@@ -116,7 +119,10 @@ export class InstalledPluginsPageClient
       <>
       <PluginConsentHost slugs={this.consentSlugs} initial={this.consentInitial}
         onApproved={() => undefined} onFinished={() => void this.actions.consentFinished()} />
+      <PluginVersionsDialog slug={this.versionsSlug} onClose={() => { this.versionsSlug = null; }} onChanged={() => this.actions.fetchPlugins()}
+        name={this.plugins.find((plugin) => plugin.manifest.slug === this.versionsSlug)?.manifest.name || String(this.versionsSlug || '')} />
       <InstalledPluginsView
+        onVersions={(slug) => { this.versionsSlug = slug; }}
         canManage={this.canManage}
         siteScope={this.siteScope}
         closeDeleteConfirm={() => {

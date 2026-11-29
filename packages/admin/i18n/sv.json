@@ -1804,6 +1804,23 @@
       "refreshingRegistry": "Uppdaterar tilläggsregistret för \"{{pluginSlug}}\"...",
       "activating": "Aktiverar \"{{pluginSlug}}\"...",
       "ready": "Tillägget \"{{pluginSlug}}\" är klart."
+    },
+    "versions": {
+      "menu": "Versions…",
+      "title": "Versions of {{name}}",
+      "description": "Choose which version runs. A version that asks for more than was approved waits for your approval; the current one keeps running.",
+      "reading": "Reading versions…",
+      "marketplace": "From the marketplace",
+      "marketplaceNone": "The marketplace offers no version of this plugin.",
+      "marketplaceUnavailable": "The marketplace could not be reached: {{reason}}",
+      "kept": "Kept on this installation",
+      "keptNone": "No earlier version is kept yet. One is kept every time the plugin is replaced.",
+      "savedAt": "kept {{date}}",
+      "running": "Running",
+      "install": "Install",
+      "installing": "Installing…",
+      "couldNotRead": "Could not read the versions.",
+      "couldNotInstall": "Could not install that version."
     }
   },
   "settings": {

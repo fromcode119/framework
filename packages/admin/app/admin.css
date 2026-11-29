@@ -4299,3 +4299,6 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 @media (max-width: 639.98px) {
   .fc-lightbox__stage { gap: 8px; padding: 16px 8px; }
 }
+
+/* The versions dialog: one row per version, separated like every other admin list. */
+.fc-version-list > * + * { border-top: 1px solid var(--fc-border); }

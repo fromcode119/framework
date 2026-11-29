@@ -34,6 +34,9 @@ export class RouteEndpointSegments {
   EVENT_DELIVERIES_RETRY: '/event-deliveries/:id/retry',
   PLUGINS_SLUG_TOGGLE: '/:slug/toggle',
   PLUGINS_SLUG_CONSENT: '/:slug/consent',
+  /** Every version of a plugin that can be put in place, and putting a kept one back. */
+  PLUGINS_SLUG_VERSIONS: '/:slug/versions',
+  PLUGINS_SLUG_VERSIONS_INSTALL: '/:slug/versions/install',
   PLUGINS_SLUG_CONFIG: '/:slug/config',
   PLUGINS_SLUG_SANDBOX: '/:slug/sandbox',
   PLUGINS_SLUG_LOAD_INSTALLED: '/:slug/load-installed',
