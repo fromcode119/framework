@@ -10,6 +10,7 @@ import { InitialSetupPreferences } from '@api/controllers/auth/initial-setup-pre
 import { GatewayReloadClient } from '@api/services/tenants/gateway-reload-client';
 import { SetupMode } from '@fromcode119/core';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
+import { KnownSignInSource } from '@api/controllers/auth/known-sign-in-source';
 
 export class AuthControllerLifecycle extends AuthControllerSetup {
 
@@ -189,6 +190,8 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
         }
 
         await this.clearLoginThrottleState(throttleKey);
+        // Asked before the session is issued, or this sign-in would count as its own history.
+        const knownSource = await this.isKnownSignInSource(req, user.id);
         const loginResult = await this.issueLoginSession(req, res, user);
 
         await this.manager.writeLog(
@@ -206,15 +209,17 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
           }
         ).catch(() => {});
 
-        await this.sendSecurityNotification({
-          userId: user.id,
-          to: user.email,
-          event: SecurityNotificationEvent.NEW_LOGIN,
-          facts: {
-            ipAddress: String(NetworkAddressUtils.resolveClientIp(req) || ''),
-            userAgent: String(req.headers['user-agent'] || ''),
-          },
-        });
+        if (!knownSource) {
+          await this.sendSecurityNotification({
+            userId: user.id,
+            to: user.email,
+            event: SecurityNotificationEvent.NEW_LOGIN,
+            facts: {
+              ipAddress: String(NetworkAddressUtils.resolveClientIp(req) || ''),
+              userAgent: String(req.headers['user-agent'] || ''),
+            },
+          });
+        }
 
         return res.json({
           token: loginResult.token,
@@ -242,4 +247,17 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
     }
   }
 
+  /** An unreadable history answers "new": the notice is sent rather than lost, and sign-in goes on. */
+  private async isKnownSignInSource(req: Request, userId: number): Promise<boolean> {
+    try {
+      const sessions = await this.db.find(SystemConstants.TABLE.SESSIONS, {
+        where: { userId }, orderBy: { createdAt: 'desc' }, limit: 500,
+      });
+      const passwordChange = await this.readMetaRow(this.getPasswordChangedAtKey(userId));
+      return KnownSignInSource.includes(sessions, req.headers['user-agent'], NetworkAddressUtils.resolveClientIp(req), passwordChange?.value);
+    } catch (error) {
+      this.logger.warn(`[AuthController] Sign-in history read failed: ${error}`);
+      return false;
+    }
+  }
 }
