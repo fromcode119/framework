@@ -65,7 +65,7 @@ describe('PluginReleaseRollback', () => {
       const plugins = new Map<string, any>();
       const registry: any = {
         loadInstalledPluginsState: vi.fn(async () => ({ shop: { state: PluginState.ACTIVE, approvedCapabilities: ['email'], version: '0.1.2' } })),
-        setPluginVersion: vi.fn(async () => undefined),
+        savePluginState: vi.fn(async () => undefined),
         writeLog: vi.fn(async () => undefined),
       };
       const discovery: any = {
@@ -96,7 +96,7 @@ describe('PluginReleaseRollback', () => {
       expect(register).toHaveBeenCalledTimes(2);
       expect(register.mock.calls[1][0].manifest.version).toBe('0.1.1');
       expect(discovery.discoverPlugins).toHaveBeenLastCalledWith(expect.anything(), expect.anything(), 'shop');
-      expect(registry.setPluginVersion).toHaveBeenCalledWith('shop', '0.1.1');
+      expect(registry.savePluginState).toHaveBeenCalledWith('shop', PluginState.ACTIVE, undefined, '0.1.1');
       expect(discovery.releaseLoaded).toHaveBeenCalledWith('shop');
       expect(notify).toHaveBeenCalledWith(PluginReleaseRollback.TEMPLATE, expect.objectContaining({ slug: 'shop', failedVersion: '0.1.2', previousVersion: '0.1.1' }));
     });

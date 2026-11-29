@@ -28,6 +28,7 @@ import { PluginTeardownService } from '@core/plugin/services/runtime/plugin-tear
 import { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
 import { PluginCoreCompatibility } from '@core/plugin/services/runtime/plugin-core-compatibility';
+import { PluginStartViolation } from '@core/plugin/services/runtime/plugin-start-violation';
 
 export class LifecycleService {
   private logger = new Logger({ namespace: 'lifecycle-service' });
@@ -60,19 +61,13 @@ export class LifecycleService {
     this.seedRunner = new PluginSeedRunner(this.manager, this.activation);
   }
   /** @inheritdoc — delegated to PluginBootHealthReporter. */
-  async reportBootPluginHealth(): Promise<void> {
-    return this.bootHealth.reportBootPluginHealth();
-  }
+  async reportBootPluginHealth(): Promise<void> { return this.bootHealth.reportBootPluginHealth(); }
 
   /** @inheritdoc — delegated to PluginSeedRunner. */
-  async runSeedsForCurrentSite(): Promise<string[]> {
-    return this.seedRunner.runSeedsForCurrentSite();
-  }
+  async runSeedsForCurrentSite(): Promise<string[]> { return this.seedRunner.runSeedsForCurrentSite(); }
 
   /** @inheritdoc — delegated to PluginSeedRunner. */
-  async materializeDefaultPagesFinalPass(): Promise<void> {
-    return this.seedRunner.materializeDefaultPagesFinalPass();
-  }
+  async materializeDefaultPagesFinalPass(): Promise<void> { return this.seedRunner.materializeDefaultPagesFinalPass(); }
 
   async register(plugin: IFromcodePlugin, pluginPath?: string): Promise<void> {
     const slug = plugin.manifest.slug;
@@ -190,16 +185,9 @@ export class LifecycleService {
     }
     if (plugin.onInit) await plugin.onInit(ctx);
     await PluginSiteDataReplay.run(plugin, ctx, this.manager.db, this.logger);
-    LifecycleService.refuseViolation(plugin);
+    PluginStartViolation.refuse(plugin);
   }
 
-  /** A start that used an undeclared capability fails, even when the plugin caught the refusal itself. */
-  private static refuseViolation(plugin: ILoadedPlugin): void {
-    const capability = plugin.securityViolation;
-    if (!capability) return;
-    plugin.securityViolation = undefined;
-    throw new Error(`Security Violation: Missing "${capability}" capability.`);
-  }
 
   /**
    * What an active plugin needs after a hot update put new code in place: its tables synced to the
@@ -273,7 +261,7 @@ export class LifecycleService {
       plugin.state = PluginState.LOADING;
       // An isolated plugin's `onEnable` is a forwarding stub (T5): it runs in the plugin's own process.
       if (plugin.onEnable) await plugin.onEnable(ctx);
-      LifecycleService.refuseViolation(plugin);
+      PluginStartViolation.refuse(plugin);
       await this.activation.autoDiscoverCollections(plugin, ctx);
       await this.activation.syncPluginCollections(slug);
       await this.activation.runSeeds(slug);

@@ -122,7 +122,7 @@ export class PluginDiscoveryCoordinatorService {
       this.plugins.delete(slug);
       // An isolated plugin's process still runs the failed code: it is stopped, and starts again on the restored files.
       await this.discovery.releaseLoaded(slug);
-      await this.registry.setPluginVersion(slug, previousVersion);
+      await this.registry.savePluginState(slug, installedState[slug.toLowerCase()]?.state ?? PluginState.INACTIVE, undefined, previousVersion);
       const again = (await this.discovery.discoverPlugins(this.plugins, installedState, slug)).discovered.find((d) => d.plugin.manifest.slug === slug);
       if (!again) throw error;
       await this.lifecycle.register(again.plugin, again.path);
