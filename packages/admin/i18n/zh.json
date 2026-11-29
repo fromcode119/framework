@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "edge 证书即将过期",
           "trigger": "在用于校验每个 edge 的证书过期前 30 天和 14 天。"
+        },
+        "pluginHealth": {
+          "label": "插件需要关注",
+          "trigger": "启动后,当插件被暂停或未能启动时。"
+        },
+        "pluginApprovalWaiting": {
+          "label": "插件等待批准",
+          "trigger": "当插件请求尚无人批准的访问权限时。"
+        },
+        "pluginAutoApproved": {
+          "label": "插件权限已自动批准",
+          "trigger": "当受信任插件的新权限被自动批准时。"
+        },
+        "pluginCoreTooOld": {
+          "label": "插件需要更新的平台",
+          "trigger": "当插件需要比当前更新的平台版本时。"
+        },
+        "monitoringIncident": {
+          "label": "监控警报",
+          "trigger": "当监控发现插件停止、网站宕机、磁盘或内存已满或 API 错误时,以及问题解决时。"
+        },
+        "certificateExpiry": {
+          "label": "证书即将过期",
+          "trigger": "网站的 HTTPS 证书过期前。"
+        },
+        "telemetryCritical": {
+          "label": "严重错误",
+          "trigger": "记录到严重错误时,若已开启邮件遥测(同一错误每 10 分钟一次)。"
+        },
+        "telemetryDigest": {
+          "label": "每周日志摘要",
+          "trigger": "每周一次,若已开启邮件遥测。"
+        },
+        "telemetryTest": {
+          "label": "遥测测试",
+          "trigger": "当管理员在 设置 → 常规 中发送测试时。"
+        },
+        "pluginNetworkNarrowed": {
+          "label": "插件已限制为其声明的主机",
+          "trigger": "当在声明主机之前获准访问互联网的插件被限制为其现在声明的主机时。"
         }
       }
     },

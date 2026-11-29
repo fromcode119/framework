@@ -28,7 +28,7 @@ describe('LifecycleService.enable — core compatibility gate', () => {
     expect(hold).toHaveBeenCalledTimes(1);
     expect(hold.mock.calls[0][0]).toBe('sample-shop');
     expect(hold.mock.calls[0][1]).toBe(PluginHeldReason.CORE_TOO_OLD);
-    expect(hold.mock.calls[0][2]).toMatchObject({ text: expect.stringContaining('>=0.2.603') });
+    expect(hold.mock.calls[0][2]).toMatchObject({ template: 'plugin-core-too-old', data: { message: expect.stringContaining('>=0.2.603') } });
     expect(plugin.state).not.toBe(PluginState.ACTIVE);
     // The gate returns before the dependency check even runs.
     expect(discovery.checkDependencies).not.toHaveBeenCalled();

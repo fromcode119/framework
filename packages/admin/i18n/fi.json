@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-varmenne vanhenee",
           "trigger": "30 ja 14 päivää ennen kuin varmenne, jolla jokainen edge tarkistetaan, vanhenee."
+        },
+        "pluginHealth": {
+          "label": "Laajennukset vaativat huomiota",
+          "trigger": "Käynnistyksen jälkeen, kun laajennus on pidätetty tai ei käynnistynyt."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Laajennus odottaa hyväksyntää",
+          "trigger": "Kun laajennus pyytää käyttöoikeutta, jota kukaan ei ole vielä hyväksynyt."
+        },
+        "pluginAutoApproved": {
+          "label": "Laajennuksen oikeus hyväksytty automaattisesti",
+          "trigger": "Kun luotetun laajennuksen uusi käyttöoikeus hyväksytään automaattisesti."
+        },
+        "pluginCoreTooOld": {
+          "label": "Laajennus vaatii uudemman alustan",
+          "trigger": "Kun laajennus vaatii uudemman alustaversion kuin tämä."
+        },
+        "monitoringIncident": {
+          "label": "Valvontahälytys",
+          "trigger": "Kun valvonta löytää pysähtyneen laajennuksen, kaatuneen sivuston, täyden levyn tai muistin tai API-virheitä, ja kun ongelma on ratkennut."
+        },
+        "certificateExpiry": {
+          "label": "Varmenne vanhenee",
+          "trigger": "Ennen kuin sivuston HTTPS-varmenne vanhenee."
+        },
+        "telemetryCritical": {
+          "label": "Kriittinen virhe",
+          "trigger": "Kun kriittinen virhe kirjataan, jos sähköpostitelemetria on päällä (kerran 10 minuutissa samasta virheestä)."
+        },
+        "telemetryDigest": {
+          "label": "Viikoittainen lokiyhteenveto",
+          "trigger": "Kerran viikossa, jos sähköpostitelemetria on päällä."
+        },
+        "telemetryTest": {
+          "label": "Telemetriatesti",
+          "trigger": "Kun ylläpitäjä lähettää testin kohdasta Asetukset → Yleiset."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Laajennus rajattu ilmoitettuihin palvelimiin",
+          "trigger": "Kun ennen palvelinten ilmoittamista internetiin hyväksytty laajennus rajataan sen nyt ilmoittamiin palvelimiin."
         }
       }
     },

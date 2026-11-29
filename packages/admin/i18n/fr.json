@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certificat edge bientôt expiré",
           "trigger": "30 et 14 jours avant l’expiration du certificat utilisé pour vérifier chaque edge."
+        },
+        "pluginHealth": {
+          "label": "Des plugins demandent votre attention",
+          "trigger": "Après un démarrage, lorsqu’un plugin est suspendu ou n’a pas démarré."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin en attente d’approbation",
+          "trigger": "Lorsqu’un plugin demande un accès que personne n’a encore approuvé."
+        },
+        "pluginAutoApproved": {
+          "label": "Accès du plugin approuvé automatiquement",
+          "trigger": "Lorsque le nouvel accès d’un plugin de confiance est approuvé automatiquement."
+        },
+        "pluginCoreTooOld": {
+          "label": "Le plugin exige une plateforme plus récente",
+          "trigger": "Lorsqu’un plugin exige une version de la plateforme plus récente que celle-ci."
+        },
+        "monitoringIncident": {
+          "label": "Alerte de surveillance",
+          "trigger": "Lorsque la surveillance détecte un plugin arrêté, un site hors ligne, un disque ou une mémoire saturés ou des erreurs d’API, et lorsque c’est résolu."
+        },
+        "certificateExpiry": {
+          "label": "Certificat bientôt expiré",
+          "trigger": "Avant l’expiration du certificat HTTPS d’un site."
+        },
+        "telemetryCritical": {
+          "label": "Erreur critique",
+          "trigger": "Lorsqu’une erreur critique est journalisée, si la télémétrie par e-mail est activée (une fois par 10 minutes pour la même erreur)."
+        },
+        "telemetryDigest": {
+          "label": "Résumé hebdomadaire du journal",
+          "trigger": "Une fois par semaine, si la télémétrie par e-mail est activée."
+        },
+        "telemetryTest": {
+          "label": "Test de télémétrie",
+          "trigger": "Lorsqu’un admin envoie un test depuis Paramètres → Général."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin limité à ses hôtes déclarés",
+          "trigger": "Lorsqu’un plugin autorisé sur internet avant la déclaration des hôtes est limité aux hôtes qu’il déclare désormais."
         }
       }
     },

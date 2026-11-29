@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certificado edge a expirar",
           "trigger": "30 e 14 dias antes de expirar o certificado com que cada edge é verificado."
+        },
+        "pluginHealth": {
+          "label": "Plugins precisam de atenção",
+          "trigger": "Após um arranque, quando um plugin está retido ou não arrancou."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin aguarda aprovação",
+          "trigger": "Quando um plugin pede um acesso que ninguém aprovou ainda."
+        },
+        "pluginAutoApproved": {
+          "label": "Acesso do plugin aprovado automaticamente",
+          "trigger": "Quando o novo acesso de um plugin de confiança é aprovado automaticamente."
+        },
+        "pluginCoreTooOld": {
+          "label": "O plugin precisa de uma plataforma mais recente",
+          "trigger": "Quando um plugin precisa de uma versão da plataforma mais recente do que esta."
+        },
+        "monitoringIncident": {
+          "label": "Alerta de monitorização",
+          "trigger": "Quando a monitorização encontra um plugin parado, um site em baixo, disco ou memória cheios ou erros da API, e quando é resolvido."
+        },
+        "certificateExpiry": {
+          "label": "Certificado a expirar",
+          "trigger": "Antes de expirar o certificado HTTPS de um site."
+        },
+        "telemetryCritical": {
+          "label": "Erro crítico",
+          "trigger": "Quando é registado um erro crítico, se a telemetria por email estiver ativa (uma vez a cada 10 minutos por erro)."
+        },
+        "telemetryDigest": {
+          "label": "Resumo semanal do registo",
+          "trigger": "Uma vez por semana, se a telemetria por email estiver ativa."
+        },
+        "telemetryTest": {
+          "label": "Teste de telemetria",
+          "trigger": "Quando um admin envia um teste em Definições → Geral."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin limitado aos hosts declarados",
+          "trigger": "Quando um plugin aprovado para a internet antes da declaração de hosts é limitado aos hosts que agora declara."
         }
       }
     },

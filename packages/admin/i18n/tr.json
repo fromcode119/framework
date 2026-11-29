@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge sertifikasının süresi doluyor",
           "trigger": "Her edge’in doğrulandığı sertifikanın süresi dolmadan 30 ve 14 gün önce."
+        },
+        "pluginHealth": {
+          "label": "Eklentiler ilgi bekliyor",
+          "trigger": "Bir başlatmadan sonra, bir eklenti bekletildiğinde veya başlamadığında."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Eklenti onay bekliyor",
+          "trigger": "Bir eklenti henüz kimsenin onaylamadığı bir erişim istediğinde."
+        },
+        "pluginAutoApproved": {
+          "label": "Eklenti erişimi otomatik onaylandı",
+          "trigger": "Güvenilir bir eklentinin yeni erişimi otomatik onaylandığında."
+        },
+        "pluginCoreTooOld": {
+          "label": "Eklenti daha yeni bir platform istiyor",
+          "trigger": "Bir eklenti bundan daha yeni bir platform sürümü gerektirdiğinde."
+        },
+        "monitoringIncident": {
+          "label": "İzleme uyarısı",
+          "trigger": "İzleme durmuş bir eklenti, çalışmayan bir site, dolu disk veya bellek ya da API hataları bulduğunda ve sorun çözüldüğünde."
+        },
+        "certificateExpiry": {
+          "label": "Sertifikanın süresi doluyor",
+          "trigger": "Bir sitenin HTTPS sertifikasının süresi dolmadan önce."
+        },
+        "telemetryCritical": {
+          "label": "Kritik hata",
+          "trigger": "Kritik bir hata kaydedildiğinde, e-posta telemetrisi açıksa (aynı hata için 10 dakikada bir)."
+        },
+        "telemetryDigest": {
+          "label": "Haftalık günlük özeti",
+          "trigger": "Haftada bir, e-posta telemetrisi açıksa."
+        },
+        "telemetryTest": {
+          "label": "Telemetri testi",
+          "trigger": "Bir yönetici Ayarlar → Genel'den test gönderdiğinde."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Eklenti bildirdiği sunucularla sınırlandı",
+          "trigger": "Sunucular bildirilmeden önce internete onaylanan bir eklenti, artık bildirdiği sunucularla sınırlandığında."
         }
       }
     },

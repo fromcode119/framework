@@ -226,8 +226,8 @@ export class LifecycleService {
       if (!coreCompatibility.ok) {
         const message = PluginCoreCompatibility.message(slug, coreCompatibility);
         await this.approval.hold(slug, PluginHeldReason.CORE_TOO_OLD, {
-          subject: `[Fromcode Framework] "${slug}" needs a newer platform`,
-          text: message,
+          template: PluginApprovalGate.CORE_TOO_OLD_TEMPLATE,
+          data: { slug, message },
           logLine: `Plugin "${slug}" HELD: ${message}`,
         });
         return;

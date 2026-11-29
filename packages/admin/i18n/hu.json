@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Lejáró edge-tanúsítvány",
           "trigger": "30 és 14 nappal annak a tanúsítványnak a lejárta előtt, amellyel minden edge ellenőrzésre kerül."
+        },
+        "pluginHealth": {
+          "label": "Bővítmények figyelmet igényelnek",
+          "trigger": "Indítás után, ha egy bővítmény fel van függesztve vagy nem indult el."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Bővítmény jóváhagyásra vár",
+          "trigger": "Ha egy bővítmény olyan hozzáférést kér, amelyet még senki sem hagyott jóvá."
+        },
+        "pluginAutoApproved": {
+          "label": "Bővítmény hozzáférése automatikusan jóváhagyva",
+          "trigger": "Ha egy megbízható bővítmény új hozzáférését automatikusan jóváhagyják."
+        },
+        "pluginCoreTooOld": {
+          "label": "A bővítménynek újabb platform kell",
+          "trigger": "Ha egy bővítménynek újabb platformverzió kell, mint ez."
+        },
+        "monitoringIncident": {
+          "label": "Felügyeleti riasztás",
+          "trigger": "Ha a felügyelet leállt bővítményt, elérhetetlen webhelyet, megtelt lemezt vagy memóriát, illetve API-hibákat talál, és amikor megoldódik."
+        },
+        "certificateExpiry": {
+          "label": "Lejáró tanúsítvány",
+          "trigger": "Mielőtt egy webhely HTTPS-tanúsítványa lejár."
+        },
+        "telemetryCritical": {
+          "label": "Kritikus hiba",
+          "trigger": "Ha kritikus hiba kerül naplózásra, és az e-mailes telemetria be van kapcsolva (ugyanarra a hibára 10 percenként egyszer)."
+        },
+        "telemetryDigest": {
+          "label": "Heti naplóösszesítő",
+          "trigger": "Hetente egyszer, ha az e-mailes telemetria be van kapcsolva."
+        },
+        "telemetryTest": {
+          "label": "Telemetriateszt",
+          "trigger": "Ha egy admin tesztet küld a Beállítások → Általános menüből."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Bővítmény a megadott gazdagépekre korlátozva",
+          "trigger": "Ha egy, a gazdagépek megadása előtt internetre jóváhagyott bővítményt az általa most megadott gazdagépekre korlátoznak."
         }
       }
     },

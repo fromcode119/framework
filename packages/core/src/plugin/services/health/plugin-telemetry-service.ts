@@ -174,6 +174,7 @@ export class PluginTelemetryService {
       subject: email.subject,
       text: email.text,
       html: await this.frame(email),
+      template: 'plugin-telemetry-critical',
     });
   }
 
@@ -258,6 +259,7 @@ export class PluginTelemetryService {
       subject: email.subject,
       text: email.text,
       html: await this.frame(email),
+      template: 'plugin-telemetry-digest',
     });
   }
 
@@ -290,6 +292,7 @@ export class PluginTelemetryService {
       subject: email.subject,
       text: email.text,
       html: await this.frame(email),
+      template: 'plugin-telemetry-test',
     });
     return { sent: true, recipientsCount: recipients.length };
   }

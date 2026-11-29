@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "edge 인증서 만료 예정",
           "trigger": "모든 edge를 확인하는 인증서가 만료되기 30일 전과 14일 전."
+        },
+        "pluginHealth": {
+          "label": "플러그인 확인 필요",
+          "trigger": "시작 후 플러그인이 보류되었거나 시작되지 않았을 때."
+        },
+        "pluginApprovalWaiting": {
+          "label": "플러그인 승인 대기",
+          "trigger": "아직 아무도 승인하지 않은 접근을 플러그인이 요청할 때."
+        },
+        "pluginAutoApproved": {
+          "label": "플러그인 접근 자동 승인",
+          "trigger": "신뢰할 수 있는 플러그인의 새 접근이 자동 승인될 때."
+        },
+        "pluginCoreTooOld": {
+          "label": "플러그인에 더 새로운 플랫폼 필요",
+          "trigger": "플러그인이 이보다 새로운 플랫폼 버전을 필요로 할 때."
+        },
+        "monitoringIncident": {
+          "label": "모니터링 알림",
+          "trigger": "모니터링이 중지된 플러그인, 다운된 사이트, 가득 찬 디스크나 메모리, API 오류를 발견했을 때와 해결되었을 때."
+        },
+        "certificateExpiry": {
+          "label": "인증서 만료 예정",
+          "trigger": "사이트의 HTTPS 인증서가 만료되기 전."
+        },
+        "telemetryCritical": {
+          "label": "치명적 오류",
+          "trigger": "치명적 오류가 기록될 때 (이메일 원격 측정이 켜진 경우, 같은 오류는 10분에 한 번)."
+        },
+        "telemetryDigest": {
+          "label": "주간 로그 요약",
+          "trigger": "주 1회, 이메일 원격 측정이 켜진 경우."
+        },
+        "telemetryTest": {
+          "label": "원격 측정 테스트",
+          "trigger": "관리자가 설정 → 일반에서 테스트를 보낼 때."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "플러그인이 선언된 호스트로 제한됨",
+          "trigger": "호스트 선언 전에 인터넷 접근을 승인받은 플러그인이 현재 선언한 호스트로 제한될 때."
         }
       }
     },

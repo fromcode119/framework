@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "edge 憑證即將到期",
           "trigger": "在用於驗證每個 edge 的憑證到期前 30 天和 14 天。"
+        },
+        "pluginHealth": {
+          "label": "外掛需要注意",
+          "trigger": "啟動後,當外掛被暫停或未能啟動時。"
+        },
+        "pluginApprovalWaiting": {
+          "label": "外掛等待核准",
+          "trigger": "當外掛請求尚無人核准的存取權限時。"
+        },
+        "pluginAutoApproved": {
+          "label": "外掛權限已自動核准",
+          "trigger": "當受信任外掛的新權限被自動核准時。"
+        },
+        "pluginCoreTooOld": {
+          "label": "外掛需要更新的平台",
+          "trigger": "當外掛需要比目前更新的平台版本時。"
+        },
+        "monitoringIncident": {
+          "label": "監控警示",
+          "trigger": "當監控發現外掛停止、網站中斷、磁碟或記憶體已滿或 API 錯誤時,以及問題解決時。"
+        },
+        "certificateExpiry": {
+          "label": "憑證即將到期",
+          "trigger": "網站的 HTTPS 憑證到期前。"
+        },
+        "telemetryCritical": {
+          "label": "嚴重錯誤",
+          "trigger": "記錄到嚴重錯誤時,若已開啟郵件遙測(同一錯誤每 10 分鐘一次)。"
+        },
+        "telemetryDigest": {
+          "label": "每週日誌摘要",
+          "trigger": "每週一次,若已開啟郵件遙測。"
+        },
+        "telemetryTest": {
+          "label": "遙測測試",
+          "trigger": "當管理員在 設定 → 一般 中傳送測試時。"
+        },
+        "pluginNetworkNarrowed": {
+          "label": "外掛已限制為其宣告的主機",
+          "trigger": "當在宣告主機之前獲准存取網際網路的外掛被限制為其現在宣告的主機時。"
         }
       }
     },

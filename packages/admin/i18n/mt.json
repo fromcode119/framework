@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Ċertifikat edge se jiskadi",
           "trigger": "30 u 14-il jum qabel jiskadi ċ-ċertifikat li miegħu jiġi ċċekkjat kull edge."
+        },
+        "pluginHealth": {
+          "label": "Plugins jeħtieġu attenzjoni",
+          "trigger": "Wara bidu, meta plugin ikun miżmum jew ma bediex."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin qed jistenna approvazzjoni",
+          "trigger": "Meta plugin jitlob aċċess li ħadd għadu ma approvah."
+        },
+        "pluginAutoApproved": {
+          "label": "Aċċess tal-plugin approvat awtomatikament",
+          "trigger": "Meta aċċess ġdid ta’ plugin fdat jiġi approvat awtomatikament."
+        },
+        "pluginCoreTooOld": {
+          "label": "Il-plugin jeħtieġ pjattaforma aktar ġdida",
+          "trigger": "Meta plugin jeħtieġ verżjoni tal-pjattaforma aktar ġdida minn din."
+        },
+        "monitoringIncident": {
+          "label": "Twissija tal-monitoraġġ",
+          "trigger": "Meta l-monitoraġġ isib plugin waqaf, sit li mhux jaħdem, disk jew memorja mimlija jew żbalji tal-API, u meta jissolva."
+        },
+        "certificateExpiry": {
+          "label": "Ċertifikat se jiskadi",
+          "trigger": "Qabel jiskadi ċ-ċertifikat HTTPS ta’ sit."
+        },
+        "telemetryCritical": {
+          "label": "Żball kritiku",
+          "trigger": "Meta jiġi rreġistrat żball kritiku, jekk it-telemetrija bl-email tkun mixgħula (darba kull 10 minuti għall-istess żball)."
+        },
+        "telemetryDigest": {
+          "label": "Sommarju ta’ kull ġimgħa tal-log",
+          "trigger": "Darba fil-ġimgħa, jekk it-telemetrija bl-email tkun mixgħula."
+        },
+        "telemetryTest": {
+          "label": "Test tat-telemetrija",
+          "trigger": "Meta amministratur jibgħat test minn Settings → Ġenerali."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin limitat għall-hosts iddikjarati",
+          "trigger": "Meta plugin approvat għall-internet qabel ma ġew iddikjarati l-hosts jiġi limitat għall-hosts li issa jiddikjara."
         }
       }
     },

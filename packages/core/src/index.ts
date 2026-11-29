@@ -335,6 +335,7 @@ export { EdgeStop } from '@core/security/edge/edge-stop';
 export { EdgeRuleSnapshot } from '@core/security/edge/edge-rule-snapshot';
 export { EdgeStopStore } from '@core/security/edge/edge-stop-store';
 export { EdgeAlerts } from '@core/security/edge/edge-alerts';
+export { FrameworkAlertCatalog } from '@core/email/framework-alert-catalog';
 export type { IEdgeStopRecord } from '@core/security/edge/interfaces/edge-stop-record.interface';
 export type { IEdgeStopReport } from '@core/security/edge/interfaces/edge-stop-report.interface';
 export { EdgeX509 } from '@core/security/edge/identity/edge-x509';

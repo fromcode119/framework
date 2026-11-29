@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-certifikat udløber",
           "trigger": "30 og 14 dage før det certifikat, som hver edge kontrolleres mod, udløber."
+        },
+        "pluginHealth": {
+          "label": "Plugins kræver opmærksomhed",
+          "trigger": "Efter en start, når et plugin er tilbageholdt eller ikke startede."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin venter på godkendelse",
+          "trigger": "Når et plugin beder om adgang, som ingen har godkendt endnu."
+        },
+        "pluginAutoApproved": {
+          "label": "Plugin-adgang godkendt automatisk",
+          "trigger": "Når ny adgang for et betroet plugin godkendes automatisk."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin kræver nyere platform",
+          "trigger": "Når et plugin kræver en nyere platformversion end denne."
+        },
+        "monitoringIncident": {
+          "label": "Overvågningsalarm",
+          "trigger": "Når overvågningen finder et stoppet plugin, en side nede, fuld disk eller hukommelse eller API-fejl, og når det er løst."
+        },
+        "certificateExpiry": {
+          "label": "Certifikat udløber",
+          "trigger": "Før en sides HTTPS-certifikat udløber."
+        },
+        "telemetryCritical": {
+          "label": "Kritisk fejl",
+          "trigger": "Når en kritisk fejl logges, hvis e-mailtelemetri er slået til (én gang pr. 10 minutter for samme fejl)."
+        },
+        "telemetryDigest": {
+          "label": "Ugentlig logoversigt",
+          "trigger": "Én gang om ugen, hvis e-mailtelemetri er slået til."
+        },
+        "telemetryTest": {
+          "label": "Telemetritest",
+          "trigger": "Når en administrator sender en test fra Indstillinger → Generelt."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin begrænset til erklærede værter",
+          "trigger": "Når et plugin, der var godkendt til internettet før værter blev erklæret, begrænses til de værter, det nu erklærer."
         }
       }
     },

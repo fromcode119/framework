@@ -51,7 +51,7 @@ export class EmailTemplateRegistry {
   static listForCurrentTenant(): IEmailTemplateEntry[] {
     const all = Array.from(EmailTemplateRegistry.entries.values());
     if (!RequestContextUtils.getTenantId()) return all;
-    return all.filter((entry) => !entry.sender || PluginTenantAccess.isEnabledForCurrentTenant(entry.sender));
+    return all.filter((entry) => !entry.platformOnly).filter((entry) => !entry.sender || PluginTenantAccess.isEnabledForCurrentTenant(entry.sender));
   }
 
   static get(id: string): IEmailTemplateEntry | undefined {

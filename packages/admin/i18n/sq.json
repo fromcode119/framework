@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Certifikata edge po skadon",
           "trigger": "30 dhe 14 ditë para se të skadojë certifikata me të cilën kontrollohet çdo edge."
+        },
+        "pluginHealth": {
+          "label": "Shtojcat kërkojnë vëmendje",
+          "trigger": "Pas një nisjeje, kur një shtojcë është e mbajtur ose nuk nisi."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Shtojca pret miratim",
+          "trigger": "Kur një shtojcë kërkon qasje që ende s’e ka miratuar askush."
+        },
+        "pluginAutoApproved": {
+          "label": "Qasja e shtojcës u miratua automatikisht",
+          "trigger": "Kur qasja e re e një shtojce të besuar miratohet automatikisht."
+        },
+        "pluginCoreTooOld": {
+          "label": "Shtojca kërkon platformë më të re",
+          "trigger": "Kur një shtojcë kërkon version më të ri të platformës se ky."
+        },
+        "monitoringIncident": {
+          "label": "Sinjalizim mbikëqyrjeje",
+          "trigger": "Kur mbikëqyrja gjen një shtojcë të ndalur, një faqe jashtë funksionit, disk ose memorie të plotë ose gabime API, dhe kur zgjidhet."
+        },
+        "certificateExpiry": {
+          "label": "Certifikata po skadon",
+          "trigger": "Para se të skadojë certifikata HTTPS e një faqeje."
+        },
+        "telemetryCritical": {
+          "label": "Gabim kritik",
+          "trigger": "Kur regjistrohet një gabim kritik, nëse telemetria me email është aktive (një herë në 10 minuta për të njëjtin gabim)."
+        },
+        "telemetryDigest": {
+          "label": "Përmbledhje javore e regjistrit",
+          "trigger": "Një herë në javë, nëse telemetria me email është aktive."
+        },
+        "telemetryTest": {
+          "label": "Test telemetrie",
+          "trigger": "Kur një administrator dërgon test nga Cilësimet → Të përgjithshme."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Shtojca u kufizua te hostet e deklaruara",
+          "trigger": "Kur një shtojcë e miratuar për internetin para deklarimit të hosteve kufizohet te hostet që deklaron tani."
         }
       }
     },

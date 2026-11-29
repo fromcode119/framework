@@ -1,0 +1,1 @@
+[Fromcode Framework] Auto-approved new capabilities for "{{slug}}"

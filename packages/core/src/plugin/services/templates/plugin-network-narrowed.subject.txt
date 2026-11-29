@@ -1,0 +1,1 @@
+[Fromcode Framework] "{{slug}}" may now reach only the hosts it declares

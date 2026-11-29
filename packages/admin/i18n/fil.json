@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Mag-e-expire ang edge certificate",
           "trigger": "30 at 14 na araw bago mag-expire ang certificate na pinagbabatayan ng bawat edge."
+        },
+        "pluginHealth": {
+          "label": "Mga plugin na kailangang tingnan",
+          "trigger": "Pagkatapos magsimula, kapag naka-hold ang isang plugin o hindi ito nagsimula."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin na naghihintay ng pag-apruba",
+          "trigger": "Kapag humingi ang plugin ng access na wala pang nag-aapruba."
+        },
+        "pluginAutoApproved": {
+          "label": "Awtomatikong naaprubahan ang access ng plugin",
+          "trigger": "Kapag awtomatikong naaprubahan ang bagong access ng pinagkakatiwalaang plugin."
+        },
+        "pluginCoreTooOld": {
+          "label": "Kailangan ng plugin ng mas bagong platform",
+          "trigger": "Kapag kailangan ng plugin ng mas bagong bersyon ng platform kaysa rito."
+        },
+        "monitoringIncident": {
+          "label": "Alerto ng pagbabantay",
+          "trigger": "Kapag may nakitang huminto na plugin, sirang site, punong disk o memorya, o mga error sa API, at kapag naayos na."
+        },
+        "certificateExpiry": {
+          "label": "Mag-e-expire ang certificate",
+          "trigger": "Bago mag-expire ang HTTPS certificate ng isang site."
+        },
+        "telemetryCritical": {
+          "label": "Kritikal na error",
+          "trigger": "Kapag may naitalang kritikal na error, kung naka-on ang email telemetry (isang beses kada 10 minuto sa parehong error)."
+        },
+        "telemetryDigest": {
+          "label": "Lingguhang buod ng log",
+          "trigger": "Isang beses kada linggo, kung naka-on ang email telemetry."
+        },
+        "telemetryTest": {
+          "label": "Pagsubok ng telemetry",
+          "trigger": "Kapag nagpadala ang admin ng pagsubok mula sa Settings → Pangkalahatan."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Limitado ang plugin sa mga ipinahayag na host",
+          "trigger": "Kapag nilimitahan sa mga host na ipinapahayag nito ngayon ang plugin na naaprubahan sa internet bago ipahayag ang mga host."
         }
       }
     },

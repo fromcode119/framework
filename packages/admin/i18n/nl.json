@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-certificaat verloopt",
           "trigger": "30 en 14 dagen voordat het certificaat verloopt waartegen elke edge wordt gecontroleerd."
+        },
+        "pluginHealth": {
+          "label": "Plugins vragen aandacht",
+          "trigger": "Na een start, wanneer een plugin is aangehouden of niet startte."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Plugin wacht op goedkeuring",
+          "trigger": "Wanneer een plugin toegang vraagt die nog niemand heeft goedgekeurd."
+        },
+        "pluginAutoApproved": {
+          "label": "Plugintoegang automatisch goedgekeurd",
+          "trigger": "Wanneer nieuwe toegang van een vertrouwde plugin automatisch wordt goedgekeurd."
+        },
+        "pluginCoreTooOld": {
+          "label": "Plugin vraagt een nieuwer platform",
+          "trigger": "Wanneer een plugin een nieuwere platformversie nodig heeft dan deze."
+        },
+        "monitoringIncident": {
+          "label": "Monitoringmelding",
+          "trigger": "Wanneer monitoring een gestopte plugin, een onbereikbare site, volle schijf of geheugen of API-fouten vindt, en wanneer het is opgelost."
+        },
+        "certificateExpiry": {
+          "label": "Certificaat verloopt",
+          "trigger": "Voordat het HTTPS-certificaat van een site verloopt."
+        },
+        "telemetryCritical": {
+          "label": "Kritieke fout",
+          "trigger": "Wanneer een kritieke fout wordt gelogd, als e-mailtelemetrie aan staat (eens per 10 minuten per fout)."
+        },
+        "telemetryDigest": {
+          "label": "Wekelijks logoverzicht",
+          "trigger": "Eens per week, als e-mailtelemetrie aan staat."
+        },
+        "telemetryTest": {
+          "label": "Telemetrietest",
+          "trigger": "Wanneer een beheerder een test stuurt via Instellingen → Algemeen."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Plugin beperkt tot opgegeven hosts",
+          "trigger": "Wanneer een plugin die vóór het opgeven van hosts voor internet was goedgekeurd, wordt beperkt tot de hosts die hij nu opgeeft."
         }
       }
     },

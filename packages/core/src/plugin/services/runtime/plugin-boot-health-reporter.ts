@@ -94,7 +94,7 @@ export class PluginBootHealthReporter {
       if (summary) {
         const message = PluginHealthNotificationTemplateService.render(summary);
         const notifications = NotificationsContextProxy.createNotificationsProxy(this.manager, 'core');
-        await notifications.notifyAdmins({ subject: message.subject, text: message.text, html: message.html }, { category: FrameworkAdminAlerts.PLUGIN_HEALTH });
+        await notifications.notifyAdmins({ subject: message.subject, text: message.text, html: message.html }, { category: FrameworkAdminAlerts.PLUGIN_HEALTH, template: 'plugin-health-notification' });
         this.logger.warn(message.subject);
       }
       await memory.remember(current);

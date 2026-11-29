@@ -35,6 +35,6 @@ export class EmailMonitoringProvider implements IMonitoringProvider {
       isMemoryFull: incident.kind === MonitoringIncidentKind.MEMORY_FULL.value,
       isApiErrors: incident.kind === MonitoringIncidentKind.API_ERRORS.value,
     });
-    await NotificationsContextProxy.createNotificationsProxy(this.manager, 'system').notifyAdmins(message, { extraRecipients: this.extraRecipients, category: FrameworkAdminAlerts.MONITORING });
+    await NotificationsContextProxy.createNotificationsProxy(this.manager, 'system').notifyAdmins(message, { extraRecipients: this.extraRecipients, category: FrameworkAdminAlerts.MONITORING, template: EmailMonitoringProvider.TEMPLATE_BASE });
   }
 }

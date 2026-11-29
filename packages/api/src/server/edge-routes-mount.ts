@@ -32,7 +32,6 @@ export class EdgeRoutesMount {
     api.use(edgesPath, new EdgeAdminRouter(new EdgeAdminService(this.manager, this.identity, this.settingsCache), this.auth, this.platformAdmin).router);
     const alerts = new EdgeAlerts(this.manager, this.stops);
     alerts.start();
-    EdgeAlerts.registerCatalog();
     api.use(new EdgeInternalRouter(this.stops, alerts).router);
     this.watchAuthority(alerts);
     api.use(new EdgeIdentityInternalRouter(this.manager, this.identity).router);

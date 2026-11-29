@@ -2,7 +2,6 @@ import { Logger } from '@core/logging';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
-import { EmailTemplateRegistry } from '@core/email/email-template-registry';
 import type { EdgeStopStore } from '@core/security/edge/edge-stop-store';
 
 /**
@@ -36,27 +35,6 @@ export class EdgeAlerts {
     private readonly send: (message: { subject: string; text: string; html: string }, template: string) => Promise<unknown> = (message, template) =>
       NotificationsContextProxy.createNotificationsProxy(this.manager, 'system').notifyAdmins(message, { category: FrameworkAdminAlerts.EDGE_SECURITY, template }),
   ) {}
-
-  /** Lists the three alerts in the email catalog, each drawn with example data. */
-  static registerCatalog(): void {
-    const sample = { address: '203.0.113.30', until: '2026-11-24 09:00 UTC', hosts: 'shop.example.com', paths: '/.env, /wp-login.php' };
-    const entries: Array<[string, string, Record<string, unknown>]> = [
-      [EdgeAlerts.SCANNER_TEMPLATE, 'edgeScannerStopped', { isSingle: false, address: sample.address, count: 2, windowHours: Math.round(EdgeAlerts.WINDOW_MS / 3_600_000), stops: [sample, { ...sample, address: '203.0.113.31' }] }],
-      [EdgeAlerts.RESTART_TEMPLATE, 'gatewayRestarted', { reason: 'pool to the frontend stalled', at: '2026-11-24 01:24:00 UTC' }],
-      [EdgeAlerts.AUTHORITY_TEMPLATE, 'edgeAuthorityExpiring', { notAfter: '2026-12-24', daysLeft: 14 }],
-    ];
-    for (const [key, words, data] of entries) {
-      EmailTemplateRegistry.register('', {
-        key,
-        labelKey: `emails.catalog.platform.${words}.label`,
-        triggerKey: `emails.catalog.platform.${words}.trigger`,
-        category: FrameworkAdminAlerts.EDGE_SECURITY,
-        sensitive: false,
-        sample: data,
-        method: '',
-      }, async () => PluginEmailTemplateFileService.renderEmail(key, data));
-    }
-  }
 
   /** Looks for a due message every {@link CHECK_MS}, so stops from a quiet day are still told. */
   start(): void {

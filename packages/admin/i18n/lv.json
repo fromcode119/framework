@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge sertifikāts beidzas",
           "trigger": "30 un 14 dienas pirms beidzas sertifikāts, pēc kura tiek pārbaudīts katrs edge."
+        },
+        "pluginHealth": {
+          "label": "Spraudņiem nepieciešama uzmanība",
+          "trigger": "Pēc palaišanas, kad spraudnis ir aizturēts vai netika palaists."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Spraudnis gaida apstiprinājumu",
+          "trigger": "Kad spraudnis prasa piekļuvi, ko vēl neviens nav apstiprinājis."
+        },
+        "pluginAutoApproved": {
+          "label": "Spraudņa piekļuve apstiprināta automātiski",
+          "trigger": "Kad uzticama spraudņa jaunā piekļuve tiek apstiprināta automātiski."
+        },
+        "pluginCoreTooOld": {
+          "label": "Spraudnim vajag jaunāku platformu",
+          "trigger": "Kad spraudnim vajag jaunāku platformas versiju nekā šī."
+        },
+        "monitoringIncident": {
+          "label": "Uzraudzības brīdinājums",
+          "trigger": "Kad uzraudzība atrod apturētu spraudni, nepieejamu vietni, pilnu disku vai atmiņu vai API kļūdas, un kad tas ir novērsts."
+        },
+        "certificateExpiry": {
+          "label": "Sertifikāts beidzas",
+          "trigger": "Pirms beidzas vietnes HTTPS sertifikāts."
+        },
+        "telemetryCritical": {
+          "label": "Kritiska kļūda",
+          "trigger": "Kad tiek reģistrēta kritiska kļūda, ja e-pasta telemetrija ir ieslēgta (reizi 10 minūtēs vienai kļūdai)."
+        },
+        "telemetryDigest": {
+          "label": "Iknedēļas žurnāla kopsavilkums",
+          "trigger": "Reizi nedēļā, ja e-pasta telemetrija ir ieslēgta."
+        },
+        "telemetryTest": {
+          "label": "Telemetrijas tests",
+          "trigger": "Kad administrators nosūta testu no Iestatījumi → Vispārīgi."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Spraudnis ierobežots ar deklarētajiem resursdatoriem",
+          "trigger": "Kad spraudnis, kas internetam apstiprināts pirms resursdatoru deklarēšanas, tiek ierobežots ar tagad deklarētajiem."
         }
       }
     },

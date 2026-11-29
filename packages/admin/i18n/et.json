@@ -5122,6 +5122,46 @@
         "edgeAuthorityExpiring": {
           "label": "Edge-sertifikaat aegub",
           "trigger": "30 ja 14 päeva enne sertifikaadi aegumist, mille järgi iga edge’i kontrollitakse."
+        },
+        "pluginHealth": {
+          "label": "Pistikprogrammid vajavad tähelepanu",
+          "trigger": "Pärast käivitust, kui pistikprogramm on peatatud või ei käivitunud."
+        },
+        "pluginApprovalWaiting": {
+          "label": "Pistikprogramm ootab kinnitust",
+          "trigger": "Kui pistikprogramm küsib juurdepääsu, mida keegi pole veel kinnitanud."
+        },
+        "pluginAutoApproved": {
+          "label": "Pistikprogrammi juurdepääs kinnitati automaatselt",
+          "trigger": "Kui usaldusväärse pistikprogrammi uus juurdepääs kinnitatakse automaatselt."
+        },
+        "pluginCoreTooOld": {
+          "label": "Pistikprogramm vajab uuemat platvormi",
+          "trigger": "Kui pistikprogramm vajab sellest uuemat platvormi versiooni."
+        },
+        "monitoringIncident": {
+          "label": "Seire hoiatus",
+          "trigger": "Kui seire leiab peatunud pistikprogrammi, maas oleva saidi, täis ketta või mälu või API vead, ja kui see laheneb."
+        },
+        "certificateExpiry": {
+          "label": "Sertifikaat aegub",
+          "trigger": "Enne kui saidi HTTPS-sertifikaat aegub."
+        },
+        "telemetryCritical": {
+          "label": "Kriitiline viga",
+          "trigger": "Kui logitakse kriitiline viga ja e-posti telemeetria on sees (sama vea kohta kord 10 minuti jooksul)."
+        },
+        "telemetryDigest": {
+          "label": "Iganädalane logi kokkuvõte",
+          "trigger": "Kord nädalas, kui e-posti telemeetria on sees."
+        },
+        "telemetryTest": {
+          "label": "Telemeetria test",
+          "trigger": "Kui administraator saadab testi menüüst Seaded → Üldine."
+        },
+        "pluginNetworkNarrowed": {
+          "label": "Pistikprogramm piiratud deklareeritud hostidega",
+          "trigger": "Kui enne hostide deklareerimist internetiks kinnitatud pistikprogramm piiratakse hostidega, mida see nüüd deklareerib."
         }
       }
     },

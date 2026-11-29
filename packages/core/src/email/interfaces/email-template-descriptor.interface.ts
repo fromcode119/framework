@@ -16,6 +16,8 @@ export interface IEmailTemplateDescriptor {
   category?: string;
   /** It carries a sign-in, reset or share link: the log keeps no content and the preview says so. */
   sensitive?: boolean;
+  /** Sent to the platform's administrators only: a site's console does not list it. */
+  platformOnly?: boolean;
   /** Example data the preview and "send a test" render with. Declared by the sender, shown as an example. */
   sample: Record<string, unknown>;
   /** The method on the sender's API that renders it: called with `{ key, data }`, returns `{ subject, html, text }`. */

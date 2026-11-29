@@ -2,7 +2,7 @@ import { BaseRouter } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { PluginManager } from '@fromcode119/core';
 import { AuthController } from '@api/controllers/auth';
-import { RouteConstants } from '@fromcode119/core';
+import { FrameworkAlertCatalog, RouteConstants } from '@fromcode119/core';
 import { SsoUserResolverService } from '@api/controllers/auth/sso/sso-user-resolver-service';
 
 /**
@@ -32,7 +32,9 @@ export class AuthRouter extends BaseRouter {
     super();
     this.controller = new AuthController(manager, auth);
     // The platform's own emails, for the email catalog (System → Emails).
+    // The platform's own emails in the catalog: the auth emails, then the alerts to its operators.
     this.controller.registerEmailCatalog();
+    FrameworkAlertCatalog.register(manager);
     // Wire the Google/Apple id-token verifier onto the SSO resolution hook that AuthControllerSso.ssoLogin
     // calls. Registered once here; the resolver reads accepted client IDs from the `sso` integration config.
     const ssoResolver = new SsoUserResolverService(manager);
