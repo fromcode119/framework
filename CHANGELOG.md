@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.664] - 2026-11-29
+
+### Fixed
+
+- **email**: declaring an email for the catalog needs no email capability ([#1677](https://github.com/fromcode119/framework/pull/1677))
+
 ## [0.2.663] - 2026-11-29
 
 ### Fixed
