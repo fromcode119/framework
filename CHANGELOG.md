@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.670] - 2026-11-29
+
+### Fixed
+
+- **auth**: email about a new login only when the device or address is new ([#1690](https://github.com/fromcode119/framework/pull/1690))
+
 ## [0.2.669] - 2026-11-29
 
 ### Fixed
@@ -68,7 +74,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Fixed
 
-- **admin**: name the sending extension and the stream on the email screens; admin alerts a plugin sends name that plugin and its catalog entry ([#1669](https://github.com/fromcode119/framework/pull/1669))
+- **admin**: name the sending extension and the stream on the email screens ([#1669](https://github.com/fromcode119/framework/pull/1669))
 
 ## [0.2.659] - 2026-11-28
 
