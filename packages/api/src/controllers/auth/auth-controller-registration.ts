@@ -17,6 +17,9 @@ import type { SelfServeWorkspaceService } from '@api/services/tenants/self-serve
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 export abstract class AuthControllerRegistration extends AuthControllerTokenSupport {
+  /** How long a claimed sign-up workspace is left to the request creating it before another may take over. */
+  private static readonly CLAIM_STALE_MS = 10 * 60 * 1000;
+
   /** Creates the workspace a site's sign-up offers; absent where the server wires none (tests, tools). */
   protected selfServeWorkspaces: SelfServeWorkspaceService | null = null;
 
@@ -122,7 +125,22 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!raw) return null;
     let pending: Record<string, unknown> = {};
     try { pending = CoercionUtils.toObject(JSON.parse(raw)); } catch { pending = {}; }
-    const created = await this.selfServeWorkspaces.provision({ siteId: CoercionUtils.toString(pending.siteId), name: CoercionUtils.toString(pending.name), email, userId });
+    // Claimed before anything is created: a second request for the same sign-up (the link clicked twice, a
+    // sign-in racing the confirmation) finds the row changed and creates nothing. A claim older than
+    // CLAIM_STALE_MS belongs to a request that died, and may be taken over.
+    const claimedAt = Date.parse(CoercionUtils.toString(pending.claimedAt));
+    if (!Number.isNaN(claimedAt) && Date.now() - claimedAt < AuthControllerRegistration.CLAIM_STALE_MS) return null;
+    const claim = JSON.stringify({ ...pending, claimedAt: new Date().toISOString() });
+    const won = await this.db.withPlatformAdmin(() => this.db.update(SystemConstants.TABLE.META, { key, value: raw }, { value: claim }));
+    if (!won) return null;
+    let created: { slug: string; host: string; url: string } | null;
+    try {
+      created = await this.selfServeWorkspaces.provision({ siteId: CoercionUtils.toString(pending.siteId), name: CoercionUtils.toString(pending.name), email, userId });
+    } catch (error) {
+      // Released, so the next sign-in tries again.
+      await this.db.withPlatformAdmin(() => this.db.update(SystemConstants.TABLE.META, { key, value: claim }, { value: raw })).catch(() => null);
+      throw error;
+    }
     await this.deleteMeta(key);
     if (!created) return null;
     this.manager.hooks.emit('auth:workspace:created', { userId, email, slug: created.slug, host: created.host });

@@ -73,3 +73,40 @@ describe('SelfServeWorkspaceService labels', () => {
     expect(SelfServeWorkspaceService.freeLabel('fresh', 'example.com', none)).toBe('fresh');
   });
 });
+
+describe('the pending sign-up workspace is created once', () => {
+  async function race(count: number, provision: () => Promise<any>) {
+    const { AuthControllerRegistration } = await import('@api/controllers/auth/auth-controller-registration');
+    const meta = new Map<string, string>([['signup_workspace_pending:7', JSON.stringify({ siteId: 's1', name: 'Acme' })]]);
+    const controller: any = Object.create(AuthControllerRegistration.prototype);
+    controller.selfServeWorkspaces = { provision: vi.fn(provision) };
+    controller.manager = { hooks: { emit: vi.fn() }, writeLog: vi.fn(async () => undefined) };
+    controller.getMetaValue = async (key: string) => meta.get(key) ?? null;
+    controller.deleteMeta = async (key: string) => { meta.delete(key); };
+    controller.db = {
+      withPlatformAdmin: (fn: () => unknown) => fn(),
+      // Conditional: changes the row only while it still holds the value the caller read.
+      update: async (_t: string, where: any, values: any) => {
+        await Promise.resolve();
+        if (meta.get(where.key) !== where.value) return null;
+        meta.set(where.key, values.value);
+        return { key: where.key, value: values.value };
+      },
+    };
+    const results = await Promise.all(Array.from({ length: count }, () => controller.provisionPendingWorkspace('7', 'a@b.test')));
+    return { results, provision: controller.selfServeWorkspaces.provision, meta };
+  }
+
+  it('two requests at once create one workspace', async () => {
+    const { results, provision, meta } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com', url: 'https://acme.example.com/' }));
+    expect(provision).toHaveBeenCalledTimes(1);
+    expect(results.filter(Boolean)).toHaveLength(1);
+    expect(meta.size).toBe(0);
+  });
+
+  it('a failed creation is released for the next sign-in', async () => {
+    const { results, meta } = await race(1, async () => { throw new Error('boom'); });
+    expect(results).toEqual([null]);
+    expect(JSON.parse(meta.get('signup_workspace_pending:7')!)).toEqual({ siteId: 's1', name: 'Acme' });
+  });
+});
