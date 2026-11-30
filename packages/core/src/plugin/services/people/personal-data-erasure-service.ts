@@ -16,6 +16,8 @@ import type { IPersonalDataPolicyRow } from '@core/plugin/services/people/interf
 import type { IPersonalDataPolicyTarget } from '@core/plugin/services/people/interfaces/personal-data-policy-target.interface';
 import type { IPersonalDataStrategyChoice } from '@core/plugin/services/people/interfaces/personal-data-strategy-choice.interface';
 import { PersonalDataEraser } from '@core/plugin/services/people/personal-data-eraser';
+import { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
+import { ErasureRecorder } from '@core/plugin/services/people/replay/erasure-recorder';
 
 /**
  * Erasure and export for the data the FRAMEWORK holds about a person.
@@ -70,7 +72,7 @@ export class PersonalDataErasureService {
 
   private readonly eraser: PersonalDataEraser;
 
-  constructor(private readonly db: any) {
+  constructor(private readonly db: any, private readonly ledger: ErasureLedger = new ErasureLedger()) {
     this.reader = new PersonalDataSubjectReader(db);
     this.journals = new PersonalDataJournalService(db);
     this.eraser = new PersonalDataEraser(db, this.reader, this.journals);
@@ -178,15 +180,24 @@ export class PersonalDataErasureService {
    * kept their email and IP in the audit and system logs while the same person asking through a DSAR
    * had them anonymised. Same request, two outcomes, decided by which button they found.
    *
-   * Iteration order is `listDatasets()` order, and that matters: `account` reads the memberships to
-   * decide whether the login is shared with other sites, so it must run before `roles` removes them.
-   *
-   * A dataset added to `listDatasets()` is covered by both paths from that moment on, with no second
-   * list to remember.
+   * A dataset added to `listDatasets()` is covered by both paths from that moment on.
    */
   async eraseAll(
     subject: IPersonalDataSubject,
+    options?: { overrides?: IPersonalDataChoiceMap; actor?: string; signInLocked?: boolean },
+  ): Promise<Record<string, IPersonalDataErasureOutcome>> {
+    return ErasureRecorder.around(
+      { db: this.db, ledger: this.ledger, reader: this.reader, subject, signInLocked: options?.signInLocked === true },
+      await this.resolveStrategies(options),
+      () => this.apply(subject, options),
+    );
+  }
+
+  /** `eraseAll` without writing it down; a replay narrows it to what a restored database has not had. */
+  async apply(
+    subject: IPersonalDataSubject,
     options?: { overrides?: IPersonalDataChoiceMap; actor?: string },
+    accepts: (id: string) => boolean = () => true,
   ): Promise<Record<string, IPersonalDataErasureOutcome>> {
     const policy = await PersonalDataErasurePolicy.load(this.db, options);
     const results: Record<string, IPersonalDataErasureOutcome> = {};
@@ -195,6 +206,7 @@ export class PersonalDataErasureService {
     // that `roles` deletes, so it must run before them.
     for (const target of this.policyTargets()) {
       const choice = policy.resolve(target);
+      if (!accepts(choice.id)) continue;
       results[choice.id] = {
         ...await this.eraseDataset(target.key, subject, choice.strategy),
         ...PersonalDataErasureService.decision(target, choice),
@@ -206,6 +218,7 @@ export class PersonalDataErasureService {
     // and leave every order, invoice and submission untouched, with nothing reporting a gap.
     for (const source of PersonalDataRegistry.listForCurrentTenant()) {
       const choice = policy.resolve(source);
+      if (!accepts(choice.id)) continue;
       const decision = PersonalDataErasureService.decision(source, choice);
       try {
         const outcome = await source.invoke.eraseSubject(subject, choice.strategy) as unknown as IPersonalDataErasure;

@@ -96,6 +96,8 @@ export class SystemTables {
     EVENT_DELIVERIES: '_system_event_deliveries',
     /** Idempotency keys of effects that already ran, so a repeated event does its work once. */
     EVENT_DEDUPE: '_system_event_dedupe',
+    /** Which erasures this database has had, so a restored backup gets the later ones again. */
+    APPLIED_ERASURES: '_system_applied_erasures',
     EMAIL_SUPPRESSIONS: '_system_email_suppressions',
     /** Every email sent, suppressed or failed, one row per recipient — the admin's Emails screen. */
     EMAIL_LOG: '_system_email_log',

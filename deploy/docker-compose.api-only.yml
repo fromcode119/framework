@@ -36,6 +36,9 @@ services:
       - redis
     volumes:
       - ../public/uploads:/app/public/uploads
+      # The deployment's own writable files, which must outlive the container — the erasure ledger
+      # (deleted accounts, applied again after a restore) among them.
+      - ../data:/app/data
       # ONE name per extension root — the container paths declared above as PLUGINS_DIR / THEMES_DIR /
       # APPEARANCE_DIR.
       - ../plugins:/app/plugins

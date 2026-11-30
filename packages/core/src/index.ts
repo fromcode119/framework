@@ -80,6 +80,9 @@ export type { IRenderedEmail } from '@core/email/interfaces/rendered-email.inter
 export { EmailLogStatus } from '@core/email/enums/email-log-status.enum';
 export { JournalRetentionService } from '@core/database/journal-retention-service';
 export { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
+export { AppliedErasureStore } from '@core/plugin/services/people/replay/applied-erasure-store';
+export { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
+export { ErasureReplayService } from '@core/plugin/services/people/replay/erasure-replay-service';
 export { PersonFieldService } from '@core/plugin/services/people/fields/person-field-service';
 export { PersonFieldType } from '@core/plugin/services/people/fields/enums/person-field-type.enum';
 export { PersonFieldValue } from '@core/plugin/services/people/fields/person-field-value';

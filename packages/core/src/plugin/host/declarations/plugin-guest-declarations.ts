@@ -17,12 +17,14 @@ export class PluginGuestDeclarations {
 
   /** `base` (a remote context namespace) with its declaration methods sent as registrations. */
   namespace(name: string, base: object): any {
-    if (!PluginDeclarations.CALLS.some(([namespace]) => namespace === name)) return base;
+    const holds = (path: string) => PluginDeclarations.CALLS.some(([listed]) => listed === path || listed.startsWith(`${path}.`));
+    if (!holds(name)) return base;
     const declarations = this;
     return new Proxy(base, {
       get(target, prop, receiver) {
         if (typeof prop === 'string' && PluginDeclarations.isDeclaration(name, prop)) return (...args: unknown[]) => declarations.declare(name, prop, args);
-        return Reflect.get(target, prop, receiver);
+        const value = Reflect.get(target, prop, receiver);
+        return typeof prop === 'string' && holds(`${name}.${prop}`) ? declarations.namespace(`${name}.${prop}`, value) : value;
       },
     });
   }
@@ -32,6 +34,6 @@ export class PluginGuestDeclarations {
     const dropped: string[] = [];
     const portable = PluginGuestRemote.portable(args, dropped, this.keep);
     if (dropped.length) console.warn(`[plugin] ${root}.${namespace}.${method}: dropped ${dropped.join(', ')} (not transferable)`);
-    return this.send({ kind: String(PluginGuestRegistrationKind.DECLARATION.value), root, steps: [{ name: namespace }, { name: method, args: portable }] });
+    return this.send({ kind: String(PluginGuestRegistrationKind.DECLARATION.value), root, steps: [...namespace.split('.').map((name) => ({ name })), { name: method, args: portable }] });
   }
 }
