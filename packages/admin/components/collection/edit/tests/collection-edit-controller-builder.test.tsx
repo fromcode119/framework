@@ -56,6 +56,14 @@ describe('CollectionEditControllerBuilder', () => {
     expect(vm.handleInputChange).toHaveBeenCalledWith('name', 'Renamed');
   });
 
+  it('hands over the form values and changes a field the way its own control would', () => {
+    const vm = viewModel();
+    const edit = CollectionEditControllerBuilder.build(vm, route);
+    expect(edit.values).toEqual({ name: 'Reviewer test rule', message: 'Hi', active: true });
+    edit.setValue('active', false);
+    expect(vm.handleInputChange).toHaveBeenCalledWith('active', false);
+  });
+
   it('saves and deletes through the page, so validation and the confirmation stay the framework\'s', () => {
     const vm = viewModel();
     const edit = CollectionEditControllerBuilder.build(vm, route);

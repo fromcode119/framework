@@ -12,4 +12,6 @@ export interface ICollectionListPageValues {
   theme: ReturnType<typeof ThemeHooks.useTheme>['theme'];
   /** The signed-in user — what they may do to these records decides which actions are offered. */
   user: any;
+  /** The selected admin appearance, which may draw the list screen itself. */
+  appearanceId: string;
 }
