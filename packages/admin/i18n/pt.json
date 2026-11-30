@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Pesquisar utilizadores por nome ou e-mail...",
     "noUserRecordsMatchYour": "Nenhum registo de utilizador corresponde à sua pesquisa",
     "revokeAccess": "Revogar acesso?",
-    "thisWillPermanentlyDeleteS": "Esta ação elimina permanentemente a conta de {{email}} e revoga todo o acesso ao sistema. Os dados pessoais também são apagados em cada site que tenha esta conta. Esta ação não pode ser anulada.",
+    "thisWillPermanentlyDeleteS": "Esta ação elimina permanentemente a conta de {{email}} e revoga todo o acesso ao sistema. Os dados pessoais também são apagados. Esta ação não pode ser anulada.",
     "deactivateUser": "Desativar utilizador",
     "userManagementInfrastructure": "Gestão de utilizadores",
     "manageUserAccountsAndSecurity": "Gerir contas de utilizador e funções de segurança.",

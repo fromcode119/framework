@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Hledat uživatele podle jména nebo e-mailu...",
     "noUserRecordsMatchYour": "Vašemu dotazu neodpovídají žádní uživatelé",
     "revokeAccess": "Odebrat přístup?",
-    "thisWillPermanentlyDeleteS": "Tímto trvale smažete účet {{email}} a odeberete veškerý přístup do systému. Jeho osobní údaje se také vymažou na každém webu, kde tento účet je. Tuto akci nelze vrátit zpět.",
+    "thisWillPermanentlyDeleteS": "Tímto trvale smažete účet {{email}} a odeberete veškerý přístup do systému. Smažou se i jeho osobní údaje. Tuto akci nelze vrátit zpět.",
     "deactivateUser": "Deaktivovat uživatele",
     "userManagementInfrastructure": "Správa uživatelů",
     "manageUserAccountsAndSecurity": "Spravujte uživatelské účty a bezpečnostní role.",

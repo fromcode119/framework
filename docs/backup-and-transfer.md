@@ -52,8 +52,9 @@ the ledger by itself.
 Limits: a request that matched no account and no person record (an email address alone) cannot be
 recorded without storing the address.
 
-"Delete user" by an administrator is an erasure too: it runs on every site that holds the account and is
-recorded. If part of the data cannot be erased, the account is not removed and the reason is shown.
+"Delete user" by an administrator is an erasure too, and is recorded. From inside a site, an account that
+other sites hold as well is only removed from that site; the erasure of such an account is done in platform
+scope, where it runs on every site that holds it. If part of the data cannot be erased, the account is not removed and the reason is shown.
 
 ### Accounts erased before the list existed
 

@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Pretražite korisnike po imenu ili e-adresi...",
     "noUserRecordsMatchYour": "Nijedan korisnički zapis ne odgovara upitu",
     "revokeAccess": "Opozvati pristup?",
-    "thisWillPermanentlyDeleteS": "Ovime će se trajno izbrisati račun korisnika {{email}} i opozvati sav pristup sustavu. Osobni podaci brišu se i na svakom web-mjestu na kojem je račun. Ova se radnja ne može poništiti.",
+    "thisWillPermanentlyDeleteS": "Ovime će se trajno izbrisati račun korisnika {{email}} i opozvati sav pristup sustavu. Brišu se i osobni podaci. Ova se radnja ne može poništiti.",
     "deactivateUser": "Deaktiviraj korisnika",
     "userManagementInfrastructure": "Upravljanje korisnicima",
     "manageUserAccountsAndSecurity": "Upravljajte korisničkim računima i sigurnosnim ulogama.",

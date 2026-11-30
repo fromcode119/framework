@@ -207,8 +207,8 @@ export class SystemUserController {
         await new TenantMembershipService(this.runtime.db as never).revoke(String(id), tenantId);
         return res.json({ success: true, removedFromSite: true });
       }
-      await this.runtime.users.deleteUser(id);
-      res.json({ success: true });
+      const outcome = await this.runtime.users.deleteUser(id);
+      res.json({ success: true, ...(outcome?.removedFromSite ? { removedFromSite: true } : {}) });
     } catch (error: any) {
       // A refusal names its own status (the owner seat cannot be deleted); anything else is a fault.
       res.status(CoercionUtils.toNumber(error?.statusCode) || 500).json({ error: error.message });

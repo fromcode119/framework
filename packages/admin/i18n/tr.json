@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Kullanıcıları ada veya e-postaya göre arayın...",
     "noUserRecordsMatchYour": "Sorgunuzla eşleşen kullanıcı kaydı yok",
     "revokeAccess": "Erişim iptal edilsin mi?",
-    "thisWillPermanentlyDeleteS": "Bu işlem {{email}} hesabını kalıcı olarak silecek ve tüm sistem erişimini iptal edecek. Kişisel veriler, bu hesabın bulunduğu her sitede de silinir. Bu işlem geri alınamaz.",
+    "thisWillPermanentlyDeleteS": "Bu işlem {{email}} hesabını kalıcı olarak silecek ve tüm sistem erişimini iptal edecek. Kişisel veriler de silinir. Bu işlem geri alınamaz.",
     "deactivateUser": "Kullanıcıyı Devre Dışı Bırak",
     "userManagementInfrastructure": "Kullanıcı Yönetimi Altyapısı",
     "manageUserAccountsAndSecurity": "Kullanıcı hesaplarını ve güvenlik rollerini yönetin.",

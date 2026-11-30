@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Fittex fil-bażi tal-utenti skont l-isem jew l-email...",
     "noUserRecordsMatchYour": "L-ebda rekord ta' utent ma jaqbel mat-tfittxija tiegħek",
     "revokeAccess": "Tirrevoka l-aċċess?",
-    "thisWillPermanentlyDeleteS": "Dan se jħassar b'mod permanenti l-kont ta' {{email}} u jirrevoka kull aċċess għas-sistema. Id-data personali titħassar ukoll fuq kull sit li għandu dan il-kont. Din l-azzjoni ma tistax titreġġa' lura.",
+    "thisWillPermanentlyDeleteS": "Dan se jħassar b'mod permanenti l-kont ta' {{email}} u jirrevoka kull aċċess għas-sistema. Id-data personali titħassar ukoll. Din l-azzjoni ma tistax titreġġa' lura.",
     "deactivateUser": "Iddiżattiva l-utent",
     "userManagementInfrastructure": "Infrastruttura tal-ġestjoni tal-utenti",
     "manageUserAccountsAndSecurity": "Immaniġġja l-kontijiet tal-utenti u r-rwoli tas-sigurtà.",

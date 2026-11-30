@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Kërkoni përdoruesit sipas emrit ose email-it...",
     "noUserRecordsMatchYour": "Asnjë përdorues nuk përputhet me kërkimin tuaj",
     "revokeAccess": "Të revokohet qasja?",
-    "thisWillPermanentlyDeleteS": "Kjo do të fshijë përgjithmonë llogarinë e {{email}} dhe do të revokojë çdo qasje në sistem. Të dhënat personale fshihen edhe në çdo faqe që e ka këtë llogari. Ky veprim nuk mund të zhbëhet.",
+    "thisWillPermanentlyDeleteS": "Kjo do të fshijë përgjithmonë llogarinë e {{email}} dhe do të revokojë çdo qasje në sistem. Fshihen edhe të dhënat personale. Ky veprim nuk mund të zhbëhet.",
     "deactivateUser": "Çaktivizo përdoruesin",
     "userManagementInfrastructure": "Menaxhimi i përdoruesve",
     "manageUserAccountsAndSecurity": "Menaxhoni llogaritë e përdoruesve dhe rolet e sigurisë.",

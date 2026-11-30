@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Ieškoti naudotojų pagal vardą arba el. paštą...",
     "noUserRecordsMatchYour": "Pagal jūsų užklausą naudotojų įrašų nerasta",
     "revokeAccess": "Atšaukti prieigą?",
-    "thisWillPermanentlyDeleteS": "Naudotojo {{email}} paskyra bus visam laikui ištrinta, o visa prieiga prie sistemos – atšaukta. Asmens duomenys taip pat ištrinami kiekvienoje svetainėje, kurioje yra ši paskyra. Šio veiksmo anuliuoti negalima.",
+    "thisWillPermanentlyDeleteS": "Naudotojo {{email}} paskyra bus visam laikui ištrinta, o visa prieiga prie sistemos – atšaukta. Taip pat ištrinami asmens duomenys. Šio veiksmo anuliuoti negalima.",
     "deactivateUser": "Išjungti naudotoją",
     "userManagementInfrastructure": "Naudotojų valdymas",
     "manageUserAccountsAndSecurity": "Tvarkykite naudotojų paskyras ir saugos vaidmenis.",

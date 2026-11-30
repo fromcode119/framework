@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "이름 또는 이메일로 사용자 검색...",
     "noUserRecordsMatchYour": "검색 조건과 일치하는 사용자가 없습니다",
     "revokeAccess": "접근 권한을 취소하시겠습니까?",
-    "thisWillPermanentlyDeleteS": "{{email}} 계정이 영구적으로 삭제되고 모든 시스템 접근 권한이 취소됩니다. 이 계정이 있는 모든 사이트에서 개인 데이터도 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "thisWillPermanentlyDeleteS": "{{email}} 계정이 영구적으로 삭제되고 모든 시스템 접근 권한이 취소됩니다. 개인 데이터도 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
     "deactivateUser": "사용자 비활성화",
     "userManagementInfrastructure": "사용자 관리",
     "manageUserAccountsAndSecurity": "사용자 계정과 보안 역할을 관리합니다.",

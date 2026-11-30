@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Cuardaigh úsáideoirí de réir ainm nó ríomhphoist...",
     "noUserRecordsMatchYour": "Níl aon taifead úsáideora a mheaitseálann d'iarratas",
     "revokeAccess": "Rochtain a chúlghairm?",
-    "thisWillPermanentlyDeleteS": "Scriosfar cuntas {{email}} go buan agus cúlghairfear gach rochtain ar an gcóras. Scriosfar na sonraí pearsanta freisin ar gach suíomh a bhfuil an cuntas air. Ní féidir an gníomh seo a chealú.",
+    "thisWillPermanentlyDeleteS": "Scriosfar cuntas {{email}} go buan agus cúlghairfear gach rochtain ar an gcóras. Scriosfar na sonraí pearsanta freisin. Ní féidir an gníomh seo a chealú.",
     "deactivateUser": "Díghníomhachtaigh an tÚsáideoir",
     "userManagementInfrastructure": "Bonneagar Bainistíochta Úsáideoirí",
     "manageUserAccountsAndSecurity": "Bainistigh cuntais úsáideoirí agus róil slándála.",

@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "חיפוש משתמשים לפי שם או אימייל...",
     "noUserRecordsMatchYour": "לא נמצאו משתמשים התואמים לחיפוש",
     "revokeAccess": "לבטל את הגישה?",
-    "thisWillPermanentlyDeleteS": "פעולה זו תמחק לצמיתות את החשבון של {{email}} ותבטל את כל הגישה למערכת. הנתונים האישיים יימחקו גם בכל אתר שבו קיים החשבון. לא ניתן לבטל פעולה זו.",
+    "thisWillPermanentlyDeleteS": "פעולה זו תמחק לצמיתות את החשבון של {{email}} ותבטל את כל הגישה למערכת. גם הנתונים האישיים יימחקו. לא ניתן לבטל פעולה זו.",
     "deactivateUser": "השבתת משתמש",
     "userManagementInfrastructure": "תשתית ניהול משתמשים",
     "manageUserAccountsAndSecurity": "ניהול חשבונות משתמשים ותפקידי אבטחה.",
