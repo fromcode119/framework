@@ -100,6 +100,7 @@ export class PluginEventsCapabilities {
       },
       all: (capability: string) => CapabilityProviderRegistry.providersOf(capability),
       one: (capability: string) => CapabilityProviderRegistry.oneOf(capability),
+      list: async (capability: string) => CapabilityProviderRegistry.providersOf(capability),
     };
 
     return { hooks, events, capabilities };

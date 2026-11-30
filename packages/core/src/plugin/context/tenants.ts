@@ -100,6 +100,11 @@ export class TenantsContextProxy {
         const tenantId = RequestContextUtils.getTenantId();
         return tenantId ? new WorkspacePlanGrants(manager.db).grant(tenantId, userId, grant) : 0;
       },
+      /** Called on the SELLING site: the accounts it sold a workspace to, each once. */
+      soldWorkspaceOwners: async (): Promise<string[]> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? new WorkspacePlanGrants(manager.db).owners(tenantId) : [];
+      },
     };
   }
 }

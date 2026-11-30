@@ -50,4 +50,7 @@ export interface IPluginContextTenants {
 
   /** On a selling site: sets the plan on the workspaces it sold `userId`; null takes it back. */
   grantWorkspacePlan(userId: string, grant: IWorkspacePlanGrant | null): Promise<number>;
+
+  /** On a selling site: the accounts it sold a workspace to, so a plan change can reach all of them. */
+  soldWorkspaceOwners(): Promise<string[]>;
 }

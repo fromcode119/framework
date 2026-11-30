@@ -13,9 +13,11 @@ function fakeDb(memberships: Array<{ tenant_id: string; user_id: string }>) {
   const db: any = {
     withPlatformAdmin: (fn: () => unknown) => fn(),
     withTenant: async (id: string, fn: () => Promise<unknown>) => { const prev = scope; scope = id; try { return await fn(); } finally { scope = prev; } },
-    find: async (table: string, query: any) => (table === SystemConstants.TABLE.TENANT_MEMBERSHIPS
-      ? memberships.filter((row) => row.user_id === query.where.user_id).map((row) => ({ ...row, roles: '["admin"]', state: 'active' }))
-      : []),
+    find: async (table: string, query: any) => {
+      if (table === SystemConstants.TABLE.TENANT_MEMBERSHIPS) return memberships.filter((row) => row.user_id === query.where.user_id).map((row) => ({ ...row, roles: '["admin"]', state: 'active' }));
+      if (table === SystemConstants.TABLE.TENANTS) return [...new Set([...meta.keys()].map((k) => k.split('/')[0]))].map((id) => ({ id }));
+      return [];
+    },
     findOne: async (_t: string, where: any) => (meta.has(`${scope}/${where.key}`) ? { key: where.key, value: meta.get(`${scope}/${where.key}`) } : null),
     update: async (_t: string, where: any, patch: any) => { meta.set(`${scope}/${where.key}`, patch.value); },
     insert: async (_t: string, row: any) => { meta.set(`${scope}/${row.key}`, row.value); },
@@ -67,5 +69,15 @@ describe('WorkspacePlanGrants', () => {
       upgradeUrl: 'javascript:alert(1)',
     });
     expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '' });
+  });
+
+  it('lists each account this site sold a workspace to, once, and none another site sold', async () => {
+    const { db } = fakeDb([]);
+    await new WorkspaceSale('seller', '7').write(db, 'a');
+    await new WorkspaceSale('seller', '7').write(db, 'b');
+    await new WorkspaceSale('seller', '8').write(db, 'c');
+    await new WorkspaceSale('another-site', '9').write(db, 'd');
+    expect((await new WorkspacePlanGrants(db).owners('seller')).sort()).toEqual(['7', '8']);
+    expect(await new WorkspacePlanGrants(db).owners('')).toEqual([]);
   });
 });

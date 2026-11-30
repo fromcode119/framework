@@ -30,6 +30,25 @@ export class WorkspacePlanGrants {
     return granted;
   }
 
+  /**
+   * The accounts this site sold a workspace to, each once — so a site whose plans change can hand every
+   * owner their plan again. Read from the sale rows the platform wrote; nothing another site sold.
+   */
+  async owners(sellerSiteId: string): Promise<string[]> {
+    const seller = CoercionUtils.toString(sellerSiteId).trim();
+    if (!seller) return [];
+    // Each sale is read in its workspace's own scope, the same way `grant` reads it.
+    const tenants = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANTS, {}));
+    const owners = new Set<string>();
+    for (const tenant of tenants ?? []) {
+      const id = CoercionUtils.toString(tenant?.id).trim();
+      if (!id || id === seller) continue;
+      const sale = await WorkspaceSale.read(this.db, id);
+      if (sale?.sellerSiteId === seller) owners.add(sale.ownerUserId);
+    }
+    return [...owners];
+  }
+
   private static clean(grant: IWorkspacePlanGrant | null): IWorkspacePlanGrant | null {
     if (!grant) return null;
     const slug = CoercionUtils.toString(grant.plan?.slug).trim();
