@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.675] - 2026-11-30
+
+### Added
+
+- **tenants**: a selling site can ask its workspaces to carry a credit line ([#1703](https://github.com/fromcode119/framework/pull/1703))
+- **tenants**: sign-up on a site can create the person their own workspace ([#1700](https://github.com/fromcode119/framework/pull/1700))
+
 ## [0.2.674] - 2026-11-30
 
 ### Fixed
