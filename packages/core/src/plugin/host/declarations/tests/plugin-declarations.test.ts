@@ -25,7 +25,8 @@ describe('PluginDeclarations coverage', () => {
       const namespace = file.replace(/\.ts$/, '').replace(/-([a-z])/g, (_m, c: string) => c.toUpperCase());
       for (const match of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/^\s+(register[A-Za-z]*|extend)\s*[:(]/gm)) found.push(`${namespace}.${match[1]}`);
     }
-    const accounted = new Set([...PluginDeclarations.CALLS, ...PluginDeclarations.PERSISTED, ...OWN_KINDS, ...NOT_OFFERED_TO_ISOLATED].map(([ns, m]) => `${ns}.${m}`));
+    // A nested namespace is found by its file's name; that the nested call is really intercepted is below.
+    const accounted = new Set([...PluginDeclarations.CALLS, ...PluginDeclarations.PERSISTED, ...OWN_KINDS, ...NOT_OFFERED_TO_ISOLATED].map(([ns, m]) => `${ns.split('.')[0]}.${m}`));
     expect(found.length).toBeGreaterThan(10);
     expect(found.filter((name) => !accounted.has(name))).toEqual([]);
   });
@@ -54,6 +55,25 @@ describe('a declaration made in a plugin process', () => {
     expect(registrar.snapshot()).toEqual(sent);
     // Anything that is not a declaration is the ordinary remote call it always was.
     expect(remoteCalls).toEqual(['find:1']);
+  });
+
+  it('is recorded for a nested namespace too — personal data is declared at context.people.personalData', async () => {
+    const sent: any[] = [];
+    const registrar = new PluginGuestRegistrar({ request: async (_type: string, payload: unknown) => { sent.push(payload); return true; } } as any);
+    const declarations = new PluginGuestDeclarations((registration) => registrar.send(registration), () => 'handler-1');
+    const remoteCalls: string[] = [];
+    const people = declarations.namespace('people', {
+      personalData: { registerSource: () => remoteCalls.push('bare'), listSources: () => remoteCalls.push('list') },
+    });
+
+    await people.personalData.registerSource({ key: 'notes' });
+    await people.personalData.registerSource({ key: 'files' });
+    people.personalData.listSources();
+
+    expect(registrar.snapshot().map((r) => r.steps)).toEqual(['notes', 'files'].map((key) => [
+      { name: 'people' }, { name: 'personalData' }, { name: 'registerSource', args: [{ key }] },
+    ]));
+    expect(remoteCalls).toEqual(['list']);
   });
 
   it('keeps a function argument under a stable id, so a replayed provider still reaches the plugin', async () => {

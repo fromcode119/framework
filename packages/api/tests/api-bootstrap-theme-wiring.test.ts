@@ -11,6 +11,7 @@ const calls: string[] = [];
 const managerInstance = {
   db: null,
   setApiHost: vi.fn(),
+  scheduler: { register: vi.fn(async () => {}) },
   init: vi.fn(async () => { calls.push('manager.init'); }),
   setThemeArchiveInstaller: vi.fn(),
   setCoreArchiveInstaller: vi.fn(),

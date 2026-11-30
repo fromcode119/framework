@@ -8,6 +8,7 @@ import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/au
 import { PluginsChangedSignal } from '@api/services/plugins-changed-signal';
 import { PluginApiHost } from '@api/server/plugin-api-host';
 import { PendingSiteSeedsBoot } from '@api/services/tenants/pending-site-seeds-boot';
+import { ErasureReplayTask } from '@api/services/erasure-replay-task';
 
 export class ApiBootstrapService {
   private logger = new Logger({ namespace: 'api-bootstrap-service' });
@@ -53,9 +54,8 @@ export class ApiBootstrapService {
       );
     }
     // FIRST, before anything can resolve a core service. `CoreServices` reaches the server-only ones
-    // through a registry rather than importing them (so browser bundles stay ~47 KB lighter), and
-    // plugins hit the very first of them — `defaultPageContracts.register(...)` — inside
-    // `manager.init()` below. Registering later than this throws on plugin boot.
+    // through a registry (browser bundles stay ~47 KB lighter), and plugins hit the first of them —
+    // `defaultPageContracts.register(...)` — inside `manager.init()`. Any later throws on plugin boot.
     ServerCoreServices.register();
 
     // The database the wizard configured on a previous boot, if the environment named none. Env
@@ -262,11 +262,11 @@ export class ApiBootstrapService {
       this.logger.error('Initial plugin discovery failed. Check manifest files and permissions.', error);
     }
 
+    await ErasureReplayTask.register(manager, auth); // after the plugins: they erase their own datasets
     // Framework owns the /account route tree (built-in AccountShell), independent of any plugin.
     FrameworkAccountPageContractService.register();
 
-    // Framework owns URL redirect rules (_system_redirects, Settings → Redirects) and consults its
-    // own store through the same plugin-agnostic registry every other resolver uses.
+    // Framework owns URL redirects (Settings → Redirects), through the registry every resolver uses.
     SystemRedirectService.register((manager as any).db);
 
     const server = createServer(manager, themeManager, auth);

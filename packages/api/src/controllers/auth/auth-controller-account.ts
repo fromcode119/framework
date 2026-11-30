@@ -4,6 +4,7 @@ import { AuthControllerSession } from '@api/controllers/auth/auth-controller-ses
 import { CoercionUtils } from '@fromcode119/core';
 import { PersonalDataErasureService } from '@fromcode119/core';
 import { ReadOnlyOverrideGrantUtils } from '@api/utils/read-only-override-grant-utils';
+import { ErasureSignInLock } from '@api/services/erasure-sign-in-lock';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
 
@@ -141,13 +142,12 @@ export class AuthControllerAccount extends AuthControllerSession {
     // anonymised; and until the policy moved into core it still ran on declared defaults while a DSAR
     // ran on the operator's choices. No override is passed: a subject may not elect their own
     // retention.
-    const results = await erasure.eraseAll(subject);
+    const results = await erasure.eraseAll(subject, { signInLocked: true });
     const account = results[PersonalDataErasureService.ACCOUNT_ID];
 
     // Sign-in is locked either way: the person asked to be gone from this site, and a live password
     // on a retained account is not what they asked for.
-    const lockedHash = await this.auth.hashPassword(`deleted-${userId}-${Math.random().toString(36).slice(2)}`);
-    await this.db.update(SystemConstants.TABLE.USERS, { id: userId }, { password: lockedHash, updatedAt: new Date() });
+    await ErasureSignInLock.lock(this.db, this.auth, userId);
     await this.revokeAllSessionsForUser(userId);
     await this.manager.writeLog('INFO', `Account self-deleted for user ${userId}`, 'system', { userId, ip: NetworkAddressUtils.resolveClientIp(req) }).catch(() => {});
 

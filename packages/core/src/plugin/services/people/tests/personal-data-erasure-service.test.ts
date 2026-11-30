@@ -6,6 +6,12 @@ import { SystemConstants } from '@core/constants/system.constants';
 
 const SUBJECT = { email: 'subject@example.invalid', userId: 7, personId: 3 };
 
+// `eraseAll` writes the erasure down; these tests are not about that file and must not create it. A
+// module mock, because the suites below restore every spy between tests.
+vi.mock('@core/plugin/services/people/replay/erasure-ledger', () => ({
+  ErasureLedger: class { append(): void {} },
+}));
+
 const makeDb = (tables: Record<string, any[]>) => {
   const db: any = {
     tables,
@@ -17,6 +23,7 @@ const makeDb = (tables: Record<string, any[]>) => {
       const where = opts?.where ?? {};
       return (tables[table] ?? []).filter((row) => Object.entries(where).every(([k, v]) => String(row[k]) === String(v)));
     }),
+    insert: vi.fn(async (table: string, row: any) => { (tables[table] ??= []).push(row); }),
     update: vi.fn(async (table: string, where: any, patch: any) => {
       for (const row of tables[table] ?? []) {
         if (Object.entries(where).every(([k, v]) => String(row[k]) === String(v))) Object.assign(row, patch);

@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantMode } from '@core/tenant/tenant-mode';
+import { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
 import { PeopleContextProxy } from '@core/plugin/context/people';
 
 /**
@@ -45,6 +46,8 @@ function setup(options: { users?: any[]; people?: any[]; memberships?: any[]; gr
   return { personalData: (people$ as any).personalData, db, audit, security };
 }
 
+// An allowed erasure is written down; these tests are about who may run one, and must not create the file.
+beforeEach(() => { vi.spyOn(ErasureLedger.prototype, 'append').mockImplementation(() => undefined); });
 afterEach(() => TenantMode.reset());
 
 describe('context.people.personalData erasure', () => {

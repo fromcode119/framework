@@ -27,6 +27,32 @@ Compatibility is strict:
 - Plugin backups restore only to `plugin:<same-slug>`.
 - Theme backups restore only to `theme:<same-slug>`.
 
+## Deleted Accounts After A Restore
+
+A backup taken before an account was deleted still holds it. Every erasure (a self-delete, or a data
+subject request) is therefore also written to `data/erasure-ledger.jsonl`: ids, dates and strategy names
+only. It is a file outside the database, so restoring a database does not take it back in time.
+
+After restoring a backup:
+
+1. BEFORE overwriting the server's files, keep a copy of `data/erasure-ledger.jsonl`. If the server is
+   gone, take the file from the NEWEST backup, even when you restore an older one.
+2. Restore, and start the platform.
+3. Hand the newest list to the api and wait for it to finish:
+
+```bash
+docker compose exec api node packages/api/dist/cli/erasure-replay.js --ledger /app/data/erasure-ledger.newest.jsonl --execute
+```
+
+Without `--execute` the command only lists what is outstanding. It exits non-zero while any erasure is
+still not applied. The api applies the ledger itself (scheduled task `erasure-replay`, every minute), so
+plugin data and files are erased by the same code as the first time. A restore made from the admin keeps
+the ledger by itself.
+
+Limits: a request that matched no account and no person record (an email address alone) cannot be
+recorded without storing the address, and an account an administrator removed with "Delete user" is not
+an erasure and is not recorded.
+
 ## Backup Permissions
 
 The following permissions are seeded by migration version `7`:

@@ -272,7 +272,7 @@ export class PeopleContextProxy {
          */
         eraseAll: async (subject: any, options?: { overrides?: IPersonalDataChoiceMap; actor?: string }) => {
           await gate.forErasure(subject);
-          return personalDataService.eraseAll(subject, options);
+          return personalDataService.eraseAll(subject, { overrides: options?.overrides, actor: options?.actor });
         },
 
         /**

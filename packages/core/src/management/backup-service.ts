@@ -9,6 +9,7 @@ import { SafeArchive } from '@core/security/safe-archive';
 import type { ICreateSystemBackupOptions } from '@core/management/interfaces/create-system-backup-options.interface';
 import type { ICreateSystemBackupResult } from '@core/management/interfaces/create-system-backup-result.interface';
 import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum';
+import { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
 import { BackupArchivePathService } from '@core/management/helpers/backup-archive-path-service';
 import { SystemBackupHelper } from '@core/management/helpers/system-backup-helper';
 
@@ -86,11 +87,15 @@ export class BackupService {
         fs.mkdirSync(extractionDirectory, { recursive: true });
     }
 
-    // Extraction will overwrite existing files
+    // Extraction will overwrite existing files — including the erasure ledger, with an older copy. The
+    // erasures made since that backup are put back, so they are applied to the restored data again.
+    const ledger = new ErasureLedger();
+    const erasures = ledger.read();
     await tar.extract({
       file: backupPath,
       cwd: extractionDirectory,
     });
+    ledger.merge(erasures);
   }
 
   /**

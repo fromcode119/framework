@@ -18,7 +18,7 @@ import { PluginRemoteCallRoot } from '@core/plugin/host/enums/plugin-remote-call
  * appears on the plugin context without being listed here or there.
  */
 export class PluginDeclarations {
-  /** `[namespace, method]` on the plugin context. */
+  /** `[namespace, method]` on the plugin context; a dotted namespace is a nested one. */
   static readonly CALLS: ReadonlyArray<readonly [string, string]> = [
     ['collections', 'register'],
     // Adding fields to ANOTHER plugin's collection lives only in the api's memory too. Unlisted, an api
@@ -41,7 +41,9 @@ export class PluginDeclarations {
     ['integrations', 'registerProvider'],
     ['sms', 'registerProvider'],
     ['ui', 'registerHeadInjection'],
-    ['people', 'registerSource'],
+    // NESTED, and named in full. Listed as `people.registerSource` it matched no call: an api that took
+    // over running plugin processes knew no plugin's personal data, and an erasure left all of it behind.
+    ['people.personalData', 'registerSource'],
     ['platform', 'registerSettings'],
     ['platform', 'onDelivery'],
   ];
