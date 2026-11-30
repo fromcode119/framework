@@ -44,6 +44,8 @@ export class LucideLazyLoader {
   /** The one bundled component factory — lucide's own, so every icon renders exactly as `lucide-react` would. */
   private static readonly build: (iconName: string, iconNode: IconNode) => React.ComponentType<any> = createLucideIcon;
   private static readonly kebabNames: readonly string[] = lucideIconNames.names;
+  /** Former icon names → the current one, which is what lucide draws and stamps on the svg. */
+  private static readonly aliases: Readonly<Record<string, string>> = lucideIconNames.aliases;
   private static readonly resolved = new Map<string, React.ComponentType<any>>();
   private static readonly inFlight = new Map<string, Promise<void>>();
   private static readonly listeners = new Set<() => void>();
@@ -156,9 +158,10 @@ export class LucideLazyLoader {
     const index = new Map<string, string>();
     LucideLazyLoader.kebabNames.forEach((kebab) => {
       const pascal = LucideLazyLoader.toPascalCase(kebab);
-      index.set(pascal, kebab);
-      index.set(`${pascal}Icon`, kebab);
-      index.set(`Lucide${pascal}`, kebab);
+      const current = LucideLazyLoader.aliases[kebab] ?? kebab;
+      index.set(pascal, current);
+      index.set(`${pascal}Icon`, current);
+      index.set(`Lucide${pascal}`, current);
     });
 
     LucideLazyLoader.nameToKebabCache = index;

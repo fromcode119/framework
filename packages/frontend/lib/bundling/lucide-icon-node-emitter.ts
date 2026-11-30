@@ -59,9 +59,29 @@ export class LucideIconNodeEmitter {
     return path.join(LucideIconNodeEmitter.iconsDir(publicDir), version);
   }
 
-  /** The names file content: the installed version plus every kebab icon key, in lucide's own order. */
-  static namesDocument(version: string, names: string[]): string {
-    return `${JSON.stringify({ lucideReact: version, names }, null, 2)}\n`;
+  /** The names file content: the installed version, every kebab icon key in lucide's own order, and the former names. */
+  static namesDocument(version: string, names: string[], aliases: Record<string, string>): string {
+    return `${JSON.stringify({ lucideReact: version, names, aliases }, null, 2)}\n`;
+  }
+
+  /**
+   * The keys that are a FORMER name of another icon (`loader-2` → `loader-circle`). Lucide's server render stamps the
+   * current key on the svg whichever name was imported, so the browser has to load and draw the current one too.
+   * `icons` holds each key with the display name of the component lucide ships for it.
+   */
+  static aliases(icons: ReadonlyArray<{ kebab: string; displayName: string }>): Record<string, string> {
+    const byPascal = new Map(icons.map(({ kebab }) => [LucideIconNodeEmitter.pascalCase(kebab), kebab]));
+    const out: Record<string, string> = {};
+    for (const { kebab, displayName } of icons) {
+      const current = byPascal.get(displayName);
+      if (!current) throw new Error(`lucide icon "${kebab}" draws "${displayName}", which no icon key spells`);
+      if (current !== kebab) out[kebab] = current;
+    }
+    return out;
+  }
+
+  private static pascalCase(kebab: string): string {
+    return kebab.split('-').map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1)).join('');
   }
 
   /** One data module: the icon node as JSON, nothing else. */
@@ -79,7 +99,7 @@ export class LucideIconNodeEmitter {
     // module that exported it twice would not parse.
     const names = new Set<string>();
     for (const kebab of kebabs) {
-      const pascal = kebab.split('-').map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1)).join('');
+      const pascal = LucideIconNodeEmitter.pascalCase(kebab);
       names.add(pascal);
       names.add(`${pascal}Icon`);
       names.add(`Lucide${pascal}`);
@@ -102,14 +122,14 @@ export class LucideIconNodeEmitter {
     return [RuntimeHostModule.IMPORT, `const __fcLucide = ${RuntimeHostModule.expr('lucide-react')};`, ...lines, 'export default __fcLucide;', ''].join('\n');
   }
 
-  /** Every `[kebab, iconNode]` pair, by importing each icon module lucide ships and reading its `__iconNode`. */
-  static async collect(): Promise<Array<[string, unknown]>> {
-    const table = (await import(LucideIconNodeEmitter.TABLE_MODULE)).default as Record<string, () => Promise<{ __iconNode?: unknown }>>;
-    const out: Array<[string, unknown]> = [];
+  /** Every `[kebab, iconNode, displayName]`, by importing each icon module lucide ships and reading its `__iconNode`. */
+  static async collect(): Promise<Array<[string, unknown, string]>> {
+    const table = (await import(LucideIconNodeEmitter.TABLE_MODULE)).default as Record<string, () => Promise<{ __iconNode?: unknown; default?: { displayName?: string } }>>;
+    const out: Array<[string, unknown, string]> = [];
     for (const [kebab, load] of Object.entries(table)) {
       const mod = await load();
       if (!Array.isArray(mod.__iconNode)) throw new Error(`lucide icon "${kebab}" exports no __iconNode`);
-      out.push([kebab, mod.__iconNode]);
+      out.push([kebab, mod.__iconNode, String(mod.default?.displayName ?? '')]);
     }
     return out;
   }
@@ -138,7 +158,8 @@ export class LucideIconNodeEmitter {
       dirs.push(dir);
     }
     mkdirSync(path.dirname(namesFile), { recursive: true });
-    writeFileSync(namesFile, LucideIconNodeEmitter.namesDocument(version, icons.map(([kebab]) => kebab)), 'utf8');
+    const aliases = LucideIconNodeEmitter.aliases(icons.map(([kebab, , displayName]) => ({ kebab, displayName })));
+    writeFileSync(namesFile, LucideIconNodeEmitter.namesDocument(version, icons.map(([kebab]) => kebab), aliases), 'utf8');
     return { version, count: icons.length, dirs };
   }
 }
