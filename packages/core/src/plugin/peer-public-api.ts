@@ -31,7 +31,12 @@ export class PeerPublicApi {
       if (!visible(property)) return undefined;
       const value: unknown = Reflect.get(real, property);
       if (value === real) return undefined;
-      return typeof value === 'function' ? (...args: unknown[]) => Reflect.apply(value, real, args) : value;
+      if (typeof value !== 'function') return value;
+      // Asked again at the CALL: a method taken hold of before its dataset was declared stays taken hold of.
+      return (...args: unknown[]) => {
+        if (!visible(property)) throw new Error(`"${String(property)}" of plugin "${pluginSlug}" is not callable by another plugin`);
+        return Reflect.apply(value, real, args);
+      };
     };
     return new Proxy(Object.create(null) as Record<string, unknown>, {
       get: (_shell, property) => read(property),

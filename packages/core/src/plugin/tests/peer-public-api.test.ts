@@ -42,6 +42,7 @@ describe('what another plugin sees of a public API', () => {
 
   it('withholds the personal-data handlers from peers, and not from the platform', () => {
     const peer = new PluginsManagerResolver(plugins, true).resolve('example', 'notes') as any;
+    const heldEarly = peer.removeAbout;
     // Declared AFTER the peer took hold of the API: it is withheld all the same.
     PersonalDataRegistry.register(
       { namespace: 'example', pluginSlug: 'notes', key: 'rows', label: 'Rows', fields: [], strategies: ['delete'],
@@ -51,6 +52,7 @@ describe('what another plugin sees of a public API', () => {
 
     expect(peer.list()).toEqual(['a']);
     expect(peer.removeAbout).toBeUndefined();
+    expect(() => heldEarly()).toThrow(/not callable by another plugin/);
     expect(peer.readAbout).toBeUndefined();
     expect('removeAbout' in peer).toBe(false);
     // No other way in: not through descriptors, the key list, the prototype, or by replacing a member.
