@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Căutați utilizatori după nume sau e-mail...",
     "noUserRecordsMatchYour": "Niciun utilizator nu corespunde căutării",
     "revokeAccess": "Revocați accesul?",
-    "thisWillPermanentlyDeleteS": "Contul {{email}} va fi șters definitiv și tot accesul la sistem va fi revocat. Această acțiune nu poate fi anulată.",
+    "thisWillPermanentlyDeleteS": "Contul {{email}} va fi șters definitiv și tot accesul la sistem va fi revocat. Datele personale vor fi șterse și de pe fiecare site care are acest cont. Această acțiune nu poate fi anulată.",
     "deactivateUser": "Dezactivează utilizatorul",
     "userManagementInfrastructure": "Gestionarea utilizatorilor",
     "manageUserAccountsAndSecurity": "Gestionați conturile de utilizator și rolurile de securitate.",

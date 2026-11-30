@@ -16,6 +16,7 @@ import type { IPersonalDataPolicyRow } from '@core/plugin/services/people/interf
 import type { IPersonalDataPolicyTarget } from '@core/plugin/services/people/interfaces/personal-data-policy-target.interface';
 import type { IPersonalDataStrategyChoice } from '@core/plugin/services/people/interfaces/personal-data-strategy-choice.interface';
 import { PersonalDataEraser } from '@core/plugin/services/people/personal-data-eraser';
+import { PersonalDataPlatformDatasets } from '@core/plugin/services/people/personal-data-platform-datasets';
 import { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
 import { ErasureRecorder } from '@core/plugin/services/people/replay/erasure-recorder';
 
@@ -48,8 +49,6 @@ export class PersonalDataErasureService {
   /** @see PersonalDataEraser.TOMBSTONE */
   static readonly TOMBSTONE = PersonalDataEraser.TOMBSTONE;
 
-  private static readonly DELETE = PersonalDataStrategy.DELETE.value;
-  private static readonly ANONYMISE = PersonalDataStrategy.ANONYMISE.value;
   private static readonly RETAIN = PersonalDataStrategy.RETAIN.value;
 
   /** What the framework's own datasets are addressed as, wherever a policy is keyed `slug:dataset`. */
@@ -78,37 +77,9 @@ export class PersonalDataErasureService {
     this.eraser = new PersonalDataEraser(db, this.reader, this.journals);
   }
 
-  /**
-   * The datasets the framework holds, as DESCRIPTORS a compliance plugin can report on.
-   *
-   * Each declares only the strategies it can honestly honour. `audit-log` offers no `delete`: it is
-   * the security record and this platform's EU AI Act Art. 12 store, and a row removed from it is
-   * evidence destroyed. `sessions` offers no `anonymise`: an anonymised session is still a live
-   * credential.
-   */
+  /** @see PersonalDataPlatformDatasets.list */
   listDatasets(): IPersonalDataDataset[] {
-    return [
-      { key: PersonalDataDatasetKey.ACCOUNT.value, label: 'Platform account', fields: ['email', 'username', 'firstName', 'lastName'],
-        strategies: [PersonalDataErasureService.ANONYMISE, PersonalDataErasureService.RETAIN],
-        defaultStrategy: PersonalDataErasureService.ANONYMISE },
-      { key: PersonalDataDatasetKey.PERSON.value, label: 'Person record, addresses, relationships and person fields', fields: ['email', 'phone', 'firstName', 'lastName', 'address', 'personFields'],
-        strategies: [PersonalDataErasureService.DELETE, PersonalDataErasureService.ANONYMISE],
-        defaultStrategy: PersonalDataErasureService.DELETE },
-      { key: PersonalDataDatasetKey.SESSIONS.value, label: 'Sign-in sessions', fields: ['ipAddress', 'userAgent'],
-        strategies: [PersonalDataErasureService.DELETE], defaultStrategy: PersonalDataErasureService.DELETE },
-      { key: PersonalDataDatasetKey.ROLES.value, label: 'Site membership and roles', fields: ['roles'],
-        strategies: [PersonalDataErasureService.DELETE], defaultStrategy: PersonalDataErasureService.DELETE },
-      { key: PersonalDataDatasetKey.RECORD_VERSIONS.value, label: 'Edit history of the subject\'s own records', fields: ['versionData'],
-        strategies: [PersonalDataErasureService.DELETE], defaultStrategy: PersonalDataErasureService.DELETE },
-      { key: PersonalDataDatasetKey.AUDIT_LOG.value, label: 'Audit trail', fields: ['metadata.userId', 'metadata.email', 'metadata.ip'],
-        strategies: [PersonalDataErasureService.ANONYMISE, PersonalDataErasureService.RETAIN],
-        defaultStrategy: PersonalDataErasureService.ANONYMISE },
-      { key: PersonalDataDatasetKey.SYSTEM_LOG.value, label: 'System log', fields: ['context.userId', 'context.email', 'context.ip', 'message'],
-        strategies: [PersonalDataErasureService.ANONYMISE, PersonalDataErasureService.RETAIN],
-        defaultStrategy: PersonalDataErasureService.ANONYMISE },
-      { key: PersonalDataDatasetKey.EMAIL_LOG.value, label: 'Emails sent to the subject', fields: ['toAddress', 'subject', 'html', 'text'],
-        strategies: [PersonalDataErasureService.DELETE, PersonalDataErasureService.RETAIN], defaultStrategy: PersonalDataErasureService.DELETE },
-    ];
+    return PersonalDataPlatformDatasets.list();
   }
 
   async exportDataset(key: string, subject: IPersonalDataSubject): Promise<Record<string, unknown>[]> {

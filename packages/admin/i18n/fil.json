@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Maghanap ng user ayon sa pangalan o email...",
     "noUserRecordsMatchYour": "Walang user record na tumutugma sa iyong query",
     "revokeAccess": "Bawiin ang Access?",
-    "thisWillPermanentlyDeleteS": "Permanenteng buburahin nito ang account ni {{email}} at babawiin ang lahat ng access sa system. Hindi na ito maaaring bawiin.",
+    "thisWillPermanentlyDeleteS": "Permanenteng buburahin nito ang account ni {{email}} at babawiin ang lahat ng access sa system. Buburahin din ang personal na data sa bawat site na may ganitong account. Hindi na ito maaaring bawiin.",
     "deactivateUser": "I-deactivate ang User",
     "userManagementInfrastructure": "Imprastraktura ng Pamamahala ng User",
     "manageUserAccountsAndSecurity": "Pamahalaan ang mga user account at mga security role.",

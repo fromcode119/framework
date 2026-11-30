@@ -149,7 +149,8 @@ export class AuthControllerAccount extends AuthControllerSession {
     // on a retained account is not what they asked for.
     await ErasureSignInLock.lock(this.db, this.auth, userId);
     await this.revokeAllSessionsForUser(userId);
-    await this.manager.writeLog('INFO', `Account self-deleted for user ${userId}`, 'system', { userId, ip: NetworkAddressUtils.resolveClientIp(req) }).catch(() => {});
+    // No address or client IP: this line is written AFTER the journals were anonymised.
+    await this.manager.writeLog('INFO', `Account self-deleted for user ${userId}`, 'system', { userId }).catch(() => {});
 
     // An account is kept for two different reasons and the subject must be told which. `retained > 0`
     // only ever means "shared with another site"; a RETAIN strategy keeps the row and reports zero of

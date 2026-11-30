@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Hae käyttäjiä nimellä tai sähköpostilla...",
     "noUserRecordsMatchYour": "Hakuasi vastaavia käyttäjiä ei löytynyt",
     "revokeAccess": "Peruutetaanko käyttöoikeus?",
-    "thisWillPermanentlyDeleteS": "Tämä poistaa käyttäjän {{email}} tilin pysyvästi ja peruuttaa kaikki järjestelmän käyttöoikeudet. Toimintoa ei voi kumota.",
+    "thisWillPermanentlyDeleteS": "Tämä poistaa käyttäjän {{email}} tilin pysyvästi ja peruuttaa kaikki järjestelmän käyttöoikeudet. Myös henkilötiedot poistetaan jokaiselta sivustolta, jolla tili on. Toimintoa ei voi kumota.",
     "deactivateUser": "Poista käyttäjä käytöstä",
     "userManagementInfrastructure": "Käyttäjähallinta",
     "manageUserAccountsAndSecurity": "Hallitse käyttäjätilejä ja suojausrooleja.",

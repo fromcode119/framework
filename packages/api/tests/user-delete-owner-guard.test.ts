@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { AccountRemoval } from '@fromcode119/core';
 import { UserManagementService } from '@api/services/user-management-service';
 
 /**
@@ -40,8 +41,18 @@ describe('UserManagementService.deleteUser — platform owner', () => {
     expect(db.deleted).toEqual([]);
   });
 
-  it('deletes an ordinary admin', async () => {
+  it('deletes an ordinary admin, erasing their data before the account row goes', async () => {
+    const erase = vi.spyOn(AccountRemoval.prototype, 'erase').mockImplementation(async () => {
+      expect(db.deleted).toEqual([]);
+    });
     await expect(service.deleteUser(7)).resolves.toBe(true);
+    expect(erase).toHaveBeenCalledWith(7);
     expect(db.deleted).toEqual([{ id: 7 }]);
+  });
+
+  it('keeps the account when its data could not be erased', async () => {
+    vi.spyOn(AccountRemoval.prototype, 'erase').mockRejectedValue(new Error('not erased'));
+    await expect(service.deleteUser(7)).rejects.toThrow('not erased');
+    expect(db.deleted).toEqual([]);
   });
 });

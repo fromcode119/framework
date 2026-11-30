@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Benutzer nach Name oder E-Mail suchen...",
     "noUserRecordsMatchYour": "Keine Benutzer entsprechen Ihrer Suche",
     "revokeAccess": "Zugriff entziehen?",
-    "thisWillPermanentlyDeleteS": "Dadurch wird das Konto von {{email}} dauerhaft gelöscht und jeglicher Systemzugriff entzogen. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "thisWillPermanentlyDeleteS": "Dadurch wird das Konto von {{email}} dauerhaft gelöscht und jeglicher Systemzugriff entzogen. Außerdem werden die personenbezogenen Daten auf jeder Website gelöscht, zu der dieses Konto gehört. Diese Aktion kann nicht rückgängig gemacht werden.",
     "deactivateUser": "Benutzer deaktivieren",
     "userManagementInfrastructure": "Benutzerverwaltung",
     "manageUserAccountsAndSecurity": "Verwalten Sie Benutzerkonten und Sicherheitsrollen.",

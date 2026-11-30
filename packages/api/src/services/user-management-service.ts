@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import { IDatabaseManager, Schema, SqlTable } from '@fromcode119/database';
 import { AuthManager } from '@fromcode119/auth';
-import { PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformOwnershipError, TenantMembershipService, RequestContextUtils } from '@fromcode119/core';
+import { PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformOwnershipError, TenantMembershipService, RequestContextUtils, AccountRemoval } from '@fromcode119/core';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SystemConstants } from '@fromcode119/core';
 import { RoleManagementService } from '@api/services/role-management-service';
@@ -198,6 +198,8 @@ export class UserManagementService {
       // state it is in, and transferring the seat is what resolves it.
       throw new PlatformOwnershipError(409, 'The platform owner cannot be deleted. Transfer ownership first, then delete the account.');
     }
+
+    await new AccountRemoval(this.db).erase(id);
 
     // Unlink any unified `people` row from this user BEFORE deleting it, so the person record does not
     // dangle on a now-deleted user id. A stale link is what blocks recreating the same person/partner

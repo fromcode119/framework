@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Szukaj użytkowników według nazwy lub adresu e-mail...",
     "noUserRecordsMatchYour": "Brak użytkowników pasujących do zapytania",
     "revokeAccess": "Odebrać dostęp?",
-    "thisWillPermanentlyDeleteS": "Spowoduje to trwałe usunięcie konta {{email}} i odebranie całego dostępu do systemu. Tej operacji nie można cofnąć.",
+    "thisWillPermanentlyDeleteS": "Spowoduje to trwałe usunięcie konta {{email}} i odebranie całego dostępu do systemu. Dane osobowe zostaną też usunięte w każdej witrynie, w której jest to konto. Tej operacji nie można cofnąć.",
     "deactivateUser": "Dezaktywuj użytkownika",
     "userManagementInfrastructure": "Zarządzanie użytkownikami",
     "manageUserAccountsAndSecurity": "Zarządzaj kontami użytkowników i rolami zabezpieczeń.",

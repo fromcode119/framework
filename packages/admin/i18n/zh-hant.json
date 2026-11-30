@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "依名稱或電子郵件搜尋使用者...",
     "noUserRecordsMatchYour": "沒有符合查詢條件的使用者記錄",
     "revokeAccess": "要撤銷存取權嗎？",
-    "thisWillPermanentlyDeleteS": "這將永久刪除 {{email}} 的帳號，並撤銷所有系統存取權。此動作無法復原。",
+    "thisWillPermanentlyDeleteS": "這將永久刪除 {{email}} 的帳號，並撤銷所有系統存取權。該帳戶所在的每個網站上的個人資料也會一併清除。此動作無法復原。",
     "deactivateUser": "停用使用者",
     "userManagementInfrastructure": "使用者管理架構",
     "manageUserAccountsAndSecurity": "管理使用者帳號與安全角色。",

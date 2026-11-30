@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Meklēt lietotājus pēc vārda vai e-pasta...",
     "noUserRecordsMatchYour": "Neviens lietotāju ieraksts neatbilst jūsu vaicājumam",
     "revokeAccess": "Atsaukt piekļuvi?",
-    "thisWillPermanentlyDeleteS": "Tiks neatgriezeniski dzēsts lietotāja {{email}} konts un atsaukta visa piekļuve sistēmai. Šo darbību nevar atsaukt.",
+    "thisWillPermanentlyDeleteS": "Tiks neatgriezeniski dzēsts lietotāja {{email}} konts un atsaukta visa piekļuve sistēmai. Personas dati tiek dzēsti arī katrā vietnē, kurā ir šis konts. Šo darbību nevar atsaukt.",
     "deactivateUser": "Deaktivizēt lietotāju",
     "userManagementInfrastructure": "Lietotāju pārvaldības infrastruktūra",
     "manageUserAccountsAndSecurity": "Pārvaldiet lietotāju kontus un drošības lomas.",

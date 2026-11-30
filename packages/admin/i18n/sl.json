@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Iščite uporabnike po imenu ali e-pošti ...",
     "noUserRecordsMatchYour": "Nobeden uporabnik ne ustreza vaši poizvedbi",
     "revokeAccess": "Odvzamem dostop?",
-    "thisWillPermanentlyDeleteS": "S tem boste trajno izbrisali račun {{email}} in odvzeli ves dostop do sistema. Tega dejanja ni mogoče razveljaviti.",
+    "thisWillPermanentlyDeleteS": "S tem boste trajno izbrisali račun {{email}} in odvzeli ves dostop do sistema. Osebni podatki se izbrišejo tudi na vsakem mestu, kjer je ta račun. Tega dejanja ni mogoče razveljaviti.",
     "deactivateUser": "Deaktiviraj uporabnika",
     "userManagementInfrastructure": "Upravljanje uporabnikov",
     "manageUserAccountsAndSecurity": "Upravljajte uporabniške račune in varnostne vloge.",

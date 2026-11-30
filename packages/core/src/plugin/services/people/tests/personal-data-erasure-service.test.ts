@@ -442,7 +442,7 @@ describe('PersonalDataErasureService.exportAll — the export door cannot drift 
 
     const platform = datasets.filter((d: any) => d.plugin === 'platform').map((d: any) => d.dataset);
     expect(platform).toEqual([
-      'account', 'person', 'sessions', 'roles', 'record-versions', 'audit-log', 'system-log', 'email-log',
+      'account', 'person', 'sessions', 'sign-in-records', 'roles', 'record-versions', 'audit-log', 'system-log', 'email-log',
     ]);
   });
 

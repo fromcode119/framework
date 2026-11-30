@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Tìm người dùng theo tên hoặc email...",
     "noUserRecordsMatchYour": "Không có người dùng nào khớp với truy vấn",
     "revokeAccess": "Thu hồi quyền truy cập?",
-    "thisWillPermanentlyDeleteS": "Thao tác này sẽ xóa vĩnh viễn tài khoản của {{email}} và thu hồi mọi quyền truy cập hệ thống. Không thể hoàn tác thao tác này.",
+    "thisWillPermanentlyDeleteS": "Thao tác này sẽ xóa vĩnh viễn tài khoản của {{email}} và thu hồi mọi quyền truy cập hệ thống. Dữ liệu cá nhân cũng bị xóa trên mọi trang web có tài khoản này. Không thể hoàn tác thao tác này.",
     "deactivateUser": "Vô hiệu hóa người dùng",
     "userManagementInfrastructure": "Quản lý người dùng",
     "manageUserAccountsAndSecurity": "Quản lý tài khoản người dùng và vai trò bảo mật.",
