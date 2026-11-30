@@ -1,0 +1,45 @@
+import { SystemConstants } from '@core/constants/system.constants';
+import { CoercionUtils } from '@core/utils/coercion-utils';
+import { TenantMembership } from '@core/tenant/tenant-membership';
+import { WorkspaceSale } from '@core/tenant/workspace-sale';
+import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+
+/**
+ * A selling site setting the plan on the workspaces it sold.
+ *
+ * Reaches only workspaces whose recorded seller IS the calling site and whose recorded owner is the
+ * account named: a site can change what it sold, never another site's workspace, never one made by hand.
+ */
+export class WorkspacePlanGrants {
+  constructor(private readonly db: any) {}
+
+  /** Sets (or, with null, takes back) the plan on every workspace this site sold this account. Returns how many. */
+  async grant(sellerSiteId: string, userId: string, grant: IWorkspacePlanGrant | null): Promise<number> {
+    const seller = CoercionUtils.toString(sellerSiteId).trim();
+    const owner = CoercionUtils.toString(userId).trim();
+    if (!seller || !owner) return 0;
+    const memberships = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: owner } }));
+    let granted = 0;
+    for (const membership of (memberships ?? []).map((row: any) => TenantMembership.from(row))) {
+      if (!membership.isActive || membership.tenantId === seller) continue;
+      const sale = await WorkspaceSale.read(this.db, membership.tenantId);
+      if (!sale || sale.sellerSiteId !== seller || sale.ownerUserId !== owner) continue;
+      await WorkspaceSale.writePlan(this.db, membership.tenantId, WorkspacePlanGrants.clean(grant));
+      granted++;
+    }
+    return granted;
+  }
+
+  private static clean(grant: IWorkspacePlanGrant | null): IWorkspacePlanGrant | null {
+    if (!grant) return null;
+    const slug = CoercionUtils.toString(grant.plan?.slug).trim();
+    if (!slug) return null;
+    const limits: Record<string, number> = {};
+    for (const [key, amount] of Object.entries(CoercionUtils.toObject(grant.limits))) {
+      const number = Number(amount);
+      if (/^[a-z0-9-]+:[A-Za-z0-9_-]+$/.test(key) && Number.isFinite(number) && number >= 0) limits[key] = Math.floor(number);
+    }
+    const upgradeUrl = CoercionUtils.toString(grant.upgradeUrl).trim();
+    return { plan: { slug, name: CoercionUtils.toString(grant.plan?.name).trim() }, limits, upgradeUrl: /^https?:\/\//.test(upgradeUrl) ? upgradeUrl : '' };
+  }
+}

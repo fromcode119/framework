@@ -3,6 +3,9 @@ import { PluginSitesForEach } from '@core/plugin/tenant/plugin-sites-for-each';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
+import { WorkspaceSale } from '@core/tenant/workspace-sale';
+import { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
+import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
@@ -80,6 +83,23 @@ export class TenantsContextProxy {
        * a query. Scoping is the framework's job and happens whether or not a plugin asks.
        */
       isMultiSite: async (): Promise<boolean> => TenantMode.isEnabled(),
+      /**
+       * The plan the site that sold THIS workspace grants it — its limits and where to upgrade — or null
+       * when nobody sold it (a site, or a workspace made by hand) or its seller has granted no plan.
+       * Null means no plan applies: a plugin enforces only the limits a plan actually sets.
+       */
+      workspacePlan: async (): Promise<IWorkspacePlanGrant | null> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? WorkspaceSale.readPlan(manager.db, tenantId) : null;
+      },
+      /**
+       * Called on the SELLING site: sets the plan on every workspace this site sold the account `userId`
+       * (null takes it back). Reaches no workspace another site sold. Returns how many it set.
+       */
+      grantWorkspacePlan: async (userId: string, grant: IWorkspacePlanGrant | null): Promise<number> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? new WorkspacePlanGrants(manager.db).grant(tenantId, userId, grant) : 0;
+      },
     };
   }
 }

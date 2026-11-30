@@ -1,5 +1,5 @@
 import type { IDatabaseManager } from '@fromcode119/database';
-import { CoercionUtils, StringUtils, TenantRegistryService, TenantResolverService } from '@fromcode119/core';
+import { CoercionUtils, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
 import type { PluginManager } from '@fromcode119/core';
 import type { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
@@ -41,10 +41,12 @@ export class SelfServeWorkspaceService {
     const taken = await this.takenNames();
     const slug = SelfServeWorkspaceService.freeLabel(SelfServeWorkspaceService.baseLabel(input.name, input.email), offer.domain, taken);
     const host = `${slug}.${offer.domain}`;
-    await this.tenants.create(
+    const created = await this.tenants.create(
       { slug, primaryHost: host, kind: 'workspace', preset: offer.preset, adminEmail: input.email },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
     );
+    // Who sold it and to whom: what lets the selling site set this workspace's plan later.
+    await new WorkspaceSale(input.siteId, input.userId).write(this.db, created.tenant.id);
     return { slug, host };
   }
 
