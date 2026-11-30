@@ -3,6 +3,7 @@ import { TenantMode } from '@core/tenant/tenant-mode';
 import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantMembershipService } from '@core/tenant/tenant-membership-service';
+import { AccountSecurityRows } from '@core/security/account-security-rows';
 
 /**
  * The auth surface handed to a plugin.
@@ -100,7 +101,7 @@ export class AuthContextProxy {
     const userId = String(user?.id ?? '').trim();
     if (!userId || !db) return null;
     try {
-      const row = await db.findOne(SystemConstants.TABLE.META, { key: `user:${userId}:2fa_enabled` });
+      const row = await AccountSecurityRows.read(db, `user:${userId}:2fa_enabled`);
       return row?.value === 'true';
     } catch {
       return null;

@@ -1,11 +1,11 @@
 import type { FrameworkEmailSender } from '@fromcode119/core';
-import { ApplicationUrlUtils, EmailLogoUrl, FrameworkEmailSenderService, LocalizationUtils, Logger, SystemConstants, SecretService } from '@fromcode119/core';
+import { AccountSecurityRows, ApplicationUrlUtils, EmailLogoUrl, FrameworkEmailSenderService, LocalizationUtils, Logger, SystemConstants, SecretService } from '@fromcode119/core';
 import { SecurityNotificationEmailTemplate } from '@api/controllers/auth/email-templates/security-notification-email-template';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 import { AuthUtils } from '@api/utils/auth';
 import { Schema } from '@fromcode119/database';
-import { createHash, randomBytes } from 'crypto';
+import { randomBytes } from 'crypto';
 
 /**
  * Recovery codes, and telling the account holder when their second factor changes.
@@ -41,11 +41,11 @@ export class TwoFactorRecoveryCodes {
   }
 
   hashRecoveryCode(code: string): string {
-    return createHash('sha256').update(code.toUpperCase().replace(/-/g, '')).digest('hex');
+    return AuthUtils.hashRecoveryCode(code);
   }
 
   async readRecoveryCodeRecords(userId: number): Promise<Array<{ hash: string; usedAt: string | null; createdAt?: string }>> {
-    const row = await this.db.findOne(SystemConstants.TABLE.META, { key: this.getRecoveryCodesKey(userId) });
+    const row = await AccountSecurityRows.read(this.db, this.getRecoveryCodesKey(userId));
     const raw = String(row?.value || '').trim();
     if (!raw) return [];
     try {
@@ -57,17 +57,7 @@ export class TwoFactorRecoveryCodes {
 
   async writeRecoveryCodeRecords(userId: number, records: Array<{ hash: string; usedAt: string | null; createdAt?: string }>) {
     const key = this.getRecoveryCodesKey(userId);
-    await this.upsertMetaValue(key, JSON.stringify(records));
-  }
-
-  async upsertMetaValue(key: string, value: string) {
-    const existing = await this.db.findOne(SystemConstants.TABLE.META, { key });
-    if (existing) {
-      await this.db.update(SystemConstants.TABLE.META, { key }, { value });
-      return;
-    }
-
-    await this.db.insert(SystemConstants.TABLE.META, { key, value });
+    await AccountSecurityRows.write(this.db, key, JSON.stringify(records));
   }
 
   resolveErrorStatus(error: any): number {

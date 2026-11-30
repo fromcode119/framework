@@ -21,7 +21,9 @@ class Stack {
     auth: AuthContextProxy.createAuthProxy(
       { verifyToken: async (token: string) => { if (token !== 'alice-token') throw new Error('Invalid token'); return { id: 7, jti: 'jti-alice' }; } },
       {
-        findOne: async (table: string, where: { key: string }) => (table === SystemConstants.TABLE.META && this.meta.has(where.key) ? { value: this.meta.get(where.key) } : null),
+        find: async (table: string, { where }: { where: { key: string } }) => (table === SystemConstants.TABLE.META && this.meta.has(where.key) ? [{ key: where.key, value: this.meta.get(where.key) }] : []),
+        withPlatformAdmin: (work: () => Promise<unknown>) => work(),
+        findOne: async () => null,
         update: async (table: string, where: { tokenId: string }) => { if (table === SystemConstants.TABLE.SESSIONS) this.revoked.push(where.tokenId); return {}; },
       },
     ),

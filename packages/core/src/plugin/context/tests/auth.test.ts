@@ -144,6 +144,13 @@ class FakeSystemDb {
     expect(table).toBe(SystemConstants.TABLE.META);
     return this.meta.has(where.key) ? { key: where.key, value: this.meta.get(where.key) } : null;
   });
+  /** The second factor is the account's, read from the platform partition. */
+  readonly find = vi.fn(async (table: string, options: { where: { key: string } }) => {
+    expect(table).toBe(SystemConstants.TABLE.META);
+    const { key } = options.where;
+    return this.meta.has(key) ? [{ key, value: this.meta.get(key) }] : [];
+  });
+  readonly withPlatformAdmin = <T>(work: () => Promise<T>): Promise<T> => work();
   readonly update = vi.fn(async (table: string, where: { tokenId: string }, patch: { isRevoked: boolean }) => {
     expect(table).toBe(SystemConstants.TABLE.SESSIONS);
     const row = this.sessions.get(where.tokenId);
@@ -159,7 +166,7 @@ describe('AuthContextProxy.twoFactorEnabled', () => {
 
     await expect(auth.twoFactorEnabled('alice-token')).resolves.toBe(true);
     await expect(auth.twoFactorEnabled('bob-token')).resolves.toBe(false);
-    expect(db.findOne).toHaveBeenCalledWith(SystemConstants.TABLE.META, { key: 'user:7:2fa_enabled' });
+    expect(db.find).toHaveBeenCalledWith(SystemConstants.TABLE.META, { where: { key: 'user:7:2fa_enabled' } });
   });
 
   it('answers null — unknown, not "off" — for a token that does not verify, without reading anything', async () => {
@@ -167,12 +174,12 @@ describe('AuthContextProxy.twoFactorEnabled', () => {
     const auth = AuthContextProxy.createAuthProxy(new SessionAuthManager(), db);
 
     await expect(auth.twoFactorEnabled('forged')).resolves.toBeNull();
-    expect(db.findOne).not.toHaveBeenCalled();
+    expect(db.find).not.toHaveBeenCalled();
   });
 
   it('answers null when the record cannot be read', async () => {
     const db = new FakeSystemDb();
-    db.findOne.mockRejectedValueOnce(new Error('connection lost'));
+    db.find.mockRejectedValueOnce(new Error('connection lost'));
     const auth = AuthContextProxy.createAuthProxy(new SessionAuthManager(), db);
 
     await expect(auth.twoFactorEnabled('alice-token')).resolves.toBeNull();
