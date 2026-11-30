@@ -39,7 +39,7 @@ export class WorkspaceSale {
       const number = Number(amount);
       if (key && Number.isFinite(number) && number >= 0) limits[key] = Math.floor(number);
     }
-    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl) };
+    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl), attribution: CoercionUtils.toString(value?.attribution) };
   }
 
   static async writePlan(db: any, workspaceId: string, grant: IWorkspacePlanGrant | null): Promise<void> {
