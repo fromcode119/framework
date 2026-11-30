@@ -5,8 +5,10 @@ import { SMTPDriver } from '@email/drivers/smtp';
 /** A minimal SMTP listener that records the envelope sender (`MAIL FROM`) of each message. */
 class EnvelopeRecorder {
   readonly senders: string[] = [];
+  connections = 0;
 
   private server = net.createServer((socket) => {
+    this.connections += 1;
     let inData = false;
     socket.write('220 localhost ESMTP\r\n');
     socket.on('data', (chunk) => {
@@ -59,5 +61,18 @@ describe('SMTPDriver sender', () => {
     await driver.send({ from: 'auth@example.com', to: 'owner@example.com', subject: 'Reset', text: 'x' });
 
     expect(recorder.senders).toEqual(['auth@example.com']);
+  });
+
+  it('reuses one connection for many messages instead of logging in for each', async () => {
+    recorder = new EnvelopeRecorder();
+    const port = await recorder.listen();
+    const driver = new SMTPDriver({ host: '127.0.0.1', port, secure: false, ignoreTLS: true, from: 'notifications@example.com' } as any);
+
+    for (let i = 0; i < 10; i += 1) {
+      await driver.send({ to: `reader${i}@example.com`, subject: 'Campaign', text: 'x' });
+    }
+
+    expect(recorder.senders).toHaveLength(10);
+    expect(recorder.connections).toBe(1);
   });
 });
