@@ -40,6 +40,15 @@ describe('generated lucide icon names', () => {
     expect(lucideIconNames.lucideReact).toBe(LucideIconFixture.installedVersion);
   });
 
+  it('names the current icon for every former name, as lucide itself draws it', async () => {
+    const table = dynamicIconImports as Record<string, () => Promise<{ default: unknown }>>;
+    const aliases = lucideIconNames.aliases as Record<string, string>;
+    expect(aliases['loader-2']).toBe('loader-circle');
+    for (const [former, current] of Object.entries(aliases)) {
+      expect((await table[former]()).default, former).toBe((await table[current]()).default);
+    }
+  });
+
   it('equals the installed lucide icon table, key for key (regenerate with `npm run build:frontend-icons`)', () => {
     expect(LucideIconFixture.tableKeys.length).toBeGreaterThan(1000);
     expect(lucideIconNames.names).toEqual(LucideIconFixture.tableKeys);
