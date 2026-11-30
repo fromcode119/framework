@@ -23,8 +23,6 @@ import { MarketplaceRouter } from '@api/routes/marketplace';
 import { AppearanceRouter } from '@api/routes/appearances';
 import { SystemRouter } from '@api/routes/system-router';
 import { TenantAdminRouter } from '@api/routes/tenant-admin-router';
-import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
-import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { SitePreviewRouter } from '@api/routes/site-preview-router';
 import { SitePreviewController } from '@api/controllers/system/site-preview-controller';
 import { SitePreviewService } from '@api/services/tenants/site-preview-service';
@@ -131,10 +129,7 @@ export class ServerRoutesSetup {
     const tenantPlugin = new TenantPluginGuard(platformAccess);
 
     const uploadsDir = ServerUploadsConfigService.resolve((this.manager as any).projectRoot || process.cwd(), this.mediaManager ?? undefined).uploadDir;
-    // Sign-up on a site that offers one creates the person their own workspace — through the same
-    // service the Sites admin creates workspaces with.
-    const selfServeWorkspaces = new SelfServeWorkspaceService(new TenantAdminService(this.manager, this.themeManager, uploadsDir), this.manager);
-    vApi.use(AUTH, new AuthRouter(this.manager, this.auth, selfServeWorkspaces).router);
+    vApi.use(AUTH, new AuthRouter(this.manager, this.auth, { themeManager: this.themeManager, uploadsDir }).router);
     vApi.use(PLUGINS, new PluginClientAddressMiddleware().middleware());
     vApi.use(PLUGINS, pluginAssetRouter);
     vApi.use(PLUGINS, new PluginRouter(this.manager, this.auth, platformAdmin).router);

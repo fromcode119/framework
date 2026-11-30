@@ -1,6 +1,7 @@
 import { SystemConstants, TenantKindPreset } from '@fromcode119/core';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
 
 /**
  * Sign-up that also creates the person their own workspace.
@@ -75,58 +76,55 @@ describe('SelfServeWorkspaceService labels', () => {
 });
 
 describe('the pending sign-up workspace is created once', () => {
-  async function race(count: number, provision: () => Promise<any>) {
-    const { AuthControllerRegistration } = await import('@api/controllers/auth/auth-controller-registration');
-    const meta = new Map<string, string>([['signup_workspace_pending:7', JSON.stringify({ siteId: 's1', name: 'Acme' })]]);
-    const controller: any = Object.create(AuthControllerRegistration.prototype);
-    controller.selfServeWorkspaces = { provision: vi.fn(provision) };
-    controller.manager = { hooks: { emit: vi.fn() }, writeLog: vi.fn(async () => undefined) };
-    controller.getMetaValue = async (key: string) => meta.get(key) ?? null;
-    controller.deleteMeta = async (key: string) => { meta.delete(key); };
-    controller.db = {
-      withPlatformAdmin: (fn: () => unknown) => fn(),
+  const request = { host: 'shop.example.com', proto: 'https' };
+
+  function race(count: number, provision: () => Promise<any>) {
+    const meta = new Map<string, string>([[PendingSignupWorkspace.key(7), JSON.stringify({ siteId: 's1', name: 'Acme' })]]);
+    const store = {
+      get: async (key: string) => meta.get(key) ?? null,
+      put: async (key: string, value: string) => { meta.set(key, value); },
+      remove: async (key: string) => { meta.delete(key); },
       // Conditional: changes the row only while it still holds the value the caller read.
-      update: async (_t: string, where: any, values: any) => {
+      swap: async (key: string, from: string, to: string) => {
         await Promise.resolve();
-        if (meta.get(where.key) !== where.value) return null;
-        meta.set(where.key, values.value);
-        return { key: where.key, value: values.value };
+        if (meta.get(key) !== from) return false;
+        meta.set(key, to);
+        return true;
       },
     };
-    const results = await Promise.all(Array.from({ length: count }, () => controller.provisionPendingWorkspace('7', 'a@b.test')));
-    return { results, provision: controller.selfServeWorkspaces.provision, meta };
+    const workspaces: any = { provision: vi.fn(provision) };
+    const manager: any = { hooks: { emit: vi.fn() }, writeLog: vi.fn(async () => undefined) };
+    const pending = new PendingSignupWorkspace(workspaces, store, manager);
+    return Promise.all(Array.from({ length: count }, () => pending.settle('7', 'a@b.test', request)))
+      .then((results) => ({ results, provision: workspaces.provision, meta, manager }));
   }
 
-  it('two requests at once create one workspace', async () => {
-    const { results, provision, meta } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com' }));
+  it('two requests at once create one workspace, opened on the request\'s scheme', async () => {
+    const { results, provision, meta, manager } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com' }));
     expect(provision).toHaveBeenCalledTimes(1);
-    expect(results.filter(Boolean)).toHaveLength(1);
+    expect(results.filter(Boolean)).toEqual([{ slug: 'acme', host: 'acme.example.com', url: 'https://acme.example.com/' }]);
+    expect(manager.hooks.emit).toHaveBeenCalledTimes(1);
     expect(meta.size).toBe(0);
   });
 
-  it('a failed creation is released for the next sign-in', async () => {
-    const { results, meta } = await race(1, async () => { throw new Error('boom'); });
+  it('a failed creation is logged and released for the next sign-in', async () => {
+    const { results, meta, manager } = await race(1, async () => { throw new Error('boom'); });
     expect(results).toEqual([null]);
-    expect(JSON.parse(meta.get('signup_workspace_pending:7')!)).toEqual({ siteId: 's1', name: 'Acme' });
+    expect(manager.writeLog).toHaveBeenCalledWith('ERROR', expect.stringContaining('boom'), 'system', expect.anything());
+    expect(JSON.parse(meta.get(PendingSignupWorkspace.key(7))!)).toEqual({ siteId: 's1', name: 'Acme' });
   });
 });
 
 describe('the address a new workspace is opened at', () => {
-  async function urlFor(headers: Record<string, string>) {
-    const { AuthControllerRegistration } = await import('@api/controllers/auth/auth-controller-registration');
-    const req: any = { protocol: 'http', headers, get: (name: string) => headers[name.toLowerCase()] };
-    return (AuthControllerRegistration as any).workspaceUrl(req, 'acme.example.com');
-  }
-
-  it('follows the scheme of the request behind TLS, with no port', async () => {
-    expect(await urlFor({ host: 'shop.example.com', 'x-forwarded-proto': 'https' })).toBe('https://acme.example.com/');
+  it('follows the scheme of the request behind TLS, with no port', () => {
+    expect(SelfServeWorkspaceService.address('acme.example.com', { host: 'shop.example.com', proto: 'https' })).toBe('https://acme.example.com/');
   });
 
-  it('keeps a non-standard port the platform is reached on', async () => {
-    expect(await urlFor({ host: 'shop.example.com:8200' })).toBe('http://acme.example.com:8200/');
+  it('keeps a non-standard port the platform is reached on', () => {
+    expect(SelfServeWorkspaceService.address('acme.example.com', { host: 'shop.example.com:8200', proto: 'http' })).toBe('http://acme.example.com:8200/');
   });
 
-  it('drops the default port of the scheme', async () => {
-    expect(await urlFor({ 'x-forwarded-host': 'shop.example.com:443', host: 'api', 'x-forwarded-proto': 'https' })).toBe('https://acme.example.com/');
+  it('drops the default port of the scheme', () => {
+    expect(SelfServeWorkspaceService.address('acme.example.com', { host: 'shop.example.com:443', proto: 'https' })).toBe('https://acme.example.com/');
   });
 });

@@ -194,7 +194,7 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
         const knownSource = await this.isKnownSignInSource(req, user.id);
         // A workspace its sign-up still owes it (creation failed at verification) is made now, BEFORE the
         // session, so the session already carries the account's administration of it.
-        await this.provisionPendingWorkspace(String(user.id), String(user.email));
+        await this.pendingWorkspaces?.settle(String(user.id), String(user.email), this.getRequestHostAndProto(req));
         const loginResult = await this.issueLoginSession(req, res, user);
 
         await this.manager.writeLog(

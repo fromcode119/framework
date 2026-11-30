@@ -48,6 +48,16 @@ export class SelfServeWorkspaceService {
     return { slug, host };
   }
 
+  /**
+   * A workspace's address as the person will open it: the scheme and port of the request they made (a
+   * platform behind TLS on 443 gives `https://host/`, a local one on its own port keeps that port).
+   */
+  static address(host: string, request: { host: string; proto: string }): string {
+    const port = /:(\d+)$/.exec(request.host)?.[1] ?? '';
+    const standard = (request.proto === 'https' && port === '443') || (request.proto === 'http' && port === '80');
+    return `${request.proto}://${host}${port && !standard ? `:${port}` : ''}/`;
+  }
+
   /** The label the person's own words give, else their email's, else a neutral one. */
   static baseLabel(name: string, email: string): string {
     const fromName = StringUtils.slugify(name, '');

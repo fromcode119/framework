@@ -4,7 +4,9 @@ import { PluginManager } from '@fromcode119/core';
 import { AuthController } from '@api/controllers/auth';
 import { FrameworkAlertCatalog, RouteConstants } from '@fromcode119/core';
 import { SsoUserResolverService } from '@api/controllers/auth/sso/sso-user-resolver-service';
-import type { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
+import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
+import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import type { ThemeManager } from '@fromcode119/core';
 
 /**
  * Authentication router (class-based implementation).
@@ -29,11 +31,13 @@ export class AuthRouter extends BaseRouter {
   constructor(
     private manager: PluginManager,
     private auth: AuthManager,
-    selfServeWorkspaces?: SelfServeWorkspaceService,
+    workspaces?: { themeManager: ThemeManager; uploadsDir: string },
   ) {
     super();
     this.controller = new AuthController(manager, auth);
-    if (selfServeWorkspaces) this.controller.offerWorkspacesWith(selfServeWorkspaces);
+    // Sign-up on a site that offers one creates the person their own workspace — through the same
+    // service the Sites admin creates workspaces with.
+    if (workspaces) this.controller.offerWorkspacesWith(new SelfServeWorkspaceService(new TenantAdminService(manager, workspaces.themeManager, workspaces.uploadsDir), manager));
     // The platform's own emails, for the email catalog (System → Emails).
     // The platform's own emails in the catalog: the auth emails, then the alerts to its operators.
     this.controller.registerEmailCatalog();
