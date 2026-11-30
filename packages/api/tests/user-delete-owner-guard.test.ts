@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { AccountRemoval, RequestContextUtils, TenantMembershipService } from '@fromcode119/core';
 import { UserManagementService } from '@api/services/user-management-service';
 
 /**
@@ -40,8 +41,30 @@ describe('UserManagementService.deleteUser — platform owner', () => {
     expect(db.deleted).toEqual([]);
   });
 
-  it('deletes an ordinary admin', async () => {
-    await expect(service.deleteUser(7)).resolves.toBe(true);
+  it('deletes an ordinary admin, erasing their data before the account row goes', async () => {
+    const erase = vi.spyOn(AccountRemoval.prototype, 'erase').mockImplementation(async () => {
+      expect(db.deleted).toEqual([]);
+    });
+    await expect(service.deleteUser(7)).resolves.toEqual({ removedFromSite: false });
+    expect(erase).toHaveBeenCalledWith(7);
     expect(db.deleted).toEqual([{ id: 7 }]);
+  });
+
+  it('from inside a site, only removes an account that other sites hold too', async () => {
+    const erase = vi.spyOn(AccountRemoval.prototype, 'erase');
+    erase.mockClear();
+    vi.spyOn(TenantMembershipService.prototype, 'listSharedUserIds').mockResolvedValue([7]);
+    const revoke = vi.spyOn(TenantMembershipService.prototype, 'revoke').mockResolvedValue(undefined as never);
+    const outcome = await RequestContextUtils.storage.run({ tenantId: 'a' } as never, () => service.deleteUser(7));
+    expect(outcome).toEqual({ removedFromSite: true });
+    expect(revoke).toHaveBeenCalledWith('7', 'a');
+    expect(erase).not.toHaveBeenCalled();
+    expect(db.deleted).toEqual([]);
+  });
+
+  it('keeps the account when its data could not be erased', async () => {
+    vi.spyOn(AccountRemoval.prototype, 'erase').mockRejectedValue(new Error('not erased'));
+    await expect(service.deleteUser(7)).rejects.toThrow('not erased');
+    expect(db.deleted).toEqual([]);
   });
 });

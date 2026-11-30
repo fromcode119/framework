@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Cerca utenti per nome o email...",
     "noUserRecordsMatchYour": "Nessun utente corrisponde alla ricerca",
     "revokeAccess": "Revocare l'accesso?",
-    "thisWillPermanentlyDeleteS": "L'account di {{email}} verrà eliminato definitivamente e tutti gli accessi al sistema verranno revocati. Questa azione non può essere annullata.",
+    "thisWillPermanentlyDeleteS": "L'account di {{email}} verrà eliminato definitivamente e tutti gli accessi al sistema verranno revocati. Vengono cancellati anche i dati personali. Questa azione non può essere annullata.",
     "deactivateUser": "Disattiva utente",
     "userManagementInfrastructure": "Gestione utenti",
     "manageUserAccountsAndSecurity": "Gestisci gli account utente e i ruoli di sicurezza.",

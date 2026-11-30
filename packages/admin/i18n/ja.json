@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "名前またはメールアドレスでユーザーを検索...",
     "noUserRecordsMatchYour": "条件に一致するユーザーはありません",
     "revokeAccess": "アクセスを取り消しますか？",
-    "thisWillPermanentlyDeleteS": "{{email}} のアカウントを完全に削除し、システムへのすべてのアクセスを取り消します。この操作は元に戻せません。",
+    "thisWillPermanentlyDeleteS": "{{email}} のアカウントを完全に削除し、システムへのすべてのアクセスを取り消します。個人データも消去されます。この操作は元に戻せません。",
     "deactivateUser": "ユーザーを無効化",
     "userManagementInfrastructure": "ユーザー管理",
     "manageUserAccountsAndSecurity": "ユーザーアカウントとセキュリティロールを管理します。",

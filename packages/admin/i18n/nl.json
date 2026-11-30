@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Zoek gebruikers op naam of e-mailadres...",
     "noUserRecordsMatchYour": "Geen gebruikers gevonden die aan uw zoekopdracht voldoen",
     "revokeAccess": "Toegang intrekken?",
-    "thisWillPermanentlyDeleteS": "Hiermee wordt het account van {{email}} permanent verwijderd en wordt alle toegang tot het systeem ingetrokken. Deze actie kan niet ongedaan worden gemaakt.",
+    "thisWillPermanentlyDeleteS": "Hiermee wordt het account van {{email}} permanent verwijderd en wordt alle toegang tot het systeem ingetrokken. Ook de persoonsgegevens worden gewist. Deze actie kan niet ongedaan worden gemaakt.",
     "deactivateUser": "Gebruiker deactiveren",
     "userManagementInfrastructure": "Gebruikersbeheer",
     "manageUserAccountsAndSecurity": "Beheer gebruikersaccounts en beveiligingsrollen.",

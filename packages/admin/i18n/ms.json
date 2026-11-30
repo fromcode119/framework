@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Cari pengguna mengikut nama atau e-mel...",
     "noUserRecordsMatchYour": "Tiada rekod pengguna sepadan dengan carian anda",
     "revokeAccess": "Batalkan Akses?",
-    "thisWillPermanentlyDeleteS": "Tindakan ini akan memadamkan akaun {{email}} secara kekal dan membatalkan semua akses sistem. Tindakan ini tidak boleh dibuat asal.",
+    "thisWillPermanentlyDeleteS": "Tindakan ini akan memadamkan akaun {{email}} secara kekal dan membatalkan semua akses sistem. Data peribadi turut dipadamkan. Tindakan ini tidak boleh dibuat asal.",
     "deactivateUser": "Nyahaktifkan Pengguna",
     "userManagementInfrastructure": "Infrastruktur Pengurusan Pengguna",
     "manageUserAccountsAndSecurity": "Urus akaun pengguna dan peranan keselamatan.",

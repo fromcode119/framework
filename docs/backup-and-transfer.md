@@ -50,8 +50,19 @@ plugin data and files are erased by the same code as the first time. A restore m
 the ledger by itself.
 
 Limits: a request that matched no account and no person record (an email address alone) cannot be
-recorded without storing the address, and an account an administrator removed with "Delete user" is not
-an erasure and is not recorded.
+recorded without storing the address.
+
+"Delete user" by an administrator is an erasure too, and is recorded. From inside a site, an account that
+other sites hold as well is only removed from that site; the erasure of such an account is done in platform
+scope, where it runs on every site that holds it. If part of the data cannot be erased, the account is not removed and the reason is shown.
+
+### Accounts erased before the list existed
+
+```bash
+docker compose exec api node packages/api/dist/cli/erasure-backfill.js --out /app/data/erasure-backfill.jsonl --datasets <plugin>:<dataset>=<strategy>
+```
+
+It reads the database and writes only that file. Apply it with `erasure-replay --ledger` as above.
 
 ## Backup Permissions
 

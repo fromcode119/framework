@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Felhasználók keresése név vagy e-mail-cím alapján...",
     "noUserRecordsMatchYour": "Nincs a keresésnek megfelelő felhasználó",
     "revokeAccess": "Visszavonja a hozzáférést?",
-    "thisWillPermanentlyDeleteS": "Ezzel véglegesen törli {{email}} fiókját, és visszavonja minden rendszerhozzáférését. Ez a művelet nem vonható vissza.",
+    "thisWillPermanentlyDeleteS": "Ezzel véglegesen törli {{email}} fiókját, és visszavonja minden rendszerhozzáférését. A személyes adatok is törlődnek. Ez a művelet nem vonható vissza.",
     "deactivateUser": "Felhasználó letiltása",
     "userManagementInfrastructure": "Felhasználókezelés",
     "manageUserAccountsAndSecurity": "Felhasználói fiókok és biztonsági szerepkörök kezelése.",

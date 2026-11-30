@@ -4,6 +4,7 @@ import { PersonalDataDatasetKey } from '@core/plugin/services/people/enums/perso
 import { PersonalDataJournal } from '@core/plugin/services/people/enums/personal-data-journal.enum';
 import { PersonalDataSubjectReader } from '@core/plugin/services/people/personal-data-subject-reader';
 import { RequestContextUtils } from '@core/context/request-context';
+import { PersonalDataSignInRecords } from '@core/plugin/services/people/personal-data-sign-in-records';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PersonalDataStrategy } from '@core/plugin/services/people/enums/personal-data-strategy.enum';
 
@@ -42,6 +43,7 @@ export class PersonalDataEraser {
       case PersonalDataDatasetKey.ACCOUNT.value: return this.eraseAccount(subject, strategy);
       case PersonalDataDatasetKey.PERSON.value: return this.erasePerson(subject, strategy);
       case PersonalDataDatasetKey.SESSIONS.value: return this.deleteBy(SystemConstants.TABLE.SESSIONS, subject, strategy);
+      case PersonalDataDatasetKey.SIGN_IN.value: return new PersonalDataSignInRecords(this.db, this.reader).erase(subject, strategy);
       case PersonalDataDatasetKey.ROLES.value: return this.eraseMembership(subject, strategy);
       case PersonalDataDatasetKey.RECORD_VERSIONS.value: return this.eraseVersions(subject, strategy);
       case PersonalDataDatasetKey.AUDIT_LOG.value: return this.journals.anonymise(PersonalDataJournal.AUDIT, subject, strategy);

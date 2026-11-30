@@ -1,4 +1,4 @@
-import { RequestContextUtils, SystemConstants } from '@fromcode119/core';
+import { RequestContextUtils, SystemConstants, TenantMembershipService } from '@fromcode119/core';
 import { UserManagementService } from '@api/services/user-management-service';
 import type { IScimListResponse } from '@api/services/interfaces/scim-list-response.interface';
 import type { IScimUser } from '@api/services/interfaces/scim-user.interface';
@@ -95,8 +95,7 @@ export class ScimService {
   async replace(id: string, body: any): Promise<IScimUser | null> {
     const existing = await this.scopedUser(Number(id));
     if (!existing) return null;
-    await this.users.saveUser(Number(id), this.fromScim(body, existing));
-    return this.toScim(await this.users.getUser(Number(id)));
+    return this.save(Number(id), this.fromScim(body, existing), existing);
   }
 
   /** SCIM PATCH — the deprovision path. Applies each Operation (active / name / userName). */
@@ -126,8 +125,24 @@ export class ScimService {
         if (value.name?.familyName != null) patch.lastName = String(value.name.familyName);
       }
     }
-    await this.users.saveUser(Number(id), patch);
-    return this.toScim(await this.users.getUser(Number(id)));
+    return this.save(Number(id), patch, existing);
+  }
+
+  /**
+   * An account other sites hold too is not this directory's to rewrite or suspend: its email, name and
+   * status are the same on all of them. Deprovisioning it takes away THIS site's membership only.
+   */
+  private async save(id: number, data: any, existing: any): Promise<IScimUser> {
+    const site = await this.users.siteSharingAccount(id);
+    if (!site) {
+      await this.users.saveUser(id, data);
+      return this.toScim(await this.users.getUser(id));
+    }
+    if (data.accountStatus && this.toScim({ accountStatus: data.accountStatus }).active === false) {
+      await new TenantMembershipService(this.db).revoke(String(id), site);
+      return this.toScim({ ...existing, accountStatus: data.accountStatus });
+    }
+    return this.toScim(existing);
   }
 
   async remove(id: string): Promise<boolean> {

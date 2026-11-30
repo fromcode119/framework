@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Søg efter brugere ud fra navn eller e-mail...",
     "noUserRecordsMatchYour": "Ingen brugere matcher din søgning",
     "revokeAccess": "Tilbagekald adgang?",
-    "thisWillPermanentlyDeleteS": "Dette sletter permanent kontoen for {{email}} og tilbagekalder al adgang til systemet. Handlingen kan ikke fortrydes.",
+    "thisWillPermanentlyDeleteS": "Dette sletter permanent kontoen for {{email}} og tilbagekalder al adgang til systemet. Personoplysningerne slettes også. Handlingen kan ikke fortrydes.",
     "deactivateUser": "Deaktiver bruger",
     "userManagementInfrastructure": "Brugeradministration",
     "manageUserAccountsAndSecurity": "Administrer brugerkonti og sikkerhedsroller.",

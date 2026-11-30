@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Претражите кориснике по имену или е-пошти...",
     "noUserRecordsMatchYour": "Ниједан корисник не одговара упиту",
     "revokeAccess": "Опозвати приступ?",
-    "thisWillPermanentlyDeleteS": "Ово ће трајно обрисати налог {{email}} и опозвати сав приступ систему. Ова радња се не може опозвати.",
+    "thisWillPermanentlyDeleteS": "Ово ће трајно обрисати налог {{email}} и опозвати сав приступ систему. Бришу се и лични подаци. Ова радња се не може опозвати.",
     "deactivateUser": "Деактивирај корисника",
     "userManagementInfrastructure": "Управљање корисницима",
     "manageUserAccountsAndSecurity": "Управљајте корисничким налозима и безбедносним улогама.",

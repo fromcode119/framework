@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Search user base by name or email...",
     "noUserRecordsMatchYour": "No user records match your query",
     "revokeAccess": "Revoke Access?",
-    "thisWillPermanentlyDeleteS": "This will permanently delete {{email}}'s account and revoke all system access. This action cannot be undone.",
+    "thisWillPermanentlyDeleteS": "This will permanently delete {{email}}'s account and revoke all system access. Their personal data is erased as well. This action cannot be undone.",
     "deactivateUser": "Deactivate User",
     "userManagementInfrastructure": "User Management Infrastructure",
     "manageUserAccountsAndSecurity": "Manage user accounts and security roles.",

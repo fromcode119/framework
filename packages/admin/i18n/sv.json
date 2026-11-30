@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Sök bland användare efter namn eller e-post...",
     "noUserRecordsMatchYour": "Inga användare matchar din sökning",
     "revokeAccess": "Återkalla åtkomst?",
-    "thisWillPermanentlyDeleteS": "Detta tar permanent bort kontot för {{email}} och återkallar all systemåtkomst. Åtgärden kan inte ångras.",
+    "thisWillPermanentlyDeleteS": "Detta tar permanent bort kontot för {{email}} och återkallar all systemåtkomst. Personuppgifterna raderas också. Åtgärden kan inte ångras.",
     "deactivateUser": "Inaktivera användare",
     "userManagementInfrastructure": "Användarhantering",
     "manageUserAccountsAndSecurity": "Hantera användarkonton och säkerhetsroller.",

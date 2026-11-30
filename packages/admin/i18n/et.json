@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Otsige kasutajaid nime või e-posti järgi...",
     "noUserRecordsMatchYour": "Päringule vastavaid kasutajaid ei leitud",
     "revokeAccess": "Kas tühistada juurdepääs?",
-    "thisWillPermanentlyDeleteS": "See kustutab jäädavalt kasutaja {{email}} konto ja tühistab kogu juurdepääsu süsteemile. Seda toimingut ei saa tagasi võtta.",
+    "thisWillPermanentlyDeleteS": "See kustutab jäädavalt kasutaja {{email}} konto ja tühistab kogu juurdepääsu süsteemile. Kustutatakse ka isikuandmed. Seda toimingut ei saa tagasi võtta.",
     "deactivateUser": "Deaktiveeri kasutaja",
     "userManagementInfrastructure": "Kasutajahaldus",
     "manageUserAccountsAndSecurity": "Hallake kasutajakontosid ja turvarolle.",

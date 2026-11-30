@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import { IDatabaseManager, Schema, SqlTable } from '@fromcode119/database';
 import { AuthManager } from '@fromcode119/auth';
-import { PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformOwnershipError, TenantMembershipService, RequestContextUtils } from '@fromcode119/core';
+import { PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformOwnershipError, TenantMembershipService, RequestContextUtils, AccountRemoval } from '@fromcode119/core';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SystemConstants } from '@fromcode119/core';
 import { RoleManagementService } from '@api/services/role-management-service';
@@ -188,7 +188,19 @@ export class UserManagementService {
     return this.roles.deleteRole(...args);
   }
 
-  async deleteUser(id: number) {
+  /** The site this request acts in, when the account is also somebody else's: another site's, or the platform's. */
+  async siteSharingAccount(id: number): Promise<string | null> {
+    const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();
+    if (!tenantId) return null;
+    const shared = await new TenantMembershipService(this.db as never).listSharedUserIds(tenantId, [id]);
+    return shared.length ? tenantId : null;
+  }
+
+  /**
+   * Deletes an account and erases its data. From inside a site, an account that is not that site's alone is
+   * only removed FROM THE SITE, whoever asks: nothing one site does may reach another site's people.
+   */
+  async deleteUser(id: number): Promise<{ removedFromSite: boolean }> {
     // The owner seat is the one account that cannot be removed: it grants every tenant and gates plugin
     // installation, so deleting it would leave the platform with no one able to administer it and no way
     // to appoint anyone. Ownership is not stuck on that account either — it can be transferred, and the
@@ -199,13 +211,21 @@ export class UserManagementService {
       throw new PlatformOwnershipError(409, 'The platform owner cannot be deleted. Transfer ownership first, then delete the account.');
     }
 
+    const sharing = await this.siteSharingAccount(id);
+    if (sharing) {
+      await new TenantMembershipService(this.db as never).revoke(String(id), sharing);
+      return { removedFromSite: true };
+    }
+
+    await new AccountRemoval(this.db).erase(id);
+
     // Unlink any unified `people` row from this user BEFORE deleting it, so the person record does not
     // dangle on a now-deleted user id. A stale link is what blocks recreating the same person/partner
     // later (the new affiliate re-matches the old person, which still points at the deleted account) and
     // makes the old identity stick. The person is kept as a contact; only the account link is cleared.
     await this.db.update(SystemConstants.TABLE.PEOPLE, { userId: id }, { userId: null }).catch(() => undefined);
     await this.db.delete(Schema.users, { id });
-    return true;
+    return { removedFromSite: false };
   }
 
   async saveUserRoles(userId: number, roles: string[]) {

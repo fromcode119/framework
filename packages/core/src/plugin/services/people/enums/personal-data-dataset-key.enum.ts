@@ -15,6 +15,8 @@ export class PersonalDataDatasetKey extends Enum {
   static readonly ACCOUNT = new PersonalDataDatasetKey('account');
   static readonly PERSON = new PersonalDataDatasetKey('person');
   static readonly SESSIONS = new PersonalDataDatasetKey('sessions');
+  /** What signing in keeps beside the account: verification and reset tokens, throttles, second factors, API tokens. */
+  static readonly SIGN_IN = new PersonalDataDatasetKey('sign-in-records');
   static readonly ROLES = new PersonalDataDatasetKey('roles');
   static readonly RECORD_VERSIONS = new PersonalDataDatasetKey('record-versions');
   static readonly AUDIT_LOG = new PersonalDataDatasetKey('audit-log');

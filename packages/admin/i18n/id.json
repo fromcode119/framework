@@ -3397,7 +3397,7 @@
     "searchUserBaseByName": "Cari pengguna berdasarkan nama atau email...",
     "noUserRecordsMatchYour": "Tidak ada data pengguna yang cocok dengan kueri Anda",
     "revokeAccess": "Cabut Akses?",
-    "thisWillPermanentlyDeleteS": "Tindakan ini akan menghapus akun {{email}} secara permanen dan mencabut semua akses sistem. Tindakan ini tidak dapat dibatalkan.",
+    "thisWillPermanentlyDeleteS": "Tindakan ini akan menghapus akun {{email}} secara permanen dan mencabut semua akses sistem. Data pribadinya juga dihapus. Tindakan ini tidak dapat dibatalkan.",
     "deactivateUser": "Nonaktifkan Pengguna",
     "userManagementInfrastructure": "Infrastruktur Manajemen Pengguna",
     "manageUserAccountsAndSecurity": "Kelola akun pengguna dan peran keamanan.",
