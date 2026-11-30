@@ -29,6 +29,13 @@ describe('what another plugin sees of a public API', () => {
     expect(peer.removeAbout).toBeUndefined();
     expect(peer.readAbout).toBeUndefined();
     expect('removeAbout' in peer).toBe(false);
+    // No other way in: not through descriptors, the key list, the prototype, or by replacing a member.
+    expect(Object.getOwnPropertyDescriptor(peer, 'removeAbout')).toBeUndefined();
+    expect(Object.getOwnPropertyNames(peer)).toContain('list');
+    expect(Object.getOwnPropertyNames(peer)).not.toContain('removeAbout');
+    expect(Object.getPrototypeOf(peer)).toBeNull();
+    expect(peer.prototype).toBeUndefined();
+    expect(() => { peer.list = () => []; }).toThrow(TypeError);
     expect((new PluginsManagerResolver(plugins).resolve('example', 'notes') as typeof Api).removeAbout()).toBe('gone');
   });
 });
