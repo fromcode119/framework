@@ -40,7 +40,9 @@ export class AuthRequestGate {
         try {
           const user = await this.apiKeyValidator()!(String(apiKey), req);
           if (user) {
-            req.user = { ...user, isApiKey: true };
+            // The owner's roles on the site this request acts on, as a signed-in request gets them.
+            const onSite = await this.applyTenantRoles(user, String(req.tenantId ?? '').trim());
+            req.user = { ...onSite, isApiKey: true };
             return next();
           }
         } catch (e) {

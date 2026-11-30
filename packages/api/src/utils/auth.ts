@@ -29,9 +29,9 @@ export class AuthUtils {
       /**
        * Hashes a recovery or short code using SHA-256 (uppercased).
        */
+      /** One form for issuing and for checking: a code is shown as `XXXXX-XXXXX` and typed with or without the dash. */
       static hashRecoveryCode(code: string): string {
-            return createHash('sha256').update(String(code || '').trim().toUpperCase()).digest('hex');
-
+          return createHash('sha256').update(String(code || '').replace(/[\s-]/g, '').toUpperCase()).digest('hex');
       }
 
       /**

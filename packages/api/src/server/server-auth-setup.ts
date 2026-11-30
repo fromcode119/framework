@@ -6,6 +6,7 @@ import { AuthManager, UserPermissionChecker } from '@fromcode119/auth';
 import { Schema } from '@fromcode119/database';
 import { TenantRegistryService, TenantResolverService } from '@fromcode119/core';
 import { ApiKeyTenantResolver } from '@api/services/request/api-key-tenant-resolver';
+import { ApiKeyOwnerAccess } from '@api/services/request/api-key-owner-access';
 import { McpTokenLookupService } from '@api/controllers/mcp/mcp-token-lookup-service';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { McpTokenUsageRecorder } from '@api/controllers/mcp/mcp-token-usage-recorder';
@@ -81,6 +82,8 @@ export class ServerAuthSetup {
         // step — look it up here through the same service.
         const record = ApiKeyTenantResolver.tokenOf(req) ?? await this.tokenLookup().find(rawKey);
         if (!record || record.isExpired) return null;
+        const siteId = String((req as { tenantId?: unknown } | undefined)?.tenantId ?? '').trim();
+        if (!(await ApiKeyOwnerAccess.allows(this.db, record, siteId))) return null;
         const user = await this.db.findOne('users', { id: record.userId });
         if (!user) return null;
         void this.tokenUsage().touch(record);

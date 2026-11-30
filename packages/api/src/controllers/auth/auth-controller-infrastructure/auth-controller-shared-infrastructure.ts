@@ -1,6 +1,6 @@
 import { Request } from 'express';
 import { AuthManager } from '@fromcode119/auth';
-import { ApplicationUrlUtils, BaseController, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry } from '@fromcode119/core';
+import { ApplicationUrlUtils, BaseController, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry, AccountSecurityRows } from '@fromcode119/core';
 import type { FrameworkEmailSender } from '@fromcode119/core';
 import type { IDatabaseManager } from '@fromcode119/database';
 import { ApiUrlUtils } from '@api/utils/url';
@@ -91,6 +91,7 @@ export class AuthControllerSharedInfrastructure extends BaseController {
    * the platform's name instead of the site's. Platform-owned and undeclared keys read as before.
    */
   protected async readMetaRow(key: string): Promise<any | null> {
+    if (AccountSecurityRows.owns(key)) return AccountSecurityRows.read(this.db, key);
     if (RequestContextUtils.getTenantId() && AuthControllerSharedInfrastructure.isSiteOwned(key)) {
       const site = await this.db.findOne(SystemConstants.TABLE.META, { key });
       if (site) return site;

@@ -108,6 +108,7 @@ export { RedisProcessSignalTransport } from '@core/signals/redis-process-signal-
 export type { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
 export { ApiWorkers } from '@core/cluster/api-workers';
 export { RedisWindowCounter } from '@core/security/redis-window-counter';
+export { AccountSecurityRows } from '@core/security/account-security-rows';
 export { I18nManager } from '@core/i18n/i18n-manager';
 export { WebSocketManager } from '@core/realtime/web-socket-manager';
 export { RealtimeRoomTokens } from '@core/realtime/realtime-room-tokens';

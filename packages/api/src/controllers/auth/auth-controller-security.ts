@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { randomBytes } from 'crypto';
-import { NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
+import { NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
 import { AuthControllerEmailChange } from '@api/controllers/auth/auth-controller-email-change';
 import type { IApiTokenRecord } from '@api/controllers/auth/interfaces/api-token-record.interface';
 import { CoercionUtils } from '@fromcode119/core';
@@ -73,6 +73,12 @@ export class AuthControllerSecurity extends AuthControllerEmailChange {
       return res.status(400).json({ error: 'expiresInDays must be between 1 and 3650' });
     }
 
+    // A key acts on the site it was made on. Only the platform administrator, outside any site, makes one for all.
+    const siteId = TenantMode.isEnabled() ? RequestContextUtils.getTenantId() ?? null : null;
+    if (TenantMode.isEnabled() && !siteId && !(await new TenantMembershipService(this.db).isPlatformAdminAccount(String(userId)))) {
+      return res.status(400).json({ error: 'Select a site before creating a key.' });
+    }
+
     const rawToken = `fct_${randomBytes(24).toString('hex')}`;
     const tokenHash = this.hashToken(rawToken);
     const id = randomBytes(8).toString('hex');
@@ -100,7 +106,8 @@ export class AuthControllerSecurity extends AuthControllerEmailChange {
     await this.upsertMeta(this.getApiTokenLookupKey(tokenHash), JSON.stringify({
       userId,
       tokenId: id,
-      expiresAt
+      expiresAt,
+      tenantId: siteId
     }));
 
     await this.manager.writeLog(
