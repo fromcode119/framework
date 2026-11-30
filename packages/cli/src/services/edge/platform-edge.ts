@@ -30,6 +30,8 @@ import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-so
  */
 export class PlatformEdge {
   static readonly STOP_GRACE_MS = 10_000;
+  /** How long a visitor may take nothing, once the server is done, before the connection is dropped. */
+  private static readonly FLUSH_IDLE_MS = 60_000;
 
   private readonly servers: net.Server[] = [];
   private readonly open = new Set<net.Socket>();
@@ -131,11 +133,21 @@ export class PlatformEdge {
     if (client.destroyed) { upstream.destroy(); return; }
     upstream.on('error', () => client.destroy());
     client.on('close', () => upstream.destroy());
-    upstream.on('close', () => client.destroy());
+    upstream.on('close', () => PlatformEdge.finish(client));
     if (bytes.length) upstream.write(bytes);
     client.pipe(upstream);
     upstream.pipe(client);
     client.resume();
+  }
+
+  /**
+   * Closes the visitor's connection once what the server sent has left this process. Destroying it as the
+   * server closed threw away whatever was still queued, and a page arrived cut short.
+   */
+  private static finish(client: net.Socket): void {
+    if (client.destroyed) return;
+    client.setTimeout(PlatformEdge.FLUSH_IDLE_MS, () => client.destroy());
+    client.end(() => client.destroy());
   }
 
   private refuse(client: net.Socket, address: string, port: number): void {
