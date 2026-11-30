@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { SystemConstants } from '@core/constants/system.constants';
 import { AccountSecurityRows } from '@core/security/account-security-rows';
 import { AccountSecondFactorOnPlatformMigration } from '@core/database/migrations/078_account_second_factor_on_platform';
 
 /** A second factor guards the account's sign-in on every site, so its rows are the platform's. */
 describe('account second factor rows', () => {
   /** The settings table as row-level security shows it: a bound site sees its own rows, otherwise the platform's. */
-  const settings = (rows: Array<{ key: string; value: string; tenant_id: string | null }>) => {
+  const settings = (rows: Array<{ key: string; value: string; tenant_id: string | null }>, members: Record<number, string[]> = {}, operators: number[] = []) => {
     let bound: string | null = null;
     const visible = (where: { key?: string }) => rows.filter((row) => row.tenant_id === bound && (!where.key || row.key === where.key));
     const scoped = async <T>(tenantId: string | null, work: () => Promise<T>) => {
@@ -16,7 +17,12 @@ describe('account second factor rows', () => {
     return {
       rows,
       db: {
-        find: async (_t: string, options: { where: { key?: string } }) => visible(options.where),
+        find: async (table: string, options: { where: { key?: string; user_id?: string } }) => (table === SystemConstants.TABLE.TENANT_MEMBERSHIPS
+          ? (members[Number(options.where.user_id)] ?? []).map((tenant_id) => ({ tenant_id }))
+          : visible(options.where)),
+        findOne: async (table: string, where: { key?: string; id?: number }) => (table === SystemConstants.TABLE.USERS
+          ? { id: where.id, is_platform_admin: operators.includes(Number(where.id)) }
+          : visible(where)[0] ?? null),
         insert: async (_t: string, row: { key: string; value: string }) => { rows.push({ ...row, tenant_id: bound }); },
         update: async (_t: string, where: { key: string }, change: { value: string }) => { visible(where).forEach((row) => Object.assign(row, change)); },
         delete: async (_t: string, where: { key: string }) => { for (const row of visible(where)) rows.splice(rows.indexOf(row), 1); },
@@ -34,23 +40,31 @@ describe('account second factor rows', () => {
     expect(seen?.value).toBe('true');
   });
 
-  it('moves an enrolment left in a site to the platform, one site per account, and leaves a platform one alone', async () => {
-    const { db, rows } = settings([
-      { key: 'user:2:2fa_enabled', value: 'true', tenant_id: 'acme' },
-      { key: 'user:2:totp_secret', value: 'acme-secret', tenant_id: 'acme' },
-      { key: 'user:2:totp_secret', value: 'globex-secret', tenant_id: 'globex' },
-      { key: 'user:2:2fa_enabled', value: 'true', tenant_id: 'globex' },
-      { key: 'user:3:2fa_enabled', value: 'true', tenant_id: null },
-      { key: 'user:3:totp_secret', value: 'platform-secret', tenant_id: null },
-      { key: 'user:3:2fa_enabled', value: 'true', tenant_id: 'acme' },
-      { key: 'user:3:totp_secret', value: 'old-secret', tenant_id: 'acme' },
-    ]);
+  const enrolment = (userId: number, tenantId: string | null, secret: string) => [
+    { key: `user:${userId}:2fa_enabled`, value: 'true', tenant_id: tenantId },
+    { key: `user:${userId}:totp_secret`, value: secret, tenant_id: tenantId },
+  ];
+
+  it('moves only the enrolment of an account its site owns alone', async () => {
+    const { db, rows } = settings(
+      [...enrolment(2, 'acme', 'own'), ...enrolment(3, 'acme', 'shared'), ...enrolment(4, 'acme', 'operator'), ...enrolment(5, null, 'platform'), ...enrolment(5, 'acme', 'old'), ...enrolment(6, 'acme', 'stranger')],
+      { 2: ['acme'], 3: ['acme', 'globex'], 4: ['acme'], 5: ['acme'], 6: [] },
+      [4],
+    );
     const tenants = { forEachTenant: async (work: (id: string) => Promise<void>) => { for (const id of ['acme', 'globex']) await db.withTenant(id, () => work(id)); } };
 
     await new AccountSecondFactorOnPlatformMigration().up(db, undefined as any, tenants);
 
-    const platform = rows.filter((row) => row.tenant_id === null).map((row) => `${row.key}=${row.value}`).sort();
-    expect(platform).toEqual(['user:2:2fa_enabled=true', 'user:2:totp_secret=acme-secret', 'user:3:2fa_enabled=true', 'user:3:totp_secret=platform-secret']);
-    expect(rows.filter((row) => row.tenant_id === 'acme' && row.key.startsWith('user:2:'))).toEqual([]);
+    const secrets = (tenantId: string | null) => rows.filter((row) => row.tenant_id === tenantId && row.key.endsWith('totp_secret')).map((row) => row.value).sort();
+    expect(secrets(null)).toEqual(['own', 'platform']);
+    expect(secrets('acme')).toEqual(['old', 'operator', 'shared', 'stranger']);
+  });
+
+  it('keeps counting a site\'s own rows on that site only, and removes them when the factor is turned off there', async () => {
+    const { db, rows } = settings(enrolment(3, 'acme', 'shared'));
+    expect(((await db.withTenant('acme', () => AccountSecurityRows.read(db, 'user:3:2fa_enabled'))) as any)?.value).toBe('true');
+    expect(await db.withTenant('globex', () => AccountSecurityRows.read(db, 'user:3:2fa_enabled'))).toBeNull();
+    await db.withTenant('acme', () => AccountSecurityRows.delete(db, 'user:3:2fa_enabled'));
+    expect(rows.map((row) => row.key)).toEqual(['user:3:totp_secret']);
   });
 });

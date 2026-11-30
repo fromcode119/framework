@@ -1,4 +1,4 @@
-import { TwoFactorMethod } from '@fromcode119/core';
+import { TwoFactorMethod, AccountSecurityRows } from '@fromcode119/core';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import * as speakeasy from 'speakeasy';
 import type { Request, Response } from 'express';
@@ -159,7 +159,7 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
     if (targetIndex < 0) return false;
 
     records.splice(targetIndex, 1);
-    await this.upsertMeta(this.getRecoveryCodesKey(userId), JSON.stringify(records));
+    await AccountSecurityRows.write(this.db, this.getRecoveryCodesKey(userId), JSON.stringify(records));
     return true;
   }
 

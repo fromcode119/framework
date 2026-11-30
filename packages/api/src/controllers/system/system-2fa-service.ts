@@ -146,6 +146,8 @@ export class SystemTwoFactorService {
 
     await AccountSecurityRows.write(this.db, `user:${userId}:totp_secret`, secretRow.value);
     await AccountSecurityRows.write(this.db, `user:${userId}:2fa_enabled`, 'true');
+    // A new enrolment: codes an earlier one left in this site must not take these.
+    await AccountSecurityRows.delete(this.db, this.recovery.getRecoveryCodesKey(userId));
     const recoveryCodes = this.generateRecoveryCodes();
     await this.writeRecoveryCodeRecords(userId, recoveryCodes.map((code) => ({ hash: this.hashRecoveryCode(code), usedAt: null, createdAt: new Date().toISOString() })));
     await AccountSecurityRows.delete(this.db, `user:${userId}:totp_secret_pending`);

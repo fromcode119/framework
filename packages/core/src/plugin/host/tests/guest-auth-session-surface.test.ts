@@ -23,6 +23,7 @@ class Stack {
       {
         find: async (table: string, { where }: { where: { key: string } }) => (table === SystemConstants.TABLE.META && this.meta.has(where.key) ? [{ key: where.key, value: this.meta.get(where.key) }] : []),
         withPlatformAdmin: (work: () => Promise<unknown>) => work(),
+        findOne: async () => null,
         update: async (table: string, where: { tokenId: string }) => { if (table === SystemConstants.TABLE.SESSIONS) this.revoked.push(where.tokenId); return {}; },
       },
     ),

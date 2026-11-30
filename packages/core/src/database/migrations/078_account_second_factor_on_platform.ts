@@ -5,8 +5,9 @@ import { AccountSecurityRows } from '@core/security/account-security-rows';
 /**
  * Moves a second factor that was turned on from inside a site to the platform, where sign-in on every site reads it.
  *
- * An account with a factor in the platform partition keeps that one. Of several sites, the first one's is moved:
- * the enabled flag, the secret and the recovery codes of one enrolment belong together.
+ * Only for an account the site owns alone: its one membership is that site and it is not the platform
+ * administrator. A site's administrator could write these rows, so moving anyone else's would let one site decide
+ * who can sign in on the others. An account with a factor on the platform keeps that one.
  */
 export class AccountSecondFactorOnPlatformMigration extends BaseMigration {
   readonly version = 78;
@@ -23,16 +24,27 @@ export class AccountSecondFactorOnPlatformMigration extends BaseMigration {
       for (const row of rows ?? []) {
         const userId = AccountSecondFactorOnPlatformMigration.ENABLED.exec(String(row.key))?.[1];
         if (!userId || row.value !== 'true') continue;
-        if (await AccountSecurityRows.read(db, row.key)) continue;
+        if (!(await AccountSecondFactorOnPlatformMigration.ownsAlone(db, userId, tenantId))) continue;
+        if (await AccountSecurityRows.onPlatform(db, row.key)) continue;
         // The flag last: until it is on the platform, a run that stopped halfway moves the whole set again.
         for (const name of ['totp_secret', '2fa_recovery_codes', '2fa_enabled']) {
           const key = `user:${userId}:${name}`;
           const own = rows.find((candidate) => candidate.key === key);
           if (!own) continue;
-          await AccountSecurityRows.write(db, key, String(own.value));
+          await db.withPlatformAdmin(async () => {
+            if (await db.findOne(SystemConstants.TABLE.META, { key })) await db.delete(SystemConstants.TABLE.META, { key });
+            await db.insert(SystemConstants.TABLE.META, { key, value: String(own.value) });
+          });
           await db.delete(SystemConstants.TABLE.META, { key, tenant_id: tenantId });
         }
       }
     });
+  }
+
+  private static async ownsAlone(db: IDatabaseManager, userId: string, tenantId: string): Promise<boolean> {
+    const user: any = await db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) });
+    if (!user || user.is_platform_admin === true) return false;
+    const memberships: any[] = await db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: userId } });
+    return memberships.length > 0 && memberships.every((membership) => membership.tenant_id === tenantId);
   }
 }
