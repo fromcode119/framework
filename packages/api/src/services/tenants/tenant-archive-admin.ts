@@ -6,6 +6,7 @@ import { TenantMembersService } from '@api/services/tenants/tenant-members-servi
 import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
 import type { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
 import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
@@ -213,7 +214,8 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     // queries. The count is a single COUNT; the roster is paged on demand (`members()` below).
     // A workspace serves a console, not a storefront, so counting pages for one would be noise.
     const pageCount = tenant.isWorkspace ? 0 : await this.pagesService.countPagesFor(tenant.id);
-    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance);
+    const signup = tenant.isWorkspace ? TenantSignupWorkspace.none() : await TenantSignupWorkspace.read(this.db, tenant.id);
+    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup);
   }
 
   /**

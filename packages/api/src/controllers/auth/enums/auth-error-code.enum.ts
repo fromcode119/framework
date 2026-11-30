@@ -12,6 +12,8 @@ export class AuthErrorCode extends Enum {
   static readonly EMAIL_REQUIRED = new AuthErrorCode('emailRequired');
   static readonly CREDENTIALS_REQUIRED = new AuthErrorCode('credentialsRequired');
   static readonly EMAIL_TAKEN = new AuthErrorCode('emailTaken');
+  /** The site's sign-up creates a workspace, and no name for it was given. */
+  static readonly WORKSPACE_NAME_REQUIRED = new AuthErrorCode('workspaceNameRequired');
   static readonly INVALID_CREDENTIALS = new AuthErrorCode('invalidCredentials');
   static readonly ACCOUNT_SUSPENDED = new AuthErrorCode('accountSuspended');
   static readonly EMAIL_NOT_VERIFIED = new AuthErrorCode('emailNotVerified');

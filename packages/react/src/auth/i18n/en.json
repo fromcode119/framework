@@ -73,7 +73,8 @@
       "submitting": "Creating account…",
       "submit": "Create account",
       "haveAccount": "Already have an account?",
-      "loginLink": "Sign in"
+      "loginLink": "Sign in",
+      "workspaceName": "Business or brand name"
     },
     "errors": {
       "alreadySignedIn": "You are already signed in.",
@@ -101,7 +102,8 @@
       "passwordContainsEmail": "The password must not contain your email name.",
       "passwordSameAsCurrent": "Choose a password different from your current one.",
       "passwordRecentlyUsed": "You used this password recently. Choose a new one.",
-      "passwordBreached": "This password appeared in a data breach. Choose a different one."
+      "passwordBreached": "This password appeared in a data breach. Choose a different one.",
+      "workspaceNameRequired": "Please enter the name of your business."
     },
     "verify": {
       "title": "Confirm your email",
@@ -117,7 +119,10 @@
       "resendSubmit": "Send a new link",
       "resending": "Sending…",
       "resent": "If an account with this email exists, we sent a new confirmation link.",
-      "alreadyVerified": "This email is already confirmed. You can sign in."
+      "alreadyVerified": "This email is already confirmed. You can sign in.",
+      "workspaceTitle": "Your space is ready",
+      "workspaceBody": "Your email is confirmed. Open your space and sign in with the same email and password.",
+      "workspaceOpen": "Open your space"
     }
   }
 }

@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Bản cài đặt này chỉ phục vụ một trang",
       "explained": "Cơ sở dữ liệu được chọn khi thiết lập chỉ lưu một trang, nên không thể thêm trang tại đây. Để chạy nhiều trang, hãy thiết lập một bản cài đặt trên PostgreSQL và nhập tệp lưu trữ của trang này vào đó."
-    }
+    },
+    "signupWorkspace": "Đăng ký",
+    "signupWorkspaceText": "Ai đăng ký trên trang này cũng nhận được không gian làm việc riêng từ mẫu này tại <tên>.<tên-miền> và trở thành quản trị viên của nó. Để trống cả hai thì đăng ký chỉ tạo tài khoản.",
+    "signupWorkspaceNone": "Không có không gian — đăng ký chỉ tạo tài khoản",
+    "signupWorkspaceDomain": "Tên miền cho các không gian, vd. example.com"
   },
   "themes": {
     "installed": "Đã cài đặt",

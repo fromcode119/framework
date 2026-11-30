@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Tato instalace obsluhuje jeden web",
       "explained": "Její databáze zvolená při nastavení uchovává jediný web, takže sem nelze weby přidávat. Chcete-li jich provozovat více, vytvořte instalaci na PostgreSQL a importujte tam archiv tohoto webu."
-    }
+    },
+    "signupWorkspace": "Registrace",
+    "signupWorkspaceText": "Každý, kdo se na tomto webu zaregistruje, dostane i vlastní pracovní prostor z této šablony na adrese <název>.<doména> a stane se jeho správcem. Nechte obě pole prázdná a registrace vytvoří jen účet.",
+    "signupWorkspaceNone": "Bez prostoru — registrace vytvoří jen účet",
+    "signupWorkspaceDomain": "Doména prostorů, např. example.com"
   },
   "themes": {
     "installed": "Nainstalované",

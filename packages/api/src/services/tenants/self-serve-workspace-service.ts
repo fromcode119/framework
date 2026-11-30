@@ -1,0 +1,89 @@
+import type { IDatabaseManager } from '@fromcode119/database';
+import { CoercionUtils, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
+import type { PluginManager } from '@fromcode119/core';
+import type { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+
+/**
+ * Creates the workspace a person gets by signing up on a site that offers one
+ * ({@link TenantSignupWorkspace}), and makes them its administrator.
+ *
+ * It goes through `TenantAdminService.create` — the same path, validation and audit record as an
+ * operator creating a workspace by hand — so a self-served workspace is not a second kind of tenant.
+ */
+export class SelfServeWorkspaceService {
+  /** Labels a workspace may never take, because a host by that name means something else. */
+  private static readonly RESERVED = new Set(['www', 'api', 'admin', 'console', 'app', 'mail', 'smtp', 'status', 'static', 'cdn', 'auth', 'login', 'help', 'docs', 'blog']);
+  private static readonly MAX_LABEL = 40;
+
+  private readonly db: IDatabaseManager;
+  private readonly registry: TenantRegistryService;
+
+  constructor(private readonly tenants: TenantAdminService, manager: PluginManager) {
+    this.db = ((manager as any).schemaDb ?? manager.db) as IDatabaseManager;
+    this.registry = new TenantRegistryService(this.db, TenantResolverService.shared(manager.db));
+  }
+
+  /** What sign-up on this site offers: a workspace, or nothing. */
+  async offerFor(siteId: string): Promise<TenantSignupWorkspace> {
+    if (!siteId) return TenantSignupWorkspace.none();
+    return TenantSignupWorkspace.read(this.db, siteId);
+  }
+
+  /**
+   * Creates the workspace for a verified sign-up and returns its host, or `null` when the site no longer
+   * offers one (the operator turned it off between sign-up and verification). The full address is the
+   * caller's to build: only the request knows the scheme and port the person reached the platform on.
+   */
+  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string } | null> {
+    const offer = await this.offerFor(input.siteId);
+    if (!offer.enabled) return null;
+    const taken = await this.takenNames();
+    const slug = SelfServeWorkspaceService.freeLabel(SelfServeWorkspaceService.baseLabel(input.name, input.email), offer.domain, taken);
+    const host = `${slug}.${offer.domain}`;
+    const created = await this.tenants.create(
+      { slug, primaryHost: host, kind: 'workspace', preset: offer.preset, adminEmail: input.email },
+      { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
+    );
+    // Who sold it and to whom: what lets the selling site set this workspace's plan later.
+    await new WorkspaceSale(input.siteId, input.userId).write(this.db, created.tenant.id);
+    return { slug, host };
+  }
+
+  /**
+   * A workspace's address as the person will open it: the scheme and port of the request they made (a
+   * platform behind TLS on 443 gives `https://host/`, a local one on its own port keeps that port).
+   */
+  static address(host: string, request: { host: string; proto: string }): string {
+    const port = /:(\d+)$/.exec(request.host)?.[1] ?? '';
+    const standard = (request.proto === 'https' && port === '443') || (request.proto === 'http' && port === '80');
+    return `${request.proto}://${host}${port && !standard ? `:${port}` : ''}/`;
+  }
+
+  /** The label the person's own words give, else their email's, else a neutral one. */
+  static baseLabel(name: string, email: string): string {
+    const fromName = StringUtils.slugify(name, '');
+    const fromEmail = StringUtils.slugify(CoercionUtils.toString(email).split('@')[0], '');
+    const label = (fromName || fromEmail || 'workspace').replace(/_/g, '-').slice(0, SelfServeWorkspaceService.MAX_LABEL).replace(/-+$/g, '');
+    return label || 'workspace';
+  }
+
+  /** The first of `label`, `label-2`, `label-3`… that no tenant uses as a slug or a host. */
+  static freeLabel(label: string, domain: string, taken: { slugs: Set<string>; hosts: Set<string> }): string {
+    for (let n = 1; n < 10_000; n++) {
+      const candidate = n === 1 ? label : `${label}-${n}`;
+      if (SelfServeWorkspaceService.RESERVED.has(candidate)) continue;
+      if (taken.slugs.has(candidate) || taken.hosts.has(`${candidate}.${domain}`)) continue;
+      return candidate;
+    }
+    throw new Error('No free workspace address was found for this name.');
+  }
+
+  private async takenNames(): Promise<{ slugs: Set<string>; hosts: Set<string> }> {
+    const tenants = await this.registry.list();
+    return {
+      slugs: new Set(tenants.map((tenant) => tenant.slug)),
+      hosts: new Set(tenants.flatMap((tenant) => tenant.hosts())),
+    };
+  }
+}

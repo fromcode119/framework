@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Denne installasjonen betjener ett nettsted",
       "explained": "Databasen som ble valgt under oppsettet, rommer ett enkelt nettsted, så nettsteder kan ikke legges til her. For å kjøre flere, sett opp en installasjon på PostgreSQL og importer dette nettstedets arkiv der."
-    }
+    },
+    "signupWorkspace": "Registrering",
+    "signupWorkspaceText": "Alle som registrerer seg på dette nettstedet får også sitt eget arbeidsområde fra denne malen på <navn>.<domene> og blir administrator for det. La begge stå tomme, så oppretter registreringen bare en konto.",
+    "signupWorkspaceNone": "Ingen arbeidsområde — registreringen oppretter bare en konto",
+    "signupWorkspaceDomain": "Domene for arbeidsområdene, f.eks. example.com"
   },
   "themes": {
     "installed": "Installert",

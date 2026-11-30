@@ -13,8 +13,18 @@ import { AuthControllerTokenSupport } from '@api/controllers/auth/auth-controlle
 import type { ILoginThrottleSettings } from '@api/controllers/auth/interfaces/login-throttle-settings.interface';
 import type { ILoginThrottleState } from '@api/controllers/auth/interfaces/login-throttle-state.interface';
 import { CoercionUtils } from '@fromcode119/core';
+import type { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
+import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 export abstract class AuthControllerRegistration extends AuthControllerTokenSupport {
+  /** The workspace a site's sign-up offers, owed until the email is proved; absent where none is wired (tests, tools). */
+  protected pendingWorkspaces: PendingSignupWorkspace | null = null;
+
+  offerWorkspacesWith(service: SelfServeWorkspaceService): void {
+    this.pendingWorkspaces = new PendingSignupWorkspace(service, PendingSignupWorkspace.metaStore(this.db), this.manager);
+  }
+
   protected sanitizeAuthFlowContext(raw: any): Record<string, any> | undefined {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
     const input = raw as Record<string, any>;
@@ -43,6 +53,10 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (passwordError) return res.status(400).json(passwordError.body());
     const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email: normalizedEmail });
     if (existing) return res.status(409).json({ error: 'Email is already registered', code: AuthErrorCode.EMAIL_TAKEN.value });
+    const siteId = AuthControllerPolicy.storefrontSiteId(req);
+    const offer = await this.pendingWorkspaces?.offerFor(siteId);
+    const workspaceName = CoercionUtils.toString(req.body?.workspaceName).trim().slice(0, 120);
+    if (offer?.enabled && !workspaceName) return res.status(400).json({ error: 'A name for your workspace is required', code: AuthErrorCode.WORKSPACE_NAME_REQUIRED.value });
 
     const hashedPassword = await this.auth.hashPassword(String(password));
     const newUser: any = await this.db.insert(SystemConstants.TABLE.USERS, {
@@ -55,6 +69,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     await this.pushPasswordHistory(newUser.id, hashedPassword);
     await this.upsertMeta(this.getPasswordChangedAtKey(newUser.id), new Date().toISOString());
     await this.joinStorefrontSite(req, newUser.id);
+    // Created on verification, not now: an address nobody has proved they own gets no workspace.
+    if (offer?.enabled) await this.pendingWorkspaces?.remember(newUser.id, siteId, workspaceName);
 
     const verification = await this.issueEmailVerificationToken(newUser.id, normalizedEmail, flowContext);
     const verificationUrl = await this.buildEmailVerificationUrl(req, verification.token, req.body?.next);
@@ -108,7 +124,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!result.ok) return res.status(400).json({ error: result.reason === TokenErrorReason.EXPIRED ? 'Verification link has expired. Please request a new one.' : 'Invalid verification token', code: (result.reason === TokenErrorReason.EXPIRED ? AuthErrorCode.TOKEN_EXPIRED : AuthErrorCode.TOKEN_INVALID).value });
     this.manager.hooks.emit('auth:user:verified', { userId: result.userId, email: result.email, context: result.context });
     await this.manager.writeLog('INFO', `Email verified for user ${result.email}`, 'system', { userId: result.userId, email: result.email, context: result.context }).catch(() => {});
-    return res.json({ success: true, message: 'Email verified successfully. You can now sign in.', user: { id: String(result.userId), email: result.email } });
+    const workspace = await this.pendingWorkspaces?.settle(String(result.userId), String(result.email), this.getRequestHostAndProto(req));
+    return res.json({ success: true, message: 'Email verified successfully. You can now sign in.', user: { id: String(result.userId), email: result.email }, ...(workspace ? { workspace } : {}) });
   }
 
   async resendVerification(req: Request, res: Response) {

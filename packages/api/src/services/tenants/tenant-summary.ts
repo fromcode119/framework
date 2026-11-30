@@ -1,4 +1,5 @@
 import { CoercionUtils, TenantRecord } from '@fromcode119/core';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /** One tenant as the Sites admin sees it: the registry row plus what is attached to it. */
 export class TenantSummary {
@@ -26,6 +27,8 @@ export class TenantSummary {
      * a site no matter what an operator had assigned it.
      */
     readonly appearance: string = tenant.appearance,
+    /** Whether sign-up on this site also creates workspaces, and how (sites only). */
+    readonly signupWorkspace: TenantSignupWorkspace = TenantSignupWorkspace.none(),
   ) {}
 
   /**
@@ -50,6 +53,7 @@ export class TenantSummary {
       theme: this.theme,
       lastExport: this.lastExport,
       appearance: this.appearance,
+      signupWorkspace: this.signupWorkspace.toJSON(),
     };
   }
 

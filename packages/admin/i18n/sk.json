@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Táto inštalácia obsluhuje jednu stránku",
       "explained": "Jej databáza zvolená pri inštalácii uchováva iba jednu stránku, preto sem nemožno pridávať ďalšie. Ak chcete prevádzkovať viacero, nastavte inštaláciu na PostgreSQL a importujte tam archív tejto stránky."
-    }
+    },
+    "signupWorkspace": "Registrácia",
+    "signupWorkspaceText": "Každý, kto sa na tejto stránke zaregistruje, dostane aj vlastný pracovný priestor z tejto šablóny na adrese <názov>.<doména> a stane sa jeho správcom. Nechajte obe polia prázdne a registrácia vytvorí len účet.",
+    "signupWorkspaceNone": "Bez priestoru — registrácia vytvorí len účet",
+    "signupWorkspaceDomain": "Doména priestorov, napr. example.com"
   },
   "themes": {
     "installed": "Nainštalované",

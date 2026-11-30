@@ -11,6 +11,7 @@ import { SystemBackupRepository } from '@api/repositories/system-backup-reposito
 import { GatewayReloadClient } from '@api/services/tenants/gateway-reload-client';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { SiteSupport } from '@api/services/tenants/site-support';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /**
  * Everything the Sites admin can do to a tenant, in one place, on the OWNER connection.
@@ -146,7 +147,11 @@ export class TenantAdminService extends TenantArchiveAdmin {
     const current = await this.requireTenant(id);
     if (patch.appearance !== undefined && current.isWorkspace) this.assertAppearanceInstalled(CoercionUtils.toKey(patch.appearance));
 
-    const { theme, plugins, ...row } = patch;
+    const { theme, plugins, signupWorkspace, ...row } = patch;
+    // Sign-up creating workspaces is a SITE's option (a workspace has no storefront to sign up on).
+    // Parsed before anything is written, so a refused value changes nothing.
+    const signup = signupWorkspace === undefined ? undefined : TenantSignupWorkspace.parse(signupWorkspace, this.presets());
+    if (signup?.enabled && current.isWorkspace) throw new Error('A workspace has no storefront to sign up on, so sign-up cannot create workspaces there.');
     // A SITE's appearance is the per-site `admin_appearance` SETTING, not a column on the tenant
     // row — `TenantIdentity.appearanceFor` refuses to store one there for a site, because that
     // column is the workspace's kind lock. So it is split out of the row and written as the setting.
@@ -171,6 +176,7 @@ export class TenantAdminService extends TenantArchiveAdmin {
     if (plugins !== undefined) await this.applyPlugins(tenant.id, TenantAdminService.slugs(plugins));
     if (theme !== undefined) await this.applyTheme(tenant.id, CoercionUtils.toString(theme));
     if (siteAppearance !== undefined) await this.applySiteAppearance(tenant.id, siteAppearance);
+    if (signup) await signup.write(this.db, tenant.id);
 
     await this.record('tenant.update', tenant.slug, actor, { id: tenant.id, patch });
     await this.gateway.notify();

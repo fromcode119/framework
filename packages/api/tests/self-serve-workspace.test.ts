@@ -1,0 +1,130 @@
+import { SystemConstants, TenantKindPreset } from '@fromcode119/core';
+import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
+
+/**
+ * Sign-up that also creates the person their own workspace.
+ *
+ * Pinned here: what address a workspace gets from the words a person typed, that it never takes an
+ * address another tenant answers on, and that the operator's setting is either fully on or fully off —
+ * a preset with no domain would switch on a sign-up that creates nothing.
+ */
+
+const PRESETS = [new TenantKindPreset('acme', 'Acme', '', ['acme-plugin'], 'acme')];
+
+describe('TenantSignupWorkspace.parse', () => {
+  it('is off when both are blank', () => {
+    const value = TenantSignupWorkspace.parse({ preset: '', domain: '' }, PRESETS);
+    expect(value.enabled).toBe(false);
+  });
+
+  it('keeps a known preset and a bare domain', () => {
+    const value = TenantSignupWorkspace.parse({ preset: 'acme', domain: 'Example.com' }, PRESETS);
+    expect(value.toJSON()).toEqual({ preset: 'acme', domain: 'example.com' });
+    expect(value.enabled).toBe(true);
+  });
+
+  it('refuses half a setting', () => {
+    expect(() => TenantSignupWorkspace.parse({ preset: 'acme', domain: '' }, PRESETS)).toThrow(/domain/);
+    expect(() => TenantSignupWorkspace.parse({ preset: '', domain: 'example.com' }, PRESETS)).toThrow(/preset/);
+  });
+
+  it('refuses a preset nothing installed declares, and a domain with a scheme', () => {
+    expect(() => TenantSignupWorkspace.parse({ preset: 'nope', domain: 'example.com' }, PRESETS)).toThrow(/Unknown workspace preset/);
+    expect(() => TenantSignupWorkspace.parse({ preset: 'acme', domain: 'https://example.com' }, PRESETS)).toThrow(/bare hostname/);
+  });
+
+  it('reads and writes the two site settings on the site\'s own scope', async () => {
+    const meta = new Map<string, string>();
+    const scopes: string[] = [];
+    const db: any = {
+      withTenant: async (id: string, fn: () => Promise<unknown>) => { scopes.push(id); return fn(); },
+      findOne: async (_t: string, where: any) => (meta.has(where.key) ? { key: where.key, value: meta.get(where.key) } : null),
+      update: async (_t: string, where: any, patch: any) => { meta.set(where.key, patch.value); },
+      insert: async (_t: string, row: any) => { meta.set(row.key, row.value); },
+    };
+    await TenantSignupWorkspace.parse({ preset: 'acme', domain: 'example.com' }, PRESETS).write(db, 'site-a');
+    expect(meta.get(SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET)).toBe('acme');
+    expect(meta.get(SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN)).toBe('example.com');
+    expect((await TenantSignupWorkspace.read(db, 'site-a')).toJSON()).toEqual({ preset: 'acme', domain: 'example.com' });
+    expect(new Set(scopes)).toEqual(new Set(['site-a']));
+  });
+});
+
+describe('SelfServeWorkspaceService labels', () => {
+  const none = { slugs: new Set<string>(), hosts: new Set<string>() };
+
+  it('takes the label from the name the person typed', () => {
+    expect(SelfServeWorkspaceService.baseLabel('Acme Studio', 'owner@mail.test')).toBe('acme-studio');
+  });
+
+  it('falls back to the email when the name has no latin letters', () => {
+    expect(SelfServeWorkspaceService.baseLabel('Вселенски портал', 'portal88@mail.test')).toBe('portal88');
+  });
+
+  it('never yields an empty label', () => {
+    expect(SelfServeWorkspaceService.baseLabel('!!!', '@@@')).toBe('workspace');
+  });
+
+  it('skips a label another tenant uses as a slug or a host, and reserved names', () => {
+    const taken = { slugs: new Set(['acme']), hosts: new Set(['acme-2.example.com']) };
+    expect(SelfServeWorkspaceService.freeLabel('acme', 'example.com', taken)).toBe('acme-3');
+    expect(SelfServeWorkspaceService.freeLabel('www', 'example.com', none)).toBe('www-2');
+    expect(SelfServeWorkspaceService.freeLabel('fresh', 'example.com', none)).toBe('fresh');
+  });
+});
+
+describe('the pending sign-up workspace is created once', () => {
+  const request = { host: 'shop.example.com', proto: 'https' };
+
+  function race(count: number, provision: () => Promise<any>) {
+    const meta = new Map<string, string>([[PendingSignupWorkspace.key(7), JSON.stringify({ siteId: 's1', name: 'Acme' })]]);
+    const store = {
+      get: async (key: string) => meta.get(key) ?? null,
+      put: async (key: string, value: string) => { meta.set(key, value); },
+      remove: async (key: string) => { meta.delete(key); },
+      // Conditional: changes the row only while it still holds the value the caller read.
+      swap: async (key: string, from: string, to: string) => {
+        await Promise.resolve();
+        if (meta.get(key) !== from) return false;
+        meta.set(key, to);
+        return true;
+      },
+    };
+    const workspaces: any = { provision: vi.fn(provision) };
+    const manager: any = { hooks: { emit: vi.fn() }, writeLog: vi.fn(async () => undefined) };
+    const pending = new PendingSignupWorkspace(workspaces, store, manager);
+    return Promise.all(Array.from({ length: count }, () => pending.settle('7', 'a@b.test', request)))
+      .then((results) => ({ results, provision: workspaces.provision, meta, manager }));
+  }
+
+  it('two requests at once create one workspace, opened on the request\'s scheme', async () => {
+    const { results, provision, meta, manager } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com' }));
+    expect(provision).toHaveBeenCalledTimes(1);
+    expect(results.filter(Boolean)).toEqual([{ slug: 'acme', host: 'acme.example.com', url: 'https://acme.example.com/' }]);
+    expect(manager.hooks.emit).toHaveBeenCalledTimes(1);
+    expect(meta.size).toBe(0);
+  });
+
+  it('a failed creation is logged and released for the next sign-in', async () => {
+    const { results, meta, manager } = await race(1, async () => { throw new Error('boom'); });
+    expect(results).toEqual([null]);
+    expect(manager.writeLog).toHaveBeenCalledWith('ERROR', expect.stringContaining('boom'), 'system', expect.anything());
+    expect(JSON.parse(meta.get(PendingSignupWorkspace.key(7))!)).toEqual({ siteId: 's1', name: 'Acme' });
+  });
+});
+
+describe('the address a new workspace is opened at', () => {
+  it('follows the scheme of the request behind TLS, with no port', () => {
+    expect(SelfServeWorkspaceService.address('acme.example.com', { host: 'shop.example.com', proto: 'https' })).toBe('https://acme.example.com/');
+  });
+
+  it('keeps a non-standard port the platform is reached on', () => {
+    expect(SelfServeWorkspaceService.address('acme.example.com', { host: 'shop.example.com:8200', proto: 'http' })).toBe('http://acme.example.com:8200/');
+  });
+
+  it('drops the default port of the scheme', () => {
+    expect(SelfServeWorkspaceService.address('acme.example.com', { host: 'shop.example.com:443', proto: 'https' })).toBe('https://acme.example.com/');
+  });
+});

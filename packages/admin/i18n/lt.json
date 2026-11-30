@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Šis diegimas aptarnauja vieną svetainę",
       "explained": "Sąrankos metu pasirinkta duomenų bazė talpina tik vieną svetainę, todėl čia svetainių pridėti negalima. Norėdami turėti kelias, sukurkite diegimą su PostgreSQL ir importuokite ten šios svetainės archyvą."
-    }
+    },
+    "signupWorkspace": "Registracija",
+    "signupWorkspaceText": "Kiekvienas, užsiregistravęs šioje svetainėje, taip pat gauna savo darbo erdvę iš šio šablono adresu <pavadinimas>.<domenas> ir tampa jos administratoriumi. Palikite abu tuščius ir registracija sukurs tik paskyrą.",
+    "signupWorkspaceNone": "Be erdvės — registracija sukuria tik paskyrą",
+    "signupWorkspaceDomain": "Erdvių domenas, pvz. example.com"
   },
   "themes": {
     "installed": "Įdiegtos",

@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Diese Installation bedient eine einzige Site",
       "explained": "Die bei der Einrichtung gewählte Datenbank unterstützt nur eine Site, daher können hier keine Sites hinzugefügt werden. Um mehrere zu betreiben, richten Sie eine Installation mit PostgreSQL ein und importieren Sie dort das Archiv dieser Site."
-    }
+    },
+    "signupWorkspace": "Registrierung",
+    "signupWorkspaceText": "Wer sich auf dieser Website registriert, erhält auch einen eigenen Arbeitsbereich aus dieser Vorlage unter <name>.<domain> und wird dessen Administrator. Lassen Sie beides leer, legt die Registrierung nur ein Konto an.",
+    "signupWorkspaceNone": "Kein Arbeitsbereich — die Registrierung legt nur ein Konto an",
+    "signupWorkspaceDomain": "Domain für die Arbeitsbereiche, z. B. example.com"
   },
   "themes": {
     "installed": "Installiert",

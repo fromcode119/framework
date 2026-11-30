@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Denne installation betjener ét site",
       "explained": "Dens database, valgt under opsætningen, rummer kun ét site, så der kan ikke tilføjes sites her. Hvis du vil køre flere, skal du opsætte en installation på PostgreSQL og importere dette sites arkiv der."
-    }
+    },
+    "signupWorkspace": "Tilmelding",
+    "signupWorkspaceText": "Alle, der tilmelder sig på dette websted, får også deres eget arbejdsområde fra denne skabelon på <navn>.<domæne> og bliver dets administrator. Lad begge stå tomme, så opretter tilmeldingen kun en konto.",
+    "signupWorkspaceNone": "Intet arbejdsområde — tilmeldingen opretter kun en konto",
+    "signupWorkspaceDomain": "Domæne til arbejdsområderne, f.eks. example.com"
   },
   "themes": {
     "installed": "Installeret",

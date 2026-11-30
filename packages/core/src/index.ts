@@ -452,6 +452,9 @@ export { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route'
 export { PluginPlatformSettings } from '@core/plugin/platform/plugin-platform-settings';
 export { CatalogContributionScope } from '@core/marketplace/catalog-contribution-scope';
 export { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
+export { WorkspaceSale } from '@core/tenant/workspace-sale';
+export { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
+export type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 export { TenantImportIdentity } from '@core/tenant/provisioning/tenant-import-identity';
 export { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 export { TenantTableCatalog } from '@core/tenant/provisioning/tenant-table-catalog';

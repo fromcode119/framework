@@ -1,3 +1,5 @@
+import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+
 /**
  * The `context.tenants` surface of {@link PluginContext}.
  *
@@ -42,4 +44,13 @@ export interface IPluginContextTenants {
    * address is declared.
    */
   apiUrl(apiPath: string): Promise<string>;
+
+  /** The plan the site that sold this workspace grants it, or null. */
+  workspacePlan(): Promise<IWorkspacePlanGrant | null>;
+
+  /** On a selling site: sets the plan on the workspaces it sold `userId`; null takes it back. */
+  grantWorkspacePlan(userId: string, grant: IWorkspacePlanGrant | null): Promise<number>;
+
+  /** On a selling site: the accounts it sold a workspace to, so a plan change can reach all of them. */
+  soldWorkspaceOwners(): Promise<string[]>;
 }

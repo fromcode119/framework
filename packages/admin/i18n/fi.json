@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Tämä asennus palvelee yhtä sivustoa",
       "explained": "Asennuksessa valittu tietokanta sisältää vain yhden sivuston, joten sivustoja ei voi lisätä tähän. Jos haluat useita, luo asennus PostgreSQL:llä ja tuo tämän sivuston arkisto sinne."
-    }
+    },
+    "signupWorkspace": "Rekisteröityminen",
+    "signupWorkspaceText": "Jokainen tälle sivustolle rekisteröityvä saa myös oman työtilan tästä mallista osoitteeseen <nimi>.<verkkotunnus> ja tulee sen ylläpitäjäksi. Jätä molemmat tyhjiksi, niin rekisteröityminen luo vain tilin.",
+    "signupWorkspaceNone": "Ei työtilaa — rekisteröityminen luo vain tilin",
+    "signupWorkspaceDomain": "Työtilojen verkkotunnus, esim. example.com"
   },
   "themes": {
     "installed": "Asennetut",

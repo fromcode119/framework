@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Šī instalācija apkalpo vienu vietni",
       "explained": "Tās datubāze, kas izvēlēta iestatīšanā, uztur tikai vienu vietni, tāpēc šeit nevar pievienot vietnes. Lai darbinātu vairākas, iestatiet instalāciju ar PostgreSQL un importējiet tur šīs vietnes arhīvu."
-    }
+    },
+    "signupWorkspace": "Reģistrācija",
+    "signupWorkspaceText": "Ikviens, kas reģistrējas šajā vietnē, saņem arī savu darbvietu no šīs veidnes adresē <nosaukums>.<domēns> un kļūst par tās administratoru. Atstājiet abus tukšus, un reģistrācija izveido tikai kontu.",
+    "signupWorkspaceNone": "Bez darbvietas — reģistrācija izveido tikai kontu",
+    "signupWorkspaceDomain": "Darbvietu domēns, piem. example.com"
   },
   "themes": {
     "installed": "Instalētie",

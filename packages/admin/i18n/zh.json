@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "此安装仅服务一个站点",
       "explained": "安装时选择的数据库仅支持单个站点，因此无法在此添加站点。如需运行多个站点，请在 PostgreSQL 上部署新安装，并在其中导入此站点的归档。"
-    }
+    },
+    "signupWorkspace": "注册",
+    "signupWorkspaceText": "在本站注册的每个人还会从此模板获得自己的工作区，地址为 <名称>.<域名>，并成为其管理员。两项都留空，则注册只创建账户。",
+    "signupWorkspaceNone": "无工作区 — 注册只创建账户",
+    "signupWorkspaceDomain": "工作区的域名，例如 example.com"
   },
   "themes": {
     "installed": "已安装",

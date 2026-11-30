@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Din l-installazzjoni sservi sit wieħed",
       "explained": "Id-database tagħha, magħżula fis-setup, iżżomm sit wieħed biss, għalhekk ma jistgħux jiżdiedu siti hawn. Biex tħaddem diversi, waqqaf installazzjoni fuq PostgreSQL u importa l-arkivju ta' dan is-sit hemmhekk."
-    }
+    },
+    "signupWorkspace": "Reġistrazzjoni",
+    "signupWorkspaceText": "Kull min jirreġistra f’dan is-sit jieħu wkoll spazju tax-xogħol tiegħu minn dan il-mudell, f’<isem>.<dominju>, u jsir l-amministratur tiegħu. Ħalli t-tnejn vojta u r-reġistrazzjoni toħloq kont biss.",
+    "signupWorkspaceNone": "L-ebda spazju — ir-reġistrazzjoni toħloq kont biss",
+    "signupWorkspaceDomain": "Dominju għall-ispazji, eż. example.com"
   },
   "themes": {
     "installed": "Installati",

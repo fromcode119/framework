@@ -33,6 +33,8 @@ export class SiteRecord {
     readonly exports: Array<{ id: string; filename: string; sizeBytes: number; modifiedAt: string }>,
     /** Where the site's console also answers on its own storefront hosts (`/admin`); `''` for nowhere. */
     readonly consolePath: string,
+    /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>`. Both blank: off. */
+    readonly signupWorkspace: { preset: string; domain: string } = { preset: '', domain: '' },
   ) {}
 
   get isWorkspace(): boolean {
@@ -91,6 +93,10 @@ export class SiteRecord {
         modifiedAt: CoercionUtils.toString(e?.modifiedAt),
       })) : [],
       CoercionUtils.toString(input.consolePath),
+      {
+        preset: CoercionUtils.toString(input.signupWorkspace?.preset),
+        domain: CoercionUtils.toString(input.signupWorkspace?.domain),
+      },
     );
   }
 

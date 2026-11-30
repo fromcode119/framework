@@ -1,4 +1,6 @@
 export interface IAuthRegisterFormState {
+  /** The name of the workspace sign-up creates, when the site's sign-up creates one. */
+  workspaceName: string;
   firstName: string;
   lastName: string;
   email: string;

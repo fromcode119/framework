@@ -81,6 +81,9 @@ export class PluginGuestContextFactory {
         // first time a guest asked, which is how a plugin that mails a link found out.
         baseUrls: () => remote.call('context', [{ name: 'tenants' }, { name: 'baseUrls', args: [] }]),
         apiUrl: (apiPath: string) => remote.call('context', [{ name: 'tenants' }, { name: 'apiUrl', args: [apiPath] }]),
+        workspacePlan: () => remote.call('context', [{ name: 'tenants' }, { name: 'workspacePlan', args: [] }]),
+        grantWorkspacePlan: (userId: string, grant: unknown) => remote.call('context', [{ name: 'tenants' }, { name: 'grantWorkspacePlan', args: PluginGuestRemote.portable([userId, grant]) }]),
+        soldWorkspaceOwners: () => remote.call('context', [{ name: 'tenants' }, { name: 'soldWorkspaceOwners', args: [] }]),
       },
       jobs: {
         add: (name: string, data: unknown, options?: unknown) => remote.call('context', [{ name: 'jobs' }, { name: 'add', args: PluginGuestRemote.portable([name, data, options]) }]),
@@ -166,9 +169,9 @@ export class PluginGuestContextFactory {
 
   /**
    * `capabilities` for an isolated plugin. `provide` routes to the host so the plugin registers as a
-   * provider (the common case — a sandboxed payment or shipping provider). Reading providers (`all`/
-   * `one`) is synchronous in-process and cannot be answered from another process, so an isolated plugin
-   * that needs to CONSUME a capability is told to do it in the api; this is loud, never a silent empty.
+   * provider (the common case — a sandboxed payment or shipping provider). `all`/`one` are synchronous
+   * in-process and cannot be answered from another process, so they are loud here, never a silent empty;
+   * an isolated plugin that consumes a capability reads it with `list`, which the api answers.
    */
   private capabilities(): unknown {
     const remote = this.remote;
@@ -176,8 +179,9 @@ export class PluginGuestContextFactory {
       provide: (capability: string, meta?: unknown) => {
         void remote.call('context', [{ name: 'capabilities' }, { name: 'provide', args: PluginGuestRemote.portable([capability, meta]) }]);
       },
-      all: (_capability: string) => { throw new Error('context.capabilities.all is not available to an isolated plugin; consume capabilities from an in-process plugin.'); },
-      one: (_capability: string) => { throw new Error('context.capabilities.one is not available to an isolated plugin; consume capabilities from an in-process plugin.'); },
+      all: (_capability: string) => { throw new Error('context.capabilities.all is not available to an isolated plugin; use context.capabilities.list.'); },
+      one: (_capability: string) => { throw new Error('context.capabilities.one is not available to an isolated plugin; use context.capabilities.list.'); },
+      list: (capability: string) => remote.call('context', [{ name: 'capabilities' }, { name: 'list', args: PluginGuestRemote.portable([capability]) }]),
     };
   }
 

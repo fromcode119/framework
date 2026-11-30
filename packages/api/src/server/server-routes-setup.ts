@@ -128,7 +128,8 @@ export class ServerRoutesSetup {
     const platformAdmin = new PlatformAdminGuard(platformAccess);
     const tenantPlugin = new TenantPluginGuard(platformAccess);
 
-    vApi.use(AUTH, new AuthRouter(this.manager, this.auth).router);
+    const uploadsDir = ServerUploadsConfigService.resolve((this.manager as any).projectRoot || process.cwd(), this.mediaManager ?? undefined).uploadDir;
+    vApi.use(AUTH, new AuthRouter(this.manager, this.auth, { themeManager: this.themeManager, uploadsDir }).router);
     vApi.use(PLUGINS, new PluginClientAddressMiddleware().middleware());
     vApi.use(PLUGINS, pluginAssetRouter);
     vApi.use(PLUGINS, new PluginRouter(this.manager, this.auth, platformAdmin).router);
@@ -146,7 +147,6 @@ export class ServerRoutesSetup {
     vApi.use(SYSTEM, new SystemRouter(this.manager, this.themeManager, this.auth, this.restController, platformAdmin).router);
     // Tenant provisioning (T4): platform admins only, on the owner connection. Mounted under SYSTEM
     // at its own prefix so its `/:id` never shadows a system route.
-    const uploadsDir = ServerUploadsConfigService.resolve((this.manager as any).projectRoot || process.cwd(), this.mediaManager ?? undefined).uploadDir;
     vApi.use(`${SYSTEM}${RouteConstants.SEGMENTS.ADMIN_TENANTS}`, new TenantAdminRouter(this.manager, this.themeManager, uploadsDir, this.auth, platformAdmin).router);
     // Letting a site's own people look at it before it is published. NOT on the registry router
     // above: half of it is requested by the operator's browser on the SITE'S host, where there is no

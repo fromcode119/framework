@@ -13,10 +13,10 @@ import type { IAuthVerifyFormState } from '@react/auth/interfaces/auth-verify-fo
  * twice and the second, already-used attempt would paint "invalid link" over a confirmation that worked.
  */
 export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyFormState> {
-  private static readonly redeemed = new Map<string, Promise<void>>();
+  private static readonly redeemed = new Map<string, Promise<{ workspace?: { url?: string } } | undefined>>();
 
   state: IAuthVerifyFormState = {
-    status: AuthVerifyStatus.VERIFYING, error: '', email: '', resending: false, resendNotice: '', resendError: '',
+    status: AuthVerifyStatus.VERIFYING, error: '', email: '', resending: false, resendNotice: '', resendError: '', workspaceUrl: '',
   };
 
   componentDidMount(): void {
@@ -25,15 +25,15 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
       this.setState({ status: AuthVerifyStatus.NO_TOKEN });
       return;
     }
-    const request: Promise<void> = AuthVerifyForm.redeemed.get(token)
-      ?? this.systemAuth.verifyEmail(token, { silent: true, noDedupe: true }).then(() => undefined);
+    const request = AuthVerifyForm.redeemed.get(token)
+      ?? this.systemAuth.verifyEmail(token, { silent: true, noDedupe: true }) as Promise<{ workspace?: { url?: string } } | undefined>;
     if (!AuthVerifyForm.redeemed.has(token)) {
       AuthVerifyForm.redeemed.set(token, request);
       // Only a confirmation is final; a refused attempt may be tried again.
       request.catch(() => AuthVerifyForm.redeemed.delete(token));
     }
     request.then(
-      () => this.setState({ status: AuthVerifyStatus.VERIFIED }),
+      (data) => this.setState({ status: AuthVerifyStatus.VERIFIED, workspaceUrl: String(data?.workspace?.url || '') }),
       (error: unknown) => this.setState({
         status: AuthVerifyStatus.FAILED,
         error: this.errorMessage(error, this.tr('auth.verify.failed', 'The confirmation did not succeed. Request a new link below.')),
@@ -92,6 +92,17 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
         <div className="fc-auth__card">
           <h1 className="fc-auth__title">{this.tr('auth.verify.title', 'Confirm your email')}</h1>
           <p className="fc-auth__subtitle">{this.tr('auth.verify.verifying', 'Confirming your email…')}</p>
+        </div>
+      );
+    }
+    if (status === AuthVerifyStatus.VERIFIED && this.state.workspaceUrl) {
+      // The sign-up created the person's own workspace: its console is where they go next, and they
+      // sign in there with the same email and password.
+      return (
+        <div className="fc-auth__card">
+          <h1 className="fc-auth__title">{this.tr('auth.verify.workspaceTitle', 'Your space is ready')}</h1>
+          <div className="fc-auth__notice">{this.tr('auth.verify.workspaceBody', 'Your email is confirmed. Open your space and sign in with the same email and password.')}</div>
+          <a href={this.state.workspaceUrl} className="fc-auth__button">{this.tr('auth.verify.workspaceOpen', 'Open your space')}</a>
         </div>
       );
     }

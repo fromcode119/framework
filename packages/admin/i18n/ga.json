@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Freastalaíonn an tsuiteáil seo ar shuíomh amháin",
       "explained": "Ní choinníonn a bunachar sonraí, a roghnaíodh le linn an tsocraithe, ach suíomh amháin, mar sin ní féidir suíomhanna a chur leis anseo. Chun roinnt acu a rith, socraigh suiteáil ar PostgreSQL agus iompórtáil cartlann an tsuímh seo ansin."
-    }
+    },
+    "signupWorkspace": "Clárú",
+    "signupWorkspaceText": "Faigheann gach duine a chláraíonn ar an suíomh seo a spás oibre féin ón teimpléad seo freisin, ag <ainm>.<fearann>, agus is é a riarthóir é. Fág an dá cheann folamh agus ní chruthaíonn an clárú ach cuntas.",
+    "signupWorkspaceNone": "Gan spás oibre — ní chruthaíonn an clárú ach cuntas",
+    "signupWorkspaceDomain": "Fearann do na spásanna, m.sh. example.com"
   },
   "themes": {
     "installed": "Suiteáilte",

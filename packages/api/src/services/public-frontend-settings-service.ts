@@ -17,6 +17,10 @@ export class PublicFrontendSettingsService {
     SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION,
     // The customer account menu order — the account shell sorts its sections by it.
     SystemConstants.META_KEY.ACCOUNT_SECTION_ORDER,
+    // Whether sign-up here also creates a workspace, and under which domain — the sign-up form then
+    // asks for the workspace's name and shows its address.
+    SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET,
+    SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN,
   ]);
 
   /** Keys the api resolves site-first, then platform, when it acts on them (`AuthControllerSharedInfrastructure.readMetaRow`). */

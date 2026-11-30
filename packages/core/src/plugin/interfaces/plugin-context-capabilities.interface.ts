@@ -6,9 +6,12 @@ import type { ICapabilityProvider } from '@core/plugin/capabilities/interfaces/c
  *  - `all` / `one` return the providers of a capability, which the consumer then calls through
  *    `context.plugins.namespace(provider.namespace).call(provider.slug, method, …)` — so it never names
  *    a specific plugin, and a second or replacement provider needs no change in the consumer.
+ *  - `list` is `all` for any plugin, isolated or in-process: an isolated plugin's process holds no
+ *    registry, so it can only be answered asynchronously, by the api.
  */
 export interface IPluginContextCapabilities {
   provide(capability: string, meta?: { id?: string; label?: string; priority?: number }): void;
   all(capability: string): ICapabilityProvider[];
   one(capability: string): ICapabilityProvider | null;
+  list(capability: string): Promise<ICapabilityProvider[]>;
 }

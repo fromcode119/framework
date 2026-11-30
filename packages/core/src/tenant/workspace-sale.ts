@@ -1,0 +1,65 @@
+import { SystemConstants } from '@core/constants/system.constants';
+import { CoercionUtils } from '@core/utils/coercion-utils';
+import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+
+/**
+ * Which site sold a workspace, to whom, and the plan that site grants it.
+ *
+ * Two rows in the WORKSPACE's own meta scope, written only by the platform: the sale when sign-up on a
+ * site creates the workspace, the plan whenever the owner's plan on that site changes. Neither is a
+ * setting: the settings API writes only declared keys, and plugins never read system tables — a
+ * workspace's plugins learn their plan through `context.tenants.workspacePlan()`, its administrators
+ * cannot raise it themselves.
+ */
+export class WorkspaceSale {
+  static readonly SALE_KEY = 'workspace_sale';
+  static readonly PLAN_KEY = 'workspace_plan';
+
+  constructor(readonly sellerSiteId: string, readonly ownerUserId: string) {}
+
+  /** The sale recorded for this workspace, or null for one nobody sold (made by hand, or a site). */
+  static async read(db: any, workspaceId: string): Promise<WorkspaceSale | null> {
+    const value = await WorkspaceSale.readJson(db, workspaceId, WorkspaceSale.SALE_KEY);
+    const seller = CoercionUtils.toString(value?.sellerSiteId).trim();
+    const owner = CoercionUtils.toString(value?.ownerUserId).trim();
+    return seller && owner ? new WorkspaceSale(seller, owner) : null;
+  }
+
+  async write(db: any, workspaceId: string): Promise<void> {
+    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId });
+  }
+
+  /** The plan granted to this workspace, or null when its seller has granted none. */
+  static async readPlan(db: any, workspaceId: string): Promise<IWorkspacePlanGrant | null> {
+    const value = await WorkspaceSale.readJson(db, workspaceId, WorkspaceSale.PLAN_KEY);
+    const slug = CoercionUtils.toString(value?.plan?.slug).trim();
+    if (!slug) return null;
+    const limits: Record<string, number> = {};
+    for (const [key, amount] of Object.entries(CoercionUtils.toObject(value?.limits))) {
+      const number = Number(amount);
+      if (key && Number.isFinite(number) && number >= 0) limits[key] = Math.floor(number);
+    }
+    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl) };
+  }
+
+  static async writePlan(db: any, workspaceId: string, grant: IWorkspacePlanGrant | null): Promise<void> {
+    if (!grant) {
+      await db.withTenant(workspaceId, () => db.delete(SystemConstants.TABLE.META, { key: WorkspaceSale.PLAN_KEY }));
+      return;
+    }
+    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.PLAN_KEY, { ...grant, grantedAt: new Date().toISOString() });
+  }
+
+  private static async readJson(db: any, workspaceId: string, key: string): Promise<any> {
+    const row = await db.withTenant(workspaceId, () => db.findOne(SystemConstants.TABLE.META, { key })).catch(() => null);
+    try { return row?.value ? JSON.parse(String(row.value)) : null; } catch { return null; }
+  }
+
+  private static async writeJson(db: any, workspaceId: string, key: string, value: unknown): Promise<void> {
+    const json = JSON.stringify(value);
+    await db.withTenant(workspaceId, async () => {
+      if (await db.findOne(SystemConstants.TABLE.META, { key })) await db.update(SystemConstants.TABLE.META, { key }, { value: json, updated_at: new Date() });
+      else await db.insert(SystemConstants.TABLE.META, { key, value: json, updated_at: new Date() });
+    });
+  }
+}

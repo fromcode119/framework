@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "이 설치는 하나의 사이트만 제공합니다",
       "explained": "설정 시 선택한 데이터베이스가 하나의 사이트만 유지하므로 여기서는 사이트를 추가할 수 없습니다. 여러 사이트를 운영하려면 PostgreSQL로 설치를 구성하고 이 사이트의 아카이브를 그곳으로 가져오세요."
-    }
+    },
+    "signupWorkspace": "가입",
+    "signupWorkspaceText": "이 사이트에서 가입하는 모든 사람은 이 템플릿으로 <이름>.<도메인>에 자신의 워크스페이스도 받고 그 관리자가 됩니다. 둘 다 비워 두면 가입 시 계정만 만들어집니다.",
+    "signupWorkspaceNone": "워크스페이스 없음 — 가입 시 계정만 생성",
+    "signupWorkspaceDomain": "워크스페이스 도메인 (예: example.com)"
   },
   "themes": {
     "installed": "설치됨",

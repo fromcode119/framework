@@ -192,6 +192,9 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
         await this.clearLoginThrottleState(throttleKey);
         // Asked before the session is issued, or this sign-in would count as its own history.
         const knownSource = await this.isKnownSignInSource(req, user.id);
+        // A workspace its sign-up still owes it (creation failed at verification) is made now, BEFORE the
+        // session, so the session already carries the account's administration of it.
+        await this.pendingWorkspaces?.settle(String(user.id), String(user.email), this.getRequestHostAndProto(req));
         const loginResult = await this.issueLoginSession(req, res, user);
 
         await this.manager.writeLog(

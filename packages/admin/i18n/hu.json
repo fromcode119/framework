@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Ez a telepítés egy webhelyet szolgál ki",
       "explained": "A telepítéskor választott adatbázis csak egy webhelyet tárol, ezért itt nem adhatók hozzá webhelyek. Több webhely futtatásához hozzon létre egy PostgreSQL-alapú telepítést, és importálja oda ennek a webhelynek az archívumát."
-    }
+    },
+    "signupWorkspace": "Regisztráció",
+    "signupWorkspaceText": "Aki regisztrál ezen az oldalon, saját munkaterületet is kap ebből a sablonból a <név>.<domain> címen, és annak adminisztrátora lesz. Hagyja mindkettőt üresen, és a regisztráció csak fiókot hoz létre.",
+    "signupWorkspaceNone": "Nincs munkaterület — a regisztráció csak fiókot hoz létre",
+    "signupWorkspaceDomain": "A munkaterületek domainje, pl. example.com"
   },
   "themes": {
     "installed": "Telepítve",

@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Ta instalacja obsługuje jedną witrynę",
       "explained": "Jej baza danych, wybrana podczas konfiguracji, przechowuje tylko jedną witrynę, więc nie można tu dodawać witryn. Aby obsługiwać kilka, skonfiguruj instalację na PostgreSQL i zaimportuj tam archiwum tej witryny."
-    }
+    },
+    "signupWorkspace": "Rejestracja",
+    "signupWorkspaceText": "Każdy, kto zarejestruje się na tej stronie, otrzymuje też własną przestrzeń roboczą z tego szablonu pod adresem <nazwa>.<domena> i zostaje jej administratorem. Zostaw oba pola puste, a rejestracja utworzy tylko konto.",
+    "signupWorkspaceNone": "Bez przestrzeni — rejestracja tworzy tylko konto",
+    "signupWorkspaceDomain": "Domena przestrzeni, np. example.com"
   },
   "themes": {
     "installed": "Zainstalowane",
