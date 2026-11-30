@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "此安裝僅提供單一網站",
       "explained": "安裝時選擇的資料庫僅能存放單一網站，因此無法在此新增網站。若要執行多個網站，請在 PostgreSQL 上建立新的安裝，並將此網站的封存檔匯入該處。"
-    }
+    },
+    "signupWorkspace": "註冊",
+    "signupWorkspaceText": "在本站註冊的每個人還會從此範本取得自己的工作區，位址為 <名稱>.<網域>，並成為其管理員。兩項都留空，則註冊只建立帳戶。",
+    "signupWorkspaceNone": "無工作區 — 註冊只建立帳戶",
+    "signupWorkspaceDomain": "工作區的網域，例如 example.com"
   },
   "themes": {
     "installed": "已安裝",

@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Instalasi ini melayani satu situs",
       "explained": "Basis datanya, yang dipilih saat penyiapan, hanya menyimpan satu situs, sehingga situs tidak dapat ditambahkan di sini. Untuk menjalankan beberapa situs, siapkan instalasi di PostgreSQL lalu impor arsip situs ini ke sana."
-    }
+    },
+    "signupWorkspace": "Pendaftaran",
+    "signupWorkspaceText": "Setiap orang yang mendaftar di situs ini juga mendapat ruang kerja sendiri dari templat ini di <nama>.<domain> dan menjadi administratornya. Biarkan keduanya kosong dan pendaftaran hanya membuat akun.",
+    "signupWorkspaceNone": "Tanpa ruang kerja — pendaftaran hanya membuat akun",
+    "signupWorkspaceDomain": "Domain untuk ruang kerja, mis. example.com"
   },
   "themes": {
     "installed": "Terpasang",

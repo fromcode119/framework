@@ -25,6 +25,10 @@ export class SiteFormValues {
     readonly preset: string,
     /** Site only: the path on its own hosts where its console also answers, `''` for none. */
     readonly consolePath: string,
+    /** Site only: the workspace preset each sign-up on this site gets, `''` for none. */
+    readonly signupPreset: string = '',
+    /** Site only: the domain those workspaces are addressed under (`<name>.<domain>`). */
+    readonly signupDomain: string = '',
   ) {}
 
   static empty(): SiteFormValues {
@@ -37,7 +41,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain);
   }
 
   get isWorkspace(): boolean {
@@ -62,6 +66,8 @@ export class SiteFormValues {
       patch.appearance ?? this.appearance,
       patch.preset ?? this.preset,
       patch.consolePath ?? this.consolePath,
+      patch.signupPreset ?? this.signupPreset,
+      patch.signupDomain ?? this.signupDomain,
     );
   }
 
@@ -109,7 +115,12 @@ export class SiteFormValues {
       appearance: this.appearance,
       // Sent as `''` when cleared, so emptying the field takes the console off the path. A workspace
       // is a console on its own hosts and takes none.
-      ...(this.isWorkspace ? {} : { theme: this.theme, consolePath: this.consolePath.trim() }),
+      ...(this.isWorkspace ? {} : {
+        theme: this.theme,
+        consolePath: this.consolePath.trim(),
+        // Both cleared turns it off; the server refuses one without the other.
+        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim() },
+      }),
     };
   }
 

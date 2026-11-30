@@ -4,6 +4,7 @@ import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import type { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import type { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
+import { SystemConstants } from '@fromcode119/core/client';
 
 /**
  * Framework-default registration form: firstName / lastName / email / password → `systemAuth.register`.
@@ -12,12 +13,23 @@ import type { IAuthRegisterFormState } from '@react/auth/interfaces/auth-registe
  */
 export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegisterFormState> {
   state: IAuthRegisterFormState = {
-    firstName: '', lastName: '', email: '', password: '', confirmPassword: '',
+    workspaceName: '', firstName: '', lastName: '', email: '', password: '', confirmPassword: '',
     loading: false, error: '', verificationPending: false, emailNotSent: false, resending: false, resendError: '',
   };
 
+  /**
+   * Whether sign-up here also creates the person their own workspace — the site's platform record says
+   * so (`signup_workspace_preset` + `signup_workspace_domain`). The form then asks for its name.
+   */
+  private get createsWorkspace(): boolean {
+    const system = (this.globalSettings[SystemConstants.PUBLIC_SETTINGS_NAMESPACE] || {}) as Record<string, unknown>;
+    return Boolean(String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET] ?? '').trim()
+      && String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN] ?? '').trim());
+  }
+
   private validate(): string {
-    const { firstName, email, password, confirmPassword } = this.state;
+    const { workspaceName, firstName, email, password, confirmPassword } = this.state;
+    if (this.createsWorkspace && !workspaceName.trim()) return this.tr('auth.errors.workspaceNameRequired', 'Please enter the name of your business.');
     if (!firstName.trim()) return this.tr('auth.register.firstNameRequired', 'Please enter your first name.');
     if (!/\S+@\S+\.\S+/.test(email.trim())) return this.tr('auth.register.invalidEmail', 'Please enter a valid email address.');
     if (password !== confirmPassword) return this.tr('auth.register.mismatch', 'The passwords do not match.');
@@ -32,10 +44,10 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
       return;
     }
     this.setState({ loading: true, error: '' });
-    const { email, password, firstName, lastName } = this.state;
+    const { email, password, firstName, lastName, workspaceName } = this.state;
     try {
       const data = await this.systemAuth.register(
-        { email: email.trim(), password, firstName: firstName.trim(), lastName: lastName.trim(), next: this.requestedNext || undefined },
+        { email: email.trim(), password, firstName: firstName.trim(), lastName: lastName.trim(), next: this.requestedNext || undefined, ...(this.createsWorkspace ? { workspaceName: workspaceName.trim() } : {}) },
         { silent: true, noDedupe: true },
       );
       if (data && data.success === false) {
@@ -115,13 +127,15 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
 
   render(): ReactNode {
     if (this.state.verificationPending) return this.renderVerificationPending();
-    const { firstName, lastName, email, password, confirmPassword, loading, error } = this.state;
+    const { workspaceName, firstName, lastName, email, password, confirmPassword, loading, error } = this.state;
+    const createsWorkspace = this.createsWorkspace;
     return (
       <div className="fc-auth__card">
         <h1 className="fc-auth__title">{this.tr('auth.register.title', 'Create your account')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.register.subtitle', 'It only takes a moment to get started.')}</p>
         <form onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
+          {createsWorkspace ? this.renderField(this.tr('auth.register.workspaceName', 'Business or brand name'), 'text', workspaceName, (v) => this.setState({ workspaceName: v }), { autoComplete: 'organization', name: 'workspaceName' }) : null}
           {this.renderField(this.tr('auth.register.firstName', 'First name'), 'text', firstName, (v) => this.setState({ firstName: v }), { autoComplete: 'given-name', name: 'firstName' })}
           {this.renderField(this.tr('auth.register.lastName', 'Last name'), 'text', lastName, (v) => this.setState({ lastName: v }), { autoComplete: 'family-name', name: 'lastName' })}
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
@@ -131,7 +145,8 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
             {loading ? this.tr('auth.register.submitting', 'Creating account…') : this.tr('auth.register.submit', 'Create account')}
           </button>
         </form>
-        <AuthSocialSignIn />
+        {/* A provider sign-up creates the account alone; where sign-up also makes a workspace it is not offered. */}
+        {createsWorkspace ? null : <AuthSocialSignIn />}
         <p className="fc-auth__switch">
           {this.tr('auth.register.haveAccount', 'Already have an account?')}{' '}
           <a href={this.loginHref} className="fc-auth__link" onClick={(e) => this.switchToLogin(e)}>

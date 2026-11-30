@@ -7,4 +7,6 @@ export interface IAuthVerifyFormState {
   resending: boolean;
   resendNotice: string;
   resendError: string;
+  /** The workspace this confirmation created, when the sign-up asked for one. */
+  workspaceUrl: string;
 }

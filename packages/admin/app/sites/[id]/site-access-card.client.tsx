@@ -98,6 +98,14 @@ export class SiteAccessCard extends AdminComponent {
     this.onChange(this.values.with({ appearance }));
   }
 
+  @bound private onSignupPreset(signupPreset: string): void {
+    this.onChange(this.values.with({ signupPreset }));
+  }
+
+  @bound private onSignupDomain(e: ChangeEvent<HTMLInputElement>): void {
+    this.onChange(this.values.with({ signupDomain: e.target.value }));
+  }
+
   /** Why a plugin cannot be run by any site, in the operator's terms. */
   private static stateLabel(plugin: { state?: string; heldReason?: string }): string {
     if (plugin.heldReason) return `held — ${plugin.heldReason.replace(/_/g, ' ')}; re-approve`;
@@ -145,6 +153,25 @@ export class SiteAccessCard extends AdminComponent {
             options={inventory.appearances.map((entry) => ({ value: entry.slug, label: `${entry.name} ${entry.version}`.trim() }))}
           />
         </Card>
+
+        {/* Sign-up that also creates the person their own workspace. Here, on the platform's record of
+            the site, because what it switches on creates tenants — the site's own admin cannot. */}
+        {this.values.isWorkspace ? null : (
+          <Card title={AdminI18n.t('sites.signupWorkspace')}>
+            <p className="fc-sites__text">{AdminI18n.t('sites.signupWorkspaceText')}</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Select
+                theme={this.theme}
+                value={this.values.signupPreset}
+                onChange={this.onSignupPreset}
+                placeholder={AdminI18n.t('sites.signupWorkspaceNone')}
+                clearable
+                options={inventory.presets.map((preset) => ({ value: preset.id, label: preset.label }))}
+              />
+              <Input value={this.values.signupDomain} onChange={this.onSignupDomain} placeholder={AdminI18n.t('sites.signupWorkspaceDomain')} />
+            </div>
+          </Card>
+        )}
 
         {this.values.isWorkspace ? null : (
           <Card title={AdminI18n.t('sites.theme')}>

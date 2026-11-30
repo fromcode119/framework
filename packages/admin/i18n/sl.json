@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Ta namestitev streže eno spletno mesto",
       "explained": "Njena podatkovna baza, izbrana med namestitvijo, hrani eno samo spletno mesto, zato tukaj ni mogoče dodajati spletnih mest. Za več spletnih mest pripravite namestitev na PostgreSQL in tja uvozite arhiv tega spletnega mesta."
-    }
+    },
+    "signupWorkspace": "Registracija",
+    "signupWorkspaceText": "Vsak, ki se registrira na tem spletnem mestu, dobi tudi svoj delovni prostor iz te predloge na naslovu <ime>.<domena> in postane njegov skrbnik. Pustite obe polji prazni in registracija ustvari samo račun.",
+    "signupWorkspaceNone": "Brez prostora — registracija ustvari samo račun",
+    "signupWorkspaceDomain": "Domena prostorov, npr. example.com"
   },
   "themes": {
     "installed": "Nameščeno",

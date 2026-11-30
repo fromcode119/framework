@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Questa installazione gestisce un solo sito",
       "explained": "Il database scelto durante la configurazione supporta un solo sito, quindi qui non è possibile aggiungerne altri. Per gestirne più di uno, configura un'installazione su PostgreSQL e importa lì l'archivio di questo sito."
-    }
+    },
+    "signupWorkspace": "Registrazione",
+    "signupWorkspaceText": "Chi si registra su questo sito riceve anche un proprio spazio di lavoro da questo modello, all’indirizzo <nome>.<dominio>, e ne diventa amministratore. Lasciali entrambi vuoti e la registrazione crea solo un account.",
+    "signupWorkspaceNone": "Nessuno spazio — la registrazione crea solo un account",
+    "signupWorkspaceDomain": "Dominio degli spazi, es. example.com"
   },
   "themes": {
     "installed": "Installati",

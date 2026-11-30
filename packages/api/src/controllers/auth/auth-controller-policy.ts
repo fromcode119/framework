@@ -47,7 +47,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     return Boolean(await this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: String(userId), tenant_id: storefrontId }));
   }
 
-  private static storefrontSiteId(req: Request): string {
+  protected static storefrontSiteId(req: Request): string {
     return (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE ? String((req as any).tenant?.id ?? '') : '';
   }
 

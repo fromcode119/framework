@@ -13,8 +13,22 @@ import { AuthControllerTokenSupport } from '@api/controllers/auth/auth-controlle
 import type { ILoginThrottleSettings } from '@api/controllers/auth/interfaces/login-throttle-settings.interface';
 import type { ILoginThrottleState } from '@api/controllers/auth/interfaces/login-throttle-state.interface';
 import { CoercionUtils } from '@fromcode119/core';
+import type { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
+import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 export abstract class AuthControllerRegistration extends AuthControllerTokenSupport {
+  /** Creates the workspace a site's sign-up offers; absent where the server wires none (tests, tools). */
+  protected selfServeWorkspaces: SelfServeWorkspaceService | null = null;
+
+  offerWorkspacesWith(service: SelfServeWorkspaceService): void {
+    this.selfServeWorkspaces = service;
+  }
+
+  /** The account's sign-up that still owes it a workspace: `{ siteId, name }`, kept until verification. */
+  protected getPendingWorkspaceKey(userId: number | string): string {
+    return `signup_workspace_pending:${userId}`;
+  }
+
   protected sanitizeAuthFlowContext(raw: any): Record<string, any> | undefined {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
     const input = raw as Record<string, any>;
@@ -43,6 +57,11 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (passwordError) return res.status(400).json(passwordError.body());
     const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email: normalizedEmail });
     if (existing) return res.status(409).json({ error: 'Email is already registered', code: AuthErrorCode.EMAIL_TAKEN.value });
+    // A site whose sign-up creates a workspace needs the workspace's name before the account exists.
+    const siteId = AuthControllerPolicy.storefrontSiteId(req);
+    const offer = this.selfServeWorkspaces ? await this.selfServeWorkspaces.offerFor(siteId) : null;
+    const workspaceName = CoercionUtils.toString(req.body?.workspaceName).trim().slice(0, 120);
+    if (offer?.enabled && !workspaceName) return res.status(400).json({ error: 'A name for your workspace is required', code: AuthErrorCode.WORKSPACE_NAME_REQUIRED.value });
 
     const hashedPassword = await this.auth.hashPassword(String(password));
     const newUser: any = await this.db.insert(SystemConstants.TABLE.USERS, {
@@ -55,6 +74,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     await this.pushPasswordHistory(newUser.id, hashedPassword);
     await this.upsertMeta(this.getPasswordChangedAtKey(newUser.id), new Date().toISOString());
     await this.joinStorefrontSite(req, newUser.id);
+    // Created on verification, not now: an address nobody has proved they own gets no workspace.
+    if (offer?.enabled) await this.upsertMeta(this.getPendingWorkspaceKey(newUser.id), JSON.stringify({ siteId, name: workspaceName }));
 
     const verification = await this.issueEmailVerificationToken(newUser.id, normalizedEmail, flowContext);
     const verificationUrl = await this.buildEmailVerificationUrl(req, verification.token, req.body?.next);
@@ -78,6 +99,35 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     };
     if (process.env.NODE_ENV !== 'production') response.verificationUrl = verificationUrl;
     return res.status(201).json(response);
+  }
+
+  /**
+   * Creates the workspace this account's sign-up asked for, once its email is proved, and makes the
+   * account its administrator. The pending row is removed only after the workspace exists: a failure is
+   * logged and retried at the account's next sign-in (`login`), never lost and never shown as a dead end.
+   */
+  protected async provisionPendingWorkspace(userId: string, email: string): Promise<{ url: string; host: string } | null> {
+    try {
+      return await this.createPendingWorkspace(userId, email);
+    } catch (error) {
+      await this.manager.writeLog('ERROR', `Workspace for ${email} could not be created: ${(error as Error)?.message}`, 'system', { event: 'auth.workspace.failed', userId }).catch(() => {});
+      return null;
+    }
+  }
+
+  private async createPendingWorkspace(userId: string, email: string): Promise<{ url: string; host: string } | null> {
+    if (!this.selfServeWorkspaces) return null;
+    const key = this.getPendingWorkspaceKey(userId);
+    const raw = await this.getMetaValue(key);
+    if (!raw) return null;
+    let pending: Record<string, unknown> = {};
+    try { pending = CoercionUtils.toObject(JSON.parse(raw)); } catch { pending = {}; }
+    const created = await this.selfServeWorkspaces.provision({ siteId: CoercionUtils.toString(pending.siteId), name: CoercionUtils.toString(pending.name), email, userId });
+    await this.deleteMeta(key);
+    if (!created) return null;
+    this.manager.hooks.emit('auth:workspace:created', { userId, email, slug: created.slug, host: created.host });
+    await this.manager.writeLog('INFO', `Workspace ${created.slug} created for ${email}`, 'system', { event: 'auth.workspace.created', userId, slug: created.slug, host: created.host }).catch(() => {});
+    return { url: created.url, host: created.host };
   }
 
   /**
@@ -108,7 +158,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!result.ok) return res.status(400).json({ error: result.reason === TokenErrorReason.EXPIRED ? 'Verification link has expired. Please request a new one.' : 'Invalid verification token', code: (result.reason === TokenErrorReason.EXPIRED ? AuthErrorCode.TOKEN_EXPIRED : AuthErrorCode.TOKEN_INVALID).value });
     this.manager.hooks.emit('auth:user:verified', { userId: result.userId, email: result.email, context: result.context });
     await this.manager.writeLog('INFO', `Email verified for user ${result.email}`, 'system', { userId: result.userId, email: result.email, context: result.context }).catch(() => {});
-    return res.json({ success: true, message: 'Email verified successfully. You can now sign in.', user: { id: String(result.userId), email: result.email } });
+    const workspace = await this.provisionPendingWorkspace(String(result.userId), String(result.email));
+    return res.json({ success: true, message: 'Email verified successfully. You can now sign in.', user: { id: String(result.userId), email: result.email }, ...(workspace ? { workspace } : {}) });
   }
 
   async resendVerification(req: Request, res: Response) {

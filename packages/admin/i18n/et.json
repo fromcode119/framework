@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "See paigaldus teenindab ühte saiti",
       "explained": "Seadistamisel valitud andmebaas hoiab ainult ühte saiti, seega siia ei saa saite lisada. Mitme saidi kasutamiseks seadistage PostgreSQL-il põhinev paigaldus ja importige sinna selle saidi arhiiv."
-    }
+    },
+    "signupWorkspace": "Registreerumine",
+    "signupWorkspaceText": "Igaüks, kes sellel saidil registreerub, saab ka oma tööruumi sellest mallist aadressil <nimi>.<domeen> ja temast saab selle administraator. Jätke mõlemad tühjaks ja registreerumine loob ainult konto.",
+    "signupWorkspaceNone": "Tööruumita — registreerumine loob ainult konto",
+    "signupWorkspaceDomain": "Tööruumide domeen, nt example.com"
   },
   "themes": {
     "installed": "Paigaldatud",

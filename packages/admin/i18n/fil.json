@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Iisang site ang pinagsisilbihan ng installation na ito",
       "explained": "Iisang site lang ang kayang hawakan ng database nito na pinili sa setup, kaya hindi makakapagdagdag ng site dito. Para magpatakbo ng marami, mag-set up ng installation sa PostgreSQL at i-import doon ang archive ng site na ito."
-    }
+    },
+    "signupWorkspace": "Pag-sign up",
+    "signupWorkspaceText": "Ang bawat mag-sign up sa site na ito ay makakakuha rin ng sariling workspace mula sa template na ito sa <pangalan>.<domain> at magiging administrator nito. Iwanang blangko ang dalawa at account lang ang gagawin ng pag-sign up.",
+    "signupWorkspaceNone": "Walang workspace — account lang ang ginagawa ng pag-sign up",
+    "signupWorkspaceDomain": "Domain para sa mga workspace, hal. example.com"
   },
   "themes": {
     "installed": "Naka-install",

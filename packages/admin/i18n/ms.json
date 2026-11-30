@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Pemasangan ini melayani satu tapak",
       "explained": "Pangkalan datanya, yang dipilih semasa persediaan, hanya menyimpan satu tapak, jadi tapak tidak boleh ditambah di sini. Untuk menjalankan beberapa tapak, sediakan pemasangan pada PostgreSQL dan import arkib tapak ini di sana."
-    }
+    },
+    "signupWorkspace": "Pendaftaran",
+    "signupWorkspaceText": "Setiap orang yang mendaftar di laman ini juga mendapat ruang kerja sendiri daripada templat ini di <nama>.<domain> dan menjadi pentadbirnya. Biarkan kedua-duanya kosong dan pendaftaran hanya mencipta akaun.",
+    "signupWorkspaceNone": "Tiada ruang kerja — pendaftaran hanya mencipta akaun",
+    "signupWorkspaceDomain": "Domain untuk ruang kerja, cth. example.com"
   },
   "themes": {
     "installed": "Dipasang",

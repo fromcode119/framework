@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "This installation serves one site",
       "explained": "Its database, chosen in setup, keeps a single site, so sites cannot be added here. To run several, set up an installation on PostgreSQL and import this site’s archive there."
-    }
+    },
+    "signupWorkspace": "Sign-up",
+    "signupWorkspaceText": "Everyone who signs up on this site also gets their own workspace from this preset, at <name>.<domain>, and becomes its administrator. Leave both empty and sign-up creates an account only.",
+    "signupWorkspaceNone": "No workspace — sign-up creates an account only",
+    "signupWorkspaceDomain": "Domain for the workspaces, e.g. example.com"
   },
   "themes": {
     "installed": "Installed",

@@ -4218,7 +4218,11 @@
     "singleSite": {
       "title": "Ova instalacija poslužuje jedno web-mjesto",
       "explained": "Njezina baza podataka, odabrana pri postavljanju, sadrži samo jedno web-mjesto, pa se ovdje ne mogu dodavati nova. Za više web-mjesta postavite instalaciju na PostgreSQL i ondje uvezite arhivu ovog web-mjesta."
-    }
+    },
+    "signupWorkspace": "Registracija",
+    "signupWorkspaceText": "Svatko tko se registrira na ovoj stranici dobiva i vlastiti radni prostor iz ovog predloška na adresi <naziv>.<domena> i postaje njegov administrator. Ostavite oba polja prazna i registracija stvara samo račun.",
+    "signupWorkspaceNone": "Bez prostora — registracija stvara samo račun",
+    "signupWorkspaceDomain": "Domena prostora, npr. example.com"
   },
   "themes": {
     "installed": "Instalirano",

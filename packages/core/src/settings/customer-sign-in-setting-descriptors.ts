@@ -41,5 +41,15 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: true, exposed: true,
       seed: { value: '', description: "Order of the customer account sections (comma-separated keys).", group: "security" },
     },
+    // Sign-up that also creates the person their own workspace. NOT writable by the site: creating
+    // tenants is the platform's decision, so only the site's record in Platform → Sites writes these.
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "Workspace preset each sign-up on this site gets (blank = none).", group: "security" },
+    },
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "Domain the sign-up workspaces are addressed under.", group: "security" },
+    },
   };
 }
