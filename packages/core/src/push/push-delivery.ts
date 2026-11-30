@@ -25,6 +25,8 @@ export class PushDelivery {
   /** How long a push service keeps trying a device that is off, in seconds. */
   private static readonly TIME_TO_LIVE = 24 * 3600;
   private static readonly TIMEOUT_MS = 10_000;
+  /** Each message is shown to a person at once, so a phone saving its battery must not hold it until the browser is opened. */
+  private static readonly URGENCY = 'high';
   private static readonly logger = new Logger({ namespace: 'push' });
 
   private readonly store: PushSubscriptionStore;
@@ -90,7 +92,7 @@ export class PushDelivery {
           'Content-Encoding': 'aes128gcm',
           'Content-Type': 'application/octet-stream',
           TTL: String(PushDelivery.TIME_TO_LIVE),
-          Urgency: 'normal',
+          Urgency: PushDelivery.URGENCY,
         },
         body: WebPushEncryption.encrypt(payload, { p256dh: String(device.p256dh), auth: String(device.auth) }),
       });
