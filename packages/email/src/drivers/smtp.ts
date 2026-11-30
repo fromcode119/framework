@@ -3,6 +3,9 @@ import type { IEmailDriver } from '@email/interfaces/email-driver.interface';
 import type { IEmailOptions } from '@email/interfaces/email-options.interface';
 
 export class SMTPDriver implements IEmailDriver {
+  private static readonly MAX_CONNECTIONS = 2;
+  private static readonly MAX_MESSAGES_PER_CONNECTION = 100;
+
   private transporter: Transporter;
 
   /**
@@ -27,7 +30,16 @@ export class SMTPDriver implements IEmailDriver {
   }) {
     const { from, bounce: _bounce, ...transport } = config; // eslint-disable-line @typescript-eslint/no-unused-vars
     this.defaultFrom = from || '';
-    this.transporter = nodemailer.createTransport(transport);
+    // One pooled connection reused across messages. Without the pool every message opened its own
+    // connection and logged in again, so a campaign of a hundred emails was a hundred logins in a
+    // few minutes — and Gmail refuses further logins after about sixty ("454 Too many login attempts"),
+    // failing the rest of the campaign.
+    this.transporter = nodemailer.createTransport({
+      ...transport,
+      pool: true,
+      maxConnections: SMTPDriver.MAX_CONNECTIONS,
+      maxMessages: SMTPDriver.MAX_MESSAGES_PER_CONNECTION,
+    });
   }
 
   async send(options: IEmailOptions): Promise<any> {
