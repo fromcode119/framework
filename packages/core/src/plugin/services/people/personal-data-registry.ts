@@ -72,6 +72,17 @@ export class PersonalDataRegistry {
     return true;
   }
 
+  /** The method names a plugin's datasets are exported and erased through. */
+  static handlerNames(pluginSlug: string): Set<string> {
+    const names = new Set<string>();
+    for (const source of PersonalDataRegistry.sources.values()) {
+      if (source.pluginSlug !== pluginSlug) continue;
+      if (source.methods?.export) names.add(source.methods.export);
+      if (source.methods?.erase) names.add(source.methods.erase);
+    }
+    return names;
+  }
+
   static unregisterByPlugin(pluginSlug: string): void {
     const slug = String(pluginSlug || '').trim();
     for (const [id, source] of PersonalDataRegistry.sources) {
