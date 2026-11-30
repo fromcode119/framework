@@ -17,19 +17,23 @@ export class AccountSecurityRows {
     return AccountSecurityRows.KEYS.test(key);
   }
 
-  /** The platform's row, else the one the request's own site holds. */
+  /**
+   * One factor's rows all come from one place, never a mix: a row the platform lacks must not be filled from a
+   * site, whose administrator could have put recovery codes of their own there. A setup in progress is always
+   * the platform's.
+   */
   static async read(db: any, key: string): Promise<any | null> {
-    return (await AccountSecurityRows.onPlatform(db, key)) ?? (await db.findOne(SystemConstants.TABLE.META, { key })) ?? null;
+    if (await AccountSecurityRows.heldBySite(db, key)) return db.findOne(SystemConstants.TABLE.META, { key });
+    return AccountSecurityRows.onPlatform(db, key);
   }
 
   static async onPlatform(db: any, key: string): Promise<any | null> {
     return db.withPlatformAdmin(async () => AccountSecurityRows.platformRow(db, key));
   }
 
-  /** To the platform; recovery codes of a factor still held by this site stay beside it. */
+  /** To the platform; the recovery codes of a factor this site still holds stay beside it. */
   static async write(db: any, key: string, value: string): Promise<void> {
-    if (key.endsWith(':2fa_recovery_codes') && !(await AccountSecurityRows.onPlatform(db, key))
-      && (await db.findOne(SystemConstants.TABLE.META, { key }))) {
+    if (key.endsWith(':2fa_recovery_codes') && (await AccountSecurityRows.heldBySite(db, key))) {
       await db.update(SystemConstants.TABLE.META, { key }, { value });
       return;
     }
@@ -46,6 +50,14 @@ export class AccountSecurityRows {
   static async delete(db: any, key: string): Promise<void> {
     await db.withPlatformAdmin(() => db.delete(SystemConstants.TABLE.META, { key }));
     await db.delete(SystemConstants.TABLE.META, { key });
+  }
+
+  /** Whether the factor `key` belongs to is one only the request's own site holds. */
+  private static async heldBySite(db: any, key: string): Promise<boolean> {
+    if (key.endsWith(':totp_secret_pending')) return false;
+    const flag = key.replace(/:[^:]+$/, ':2fa_enabled');
+    if (await AccountSecurityRows.onPlatform(db, flag)) return false;
+    return Boolean(await db.findOne(SystemConstants.TABLE.META, { key: flag }));
   }
 
   private static async platformRow(db: any, key: string): Promise<any | null> {

@@ -67,4 +67,26 @@ describe('account second factor rows', () => {
     await db.withTenant('acme', () => AccountSecurityRows.delete(db, 'user:3:2fa_enabled'));
     expect(rows.map((row) => row.key)).toEqual(['user:3:totp_secret']);
   });
+
+  it('never fills a factor the platform holds with rows from a site', async () => {
+    const codes = 'user:3:2fa_recovery_codes';
+    const { db, rows } = settings([...enrolment(3, null, 'platform'), { key: codes, value: 'planted', tenant_id: 'acme' }]);
+    await db.withTenant('acme', async () => {
+      expect(await AccountSecurityRows.read(db, codes)).toBeNull();
+      await AccountSecurityRows.write(db, codes, 'own');
+      expect(((await AccountSecurityRows.read(db, codes)) as any)?.value).toBe('own');
+    });
+    expect(rows.find((row) => row.key === codes && row.tenant_id === null)?.value).toBe('own');
+  });
+
+  it('keeps the codes of a factor a site holds beside it, and starts a new setup on the platform', async () => {
+    const codes = 'user:3:2fa_recovery_codes';
+    const { db, rows } = settings([...enrolment(3, 'acme', 'shared'), { key: codes, value: 'old', tenant_id: 'acme' }]);
+    await db.withTenant('acme', async () => {
+      await AccountSecurityRows.write(db, codes, 'used one');
+      await AccountSecurityRows.write(db, 'user:3:totp_secret_pending', 'next');
+    });
+    expect(rows.find((row) => row.key === codes)).toEqual({ key: codes, value: 'used one', tenant_id: 'acme' });
+    expect(rows.find((row) => row.key === 'user:3:totp_secret_pending')?.tenant_id).toBeNull();
+  });
 });
