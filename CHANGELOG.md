@@ -6,12 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.677] - 2026-11-30
+
+### Fixed
+
+- **auth**: keep API keys and the second factor within the account's real reach ([#1704](https://github.com/fromcode119/framework/pull/1704))
+
 ## [0.2.676] - 2026-11-30
 
 ### Fixed
 
-- **email**: reuse one pooled SMTP connection across messages ([#1705](https://github.com/fromcode119/framework/pull/1705))
 - **frontend**: an icon imported under its former name hydrates like the server drew it ([#1702](https://github.com/fromcode119/framework/pull/1702))
+- **email**: reuse one pooled SMTP connection across messages ([#1705](https://github.com/fromcode119/framework/pull/1705))
 
 ## [0.2.675] - 2026-11-30
 
