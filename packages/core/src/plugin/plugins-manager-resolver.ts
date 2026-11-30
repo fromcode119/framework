@@ -5,9 +5,11 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
+import { PeerPublicApi } from '@core/plugin/peer-public-api';
 
 export class PluginsManagerResolver implements IPluginApiResolver {
-  constructor(private readonly plugins: Map<string, ILoadedPlugin>) {}
+  /** `forPeers`: the answers go to another plugin, so each API is handed out as `PeerPublicApi` shows it. */
+  constructor(private readonly plugins: Map<string, ILoadedPlugin>, private readonly forPeers = false) {}
 
   has(namespace: string, slug: string): boolean {
     return this.resolve(namespace, slug) !== undefined;
@@ -107,7 +109,7 @@ export class PluginsManagerResolver implements IPluginApiResolver {
       const pluginNamespace = String(plugin.manifest.namespace || '').trim().toLowerCase();
       const pluginSlug = String(plugin.manifest.slug || '').trim().toLowerCase();
       if (pluginNamespace === normalizedNamespace && pluginSlug === normalizedSlug) {
-        return plugin.publicAPI;
+        return this.forPeers ? PeerPublicApi.of(String(plugin.manifest.slug), plugin.publicAPI) : plugin.publicAPI;
       }
     }
 

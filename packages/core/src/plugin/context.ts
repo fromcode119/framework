@@ -75,7 +75,7 @@ export class PluginContextFactory {
         plugin, manager, security, pluginLogger, subscribe, unsubscribe,
       );
       // A SITE's own plugin calls no other plugin: an empty resolver answers every lookup with nothing.
-      const pluginsFacade = new PluginsFacade(new PluginsManagerResolver(PluginOwners.ownerOf(plugin.manifest.slug) ? new Map() : manager.plugins));
+      const pluginsFacade = new PluginsFacade(new PluginsManagerResolver(PluginOwners.ownerOf(plugin.manifest.slug) ? new Map() : manager.plugins, true));
       const pathContext = new PluginPathContextProxy(plugin, manager);
       const requireDependency = <TDependency = any>(key: string): TDependency => {
         if (!security.hasCapability('plugins:interact')) security.handleViolation('plugins:interact');

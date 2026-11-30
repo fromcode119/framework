@@ -13,7 +13,7 @@ import { PeopleDirectoryService } from '@core/plugin/services/people/people-dire
 import { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
 import { PersonalDataRegistry } from '@core/plugin/services/people/personal-data-registry';
 import { PersonalDataErasurePolicy } from '@core/plugin/services/people/personal-data-erasure-policy';
-import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
+import { PluginPersonalDataSources } from '@core/plugin/services/people/plugin-personal-data-sources';
 import type { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
 import type { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
 import type { IPluginContextPeople } from '@core/plugin/interfaces/plugin-context-people.interface';
@@ -35,6 +35,7 @@ export class PeopleContextProxy {
     // The framework's own personal data. Core-owned because plugins may not touch system tables.
     const personalDataService = new PersonalDataErasureService(db);
     const gate = new PluginPersonalDataGate(plugin, manager, security);
+    const sources = new PluginPersonalDataSources(plugin, manager);
 
     async function match(input: { userId?: any; email?: string; phone?: string }) {
       if (input?.userId != null && input.userId !== '') {
@@ -196,45 +197,8 @@ export class PeopleContextProxy {
           return personalDataService.eraseDataset(key, subject, strategy);
         },
 
-        /**
-         * Declare a dataset THIS plugin holds. Data only — the methods are named, never passed, so
-         * the descriptor survives the channel to an isolated guest.
-         *
-         * The callback is built HERE, from the plugin manager's own API resolver, so the framework
-         * reaches the plugin directly instead of hopping through `context.plugins.namespace`. That
-         * hop is what required a `plugins:interact` capability and failed silently for any plugin
-         * that had not declared one.
-         */
-        registerSource: (descriptor: IPersonalDataSourceDescriptor) => {
-          const call = async (method: string, args: Record<string, unknown>): Promise<any> => {
-            const api: any = new PluginsManagerResolver(manager.plugins as any)
-              .resolve(descriptor.namespace, descriptor.pluginSlug);
-            // Two different failures, and they send an operator to different places: a plugin that is
-            // not reachable (inactive, or not enabled for this site) is a CONFIGURATION answer, while
-            // one that is reachable but missing the method is a CODE answer. Reported as one message
-            // they are indistinguishable — "<plugin> does not expose exportPersonalData" reads as
-            // a missing method even when the plugin is simply switched off for this site.
-            if (!api) {
-              throw new Error(
-                `${descriptor.pluginSlug} is not reachable (inactive, or not enabled for this site), ` +
-                `so ${descriptor.key} was not searched`,
-              );
-            }
-            if (typeof api[method] !== 'function') {
-              throw new Error(`${descriptor.pluginSlug} does not expose ${method}`);
-            }
-            return api[method](args);
-          };
-
-          return PersonalDataRegistry.register(descriptor, {
-            exportSubject: async (subject: unknown) => {
-              const rows = await call(descriptor.methods.export, { key: descriptor.key, subject });
-              return Array.isArray(rows) ? rows : [];
-            },
-            eraseSubject: (subject: unknown, strategy: string) =>
-              call(descriptor.methods.erase, { key: descriptor.key, subject, strategy }),
-          });
-        },
+        /** Declare a dataset THIS plugin holds — see {@link PluginPersonalDataSources}. */
+        registerSource: (descriptor: IPersonalDataSourceDescriptor) => sources.register(descriptor),
 
         /**
          * Every dataset any plugin has declared. DATA ONLY — the registered `invoke` callbacks are
@@ -293,7 +257,7 @@ export class PeopleContextProxy {
         adoptSitePolicy: (stored: IPersonalDataChoiceMap) =>
           PersonalDataErasurePolicy.adoptSitePolicy(manager.db, stored),
 
-        unregisterSources: (pluginSlug: string) => PersonalDataRegistry.unregisterByPlugin(pluginSlug)
+        unregisterSources: (pluginSlug: string) => sources.unregister(pluginSlug)
       } satisfies IPluginContextPeople['personalData']
     };
   }

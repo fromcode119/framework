@@ -164,7 +164,7 @@ export class PluginManager extends PluginManagerApi implements IPluginManagerInt
 
     // Initialize Global Plugin Registry for cohesion
     PluginRegistry.setDatabase(this.db);
-    Plugins.setResolver(new PluginsManagerResolver(this.plugins));
+    Plugins.setResolver(new PluginsManagerResolver(this.plugins, true));
 
     this.pluginsRoot = ProjectPaths.getPluginsDir();
 
