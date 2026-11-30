@@ -31,10 +31,11 @@ export class SelfServeWorkspaceService {
   }
 
   /**
-   * Creates the workspace for a verified sign-up and returns its address, or `null` when the site no
-   * longer offers one (the operator turned it off between sign-up and verification).
+   * Creates the workspace for a verified sign-up and returns its host, or `null` when the site no longer
+   * offers one (the operator turned it off between sign-up and verification). The full address is the
+   * caller's to build: only the request knows the scheme and port the person reached the platform on.
    */
-  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string; url: string } | null> {
+  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string } | null> {
     const offer = await this.offerFor(input.siteId);
     if (!offer.enabled) return null;
     const taken = await this.takenNames();
@@ -44,7 +45,7 @@ export class SelfServeWorkspaceService {
       { slug, primaryHost: host, kind: 'workspace', preset: offer.preset, adminEmail: input.email },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
     );
-    return { slug, host, url: `https://${host}/` };
+    return { slug, host };
   }
 
   /** The label the person's own words give, else their email's, else a neutral one. */

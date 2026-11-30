@@ -98,7 +98,7 @@ describe('the pending sign-up workspace is created once', () => {
   }
 
   it('two requests at once create one workspace', async () => {
-    const { results, provision, meta } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com', url: 'https://acme.example.com/' }));
+    const { results, provision, meta } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com' }));
     expect(provision).toHaveBeenCalledTimes(1);
     expect(results.filter(Boolean)).toHaveLength(1);
     expect(meta.size).toBe(0);
@@ -108,5 +108,25 @@ describe('the pending sign-up workspace is created once', () => {
     const { results, meta } = await race(1, async () => { throw new Error('boom'); });
     expect(results).toEqual([null]);
     expect(JSON.parse(meta.get('signup_workspace_pending:7')!)).toEqual({ siteId: 's1', name: 'Acme' });
+  });
+});
+
+describe('the address a new workspace is opened at', () => {
+  async function urlFor(headers: Record<string, string>) {
+    const { AuthControllerRegistration } = await import('@api/controllers/auth/auth-controller-registration');
+    const req: any = { protocol: 'http', headers, get: (name: string) => headers[name.toLowerCase()] };
+    return (AuthControllerRegistration as any).workspaceUrl(req, 'acme.example.com');
+  }
+
+  it('follows the scheme of the request behind TLS, with no port', async () => {
+    expect(await urlFor({ host: 'shop.example.com', 'x-forwarded-proto': 'https' })).toBe('https://acme.example.com/');
+  });
+
+  it('keeps a non-standard port the platform is reached on', async () => {
+    expect(await urlFor({ host: 'shop.example.com:8200' })).toBe('http://acme.example.com:8200/');
+  });
+
+  it('drops the default port of the scheme', async () => {
+    expect(await urlFor({ 'x-forwarded-host': 'shop.example.com:443', host: 'api', 'x-forwarded-proto': 'https' })).toBe('https://acme.example.com/');
   });
 });

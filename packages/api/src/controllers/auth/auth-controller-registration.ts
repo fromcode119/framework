@@ -15,6 +15,7 @@ import type { ILoginThrottleState } from '@api/controllers/auth/interfaces/login
 import { CoercionUtils } from '@fromcode119/core';
 import type { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
+import { ApiUrlUtils } from '@api/utils/url';
 
 export abstract class AuthControllerRegistration extends AuthControllerTokenSupport {
   /** How long a claimed sign-up workspace is left to the request creating it before another may take over. */
@@ -109,7 +110,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
    * account its administrator. The pending row is removed only after the workspace exists: a failure is
    * logged and retried at the account's next sign-in (`login`), never lost and never shown as a dead end.
    */
-  protected async provisionPendingWorkspace(userId: string, email: string): Promise<{ url: string; host: string } | null> {
+  protected async provisionPendingWorkspace(userId: string, email: string): Promise<{ slug: string; host: string } | null> {
     try {
       return await this.createPendingWorkspace(userId, email);
     } catch (error) {
@@ -118,7 +119,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     }
   }
 
-  private async createPendingWorkspace(userId: string, email: string): Promise<{ url: string; host: string } | null> {
+  private async createPendingWorkspace(userId: string, email: string): Promise<{ slug: string; host: string } | null> {
     if (!this.selfServeWorkspaces) return null;
     const key = this.getPendingWorkspaceKey(userId);
     const raw = await this.getMetaValue(key);
@@ -133,7 +134,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     const claim = JSON.stringify({ ...pending, claimedAt: new Date().toISOString() });
     const won = await this.db.withPlatformAdmin(() => this.db.update(SystemConstants.TABLE.META, { key, value: raw }, { value: claim }));
     if (!won) return null;
-    let created: { slug: string; host: string; url: string } | null;
+    let created: { slug: string; host: string } | null;
     try {
       created = await this.selfServeWorkspaces.provision({ siteId: CoercionUtils.toString(pending.siteId), name: CoercionUtils.toString(pending.name), email, userId });
     } catch (error) {
@@ -145,7 +146,18 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!created) return null;
     this.manager.hooks.emit('auth:workspace:created', { userId, email, slug: created.slug, host: created.host });
     await this.manager.writeLog('INFO', `Workspace ${created.slug} created for ${email}`, 'system', { event: 'auth.workspace.created', userId, slug: created.slug, host: created.host }).catch(() => {});
-    return { url: created.url, host: created.host };
+    return created;
+  }
+
+  /**
+   * The address of a workspace as the person will open it: the scheme and port of the request they made
+   * (a platform behind TLS on 443 gives `https://host/`, a local one on its own port keeps that port).
+   */
+  protected static workspaceUrl(req: Request, host: string): string {
+    const { host: requestHost, proto } = ApiUrlUtils.getRequestHostAndProto(req);
+    const port = /:(\d+)$/.exec(requestHost)?.[1] ?? '';
+    const standard = (proto === 'https' && port === '443') || (proto === 'http' && port === '80');
+    return `${proto}://${host}${port && !standard ? `:${port}` : ''}/`;
   }
 
   /**
@@ -176,7 +188,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!result.ok) return res.status(400).json({ error: result.reason === TokenErrorReason.EXPIRED ? 'Verification link has expired. Please request a new one.' : 'Invalid verification token', code: (result.reason === TokenErrorReason.EXPIRED ? AuthErrorCode.TOKEN_EXPIRED : AuthErrorCode.TOKEN_INVALID).value });
     this.manager.hooks.emit('auth:user:verified', { userId: result.userId, email: result.email, context: result.context });
     await this.manager.writeLog('INFO', `Email verified for user ${result.email}`, 'system', { userId: result.userId, email: result.email, context: result.context }).catch(() => {});
-    const workspace = await this.provisionPendingWorkspace(String(result.userId), String(result.email));
+    const created = await this.provisionPendingWorkspace(String(result.userId), String(result.email));
+    const workspace = created ? { host: created.host, url: AuthControllerRegistration.workspaceUrl(req, created.host) } : null;
     return res.json({ success: true, message: 'Email verified successfully. You can now sign in.', user: { id: String(result.userId), email: result.email }, ...(workspace ? { workspace } : {}) });
   }
 
