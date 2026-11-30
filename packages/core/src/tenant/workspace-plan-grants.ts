@@ -11,6 +11,9 @@ import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan
  * account named: a site can change what it sold, never another site's workspace, never one made by hand.
  */
 export class WorkspacePlanGrants {
+  /** The longest credit line a selling site may hand a workspace. */
+  static readonly ATTRIBUTION_MAX = 200;
+
   constructor(private readonly db: any) {}
 
   /** Sets (or, with null, takes back) the plan on every workspace this site sold this account. Returns how many. */
@@ -59,6 +62,7 @@ export class WorkspacePlanGrants {
       if (/^[a-z0-9-]+:[A-Za-z0-9_-]+$/.test(key) && Number.isFinite(number) && number >= 0) limits[key] = Math.floor(number);
     }
     const upgradeUrl = CoercionUtils.toString(grant.upgradeUrl).trim();
-    return { plan: { slug, name: CoercionUtils.toString(grant.plan?.name).trim() }, limits, upgradeUrl: /^https?:\/\//.test(upgradeUrl) ? upgradeUrl : '' };
+    const attribution = CoercionUtils.toString(grant.attribution).trim().slice(0, WorkspacePlanGrants.ATTRIBUTION_MAX);
+    return { plan: { slug, name: CoercionUtils.toString(grant.plan?.name).trim() }, limits, upgradeUrl: /^https?:\/\//.test(upgradeUrl) ? upgradeUrl : '', attribution };
   }
 }

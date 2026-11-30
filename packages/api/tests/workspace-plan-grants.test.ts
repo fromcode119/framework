@@ -26,7 +26,7 @@ function fakeDb(memberships: Array<{ tenant_id: string; user_id: string }>) {
   return { db, meta };
 }
 
-const PRO = { plan: { slug: 'pro', name: 'Pro' }, limits: { 'comment-replies:messagesPerMonth': 5000 }, upgradeUrl: 'https://seller.example/pricing' };
+const PRO = { plan: { slug: 'pro', name: 'Pro' }, limits: { 'comment-replies:messagesPerMonth': 5000 }, upgradeUrl: 'https://seller.example/pricing', attribution: 'Sent with Seller' };
 
 describe('WorkspacePlanGrants', () => {
   it('sets the plan only on workspaces this site sold this account', async () => {
@@ -67,8 +67,9 @@ describe('WorkspacePlanGrants', () => {
       plan: { slug: 'free', name: 'Free' },
       limits: { 'comment-replies:messagesPerMonth': 500, 'no colon': 1, 'x:negative': -5, 'x:nan': Number.NaN },
       upgradeUrl: 'javascript:alert(1)',
+      attribution: `  ${'x'.repeat(250)}  `,
     });
-    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '' });
+    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '', attribution: 'x'.repeat(WorkspacePlanGrants.ATTRIBUTION_MAX) });
   });
 
   it('lists each account this site sold a workspace to, once, and none another site sold', async () => {
