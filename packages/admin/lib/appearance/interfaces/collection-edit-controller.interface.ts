@@ -23,6 +23,14 @@ export interface ICollectionEditController {
   sections: ICollectionEditSection[];
   /** Draws one field from `sections` through the admin's own renderer, bound to this record. */
   renderField: (field: ICollectionEditSection['fields'][number]) => ReactNode;
+  /** The record's values as they stand in the form, saved or not; what a preview of the record is drawn from. */
+  values: Record<string, unknown>;
+  /**
+   * Changes one field in the form, exactly as typing into that field's own control would: it marks the
+   * record dirty and is written by `save`, through the same validation. For a control the appearance draws
+   * itself (a picker, a suggestion that adds a word) where `renderField` is not the shape it wants.
+   */
+  setValue: (name: string, value: unknown) => void;
   save: () => void;
   requestDelete: () => void;
   saving: boolean;

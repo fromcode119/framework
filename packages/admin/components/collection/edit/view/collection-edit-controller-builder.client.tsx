@@ -41,6 +41,8 @@ export class CollectionEditControllerBuilder {
           onReadOnlyOverrideRequest={edit.handleReadOnlyOverrideRequest}
         />
       ),
+      values: edit.formData,
+      setValue: (name, value) => edit.handleInputChange(name, value),
       // A refused save is already on screen (the save bar's message, the fields' errors); nothing awaits it here.
       save: () => { Promise.resolve(edit.handleSubmit(undefined, edit.changeSummary)).catch(() => undefined); },
       requestDelete: () => edit.setShowDeleteConfirm(true),

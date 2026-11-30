@@ -148,6 +148,8 @@ export type { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearan
 export type { ILoginController } from '@/lib/appearance/interfaces/login-controller.interface';
 /** What an appearance's own record editor is given: the layout, a field renderer bound to the record, save and delete. */
 export type { ICollectionEditController } from '@/lib/appearance/interfaces/collection-edit-controller.interface';
+/** What an appearance's own list screen is given: the collection, where its records open, what the person may do, and the standard list. */
+export type { ICollectionListController } from '@/lib/appearance/interfaces/collection-list-controller.interface';
 export type { ICollectionEditSection } from '@/lib/appearance/interfaces/collection-edit-section.interface';
 export type { IAdminAppearanceManifest } from '@/lib/appearance/interfaces/admin-appearance-manifest.interface';
 export type { IAppearanceSurfaces } from '@/lib/appearance/interfaces/appearance-surfaces.interface';
