@@ -15,8 +15,17 @@ import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
 export class PlatformHandoffReturnUtils {
   /** The query parameter the handoff travels in. */
   static readonly PARAM = 'handoff';
+  /** The shape `PluginPlatformHandoffs.park` issues: 32 random bytes, hex. Anything else is not a return. */
+  private static readonly SHAPE = /^[a-f0-9]{64}$/;
 
-  static matches(requestLike: { originalUrl?: unknown; url?: unknown }): boolean {
+  /**
+   * Narrow on purpose: a browser navigation (GET) to a plugin route with a handoff of the issued shape.
+   * Being read as the console unlocks nothing by itself — a console request binds a site only for a
+   * signed-in member of it — but nothing wider than the return itself needs to be read that way.
+   */
+  static matches(requestLike: { method?: unknown; originalUrl?: unknown; url?: unknown }): boolean {
+    const method = String(requestLike.method ?? 'GET').toUpperCase();
+    if (method !== 'GET' && method !== 'HEAD') return false;
     const raw = String(requestLike.originalUrl || requestLike.url || '');
     if (!raw) return false;
     let url: URL;
@@ -25,7 +34,7 @@ export class PlatformHandoffReturnUtils {
     } catch {
       return false;
     }
-    if (!url.searchParams.get(PlatformHandoffReturnUtils.PARAM)) return false;
+    if (!PlatformHandoffReturnUtils.SHAPE.test(url.searchParams.get(PlatformHandoffReturnUtils.PARAM) ?? '')) return false;
     const path = RequestSurfaceHelper.stripApiVersionPrefix(RequestSurfaceHelper.normalizePathname(url.pathname));
     return RequestSurfaceHelper.hasPathPrefix(path, SystemApiPaths.ALL.PLUGINS.BASE);
   }

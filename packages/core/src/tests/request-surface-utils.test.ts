@@ -39,16 +39,18 @@ describe('RequestSurfaceUtils', () => {
   });
 
   it('the return from a provider dialog with a platform handoff is the console, with no header or referer', () => {
-    const back = { originalUrl: '/api/plugins/sigma/connection/complete?handoff=abc123', headers: { referer: 'https://www.facebook.com/' } };
+    const back = { originalUrl: '/api/plugins/sigma/connection/complete?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', headers: { referer: 'https://www.facebook.com/' } };
     expect(RequestSurfaceUtils.isAdminRequestContext(back)).toBe(true);
     expect(RequestSurfaceUtils.isFrontendRequestContext(back)).toBe(false);
-    expect(RequestSurfaceUtils.isAdminRequestContext({ originalUrl: '/api/v1/plugins/sigma/done?handoff=x' })).toBe(true);
+    expect(RequestSurfaceUtils.isAdminRequestContext({ originalUrl: '/api/v1/plugins/sigma/done?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(true);
   });
 
   it('a handoff parameter outside a plugin route, or an empty one, marks nothing', () => {
     expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/connection/complete' })).toBe(false);
     expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/complete?handoff=' })).toBe(false);
-    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/cms/pages?handoff=abc' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/cms/pages?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/items?handoff=abc' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ method: 'POST', originalUrl: '/api/plugins/sigma/items?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(false);
     expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/shop?handoff=abc' })).toBe(false);
   });
 
