@@ -39,3 +39,12 @@ describe('LocalizationService.resolveAnyString', () => {
     expect(service.resolveAnyString('{not json')).toBe('{not json');
   });
 });
+
+describe('LocalizationService.readLocalizedValue', () => {
+  const service = new LocalizationService();
+
+  it('returns what was typed, so a controlled input keeps its spaces', () => {
+    expect(service.readLocalizedValue({ en: 'From ' }, 'en')).toBe('From ');
+    expect(service.readLocalizedValue(' From ', 'en')).toBe(' From ');
+  });
+});

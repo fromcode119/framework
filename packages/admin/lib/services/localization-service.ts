@@ -190,9 +190,10 @@ export class LocalizationService extends BaseService {
     return LocalizationUtils.resolveLabelText(value, locale);
   }
 
+  /** The value as stored: editors show it in a controlled input, so it must not be trimmed. */
   readLocalizedValue(value: unknown, locale: string): string {
     if (typeof value === 'string') {
-      return value.trim();
+      return value;
     }
 
     const normalizedLocale = LocalizationUtils.normalizeLocaleCode(locale, { short: true });
@@ -201,7 +202,7 @@ export class LocalizationService extends BaseService {
     }
 
     const map = this.toLocaleMap(value);
-    return String(map[normalizedLocale] || '').trim();
+    return String(map[normalizedLocale] || '');
   }
 
   writeLocalizedValue(currentValue: unknown, locale: string, nextValue: string): Record<string, string> {
