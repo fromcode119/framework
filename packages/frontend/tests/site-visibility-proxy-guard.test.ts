@@ -64,4 +64,10 @@ describe('SiteVisibilityProxyGuard', () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('unreachable'); }));
     expect(await SiteVisibilityProxyGuard.isReadable('down.test', 'http://api', '')).toBe(true);
   });
+
+  it('keeps a bounded number of verdicts, however many made-up preview cookies arrive', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => answer({ site: { isReadable: true } })));
+    for (let i = 0; i < 1200; i++) await SiteVisibilityProxyGuard.isReadable('forged.test', 'http://api', `cookie-${i}`);
+    expect((SiteVisibilityProxyGuard as any).cache.size).toBeLessThanOrEqual(1000);
+  });
 });

@@ -62,4 +62,10 @@ describe('DocumentResponseHeaders', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(await DocumentResponseHeaders.forSite('b.example')).toEqual({});
   });
+
+  it('keeps headers for a bounded number of hosts', async () => {
+    vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue({ plugins: [] } as any);
+    for (let i = 0; i < 1200; i++) await DocumentResponseHeaders.forSite(`host-${i}.example`);
+    expect((DocumentResponseHeaders as any).cache.size).toBeLessThanOrEqual(1000);
+  });
 });

@@ -24,6 +24,9 @@ export class SiteVisibilityProxyGuard {
   /** How long a verdict is trusted. Short: this is the delay between pressing Publish and seeing it. */
   private static readonly TTL_MS = 10_000;
 
+  /** The host and the preview cookie are the caller's to choose, so the number of verdicts is bounded. */
+  private static readonly MAX_ENTRIES = 1000;
+
   private static readonly cache = new Map<string, { verdict: ISiteProxyVerdict; at: number }>();
 
   /**
@@ -57,7 +60,12 @@ export class SiteVisibilityProxyGuard {
     if (cached && Date.now() - cached.at < SiteVisibilityProxyGuard.TTL_MS) return cached.verdict;
 
     const verdict = await SiteVisibilityProxyGuard.ask(hostKey, apiBase, cookie);
+    // Re-inserted, so the first key is always the one asked longest ago.
+    SiteVisibilityProxyGuard.cache.delete(key);
     SiteVisibilityProxyGuard.cache.set(key, { verdict, at: Date.now() });
+    if (SiteVisibilityProxyGuard.cache.size > SiteVisibilityProxyGuard.MAX_ENTRIES) {
+      SiteVisibilityProxyGuard.cache.delete(SiteVisibilityProxyGuard.cache.keys().next().value as string);
+    }
     return verdict;
   }
 

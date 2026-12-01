@@ -32,6 +32,9 @@ export class DocumentResponseHeaders {
 
   private static readonly MAX_VALUE_LENGTH = 4096;
 
+  /** The host is the caller's to choose, so the number of hosts remembered is bounded. */
+  private static readonly MAX_HOSTS = 1000;
+
   private static readonly cache = new Map<string, { expiresAt: number; headers: Record<string, string> }>();
 
   /** The headers for the site at `host`, from its provider; `{}` when there is none or it failed. */
@@ -40,7 +43,12 @@ export class DocumentResponseHeaders {
     const cached = DocumentResponseHeaders.cache.get(key);
     if (cached && cached.expiresAt > Date.now()) return cached.headers;
     const headers = await DocumentResponseHeaders.fetch();
+    // Re-inserted, so the first key is always the one asked longest ago.
+    DocumentResponseHeaders.cache.delete(key);
     DocumentResponseHeaders.cache.set(key, { expiresAt: Date.now() + DocumentResponseHeaders.TTL_MS, headers });
+    if (DocumentResponseHeaders.cache.size > DocumentResponseHeaders.MAX_HOSTS) {
+      DocumentResponseHeaders.cache.delete(DocumentResponseHeaders.cache.keys().next().value as string);
+    }
     return headers;
   }
 
