@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Det er den enhed, du bruger nu. Du logges ud med det samme.",
     "revokeTokenConfirm": "\"{{name}}\" holder op med at virke med det samme.",
     "twoFactorTurnedOff": "Totrinsbekræftelse er slået fra for dette websted, så den kan ikke sættes op her.",
-    "openSecuritySettings": "Åbn sikkerhedsindstillinger"
+    "openSecuritySettings": "Åbn sikkerhedsindstillinger",
+    "emailConfirmation": "E-mailbekræftelse",
+    "emailConfirmed": "Bekræftet",
+    "emailNotConfirmed": "Ikke bekræftet",
+    "confirmEmail": "Bekræft e-mail",
+    "emailConfirmedTitle": "E-mail bekræftet",
+    "emailConfirmedMessage": "{{email}} kan nu logge ind.",
+    "emailConfirmFailed": "E-mailen kunne ikke bekræftes"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webstedsindstillinger ({{what}}) angives i hvert enkelt websted – vælg et i webstedsmenuen.",

@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Đây là thiết bị bạn đang dùng. Bạn sẽ bị đăng xuất ngay.",
     "revokeTokenConfirm": "\"{{name}}\" ngừng hoạt động ngay.",
     "twoFactorTurnedOff": "Đăng nhập hai bước đang tắt cho trang này nên không thể thiết lập tại đây.",
-    "openSecuritySettings": "Mở cài đặt bảo mật"
+    "openSecuritySettings": "Mở cài đặt bảo mật",
+    "emailConfirmation": "Xác nhận email",
+    "emailConfirmed": "Đã xác nhận",
+    "emailNotConfirmed": "Chưa xác nhận",
+    "confirmEmail": "Xác nhận email",
+    "emailConfirmedTitle": "Đã xác nhận email",
+    "emailConfirmedMessage": "{{email}} giờ có thể đăng nhập.",
+    "emailConfirmFailed": "Không thể xác nhận email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cài đặt trang web ({{what}}) được thiết lập trong từng trang web — hãy chọn một trang từ menu trang web.",

@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "今お使いのデバイスです。すぐにサインアウトされます。",
     "revokeTokenConfirm": "「{{name}}」はすぐに使えなくなります。",
     "twoFactorTurnedOff": "このサイトでは2要素サインインがオフになっているため、ここでは設定できません。",
-    "openSecuritySettings": "セキュリティ設定を開く"
+    "openSecuritySettings": "セキュリティ設定を開く",
+    "emailConfirmation": "メールアドレスの確認",
+    "emailConfirmed": "確認済み",
+    "emailNotConfirmed": "未確認",
+    "confirmEmail": "メールを確認済みにする",
+    "emailConfirmedTitle": "メールアドレスを確認しました",
+    "emailConfirmedMessage": "{{email}} はサインインできるようになりました。",
+    "emailConfirmFailed": "メールアドレスを確認できませんでした"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "サイト設定（{{what}}）は各サイト内で設定します。サイトメニューからサイトを選択してください。",

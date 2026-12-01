@@ -62,6 +62,10 @@ export abstract class SystemAccountRoutes extends BaseController {
     return this.userController.transferOwnership(req, res);
   }
 
+  async confirmEmail(req: Request, res: Response) {
+    return this.userController.confirmEmail(req, res);
+  }
+
   async checkUpdate(req: Request, res: Response) {
     return this.runtimeController.checkUpdate(req, res);
   }

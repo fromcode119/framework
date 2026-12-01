@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Ini perangkat yang sedang Anda pakai. Anda langsung keluar.",
     "revokeTokenConfirm": "\"{{name}}\" langsung berhenti berfungsi.",
     "twoFactorTurnedOff": "Masuk dua langkah dimatikan untuk situs ini, jadi tidak bisa diatur di sini.",
-    "openSecuritySettings": "Buka pengaturan keamanan"
+    "openSecuritySettings": "Buka pengaturan keamanan",
+    "emailConfirmation": "Konfirmasi email",
+    "emailConfirmed": "Terkonfirmasi",
+    "emailNotConfirmed": "Belum dikonfirmasi",
+    "confirmEmail": "Konfirmasi email",
+    "emailConfirmedTitle": "Email dikonfirmasi",
+    "emailConfirmedMessage": "{{email}} sekarang dapat masuk.",
+    "emailConfirmFailed": "Email tidak dapat dikonfirmasi"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Pengaturan situs ({{what}}) diatur di dalam setiap situs — pilih salah satu dari menu situs.",

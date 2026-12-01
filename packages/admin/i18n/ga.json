@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Seo an gléas atá in úsáid agat anois. Logáiltear amach thú láithreach.",
     "revokeTokenConfirm": "Stopann \"{{name}}\" ag obair láithreach.",
     "twoFactorTurnedOff": "Tá síniú isteach dhá fhachtóir múchta don suíomh seo, mar sin ní féidir é a shocrú anseo.",
-    "openSecuritySettings": "Oscail socruithe slándála"
+    "openSecuritySettings": "Oscail socruithe slándála",
+    "emailConfirmation": "Deimhniú ríomhphoist",
+    "emailConfirmed": "Deimhnithe",
+    "emailNotConfirmed": "Gan deimhniú",
+    "confirmEmail": "Deimhnigh an ríomhphost",
+    "emailConfirmedTitle": "Ríomhphost deimhnithe",
+    "emailConfirmedMessage": "Is féidir le {{email}} síniú isteach anois.",
+    "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Socraítear socruithe suímh ({{what}}) laistigh de gach suíomh — roghnaigh ceann ó roghchlár an tsuímh.",

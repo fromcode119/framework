@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Ovo je uređaj koji sada koristite. Odmah ćete biti odjavljeni.",
     "revokeTokenConfirm": "„{{name}}” odmah prestaje raditi.",
     "twoFactorTurnedOff": "Prijava u dva koraka isključena je za ovu stranicu pa se ovdje ne može postaviti.",
-    "openSecuritySettings": "Otvori sigurnosne postavke"
+    "openSecuritySettings": "Otvori sigurnosne postavke",
+    "emailConfirmation": "Potvrda e-pošte",
+    "emailConfirmed": "Potvrđeno",
+    "emailNotConfirmed": "Nije potvrđeno",
+    "confirmEmail": "Potvrdi e-poštu",
+    "emailConfirmedTitle": "E-pošta potvrđena",
+    "emailConfirmedMessage": "{{email}} se sada može prijaviti.",
+    "emailConfirmFailed": "E-poštu nije bilo moguće potvrditi"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Postavke stranice ({{what}}) postavljaju se unutar svake stranice — odaberite jednu u izborniku stranica.",

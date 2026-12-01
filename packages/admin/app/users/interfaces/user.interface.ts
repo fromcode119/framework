@@ -7,4 +7,6 @@ export interface IUser {
   createdAt?: string;
   accountStatus?: string;
   forcePasswordReset?: boolean;
+  /** False while the account has not proved its email (it cannot sign in until it does). */
+  emailVerified?: boolean;
 }

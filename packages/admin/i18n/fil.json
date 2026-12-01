@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Ito ang device na ginagamit mo ngayon. Agad kang mala-log out.",
     "revokeTokenConfirm": "Agad na titigil sa paggana ang \"{{name}}\".",
     "twoFactorTurnedOff": "Naka-off ang two-factor sign-in para sa site na ito, kaya hindi ito mase-set up dito.",
-    "openSecuritySettings": "Buksan ang mga setting ng seguridad"
+    "openSecuritySettings": "Buksan ang mga setting ng seguridad",
+    "emailConfirmation": "Kumpirmasyon ng email",
+    "emailConfirmed": "Nakumpirma",
+    "emailNotConfirmed": "Hindi pa nakumpirma",
+    "confirmEmail": "Kumpirmahin ang email",
+    "emailConfirmedTitle": "Nakumpirma ang email",
+    "emailConfirmedMessage": "Maaari nang mag-sign in si {{email}}.",
+    "emailConfirmFailed": "Hindi makumpirma ang email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ang mga setting ng site ({{what}}) ay itinatakda sa loob ng bawat site — pumili ng isa mula sa menu ng site.",

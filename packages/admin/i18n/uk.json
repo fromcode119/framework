@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Це пристрій, яким ви зараз користуєтеся. Ви одразу вийдете із системи.",
     "revokeTokenConfirm": "«{{name}}» одразу перестає працювати.",
     "twoFactorTurnedOff": "Двофакторний вхід вимкнено для цього сайту, тому його не можна налаштувати тут.",
-    "openSecuritySettings": "Відкрити налаштування безпеки"
+    "openSecuritySettings": "Відкрити налаштування безпеки",
+    "emailConfirmation": "Підтвердження email",
+    "emailConfirmed": "Підтверджено",
+    "emailNotConfirmed": "Не підтверджено",
+    "confirmEmail": "Підтвердити email",
+    "emailConfirmedTitle": "Email підтверджено",
+    "emailConfirmedMessage": "{{email}} тепер може увійти.",
+    "emailConfirmFailed": "Не вдалося підтвердити email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Налаштування сайту ({{what}}) задаються всередині кожного сайту — виберіть сайт у меню сайтів.",

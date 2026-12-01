@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "นี่คืออุปกรณ์ที่คุณใช้อยู่ตอนนี้ คุณจะออกจากระบบทันที",
     "revokeTokenConfirm": "\"{{name}}\" จะหยุดทำงานทันที",
     "twoFactorTurnedOff": "การลงชื่อเข้าใช้แบบสองขั้นตอนปิดอยู่สำหรับเว็บไซต์นี้ จึงตั้งค่าที่นี่ไม่ได้",
-    "openSecuritySettings": "เปิดการตั้งค่าความปลอดภัย"
+    "openSecuritySettings": "เปิดการตั้งค่าความปลอดภัย",
+    "emailConfirmation": "การยืนยันอีเมล",
+    "emailConfirmed": "ยืนยันแล้ว",
+    "emailNotConfirmed": "ยังไม่ยืนยัน",
+    "confirmEmail": "ยืนยันอีเมล",
+    "emailConfirmedTitle": "ยืนยันอีเมลแล้ว",
+    "emailConfirmedMessage": "{{email}} สามารถลงชื่อเข้าใช้ได้แล้ว",
+    "emailConfirmFailed": "ไม่สามารถยืนยันอีเมลได้"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "การตั้งค่าเว็บไซต์ ({{what}}) ตั้งค่าภายในแต่ละเว็บไซต์ — เลือกเว็บไซต์จากเมนูเว็บไซต์",

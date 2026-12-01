@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Αυτή είναι η συσκευή που χρησιμοποιείτε τώρα. Αποσυνδέεστε αμέσως.",
     "revokeTokenConfirm": "Το «{{name}}» σταματά να λειτουργεί αμέσως.",
     "twoFactorTurnedOff": "Η σύνδεση δύο παραγόντων είναι απενεργοποιημένη για αυτόν τον ιστότοπο, οπότε δεν μπορεί να ρυθμιστεί εδώ.",
-    "openSecuritySettings": "Άνοιγμα ρυθμίσεων ασφαλείας"
+    "openSecuritySettings": "Άνοιγμα ρυθμίσεων ασφαλείας",
+    "emailConfirmation": "Επιβεβαίωση email",
+    "emailConfirmed": "Επιβεβαιωμένο",
+    "emailNotConfirmed": "Μη επιβεβαιωμένο",
+    "confirmEmail": "Επιβεβαίωση email",
+    "emailConfirmedTitle": "Το email επιβεβαιώθηκε",
+    "emailConfirmedMessage": "Ο/Η {{email}} μπορεί πλέον να συνδεθεί.",
+    "emailConfirmFailed": "Δεν ήταν δυνατή η επιβεβαίωση του email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Οι ρυθμίσεις ιστοτόπου ({{what}}) ορίζονται μέσα σε κάθε ιστότοπο — επιλέξτε έναν από το μενού ιστοτόπων.",

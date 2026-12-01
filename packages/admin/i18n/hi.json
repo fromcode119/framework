@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "यह वही डिवाइस है जिसे आप अभी इस्तेमाल कर रहे हैं। आप तुरंत साइन आउट हो जाएंगे।",
     "revokeTokenConfirm": "\"{{name}}\" तुरंत काम करना बंद कर देता है।",
     "twoFactorTurnedOff": "इस साइट के लिए दो-चरणीय साइन-इन बंद है, इसलिए इसे यहाँ सेट नहीं किया जा सकता।",
-    "openSecuritySettings": "सुरक्षा सेटिंग्स खोलें"
+    "openSecuritySettings": "सुरक्षा सेटिंग्स खोलें",
+    "emailConfirmation": "ईमेल पुष्टि",
+    "emailConfirmed": "पुष्टि हो गई",
+    "emailNotConfirmed": "पुष्टि नहीं हुई",
+    "confirmEmail": "ईमेल की पुष्टि करें",
+    "emailConfirmedTitle": "ईमेल की पुष्टि हो गई",
+    "emailConfirmedMessage": "{{email}} अब साइन इन कर सकते हैं।",
+    "emailConfirmFailed": "ईमेल की पुष्टि नहीं हो सकी"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "साइट सेटिंग्स ({{what}}) हर साइट के अंदर सेट की जाती हैं — साइट मेनू से कोई साइट चुनें।",

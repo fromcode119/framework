@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Ini peranti yang anda gunakan sekarang. Anda dilog keluar serta-merta.",
     "revokeTokenConfirm": "\"{{name}}\" berhenti berfungsi serta-merta.",
     "twoFactorTurnedOff": "Log masuk dua faktor dimatikan untuk tapak ini, jadi ia tidak boleh disediakan di sini.",
-    "openSecuritySettings": "Buka tetapan keselamatan"
+    "openSecuritySettings": "Buka tetapan keselamatan",
+    "emailConfirmation": "Pengesahan e-mel",
+    "emailConfirmed": "Disahkan",
+    "emailNotConfirmed": "Belum disahkan",
+    "confirmEmail": "Sahkan e-mel",
+    "emailConfirmedTitle": "E-mel disahkan",
+    "emailConfirmedMessage": "{{email}} kini boleh log masuk.",
+    "emailConfirmFailed": "E-mel tidak dapat disahkan"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Tetapan tapak ({{what}}) ditetapkan dalam setiap tapak — pilih satu daripada menu tapak.",

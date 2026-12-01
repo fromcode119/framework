@@ -3850,7 +3850,14 @@
     "revokeCurrentSessionConfirm": "Това е устройството, на което сте сега. Излизате веднага.",
     "revokeTokenConfirm": "„{{name}}“ спира да работи веднага.",
     "twoFactorTurnedOff": "Двуфакторното влизане е изключено за този сайт, затова не може да се настрои тук.",
-    "openSecuritySettings": "Към настройките за сигурност"
+    "openSecuritySettings": "Към настройките за сигурност",
+    "emailConfirmation": "Потвърждение на имейла",
+    "emailConfirmed": "Потвърден",
+    "emailNotConfirmed": "Не е потвърден",
+    "confirmEmail": "Потвърди имейла",
+    "emailConfirmedTitle": "Имейлът е потвърден",
+    "emailConfirmedMessage": "{{email}} вече може да влезе.",
+    "emailConfirmFailed": "Имейлът не можа да бъде потвърден"
   },
   "lib": {
     "httpErrorStatus": "HTTP грешка! Статус: {{status}}",

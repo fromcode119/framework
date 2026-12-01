@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Es el dispositivo que está usando ahora. Su sesión se cierra al instante.",
     "revokeTokenConfirm": "«{{name}}» deja de funcionar al instante.",
     "twoFactorTurnedOff": "El inicio de sesión en dos pasos está desactivado en este sitio, así que no se puede configurar aquí.",
-    "openSecuritySettings": "Abrir ajustes de seguridad"
+    "openSecuritySettings": "Abrir ajustes de seguridad",
+    "emailConfirmation": "Confirmación del correo",
+    "emailConfirmed": "Confirmado",
+    "emailNotConfirmed": "Sin confirmar",
+    "confirmEmail": "Confirmar correo",
+    "emailConfirmedTitle": "Correo confirmado",
+    "emailConfirmedMessage": "{{email}} ya puede iniciar sesión.",
+    "emailConfirmFailed": "No se pudo confirmar el correo"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Los ajustes del sitio ({{what}}) se configuran dentro de cada sitio: elija uno en el menú de sitios.",

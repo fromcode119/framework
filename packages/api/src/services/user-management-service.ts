@@ -8,6 +8,7 @@ import { RoleManagementService } from '@api/services/role-management-service';
 import type { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 import { PermissionCatalogService } from '@api/services/permission-catalog-service';
 import { SiteRoleScope } from '@api/services/tenants/site-role-scope';
+import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
 
 // Physical table names for the composite-key junction tables. Writes go through the string-table
 // path (which maps camelCase → snake_case columns) — the one path every dialect runs these keyless
@@ -20,6 +21,7 @@ export class UserManagementService {
   private logger = new Logger({ namespace: 'UserManagement' });
 
   private readonly roles: RoleManagementService;
+  private readonly emailConfirmation: AccountEmailConfirmation;
 
   constructor(
     private db: IDatabaseManager, 
@@ -27,6 +29,7 @@ export class UserManagementService {
     private manager: PluginManager
   ) {
     this.roles = new RoleManagementService(db);
+    this.emailConfirmation = new AccountEmailConfirmation(db);
   }
 
   private mergeRoles(columnRoles: any, rbacRoles: string[]): string[] {
@@ -65,15 +68,17 @@ export class UserManagementService {
       // accident rather than by decision, which is how it first turned up.
       const { password, isPlatformAdmin, ...safeUser } = user;
       void isPlatformAdmin;
-      const [accountStatus, forcePasswordReset] = await Promise.all([
+      const [accountStatus, forcePasswordReset, emailVerified] = await Promise.all([
         this.readAccountStatus(user.id),
-        this.readForcePasswordReset(user.id)
+        this.readForcePasswordReset(user.id),
+        this.emailConfirmation.isConfirmed(user.id)
       ]);
       return {
         ...safeUser,
         roles: site ? site.rolesOf(user.id) : this.mergeRoles(safeUser.roles, userRoles.map((r: any) => r.roleSlug)),
         accountStatus: String(accountStatus.value),
-        forcePasswordReset
+        forcePasswordReset,
+        emailVerified
       };
     }));
   }
@@ -89,16 +94,18 @@ export class UserManagementService {
     // `isPlatformAdmin` withheld for the reason the list gives: a site's administrator reads this.
     const { password, isPlatformAdmin, ...safeUser } = user;
     void isPlatformAdmin;
-    const [accountStatus, forcePasswordReset] = await Promise.all([
+    const [accountStatus, forcePasswordReset, emailVerified] = await Promise.all([
       this.readAccountStatus(user.id),
-      this.readForcePasswordReset(user.id)
+      this.readForcePasswordReset(user.id),
+      this.emailConfirmation.isConfirmed(user.id)
     ]);
     return {
       ...safeUser,
       roles: (await SiteRoleScope.current(this.db))?.rolesOf(user.id)
         ?? this.mergeRoles(safeUser.roles, userRoles.map((r: any) => r.roleSlug)),
       accountStatus: String(accountStatus.value),
-      forcePasswordReset
+      forcePasswordReset,
+      emailVerified
     };
   }
 

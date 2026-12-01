@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Dan huwa l-apparat li qed tuża issa. Toħroġ minnufih.",
     "revokeTokenConfirm": "\"{{name}}\" jieqaf jaħdem minnufih.",
     "twoFactorTurnedOff": "Id-dħul b'żewġ fatturi huwa mitfi għal dan is-sit, għalhekk ma jistax jitwaqqaf hawn.",
-    "openSecuritySettings": "Iftaħ is-settings tas-sigurtà"
+    "openSecuritySettings": "Iftaħ is-settings tas-sigurtà",
+    "emailConfirmation": "Konferma tal-email",
+    "emailConfirmed": "Ikkonfermata",
+    "emailNotConfirmed": "Mhux ikkonfermata",
+    "confirmEmail": "Ikkonferma l-email",
+    "emailConfirmedTitle": "Email ikkonfermata",
+    "emailConfirmedMessage": "{{email}} issa jista’ jidħol.",
+    "emailConfirmFailed": "L-email ma setgħetx tiġi kkonfermata"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Is-settings tas-sit ({{what}}) jiġu ssettjati f'kull sit — agħżel wieħed mill-menu tas-siti.",

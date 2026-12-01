@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "這是你正在使用的裝置。你會立即登出。",
     "revokeTokenConfirm": "「{{name}}」會立即停止運作。",
     "twoFactorTurnedOff": "此網站已關閉雙重驗證登入，因此無法在這裡設定。",
-    "openSecuritySettings": "開啟安全設定"
+    "openSecuritySettings": "開啟安全設定",
+    "emailConfirmation": "電子郵件確認",
+    "emailConfirmed": "已確認",
+    "emailNotConfirmed": "未確認",
+    "confirmEmail": "確認電子郵件",
+    "emailConfirmedTitle": "電子郵件已確認",
+    "emailConfirmedMessage": "{{email}} 現在可以登入了。",
+    "emailConfirmFailed": "無法確認電子郵件"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "網站設定（{{what}}）需在各網站內設定，請從網站選單中選擇一個網站。",

@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Tai įrenginys, kurį dabar naudojate. Būsite iš karto atjungti.",
     "revokeTokenConfirm": "„{{name}}“ iš karto nustoja veikti.",
     "twoFactorTurnedOff": "Dviejų veiksnių prisijungimas šioje svetainėje išjungtas, todėl jo čia nustatyti negalima.",
-    "openSecuritySettings": "Atidaryti saugos nustatymus"
+    "openSecuritySettings": "Atidaryti saugos nustatymus",
+    "emailConfirmation": "El. pašto patvirtinimas",
+    "emailConfirmed": "Patvirtintas",
+    "emailNotConfirmed": "Nepatvirtintas",
+    "confirmEmail": "Patvirtinti el. paštą",
+    "emailConfirmedTitle": "El. paštas patvirtintas",
+    "emailConfirmedMessage": "{{email}} dabar gali prisijungti.",
+    "emailConfirmFailed": "Nepavyko patvirtinti el. pašto"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Svetainės nustatymai ({{what}}) nustatomi kiekvienoje svetainėje atskirai — pasirinkite svetainę iš svetainių meniu.",

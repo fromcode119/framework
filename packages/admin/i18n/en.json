@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "This is the device you are using now. You are signed out at once.",
     "revokeTokenConfirm": "\"{{name}}\" stops working at once.",
     "twoFactorTurnedOff": "Two-factor sign-in is switched off for this site, so it cannot be set up here.",
-    "openSecuritySettings": "Open security settings"
+    "openSecuritySettings": "Open security settings",
+    "emailConfirmation": "Email confirmation",
+    "emailConfirmed": "Confirmed",
+    "emailNotConfirmed": "Not confirmed",
+    "confirmEmail": "Confirm email",
+    "emailConfirmedTitle": "Email confirmed",
+    "emailConfirmedMessage": "{{email}} can sign in now.",
+    "emailConfirmFailed": "Could not confirm the email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site settings ({{what}}) are set inside each site — choose one from the site menu.",

@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Ова е уредот што го користите сега. Веднаш ќе бидете одјавени.",
     "revokeTokenConfirm": "„{{name}}“ веднаш престанува да работи.",
     "twoFactorTurnedOff": "Најавата во два чекора е исклучена за оваа страница, па не може да се постави тука.",
-    "openSecuritySettings": "Отвори безбедносни поставки"
+    "openSecuritySettings": "Отвори безбедносни поставки",
+    "emailConfirmation": "Потврда на е-пошта",
+    "emailConfirmed": "Потврдена",
+    "emailNotConfirmed": "Не е потврдена",
+    "confirmEmail": "Потврди е-пошта",
+    "emailConfirmedTitle": "Е-поштата е потврдена",
+    "emailConfirmedMessage": "{{email}} сега може да се најави.",
+    "emailConfirmFailed": "Е-поштата не можеше да се потврди"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Поставките на сајтот ({{what}}) се поставуваат во секој сајт посебно — изберете еден од менито за сајтови.",

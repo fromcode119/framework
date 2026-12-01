@@ -43,6 +43,7 @@ export class UsersRow extends PureReactor {
     const out: ReactNode[] = roles.map((role) => <Badge key={`r-${role}`} variant={BadgeVariant.DEFAULT}>{this.roleNames[role] || role}</Badge>);
     if (UsersRow.isSuspended(this.user)) out.push(<Badge key="s" variant={BadgeVariant.DANGER}>{AdminI18n.t('users.suspended')}</Badge>);
     if (this.user.forcePasswordReset) out.push(<Badge key="p" variant={BadgeVariant.WARNING}>{AdminI18n.t('users.resetRequired')}</Badge>);
+    if (this.user.emailVerified === false) out.push(<Badge key="e" variant={BadgeVariant.WARNING}>{AdminI18n.t('users.emailNotConfirmed')}</Badge>);
     return out;
   }
 

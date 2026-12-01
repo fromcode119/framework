@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "هذا هو الجهاز الذي تستخدمه الآن. سيتم تسجيل خروجك فورًا.",
     "revokeTokenConfirm": "يتوقف \"{{name}}\" عن العمل فورًا.",
     "twoFactorTurnedOff": "تسجيل الدخول بخطوتين متوقف لهذا الموقع، لذلك لا يمكن إعداده هنا.",
-    "openSecuritySettings": "فتح إعدادات الأمان"
+    "openSecuritySettings": "فتح إعدادات الأمان",
+    "emailConfirmation": "تأكيد البريد الإلكتروني",
+    "emailConfirmed": "مؤكد",
+    "emailNotConfirmed": "غير مؤكد",
+    "confirmEmail": "تأكيد البريد الإلكتروني",
+    "emailConfirmedTitle": "تم تأكيد البريد الإلكتروني",
+    "emailConfirmedMessage": "يمكن لـ {{email}} تسجيل الدخول الآن.",
+    "emailConfirmFailed": "تعذر تأكيد البريد الإلكتروني"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "تُضبط إعدادات الموقع ({{what}}) داخل كل موقع — اختر موقعاً من قائمة المواقع.",

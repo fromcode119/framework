@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Toto je zařízení, které právě používáte. Budete ihned odhlášeni.",
     "revokeTokenConfirm": "„{{name}}“ okamžitě přestane fungovat.",
     "twoFactorTurnedOff": "Dvoufázové přihlášení je pro tento web vypnuté, proto ho zde nelze nastavit.",
-    "openSecuritySettings": "Otevřít nastavení zabezpečení"
+    "openSecuritySettings": "Otevřít nastavení zabezpečení",
+    "emailConfirmation": "Potvrzení e-mailu",
+    "emailConfirmed": "Potvrzeno",
+    "emailNotConfirmed": "Nepotvrzeno",
+    "confirmEmail": "Potvrdit e-mail",
+    "emailConfirmedTitle": "E-mail potvrzen",
+    "emailConfirmedMessage": "{{email}} se nyní může přihlásit.",
+    "emailConfirmFailed": "E-mail se nepodařilo potvrdit"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavení webu ({{what}}) se nastavují v rámci každého webu – vyberte web z nabídky webů.",

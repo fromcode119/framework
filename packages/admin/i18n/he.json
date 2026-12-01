@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "זה המכשיר שבו אתה משתמש עכשיו. תנותק מיד.",
     "revokeTokenConfirm": "\"{{name}}\" מפסיק לעבוד מיד.",
     "twoFactorTurnedOff": "כניסה דו-שלבית כבויה באתר הזה, ולכן אי אפשר להגדיר אותה כאן.",
-    "openSecuritySettings": "פתיחת הגדרות האבטחה"
+    "openSecuritySettings": "פתיחת הגדרות האבטחה",
+    "emailConfirmation": "אימות דוא״ל",
+    "emailConfirmed": "מאומת",
+    "emailNotConfirmed": "לא מאומת",
+    "confirmEmail": "אמת דוא״ל",
+    "emailConfirmedTitle": "הדוא״ל אומת",
+    "emailConfirmedMessage": "‏{{email}} יכול/ה להתחבר עכשיו.",
+    "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "הגדרות אתר ({{what}}) מוגדרות בתוך כל אתר — בחרו אתר מתפריט האתרים.",

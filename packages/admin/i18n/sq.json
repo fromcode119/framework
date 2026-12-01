@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Kjo është pajisja që po përdorni tani. Dilni menjëherë.",
     "revokeTokenConfirm": "\"{{name}}\" ndalon së punuari menjëherë.",
     "twoFactorTurnedOff": "Hyrja me dy faktorë është e çaktivizuar për këtë sajt, ndaj nuk mund të konfigurohet këtu.",
-    "openSecuritySettings": "Hap cilësimet e sigurisë"
+    "openSecuritySettings": "Hap cilësimet e sigurisë",
+    "emailConfirmation": "Konfirmimi i email-it",
+    "emailConfirmed": "I konfirmuar",
+    "emailNotConfirmed": "I pakonfirmuar",
+    "confirmEmail": "Konfirmo email-in",
+    "emailConfirmedTitle": "Email-i u konfirmua",
+    "emailConfirmedMessage": "{{email}} tani mund të hyjë.",
+    "emailConfirmFailed": "Email-i nuk mund të konfirmohej"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cilësimet e sajtit ({{what}}) caktohen brenda çdo sajti — zgjidhni një nga menyja e sajteve.",
