@@ -44,7 +44,8 @@ describe('SiteBannersView', () => {
   it('puts both bars in one container, so they stack instead of covering each other', () => {
     const html = markup(bars(true, true));
 
-    expect(html.split('fc-site-banners').length - 1).toBe(1);
+    // The element, not the name: with the stylesheet readable, the rules name the class too.
+    expect(html.split('class="fc-site-banners"').length - 1).toBe(1);
     expect(html).toContain('fc-site-preview--unpublished');
     expect(html).toContain('fc-site-preview--non-production');
   });

@@ -130,7 +130,7 @@ export class AuthControllerSession extends AuthControllerLifecycle {
       await this.db.update(SystemConstants.TABLE.SESSIONS, { id: sessionId, userId }, { isRevoked: true, updatedAt: new Date() });
 
       const currentJti = String(req.user?.jti || '');
-      const revokedCurrent = String(session.tokenId || '') === currentJti;
+      const revokedCurrent = AuthSessionRecordService.normalize(session).tokenId === currentJti;
       if (revokedCurrent) {
         this.clearAuthCookies(req as Request, res);
       }
