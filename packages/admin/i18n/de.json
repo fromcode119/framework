@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Backups",
       "updates": "Updates",
-      "person-fields": "Personenfelder"
+      "person-fields": "Personenfelder",
+      "sites-circles": "Kreise"
     },
     "groups": {
       "core": "Kern",
@@ -5229,5 +5230,26 @@
       "lastRead": "Zurückgekommene E-Mails werden alle 15 Minuten aus dem Postfach für Rückläufer gelesen. Zuletzt gelesen: {{date}}.",
       "notReadYet": "Zurückgekommene E-Mails werden alle 15 Minuten aus dem Postfach für Rückläufer gelesen. Es wurde noch nicht gelesen."
     }
+  },
+  "circles": {
+    "circles": "Kreise",
+    "subtitle": "Websites im selben Kreis teilen sich ein Konto und eine Anmeldung. Eine Website ohne Kreis steht für sich.",
+    "newCircle": "Neuer Kreis",
+    "editCircle": "Kreis bearbeiten",
+    "name": "Name",
+    "sites": "Websites",
+    "noSites": "Keine Websites",
+    "inCircle": "Im Kreis „{{name}}“",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteTitle": "Kreis „{{name}}“ löschen?",
+    "deleteExplained": "Jede seiner Websites steht wieder für sich. Es wird weder eine Website noch ein Konto gelöscht.",
+    "empty": "Keine Kreise. Jede Website steht für sich.",
+    "loading": "Kreise werden geladen…",
+    "unavailable": "Kreise sind nicht verfügbar",
+    "couldNotLoad": "Die Kreise konnten nicht geladen werden.",
+    "notSaved": "Der Kreis wurde nicht gespeichert.",
+    "notDeleted": "Der Kreis wurde nicht gelöscht.",
+    "platformOnly": "Ein Kreis verbindet Websites, deshalb kann ihn nur ein Plattformadministrator anlegen oder ändern."
   }
 }

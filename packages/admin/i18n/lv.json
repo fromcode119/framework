@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktūra",
       "backups": "Rezerves kopijas",
       "updates": "Atjauninājumi",
-      "person-fields": "Personu lauki"
+      "person-fields": "Personu lauki",
+      "sites-circles": "Loki"
     },
     "groups": {
       "core": "Pamata",
@@ -5229,5 +5230,26 @@
       "lastRead": "Atgrieztie e-pasti tiek lasīti no atgriezto vēstuļu pastkastītes ik pēc 15 minūtēm. Pēdējoreiz lasīts: {{date}}.",
       "notReadYet": "Atgrieztie e-pasti tiek lasīti no atgriezto vēstuļu pastkastītes ik pēc 15 minūtēm. Tā vēl nav lasīta."
     }
+  },
+  "circles": {
+    "circles": "Loki",
+    "subtitle": "Viena loka vietnēm ir viens konts un viena pierakstīšanās. Vietne bez loka darbojas atsevišķi.",
+    "newCircle": "Jauns loks",
+    "editCircle": "Rediģēt loku",
+    "name": "Nosaukums",
+    "sites": "Vietnes",
+    "noSites": "Nav vietņu",
+    "inCircle": "Lokā “{{name}}”",
+    "edit": "Rediģēt",
+    "delete": "Dzēst",
+    "deleteTitle": "Vai dzēst loku “{{name}}”?",
+    "deleteExplained": "Katra tā vietne atkal darbosies atsevišķi. Neviena vietne vai konts netiek dzēsts.",
+    "empty": "Nav loku. Katra vietne darbojas atsevišķi.",
+    "loading": "Notiek loku ielāde…",
+    "unavailable": "Loki nav pieejami",
+    "couldNotLoad": "Neizdevās ielādēt lokus.",
+    "notSaved": "Loks netika saglabāts.",
+    "notDeleted": "Loks netika dzēsts.",
+    "platformOnly": "Loks savieno vietnes, tāpēc to izveidot vai mainīt var tikai platformas administrators."
   }
 }

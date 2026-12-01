@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktúra",
       "backups": "Biztonsági mentések",
       "updates": "Frissítések",
-      "person-fields": "Személymezők"
+      "person-fields": "Személymezők",
+      "sites-circles": "Körök"
     },
     "groups": {
       "core": "Alapok",
@@ -5229,5 +5230,26 @@
       "lastRead": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Utolsó beolvasás: {{date}}.",
       "notReadYet": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Még nem lett beolvasva."
     }
+  },
+  "circles": {
+    "circles": "Körök",
+    "subtitle": "Az egy körbe tartozó webhelyeknek közös fiókjuk és bejelentkezésük van. A körön kívüli webhely önálló.",
+    "newCircle": "Új kör",
+    "editCircle": "Kör szerkesztése",
+    "name": "Név",
+    "sites": "Webhelyek",
+    "noSites": "Nincsenek webhelyek",
+    "inCircle": "A(z) „{{name}}” körben",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "deleteTitle": "Törli a(z) „{{name}}” kört?",
+    "deleteExplained": "Minden webhelye ismét önálló lesz. Sem webhely, sem fiók nem törlődik.",
+    "empty": "Nincsenek körök. Minden webhely önálló.",
+    "loading": "Körök betöltése…",
+    "unavailable": "A körök nem érhetők el",
+    "couldNotLoad": "A köröket nem sikerült betölteni.",
+    "notSaved": "A kör nem lett mentve.",
+    "notDeleted": "A kör nem lett törölve.",
+    "platformOnly": "A kör webhelyeket kapcsol össze, ezért csak a platform rendszergazdája hozhatja létre vagy módosíthatja."
   }
 }

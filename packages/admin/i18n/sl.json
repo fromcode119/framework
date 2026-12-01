@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktura",
       "backups": "Varnostne kopije",
       "updates": "Posodobitve",
-      "person-fields": "Polja oseb"
+      "person-fields": "Polja oseb",
+      "sites-circles": "Krogi"
     },
     "groups": {
       "core": "Jedro",
@@ -5229,5 +5230,26 @@
       "lastRead": "Vrnjena e-sporočila se iz nabiralnika za vrnjeno pošto berejo vsakih 15 minut. Zadnje branje: {{date}}.",
       "notReadYet": "Vrnjena e-sporočila se iz nabiralnika za vrnjeno pošto berejo vsakih 15 minut. Še ni bil prebran."
     }
+  },
+  "circles": {
+    "circles": "Krogi",
+    "subtitle": "Spletišča v istem krogu si delijo en račun in eno prijavo. Spletišče zunaj kroga je samostojno.",
+    "newCircle": "Nov krog",
+    "editCircle": "Uredi krog",
+    "name": "Ime",
+    "sites": "Spletišča",
+    "noSites": "Ni spletišč",
+    "inCircle": "V krogu »{{name}}«",
+    "edit": "Uredi",
+    "delete": "Izbriši",
+    "deleteTitle": "Izbrišem krog »{{name}}«?",
+    "deleteExplained": "Vsako njegovo spletišče je znova samostojno. Nobeno spletišče in noben račun se ne izbrišeta.",
+    "empty": "Ni krogov. Vsako spletišče je samostojno.",
+    "loading": "Nalaganje krogov…",
+    "unavailable": "Krogi niso na voljo",
+    "couldNotLoad": "Krogov ni bilo mogoče naložiti.",
+    "notSaved": "Krog ni bil shranjen.",
+    "notDeleted": "Krog ni bil izbrisan.",
+    "platformOnly": "Krog povezuje spletišča, zato ga lahko ustvari ali spremeni le skrbnik platforme."
   }
 }

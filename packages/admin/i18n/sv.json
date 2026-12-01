@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Säkerhetskopior",
       "updates": "Uppdateringar",
-      "person-fields": "Personfält"
+      "person-fields": "Personfält",
+      "sites-circles": "Kretsar"
     },
     "groups": {
       "core": "Kärna",
@@ -5229,5 +5230,26 @@
       "lastRead": "Returnerad e-post läses från brevlådan för returer var 15:e minut. Senast läst: {{date}}.",
       "notReadYet": "Returnerad e-post läses från brevlådan för returer var 15:e minut. Den har inte lästs ännu."
     }
+  },
+  "circles": {
+    "circles": "Kretsar",
+    "subtitle": "Webbplatser i samma krets delar ett konto och en inloggning. En webbplats utan krets står för sig själv.",
+    "newCircle": "Ny krets",
+    "editCircle": "Redigera krets",
+    "name": "Namn",
+    "sites": "Webbplatser",
+    "noSites": "Inga webbplatser",
+    "inCircle": "I kretsen ”{{name}}”",
+    "edit": "Redigera",
+    "delete": "Ta bort",
+    "deleteTitle": "Ta bort kretsen ”{{name}}”?",
+    "deleteExplained": "Var och en av dess webbplatser står återigen för sig själv. Ingen webbplats och inget konto tas bort.",
+    "empty": "Inga kretsar. Varje webbplats står för sig själv.",
+    "loading": "Läser in kretsar…",
+    "unavailable": "Kretsar är inte tillgängliga",
+    "couldNotLoad": "Det gick inte att läsa in kretsarna.",
+    "notSaved": "Kretsen sparades inte.",
+    "notDeleted": "Kretsen togs inte bort.",
+    "platformOnly": "En krets kopplar samman webbplatser, så bara en plattformsadministratör kan skapa eller ändra den."
   }
 }

@@ -463,6 +463,9 @@ export { WorkspaceConsoleHandoff } from '@core/tenant/workspace-console-handoff'
 export type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 export { TenantImportIdentity } from '@core/tenant/provisioning/tenant-import-identity';
 export { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+export { SiteCircle } from '@core/tenant/circles/site-circle';
+export { SiteCircleError } from '@core/tenant/circles/site-circle-error';
+export { SiteCircleService } from '@core/tenant/circles/site-circle-service';
 export { TenantTableCatalog } from '@core/tenant/provisioning/tenant-table-catalog';
 export { TenantTableDescriptor } from '@core/tenant/provisioning/tenant-table-descriptor';
 export { TenantArchiveSource } from '@core/tenant/provisioning/tenant-archive-source';

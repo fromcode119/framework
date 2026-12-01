@@ -816,7 +816,8 @@
       "infrastructure": "Infraštruktúra",
       "backups": "Zálohy",
       "updates": "Aktualizácie",
-      "person-fields": "Polia osôb"
+      "person-fields": "Polia osôb",
+      "sites-circles": "Okruhy"
     },
     "groups": {
       "core": "Jadro",
@@ -5229,5 +5230,26 @@
       "lastRead": "Vrátené e-maily sa zo schránky pre vrátenú poštu čítajú každých 15 minút. Naposledy: {{date}}.",
       "notReadYet": "Vrátené e-maily sa zo schránky pre vrátenú poštu čítajú každých 15 minút. Zatiaľ nebola prečítaná."
     }
+  },
+  "circles": {
+    "circles": "Okruhy",
+    "subtitle": "Weby v jednom okruhu zdieľajú jeden účet a jedno prihlásenie. Web mimo okruhu je samostatný.",
+    "newCircle": "Nový okruh",
+    "editCircle": "Upraviť okruh",
+    "name": "Názov",
+    "sites": "Weby",
+    "noSites": "Žiadne weby",
+    "inCircle": "V okruhu „{{name}}“",
+    "edit": "Upraviť",
+    "delete": "Odstrániť",
+    "deleteTitle": "Odstrániť okruh „{{name}}“?",
+    "deleteExplained": "Každý z jeho webov bude opäť samostatný. Neodstráni sa žiadny web ani účet.",
+    "empty": "Žiadne okruhy. Každý web je samostatný.",
+    "loading": "Načítavajú sa okruhy…",
+    "unavailable": "Okruhy nie sú dostupné",
+    "couldNotLoad": "Okruhy sa nepodarilo načítať.",
+    "notSaved": "Okruh sa neuložil.",
+    "notDeleted": "Okruh sa neodstránil.",
+    "platformOnly": "Okruh spája weby, preto ho môže vytvoriť alebo zmeniť iba správca platformy."
   }
 }

@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructură",
       "backups": "Copii de rezervă",
       "updates": "Actualizări",
-      "person-fields": "Câmpuri persoană"
+      "person-fields": "Câmpuri persoană",
+      "sites-circles": "Cercuri"
     },
     "groups": {
       "core": "Nucleu",
@@ -5229,5 +5230,26 @@
       "lastRead": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Ultima citire: {{date}}.",
       "notReadYet": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Nu a fost citită încă."
     }
+  },
+  "circles": {
+    "circles": "Cercuri",
+    "subtitle": "Site-urile dintr-un cerc au un singur cont și o singură autentificare. Un site fără cerc este independent.",
+    "newCircle": "Cerc nou",
+    "editCircle": "Editează cercul",
+    "name": "Nume",
+    "sites": "Site-uri",
+    "noSites": "Niciun site",
+    "inCircle": "În cercul „{{name}}”",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "deleteTitle": "Ștergeți cercul „{{name}}”?",
+    "deleteExplained": "Fiecare dintre site-urile sale devine din nou independent. Nu se șterge niciun site și niciun cont.",
+    "empty": "Niciun cerc. Fiecare site este independent.",
+    "loading": "Se încarcă cercurile…",
+    "unavailable": "Cercurile nu sunt disponibile",
+    "couldNotLoad": "Cercurile nu au putut fi încărcate.",
+    "notSaved": "Cercul nu a fost salvat.",
+    "notDeleted": "Cercul nu a fost șters.",
+    "platformOnly": "Un cerc leagă site-uri, de aceea doar un administrator al platformei îl poate crea sau modifica."
   }
 }

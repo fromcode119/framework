@@ -816,7 +816,8 @@
       "infrastructure": "Infraestructura",
       "backups": "Copias de seguridad",
       "updates": "Actualizaciones",
-      "person-fields": "Campos de persona"
+      "person-fields": "Campos de persona",
+      "sites-circles": "Círculos"
     },
     "groups": {
       "core": "Núcleo",
@@ -5229,5 +5230,26 @@
       "lastRead": "Los correos devueltos se leen del buzón de rebotes cada 15 minutos. Última lectura: {{date}}.",
       "notReadYet": "Los correos devueltos se leen del buzón de rebotes cada 15 minutos. Aún no se ha leído."
     }
+  },
+  "circles": {
+    "circles": "Círculos",
+    "subtitle": "Los sitios de un mismo círculo comparten una cuenta y un inicio de sesión. Un sitio sin círculo funciona por separado.",
+    "newCircle": "Nuevo círculo",
+    "editCircle": "Editar círculo",
+    "name": "Nombre",
+    "sites": "Sitios",
+    "noSites": "Sin sitios",
+    "inCircle": "En el círculo «{{name}}»",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar el círculo «{{name}}»?",
+    "deleteExplained": "Cada uno de sus sitios vuelve a funcionar por separado. No se elimina ningún sitio ni ninguna cuenta.",
+    "empty": "No hay círculos. Cada sitio funciona por separado.",
+    "loading": "Cargando círculos…",
+    "unavailable": "Los círculos no están disponibles",
+    "couldNotLoad": "No se pudieron cargar los círculos.",
+    "notSaved": "El círculo no se guardó.",
+    "notDeleted": "El círculo no se eliminó.",
+    "platformOnly": "Un círculo une sitios, por eso solo un administrador de la plataforma puede crearlo o cambiarlo."
   }
 }

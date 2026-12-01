@@ -120,6 +120,12 @@ export class TenantRegistryService {
     return updated;
   }
 
+  /** Puts a site in a circle, or on its own when `circleId` is empty. `SiteCircleService` is the caller. */
+  async setCircle(id: string, circleId: string): Promise<void> {
+    await this.db.update(SystemConstants.TABLE.TENANTS, { id }, { circle_id: circleId || null, updated_at: new Date() });
+    this.invalidate(id);
+  }
+
   /** Removes the registry row and the tenant's configuration rows. Tenant DATA is `TenantEraser`'s job, and runs first. */
   async remove(id: string): Promise<void> {
     const tenantId = CoercionUtils.toString(id);

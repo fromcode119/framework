@@ -816,7 +816,8 @@
       "infrastructure": "Altyapı",
       "backups": "Yedekler",
       "updates": "Güncellemeler",
-      "person-fields": "Kişi alanları"
+      "person-fields": "Kişi alanları",
+      "sites-circles": "Çemberler"
     },
     "groups": {
       "core": "Çekirdek",
@@ -5229,5 +5230,26 @@
       "lastRead": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Son okuma: {{date}}.",
       "notReadYet": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Henüz okunmadı."
     }
+  },
+  "circles": {
+    "circles": "Çemberler",
+    "subtitle": "Aynı çemberdeki siteler tek hesap ve tek oturum açma kullanır. Çember dışındaki site tek başınadır.",
+    "newCircle": "Yeni çember",
+    "editCircle": "Çemberi düzenle",
+    "name": "Ad",
+    "sites": "Siteler",
+    "noSites": "Site yok",
+    "inCircle": "“{{name}}” çemberinde",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "“{{name}}” çemberi silinsin mi?",
+    "deleteExplained": "İçindeki her site yeniden tek başına olur. Hiçbir site veya hesap silinmez.",
+    "empty": "Çember yok. Her site tek başına.",
+    "loading": "Çemberler yükleniyor…",
+    "unavailable": "Çemberler kullanılamıyor",
+    "couldNotLoad": "Çemberler yüklenemedi.",
+    "notSaved": "Çember kaydedilmedi.",
+    "notDeleted": "Çember silinmedi.",
+    "platformOnly": "Çember siteleri birbirine bağlar, bu yüzden yalnızca platform yöneticisi oluşturabilir veya değiştirebilir."
   }
 }

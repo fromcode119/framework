@@ -2,6 +2,7 @@ import { CapabilityScope } from '@core/enums/capability-scope.enum';
 import { AppPathConstants } from '@core/constants/app-path.constants';
 import type { IMenuItemManifest } from '@core/interfaces/menu-item-manifest.interface';
 import type { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
+import { AdminSitesPanelMetadata } from '@core/plugin/services/admin/admin-sites-panel-metadata';
 import type { IAdminSecondaryPanelInputItem } from '@core/plugin/services/interfaces/admin-secondary-panel-input-item.interface';
 
 export class AdminSystemNavigationMetadataService {
@@ -43,63 +44,8 @@ export class AdminSystemNavigationMetadataService {
   private getSecondaryPanelItems(): ISecondaryPanelItemManifest[] {
     return [
       ...this.getUsersSecondaryPanelItems(),
-      ...this.getSitesSecondaryPanelItems(),
+      ...AdminSitesPanelMetadata.items(),
       ...this.getSettingsSecondaryPanelItems(),
-    ];
-  }
-
-  /**
-   * Sites, and the two things you can DO with one.
-   *
-   * Import had no entry anywhere: the page existed and worked, but the only way to reach it was a
-   * link on the Sites list — or typing `/sites/import`. A capability the operator cannot find is a
-   * hidden one, and hidden is the single thing this admin is not allowed to have.
-   *
-   * Export is deliberately NOT here: it is an action on a specific site, not a destination, and its
-   * results are listed under Settings -> Backups. A menu entry that could only ever say "pick a site
-   * first" would be a worse answer than the row action that already exists.
-   */
-  /**
-   * The Sites panel. Every entry is the PLATFORM's — the registry of every site on the installation,
-   * and the two doors that add another one. `Sites` itself already carried `platformScopeOnly`; its
-   * panel entries did not, so inside a site the sub-nav still offered "All sites", "New site" and
-   * "Import a site" under that one customer's name.
-   */
-  private getSitesSecondaryPanelItems(): ISecondaryPanelItemManifest[] {
-    return [
-      {
-        id: 'sites-list',
-        label: 'All sites',
-        path: AppPathConstants.ADMIN.SITES.ROOT,
-        sourcePaths: [AppPathConstants.ADMIN.SITES.ROOT],
-        icon: 'Globe',
-        scope: CapabilityScope.SELF,
-        priority: 10,
-        requiredRoles: ['admin'],
-        platformScopeOnly: true,
-      },
-      {
-        id: 'sites-new',
-        label: 'New site',
-        path: AppPathConstants.ADMIN.SITES.NEW,
-        sourcePaths: [AppPathConstants.ADMIN.SITES.ROOT],
-        icon: 'Plus',
-        scope: CapabilityScope.SELF,
-        priority: 20,
-        requiredRoles: ['admin'],
-        platformScopeOnly: true,
-      },
-      {
-        id: 'sites-import',
-        label: 'Import a site',
-        path: AppPathConstants.ADMIN.SITES.IMPORT,
-        sourcePaths: [AppPathConstants.ADMIN.SITES.ROOT],
-        icon: 'Upload',
-        scope: CapabilityScope.SELF,
-        priority: 30,
-        requiredRoles: ['admin'],
-        platformScopeOnly: true,
-      },
     ];
   }
 

@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Sikkerhetskopier",
       "updates": "Oppdateringer",
-      "person-fields": "Personfelt"
+      "person-fields": "Personfelt",
+      "sites-circles": "Kretser"
     },
     "groups": {
       "core": "Kjerne",
@@ -5229,5 +5230,26 @@
       "lastRead": "Returnerte e-poster leses fra postboksen for returpost hvert 15. minutt. Sist lest: {{date}}.",
       "notReadYet": "Returnerte e-poster leses fra postboksen for returpost hvert 15. minutt. Den er ikke lest ennå."
     }
+  },
+  "circles": {
+    "circles": "Kretser",
+    "subtitle": "Nettsteder i samme krets deler én konto og én pålogging. Et nettsted uten krets står alene.",
+    "newCircle": "Ny krets",
+    "editCircle": "Rediger krets",
+    "name": "Navn",
+    "sites": "Nettsteder",
+    "noSites": "Ingen nettsteder",
+    "inCircle": "I kretsen «{{name}}»",
+    "edit": "Rediger",
+    "delete": "Slett",
+    "deleteTitle": "Slette kretsen «{{name}}»?",
+    "deleteExplained": "Hvert av nettstedene står igjen alene. Ingen nettsteder eller kontoer slettes.",
+    "empty": "Ingen kretser. Hvert nettsted står alene.",
+    "loading": "Laster inn kretser…",
+    "unavailable": "Kretser er ikke tilgjengelige",
+    "couldNotLoad": "Kretsene kunne ikke lastes inn.",
+    "notSaved": "Kretsen ble ikke lagret.",
+    "notDeleted": "Kretsen ble ikke slettet.",
+    "platformOnly": "En krets knytter sammen nettsteder, så bare en plattformadministrator kan opprette eller endre den."
   }
 }

@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktura",
       "backups": "Sigurnosne kopije",
       "updates": "Ažuriranja",
-      "person-fields": "Polja osobe"
+      "person-fields": "Polja osobe",
+      "sites-circles": "Krugovi"
     },
     "groups": {
       "core": "Jezgra",
@@ -5229,5 +5230,26 @@
       "lastRead": "Vraćene e-poruke čitaju se iz sandučića za vraćenu poštu svakih 15 minuta. Zadnje čitanje: {{date}}.",
       "notReadYet": "Vraćene e-poruke čitaju se iz sandučića za vraćenu poštu svakih 15 minuta. Još nije pročitan."
     }
+  },
+  "circles": {
+    "circles": "Krugovi",
+    "subtitle": "Web-mjesta u istom krugu dijele jedan račun i jednu prijavu. Web-mjesto izvan kruga je samostalno.",
+    "newCircle": "Novi krug",
+    "editCircle": "Uredi krug",
+    "name": "Naziv",
+    "sites": "Web-mjesta",
+    "noSites": "Nema web-mjesta",
+    "inCircle": "U krugu „{{name}}“",
+    "edit": "Uredi",
+    "delete": "Izbriši",
+    "deleteTitle": "Izbrisati krug „{{name}}“?",
+    "deleteExplained": "Svako njegovo web-mjesto ponovno postaje samostalno. Ne briše se nijedno web-mjesto ni račun.",
+    "empty": "Nema krugova. Svako web-mjesto je samostalno.",
+    "loading": "Učitavanje krugova…",
+    "unavailable": "Krugovi nisu dostupni",
+    "couldNotLoad": "Krugove nije bilo moguće učitati.",
+    "notSaved": "Krug nije spremljen.",
+    "notDeleted": "Krug nije izbrisan.",
+    "platformOnly": "Krug povezuje web-mjesta, pa ga može stvoriti ili promijeniti samo administrator platforme."
   }
 }

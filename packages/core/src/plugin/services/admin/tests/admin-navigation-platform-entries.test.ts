@@ -20,6 +20,7 @@ const PLATFORM_SETTINGS = [
   // The Sites panel: the registry of every site, and the two doors that add another one. `Sites`
   // itself carried the flag; its own sub-nav did not.
   'sites-list',
+  'sites-circles',
   'sites-new',
   'sites-import',
 ];

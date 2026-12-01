@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Sikkerhedskopier",
       "updates": "Opdateringer",
-      "person-fields": "Personfelter"
+      "person-fields": "Personfelter",
+      "sites-circles": "Kredse"
     },
     "groups": {
       "core": "Kerne",
@@ -5229,5 +5230,26 @@
       "lastRead": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Sidst læst: {{date}}.",
       "notReadYet": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Den er ikke læst endnu."
     }
+  },
+  "circles": {
+    "circles": "Kredse",
+    "subtitle": "Websteder i samme kreds deler én konto og ét login. Et websted uden for en kreds står alene.",
+    "newCircle": "Ny kreds",
+    "editCircle": "Rediger kreds",
+    "name": "Navn",
+    "sites": "Websteder",
+    "noSites": "Ingen websteder",
+    "inCircle": "I kredsen “{{name}}”",
+    "edit": "Rediger",
+    "delete": "Slet",
+    "deleteTitle": "Slet kredsen “{{name}}”?",
+    "deleteExplained": "Hvert af dens websteder står igen alene. Intet websted og ingen konto slettes.",
+    "empty": "Ingen kredse. Hvert websted står alene.",
+    "loading": "Indlæser kredse…",
+    "unavailable": "Kredse er ikke tilgængelige",
+    "couldNotLoad": "Kredsene kunne ikke indlæses.",
+    "notSaved": "Kredsen blev ikke gemt.",
+    "notDeleted": "Kredsen blev ikke slettet.",
+    "platformOnly": "En kreds forbinder websteder, så kun en platformadministrator kan oprette eller ændre den."
   }
 }

@@ -136,7 +136,7 @@ export class AdminConstants {
     BACKUP_RESTORE_PREVIEW: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_BACKUP_RESTORE_PREVIEW, { id })),
     BACKUP_RESTORE_EXECUTE: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_BACKUP_RESTORE_EXECUTE, { id })),
     /** Tenant provisioning (Sites) — platform admins only. */
-    TENANTS: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANTS),
+    TENANTS: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANTS), CIRCLES: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_CIRCLES),
     /** A one-time link that opens one site while it is still private. See SitePreviewRouter. */
     SITE_PREVIEW_SESSION: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.SITE_PREVIEW_SESSION, { id })),
     /** Settings → Security → Stopped addresses — platform admins only. */
@@ -155,7 +155,7 @@ export class AdminConstants {
     GEO: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_GEO),
     GEO_UPDATE: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_GEO_UPDATE),
     MONITORING: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_MONITORING), MONITORING_CHECK: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_MONITORING_CHECK), SCHEMA_ORPHANS: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_SCHEMA_ORPHANS), SCHEMA_ORPHANS_DROP: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_SCHEMA_ORPHANS_DROP),
-    TENANT: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANT, { id })),
+    TENANT: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANT, { id })), CIRCLE: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_CIRCLE, { id })),
     TENANT_EXPORT: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANT_EXPORT, { id })),
     TENANT_PAGES: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANT_PAGES, { id })),
     TENANT_MEMBERS_LIST: (id: string) => AdminApiPaths.v(ApiPathUtils.fillPath(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANT_MEMBERS_LIST, { id })),

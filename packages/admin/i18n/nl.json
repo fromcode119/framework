@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructuur",
       "backups": "Back-ups",
       "updates": "Updates",
-      "person-fields": "Persoonsvelden"
+      "person-fields": "Persoonsvelden",
+      "sites-circles": "Kringen"
     },
     "groups": {
       "core": "Kern",
@@ -5229,5 +5230,26 @@
       "lastRead": "Teruggekomen e-mails worden elke 15 minuten uit de postbus voor teruggekomen berichten gelezen. Laatst gelezen: {{date}}.",
       "notReadYet": "Teruggekomen e-mails worden elke 15 minuten uit de postbus voor teruggekomen berichten gelezen. Hij is nog niet gelezen."
     }
+  },
+  "circles": {
+    "circles": "Kringen",
+    "subtitle": "Sites in één kring delen één account en één aanmelding. Een site zonder kring staat op zichzelf.",
+    "newCircle": "Nieuwe kring",
+    "editCircle": "Kring bewerken",
+    "name": "Naam",
+    "sites": "Sites",
+    "noSites": "Geen sites",
+    "inCircle": "In de kring ‘{{name}}’",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "deleteTitle": "Kring ‘{{name}}’ verwijderen?",
+    "deleteExplained": "Elke site ervan staat weer op zichzelf. Er wordt geen site en geen account verwijderd.",
+    "empty": "Geen kringen. Elke site staat op zichzelf.",
+    "loading": "Kringen laden…",
+    "unavailable": "Kringen zijn niet beschikbaar",
+    "couldNotLoad": "De kringen konden niet worden geladen.",
+    "notSaved": "De kring is niet opgeslagen.",
+    "notDeleted": "De kring is niet verwijderd.",
+    "platformOnly": "Een kring koppelt sites, daarom kan alleen een platformbeheerder er een maken of wijzigen."
   }
 }

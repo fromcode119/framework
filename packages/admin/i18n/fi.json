@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktuuri",
       "backups": "Varmuuskopiot",
       "updates": "Päivitykset",
-      "person-fields": "Henkilökentät"
+      "person-fields": "Henkilökentät",
+      "sites-circles": "Piirit"
     },
     "groups": {
       "core": "Ydin",
@@ -5229,5 +5230,26 @@
       "lastRead": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Viimeksi luettu: {{date}}.",
       "notReadYet": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Sitä ei ole vielä luettu."
     }
+  },
+  "circles": {
+    "circles": "Piirit",
+    "subtitle": "Saman piirin sivustoilla on yhteinen tili ja kirjautuminen. Piiriin kuulumaton sivusto toimii yksin.",
+    "newCircle": "Uusi piiri",
+    "editCircle": "Muokkaa piiriä",
+    "name": "Nimi",
+    "sites": "Sivustot",
+    "noSites": "Ei sivustoja",
+    "inCircle": "Piirissä ”{{name}}”",
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "deleteTitle": "Poistetaanko piiri ”{{name}}”?",
+    "deleteExplained": "Jokainen sen sivusto toimii jälleen yksin. Yhtään sivustoa tai tiliä ei poisteta.",
+    "empty": "Ei piirejä. Jokainen sivusto toimii yksin.",
+    "loading": "Ladataan piirejä…",
+    "unavailable": "Piirit eivät ole käytettävissä",
+    "couldNotLoad": "Piirejä ei voitu ladata.",
+    "notSaved": "Piiriä ei tallennettu.",
+    "notDeleted": "Piiriä ei poistettu.",
+    "platformOnly": "Piiri yhdistää sivustoja, joten vain alustan ylläpitäjä voi luoda tai muuttaa sen."
   }
 }

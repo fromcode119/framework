@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructure",
       "backups": "Backups",
       "updates": "Updates",
-      "person-fields": "Person fields"
+      "person-fields": "Person fields",
+      "sites-circles": "Circles"
     },
     "groups": {
       "core": "Core",
@@ -5229,5 +5230,26 @@
       "lastRead": "Returned emails are read from the bounce mailbox every 15 minutes. Last read: {{date}}.",
       "notReadYet": "Returned emails are read from the bounce mailbox every 15 minutes. It has not been read yet."
     }
+  },
+  "circles": {
+    "circles": "Circles",
+    "subtitle": "Sites in one circle share one account and one sign-in. A site in no circle is on its own.",
+    "newCircle": "New circle",
+    "editCircle": "Edit circle",
+    "name": "Name",
+    "sites": "Sites",
+    "noSites": "No sites",
+    "inCircle": "In the circle “{{name}}”",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete the circle “{{name}}”?",
+    "deleteExplained": "Its sites will each be on their own again. No site and no account is deleted.",
+    "empty": "No circles. Every site is on its own.",
+    "loading": "Loading circles…",
+    "unavailable": "Circles are not available",
+    "couldNotLoad": "The circles could not be loaded.",
+    "notSaved": "The circle was not saved.",
+    "notDeleted": "The circle was not deleted.",
+    "platformOnly": "A circle joins sites, so only a platform administrator can create or change one."
   }
 }

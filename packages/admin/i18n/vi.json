@@ -816,7 +816,8 @@
       "infrastructure": "Hạ tầng",
       "backups": "Sao lưu",
       "updates": "Cập nhật",
-      "person-fields": "Trường thông tin cá nhân"
+      "person-fields": "Trường thông tin cá nhân",
+      "sites-circles": "Vòng liên kết"
     },
     "groups": {
       "core": "Cốt lõi",
@@ -5229,5 +5230,26 @@
       "lastRead": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Lần đọc gần nhất: {{date}}.",
       "notReadYet": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Hộp thư chưa được đọc."
     }
+  },
+  "circles": {
+    "circles": "Vòng liên kết",
+    "subtitle": "Các trang trong cùng một vòng dùng chung một tài khoản và một lần đăng nhập. Trang không thuộc vòng nào thì đứng riêng.",
+    "newCircle": "Vòng mới",
+    "editCircle": "Sửa vòng",
+    "name": "Tên",
+    "sites": "Trang web",
+    "noSites": "Không có trang nào",
+    "inCircle": "Thuộc vòng “{{name}}”",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteTitle": "Xóa vòng “{{name}}”?",
+    "deleteExplained": "Mỗi trang trong vòng sẽ lại đứng riêng. Không trang hay tài khoản nào bị xóa.",
+    "empty": "Chưa có vòng nào. Mỗi trang đứng riêng.",
+    "loading": "Đang tải các vòng…",
+    "unavailable": "Không dùng được vòng liên kết",
+    "couldNotLoad": "Không tải được các vòng.",
+    "notSaved": "Vòng chưa được lưu.",
+    "notDeleted": "Vòng chưa được xóa.",
+    "platformOnly": "Vòng liên kết các trang với nhau, nên chỉ quản trị viên nền tảng mới tạo hoặc thay đổi được."
   }
 }

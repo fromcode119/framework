@@ -117,6 +117,8 @@ export class SystemApiPaths {
       FRONTEND: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.FRONTEND),
       STOREFRONT_NOTICE: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.STOREFRONT_NOTICE),
       ADMIN_TENANTS: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.ADMIN_TENANTS),
+      ADMIN_CIRCLES: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.ADMIN_CIRCLES),
+      ADMIN_CIRCLE: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.ADMIN_CIRCLES}${SystemApiPaths.ROUTE_SEGMENTS.CIRCLES_ID}`),
       SITE_PREVIEW: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW),
       SITE_PREVIEW_SESSION: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW}${SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW_SESSION}`),
       SITE_PREVIEW_EXCHANGE: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW}${SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW_EXCHANGE}`),

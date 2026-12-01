@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktūra",
       "backups": "Atsarginės kopijos",
       "updates": "Atnaujinimai",
-      "person-fields": "Asmens laukai"
+      "person-fields": "Asmens laukai",
+      "sites-circles": "Ratai"
     },
     "groups": {
       "core": "Pagrindas",
@@ -5229,5 +5230,26 @@
       "lastRead": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Paskutinį kartą skaityta: {{date}}.",
       "notReadYet": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Dar neskaityta."
     }
+  },
+  "circles": {
+    "circles": "Ratai",
+    "subtitle": "To paties rato svetainės turi vieną paskyrą ir vieną prisijungimą. Ratui nepriklausanti svetainė veikia atskirai.",
+    "newCircle": "Naujas ratas",
+    "editCircle": "Redaguoti ratą",
+    "name": "Pavadinimas",
+    "sites": "Svetainės",
+    "noSites": "Svetainių nėra",
+    "inCircle": "Rate „{{name}}“",
+    "edit": "Redaguoti",
+    "delete": "Ištrinti",
+    "deleteTitle": "Ištrinti ratą „{{name}}“?",
+    "deleteExplained": "Kiekviena jo svetainė vėl veiks atskirai. Jokia svetainė ar paskyra neištrinama.",
+    "empty": "Ratų nėra. Kiekviena svetainė veikia atskirai.",
+    "loading": "Įkeliami ratai…",
+    "unavailable": "Ratai nepasiekiami",
+    "couldNotLoad": "Nepavyko įkelti ratų.",
+    "notSaved": "Ratas neįrašytas.",
+    "notDeleted": "Ratas neištrintas.",
+    "platformOnly": "Ratas sujungia svetaines, todėl jį kurti ar keisti gali tik platformos administratorius."
   }
 }

@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruttura",
       "backups": "Backup",
       "updates": "Aggiornamenti",
-      "person-fields": "Campi persona"
+      "person-fields": "Campi persona",
+      "sites-circles": "Cerchie"
     },
     "groups": {
       "core": "Principale",
@@ -5229,5 +5230,26 @@
       "lastRead": "Le email restituite vengono lette dalla casella dei rimbalzi ogni 15 minuti. Ultima lettura: {{date}}.",
       "notReadYet": "Le email restituite vengono lette dalla casella dei rimbalzi ogni 15 minuti. Non è ancora stata letta."
     }
+  },
+  "circles": {
+    "circles": "Cerchie",
+    "subtitle": "I siti di una stessa cerchia condividono un account e un accesso. Un sito senza cerchia è indipendente.",
+    "newCircle": "Nuova cerchia",
+    "editCircle": "Modifica cerchia",
+    "name": "Nome",
+    "sites": "Siti",
+    "noSites": "Nessun sito",
+    "inCircle": "Nella cerchia «{{name}}»",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare la cerchia «{{name}}»?",
+    "deleteExplained": "Ognuno dei suoi siti torna indipendente. Non viene eliminato alcun sito né account.",
+    "empty": "Nessuna cerchia. Ogni sito è indipendente.",
+    "loading": "Caricamento delle cerchie…",
+    "unavailable": "Le cerchie non sono disponibili",
+    "couldNotLoad": "Impossibile caricare le cerchie.",
+    "notSaved": "La cerchia non è stata salvata.",
+    "notDeleted": "La cerchia non è stata eliminata.",
+    "platformOnly": "Una cerchia unisce dei siti, quindi solo un amministratore della piattaforma può crearla o modificarla."
   }
 }

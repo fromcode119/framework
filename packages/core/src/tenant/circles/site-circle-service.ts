@@ -1,0 +1,87 @@
+import { randomUUID } from 'crypto';
+import { CoercionUtils } from '@core/utils/coercion-utils';
+import { SystemConstants } from '@core/constants/system.constants';
+import { SiteCircle } from '@core/tenant/circles/site-circle';
+import { SiteCircleError } from '@core/tenant/circles/site-circle-error';
+import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+import type { TenantRecord } from '@core/tenant/tenant-record';
+
+/**
+ * The writer of circles. A site is in one circle or in none; moving it is two explicit steps
+ * (take it out of one, add it to the other), so a save never empties another circle unasked.
+ */
+export class SiteCircleService {
+  static readonly NAME_LIMIT = 80;
+
+  constructor(private readonly db: any, private readonly tenants: TenantRegistryService) {}
+
+  async list(): Promise<SiteCircle[]> {
+    const rows: Array<Record<string, unknown>> = await this.db.find(SystemConstants.TABLE.SITE_CIRCLES, { orderBy: { name: 'asc' } });
+    const sites = await this.tenants.list();
+    return (rows ?? []).map((row) => {
+      const id = CoercionUtils.toString(row.id);
+      return new SiteCircle(id, CoercionUtils.toString(row.name), sites.filter((site) => site.circleId === id).map((site) => site.id));
+    });
+  }
+
+  async create(input: Record<string, unknown>): Promise<SiteCircle> {
+    const id = randomUUID();
+    const { name, sites } = await this.validate(id, input);
+    await this.db.insert(SystemConstants.TABLE.SITE_CIRCLES, { id, name, created_at: new Date(), updated_at: new Date() });
+    await this.assign(id, sites);
+    return this.require(id);
+  }
+
+  async update(id: string, input: Record<string, unknown>): Promise<SiteCircle> {
+    await this.require(id);
+    const { name, sites } = await this.validate(id, input);
+    await this.db.update(SystemConstants.TABLE.SITE_CIRCLES, { id }, { name, updated_at: new Date() });
+    await this.assign(id, sites);
+    return this.require(id);
+  }
+
+  /** The circle goes; each of its sites is on its own again. */
+  async remove(id: string): Promise<SiteCircle> {
+    const circle = await this.require(id);
+    await this.assign(id, []);
+    await this.db.delete(SystemConstants.TABLE.SITE_CIRCLES, { id });
+    return circle;
+  }
+
+  private async require(id: string): Promise<SiteCircle> {
+    const circle = (await this.list()).find((entry) => entry.id === id);
+    if (!circle) throw new SiteCircleError('This circle does not exist.', 404);
+    return circle;
+  }
+
+  /** Everything is checked before the first write, so a refused change changes nothing. */
+  private async validate(id: string, input: Record<string, unknown>): Promise<{ name: string; sites: TenantRecord[] }> {
+    const name = CoercionUtils.toString(input.name).trim();
+    if (!name) throw new SiteCircleError('A circle needs a name.', 400);
+    if (name.length > SiteCircleService.NAME_LIMIT) throw new SiteCircleError(`A circle name is at most ${SiteCircleService.NAME_LIMIT} characters.`, 400);
+    const others = (await this.list()).filter((circle) => circle.id !== id);
+    if (others.some((circle) => circle.name.toLowerCase() === name.toLowerCase())) {
+      throw new SiteCircleError(`A circle named "${name}" already exists.`, 409);
+    }
+    const wanted = Array.isArray(input.siteIds) ? [...new Set(input.siteIds.map((entry) => CoercionUtils.toString(entry)).filter(Boolean))] : [];
+    if (!wanted.length) throw new SiteCircleError('Choose at least one site for the circle.', 400);
+    const all = await this.tenants.list();
+    const sites = wanted.map((siteId) => {
+      const site = all.find((entry) => entry.id === siteId);
+      if (!site) throw new SiteCircleError(`Site "${siteId}" does not exist.`, 400);
+      const holder = others.find((circle) => circle.id === site.circleId);
+      if (holder) throw new SiteCircleError(`Site "${site.slug}" is already in the circle "${holder.name}".`, 409);
+      return site;
+    });
+    return { name, sites };
+  }
+
+  /** Brings the circle's sites to exactly `sites`. */
+  private async assign(circleId: string, sites: TenantRecord[]): Promise<void> {
+    const wanted = new Set(sites.map((site) => site.id));
+    for (const site of await this.tenants.list()) {
+      const member = site.circleId === circleId;
+      if (member !== wanted.has(site.id)) await this.tenants.setCircle(site.id, member ? '' : circleId);
+    }
+  }
+}

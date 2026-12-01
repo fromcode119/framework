@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Cadangan",
       "updates": "Pembaruan",
-      "person-fields": "Kolom orang"
+      "person-fields": "Kolom orang",
+      "sites-circles": "Lingkaran"
     },
     "groups": {
       "core": "Inti",
@@ -5229,5 +5230,26 @@
       "lastRead": "Email yang dikembalikan dibaca dari kotak surat email terpental setiap 15 menit. Terakhir dibaca: {{date}}.",
       "notReadYet": "Email yang dikembalikan dibaca dari kotak surat email terpental setiap 15 menit. Belum pernah dibaca."
     }
+  },
+  "circles": {
+    "circles": "Lingkaran",
+    "subtitle": "Situs dalam satu lingkaran memakai satu akun dan satu kali masuk. Situs di luar lingkaran berdiri sendiri.",
+    "newCircle": "Lingkaran baru",
+    "editCircle": "Edit lingkaran",
+    "name": "Nama",
+    "sites": "Situs",
+    "noSites": "Tidak ada situs",
+    "inCircle": "Dalam lingkaran “{{name}}”",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "deleteTitle": "Hapus lingkaran “{{name}}”?",
+    "deleteExplained": "Setiap situsnya kembali berdiri sendiri. Tidak ada situs atau akun yang dihapus.",
+    "empty": "Belum ada lingkaran. Setiap situs berdiri sendiri.",
+    "loading": "Memuat lingkaran…",
+    "unavailable": "Lingkaran tidak tersedia",
+    "couldNotLoad": "Lingkaran tidak dapat dimuat.",
+    "notSaved": "Lingkaran tidak disimpan.",
+    "notDeleted": "Lingkaran tidak dihapus.",
+    "platformOnly": "Lingkaran menghubungkan situs, jadi hanya administrator platform yang dapat membuat atau mengubahnya."
   }
 }

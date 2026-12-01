@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruttura",
       "backups": "Backups",
       "updates": "Aġġornamenti",
-      "person-fields": "Oqsma tal-persuna"
+      "person-fields": "Oqsma tal-persuna",
+      "sites-circles": "Ċrieki"
     },
     "groups": {
       "core": "Qalba",
@@ -5229,5 +5230,26 @@
       "lastRead": "L-emails li reġgħu lura jinqraw mill-kaxxa postali tar-ritorni kull 15-il minuta. L-aħħar qari: {{date}}.",
       "notReadYet": "L-emails li reġgħu lura jinqraw mill-kaxxa postali tar-ritorni kull 15-il minuta. Għadha ma nqrietx."
     }
+  },
+  "circles": {
+    "circles": "Ċrieki",
+    "subtitle": "Is-siti f’ċirku wieħed jaqsmu kont wieħed u dħul wieħed. Sit barra minn ċirku jibqa’ waħdu.",
+    "newCircle": "Ċirku ġdid",
+    "editCircle": "Editja ċ-ċirku",
+    "name": "Isem",
+    "sites": "Siti",
+    "noSites": "L-ebda sit",
+    "inCircle": "Fiċ-ċirku “{{name}}”",
+    "edit": "Editja",
+    "delete": "Ħassar",
+    "deleteTitle": "Tħassar iċ-ċirku “{{name}}”?",
+    "deleteExplained": "Kull sit tiegħu jerġa’ jibqa’ waħdu. Ma jitħassar l-ebda sit u l-ebda kont.",
+    "empty": "M’hemmx ċrieki. Kull sit jinsab waħdu.",
+    "loading": "Qed jitgħabbew iċ-ċrieki…",
+    "unavailable": "Iċ-ċrieki mhumiex disponibbli",
+    "couldNotLoad": "Iċ-ċrieki ma setgħux jitgħabbew.",
+    "notSaved": "Iċ-ċirku ma ġiex salvat.",
+    "notDeleted": "Iċ-ċirku ma tħassarx.",
+    "platformOnly": "Ċirku jgħaqqad is-siti, għalhekk amministratur tal-pjattaforma biss jista’ joħolqu jew ibiddlu."
   }
 }

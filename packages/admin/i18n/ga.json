@@ -816,7 +816,8 @@
       "infrastructure": "Bonneagar",
       "backups": "Cúltacaí",
       "updates": "Nuashonruithe",
-      "person-fields": "Réimsí duine"
+      "person-fields": "Réimsí duine",
+      "sites-circles": "Ciorcail"
     },
     "groups": {
       "core": "Croí",
@@ -5229,5 +5230,26 @@
       "lastRead": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Léite go deireanach: {{date}}.",
       "notReadYet": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Níor léadh go fóill é."
     }
+  },
+  "circles": {
+    "circles": "Ciorcail",
+    "subtitle": "Bíonn cuntas amháin agus síniú isteach amháin ag suíomhanna in aon chiorcal. Seasann suíomh gan chiorcal leis féin.",
+    "newCircle": "Ciorcal nua",
+    "editCircle": "Cuir an ciorcal in eagar",
+    "name": "Ainm",
+    "sites": "Suíomhanna",
+    "noSites": "Gan suíomhanna",
+    "inCircle": "Sa chiorcal “{{name}}”",
+    "edit": "Cuir in eagar",
+    "delete": "Scrios",
+    "deleteTitle": "Scrios an ciorcal “{{name}}”?",
+    "deleteExplained": "Seasfaidh gach ceann dá shuíomhanna leis féin arís. Ní scriostar suíomh ná cuntas ar bith.",
+    "empty": "Gan chiorcail. Seasann gach suíomh leis féin.",
+    "loading": "Ciorcail á lódáil…",
+    "unavailable": "Níl na ciorcail ar fáil",
+    "couldNotLoad": "Níorbh fhéidir na ciorcail a lódáil.",
+    "notSaved": "Níor sábháladh an ciorcal.",
+    "notDeleted": "Níor scriosadh an ciorcal.",
+    "platformOnly": "Nascann ciorcal suíomhanna, mar sin ní féidir ach le riarthóir ardáin é a chruthú nó a athrú."
   }
 }

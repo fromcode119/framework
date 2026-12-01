@@ -816,7 +816,8 @@
       "infrastructure": "基礎架構",
       "backups": "備份",
       "updates": "更新",
-      "person-fields": "人員欄位"
+      "person-fields": "人員欄位",
+      "sites-circles": "圈組"
     },
     "groups": {
       "core": "核心",
@@ -5229,5 +5230,26 @@
       "lastRead": "被退回的郵件每 15 分鐘從退信信箱讀取一次。上次讀取：{{date}}。",
       "notReadYet": "被退回的郵件每 15 分鐘從退信信箱讀取一次。尚未讀取過。"
     }
+  },
+  "circles": {
+    "circles": "圈組",
+    "subtitle": "同一圈組內的網站共用一個帳戶與一次登入。不在任何圈組中的網站獨立運作。",
+    "newCircle": "新增圈組",
+    "editCircle": "編輯圈組",
+    "name": "名稱",
+    "sites": "網站",
+    "noSites": "沒有網站",
+    "inCircle": "屬於圈組「{{name}}」",
+    "edit": "編輯",
+    "delete": "刪除",
+    "deleteTitle": "要刪除圈組「{{name}}」嗎？",
+    "deleteExplained": "其中的每個網站將重新獨立運作。不會刪除任何網站或帳戶。",
+    "empty": "沒有圈組。每個網站都獨立運作。",
+    "loading": "正在載入圈組…",
+    "unavailable": "圈組無法使用",
+    "couldNotLoad": "無法載入圈組。",
+    "notSaved": "圈組未儲存。",
+    "notDeleted": "圈組未刪除。",
+    "platformOnly": "圈組將多個網站連在一起，因此只有平台管理員可以建立或變更。"
   }
 }

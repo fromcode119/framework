@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktura",
       "backups": "Kopjet rezervë",
       "updates": "Përditësimet",
-      "person-fields": "Fushat e personit"
+      "person-fields": "Fushat e personit",
+      "sites-circles": "Rrathët"
     },
     "groups": {
       "core": "Bërthama",
@@ -5229,5 +5230,26 @@
       "lastRead": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Leximi i fundit: {{date}}.",
       "notReadYet": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Ende nuk është lexuar."
     }
+  },
+  "circles": {
+    "circles": "Rrathët",
+    "subtitle": "Sajtet e një rrethi kanë një llogari dhe një hyrje të përbashkët. Një sajt pa rreth qëndron më vete.",
+    "newCircle": "Rreth i ri",
+    "editCircle": "Ndrysho rrethin",
+    "name": "Emri",
+    "sites": "Sajtet",
+    "noSites": "Asnjë sajt",
+    "inCircle": "Në rrethin “{{name}}”",
+    "edit": "Ndrysho",
+    "delete": "Fshi",
+    "deleteTitle": "Të fshihet rrethi “{{name}}”?",
+    "deleteExplained": "Secili sajt i tij qëndron përsëri më vete. Nuk fshihet asnjë sajt dhe asnjë llogari.",
+    "empty": "Nuk ka rrathë. Çdo sajt qëndron më vete.",
+    "loading": "Po ngarkohen rrathët…",
+    "unavailable": "Rrathët nuk ofrohen",
+    "couldNotLoad": "Rrathët nuk mund të ngarkoheshin.",
+    "notSaved": "Rrethi nuk u ruajt.",
+    "notDeleted": "Rrethi nuk u fshi.",
+    "platformOnly": "Rrethi lidh sajte, prandaj vetëm administratori i platformës mund ta krijojë ose ta ndryshojë."
   }
 }

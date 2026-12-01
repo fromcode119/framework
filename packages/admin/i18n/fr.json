@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructure",
       "backups": "Sauvegardes",
       "updates": "Mises à jour",
-      "person-fields": "Champs de personne"
+      "person-fields": "Champs de personne",
+      "sites-circles": "Cercles"
     },
     "groups": {
       "core": "Noyau",
@@ -5229,5 +5230,26 @@
       "lastRead": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Dernière lecture : {{date}}.",
       "notReadYet": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Elle n'a pas encore été lue."
     }
+  },
+  "circles": {
+    "circles": "Cercles",
+    "subtitle": "Les sites d’un même cercle partagent un compte et une connexion. Un site hors cercle reste indépendant.",
+    "newCircle": "Nouveau cercle",
+    "editCircle": "Modifier le cercle",
+    "name": "Nom",
+    "sites": "Sites",
+    "noSites": "Aucun site",
+    "inCircle": "Dans le cercle « {{name}} »",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer le cercle « {{name}} » ?",
+    "deleteExplained": "Chacun de ses sites redevient indépendant. Aucun site ni aucun compte n’est supprimé.",
+    "empty": "Aucun cercle. Chaque site est indépendant.",
+    "loading": "Chargement des cercles…",
+    "unavailable": "Les cercles ne sont pas disponibles",
+    "couldNotLoad": "Impossible de charger les cercles.",
+    "notSaved": "Le cercle n’a pas été enregistré.",
+    "notDeleted": "Le cercle n’a pas été supprimé.",
+    "platformOnly": "Un cercle relie des sites : seul un administrateur de la plateforme peut le créer ou le modifier."
   }
 }

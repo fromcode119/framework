@@ -816,7 +816,8 @@
       "infrastructure": "Imprastraktura",
       "backups": "Mga Backup",
       "updates": "Mga Update",
-      "person-fields": "Mga field ng tao"
+      "person-fields": "Mga field ng tao",
+      "sites-circles": "Mga bilog"
     },
     "groups": {
       "core": "Core",
@@ -5229,5 +5230,26 @@
       "lastRead": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Huling nabasa: {{date}}.",
       "notReadYet": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Hindi pa ito nababasa."
     }
+  },
+  "circles": {
+    "circles": "Mga bilog",
+    "subtitle": "Ang mga site sa iisang bilog ay may iisang account at iisang pag-sign in. Ang site na walang bilog ay nakahiwalay.",
+    "newCircle": "Bagong bilog",
+    "editCircle": "I-edit ang bilog",
+    "name": "Pangalan",
+    "sites": "Mga site",
+    "noSites": "Walang site",
+    "inCircle": "Nasa bilog na “{{name}}”",
+    "edit": "I-edit",
+    "delete": "Burahin",
+    "deleteTitle": "Burahin ang bilog na “{{name}}”?",
+    "deleteExplained": "Magiging hiwalay muli ang bawat site nito. Walang site o account na mabubura.",
+    "empty": "Walang bilog. Hiwalay ang bawat site.",
+    "loading": "Nilo-load ang mga bilog…",
+    "unavailable": "Hindi available ang mga bilog",
+    "couldNotLoad": "Hindi ma-load ang mga bilog.",
+    "notSaved": "Hindi na-save ang bilog.",
+    "notDeleted": "Hindi nabura ang bilog.",
+    "platformOnly": "Pinagdurugtong ng bilog ang mga site, kaya tagapangasiwa lang ng platform ang makakagawa o makapagbabago nito."
   }
 }

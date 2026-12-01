@@ -121,7 +121,7 @@ export class RouteAuthSegments {
    * Tenant provisioning (T4). Mounted under SYSTEM; every route is platform-admin only. The `TENANTS_*`
    * entries are RELATIVE to the tenants router's root.
    */
-  ADMIN_TENANTS: '/admin/tenants',
+  ADMIN_TENANTS: '/admin/tenants', ADMIN_CIRCLES: '/admin/circles',
   /**
    * Letting a site's own people look at it before it is published.
    *
@@ -227,6 +227,7 @@ export class RouteAuthSegments {
   TENANTS_IMPORT_EXECUTE: '/import/execute',
   TENANTS_IMPORT_STANDALONE: '/import/standalone',
   TENANTS_ADOPT: '/adopt',
+  CIRCLES_ROOT: '/', CIRCLES_ID: '/:id',
   ADMIN_BACKUPS: '/admin/backups',
   ADMIN_BACKUPS_CREATE_SYSTEM: '/admin/backups/system',
   ADMIN_BACKUPS_IMPORT: '/admin/backups/import',
