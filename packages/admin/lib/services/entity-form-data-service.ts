@@ -23,6 +23,7 @@ export class EntityFormDataService {
 
     return {
       ...parsed.data,
+      ...(options.isNew ? {} : this.extractLockedReadOnlyFields(collection, payload, parsed.data, preservedMetadata)),
       ...this.extractUnlockedSystemFields(collection, payload, preservedMetadata),
       ...preservedMetadata,
     };
@@ -47,6 +48,11 @@ export class EntityFormDataService {
       if (fieldType !== FieldType.CHECKBOX && fieldType !== FieldType.BOOLEAN) {
         continue;
       }
+      // An empty read-only value stays empty: this form saves it back as it was read.
+      const held = nextPayload[fieldName];
+      if (field.admin?.readOnly && (held === null || held === undefined || held === '')) {
+        continue;
+      }
       const parsed = this.parser.parseCollectionInput(collection, { [fieldName]: nextPayload[fieldName] }, { mode: EntityParseMode.UPDATE });
       if (Object.prototype.hasOwnProperty.call(parsed.data, fieldName)) {
         nextPayload[fieldName] = parsed.data[fieldName];
@@ -64,6 +70,29 @@ export class EntityFormDataService {
       metadata._change_summary = payload._change_summary;
     }
     return metadata;
+  }
+
+  /**
+   * Read-only fields the operator has not unlocked go back exactly as the form holds them. Typing is for
+   * input; on these it turned an empty stored boolean into `false` and an empty list into `[]`, which
+   * the server read as a change and refused the whole save.
+   */
+  private extractLockedReadOnlyFields(
+    collection: ICollection,
+    payload: Record<string, any>,
+    parsed: Record<string, unknown>,
+    preservedMetadata: Record<string, any>,
+  ): Record<string, unknown> {
+    const unlockedFields = this.readUnlockedFieldNames(preservedMetadata._readOnlyOverride);
+    const locked: Record<string, unknown> = {};
+    for (const field of collection.fields || []) {
+      const fieldName = String(field?.name || '').trim();
+      if (!field.admin?.readOnly || unlockedFields.has(fieldName) || !(fieldName in parsed) || !(fieldName in payload)) {
+        continue;
+      }
+      locked[fieldName] = payload[fieldName];
+    }
+    return locked;
   }
 
   private extractUnlockedSystemFields(
