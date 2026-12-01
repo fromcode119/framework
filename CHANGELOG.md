@@ -6,11 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.679] - 2026-12-01
+
+### Fixed
+
+- **sites**: a new workspace gets its plugins' seed data ([#1711](https://github.com/fromcode119/framework/pull/1711))
+
 ## [0.2.678] - 2026-11-30
 
 ### Added
 
 - **admin**: an appearance can draw a collection's list, and read and set a record's values ([#1709](https://github.com/fromcode119/framework/pull/1709))
+
+## [0.2.677] - 2026-11-30
 
 ### Fixed
 
