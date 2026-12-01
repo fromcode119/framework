@@ -3,7 +3,7 @@ import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { Request, Response } from 'express';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
-import { NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
+import { NetworkAddressUtils, SystemConstants, AccountDirectory, AccountScope } from '@fromcode119/core';
 import { randomBytes } from 'crypto';
 import { AuthControllerRegistration } from '@api/controllers/auth/auth-controller-registration';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
@@ -61,7 +61,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
       if (await this.passwordResetLimitReached(email, NetworkAddressUtils.resolveClientIp(req) || '')) {
         return res.json({ success: true, message: genericMessage });
       }
-      const user = await this.db.findOne(SystemConstants.TABLE.USERS, { email });
+      const user = await AccountDirectory.findByEmail(this.db, email);
       if (!user) {
         return res.json({ success: true, message: genericMessage });
       }
@@ -106,7 +106,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
     try {
       const user = userId != null
         ? await this.db.findOne(SystemConstants.TABLE.USERS, { id: userId })
-        : (email ? await this.db.findOne(SystemConstants.TABLE.USERS, { email }) : null);
+        : (email ? await AccountDirectory.findByEmail(this.db, email) : null);
       // The rule for editing the account (`TenantUserScope`): a site resets only the passwords it owns alone.
       const scope = user ? await TenantUserScope.of(req, this.db) : null;
       if (!user || !scope?.allows(Number(user.id))) return res.status(404).json({ error: 'User not found' });
@@ -257,7 +257,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
     if (!(await this.isFrontendAuthEnabledForRequest(req))) return SsoSignInError.SIGN_IN_DISABLED;
     if (!identity.emailVerified || !identity.email || !this.isValidEmail(identity.email)) return SsoSignInError.UNVERIFIED_EMAIL;
 
-    let user = await this.db.findOne(SystemConstants.TABLE.USERS, { email: identity.email });
+    let user = await AccountDirectory.findByEmail(this.db, identity.email);
     if (!user) {
       if (!(await this.isFrontendRegistrationEnabledForRequest(req))) return SsoSignInError.REGISTRATION_CLOSED;
       const hashedPassword = await this.auth.hashPassword(randomBytes(24).toString('hex'));
@@ -275,7 +275,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
     if ((await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return SsoSignInError.ACCOUNT_INACTIVE;
     // An account from ANOTHER site signing in here would join this site as a customer — that is signing
     // up, so it follows this site's registration setting exactly as a new account does.
-    if (!(await this.belongsToStorefrontSite(req, user.id)) && !(await this.isFrontendRegistrationEnabledForRequest(req))) {
+    if (!AccountScope.isCircle(user.account_scope) && !(await this.belongsToStorefrontSite(req, user.id)) && !(await this.isFrontendRegistrationEnabledForRequest(req))) {
       return SsoSignInError.REGISTRATION_CLOSED;
     }
     await this.setEmailVerified(user.id, true);

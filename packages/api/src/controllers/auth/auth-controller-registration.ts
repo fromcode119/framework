@@ -8,7 +8,7 @@ import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason
 
 import { Request, Response } from 'express';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
-import { NetworkAddressUtils, RequestSurfaceUtils, SystemConstants } from '@fromcode119/core';
+import { NetworkAddressUtils, RequestSurfaceUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
 import { AuthControllerTokenSupport } from '@api/controllers/auth/auth-controller-token-support';
 import type { ILoginThrottleSettings } from '@api/controllers/auth/interfaces/login-throttle-settings.interface';
 import type { ILoginThrottleState } from '@api/controllers/auth/interfaces/login-throttle-state.interface';
@@ -51,7 +51,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!normalizedEmail || !this.isValidEmail(normalizedEmail)) return res.status(400).json({ error: 'A valid email is required', code: AuthErrorCode.EMAIL_REQUIRED.value });
     const passwordError = await this.validatePasswordAgainstPolicy(String(password || ''), { email: normalizedEmail });
     if (passwordError) return res.status(400).json(passwordError.body());
-    const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email: normalizedEmail });
+    const existing = await AccountDirectory.findByEmail(this.db, normalizedEmail);
     if (existing) return res.status(409).json({ error: 'Email is already registered', code: AuthErrorCode.EMAIL_TAKEN.value });
     const siteId = AuthControllerPolicy.storefrontSiteId(req);
     const offer = await this.pendingWorkspaces?.offerFor(siteId);
@@ -183,7 +183,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
       }
     }
 
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { email });
+    const user = await AccountDirectory.findByEmail(this.db, email);
     if (!user) return res.json({ success: true, message: 'If an account exists, a verification email has been sent.' });
     const verified = await this.isEmailVerified(user.id);
     if (verified) {

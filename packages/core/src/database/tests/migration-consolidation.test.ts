@@ -42,6 +42,7 @@ import { EdgeStopAlertedMigration } from '@core/database/migrations/076_edge_sto
 import { AppliedErasuresMigration } from '@core/database/migrations/077_applied_erasures';
 import { AccountSecondFactorOnPlatformMigration } from '@core/database/migrations/078_account_second_factor_on_platform';
 import { SiteCirclesMigration } from '@core/database/migrations/079_site_circles';
+import { AccountScopesMigration } from '@core/database/migrations/080_account_scopes';
 
 /** `MigrationLoader` requires compiled files at runtime; under vitest the set is handed over directly. */
 const MIGRATIONS = [
@@ -75,10 +76,11 @@ const MIGRATIONS = [
   new AppliedErasuresMigration(),
   new AccountSecondFactorOnPlatformMigration(),
   new SiteCirclesMigration(),
+  new AccountScopesMigration(),
 ];
 
 /** The consolidated nine, then everything written after the consolidation. */
-const VERSIONS = [1, 9, 11, 15, 19, 31, 39, 40, 45, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79];
+const VERSIONS = [1, 9, 11, 15, 19, 31, 39, 40, 45, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80];
 
 /**
  * Framework migrations 1–52 were consolidated into nine. Each keeps the number of one version it
@@ -149,7 +151,7 @@ describe('consolidated framework migrations', () => {
     // Only what came after the consolidation runs; nothing consolidated re-creates a table.
     expect(await db.tableExists('_system_plugins')).toBe(false);
     const recorded = await db.find('_system_migrations', {});
-    expect(recorded.map((row: any) => Number(row.version)).filter((version: number) => version > 52)).toEqual([53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]);
+    expect(recorded.map((row: any) => Number(row.version)).filter((version: number) => version > 52)).toEqual([53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]);
   });
 
   it('refuses a database that stopped part-way, before running anything', async () => {

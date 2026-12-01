@@ -1,3 +1,4 @@
+import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { StringUtils } from '@core/utils/string-utils';
@@ -65,7 +66,8 @@ export class PlatformOwnershipService {
       // Clear FIRST: the single-owner index rejects a second holder, so setting before clearing would
       // fail on every transfer rather than only on a genuine conflict.
       await this.db.update(SystemConstants.TABLE.USERS, { id: from }, { is_platform_admin: false });
-      await this.db.update(SystemConstants.TABLE.USERS, { id: to }, { is_platform_admin: true });
+      // The owner enters the console, so the account becomes a console account.
+      await this.db.update(SystemConstants.TABLE.USERS, { id: to }, { is_platform_admin: true, account_scope: AccountScope.CONSOLE });
       await this.grantAdminRole(target);
     });
   }

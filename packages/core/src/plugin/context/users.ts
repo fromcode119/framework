@@ -1,3 +1,4 @@
+import { AccountDirectory } from '@core/tenant/accounts/account-directory';
 import { randomBytes } from 'crypto';
 import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
@@ -165,7 +166,7 @@ export class UsersContextProxy {
       async findByEmail(email: string) {
         const normalized = String(email ?? '').trim().toLowerCase();
         if (!normalized) return null;
-        const row = await manager.db.findOne(SystemConstants.TABLE.USERS, { email: normalized });
+        const row = await AccountDirectory.findByEmail(manager.db, normalized);
         if (!UsersContextProxy.isVisible(await UsersContextProxy.siteMembers(manager), row)) return null;
         return UsersContextProxy.toProfileUser(row);
       },
@@ -196,8 +197,7 @@ export class UsersContextProxy {
         const email = String(input?.email ?? '').trim().toLowerCase();
         if (!email.includes('@')) return null;
         const tenantId = TenantMode.isEnabled() ? String(RequestContextUtils.getTenantId() ?? '').trim() || null : null;
-        // Vetted before ANY write, and for the existing-account branch too: attaching a membership with
-        // `admin` to someone else's login is the same escalation as creating one (see PluginAccountRoles).
+        // Vetted before ANY write, the existing-account branch too: `admin` on someone's login is escalation (PluginAccountRoles).
         const roles = await PluginAccountRoles.vet(manager.db, plugin.manifest.slug, input?.roles, tenantId).catch((error: Error) => {
           manager.audit?.logAction?.(plugin.manifest.slug, 'Account Creation', 'roles', 'denied');
           throw error;
@@ -223,7 +223,7 @@ export class UsersContextProxy {
           await memberships.grant(String(userId), tenantId, roles);
         };
 
-        const existing = await manager.db.findOne(SystemConstants.TABLE.USERS, { email });
+        const existing = await AccountDirectory.findByEmail(manager.db, email);
         if (existing?.id != null) {
           await joinThisSite(existing.id);
           return { id: existing.id, created: false };
@@ -239,7 +239,7 @@ export class UsersContextProxy {
           lastName: input?.lastName ? String(input.lastName) : null,
         });
         const created = Array.isArray(row) ? row[0] : row;
-        if (created?.id == null) return null;
+        if (created?.id == null) return null; // nothing was written
         await joinThisSite(created.id);
         return { id: created.id, created: true };
       },

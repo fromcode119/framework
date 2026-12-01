@@ -6,7 +6,9 @@ import {
   TenantAdoptionService, TenantArchiveLayout, TenantColumnPreparer, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEnvironment, TenantEraser, TenantIdentity,
   TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantMembershipService, TenantMode, TenantRecord,
   TenantRegistryService, TenantResolverService, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess, TenantThemeStateService, ThemeManager,
-  PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection } from '@fromcode119/core';
+  PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection,
+  AccountDirectory,
+} from '@fromcode119/core';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
 import { GatewayReloadClient } from '@api/services/tenants/gateway-reload-client';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
@@ -95,7 +97,7 @@ export class TenantAdminService extends TenantArchiveAdmin {
     if (identity.kind.isWorkspace && theme) throw new Error('A workspace has no storefront, so it takes no theme.');
     const adminEmail = CoercionUtils.toKey(input.adminEmail);
     // Checked before the row exists: a refusal after it left a half-made site that blocked its own slug.
-    if (adminEmail && !(await this.db.findOne(SystemConstants.TABLE.USERS, { email: adminEmail }))) {
+    if (adminEmail && !(await AccountDirectory.findByEmail(this.db, adminEmail))) {
       throw new Error(`No account with email "${adminEmail}" exists on this platform. Create the account first.`);
     }
 

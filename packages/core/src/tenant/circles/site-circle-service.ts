@@ -2,6 +2,9 @@ import { randomUUID } from 'crypto';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { SystemConstants } from '@core/constants/system.constants';
 import { SiteCircle } from '@core/tenant/circles/site-circle';
+import { AccountScope } from '@core/tenant/accounts/account-scope';
+import { AccountScopePlan } from '@core/tenant/accounts/account-scope-plan';
+import { AccountScopeStore } from '@core/tenant/accounts/account-scope-store';
 import { SiteCircleError } from '@core/tenant/circles/site-circle-error';
 import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 import type { TenantRecord } from '@core/tenant/tenant-record';
@@ -13,7 +16,11 @@ import type { TenantRecord } from '@core/tenant/tenant-record';
 export class SiteCircleService {
   static readonly NAME_LIMIT = 80;
 
-  constructor(private readonly db: any, private readonly tenants: TenantRegistryService) {}
+  constructor(
+    private readonly db: any,
+    private readonly tenants: TenantRegistryService,
+    private readonly accounts: AccountScopeStore = new AccountScopeStore(db),
+  ) {}
 
   async list(): Promise<SiteCircle[]> {
     const rows: Array<Record<string, unknown>> = await this.db.find(SystemConstants.TABLE.SITE_CIRCLES, { orderBy: { name: 'asc' } });
@@ -27,23 +34,29 @@ export class SiteCircleService {
   async create(input: Record<string, unknown>): Promise<SiteCircle> {
     const id = randomUUID();
     const { name, sites } = await this.validate(id, input);
+    const accounts = await this.planAccounts(id, sites);
     await this.db.insert(SystemConstants.TABLE.SITE_CIRCLES, { id, name, created_at: new Date(), updated_at: new Date() });
     await this.assign(id, sites);
+    await this.accounts.apply(accounts.moves);
     return this.require(id);
   }
 
   async update(id: string, input: Record<string, unknown>): Promise<SiteCircle> {
     await this.require(id);
     const { name, sites } = await this.validate(id, input);
+    const accounts = await this.planAccounts(id, sites);
     await this.db.update(SystemConstants.TABLE.SITE_CIRCLES, { id }, { name, updated_at: new Date() });
     await this.assign(id, sites);
+    await this.accounts.apply(accounts.moves);
     return this.require(id);
   }
 
   /** The circle goes; each of its sites is on its own again. */
   async remove(id: string): Promise<SiteCircle> {
     const circle = await this.require(id);
+    const accounts = await this.planAccounts(id, []);
     await this.assign(id, []);
+    await this.accounts.apply(accounts.moves);
     await this.db.delete(SystemConstants.TABLE.SITE_CIRCLES, { id });
     return circle;
   }
@@ -74,6 +87,21 @@ export class SiteCircleService {
       return site;
     });
     return { name, sites };
+  }
+
+  /** Where every account will belong once `circleId` holds exactly `sites`; refused if two would share a name. */
+  private async planAccounts(circleId: string, sites: TenantRecord[]): Promise<AccountScopePlan> {
+    const wanted = new Set(sites.map((site) => site.id));
+    const scopes = new Map((await this.tenants.list()).map((site) => {
+      const circle = wanted.has(site.id) ? circleId : site.circleId === circleId ? '' : site.circleId;
+      return [site.id, AccountScope.forSite(site.id, circle)];
+    }));
+    const plan = AccountScopePlan.for(await this.accounts.accounts(), scopes);
+    if (plan.clashes.length) {
+      const shown = plan.clashes.slice(0, 5).join(', ');
+      throw new SiteCircleError(`Nothing changed: ${plan.clashes.length} email(s) or username(s) would belong to two accounts (${shown}).`, 409);
+    }
+    return plan;
   }
 
   /** Brings the circle's sites to exactly `sites`. */

@@ -6,7 +6,9 @@ import {
   TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity,
   TenantImportExecutor, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantMembershipService, TenantMode, TenantRecord,
   TenantRegistryService, TenantResolverService, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess, TenantThemeStateService, ThemeManager,
-  PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection } from '@fromcode119/core';
+  PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection,
+  AccountScope,
+} from '@fromcode119/core';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 
 /**
@@ -97,8 +99,14 @@ export class TenantMembersService {
    * account's global roles are not touched.
    */
   async addMember(tenantId: string, email: string, roles: string[]): Promise<void> {
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { email: CoercionUtils.toKey(email) });
-    if (!user) throw new Error(`No account with email "${email}" exists on this platform. Create the account first.`);
+    // The site's own account first, then a console account: those are the two that can work here.
+    const site = await this.db.findOne(SystemConstants.TABLE.TENANTS, { id: tenantId });
+    const scopes = [AccountScope.forSite(tenantId, CoercionUtils.toString(site?.circle_id)), AccountScope.CONSOLE];
+    let user: any = null; // eslint-disable-line @typescript-eslint/no-explicit-any
+    for (const scope of scopes) {
+      user ??= await this.db.findOne(SystemConstants.TABLE.USERS, { email: CoercionUtils.toKey(email), account_scope: scope });
+    }
+    if (!user) throw new Error(`No account with email "${email}" exists for this site or the console. Create the account first.`);
     const userId = CoercionUtils.toString(user.id);
     await this.memberships.grant(userId, tenantId, roles);
   }

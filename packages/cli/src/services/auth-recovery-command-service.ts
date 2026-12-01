@@ -1,7 +1,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import * as bcrypt from 'bcryptjs';
-import { SystemConstants } from '@fromcode119/core';
+import { SystemConstants, AccountScope } from '@fromcode119/core';
 import { CliUtils } from '@cli/utils';
 
 /**
@@ -88,14 +88,14 @@ export class AuthRecoveryCommandService {
     }
     const db = await CliUtils.getDatabase();
     try {
-      const user = await db.findOne(AuthRecoveryCommandService.USERS_TABLE, { email });
+      const user = await db.findOne(AuthRecoveryCommandService.USERS_TABLE, AuthRecoveryCommandService.consoleAccount(email));
       if (!user) {
         console.error(chalk.red(`No user found with email: ${email}`));
         console.error(chalk.gray('Use "fromcode auth list" to see existing users, or "auth create-admin".'));
         process.exit(1);
       }
       const hash = await bcrypt.hash(password, AuthRecoveryCommandService.BCRYPT_ROUNDS);
-      await db.update(AuthRecoveryCommandService.USERS_TABLE, { email }, { password: hash, updatedAt: new Date().toISOString() });
+      await db.update(AuthRecoveryCommandService.USERS_TABLE, AuthRecoveryCommandService.consoleAccount(email), { password: hash, updatedAt: new Date().toISOString() });
       console.log(chalk.green(`✔ Password updated for ${chalk.bold(email)}. You can log in now.`));
       process.exit(0);
     } catch (error: any) {
@@ -108,7 +108,7 @@ export class AuthRecoveryCommandService {
     const email = AuthRecoveryCommandService.normalizeEmail(emailInput);
     const db = await CliUtils.getDatabase();
     try {
-      const user = await db.findOne(AuthRecoveryCommandService.USERS_TABLE, { email });
+      const user = await db.findOne(AuthRecoveryCommandService.USERS_TABLE, AuthRecoveryCommandService.consoleAccount(email));
       if (!user) {
         console.error(chalk.red(`No user found with email: ${email}`));
         process.exit(1);
@@ -121,7 +121,7 @@ export class AuthRecoveryCommandService {
       roles.push(AuthRecoveryCommandService.ADMIN_ROLE);
       await db.update(
         AuthRecoveryCommandService.USERS_TABLE,
-        { email },
+        AuthRecoveryCommandService.consoleAccount(email),
         { roles: JSON.stringify(roles), updatedAt: new Date().toISOString() },
       );
       console.log(chalk.green(`✔ Granted "admin" to ${chalk.bold(email)} (roles: ${roles.join(', ')}).`));
@@ -131,6 +131,11 @@ export class AuthRecoveryCommandService {
       console.error(chalk.red('Failed to grant admin:'), error.message);
       process.exit(1);
     }
+  }
+
+  /** Recovery is for the people who run the platform: their account, never a site's account with the same email. */
+  private static consoleAccount(email: string): { email: string; account_scope: string } {
+    return { email, account_scope: AccountScope.CONSOLE };
   }
 
   private static async createAdmin(emailInput: string, password: string): Promise<void> {
@@ -145,7 +150,7 @@ export class AuthRecoveryCommandService {
     }
     const db = await CliUtils.getDatabase();
     try {
-      const existing = await db.findOne(AuthRecoveryCommandService.USERS_TABLE, { email });
+      const existing = await db.findOne(AuthRecoveryCommandService.USERS_TABLE, AuthRecoveryCommandService.consoleAccount(email));
       if (existing) {
         console.error(chalk.red(`A user with ${email} already exists. Use "auth set-password" / "auth grant-admin" instead.`));
         process.exit(1);

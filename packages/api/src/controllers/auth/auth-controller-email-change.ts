@@ -1,6 +1,6 @@
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { Request, Response } from 'express';
-import { CoercionUtils, NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, NetworkAddressUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
 import { AuthControllerAccount } from '@api/controllers/auth/auth-controller-account';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 
@@ -40,7 +40,7 @@ export class AuthControllerEmailChange extends AuthControllerAccount {
       return res.status(400).json({ error: 'Current password is invalid' });
     }
 
-    const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email: newEmail });
+    const existing = await AccountDirectory.findByEmail(this.db, newEmail);
     if (existing) {
       return res.status(409).json({ error: 'This email is already used by another account' });
     }
@@ -95,7 +95,7 @@ export class AuthControllerEmailChange extends AuthControllerAccount {
       });
     }
 
-    const emailOwner = await this.db.findOne(SystemConstants.TABLE.USERS, { email: result.newEmail });
+    const emailOwner = await AccountDirectory.findByEmail(this.db, result.newEmail);
     if (emailOwner && Number(emailOwner.id) !== result.userId) {
       return res.status(409).json({ error: 'This email is already used by another account' });
     }

@@ -59,7 +59,7 @@ export class TenantImportExecutor {
       await this.db.withTenant(tenant.id, async () => {
         await this.db.queryRaw('BEGIN');
         try {
-          await new TenantImportUsers(this.db).run(reader, remap, warnings);
+          await new TenantImportUsers(this.db).run(reader, remap, warnings, tenant.id);
           // Into the site's OWN directory, where its uploads are written and served from first — the
           // shared root is only for files that predate per-site directories.
           const files = new TenantImportFiles(ProjectPaths.siteUploadsDir(this.uploadsDir, tenant.id) ?? this.uploadsDir).run(reader, tenant.id, warnings);

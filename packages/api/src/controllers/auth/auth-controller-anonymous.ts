@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { randomBytes } from 'crypto';
-import { CoercionUtils, NetworkAddressUtils, PersonalDataErasureService, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, NetworkAddressUtils, PersonalDataErasureService, SystemConstants, AccountDirectory } from '@fromcode119/core';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSso } from '@api/controllers/auth/auth-controller-sso';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
@@ -72,7 +72,7 @@ export class AuthControllerAnonymous extends AuthControllerSso {
     const password = CoercionUtils.toString(req.body?.password);
     const firstName = CoercionUtils.toString(req.body?.firstName).trim() || null;
     if (!email || !this.isValidEmail(email) || email.endsWith(`@${AuthControllerAnonymous.DOMAIN}`)) return res.status(400).json({ error: 'A valid email is required' });
-    const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email });
+    const existing = await AccountDirectory.findByEmail(this.db, email);
     if (existing) return this.mergeByPassword(req, res, userId, existing, password);
     const passwordError = await this.validatePasswordAgainstPolicy(password, { userId, email });
     if (passwordError) return res.status(400).json(passwordError.body());
@@ -108,7 +108,7 @@ export class AuthControllerAnonymous extends AuthControllerSso {
     if (!identity.emailVerified || !identity.email || !this.isValidEmail(identity.email)) {
       return res.status(SsoSignInError.UNVERIFIED_EMAIL.status).json({ error: SsoSignInError.UNVERIFIED_EMAIL.value });
     }
-    const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email: identity.email });
+    const existing = await AccountDirectory.findByEmail(this.db, identity.email);
     if (existing) return this.mergeInto(req, res, userId, existing);
     await this.db.update(SystemConstants.TABLE.USERS, { id: userId }, { email: identity.email, firstName: identity.firstName, lastName: identity.lastName, updatedAt: new Date() });
     await this.setEmailVerified(userId, true);

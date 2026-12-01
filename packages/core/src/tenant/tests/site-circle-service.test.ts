@@ -23,7 +23,8 @@ class Store {
   };
 
   service(): SiteCircleService {
-    return new SiteCircleService(this.db, this.registry as any);
+    const accounts = { accounts: async () => [], apply: async () => undefined };
+    return new SiteCircleService(this.db, this.registry as any, accounts as any);
   }
 }
 
