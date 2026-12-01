@@ -148,6 +148,7 @@ export class AuthControllerSession extends AuthControllerLifecycle {
     try {
       const currentJti = String(req.user?.jti || '');
       const revokedCount = await this.revokeOtherSessionsForUser(userId, currentJti);
+      this.forgetCircleLink(req as Request, res);
       return res.json({ success: true, revokedCount });
     } catch {
       return res.status(500).json({ error: 'Failed to revoke sessions' });

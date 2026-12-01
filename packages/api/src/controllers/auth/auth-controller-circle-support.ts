@@ -104,6 +104,27 @@ export class AuthControllerCircleSupport extends AuthControllerConsoleHandoff {
     return options;
   }
 
+  /**
+   * The name of a cookie the api acts on. Over HTTPS it takes the `__Host-` prefix, which a browser
+   * accepts only from the host itself: a script on a sibling subdomain cannot plant a one-time value
+   * or a shared sign-in here.
+   */
+  protected trustedCookie(req: Request, name: string): string {
+    return this.getCookieOptions(req, true).secure ? `__Host-${name}` : name;
+  }
+
+  protected setTrustedCookie(req: Request, res: Response, name: string, value: string, maxAgeMs: number): void {
+    res.cookie(this.trustedCookie(req, name), value, this.hostCookie(req, maxAgeMs));
+  }
+
+  protected readTrustedCookie(req: Request, name: string): string {
+    return CoercionUtils.toString(req.cookies?.[this.trustedCookie(req, name)]);
+  }
+
+  protected clearTrustedCookie(req: Request, res: Response, name: string): void {
+    res.clearCookie(this.trustedCookie(req, name), this.hostCookie(req));
+  }
+
   protected markSeen(req: Request, res: Response): void {
     res.cookie(CircleSignInConstants.SEEN_COOKIE, '1', this.hostCookie(req));
   }

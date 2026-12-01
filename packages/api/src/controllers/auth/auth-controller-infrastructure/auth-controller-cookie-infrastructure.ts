@@ -16,9 +16,13 @@ export class AuthControllerCookieInfrastructure extends AuthControllerEmailInfra
     // it here expired the token CSRFMiddleware had just set on this very response and made the next
     // POST — a login, or a fresh install's setup — fail with 403.
     this.clearCookieVariants(res, CookieConstants.AUTH_USER, cookieOptions, false, legacyDomain);
-    // The next session on this site is offered to the circle again.
-    res.clearCookie(CircleSignInConstants.LINKED_COOKIE, { ...cookieOptions, domain: undefined });
+    this.forgetCircleLink(req, res);
     this.clearCookieVariants(res, CookieConstants.ADMIN_EXPORT_AUTH_TOKEN, cookieOptions, false, legacyDomain);
+  }
+
+  /** The session this browser holds on this site next is offered to the circle again. */
+  protected forgetCircleLink(req: Request, res: Response): void {
+    res.clearCookie(CircleSignInConstants.LINKED_COOKIE, { ...this.getCookieOptions(req, true), domain: undefined });
   }
 
   /**

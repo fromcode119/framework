@@ -100,6 +100,13 @@ describe('CircleHandoffService', () => {
     expect(await handoffs.spend(code, site, nonce)).toBeNull();
   });
 
+  it('is finished once presented anywhere wrong', async () => {
+    const { handoffs, code } = await minted();
+    await handoffs.spend(code, '2', 'someone else');
+
+    expect(await handoffs.spend(code, '2', 'browser')).toBeNull();
+  });
+
   it('refuses an expired code', async () => {
     const { tables, handoffs, code } = await minted();
     tables.of(SystemConstants.TABLE.CIRCLE_HANDOFFS)[0].expires_at = new Date(Date.now() - 1);

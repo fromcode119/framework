@@ -22,12 +22,12 @@ export class AuthControllerCircleSignIn extends AuthControllerCirclePublish {
     if (local) return local.circleSessionId ? this.backTo(req, res, returnTo) : this.publishToCircle(req, res, ctx, local, returnTo);
     this.dropEndedSession(req, res, ctx);
     if (ctx.isHub) {
-      const known = await this.circleSessions.findByToken(req.cookies?.[CircleSignInConstants.SESSION_COOKIE]);
+      const known = await this.circleSessions.findByToken(this.readTrustedCookie(req, CircleSignInConstants.SESSION_COOKIE));
       if (known) await this.signInFromCircle(req, res, ctx, known);
       return this.backTo(req, res, known && CircleSignInPaths.isSignInPage(returnTo) ? CircleSignInPaths.afterSignIn(returnTo) : returnTo);
     }
     const state = this.newNonce();
-    res.cookie(CircleSignInConstants.STATE_COOKIE, state, this.hostCookie(req, AuthControllerCircleSignIn.ROUND_MS));
+    this.setTrustedCookie(req, res, CircleSignInConstants.STATE_COOKIE, state, AuthControllerCircleSignIn.ROUND_MS);
     return res.redirect(303, await this.circleEndpoint(ctx.hub, CircleSignInConstants.ROUTES.WHO, { site: ctx.site.id, state, return: returnTo }));
   }
 
@@ -46,7 +46,7 @@ export class AuthControllerCircleSignIn extends AuthControllerCirclePublish {
     const state = CoercionUtils.toString(req.query?.state);
     if (!ctx || !asker || !state) return res.redirect(303, '/');
     const returnTo = this.returnPath(req);
-    const known = await this.circleSessions.findByToken(req.cookies?.[CircleSignInConstants.SESSION_COOKIE]);
+    const known = await this.circleSessions.findByToken(this.readTrustedCookie(req, CircleSignInConstants.SESSION_COOKIE));
     const mayCross = known && known.circleId === ctx.circleId && (await this.circleAccount(known.userId, ctx));
     if (!mayCross && ctx.settings.isCommonPage && CircleSignInPaths.isSignInPage(returnTo)) return this.useCommonPage(req, res, asker, returnTo);
     const code = mayCross
@@ -60,8 +60,8 @@ export class AuthControllerCircleSignIn extends AuthControllerCirclePublish {
     res.setHeader('Cache-Control', 'no-store');
     const returnTo = this.returnPath(req);
     const state = CoercionUtils.toString(req.query?.state);
-    const held = CoercionUtils.toString(req.cookies?.[CircleSignInConstants.STATE_COOKIE]);
-    res.clearCookie(CircleSignInConstants.STATE_COOKIE, this.hostCookie(req));
+    const held = this.readTrustedCookie(req, CircleSignInConstants.STATE_COOKIE);
+    this.clearTrustedCookie(req, res, CircleSignInConstants.STATE_COOKIE);
     // No cookie at all: this browser keeps none, and only the address can say not to ask again.
     if (!held) return res.redirect(303, `${returnTo}${returnTo.includes('?') ? '&' : '?'}${CircleSignInConstants.SKIP_PARAM}=1`);
     const ctx = await this.circleSignIn();
@@ -74,7 +74,7 @@ export class AuthControllerCircleSignIn extends AuthControllerCirclePublish {
   /** The common page is the sign-in site's own: remember who sent the visitor, and show it. */
   private useCommonPage(req: Request, res: Response, asker: TenantRecord, returnTo: string) {
     const pending = `${asker.id}|${CircleSignInPaths.afterSignIn(returnTo)}`;
-    res.cookie(CircleSignInConstants.RETURN_COOKIE, pending, this.hostCookie(req, AuthControllerCircleSignIn.RETURN_MS));
+    this.setTrustedCookie(req, res, CircleSignInConstants.RETURN_COOKIE, pending, AuthControllerCircleSignIn.RETURN_MS);
     return this.backTo(req, res, this.signInPathOnly(returnTo));
   }
 

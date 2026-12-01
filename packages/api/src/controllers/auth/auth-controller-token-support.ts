@@ -1,7 +1,7 @@
 import { AuthSessionRecordService } from '@api/controllers/auth/auth-session-record-service';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { randomBytes } from 'crypto';
-import { SystemConstants } from '@fromcode119/core';
+import { CircleSessionService, SystemConstants } from '@fromcode119/core';
 import { AuthControllerEmailVerification } from '@api/controllers/auth/auth-controller-email-verification';
 import type { IApiTokenRecord } from '@api/controllers/auth/interfaces/api-token-record.interface';
 
@@ -172,11 +172,15 @@ export class AuthControllerTokenSupport extends AuthControllerEmailVerification 
     const activeSessions = await this.db.find(SystemConstants.TABLE.SESSIONS, { where: { userId, isRevoked: false } });
 
     const sessions = activeSessions.map((row: any) => ({ row, session: AuthSessionRecordService.normalize(row, currentJti) }));
-    // The other sites of this browser's circle sign-in are the same sign-in, not other sessions.
-    const circle = String(sessions.find((entry: any) => entry.session.isCurrent)?.row?.circle_session_id ?? '');
-    const targetIds = sessions
-      .filter((entry: any) => !entry.session.isCurrent && !(circle && String(entry.row?.circle_session_id ?? '') === circle))
-      .map((entry: any) => String(entry.session.id));
+    // A circle sign-in does not survive this: whoever else holds it, or a session made from it, is one
+    // of the "others". The asking session leaves it first, and the circle learns of it again.
+    const current = sessions.find((entry: any) => entry.session.isCurrent);
+    const circle = String(current?.row?.circle_session_id ?? '');
+    if (circle) {
+      await this.db.update(SystemConstants.TABLE.SESSIONS, { id: current!.session.id }, { circleSessionId: null });
+      await new CircleSessionService(this.db).end(circle);
+    }
+    const targetIds = sessions.filter((entry: any) => !entry.session.isCurrent).map((entry: any) => String(entry.session.id));
 
     for (const id of targetIds) {
       await this.db.update(SystemConstants.TABLE.SESSIONS, { id }, { isRevoked: true, updatedAt: new Date() });

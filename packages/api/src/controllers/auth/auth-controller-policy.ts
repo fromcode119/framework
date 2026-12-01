@@ -2,7 +2,7 @@ import { InspectorAccess } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { Request, Response } from 'express';
-import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CircleSignInConstants, CookieConstants } from '@fromcode119/core';
+import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants } from '@fromcode119/core';
 import { randomUUID } from 'crypto';
 import { AuthControllerTenantSelection } from '@api/controllers/auth/auth-controller-tenant-selection';
 import { LoginTenantChoice } from '@api/controllers/auth/login-tenant-choice';
@@ -142,7 +142,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     // admin session in the other tab. A login issues its own cookie and touches no other surface.
     this.writeSessionCookie(res, sessionCookieName, token, cookieOptions);
     // A new session on this site has not been offered to the circle yet.
-    if (sessionCookieName === CookieConstants.CLIENT_AUTH_TOKEN) res.clearCookie(CircleSignInConstants.LINKED_COOKIE, { ...cookieOptions, domain: undefined, maxAge: undefined });
+    if (sessionCookieName === CookieConstants.CLIENT_AUTH_TOKEN) this.forgetCircleLink(req, res);
 
     // The token above carries the real roles; the admin is told what an inspector may SEE.
     return { token, user: InspectorAccess.presentToAdmin(userResponse), availableTenants };

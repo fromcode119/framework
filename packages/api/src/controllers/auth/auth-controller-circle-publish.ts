@@ -18,7 +18,7 @@ export class AuthControllerCirclePublish extends AuthControllerCircleSupport {
     const asker = ctx?.isHub ? ctx.sibling(CoercionUtils.toString(req.query?.site)) : null;
     if (!asker) return res.redirect(303, '/');
     const nonce = this.newNonce();
-    res.cookie(CircleSignInConstants.HELLO_COOKIE, nonce, this.hostCookie(req, AuthControllerCirclePublish.ROUND_MS));
+    this.setTrustedCookie(req, res, CircleSignInConstants.HELLO_COOKIE, nonce, AuthControllerCirclePublish.ROUND_MS);
     return res.redirect(303, await this.circleEndpoint(asker, CircleSignInConstants.ROUTES.SEND, { hello: nonce, return: this.returnPath(req) }));
   }
 
@@ -39,8 +39,8 @@ export class AuthControllerCirclePublish extends AuthControllerCircleSupport {
     const ctx = await this.circleSignIn();
     const asker = ctx?.isHub ? ctx.sibling(CoercionUtils.toString(req.query?.site)) : null;
     if (!ctx || !asker) return res.redirect(303, '/');
-    const nonce = req.cookies?.[CircleSignInConstants.HELLO_COOKIE];
-    res.clearCookie(CircleSignInConstants.HELLO_COOKIE, this.hostCookie(req));
+    const nonce = this.readTrustedCookie(req, CircleSignInConstants.HELLO_COOKIE);
+    this.clearTrustedCookie(req, res, CircleSignInConstants.HELLO_COOKIE);
     const handoff = await new CircleHandoffService(this.db).spend(req.query?.code, ctx.site.id, nonce);
     const source = handoff ? await this.sessionByTokenId(handoff.sourceTokenId) : null;
     if (source && source.userId === handoff!.userId && (await this.circleAccount(source.userId, ctx))) {
@@ -65,7 +65,7 @@ export class AuthControllerCirclePublish extends AuthControllerCircleSupport {
    * account's shared sign-in in this browser ends first: a browser is one person across the circle.
    */
   private async joinCircle(req: Request, res: Response, ctx: CircleSignIn, source: CircleLocalSession): Promise<void> {
-    let session: CircleSession | null = await this.circleSessions.findByToken(req.cookies?.[CircleSignInConstants.SESSION_COOKIE]);
+    let session: CircleSession | null = await this.circleSessions.findByToken(this.readTrustedCookie(req, CircleSignInConstants.SESSION_COOKIE));
     if (session && (session.userId !== source.userId || session.circleId !== ctx.circleId)) {
       await this.circleSessions.end(session.id);
       session = null;
@@ -73,7 +73,7 @@ export class AuthControllerCirclePublish extends AuthControllerCircleSupport {
     if (!session) {
       const opened = await this.circleSessions.open(ctx.circleId, source.userId, source.expiresAt);
       session = opened.session;
-      res.cookie(CircleSignInConstants.SESSION_COOKIE, opened.token, this.hostCookie(req, source.expiresAt.getTime() - Date.now()));
+      this.setTrustedCookie(req, res, CircleSignInConstants.SESSION_COOKIE, opened.token, source.expiresAt.getTime() - Date.now());
     }
     await this.circleSessions.link(session, source.tokenId);
     await this.circleSessions.extend(session, source.expiresAt);
@@ -83,7 +83,7 @@ export class AuthControllerCirclePublish extends AuthControllerCircleSupport {
   private async leaveSignInSite(req: Request, res: Response, ctx: CircleSignIn, site: TenantRecord, returnTo: string) {
     const pending = this.pendingReturn(req, ctx);
     if (pending) {
-      res.clearCookie(CircleSignInConstants.RETURN_COOKIE, this.hostCookie(req));
+      this.clearTrustedCookie(req, res, CircleSignInConstants.RETURN_COOKIE);
       return res.redirect(303, await this.circleEndpoint(pending.site, CircleSignInConstants.ROUTES.GO, { return: pending.path }));
     }
     if (site.id === ctx.site.id) return this.backTo(req, res, returnTo);
@@ -91,7 +91,7 @@ export class AuthControllerCirclePublish extends AuthControllerCircleSupport {
   }
 
   private pendingReturn(req: Request, ctx: CircleSignIn): { site: TenantRecord; path: string } | null {
-    const [siteId, path] = CoercionUtils.toString(req.cookies?.[CircleSignInConstants.RETURN_COOKIE]).split('|');
+    const [siteId, path] = this.readTrustedCookie(req, CircleSignInConstants.RETURN_COOKIE).split('|');
     const site = ctx.sibling(siteId ?? '');
     const local = LocalPathUtils.safe(path);
     return site && local ? { site, path: local } : null;

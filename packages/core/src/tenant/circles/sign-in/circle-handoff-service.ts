@@ -40,15 +40,17 @@ export class CircleHandoffService {
     const nonceHash = SitePreviewToken.hash(nonce);
     if (!codeHash || !nonceHash) return null;
     const row = await this.db.findOne(SystemConstants.TABLE.CIRCLE_HANDOFFS, { code_hash: codeHash });
-    if (!row || CoercionUtils.toString(row.site_id) !== siteId || CoercionUtils.toString(row.nonce_hash) !== nonceHash) return null;
-    if (new Date(row.expires_at as string) <= new Date()) return null;
+    if (!row) return null;
     // The unspent state is part of the filter: of two requests carrying one code, one updates a row.
     const spent = await this.db.update(
       SystemConstants.TABLE.CIRCLE_HANDOFFS,
       { id: row.id, state: CircleHandoffService.ISSUED },
       { state: CircleHandoffService.SPENT },
     );
-    return spent ? CircleHandoff.from(row) : null;
+    // Spent by being presented, accepted or not: a code that arrived anywhere wrong is finished.
+    const accepted = Boolean(spent) && CoercionUtils.toString(row.site_id) === siteId
+      && CoercionUtils.toString(row.nonce_hash) === nonceHash && new Date(row.expires_at as string) > new Date();
+    return accepted ? CircleHandoff.from(row) : null;
   }
 
   private async prune(): Promise<void> {

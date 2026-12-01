@@ -215,6 +215,7 @@ export class AuthControllerAccount extends AuthControllerSession {
 
     if (revokeOtherSessions !== false) {
       await this.revokeOtherSessionsForUser(userId, String(req.user?.jti || ''));
+      this.forgetCircleLink(req, res);
     }
 
     await this.manager.writeLog(
