@@ -70,6 +70,12 @@ export interface IPluginManifest {
    * an operator approves, and a request to any other host is refused (`PluginNetworkDeclaration`).
    */
   network?: IPluginNetworkDeclaration;
+  /**
+   * Short root addresses this plugin answers on every host of a site (`["r"]`: `https://shop.com/r/x`
+   * reaches the plugin's own `/r/x` route). One or two lowercase letters; the first plugin to claim a
+   * segment keeps it. Build the address with `context.tenants.shortUrl('/r/x')` — see ExtensionShortPaths.
+   */
+  shortPaths?: string[];
   /** Public GET routes the framework answers from the plugin's own records — see IPluginReadRoute. */
   readRoutes?: IPluginReadRoute[];
   

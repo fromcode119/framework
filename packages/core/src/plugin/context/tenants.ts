@@ -76,6 +76,9 @@ export class TenantsContextProxy {
        */
       apiUrl: async (apiPath: string): Promise<string> => SiteBaseUrl.apiUrlForCurrentSite(apiPath),
 
+      /** The absolute address of a short root path this plugin claims in `shortPaths` (`/r/<code>`). */
+      shortUrl: async (path: string): Promise<string> => SiteBaseUrl.shortUrlForCurrentSite(path),
+
       /**
        * Whether this deployment serves more than one site.
        *

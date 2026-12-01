@@ -109,6 +109,16 @@ export class SiteBaseUrl {
     return ApplicationUrlUtils.joinApiPath(platform, shared ? apiPath : SiteBaseUrl.atApiRoot(apiPath));
   }
 
+  /**
+   * The absolute address of a short root path an extension claims (`/r/<code>`, ExtensionShortPaths) —
+   * on the same origin `apiUrlForCurrentSite` would use, because that is the host the gateway hands to
+   * the api for this site. '' when no api address is declared.
+   */
+  static async shortUrlForCurrentSite(path: string): Promise<string> {
+    const origin = SiteBaseUrl.originOf(await SiteBaseUrl.apiUrlForCurrentSite('/'));
+    return origin ? ApplicationUrlUtils.joinApiPath(origin, path) : '';
+  }
+
   /** The first host the site declares for the api, or '' — the primary-host fallback is not one. */
   private static async declaredApiHost(tenantId: string): Promise<string> {
     if (!TenantMode.isEnabled() || !tenantId || !SiteBaseUrl.database) return '';
