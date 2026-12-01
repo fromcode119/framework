@@ -12,6 +12,7 @@ describe('PluginOpenRoutes', () => {
     expect(PluginOpenRoutes.isOpen('GET', `${base}/shortener/go/Ab12_x`)).toBe(true);
     expect(PluginOpenRoutes.isOpen('get', `${base}/SHORTENER/go/Ab12?utm=1`)).toBe(true);
     expect(PluginOpenRoutes.isOpen('GET', `${base}/shortener/go/Ab12/`)).toBe(true);
+    expect(PluginOpenRoutes.isOpen('HEAD', `${base}/shortener/go/Ab12_x`)).toBe(true);
   });
 
   it('opens nothing beside it: another method, a longer or shorter path, another plugin, another base', () => {

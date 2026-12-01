@@ -45,6 +45,7 @@ describe('SiteVisibilityGate', () => {
     const base = ApiPathUtils.pluginPath('').replace(/\/+$/, '');
     const gate = new SiteVisibilityGate(new FakeDb());
     expect(await gate.allows(site('private'), request({ method: 'GET', path: `${base}/shortener/go/Ab12`, originalUrl: `${base}/shortener/go/Ab12?x=1` }))).toBe(true);
+    expect(await gate.allows(site('private'), request({ method: 'HEAD', path: `${base}/shortener/go/Ab12`, originalUrl: `${base}/shortener/go/Ab12` }))).toBe(true);
     expect(await gate.allows(site('private'), request({ method: 'GET', path: `${base}/shortener/stats`, originalUrl: `${base}/shortener/stats` }))).toBe(false);
     expect(await gate.allows(site('private'), request({ method: 'POST', path: `${base}/shortener/go/Ab12`, originalUrl: `${base}/shortener/go/Ab12` }))).toBe(false);
   });

@@ -29,9 +29,14 @@ export class PluginOpenRoutes {
     PluginOpenRoutes.routes.set(fullPath.toLowerCase(), PluginOpenRoutes.pattern(fullPath));
   }
 
-  /** Whether this request addresses a declared route: a GET to `<plugins base>/<slug>/<path>`. */
+  /**
+   * Whether this request addresses a declared route: a GET to `<plugins base>/<slug>/<path>`, or a HEAD —
+   * the same read without its body, which an app or a link check sends before opening the link. Refusing
+   * it answered "site not open" for a link that opens fine.
+   */
   static isOpen(method: string, rawPath: string): boolean {
-    if (String(method || '').toUpperCase() !== 'GET' || PluginOpenRoutes.routes.size === 0) return false;
+    const verb = String(method || '').toUpperCase();
+    if ((verb !== 'GET' && verb !== 'HEAD') || PluginOpenRoutes.routes.size === 0) return false;
     const base = ApiPathUtils.pluginPath('').replace(/\/+$/, '').toLowerCase();
     const path = String(rawPath || '').split('?')[0].toLowerCase();
     if (!path.startsWith(`${base}/`)) return false;
