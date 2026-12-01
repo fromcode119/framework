@@ -1,3 +1,4 @@
+import { AccountIsolationSql } from '@database/dialects/postgres/tenant/account-isolation-sql';
 import { TenantIsolationSql } from '@database/dialects/postgres/tenant/tenant-isolation-sql';
 import { TenantOwnershipSql } from '@database/dialects/postgres/tenant/tenant-ownership-sql';
 import { PostgresTenantOwnerKey } from '@database/dialects/postgres/tenant/tenant-owner-key';
@@ -25,6 +26,11 @@ export class PostgresTenantIsolation implements ITenantIsolation {
   private verifier: Promise<void> | null = null;
 
   constructor(private readonly run: ISqlRunner) {}
+
+  async isolateAccounts(): Promise<void> {
+    await this.ensureVerifier();
+    await this.runAll(AccountIsolationSql.statements());
+  }
 
   async addTenantColumn(table: string): Promise<void> {
     await this.runAll(TenantIsolationSql.columnStatementsFor(table));

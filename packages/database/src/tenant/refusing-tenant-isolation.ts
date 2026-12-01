@@ -18,6 +18,10 @@ import type { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-s
 export class RefusingTenantIsolation implements ITenantIsolation {
   constructor(private readonly driver: string) {}
 
+  async isolateAccounts(): Promise<void> {
+    return this.refuse('isolate', 'users');
+  }
+
   async addTenantColumn(table: string): Promise<void> {
     return this.refuse('add the ownership column to', table);
   }

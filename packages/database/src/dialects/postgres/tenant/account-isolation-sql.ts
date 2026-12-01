@@ -2,7 +2,7 @@
  * The Postgres half of account scopes: uniqueness per scope, the default a new account gets, and the
  * row-level policy that keeps a site's connection to the accounts that belong on that site.
  */
-export class AccountScopeSql {
+export class AccountIsolationSql {
   static statements(): string[] {
     const mine = 'account_scope = (SELECT fc_account_scope())';
     const consoleHere = "account_scope = 'console' AND (is_platform_admin OR EXISTS (SELECT 1 FROM _system_tenant_memberships m "

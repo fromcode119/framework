@@ -18,6 +18,13 @@ import type { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rule
  */
 export interface ITenantIsolation {
   /**
+   * Keeps accounts apart by scope: an email and a username become unique within the account's scope
+   * instead of across the platform, and a site's connection sees only the accounts that belong on that
+   * site. Idempotent.
+   */
+  isolateAccounts(): Promise<void>;
+
+  /**
    * The ownership column and its index — the half that is safe on a deployment with no tenants.
    *
    * Adoption needs this separately: it stamps every table that HAS the column, but on a deployment

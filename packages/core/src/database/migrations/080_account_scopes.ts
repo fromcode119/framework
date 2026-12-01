@@ -3,7 +3,6 @@ import { PortableColumnTypes } from '@core/database/helpers/portable-column-type
 import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { AccountScopePlan } from '@core/tenant/accounts/account-scope-plan';
 import { AccountScopeStore } from '@core/tenant/accounts/account-scope-store';
-import { AccountScopeSql } from '@core/tenant/accounts/account-scope-sql';
 import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
@@ -30,8 +29,8 @@ export class AccountScopesMigration extends BaseMigration {
       // Emails were unique across the platform until now, so no move can clash.
       await store.apply(AccountScopePlan.for(await store.accounts(), scopes).moves);
     }
-    // MySQL and SQLite hold one site, where every account is the console's and the old rule is the same rule.
-    if (db.dialect !== 'postgres') return;
-    for (const statement of AccountScopeSql.statements()) await db.execute(Sql.raw(statement));
+    // A driver without tenant isolation holds one site, where every account is the console's and the old
+    // rule is the same rule.
+    if (db.supportsTenantIsolation()) await db.tenantIsolation.isolateAccounts();
   }
 }
