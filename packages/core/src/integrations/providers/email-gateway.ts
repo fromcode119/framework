@@ -40,10 +40,25 @@ export class EmailGateway {
     if (!host) return null;
     // "Sign in as the SMTP account": the mailbox that sends is the one the bounces come back to.
     const auth = input?.auth && typeof input.auth === 'object' ? input.auth : {};
-    const sender = input?.bounceUseSender === true || input?.bounceUseSender === 'true';
+    // Only to a host of the SMTP server's own domain (smtp.gmail.com → imap.gmail.com): pointing the IMAP
+    // host elsewhere must never hand that server the sending account's password.
+    const sender = (input?.bounceUseSender === true || input?.bounceUseSender === 'true') && EmailGateway.sameDomain(host, String(input?.host || ''));
     const user = sender ? input?.user ?? auth.user : input?.bounceUser;
     const password = sender ? input?.pass ?? auth.pass : input?.bouncePass;
     return { host, port: Number(input?.bouncePort) || 0, user: String(user || '').trim(), password: String(password || '') };
+  }
+
+  private static readonly SECOND_LEVEL = new Set(['co', 'com', 'net', 'org', 'ac', 'gov', 'edu']);
+
+  /** Two hosts share a registrable domain: the last two labels, or three under a country's `co.uk`-style level. */
+  private static sameDomain(a: string, b: string): boolean {
+    const domain = (host: string): string => {
+      const labels = host.trim().toLowerCase().replace(/\.$/, '').split('.').filter(Boolean);
+      const country = labels.length > 2 && labels[labels.length - 1].length === 2 && EmailGateway.SECOND_LEVEL.has(labels[labels.length - 2]);
+      const keep = country ? 3 : 2;
+      return labels.length >= keep ? labels.slice(-keep).join('.') : '';
+    };
+    return domain(a) !== '' && domain(a) === domain(b);
   }
 
   static resolveEmailFromEnv() {

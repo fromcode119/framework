@@ -165,4 +165,12 @@ describe('EmailIntegrationDefinition', () => {
     expect(EmailGateway.bounceOf(config)?.user).toBe('bounces@example.com');
     expect(EmailGateway.bounceOf(config)?.password).toBe('other');
   });
+
+  it('never hands the SMTP password to a bounce host of another domain', () => {
+    const config = { host: 'smtp.gmail.com', user: 'shop@gmail.com', pass: 'app-secret', bounceHost: 'imap.attacker.example', bouncePort: 993, bounceUseSender: true };
+    expect(EmailGateway.bounceOf(config)?.password).toBe('');
+    expect(EmailGateway.bounceOf({ ...config, bounceHost: 'imap.gmail.com' })?.password).toBe('app-secret');
+    expect(EmailGateway.bounceOf({ ...config, host: 'smtp.abv.bg', bounceHost: 'imap.abv.bg' })?.password).toBe('app-secret');
+    expect(EmailGateway.bounceOf({ ...config, host: 'smtp.shop.co.uk', bounceHost: 'imap.other.co.uk' })?.password).toBe('');
+  });
 });
