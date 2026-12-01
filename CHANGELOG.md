@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.683] - 2026-12-01
+
+### Added
+
+- **gateway**: short root addresses an extension claims ([#1723](https://github.com/fromcode119/framework/pull/1723))
+
+### Fixed
+
+- **admin**: send untouched read-only fields back as stored ([#1719](https://github.com/fromcode119/framework/pull/1719))
+
+### Changed
+
+- Confirm an account's email by hand ([#1722](https://github.com/fromcode119/framework/pull/1722))
+
 ## [0.2.682] - 2026-12-01
 
 ### Fixed
