@@ -32,7 +32,7 @@ export class PendingSiteSeedsBoot {
     const registry = new TenantRegistryService(db, TenantResolverService.shared(manager.db));
     const owing: string[] = [];
     for (const tenant of await registry.list()) {
-      if (!tenant.isWorkspace && await pending.isOwed(tenant.id)) owing.push(tenant.id);
+      if (await pending.isOwed(tenant.id)) owing.push(tenant.id);
     }
     if (!owing.length) return;
 

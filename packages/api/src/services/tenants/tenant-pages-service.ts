@@ -73,7 +73,8 @@ export class TenantPagesService {
 
   /**
    * Create the default pages of the plugins this site runs (/shop, /login, /account, …) INSIDE the
-   * site's tenant scope. A site created without this had no pages at all: every storefront route but
+   * site's tenant scope, after its plugins' seed data. A workspace gets the seed data only: it has no
+   * storefront, so no theme content and no pages. A site created without this had no pages at all: every storefront route but
    * the home page was a 404. Runs at creation and on demand (`POST /:id/pages`), so a site that gained
    * a plugin later can catch up; existing pages are matched, never duplicated.
    *
@@ -128,7 +129,9 @@ export class TenantPagesService {
         } catch (error: any) {
           warnings.push(`Plugin seeds: ${error?.message || error}`);
         }
-        await this.manager.materializeDefaultPages();
+        // A workspace's domain serves the console, so it gets no storefront pages; its plugins' seed
+        // data above is still its own (a workspace starts with what its plugins declare, like any site).
+        if (!tenant.isWorkspace) await this.manager.materializeDefaultPages();
       }));
     const pages = await this.manager.db.withTenant(tenant.id, () => this.countPages());
     return { pages, themeSeeded, themeSeedReason, warnings };

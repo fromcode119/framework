@@ -77,4 +77,15 @@ describe('theme seed runs only for a new site', () => {
     expect(themeManager.seedThemeForCurrentSite).not.toHaveBeenCalled();
     expect(result.themeSeedReason).toBe('the site has no active theme');
   });
+
+  it('a new workspace gets its plugins\' seed data, and no theme content or pages', async () => {
+    const { pages, themeManager, manager } = service();
+    vi.spyOn(TenantThemeAccess, 'choiceForAsync').mockResolvedValue({ activeSlug: '' } as any);
+    (pages as any).lookup.requireTenant.mockResolvedValue({ id: 'site-w', isWorkspace: true });
+    const result = await pages.materializePages('site-w', { seedTheme: true });
+    expect(manager.runPluginSeedsForCurrentSite).toHaveBeenCalled();
+    expect(manager.materializeDefaultPages).not.toHaveBeenCalled();
+    expect(themeManager.seedThemeForCurrentSite).not.toHaveBeenCalled();
+    expect(result.themeSeedReason).toBe('a workspace has no storefront theme');
+  });
 });
