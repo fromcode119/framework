@@ -170,6 +170,7 @@ export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.cons
 export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
 export { AppPathConstants } from '@core/constants/app-path.constants';
 export { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
+export { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';
 export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
@@ -458,6 +459,7 @@ export { CatalogContributionScope } from '@core/marketplace/catalog-contribution
 export { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 export { WorkspaceSale } from '@core/tenant/workspace-sale';
 export { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
+export { WorkspaceConsoleHandoff } from '@core/tenant/workspace-console-handoff';
 export type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 export { TenantImportIdentity } from '@core/tenant/provisioning/tenant-import-identity';
 export { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';

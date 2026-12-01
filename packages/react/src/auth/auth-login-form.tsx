@@ -1,4 +1,5 @@
 import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { Platform } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
@@ -51,13 +52,29 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
         this.session.storeSession(data.user);
         // Stays "Signing in…" until the next page replaces this one: clearing it here showed the idle
         // button again while a slow account page was still loading, which read as a login that did nothing.
-        this.navigateAfterAuth();
+        await this.openWorkspaceOrContinue();
         return;
       }
       throw new Error(data?.message || this.tr('auth.login.failed', 'Incorrect email or password.'));
     } catch (error: any) {
       this.setState({ loading: false, error: this.errorMessage(error, this.tr('auth.login.failed', 'Incorrect email or password.')) });
     }
+  }
+
+  /**
+   * A sign-in with no page asked for, on a site that sold this account a workspace, opens that workspace's
+   * console (it lives on its own address, so the server hands over a one-time key). Otherwise, or when that
+   * answer fails, the usual next page: being signed in here never depends on the console.
+   */
+  private async openWorkspaceOrContinue(): Promise<void> {
+    if (!this.requestedNext) {
+      const url = await this.systemAuth.workspaceConsole({ silent: true, noDedupe: true }).then((data: any) => String(data?.url || ''), () => '');
+      if (url && Platform.isBrowser) {
+        window.location.assign(url);
+        return;
+      }
+    }
+    this.navigateAfterAuth();
   }
 
   private switchTo(mode: AuthMode, event: ReactMouseEvent): void {

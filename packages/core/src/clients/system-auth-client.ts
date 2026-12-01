@@ -104,6 +104,11 @@ export class SystemAuthClient {
     return this.requester.delete(SystemApiPaths.ALL.AUTH.TWO_FACTOR_DISABLE, options);
   }
 
+  /** Signed in on a site that sold this account a workspace: `{ url }` opens its console without a second sign-in, `''` when there is none. */
+  workspaceConsole(options?: any): Promise<any> {
+    return this.requester.post(SystemApiPaths.ALL.AUTH.WORKSPACE_CONSOLE, {}, options);
+  }
+
   logout(options?: any): Promise<any> {
     return this.requester.post(SystemApiPaths.ALL.AUTH.LOGOUT, {}, options);
   }

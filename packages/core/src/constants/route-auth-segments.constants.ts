@@ -54,6 +54,7 @@ export class RouteAuthSegments {
   SSO_CALLBACK: '/sso/:provider/callback',
   /** Public: a sign-in link from an email (`context.users.issueSignInLink`) — signs the visitor in and redirects. */
   SIGN_IN_LINK: '/sign-in-link',
+  WORKSPACE_CONSOLE: '/workspace-console', WORKSPACE_CONSOLE_ENTER: '/workspace-console/enter', // WorkspaceConsoleHandoff
   SECURITY: '/security',
   PROFILE: '/profile',
   ME_PERSON: '/me/person',

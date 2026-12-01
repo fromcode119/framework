@@ -198,7 +198,7 @@ export class ServerMiddlewareSetup {
     // `isAdminRequestContext` reads exactly that. Without this it routed to whatever site the
     // operator's session was inside, the token failed its tenant check against the wrong site, and
     // the operator was silently redirected to the holding page. Found on the first real click.
-    if (RequestSurfaceUtils.isAdminRequestContext(req) && !PublicSystemRouteUtils.isSitePreviewExchangePath(String(req.path || ''))) {
+    if (RequestSurfaceUtils.isAdminRequestContext(req) && !PublicSystemRouteUtils.resolvesConsoleByHost(req)) {
       this.runAdminTenant(req, res, locale, next);
       return;
     }

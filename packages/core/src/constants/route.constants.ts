@@ -50,6 +50,7 @@ export class RouteConstants {
     RouteConstants.SEGMENTS.SSO_START,
     RouteConstants.SEGMENTS.SSO_CALLBACK,
     RouteConstants.SEGMENTS.SIGN_IN_LINK,
+    RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_ENTER,
     RouteConstants.SEGMENTS.LOGIN,
     RouteConstants.SEGMENTS.LOGOUT,
     RouteConstants.SEGMENTS.HOST_INFO,

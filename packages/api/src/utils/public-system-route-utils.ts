@@ -1,4 +1,4 @@
-import { PublicRouteConstants } from '@fromcode119/core';
+import { PlatformHandoffReturnUtils, PublicRouteConstants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 
 export class PublicSystemRouteUtils {
@@ -44,6 +44,15 @@ export class PublicSystemRouteUtils {
   static isSitePreviewExchangePath(path: string): boolean {
     const prefixes = ApiConfig.getInstance().prefixes;
     return String(path || '').startsWith(`${prefixes.API}${PublicSystemRouteUtils.SITE_PREVIEW_EXCHANGE_PREFIX}`);
+  }
+
+  /**
+   * Console traffic that must find its site by the HOST, not by the session: the preview exchange (a
+   * navigation from the console to a site) and the workspace-console entry (a navigation into a console
+   * by someone with no session there yet). Each carries a key that is checked against the site it lands on.
+   */
+  static resolvesConsoleByHost(req: { path?: unknown; method?: unknown; originalUrl?: unknown; url?: unknown }): boolean {
+    return PublicSystemRouteUtils.isSitePreviewExchangePath(String(req.path || '')) || PlatformHandoffReturnUtils.isWorkspaceConsoleEntry(req);
   }
 
   static isPluginAssetPath(path: string): boolean {

@@ -35,6 +35,27 @@ describe('AuthLoginForm', () => {
     vi.restoreAllMocks();
   });
 
+  it('opens the console of a workspace this site sold the account, else the account page', async () => {
+    const assign = vi.fn();
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, assign } as any);
+    const signedIn = { token: 't', user: { id: '1', email: 'a@example.com' } };
+    const console = 'https://mine.example.test/api/v1/auth/workspace-console/enter?token=k';
+    mount({ post: vi.fn(async (path: string) => (path.includes('workspace-console') ? { url: console } : signedIn)) });
+    submit();
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(console));
+    vi.restoreAllMocks();
+  });
+
+  it('goes to the account page when the site sold no workspace or the hand-over fails', async () => {
+    const assign = vi.fn();
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, assign } as any);
+    const signedIn = { token: 't', user: { id: '1', email: 'a@example.com' } };
+    mount({ post: vi.fn(async (path: string) => { if (path.includes('workspace-console')) throw new Error('down'); return signedIn; }) });
+    submit();
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/account'));
+    vi.restoreAllMocks();
+  });
+
   it('returns to the idle button and shows why when the sign-in is refused', async () => {
     mount({ post: vi.fn(async () => { throw Object.assign(new Error('Invalid email or password'), { statusCode: 401 }); }) });
     submit();
