@@ -87,6 +87,8 @@ export class SystemApiPaths {
       SSO_START: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SSO_START),
       SSO_CALLBACK: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SSO_CALLBACK),
       SIGN_IN_LINK: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SIGN_IN_LINK),
+      WORKSPACE_CONSOLE: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.WORKSPACE_CONSOLE),
+      WORKSPACE_CONSOLE_ENTER: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.WORKSPACE_CONSOLE_ENTER),
       SESSIONS: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS),
       MY_SESSIONS: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_ME),
       REVOKE_SESSION: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_ID_REVOKE),

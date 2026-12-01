@@ -45,6 +45,18 @@ describe('RequestSurfaceUtils', () => {
     expect(RequestSurfaceUtils.isAdminRequestContext({ originalUrl: '/api/v1/plugins/sigma/done?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(true);
   });
 
+  it('the hand-over from a selling site into a workspace console is the console', () => {
+    const enter = { originalUrl: '/api/v1/auth/workspace-console/enter?token=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', headers: { referer: 'https://seller.example/' } };
+    expect(RequestSurfaceUtils.isAdminRequestContext(enter)).toBe(true);
+    expect(RequestSurfaceUtils.isFrontendRequestContext(enter)).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/auth/workspace-console/enter?token=short' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ method: 'POST', originalUrl: '/api/auth/workspace-console/enter?token=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/auth/sign-in-link?token=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' })).toBe(false);
+    // With no session yet only the host can name the workspace, so the entry is found by host.
+    expect(PlatformHandoffReturnUtils.isWorkspaceConsoleEntry(enter)).toBe(true);
+    expect(PlatformHandoffReturnUtils.isWorkspaceConsoleEntry({ originalUrl: '/api/plugins/sigma/done?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(false);
+  });
+
   it('a handoff parameter outside a plugin route, or an empty one, marks nothing', () => {
     expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/connection/complete' })).toBe(false);
     expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/complete?handoff=' })).toBe(false);

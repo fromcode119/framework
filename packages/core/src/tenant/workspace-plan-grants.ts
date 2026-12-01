@@ -21,16 +21,24 @@ export class WorkspacePlanGrants {
     const seller = CoercionUtils.toString(sellerSiteId).trim();
     const owner = CoercionUtils.toString(userId).trim();
     if (!seller || !owner) return 0;
+    const workspaces = await this.soldTo(seller, owner);
+    for (const workspaceId of workspaces) await WorkspaceSale.writePlan(this.db, workspaceId, WorkspacePlanGrants.clean(grant));
+    return workspaces.length;
+  }
+
+  /** The workspaces this site sold this account that the account is still an active member of. */
+  async soldTo(sellerSiteId: string, userId: string): Promise<string[]> {
+    const seller = CoercionUtils.toString(sellerSiteId).trim();
+    const owner = CoercionUtils.toString(userId).trim();
+    if (!seller || !owner) return [];
     const memberships = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: owner } }));
-    let granted = 0;
+    const sold: string[] = [];
     for (const membership of (memberships ?? []).map((row: any) => TenantMembership.from(row))) {
       if (!membership.isActive || membership.tenantId === seller) continue;
       const sale = await WorkspaceSale.read(this.db, membership.tenantId);
-      if (!sale || sale.sellerSiteId !== seller || sale.ownerUserId !== owner) continue;
-      await WorkspaceSale.writePlan(this.db, membership.tenantId, WorkspacePlanGrants.clean(grant));
-      granted++;
+      if (sale && sale.sellerSiteId === seller && sale.ownerUserId === owner) sold.push(membership.tenantId);
     }
-    return granted;
+    return sold;
   }
 
   /**

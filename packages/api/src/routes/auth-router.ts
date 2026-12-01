@@ -71,6 +71,9 @@ export class AuthRouter extends BaseRouter {
     this.get(RouteConstants.SEGMENTS.SSO_CALLBACK, this.controller.ssoCallback);
     // A sign-in link a plugin emailed: public, the visitor is signing in.
     this.get(RouteConstants.SEGMENTS.SIGN_IN_LINK, this.controller.signInWithLink);
+    // Signed in on the site that sold a workspace: a key into that workspace's console, spent on its own host.
+    this.post(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), this.controller.workspaceConsole);
+    this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_ENTER, this.controller.enterConsole);
     
     // Login/logout
     this.post(RouteConstants.SEGMENTS.LOGIN, this.controller.login);

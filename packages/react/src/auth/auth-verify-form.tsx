@@ -96,13 +96,13 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
       );
     }
     if (status === AuthVerifyStatus.VERIFIED && this.state.workspaceUrl) {
-      // The sign-up created the person's own workspace: its console is where they go next, and they
-      // sign in there with the same email and password.
+      // The sign-up created the person's own workspace. Signing in on this site opens its console
+      // directly (the login form asks for the hand-over), so there is one sign-in, not one per address.
       return (
         <div className="fc-auth__card">
           <h1 className="fc-auth__title">{this.tr('auth.verify.workspaceTitle', 'Your space is ready')}</h1>
-          <div className="fc-auth__notice">{this.tr('auth.verify.workspaceBody', 'Your email is confirmed. Open your space and sign in with the same email and password.')}</div>
-          <a href={this.state.workspaceUrl} className="fc-auth__button">{this.tr('auth.verify.workspaceOpen', 'Open your space')}</a>
+          <div className="fc-auth__notice">{this.tr('auth.verify.workspaceBody', 'Your email is confirmed. Sign in here once and your space opens.')}</div>
+          <a href={this.loginHref} className="fc-auth__button" onClick={(event) => this.goToLogin(event)}>{this.tr('auth.verify.workspaceOpen', 'Sign in and open your space')}</a>
         </div>
       );
     }

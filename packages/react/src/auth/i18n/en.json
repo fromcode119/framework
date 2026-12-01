@@ -121,8 +121,8 @@
       "resent": "If an account with this email exists, we sent a new confirmation link.",
       "alreadyVerified": "This email is already confirmed. You can sign in.",
       "workspaceTitle": "Your space is ready",
-      "workspaceBody": "Your email is confirmed. Open your space and sign in with the same email and password.",
-      "workspaceOpen": "Open your space"
+      "workspaceBody": "Your email is confirmed. Sign in here once and your space opens.",
+      "workspaceOpen": "Sign in and open your space"
     }
   }
 }

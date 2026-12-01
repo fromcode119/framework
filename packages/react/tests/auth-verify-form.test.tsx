@@ -33,6 +33,13 @@ describe('AuthVerifyForm', () => {
     expect(screen.queryByText('Изпрати нова връзка')).toBeNull();
   });
 
+  it('sends a person whose sign-up made a workspace to ONE sign-in here, not to a second one there', async () => {
+    window.history.replaceState({}, '', '/verify-email?token=tok-ws');
+    mount({ post: vi.fn(async () => ({ success: true, workspace: { url: 'https://mine.example.test/' } })) });
+    const link = await screen.findByRole('link', { name: 'Влез и отвори пространството си' });
+    expect(link.getAttribute('href')).toBe('/login');
+  });
+
   it('explains a refused link in the page language and offers a new one', async () => {
     window.history.replaceState({}, '', '/verify-email?token=tok-old');
     const refused = Object.assign(new Error('Verification link has expired. Please request a new one.'), {
