@@ -2,6 +2,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { CircleAdminRecord } from '@/lib/tenants/circle-admin-record';
 import { CircleRecord } from '@/lib/tenants/circle-record';
+import type { CircleDraft } from '@/lib/tenants/circle-draft';
 
 /** The admin's client for `/system/admin/circles`. Platform-admin calls only. */
 export class CirclesClient {
@@ -11,7 +12,7 @@ export class CirclesClient {
   }
 
   /** Creates the circle when `id` is empty, changes it otherwise. */
-  static async save(id: string, input: { name: string; siteIds: string[] }): Promise<CircleRecord> {
+  static async save(id: string, input: CircleDraft): Promise<CircleRecord> {
     return CircleRecord.from(id
       ? await AdminApi.patch(AdminConstants.ENDPOINTS.SYSTEM.CIRCLE(id), input)
       : await AdminApi.post(AdminConstants.ENDPOINTS.SYSTEM.CIRCLES, input));

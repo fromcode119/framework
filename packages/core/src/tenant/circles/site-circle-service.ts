@@ -7,6 +7,8 @@ import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { AccountScopePlan } from '@core/tenant/accounts/account-scope-plan';
 import { AccountScopeStore } from '@core/tenant/accounts/account-scope-store';
 import { SiteCircleError } from '@core/tenant/circles/site-circle-error';
+import { CircleSessionService } from '@core/tenant/circles/sign-in/circle-session-service';
+import { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
 import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 import type { TenantRecord } from '@core/tenant/tenant-record';
 
@@ -22,6 +24,7 @@ export class SiteCircleService {
     private readonly tenants: TenantRegistryService,
     private readonly accounts: AccountScopeStore = new AccountScopeStore(db),
     readonly admins: CircleAdminService = new CircleAdminService(db, tenants),
+    private readonly sessions: CircleSessionService = new CircleSessionService(db),
   ) {}
 
   async list(): Promise<SiteCircle[]> {
@@ -29,26 +32,29 @@ export class SiteCircleService {
     const sites = await this.tenants.list();
     return (rows ?? []).map((row) => {
       const id = CoercionUtils.toString(row.id);
-      return new SiteCircle(id, CoercionUtils.toString(row.name), sites.filter((site) => site.circleId === id).map((site) => site.id));
+      const siteIds = sites.filter((site) => site.circleId === id).map((site) => site.id);
+      return new SiteCircle(id, CoercionUtils.toString(row.name), siteIds, CircleSignInSettings.fromRow(row, siteIds));
     });
   }
 
   async create(input: Record<string, unknown>): Promise<SiteCircle> {
     const id = randomUUID();
     const { name, sites } = await this.validate(id, input);
+    const signIn = CircleSignInSettings.fromInput(input, CircleSignInSettings.fromRow({}, []), sites.map((site) => site.id));
     const accounts = await this.planAccounts(id, sites);
-    await this.db.insert(SystemConstants.TABLE.SITE_CIRCLES, { id, name, created_at: new Date(), updated_at: new Date() });
+    await this.db.insert(SystemConstants.TABLE.SITE_CIRCLES, { id, name, ...signIn.toRow(), created_at: new Date(), updated_at: new Date() });
     await this.assign(id, sites);
     await this.accounts.apply(accounts.moves);
     return this.require(id);
   }
 
   async update(id: string, input: Record<string, unknown>): Promise<SiteCircle> {
-    await this.require(id);
+    const circle = await this.require(id);
     const { name, sites } = await this.validate(id, input);
+    const signIn = CircleSignInSettings.fromInput(input, circle.signIn, sites.map((site) => site.id));
     const accounts = await this.planAccounts(id, sites);
     await this.admins.ensureMayJoinSites(id, sites.map((site) => site.id));
-    await this.db.update(SystemConstants.TABLE.SITE_CIRCLES, { id }, { name, updated_at: new Date() });
+    await this.db.update(SystemConstants.TABLE.SITE_CIRCLES, { id }, { name, ...signIn.toRow(), updated_at: new Date() });
     await this.assign(id, sites);
     await this.accounts.apply(accounts.moves);
     await this.admins.sync(id);
@@ -60,6 +66,7 @@ export class SiteCircleService {
     const circle = await this.require(id);
     const accounts = await this.planAccounts(id, []);
     await this.admins.removeAll(id);
+    await this.sessions.removeCircle(id);
     await this.assign(id, []);
     await this.accounts.apply(accounts.moves);
     await this.db.delete(SystemConstants.TABLE.SITE_CIRCLES, { id });

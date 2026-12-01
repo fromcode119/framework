@@ -5259,6 +5259,15 @@
     "adminEmail": "E-mailul contului",
     "addAdmin": "Adaugă",
     "removeAdmin": "Elimină",
-    "adminsNotChanged": "Administratorii nu au fost modificați."
+    "adminsNotChanged": "Administratorii nu au fost modificați.",
+    "signIn": "Autentificare comună",
+    "signInPage": "Pagina de autentificare",
+    "signInPageOwn": "Pagina proprie a fiecărui site",
+    "signInPageCommon": "O singură pagină comună",
+    "signInSite": "Adresa de autentificare",
+    "recognition": "Recunoașterea vizitatorilor",
+    "recognitionImmediate": "Imediat ce deschid un site",
+    "recognitionOnSignIn": "Când deschid pagina de autentificare",
+    "signInNeedsTwo": "Autentificarea comună începe cu două site-uri publicate în cerc."
   }
 }

@@ -5259,6 +5259,15 @@
     "adminEmail": "E-mail konta",
     "addAdmin": "Dodaj",
     "removeAdmin": "Usuń",
-    "adminsNotChanged": "Administratorzy nie zostali zmienieni."
+    "adminsNotChanged": "Administratorzy nie zostali zmienieni.",
+    "signIn": "Wspólne logowanie",
+    "signInPage": "Strona logowania",
+    "signInPageOwn": "Własna strona każdej witryny",
+    "signInPageCommon": "Jedna wspólna strona",
+    "signInSite": "Adres logowania",
+    "recognition": "Rozpoznawanie odwiedzających",
+    "recognitionImmediate": "Od razu po otwarciu witryny",
+    "recognitionOnSignIn": "Po otwarciu strony logowania",
+    "signInNeedsTwo": "Wspólne logowanie działa od dwóch opublikowanych witryn w kręgu."
   }
 }

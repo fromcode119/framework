@@ -5259,6 +5259,15 @@
     "adminEmail": "דוא״ל החשבון",
     "addAdmin": "הוספה",
     "removeAdmin": "הסרה",
-    "adminsNotChanged": "המנהלים לא שונו."
+    "adminsNotChanged": "המנהלים לא שונו.",
+    "signIn": "כניסה משותפת",
+    "signInPage": "דף כניסה",
+    "signInPageOwn": "דף משלו לכל אתר",
+    "signInPageCommon": "דף משותף אחד",
+    "signInSite": "כתובת כניסה",
+    "recognition": "זיהוי מבקרים",
+    "recognitionImmediate": "מיד עם פתיחת אתר",
+    "recognitionOnSignIn": "בעת פתיחת דף הכניסה",
+    "signInNeedsTwo": "הכניסה המשותפת פועלת כשיש במעגל שני אתרים שפורסמו."
   }
 }

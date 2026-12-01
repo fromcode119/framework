@@ -5259,6 +5259,15 @@
     "adminEmail": "อีเมลของบัญชี",
     "addAdmin": "เพิ่ม",
     "removeAdmin": "นำออก",
-    "adminsNotChanged": "ไม่ได้เปลี่ยนผู้ดูแล"
+    "adminsNotChanged": "ไม่ได้เปลี่ยนผู้ดูแล",
+    "signIn": "การลงชื่อเข้าใช้ร่วม",
+    "signInPage": "หน้าลงชื่อเข้าใช้",
+    "signInPageOwn": "หน้าของแต่ละไซต์",
+    "signInPageCommon": "หน้ารวมหน้าเดียว",
+    "signInSite": "ที่อยู่สำหรับลงชื่อเข้าใช้",
+    "recognition": "การจดจำผู้เข้าชม",
+    "recognitionImmediate": "ทันทีที่เปิดไซต์",
+    "recognitionOnSignIn": "เมื่อเปิดหน้าลงชื่อเข้าใช้",
+    "signInNeedsTwo": "การลงชื่อเข้าใช้ร่วมจะเริ่มเมื่อมีไซต์ที่เผยแพร่แล้วสองไซต์ในวง"
   }
 }

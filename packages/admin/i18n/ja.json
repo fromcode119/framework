@@ -5259,6 +5259,15 @@
     "adminEmail": "アカウントのメール",
     "addAdmin": "追加",
     "removeAdmin": "外す",
-    "adminsNotChanged": "管理者は変更されませんでした。"
+    "adminsNotChanged": "管理者は変更されませんでした。",
+    "signIn": "共通サインイン",
+    "signInPage": "サインインページ",
+    "signInPageOwn": "サイトごとのページ",
+    "signInPageCommon": "共通の1ページ",
+    "signInSite": "サインイン用アドレス",
+    "recognition": "訪問者の認識",
+    "recognitionImmediate": "サイトを開いた時点",
+    "recognitionOnSignIn": "サインインページを開いたとき",
+    "signInNeedsTwo": "共通サインインは、サークル内に公開サイトが2つあると有効になります。"
   }
 }

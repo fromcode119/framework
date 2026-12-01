@@ -5259,6 +5259,15 @@
     "adminEmail": "E-pošta računa",
     "addAdmin": "Dodaj",
     "removeAdmin": "Odstrani",
-    "adminsNotChanged": "Skrbniki niso bili spremenjeni."
+    "adminsNotChanged": "Skrbniki niso bili spremenjeni.",
+    "signIn": "Skupna prijava",
+    "signInPage": "Prijavna stran",
+    "signInPageOwn": "Lastna stran vsakega mesta",
+    "signInPageCommon": "Ena skupna stran",
+    "signInSite": "Naslov za prijavo",
+    "recognition": "Prepoznavanje obiskovalcev",
+    "recognitionImmediate": "Takoj ko odprejo spletno mesto",
+    "recognitionOnSignIn": "Ko odprejo prijavno stran",
+    "signInNeedsTwo": "Skupna prijava začne delovati z dvema objavljenima mestoma v krogu."
   }
 }

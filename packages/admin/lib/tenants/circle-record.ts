@@ -6,6 +6,9 @@ export class CircleRecord {
     readonly id: string,
     readonly name: string,
     readonly siteIds: string[],
+    readonly signInPage: string,
+    readonly signInSiteId: string,
+    readonly recognition: string,
   ) {}
 
   static from(raw: unknown): CircleRecord {
@@ -14,6 +17,9 @@ export class CircleRecord {
       CoercionUtils.toString(input.id),
       CoercionUtils.toString(input.name),
       Array.isArray(input.siteIds) ? input.siteIds.map((id) => CoercionUtils.toString(id)) : [],
+      CoercionUtils.toString(input.signInPage),
+      CoercionUtils.toString(input.signInSiteId),
+      CoercionUtils.toString(input.recognition),
     );
   }
 

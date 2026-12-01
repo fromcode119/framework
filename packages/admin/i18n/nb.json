@@ -5259,6 +5259,15 @@
     "adminEmail": "Kontoens e-post",
     "addAdmin": "Legg til",
     "removeAdmin": "Fjern",
-    "adminsNotChanged": "Administratorene ble ikke endret."
+    "adminsNotChanged": "Administratorene ble ikke endret.",
+    "signIn": "Felles pålogging",
+    "signInPage": "Påloggingsside",
+    "signInPageOwn": "Hvert nettsteds egen side",
+    "signInPageCommon": "Én felles side",
+    "signInSite": "Påloggingsadresse",
+    "recognition": "Gjenkjenning av besøkende",
+    "recognitionImmediate": "Så snart de åpner et nettsted",
+    "recognitionOnSignIn": "Når de åpner påloggingssiden",
+    "signInNeedsTwo": "Felles pålogging starter når to publiserte nettsteder er i kretsen."
   }
 }

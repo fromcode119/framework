@@ -5259,6 +5259,15 @@
     "adminEmail": "Tilin sähköposti",
     "addAdmin": "Lisää",
     "removeAdmin": "Poista",
-    "adminsNotChanged": "Ylläpitäjiä ei muutettu."
+    "adminsNotChanged": "Ylläpitäjiä ei muutettu.",
+    "signIn": "Yhteinen kirjautuminen",
+    "signInPage": "Kirjautumissivu",
+    "signInPageOwn": "Jokaisella sivustolla oma sivu",
+    "signInPageCommon": "Yksi yhteinen sivu",
+    "signInSite": "Kirjautumisosoite",
+    "recognition": "Kävijöiden tunnistaminen",
+    "recognitionImmediate": "Heti kun he avaavat sivuston",
+    "recognitionOnSignIn": "Kun he avaavat kirjautumissivun",
+    "signInNeedsTwo": "Yhteinen kirjautuminen alkaa, kun piirissä on kaksi julkaistua sivustoa."
   }
 }

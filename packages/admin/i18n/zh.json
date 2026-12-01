@@ -5259,6 +5259,15 @@
     "adminEmail": "账户邮箱",
     "addAdmin": "添加",
     "removeAdmin": "移除",
-    "adminsNotChanged": "管理员未更改。"
+    "adminsNotChanged": "管理员未更改。",
+    "signIn": "统一登录",
+    "signInPage": "登录页面",
+    "signInPageOwn": "各站点自己的页面",
+    "signInPageCommon": "一个公共页面",
+    "signInSite": "登录地址",
+    "recognition": "识别访客",
+    "recognitionImmediate": "打开站点时立即识别",
+    "recognitionOnSignIn": "打开登录页面时识别",
+    "signInNeedsTwo": "圈子内有两个已发布站点后，统一登录才会生效。"
   }
 }

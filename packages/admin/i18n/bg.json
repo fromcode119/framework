@@ -5296,6 +5296,15 @@
     "adminEmail": "Имейл на акаунта",
     "addAdmin": "Добави",
     "removeAdmin": "Махни",
-    "adminsNotChanged": "Админите не бяха променени."
+    "adminsNotChanged": "Админите не бяха променени.",
+    "signIn": "Общ вход",
+    "signInPage": "Страница за вход",
+    "signInPageOwn": "Своя на всеки сайт",
+    "signInPageCommon": "Една обща",
+    "signInSite": "Адрес за вход",
+    "recognition": "Разпознаване на посетителя",
+    "recognitionImmediate": "Веднага при отваряне на сайт",
+    "recognitionOnSignIn": "Когато отвори страницата за вход",
+    "signInNeedsTwo": "Общият вход работи от два публикувани сайта в кръга."
   }
 }

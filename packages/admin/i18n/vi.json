@@ -5259,6 +5259,15 @@
     "adminEmail": "Email của tài khoản",
     "addAdmin": "Thêm",
     "removeAdmin": "Gỡ",
-    "adminsNotChanged": "Quản trị viên chưa được thay đổi."
+    "adminsNotChanged": "Quản trị viên chưa được thay đổi.",
+    "signIn": "Đăng nhập chung",
+    "signInPage": "Trang đăng nhập",
+    "signInPageOwn": "Trang riêng của từng trang web",
+    "signInPageCommon": "Một trang chung",
+    "signInSite": "Địa chỉ đăng nhập",
+    "recognition": "Nhận ra khách truy cập",
+    "recognitionImmediate": "Ngay khi họ mở trang web",
+    "recognitionOnSignIn": "Khi họ mở trang đăng nhập",
+    "signInNeedsTwo": "Đăng nhập chung bắt đầu khi vòng có hai trang web đã xuất bản."
   }
 }

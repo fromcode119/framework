@@ -25,7 +25,8 @@ class Store {
   service(): SiteCircleService {
     const accounts = { accounts: async () => [], apply: async () => undefined };
     const admins = { ensureMayJoinSites: async () => undefined, sync: async () => undefined, removeAll: async () => undefined };
-    return new SiteCircleService(this.db, this.registry as any, accounts as any, admins as any);
+    const sessions = { removeCircle: async () => undefined };
+    return new SiteCircleService(this.db, this.registry as any, accounts as any, admins as any, sessions as any);
   }
 }
 
@@ -65,6 +66,26 @@ describe('SiteCircleService', () => {
     const store = new Store();
 
     await expect(store.service().create(input)).rejects.toMatchObject({ statusCode });
+    expect(store.circles).toHaveLength(0);
+  });
+
+  it('keeps the sign-in settings, and shows the defaults the console offers', async () => {
+    const store = new Store();
+    const circle = await store.service().create({ name: 'Shops', siteIds: ['1', '2'] });
+    expect(circle.toJSON()).toMatchObject({ signInPage: 'own', signInSiteId: '1', recognition: 'immediate' });
+
+    const changed = await store.service().update(circle.id, { name: 'Shops', siteIds: ['1', '2'], signInPage: 'common', signInSiteId: '2', recognition: 'on_sign_in' });
+    expect(changed.toJSON()).toMatchObject({ signInPage: 'common', signInSiteId: '2', recognition: 'on_sign_in' });
+
+    const without = await store.service().update(circle.id, { name: 'Shops', siteIds: ['1', '3'] });
+    expect(without.toJSON()).toMatchObject({ signInPage: 'common', signInSiteId: '1' });
+  });
+
+  it('refuses a sign-in address outside the circle and a value that names nothing', async () => {
+    const store = new Store();
+
+    await expect(store.service().create({ name: 'Shops', siteIds: ['1'], signInSiteId: '3' })).rejects.toMatchObject({ statusCode: 400 });
+    await expect(store.service().create({ name: 'Shops', siteIds: ['1'], signInPage: 'both' })).rejects.toMatchObject({ statusCode: 400 });
     expect(store.circles).toHaveLength(0);
   });
 

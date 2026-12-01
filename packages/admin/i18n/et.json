@@ -5259,6 +5259,15 @@
     "adminEmail": "Konto e-post",
     "addAdmin": "Lisa",
     "removeAdmin": "Eemalda",
-    "adminsNotChanged": "Administraatoreid ei muudetud."
+    "adminsNotChanged": "Administraatoreid ei muudetud.",
+    "signIn": "Ühine sisselogimine",
+    "signInPage": "Sisselogimisleht",
+    "signInPageOwn": "Igal saidil oma leht",
+    "signInPageCommon": "Üks ühine leht",
+    "signInSite": "Sisselogimise aadress",
+    "recognition": "Külastajate äratundmine",
+    "recognitionImmediate": "Kohe, kui nad saidi avavad",
+    "recognitionOnSignIn": "Kui nad avavad sisselogimislehe",
+    "signInNeedsTwo": "Ühine sisselogimine algab, kui ringis on kaks avaldatud saiti."
   }
 }

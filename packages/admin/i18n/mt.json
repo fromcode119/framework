@@ -5259,6 +5259,15 @@
     "adminEmail": "Email tal-kont",
     "addAdmin": "Żid",
     "removeAdmin": "Neħħi",
-    "adminsNotChanged": "L-amministraturi ma nbidlux."
+    "adminsNotChanged": "L-amministraturi ma nbidlux.",
+    "signIn": "Dħul komuni",
+    "signInPage": "Paġna tad-dħul",
+    "signInPageOwn": "Il-paġna ta’ kull sit",
+    "signInPageCommon": "Paġna komuni waħda",
+    "signInSite": "Indirizz tad-dħul",
+    "recognition": "Għarfien tal-viżitaturi",
+    "recognitionImmediate": "Malli jiftħu sit",
+    "recognitionOnSignIn": "Meta jiftħu l-paġna tad-dħul",
+    "signInNeedsTwo": "Id-dħul komuni jibda b’żewġ siti ppubblikati fiċ-ċirku."
   }
 }

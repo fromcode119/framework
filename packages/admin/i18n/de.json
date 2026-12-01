@@ -5259,6 +5259,15 @@
     "adminEmail": "E-Mail des Kontos",
     "addAdmin": "Hinzufügen",
     "removeAdmin": "Entfernen",
-    "adminsNotChanged": "Die Administratoren wurden nicht geändert."
+    "adminsNotChanged": "Die Administratoren wurden nicht geändert.",
+    "signIn": "Gemeinsame Anmeldung",
+    "signInPage": "Anmeldeseite",
+    "signInPageOwn": "Eigene Seite je Website",
+    "signInPageCommon": "Eine gemeinsame Seite",
+    "signInSite": "Anmeldeadresse",
+    "recognition": "Besucher erkennen",
+    "recognitionImmediate": "Sobald sie eine Website öffnen",
+    "recognitionOnSignIn": "Wenn sie die Anmeldeseite öffnen",
+    "signInNeedsTwo": "Die gemeinsame Anmeldung beginnt ab zwei veröffentlichten Websites im Kreis."
   }
 }

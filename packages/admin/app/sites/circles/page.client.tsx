@@ -14,6 +14,7 @@ import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client'
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { CircleRecord } from '@/lib/tenants/circle-record';
 import { CirclesClient } from '@/lib/tenants/circles-client';
+import type { CircleDraft } from '@/lib/tenants/circle-draft';
 import { SiteRecord } from '@/lib/tenants/site-record';
 import { SitesClient } from '@/lib/tenants/sites-client';
 import { CircleSheet } from '@/app/sites/circles/circle-sheet.client';
@@ -78,11 +79,11 @@ export class CirclesPageClient extends AdminComponent {
     this.sheetOpen = false;
   }
 
-  @bound private async save(name: string, siteIds: string[]): Promise<void> {
+  @bound private async save(draft: CircleDraft): Promise<void> {
     this.saving = true;
     this.saveError = '';
     try {
-      await CirclesClient.save(this.editing?.id ?? '', { name, siteIds });
+      await CirclesClient.save(this.editing?.id ?? '', draft);
       this.sheetOpen = false;
       await this.load();
     } catch (error: any) {

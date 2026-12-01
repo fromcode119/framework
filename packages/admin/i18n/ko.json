@@ -5259,6 +5259,15 @@
     "adminEmail": "계정 이메일",
     "addAdmin": "추가",
     "removeAdmin": "제거",
-    "adminsNotChanged": "관리자가 변경되지 않았습니다."
+    "adminsNotChanged": "관리자가 변경되지 않았습니다.",
+    "signIn": "공통 로그인",
+    "signInPage": "로그인 페이지",
+    "signInPageOwn": "사이트별 자체 페이지",
+    "signInPageCommon": "하나의 공통 페이지",
+    "signInSite": "로그인 주소",
+    "recognition": "방문자 인식",
+    "recognitionImmediate": "사이트를 여는 즉시",
+    "recognitionOnSignIn": "로그인 페이지를 열 때",
+    "signInNeedsTwo": "공통 로그인은 서클에 게시된 사이트가 두 개 이상일 때 작동합니다."
   }
 }

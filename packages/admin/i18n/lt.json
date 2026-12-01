@@ -5259,6 +5259,15 @@
     "adminEmail": "Paskyros el. paštas",
     "addAdmin": "Pridėti",
     "removeAdmin": "Pašalinti",
-    "adminsNotChanged": "Administratoriai nepakeisti."
+    "adminsNotChanged": "Administratoriai nepakeisti.",
+    "signIn": "Bendras prisijungimas",
+    "signInPage": "Prisijungimo puslapis",
+    "signInPageOwn": "Kiekvienos svetainės puslapis",
+    "signInPageCommon": "Vienas bendras puslapis",
+    "signInSite": "Prisijungimo adresas",
+    "recognition": "Lankytojų atpažinimas",
+    "recognitionImmediate": "Vos atidarius svetainę",
+    "recognitionOnSignIn": "Atidarius prisijungimo puslapį",
+    "signInNeedsTwo": "Bendras prisijungimas veikia, kai rate yra dvi paskelbtos svetainės."
   }
 }

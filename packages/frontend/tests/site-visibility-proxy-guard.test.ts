@@ -15,10 +15,15 @@ afterEach(() => {
 describe('SiteVisibilityProxyGuard', () => {
   it('carries the site\'s Content-Security-Policy with its verdict, and none when the api sends none', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => answer({ site: { isReadable: true }, contentSecurityPolicy: "default-src 'self'" })));
-    expect(await SiteVisibilityProxyGuard.verdict('own-theme.test', 'http://api', '')).toEqual({ readable: true, contentSecurityPolicy: "default-src 'self'" });
+    expect(await SiteVisibilityProxyGuard.verdict('own-theme.test', 'http://api', '')).toEqual({ readable: true, contentSecurityPolicy: "default-src 'self'", circle: null });
 
     vi.stubGlobal('fetch', vi.fn(async () => answer({ site: { isReadable: true }, contentSecurityPolicy: null })));
-    expect(await SiteVisibilityProxyGuard.verdict('platform-theme.test', 'http://api', '')).toEqual({ readable: true, contentSecurityPolicy: null });
+    expect(await SiteVisibilityProxyGuard.verdict('platform-theme.test', 'http://api', '')).toEqual({ readable: true, contentSecurityPolicy: null, circle: null });
+  });
+
+  it('says when the site shares its circle\'s sign-in, and with which recognition', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => answer({ site: { id: '7', isReadable: true, circleSignIn: { recognition: 'immediate' } } })));
+    expect((await SiteVisibilityProxyGuard.verdict('circle-member.test', 'http://api', '')).circle).toEqual({ siteId: '7', recognition: 'immediate' });
   });
 
   it('serves a published site and closes an unpublished one', async () => {

@@ -5259,6 +5259,15 @@
     "adminEmail": "E-mel akaun",
     "addAdmin": "Tambah",
     "removeAdmin": "Buang",
-    "adminsNotChanged": "Pentadbir tidak diubah."
+    "adminsNotChanged": "Pentadbir tidak diubah.",
+    "signIn": "Log masuk bersama",
+    "signInPage": "Halaman log masuk",
+    "signInPageOwn": "Halaman setiap tapak",
+    "signInPageCommon": "Satu halaman bersama",
+    "signInSite": "Alamat log masuk",
+    "recognition": "Mengecam pelawat",
+    "recognitionImmediate": "Sebaik sahaja mereka membuka tapak",
+    "recognitionOnSignIn": "Apabila mereka membuka halaman log masuk",
+    "signInNeedsTwo": "Log masuk bersama bermula dengan dua tapak yang diterbitkan dalam bulatan."
   }
 }

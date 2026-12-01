@@ -5259,6 +5259,15 @@
     "adminEmail": "Ел. пошта облікового запису",
     "addAdmin": "Додати",
     "removeAdmin": "Прибрати",
-    "adminsNotChanged": "Адміністраторів не змінено."
+    "adminsNotChanged": "Адміністраторів не змінено.",
+    "signIn": "Спільний вхід",
+    "signInPage": "Сторінка входу",
+    "signInPageOwn": "Власна в кожного сайту",
+    "signInPageCommon": "Одна спільна",
+    "signInSite": "Адреса для входу",
+    "recognition": "Розпізнавання відвідувачів",
+    "recognitionImmediate": "Одразу після відкриття сайту",
+    "recognitionOnSignIn": "Коли відкривають сторінку входу",
+    "signInNeedsTwo": "Спільний вхід працює, коли в колі є два опубліковані сайти."
   }
 }

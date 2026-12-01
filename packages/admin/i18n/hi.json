@@ -5259,6 +5259,15 @@
     "adminEmail": "खाते का ईमेल",
     "addAdmin": "जोड़ें",
     "removeAdmin": "निकालें",
-    "adminsNotChanged": "व्यवस्थापक नहीं बदले गए।"
+    "adminsNotChanged": "व्यवस्थापक नहीं बदले गए।",
+    "signIn": "साझा साइन-इन",
+    "signInPage": "साइन-इन पेज",
+    "signInPageOwn": "हर साइट का अपना पेज",
+    "signInPageCommon": "एक साझा पेज",
+    "signInSite": "साइन-इन पता",
+    "recognition": "आगंतुकों की पहचान",
+    "recognitionImmediate": "साइट खोलते ही",
+    "recognitionOnSignIn": "साइन-इन पेज खोलने पर",
+    "signInNeedsTwo": "साझा साइन-इन सर्कल में दो प्रकाशित साइटें होने पर शुरू होता है।"
   }
 }

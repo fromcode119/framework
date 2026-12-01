@@ -5259,6 +5259,15 @@
     "adminEmail": "E-mail van het account",
     "addAdmin": "Toevoegen",
     "removeAdmin": "Verwijderen",
-    "adminsNotChanged": "De beheerders zijn niet gewijzigd."
+    "adminsNotChanged": "De beheerders zijn niet gewijzigd.",
+    "signIn": "Gedeelde aanmelding",
+    "signInPage": "Aanmeldpagina",
+    "signInPageOwn": "Eigen pagina per site",
+    "signInPageCommon": "Eén gemeenschappelijke pagina",
+    "signInSite": "Aanmeldadres",
+    "recognition": "Bezoekers herkennen",
+    "recognitionImmediate": "Zodra ze een site openen",
+    "recognitionOnSignIn": "Wanneer ze de aanmeldpagina openen",
+    "signInNeedsTwo": "De gedeelde aanmelding start bij twee gepubliceerde sites in de kring."
   }
 }

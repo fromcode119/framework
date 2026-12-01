@@ -5259,6 +5259,15 @@
     "adminEmail": "Email akun",
     "addAdmin": "Tambah",
     "removeAdmin": "Hapus",
-    "adminsNotChanged": "Administrator tidak diubah."
+    "adminsNotChanged": "Administrator tidak diubah.",
+    "signIn": "Masuk bersama",
+    "signInPage": "Halaman masuk",
+    "signInPageOwn": "Halaman masing-masing situs",
+    "signInPageCommon": "Satu halaman bersama",
+    "signInSite": "Alamat masuk",
+    "recognition": "Mengenali pengunjung",
+    "recognitionImmediate": "Begitu mereka membuka situs",
+    "recognitionOnSignIn": "Saat mereka membuka halaman masuk",
+    "signInNeedsTwo": "Masuk bersama berlaku mulai dua situs yang terbit dalam lingkaran."
   }
 }

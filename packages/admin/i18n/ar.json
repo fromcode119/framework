@@ -5259,6 +5259,15 @@
     "adminEmail": "بريد الحساب",
     "addAdmin": "إضافة",
     "removeAdmin": "إزالة",
-    "adminsNotChanged": "لم يتغيّر المديرون."
+    "adminsNotChanged": "لم يتغيّر المديرون.",
+    "signIn": "تسجيل دخول موحّد",
+    "signInPage": "صفحة تسجيل الدخول",
+    "signInPageOwn": "صفحة خاصة بكل موقع",
+    "signInPageCommon": "صفحة مشتركة واحدة",
+    "signInSite": "عنوان تسجيل الدخول",
+    "recognition": "التعرّف على الزوار",
+    "recognitionImmediate": "فور فتح أحد المواقع",
+    "recognitionOnSignIn": "عند فتح صفحة تسجيل الدخول",
+    "signInNeedsTwo": "يبدأ تسجيل الدخول الموحّد عند وجود موقعين منشورين في الدائرة."
   }
 }

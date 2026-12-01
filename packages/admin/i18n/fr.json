@@ -5259,6 +5259,15 @@
     "adminEmail": "E-mail du compte",
     "addAdmin": "Ajouter",
     "removeAdmin": "Retirer",
-    "adminsNotChanged": "Les administrateurs n’ont pas été modifiés."
+    "adminsNotChanged": "Les administrateurs n’ont pas été modifiés.",
+    "signIn": "Connexion commune",
+    "signInPage": "Page de connexion",
+    "signInPageOwn": "La page propre à chaque site",
+    "signInPageCommon": "Une page commune",
+    "signInSite": "Adresse de connexion",
+    "recognition": "Reconnaissance des visiteurs",
+    "recognitionImmediate": "Dès qu’ils ouvrent un site",
+    "recognitionOnSignIn": "Quand ils ouvrent la page de connexion",
+    "signInNeedsTwo": "La connexion commune démarre avec deux sites publiés dans le cercle."
   }
 }

@@ -5259,6 +5259,15 @@
     "adminEmail": "A fiók e-mail-címe",
     "addAdmin": "Hozzáadás",
     "removeAdmin": "Eltávolítás",
-    "adminsNotChanged": "A rendszergazdák nem változtak."
+    "adminsNotChanged": "A rendszergazdák nem változtak.",
+    "signIn": "Közös bejelentkezés",
+    "signInPage": "Bejelentkezési oldal",
+    "signInPageOwn": "Minden webhely saját oldala",
+    "signInPageCommon": "Egy közös oldal",
+    "signInSite": "Bejelentkezési cím",
+    "recognition": "Látogatók felismerése",
+    "recognitionImmediate": "Amint megnyitnak egy webhelyet",
+    "recognitionOnSignIn": "Amikor megnyitják a bejelentkezési oldalt",
+    "signInNeedsTwo": "A közös bejelentkezés a körben lévő két közzétett webhellyel indul."
   }
 }

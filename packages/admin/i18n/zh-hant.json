@@ -5259,6 +5259,15 @@
     "adminEmail": "帳戶電子郵件",
     "addAdmin": "新增",
     "removeAdmin": "移除",
-    "adminsNotChanged": "管理員未變更。"
+    "adminsNotChanged": "管理員未變更。",
+    "signIn": "共用登入",
+    "signInPage": "登入頁面",
+    "signInPageOwn": "各網站自己的頁面",
+    "signInPageCommon": "一個共用頁面",
+    "signInSite": "登入網址",
+    "recognition": "辨識訪客",
+    "recognitionImmediate": "一開啟網站時",
+    "recognitionOnSignIn": "開啟登入頁面時",
+    "signInNeedsTwo": "圈子內有兩個已發布的網站時，共用登入才會啟用。"
   }
 }

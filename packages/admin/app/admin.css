@@ -520,6 +520,7 @@ html.dark {
 .fc-sites__delete { color: #dc2626; }
 .fc-circles__sites { display: flex; flex-direction: column; gap: 12px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .fc-circles__legend { margin-bottom: 10px; padding: 0; font-size: 12px; font-weight: var(--fc-weight-strong); }
+.fc-circles__hint { margin: 0; font-size: 12px; color: var(--fc-text-muted); }
 .fc-circles__site { align-self: flex-start; text-align: left; }
 .fc-circles__note { margin: 0; font-size: 12px; opacity: 0.7; }
 .fc-circles__admin { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }

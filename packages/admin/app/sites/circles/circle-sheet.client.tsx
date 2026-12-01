@@ -1,10 +1,13 @@
 import type { ChangeEvent, ReactNode } from 'react';
 import { PureReactor, bound, prop, state } from '@fromcode119/react-class-components';
+import { CircleRecognition, CircleSignInPage } from '@fromcode119/core/client';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Input } from '@/components/ui/view/input.client';
 import { CircleAdmins } from '@/app/sites/circles/circle-admins.client';
 import { CircleRecord } from '@/lib/tenants/circle-record';
+import type { CircleDraft } from '@/lib/tenants/circle-draft';
+import { CircleSignInFields } from '@/app/sites/circles/circle-sign-in-fields.client';
 import { SiteRecord } from '@/lib/tenants/site-record';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -23,14 +26,20 @@ export class CircleSheet extends PureReactor {
   @prop declare saving: boolean;
   @prop declare error: string;
   @prop declare onClose: () => void;
-  @prop declare onSave: (name: string, siteIds: string[]) => void;
+  @prop declare onSave: (draft: CircleDraft) => void;
 
   @state private name = '';
   @state private chosen: string[] = [];
+  @state private signInPage = String(CircleSignInPage.OWN.value);
+  @state private signInSiteId = '';
+  @state private recognition = String(CircleRecognition.IMMEDIATE.value);
 
   componentDidMount(): void {
     this.name = this.circle?.name ?? '';
     this.chosen = this.circle?.siteIds ?? [];
+    this.signInPage = this.circle?.signInPage || this.signInPage;
+    this.signInSiteId = this.circle?.signInSiteId ?? '';
+    this.recognition = this.circle?.recognition || this.recognition;
   }
 
   @bound private onName(event: ChangeEvent<HTMLInputElement>): void {
@@ -41,8 +50,32 @@ export class CircleSheet extends PureReactor {
     this.chosen = checked ? [...this.chosen, id] : this.chosen.filter((entry) => entry !== id);
   }
 
+  /** The sites ticked, in the list's order; the first holds the sign-in until another is chosen. */
+  private get chosenSites(): SiteRecord[] {
+    return this.sites.filter((site) => this.chosen.includes(site.id));
+  }
+
+  private get effectiveSignInSiteId(): string {
+    return this.chosen.includes(this.signInSiteId) ? this.signInSiteId : this.chosenSites[0]?.id ?? '';
+  }
+
+  @bound private onSignInPage(value: string): void {
+    this.signInPage = value;
+  }
+
+  @bound private onSignInSite(value: string): void {
+    this.signInSiteId = value;
+  }
+
+  @bound private onRecognition(value: string): void {
+    this.recognition = value;
+  }
+
   @bound private submit(): void {
-    this.onSave(this.name, this.chosen);
+    this.onSave({
+      name: this.name, siteIds: this.chosen,
+      signInPage: this.signInPage, signInSiteId: this.effectiveSignInSiteId, recognition: this.recognition,
+    });
   }
 
   private renderSite(site: SiteRecord): ReactNode {
@@ -80,6 +113,15 @@ export class CircleSheet extends PureReactor {
             <legend className="fc-circles__legend">{AdminI18n.t('circles.sites')}</legend>
             {this.sites.map((site) => this.renderSite(site))}
           </fieldset>
+          <CircleSignInFields
+            sites={this.chosenSites}
+            signInPage={this.signInPage}
+            signInSiteId={this.effectiveSignInSiteId}
+            recognition={this.recognition}
+            onSignInPage={this.onSignInPage}
+            onSignInSite={this.onSignInSite}
+            onRecognition={this.onRecognition}
+          />
           {this.circle ? <CircleAdmins circleId={this.circle.id} /> : null}
         </div>
       </EditSheet>

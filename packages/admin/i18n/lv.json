@@ -5259,6 +5259,15 @@
     "adminEmail": "Konta e-pasts",
     "addAdmin": "Pievienot",
     "removeAdmin": "Noņemt",
-    "adminsNotChanged": "Administratori netika mainīti."
+    "adminsNotChanged": "Administratori netika mainīti.",
+    "signIn": "Kopīgā pierakstīšanās",
+    "signInPage": "Pierakstīšanās lapa",
+    "signInPageOwn": "Katras vietnes sava lapa",
+    "signInPageCommon": "Viena kopīga lapa",
+    "signInSite": "Pierakstīšanās adrese",
+    "recognition": "Apmeklētāju atpazīšana",
+    "recognitionImmediate": "Tiklīdz viņi atver vietni",
+    "recognitionOnSignIn": "Kad viņi atver pierakstīšanās lapu",
+    "signInNeedsTwo": "Kopīgā pierakstīšanās sākas, kad aplī ir divas publicētas vietnes."
   }
 }

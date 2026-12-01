@@ -5259,6 +5259,15 @@
     "adminEmail": "Kontots e-post",
     "addAdmin": "Lägg till",
     "removeAdmin": "Ta bort",
-    "adminsNotChanged": "Administratörerna ändrades inte."
+    "adminsNotChanged": "Administratörerna ändrades inte.",
+    "signIn": "Gemensam inloggning",
+    "signInPage": "Inloggningssida",
+    "signInPageOwn": "Varje webbplats egen sida",
+    "signInPageCommon": "En gemensam sida",
+    "signInSite": "Inloggningsadress",
+    "recognition": "Känna igen besökare",
+    "recognitionImmediate": "Så snart de öppnar en webbplats",
+    "recognitionOnSignIn": "När de öppnar inloggningssidan",
+    "signInNeedsTwo": "Gemensam inloggning startar med två publicerade webbplatser i kretsen."
   }
 }

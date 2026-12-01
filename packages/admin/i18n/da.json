@@ -5259,6 +5259,15 @@
     "adminEmail": "Kontoens e-mail",
     "addAdmin": "Tilføj",
     "removeAdmin": "Fjern",
-    "adminsNotChanged": "Administratorerne blev ikke ændret."
+    "adminsNotChanged": "Administratorerne blev ikke ændret.",
+    "signIn": "Fælles login",
+    "signInPage": "Loginside",
+    "signInPageOwn": "Hvert websteds egen side",
+    "signInPageCommon": "Én fælles side",
+    "signInSite": "Loginadresse",
+    "recognition": "Genkendelse af besøgende",
+    "recognitionImmediate": "Så snart de åbner et websted",
+    "recognitionOnSignIn": "Når de åbner loginsiden",
+    "signInNeedsTwo": "Fælles login starter, når to udgivne websteder er i kredsen."
   }
 }

@@ -5259,6 +5259,15 @@
     "adminEmail": "Эл. почта учётной записи",
     "addAdmin": "Добавить",
     "removeAdmin": "Убрать",
-    "adminsNotChanged": "Администраторы не изменены."
+    "adminsNotChanged": "Администраторы не изменены.",
+    "signIn": "Общий вход",
+    "signInPage": "Страница входа",
+    "signInPageOwn": "Своя у каждого сайта",
+    "signInPageCommon": "Одна общая",
+    "signInSite": "Адрес для входа",
+    "recognition": "Узнавание посетителя",
+    "recognitionImmediate": "Сразу при открытии сайта",
+    "recognitionOnSignIn": "При открытии страницы входа",
+    "signInNeedsTwo": "Общий вход работает начиная с двух опубликованных сайтов в круге."
   }
 }

@@ -5259,6 +5259,15 @@
     "adminEmail": "Email λογαριασμού",
     "addAdmin": "Προσθήκη",
     "removeAdmin": "Αφαίρεση",
-    "adminsNotChanged": "Οι διαχειριστές δεν άλλαξαν."
+    "adminsNotChanged": "Οι διαχειριστές δεν άλλαξαν.",
+    "signIn": "Κοινή σύνδεση",
+    "signInPage": "Σελίδα σύνδεσης",
+    "signInPageOwn": "Δική της σελίδα σε κάθε ιστότοπο",
+    "signInPageCommon": "Μία κοινή σελίδα",
+    "signInSite": "Διεύθυνση σύνδεσης",
+    "recognition": "Αναγνώριση επισκεπτών",
+    "recognitionImmediate": "Μόλις ανοίξουν έναν ιστότοπο",
+    "recognitionOnSignIn": "Όταν ανοίξουν τη σελίδα σύνδεσης",
+    "signInNeedsTwo": "Η κοινή σύνδεση ξεκινά με δύο δημοσιευμένους ιστότοπους στον κύκλο."
   }
 }

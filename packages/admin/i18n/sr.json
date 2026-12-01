@@ -5259,6 +5259,15 @@
     "adminEmail": "Имејл налога",
     "addAdmin": "Додај",
     "removeAdmin": "Уклони",
-    "adminsNotChanged": "Администратори нису промењени."
+    "adminsNotChanged": "Администратори нису промењени.",
+    "signIn": "Заједничка пријава",
+    "signInPage": "Страница за пријаву",
+    "signInPageOwn": "Сопствена страница сваког сајта",
+    "signInPageCommon": "Једна заједничка страница",
+    "signInSite": "Адреса за пријаву",
+    "recognition": "Препознавање посетилаца",
+    "recognitionImmediate": "Чим отворе сајт",
+    "recognitionOnSignIn": "Када отворе страницу за пријаву",
+    "signInNeedsTwo": "Заједничка пријава почиње са два објављена сајта у кругу."
   }
 }

@@ -5259,6 +5259,15 @@
     "adminEmail": "Ríomhphost an chuntais",
     "addAdmin": "Cuir leis",
     "removeAdmin": "Bain",
-    "adminsNotChanged": "Níor athraíodh na riarthóirí."
+    "adminsNotChanged": "Níor athraíodh na riarthóirí.",
+    "signIn": "Síniú isteach comhroinnte",
+    "signInPage": "Leathanach sínithe isteach",
+    "signInPageOwn": "Leathanach féin gach suímh",
+    "signInPageCommon": "Leathanach coiteann amháin",
+    "signInSite": "Seoladh sínithe isteach",
+    "recognition": "Cuairteoirí a aithint",
+    "recognitionImmediate": "Chomh luath agus a osclaíonn siad suíomh",
+    "recognitionOnSignIn": "Nuair a osclaíonn siad an leathanach sínithe isteach",
+    "signInNeedsTwo": "Tosaíonn an síniú isteach comhroinnte nuair atá dhá shuíomh foilsithe sa chiorcal."
   }
 }

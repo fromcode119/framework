@@ -69,7 +69,7 @@ export class SiteVisibilityProxyGuard {
     return verdict;
   }
 
-  private static readonly OPEN: ISiteProxyVerdict = { readable: true, contentSecurityPolicy: null };
+  private static readonly OPEN: ISiteProxyVerdict = { readable: true, contentSecurityPolicy: null, circle: null };
 
   private static async ask(host: string, apiBase: string, previewCookie: string): Promise<ISiteProxyVerdict> {
     try {
@@ -89,13 +89,18 @@ export class SiteVisibilityProxyGuard {
         ResponseDrain.discard(response);
         return SiteVisibilityProxyGuard.OPEN;
       }
-      const payload = await response.json() as { site?: { isReadable?: unknown; preview?: unknown } | null; contentSecurityPolicy?: unknown };
+      const payload = await response.json() as {
+        site?: { id?: unknown; isReadable?: unknown; preview?: unknown; circleSignIn?: { recognition?: unknown } | null } | null;
+        contentSecurityPolicy?: unknown;
+      };
       const contentSecurityPolicy = CoercionUtils.toString(payload?.contentSecurityPolicy) || null;
       // No `site` means this deployment serves one site and has no tenants — not an unpublished one.
-      if (!payload?.site) return { readable: true, contentSecurityPolicy };
+      if (!payload?.site) return { readable: true, contentSecurityPolicy, circle: null };
+      const recognition = CoercionUtils.toString(payload.site.circleSignIn?.recognition);
+      const circle = recognition ? { siteId: CoercionUtils.toString(payload.site.id), recognition } : null;
       // Open to everyone, OR open to this caller. `preview` is the api's own answer about the cookie
       // that was just forwarded; this never reads the cookie's contents or decides anything from it.
-      return { readable: payload.site.isReadable === true || payload.site.preview === true, contentSecurityPolicy };
+      return { readable: payload.site.isReadable === true || payload.site.preview === true, contentSecurityPolicy, circle };
     } catch {
       return SiteVisibilityProxyGuard.OPEN;
     }

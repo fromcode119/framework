@@ -5259,6 +5259,15 @@
     "adminEmail": "Correo de la cuenta",
     "addAdmin": "Añadir",
     "removeAdmin": "Quitar",
-    "adminsNotChanged": "No se cambiaron los administradores."
+    "adminsNotChanged": "No se cambiaron los administradores.",
+    "signIn": "Inicio de sesión compartido",
+    "signInPage": "Página de inicio de sesión",
+    "signInPageOwn": "La propia de cada sitio",
+    "signInPageCommon": "Una página común",
+    "signInSite": "Dirección de inicio de sesión",
+    "recognition": "Reconocer a los visitantes",
+    "recognitionImmediate": "En cuanto abren un sitio",
+    "recognitionOnSignIn": "Cuando abren la página de inicio de sesión",
+    "signInNeedsTwo": "El inicio de sesión compartido empieza con dos sitios publicados en el círculo."
   }
 }

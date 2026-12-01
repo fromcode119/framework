@@ -5259,6 +5259,15 @@
     "adminEmail": "E-mail účtu",
     "addAdmin": "Přidat",
     "removeAdmin": "Odebrat",
-    "adminsNotChanged": "Správci nebyli změněni."
+    "adminsNotChanged": "Správci nebyli změněni.",
+    "signIn": "Společné přihlášení",
+    "signInPage": "Přihlašovací stránka",
+    "signInPageOwn": "Vlastní stránka každého webu",
+    "signInPageCommon": "Jedna společná stránka",
+    "signInSite": "Adresa pro přihlášení",
+    "recognition": "Rozpoznání návštěvníků",
+    "recognitionImmediate": "Hned po otevření webu",
+    "recognitionOnSignIn": "Po otevření přihlašovací stránky",
+    "signInNeedsTwo": "Společné přihlášení začne fungovat se dvěma zveřejněnými weby v kruhu."
   }
 }

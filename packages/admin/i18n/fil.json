@@ -5259,6 +5259,15 @@
     "adminEmail": "Email ng account",
     "addAdmin": "Idagdag",
     "removeAdmin": "Alisin",
-    "adminsNotChanged": "Hindi nabago ang mga tagapangasiwa."
+    "adminsNotChanged": "Hindi nabago ang mga tagapangasiwa.",
+    "signIn": "Iisang pag-sign in",
+    "signInPage": "Pahina ng pag-sign in",
+    "signInPageOwn": "Sariling pahina ng bawat site",
+    "signInPageCommon": "Iisang karaniwang pahina",
+    "signInSite": "Address ng pag-sign in",
+    "recognition": "Pagkilala sa mga bisita",
+    "recognitionImmediate": "Pagbukas pa lang ng site",
+    "recognitionOnSignIn": "Pagbukas ng pahina ng pag-sign in",
+    "signInNeedsTwo": "Magsisimula ang iisang pag-sign in kapag may dalawang naka-publish na site sa bilog."
   }
 }

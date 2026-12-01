@@ -5259,6 +5259,15 @@
     "adminEmail": "Emaili i llogarisë",
     "addAdmin": "Shto",
     "removeAdmin": "Hiq",
-    "adminsNotChanged": "Administratorët nuk u ndryshuan."
+    "adminsNotChanged": "Administratorët nuk u ndryshuan.",
+    "signIn": "Hyrje e përbashkët",
+    "signInPage": "Faqja e hyrjes",
+    "signInPageOwn": "Faqja e vetë çdo sajti",
+    "signInPageCommon": "Një faqe e përbashkët",
+    "signInSite": "Adresa e hyrjes",
+    "recognition": "Njohja e vizitorëve",
+    "recognitionImmediate": "Sapo hapin një sajt",
+    "recognitionOnSignIn": "Kur hapin faqen e hyrjes",
+    "signInNeedsTwo": "Hyrja e përbashkët nis me dy sajte të publikuara në rreth."
   }
 }

@@ -5259,6 +5259,15 @@
     "adminEmail": "Account email",
     "addAdmin": "Add",
     "removeAdmin": "Remove",
-    "adminsNotChanged": "The administrators were not changed."
+    "adminsNotChanged": "The administrators were not changed.",
+    "signIn": "Shared sign-in",
+    "signInPage": "Sign-in page",
+    "signInPageOwn": "Each site’s own page",
+    "signInPageCommon": "One common page",
+    "signInSite": "Sign-in address",
+    "recognition": "Recognise visitors",
+    "recognitionImmediate": "As soon as they open a site",
+    "recognitionOnSignIn": "When they open the sign-in page",
+    "signInNeedsTwo": "Shared sign-in starts with two published sites in the circle."
   }
 }
