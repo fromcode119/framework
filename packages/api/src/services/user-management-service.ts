@@ -8,6 +8,7 @@ import { RoleManagementService } from '@api/services/role-management-service';
 import type { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 import { PermissionCatalogService } from '@api/services/permission-catalog-service';
 import { SiteRoleScope } from '@api/services/tenants/site-role-scope';
+import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
 
 // Physical table names for the composite-key junction tables. Writes go through the string-table
 // path (which maps camelCase → snake_case columns) — the one path every dialect runs these keyless
@@ -20,6 +21,7 @@ export class UserManagementService {
   private logger = new Logger({ namespace: 'UserManagement' });
 
   private readonly roles: RoleManagementService;
+  private readonly emailConfirmation: AccountEmailConfirmation;
 
   constructor(
     private db: IDatabaseManager, 
@@ -27,6 +29,7 @@ export class UserManagementService {
     private manager: PluginManager
   ) {
     this.roles = new RoleManagementService(db);
+    this.emailConfirmation = new AccountEmailConfirmation(db);
   }
 
   private mergeRoles(columnRoles: any, rbacRoles: string[]): string[] {
@@ -68,7 +71,7 @@ export class UserManagementService {
       const [accountStatus, forcePasswordReset, emailVerified] = await Promise.all([
         this.readAccountStatus(user.id),
         this.readForcePasswordReset(user.id),
-        this.readEmailVerified(user.id)
+        this.emailConfirmation.isConfirmed(user.id)
       ]);
       return {
         ...safeUser,
@@ -94,7 +97,7 @@ export class UserManagementService {
     const [accountStatus, forcePasswordReset, emailVerified] = await Promise.all([
       this.readAccountStatus(user.id),
       this.readForcePasswordReset(user.id),
-      this.readEmailVerified(user.id)
+      this.emailConfirmation.isConfirmed(user.id)
     ]);
     return {
       ...safeUser,
@@ -265,39 +268,6 @@ export class UserManagementService {
   private async readAccountStatus(userId: number): Promise<AccountStatus> {
     const row = await this.db.findOne(SystemConstants.TABLE.META, { key: `user:${userId}:account_status` });
     return AccountStatus.resolve(row?.value);
-  }
-
-  /**
-   * Whether the account proved its email. The row belongs to the ACCOUNT — one account signs in on every
-   * site — so it is the platform's (`tenant_id IS NULL`), the one sign-in reads. No row: nothing was ever
-   * asked of it (an account an operator made), so it signs in.
-   */
-  private async readEmailVerified(userId: number): Promise<boolean> {
-    const row = await this.platformMetaRow(UserManagementService.emailVerifiedKey(userId));
-    return !row || String(row.value || '').trim().toLowerCase() === 'true';
-  }
-
-  /**
-   * Marks the account's email as proved, for a person whose confirmation never reached them. Written where
-   * sign-in reads it; the workspace a sign-up still owes the account is then made at its next sign-in.
-   */
-  async confirmEmail(userId: number): Promise<void> {
-    const key = UserManagementService.emailVerifiedKey(userId);
-    const existing = await this.platformMetaRow(key);
-    await this.db.withPlatformAdmin(async () => {
-      if (existing) await this.db.update(SystemConstants.TABLE.META, { key }, { value: 'true', updatedAt: new Date() });
-      else await this.db.insert(SystemConstants.TABLE.META, { key, value: 'true', updatedAt: new Date() });
-    });
-  }
-
-  /** The same key the sign-up and sign-in chain writes and reads. */
-  static emailVerifiedKey(userId: number): string {
-    return `user:${userId}:email_verified`;
-  }
-
-  private async platformMetaRow(key: string): Promise<any | null> {
-    const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.META, { where: { key } }));
-    return (Array.isArray(rows) ? rows : []).find((row: any) => (row?.tenant_id ?? null) === null) ?? null;
   }
 
   private async readForcePasswordReset(userId: number): Promise<boolean> {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RequestContextUtils, SystemConstants } from '@fromcode119/core';
 import { UserManagementService } from '@api/services/user-management-service';
+import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
 
 /**
  * Confirming an account's email by hand writes the row sign-in reads: the ACCOUNT's, in the platform
@@ -52,19 +53,19 @@ describe('confirming an account\'s email by hand', () => {
   it('from inside a site, writes the platform row sign-in reads', async () => {
     const db = new FakeDb();
     db.rows.push({ key: KEY, value: 'false', tenant_id: null });
-    await RequestContextUtils.storage.run({ tenantId: 'site-a' } as any, () => service(db).confirmEmail(7));
+    await RequestContextUtils.storage.run({ tenantId: 'site-a' } as any, () => new AccountEmailConfirmation(db as any).confirm(7));
     expect(db.rows).toEqual([{ key: KEY, value: 'true', tenant_id: null }]);
   });
 
   it('creates the platform row when the account has none yet', async () => {
     const db = new FakeDb();
-    await RequestContextUtils.storage.run({ tenantId: 'site-a' } as any, () => service(db).confirmEmail(7));
+    await RequestContextUtils.storage.run({ tenantId: 'site-a' } as any, () => new AccountEmailConfirmation(db as any).confirm(7));
     expect(db.rows).toEqual([{ key: KEY, value: 'true', tenant_id: null }]);
   });
 
   it('reads the account as unconfirmed only while its platform row says so', async () => {
     const db = new FakeDb();
-    const read = (svc: UserManagementService) => (svc as any).readEmailVerified(7);
+    const read = (svc: UserManagementService) => (svc as any).emailConfirmation.isConfirmed(7);
     expect(await read(service(db))).toBe(true);
     db.rows.push({ key: KEY, value: 'false', tenant_id: null });
     expect(await read(service(db))).toBe(false);

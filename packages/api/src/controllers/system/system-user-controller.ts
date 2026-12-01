@@ -3,6 +3,7 @@ import { RequestParamUtils } from '@api/utils/request-param-utils';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { CoercionUtils, PlatformOwnershipService, RequestContextUtils, TenantMembershipService } from '@fromcode119/core';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
+import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
 import { RoleGrantError } from '@api/services/role-grant-error';
 import { RoleScopeError } from '@api/services/role-scope-error';
 import { PlatformAccessResolver } from '@api/services/request/platform-access-resolver';
@@ -208,7 +209,7 @@ export class SystemUserController {
       if (!(await this.scope(req)).mayEditIdentity(id)) {
         return res.status(403).json({ error: 'This account\'s sign-in details belong to another site.' });
       }
-      await this.runtime.users.confirmEmail(id);
+      await new AccountEmailConfirmation(this.runtime.db).confirm(id);
       res.json({ success: true, emailVerified: true });
     } catch (error: any) {
       res.status(500).json({ error: error.message });

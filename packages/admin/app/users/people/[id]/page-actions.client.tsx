@@ -50,7 +50,7 @@ export abstract class PersonEditPageActions extends PersonEditPageState {
     this.saving = true;
     this.error = '';
     try {
-      await AdminApi.patch(AdminConstants.ENDPOINTS.SYSTEM.PERSON_SAVE(this.routeId), this.fields);
+      await AdminApi.patch(AdminConstants.ENDPOINTS.SYSTEM.PERSON(this.routeId), this.fields);
       await this.fetchPerson();
     } catch (err: any) {
       this.pending?.failed();
