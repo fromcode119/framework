@@ -38,7 +38,28 @@ export class EmailGateway {
     if (input?.bounce && typeof input.bounce === 'object' && String(input.bounce.host || '').trim()) return input.bounce;
     const host = String(input?.bounceHost || '').trim();
     if (!host) return null;
-    return { host, port: Number(input?.bouncePort) || 0, user: String(input?.bounceUser || '').trim(), password: String(input?.bouncePass || '') };
+    // "Sign in as the SMTP account": the mailbox that sends is the one the bounces come back to.
+    const auth = input?.auth && typeof input.auth === 'object' ? input.auth : {};
+    // Only to a host of the SMTP server's own domain (smtp.gmail.com → imap.gmail.com): pointing the IMAP
+    // host elsewhere must never hand that server the sending account's password.
+    const sender = (input?.bounceUseSender === true || input?.bounceUseSender === 'true') && EmailGateway.sameDomain(host, String(input?.host || ''));
+    const user = sender ? input?.user ?? auth.user : input?.bounceUser;
+    const password = sender ? input?.pass ?? auth.pass : input?.bouncePass;
+    return { host, port: Number(input?.bouncePort) || 0, user: String(user || '').trim(), password: String(password || '') };
+  }
+
+  /**
+   * The bounce host is the SMTP server's sibling: the same host, or one that differs only in its first label
+   * (smtp.gmail.com → imap.gmail.com). No guessing at registrable domains, which a shared suffix (github.io)
+   * would defeat; an IP literal never qualifies.
+   */
+  private static sameDomain(a: string, b: string): boolean {
+    const labels = (host: string): string[] => host.trim().toLowerCase().replace(/\.$/, '').split('.').filter(Boolean);
+    const left = labels(a);
+    const right = labels(b);
+    if (left.length < 3 || right.length !== left.length) return false;
+    if ([a, b].some((host) => /^[\d.]+$/.test(host.trim()) || host.includes(':') || host.includes('/') || host.includes('@'))) return false;
+    return left.slice(1).join('.') === right.slice(1).join('.');
   }
 
   static resolveEmailFromEnv() {
