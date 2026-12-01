@@ -1,6 +1,6 @@
 import express from 'express';
-import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, EdgeControlEndpoint, EdgeProtectionReader, EdgeStopStore, InternalServiceAuth, NetworkAddressUtils, RouteConstants, SystemConstants, TenantRouteMap } from '@fromcode119/core';
-import type { TenantRegistryService } from '@fromcode119/core';
+import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, EdgeControlEndpoint, ExtensionShortPaths, EdgeProtectionReader, EdgeStopStore, InternalServiceAuth, NetworkAddressUtils, RouteConstants, SystemConstants, TenantRouteMap } from '@fromcode119/core';
+import type { IShortPathClaimant, TenantRegistryService } from '@fromcode119/core';
 import { SetupMode } from '@fromcode119/core';
 
 /**
@@ -22,6 +22,8 @@ export class RoutingRouter {
     private readonly protection: EdgeProtectionReader | null = null,
     /** Settings → Security → Stopped addresses: carried so a stop outlives a gateway restart. */
     private readonly stops: EdgeStopStore | null = null,
+    /** The installed plugins, for the short root addresses their manifests claim. */
+    private readonly plugins: () => Iterable<IShortPathClaimant> = () => [],
   ) {
     this.router.get(RouteConstants.SEGMENTS.INTERNAL_ROUTING, (req, res) => { void this.map(req, res); });
   }
@@ -41,7 +43,8 @@ export class RoutingRouter {
     const protectedMap = this.protection ? built.withProtection(await this.protection.read(tenants.map((tenant) => tenant.id))) : built;
     const stopped = this.stops ? protectedMap.withStops(await this.stops.stops(), await this.stops.released()) : protectedMap;
     const keys = SystemConstants.META_KEY;
-    const map = stopped.withControl(EdgeControlEndpoint.from(this.settingsCache.get(keys.EDGE_CONTROL_ADDRESS), this.settingsCache.get(keys.EDGE_CONTROL_PORT)));
+    const map = stopped.withControl(EdgeControlEndpoint.from(this.settingsCache.get(keys.EDGE_CONTROL_ADDRESS), this.settingsCache.get(keys.EDGE_CONTROL_PORT)))
+      .withShortPaths(ExtensionShortPaths.fromPlugins(this.plugins()));
     res.setHeader('Cache-Control', 'no-store');
     res.json({ ...map.toJSON(), generatedAt: new Date().toISOString() });
   }

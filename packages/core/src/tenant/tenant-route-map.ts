@@ -2,6 +2,7 @@ import { GatewayTarget } from '@core/tenant/gateway-target';
 import { EdgeProtection } from '@core/security/edge/edge-protection';
 import { EdgeStop } from '@core/security/edge/edge-stop';
 import { EdgeControlEndpoint } from '@core/security/edge/identity/edge-control-endpoint';
+import { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantRoute } from '@core/tenant/tenant-route';
 import type { TenantRecord } from '@core/tenant/tenant-record';
@@ -39,8 +40,10 @@ export class TenantRouteMap {
   readonly released: readonly EdgeStop[];
   /** Where edges reach the control channel (Settings → Security → Edges); null: the gateway opens none. */
   readonly control: EdgeControlEndpoint | null;
+  /** Short root addresses extensions claim (`r` → its slug): see `ExtensionShortPaths`. */
+  readonly shortPaths: Readonly<Record<string, string>>;
 
-  constructor(routes: Iterable<TenantRoute>, setup = false, relays: readonly string[] = [], protection: EdgeProtection = EdgeProtection.NONE, stops: readonly EdgeStop[] = [], released: readonly EdgeStop[] = [], control: EdgeControlEndpoint | null = null) {
+  constructor(routes: Iterable<TenantRoute>, setup = false, relays: readonly string[] = [], protection: EdgeProtection = EdgeProtection.NONE, stops: readonly EdgeStop[] = [], released: readonly EdgeStop[] = [], control: EdgeControlEndpoint | null = null, shortPaths: Readonly<Record<string, string>> = {}) {
     for (const route of routes) this.byHost.set(route.host, route);
     this.setup = setup === true;
     this.relays = [...relays];
@@ -48,26 +51,32 @@ export class TenantRouteMap {
     this.stops = [...stops];
     this.released = [...released];
     this.control = control;
+    this.shortPaths = { ...shortPaths };
   }
 
   /** This map, with the relays the operator declared. */
   withRelays(relays: readonly string[]): TenantRouteMap {
-    return new TenantRouteMap(this.byHost.values(), this.setup, relays, this.protection, this.stops, this.released, this.control);
+    return new TenantRouteMap(this.byHost.values(), this.setup, relays, this.protection, this.stops, this.released, this.control, this.shortPaths);
   }
 
   /** This map, with the edge protection the operator set. */
   withProtection(protection: EdgeProtection): TenantRouteMap {
-    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, protection, this.stops, this.released, this.control);
+    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, protection, this.stops, this.released, this.control, this.shortPaths);
   }
 
   /** This map, with the addresses currently stopped and the stops released early. */
   withStops(stops: readonly EdgeStop[], released: readonly EdgeStop[] = []): TenantRouteMap {
-    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, this.protection, stops, released, this.control);
+    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, this.protection, stops, released, this.control, this.shortPaths);
   }
 
   /** This map, with where edges reach the control channel. */
   withControl(control: EdgeControlEndpoint | null): TenantRouteMap {
-    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, this.protection, this.stops, this.released, control);
+    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, this.protection, this.stops, this.released, control, this.shortPaths);
+  }
+
+  /** This map, with the short addresses extensions claim. */
+  withShortPaths(shortPaths: Readonly<Record<string, string>>): TenantRouteMap {
+    return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, this.protection, this.stops, this.released, this.control, shortPaths);
   }
 
   static build(tenants: readonly TenantRecord[], platform: { admin?: string; api?: string; frontend?: string; aliases?: readonly string[] }, setup = false): TenantRouteMap {
@@ -129,6 +138,7 @@ export class TenantRouteMap {
       EdgeStop.listFromJson((raw as any)?.stops),
       EdgeStop.listFromJson((raw as any)?.released),
       EdgeControlEndpoint.fromJson((raw as any)?.control),
+      ExtensionShortPaths.fromJson((raw as any)?.shortPaths),
     );
   }
 
@@ -155,7 +165,7 @@ export class TenantRouteMap {
   }
 
   toJSON(): Record<string, unknown> {
-    return { routes: [...this.byHost.values()].map((route) => route.toJSON()), setup: this.setup, relays: [...this.relays], protection: this.protection.toJSON(), stops: this.stops.map((stop) => stop.toJSON()), released: this.released.map((stop) => stop.toJSON()), control: this.control?.toJSON() ?? null };
+    return { routes: [...this.byHost.values()].map((route) => route.toJSON()), setup: this.setup, relays: [...this.relays], protection: this.protection.toJSON(), stops: this.stops.map((stop) => stop.toJSON()), released: this.released.map((stop) => stop.toJSON()), control: this.control?.toJSON() ?? null, shortPaths: { ...this.shortPaths } };
   }
 
   /** A public app URL or bare host → bare host. */

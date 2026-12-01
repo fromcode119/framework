@@ -45,6 +45,13 @@ export interface IPluginContextTenants {
    */
   apiUrl(apiPath: string): Promise<string>;
 
+  /**
+   * The absolute address of a short root path the plugin claims in its manifest's `shortPaths`
+   * (`shortUrl('/r/abc')` → `https://shop.com/r/abc`), on the host `apiUrl` uses. '' when no api
+   * address is declared.
+   */
+  shortUrl(path: string): Promise<string>;
+
   /** The plan the site that sold this workspace grants it, or null. */
   workspacePlan(): Promise<IWorkspacePlanGrant | null>;
 

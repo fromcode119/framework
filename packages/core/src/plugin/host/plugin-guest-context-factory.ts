@@ -81,6 +81,7 @@ export class PluginGuestContextFactory {
         // first time a guest asked, which is how a plugin that mails a link found out.
         baseUrls: () => remote.call('context', [{ name: 'tenants' }, { name: 'baseUrls', args: [] }]),
         apiUrl: (apiPath: string) => remote.call('context', [{ name: 'tenants' }, { name: 'apiUrl', args: [apiPath] }]),
+        shortUrl: (path: string) => remote.call('context', [{ name: 'tenants' }, { name: 'shortUrl', args: [path] }]),
         workspacePlan: () => remote.call('context', [{ name: 'tenants' }, { name: 'workspacePlan', args: [] }]),
         grantWorkspacePlan: (userId: string, grant: unknown) => remote.call('context', [{ name: 'tenants' }, { name: 'grantWorkspacePlan', args: PluginGuestRemote.portable([userId, grant]) }]),
         soldWorkspaceOwners: () => remote.call('context', [{ name: 'tenants' }, { name: 'soldWorkspaceOwners', args: [] }]),

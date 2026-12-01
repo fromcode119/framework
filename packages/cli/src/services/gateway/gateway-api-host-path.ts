@@ -1,4 +1,4 @@
-import { ApiVersionUtils, GatewayTarget, RequestSurfaceUtils, TenantRouteMap } from '@fromcode119/core';
+import { ApiVersionUtils, ExtensionShortPaths, GatewayTarget, RequestSurfaceUtils, TenantRouteMap } from '@fromcode119/core';
 
 /**
  * A host DECLARED to be the api serves the api at its root.
@@ -12,10 +12,16 @@ import { ApiVersionUtils, GatewayTarget, RequestSurfaceUtils, TenantRouteMap } f
  * because there the bare roots (`/plugins/<slug>/settings`, `/media`) are the app's pages. And a path
  * that already names the api — the base path itself, the public uploads, extension assets — passes
  * unchanged, so every client that calls `api.example.com/api/...` today keeps working.
+ *
+ * On ANY routed host, a short address an extension claims (`/r/<code>`, see ExtensionShortPaths) becomes
+ * that extension's own api path, which every host hands to the api — with the Host unchanged, so the api
+ * resolves the same site the long address would.
  */
 export class GatewayApiHostPath {
   static upstream(map: TenantRouteMap | null, host: string, url: string): string {
     if (!map || map.setup) return url;
+    const short = map.resolve(host) ? ExtensionShortPaths.upstream(map.shortPaths, url) : null;
+    if (short) return short;
     if (map.resolve(host)?.target.value !== GatewayTarget.API.value) return url;
     if (RequestSurfaceUtils.isApiPathOnAppHost(url)) return url;
     return `${ApiVersionUtils.API_BASE_PATH}${url.startsWith('/') ? url : `/${url}`}`;
