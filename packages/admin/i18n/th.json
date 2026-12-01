@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "ไซต์นี้มี {{pages}} หน้า",
     "defaultForThisWorkspace": "ค่าเริ่มต้นของเวิร์กสเปซนี้ — {{fallback}}",
     "defaultForThisSite": "ค่าเริ่มต้นของไซต์นี้ — {{fallback}}",
+    "redirectToPrimaryHost": "เปลี่ยนเส้นทางไปยังโฮสต์หลัก",
     "hasOnePage": "ไซต์นี้มี <strong>1</strong> หน้า",
     "hasPages": "ไซต์นี้มี <strong>{{count}}</strong> หน้า",
     "hasNoPages": "ไซต์นี้<strong>ไม่มีหน้า</strong> ดังนั้นทุกเส้นทางของหน้าร้านยกเว้นหน้าแรกจะตอบกลับด้วย 404",

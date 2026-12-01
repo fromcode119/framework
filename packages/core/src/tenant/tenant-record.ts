@@ -69,7 +69,9 @@ export class TenantRecord {
    */
   roleFor(host: string): TenantHostRole {
     const normalized = String(host ?? '').trim().toLowerCase();
-    return TenantHostRole.find(this.hostRoles[normalized]) ?? TenantHostRole.defaultFor(this.isWorkspace);
+    const declared = TenantHostRole.find(this.hostRoles[normalized]);
+    const redirectsToItself = declared === TenantHostRole.REDIRECT && normalized === this.primaryHost.trim().toLowerCase();
+    return declared && !redirectsToItself ? declared : TenantHostRole.defaultFor(this.isWorkspace);
   }
 
   /** The hosts DECLARED to answer as the api, for device and app traffic. */

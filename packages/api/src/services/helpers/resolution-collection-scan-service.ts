@@ -89,6 +89,7 @@ export class ResolutionCollectionScanService {
 
   /** The lookups one collection has for this path: custom permalink candidates, then slug candidates. */
   private lookupsFor(collection: ICollection, ctx: IResolutionPriorityScanContext): IResolutionLookup[] {
+    if (!this.hasAddresses(collection)) return [];
     const flags = this.cache.getCollectionFlags(collection);
     const finds: IResolutionLookup[] = [];
     if (flags.hasCustomPermalink) {
@@ -201,7 +202,17 @@ export class ResolutionCollectionScanService {
     }
   }
 
+  /**
+   * Whether the collection's records are pages a visitor can open. `admin.preview: false` says they are
+   * not — it already withholds the permalink fields (a menu, a rate table) — yet a slug alone still made
+   * each record an address: a navigation menu answered 200 as an empty page and search engines listed it.
+   */
+  private hasAddresses(collection: ICollection): boolean {
+    return (collection.admin as { preview?: boolean } | undefined)?.preview !== false;
+  }
+
   private buildStructureQuery(collection: ICollection, ctx: IResolutionStructureScanContext): any | null {
+    if (!this.hasAddresses(collection)) return null;
     let searchId: number | null = null;
     let searchSlug: string | null = null;
     const prefix = collection.shortSlug || collection.slug;

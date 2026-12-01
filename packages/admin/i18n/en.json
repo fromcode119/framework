@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} pages on this site.",
     "defaultForThisWorkspace": "Default for this workspace — {{fallback}}",
     "defaultForThisSite": "Default for this site — {{fallback}}",
+    "redirectToPrimaryHost": "Redirect to the primary host",
     "hasOnePage": "This site has <strong>1</strong> page.",
     "hasPages": "This site has <strong>{{count}}</strong> pages.",
     "hasNoPages": "This site has <strong>no pages</strong>, so every storefront route but the home page answers 404.",

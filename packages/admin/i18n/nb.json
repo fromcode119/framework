@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} sider på dette nettstedet.",
     "defaultForThisWorkspace": "Standard for dette arbeidsområdet – {{fallback}}",
     "defaultForThisSite": "Standard for dette nettstedet – {{fallback}}",
+    "redirectToPrimaryHost": "Omdiriger til primærverten",
     "hasOnePage": "Dette nettstedet har <strong>1</strong> side.",
     "hasPages": "Dette nettstedet har <strong>{{count}}</strong> sider.",
     "hasNoPages": "Dette nettstedet har <strong>ingen sider</strong>, så alle butikkruter unntatt forsiden svarer med 404.",

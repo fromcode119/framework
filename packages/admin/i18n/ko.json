@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "이 사이트에 페이지가 {{pages}}개 있습니다.",
     "defaultForThisWorkspace": "이 워크스페이스의 기본값 — {{fallback}}",
     "defaultForThisSite": "이 사이트의 기본값 — {{fallback}}",
+    "redirectToPrimaryHost": "기본 호스트로 리디렉션",
     "hasOnePage": "이 사이트에는 페이지가 <strong>1</strong>개 있습니다.",
     "hasPages": "이 사이트에는 페이지가 <strong>{{count}}</strong>개 있습니다.",
     "hasNoPages": "이 사이트에는 <strong>페이지가 없으므로</strong> 홈페이지를 제외한 모든 스토어프런트 경로가 404로 응답합니다.",

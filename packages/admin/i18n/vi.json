@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} trang trên site này.",
     "defaultForThisWorkspace": "Mặc định cho không gian làm việc này — {{fallback}}",
     "defaultForThisSite": "Mặc định cho site này — {{fallback}}",
+    "redirectToPrimaryHost": "Chuyển hướng đến máy chủ chính",
     "hasOnePage": "Site này có <strong>1</strong> trang.",
     "hasPages": "Site này có <strong>{{count}}</strong> trang.",
     "hasNoPages": "Site này <strong>không có trang nào</strong>, vì vậy mọi route của cửa hàng ngoại trừ trang chủ đều trả về 404.",

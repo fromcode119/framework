@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} pagini pe acest site.",
     "defaultForThisWorkspace": "Implicit pentru acest spațiu de lucru — {{fallback}}",
     "defaultForThisSite": "Implicit pentru acest site — {{fallback}}",
+    "redirectToPrimaryHost": "Redirecționează către gazda principală",
     "hasOnePage": "Acest site are <strong>1</strong> pagină.",
     "hasPages": "Acest site are <strong>{{count}}</strong> pagini.",
     "hasNoPages": "Acest site <strong>nu are pagini</strong>, așa că fiecare rută a magazinului, cu excepția paginii principale, răspunde cu 404.",

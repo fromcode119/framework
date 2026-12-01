@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} na page sa site na ito.",
     "defaultForThisWorkspace": "Default para sa workspace na ito — {{fallback}}",
     "defaultForThisSite": "Default para sa site na ito — {{fallback}}",
+    "redirectToPrimaryHost": "I-redirect sa pangunahing host",
     "hasOnePage": "May <strong>1</strong> page ang site na ito.",
     "hasPages": "May <strong>{{count}}</strong> na page ang site na ito.",
     "hasNoPages": "<strong>Walang page</strong> ang site na ito, kaya 404 ang sagot ng bawat route ng storefront maliban sa home page.",

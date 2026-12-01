@@ -43,20 +43,22 @@ export class PageDocPrefetcher {
     const apis = Array.isArray(theme?.ui?.prefetchApis)
       ? (theme.ui.prefetchApis as ThemePrefetchApiEntry[])
       : [];
-    const pageEntries = apis.filter((entry) => entry?.fromPage && entry.key && entry.pluginSlug);
+    const blockTypes = PluginPagePrefetcher.blockTypesOf(PageDocPrefetcher.asRecord(doc));
+    const pageEntries = apis.filter((entry) => (entry?.block ? blockTypes.has(entry.block) : entry?.fromPage) && entry.key && entry.pluginSlug);
 
     const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
     const results: Record<string, unknown> = {};
 
     await Promise.allSettled(
       pageEntries.map(async (entry) => {
-        const values = PageDocPrefetcher.deriveValues(doc, entry.fromPage as ThemePrefetchFromPageConfig);
-        if (!values.length) return;
-
         const query = new URLSearchParams(
           typeof entry.query === 'object' && entry.query !== null ? entry.query : {},
         );
-        query.set(String(entry.fromPage?.queryParam || '').trim(), values.join(','));
+        if (entry.fromPage) {
+          const values = PageDocPrefetcher.deriveValues(doc, entry.fromPage as ThemePrefetchFromPageConfig);
+          if (!values.length) return;
+          query.set(String(entry.fromPage.queryParam || '').trim(), values.join(','));
+        }
         const apiPath = ServerApiPaths.buildPluginPath(entry.pluginSlug, entry.path || '', query);
         const url = `${internalBase}${ApiVersionUtils.prefix()}${apiPath}`;
         const payload = await ThemeDataPrefetcher.fetchEntry(url, locale);

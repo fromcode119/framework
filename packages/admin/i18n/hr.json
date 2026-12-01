@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "Broj stranica na ovom webu: {{pages}}.",
     "defaultForThisWorkspace": "Zadano za ovaj radni prostor — {{fallback}}",
     "defaultForThisSite": "Zadano za ovu stranicu — {{fallback}}",
+    "redirectToPrimaryHost": "Preusmjeri na primarni host",
     "hasOnePage": "Ova stranica ima <strong>1</strong> podstranicu.",
     "hasPages": "Broj podstranica ove stranice: <strong>{{count}}</strong>.",
     "hasNoPages": "Ova stranica <strong>nema podstranica</strong>, pa svaka ruta trgovine osim početne odgovara s 404.",

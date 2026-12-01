@@ -4489,6 +4489,7 @@
     "pageOnThisSiteMany": "{{pages}} страници в този сайт.",
     "defaultForThisWorkspace": "По подразбиране за работното пространство — {{fallback}}",
     "defaultForThisSite": "По подразбиране за сайта — {{fallback}}",
+    "redirectToPrimaryHost": "Пренасочва към основния хост",
     "hasOnePage": "Сайтът има <strong>1</strong> страница.",
     "hasPages": "Сайтът има <strong>{{count}}</strong> страници.",
     "hasNoPages": "Сайтът <strong>няма страници</strong>, така че всеки маршрут освен началната страница отговаря с 404.",
