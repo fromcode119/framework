@@ -3817,7 +3817,10 @@
     "confirmEmail": "Confirmar e-mail",
     "emailConfirmedTitle": "E-mail confirmado",
     "emailConfirmedMessage": "{{email}} já pode iniciar sessão.",
-    "emailConfirmFailed": "Não foi possível confirmar o e-mail"
+    "emailConfirmFailed": "Não foi possível confirmar o e-mail",
+    "platformAdministrator": "Administrador da plataforma",
+    "platformAdministratorExplained": "Administra todos os sites e a plataforma. Não pode alterar nem eliminar a conta do proprietário.",
+    "administratorNotChanged": "A função de administrador não foi alterada."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "As definições do site ({{what}}) são configuradas dentro de cada site — escolha um no menu de sites.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Não foi possível carregar os círculos.",
     "notSaved": "O círculo não foi guardado.",
     "notDeleted": "O círculo não foi eliminado.",
-    "platformOnly": "Um círculo liga sites, por isso só um administrador da plataforma o pode criar ou alterar."
+    "platformOnly": "Um círculo liga sites, por isso só um administrador da plataforma o pode criar ou alterar.",
+    "admins": "Administradores do círculo",
+    "adminsExplained": "Cada um administra todos os sites do círculo, incluindo os adicionados depois. Adicionar e remover tem efeito imediato.",
+    "adminEmail": "E-mail da conta",
+    "addAdmin": "Adicionar",
+    "removeAdmin": "Remover",
+    "adminsNotChanged": "Os administradores não foram alterados."
   }
 }

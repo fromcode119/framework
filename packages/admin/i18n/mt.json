@@ -3817,7 +3817,10 @@
     "confirmEmail": "Ikkonferma l-email",
     "emailConfirmedTitle": "Email ikkonfermata",
     "emailConfirmedMessage": "{{email}} issa jista’ jidħol.",
-    "emailConfirmFailed": "L-email ma setgħetx tiġi kkonfermata"
+    "emailConfirmFailed": "L-email ma setgħetx tiġi kkonfermata",
+    "platformAdministrator": "Amministratur tal-pjattaforma",
+    "platformAdministratorExplained": "Jamministra s-siti kollha u l-pjattaforma. Ma jistax ibiddel jew iħassar il-kont tas-sid.",
+    "administratorNotChanged": "Ir-rwol ta’ amministratur ma nbidilx."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Is-settings tas-sit ({{what}}) jiġu ssettjati f'kull sit — agħżel wieħed mill-menu tas-siti.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Iċ-ċrieki ma setgħux jitgħabbew.",
     "notSaved": "Iċ-ċirku ma ġiex salvat.",
     "notDeleted": "Iċ-ċirku ma tħassarx.",
-    "platformOnly": "Ċirku jgħaqqad is-siti, għalhekk amministratur tal-pjattaforma biss jista’ joħolqu jew ibiddlu."
+    "platformOnly": "Ċirku jgħaqqad is-siti, għalhekk amministratur tal-pjattaforma biss jista’ joħolqu jew ibiddlu.",
+    "admins": "Amministraturi taċ-ċirku",
+    "adminsExplained": "Kull wieħed jamministra s-siti kollha taċ-ċirku, inklużi dawk miżjuda aktar tard. Iż-żieda u t-tneħħija japplikaw minnufih.",
+    "adminEmail": "Email tal-kont",
+    "addAdmin": "Żid",
+    "removeAdmin": "Neħħi",
+    "adminsNotChanged": "L-amministraturi ma nbidlux."
   }
 }

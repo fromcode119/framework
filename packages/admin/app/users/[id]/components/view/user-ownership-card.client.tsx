@@ -28,11 +28,11 @@ export class UserOwnershipCard extends AdminComponent {
 
   /** The seat, not the role: only its current holder may pass it on. */
   private get viewerIsOwner(): boolean {
-    return this.auth.user?.platformAdmin === true;
+    return this.user?.platformSeat?.mayManage === true;
   }
 
   private get targetIsOwner(): boolean {
-    return this.user?.isPlatformAdmin === true;
+    return this.user?.platformSeat?.owner === true;
   }
 
   private get targetName(): string {

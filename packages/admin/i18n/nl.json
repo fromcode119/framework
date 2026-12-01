@@ -3817,7 +3817,10 @@
     "confirmEmail": "E-mail bevestigen",
     "emailConfirmedTitle": "E-mail bevestigd",
     "emailConfirmedMessage": "{{email}} kan nu inloggen.",
-    "emailConfirmFailed": "De e-mail kon niet worden bevestigd"
+    "emailConfirmFailed": "De e-mail kon niet worden bevestigd",
+    "platformAdministrator": "Platformbeheerder",
+    "platformAdministratorExplained": "Beheert alle sites en het platform. Kan het account van de eigenaar niet wijzigen of verwijderen.",
+    "administratorNotChanged": "De beheerdersrol is niet gewijzigd."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site-instellingen ({{what}}) worden per site ingesteld — kies er een in het sitemenu.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "De kringen konden niet worden geladen.",
     "notSaved": "De kring is niet opgeslagen.",
     "notDeleted": "De kring is niet verwijderd.",
-    "platformOnly": "Een kring koppelt sites, daarom kan alleen een platformbeheerder er een maken of wijzigen."
+    "platformOnly": "Een kring koppelt sites, daarom kan alleen een platformbeheerder er een maken of wijzigen.",
+    "admins": "Kringbeheerders",
+    "adminsExplained": "Ieder beheert alle sites van de kring, ook later toegevoegde. Toevoegen en verwijderen werkt meteen.",
+    "adminEmail": "E-mail van het account",
+    "addAdmin": "Toevoegen",
+    "removeAdmin": "Verwijderen",
+    "adminsNotChanged": "De beheerders zijn niet gewijzigd."
   }
 }

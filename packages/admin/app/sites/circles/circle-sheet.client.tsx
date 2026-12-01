@@ -3,6 +3,7 @@ import { PureReactor, bound, prop, state } from '@fromcode119/react-class-compon
 import { Checkbox } from '@/components/ui/view/checkbox.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Input } from '@/components/ui/view/input.client';
+import { CircleAdmins } from '@/app/sites/circles/circle-admins.client';
 import { CircleRecord } from '@/lib/tenants/circle-record';
 import { SiteRecord } from '@/lib/tenants/site-record';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -79,6 +80,7 @@ export class CircleSheet extends PureReactor {
             <legend className="fc-circles__legend">{AdminI18n.t('circles.sites')}</legend>
             {this.sites.map((site) => this.renderSite(site))}
           </fieldset>
+          {this.circle ? <CircleAdmins circleId={this.circle.id} /> : null}
         </div>
       </EditSheet>
     );

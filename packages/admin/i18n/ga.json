@@ -3817,7 +3817,10 @@
     "confirmEmail": "Deimhnigh an ríomhphost",
     "emailConfirmedTitle": "Ríomhphost deimhnithe",
     "emailConfirmedMessage": "Is féidir le {{email}} síniú isteach anois.",
-    "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú"
+    "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú",
+    "platformAdministrator": "Riarthóir ardáin",
+    "platformAdministratorExplained": "Riarann gach suíomh agus an t-ardán. Ní féidir leis cuntas an úinéara a athrú ná a scriosadh.",
+    "administratorNotChanged": "Níor athraíodh ról an riarthóra."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Socraítear socruithe suímh ({{what}}) laistigh de gach suíomh — roghnaigh ceann ó roghchlár an tsuímh.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Níorbh fhéidir na ciorcail a lódáil.",
     "notSaved": "Níor sábháladh an ciorcal.",
     "notDeleted": "Níor scriosadh an ciorcal.",
-    "platformOnly": "Nascann ciorcal suíomhanna, mar sin ní féidir ach le riarthóir ardáin é a chruthú nó a athrú."
+    "platformOnly": "Nascann ciorcal suíomhanna, mar sin ní féidir ach le riarthóir ardáin é a chruthú nó a athrú.",
+    "admins": "Riarthóirí an chiorcail",
+    "adminsExplained": "Riarann gach duine suíomhanna uile an chiorcail, na cinn a chuirfear leis níos déanaí san áireamh. Bíonn feidhm láithreach le cur leis agus le baint.",
+    "adminEmail": "Ríomhphost an chuntais",
+    "addAdmin": "Cuir leis",
+    "removeAdmin": "Bain",
+    "adminsNotChanged": "Níor athraíodh na riarthóirí."
   }
 }

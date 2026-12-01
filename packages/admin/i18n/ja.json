@@ -3817,7 +3817,10 @@
     "confirmEmail": "メールを確認済みにする",
     "emailConfirmedTitle": "メールアドレスを確認しました",
     "emailConfirmedMessage": "{{email}} はサインインできるようになりました。",
-    "emailConfirmFailed": "メールアドレスを確認できませんでした"
+    "emailConfirmFailed": "メールアドレスを確認できませんでした",
+    "platformAdministrator": "プラットフォーム管理者",
+    "platformAdministratorExplained": "すべてのサイトとプラットフォームを管理します。所有者のアカウントは変更も削除もできません。",
+    "administratorNotChanged": "管理者の役割は変更されませんでした。"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "サイト設定（{{what}}）は各サイト内で設定します。サイトメニューからサイトを選択してください。",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "サークルを読み込めませんでした。",
     "notSaved": "サークルは保存されませんでした。",
     "notDeleted": "サークルは削除されませんでした。",
-    "platformOnly": "サークルはサイト同士を結び付けるため、作成と変更はプラットフォーム管理者のみが行えます。"
+    "platformOnly": "サークルはサイト同士を結び付けるため、作成と変更はプラットフォーム管理者のみが行えます。",
+    "admins": "サークル管理者",
+    "adminsExplained": "各管理者は、後から追加するサイトも含め、サークル内のすべてのサイトを管理します。追加と削除はすぐに反映されます。",
+    "adminEmail": "アカウントのメール",
+    "addAdmin": "追加",
+    "removeAdmin": "外す",
+    "adminsNotChanged": "管理者は変更されませんでした。"
   }
 }

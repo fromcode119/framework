@@ -3817,7 +3817,10 @@
     "confirmEmail": "Confirmă e-mailul",
     "emailConfirmedTitle": "E-mail confirmat",
     "emailConfirmedMessage": "{{email}} se poate conecta acum.",
-    "emailConfirmFailed": "E-mailul nu a putut fi confirmat"
+    "emailConfirmFailed": "E-mailul nu a putut fi confirmat",
+    "platformAdministrator": "Administrator al platformei",
+    "platformAdministratorExplained": "Administrează toate site-urile și platforma. Nu poate modifica sau șterge contul proprietarului.",
+    "administratorNotChanged": "Rolul de administrator nu a fost modificat."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Setările site-ului ({{what}}) se configurează în fiecare site — alegeți unul din meniul site-ului.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Cercurile nu au putut fi încărcate.",
     "notSaved": "Cercul nu a fost salvat.",
     "notDeleted": "Cercul nu a fost șters.",
-    "platformOnly": "Un cerc leagă site-uri, de aceea doar un administrator al platformei îl poate crea sau modifica."
+    "platformOnly": "Un cerc leagă site-uri, de aceea doar un administrator al platformei îl poate crea sau modifica.",
+    "admins": "Administratorii cercului",
+    "adminsExplained": "Fiecare administrează toate site-urile cercului, inclusiv cele adăugate ulterior. Adăugarea și eliminarea au efect imediat.",
+    "adminEmail": "E-mailul contului",
+    "addAdmin": "Adaugă",
+    "removeAdmin": "Elimină",
+    "adminsNotChanged": "Administratorii nu au fost modificați."
   }
 }

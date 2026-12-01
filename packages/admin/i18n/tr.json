@@ -3817,7 +3817,10 @@
     "confirmEmail": "E-postayı onayla",
     "emailConfirmedTitle": "E-posta onaylandı",
     "emailConfirmedMessage": "{{email}} artık oturum açabilir.",
-    "emailConfirmFailed": "E-posta onaylanamadı"
+    "emailConfirmFailed": "E-posta onaylanamadı",
+    "platformAdministrator": "Platform yöneticisi",
+    "platformAdministratorExplained": "Tüm siteleri ve platformu yönetir. Sahibin hesabını değiştiremez veya silemez.",
+    "administratorNotChanged": "Yönetici rolü değiştirilmedi."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site ayarları ({{what}}) her sitenin içinde yapılır — site menüsünden bir site seçin.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Çemberler yüklenemedi.",
     "notSaved": "Çember kaydedilmedi.",
     "notDeleted": "Çember silinmedi.",
-    "platformOnly": "Çember siteleri birbirine bağlar, bu yüzden yalnızca platform yöneticisi oluşturabilir veya değiştirebilir."
+    "platformOnly": "Çember siteleri birbirine bağlar, bu yüzden yalnızca platform yöneticisi oluşturabilir veya değiştirebilir.",
+    "admins": "Çember yöneticileri",
+    "adminsExplained": "Her biri, sonradan eklenenler dahil çemberdeki tüm siteleri yönetir. Ekleme ve kaldırma hemen geçerli olur.",
+    "adminEmail": "Hesap e-postası",
+    "addAdmin": "Ekle",
+    "removeAdmin": "Kaldır",
+    "adminsNotChanged": "Yöneticiler değiştirilmedi."
   }
 }

@@ -3817,7 +3817,10 @@
     "confirmEmail": "Sahkan e-mel",
     "emailConfirmedTitle": "E-mel disahkan",
     "emailConfirmedMessage": "{{email}} kini boleh log masuk.",
-    "emailConfirmFailed": "E-mel tidak dapat disahkan"
+    "emailConfirmFailed": "E-mel tidak dapat disahkan",
+    "platformAdministrator": "Pentadbir platform",
+    "platformAdministratorExplained": "Mentadbir semua laman dan platform. Tidak boleh mengubah atau memadam akaun pemilik.",
+    "administratorNotChanged": "Peranan pentadbir tidak diubah."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Tetapan tapak ({{what}}) ditetapkan dalam setiap tapak — pilih satu daripada menu tapak.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Bulatan tidak dapat dimuatkan.",
     "notSaved": "Bulatan tidak disimpan.",
     "notDeleted": "Bulatan tidak dipadamkan.",
-    "platformOnly": "Bulatan menghubungkan laman, jadi hanya pentadbir platform boleh mencipta atau mengubahnya."
+    "platformOnly": "Bulatan menghubungkan laman, jadi hanya pentadbir platform boleh mencipta atau mengubahnya.",
+    "admins": "Pentadbir bulatan",
+    "adminsExplained": "Setiap seorang mentadbir semua laman dalam bulatan, termasuk yang ditambah kemudian. Penambahan dan pembuangan berkuat kuasa serta-merta.",
+    "adminEmail": "E-mel akaun",
+    "addAdmin": "Tambah",
+    "removeAdmin": "Buang",
+    "adminsNotChanged": "Pentadbir tidak diubah."
   }
 }

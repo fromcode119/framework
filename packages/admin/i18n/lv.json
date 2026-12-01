@@ -3817,7 +3817,10 @@
     "confirmEmail": "Apstiprināt e-pastu",
     "emailConfirmedTitle": "E-pasts apstiprināts",
     "emailConfirmedMessage": "{{email}} tagad var pieteikties.",
-    "emailConfirmFailed": "E-pastu neizdevās apstiprināt"
+    "emailConfirmFailed": "E-pastu neizdevās apstiprināt",
+    "platformAdministrator": "Platformas administrators",
+    "platformAdministratorExplained": "Pārvalda visas vietnes un platformu. Nevar mainīt vai dzēst īpašnieka kontu.",
+    "administratorNotChanged": "Administratora loma netika mainīta."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Vietnes iestatījumi ({{what}}) tiek iestatīti katrā vietnē atsevišķi — izvēlieties vietni vietņu izvēlnē.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Neizdevās ielādēt lokus.",
     "notSaved": "Loks netika saglabāts.",
     "notDeleted": "Loks netika dzēsts.",
-    "platformOnly": "Loks savieno vietnes, tāpēc to izveidot vai mainīt var tikai platformas administrators."
+    "platformOnly": "Loks savieno vietnes, tāpēc to izveidot vai mainīt var tikai platformas administrators.",
+    "admins": "Loka administratori",
+    "adminsExplained": "Katrs pārvalda visas loka vietnes, arī vēlāk pievienotās. Pievienošana un noņemšana stājas spēkā uzreiz.",
+    "adminEmail": "Konta e-pasts",
+    "addAdmin": "Pievienot",
+    "removeAdmin": "Noņemt",
+    "adminsNotChanged": "Administratori netika mainīti."
   }
 }

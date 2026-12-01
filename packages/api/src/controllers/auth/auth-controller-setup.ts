@@ -212,6 +212,7 @@ export class AuthControllerSetup extends AuthControllerConsoleHandoff {
       password,
       roles: ['admin'],
       is_platform_admin: true,
+      is_platform_owner: true,
     });
   }
 }

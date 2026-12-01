@@ -178,6 +178,12 @@ export class TenantMembershipService {
     return new ConsoleRoles(this.db).open(tenantId, roles);
   }
 
+  /** The membership's roles whatever its state, or `null` when there is none. */
+  async rolesForMembership(userId: string, tenantId: string): Promise<string[] | null> {
+    const row = await this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: userId, tenant_id: tenantId });
+    return row ? TenantMembership.from(row).roles : null;
+  }
+
   private async write(userId: string, tenantId: string, roles: string[]): Promise<void> {
     const existing = await this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, {
       user_id: CoercionUtils.toString(userId), tenant_id: CoercionUtils.toString(tenantId),

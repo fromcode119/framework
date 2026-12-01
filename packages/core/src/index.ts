@@ -465,6 +465,8 @@ export { TenantImportIdentity } from '@core/tenant/provisioning/tenant-import-id
 export { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 export { AccountScope } from '@core/tenant/accounts/account-scope';
 export { AccountDirectory } from '@core/tenant/accounts/account-directory';
+export { CircleAdmin } from '@core/tenant/circles/circle-admin';
+export { CircleAdminService } from '@core/tenant/circles/circle-admin-service';
 export { SiteCircle } from '@core/tenant/circles/site-circle';
 export { SiteCircleError } from '@core/tenant/circles/site-circle-error';
 export { SiteCircleService } from '@core/tenant/circles/site-circle-service';

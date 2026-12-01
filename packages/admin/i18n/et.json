@@ -3817,7 +3817,10 @@
     "confirmEmail": "Kinnita e-post",
     "emailConfirmedTitle": "E-post kinnitatud",
     "emailConfirmedMessage": "{{email}} saab nüüd sisse logida.",
-    "emailConfirmFailed": "E-posti ei õnnestunud kinnitada"
+    "emailConfirmFailed": "E-posti ei õnnestunud kinnitada",
+    "platformAdministrator": "Platvormi administraator",
+    "platformAdministratorExplained": "Haldab kõiki saite ja platvormi. Omaniku kontot muuta ega kustutada ei saa.",
+    "administratorNotChanged": "Administraatori rolli ei muudetud."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Saidi seaded ({{what}}) määratakse iga saidi sees – valige sait saidimenüüst.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Ringe ei õnnestunud laadida.",
     "notSaved": "Ringi ei salvestatud.",
     "notDeleted": "Ringi ei kustutatud.",
-    "platformOnly": "Ring ühendab saite, seetõttu saab seda luua või muuta ainult platvormi administraator."
+    "platformOnly": "Ring ühendab saite, seetõttu saab seda luua või muuta ainult platvormi administraator.",
+    "admins": "Ringi administraatorid",
+    "adminsExplained": "Igaüks haldab kõiki ringi saite, ka hiljem lisatud. Lisamine ja eemaldamine kehtib kohe.",
+    "adminEmail": "Konto e-post",
+    "addAdmin": "Lisa",
+    "removeAdmin": "Eemalda",
+    "adminsNotChanged": "Administraatoreid ei muudetud."
   }
 }

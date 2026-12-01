@@ -28,5 +28,8 @@ export class SiteCircleRouter extends BaseRouter {
     this.post(S.CIRCLES_ROOT, admin, platform, this.controller.create);
     this.patch(S.CIRCLES_ID, admin, platform, this.controller.update);
     this.delete(S.CIRCLES_ID, admin, platform, this.controller.remove);
+    this.get(S.CIRCLES_ID_ADMINS, admin, platform, this.controller.listAdmins);
+    this.post(S.CIRCLES_ID_ADMINS, admin, platform, this.controller.addAdmin);
+    this.delete(S.CIRCLES_ID_ADMINS_USER, admin, platform, this.controller.removeAdmin);
   }
 }

@@ -3817,7 +3817,10 @@
     "confirmEmail": "Konfirmo email-in",
     "emailConfirmedTitle": "Email-i u konfirmua",
     "emailConfirmedMessage": "{{email}} tani mund të hyjë.",
-    "emailConfirmFailed": "Email-i nuk mund të konfirmohej"
+    "emailConfirmFailed": "Email-i nuk mund të konfirmohej",
+    "platformAdministrator": "Administrator i platformës",
+    "platformAdministratorExplained": "Administron të gjitha sajtet dhe platformën. Nuk mund ta ndryshojë ose fshijë llogarinë e pronarit.",
+    "administratorNotChanged": "Roli i administratorit nuk u ndryshua."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cilësimet e sajtit ({{what}}) caktohen brenda çdo sajti — zgjidhni një nga menyja e sajteve.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Rrathët nuk mund të ngarkoheshin.",
     "notSaved": "Rrethi nuk u ruajt.",
     "notDeleted": "Rrethi nuk u fshi.",
-    "platformOnly": "Rrethi lidh sajte, prandaj vetëm administratori i platformës mund ta krijojë ose ta ndryshojë."
+    "platformOnly": "Rrethi lidh sajte, prandaj vetëm administratori i platformës mund ta krijojë ose ta ndryshojë.",
+    "admins": "Administratorët e rrethit",
+    "adminsExplained": "Secili administron të gjitha sajtet e rrethit, edhe ato që shtohen më vonë. Shtimi dhe heqja vlejnë menjëherë.",
+    "adminEmail": "Emaili i llogarisë",
+    "addAdmin": "Shto",
+    "removeAdmin": "Hiq",
+    "adminsNotChanged": "Administratorët nuk u ndryshuan."
   }
 }

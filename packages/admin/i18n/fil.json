@@ -3817,7 +3817,10 @@
     "confirmEmail": "Kumpirmahin ang email",
     "emailConfirmedTitle": "Nakumpirma ang email",
     "emailConfirmedMessage": "Maaari nang mag-sign in si {{email}}.",
-    "emailConfirmFailed": "Hindi makumpirma ang email"
+    "emailConfirmFailed": "Hindi makumpirma ang email",
+    "platformAdministrator": "Tagapangasiwa ng platform",
+    "platformAdministratorExplained": "Pinangangasiwaan ang lahat ng site at ang platform. Hindi mababago o mabubura ang account ng may-ari.",
+    "administratorNotChanged": "Hindi nabago ang papel na tagapangasiwa."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ang mga setting ng site ({{what}}) ay itinatakda sa loob ng bawat site — pumili ng isa mula sa menu ng site.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Hindi ma-load ang mga bilog.",
     "notSaved": "Hindi na-save ang bilog.",
     "notDeleted": "Hindi nabura ang bilog.",
-    "platformOnly": "Pinagdurugtong ng bilog ang mga site, kaya tagapangasiwa lang ng platform ang makakagawa o makapagbabago nito."
+    "platformOnly": "Pinagdurugtong ng bilog ang mga site, kaya tagapangasiwa lang ng platform ang makakagawa o makapagbabago nito.",
+    "admins": "Mga tagapangasiwa ng bilog",
+    "adminsExplained": "Pinangangasiwaan ng bawat isa ang lahat ng site ng bilog, pati ang idadagdag pa. Agad na umiiral ang pagdagdag at pag-alis.",
+    "adminEmail": "Email ng account",
+    "addAdmin": "Idagdag",
+    "removeAdmin": "Alisin",
+    "adminsNotChanged": "Hindi nabago ang mga tagapangasiwa."
   }
 }

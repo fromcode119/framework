@@ -3817,7 +3817,10 @@
     "confirmEmail": "تأكيد البريد الإلكتروني",
     "emailConfirmedTitle": "تم تأكيد البريد الإلكتروني",
     "emailConfirmedMessage": "يمكن لـ {{email}} تسجيل الدخول الآن.",
-    "emailConfirmFailed": "تعذر تأكيد البريد الإلكتروني"
+    "emailConfirmFailed": "تعذر تأكيد البريد الإلكتروني",
+    "platformAdministrator": "مدير المنصة",
+    "platformAdministratorExplained": "يدير جميع المواقع والمنصة. لا يمكنه تغيير حساب المالك أو حذفه.",
+    "administratorNotChanged": "لم يتغيّر دور المدير."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "تُضبط إعدادات الموقع ({{what}}) داخل كل موقع — اختر موقعاً من قائمة المواقع.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "تعذّر تحميل الدوائر.",
     "notSaved": "لم تُحفظ الدائرة.",
     "notDeleted": "لم تُحذف الدائرة.",
-    "platformOnly": "الدائرة تربط بين المواقع، لذا لا ينشئها أو يغيّرها إلا مدير المنصة."
+    "platformOnly": "الدائرة تربط بين المواقع، لذا لا ينشئها أو يغيّرها إلا مدير المنصة.",
+    "admins": "مديرو الدائرة",
+    "adminsExplained": "يدير كل منهم جميع مواقع الدائرة، بما فيها المضافة لاحقًا. تسري الإضافة والإزالة فورًا.",
+    "adminEmail": "بريد الحساب",
+    "addAdmin": "إضافة",
+    "removeAdmin": "إزالة",
+    "adminsNotChanged": "لم يتغيّر المديرون."
   }
 }

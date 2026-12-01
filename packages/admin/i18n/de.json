@@ -3817,7 +3817,10 @@
     "confirmEmail": "E-Mail bestätigen",
     "emailConfirmedTitle": "E-Mail bestätigt",
     "emailConfirmedMessage": "{{email}} kann sich jetzt anmelden.",
-    "emailConfirmFailed": "Die E-Mail konnte nicht bestätigt werden"
+    "emailConfirmFailed": "Die E-Mail konnte nicht bestätigt werden",
+    "platformAdministrator": "Plattformadministrator",
+    "platformAdministratorExplained": "Verwaltet alle Websites und die Plattform. Kann das Konto des Inhabers weder ändern noch löschen.",
+    "administratorNotChanged": "Die Administratorrolle wurde nicht geändert."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Website-Einstellungen ({{what}}) werden in jeder Website einzeln festgelegt – wählen Sie eine im Website-Menü aus.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Die Kreise konnten nicht geladen werden.",
     "notSaved": "Der Kreis wurde nicht gespeichert.",
     "notDeleted": "Der Kreis wurde nicht gelöscht.",
-    "platformOnly": "Ein Kreis verbindet Websites, deshalb kann ihn nur ein Plattformadministrator anlegen oder ändern."
+    "platformOnly": "Ein Kreis verbindet Websites, deshalb kann ihn nur ein Plattformadministrator anlegen oder ändern.",
+    "admins": "Kreisadministratoren",
+    "adminsExplained": "Jeder verwaltet alle Websites des Kreises, auch später hinzugefügte. Hinzufügen und Entfernen gilt sofort.",
+    "adminEmail": "E-Mail des Kontos",
+    "addAdmin": "Hinzufügen",
+    "removeAdmin": "Entfernen",
+    "adminsNotChanged": "Die Administratoren wurden nicht geändert."
   }
 }

@@ -3817,7 +3817,10 @@
     "confirmEmail": "Konfirmasi email",
     "emailConfirmedTitle": "Email dikonfirmasi",
     "emailConfirmedMessage": "{{email}} sekarang dapat masuk.",
-    "emailConfirmFailed": "Email tidak dapat dikonfirmasi"
+    "emailConfirmFailed": "Email tidak dapat dikonfirmasi",
+    "platformAdministrator": "Administrator platform",
+    "platformAdministratorExplained": "Mengelola semua situs dan platform. Tidak dapat mengubah atau menghapus akun pemilik.",
+    "administratorNotChanged": "Peran administrator tidak diubah."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Pengaturan situs ({{what}}) diatur di dalam setiap situs — pilih salah satu dari menu situs.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Lingkaran tidak dapat dimuat.",
     "notSaved": "Lingkaran tidak disimpan.",
     "notDeleted": "Lingkaran tidak dihapus.",
-    "platformOnly": "Lingkaran menghubungkan situs, jadi hanya administrator platform yang dapat membuat atau mengubahnya."
+    "platformOnly": "Lingkaran menghubungkan situs, jadi hanya administrator platform yang dapat membuat atau mengubahnya.",
+    "admins": "Administrator lingkaran",
+    "adminsExplained": "Masing-masing mengelola semua situs di lingkaran, termasuk yang ditambahkan nanti. Penambahan dan penghapusan langsung berlaku.",
+    "adminEmail": "Email akun",
+    "addAdmin": "Tambah",
+    "removeAdmin": "Hapus",
+    "adminsNotChanged": "Administrator tidak diubah."
   }
 }

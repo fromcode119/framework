@@ -3817,7 +3817,10 @@
     "confirmEmail": "Confirm email",
     "emailConfirmedTitle": "Email confirmed",
     "emailConfirmedMessage": "{{email}} can sign in now.",
-    "emailConfirmFailed": "Could not confirm the email"
+    "emailConfirmFailed": "Could not confirm the email",
+    "platformAdministrator": "Platform administrator",
+    "platformAdministratorExplained": "Administers every site and the platform. Cannot change or delete the owner account.",
+    "administratorNotChanged": "The administrator role was not changed."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site settings ({{what}}) are set inside each site — choose one from the site menu.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "The circles could not be loaded.",
     "notSaved": "The circle was not saved.",
     "notDeleted": "The circle was not deleted.",
-    "platformOnly": "A circle joins sites, so only a platform administrator can create or change one."
+    "platformOnly": "A circle joins sites, so only a platform administrator can create or change one.",
+    "admins": "Circle administrators",
+    "adminsExplained": "Each administers every site of the circle, including sites added later. Added and removed at once.",
+    "adminEmail": "Account email",
+    "addAdmin": "Add",
+    "removeAdmin": "Remove",
+    "adminsNotChanged": "The administrators were not changed."
   }
 }

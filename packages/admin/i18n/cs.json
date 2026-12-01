@@ -3817,7 +3817,10 @@
     "confirmEmail": "Potvrdit e-mail",
     "emailConfirmedTitle": "E-mail potvrzen",
     "emailConfirmedMessage": "{{email}} se nyní může přihlásit.",
-    "emailConfirmFailed": "E-mail se nepodařilo potvrdit"
+    "emailConfirmFailed": "E-mail se nepodařilo potvrdit",
+    "platformAdministrator": "Správce platformy",
+    "platformAdministratorExplained": "Spravuje všechny weby i platformu. Účet vlastníka nemůže měnit ani smazat.",
+    "administratorNotChanged": "Role správce nebyla změněna."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavení webu ({{what}}) se nastavují v rámci každého webu – vyberte web z nabídky webů.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Okruhy se nepodařilo načíst.",
     "notSaved": "Okruh nebyl uložen.",
     "notDeleted": "Okruh nebyl smazán.",
-    "platformOnly": "Okruh spojuje weby, proto ho může vytvářet a měnit jen správce platformy."
+    "platformOnly": "Okruh spojuje weby, proto ho může vytvářet a měnit jen správce platformy.",
+    "admins": "Správci okruhu",
+    "adminsExplained": "Každý spravuje všechny weby okruhu, i ty přidané později. Přidání i odebrání platí hned.",
+    "adminEmail": "E-mail účtu",
+    "addAdmin": "Přidat",
+    "removeAdmin": "Odebrat",
+    "adminsNotChanged": "Správci nebyli změněni."
   }
 }

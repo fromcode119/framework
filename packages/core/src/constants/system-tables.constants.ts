@@ -100,6 +100,9 @@ export class SystemTables {
     APPLIED_ERASURES: '_system_applied_erasures',
     /** Circles: groups of sites that share one account and one sign-in. A platform table. */
     SITE_CIRCLES: '_system_site_circles',
+    /** Who administers every site of a circle, and the memberships that gave them. */
+    CIRCLE_ADMINS: '_system_circle_admins',
+    CIRCLE_ADMIN_GRANTS: '_system_circle_admin_grants',
     EMAIL_SUPPRESSIONS: '_system_email_suppressions',
     /** Every email sent, suppressed or failed, one row per recipient — the admin's Emails screen. */
     EMAIL_LOG: '_system_email_log',

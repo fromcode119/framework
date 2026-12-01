@@ -3817,7 +3817,10 @@
     "confirmEmail": "Patvirtinti el. paštą",
     "emailConfirmedTitle": "El. paštas patvirtintas",
     "emailConfirmedMessage": "{{email}} dabar gali prisijungti.",
-    "emailConfirmFailed": "Nepavyko patvirtinti el. pašto"
+    "emailConfirmFailed": "Nepavyko patvirtinti el. pašto",
+    "platformAdministrator": "Platformos administratorius",
+    "platformAdministratorExplained": "Administruoja visas svetaines ir platformą. Negali keisti ar ištrinti savininko paskyros.",
+    "administratorNotChanged": "Administratoriaus vaidmuo nepakeistas."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Svetainės nustatymai ({{what}}) nustatomi kiekvienoje svetainėje atskirai — pasirinkite svetainę iš svetainių meniu.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Nepavyko įkelti ratų.",
     "notSaved": "Ratas neįrašytas.",
     "notDeleted": "Ratas neištrintas.",
-    "platformOnly": "Ratas sujungia svetaines, todėl jį kurti ar keisti gali tik platformos administratorius."
+    "platformOnly": "Ratas sujungia svetaines, todėl jį kurti ar keisti gali tik platformos administratorius.",
+    "admins": "Rato administratoriai",
+    "adminsExplained": "Kiekvienas administruoja visas rato svetaines, taip pat vėliau pridėtas. Pridėjimas ir šalinimas įsigalioja iš karto.",
+    "adminEmail": "Paskyros el. paštas",
+    "addAdmin": "Pridėti",
+    "removeAdmin": "Pašalinti",
+    "adminsNotChanged": "Administratoriai nepakeisti."
   }
 }

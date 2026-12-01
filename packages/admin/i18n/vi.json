@@ -3817,7 +3817,10 @@
     "confirmEmail": "Xác nhận email",
     "emailConfirmedTitle": "Đã xác nhận email",
     "emailConfirmedMessage": "{{email}} giờ có thể đăng nhập.",
-    "emailConfirmFailed": "Không thể xác nhận email"
+    "emailConfirmFailed": "Không thể xác nhận email",
+    "platformAdministrator": "Quản trị viên nền tảng",
+    "platformAdministratorExplained": "Quản trị mọi trang và nền tảng. Không thể sửa hay xóa tài khoản chủ sở hữu.",
+    "administratorNotChanged": "Vai trò quản trị chưa được thay đổi."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cài đặt trang web ({{what}}) được thiết lập trong từng trang web — hãy chọn một trang từ menu trang web.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Không tải được các vòng.",
     "notSaved": "Vòng chưa được lưu.",
     "notDeleted": "Vòng chưa được xóa.",
-    "platformOnly": "Vòng liên kết các trang với nhau, nên chỉ quản trị viên nền tảng mới tạo hoặc thay đổi được."
+    "platformOnly": "Vòng liên kết các trang với nhau, nên chỉ quản trị viên nền tảng mới tạo hoặc thay đổi được.",
+    "admins": "Quản trị viên của vòng",
+    "adminsExplained": "Mỗi người quản trị mọi trang trong vòng, kể cả trang thêm sau. Việc thêm và gỡ có hiệu lực ngay.",
+    "adminEmail": "Email của tài khoản",
+    "addAdmin": "Thêm",
+    "removeAdmin": "Gỡ",
+    "adminsNotChanged": "Quản trị viên chưa được thay đổi."
   }
 }

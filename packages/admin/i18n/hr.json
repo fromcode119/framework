@@ -3817,7 +3817,10 @@
     "confirmEmail": "Potvrdi e-poštu",
     "emailConfirmedTitle": "E-pošta potvrđena",
     "emailConfirmedMessage": "{{email}} se sada može prijaviti.",
-    "emailConfirmFailed": "E-poštu nije bilo moguće potvrditi"
+    "emailConfirmFailed": "E-poštu nije bilo moguće potvrditi",
+    "platformAdministrator": "Administrator platforme",
+    "platformAdministratorExplained": "Upravlja svim web-mjestima i platformom. Ne može mijenjati ni izbrisati račun vlasnika.",
+    "administratorNotChanged": "Uloga administratora nije promijenjena."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Postavke stranice ({{what}}) postavljaju se unutar svake stranice — odaberite jednu u izborniku stranica.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Krugove nije bilo moguće učitati.",
     "notSaved": "Krug nije spremljen.",
     "notDeleted": "Krug nije izbrisan.",
-    "platformOnly": "Krug povezuje web-mjesta, pa ga može stvoriti ili promijeniti samo administrator platforme."
+    "platformOnly": "Krug povezuje web-mjesta, pa ga može stvoriti ili promijeniti samo administrator platforme.",
+    "admins": "Administratori kruga",
+    "adminsExplained": "Svaki upravlja svim web-mjestima kruga, i onima dodanima kasnije. Dodavanje i uklanjanje vrijede odmah.",
+    "adminEmail": "E-pošta računa",
+    "addAdmin": "Dodaj",
+    "removeAdmin": "Ukloni",
+    "adminsNotChanged": "Administratori nisu promijenjeni."
   }
 }

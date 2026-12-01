@@ -133,6 +133,7 @@ export class TenantRegistryService {
     await this.db.delete(SystemConstants.TABLE.TENANT_PLUGINS, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANT_THEMES, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { tenant_id: tenantId });
+    await this.db.delete(SystemConstants.TABLE.CIRCLE_ADMIN_GRANTS, { site_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANTS, { id: tenantId });
     this.invalidate(tenantId);
   }

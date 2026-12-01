@@ -3817,7 +3817,10 @@
     "confirmEmail": "Bekreft e-post",
     "emailConfirmedTitle": "E-post bekreftet",
     "emailConfirmedMessage": "{{email}} kan nå logge inn.",
-    "emailConfirmFailed": "E-posten kunne ikke bekreftes"
+    "emailConfirmFailed": "E-posten kunne ikke bekreftes",
+    "platformAdministrator": "Plattformadministrator",
+    "platformAdministratorExplained": "Administrerer alle nettsteder og plattformen. Kan ikke endre eller slette eierens konto.",
+    "administratorNotChanged": "Administratorrollen ble ikke endret."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nettstedsinnstillinger ({{what}}) angis i hvert enkelt nettsted – velg et fra nettstedsmenyen.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Kretsene kunne ikke lastes inn.",
     "notSaved": "Kretsen ble ikke lagret.",
     "notDeleted": "Kretsen ble ikke slettet.",
-    "platformOnly": "En krets knytter sammen nettsteder, så bare en plattformadministrator kan opprette eller endre den."
+    "platformOnly": "En krets knytter sammen nettsteder, så bare en plattformadministrator kan opprette eller endre den.",
+    "admins": "Kretsens administratorer",
+    "adminsExplained": "Hver administrerer alle nettstedene i kretsen, også de som legges til senere. Tillegg og fjerning gjelder straks.",
+    "adminEmail": "Kontoens e-post",
+    "addAdmin": "Legg til",
+    "removeAdmin": "Fjern",
+    "adminsNotChanged": "Administratorene ble ikke endret."
   }
 }

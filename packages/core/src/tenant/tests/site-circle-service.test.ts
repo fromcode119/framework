@@ -24,7 +24,8 @@ class Store {
 
   service(): SiteCircleService {
     const accounts = { accounts: async () => [], apply: async () => undefined };
-    return new SiteCircleService(this.db, this.registry as any, accounts as any);
+    const admins = { ensureMayJoinSites: async () => undefined, sync: async () => undefined, removeAll: async () => undefined };
+    return new SiteCircleService(this.db, this.registry as any, accounts as any, admins as any);
   }
 }
 

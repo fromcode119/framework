@@ -3817,7 +3817,10 @@
     "confirmEmail": "Bekräfta e-post",
     "emailConfirmedTitle": "E-post bekräftad",
     "emailConfirmedMessage": "{{email}} kan nu logga in.",
-    "emailConfirmFailed": "E-posten kunde inte bekräftas"
+    "emailConfirmFailed": "E-posten kunde inte bekräftas",
+    "platformAdministrator": "Plattformsadministratör",
+    "platformAdministratorExplained": "Administrerar alla webbplatser och plattformen. Kan inte ändra eller ta bort ägarens konto.",
+    "administratorNotChanged": "Administratörsrollen ändrades inte."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webbplatsinställningar ({{what}}) anges inuti varje webbplats – välj en i webbplatsmenyn.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Det gick inte att läsa in kretsarna.",
     "notSaved": "Kretsen sparades inte.",
     "notDeleted": "Kretsen togs inte bort.",
-    "platformOnly": "En krets kopplar samman webbplatser, så bara en plattformsadministratör kan skapa eller ändra den."
+    "platformOnly": "En krets kopplar samman webbplatser, så bara en plattformsadministratör kan skapa eller ändra den.",
+    "admins": "Kretsens administratörer",
+    "adminsExplained": "Var och en administrerar kretsens alla webbplatser, även senare tillagda. Tillägg och borttagning gäller direkt.",
+    "adminEmail": "Kontots e-post",
+    "addAdmin": "Lägg till",
+    "removeAdmin": "Ta bort",
+    "adminsNotChanged": "Administratörerna ändrades inte."
   }
 }

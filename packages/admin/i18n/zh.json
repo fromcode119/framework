@@ -3817,7 +3817,10 @@
     "confirmEmail": "确认邮箱",
     "emailConfirmedTitle": "邮箱已确认",
     "emailConfirmedMessage": "{{email}} 现在可以登录了。",
-    "emailConfirmFailed": "无法确认邮箱"
+    "emailConfirmFailed": "无法确认邮箱",
+    "platformAdministrator": "平台管理员",
+    "platformAdministratorExplained": "管理所有网站和平台。无法更改或删除所有者账户。",
+    "administratorNotChanged": "管理员角色未更改。"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "网站设置（{{what}}）需在各网站内设置——请从网站菜单中选择一个网站。",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "无法加载圈组。",
     "notSaved": "圈组未保存。",
     "notDeleted": "圈组未删除。",
-    "platformOnly": "圈组把多个网站连接在一起，因此只有平台管理员可以创建或修改。"
+    "platformOnly": "圈组把多个网站连接在一起，因此只有平台管理员可以创建或修改。",
+    "admins": "圈组管理员",
+    "adminsExplained": "每位管理员管理圈组内的所有网站，包括以后添加的网站。添加和移除立即生效。",
+    "adminEmail": "账户邮箱",
+    "addAdmin": "添加",
+    "removeAdmin": "移除",
+    "adminsNotChanged": "管理员未更改。"
   }
 }

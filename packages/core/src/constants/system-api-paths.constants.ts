@@ -118,6 +118,8 @@ export class SystemApiPaths {
       STOREFRONT_NOTICE: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.STOREFRONT_NOTICE),
       ADMIN_TENANTS: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.ADMIN_TENANTS),
       ADMIN_CIRCLES: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.ADMIN_CIRCLES),
+      ADMIN_CIRCLE_ADMINS: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.ADMIN_CIRCLES}${SystemApiPaths.ROUTE_SEGMENTS.CIRCLES_ID_ADMINS}`),
+      ADMIN_CIRCLE_ADMIN: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.ADMIN_CIRCLES}${SystemApiPaths.ROUTE_SEGMENTS.CIRCLES_ID_ADMINS_USER}`),
       ADMIN_CIRCLE: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.ADMIN_CIRCLES}${SystemApiPaths.ROUTE_SEGMENTS.CIRCLES_ID}`),
       SITE_PREVIEW: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW),
       SITE_PREVIEW_SESSION: SystemApiPaths.joinPath(SystemApiPaths.SYSTEM_BASE, `${SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW}${SystemApiPaths.ROUTE_SEGMENTS.SITE_PREVIEW_SESSION}`),

@@ -50,15 +50,53 @@ export class SiteCircleController extends BaseController {
     }
   }
 
+  async listAdmins(req: Request, res: Response): Promise<void> {
+    try {
+      res.json({ admins: await this.circles.admins.list(CoercionUtils.toString(req.params.id)) });
+    } catch (error) {
+      this.fail(res, error);
+    }
+  }
+
+  async addAdmin(req: Request, res: Response): Promise<void> {
+    try {
+      const email = CoercionUtils.toString(SiteCircleController.body(req).email);
+      await this.circles.admins.add(CoercionUtils.toString(req.params.id), email);
+      await this.recordAdmin('circle.admin.add', req, { email });
+      await this.listAdmins(req, res);
+    } catch (error) {
+      this.fail(res, error);
+    }
+  }
+
+  async removeAdmin(req: Request, res: Response): Promise<void> {
+    try {
+      const userId = CoercionUtils.toString(req.params.userId);
+      await this.circles.admins.remove(CoercionUtils.toString(req.params.id), userId);
+      await this.recordAdmin('circle.admin.remove', req, { removedUserId: userId });
+      await this.listAdmins(req, res);
+    } catch (error) {
+      this.fail(res, error);
+    }
+  }
+
   private static body(req: Request): Record<string, unknown> {
     return (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
   }
 
   private async record(action: string, req: Request, circle: SiteCircle): Promise<void> {
+    await this.write(action, req, circle.name, circle.toJSON());
+  }
+
+  private async recordAdmin(action: string, req: Request, change: Record<string, unknown>): Promise<void> {
+    await this.write(action, req, CoercionUtils.toString(req.params.id), { change });
+  }
+
+  private async write(action: string, req: Request, resource: string, details: Record<string, unknown>): Promise<void> {
     const user = (req as Request & { user?: { id?: unknown; email?: unknown } }).user;
     await this.audit.recordOperation({
-      action, resource: circle.name, status: AuditOutcome.ALLOWED,
-      metadata: { userId: user?.id ?? null, email: user?.email ?? null, ...circle.toJSON() },
+      action, resource, status: AuditOutcome.ALLOWED,
+      metadata: { userId: user?.id ?? null, actorEmail: user?.email ?? null, ...details },
     });
   }
 

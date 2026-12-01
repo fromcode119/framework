@@ -3817,7 +3817,10 @@
     "confirmEmail": "אמת דוא״ל",
     "emailConfirmedTitle": "הדוא״ל אומת",
     "emailConfirmedMessage": "‏{{email}} יכול/ה להתחבר עכשיו.",
-    "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל"
+    "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל",
+    "platformAdministrator": "מנהל הפלטפורמה",
+    "platformAdministratorExplained": "מנהל את כל האתרים ואת הפלטפורמה. אינו יכול לשנות או למחוק את חשבון הבעלים.",
+    "administratorNotChanged": "תפקיד המנהל לא שונה."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "הגדרות אתר ({{what}}) מוגדרות בתוך כל אתר — בחרו אתר מתפריט האתרים.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "לא ניתן היה לטעון את המעגלים.",
     "notSaved": "המעגל לא נשמר.",
     "notDeleted": "המעגל לא נמחק.",
-    "platformOnly": "מעגל מחבר בין אתרים, ולכן רק מנהל הפלטפורמה יכול ליצור או לשנות אותו."
+    "platformOnly": "מעגל מחבר בין אתרים, ולכן רק מנהל הפלטפורמה יכול ליצור או לשנות אותו.",
+    "admins": "מנהלי המעגל",
+    "adminsExplained": "כל אחד מנהל את כל אתרי המעגל, גם אתרים שיתווספו בהמשך. הוספה והסרה נכנסות לתוקף מיד.",
+    "adminEmail": "דוא״ל החשבון",
+    "addAdmin": "הוספה",
+    "removeAdmin": "הסרה",
+    "adminsNotChanged": "המנהלים לא שונו."
   }
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { SystemConstants } from '@core/constants/system.constants';
+import { CircleAdminService } from '@core/tenant/circles/circle-admin-service';
 import { SiteCircle } from '@core/tenant/circles/site-circle';
 import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { AccountScopePlan } from '@core/tenant/accounts/account-scope-plan';
@@ -20,6 +21,7 @@ export class SiteCircleService {
     private readonly db: any,
     private readonly tenants: TenantRegistryService,
     private readonly accounts: AccountScopeStore = new AccountScopeStore(db),
+    readonly admins: CircleAdminService = new CircleAdminService(db, tenants),
   ) {}
 
   async list(): Promise<SiteCircle[]> {
@@ -45,9 +47,11 @@ export class SiteCircleService {
     await this.require(id);
     const { name, sites } = await this.validate(id, input);
     const accounts = await this.planAccounts(id, sites);
+    await this.admins.ensureMayJoinSites(id, sites.map((site) => site.id));
     await this.db.update(SystemConstants.TABLE.SITE_CIRCLES, { id }, { name, updated_at: new Date() });
     await this.assign(id, sites);
     await this.accounts.apply(accounts.moves);
+    await this.admins.sync(id);
     return this.require(id);
   }
 
@@ -55,6 +59,7 @@ export class SiteCircleService {
   async remove(id: string): Promise<SiteCircle> {
     const circle = await this.require(id);
     const accounts = await this.planAccounts(id, []);
+    await this.admins.removeAll(id);
     await this.assign(id, []);
     await this.accounts.apply(accounts.moves);
     await this.db.delete(SystemConstants.TABLE.SITE_CIRCLES, { id });

@@ -3817,7 +3817,10 @@
     "confirmEmail": "Confirmer l’e-mail",
     "emailConfirmedTitle": "E-mail confirmé",
     "emailConfirmedMessage": "{{email}} peut maintenant se connecter.",
-    "emailConfirmFailed": "Impossible de confirmer l’e-mail"
+    "emailConfirmFailed": "Impossible de confirmer l’e-mail",
+    "platformAdministrator": "Administrateur de la plateforme",
+    "platformAdministratorExplained": "Administre tous les sites et la plateforme. Ne peut ni modifier ni supprimer le compte du propriétaire.",
+    "administratorNotChanged": "Le rôle d’administrateur n’a pas été modifié."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Les paramètres du site ({{what}}) se définissent dans chaque site — choisissez-en un dans le menu des sites.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Impossible de charger les cercles.",
     "notSaved": "Le cercle n’a pas été enregistré.",
     "notDeleted": "Le cercle n’a pas été supprimé.",
-    "platformOnly": "Un cercle relie des sites : seul un administrateur de la plateforme peut le créer ou le modifier."
+    "platformOnly": "Un cercle relie des sites : seul un administrateur de la plateforme peut le créer ou le modifier.",
+    "admins": "Administrateurs du cercle",
+    "adminsExplained": "Chacun administre tous les sites du cercle, y compris ceux ajoutés plus tard. L’ajout et le retrait sont immédiats.",
+    "adminEmail": "E-mail du compte",
+    "addAdmin": "Ajouter",
+    "removeAdmin": "Retirer",
+    "adminsNotChanged": "Les administrateurs n’ont pas été modifiés."
   }
 }

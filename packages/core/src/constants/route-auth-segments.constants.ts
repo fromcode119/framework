@@ -227,7 +227,7 @@ export class RouteAuthSegments {
   TENANTS_IMPORT_EXECUTE: '/import/execute',
   TENANTS_IMPORT_STANDALONE: '/import/standalone',
   TENANTS_ADOPT: '/adopt',
-  CIRCLES_ROOT: '/', CIRCLES_ID: '/:id',
+  CIRCLES_ROOT: '/', CIRCLES_ID: '/:id', CIRCLES_ID_ADMINS: '/:id/admins', CIRCLES_ID_ADMINS_USER: '/:id/admins/:userId',
   ADMIN_BACKUPS: '/admin/backups',
   ADMIN_BACKUPS_CREATE_SYSTEM: '/admin/backups/system',
   ADMIN_BACKUPS_IMPORT: '/admin/backups/import',
@@ -254,7 +254,7 @@ export class RouteAuthSegments {
   /** One person's email and alert switches, set by an administrator on their behalf. */
   ADMIN_USERS_EMAIL_PREFERENCES: '/admin/users/:id/email-preferences',
   ADMIN_USERS_OWNERSHIP: '/admin/users/:id/ownership',
-  ADMIN_USERS_EMAIL_CONFIRMED: '/admin/users/:id/email-confirmed',
+  ADMIN_USERS_EMAIL_CONFIRMED: '/admin/users/:id/email-confirmed', ADMIN_USERS_ADMINISTRATOR: '/admin/users/:id/administrator',
   /** Records RELATED to one record, rather than owned by one person. Subject-keyed, not people-keyed. */
   ADMIN_RECORD_LINKS: '/admin/record-links',
   /** Which plugin's design a storefront page shows while its content is empty. */

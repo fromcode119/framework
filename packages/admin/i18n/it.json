@@ -3817,7 +3817,10 @@
     "confirmEmail": "Conferma email",
     "emailConfirmedTitle": "Email confermata",
     "emailConfirmedMessage": "{{email}} ora può accedere.",
-    "emailConfirmFailed": "Impossibile confermare l’email"
+    "emailConfirmFailed": "Impossibile confermare l’email",
+    "platformAdministrator": "Amministratore della piattaforma",
+    "platformAdministratorExplained": "Amministra tutti i siti e la piattaforma. Non può modificare né eliminare l’account del proprietario.",
+    "administratorNotChanged": "Il ruolo di amministratore non è stato modificato."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Le impostazioni del sito ({{what}}) si configurano all'interno di ciascun sito: sceglierne uno dal menu dei siti.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Impossibile caricare le cerchie.",
     "notSaved": "La cerchia non è stata salvata.",
     "notDeleted": "La cerchia non è stata eliminata.",
-    "platformOnly": "Una cerchia unisce dei siti, quindi solo un amministratore della piattaforma può crearla o modificarla."
+    "platformOnly": "Una cerchia unisce dei siti, quindi solo un amministratore della piattaforma può crearla o modificarla.",
+    "admins": "Amministratori della cerchia",
+    "adminsExplained": "Ognuno amministra tutti i siti della cerchia, anche quelli aggiunti in seguito. Aggiunta e rimozione hanno effetto subito.",
+    "adminEmail": "Email dell’account",
+    "addAdmin": "Aggiungi",
+    "removeAdmin": "Rimuovi",
+    "adminsNotChanged": "Gli amministratori non sono stati modificati."
   }
 }

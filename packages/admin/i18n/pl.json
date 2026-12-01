@@ -3817,7 +3817,10 @@
     "confirmEmail": "Potwierdź e-mail",
     "emailConfirmedTitle": "E-mail potwierdzony",
     "emailConfirmedMessage": "{{email}} może się teraz zalogować.",
-    "emailConfirmFailed": "Nie udało się potwierdzić e-maila"
+    "emailConfirmFailed": "Nie udało się potwierdzić e-maila",
+    "platformAdministrator": "Administrator platformy",
+    "platformAdministratorExplained": "Zarządza wszystkimi witrynami i platformą. Nie może zmienić ani usunąć konta właściciela.",
+    "administratorNotChanged": "Rola administratora nie została zmieniona."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ustawienia witryny ({{what}}) konfiguruje się w każdej witrynie osobno — wybierz ją z menu witryn.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Nie udało się wczytać kręgów.",
     "notSaved": "Krąg nie został zapisany.",
     "notDeleted": "Krąg nie został usunięty.",
-    "platformOnly": "Krąg łączy witryny, dlatego może go utworzyć lub zmienić tylko administrator platformy."
+    "platformOnly": "Krąg łączy witryny, dlatego może go utworzyć lub zmienić tylko administrator platformy.",
+    "admins": "Administratorzy kręgu",
+    "adminsExplained": "Każdy zarządza wszystkimi witrynami kręgu, także dodanymi później. Dodanie i usunięcie działa od razu.",
+    "adminEmail": "E-mail konta",
+    "addAdmin": "Dodaj",
+    "removeAdmin": "Usuń",
+    "adminsNotChanged": "Administratorzy nie zostali zmienieni."
   }
 }

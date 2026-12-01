@@ -3817,7 +3817,10 @@
     "confirmEmail": "確認電子郵件",
     "emailConfirmedTitle": "電子郵件已確認",
     "emailConfirmedMessage": "{{email}} 現在可以登入了。",
-    "emailConfirmFailed": "無法確認電子郵件"
+    "emailConfirmFailed": "無法確認電子郵件",
+    "platformAdministrator": "平台管理員",
+    "platformAdministratorExplained": "管理所有網站與平台。無法變更或刪除擁有者帳戶。",
+    "administratorNotChanged": "管理員角色未變更。"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "網站設定（{{what}}）需在各網站內設定，請從網站選單中選擇一個網站。",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "無法載入圈組。",
     "notSaved": "圈組未儲存。",
     "notDeleted": "圈組未刪除。",
-    "platformOnly": "圈組將多個網站連在一起，因此只有平台管理員可以建立或變更。"
+    "platformOnly": "圈組將多個網站連在一起，因此只有平台管理員可以建立或變更。",
+    "admins": "圈組管理員",
+    "adminsExplained": "每位管理員管理圈組內的所有網站，包括日後新增的網站。新增與移除立即生效。",
+    "adminEmail": "帳戶電子郵件",
+    "addAdmin": "新增",
+    "removeAdmin": "移除",
+    "adminsNotChanged": "管理員未變更。"
   }
 }

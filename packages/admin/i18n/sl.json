@@ -3817,7 +3817,10 @@
     "confirmEmail": "Potrdi e-pošto",
     "emailConfirmedTitle": "E-pošta potrjena",
     "emailConfirmedMessage": "{{email}} se zdaj lahko prijavi.",
-    "emailConfirmFailed": "E-pošte ni bilo mogoče potrditi"
+    "emailConfirmFailed": "E-pošte ni bilo mogoče potrditi",
+    "platformAdministrator": "Skrbnik platforme",
+    "platformAdministratorExplained": "Upravlja vsa spletišča in platformo. Računa lastnika ne more spremeniti ali izbrisati.",
+    "administratorNotChanged": "Vloga skrbnika ni bila spremenjena."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavitve spletnega mesta ({{what}}) se nastavijo znotraj posameznega mesta – izberite ga v meniju spletnih mest.",
@@ -5250,6 +5253,12 @@
     "couldNotLoad": "Krogov ni bilo mogoče naložiti.",
     "notSaved": "Krog ni bil shranjen.",
     "notDeleted": "Krog ni bil izbrisan.",
-    "platformOnly": "Krog povezuje spletišča, zato ga lahko ustvari ali spremeni le skrbnik platforme."
+    "platformOnly": "Krog povezuje spletišča, zato ga lahko ustvari ali spremeni le skrbnik platforme.",
+    "admins": "Skrbniki kroga",
+    "adminsExplained": "Vsak upravlja vsa spletišča kroga, tudi pozneje dodana. Dodajanje in odstranjevanje velja takoj.",
+    "adminEmail": "E-pošta računa",
+    "addAdmin": "Dodaj",
+    "removeAdmin": "Odstrani",
+    "adminsNotChanged": "Skrbniki niso bili spremenjeni."
   }
 }
