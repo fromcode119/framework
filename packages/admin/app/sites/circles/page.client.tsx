@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
+import { AdminConstants } from '@/lib/constants/admin.constants';
 import { Button } from '@/components/ui/view/button.client';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
@@ -134,6 +135,7 @@ export class CirclesPageClient extends AdminComponent {
             icon={<FrameworkIcons.Link size={18} strokeWidth={2} />}
             title={AdminI18n.t('circles.circles')}
             subtitle={AdminI18n.t('circles.subtitle')}
+            backHref={AdminConstants.ROUTES.SITES.ROOT}
             actions={this.canManagePlatform && this.sites.length ? (
               <Button onClick={this.openNew} icon={<FrameworkIcons.Plus size={14} />}>{AdminI18n.t('circles.newCircle')}</Button>
             ) : null}

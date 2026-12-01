@@ -532,6 +532,8 @@ html.dark {
   gap: 2px;
   justify-content: flex-end;
 }
+/* Two buttons fit one line at every width, so they never stack. */
+.fc-circles__row-actions { flex-wrap: nowrap; }
 .fc-sites__name { display: flex; flex-direction: column; gap: 2px; }
 .fc-sites__slug { font-weight: var(--fc-weight-strong); font-size: 13px; }
 .fc-sites__id { font-size: 11px; opacity: 0.6; }
@@ -1260,7 +1262,9 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 /* A DataTable (every plugin screen's table) makes the same switch by its own width: cards below 48rem.
    `cards={false}` opts a table out — the collection list above draws its own cards. */
 .fc-data-table { container-type: inline-size; }
-.fc-data-table .fc-data-table-rows { display: none; }
+/* `relative`: the scroll box holds what is positioned inside it. A screen-reader-only header in a wide table
+   otherwise sat outside the box and made the whole page scroll sideways. */
+.fc-data-table .fc-data-table-rows { position: relative; display: none; }
 @container (min-width: 48rem) {
   .fc-data-table .fc-data-table-rows { display: block; }
   .fc-data-table .fc-data-table-cards { display: none; }

@@ -156,6 +156,7 @@ export class SitesPageClient extends AdminComponent {
           subtitle={AdminI18n.t('sites.everyCustomerSiteThisPlatform')}
           actions={(this.multiTenant || this.sitesSupported) && this.canManagePlatform ? (
             <div className="fc-sites__actions">
+              <Button variant={ButtonVariant.OUTLINE} href={AdminConstants.ROUTES.SITES.CIRCLES} icon={<FrameworkIcons.Link size={14} />}>{AdminI18n.t('circles.circles')}</Button>
               <Button variant={ButtonVariant.OUTLINE} href={AdminConstants.ROUTES.SITES.IMPORT} icon={<FrameworkIcons.Upload size={14} />}>{AdminI18n.t('sites.import')}</Button>
               <Button href={AdminConstants.ROUTES.SITES.NEW} icon={<FrameworkIcons.Plus size={14} />}>{AdminI18n.t('sites.newSite')}</Button>
             </div>

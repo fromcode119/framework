@@ -32,7 +32,7 @@ export class CirclesTable extends PureReactor {
   private renderActions(circle: CircleRecord): ReactNode {
     return (
       // The row itself opens the circle; a click on one of its buttons must not ALSO do that.
-      <div className="fc-sites__row-actions" onClick={(event) => event.stopPropagation()}>
+      <div className="fc-sites__row-actions fc-circles__row-actions" onClick={(event) => event.stopPropagation()}>
         <Button size={FieldSize.SM} variant={ButtonVariant.GHOST} onClick={() => this.onEdit(circle)} icon={<FrameworkIcons.Settings size={13} />}>{AdminI18n.t('circles.edit')}</Button>
         <Button size={FieldSize.SM} variant={ButtonVariant.GHOST} className="fc-sites__delete" onClick={() => this.onDelete(circle)} icon={<FrameworkIcons.Trash size={13} />}>{AdminI18n.t('circles.delete')}</Button>
       </div>
