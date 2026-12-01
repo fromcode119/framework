@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { CircleHandoffService, CircleSession, CircleSignIn, CircleSignInConstants, CircleSignInPaths, CoercionUtils, NetworkAddressUtils, TenantRecord } from '@fromcode119/core';
+import { AccountScope, CircleHandoffService, CircleSession, CircleSignIn, CircleSignInConstants, CircleSignInPaths, CoercionUtils, NetworkAddressUtils, TenantRecord } from '@fromcode119/core';
 import { AuthControllerCirclePublish } from '@api/controllers/auth/auth-controller-circle-publish';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 
@@ -23,8 +23,10 @@ export class AuthControllerCircleSignIn extends AuthControllerCirclePublish {
     this.dropEndedSession(req, res, ctx);
     if (ctx.isHub) {
       const known = await this.circleSessions.findByToken(this.readTrustedCookie(req, CircleSignInConstants.SESSION_COOKIE));
-      if (known) await this.signInFromCircle(req, res, ctx, known);
-      return this.backTo(req, res, known && CircleSignInPaths.isSignInPage(returnTo) ? CircleSignInPaths.afterSignIn(returnTo) : returnTo);
+      // Only somebody this site accepted moves on from the sign-in page: anyone else would be sent
+      // from a page that asks them to sign in straight back here.
+      const signedIn = Boolean(known) && (await this.signInFromCircle(req, res, ctx, known!));
+      return this.backTo(req, res, signedIn && CircleSignInPaths.isSignInPage(returnTo) ? CircleSignInPaths.afterSignIn(returnTo) : returnTo);
     }
     const state = this.newNonce();
     this.setTrustedCookie(req, res, CircleSignInConstants.STATE_COOKIE, state, AuthControllerCircleSignIn.ROUND_MS);
@@ -81,7 +83,7 @@ export class AuthControllerCircleSignIn extends AuthControllerCirclePublish {
   /** A session on this site for the person the shared sign-in names. False when this site refuses them. */
   private async signInFromCircle(req: Request, res: Response, ctx: CircleSignIn, session: CircleSession): Promise<boolean> {
     const user = session.circleId === ctx.circleId ? await this.circleAccount(session.userId, ctx) : null;
-    if (!user) return false;
+    if (!user || (await this.readMetaRow(AccountScope.leftSiteKey(user.id, ctx.site.id)))?.value) return false;
     try {
       const result = await this.issueLoginSession(req, res, user, session.id);
       await this.circleSessions.extend(session, new Date(Date.now() + (await this.getSessionDurationMinutes()) * 60_000));

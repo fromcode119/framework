@@ -53,7 +53,12 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
 
   protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '') {
     // A circle's account is the same account on each of its sites: its first sign-in on one makes it a customer there.
-    if (AccountScope.isCircle(user.account_scope)) await this.joinStorefrontSite(req, user.id);
+    if (AccountScope.isCircle(user.account_scope)) {
+      await this.joinStorefrontSite(req, user.id);
+      // Signing in on a site oneself, after having left it, joins it again.
+      const siteId = AuthControllerPolicy.storefrontSiteId(req);
+      if (!circleSessionId && siteId) await this.deleteMeta(AccountScope.leftSiteKey(user.id, siteId));
+    }
     // Bake EFFECTIVE roles (legacy column ∪ `_system_users_roles` junction) into the session token so
     // role assignments from the admin Roles UI / plugins actually drive guards and runtime behavior.
     const roles = await this.resolveEffectiveRoles(user);

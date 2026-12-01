@@ -469,6 +469,7 @@ export { AccountScope } from '@core/tenant/accounts/account-scope';
 export { AccountDirectory } from '@core/tenant/accounts/account-directory';
 export { CircleAdmin } from '@core/tenant/circles/circle-admin';
 export { CircleAdminService } from '@core/tenant/circles/circle-admin-service';
+export { ConsoleRoles } from '@core/tenant/console-roles';
 export { SiteCircle } from '@core/tenant/circles/site-circle';
 export { CircleHandoff } from '@core/tenant/circles/sign-in/circle-handoff';
 export { CircleHandoffService } from '@core/tenant/circles/sign-in/circle-handoff-service';

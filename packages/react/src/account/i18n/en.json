@@ -67,6 +67,27 @@
       "saved": "Saved",
       "loading": "Loading…"
     },
+    "deletion": {
+      "heading": "Delete account",
+      "text": "Your data here is deleted for good, except what the law requires to be kept.",
+      "onlyHere": "Only from {{site}}",
+      "onlyHereText": "Your data here is deleted. Your account and everything on {{sites}} stay.",
+      "everywhere": "The whole account, from every site",
+      "loseTitle": "You will also lose your access to these sites:",
+      "loseText": "Everything you have on them is deleted and cannot be brought back. Only what the law requires is kept.",
+      "loseInstead": "If you only want to leave {{site}}, choose the first option.",
+      "understand": "I understand that I lose access to all the sites listed",
+      "password": "Your password",
+      "keepOthers": "Keep the other sites",
+      "delete": "Delete my account",
+      "deleteHere": "Delete from {{site}}",
+      "deleteEverywhere": "Delete the whole account",
+      "deleting": "Deleting…",
+      "failed": "The account could not be deleted.",
+      "done": "Your data has been deleted and you are signed out.",
+      "home": "Go to the home page",
+      "managed": "This account manages sites. It is removed from the administration, not here."
+    },
     "security": {
       "heading": "Password",
       "current": "Current password",

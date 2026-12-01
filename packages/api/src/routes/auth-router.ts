@@ -106,6 +106,7 @@ export class AuthRouter extends BaseRouter {
     this.post(RouteConstants.SEGMENTS.VERIFY_PASSWORD, this.auth.guard(), this.controller.verifyPassword);
     this.post(RouteConstants.SEGMENTS.CHANGE_PASSWORD, this.auth.guard(), this.controller.changePassword);
     this.get(RouteConstants.SEGMENTS.ACCOUNT_EXPORT, this.auth.guard(), this.controller.exportMyData);
+    this.get(RouteConstants.SEGMENTS.ACCOUNT_DELETE, this.auth.guard(), this.controller.accountDeletionChoices);
     this.post(RouteConstants.SEGMENTS.ACCOUNT_DELETE, this.auth.guard(), this.controller.deleteMyAccount);
     this.post(RouteConstants.SEGMENTS.EMAIL_CHANGE_REQUEST, this.auth.guard(), this.controller.requestEmailChange);
     this.post(RouteConstants.SEGMENTS.EMAIL_CHANGE_CONFIRM, this.controller.confirmEmailChange);

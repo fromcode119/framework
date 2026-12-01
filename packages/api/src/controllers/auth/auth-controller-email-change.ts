@@ -1,7 +1,7 @@
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { Request, Response } from 'express';
 import { CoercionUtils, NetworkAddressUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
-import { AuthControllerAccount } from '@api/controllers/auth/auth-controller-account';
+import { AuthControllerAccountDeletion } from '@api/controllers/auth/auth-controller-account-deletion';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 
 /**
@@ -12,7 +12,7 @@ import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-
  * does the write; both ends of the change are told about it, and every session is revoked, because
  * an email change is how an account takeover is finished.
  */
-export class AuthControllerEmailChange extends AuthControllerAccount {
+export class AuthControllerEmailChange extends AuthControllerAccountDeletion {
   async requestEmailChange(req: any, res: Response) {
     const userId = this.parseUserId(req.user?.id);
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });

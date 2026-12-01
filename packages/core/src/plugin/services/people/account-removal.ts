@@ -2,6 +2,7 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
 import { AccountRemovalError } from '@core/plugin/services/people/account-removal-error';
+import type { IPersonalDataErasureOutcome } from '@core/plugin/services/interfaces/personal-data-erasure-outcome.interface';
 
 /**
  * Erases everything about an account before an administrator removes it, on EVERY site that holds it,
@@ -13,15 +14,20 @@ import { AccountRemovalError } from '@core/plugin/services/people/account-remova
 export class AccountRemoval {
   constructor(private readonly db: any) {}
 
-  /** Throws when any dataset could not be erased: the account is what a second attempt finds it by. */
-  async erase(userId: number | string): Promise<void> {
+  /**
+   * Throws when any dataset could not be erased: the account is what a second attempt finds it by.
+   * Returns the account's own outcome on the last site, or null when there is no such account.
+   */
+  async erase(userId: number | string, options: { signInLocked?: boolean } = {}): Promise<IPersonalDataErasureOutcome | null> {
     const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: userId });
-    if (!user) return;
+    if (!user) return null;
+    let account: IPersonalDataErasureOutcome | null = null;
     const subject = { email: String(user.email ?? ''), userId: user.id };
     const sites = await this.sites(String(user.id));
     const failed: string[] = [];
     const run = async () => {
-      const results = await new PersonalDataErasureService(this.db).eraseAll(subject);
+      const results = await new PersonalDataErasureService(this.db).eraseAll(subject, options);
+      account = results[PersonalDataErasureService.ACCOUNT_ID] ?? account;
       for (const [id, outcome] of Object.entries(results)) {
         if (outcome.error) failed.push(`${id}: ${outcome.error}`);
       }
@@ -30,6 +36,7 @@ export class AccountRemoval {
     for (const tenantId of sites) await this.inSite(tenantId, run);
     if (!sites.length) await run();
     if (failed.length) throw new AccountRemovalError(failed);
+    return account;
   }
 
   private async sites(userId: string): Promise<string[]> {
