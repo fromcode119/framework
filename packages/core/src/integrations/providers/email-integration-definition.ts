@@ -51,7 +51,7 @@ export class EmailIntegrationDefinition {
           name: 'bounceUseSender',
           label: 'Bounce mailbox: sign in as the SMTP account',
           type: IntegrationConfigFieldType.BOOLEAN,
-          description: 'On: the bounce mailbox is read with the SMTP Username and SMTP Password above, so the two fields below stay empty. Only when the IMAP host is of the SMTP host's own domain (smtp.gmail.com and imap.gmail.com); otherwise the password is not sent. For a mailbox such as Gmail that sends and receives with one account.',
+          description: 'On: the bounce mailbox is read with the SMTP Username and SMTP Password above, so the two fields below stay empty. Only when the IMAP host is in the same domain as the SMTP host (smtp.gmail.com and imap.gmail.com); otherwise the password is not sent. For a mailbox such as Gmail that sends and receives with one account.',
         },
         { name: 'bounceUser', label: 'Bounce mailbox: username', type: IntegrationConfigFieldType.TEXT },
         { name: 'bouncePass', label: 'Bounce mailbox: password', type: IntegrationConfigFieldType.PASSWORD },
