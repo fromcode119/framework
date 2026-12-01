@@ -22,6 +22,8 @@ class FakeDb {
   }
 
   eq(_column: unknown, value: unknown) { return { eq: value }; }
+  // The account's email state is read as the platform (`AccountEmailConfirmation`); no such row here.
+  async withPlatformAdmin<T>(fn: () => Promise<T>): Promise<T> { return fn(); }
   inArray(_column: unknown, values: unknown[]) { return { in: values }; }
 
   async find(table: unknown, options?: any) {
