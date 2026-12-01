@@ -338,6 +338,7 @@ export { GatewayTarget } from '@core/tenant/gateway-target';
 export { TenantRoute } from '@core/tenant/tenant-route';
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
+export type { IShortPathClaimant } from '@core/tenant/interfaces/short-path-claimant.interface';
 export { EdgeProtection } from '@core/security/edge/edge-protection';
 export { EdgeStop } from '@core/security/edge/edge-stop';
 export { EdgeRuleSnapshot } from '@core/security/edge/edge-rule-snapshot';

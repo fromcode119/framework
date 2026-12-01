@@ -1,6 +1,6 @@
 import express from 'express';
 import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, EdgeControlEndpoint, ExtensionShortPaths, EdgeProtectionReader, EdgeStopStore, InternalServiceAuth, NetworkAddressUtils, RouteConstants, SystemConstants, TenantRouteMap } from '@fromcode119/core';
-import type { TenantRegistryService } from '@fromcode119/core';
+import type { IShortPathClaimant, TenantRegistryService } from '@fromcode119/core';
 import { SetupMode } from '@fromcode119/core';
 
 /**
@@ -23,7 +23,7 @@ export class RoutingRouter {
     /** Settings → Security → Stopped addresses: carried so a stop outlives a gateway restart. */
     private readonly stops: EdgeStopStore | null = null,
     /** The installed plugins, for the short root addresses their manifests claim. */
-    private readonly plugins: () => Iterable<{ manifest?: { slug?: unknown; shortPaths?: unknown } | null; loadFailed?: boolean }> = () => [],
+    private readonly plugins: () => Iterable<IShortPathClaimant> = () => [],
   ) {
     this.router.get(RouteConstants.SEGMENTS.INTERNAL_ROUTING, (req, res) => { void this.map(req, res); });
   }

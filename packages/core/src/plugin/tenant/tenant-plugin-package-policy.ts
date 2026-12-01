@@ -44,7 +44,7 @@ export class TenantPluginPackagePolicy {
 
   /** Manifest keys that ask the platform to change its schema, its admin, or other plugins. */
   private static readonly FORBIDDEN_MANIFEST_KEYS = [
-    'migrations', 'seeds', 'collections', 'dependencies', 'admin', 'uiEntryPoint', 'runtimeModules', 'platform',
+    'migrations', 'seeds', 'collections', 'dependencies', 'admin', 'uiEntryPoint', 'runtimeModules', 'platform', 'shortPaths',
   ] as const;
 
   /** Directories that only ever hold schema or admin code. */

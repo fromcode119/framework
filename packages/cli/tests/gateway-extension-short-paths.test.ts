@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiPathUtils, ExtensionShortPaths, GatewayTarget, TenantRecord, TenantRouteMap } from '@fromcode119/core';
+import { ApiPathUtils, ExtensionShortPaths, GatewayTarget, PluginOwners, PluginState, TenantRecord, TenantRouteMap } from '@fromcode119/core';
 import { GatewayApiHostPath } from '@cli/services/gateway/gateway-api-host-path';
 import { GatewayRouteRules } from '@cli/services/gateway/gateway-route-rules';
 
@@ -10,15 +10,21 @@ import { GatewayRouteRules } from '@cli/services/gateway/gateway-route-rules';
 const site = TenantRecord.from({ id: 'shop', slug: 'shop', primary_host: 'shop.example.com', state: 'active', kind: 'site' });
 const workspace = TenantRecord.from({ id: 'ws', slug: 'ws', primary_host: 'ws.example.com', state: 'active', kind: 'workspace' });
 const targets = { [GatewayTarget.API.value]: 'http://api', [GatewayTarget.ADMIN.value]: 'http://admin', [GatewayTarget.FRONTEND.value]: 'http://frontend' };
+const ACTIVE = PluginState.ACTIVE;
+PluginOwners.record('site-own', 'shop');
 const claims = ExtensionShortPaths.fromPlugins([
-  { manifest: { slug: 'links', shortPaths: ['r'] } },
-  { manifest: { slug: 'late', shortPaths: ['r', 'go-long', 'R', 'q'] } },
-  { manifest: { slug: 'broken', shortPaths: ['b'] }, loadFailed: true },
+  { manifest: { slug: 'waiting', shortPaths: ['r'] }, state: ACTIVE, registrationDeferred: { isFreshInstall: true } },
+  { manifest: { slug: 'off', shortPaths: ['r'] }, state: PluginState.INACTIVE },
+  { manifest: { slug: 'violated', shortPaths: ['r'] }, state: ACTIVE, securityViolation: 'db' },
+  { manifest: { slug: 'site-own', shortPaths: ['r'] }, state: ACTIVE },
+  { manifest: { slug: 'links', shortPaths: ['r'] }, state: ACTIVE },
+  { manifest: { slug: 'late', shortPaths: ['r', 'go-long', 'R', 'q'] }, state: ACTIVE },
+  { manifest: { slug: 'broken', shortPaths: ['b'] }, state: ACTIVE, loadFailed: true },
 ]);
 const map = TenantRouteMap.build([site, workspace], { api: 'https://api.example.com' }).withShortPaths(claims);
 
 describe('extension short paths', () => {
-  it('keeps the first claim, one or two lowercase letters, from plugins that loaded', () => {
+  it('keeps the first claim, one or two lowercase letters, from approved platform plugins that run', () => {
     expect(claims).toEqual({ r: 'links', q: 'late' });
   });
 

@@ -1,4 +1,7 @@
 import { ApiPathUtils } from '@core/api/api-path-utils';
+import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
+import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
+import type { IShortPathClaimant } from '@core/tenant/interfaces/short-path-claimant.interface';
 
 /**
  * Short root addresses an extension answers on every host of a site: `https://shop.com/r/<code>` instead
@@ -11,16 +14,21 @@ import { ApiPathUtils } from '@core/api/api-path-utils';
  * Only one or two lowercase letters: the point is a short address, and neither the console nor the
  * storefront has a page at a one- or two-letter root. A storefront page with that slug is shadowed on
  * that host. The first plugin to claim a segment keeps it; a later claim is ignored.
+ *
+ * A segment answers on EVERY site, so only a platform plugin that runs approved may claim one: a plugin
+ * still awaiting approval, stopped for a violation, or uploaded by one site never takes a segment from
+ * the plugin that should have it.
  */
 export class ExtensionShortPaths {
   static readonly SEGMENT = /^[a-z]{1,2}$/;
 
   /** Segment → plugin slug, from what each plugin declares. */
-  static fromPlugins(plugins: Iterable<{ manifest?: { slug?: unknown; shortPaths?: unknown } | null; loadFailed?: boolean }>): Record<string, string> {
+  static fromPlugins(plugins: Iterable<IShortPathClaimant>): Record<string, string> {
     const claims: Record<string, string> = {};
     for (const plugin of plugins) {
-      if (plugin.loadFailed) continue;
+      if (plugin.loadFailed || plugin.state !== PluginState.ACTIVE || plugin.registrationDeferred || plugin.securityViolation) continue;
       const slug = String(plugin.manifest?.slug ?? '').trim();
+      if (PluginOwners.ownerOf(slug)) continue;
       const declared = plugin.manifest?.shortPaths;
       if (!slug || !Array.isArray(declared)) continue;
       for (const entry of declared) {
