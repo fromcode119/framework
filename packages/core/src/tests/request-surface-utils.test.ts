@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+import { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 
 describe('RequestSurfaceUtils', () => {
   it('tells extension assets from admin pages under the same root', () => {
@@ -35,6 +36,22 @@ describe('RequestSurfaceUtils', () => {
     expect(RequestSurfaceUtils.isFrontendRequestContext(returned)).toBe(false);
     expect(ConsoleMountUtils.isMountedRequest({ headers: { 'x-fc-console-mount': 'not a path' } })).toBe(false);
     expect(ConsoleMountUtils.isMountedRequest({ headers: {} })).toBe(false);
+  });
+
+  it('the return from a provider dialog with a platform handoff is the console, with no header or referer', () => {
+    const back = { originalUrl: '/api/plugins/sigma/connection/complete?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', headers: { referer: 'https://www.facebook.com/' } };
+    expect(RequestSurfaceUtils.isAdminRequestContext(back)).toBe(true);
+    expect(RequestSurfaceUtils.isFrontendRequestContext(back)).toBe(false);
+    expect(RequestSurfaceUtils.isAdminRequestContext({ originalUrl: '/api/v1/plugins/sigma/done?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(true);
+  });
+
+  it('a handoff parameter outside a plugin route, or an empty one, marks nothing', () => {
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/connection/complete' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/complete?handoff=' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/cms/pages?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/api/plugins/sigma/items?handoff=abc' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ method: 'POST', originalUrl: '/api/plugins/sigma/items?handoff=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' })).toBe(false);
+    expect(PlatformHandoffReturnUtils.matches({ originalUrl: '/shop?handoff=abc' })).toBe(false);
   });
 
   it('classifies frontend requests from the framework client header', () => {

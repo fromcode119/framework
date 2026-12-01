@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'crypto';
 import { SystemConstants } from '@core/constants/system.constants';
 import { SecretService } from '@core/security/secret-service';
 import { CoercionUtils } from '@core/utils/coercion-utils';
+import { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 import { PluginPlatformHandoffState } from '@core/plugin/platform/enums/plugin-platform-handoff-state.enum';
 import type { IDatabaseManager } from '@fromcode119/database';
 import type { IPluginPlatformHandoff } from '@core/plugin/platform/interfaces/plugin-platform-handoff.interface';
@@ -23,8 +24,11 @@ import type { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plu
 export class PluginPlatformHandoffs {
   /** How long the console has to finish: the browser follows the redirect at once. */
   static readonly HANDOFF_LIFETIME_MS = 10 * 60 * 1000;
-  /** The query parameter the handoff travels in, on the way to the tenant part's completion route. */
-  static readonly QUERY_PARAM = 'handoff';
+  /**
+   * The query parameter the handoff travels in, on the way to the tenant part's completion route. One
+   * spelling with the request-surface check, which reads it to know the return is console traffic.
+   */
+  static readonly QUERY_PARAM = PlatformHandoffReturnUtils.PARAM;
   private static readonly TABLE = SystemConstants.TABLE.PLUGIN_PLATFORM_HANDOFFS;
 
   constructor(private readonly db: IDatabaseManager) {}

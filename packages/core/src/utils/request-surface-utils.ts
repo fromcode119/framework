@@ -4,6 +4,7 @@ import { ApiVersionUtils } from '@core/api-version';
 import { AppPathConstants } from '@core/constants/app-path.constants';
 import { ClientRuntimeConstants } from '@core/constants/client-runtime.constants';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+import { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 import { RequestSurfaceHelper } from '@core/request-surface-helper';
 import { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';
 import { RouteConstants } from '@core/constants/route.constants';
@@ -53,6 +54,7 @@ export class RequestSurfaceUtils {
     get?: (name: string) => string | undefined;
   }): boolean {
     if (ConsoleMountUtils.isMountedRequest(requestLike)) return true;
+    if (PlatformHandoffReturnUtils.matches(requestLike)) return true;
     const client = RequestSurfaceUtils.readClientHeader(requestLike);
     if (client === RequestSurfaceUtils.CLIENTS.ADMIN_UI) return true;
     if (client === RequestSurfaceUtils.CLIENTS.FRONTEND_UI) return false;
@@ -87,6 +89,7 @@ export class RequestSurfaceUtils {
     get?: (name: string) => string | undefined;
   }): boolean {
     if (ConsoleMountUtils.isMountedRequest(requestLike)) return false;
+    if (PlatformHandoffReturnUtils.matches(requestLike)) return false;
     const client = RequestSurfaceUtils.readClientHeader(requestLike);
     if (client === RequestSurfaceUtils.CLIENTS.FRONTEND_UI) {
       return true;
