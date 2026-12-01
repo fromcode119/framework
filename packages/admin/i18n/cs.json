@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "Počet stránek na tomto webu: {{pages}}.",
     "defaultForThisWorkspace": "Výchozí pro tento pracovní prostor — {{fallback}}",
     "defaultForThisSite": "Výchozí pro tento web — {{fallback}}",
+    "redirectToPrimaryHost": "Přesměrovat na primárního hostitele",
     "hasOnePage": "Tento web má <strong>1</strong> stránku.",
     "hasPages": "Počet stránek tohoto webu: <strong>{{count}}</strong>.",
     "hasNoPages": "Tento web <strong>nemá žádné stránky</strong>, takže všechny trasy obchodu kromě domovské stránky vracejí 404.",

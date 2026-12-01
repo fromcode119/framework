@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "Страниц на этом сайте: {{pages}}.",
     "defaultForThisWorkspace": "По умолчанию для этого рабочего пространства — {{fallback}}",
     "defaultForThisSite": "По умолчанию для этого сайта — {{fallback}}",
+    "redirectToPrimaryHost": "Перенаправлять на основной хост",
     "hasOnePage": "На этом сайте <strong>1</strong> страница.",
     "hasPages": "Страниц на этом сайте: <strong>{{count}}</strong>.",
     "hasNoPages": "На этом сайте <strong>нет страниц</strong>, поэтому все маршруты витрины, кроме главной, отвечают 404.",

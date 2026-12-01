@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "Število strani na tem spletnem mestu: {{pages}}.",
     "defaultForThisWorkspace": "Privzeto za ta delovni prostor — {{fallback}}",
     "defaultForThisSite": "Privzeto za to spletno mesto — {{fallback}}",
+    "redirectToPrimaryHost": "Preusmeri na primarnega gostitelja",
     "hasOnePage": "To spletno mesto ima <strong>1</strong> stran.",
     "hasPages": "Število strani na tem spletnem mestu: <strong>{{count}}</strong>.",
     "hasNoPages": "To spletno mesto <strong>nima strani</strong>, zato vse poti spletne trgovine razen domače strani odgovarjajo s 404.",

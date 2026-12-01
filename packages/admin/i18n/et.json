@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "Sellel saidil on {{pages}} lehte.",
     "defaultForThisWorkspace": "Selle tööruumi vaikeväärtus — {{fallback}}",
     "defaultForThisSite": "Selle saidi vaikeväärtus — {{fallback}}",
+    "redirectToPrimaryHost": "Suuna põhihostile",
     "hasOnePage": "Sellel saidil on <strong>1</strong> leht.",
     "hasPages": "Sellel saidil on <strong>{{count}}</strong> lehte.",
     "hasNoPages": "Sellel saidil <strong>pole lehti</strong>, seega vastab iga poe marsruut peale avalehe koodiga 404.",

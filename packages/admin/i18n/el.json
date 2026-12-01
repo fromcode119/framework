@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} σελίδες σε αυτόν τον ιστότοπο.",
     "defaultForThisWorkspace": "Προεπιλογή για αυτόν τον χώρο εργασίας — {{fallback}}",
     "defaultForThisSite": "Προεπιλογή για αυτόν τον ιστότοπο — {{fallback}}",
+    "redirectToPrimaryHost": "Ανακατεύθυνση στον κύριο κόμβο",
     "hasOnePage": "Αυτός ο ιστότοπος έχει <strong>1</strong> σελίδα.",
     "hasPages": "Αυτός ο ιστότοπος έχει <strong>{{count}}</strong> σελίδες.",
     "hasNoPages": "Αυτός ο ιστότοπος <strong>δεν έχει σελίδες</strong>, οπότε κάθε διαδρομή του καταστήματος εκτός από την αρχική απαντά 404.",

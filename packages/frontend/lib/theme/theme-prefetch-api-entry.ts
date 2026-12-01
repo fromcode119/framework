@@ -17,4 +17,9 @@ export class ThemePrefetchApiEntry {
    * from the page body before the theme boots.
    */
   declare fromPage?: ThemePrefetchFromPageConfig;
+  /**
+   * A block type: the entry is fetched only for a page whose content holds that block, by PageDocPrefetcher.
+   * For a payload too large to put in every page, such as a full index listed on one of them.
+   */
+  declare block?: string;
 }

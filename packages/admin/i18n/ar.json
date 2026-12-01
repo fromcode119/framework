@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} صفحة على هذا الموقع.",
     "defaultForThisWorkspace": "الافتراضي لمساحة العمل هذه — {{fallback}}",
     "defaultForThisSite": "الافتراضي لهذا الموقع — {{fallback}}",
+    "redirectToPrimaryHost": "إعادة التوجيه إلى المضيف الأساسي",
     "hasOnePage": "يحتوي هذا الموقع على <strong>1</strong> صفحة.",
     "hasPages": "يحتوي هذا الموقع على <strong>{{count}}</strong> صفحة.",
     "hasNoPages": "لا يحتوي هذا الموقع على <strong>أي صفحات</strong>، لذا يستجيب كل مسار في واجهة المتجر باستثناء الصفحة الرئيسية بالرمز 404.",

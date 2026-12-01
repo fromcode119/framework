@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} עמודים באתר זה.",
     "defaultForThisWorkspace": "ברירת מחדל לסביבת עבודה זו — {{fallback}}",
     "defaultForThisSite": "ברירת מחדל לאתר זה — {{fallback}}",
+    "redirectToPrimaryHost": "הפניה למארח הראשי",
     "hasOnePage": "לאתר זה יש עמוד <strong>1</strong>.",
     "hasPages": "לאתר זה יש <strong>{{count}}</strong> עמודים.",
     "hasNoPages": "לאתר זה <strong>אין עמודים</strong>, ולכן כל נתיב בחנות מלבד דף הבית מחזיר 404.",

@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} faqe në këtë sajt.",
     "defaultForThisWorkspace": "Parazgjedhja për këtë hapësirë pune — {{fallback}}",
     "defaultForThisSite": "Parazgjedhja për këtë sajt — {{fallback}}",
+    "redirectToPrimaryHost": "Ridrejto te hosti kryesor",
     "hasOnePage": "Ky sajt ka <strong>1</strong> faqe.",
     "hasPages": "Ky sajt ka <strong>{{count}}</strong> faqe.",
     "hasNoPages": "Ky sajt <strong>nuk ka faqe</strong>, prandaj çdo rrugë e dyqanit përveç faqes kryesore përgjigjet me 404.",

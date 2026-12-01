@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} страници на овој сајт.",
     "defaultForThisWorkspace": "Стандардно за овој работен простор — {{fallback}}",
     "defaultForThisSite": "Стандардно за овој сајт — {{fallback}}",
+    "redirectToPrimaryHost": "Пренасочи кон примарниот хост",
     "hasOnePage": "Овој сајт има <strong>1</strong> страница.",
     "hasPages": "Овој сајт има <strong>{{count}}</strong> страници.",
     "hasNoPages": "Овој сајт <strong>нема страници</strong>, па секоја рута на продавницата освен почетната страница одговара со 404.",

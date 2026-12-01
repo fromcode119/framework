@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { PageDocPrefetcher } from '@/lib/theme/page-doc-prefetcher';
 
 describe('PageDocPrefetcher.deriveValues', () => {
@@ -37,6 +38,20 @@ describe('PageDocPrefetcher.deriveValues', () => {
   it('returns [] without a queryParam or without a doc', () => {
     expect(PageDocPrefetcher.deriveValues({ slug: 'x' }, { queryParam: '' } as any)).toEqual([]);
     expect(PageDocPrefetcher.deriveValues(null, { queryParam: 'slugs' })).toEqual([]);
+  });
+});
+
+describe('a theme prefetch entry that names a block', () => {
+  const theme = { ui: { prefetchApis: [{ key: 'index', pluginSlug: 'alpha', path: '/items', query: { limit: '500' }, block: 'item-index' }] } };
+
+  it('is fetched only for a page holding that block, never by the every-page pass', async () => {
+    const fetched = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue([1]);
+    expect(await PageDocPrefetcher.prefetch({ slug: 'a', content: [{ type: 'text' }] }, theme)).toEqual({});
+    expect(await ThemeDataPrefetcher.prefetch(theme)).toEqual({});
+    expect(fetched).not.toHaveBeenCalled();
+    expect(await PageDocPrefetcher.prefetch({ slug: 'b', content: [{ type: 'item-index' }] }, theme)).toEqual({ index: [1] });
+    expect(String(fetched.mock.calls[0][0])).toContain('/items?limit=500');
+    fetched.mockRestore();
   });
 });
 

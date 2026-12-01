@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} leathanach ar an suíomh seo.",
     "defaultForThisWorkspace": "Réamhshocrú an spáis oibre seo — {{fallback}}",
     "defaultForThisSite": "Réamhshocrú an tsuímh seo — {{fallback}}",
+    "redirectToPrimaryHost": "Atreoraigh chuig an bpríomhóstach",
     "hasOnePage": "Tá <strong>1</strong> leathanach ar an suíomh seo.",
     "hasPages": "Tá <strong>{{count}}</strong> leathanach ar an suíomh seo.",
     "hasNoPages": "Níl <strong>aon leathanach</strong> ar an suíomh seo, mar sin freagraíonn gach bealach siopa ach an leathanach baile le 404.",

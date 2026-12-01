@@ -15,6 +15,7 @@ import { RoutingMapClient } from '@cli/services/routing-map-client';
 import { GatewayEdgeCheck } from '@cli/services/gateway/challenge/gateway-edge-check';
 import { GatewayApiHostPath } from '@cli/services/gateway/gateway-api-host-path';
 import { GatewayConsoleMount } from '@cli/services/gateway/gateway-console-mount';
+import { GatewayHostRedirect } from '@cli/services/gateway/gateway-host-redirect';
 import { GatewayRouteRules } from '@cli/services/gateway/gateway-route-rules';
 import { GatewayAccessLog } from '@cli/services/gateway/gateway-access-log';
 import { GatewayHealthAccess } from '@cli/services/gateway/gateway-health-access';
@@ -208,14 +209,14 @@ export class PlatformGateway {
     const url = req.url || '/';
     if (url === PlatformGateway.HEALTH_PATH && this.healthAccess.allowed(req)) return this.health(req, res);
     if (url === PlatformGateway.RELOAD_PATH && req.method === 'POST') return this.reload(req, res);
-    // A certificate authority proving a host is ours, before that host has a certificate — and
-    // therefore before it has a route. Answered for ANY hostname, including one the routing map has
-    // never heard of: at this point in a domain's life it legitimately has not been set up yet.
+    // A certificate authority proving a host is ours, before that host has a certificate or a route.
+    // Answered for ANY hostname, even one the routing map has never heard of.
     if (GatewayPlainListenerPolicy.isChallengePath(url)) {
       const api = this.targets[GatewayTarget.API.value];
       if (api) { this.forward(req, res, api); return; }
     }
     if (await this.edge.handle(req, res)) return; // Settings → Security → Edge protection
+    if (GatewayHostRedirect.answered(await this.routing.resolveMap(), PlatformGateway.hostOf(req), req, res)) return;
     const target = await this.targetFor(req);
     if (!target) {
       res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });

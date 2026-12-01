@@ -98,7 +98,12 @@ export class TenantRouteMap {
         // `api.`, so a shop alias called `api.shop.com` silently stopped serving the shop with
         // nothing on any screen saying so. `roleFor` answers from what the operator set, falling
         // back to the tenant's own kind.
-        const target = TenantRouteMap.targetFor(tenant.roleFor(host));
+        const role = tenant.roleFor(host);
+        if (role === TenantHostRole.REDIRECT) {
+          routes.push(new TenantRoute(host, GatewayTarget.FRONTEND, tenant.id, '', TenantRouteMap.hostOf(tenant.primaryHost)));
+          continue;
+        }
+        const target = TenantRouteMap.targetFor(role);
         // A storefront host may also carry the tenant's console on a path the operator chose.
         const consolePath = target === GatewayTarget.FRONTEND ? tenant.consolePath : '';
         routes.push(new TenantRoute(host, target, tenant.id, consolePath));
@@ -144,7 +149,7 @@ export class TenantRouteMap {
   siteHosts(): string[] {
     const bySite = new Map<string, string>();
     for (const route of this.byHost.values()) {
-      if (route.tenantId && route.target === GatewayTarget.FRONTEND && !bySite.has(route.tenantId)) bySite.set(route.tenantId, route.host);
+      if (route.tenantId && route.target === GatewayTarget.FRONTEND && !route.redirectHost && !bySite.has(route.tenantId)) bySite.set(route.tenantId, route.host);
     }
     return [...bySite.values()];
   }

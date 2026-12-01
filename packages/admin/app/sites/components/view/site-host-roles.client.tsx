@@ -30,13 +30,15 @@ export class SiteHostRoles extends AdminComponent<{
   onChange: (roles: Record<string, string>) => void;
 }> {
   /** The default is offered as a real choice, so picking it back is possible and says what it means. */
-  private get options(): Array<{ value: string; label: string }> {
+  private options(isPrimary: boolean): Array<{ value: string; label: string }> {
     const fallback = this.props.isWorkspace ? AdminI18n.t('sites.adminConsole') : AdminI18n.t('sites.storefront');
     return [
       { value: '', label: (this.props.isWorkspace ? AdminI18n.t('sites.defaultForThisWorkspace', { fallback }) : AdminI18n.t('sites.defaultForThisSite', { fallback })) },
       { value: 'storefront', label: AdminI18n.t('sites.storefront') },
       { value: 'admin', label: AdminI18n.t('sites.adminConsole') },
       { value: 'api', label: 'API' },
+      // Only an alias can hand its visitors on: the primary host is where they are handed to.
+      ...(isPrimary ? [] : [{ value: 'redirect', label: AdminI18n.t('sites.redirectToPrimaryHost') }]),
     ];
   }
 
@@ -79,7 +81,7 @@ export class SiteHostRoles extends AdminComponent<{
                 theme={this.theme}
                 value={this.props.roles[host.toLowerCase()] ?? ''}
                 onChange={(value: string) => this.onRole(host, value)}
-                options={this.options}
+                options={this.options(host.toLowerCase() === primary)}
               />
             </li>
           ))}

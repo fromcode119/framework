@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} halaman di tapak ini.",
     "defaultForThisWorkspace": "Lalai untuk ruang kerja ini — {{fallback}}",
     "defaultForThisSite": "Lalai untuk tapak ini — {{fallback}}",
+    "redirectToPrimaryHost": "Ubah hala ke hos utama",
     "hasOnePage": "Tapak ini mempunyai <strong>1</strong> halaman.",
     "hasPages": "Tapak ini mempunyai <strong>{{count}}</strong> halaman.",
     "hasNoPages": "Tapak ini <strong>tiada halaman</strong>, jadi setiap laluan kedai kecuali halaman utama membalas 404.",

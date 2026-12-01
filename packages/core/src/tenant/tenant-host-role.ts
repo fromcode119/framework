@@ -24,6 +24,13 @@ export class TenantHostRole extends Enum {
   /** The api, for device and app traffic that wants its own hostname. */
   static readonly API = new TenantHostRole('api', 'tenants.hostRole.api');
 
+  /**
+   * Nothing of its own: every request is answered with a permanent redirect to the same address on the
+   * primary host. For an old domain or a `www.` name that must not be a second copy of the site. Never
+   * the primary host's role — it would redirect to itself.
+   */
+  static readonly REDIRECT = new TenantHostRole('redirect', 'tenants.hostRole.redirect');
+
   private constructor(value: string, readonly translationKey: string) {
     super(value);
   }

@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "Сторінок на цьому сайті: {{pages}}.",
     "defaultForThisWorkspace": "За замовчуванням для цього робочого простору — {{fallback}}",
     "defaultForThisSite": "За замовчуванням для цього сайту — {{fallback}}",
+    "redirectToPrimaryHost": "Переспрямовувати на основний хост",
     "hasOnePage": "На цьому сайті <strong>1</strong> сторінка.",
     "hasPages": "Сторінок на цьому сайті: <strong>{{count}}</strong>.",
     "hasNoPages": "На цьому сайті <strong>немає сторінок</strong>, тому кожен маршрут вітрини, окрім головної сторінки, відповідає 404.",

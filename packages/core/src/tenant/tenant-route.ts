@@ -5,11 +5,12 @@ export class TenantRoute {
   /**
    * @param consolePath where this host also answers with its tenant's console (`/admin`), `''` for
    *   nowhere. Only a storefront host carries one: an admin host IS the console already.
+   * @param redirectHost the host every request on this one is sent to instead, `''` to serve it.
    */
-  constructor(readonly host: string, readonly target: GatewayTarget, readonly tenantId: string | null, readonly consolePath = '') {}
+  constructor(readonly host: string, readonly target: GatewayTarget, readonly tenantId: string | null, readonly consolePath = '', readonly redirectHost = '') {}
 
   toJSON(): Record<string, unknown> {
-    return { host: this.host, target: this.target.value, tenantId: this.tenantId, consolePath: this.consolePath };
+    return { host: this.host, target: this.target.value, tenantId: this.tenantId, consolePath: this.consolePath, redirectHost: this.redirectHost };
   }
 
   static from(raw: unknown): TenantRoute | null {
@@ -18,7 +19,8 @@ export class TenantRoute {
     const target = GatewayTarget.parse(input.target);
     if (!host || !target) return null;
     const consolePath = target === GatewayTarget.FRONTEND ? String(input.consolePath ?? '').trim() : '';
-    return new TenantRoute(host, target, input.tenantId ? String(input.tenantId) : null, consolePath);
+    const redirectHost = String(input.redirectHost ?? '').trim().toLowerCase();
+    return new TenantRoute(host, target, input.tenantId ? String(input.tenantId) : null, consolePath, redirectHost === host ? '' : redirectHost);
   }
 
   /**

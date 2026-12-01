@@ -4025,6 +4025,7 @@
     "pageOnThisSiteMany": "{{pages}} pagina's op deze site.",
     "defaultForThisWorkspace": "Standaard voor deze werkruimte — {{fallback}}",
     "defaultForThisSite": "Standaard voor deze site — {{fallback}}",
+    "redirectToPrimaryHost": "Doorsturen naar de primaire host",
     "hasOnePage": "Deze site heeft <strong>1</strong> pagina.",
     "hasPages": "Deze site heeft <strong>{{count}}</strong> pagina's.",
     "hasNoPages": "Deze site heeft <strong>geen pagina's</strong>, dus elke winkelroute behalve de startpagina antwoordt met 404.",
