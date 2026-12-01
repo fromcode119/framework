@@ -1,5 +1,5 @@
 import { PublicSystemRouteUtils } from '@api/utils/public-system-route-utils';
-import { CookieConstants, SitePreviewGrantService, TenantMembershipService, TenantRecord } from '@fromcode119/core';
+import { CookieConstants, PluginOpenRoutes, SitePreviewGrantService, TenantMembershipService, TenantRecord } from '@fromcode119/core';
 import type { Request } from 'express';
 
 /**
@@ -47,6 +47,8 @@ export class SiteVisibilityGate {
   async allows(tenant: TenantRecord, req: Request): Promise<boolean> {
     if (tenant.visibility.isReadable) return true;
     if (SiteVisibilityGate.servesWhilePrivate(String(req.path || ''))) return true;
+    // A plugin's own address for people outside the site, declared so on its route (PluginOpenRoutes).
+    if (PluginOpenRoutes.isOpen(String(req.method || ''), String(req.originalUrl || req.path || ''))) return true;
     return this.canPreview(tenant, req);
   }
 

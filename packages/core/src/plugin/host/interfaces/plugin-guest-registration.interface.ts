@@ -17,6 +17,8 @@ export interface IPluginGuestRegistration {
   anonymousCache?: boolean;
   /** route: the descriptor's `platform` (IApiAccessDescriptor). */
   platform?: boolean;
+  /** route: the descriptor's `whilePrivate` (IApiAccessDescriptor). */
+  whilePrivate?: boolean;
   /** middleware */
   middleware?: { id: string; priority?: number; stage: string; pathIncludes?: string[] };
   /** hook */

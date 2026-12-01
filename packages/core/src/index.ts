@@ -450,6 +450,7 @@ export { SiteContentRevision } from '@core/tenant/site-content-revision';
 export { RequestServerTiming } from '@core/context/request-server-timing';
 export { ApiResponseCache } from '@core/plugin/context/api-response-cache';
 export { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route';
+export { PluginOpenRoutes } from '@core/plugin/context/plugin-open-routes';
 export { PluginPlatformSettings } from '@core/plugin/platform/plugin-platform-settings';
 export { CatalogContributionScope } from '@core/marketplace/catalog-contribution-scope';
 export { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
