@@ -48,17 +48,18 @@ export class EmailGateway {
     return { host, port: Number(input?.bouncePort) || 0, user: String(user || '').trim(), password: String(password || '') };
   }
 
-  private static readonly SECOND_LEVEL = new Set(['co', 'com', 'net', 'org', 'ac', 'gov', 'edu']);
-
-  /** Two hosts share a registrable domain: the last two labels, or three under a country's `co.uk`-style level. */
+  /**
+   * The bounce host is the SMTP server's sibling: the same host, or one that differs only in its first label
+   * (smtp.gmail.com → imap.gmail.com). No guessing at registrable domains, which a shared suffix (github.io)
+   * would defeat; an IP literal never qualifies.
+   */
   private static sameDomain(a: string, b: string): boolean {
-    const domain = (host: string): string => {
-      const labels = host.trim().toLowerCase().replace(/\.$/, '').split('.').filter(Boolean);
-      const country = labels.length > 2 && labels[labels.length - 1].length === 2 && EmailGateway.SECOND_LEVEL.has(labels[labels.length - 2]);
-      const keep = country ? 3 : 2;
-      return labels.length >= keep ? labels.slice(-keep).join('.') : '';
-    };
-    return domain(a) !== '' && domain(a) === domain(b);
+    const labels = (host: string): string[] => host.trim().toLowerCase().replace(/\.$/, '').split('.').filter(Boolean);
+    const left = labels(a);
+    const right = labels(b);
+    if (left.length < 3 || right.length !== left.length) return false;
+    if ([a, b].some((host) => /^[\d.]+$/.test(host.trim()) || host.includes(':') || host.includes('/') || host.includes('@'))) return false;
+    return left.slice(1).join('.') === right.slice(1).join('.');
   }
 
   static resolveEmailFromEnv() {

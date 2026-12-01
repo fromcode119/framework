@@ -172,5 +172,7 @@ describe('EmailIntegrationDefinition', () => {
     expect(EmailGateway.bounceOf({ ...config, bounceHost: 'imap.gmail.com' })?.password).toBe('app-secret');
     expect(EmailGateway.bounceOf({ ...config, host: 'smtp.abv.bg', bounceHost: 'imap.abv.bg' })?.password).toBe('app-secret');
     expect(EmailGateway.bounceOf({ ...config, host: 'smtp.shop.co.uk', bounceHost: 'imap.other.co.uk' })?.password).toBe('');
+    expect(EmailGateway.bounceOf({ ...config, host: 'smtp.mine.github.io', bounceHost: 'imap.evil.github.io' })?.password).toBe('');
+    expect(EmailGateway.bounceOf({ ...config, host: '10.0.0.5', bounceHost: '10.0.0.6' })?.password).toBe('');
   });
 });
