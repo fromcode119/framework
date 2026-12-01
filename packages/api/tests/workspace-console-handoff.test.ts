@@ -30,41 +30,41 @@ describe('WorkspaceConsoleHandoff', () => {
   it('signs the account in on the named workspace, once', async () => {
     const { db } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);
-    const token = await handoff.issue('7', 'ws-1');
-    expect(await handoff.spend(token, 'ws-1')).toBe('7');
-    expect(await handoff.spend(token, 'ws-1')).toBe('');
+    const token = await handoff.issue('7', 'ws-1', 'seller');
+    expect(await handoff.spend(token, 'ws-1')).toEqual({ userId: '7', sellerSiteId: 'seller' });
+    expect(await handoff.spend(token, 'ws-1')).toBeNull();
   });
 
   it('opens no other workspace, and is gone after the attempt', async () => {
     const { db } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);
-    const token = await handoff.issue('7', 'ws-1');
-    expect(await handoff.spend(token, 'ws-2')).toBe('');
-    expect(await handoff.spend(token, 'ws-1')).toBe('');
+    const token = await handoff.issue('7', 'ws-1', 'seller');
+    expect(await handoff.spend(token, 'ws-2')).toBeNull();
+    expect(await handoff.spend(token, 'ws-1')).toBeNull();
   });
 
   it('expires after a minute', async () => {
     const { db } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);
     const now = Date.now();
-    const token = await handoff.issue('7', 'ws-1', now);
-    expect(await handoff.spend(token, 'ws-1', now + WorkspaceConsoleHandoff.TTL_MS + 1)).toBe('');
+    const token = await handoff.issue('7', 'ws-1', 'seller', now);
+    expect(await handoff.spend(token, 'ws-1', now + WorkspaceConsoleHandoff.TTL_MS + 1)).toBeNull();
   });
 
   it('retires an unspent key when a newer one is issued, and stores no raw key', async () => {
     const { db, meta } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);
-    const first = await handoff.issue('7', 'ws-1');
-    const second = await handoff.issue('7', 'ws-1');
+    const first = await handoff.issue('7', 'ws-1', 'seller');
+    const second = await handoff.issue('7', 'ws-1', 'seller');
     expect([...meta.keys()].some((key) => key.includes(first) || key.includes(second))).toBe(false);
-    expect(await handoff.spend(first, 'ws-1')).toBe('');
-    expect(await handoff.spend(second, 'ws-1')).toBe('7');
+    expect(await handoff.spend(first, 'ws-1')).toBeNull();
+    expect(await handoff.spend(second, 'ws-1')).toEqual({ userId: '7', sellerSiteId: 'seller' });
   });
 
   it('refuses an empty key or workspace', async () => {
     const { db } = fakeDb();
-    expect(await new WorkspaceConsoleHandoff(db).spend('', 'ws-1')).toBe('');
-    expect(await new WorkspaceConsoleHandoff(db).spend('x', '')).toBe('');
+    expect(await new WorkspaceConsoleHandoff(db).spend('', 'ws-1')).toBeNull();
+    expect(await new WorkspaceConsoleHandoff(db).spend('x', '')).toBeNull();
   });
 });
 

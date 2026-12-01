@@ -26,13 +26,15 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     res.setHeader('Cache-Control', 'no-store');
     const site = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
     const userId = CoercionUtils.toString((req as any).user?.id).trim();
+    // Only a person signed in in the browser: an API key must not turn into a console session.
+    if ((req as any).user?.isApiKey) return res.status(403).json({ error: 'Forbidden' });
     if (!site || !userId) return res.json({ url: '' });
     const [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
     if (!workspaceId) return res.json({ url: '' });
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
     const host = CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
     if (!host) return res.json({ url: '' });
-    const token = await new WorkspaceConsoleHandoff(this.db).issue(userId, workspaceId);
+    const token = await new WorkspaceConsoleHandoff(this.db).issue(userId, workspaceId, site);
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
     return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}` });
   }
@@ -41,13 +43,19 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     res.setHeader('Cache-Control', 'no-store');
     const login = ApiConfig.getInstance().appRoutes.auth.LOGIN;
     const here = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
-    const userId = await new WorkspaceConsoleHandoff(this.db).spend(CoercionUtils.toString(req.query?.token), here);
-    if (!userId) return res.redirect(302, login);
+    const key = await new WorkspaceConsoleHandoff(this.db).spend(CoercionUtils.toString(req.query?.token), here);
+    if (!key) return res.redirect(302, login);
+    // Only the selling site's own page may open it: a key pasted into a link elsewhere would otherwise sign
+    // whoever followed it in to somebody else's console. Our pages send their origin as the Referer.
+    if (!(await this.cameFromSite(req, key.sellerSiteId))) return res.redirect(302, login);
 
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) });
+    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(key.userId) });
     if (!user || (await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return res.redirect(302, login);
-    // The key cannot stand in for the second factor: such an account signs in here with its code.
+    // The same gates as a password sign-in: the key stands in for none of them, so such an account
+    // signs in here and is taken through the step it owes (second factor, new password, confirmed email).
     if (await this.isTwoFactorEnabled(user.id)) return res.redirect(302, login);
+    if (await this.getForcePasswordReset(user.id)) return res.redirect(302, login);
+    if (await this.requiresEmailVerification(user.id)) return res.redirect(302, login);
     let loginResult;
     try {
       loginResult = await this.issueLoginSession(req, res, user);
@@ -68,5 +76,15 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
       domain: undefined,
     });
     return res.redirect(302, '/');
+  }
+
+  /** Whether the navigation's Referer is one of the issuing site's own hosts. */
+  private async cameFromSite(req: Request, siteId: string): Promise<boolean> {
+    let referer = '';
+    try { referer = new URL(CoercionUtils.toString(req.get('referer'))).hostname.toLowerCase(); } catch { return false; }
+    if (!referer || !siteId) return false;
+    const site = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(siteId));
+    if (!site) return false;
+    return [site.primaryHost, ...(site.hostAliases ?? [])].some((host) => CoercionUtils.toString(host).trim().toLowerCase().split(':')[0] === referer);
   }
 }
