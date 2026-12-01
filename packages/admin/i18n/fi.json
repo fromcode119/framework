@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Tämä on laite, jota käytät nyt. Sinut kirjataan heti ulos.",
     "revokeTokenConfirm": "”{{name}}” lakkaa toimimasta heti.",
     "twoFactorTurnedOff": "Kaksivaiheinen kirjautuminen on poistettu käytöstä tällä sivustolla, joten sitä ei voi ottaa käyttöön tässä.",
-    "openSecuritySettings": "Avaa suojausasetukset"
+    "openSecuritySettings": "Avaa suojausasetukset",
+    "emailConfirmation": "Sähköpostin vahvistus",
+    "emailConfirmed": "Vahvistettu",
+    "emailNotConfirmed": "Vahvistamatta",
+    "confirmEmail": "Vahvista sähköposti",
+    "emailConfirmedTitle": "Sähköposti vahvistettu",
+    "emailConfirmedMessage": "{{email}} voi nyt kirjautua sisään.",
+    "emailConfirmFailed": "Sähköpostia ei voitu vahvistaa"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Sivustoasetukset ({{what}}) määritetään kunkin sivuston sisällä – valitse sivusto sivustovalikosta.",

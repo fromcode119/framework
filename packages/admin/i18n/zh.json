@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "这是你正在使用的设备。你会立即退出登录。",
     "revokeTokenConfirm": "“{{name}}”会立即停止工作。",
     "twoFactorTurnedOff": "此站点已关闭双重验证登录，因此无法在这里设置。",
-    "openSecuritySettings": "打开安全设置"
+    "openSecuritySettings": "打开安全设置",
+    "emailConfirmation": "邮箱确认",
+    "emailConfirmed": "已确认",
+    "emailNotConfirmed": "未确认",
+    "confirmEmail": "确认邮箱",
+    "emailConfirmedTitle": "邮箱已确认",
+    "emailConfirmedMessage": "{{email}} 现在可以登录了。",
+    "emailConfirmFailed": "无法确认邮箱"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "网站设置（{{what}}）需在各网站内设置——请从网站菜单中选择一个网站。",

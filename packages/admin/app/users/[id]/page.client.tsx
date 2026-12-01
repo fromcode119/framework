@@ -15,6 +15,7 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { AdminClass } from '@/lib/admin-class';
 import { AccountStatus } from '@/app/users/enums/account-status.enum';
 import { UserOwnershipCard } from '@/app/users/[id]/components/view/user-ownership-card.client';
+import { UserEmailConfirmationRow } from '@/app/users/[id]/components/view/user-email-confirmation-row.client';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { SelfAccount } from '@/lib/self-account';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -138,6 +139,7 @@ export class UserProfilePage extends AdminComponent {
             <SettingRow title={AdminI18n.t('users.accountStatus')} width={SettingRowWidth.AUTO}>
               <Badge variant={suspended ? BadgeVariant.DANGER : BadgeVariant.SUCCESS}>{suspended ? AdminI18n.t('users.suspended') : AdminI18n.t('users.active')}</Badge>
             </SettingRow>
+            {selfService ? null : <UserEmailConfirmationRow user={user} onConfirmed={this.reload} />}
             <SettingRow title={AdminI18n.t('users.passwordReset')} width={SettingRowWidth.AUTO}>
               {value(user.forcePasswordReset ? AdminI18n.t('users.requiredOnNextLogin') : AdminI18n.t('users.notRequired'))}
             </SettingRow>

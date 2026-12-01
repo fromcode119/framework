@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Det här är enheten du använder nu. Du loggas ut direkt.",
     "revokeTokenConfirm": "”{{name}}” slutar fungera direkt.",
     "twoFactorTurnedOff": "Tvåfaktorsinloggning är avstängd för den här webbplatsen, så den kan inte ställas in här.",
-    "openSecuritySettings": "Öppna säkerhetsinställningar"
+    "openSecuritySettings": "Öppna säkerhetsinställningar",
+    "emailConfirmation": "E-postbekräftelse",
+    "emailConfirmed": "Bekräftad",
+    "emailNotConfirmed": "Inte bekräftad",
+    "confirmEmail": "Bekräfta e-post",
+    "emailConfirmedTitle": "E-post bekräftad",
+    "emailConfirmedMessage": "{{email}} kan nu logga in.",
+    "emailConfirmFailed": "E-posten kunde inte bekräftas"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webbplatsinställningar ({{what}}) anges inuti varje webbplats – välj en i webbplatsmenyn.",

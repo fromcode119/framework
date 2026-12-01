@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Šī ir ierīce, kuru izmantojat tagad. Jūs tiksiet uzreiz izrakstīts.",
     "revokeTokenConfirm": "“{{name}}” uzreiz pārstāj darboties.",
     "twoFactorTurnedOff": "Divfaktoru pieteikšanās šai vietnei ir izslēgta, tāpēc to šeit nevar iestatīt.",
-    "openSecuritySettings": "Atvērt drošības iestatījumus"
+    "openSecuritySettings": "Atvērt drošības iestatījumus",
+    "emailConfirmation": "E-pasta apstiprinājums",
+    "emailConfirmed": "Apstiprināts",
+    "emailNotConfirmed": "Nav apstiprināts",
+    "confirmEmail": "Apstiprināt e-pastu",
+    "emailConfirmedTitle": "E-pasts apstiprināts",
+    "emailConfirmedMessage": "{{email}} tagad var pieteikties.",
+    "emailConfirmFailed": "E-pastu neizdevās apstiprināt"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Vietnes iestatījumi ({{what}}) tiek iestatīti katrā vietnē atsevišķi — izvēlieties vietni vietņu izvēlnē.",

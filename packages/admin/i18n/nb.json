@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Dette er enheten du bruker nå. Du logges ut med en gang.",
     "revokeTokenConfirm": "«{{name}}» slutter å virke med en gang.",
     "twoFactorTurnedOff": "Tofaktorpålogging er slått av for dette nettstedet, så den kan ikke settes opp her.",
-    "openSecuritySettings": "Åpne sikkerhetsinnstillinger"
+    "openSecuritySettings": "Åpne sikkerhetsinnstillinger",
+    "emailConfirmation": "E-postbekreftelse",
+    "emailConfirmed": "Bekreftet",
+    "emailNotConfirmed": "Ikke bekreftet",
+    "confirmEmail": "Bekreft e-post",
+    "emailConfirmedTitle": "E-post bekreftet",
+    "emailConfirmedMessage": "{{email}} kan nå logge inn.",
+    "emailConfirmFailed": "E-posten kunne ikke bekreftes"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nettstedsinnstillinger ({{what}}) angis i hvert enkelt nettsted – velg et fra nettstedsmenyen.",

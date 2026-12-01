@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Acesta este dispozitivul pe care îl folosiți acum. Veți fi deconectat imediat.",
     "revokeTokenConfirm": "„{{name}}” nu mai funcționează imediat.",
     "twoFactorTurnedOff": "Autentificarea în doi pași este dezactivată pentru acest site, deci nu poate fi configurată aici.",
-    "openSecuritySettings": "Deschide setările de securitate"
+    "openSecuritySettings": "Deschide setările de securitate",
+    "emailConfirmation": "Confirmarea e-mailului",
+    "emailConfirmed": "Confirmat",
+    "emailNotConfirmed": "Neconfirmat",
+    "confirmEmail": "Confirmă e-mailul",
+    "emailConfirmedTitle": "E-mail confirmat",
+    "emailConfirmedMessage": "{{email}} se poate conecta acum.",
+    "emailConfirmFailed": "E-mailul nu a putut fi confirmat"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Setările site-ului ({{what}}) se configurează în fiecare site — alegeți unul din meniul site-ului.",

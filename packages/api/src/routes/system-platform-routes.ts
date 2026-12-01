@@ -124,6 +124,9 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
     // transaction that the caller still holds the seat, which is the real authority.
     this.post(RouteConstants.SEGMENTS.ADMIN_USERS_OWNERSHIP, this.auth.requirePermission('users:manage'),
       this.controller.transferOwnership);
+    // For a person whose confirmation email never arrived.
+    this.post(RouteConstants.SEGMENTS.ADMIN_USERS_EMAIL_CONFIRMED, this.auth.requirePermission('users:manage'),
+      this.controller.confirmEmail);
 
     // "What relates to this record?" — subject-keyed, so it sits beside the people routes rather than
     // under them. Same `users:view` permission: it reads records the viewer can already open.

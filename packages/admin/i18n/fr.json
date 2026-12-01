@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "C'est l'appareil que vous utilisez. Vous êtes déconnecté immédiatement.",
     "revokeTokenConfirm": "« {{name}} » cesse de fonctionner immédiatement.",
     "twoFactorTurnedOff": "La connexion à deux facteurs est désactivée pour ce site : elle ne peut pas être configurée ici.",
-    "openSecuritySettings": "Ouvrir les paramètres de sécurité"
+    "openSecuritySettings": "Ouvrir les paramètres de sécurité",
+    "emailConfirmation": "Confirmation de l’e-mail",
+    "emailConfirmed": "Confirmé",
+    "emailNotConfirmed": "Non confirmé",
+    "confirmEmail": "Confirmer l’e-mail",
+    "emailConfirmedTitle": "E-mail confirmé",
+    "emailConfirmedMessage": "{{email}} peut maintenant se connecter.",
+    "emailConfirmFailed": "Impossible de confirmer l’e-mail"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Les paramètres du site ({{what}}) se définissent dans chaque site — choisissez-en un dans le menu des sites.",

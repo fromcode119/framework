@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Dit is het apparaat dat u nu gebruikt. U wordt meteen afgemeld.",
     "revokeTokenConfirm": "‘{{name}}’ werkt meteen niet meer.",
     "twoFactorTurnedOff": "Inloggen in twee stappen staat uit voor deze site, dus het kan hier niet worden ingesteld.",
-    "openSecuritySettings": "Beveiligingsinstellingen openen"
+    "openSecuritySettings": "Beveiligingsinstellingen openen",
+    "emailConfirmation": "E-mailbevestiging",
+    "emailConfirmed": "Bevestigd",
+    "emailNotConfirmed": "Niet bevestigd",
+    "confirmEmail": "E-mail bevestigen",
+    "emailConfirmedTitle": "E-mail bevestigd",
+    "emailConfirmedMessage": "{{email}} kan nu inloggen.",
+    "emailConfirmFailed": "De e-mail kon niet worden bevestigd"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site-instellingen ({{what}}) worden per site ingesteld — kies er een in het sitemenu.",

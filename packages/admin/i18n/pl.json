@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "To urządzenie, którego teraz używasz. Zostaniesz od razu wylogowany.",
     "revokeTokenConfirm": "„{{name}}” od razu przestaje działać.",
     "twoFactorTurnedOff": "Logowanie dwuskładnikowe jest wyłączone dla tej witryny, więc nie można go tu skonfigurować.",
-    "openSecuritySettings": "Otwórz ustawienia bezpieczeństwa"
+    "openSecuritySettings": "Otwórz ustawienia bezpieczeństwa",
+    "emailConfirmation": "Potwierdzenie e-maila",
+    "emailConfirmed": "Potwierdzony",
+    "emailNotConfirmed": "Niepotwierdzony",
+    "confirmEmail": "Potwierdź e-mail",
+    "emailConfirmedTitle": "E-mail potwierdzony",
+    "emailConfirmedMessage": "{{email}} może się teraz zalogować.",
+    "emailConfirmFailed": "Nie udało się potwierdzić e-maila"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ustawienia witryny ({{what}}) konfiguruje się w każdej witrynie osobno — wybierz ją z menu witryn.",

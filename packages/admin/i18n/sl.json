@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "To je naprava, ki jo zdaj uporabljate. Takoj boste odjavljeni.",
     "revokeTokenConfirm": "»{{name}}« takoj preneha delovati.",
     "twoFactorTurnedOff": "Dvostopenjska prijava je za to spletno mesto izklopljena, zato je tukaj ni mogoče nastaviti.",
-    "openSecuritySettings": "Odpri varnostne nastavitve"
+    "openSecuritySettings": "Odpri varnostne nastavitve",
+    "emailConfirmation": "Potrditev e-pošte",
+    "emailConfirmed": "Potrjeno",
+    "emailNotConfirmed": "Ni potrjeno",
+    "confirmEmail": "Potrdi e-pošto",
+    "emailConfirmedTitle": "E-pošta potrjena",
+    "emailConfirmedMessage": "{{email}} se zdaj lahko prijavi.",
+    "emailConfirmFailed": "E-pošte ni bilo mogoče potrditi"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavitve spletnega mesta ({{what}}) se nastavijo znotraj posameznega mesta – izberite ga v meniju spletnih mest.",

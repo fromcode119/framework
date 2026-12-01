@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Das ist das Gerät, das Sie gerade verwenden. Sie werden sofort abgemeldet.",
     "revokeTokenConfirm": "„{{name}}“ funktioniert sofort nicht mehr.",
     "twoFactorTurnedOff": "Die Zwei-Faktor-Anmeldung ist für diese Website ausgeschaltet und kann hier nicht eingerichtet werden.",
-    "openSecuritySettings": "Sicherheitseinstellungen öffnen"
+    "openSecuritySettings": "Sicherheitseinstellungen öffnen",
+    "emailConfirmation": "E-Mail-Bestätigung",
+    "emailConfirmed": "Bestätigt",
+    "emailNotConfirmed": "Nicht bestätigt",
+    "confirmEmail": "E-Mail bestätigen",
+    "emailConfirmedTitle": "E-Mail bestätigt",
+    "emailConfirmedMessage": "{{email}} kann sich jetzt anmelden.",
+    "emailConfirmFailed": "Die E-Mail konnte nicht bestätigt werden"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Website-Einstellungen ({{what}}) werden in jeder Website einzeln festgelegt – wählen Sie eine im Website-Menü aus.",

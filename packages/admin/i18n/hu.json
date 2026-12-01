@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Ezt az eszközt használja most. Azonnal kijelentkezik.",
     "revokeTokenConfirm": "A(z) „{{name}}” azonnal leáll.",
     "twoFactorTurnedOff": "A kétlépcsős bejelentkezés ki van kapcsolva ezen az oldalon, ezért itt nem állítható be.",
-    "openSecuritySettings": "Biztonsági beállítások megnyitása"
+    "openSecuritySettings": "Biztonsági beállítások megnyitása",
+    "emailConfirmation": "E-mail-megerősítés",
+    "emailConfirmed": "Megerősítve",
+    "emailNotConfirmed": "Nincs megerősítve",
+    "confirmEmail": "E-mail megerősítése",
+    "emailConfirmedTitle": "E-mail megerősítve",
+    "emailConfirmedMessage": "{{email}} most már bejelentkezhet.",
+    "emailConfirmFailed": "Az e-mail megerősítése nem sikerült"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "A webhelybeállítások ({{what}}) az egyes webhelyeken belül adhatók meg — válasszon egyet a webhely menüből.",

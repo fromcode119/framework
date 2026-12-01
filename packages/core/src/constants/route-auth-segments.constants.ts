@@ -252,6 +252,7 @@ export class RouteAuthSegments {
   /** One person's email and alert switches, set by an administrator on their behalf. */
   ADMIN_USERS_EMAIL_PREFERENCES: '/admin/users/:id/email-preferences',
   ADMIN_USERS_OWNERSHIP: '/admin/users/:id/ownership',
+  ADMIN_USERS_EMAIL_CONFIRMED: '/admin/users/:id/email-confirmed',
   /** Records RELATED to one record, rather than owned by one person. Subject-keyed, not people-keyed. */
   ADMIN_RECORD_LINKS: '/admin/record-links',
   /** Which plugin's design a storefront page shows while its content is empty. */

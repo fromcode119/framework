@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Şu an kullandığınız cihaz bu. Oturumunuz hemen kapanır.",
     "revokeTokenConfirm": "\"{{name}}\" hemen çalışmayı durdurur.",
     "twoFactorTurnedOff": "İki adımlı giriş bu sitede kapalı, bu yüzden burada kurulamaz.",
-    "openSecuritySettings": "Güvenlik ayarlarını aç"
+    "openSecuritySettings": "Güvenlik ayarlarını aç",
+    "emailConfirmation": "E-posta onayı",
+    "emailConfirmed": "Onaylandı",
+    "emailNotConfirmed": "Onaylanmadı",
+    "confirmEmail": "E-postayı onayla",
+    "emailConfirmedTitle": "E-posta onaylandı",
+    "emailConfirmedMessage": "{{email}} artık oturum açabilir.",
+    "emailConfirmFailed": "E-posta onaylanamadı"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site ayarları ({{what}}) her sitenin içinde yapılır — site menüsünden bir site seçin.",

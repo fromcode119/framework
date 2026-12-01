@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "È il dispositivo che stai usando ora. Verrai disconnesso subito.",
     "revokeTokenConfirm": "«{{name}}» smette subito di funzionare.",
     "twoFactorTurnedOff": "L'accesso a due fattori è disattivato per questo sito, quindi non può essere configurato qui.",
-    "openSecuritySettings": "Apri impostazioni di sicurezza"
+    "openSecuritySettings": "Apri impostazioni di sicurezza",
+    "emailConfirmation": "Conferma email",
+    "emailConfirmed": "Confermata",
+    "emailNotConfirmed": "Non confermata",
+    "confirmEmail": "Conferma email",
+    "emailConfirmedTitle": "Email confermata",
+    "emailConfirmedMessage": "{{email}} ora può accedere.",
+    "emailConfirmFailed": "Impossibile confermare l’email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Le impostazioni del sito ({{what}}) si configurano all'interno di ciascun sito: sceglierne uno dal menu dei siti.",

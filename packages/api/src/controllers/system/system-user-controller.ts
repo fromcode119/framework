@@ -195,6 +195,26 @@ export class SystemUserController {
     }
   }
 
+  /**
+   * Marks the account's email as proved, for a person whose confirmation email never arrived. Only where
+   * the caller may change the account's sign-in details: the email is one of them, and the account signs
+   * in on every site it belongs to.
+   */
+  async confirmEmail(req: Request, res: Response) {
+    try {
+      const id = RequestParamUtils.relationId(req, res, 'user');
+      if (id === null) return;
+      if (await this.denyOutsideScope(req, res, id)) return;
+      if (!(await this.scope(req)).mayEditIdentity(id)) {
+        return res.status(403).json({ error: 'This account\'s sign-in details belong to another site.' });
+      }
+      await this.runtime.users.confirmEmail(id);
+      res.json({ success: true, emailVerified: true });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  }
+
   async deleteUser(req: Request, res: Response) {
     try {
       const id = RequestParamUtils.relationId(req, res, 'user');

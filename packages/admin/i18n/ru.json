@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "Это устройство, которым вы пользуетесь сейчас. Вы сразу выйдете из системы.",
     "revokeTokenConfirm": "«{{name}}» сразу перестаёт работать.",
     "twoFactorTurnedOff": "Двухфакторный вход отключён для этого сайта, поэтому его нельзя настроить здесь.",
-    "openSecuritySettings": "Открыть настройки безопасности"
+    "openSecuritySettings": "Открыть настройки безопасности",
+    "emailConfirmation": "Подтверждение email",
+    "emailConfirmed": "Подтверждён",
+    "emailNotConfirmed": "Не подтверждён",
+    "confirmEmail": "Подтвердить email",
+    "emailConfirmedTitle": "Email подтверждён",
+    "emailConfirmedMessage": "{{email}} теперь может войти.",
+    "emailConfirmFailed": "Не удалось подтвердить email"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Настройки сайта ({{what}}) задаются внутри каждого сайта — выберите сайт в меню сайтов.",

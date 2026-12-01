@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "See on seade, mida praegu kasutate. Teid logitakse kohe välja.",
     "revokeTokenConfirm": "„{{name}}“ lakkab kohe töötamast.",
     "twoFactorTurnedOff": "Kaheastmeline sisselogimine on sellel saidil välja lülitatud, seega ei saa seda siin seadistada.",
-    "openSecuritySettings": "Ava turvaseaded"
+    "openSecuritySettings": "Ava turvaseaded",
+    "emailConfirmation": "E-posti kinnitus",
+    "emailConfirmed": "Kinnitatud",
+    "emailNotConfirmed": "Kinnitamata",
+    "confirmEmail": "Kinnita e-post",
+    "emailConfirmedTitle": "E-post kinnitatud",
+    "emailConfirmedMessage": "{{email}} saab nüüd sisse logida.",
+    "emailConfirmFailed": "E-posti ei õnnestunud kinnitada"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Saidi seaded ({{what}}) määratakse iga saidi sees – valige sait saidimenüüst.",

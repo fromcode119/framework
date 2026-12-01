@@ -3802,7 +3802,14 @@
     "revokeCurrentSessionConfirm": "지금 사용 중인 기기입니다. 즉시 로그아웃됩니다.",
     "revokeTokenConfirm": "\"{{name}}\"은(는) 즉시 작동을 멈춥니다.",
     "twoFactorTurnedOff": "이 사이트에서는 2단계 로그인이 꺼져 있어 여기서 설정할 수 없습니다.",
-    "openSecuritySettings": "보안 설정 열기"
+    "openSecuritySettings": "보안 설정 열기",
+    "emailConfirmation": "이메일 확인",
+    "emailConfirmed": "확인됨",
+    "emailNotConfirmed": "확인되지 않음",
+    "confirmEmail": "이메일 확인 처리",
+    "emailConfirmedTitle": "이메일이 확인되었습니다",
+    "emailConfirmedMessage": "이제 {{email}}에서 로그인할 수 있습니다.",
+    "emailConfirmFailed": "이메일을 확인할 수 없습니다"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "사이트 설정({{what}})은 각 사이트 안에서 설정합니다. 사이트 메뉴에서 사이트를 선택하세요.",
