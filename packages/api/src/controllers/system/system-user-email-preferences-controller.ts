@@ -74,6 +74,11 @@ export class SystemUserEmailPreferencesController extends SystemEmailPreferences
 
   async update(req: Request, res: Response): Promise<void> {
     if (!(await this.resolve(req))) { res.status(404).json({ error: 'User not found' }); return; }
+    const scope = await TenantUserScope.of(req, this.manager.db);
+    if (scope.isOwnerOfSomeoneElse(Number(CoercionUtils.toRelationId(req.params?.id)))) {
+      res.status(403).json({ error: 'owner_account', message: 'Only the platform owner can change the owner account.' });
+      return;
+    }
     await super.update(req, res);
   }
 }

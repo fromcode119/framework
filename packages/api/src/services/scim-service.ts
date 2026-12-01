@@ -1,4 +1,4 @@
-import { RequestContextUtils, SystemConstants, TenantMembershipService } from '@fromcode119/core';
+import { PlatformOwnershipService, RequestContextUtils, SystemConstants, TenantMembershipService } from '@fromcode119/core';
 import { UserManagementService } from '@api/services/user-management-service';
 import type { IScimListResponse } from '@api/services/interfaces/scim-list-response.interface';
 import type { IScimUser } from '@api/services/interfaces/scim-user.interface';
@@ -133,6 +133,8 @@ export class ScimService {
    * status are the same on all of them. Deprovisioning it takes away THIS site's membership only.
    */
   private async save(id: number, data: any, existing: any): Promise<IScimUser> {
+    // The platform owner's account is the owner's alone: no directory rewrites or suspends it.
+    if (await new PlatformOwnershipService(this.db).isOwner(id)) return this.toScim(existing);
     const site = await this.users.siteSharingAccount(id);
     if (!site) {
       await this.users.saveUser(id, data);

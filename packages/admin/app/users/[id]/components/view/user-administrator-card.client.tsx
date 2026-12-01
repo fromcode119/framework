@@ -38,15 +38,15 @@ export class UserAdministratorCard extends AdminComponent {
     if (!seat || seat.owner || (!seat.mayManage && !seat.administrator)) return null;
     return (
       <Card title={AdminI18n.t('users.platformAdministrator')} icon={<FrameworkIcons.Shield size={18} className="fc-tone-warning" />}>
-        <p className="text-sm py-2 fc-tone-muted">{AdminI18n.t('users.platformAdministratorExplained')}</p>
         {seat.mayManage ? (
+          // The sentence is the switch's label: the card's title already names what is switched.
           <Switch
             checked={seat.administrator}
             disabled={this.saving}
             onChange={this.change}
-            label={AdminI18n.t('users.platformAdministrator')}
+            label={AdminI18n.t('users.platformAdministratorExplained')}
           />
-        ) : null}
+        ) : <p className="text-sm py-2 fc-tone-muted">{AdminI18n.t('users.platformAdministratorExplained')}</p>}
       </Card>
     );
   }
