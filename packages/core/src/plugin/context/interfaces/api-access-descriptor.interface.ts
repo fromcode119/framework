@@ -19,4 +19,10 @@ export interface IApiAccessDescriptor {
    * manifest must declare `platform: true`, and it answers only where no site or workspace is bound.
    */
   platform?: boolean;
+  /**
+   * The route answers on a site that is not open to visitors yet (a private site, a workspace): an
+   * address people outside the site are sent to — a link in a message, a provider's return — that
+   * shows none of the site's content. Only a GET declared `AccessLevel.PUBLIC` (PluginOpenRoutes).
+   */
+  whilePrivate?: boolean;
 }

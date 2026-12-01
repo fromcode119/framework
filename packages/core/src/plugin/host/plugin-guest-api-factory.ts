@@ -50,10 +50,12 @@ export class PluginGuestApiFactory {
     let access: unknown;
     let anonymousCache = false;
     let platform = false;
+    let whilePrivate = false;
     if (method !== 'use' && ApiAccessGate.isDescriptor(handlers[0])) {
       access = PluginGuestApiFactory.portableAccess(handlers[0].access);
       anonymousCache = handlers[0].anonymousCache === true;
       platform = handlers[0].platform === true;
+      whilePrivate = handlers[0].whilePrivate === true;
       handlers = handlers.slice(1);
     }
     if (path.includes('..')) throw new Error(`Security Violation: Plugin "${this.boot.slug}" attempted invalid API path: ${path}`);
@@ -67,7 +69,7 @@ export class PluginGuestApiFactory {
     PluginPlatformRoute.assertRegistration(this.boot.slug, (this.boot.manifest as any)?.platform === true, cleanPath, platform ? { access: access as any, platform } : undefined, method);
     const fullPath = `/${this.boot.slug}/${cleanPath}`;
     (this.http.app as any)[method](fullPath, ...handlers);
-    const registration: IPluginGuestRegistration = { kind: method === 'use' ? 'use' : 'route', method, path: fullPath, access, anonymousCache, platform };
+    const registration: IPluginGuestRegistration = { kind: method === 'use' ? 'use' : 'route', method, path: fullPath, access, anonymousCache, platform, whilePrivate };
     void this.registrar.send(registration);
   }
 

@@ -16,6 +16,7 @@ import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { AsyncRouteGuard } from '@core/base/async-route-guard';
 import { ApiResponseCache } from '@core/plugin/context/api-response-cache';
 import { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route';
+import { PluginOpenRoutes } from '@core/plugin/context/plugin-open-routes';
 
 export class ApiContextProxy {
   private static readonly apiLimiter = new RateLimiter(1000, 60000);
@@ -62,6 +63,7 @@ export class ApiContextProxy {
         PluginPlatformRoute.assertRegistration(plugin.manifest.slug, plugin.manifest.platform === true, cleanPath, descriptor, method);
 
         const fullPath = `/${plugin.manifest.slug}/${cleanPath}`;
+        PluginOpenRoutes.register(plugin.manifest.slug, fullPath, descriptor, method);
 
         if (!manager.apiHost) {
           pluginLogger.debug(`Registered ${method.toUpperCase()} ${fullPath} (MOCK)`);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CookieConstants, SitePreviewGrantService, TenantRecord } from '@fromcode119/core';
+import { AccessLevel, ApiPathUtils, CookieConstants, PluginOpenRoutes, SitePreviewGrantService, TenantRecord } from '@fromcode119/core';
 import { SiteVisibilityGate } from '@api/server/site-visibility-gate';
 
 /** The same in-memory stand-in the grant-service suite uses — see its comment on `= NULL`. */
@@ -40,6 +40,15 @@ const site = (visibility: string): TenantRecord => TenantRecord.from({
 const request = (overrides: Record<string, unknown> = {}): any => ({ path: '/api/content', cookies: {}, ...overrides });
 
 describe('SiteVisibilityGate', () => {
+  it('serves a plugin route declared for people outside the site on a private site, and nothing beside it', async () => {
+    PluginOpenRoutes.register('shortener', '/shortener/go/:code', { access: AccessLevel.PUBLIC, whilePrivate: true }, 'get');
+    const base = ApiPathUtils.pluginPath('').replace(/\/+$/, '');
+    const gate = new SiteVisibilityGate(new FakeDb());
+    expect(await gate.allows(site('private'), request({ method: 'GET', path: `${base}/shortener/go/Ab12`, originalUrl: `${base}/shortener/go/Ab12?x=1` }))).toBe(true);
+    expect(await gate.allows(site('private'), request({ method: 'GET', path: `${base}/shortener/stats`, originalUrl: `${base}/shortener/stats` }))).toBe(false);
+    expect(await gate.allows(site('private'), request({ method: 'POST', path: `${base}/shortener/go/Ab12`, originalUrl: `${base}/shortener/go/Ab12` }))).toBe(false);
+  });
+
   it('serves a public site to anyone', async () => {
     expect(await new SiteVisibilityGate(new FakeDb()).allows(site('public'), request())).toBe(true);
   });
