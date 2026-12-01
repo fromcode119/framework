@@ -238,13 +238,17 @@ export class LocalizationUtils {
     return String(registry?.[0]?.code || '').trim();
   }
 
-  /** Read the value for a specific locale from a possibly-localized field. */
+  /**
+   * Read the value for a specific locale from a possibly-localized field, exactly as stored: editors
+   * show it in a controlled input, so trimming here would take a typed space away before the next key.
+   * For display, `resolveLabel` trims.
+   */
   static readLocalizedValue(value: unknown, locale: string): string {
-    if (typeof value === 'string') return value.trim();
+    if (typeof value === 'string') return value;
     const normalized = LocalizationUtils.normalizeLocaleCode(locale, { short: true });
     if (!normalized) return '';
     const map = LocalizationUtils.toLocaleMap(value);
-    return String(LocalizationUtils.pickLocaleSlot(map, normalized) ?? '').trim();
+    return String(LocalizationUtils.pickLocaleSlot(map, normalized) || map[normalized] || '');
   }
 
   /** Patch a single locale slot on a field value, returning a new locale map. */
