@@ -153,4 +153,16 @@ describe('EmailIntegrationDefinition', () => {
       }
     }
   });
+
+  it('reads the bounce mailbox with the SMTP account when told to', () => {
+    const config = { host: 'smtp.example.com', user: 'shop@example.com', pass: 'app-secret', bounceHost: 'imap.example.com', bouncePort: 993, bounceUseSender: true };
+    expect(EmailGateway.bounceOf(config)).toEqual({ host: 'imap.example.com', port: 993, user: 'shop@example.com', password: 'app-secret' });
+    expect(EmailGateway.normalizeSmtpConfig(config).bounce).toEqual({ host: 'imap.example.com', port: 993, user: 'shop@example.com', password: 'app-secret' });
+  });
+
+  it('keeps its own bounce credentials when the option is off', () => {
+    const config = { user: 'shop@example.com', pass: 'app-secret', bounceHost: 'imap.example.com', bouncePort: 993, bounceUser: 'bounces@example.com', bouncePass: 'other' };
+    expect(EmailGateway.bounceOf(config)?.user).toBe('bounces@example.com');
+    expect(EmailGateway.bounceOf(config)?.password).toBe('other');
+  });
 });

@@ -47,6 +47,12 @@ export class EmailIntegrationDefinition {
         // 15 minutes to mark emails in the email log as bounced. Blank host: not read, and the Emails page says so.
         { name: 'bounceHost', label: 'Bounce mailbox: IMAP host', type: IntegrationConfigFieldType.TEXT, placeholder: 'imap.example.com' },
         { name: 'bouncePort', label: 'Bounce mailbox: IMAP port', type: IntegrationConfigFieldType.NUMBER, placeholder: '993' },
+        {
+          name: 'bounceUseSender',
+          label: 'Bounce mailbox: sign in as the SMTP account',
+          type: IntegrationConfigFieldType.BOOLEAN,
+          description: 'On: the bounce mailbox is read with the SMTP Username and SMTP Password above, so the two fields below stay empty. For a mailbox such as Gmail that sends and receives with one account.',
+        },
         { name: 'bounceUser', label: 'Bounce mailbox: username', type: IntegrationConfigFieldType.TEXT },
         { name: 'bouncePass', label: 'Bounce mailbox: password', type: IntegrationConfigFieldType.PASSWORD },
       ],

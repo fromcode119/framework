@@ -38,7 +38,12 @@ export class EmailGateway {
     if (input?.bounce && typeof input.bounce === 'object' && String(input.bounce.host || '').trim()) return input.bounce;
     const host = String(input?.bounceHost || '').trim();
     if (!host) return null;
-    return { host, port: Number(input?.bouncePort) || 0, user: String(input?.bounceUser || '').trim(), password: String(input?.bouncePass || '') };
+    // "Sign in as the SMTP account": the mailbox that sends is the one the bounces come back to.
+    const auth = input?.auth && typeof input.auth === 'object' ? input.auth : {};
+    const sender = input?.bounceUseSender === true || input?.bounceUseSender === 'true';
+    const user = sender ? input?.user ?? auth.user : input?.bounceUser;
+    const password = sender ? input?.pass ?? auth.pass : input?.bouncePass;
+    return { host, port: Number(input?.bouncePort) || 0, user: String(user || '').trim(), password: String(password || '') };
   }
 
   static resolveEmailFromEnv() {
