@@ -1,5 +1,6 @@
 /** ServerSettingsService — settings cache management. Extracted from APIServer (ARC-007). */
 
+import { BackupKeepSync } from '@api/services/backup-keep-sync';
 import { ProcessSignal, ProcessSignals } from '@fromcode119/core';
 import { ApplicationUrlUtils, Logger } from '@fromcode119/core';
 import { SystemConstants } from '@fromcode119/core';
@@ -117,6 +118,8 @@ export class ServerSettingsService {
         }
       }
       await this.ensureDefaultSettings();
+      // After a save, at start and on every refresh: the file the backup job reads follows the stored numbers.
+      BackupKeepSync.apply(this.settingsCache, this.logger);
     } catch (err) {
       this.logger.error('Failed to sync settings cache: ' + err);
     }

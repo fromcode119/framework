@@ -5,7 +5,7 @@ import { AdminComponent } from '@/components/view/admin-component.client';
 import { Card } from '@/components/ui/view/card.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
-import { Text } from '@/components/ui/view/text.client';
+import { Hint } from '@/components/ui/view/hint.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import type { IBackupKeepReceiptView } from '@/components/settings/backups/interfaces/backup-keep-receipt-view.interface';
 import { PendingSave } from '@/lib/settings/pending-save';
@@ -45,8 +45,9 @@ export class BackupKeepCard extends AdminComponent {
       this.monthly = String(settings?.[SystemConstants.META_KEY.BACKUP_KEEP_MONTHLY] ?? '');
       this.loaded = true;
       this.pending?.mark();
-    } catch (err: any) {
-      this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('settings.infrastructure.notSaved'), err?.message || '');
+    } catch {
+      // Unreadable settings leave the fields disabled and blank: the page reports a store it cannot
+      // read, and a number shown here would be a guess.
     }
   }
 
@@ -104,7 +105,7 @@ export class BackupKeepCard extends AdminComponent {
         {this.row(AdminI18n.t('settings.components.backupKeepDaily'), 1, this.daily, this.onDaily)}
         {this.row(AdminI18n.t('settings.components.backupKeepWeekly'), 0, this.weekly, this.onWeekly)}
         {this.row(AdminI18n.t('settings.components.backupKeepMonthly'), 0, this.monthly, this.onMonthly)}
-        <Text size="xsmall" muted>{this.receiptLine}</Text>
+        <div className="fc-settings-note"><Hint>{this.receiptLine}</Hint></div>
       </Card>
     );
   }
