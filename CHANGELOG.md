@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.689] - 2026-12-02
+
+### Fixed
+
+- **frontend**: bound the per-host verdict and response-header caches ([#1718](https://github.com/fromcode119/framework/pull/1718))
+- **frontend**: render hosts — one boot per site at a time, lean V8 flags ([#1735](https://github.com/fromcode119/framework/pull/1735))
+
 ## [0.2.688] - 2026-12-02
 
 ### Fixed
