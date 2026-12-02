@@ -31,6 +31,29 @@ describe('SiteRevisionMemo', () => {
     expect(calls).toBe(3);
   });
 
+  it('drops what a site kept at an older revision, and only that site', async () => {
+    let calls = 0;
+    const read = SiteRevisionMemo.memo(async (locale: string) => { calls += 1; return locale; });
+    await RequestScope.run(async () => { await read('bg'); await read('en'); }, { shareKey: 'https://a' });
+    await RequestScope.run(async () => { await read('bg'); }, { shareKey: 'https://b' });
+    config.current = { contentRevision: 'r2', site: { id: 1 } };
+    await RequestScope.run(async () => { await read('bg'); }, { shareKey: 'https://a' });
+    expect((SiteRevisionMemo as unknown as { size: number }).size).toBe(2);
+    config.current = { contentRevision: 'r1', site: { id: 1 } };
+    calls = 0;
+    await RequestScope.run(async () => { await read('bg'); }, { shareKey: 'https://b' });
+    expect(calls).toBe(0);
+  });
+
+  it('keeps a bounded WEIGHT, not only a count: a few large answers push the oldest out', async () => {
+    let calls = 0;
+    const dictionary = SiteRevisionMemo.memo(async (locale: string) => { calls += 1; return { locale, words: 'x'.repeat(1024 * 1024) }; });
+    await RequestScope.run(async () => { for (let i = 0; i < 40; i++) await dictionary(`l${i}`); }, { shareKey: 'https://a' });
+    calls = 0;
+    await RequestScope.run(async () => { await dictionary('l39'); await dictionary('l0'); }, { shareKey: 'https://a' });
+    expect(calls).toBe(1);
+  });
+
   it('never shares with a personal request, another origin, or a payload without a revision', async () => {
     let calls = 0;
     const read = SiteRevisionMemo.memo(async () => { calls += 1; return calls; });

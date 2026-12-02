@@ -34,8 +34,23 @@ export class SiteRevisionMemo {
   private static readonly MAX_PARTITIONS = 128;
   /** Partition (function + site) → its entries, both in least-recently-used-first order. */
   private static readonly partitions = new Map<string, Map<string, Promise<unknown>>>();
+  /**
+   * The weight of what is kept, not just its count: 256 dictionaries of one site at ~1 MB each are the
+   * whole heap of the storefront's main process (~259 MB in its 512 MB container). Measured as the JSON
+   * length of each answer once it is in; the oldest go first when the total passes the budget.
+   */
+  private static readonly MAX_BYTES = 24 * 1024 * 1024;
+  private static readonly weights = new WeakMap<Promise<unknown>, number>();
+  private static bytes = 0;
   private static size = 0;
   private static nextFunctionId = 0;
+  /**
+   * The revision each origin was last served at. An answer keyed by an older revision can never be read
+   * again, yet it stayed resident until the count bound pushed it out: a site that writes often (and one
+   * whose dictionary alone is ~1 MB of JSON) filled the process with superseded copies, the storefront's
+   * main process sat at its heap ceiling and died with out-of-memory. A new revision drops them at once.
+   */
+  private static readonly revisions = new Map<string, string>();
 
   /**
    * `keep` decides, once the answer is in, whether it may serve later requests; an answer it refuses
@@ -52,6 +67,7 @@ export class SiteRevisionMemo {
       if (!shareKey) return perRequest(...args);
       const revision = await SiteRevisionMemo.revisionKey();
       if (!revision) return perRequest(...args);
+      SiteRevisionMemo.retireSuperseded(shareKey, revision);
       const key = [revision, ...args.map((arg) => `${typeof arg}:${String(arg)}`)].join('\u0000');
       const partitionKey = `${id}\u0000${shareKey}`;
       const partition = SiteRevisionMemo.touch(partitionKey);
@@ -66,14 +82,61 @@ export class SiteRevisionMemo {
       SiteRevisionMemo.size++;
       const drop = () => {
         if (partition.get(key) !== pending) return;
+        SiteRevisionMemo.unweigh(pending);
         partition.delete(key);
         SiteRevisionMemo.size--;
         if (!partition.size && SiteRevisionMemo.partitions.get(partitionKey) === partition) SiteRevisionMemo.partitions.delete(partitionKey);
       };
-      pending.then((value) => { if (!keep(value)) drop(); }, drop);
+      pending.then((value) => {
+        if (!keep(value)) return drop();
+        if (partition.get(key) === pending) SiteRevisionMemo.weigh(pending, value);
+      }, drop);
       SiteRevisionMemo.evict(partition);
       return pending;
     };
+  }
+
+  /** Forgets everything this origin kept at another revision, once it is served at a new one. */
+  private static retireSuperseded(shareKey: string, revision: string): void {
+    const previous = SiteRevisionMemo.revisions.get(shareKey);
+    SiteRevisionMemo.revisions.delete(shareKey);
+    SiteRevisionMemo.revisions.set(shareKey, revision);
+    while (SiteRevisionMemo.revisions.size > SiteRevisionMemo.MAX_PARTITIONS) {
+      SiteRevisionMemo.revisions.delete(SiteRevisionMemo.revisions.keys().next().value as string);
+    }
+    if (previous === undefined || previous === revision) return;
+    for (const [partitionKey, partition] of SiteRevisionMemo.partitions) {
+      if (partitionKey.slice(partitionKey.indexOf('\u0000') + 1) !== shareKey) continue;
+      SiteRevisionMemo.discard(partitionKey, partition);
+    }
+  }
+
+  /** Counts an answer's weight once it is in, then trims to the budget — oldest partition first. */
+  private static weigh(pending: Promise<unknown>, value: unknown): void {
+    let weight = 0;
+    try { weight = JSON.stringify(value)?.length ?? 0; } catch { weight = 0; }
+    SiteRevisionMemo.weights.set(pending, weight);
+    SiteRevisionMemo.bytes += weight;
+    for (const [partitionKey, oldest] of SiteRevisionMemo.partitions) {
+      if (SiteRevisionMemo.bytes <= SiteRevisionMemo.MAX_BYTES) break;
+      while (oldest.size && SiteRevisionMemo.bytes > SiteRevisionMemo.MAX_BYTES) SiteRevisionMemo.dropOldest(oldest);
+      if (!oldest.size) SiteRevisionMemo.partitions.delete(partitionKey);
+    }
+  }
+
+  private static unweigh(pending: Promise<unknown> | undefined): void {
+    const weight = pending ? SiteRevisionMemo.weights.get(pending) : undefined;
+    if (!pending || weight === undefined) return;
+    SiteRevisionMemo.weights.delete(pending);
+    SiteRevisionMemo.bytes -= weight;
+  }
+
+  /** A whole partition out: its count and its weight. Emptied too, so an entry of it still in flight finds nothing to drop. */
+  private static discard(partitionKey: string, partition: Map<string, Promise<unknown>>): void {
+    SiteRevisionMemo.size -= partition.size;
+    for (const pending of partition.values()) SiteRevisionMemo.unweigh(pending);
+    partition.clear();
+    SiteRevisionMemo.partitions.delete(partitionKey);
   }
 
   /** The partition, moved to most recently used. */
@@ -89,10 +152,7 @@ export class SiteRevisionMemo {
     while (partition.size > SiteRevisionMemo.MAX_PER_PARTITION) SiteRevisionMemo.dropOldest(partition);
     while (SiteRevisionMemo.partitions.size > SiteRevisionMemo.MAX_PARTITIONS) {
       const [partitionKey, oldest] = SiteRevisionMemo.partitions.entries().next().value as [string, Map<string, Promise<unknown>>];
-      SiteRevisionMemo.size -= oldest.size;
-      // Emptied too, so an entry of it still in flight finds nothing to drop and is not counted twice.
-      oldest.clear();
-      SiteRevisionMemo.partitions.delete(partitionKey);
+      SiteRevisionMemo.discard(partitionKey, oldest);
     }
     for (const [partitionKey, oldest] of SiteRevisionMemo.partitions) {
       if (SiteRevisionMemo.size <= SiteRevisionMemo.MAX_ENTRIES) break;
@@ -103,6 +163,7 @@ export class SiteRevisionMemo {
 
   private static dropOldest(partition: Map<string, Promise<unknown>>): void {
     const oldest = partition.keys().next().value as string;
+    SiteRevisionMemo.unweigh(partition.get(oldest));
     partition.delete(oldest);
     SiteRevisionMemo.size--;
   }
@@ -118,6 +179,8 @@ export class SiteRevisionMemo {
   /** Test seam. */
   static reset(): void {
     SiteRevisionMemo.partitions.clear();
+    SiteRevisionMemo.revisions.clear();
     SiteRevisionMemo.size = 0;
+    SiteRevisionMemo.bytes = 0;
   }
 }
