@@ -14,6 +14,7 @@ import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { AdminClass } from '@/lib/admin-class';
 import { AccountStatus } from '@/app/users/enums/account-status.enum';
+import { UserAdministratorCard } from '@/app/users/[id]/components/view/user-administrator-card.client';
 import { UserOwnershipCard } from '@/app/users/[id]/components/view/user-ownership-card.client';
 import { UserEmailConfirmationRow } from '@/app/users/[id]/components/view/user-email-confirmation-row.client';
 import { prop, state, bound } from '@fromcode119/react-class-components';
@@ -148,6 +149,7 @@ export class UserProfilePage extends AdminComponent {
             {user.updatedAt ? <SettingRow title={AdminI18n.t('users.lastModified')} width={SettingRowWidth.AUTO}>{value(new Date(user.updatedAt).toLocaleDateString())}</SettingRow> : null}
           </Card>
 
+          {selfService ? null : <UserAdministratorCard user={user} onChanged={this.reload} />}
           {selfService ? null : <UserOwnershipCard user={user} onTransferred={this.reload} />}
         </div>
       </div>

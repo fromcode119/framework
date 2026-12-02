@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktuur",
       "backups": "Varukoopiad",
       "updates": "Uuendused",
-      "person-fields": "Isiku väljad"
+      "person-fields": "Isiku väljad",
+      "sites-circles": "Ringid"
     },
     "groups": {
       "core": "Põhi",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Kinnita e-post",
     "emailConfirmedTitle": "E-post kinnitatud",
     "emailConfirmedMessage": "{{email}} saab nüüd sisse logida.",
-    "emailConfirmFailed": "E-posti ei õnnestunud kinnitada"
+    "emailConfirmFailed": "E-posti ei õnnestunud kinnitada",
+    "platformAdministrator": "Platvormi administraator",
+    "platformAdministratorExplained": "Haldab kõiki saite ja platvormi. Omaniku kontot muuta ega kustutada ei saa.",
+    "administratorNotChanged": "Administraatori rolli ei muudetud."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Saidi seaded ({{what}}) määratakse iga saidi sees – valige sait saidimenüüst.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Tagasipõrganud e-kirju loetakse tagasipõrkepostkastist iga 15 minuti järel. Viimati loetud: {{date}}.",
       "notReadYet": "Tagasipõrganud e-kirju loetakse tagasipõrkepostkastist iga 15 minuti järel. Seda pole veel loetud."
     }
+  },
+  "circles": {
+    "circles": "Ringid",
+    "subtitle": "Ühe ringi saitidel on üks konto ja üks sisselogimine. Ringita sait on omaette.",
+    "newCircle": "Uus ring",
+    "editCircle": "Muuda ringi",
+    "name": "Nimi",
+    "sites": "Saidid",
+    "noSites": "Saite pole",
+    "inCircle": "Ringis „{{name}}“",
+    "edit": "Muuda",
+    "delete": "Kustuta",
+    "deleteTitle": "Kas kustutada ring „{{name}}“?",
+    "deleteExplained": "Iga selle sait jääb taas omaette. Ühtegi saiti ega kontot ei kustutata.",
+    "empty": "Ringe pole. Iga sait on omaette.",
+    "loading": "Ringide laadimine…",
+    "unavailable": "Ringid pole saadaval",
+    "couldNotLoad": "Ringe ei õnnestunud laadida.",
+    "notSaved": "Ringi ei salvestatud.",
+    "notDeleted": "Ringi ei kustutatud.",
+    "platformOnly": "Ring ühendab saite, seetõttu saab seda luua või muuta ainult platvormi administraator.",
+    "admins": "Ringi administraatorid",
+    "adminsExplained": "Igaüks haldab kõiki ringi saite, ka hiljem lisatud. Lisamine ja eemaldamine kehtib kohe.",
+    "adminEmail": "Konto e-post",
+    "addAdmin": "Lisa",
+    "removeAdmin": "Eemalda",
+    "adminsNotChanged": "Administraatoreid ei muudetud.",
+    "signIn": "Ühine sisselogimine",
+    "signInPage": "Sisselogimisleht",
+    "signInPageOwn": "Igal saidil oma leht",
+    "signInPageCommon": "Üks ühine leht",
+    "signInSite": "Sisselogimise aadress",
+    "recognition": "Külastajate äratundmine",
+    "recognitionImmediate": "Kohe, kui nad saidi avavad",
+    "recognitionOnSignIn": "Kui nad avavad sisselogimislehe",
+    "signInNeedsTwo": "Ühine sisselogimine algab, kui ringis on kaks avaldatud saiti."
   }
 }

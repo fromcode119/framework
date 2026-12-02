@@ -50,6 +50,10 @@ export abstract class SystemAccountRoutes extends BaseController {
     return this.userController.getUser(req, res);
   }
 
+  async setAdministrator(req: Request, res: Response) {
+    return this.userController.seats.setAdministrator(req, res);
+  }
+
   async deleteUser(req: Request, res: Response) {
     return this.userController.deleteUser(req, res);
   }

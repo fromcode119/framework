@@ -2,7 +2,7 @@ import { BaseRouter } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { PluginManager } from '@fromcode119/core';
 import { AuthController } from '@api/controllers/auth';
-import { FrameworkAlertCatalog, RouteConstants } from '@fromcode119/core';
+import { CircleSignInConstants, FrameworkAlertCatalog, RouteConstants } from '@fromcode119/core';
 import { SsoUserResolverService } from '@api/controllers/auth/sso/sso-user-resolver-service';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
@@ -75,6 +75,17 @@ export class AuthRouter extends BaseRouter {
     this.post(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), this.controller.workspaceConsole);
     this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_ENTER, this.controller.enterConsole);
     
+    // A circle's shared sign-in: browser redirects between its sites' own hosts. Public: each step
+    // reads its own cookies and one-time code.
+    const CIRCLE = CircleSignInConstants.ROUTES;
+    this.get(CIRCLE.GO, this.controller.circleGo);
+    this.get(CIRCLE.WHO, this.controller.circleWho);
+    this.get(CIRCLE.FINISH, this.controller.circleFinish);
+    this.get(CIRCLE.HELLO, this.controller.circleHello);
+    this.get(CIRCLE.SEND, this.controller.circleSend);
+    this.get(CIRCLE.ENTER, this.controller.circleEnter);
+    this.get(CIRCLE.ALIVE, this.controller.circleAlive);
+
     // Login/logout
     this.post(RouteConstants.SEGMENTS.LOGIN, this.controller.login);
     this.post(RouteConstants.SEGMENTS.LOGOUT, this.controller.logout);
@@ -95,6 +106,7 @@ export class AuthRouter extends BaseRouter {
     this.post(RouteConstants.SEGMENTS.VERIFY_PASSWORD, this.auth.guard(), this.controller.verifyPassword);
     this.post(RouteConstants.SEGMENTS.CHANGE_PASSWORD, this.auth.guard(), this.controller.changePassword);
     this.get(RouteConstants.SEGMENTS.ACCOUNT_EXPORT, this.auth.guard(), this.controller.exportMyData);
+    this.get(RouteConstants.SEGMENTS.ACCOUNT_DELETE, this.auth.guard(), this.controller.accountDeletionChoices);
     this.post(RouteConstants.SEGMENTS.ACCOUNT_DELETE, this.auth.guard(), this.controller.deleteMyAccount);
     this.post(RouteConstants.SEGMENTS.EMAIL_CHANGE_REQUEST, this.auth.guard(), this.controller.requestEmailChange);
     this.post(RouteConstants.SEGMENTS.EMAIL_CHANGE_CONFIRM, this.controller.confirmEmailChange);

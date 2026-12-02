@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { CookieConstants, RequestSurfaceUtils } from '@fromcode119/core';
+import { CircleSignInConstants, CookieConstants, RequestSurfaceUtils } from '@fromcode119/core';
 import { ApiUrlUtils } from '@api/utils/url';
 import { AuthControllerEmailInfrastructure } from '@api/controllers/auth/auth-controller-infrastructure/auth-controller-email-infrastructure';
 
@@ -16,7 +16,13 @@ export class AuthControllerCookieInfrastructure extends AuthControllerEmailInfra
     // it here expired the token CSRFMiddleware had just set on this very response and made the next
     // POST — a login, or a fresh install's setup — fail with 403.
     this.clearCookieVariants(res, CookieConstants.AUTH_USER, cookieOptions, false, legacyDomain);
+    this.forgetCircleLink(req, res);
     this.clearCookieVariants(res, CookieConstants.ADMIN_EXPORT_AUTH_TOKEN, cookieOptions, false, legacyDomain);
+  }
+
+  /** The session this browser holds on this site next is offered to the circle again. */
+  protected forgetCircleLink(req: Request, res: Response): void {
+    res.clearCookie(CircleSignInConstants.LINKED_COOKIE, { ...this.getCookieOptions(req, true), domain: undefined });
   }
 
   /**

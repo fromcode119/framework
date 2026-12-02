@@ -107,6 +107,10 @@ export { RouteUtils } from '@core/utils/route-utils';
 export { UrlUtils } from '@core/utils/url-utils';
 export { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 export { LocalPathUtils } from '@core/utils/local-path-utils';
+export { CircleSignInPaths } from '@core/utils/circle-sign-in-paths';
+export { CircleSignInConstants } from '@core/constants/circle-sign-in.constants';
+export { CircleRecognition } from '@core/enums/circle-recognition.enum';
+export { CircleSignInPage } from '@core/enums/circle-sign-in-page.enum';
 export { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
 export { PushNotificationWorker } from '@core/push/push-notification-worker';
 // Browser-safe: a pure Enum over four strings, importing nothing but `Enum` itself. The admin needs

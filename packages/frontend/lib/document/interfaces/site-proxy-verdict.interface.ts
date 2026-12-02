@@ -4,4 +4,6 @@ export interface ISiteProxyVerdict {
   readable: boolean;
   /** The Content-Security-Policy its pages carry: set for a site whose theme the site uploaded. */
   contentSecurityPolicy: string | null;
+  /** Set when this site shares a sign-in with its circle. */
+  circle: { siteId: string; recognition: string } | null;
 }

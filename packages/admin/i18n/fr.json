@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructure",
       "backups": "Sauvegardes",
       "updates": "Mises à jour",
-      "person-fields": "Champs de personne"
+      "person-fields": "Champs de personne",
+      "sites-circles": "Cercles"
     },
     "groups": {
       "core": "Noyau",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Confirmer l’e-mail",
     "emailConfirmedTitle": "E-mail confirmé",
     "emailConfirmedMessage": "{{email}} peut maintenant se connecter.",
-    "emailConfirmFailed": "Impossible de confirmer l’e-mail"
+    "emailConfirmFailed": "Impossible de confirmer l’e-mail",
+    "platformAdministrator": "Administrateur de la plateforme",
+    "platformAdministratorExplained": "Administre tous les sites et la plateforme. Ne peut ni modifier ni supprimer le compte du propriétaire.",
+    "administratorNotChanged": "Le rôle d’administrateur n’a pas été modifié."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Les paramètres du site ({{what}}) se définissent dans chaque site — choisissez-en un dans le menu des sites.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Dernière lecture : {{date}}.",
       "notReadYet": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Elle n'a pas encore été lue."
     }
+  },
+  "circles": {
+    "circles": "Cercles",
+    "subtitle": "Les sites d’un même cercle partagent un compte et une connexion. Un site hors cercle reste indépendant.",
+    "newCircle": "Nouveau cercle",
+    "editCircle": "Modifier le cercle",
+    "name": "Nom",
+    "sites": "Sites",
+    "noSites": "Aucun site",
+    "inCircle": "Dans le cercle « {{name}} »",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer le cercle « {{name}} » ?",
+    "deleteExplained": "Chacun de ses sites redevient indépendant. Aucun site ni aucun compte n’est supprimé.",
+    "empty": "Aucun cercle. Chaque site est indépendant.",
+    "loading": "Chargement des cercles…",
+    "unavailable": "Les cercles ne sont pas disponibles",
+    "couldNotLoad": "Impossible de charger les cercles.",
+    "notSaved": "Le cercle n’a pas été enregistré.",
+    "notDeleted": "Le cercle n’a pas été supprimé.",
+    "platformOnly": "Un cercle relie des sites : seul un administrateur de la plateforme peut le créer ou le modifier.",
+    "admins": "Administrateurs du cercle",
+    "adminsExplained": "Chacun administre tous les sites du cercle, y compris ceux ajoutés plus tard. L’ajout et le retrait sont immédiats.",
+    "adminEmail": "E-mail du compte",
+    "addAdmin": "Ajouter",
+    "removeAdmin": "Retirer",
+    "adminsNotChanged": "Les administrateurs n’ont pas été modifiés.",
+    "signIn": "Connexion commune",
+    "signInPage": "Page de connexion",
+    "signInPageOwn": "La page propre à chaque site",
+    "signInPageCommon": "Une page commune",
+    "signInSite": "Adresse de connexion",
+    "recognition": "Reconnaissance des visiteurs",
+    "recognitionImmediate": "Dès qu’ils ouvrent un site",
+    "recognitionOnSignIn": "Quand ils ouvrent la page de connexion",
+    "signInNeedsTwo": "La connexion commune démarre avec deux sites publiés dans le cercle."
   }
 }

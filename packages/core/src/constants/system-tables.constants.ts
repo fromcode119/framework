@@ -98,6 +98,14 @@ export class SystemTables {
     EVENT_DEDUPE: '_system_event_dedupe',
     /** Which erasures this database has had, so a restored backup gets the later ones again. */
     APPLIED_ERASURES: '_system_applied_erasures',
+    /** Circles: groups of sites that share one account and one sign-in. A platform table. */
+    SITE_CIRCLES: '_system_site_circles',
+    /** Who administers every site of a circle, and the memberships that gave them. */
+    CIRCLE_ADMINS: '_system_circle_admins',
+    CIRCLE_ADMIN_GRANTS: '_system_circle_admin_grants',
+    /** A circle's shared sign-ins, and the one-time codes that carry them between its hosts. */
+    CIRCLE_SESSIONS: '_system_circle_sessions',
+    CIRCLE_HANDOFFS: '_system_circle_handoffs',
     EMAIL_SUPPRESSIONS: '_system_email_suppressions',
     /** Every email sent, suppressed or failed, one row per recipient — the admin's Emails screen. */
     EMAIL_LOG: '_system_email_log',

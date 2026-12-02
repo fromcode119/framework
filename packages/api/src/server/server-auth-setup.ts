@@ -1,7 +1,7 @@
 /** ServerAuthSetup — configures auth validators and permission checker. Extracted from APIServer (ARC-007). */
 
 import { Logger } from '@fromcode119/core';
-import { SystemConstants, ApiAccessGate } from '@fromcode119/core';
+import { SystemConstants, ApiAccessGate, CircleSessionService } from '@fromcode119/core';
 import { AuthManager, UserPermissionChecker } from '@fromcode119/auth';
 import { Schema } from '@fromcode119/database';
 import { TenantRegistryService, TenantResolverService } from '@fromcode119/core';
@@ -58,6 +58,11 @@ export class ServerAuthSetup {
         if (!session.expiresAt) { this.logger.warn(`Session has no expiration for JTI: ${jti}`); return false; }
         const isValid = new Date(session.expiresAt) > new Date();
         if (!isValid) this.logger.warn(`Session expired for JTI: ${jti} (Expired at: ${session.expiresAt})`);
+        // A circle's shared sign-in that ended anywhere ends on every site of the circle.
+        if (isValid && session.circleSessionId && !(await new CircleSessionService(this.db).find(session.circleSessionId))) {
+          this.logger.warn(`Circle sign-in ended for JTI: ${jti}`);
+          return false;
+        }
         return isValid;
       } catch (e) {
         this.logger.error(`Session validation error for JTI ${jti}: ${e}`);

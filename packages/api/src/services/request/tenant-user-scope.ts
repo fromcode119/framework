@@ -1,4 +1,4 @@
-import { RequestContextUtils, TenantMembershipService, TenantMode } from '@fromcode119/core';
+import { CoercionUtils, PlatformOwnershipService, RequestContextUtils, TenantMembershipService, TenantMode } from '@fromcode119/core';
 import { PlatformAccessResolver } from '@api/services/request/platform-access-resolver';
 
 /**
@@ -22,9 +22,19 @@ export class TenantUserScope {
     private readonly sharedIds: Set<number> = new Set(),
     // The site this scope is for, or null in platform scope / single-tenant.
     private readonly siteId: string | null = null,
+    // The platform owner's account, when the caller is not the owner.
+    private protectedId: number | null = null,
   ) {}
 
   static async of(req: unknown, db: unknown): Promise<TenantUserScope> {
+    const scope = await TenantUserScope.membershipScope(req, db);
+    const owner = await new PlatformOwnershipService(db).currentOwnerId();
+    const caller = CoercionUtils.toRelationId((req as { user?: { id?: unknown } })?.user?.id);
+    scope.protectedId = owner !== null && owner !== caller ? owner : null;
+    return scope;
+  }
+
+  private static async membershipScope(req: unknown, db: unknown): Promise<TenantUserScope> {
     if (!TenantMode.isEnabled()) return new TenantUserScope(null);
 
     // THE SITE IS ASKED FIRST, AND IT WINS.
@@ -74,7 +84,12 @@ export class TenantUserScope {
    * changed in platform scope, by a platform admin; a site changes only its own membership.
    */
   mayEditIdentity(userId: number): boolean {
-    return this.allows(userId) && !this.sharedIds.has(userId);
+    return this.allows(userId) && !this.sharedIds.has(userId) && !this.isOwnerOfSomeoneElse(userId);
+  }
+
+  /** Whether this is the platform owner's account and the caller is somebody else: nothing about it is theirs to change. */
+  isOwnerOfSomeoneElse(userId: number): boolean {
+    return this.protectedId === userId;
   }
 
   /**
@@ -83,7 +98,7 @@ export class TenantUserScope {
    * in, nor sign them out of another site.
    */
   allowsSession(userId: unknown, tenantId: unknown): boolean {
-    if (!this.allows(Number(userId))) return false;
+    if (!this.allows(Number(userId)) || this.isOwnerOfSomeoneElse(Number(userId))) return false;
     return this.siteId === null || String(tenantId ?? '') === this.siteId;
   }
 }

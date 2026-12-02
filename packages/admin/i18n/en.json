@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructure",
       "backups": "Backups",
       "updates": "Updates",
-      "person-fields": "Person fields"
+      "person-fields": "Person fields",
+      "sites-circles": "Circles"
     },
     "groups": {
       "core": "Core",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Confirm email",
     "emailConfirmedTitle": "Email confirmed",
     "emailConfirmedMessage": "{{email}} can sign in now.",
-    "emailConfirmFailed": "Could not confirm the email"
+    "emailConfirmFailed": "Could not confirm the email",
+    "platformAdministrator": "Platform administrator",
+    "platformAdministratorExplained": "Administers every site and the platform. Cannot change or delete the owner account.",
+    "administratorNotChanged": "The administrator role was not changed."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site settings ({{what}}) are set inside each site — choose one from the site menu.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Returned emails are read from the bounce mailbox every 15 minutes. Last read: {{date}}.",
       "notReadYet": "Returned emails are read from the bounce mailbox every 15 minutes. It has not been read yet."
     }
+  },
+  "circles": {
+    "circles": "Circles",
+    "subtitle": "Sites in one circle share one account and one sign-in. A site in no circle is on its own.",
+    "newCircle": "New circle",
+    "editCircle": "Edit circle",
+    "name": "Name",
+    "sites": "Sites",
+    "noSites": "No sites",
+    "inCircle": "In the circle “{{name}}”",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete the circle “{{name}}”?",
+    "deleteExplained": "Its sites will each be on their own again. No site and no account is deleted.",
+    "empty": "No circles. Every site is on its own.",
+    "loading": "Loading circles…",
+    "unavailable": "Circles are not available",
+    "couldNotLoad": "The circles could not be loaded.",
+    "notSaved": "The circle was not saved.",
+    "notDeleted": "The circle was not deleted.",
+    "platformOnly": "A circle joins sites, so only a platform administrator can create or change one.",
+    "admins": "Circle administrators",
+    "adminsExplained": "Each administers every site of the circle, including sites added later. Added and removed at once.",
+    "adminEmail": "Account email",
+    "addAdmin": "Add",
+    "removeAdmin": "Remove",
+    "adminsNotChanged": "The administrators were not changed.",
+    "signIn": "Shared sign-in",
+    "signInPage": "Sign-in page",
+    "signInPageOwn": "Each site’s own page",
+    "signInPageCommon": "One common page",
+    "signInSite": "Sign-in address",
+    "recognition": "Recognise visitors",
+    "recognitionImmediate": "As soon as they open a site",
+    "recognitionOnSignIn": "When they open the sign-in page",
+    "signInNeedsTwo": "Shared sign-in starts with two published sites in the circle."
   }
 }

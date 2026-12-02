@@ -37,11 +37,13 @@ export class TenantRecord {
    * `''` = none, the console lives only on its admin-role hosts. Set on the site's form.
    */
   readonly consolePath: string;
+  /** The circle this site belongs to; `''` = the site is on its own. */
+  readonly circleId: string;
 
   private constructor(input: {
     id: string; slug: string; primaryHost: string; hostAliases: string[]; state: string; kind: TenantKind;
     visibility: TenantVisibility; environment: TenantEnvironment; appearance: string;
-    hostRoles: Record<string, string>; consolePath: string;
+    hostRoles: Record<string, string>; consolePath: string; circleId: string;
   }) {
     this.id = input.id;
     this.slug = input.slug;
@@ -54,6 +56,7 @@ export class TenantRecord {
     this.appearance = input.appearance;
     this.hostRoles = Object.freeze({ ...input.hostRoles });
     this.consolePath = input.consolePath;
+    this.circleId = input.circleId;
   }
 
   get isWorkspace(): boolean {
@@ -147,6 +150,8 @@ export class TenantRecord {
       hostRoles: TenantRecord.parseHostRoles(row?.host_roles),
       // Migration 067 adds it nullable; NULL means no console path, exactly as before it existed.
       consolePath: CoercionUtils.toString(row?.console_path),
+      // Migration 079 adds it nullable; NULL means the site is on its own.
+      circleId: CoercionUtils.toString(row?.circle_id),
     });
   }
 

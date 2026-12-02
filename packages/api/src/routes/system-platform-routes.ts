@@ -127,6 +127,8 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
     // For a person whose confirmation email never arrived.
     this.post(RouteConstants.SEGMENTS.ADMIN_USERS_EMAIL_CONFIRMED, this.auth.requirePermission('users:manage'),
       this.controller.confirmEmail);
+    this.put(RouteConstants.SEGMENTS.ADMIN_USERS_ADMINISTRATOR, this.auth.requirePermission('users:manage'),
+      this.controller.setAdministrator);
 
     // "What relates to this record?" — subject-keyed, so it sits beside the people routes rather than
     // under them. Same `users:view` permission: it reads records the viewer can already open.

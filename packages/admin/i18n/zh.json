@@ -816,7 +816,8 @@
       "infrastructure": "基础设施",
       "backups": "备份",
       "updates": "更新",
-      "person-fields": "人员字段"
+      "person-fields": "人员字段",
+      "sites-circles": "圈组"
     },
     "groups": {
       "core": "核心",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "确认邮箱",
     "emailConfirmedTitle": "邮箱已确认",
     "emailConfirmedMessage": "{{email}} 现在可以登录了。",
-    "emailConfirmFailed": "无法确认邮箱"
+    "emailConfirmFailed": "无法确认邮箱",
+    "platformAdministrator": "平台管理员",
+    "platformAdministratorExplained": "管理所有网站和平台。无法更改或删除所有者账户。",
+    "administratorNotChanged": "管理员角色未更改。"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "网站设置（{{what}}）需在各网站内设置——请从网站菜单中选择一个网站。",
@@ -5229,5 +5233,41 @@
       "lastRead": "被退回的邮件每 15 分钟从退信邮箱读取一次。上次读取：{{date}}。",
       "notReadYet": "被退回的邮件每 15 分钟从退信邮箱读取一次。尚未读取过。"
     }
+  },
+  "circles": {
+    "circles": "圈组",
+    "subtitle": "同一圈组内的网站共用一个账户和一次登录。不在任何圈组中的网站独立运行。",
+    "newCircle": "新建圈组",
+    "editCircle": "编辑圈组",
+    "name": "名称",
+    "sites": "网站",
+    "noSites": "没有网站",
+    "inCircle": "属于圈组“{{name}}”",
+    "edit": "编辑",
+    "delete": "删除",
+    "deleteTitle": "删除圈组“{{name}}”？",
+    "deleteExplained": "其中的每个网站将重新独立运行。不会删除任何网站或账户。",
+    "empty": "没有圈组。每个网站都独立运行。",
+    "loading": "正在加载圈组…",
+    "unavailable": "圈组不可用",
+    "couldNotLoad": "无法加载圈组。",
+    "notSaved": "圈组未保存。",
+    "notDeleted": "圈组未删除。",
+    "platformOnly": "圈组把多个网站连接在一起，因此只有平台管理员可以创建或修改。",
+    "admins": "圈组管理员",
+    "adminsExplained": "每位管理员管理圈组内的所有网站，包括以后添加的网站。添加和移除立即生效。",
+    "adminEmail": "账户邮箱",
+    "addAdmin": "添加",
+    "removeAdmin": "移除",
+    "adminsNotChanged": "管理员未更改。",
+    "signIn": "统一登录",
+    "signInPage": "登录页面",
+    "signInPageOwn": "各站点自己的页面",
+    "signInPageCommon": "一个公共页面",
+    "signInSite": "登录地址",
+    "recognition": "识别访客",
+    "recognitionImmediate": "打开站点时立即识别",
+    "recognitionOnSignIn": "打开登录页面时识别",
+    "signInNeedsTwo": "圈子内有两个已发布站点后，统一登录才会生效。"
   }
 }

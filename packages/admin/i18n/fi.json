@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktuuri",
       "backups": "Varmuuskopiot",
       "updates": "Päivitykset",
-      "person-fields": "Henkilökentät"
+      "person-fields": "Henkilökentät",
+      "sites-circles": "Piirit"
     },
     "groups": {
       "core": "Ydin",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Vahvista sähköposti",
     "emailConfirmedTitle": "Sähköposti vahvistettu",
     "emailConfirmedMessage": "{{email}} voi nyt kirjautua sisään.",
-    "emailConfirmFailed": "Sähköpostia ei voitu vahvistaa"
+    "emailConfirmFailed": "Sähköpostia ei voitu vahvistaa",
+    "platformAdministrator": "Alustan ylläpitäjä",
+    "platformAdministratorExplained": "Ylläpitää kaikkia sivustoja ja alustaa. Ei voi muuttaa tai poistaa omistajan tiliä.",
+    "administratorNotChanged": "Ylläpitäjän roolia ei muutettu."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Sivustoasetukset ({{what}}) määritetään kunkin sivuston sisällä – valitse sivusto sivustovalikosta.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Viimeksi luettu: {{date}}.",
       "notReadYet": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Sitä ei ole vielä luettu."
     }
+  },
+  "circles": {
+    "circles": "Piirit",
+    "subtitle": "Saman piirin sivustoilla on yhteinen tili ja kirjautuminen. Piiriin kuulumaton sivusto toimii yksin.",
+    "newCircle": "Uusi piiri",
+    "editCircle": "Muokkaa piiriä",
+    "name": "Nimi",
+    "sites": "Sivustot",
+    "noSites": "Ei sivustoja",
+    "inCircle": "Piirissä ”{{name}}”",
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "deleteTitle": "Poistetaanko piiri ”{{name}}”?",
+    "deleteExplained": "Jokainen sen sivusto toimii jälleen yksin. Yhtään sivustoa tai tiliä ei poisteta.",
+    "empty": "Ei piirejä. Jokainen sivusto toimii yksin.",
+    "loading": "Ladataan piirejä…",
+    "unavailable": "Piirit eivät ole käytettävissä",
+    "couldNotLoad": "Piirejä ei voitu ladata.",
+    "notSaved": "Piiriä ei tallennettu.",
+    "notDeleted": "Piiriä ei poistettu.",
+    "platformOnly": "Piiri yhdistää sivustoja, joten vain alustan ylläpitäjä voi luoda tai muuttaa sen.",
+    "admins": "Piirin ylläpitäjät",
+    "adminsExplained": "Jokainen ylläpitää piirin kaikkia sivustoja, myös myöhemmin lisättyjä. Lisäys ja poisto tulevat voimaan heti.",
+    "adminEmail": "Tilin sähköposti",
+    "addAdmin": "Lisää",
+    "removeAdmin": "Poista",
+    "adminsNotChanged": "Ylläpitäjiä ei muutettu.",
+    "signIn": "Yhteinen kirjautuminen",
+    "signInPage": "Kirjautumissivu",
+    "signInPageOwn": "Jokaisella sivustolla oma sivu",
+    "signInPageCommon": "Yksi yhteinen sivu",
+    "signInSite": "Kirjautumisosoite",
+    "recognition": "Kävijöiden tunnistaminen",
+    "recognitionImmediate": "Heti kun he avaavat sivuston",
+    "recognitionOnSignIn": "Kun he avaavat kirjautumissivun",
+    "signInNeedsTwo": "Yhteinen kirjautuminen alkaa, kun piirissä on kaksi julkaistua sivustoa."
   }
 }

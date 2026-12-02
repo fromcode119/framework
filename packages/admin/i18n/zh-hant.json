@@ -816,7 +816,8 @@
       "infrastructure": "基礎架構",
       "backups": "備份",
       "updates": "更新",
-      "person-fields": "人員欄位"
+      "person-fields": "人員欄位",
+      "sites-circles": "圈組"
     },
     "groups": {
       "core": "核心",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "確認電子郵件",
     "emailConfirmedTitle": "電子郵件已確認",
     "emailConfirmedMessage": "{{email}} 現在可以登入了。",
-    "emailConfirmFailed": "無法確認電子郵件"
+    "emailConfirmFailed": "無法確認電子郵件",
+    "platformAdministrator": "平台管理員",
+    "platformAdministratorExplained": "管理所有網站與平台。無法變更或刪除擁有者帳戶。",
+    "administratorNotChanged": "管理員角色未變更。"
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "網站設定（{{what}}）需在各網站內設定，請從網站選單中選擇一個網站。",
@@ -5229,5 +5233,41 @@
       "lastRead": "被退回的郵件每 15 分鐘從退信信箱讀取一次。上次讀取：{{date}}。",
       "notReadYet": "被退回的郵件每 15 分鐘從退信信箱讀取一次。尚未讀取過。"
     }
+  },
+  "circles": {
+    "circles": "圈組",
+    "subtitle": "同一圈組內的網站共用一個帳戶與一次登入。不在任何圈組中的網站獨立運作。",
+    "newCircle": "新增圈組",
+    "editCircle": "編輯圈組",
+    "name": "名稱",
+    "sites": "網站",
+    "noSites": "沒有網站",
+    "inCircle": "屬於圈組「{{name}}」",
+    "edit": "編輯",
+    "delete": "刪除",
+    "deleteTitle": "要刪除圈組「{{name}}」嗎？",
+    "deleteExplained": "其中的每個網站將重新獨立運作。不會刪除任何網站或帳戶。",
+    "empty": "沒有圈組。每個網站都獨立運作。",
+    "loading": "正在載入圈組…",
+    "unavailable": "圈組無法使用",
+    "couldNotLoad": "無法載入圈組。",
+    "notSaved": "圈組未儲存。",
+    "notDeleted": "圈組未刪除。",
+    "platformOnly": "圈組將多個網站連在一起，因此只有平台管理員可以建立或變更。",
+    "admins": "圈組管理員",
+    "adminsExplained": "每位管理員管理圈組內的所有網站，包括日後新增的網站。新增與移除立即生效。",
+    "adminEmail": "帳戶電子郵件",
+    "addAdmin": "新增",
+    "removeAdmin": "移除",
+    "adminsNotChanged": "管理員未變更。",
+    "signIn": "共用登入",
+    "signInPage": "登入頁面",
+    "signInPageOwn": "各網站自己的頁面",
+    "signInPageCommon": "一個共用頁面",
+    "signInSite": "登入網址",
+    "recognition": "辨識訪客",
+    "recognitionImmediate": "一開啟網站時",
+    "recognitionOnSignIn": "開啟登入頁面時",
+    "signInNeedsTwo": "圈子內有兩個已發布的網站時，共用登入才會啟用。"
   }
 }

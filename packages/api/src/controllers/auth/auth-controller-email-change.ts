@@ -1,7 +1,7 @@
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { Request, Response } from 'express';
-import { CoercionUtils, NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
-import { AuthControllerAccount } from '@api/controllers/auth/auth-controller-account';
+import { CoercionUtils, NetworkAddressUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
+import { AuthControllerAccountDeletion } from '@api/controllers/auth/auth-controller-account-deletion';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 
 /**
@@ -12,7 +12,7 @@ import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-
  * does the write; both ends of the change are told about it, and every session is revoked, because
  * an email change is how an account takeover is finished.
  */
-export class AuthControllerEmailChange extends AuthControllerAccount {
+export class AuthControllerEmailChange extends AuthControllerAccountDeletion {
   async requestEmailChange(req: any, res: Response) {
     const userId = this.parseUserId(req.user?.id);
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
@@ -40,7 +40,7 @@ export class AuthControllerEmailChange extends AuthControllerAccount {
       return res.status(400).json({ error: 'Current password is invalid' });
     }
 
-    const existing = await this.db.findOne(SystemConstants.TABLE.USERS, { email: newEmail });
+    const existing = await AccountDirectory.findByEmail(this.db, newEmail);
     if (existing) {
       return res.status(409).json({ error: 'This email is already used by another account' });
     }
@@ -95,7 +95,7 @@ export class AuthControllerEmailChange extends AuthControllerAccount {
       });
     }
 
-    const emailOwner = await this.db.findOne(SystemConstants.TABLE.USERS, { email: result.newEmail });
+    const emailOwner = await AccountDirectory.findByEmail(this.db, result.newEmail);
     if (emailOwner && Number(emailOwner.id) !== result.userId) {
       return res.status(409).json({ error: 'This email is already used by another account' });
     }

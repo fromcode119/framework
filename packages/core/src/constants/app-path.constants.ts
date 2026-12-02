@@ -114,6 +114,7 @@ export class AppPathConstants {
       ROOT: '/sites',
       NEW: '/sites/new',
       IMPORT: '/sites/import',
+      CIRCLES: '/sites/circles',
       DETAIL: (id: string) => `/sites/${encodeURIComponent(id)}`,
     },
     /** TLS certificates for every host the platform serves — platform admins only. */

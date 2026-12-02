@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { RequestParamUtils } from '@api/utils/request-param-utils';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
+import { SystemPlatformSeatController } from '@api/controllers/system/system-platform-seat-controller';
 import { CoercionUtils, PlatformOwnershipService, RequestContextUtils, TenantMembershipService } from '@fromcode119/core';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
@@ -10,7 +11,9 @@ import { PlatformAccessResolver } from '@api/services/request/platform-access-re
 import type { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 
 export class SystemUserController {
-  constructor(private readonly runtime: SystemControllerRuntime) {}
+  readonly seats: SystemPlatformSeatController;
+
+  constructor(private readonly runtime: SystemControllerRuntime) { this.seats = new SystemPlatformSeatController(runtime); }
 
   /** The accounts this request may see and act on — its site's members. See {@link TenantUserScope}. */
   private scope(req: Request): Promise<TenantUserScope> {
@@ -24,6 +27,13 @@ export class SystemUserController {
   private async denyOutsideScope(req: Request, res: Response, userId: number): Promise<boolean> {
     if ((await this.scope(req)).allows(userId)) return false;
     res.status(404).json({ error: 'User not found' });
+    return true;
+  }
+
+  /** The owner's account is changed by the owner alone, whatever the caller may do to other accounts. */
+  private async denyOwner(req: Request, res: Response, userId: number): Promise<boolean> {
+    if (!(await this.scope(req)).isOwnerOfSomeoneElse(userId)) return false;
+    res.status(403).json({ error: 'owner_account', message: 'Only the platform owner can change the owner account.' });
     return true;
   }
 
@@ -98,7 +108,7 @@ export class SystemUserController {
       const id = req.params.id ? CoercionUtils.toRelationId(req.params?.id) : null;
       // Creating is unrestricted (the account does not exist yet, so there is nothing to protect);
       // EDITING an existing one is not.
-      if (id !== null && await this.denyOutsideScope(req, res, id)) return;
+      if (id !== null && (await this.denyOutsideScope(req, res, id) || await this.denyOwner(req, res, id))) return;
       const identity = id === null || (await this.scope(req)).mayEditIdentity(id);
       if (!identity && await this.refuseIdentityChange(req, res, id as number)) return;
       const saved = await this.runtime.users.saveUser(id, req.body, { identity });
@@ -167,7 +177,10 @@ export class SystemUserController {
       }
       // Tells the form to show the sign-in fields read-only, with the reason, instead of letting the
       // operator type a change the save will refuse.
-      res.json({ ...user, identityLocked: !(await this.scope(req)).mayEditIdentity(id) });
+      const scope = await this.scope(req);
+      // Who holds which seat is told in platform scope only: a site's administrator has no business knowing.
+      const platformSeat = scope.ids === null ? await this.seats.describe(req, id) : undefined;
+      res.json({ ...user, identityLocked: !scope.mayEditIdentity(id), platformSeat });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
@@ -242,7 +255,7 @@ export class SystemUserController {
       if (userId === null) {
         return res.status(400).json({ error: 'Invalid user id' });
       }
-      if (await this.denyOutsideScope(req, res, userId)) return;
+      if (await this.denyOutsideScope(req, res, userId) || await this.denyOwner(req, res, userId)) return;
       const roles = Array.isArray(req.body?.roles) ? req.body.roles : [];
       await this.runtime.users.saveUserRoles(userId, roles);
       res.json({ success: true });

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { CoercionUtils, CookieConstants, NetworkAddressUtils, PluginSignInLink, RequestContextUtils, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, NetworkAddressUtils, PluginSignInLink, RequestContextUtils, SystemConstants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSsoOauth } from '@api/controllers/auth/auth-controller-sso-oauth';
@@ -15,8 +15,6 @@ import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-acce
  * Any other refusal lands on the sign-in page with `signInLinkError`, never a JSON page.
  */
 export class AuthControllerSignInLink extends AuthControllerSsoOauth {
-  private static readonly LINK_HANDOFF_SECONDS = 60;
-
   async signInWithLink(req: Request, res: Response) {
     const login = ApiConfig.getInstance().appRoutes.auth.LOGIN;
     const token = CoercionUtils.toString(req.query?.token);
@@ -52,13 +50,7 @@ export class AuthControllerSignInLink extends AuthControllerSsoOauth {
       userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req),
     }).catch(() => {});
 
-    // Same hand-off as a redirect SSO sign-in: the session cookie is httpOnly, so the next page adopts this.
-    const summary = { id: loginResult.user?.id, email: loginResult.user?.email, firstName: loginResult.user?.firstName, lastName: loginResult.user?.lastName, roles: loginResult.user?.roles };
-    res.cookie(CookieConstants.SSO_HANDOFF, Buffer.from(JSON.stringify(summary)).toString('base64url'), {
-      ...this.getCookieOptions(req, false, AuthControllerSignInLink.LINK_HANDOFF_SECONDS * 1000),
-      httpOnly: false,
-      domain: undefined,
-    });
+    this.writePageHandoff(req, res, loginResult);
     return res.redirect(302, PluginSignInLink.safeNext(payload?.next));
   }
 

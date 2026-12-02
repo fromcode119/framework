@@ -57,6 +57,6 @@ describe('TenantRegistryService', () => {
     const db = fakeDb([{ ...EXISTING }]);
     await new TenantRegistryService(db, new TenantResolverService(db)).remove('t1');
     const tables = db.delete.mock.calls.map((call: any[]) => call[0]);
-    expect(tables).toEqual(['_system_tenant_plugins', '_system_tenant_themes', '_system_tenant_memberships', '_system_tenants']);
+    expect(tables).toEqual(['_system_tenant_plugins', '_system_tenant_themes', '_system_tenant_memberships', '_system_circle_admin_grants', '_system_tenants']);
   });
 });

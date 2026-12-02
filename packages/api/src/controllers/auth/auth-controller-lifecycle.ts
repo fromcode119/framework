@@ -1,6 +1,6 @@
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
-import { TwoFactorMethod } from '@fromcode119/core';
+import { TwoFactorMethod, AccountDirectory } from '@fromcode119/core';
 import { Request, Response } from 'express';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { SecretService } from '@fromcode119/core';
@@ -83,7 +83,7 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
         }
       }
 
-      const user = await this.db.findOne(SystemConstants.TABLE.USERS, { email });
+      const user = await AccountDirectory.findByEmail(this.db, email);
 
       if (user) {
         const status = await this.getUserAccountStatus(user.id);

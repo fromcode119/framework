@@ -23,6 +23,7 @@ import { MarketplaceRouter } from '@api/routes/marketplace';
 import { AppearanceRouter } from '@api/routes/appearances';
 import { SystemRouter } from '@api/routes/system-router';
 import { TenantAdminRouter } from '@api/routes/tenant-admin-router';
+import { SiteCircleRouter } from '@api/routes/site-circle-router';
 import { SitePreviewRouter } from '@api/routes/site-preview-router';
 import { SitePreviewController } from '@api/controllers/system/site-preview-controller';
 import { SitePreviewService } from '@api/services/tenants/site-preview-service';
@@ -145,13 +146,11 @@ export class ServerRoutesSetup {
     vApi.use(SOURCES, await SourcesModuleMount.router(this.manager, this.auth, platformAdmin));
     this.registerCoreExtensionRoutes(vApi);
     vApi.use(SYSTEM, new SystemRouter(this.manager, this.themeManager, this.auth, this.restController, platformAdmin).router);
-    // Tenant provisioning (T4): platform admins only, on the owner connection. Mounted under SYSTEM
-    // at its own prefix so its `/:id` never shadows a system route.
+    // Sites and circles: platform admins only, under SYSTEM at their own prefix so `/:id` shadows no system route.
     vApi.use(`${SYSTEM}${RouteConstants.SEGMENTS.ADMIN_TENANTS}`, new TenantAdminRouter(this.manager, this.themeManager, uploadsDir, this.auth, platformAdmin).router);
-    // Letting a site's own people look at it before it is published. NOT on the registry router
-    // above: half of it is requested by the operator's browser on the SITE'S host, where there is no
-    // admin session to guard it with, and the other half is open to a site's own administrator
-    // rather than to platform admins alone. See SitePreviewRouter.
+    vApi.use(`${SYSTEM}${RouteConstants.SEGMENTS.ADMIN_CIRCLES}`, new SiteCircleRouter(this.manager, this.auth, platformAdmin).router);
+    // Site preview is NOT on the registry router above: half of it is asked for on the SITE'S host, with no
+    // admin session to guard it, and the rest is open to a site's own administrator. See SitePreviewRouter.
     vApi.use(
       `${SYSTEM}${RouteConstants.SEGMENTS.SITE_PREVIEW}`,
       new SitePreviewRouter(

@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktūra",
       "backups": "Atsarginės kopijos",
       "updates": "Atnaujinimai",
-      "person-fields": "Asmens laukai"
+      "person-fields": "Asmens laukai",
+      "sites-circles": "Ratai"
     },
     "groups": {
       "core": "Pagrindas",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Patvirtinti el. paštą",
     "emailConfirmedTitle": "El. paštas patvirtintas",
     "emailConfirmedMessage": "{{email}} dabar gali prisijungti.",
-    "emailConfirmFailed": "Nepavyko patvirtinti el. pašto"
+    "emailConfirmFailed": "Nepavyko patvirtinti el. pašto",
+    "platformAdministrator": "Platformos administratorius",
+    "platformAdministratorExplained": "Administruoja visas svetaines ir platformą. Negali keisti ar ištrinti savininko paskyros.",
+    "administratorNotChanged": "Administratoriaus vaidmuo nepakeistas."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Svetainės nustatymai ({{what}}) nustatomi kiekvienoje svetainėje atskirai — pasirinkite svetainę iš svetainių meniu.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Paskutinį kartą skaityta: {{date}}.",
       "notReadYet": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Dar neskaityta."
     }
+  },
+  "circles": {
+    "circles": "Ratai",
+    "subtitle": "To paties rato svetainės turi vieną paskyrą ir vieną prisijungimą. Ratui nepriklausanti svetainė veikia atskirai.",
+    "newCircle": "Naujas ratas",
+    "editCircle": "Redaguoti ratą",
+    "name": "Pavadinimas",
+    "sites": "Svetainės",
+    "noSites": "Svetainių nėra",
+    "inCircle": "Rate „{{name}}“",
+    "edit": "Redaguoti",
+    "delete": "Ištrinti",
+    "deleteTitle": "Ištrinti ratą „{{name}}“?",
+    "deleteExplained": "Kiekviena jo svetainė vėl veiks atskirai. Jokia svetainė ar paskyra neištrinama.",
+    "empty": "Ratų nėra. Kiekviena svetainė veikia atskirai.",
+    "loading": "Įkeliami ratai…",
+    "unavailable": "Ratai nepasiekiami",
+    "couldNotLoad": "Nepavyko įkelti ratų.",
+    "notSaved": "Ratas neįrašytas.",
+    "notDeleted": "Ratas neištrintas.",
+    "platformOnly": "Ratas sujungia svetaines, todėl jį kurti ar keisti gali tik platformos administratorius.",
+    "admins": "Rato administratoriai",
+    "adminsExplained": "Kiekvienas administruoja visas rato svetaines, taip pat vėliau pridėtas. Pridėjimas ir šalinimas įsigalioja iš karto.",
+    "adminEmail": "Paskyros el. paštas",
+    "addAdmin": "Pridėti",
+    "removeAdmin": "Pašalinti",
+    "adminsNotChanged": "Administratoriai nepakeisti.",
+    "signIn": "Bendras prisijungimas",
+    "signInPage": "Prisijungimo puslapis",
+    "signInPageOwn": "Kiekvienos svetainės puslapis",
+    "signInPageCommon": "Vienas bendras puslapis",
+    "signInSite": "Prisijungimo adresas",
+    "recognition": "Lankytojų atpažinimas",
+    "recognitionImmediate": "Vos atidarius svetainę",
+    "recognitionOnSignIn": "Atidarius prisijungimo puslapį",
+    "signInNeedsTwo": "Bendras prisijungimas veikia, kai rate yra dvi paskelbtos svetainės."
   }
 }

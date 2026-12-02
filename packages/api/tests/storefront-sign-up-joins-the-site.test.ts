@@ -16,6 +16,7 @@ class MembershipTable {
   }
   async find() { return []; }
   async withPlatformAdmin<T>(fn: () => Promise<T>): Promise<T> { return fn(); }
+  async withTenant<T>(_id: string, fn: () => Promise<T>): Promise<T> { return fn(); }
   async insert(table: string, row: any) { if (table === SystemConstants.TABLE.TENANT_MEMBERSHIPS) this.rows.push(row); return row; }
   async update(table: string, where: any, patch: any) {
     const row = this.rows.find((r) => r.user_id === where.user_id && r.tenant_id === where.tenant_id);

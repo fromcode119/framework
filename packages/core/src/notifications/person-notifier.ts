@@ -1,3 +1,4 @@
+import { AccountDirectory } from '@core/tenant/accounts/account-directory';
 import { Logger } from '@core/logging';
 import { MetaContextProxy } from '@core/plugin/context/meta';
 import { PushDelivery } from '@core/push/push-delivery';
@@ -54,7 +55,7 @@ export class PersonNotifier {
     if (Number.isFinite(id) && id > 0) return id;
     const email = String(person.email ?? '').trim().toLowerCase();
     if (!email) return 0;
-    const user = await this.manager.db.findOne(SystemConstants.TABLE.USERS, { email }).catch(() => null);
+    const user = await AccountDirectory.findByEmail(this.manager.db, email).catch(() => null);
     return Number(user?.id) > 0 ? Number(user.id) : 0;
   }
 

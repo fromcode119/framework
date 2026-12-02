@@ -81,7 +81,7 @@ export class UserCollectionScopeGuard {
     UserCollectionScopeGuard.ensureAllows(scope, id);
     if (UserCollectionScopeGuard.allowsWrite(scope, id)) return;
     const error = new Error(
-      'This account is not managed by this site: it signs in to other sites as well, so it can only be '
+      scope?.isOwnerOfSomeoneElse(Number(id)) ? 'Only the platform owner can change the owner account.' : 'This account is not managed by this site: it signs in to other sites as well, so it can only be '
       + 'changed by a platform admin. Change this person\'s roles on this site from its Users screen.',
     ) as Error & { statusCode?: number };
     error.statusCode = 403;

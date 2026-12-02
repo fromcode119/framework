@@ -1,6 +1,7 @@
 import type { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantSql } from '@core/tenant/provisioning/tenant-sql';
+import { AccountScope } from '@core/tenant/accounts/account-scope';
 
 /**
  * The accounts that exist only for one site: an active member there, a member of no other site in
@@ -22,8 +23,10 @@ export class TenantOwnAccounts {
     const rows = await this.db.queryRaw(
       `SELECT DISTINCT u.id FROM ${memberships} m JOIN ${users} u ON u.id::text = m.user_id
         WHERE m.tenant_id = $1 AND m.state = 'active' AND u.is_platform_admin IS NOT TRUE
-          AND NOT EXISTS (SELECT 1 FROM ${memberships} o WHERE o.user_id = m.user_id AND o.tenant_id <> $1)`,
-      [tenantId],
+          AND NOT EXISTS (SELECT 1 FROM ${memberships} o WHERE o.user_id = m.user_id AND o.tenant_id <> $1)
+       UNION SELECT id FROM ${users} WHERE account_scope = $2`,
+      // The site's own scope: nothing else can ever see those accounts once the site is gone.
+      [tenantId, AccountScope.forSite(tenantId, '')],
     );
     return rows.map((row: Record<string, unknown>) => Number(row.id)).filter((id: number) => Number.isInteger(id));
   }

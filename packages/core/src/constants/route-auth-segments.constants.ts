@@ -121,7 +121,7 @@ export class RouteAuthSegments {
    * Tenant provisioning (T4). Mounted under SYSTEM; every route is platform-admin only. The `TENANTS_*`
    * entries are RELATIVE to the tenants router's root.
    */
-  ADMIN_TENANTS: '/admin/tenants',
+  ADMIN_TENANTS: '/admin/tenants', ADMIN_CIRCLES: '/admin/circles',
   /**
    * Letting a site's own people look at it before it is published.
    *
@@ -227,6 +227,7 @@ export class RouteAuthSegments {
   TENANTS_IMPORT_EXECUTE: '/import/execute',
   TENANTS_IMPORT_STANDALONE: '/import/standalone',
   TENANTS_ADOPT: '/adopt',
+  CIRCLES_ROOT: '/', CIRCLES_ID: '/:id', CIRCLES_ID_ADMINS: '/:id/admins', CIRCLES_ID_ADMINS_USER: '/:id/admins/:userId',
   ADMIN_BACKUPS: '/admin/backups',
   ADMIN_BACKUPS_CREATE_SYSTEM: '/admin/backups/system',
   ADMIN_BACKUPS_IMPORT: '/admin/backups/import',
@@ -252,8 +253,7 @@ export class RouteAuthSegments {
   ADMIN_USERS_ID: '/admin/users/:id',
   /** One person's email and alert switches, set by an administrator on their behalf. */
   ADMIN_USERS_EMAIL_PREFERENCES: '/admin/users/:id/email-preferences',
-  ADMIN_USERS_OWNERSHIP: '/admin/users/:id/ownership',
-  ADMIN_USERS_EMAIL_CONFIRMED: '/admin/users/:id/email-confirmed',
+  ADMIN_USERS_OWNERSHIP: '/admin/users/:id/ownership', ADMIN_USERS_EMAIL_CONFIRMED: '/admin/users/:id/email-confirmed', ADMIN_USERS_ADMINISTRATOR: '/admin/users/:id/administrator',
   /** Records RELATED to one record, rather than owned by one person. Subject-keyed, not people-keyed. */
   ADMIN_RECORD_LINKS: '/admin/record-links',
   /** Which plugin's design a storefront page shows while its content is empty. */

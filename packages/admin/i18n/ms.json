@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Sandaran",
       "updates": "Kemas Kini",
-      "person-fields": "Medan orang"
+      "person-fields": "Medan orang",
+      "sites-circles": "Bulatan"
     },
     "groups": {
       "core": "Teras",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Sahkan e-mel",
     "emailConfirmedTitle": "E-mel disahkan",
     "emailConfirmedMessage": "{{email}} kini boleh log masuk.",
-    "emailConfirmFailed": "E-mel tidak dapat disahkan"
+    "emailConfirmFailed": "E-mel tidak dapat disahkan",
+    "platformAdministrator": "Pentadbir platform",
+    "platformAdministratorExplained": "Mentadbir semua laman dan platform. Tidak boleh mengubah atau memadam akaun pemilik.",
+    "administratorNotChanged": "Peranan pentadbir tidak diubah."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Tetapan tapak ({{what}}) ditetapkan dalam setiap tapak — pilih satu daripada menu tapak.",
@@ -5229,5 +5233,41 @@
       "lastRead": "E-mel yang dikembalikan dibaca daripada peti mel e-mel terpantul setiap 15 minit. Terakhir dibaca: {{date}}.",
       "notReadYet": "E-mel yang dikembalikan dibaca daripada peti mel e-mel terpantul setiap 15 minit. Belum dibaca lagi."
     }
+  },
+  "circles": {
+    "circles": "Bulatan",
+    "subtitle": "Laman dalam satu bulatan berkongsi satu akaun dan satu log masuk. Laman tanpa bulatan berdiri sendiri.",
+    "newCircle": "Bulatan baharu",
+    "editCircle": "Edit bulatan",
+    "name": "Nama",
+    "sites": "Laman",
+    "noSites": "Tiada laman",
+    "inCircle": "Dalam bulatan “{{name}}”",
+    "edit": "Edit",
+    "delete": "Padam",
+    "deleteTitle": "Padam bulatan “{{name}}”?",
+    "deleteExplained": "Setiap lamannya kembali berdiri sendiri. Tiada laman atau akaun dipadamkan.",
+    "empty": "Tiada bulatan. Setiap laman berdiri sendiri.",
+    "loading": "Memuatkan bulatan…",
+    "unavailable": "Bulatan tidak tersedia",
+    "couldNotLoad": "Bulatan tidak dapat dimuatkan.",
+    "notSaved": "Bulatan tidak disimpan.",
+    "notDeleted": "Bulatan tidak dipadamkan.",
+    "platformOnly": "Bulatan menghubungkan laman, jadi hanya pentadbir platform boleh mencipta atau mengubahnya.",
+    "admins": "Pentadbir bulatan",
+    "adminsExplained": "Setiap seorang mentadbir semua laman dalam bulatan, termasuk yang ditambah kemudian. Penambahan dan pembuangan berkuat kuasa serta-merta.",
+    "adminEmail": "E-mel akaun",
+    "addAdmin": "Tambah",
+    "removeAdmin": "Buang",
+    "adminsNotChanged": "Pentadbir tidak diubah.",
+    "signIn": "Log masuk bersama",
+    "signInPage": "Halaman log masuk",
+    "signInPageOwn": "Halaman setiap tapak",
+    "signInPageCommon": "Satu halaman bersama",
+    "signInSite": "Alamat log masuk",
+    "recognition": "Mengecam pelawat",
+    "recognitionImmediate": "Sebaik sahaja mereka membuka tapak",
+    "recognitionOnSignIn": "Apabila mereka membuka halaman log masuk",
+    "signInNeedsTwo": "Log masuk bersama bermula dengan dua tapak yang diterbitkan dalam bulatan."
   }
 }

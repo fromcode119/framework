@@ -816,7 +816,8 @@
       "infrastructure": "Infrastructură",
       "backups": "Copii de rezervă",
       "updates": "Actualizări",
-      "person-fields": "Câmpuri persoană"
+      "person-fields": "Câmpuri persoană",
+      "sites-circles": "Cercuri"
     },
     "groups": {
       "core": "Nucleu",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Confirmă e-mailul",
     "emailConfirmedTitle": "E-mail confirmat",
     "emailConfirmedMessage": "{{email}} se poate conecta acum.",
-    "emailConfirmFailed": "E-mailul nu a putut fi confirmat"
+    "emailConfirmFailed": "E-mailul nu a putut fi confirmat",
+    "platformAdministrator": "Administrator al platformei",
+    "platformAdministratorExplained": "Administrează toate site-urile și platforma. Nu poate modifica sau șterge contul proprietarului.",
+    "administratorNotChanged": "Rolul de administrator nu a fost modificat."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Setările site-ului ({{what}}) se configurează în fiecare site — alegeți unul din meniul site-ului.",
@@ -5229,5 +5233,41 @@
       "lastRead": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Ultima citire: {{date}}.",
       "notReadYet": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Nu a fost citită încă."
     }
+  },
+  "circles": {
+    "circles": "Cercuri",
+    "subtitle": "Site-urile dintr-un cerc au un singur cont și o singură autentificare. Un site fără cerc este independent.",
+    "newCircle": "Cerc nou",
+    "editCircle": "Editează cercul",
+    "name": "Nume",
+    "sites": "Site-uri",
+    "noSites": "Niciun site",
+    "inCircle": "În cercul „{{name}}”",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "deleteTitle": "Ștergeți cercul „{{name}}”?",
+    "deleteExplained": "Fiecare dintre site-urile sale devine din nou independent. Nu se șterge niciun site și niciun cont.",
+    "empty": "Niciun cerc. Fiecare site este independent.",
+    "loading": "Se încarcă cercurile…",
+    "unavailable": "Cercurile nu sunt disponibile",
+    "couldNotLoad": "Cercurile nu au putut fi încărcate.",
+    "notSaved": "Cercul nu a fost salvat.",
+    "notDeleted": "Cercul nu a fost șters.",
+    "platformOnly": "Un cerc leagă site-uri, de aceea doar un administrator al platformei îl poate crea sau modifica.",
+    "admins": "Administratorii cercului",
+    "adminsExplained": "Fiecare administrează toate site-urile cercului, inclusiv cele adăugate ulterior. Adăugarea și eliminarea au efect imediat.",
+    "adminEmail": "E-mailul contului",
+    "addAdmin": "Adaugă",
+    "removeAdmin": "Elimină",
+    "adminsNotChanged": "Administratorii nu au fost modificați.",
+    "signIn": "Autentificare comună",
+    "signInPage": "Pagina de autentificare",
+    "signInPageOwn": "Pagina proprie a fiecărui site",
+    "signInPageCommon": "O singură pagină comună",
+    "signInSite": "Adresa de autentificare",
+    "recognition": "Recunoașterea vizitatorilor",
+    "recognitionImmediate": "Imediat ce deschid un site",
+    "recognitionOnSignIn": "Când deschid pagina de autentificare",
+    "signInNeedsTwo": "Autentificarea comună începe cu două site-uri publicate în cerc."
   }
 }

@@ -76,16 +76,23 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
       if (error instanceof WorkspaceAccessDeniedError) return this.refuse(res, errorTo, SsoSignInError.WORKSPACE_DENIED);
       throw error;
     }
-    // The session cookie is httpOnly, so the page cannot see who signed in. The client session store
-    // adopts this short-lived summary on the next page — the same user a password login returns.
-    const summary = { id: loginResult.user?.id, email: loginResult.user?.email, firstName: loginResult.user?.firstName, lastName: loginResult.user?.lastName, roles: loginResult.user?.roles };
-    // Host-only (no Domain), so the page that reads it can also delete it.
+    this.writePageHandoff(req, res, loginResult);
+    return res.redirect(302, parsed.state.returnTo);
+  }
+
+  /**
+   * The session cookie is httpOnly, so after a redirect sign-in the page cannot see who signed in. The
+   * client session store adopts this short-lived summary on the next page — the same user a password
+   * login returns. Host-only (no Domain), so the page that reads it can also delete it.
+   */
+  protected writePageHandoff(req: Request, res: Response, loginResult: { user?: any }): void {
+    const user = loginResult.user;
+    const summary = { id: user?.id, email: user?.email, firstName: user?.firstName, lastName: user?.lastName, roles: user?.roles };
     res.cookie(CookieConstants.SSO_HANDOFF, Buffer.from(JSON.stringify(summary)).toString('base64url'), {
       ...this.getCookieOptions(req, false, AuthControllerSsoOauth.HANDOFF_SECONDS * 1000),
       httpOnly: false,
       domain: undefined,
     });
-    return res.redirect(302, parsed.state.returnTo);
   }
 
   /** The callback address registered with the provider: on this site's own storefront host. */

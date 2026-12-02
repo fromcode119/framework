@@ -1,4 +1,4 @@
-import { PluginOwners, PluginTenantAccess, RequestContextUtils, RequestServerTiming, SiteContentRevision, StandaloneSitePolicy, TenantMode, TenantResolverService, AdminScope } from '@fromcode119/core';
+import { PluginOwners, PluginTenantAccess, RequestContextUtils, RequestServerTiming, SiteContentRevision, StandaloneSitePolicy, TenantMode, TenantResolverService, AdminScope, CircleSignInDirectory, TenantRegistryService } from '@fromcode119/core';
 import { Request, Response } from 'express';
 import { ApplicationUrlUtils, Logger, PluginState, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
 import path from 'path';
@@ -143,6 +143,7 @@ export class SystemMetadataController {
     const site = tenantId
       ? await TenantResolverService.shared(this.runtime.db).resolveById(tenantId)
       : null;
+    const circle = site ? await new CircleSignInDirectory(this.runtime.db, new TenantRegistryService(this.runtime.db, TenantResolverService.shared(this.runtime.db))).forSite(site.id) : null;
     steps.mark('site');
     const preview = site && !site.isReadable ? await new SiteVisibilityGate(this.runtime.db).canPreview(site, req) : false;
     const menu = (await AdminSchemaLocalization.forSite(this.runtime.manager)).menu(
@@ -192,6 +193,8 @@ export class SystemMetadataController {
           // next anonymous visitor, who would then be told a published site is private. A closed
           // site's payload is `no-store` (below), which is what makes a per-caller field safe there.
           preview,
+          // Whether this site shares a sign-in with its circle, and when it asks who is visiting.
+          circleSignIn: circle ? { recognition: circle.settings.recognition } : null,
         }
         : null,
       // The admin's navigation, in the console's language — the admin reads its menu from this payload

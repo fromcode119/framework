@@ -816,7 +816,8 @@
       "infrastructure": "인프라",
       "backups": "백업",
       "updates": "업데이트",
-      "person-fields": "사용자 필드"
+      "person-fields": "사용자 필드",
+      "sites-circles": "서클"
     },
     "groups": {
       "core": "핵심",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "이메일 확인 처리",
     "emailConfirmedTitle": "이메일이 확인되었습니다",
     "emailConfirmedMessage": "이제 {{email}}에서 로그인할 수 있습니다.",
-    "emailConfirmFailed": "이메일을 확인할 수 없습니다"
+    "emailConfirmFailed": "이메일을 확인할 수 없습니다",
+    "platformAdministrator": "플랫폼 관리자",
+    "platformAdministratorExplained": "모든 사이트와 플랫폼을 관리합니다. 소유자 계정은 변경하거나 삭제할 수 없습니다.",
+    "administratorNotChanged": "관리자 역할이 변경되지 않았습니다."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "사이트 설정({{what}})은 각 사이트 안에서 설정합니다. 사이트 메뉴에서 사이트를 선택하세요.",
@@ -5229,5 +5233,41 @@
       "lastRead": "반송된 이메일은 15분마다 반송 메일함에서 읽어 옵니다. 마지막으로 읽은 시각: {{date}}.",
       "notReadYet": "반송된 이메일은 15분마다 반송 메일함에서 읽어 옵니다. 아직 읽지 않았습니다."
     }
+  },
+  "circles": {
+    "circles": "서클",
+    "subtitle": "같은 서클의 사이트는 하나의 계정과 하나의 로그인을 함께 씁니다. 서클에 없는 사이트는 단독입니다.",
+    "newCircle": "새 서클",
+    "editCircle": "서클 편집",
+    "name": "이름",
+    "sites": "사이트",
+    "noSites": "사이트 없음",
+    "inCircle": "“{{name}}” 서클에 있음",
+    "edit": "편집",
+    "delete": "삭제",
+    "deleteTitle": "“{{name}}” 서클을 삭제할까요?",
+    "deleteExplained": "서클의 각 사이트는 다시 단독이 됩니다. 사이트나 계정은 삭제되지 않습니다.",
+    "empty": "서클이 없습니다. 모든 사이트가 단독입니다.",
+    "loading": "서클을 불러오는 중…",
+    "unavailable": "서클을 사용할 수 없습니다",
+    "couldNotLoad": "서클을 불러올 수 없습니다.",
+    "notSaved": "서클이 저장되지 않았습니다.",
+    "notDeleted": "서클이 삭제되지 않았습니다.",
+    "platformOnly": "서클은 사이트를 연결하므로 플랫폼 관리자만 만들거나 변경할 수 있습니다.",
+    "admins": "서클 관리자",
+    "adminsExplained": "각 관리자는 나중에 추가되는 사이트를 포함해 서클의 모든 사이트를 관리합니다. 추가와 제거는 바로 적용됩니다.",
+    "adminEmail": "계정 이메일",
+    "addAdmin": "추가",
+    "removeAdmin": "제거",
+    "adminsNotChanged": "관리자가 변경되지 않았습니다.",
+    "signIn": "공통 로그인",
+    "signInPage": "로그인 페이지",
+    "signInPageOwn": "사이트별 자체 페이지",
+    "signInPageCommon": "하나의 공통 페이지",
+    "signInSite": "로그인 주소",
+    "recognition": "방문자 인식",
+    "recognitionImmediate": "사이트를 여는 즉시",
+    "recognitionOnSignIn": "로그인 페이지를 열 때",
+    "signInNeedsTwo": "공통 로그인은 서클에 게시된 사이트가 두 개 이상일 때 작동합니다."
   }
 }

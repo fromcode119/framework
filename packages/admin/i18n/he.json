@@ -816,7 +816,8 @@
       "infrastructure": "תשתית",
       "backups": "גיבויים",
       "updates": "עדכונים",
-      "person-fields": "שדות אנשים"
+      "person-fields": "שדות אנשים",
+      "sites-circles": "מעגלים"
     },
     "groups": {
       "core": "ליבה",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "אמת דוא״ל",
     "emailConfirmedTitle": "הדוא״ל אומת",
     "emailConfirmedMessage": "‏{{email}} יכול/ה להתחבר עכשיו.",
-    "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל"
+    "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל",
+    "platformAdministrator": "מנהל הפלטפורמה",
+    "platformAdministratorExplained": "מנהל את כל האתרים ואת הפלטפורמה. אינו יכול לשנות או למחוק את חשבון הבעלים.",
+    "administratorNotChanged": "תפקיד המנהל לא שונה."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "הגדרות אתר ({{what}}) מוגדרות בתוך כל אתר — בחרו אתר מתפריט האתרים.",
@@ -5229,5 +5233,41 @@
       "lastRead": "אימיילים שהוחזרו נקראים מתיבת ההחזרות כל 15 דקות. קריאה אחרונה: {{date}}.",
       "notReadYet": "אימיילים שהוחזרו נקראים מתיבת ההחזרות כל 15 דקות. היא עדיין לא נקראה."
     }
+  },
+  "circles": {
+    "circles": "מעגלים",
+    "subtitle": "אתרים באותו מעגל חולקים חשבון אחד וכניסה אחת. אתר ללא מעגל עומד בפני עצמו.",
+    "newCircle": "מעגל חדש",
+    "editCircle": "עריכת מעגל",
+    "name": "שם",
+    "sites": "אתרים",
+    "noSites": "אין אתרים",
+    "inCircle": "במעגל „{{name}}”",
+    "edit": "עריכה",
+    "delete": "מחיקה",
+    "deleteTitle": "למחוק את המעגל „{{name}}”?",
+    "deleteExplained": "כל אחד מהאתרים שבו שוב עומד בפני עצמו. לא נמחק אף אתר ואף חשבון.",
+    "empty": "אין מעגלים. כל אתר עומד בפני עצמו.",
+    "loading": "טוען מעגלים…",
+    "unavailable": "המעגלים אינם זמינים",
+    "couldNotLoad": "לא ניתן היה לטעון את המעגלים.",
+    "notSaved": "המעגל לא נשמר.",
+    "notDeleted": "המעגל לא נמחק.",
+    "platformOnly": "מעגל מחבר בין אתרים, ולכן רק מנהל הפלטפורמה יכול ליצור או לשנות אותו.",
+    "admins": "מנהלי המעגל",
+    "adminsExplained": "כל אחד מנהל את כל אתרי המעגל, גם אתרים שיתווספו בהמשך. הוספה והסרה נכנסות לתוקף מיד.",
+    "adminEmail": "דוא״ל החשבון",
+    "addAdmin": "הוספה",
+    "removeAdmin": "הסרה",
+    "adminsNotChanged": "המנהלים לא שונו.",
+    "signIn": "כניסה משותפת",
+    "signInPage": "דף כניסה",
+    "signInPageOwn": "דף משלו לכל אתר",
+    "signInPageCommon": "דף משותף אחד",
+    "signInSite": "כתובת כניסה",
+    "recognition": "זיהוי מבקרים",
+    "recognitionImmediate": "מיד עם פתיחת אתר",
+    "recognitionOnSignIn": "בעת פתיחת דף הכניסה",
+    "signInNeedsTwo": "הכניסה המשותפת פועלת כשיש במעגל שני אתרים שפורסמו."
   }
 }

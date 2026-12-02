@@ -816,7 +816,8 @@
       "infrastructure": "Imprastraktura",
       "backups": "Mga Backup",
       "updates": "Mga Update",
-      "person-fields": "Mga field ng tao"
+      "person-fields": "Mga field ng tao",
+      "sites-circles": "Mga bilog"
     },
     "groups": {
       "core": "Core",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Kumpirmahin ang email",
     "emailConfirmedTitle": "Nakumpirma ang email",
     "emailConfirmedMessage": "Maaari nang mag-sign in si {{email}}.",
-    "emailConfirmFailed": "Hindi makumpirma ang email"
+    "emailConfirmFailed": "Hindi makumpirma ang email",
+    "platformAdministrator": "Tagapangasiwa ng platform",
+    "platformAdministratorExplained": "Pinangangasiwaan ang lahat ng site at ang platform. Hindi mababago o mabubura ang account ng may-ari.",
+    "administratorNotChanged": "Hindi nabago ang papel na tagapangasiwa."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ang mga setting ng site ({{what}}) ay itinatakda sa loob ng bawat site — pumili ng isa mula sa menu ng site.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Huling nabasa: {{date}}.",
       "notReadYet": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Hindi pa ito nababasa."
     }
+  },
+  "circles": {
+    "circles": "Mga bilog",
+    "subtitle": "Ang mga site sa iisang bilog ay may iisang account at iisang pag-sign in. Ang site na walang bilog ay nakahiwalay.",
+    "newCircle": "Bagong bilog",
+    "editCircle": "I-edit ang bilog",
+    "name": "Pangalan",
+    "sites": "Mga site",
+    "noSites": "Walang site",
+    "inCircle": "Nasa bilog na “{{name}}”",
+    "edit": "I-edit",
+    "delete": "Burahin",
+    "deleteTitle": "Burahin ang bilog na “{{name}}”?",
+    "deleteExplained": "Magiging hiwalay muli ang bawat site nito. Walang site o account na mabubura.",
+    "empty": "Walang bilog. Hiwalay ang bawat site.",
+    "loading": "Nilo-load ang mga bilog…",
+    "unavailable": "Hindi available ang mga bilog",
+    "couldNotLoad": "Hindi ma-load ang mga bilog.",
+    "notSaved": "Hindi na-save ang bilog.",
+    "notDeleted": "Hindi nabura ang bilog.",
+    "platformOnly": "Pinagdurugtong ng bilog ang mga site, kaya tagapangasiwa lang ng platform ang makakagawa o makapagbabago nito.",
+    "admins": "Mga tagapangasiwa ng bilog",
+    "adminsExplained": "Pinangangasiwaan ng bawat isa ang lahat ng site ng bilog, pati ang idadagdag pa. Agad na umiiral ang pagdagdag at pag-alis.",
+    "adminEmail": "Email ng account",
+    "addAdmin": "Idagdag",
+    "removeAdmin": "Alisin",
+    "adminsNotChanged": "Hindi nabago ang mga tagapangasiwa.",
+    "signIn": "Iisang pag-sign in",
+    "signInPage": "Pahina ng pag-sign in",
+    "signInPageOwn": "Sariling pahina ng bawat site",
+    "signInPageCommon": "Iisang karaniwang pahina",
+    "signInSite": "Address ng pag-sign in",
+    "recognition": "Pagkilala sa mga bisita",
+    "recognitionImmediate": "Pagbukas pa lang ng site",
+    "recognitionOnSignIn": "Pagbukas ng pahina ng pag-sign in",
+    "signInNeedsTwo": "Magsisimula ang iisang pag-sign in kapag may dalawang naka-publish na site sa bilog."
   }
 }

@@ -23,7 +23,9 @@ describe('SystemUserEmailPreferencesController', () => {
   const controller = () => {
     const manager = {
       db: {
-        find: vi.fn(async (table: string) => {
+        find: vi.fn(async (table: string, options?: any) => {
+          // Nobody in this fixture owns the platform.
+          if (options?.where?.is_platform_owner) return [];
           if (table === SystemConstants.TABLE.USERS_ROLES) return [{ user_id: 17 }];
           if (table === SystemConstants.TABLE.USERS) return USERS;
           return [];

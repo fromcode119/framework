@@ -1,3 +1,4 @@
+import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
 import fs from 'fs';
 import path from 'path';
@@ -275,7 +276,7 @@ export class TenantImportPlanner {
     for await (const user of reader.users()) {
       total += 1;
       const email = CoercionUtils.toKey(user.email);
-      if (email && await this.db.findOne(SystemConstants.TABLE.USERS, { email })) existing += 1;
+      if (email && await this.db.findOne(SystemConstants.TABLE.USERS, { email, account_scope: AccountScope.CONSOLE })) existing += 1;
     }
     return { total, existing, toCreate: total - existing };
   }

@@ -816,7 +816,8 @@
       "infrastructure": "Infraestrutura",
       "backups": "Cópias de segurança",
       "updates": "Atualizações",
-      "person-fields": "Campos de pessoa"
+      "person-fields": "Campos de pessoa",
+      "sites-circles": "Círculos"
     },
     "groups": {
       "core": "Núcleo",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Confirmar e-mail",
     "emailConfirmedTitle": "E-mail confirmado",
     "emailConfirmedMessage": "{{email}} já pode iniciar sessão.",
-    "emailConfirmFailed": "Não foi possível confirmar o e-mail"
+    "emailConfirmFailed": "Não foi possível confirmar o e-mail",
+    "platformAdministrator": "Administrador da plataforma",
+    "platformAdministratorExplained": "Administra todos os sites e a plataforma. Não pode alterar nem eliminar a conta do proprietário.",
+    "administratorNotChanged": "A função de administrador não foi alterada."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "As definições do site ({{what}}) são configuradas dentro de cada site — escolha um no menu de sites.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Os e-mails devolvidos são lidos da caixa de correio de devoluções de 15 em 15 minutos. Última leitura: {{date}}.",
       "notReadYet": "Os e-mails devolvidos são lidos da caixa de correio de devoluções de 15 em 15 minutos. Ainda não foi lida."
     }
+  },
+  "circles": {
+    "circles": "Círculos",
+    "subtitle": "Os sites de um mesmo círculo partilham uma conta e um início de sessão. Um site sem círculo é independente.",
+    "newCircle": "Novo círculo",
+    "editCircle": "Editar círculo",
+    "name": "Nome",
+    "sites": "Sites",
+    "noSites": "Sem sites",
+    "inCircle": "No círculo «{{name}}»",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteTitle": "Eliminar o círculo «{{name}}»?",
+    "deleteExplained": "Cada um dos seus sites volta a ser independente. Não é eliminado nenhum site nem conta.",
+    "empty": "Não há círculos. Cada site é independente.",
+    "loading": "A carregar os círculos…",
+    "unavailable": "Os círculos não estão disponíveis",
+    "couldNotLoad": "Não foi possível carregar os círculos.",
+    "notSaved": "O círculo não foi guardado.",
+    "notDeleted": "O círculo não foi eliminado.",
+    "platformOnly": "Um círculo liga sites, por isso só um administrador da plataforma o pode criar ou alterar.",
+    "admins": "Administradores do círculo",
+    "adminsExplained": "Cada um administra todos os sites do círculo, incluindo os adicionados depois. Adicionar e remover tem efeito imediato.",
+    "adminEmail": "E-mail da conta",
+    "addAdmin": "Adicionar",
+    "removeAdmin": "Remover",
+    "adminsNotChanged": "Os administradores não foram alterados.",
+    "signIn": "Início de sessão partilhado",
+    "signInPage": "Página de início de sessão",
+    "signInPageOwn": "A página de cada site",
+    "signInPageCommon": "Uma página comum",
+    "signInSite": "Endereço de início de sessão",
+    "recognition": "Reconhecer visitantes",
+    "recognitionImmediate": "Assim que abrem um site",
+    "recognitionOnSignIn": "Quando abrem a página de início de sessão",
+    "signInNeedsTwo": "O início de sessão partilhado começa com dois sites publicados no círculo."
   }
 }

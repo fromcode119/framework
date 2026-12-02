@@ -12,7 +12,7 @@ class FakeDb {
   constructor(private readonly rows: any[]) {}
 
   async find(_table: string, options: any) {
-    return this.rows.filter(row => row.is_platform_admin === options?.where?.is_platform_admin);
+    return this.rows.filter(row => row.is_platform_owner === options?.where?.is_platform_owner);
   }
 
   async findOne(_table: string, where: any) {
@@ -29,8 +29,8 @@ describe('UserManagementService.deleteUser — platform owner', () => {
 
   beforeEach(() => {
     db = new FakeDb([
-      { id: 3, email: 'owner@x.test', is_platform_admin: true },
-      { id: 7, email: 'admin@x.test', is_platform_admin: false },
+      { id: 3, email: 'owner@x.test', is_platform_owner: true },
+      { id: 7, email: 'admin@x.test', is_platform_owner: false },
     ]);
     service = new UserManagementService(db as any, {} as any, {} as any);
   });

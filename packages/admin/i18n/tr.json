@@ -816,7 +816,8 @@
       "infrastructure": "Altyapı",
       "backups": "Yedekler",
       "updates": "Güncellemeler",
-      "person-fields": "Kişi alanları"
+      "person-fields": "Kişi alanları",
+      "sites-circles": "Çemberler"
     },
     "groups": {
       "core": "Çekirdek",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "E-postayı onayla",
     "emailConfirmedTitle": "E-posta onaylandı",
     "emailConfirmedMessage": "{{email}} artık oturum açabilir.",
-    "emailConfirmFailed": "E-posta onaylanamadı"
+    "emailConfirmFailed": "E-posta onaylanamadı",
+    "platformAdministrator": "Platform yöneticisi",
+    "platformAdministratorExplained": "Tüm siteleri ve platformu yönetir. Sahibin hesabını değiştiremez veya silemez.",
+    "administratorNotChanged": "Yönetici rolü değiştirilmedi."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site ayarları ({{what}}) her sitenin içinde yapılır — site menüsünden bir site seçin.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Son okuma: {{date}}.",
       "notReadYet": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Henüz okunmadı."
     }
+  },
+  "circles": {
+    "circles": "Çemberler",
+    "subtitle": "Aynı çemberdeki siteler tek hesap ve tek oturum açma kullanır. Çember dışındaki site tek başınadır.",
+    "newCircle": "Yeni çember",
+    "editCircle": "Çemberi düzenle",
+    "name": "Ad",
+    "sites": "Siteler",
+    "noSites": "Site yok",
+    "inCircle": "“{{name}}” çemberinde",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "“{{name}}” çemberi silinsin mi?",
+    "deleteExplained": "İçindeki her site yeniden tek başına olur. Hiçbir site veya hesap silinmez.",
+    "empty": "Çember yok. Her site tek başına.",
+    "loading": "Çemberler yükleniyor…",
+    "unavailable": "Çemberler kullanılamıyor",
+    "couldNotLoad": "Çemberler yüklenemedi.",
+    "notSaved": "Çember kaydedilmedi.",
+    "notDeleted": "Çember silinmedi.",
+    "platformOnly": "Çember siteleri birbirine bağlar, bu yüzden yalnızca platform yöneticisi oluşturabilir veya değiştirebilir.",
+    "admins": "Çember yöneticileri",
+    "adminsExplained": "Her biri, sonradan eklenenler dahil çemberdeki tüm siteleri yönetir. Ekleme ve kaldırma hemen geçerli olur.",
+    "adminEmail": "Hesap e-postası",
+    "addAdmin": "Ekle",
+    "removeAdmin": "Kaldır",
+    "adminsNotChanged": "Yöneticiler değiştirilmedi.",
+    "signIn": "Ortak oturum açma",
+    "signInPage": "Oturum açma sayfası",
+    "signInPageOwn": "Her sitenin kendi sayfası",
+    "signInPageCommon": "Tek ortak sayfa",
+    "signInSite": "Oturum açma adresi",
+    "recognition": "Ziyaretçileri tanıma",
+    "recognitionImmediate": "Bir siteyi açar açmaz",
+    "recognitionOnSignIn": "Oturum açma sayfasını açtıklarında",
+    "signInNeedsTwo": "Ortak oturum açma, çemberde yayımlanmış iki site olduğunda başlar."
   }
 }

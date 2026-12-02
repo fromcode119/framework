@@ -816,7 +816,8 @@
       "infrastructure": "Infraštruktúra",
       "backups": "Zálohy",
       "updates": "Aktualizácie",
-      "person-fields": "Polia osôb"
+      "person-fields": "Polia osôb",
+      "sites-circles": "Okruhy"
     },
     "groups": {
       "core": "Jadro",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Potvrdiť e-mail",
     "emailConfirmedTitle": "E-mail potvrdený",
     "emailConfirmedMessage": "{{email}} sa teraz môže prihlásiť.",
-    "emailConfirmFailed": "E-mail sa nepodarilo potvrdiť"
+    "emailConfirmFailed": "E-mail sa nepodarilo potvrdiť",
+    "platformAdministrator": "Správca platformy",
+    "platformAdministratorExplained": "Spravuje všetky weby aj platformu. Účet vlastníka nemôže meniť ani odstrániť.",
+    "administratorNotChanged": "Rola správcu sa nezmenila."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavenia webu ({{what}}) sa nastavujú v rámci každého webu – vyberte web z ponuky webov.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Vrátené e-maily sa zo schránky pre vrátenú poštu čítajú každých 15 minút. Naposledy: {{date}}.",
       "notReadYet": "Vrátené e-maily sa zo schránky pre vrátenú poštu čítajú každých 15 minút. Zatiaľ nebola prečítaná."
     }
+  },
+  "circles": {
+    "circles": "Okruhy",
+    "subtitle": "Weby v jednom okruhu zdieľajú jeden účet a jedno prihlásenie. Web mimo okruhu je samostatný.",
+    "newCircle": "Nový okruh",
+    "editCircle": "Upraviť okruh",
+    "name": "Názov",
+    "sites": "Weby",
+    "noSites": "Žiadne weby",
+    "inCircle": "V okruhu „{{name}}“",
+    "edit": "Upraviť",
+    "delete": "Odstrániť",
+    "deleteTitle": "Odstrániť okruh „{{name}}“?",
+    "deleteExplained": "Každý z jeho webov bude opäť samostatný. Neodstráni sa žiadny web ani účet.",
+    "empty": "Žiadne okruhy. Každý web je samostatný.",
+    "loading": "Načítavajú sa okruhy…",
+    "unavailable": "Okruhy nie sú dostupné",
+    "couldNotLoad": "Okruhy sa nepodarilo načítať.",
+    "notSaved": "Okruh sa neuložil.",
+    "notDeleted": "Okruh sa neodstránil.",
+    "platformOnly": "Okruh spája weby, preto ho môže vytvoriť alebo zmeniť iba správca platformy.",
+    "admins": "Správcovia okruhu",
+    "adminsExplained": "Každý spravuje všetky weby okruhu, aj neskôr pridané. Pridanie a odobratie platí ihneď.",
+    "adminEmail": "E-mail účtu",
+    "addAdmin": "Pridať",
+    "removeAdmin": "Odobrať",
+    "adminsNotChanged": "Správcovia sa nezmenili.",
+    "signIn": "Spoločné prihlásenie",
+    "signInPage": "Prihlasovacia stránka",
+    "signInPageOwn": "Vlastná stránka každého webu",
+    "signInPageCommon": "Jedna spoločná stránka",
+    "signInSite": "Adresa na prihlásenie",
+    "recognition": "Rozpoznanie návštevníkov",
+    "recognitionImmediate": "Hneď po otvorení webu",
+    "recognitionOnSignIn": "Po otvorení prihlasovacej stránky",
+    "signInNeedsTwo": "Spoločné prihlásenie sa začne pri dvoch zverejnených weboch v kruhu."
   }
 }

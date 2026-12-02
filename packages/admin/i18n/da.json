@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktur",
       "backups": "Sikkerhedskopier",
       "updates": "Opdateringer",
-      "person-fields": "Personfelter"
+      "person-fields": "Personfelter",
+      "sites-circles": "Kredse"
     },
     "groups": {
       "core": "Kerne",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Bekræft e-mail",
     "emailConfirmedTitle": "E-mail bekræftet",
     "emailConfirmedMessage": "{{email}} kan nu logge ind.",
-    "emailConfirmFailed": "E-mailen kunne ikke bekræftes"
+    "emailConfirmFailed": "E-mailen kunne ikke bekræftes",
+    "platformAdministrator": "Platformadministrator",
+    "platformAdministratorExplained": "Administrerer alle websteder og platformen. Kan ikke ændre eller slette ejerens konto.",
+    "administratorNotChanged": "Administratorrollen blev ikke ændret."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webstedsindstillinger ({{what}}) angives i hvert enkelt websted – vælg et i webstedsmenuen.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Sidst læst: {{date}}.",
       "notReadYet": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Den er ikke læst endnu."
     }
+  },
+  "circles": {
+    "circles": "Kredse",
+    "subtitle": "Websteder i samme kreds deler én konto og ét login. Et websted uden for en kreds står alene.",
+    "newCircle": "Ny kreds",
+    "editCircle": "Rediger kreds",
+    "name": "Navn",
+    "sites": "Websteder",
+    "noSites": "Ingen websteder",
+    "inCircle": "I kredsen “{{name}}”",
+    "edit": "Rediger",
+    "delete": "Slet",
+    "deleteTitle": "Slet kredsen “{{name}}”?",
+    "deleteExplained": "Hvert af dens websteder står igen alene. Intet websted og ingen konto slettes.",
+    "empty": "Ingen kredse. Hvert websted står alene.",
+    "loading": "Indlæser kredse…",
+    "unavailable": "Kredse er ikke tilgængelige",
+    "couldNotLoad": "Kredsene kunne ikke indlæses.",
+    "notSaved": "Kredsen blev ikke gemt.",
+    "notDeleted": "Kredsen blev ikke slettet.",
+    "platformOnly": "En kreds forbinder websteder, så kun en platformadministrator kan oprette eller ændre den.",
+    "admins": "Kredsens administratorer",
+    "adminsExplained": "Hver administrerer alle kredsens websteder, også dem der tilføjes senere. Tilføjelse og fjernelse virker straks.",
+    "adminEmail": "Kontoens e-mail",
+    "addAdmin": "Tilføj",
+    "removeAdmin": "Fjern",
+    "adminsNotChanged": "Administratorerne blev ikke ændret.",
+    "signIn": "Fælles login",
+    "signInPage": "Loginside",
+    "signInPageOwn": "Hvert websteds egen side",
+    "signInPageCommon": "Én fælles side",
+    "signInSite": "Loginadresse",
+    "recognition": "Genkendelse af besøgende",
+    "recognitionImmediate": "Så snart de åbner et websted",
+    "recognitionOnSignIn": "Når de åbner loginsiden",
+    "signInNeedsTwo": "Fælles login starter, når to udgivne websteder er i kredsen."
   }
 }

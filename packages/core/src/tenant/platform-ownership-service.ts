@@ -1,10 +1,12 @@
+import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { StringUtils } from '@core/utils/string-utils';
 import { PlatformOwnershipError } from '@core/tenant/platform-ownership-error';
 
 /**
- * The platform OWNER seat: exactly one account holds it, and only that account can hand it on.
+ * The platform OWNER seat: exactly one account holds it, and only that account can hand it on or
+ * appoint further administrators.
  *
  * Modelled on ownership rather than a permission: the holder transfers the seat to someone else and
  * becomes a plain admin in the same move. That is what makes the seat safe to protect absolutely — an
@@ -22,7 +24,7 @@ export class PlatformOwnershipService {
   /** The account holding the seat, or `null` when an install has never had one. */
   async currentOwnerId(): Promise<number | null> {
     const rows = await this.db.find(SystemConstants.TABLE.USERS, {
-      where: { is_platform_admin: true },
+      where: { is_platform_owner: true },
       limit: 1,
     });
     return CoercionUtils.toRelationId(rows?.[0]?.id);
@@ -64,8 +66,38 @@ export class PlatformOwnershipService {
 
       // Clear FIRST: the single-owner index rejects a second holder, so setting before clearing would
       // fail on every transfer rather than only on a genuine conflict.
-      await this.db.update(SystemConstants.TABLE.USERS, { id: from }, { is_platform_admin: false });
-      await this.db.update(SystemConstants.TABLE.USERS, { id: to }, { is_platform_admin: true });
+      await this.db.update(SystemConstants.TABLE.USERS, { id: from }, { is_platform_admin: false, is_platform_owner: false });
+      // The owner enters the console, so the account becomes a console account.
+      await this.db.update(SystemConstants.TABLE.USERS, { id: to }, { is_platform_admin: true, is_platform_owner: true, account_scope: AccountScope.CONSOLE });
+      await this.grantAdminRole(target);
+    });
+  }
+
+  /**
+   * Makes an account a further platform administrator, or takes that away. Only the owner decides:
+   * an administrator reaches every site, so who is one is not theirs to hand out.
+   */
+  async setAdministrator(ownerId: unknown, targetId: unknown, enabled: boolean): Promise<void> {
+    const owner = CoercionUtils.toRelationId(ownerId);
+    const id = CoercionUtils.toRelationId(targetId);
+    if (owner === null || id === null) throw new PlatformOwnershipError(400, 'Both accounts must be identified.');
+    await this.db.withExclusiveLock('platform-owner-transfer', async () => {
+      if (owner !== await this.currentOwnerId()) {
+        throw new PlatformOwnershipError(403, 'Only the platform owner can change who administers the platform.');
+      }
+      if (id === owner) throw new PlatformOwnershipError(400, 'The owner always administers the platform.');
+      const target = await this.db.findOne(SystemConstants.TABLE.USERS, { id });
+      if (!target) throw new PlatformOwnershipError(404, 'This account no longer exists.');
+      if (!enabled) {
+        await this.db.update(SystemConstants.TABLE.USERS, { id }, { is_platform_admin: false });
+        return;
+      }
+      const email = CoercionUtils.toString(target.email);
+      const holder = await this.db.findOne(SystemConstants.TABLE.USERS, { email, account_scope: AccountScope.CONSOLE });
+      if (holder && CoercionUtils.toRelationId(holder.id) !== id) {
+        throw new PlatformOwnershipError(409, `A console account with the email "${email}" already exists. Use that account.`);
+      }
+      await this.db.update(SystemConstants.TABLE.USERS, { id }, { is_platform_admin: true, account_scope: AccountScope.CONSOLE });
       await this.grantAdminRole(target);
     });
   }

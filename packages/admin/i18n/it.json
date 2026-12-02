@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruttura",
       "backups": "Backup",
       "updates": "Aggiornamenti",
-      "person-fields": "Campi persona"
+      "person-fields": "Campi persona",
+      "sites-circles": "Cerchie"
     },
     "groups": {
       "core": "Principale",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Conferma email",
     "emailConfirmedTitle": "Email confermata",
     "emailConfirmedMessage": "{{email}} ora può accedere.",
-    "emailConfirmFailed": "Impossibile confermare l’email"
+    "emailConfirmFailed": "Impossibile confermare l’email",
+    "platformAdministrator": "Amministratore della piattaforma",
+    "platformAdministratorExplained": "Amministra tutti i siti e la piattaforma. Non può modificare né eliminare l’account del proprietario.",
+    "administratorNotChanged": "Il ruolo di amministratore non è stato modificato."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Le impostazioni del sito ({{what}}) si configurano all'interno di ciascun sito: sceglierne uno dal menu dei siti.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Le email restituite vengono lette dalla casella dei rimbalzi ogni 15 minuti. Ultima lettura: {{date}}.",
       "notReadYet": "Le email restituite vengono lette dalla casella dei rimbalzi ogni 15 minuti. Non è ancora stata letta."
     }
+  },
+  "circles": {
+    "circles": "Cerchie",
+    "subtitle": "I siti di una stessa cerchia condividono un account e un accesso. Un sito senza cerchia è indipendente.",
+    "newCircle": "Nuova cerchia",
+    "editCircle": "Modifica cerchia",
+    "name": "Nome",
+    "sites": "Siti",
+    "noSites": "Nessun sito",
+    "inCircle": "Nella cerchia «{{name}}»",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare la cerchia «{{name}}»?",
+    "deleteExplained": "Ognuno dei suoi siti torna indipendente. Non viene eliminato alcun sito né account.",
+    "empty": "Nessuna cerchia. Ogni sito è indipendente.",
+    "loading": "Caricamento delle cerchie…",
+    "unavailable": "Le cerchie non sono disponibili",
+    "couldNotLoad": "Impossibile caricare le cerchie.",
+    "notSaved": "La cerchia non è stata salvata.",
+    "notDeleted": "La cerchia non è stata eliminata.",
+    "platformOnly": "Una cerchia unisce dei siti, quindi solo un amministratore della piattaforma può crearla o modificarla.",
+    "admins": "Amministratori della cerchia",
+    "adminsExplained": "Ognuno amministra tutti i siti della cerchia, anche quelli aggiunti in seguito. Aggiunta e rimozione hanno effetto subito.",
+    "adminEmail": "Email dell’account",
+    "addAdmin": "Aggiungi",
+    "removeAdmin": "Rimuovi",
+    "adminsNotChanged": "Gli amministratori non sono stati modificati.",
+    "signIn": "Accesso condiviso",
+    "signInPage": "Pagina di accesso",
+    "signInPageOwn": "La pagina di ogni sito",
+    "signInPageCommon": "Una pagina comune",
+    "signInSite": "Indirizzo di accesso",
+    "recognition": "Riconoscimento dei visitatori",
+    "recognitionImmediate": "Appena aprono un sito",
+    "recognitionOnSignIn": "Quando aprono la pagina di accesso",
+    "signInNeedsTwo": "L’accesso condiviso parte con due siti pubblicati nel cerchio."
   }
 }

@@ -816,7 +816,8 @@
       "infrastructure": "Hạ tầng",
       "backups": "Sao lưu",
       "updates": "Cập nhật",
-      "person-fields": "Trường thông tin cá nhân"
+      "person-fields": "Trường thông tin cá nhân",
+      "sites-circles": "Vòng liên kết"
     },
     "groups": {
       "core": "Cốt lõi",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Xác nhận email",
     "emailConfirmedTitle": "Đã xác nhận email",
     "emailConfirmedMessage": "{{email}} giờ có thể đăng nhập.",
-    "emailConfirmFailed": "Không thể xác nhận email"
+    "emailConfirmFailed": "Không thể xác nhận email",
+    "platformAdministrator": "Quản trị viên nền tảng",
+    "platformAdministratorExplained": "Quản trị mọi trang và nền tảng. Không thể sửa hay xóa tài khoản chủ sở hữu.",
+    "administratorNotChanged": "Vai trò quản trị chưa được thay đổi."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cài đặt trang web ({{what}}) được thiết lập trong từng trang web — hãy chọn một trang từ menu trang web.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Lần đọc gần nhất: {{date}}.",
       "notReadYet": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Hộp thư chưa được đọc."
     }
+  },
+  "circles": {
+    "circles": "Vòng liên kết",
+    "subtitle": "Các trang trong cùng một vòng dùng chung một tài khoản và một lần đăng nhập. Trang không thuộc vòng nào thì đứng riêng.",
+    "newCircle": "Vòng mới",
+    "editCircle": "Sửa vòng",
+    "name": "Tên",
+    "sites": "Trang web",
+    "noSites": "Không có trang nào",
+    "inCircle": "Thuộc vòng “{{name}}”",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteTitle": "Xóa vòng “{{name}}”?",
+    "deleteExplained": "Mỗi trang trong vòng sẽ lại đứng riêng. Không trang hay tài khoản nào bị xóa.",
+    "empty": "Chưa có vòng nào. Mỗi trang đứng riêng.",
+    "loading": "Đang tải các vòng…",
+    "unavailable": "Không dùng được vòng liên kết",
+    "couldNotLoad": "Không tải được các vòng.",
+    "notSaved": "Vòng chưa được lưu.",
+    "notDeleted": "Vòng chưa được xóa.",
+    "platformOnly": "Vòng liên kết các trang với nhau, nên chỉ quản trị viên nền tảng mới tạo hoặc thay đổi được.",
+    "admins": "Quản trị viên của vòng",
+    "adminsExplained": "Mỗi người quản trị mọi trang trong vòng, kể cả trang thêm sau. Việc thêm và gỡ có hiệu lực ngay.",
+    "adminEmail": "Email của tài khoản",
+    "addAdmin": "Thêm",
+    "removeAdmin": "Gỡ",
+    "adminsNotChanged": "Quản trị viên chưa được thay đổi.",
+    "signIn": "Đăng nhập chung",
+    "signInPage": "Trang đăng nhập",
+    "signInPageOwn": "Trang riêng của từng trang web",
+    "signInPageCommon": "Một trang chung",
+    "signInSite": "Địa chỉ đăng nhập",
+    "recognition": "Nhận ra khách truy cập",
+    "recognitionImmediate": "Ngay khi họ mở trang web",
+    "recognitionOnSignIn": "Khi họ mở trang đăng nhập",
+    "signInNeedsTwo": "Đăng nhập chung bắt đầu khi vòng có hai trang web đã xuất bản."
   }
 }

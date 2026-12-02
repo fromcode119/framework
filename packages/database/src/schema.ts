@@ -120,6 +120,8 @@ export class Schema {
   id: SqlColumns.uuid('id').primaryKey().defaultRandom(),
   userId: SqlColumns.integer('user_id').notNull().references(() => Schema.users.id, { onDelete: 'cascade' }),
   tokenId: SqlColumns.text('token_id').notNull().unique(),
+  /** The circle's shared sign-in this session hangs from, when it does. */
+  circleSessionId: SqlColumns.text('circle_session_id'),
   userAgent: SqlColumns.text('user_agent'),
   ipAddress: SqlColumns.text('ip_address'),
   isRevoked: SqlColumns.boolean('is_revoked').notNull().default(false),

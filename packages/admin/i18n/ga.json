@@ -816,7 +816,8 @@
       "infrastructure": "Bonneagar",
       "backups": "Cúltacaí",
       "updates": "Nuashonruithe",
-      "person-fields": "Réimsí duine"
+      "person-fields": "Réimsí duine",
+      "sites-circles": "Ciorcail"
     },
     "groups": {
       "core": "Croí",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Deimhnigh an ríomhphost",
     "emailConfirmedTitle": "Ríomhphost deimhnithe",
     "emailConfirmedMessage": "Is féidir le {{email}} síniú isteach anois.",
-    "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú"
+    "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú",
+    "platformAdministrator": "Riarthóir ardáin",
+    "platformAdministratorExplained": "Riarann gach suíomh agus an t-ardán. Ní féidir leis cuntas an úinéara a athrú ná a scriosadh.",
+    "administratorNotChanged": "Níor athraíodh ról an riarthóra."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Socraítear socruithe suímh ({{what}}) laistigh de gach suíomh — roghnaigh ceann ó roghchlár an tsuímh.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Léite go deireanach: {{date}}.",
       "notReadYet": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Níor léadh go fóill é."
     }
+  },
+  "circles": {
+    "circles": "Ciorcail",
+    "subtitle": "Bíonn cuntas amháin agus síniú isteach amháin ag suíomhanna in aon chiorcal. Seasann suíomh gan chiorcal leis féin.",
+    "newCircle": "Ciorcal nua",
+    "editCircle": "Cuir an ciorcal in eagar",
+    "name": "Ainm",
+    "sites": "Suíomhanna",
+    "noSites": "Gan suíomhanna",
+    "inCircle": "Sa chiorcal “{{name}}”",
+    "edit": "Cuir in eagar",
+    "delete": "Scrios",
+    "deleteTitle": "Scrios an ciorcal “{{name}}”?",
+    "deleteExplained": "Seasfaidh gach ceann dá shuíomhanna leis féin arís. Ní scriostar suíomh ná cuntas ar bith.",
+    "empty": "Gan chiorcail. Seasann gach suíomh leis féin.",
+    "loading": "Ciorcail á lódáil…",
+    "unavailable": "Níl na ciorcail ar fáil",
+    "couldNotLoad": "Níorbh fhéidir na ciorcail a lódáil.",
+    "notSaved": "Níor sábháladh an ciorcal.",
+    "notDeleted": "Níor scriosadh an ciorcal.",
+    "platformOnly": "Nascann ciorcal suíomhanna, mar sin ní féidir ach le riarthóir ardáin é a chruthú nó a athrú.",
+    "admins": "Riarthóirí an chiorcail",
+    "adminsExplained": "Riarann gach duine suíomhanna uile an chiorcail, na cinn a chuirfear leis níos déanaí san áireamh. Bíonn feidhm láithreach le cur leis agus le baint.",
+    "adminEmail": "Ríomhphost an chuntais",
+    "addAdmin": "Cuir leis",
+    "removeAdmin": "Bain",
+    "adminsNotChanged": "Níor athraíodh na riarthóirí.",
+    "signIn": "Síniú isteach comhroinnte",
+    "signInPage": "Leathanach sínithe isteach",
+    "signInPageOwn": "Leathanach féin gach suímh",
+    "signInPageCommon": "Leathanach coiteann amháin",
+    "signInSite": "Seoladh sínithe isteach",
+    "recognition": "Cuairteoirí a aithint",
+    "recognitionImmediate": "Chomh luath agus a osclaíonn siad suíomh",
+    "recognitionOnSignIn": "Nuair a osclaíonn siad an leathanach sínithe isteach",
+    "signInNeedsTwo": "Tosaíonn an síniú isteach comhroinnte nuair atá dhá shuíomh foilsithe sa chiorcal."
   }
 }

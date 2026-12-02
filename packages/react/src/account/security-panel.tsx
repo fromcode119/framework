@@ -6,6 +6,7 @@ import { RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountClass } from '@react/account/account-class';
+import { AccountDeletionCard } from '@react/account/account-deletion-card';
 
 /** Plugin-owned default Security section for the framework AccountShell. Lets the signed-in user
  * change their password via the framework auth API (CSRF-protected). Registered into `account.panels`. */
@@ -69,6 +70,7 @@ export class AccountSecurityPanel extends PluginComponent {
   render(): ReactNode {
     const { saving, message, isError } = this;
     return (
+      <>
       <div className={AccountClass.of('card')}>
         <h2 className={AccountClass.of('h2')}>{this.t('account.security.heading')}</h2>
         <form className={AccountClass.of('form')} onSubmit={(e) => { e.preventDefault(); void this.submit(); }}>
@@ -85,6 +87,8 @@ export class AccountSecurityPanel extends PluginComponent {
           </button>
         </form>
       </div>
+      <AccountDeletionCard />
+      </>
     );
   }
 }

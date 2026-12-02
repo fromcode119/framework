@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { ApplicationUrlUtils, CookieConstants, FileSharePageSlug } from '@fromcode119/core/client';
+import { CircleSignInRedirect } from '@/lib/document/circle-sign-in-redirect';
 import { SiteVisibilityProxyGuard } from '@/lib/document/site-visibility-proxy-guard';
 
 /**
@@ -51,11 +52,23 @@ export class StorefrontDocumentProxy {
     // The themed Next pages too: they resolve the site's content like a document, and on a site that is
     // not published the api refuses it — which reached the visitor as a 500 instead of this page.
     if (!verdict.readable) return SiteVisibilityProxyGuard.holdingResponse();
+    // A site sharing its circle's sign-in may first ask who this is (see CircleSignInRedirect).
+    const circle = await CircleSignInRedirect.target(request, verdict, host, apiBase);
+    if (circle) return StorefrontDocumentProxy.redirectOnSite(request, circle);
     if (themedPage) return StorefrontDocumentProxy.withPolicy(NextResponse.next(), verdict.contentSecurityPolicy);
 
     const target = request.nextUrl.clone();
     target.pathname = `${StorefrontDocumentProxy.DOCUMENT_PREFIX}${pathname === '/' ? '' : pathname}`;
     return StorefrontDocumentProxy.withPolicy(NextResponse.rewrite(target), verdict.contentSecurityPolicy);
+  }
+
+  /** A temporary redirect to a path of the host the visitor is on, never stored. */
+  private static redirectOnSite(request: NextRequest, path: string): NextResponse {
+    const target = request.nextUrl.clone();
+    const wanted = new URL(path, target);
+    target.pathname = wanted.pathname;
+    target.search = wanted.search;
+    return NextResponse.redirect(target, { status: 307, headers: { 'Cache-Control': 'no-store' } });
   }
 
   /** A site whose theme the site uploaded limits where its pages load from and send to. */

@@ -3,8 +3,9 @@ import { TenantMembership } from '@core/tenant/tenant-membership';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantAccess } from '@core/tenant/tenant-access';
 import { CoercionUtils } from '@core/utils/coercion-utils';
-import { RoleCatalog } from '@core/tenant/role-catalog';
+import { ConsoleRoles } from '@core/tenant/console-roles';
 import { TenantMode } from '@core/tenant/tenant-mode';
+import { MembershipAccountScope } from '@core/tenant/accounts/membership-account-scope';
 
 /**
  * Which tenants an account may enter.
@@ -63,7 +64,7 @@ export class TenantMembershipService {
    * that site is a storefront one and belongs on its account page.
    *
    * A platform admin still gets every active site: that reach is the point of the role. "Administer"
-   * means "open the console": a membership counts when one of its roles does ({@link consoleRoleSlugs}).
+   * means "open the console": a membership counts when one of its roles does ({@link ConsoleRoles}).
    */
   async listAdministeredByUser(userId: string): Promise<TenantAccess[]> {
     const id = CoercionUtils.toString(userId);
@@ -74,8 +75,7 @@ export class TenantMembershipService {
     const administered: string[] = [];
     for (const membership of (rows ?? []).map((row: any) => TenantMembership.from(row))) {
       if (!membership.isActive) continue;
-      const consoleRoles = await this.consoleRoleSlugs(membership.tenantId);
-      if (membership.roles.some((role) => consoleRoles.has(role))) administered.push(membership.tenantId);
+      if (await this.opensConsole(membership.tenantId, membership.roles)) administered.push(membership.tenantId);
     }
     if (administered.length === 0) return [];
 
@@ -87,28 +87,10 @@ export class TenantMembershipService {
   }
 
   /**
-   * The roles that open a site's console: `admin`, and any role that carries at least one permission.
-   *
-   * Only `admin` used to count, so an employee given a scoped role — a site editor, a staff member
-   * who keeps their own schedule — signed in to "No site access", and on the site's own console host
-   * was refused outright. A role with no permissions (customer, partner) still opens nothing: there is
-   * nothing in a console it could do.
-   */
-  private async consoleRoleSlugs(tenantId: string): Promise<Set<string>> {
-    // The platform's roles AND this site's own: a site's staff role is what opens its console.
-    const roles = await new RoleCatalog(this.db).list(tenantId);
-    const slugs = new Set<string>([TenantMembershipService.ADMIN_ROLE]);
-    for (const role of roles) {
-      if (role.permissions.length > 0) slugs.add(role.slug.trim().toLowerCase());
-    }
-    return slugs;
-  }
-
-  /**
    * The user ids holding an ACTIVE membership of this tenant — a site's people.
    *
-   * `users` cannot be tenant-scoped by policy (login must find an account before a tenant exists), so
-   * this is what the admin's user surfaces filter by instead.
+   * The `users` policy shows a site its whole account scope, which a circle shares between sites, so
+   * the admin's user surfaces filter by membership.
    */
   async listUserIdsForTenant(tenantId: string): Promise<number[]> {
     const tenant = CoercionUtils.toString(tenantId);
@@ -184,6 +166,25 @@ export class TenantMembershipService {
   }
 
   async grant(userId: string, tenantId: string, roles: string[] = []): Promise<void> {
+    const account = new MembershipAccountScope(this.db);
+    const staff = await this.opensConsole(tenantId, roles);
+    await account.ensureMayJoin(userId, tenantId, staff);
+    await this.write(userId, tenantId, roles);
+    if (staff) await account.makeConsole(userId);
+  }
+
+  /** Whether holding `roles` on this site opens its console — what makes an account staff. */
+  opensConsole(tenantId: string, roles: string[]): Promise<boolean> {
+    return new ConsoleRoles(this.db).open(tenantId, roles);
+  }
+
+  /** The membership's roles whatever its state, or `null` when there is none. */
+  async rolesForMembership(userId: string, tenantId: string): Promise<string[] | null> {
+    const row = await this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: userId, tenant_id: tenantId });
+    return row ? TenantMembership.from(row).roles : null;
+  }
+
+  private async write(userId: string, tenantId: string, roles: string[]): Promise<void> {
     const existing = await this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, {
       user_id: CoercionUtils.toString(userId), tenant_id: CoercionUtils.toString(tenantId),
     });

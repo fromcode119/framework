@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktúra",
       "backups": "Biztonsági mentések",
       "updates": "Frissítések",
-      "person-fields": "Személymezők"
+      "person-fields": "Személymezők",
+      "sites-circles": "Körök"
     },
     "groups": {
       "core": "Alapok",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "E-mail megerősítése",
     "emailConfirmedTitle": "E-mail megerősítve",
     "emailConfirmedMessage": "{{email}} most már bejelentkezhet.",
-    "emailConfirmFailed": "Az e-mail megerősítése nem sikerült"
+    "emailConfirmFailed": "Az e-mail megerősítése nem sikerült",
+    "platformAdministrator": "Platform-rendszergazda",
+    "platformAdministratorExplained": "Az összes webhelyet és a platformot kezeli. A tulajdonos fiókját nem módosíthatja és nem törölheti.",
+    "administratorNotChanged": "A rendszergazdai szerep nem változott."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "A webhelybeállítások ({{what}}) az egyes webhelyeken belül adhatók meg — válasszon egyet a webhely menüből.",
@@ -5229,5 +5233,41 @@
       "lastRead": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Utolsó beolvasás: {{date}}.",
       "notReadYet": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Még nem lett beolvasva."
     }
+  },
+  "circles": {
+    "circles": "Körök",
+    "subtitle": "Az egy körbe tartozó webhelyeknek közös fiókjuk és bejelentkezésük van. A körön kívüli webhely önálló.",
+    "newCircle": "Új kör",
+    "editCircle": "Kör szerkesztése",
+    "name": "Név",
+    "sites": "Webhelyek",
+    "noSites": "Nincsenek webhelyek",
+    "inCircle": "A(z) „{{name}}” körben",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "deleteTitle": "Törli a(z) „{{name}}” kört?",
+    "deleteExplained": "Minden webhelye ismét önálló lesz. Sem webhely, sem fiók nem törlődik.",
+    "empty": "Nincsenek körök. Minden webhely önálló.",
+    "loading": "Körök betöltése…",
+    "unavailable": "A körök nem érhetők el",
+    "couldNotLoad": "A köröket nem sikerült betölteni.",
+    "notSaved": "A kör nem lett mentve.",
+    "notDeleted": "A kör nem lett törölve.",
+    "platformOnly": "A kör webhelyeket kapcsol össze, ezért csak a platform rendszergazdája hozhatja létre vagy módosíthatja.",
+    "admins": "A kör rendszergazdái",
+    "adminsExplained": "Mindegyik a kör összes webhelyét kezeli, a később hozzáadottakat is. A hozzáadás és eltávolítás azonnal érvényes.",
+    "adminEmail": "A fiók e-mail-címe",
+    "addAdmin": "Hozzáadás",
+    "removeAdmin": "Eltávolítás",
+    "adminsNotChanged": "A rendszergazdák nem változtak.",
+    "signIn": "Közös bejelentkezés",
+    "signInPage": "Bejelentkezési oldal",
+    "signInPageOwn": "Minden webhely saját oldala",
+    "signInPageCommon": "Egy közös oldal",
+    "signInSite": "Bejelentkezési cím",
+    "recognition": "Látogatók felismerése",
+    "recognitionImmediate": "Amint megnyitnak egy webhelyet",
+    "recognitionOnSignIn": "Amikor megnyitják a bejelentkezési oldalt",
+    "signInNeedsTwo": "A közös bejelentkezés a körben lévő két közzétett webhellyel indul."
   }
 }

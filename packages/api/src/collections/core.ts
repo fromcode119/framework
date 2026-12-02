@@ -9,8 +9,8 @@ export class CoreCollections {
     tableName: SystemConstants.TABLE.USERS,
     system: true,
     fields: [
-      { name: FieldType.EMAIL.value, label: 'E-Mail', type: FieldType.TEXT, required: true, unique: true },
-      { name: 'username', label: 'Username', type: FieldType.TEXT, unique: true },
+      { name: FieldType.EMAIL.value, label: 'E-Mail', type: FieldType.TEXT, required: true },
+      { name: 'username', label: 'Username', type: FieldType.TEXT },
       { name: FieldType.PASSWORD.value, label: 'Password', type: FieldType.PASSWORD, required: true, admin: { hidden: true } },
       { name: 'roles', label: 'Roles', type: FieldType.JSON, admin: { component: 'Tags' } },
       { name: 'permissions', label: 'Permissions', type: FieldType.JSON, admin: { component: 'Tags' } },

@@ -25,12 +25,12 @@ class FakeDb {
   }
 
   async find(_table: string, options: any) {
-    const wanted = options?.where?.is_platform_admin;
-    return this.rows.filter(row => row.is_platform_admin === wanted);
+    const wanted = options?.where?.is_platform_owner;
+    return this.rows.filter(row => row.is_platform_owner === wanted);
   }
 
   async findOne(_table: string, where: any) {
-    return this.rows.find(row => row.id === where.id) ?? null;
+    return this.rows.find(row => Object.entries(where).every(([key, value]) => row[key] === value)) ?? null;
   }
 
   async update(_table: string, where: any, data: any) {
@@ -49,7 +49,7 @@ class FakeDb {
   }
 
   owner() {
-    return this.rows.find(row => row.is_platform_admin === true);
+    return this.rows.find(row => row.is_platform_owner === true);
   }
 }
 
@@ -59,7 +59,7 @@ describe('PlatformOwnershipService', () => {
 
   beforeEach(() => {
     db = new FakeDb([
-      { id: 3, email: 'owner@x.test', is_platform_admin: true, roles: ['admin'] },
+      { id: 3, email: 'owner@x.test', is_platform_admin: true, is_platform_owner: true, roles: ['admin'] },
       { id: 7, email: 'admin@x.test', is_platform_admin: false, roles: ['admin'] },
       { id: 9, email: 'editor@x.test', is_platform_admin: false, roles: ['editor'] },
     ]);
@@ -83,13 +83,28 @@ describe('PlatformOwnershipService', () => {
 
   it('leaves exactly one owner at every point — never two', async () => {
     await service.transfer(3, 7);
-    expect(db.rows.filter(r => r.is_platform_admin === true)).toHaveLength(1);
+    expect(db.rows.filter(r => r.is_platform_owner === true)).toHaveLength(1);
   });
 
   it('guarantees the new owner can actually administer', async () => {
     await service.transfer(3, 9);
     expect(db.rows.find(r => r.id === 9)?.roles).toEqual(['editor', 'admin']);
     expect(db.junction).toEqual([{ userId: 9, roleSlug: 'admin' }]);
+  });
+
+  it('lets the owner appoint further administrators, and take that away, without moving the seat', async () => {
+    await service.setAdministrator(3, 9, true);
+    expect(db.rows.find(r => r.id === 9)).toMatchObject({ is_platform_admin: true, account_scope: 'console' });
+    expect(await service.currentOwnerId()).toBe(3);
+
+    await service.setAdministrator(3, 9, false);
+    expect(db.rows.find(r => r.id === 9)?.is_platform_admin).toBe(false);
+  });
+
+  it('lets nobody but the owner appoint one — another administrator included', async () => {
+    await service.setAdministrator(3, 7, true);
+    expect((await refusal(service.setAdministrator(7, 9, true))).statusCode).toBe(403);
+    expect((await refusal(service.setAdministrator(3, 3, false))).statusCode).toBe(400);
   });
 
   it('answers 403 to a caller who does not hold the seat', async () => {

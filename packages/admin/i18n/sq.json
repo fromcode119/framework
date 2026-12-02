@@ -816,7 +816,8 @@
       "infrastructure": "Infrastruktura",
       "backups": "Kopjet rezervë",
       "updates": "Përditësimet",
-      "person-fields": "Fushat e personit"
+      "person-fields": "Fushat e personit",
+      "sites-circles": "Rrathët"
     },
     "groups": {
       "core": "Bërthama",
@@ -3816,7 +3817,10 @@
     "confirmEmail": "Konfirmo email-in",
     "emailConfirmedTitle": "Email-i u konfirmua",
     "emailConfirmedMessage": "{{email}} tani mund të hyjë.",
-    "emailConfirmFailed": "Email-i nuk mund të konfirmohej"
+    "emailConfirmFailed": "Email-i nuk mund të konfirmohej",
+    "platformAdministrator": "Administrator i platformës",
+    "platformAdministratorExplained": "Administron të gjitha sajtet dhe platformën. Nuk mund ta ndryshojë ose fshijë llogarinë e pronarit.",
+    "administratorNotChanged": "Roli i administratorit nuk u ndryshua."
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cilësimet e sajtit ({{what}}) caktohen brenda çdo sajti — zgjidhni një nga menyja e sajteve.",
@@ -5229,5 +5233,41 @@
       "lastRead": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Leximi i fundit: {{date}}.",
       "notReadYet": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Ende nuk është lexuar."
     }
+  },
+  "circles": {
+    "circles": "Rrathët",
+    "subtitle": "Sajtet e një rrethi kanë një llogari dhe një hyrje të përbashkët. Një sajt pa rreth qëndron më vete.",
+    "newCircle": "Rreth i ri",
+    "editCircle": "Ndrysho rrethin",
+    "name": "Emri",
+    "sites": "Sajtet",
+    "noSites": "Asnjë sajt",
+    "inCircle": "Në rrethin “{{name}}”",
+    "edit": "Ndrysho",
+    "delete": "Fshi",
+    "deleteTitle": "Të fshihet rrethi “{{name}}”?",
+    "deleteExplained": "Secili sajt i tij qëndron përsëri më vete. Nuk fshihet asnjë sajt dhe asnjë llogari.",
+    "empty": "Nuk ka rrathë. Çdo sajt qëndron më vete.",
+    "loading": "Po ngarkohen rrathët…",
+    "unavailable": "Rrathët nuk ofrohen",
+    "couldNotLoad": "Rrathët nuk mund të ngarkoheshin.",
+    "notSaved": "Rrethi nuk u ruajt.",
+    "notDeleted": "Rrethi nuk u fshi.",
+    "platformOnly": "Rrethi lidh sajte, prandaj vetëm administratori i platformës mund ta krijojë ose ta ndryshojë.",
+    "admins": "Administratorët e rrethit",
+    "adminsExplained": "Secili administron të gjitha sajtet e rrethit, edhe ato që shtohen më vonë. Shtimi dhe heqja vlejnë menjëherë.",
+    "adminEmail": "Emaili i llogarisë",
+    "addAdmin": "Shto",
+    "removeAdmin": "Hiq",
+    "adminsNotChanged": "Administratorët nuk u ndryshuan.",
+    "signIn": "Hyrje e përbashkët",
+    "signInPage": "Faqja e hyrjes",
+    "signInPageOwn": "Faqja e vetë çdo sajti",
+    "signInPageCommon": "Një faqe e përbashkët",
+    "signInSite": "Adresa e hyrjes",
+    "recognition": "Njohja e vizitorëve",
+    "recognitionImmediate": "Sapo hapin një sajt",
+    "recognitionOnSignIn": "Kur hapin faqen e hyrjes",
+    "signInNeedsTwo": "Hyrja e përbashkët nis me dy sajte të publikuara në rreth."
   }
 }
