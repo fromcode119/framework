@@ -36,6 +36,13 @@ export class SiteRevisionMemo {
   private static readonly partitions = new Map<string, Map<string, Promise<unknown>>>();
   private static size = 0;
   private static nextFunctionId = 0;
+  /**
+   * The revision each origin was last served at. An answer keyed by an older revision can never be read
+   * again, yet it stayed resident until the count bound pushed it out: a site that writes often (and one
+   * whose dictionary alone is ~1 MB of JSON) filled the process with superseded copies, the storefront's
+   * main process sat at its heap ceiling and died with out-of-memory. A new revision drops them at once.
+   */
+  private static readonly revisions = new Map<string, string>();
 
   /**
    * `keep` decides, once the answer is in, whether it may serve later requests; an answer it refuses
@@ -52,6 +59,7 @@ export class SiteRevisionMemo {
       if (!shareKey) return perRequest(...args);
       const revision = await SiteRevisionMemo.revisionKey();
       if (!revision) return perRequest(...args);
+      SiteRevisionMemo.retireSuperseded(shareKey, revision);
       const key = [revision, ...args.map((arg) => `${typeof arg}:${String(arg)}`)].join('\u0000');
       const partitionKey = `${id}\u0000${shareKey}`;
       const partition = SiteRevisionMemo.touch(partitionKey);
@@ -74,6 +82,24 @@ export class SiteRevisionMemo {
       SiteRevisionMemo.evict(partition);
       return pending;
     };
+  }
+
+  /** Forgets everything this origin kept at another revision, once it is served at a new one. */
+  private static retireSuperseded(shareKey: string, revision: string): void {
+    const previous = SiteRevisionMemo.revisions.get(shareKey);
+    SiteRevisionMemo.revisions.delete(shareKey);
+    SiteRevisionMemo.revisions.set(shareKey, revision);
+    while (SiteRevisionMemo.revisions.size > SiteRevisionMemo.MAX_PARTITIONS) {
+      SiteRevisionMemo.revisions.delete(SiteRevisionMemo.revisions.keys().next().value as string);
+    }
+    if (previous === undefined || previous === revision) return;
+    for (const [partitionKey, partition] of SiteRevisionMemo.partitions) {
+      if (partitionKey.slice(partitionKey.indexOf('\u0000') + 1) !== shareKey) continue;
+      SiteRevisionMemo.size -= partition.size;
+      // Emptied too, so an entry of it still in flight finds nothing to drop and is not counted twice.
+      partition.clear();
+      SiteRevisionMemo.partitions.delete(partitionKey);
+    }
   }
 
   /** The partition, moved to most recently used. */
@@ -118,6 +144,7 @@ export class SiteRevisionMemo {
   /** Test seam. */
   static reset(): void {
     SiteRevisionMemo.partitions.clear();
+    SiteRevisionMemo.revisions.clear();
     SiteRevisionMemo.size = 0;
   }
 }
