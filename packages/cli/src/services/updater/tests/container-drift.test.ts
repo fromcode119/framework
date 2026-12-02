@@ -23,4 +23,12 @@ describe('ContainerDrift', () => {
 
     expect(ContainerDrift.differences(desired, live, IMAGE)).toEqual(['logging']);
   });
+
+  it('sees a changed memory and swap limit, but not one the release never set', () => {
+    const base = { Image: 'postgres:15-alpine', HostConfig: { RestartPolicy: { Name: 'unless-stopped' } } };
+    const live = { ...running({}), HostConfig: { RestartPolicy: { Name: 'unless-stopped' }, MemorySwap: 1073741824 } };
+
+    expect(ContainerDrift.differences({ ...base, HostConfig: { ...base.HostConfig, MemorySwap: 4294967296 } }, live, IMAGE)).toEqual(['memory and swap limit']);
+    expect(ContainerDrift.differences(base, live, IMAGE)).toEqual([]);
+  });
 });
