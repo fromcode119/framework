@@ -86,37 +86,44 @@ describe('ThemeRenderHostPool superseded worlds', () => {
     expect([...pool.hosts.keys()].sort()).toEqual(['b1', 'c1']);
   });
 
+  const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
   it('boots one world per site at a time and skips the ones a burst of releases overtook', async () => {
-    // Three plugin releases in a row: v2 is requested while v1 still boots, v3 while v2 waits.
-    let finishFirst!: () => void;
-    const gate = new Promise<void>((resolve) => { finishFirst = resolve; });
+    await render('shop', 'v1');
+    // v2 starts booting; v3 and v4 are requested while it loads.
+    let finishSecond!: () => void;
+    const gate = new Promise<void>((resolve) => { finishSecond = resolve; });
     let running = 0;
     let peak = 0;
     vi.restoreAllMocks();
     vi.spyOn(pool, 'start').mockImplementation(async (generation: any) => {
       running += 1; peak = Math.max(peak, running);
-      if (generation.signature === 'v1') await gate;
+      if (generation.signature === 'v2') await gate;
       const host = new FakeHost(generation.signature); started.push(host);
       running -= 1;
       return host;
     });
-    const first = render('shop', 'v1');
     const second = render('shop', 'v2');
+    await tick();
     const third = render('shop', 'v3');
-    finishFirst();
-    await Promise.all([first, second, third]);
-    expect(started.map((host) => host.signature)).toEqual(['v1', 'v3']);
+    const fourth = render('shop', 'v4');
+    await tick();
+    finishSecond();
+    await Promise.all([second, third, fourth]);
+    expect(started.map((host) => host.signature)).toEqual(['v1', 'v2', 'v4']);
     expect(peak).toBe(1);
-    expect(started[0].retired).toBe(true);
-    expect([...pool.hosts.keys()]).toEqual(['v3']);
+    expect(started.map((host) => host.retired)).toEqual([true, true, false]);
+    expect([...pool.hosts.keys()]).toEqual(['v4']);
   });
 
-  it('does not boot an older world once a newer one was requested', async () => {
+  it('does not boot a world that a newer request overtook before its turn', async () => {
     await render('shop', 'v1');
-    const slow = render('shop', 'v3');
-    const stale = await render('shop', 'v2');
-    await slow;
-    expect(stale).toBeNull();
+    const overtaken = render('shop', 'v2');
+    const newest = render('shop', 'v3');
+    expect(await overtaken).toBeNull();
+    await newest;
+    expect(started.map((host) => host.signature)).toEqual(['v1', 'v3']);
+    expect(await render('shop', 'v2')).toBeNull();
     expect(started.map((host) => host.signature)).toEqual(['v1', 'v3']);
   });
 });
