@@ -3,6 +3,7 @@ import { MonitoringMetaKeys } from '@core/constants/monitoring-meta-keys.constan
 import { UsageReportMetaKeys } from '@core/constants/usage-report-meta-keys.constants';
 import { CapacityMetaKeys } from '@core/constants/capacity-meta-keys.constants';
 import { RetentionMetaKeys } from '@core/constants/retention-meta-keys.constants';
+import { BackupKeepMetaKeys } from '@core/constants/backup-keep-meta-keys.constants';
 import { EmailMetaKeys } from '@core/constants/email-meta-keys.constants';
 import { EdgeMetaKeys } from '@core/constants/edge-meta-keys.constants';
 import { EdgeIdentityMetaKeys } from '@core/constants/edge-identity-meta-keys.constants';
@@ -123,6 +124,7 @@ export class SystemMetaKeys {
    */
   CERTIFICATE_ACME_CLOUDFLARE_TOKEN: 'certificate_acme_cloudflare_token',
   ...RetentionMetaKeys.ALL,
+  ...BackupKeepMetaKeys.ALL,
   ...EdgeMetaKeys.ALL,
   ...EdgeIdentityMetaKeys.ALL,
   ...CustomerAccountMetaKeys.ALL,

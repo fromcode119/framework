@@ -527,6 +527,9 @@ export { FrontendSsrStatusService } from '@core/management/frontend-ssr-status-s
 export { StorefrontRendererRefreshService } from '@core/management/storefront-renderer-refresh-service';
 export { ApplicationRestartOutcome } from '@core/management/application-restart-outcome';
 export { BackupService } from '@core/management/backup-service';
+export { BackupKeepFile } from '@core/management/backup-keep-file';
+export { BackupKeepValues } from '@core/management/backup-keep-values';
+export { BackupKeepReceipt } from '@core/management/backup-keep-receipt';
 export { HostResourceService } from '@core/management/host-resource-service';
 export { AttentionItem } from '@core/services/attention/attention-item';
 export { RecentEditsService } from '@core/services/recent-edits/recent-edits-service';

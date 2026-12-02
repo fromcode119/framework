@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Naudokite, kai pasikeitė svetainės išvaizda.",
       "aSlugIsRequiredBefore": "Prieš peržiūrą būtina nurodyti {{targetScope}} slug.",
       "chooseATarGzSql": "Pasirinkite .tar.gz, .sql arba .db atsarginės kopijos archyvą.",
-      "delete": "Ištrinti"
+      "delete": "Ištrinti",
+      "backupKeepTitle": "Serverio atsarginės kopijos",
+      "backupKeepDaily": "Dienos kopijos",
+      "backupKeepWeekly": "Savaitės kopijos",
+      "backupKeepMonthly": "Mėnesio kopijos",
+      "backupKeepDescription": "Kiek laikoma, kol seniausia ištrinama.",
+      "backupKeepAppliedOn": "Kopijų užduotis šiuos skaičius paskutinį kartą pritaikė {{when}}: {{daily}} dienos, {{weekly}} savaitės, {{monthly}} mėnesio.",
+      "backupKeepNotApplied": "Kopijų užduotis dar nepranešė, kad taiko šiuos skaičius."
     },
     "personalData": {
       "unknownError": "Nežinoma klaida",

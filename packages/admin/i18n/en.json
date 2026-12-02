@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Use this when frontend presentation changed.",
       "aSlugIsRequiredBefore": "A {{targetScope}} slug is required before preview.",
       "chooseATarGzSql": "Choose a .tar.gz, .sql, or .db backup archive.",
-      "delete": "Delete"
+      "delete": "Delete",
+      "backupKeepTitle": "Server backup copies",
+      "backupKeepDaily": "Daily copies",
+      "backupKeepWeekly": "Weekly copies",
+      "backupKeepMonthly": "Monthly copies",
+      "backupKeepDescription": "How many are kept before the oldest is deleted.",
+      "backupKeepAppliedOn": "The backup job last applied these numbers on {{when}}: {{daily}} daily, {{weekly}} weekly, {{monthly}} monthly.",
+      "backupKeepNotApplied": "The backup job has not reported applying these numbers yet."
     },
     "personalData": {
       "unknownError": "Unknown error",

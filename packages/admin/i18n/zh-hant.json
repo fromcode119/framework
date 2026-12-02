@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "前台呈現有變更時使用。",
       "aSlugIsRequiredBefore": "預覽前須提供 {{targetScope}} 代稱。",
       "chooseATarGzSql": "請選擇 .tar.gz、.sql 或 .db 備份封存檔。",
-      "delete": "刪除"
+      "delete": "刪除",
+      "backupKeepTitle": "伺服器備份副本",
+      "backupKeepDaily": "每日副本",
+      "backupKeepWeekly": "每週副本",
+      "backupKeepMonthly": "每月副本",
+      "backupKeepDescription": "在刪除最舊的副本之前保留的數量。",
+      "backupKeepAppliedOn": "備份工作最後一次套用這些數字是在 {{when}}：每日 {{daily}} 份、每週 {{weekly}} 份、每月 {{monthly}} 份。",
+      "backupKeepNotApplied": "備份工作尚未回報已套用這些數字。"
     },
     "personalData": {
       "unknownError": "未知的錯誤",

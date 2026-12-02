@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Gunakan ini jika tampilan frontend berubah.",
       "aSlugIsRequiredBefore": "Slug {{targetScope}} wajib diisi sebelum pratinjau.",
       "chooseATarGzSql": "Pilih arsip cadangan .tar.gz, .sql, atau .db.",
-      "delete": "Hapus"
+      "delete": "Hapus",
+      "backupKeepTitle": "Salinan cadangan server",
+      "backupKeepDaily": "Salinan harian",
+      "backupKeepWeekly": "Salinan mingguan",
+      "backupKeepMonthly": "Salinan bulanan",
+      "backupKeepDescription": "Berapa banyak yang disimpan sebelum yang tertua dihapus.",
+      "backupKeepAppliedOn": "Tugas pencadangan terakhir menerapkan angka ini pada {{when}}: {{daily}} harian, {{weekly}} mingguan, {{monthly}} bulanan.",
+      "backupKeepNotApplied": "Tugas pencadangan belum melaporkan bahwa angka ini diterapkan."
     },
     "personalData": {
       "unknownError": "Kesalahan tidak diketahui",

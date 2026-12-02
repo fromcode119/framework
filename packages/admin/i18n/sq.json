@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Përdoreni këtë kur paraqitja e frontend-it ka ndryshuar.",
       "aSlugIsRequiredBefore": "Kërkohet një slug {{targetScope}} para parashikimit.",
       "chooseATarGzSql": "Zgjidhni një arkiv kopjeje rezervë .tar.gz, .sql ose .db.",
-      "delete": "Fshi"
+      "delete": "Fshi",
+      "backupKeepTitle": "Kopjet rezervë të serverit",
+      "backupKeepDaily": "Kopje ditore",
+      "backupKeepWeekly": "Kopje javore",
+      "backupKeepMonthly": "Kopje mujore",
+      "backupKeepDescription": "Sa ruhen para se të fshihet më e vjetra.",
+      "backupKeepAppliedOn": "Detyra e kopjeve i zbatoi këto numra për herë të fundit më {{when}}: {{daily}} ditore, {{weekly}} javore, {{monthly}} mujore.",
+      "backupKeepNotApplied": "Detyra e kopjeve ende nuk ka raportuar se i zbaton këto numra."
     },
     "personalData": {
       "unknownError": "Gabim i panjohur",

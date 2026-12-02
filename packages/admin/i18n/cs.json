@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Použijte, když se změnila prezentace frontendu.",
       "aSlugIsRequiredBefore": "Před náhledem je vyžadován slug pro {{targetScope}}.",
       "chooseATarGzSql": "Vyberte archiv zálohy .tar.gz, .sql nebo .db.",
-      "delete": "Smazat"
+      "delete": "Smazat",
+      "backupKeepTitle": "Zálohy serveru",
+      "backupKeepDaily": "Denní kopie",
+      "backupKeepWeekly": "Týdenní kopie",
+      "backupKeepMonthly": "Měsíční kopie",
+      "backupKeepDescription": "Kolik se jich uchovává, než se nejstarší smaže.",
+      "backupKeepAppliedOn": "Úloha záloh naposledy použila tato čísla {{when}}: {{daily}} denních, {{weekly}} týdenních, {{monthly}} měsíčních.",
+      "backupKeepNotApplied": "Úloha záloh zatím nenahlásila, že tato čísla použila."
     },
     "personalData": {
       "unknownError": "Neznámá chyba",

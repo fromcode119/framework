@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Käytä tätä, kun käyttöliittymän ulkoasu on muuttunut.",
       "aSlugIsRequiredBefore": "Kohteen {{targetScope}} slug vaaditaan ennen esikatselua.",
       "chooseATarGzSql": "Valitse .tar.gz-, .sql- tai .db-varmuuskopioarkisto.",
-      "delete": "Poista"
+      "delete": "Poista",
+      "backupKeepTitle": "Palvelimen varmuuskopiot",
+      "backupKeepDaily": "Päivittäiset kopiot",
+      "backupKeepWeekly": "Viikoittaiset kopiot",
+      "backupKeepMonthly": "Kuukausittaiset kopiot",
+      "backupKeepDescription": "Kuinka monta säilytetään, ennen kuin vanhin poistetaan.",
+      "backupKeepAppliedOn": "Varmuuskopiotyö otti nämä luvut viimeksi käyttöön {{when}}: {{daily}} päivittäistä, {{weekly}} viikoittaista, {{monthly}} kuukausittaista.",
+      "backupKeepNotApplied": "Varmuuskopiotyö ei ole vielä ilmoittanut ottaneensa näitä lukuja käyttöön."
     },
     "personalData": {
       "unknownError": "Tuntematon virhe",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Akkor használja, ha a frontend megjelenése megváltozott.",
       "aSlugIsRequiredBefore": "Az előnézethez meg kell adni a(z) {{targetScope}} slugot.",
       "chooseATarGzSql": "Válasszon egy .tar.gz, .sql vagy .db mentési archívumot.",
-      "delete": "Törlés"
+      "delete": "Törlés",
+      "backupKeepTitle": "A szerver biztonsági másolatai",
+      "backupKeepDaily": "Napi másolatok",
+      "backupKeepWeekly": "Heti másolatok",
+      "backupKeepMonthly": "Havi másolatok",
+      "backupKeepDescription": "Hányat őrzünk meg, mielőtt a legrégebbi törlődik.",
+      "backupKeepAppliedOn": "A mentési feladat utoljára {{when}} alkalmazta ezeket a számokat: {{daily}} napi, {{weekly}} heti, {{monthly}} havi.",
+      "backupKeepNotApplied": "A mentési feladat még nem jelezte, hogy alkalmazza ezeket a számokat."
     },
     "personalData": {
       "unknownError": "Ismeretlen hiba",

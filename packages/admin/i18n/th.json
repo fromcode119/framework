@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "ใช้เมื่อการแสดงผลส่วนหน้ามีการเปลี่ยนแปลง",
       "aSlugIsRequiredBefore": "ต้องระบุ slug ของ {{targetScope}} ก่อนดูตัวอย่าง",
       "chooseATarGzSql": "เลือกไฟล์สำรองข้อมูล .tar.gz, .sql หรือ .db",
-      "delete": "ลบ"
+      "delete": "ลบ",
+      "backupKeepTitle": "สำเนาสำรองของเซิร์ฟเวอร์",
+      "backupKeepDaily": "สำเนารายวัน",
+      "backupKeepWeekly": "สำเนารายสัปดาห์",
+      "backupKeepMonthly": "สำเนารายเดือน",
+      "backupKeepDescription": "จำนวนที่เก็บไว้ก่อนลบสำเนาที่เก่าที่สุด",
+      "backupKeepAppliedOn": "งานสำรองข้อมูลใช้ตัวเลขเหล่านี้ล่าสุดเมื่อ {{when}}: รายวัน {{daily}} รายสัปดาห์ {{weekly}} รายเดือน {{monthly}}",
+      "backupKeepNotApplied": "งานสำรองข้อมูลยังไม่ได้รายงานว่าใช้ตัวเลขเหล่านี้"
     },
     "personalData": {
       "unknownError": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",

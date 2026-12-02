@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Úsáid é seo nuair a athraíodh cur i láthair an tosaigh.",
       "aSlugIsRequiredBefore": "Tá slug {{targetScope}} riachtanach roimh an réamhamharc.",
       "chooseATarGzSql": "Roghnaigh cartlann chúltaca .tar.gz, .sql, nó .db.",
-      "delete": "Scrios"
+      "delete": "Scrios",
+      "backupKeepTitle": "Cóipeanna cúltaca an fhreastalaí",
+      "backupKeepDaily": "Cóipeanna laethúla",
+      "backupKeepWeekly": "Cóipeanna seachtainiúla",
+      "backupKeepMonthly": "Cóipeanna míosúla",
+      "backupKeepDescription": "Cé mhéad a choinnítear sular scriostar an ceann is sine.",
+      "backupKeepAppliedOn": "Chuir an tasc cúltaca na huimhreacha seo i bhfeidhm go deireanach an {{when}}: {{daily}} laethúil, {{weekly}} seachtainiúil, {{monthly}} míosúil.",
+      "backupKeepNotApplied": "Níor thuairiscigh an tasc cúltaca go fóill go bhfuil na huimhreacha seo i bhfeidhm aige."
     },
     "personalData": {
       "unknownError": "Earráid anaithnid",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Gamitin ito kapag nagbago ang presentasyon ng frontend.",
       "aSlugIsRequiredBefore": "Kailangan ang {{targetScope}} slug bago mag-preview.",
       "chooseATarGzSql": "Pumili ng .tar.gz, .sql, o .db na backup archive.",
-      "delete": "Burahin"
+      "delete": "Burahin",
+      "backupKeepTitle": "Mga backup copy ng server",
+      "backupKeepDaily": "Pang-araw-araw na kopya",
+      "backupKeepWeekly": "Lingguhang kopya",
+      "backupKeepMonthly": "Buwanang kopya",
+      "backupKeepDescription": "Ilan ang itinatago bago burahin ang pinakaluma.",
+      "backupKeepAppliedOn": "Huling ginamit ng backup job ang mga numerong ito noong {{when}}: {{daily}} araw-araw, {{weekly}} lingguhan, {{monthly}} buwanan.",
+      "backupKeepNotApplied": "Hindi pa nag-uulat ang backup job na ginagamit nito ang mga numerong ito."
     },
     "personalData": {
       "unknownError": "Hindi kilalang error",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Χρησιμοποιήστε το όταν άλλαξε η εμφάνιση του frontend.",
       "aSlugIsRequiredBefore": "Απαιτείται slug {{targetScope}} πριν από την προεπισκόπηση.",
       "chooseATarGzSql": "Επιλέξτε αρχείο αντιγράφου ασφαλείας .tar.gz, .sql ή .db.",
-      "delete": "Διαγραφή"
+      "delete": "Διαγραφή",
+      "backupKeepTitle": "Αντίγραφα ασφαλείας διακομιστή",
+      "backupKeepDaily": "Ημερήσια αντίγραφα",
+      "backupKeepWeekly": "Εβδομαδιαία αντίγραφα",
+      "backupKeepMonthly": "Μηνιαία αντίγραφα",
+      "backupKeepDescription": "Πόσα διατηρούνται πριν διαγραφεί το παλαιότερο.",
+      "backupKeepAppliedOn": "Η εργασία αντιγράφων εφάρμοσε τελευταία φορά αυτούς τους αριθμούς στις {{when}}: {{daily}} ημερήσια, {{weekly}} εβδομαδιαία, {{monthly}} μηνιαία.",
+      "backupKeepNotApplied": "Η εργασία αντιγράφων δεν έχει αναφέρει ακόμη ότι εφαρμόζει αυτούς τους αριθμούς."
     },
     "personalData": {
       "unknownError": "Άγνωστο σφάλμα",

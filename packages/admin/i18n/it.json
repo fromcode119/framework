@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Usalo quando la presentazione del frontend è cambiata.",
       "aSlugIsRequiredBefore": "Prima dell'anteprima è necessario uno slug {{targetScope}}.",
       "chooseATarGzSql": "Scegli un archivio di backup .tar.gz, .sql o .db.",
-      "delete": "Elimina"
+      "delete": "Elimina",
+      "backupKeepTitle": "Copie di backup del server",
+      "backupKeepDaily": "Copie giornaliere",
+      "backupKeepWeekly": "Copie settimanali",
+      "backupKeepMonthly": "Copie mensili",
+      "backupKeepDescription": "Quante vengono conservate prima che la più vecchia sia eliminata.",
+      "backupKeepAppliedOn": "L'attività di backup ha applicato questi numeri l'ultima volta il {{when}}: {{daily}} giornaliere, {{weekly}} settimanali, {{monthly}} mensili.",
+      "backupKeepNotApplied": "L'attività di backup non ha ancora segnalato di applicare questi numeri."
     },
     "personalData": {
       "unknownError": "Errore sconosciuto",

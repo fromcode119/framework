@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Koristite kada se promijenio prikaz na sučelju web-mjesta.",
       "aSlugIsRequiredBefore": "Prije pregleda potreban je slug za {{targetScope}}.",
       "chooseATarGzSql": "Odaberite arhivu sigurnosne kopije .tar.gz, .sql ili .db.",
-      "delete": "Izbriši"
+      "delete": "Izbriši",
+      "backupKeepTitle": "Sigurnosne kopije poslužitelja",
+      "backupKeepDaily": "Dnevne kopije",
+      "backupKeepWeekly": "Tjedne kopije",
+      "backupKeepMonthly": "Mjesečne kopije",
+      "backupKeepDescription": "Koliko se čuva prije nego što se najstarija izbriše.",
+      "backupKeepAppliedOn": "Zadatak sigurnosnih kopija zadnji je put primijenio ove brojeve {{when}}: {{daily}} dnevnih, {{weekly}} tjednih, {{monthly}} mjesečnih.",
+      "backupKeepNotApplied": "Zadatak sigurnosnih kopija još nije javio da primjenjuje ove brojeve."
     },
     "personalData": {
       "unknownError": "Nepoznata pogreška",

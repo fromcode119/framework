@@ -5,6 +5,8 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { BackupCreateCard } from '@/components/settings/backups/view/backup-create-card.client';
+import { BackupKeepCard } from '@/components/settings/backups/view/backup-keep-card.client';
+import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
 import { BackupListCard } from '@/components/settings/backups/view/backup-list-card.client';
 import { BackupOperatorNotesCard } from '@/components/settings/backups/view/backup-operator-notes-card.client';
 import { BackupRestoreDialog } from '@/components/settings/backups/view/backup-restore-dialog.client';
@@ -68,8 +70,11 @@ export class BackupsPageClientView extends PureReactor {
             onRequestRestore={controller.handleRequestRestore}
           />
 
+          <BackupKeepCard receipt={controller.backupState.keepReceipt} />
+
           <BackupOperatorNotesCard />
         </div>
+        <PendingSavesBar />
 
         <ConfirmDialog
           isOpen={Boolean(controller.deleteCandidate)}

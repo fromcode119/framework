@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Користите ово када је измењен изглед фронтенда.",
       "aSlugIsRequiredBefore": "Пре прегледа је потребан slug за {{targetScope}}.",
       "chooseATarGzSql": "Изаберите архиву резервне копије .tar.gz, .sql или .db.",
-      "delete": "Обриши"
+      "delete": "Обриши",
+      "backupKeepTitle": "Резервне копије сервера",
+      "backupKeepDaily": "Дневне копије",
+      "backupKeepWeekly": "Недељне копије",
+      "backupKeepMonthly": "Месечне копије",
+      "backupKeepDescription": "Колико се чува пре него што се најстарија обрише.",
+      "backupKeepAppliedOn": "Задатак резервних копија је ове бројеве последњи пут применио {{when}}: {{daily}} дневних, {{weekly}} недељних, {{monthly}} месечних.",
+      "backupKeepNotApplied": "Задатак резервних копија још није јавио да примењује ове бројеве."
     },
     "personalData": {
       "unknownError": "Непозната грешка",

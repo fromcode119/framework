@@ -21,6 +21,7 @@ export class SystemBackupPageUtils {
         canManage: false,
         canRestore: false,
       },
+      keepReceipt: null,
     };
   }
 

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Bruk dette når presentasjonen i frontend er endret.",
       "aSlugIsRequiredBefore": "En slug for {{targetScope}} kreves før forhåndsvisning.",
       "chooseATarGzSql": "Velg et sikkerhetskopiarkiv i .tar.gz, .sql eller .db.",
-      "delete": "Slett"
+      "delete": "Slett",
+      "backupKeepTitle": "Serverens sikkerhetskopier",
+      "backupKeepDaily": "Daglige kopier",
+      "backupKeepWeekly": "Ukentlige kopier",
+      "backupKeepMonthly": "Månedlige kopier",
+      "backupKeepDescription": "Hvor mange som beholdes før den eldste slettes.",
+      "backupKeepAppliedOn": "Sikkerhetskopieringen brukte sist disse tallene {{when}}: {{daily}} daglige, {{weekly}} ukentlige, {{monthly}} månedlige.",
+      "backupKeepNotApplied": "Sikkerhetskopieringen har ennå ikke meldt at den bruker disse tallene."
     },
     "personalData": {
       "unknownError": "Ukjent feil",

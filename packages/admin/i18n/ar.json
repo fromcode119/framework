@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "استخدم هذا عند تغيّر العرض في الواجهة الأمامية.",
       "aSlugIsRequiredBefore": "يلزم إدخال معرّف مختصر لـ {{targetScope}} قبل المعاينة.",
       "chooseATarGzSql": "اختر أرشيف نسخة احتياطية بصيغة .tar.gz أو .sql أو .db.",
-      "delete": "حذف"
+      "delete": "حذف",
+      "backupKeepTitle": "النسخ الاحتياطية للخادم",
+      "backupKeepDaily": "نسخ يومية",
+      "backupKeepWeekly": "نسخ أسبوعية",
+      "backupKeepMonthly": "نسخ شهرية",
+      "backupKeepDescription": "كم نسخة تُحفظ قبل حذف الأقدم.",
+      "backupKeepAppliedOn": "طبّقت مهمة النسخ الاحتياطي هذه الأرقام آخر مرة في {{when}}: {{daily}} يومية، {{weekly}} أسبوعية، {{monthly}} شهرية.",
+      "backupKeepNotApplied": "لم تُبلغ مهمة النسخ الاحتياطي بعد عن تطبيق هذه الأرقام."
     },
     "personalData": {
       "unknownError": "خطأ غير معروف",

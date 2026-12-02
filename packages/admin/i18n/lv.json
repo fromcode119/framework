@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Izmantojiet šo, ja ir mainīts priekšgala noformējums.",
       "aSlugIsRequiredBefore": "Pirms priekšskatījuma nepieciešams {{targetScope}} identifikators.",
       "chooseATarGzSql": "Izvēlieties .tar.gz, .sql vai .db dublējumkopijas arhīvu.",
-      "delete": "Dzēst"
+      "delete": "Dzēst",
+      "backupKeepTitle": "Servera dublējumkopijas",
+      "backupKeepDaily": "Dienas kopijas",
+      "backupKeepWeekly": "Nedēļas kopijas",
+      "backupKeepMonthly": "Mēneša kopijas",
+      "backupKeepDescription": "Cik tiek glabātas, pirms vecākā tiek dzēsta.",
+      "backupKeepAppliedOn": "Dublēšanas uzdevums šos skaitļus pēdējo reizi piemēroja {{when}}: {{daily}} dienas, {{weekly}} nedēļas, {{monthly}} mēneša.",
+      "backupKeepNotApplied": "Dublēšanas uzdevums vēl nav ziņojis, ka piemēro šos skaitļus."
     },
     "personalData": {
       "unknownError": "Nezināma kļūda",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Ön yüz görünümü değiştiğinde bunu kullanın.",
       "aSlugIsRequiredBefore": "Önizlemeden önce bir {{targetScope}} slug'ı gereklidir.",
       "chooseATarGzSql": "Bir .tar.gz, .sql veya .db yedek arşivi seçin.",
-      "delete": "Sil"
+      "delete": "Sil",
+      "backupKeepTitle": "Sunucu yedek kopyaları",
+      "backupKeepDaily": "Günlük kopyalar",
+      "backupKeepWeekly": "Haftalık kopyalar",
+      "backupKeepMonthly": "Aylık kopyalar",
+      "backupKeepDescription": "En eskisi silinmeden önce kaç tanesinin saklandığı.",
+      "backupKeepAppliedOn": "Yedekleme görevi bu sayıları en son {{when}} tarihinde uyguladı: {{daily}} günlük, {{weekly}} haftalık, {{monthly}} aylık.",
+      "backupKeepNotApplied": "Yedekleme görevi bu sayıları uyguladığını henüz bildirmedi."
     },
     "personalData": {
       "unknownError": "Bilinmeyen hata",

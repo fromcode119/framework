@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Dùng mục này khi giao diện hiển thị frontend đã thay đổi.",
       "aSlugIsRequiredBefore": "Cần có slug {{targetScope}} trước khi xem trước.",
       "chooseATarGzSql": "Chọn tệp sao lưu .tar.gz, .sql hoặc .db.",
-      "delete": "Xóa"
+      "delete": "Xóa",
+      "backupKeepTitle": "Bản sao lưu của máy chủ",
+      "backupKeepDaily": "Bản sao hằng ngày",
+      "backupKeepWeekly": "Bản sao hằng tuần",
+      "backupKeepMonthly": "Bản sao hằng tháng",
+      "backupKeepDescription": "Số bản được giữ trước khi bản cũ nhất bị xóa.",
+      "backupKeepAppliedOn": "Tác vụ sao lưu áp dụng các số này lần cuối vào {{when}}: {{daily}} hằng ngày, {{weekly}} hằng tuần, {{monthly}} hằng tháng.",
+      "backupKeepNotApplied": "Tác vụ sao lưu chưa báo là đã áp dụng các số này."
     },
     "personalData": {
       "unknownError": "Lỗi không xác định",

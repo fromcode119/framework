@@ -4,6 +4,7 @@ import { RetentionMetaKeys } from '@core/constants/retention-meta-keys.constants
 import type { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
 import { SystemSettingSeedDefaults } from '@core/settings/system-setting-seed-defaults';
 import { LocalizationSettingDescriptors } from '@core/settings/localization-setting-descriptors';
+import { BackupKeepSettingDescriptors } from '@core/settings/backup-keep-setting-descriptors';
 import { SignupEmailSettingDescriptors } from '@core/settings/signup-email-setting-descriptors';
 import { ApiFirewallSettingDescriptors } from '@core/settings/api-firewall-setting-descriptors';
 import { EdgeProtectionSettingDescriptors } from '@core/settings/edge-protection-setting-descriptors';
@@ -137,6 +138,7 @@ export class SystemSettingDescriptors {
     // PLATFORM: one database for every site. No seed: off until an operator opts in to the download.
     [SystemConstants.META_KEY.GEO_IP_LOOKUP]: { scope: SettingScope.PLATFORM, writable: true, exposed: true },
 
+    ...BackupKeepSettingDescriptors.ALL,
     // Localization rows live in their own table — see LocalizationSettingDescriptors.
     ...LocalizationSettingDescriptors.ALL,
     // Sign-up email copy — see SignupEmailSettingDescriptors.

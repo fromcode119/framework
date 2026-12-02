@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "フロントエンドの表示が変更された場合に使用します。",
       "aSlugIsRequiredBefore": "プレビューの前に {{targetScope}} のスラッグを指定してください。",
       "chooseATarGzSql": ".tar.gz、.sql、または .db のバックアップアーカイブを選択してください。",
-      "delete": "削除"
+      "delete": "削除",
+      "backupKeepTitle": "サーバーのバックアップコピー",
+      "backupKeepDaily": "日次コピー",
+      "backupKeepWeekly": "週次コピー",
+      "backupKeepMonthly": "月次コピー",
+      "backupKeepDescription": "最も古いものを削除する前に保持する数です。",
+      "backupKeepAppliedOn": "バックアップジョブは {{when}} にこの数を最後に適用しました: 日次 {{daily}}、週次 {{weekly}}、月次 {{monthly}}。",
+      "backupKeepNotApplied": "バックアップジョブはまだこの数を適用したと報告していません。"
     },
     "personalData": {
       "unknownError": "不明なエラー",

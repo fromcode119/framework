@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Wenn sich die Darstellung im Frontend geändert hat.",
       "aSlugIsRequiredBefore": "Vor der Vorschau ist ein {{targetScope}}-Slug erforderlich.",
       "chooseATarGzSql": "Wählen Sie ein Backup-Archiv im Format .tar.gz, .sql oder .db.",
-      "delete": "Löschen"
+      "delete": "Löschen",
+      "backupKeepTitle": "Server-Backup-Kopien",
+      "backupKeepDaily": "Tägliche Kopien",
+      "backupKeepWeekly": "Wöchentliche Kopien",
+      "backupKeepMonthly": "Monatliche Kopien",
+      "backupKeepDescription": "Wie viele aufbewahrt werden, bevor die älteste gelöscht wird.",
+      "backupKeepAppliedOn": "Der Backup-Auftrag hat diese Zahlen zuletzt am {{when}} angewendet: {{daily}} täglich, {{weekly}} wöchentlich, {{monthly}} monatlich.",
+      "backupKeepNotApplied": "Der Backup-Auftrag hat noch nicht gemeldet, dass er diese Zahlen anwendet."
     },
     "personalData": {
       "unknownError": "Unbekannter Fehler",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Коли змінився зовнішній вигляд сайту.",
       "aSlugIsRequiredBefore": "Перед попереднім переглядом потрібно вказати slug ({{targetScope}}).",
       "chooseATarGzSql": "Виберіть архів резервної копії .tar.gz, .sql або .db.",
-      "delete": "Видалити"
+      "delete": "Видалити",
+      "backupKeepTitle": "Резервні копії сервера",
+      "backupKeepDaily": "Щоденні копії",
+      "backupKeepWeekly": "Щотижневі копії",
+      "backupKeepMonthly": "Щомісячні копії",
+      "backupKeepDescription": "Скільки копій зберігається, перш ніж видаляється найстаріша.",
+      "backupKeepAppliedOn": "Завдання резервного копіювання востаннє застосувало ці числа {{when}}: {{daily}} щоденних, {{weekly}} щотижневих, {{monthly}} щомісячних.",
+      "backupKeepNotApplied": "Завдання резервного копіювання ще не повідомило, що застосовує ці числа."
     },
     "personalData": {
       "unknownError": "Невідома помилка",
