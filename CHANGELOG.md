@@ -6,11 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.691] - 2026-12-02
+
+### Fixed
+
+- **gateway**: fetch the routing map on a timer; edge says why it cannot reach the platform ([#1742](https://github.com/fromcode119/framework/pull/1742))
+
 ## [0.2.690] - 2026-12-02
 
 ### Added
 
 - **sites**: circles of sites with shared accounts and sign-in ([#1727](https://github.com/fromcode119/framework/pull/1727))
+
+### Fixed
+
+- **deploy**: frontend swap headroom for many resident theme render hosts ([#1740](https://github.com/fromcode119/framework/pull/1740))
 
 ## [0.2.689] - 2026-12-02
 
@@ -31,13 +41,15 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ## [0.2.687] - 2026-12-02
 
-### Added
-
-- **email**: read the bounce mailbox as the SMTP account ([#1730](https://github.com/fromcode119/framework/pull/1730))
-
 ### Fixed
 
 - **frontend**: drop what a site kept at an older content revision ([#1732](https://github.com/fromcode119/framework/pull/1732))
+
+## [0.2.686] - 2026-12-01
+
+### Added
+
+- **email**: read the bounce mailbox as the SMTP account ([#1730](https://github.com/fromcode119/framework/pull/1730))
 
 ## [0.2.685] - 2026-12-01
 
