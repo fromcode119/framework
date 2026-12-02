@@ -23,6 +23,12 @@ import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
  */
 export class ThemeRenderHost {
   private static readonly BOOT_TIMEOUT_MS = 120_000;
+  /**
+   * Keeps a resident process small. A small theme's process measured 41 MB private by default and 22 MB
+   * with these: the young generation is capped at 1 MB (default 16) and V8 runs no background threads,
+   * which a synchronous render never used. The heap ceiling is separate (`ssrRenderMemoryMb`).
+   */
+  private static readonly LEAN_ARGS = ['--max-semi-space-size=1', '--single-threaded'];
   static readonly GUEST_MAIN = path.join('dist-host', 'theme-render-guest-main.cjs');
 
   private guest: IGuestProcess | null = null;
@@ -53,7 +59,7 @@ export class ThemeRenderHost {
       entryPath: path.join(this.frontendDir, ThemeRenderHost.GUEST_MAIN),
       args: [],
       cwd: this.frontendDir,
-      execArgv: [`--max-old-space-size=${this.settings.memoryMb}`],
+      execArgv: [...ThemeRenderHost.LEAN_ARGS, `--max-old-space-size=${this.settings.memoryMb}`],
       identity,
       writableDirs: [],
     });
