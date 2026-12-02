@@ -46,6 +46,28 @@ describe('AuthLoginForm', () => {
     vi.restoreAllMocks();
   });
 
+  it('opens the console also when the sign-in page was reached with the account page as its next', async () => {
+    const assign = vi.fn();
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, search: '?next=%2Faccount', assign } as any);
+    const signedIn = { token: 't', user: { id: '1', email: 'a@example.com' } };
+    const console = 'https://mine.example.test/api/v1/auth/workspace-console/enter?token=k';
+    mount({ post: vi.fn(async (path: string) => (path.includes('workspace-console') ? { url: console } : signedIn)) });
+    submit();
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(console));
+    vi.restoreAllMocks();
+  });
+
+  it('keeps any other page that was asked for, without asking for a console', async () => {
+    const assign = vi.fn();
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, search: '?next=%2Faccount%2Forders', assign } as any);
+    const post = vi.fn(async (path: string) => (path.includes('workspace-console') ? { url: 'https://x.test/enter' } : { token: 't', user: { id: '1', email: 'a@example.com' } }));
+    mount({ post });
+    submit();
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/account/orders'));
+    expect(post.mock.calls.some(([path]) => String(path).includes('workspace-console'))).toBe(false);
+    vi.restoreAllMocks();
+  });
+
   it('goes to the account page when the site sold no workspace or the hand-over fails', async () => {
     const assign = vi.fn();
     vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, assign } as any);

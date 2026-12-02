@@ -64,10 +64,12 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
   /**
    * A sign-in with no page asked for, on a site that sold this account a workspace, opens that workspace's
    * console (it lives on its own address, so the server hands over a one-time key). Otherwise, or when that
-   * answer fails, the usual next page: being signed in here never depends on the console.
+   * answer fails, the usual next page: being signed in here never depends on the console. Asking for the
+   * account page is asking for nothing: it is where a sign-in goes anyway, and a link to it from the site
+   * (`/login?next=/account`) must not keep a customer out of the console they came for.
    */
   private async openWorkspaceOrContinue(): Promise<void> {
-    if (!this.requestedNext) {
+    if (!this.requestedNext || this.requestedNext === RouteConstants.SEGMENTS.ACCOUNT) {
       const url = await this.systemAuth.workspaceConsole({ silent: true, noDedupe: true }).then((data: any) => String(data?.url || ''), () => '');
       if (url && Platform.isBrowser) {
         window.location.assign(url);
