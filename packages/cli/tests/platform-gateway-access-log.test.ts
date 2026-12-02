@@ -23,7 +23,7 @@ class GatewayUnderTest {
     process.env.PORT = '0';
     process.env.API_TARGET_URL = `http://127.0.0.1:${upstreamPort}`;
     process.env.FRONTEND_TARGET_URL = `http://127.0.0.1:${upstreamPort}`;
-    this.gateway = new PlatformGateway({ refresh: async () => null, resolveMap: async () => null, map: () => null, enabled: false, ageMs: 0 } as any);
+    this.gateway = new PlatformGateway({ watch: () => undefined, unwatch: () => undefined, refresh: async () => null, resolveMap: async () => null, map: () => null, enabled: false, ageMs: 0 } as any);
     this.gateway.start();
     await this.gateway.listener!.listening;
     this.port = this.gateway.listener!.port;

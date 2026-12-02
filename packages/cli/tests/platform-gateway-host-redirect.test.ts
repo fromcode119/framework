@@ -20,7 +20,7 @@ describe('a host set to redirect to the primary host', () => {
   it('answers 308 with the same path and query, without asking the app', async () => {
     const http = await import('http');
     process.env.PORT = '0';
-    const gateway = new PlatformGateway({ refresh: async () => map, resolveMap: async () => map, current: map, enabled: true, ageMs: 0 } as any);
+    const gateway = new PlatformGateway({ watch: () => undefined, unwatch: () => undefined, refresh: async () => map, resolveMap: async () => map, current: map, enabled: true, ageMs: 0 } as any);
     gateway.start();
     await gateway.listener!.listening;
     const answer = await new Promise<{ status?: number; location?: string }>((resolve, reject) => {

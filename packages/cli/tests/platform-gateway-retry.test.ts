@@ -29,7 +29,7 @@ class RetryFixture {
     process.env.PORT = '0';
     process.env.API_TARGET_URL = `http://127.0.0.1:${upstreamPort}`;
     process.env.FRONTEND_TARGET_URL = `http://127.0.0.1:${upstreamPort}`;
-    const gateway = new PlatformGateway({ refresh: async () => null, resolveMap: async () => null, map: () => null, enabled: false, ageMs: 0 } as any);
+    const gateway = new PlatformGateway({ watch: () => undefined, unwatch: () => undefined, refresh: async () => null, resolveMap: async () => null, map: () => null, enabled: false, ageMs: 0 } as any);
     gateway.start();
     await gateway.listener!.listening;
     RetryFixture.closers.push(() => { void gateway.stop(0); });

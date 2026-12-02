@@ -42,7 +42,7 @@ class AbandonedFixture {
     process.env.GATEWAY_TLS_PORT = '0';
     process.env.API_TARGET_URL = `http://127.0.0.1:${ports.api}`;
     process.env.FRONTEND_TARGET_URL = `http://127.0.0.1:${ports.frontend}`;
-    const gateway = new PlatformGateway({ refresh: async () => null, resolveMap: async () => null, map: () => null, enabled: false, ageMs: 0, current: null } as any);
+    const gateway = new PlatformGateway({ watch: () => undefined, unwatch: () => undefined, refresh: async () => null, resolveMap: async () => null, map: () => null, enabled: false, ageMs: 0, current: null } as any);
     gateway.start();
     await gateway.listener!.listening;
     await (gateway as any).tls.listener.listening;
