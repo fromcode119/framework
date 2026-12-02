@@ -20,7 +20,7 @@ describe('ThemeRenderHostPool superseded worlds', () => {
   const pool = ThemeRenderHostPool as any;
 
   beforeEach(() => {
-    pool.hosts = new Map(); pool.recency = []; pool.siteSignatures = new Map(); pool.births = new Map(); pool.born = 0;
+    pool.hosts = new Map(); pool.recency = []; pool.siteSignatures = new Map(); pool.births = new Map(); pool.born = 0; pool.builds = new Map(); pool.wanted = new Map();
     started.length = 0;
     vi.spyOn(pool, 'start').mockImplementation(async (generation: any) => { const host = new FakeHost(generation.signature); started.push(host); return host; });
   });
@@ -84,5 +84,39 @@ describe('ThemeRenderHostPool superseded worlds', () => {
     await render('c', 'c1', 5);
     await render('c', 'c1', 2); // the operator lowered the cap; c1 already exists, nothing new is built
     expect([...pool.hosts.keys()].sort()).toEqual(['b1', 'c1']);
+  });
+
+  it('boots one world per site at a time and skips the ones a burst of releases overtook', async () => {
+    // Three plugin releases in a row: v2 is requested while v1 still boots, v3 while v2 waits.
+    let finishFirst!: () => void;
+    const gate = new Promise<void>((resolve) => { finishFirst = resolve; });
+    let running = 0;
+    let peak = 0;
+    vi.restoreAllMocks();
+    vi.spyOn(pool, 'start').mockImplementation(async (generation: any) => {
+      running += 1; peak = Math.max(peak, running);
+      if (generation.signature === 'v1') await gate;
+      const host = new FakeHost(generation.signature); started.push(host);
+      running -= 1;
+      return host;
+    });
+    const first = render('shop', 'v1');
+    const second = render('shop', 'v2');
+    const third = render('shop', 'v3');
+    finishFirst();
+    await Promise.all([first, second, third]);
+    expect(started.map((host) => host.signature)).toEqual(['v1', 'v3']);
+    expect(peak).toBe(1);
+    expect(started[0].retired).toBe(true);
+    expect([...pool.hosts.keys()]).toEqual(['v3']);
+  });
+
+  it('does not boot an older world once a newer one was requested', async () => {
+    await render('shop', 'v1');
+    const slow = render('shop', 'v3');
+    const stale = await render('shop', 'v2');
+    await slow;
+    expect(stale).toBeNull();
+    expect(started.map((host) => host.signature)).toEqual(['v1', 'v3']);
   });
 });

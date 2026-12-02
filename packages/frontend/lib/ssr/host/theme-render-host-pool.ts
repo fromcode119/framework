@@ -33,6 +33,18 @@ export class ThemeRenderHostPool {
   private static births = new Map<string, number>();
   private static born = 0;
 
+  /**
+   * The tail of each site's boot chain. A site boots ONE world at a time: a plugin release gives the
+   * site a new signature, and releases arrive in bursts (six in fifteen minutes on a single site). Each
+   * request carrying a newer config used to start its own process while the previous boot was still
+   * loading, so the old world, every half-built one and the main process were resident together and the
+   * container hit its memory limit. The world being replaced keeps serving until the next one is ready.
+   */
+  private static builds = new Map<string, Promise<unknown>>();
+
+  /** The newest signature each site has asked for: a queued boot for an older one is skipped, not run. */
+  private static wanted = new Map<string, string>();
+
   /** The site key of an install that carries no site id (a single-site deployment). */
   private static readonly STANDALONE_SITE = '\u0000standalone';
 
@@ -62,7 +74,11 @@ export class ThemeRenderHostPool {
     }
     if (!pending) {
       if (!ThemeRenderHostPool.births.has(key)) ThemeRenderHostPool.births.set(key, ++ThemeRenderHostPool.born);
-      pending = ThemeRenderHostPool.start(generation, settings, frontendDir, boot);
+      // A world older than one this site already asked for is never booted: it would be replaced at once.
+      const newest = ThemeRenderHostPool.wanted.get(siteId);
+      if (newest && newest !== key && (ThemeRenderHostPool.births.get(newest) ?? 0) > (ThemeRenderHostPool.births.get(key) ?? 0)) return null;
+      ThemeRenderHostPool.wanted.set(siteId, key);
+      pending = ThemeRenderHostPool.enqueue(siteId, key, () => ThemeRenderHostPool.start(generation, settings, frontendDir, boot));
       ThemeRenderHostPool.hosts.set(key, pending);
       host = await pending;
       // Retire the world this site leaves BEFORE trimming to the cap: trimming first counted the
@@ -78,6 +94,21 @@ export class ThemeRenderHostPool {
     ThemeRenderHostPool.evictAbove(settings.generationCap, key);
     const parts = await host.render(request);
     return parts ? ThemeSsrMarkup.fromParts(parts) : null;
+  }
+
+  /** Runs `boot` after the site's previous boot, unless a newer world was requested meanwhile. */
+  private static enqueue(siteId: string, key: string, boot: () => Promise<ThemeRenderHost | null>): Promise<ThemeRenderHost | null> {
+    const previous = ThemeRenderHostPool.builds.get(siteId) ?? Promise.resolve();
+    const run = previous.then(async () => {
+      if (ThemeRenderHostPool.wanted.get(siteId) !== key) {
+        ThemeRenderHostPool.hosts.delete(key);
+        console.info(`[frontend] SSR render host not booted, a newer world was requested for site ${siteId}: ${key}`);
+        return null;
+      }
+      return boot();
+    });
+    ThemeRenderHostPool.builds.set(siteId, run.catch(() => null));
+    return run;
   }
 
   private static async start(generation: ThemeSsrGeneration, settings: ThemeRenderSettings, frontendDir: string, boot: IThemeRenderBoot): Promise<ThemeRenderHost | null> {
