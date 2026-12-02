@@ -153,6 +153,7 @@ export class PlatformGateway {
     this.listener = new GatewayListener(server, undefined, () => this.routing.current?.relays ?? []); // Trusted relays
     this.listener.listen(this.port, () => {
       void this.routing.refresh().then(() => { this.logStartup(); this.control.start(); });
+      this.routing.watch();
     });
 
     // Only when this deployment asked for it. The TLS listener serves the SAME handler, so a request
@@ -173,6 +174,7 @@ export class PlatformGateway {
 
   /** Stops gracefully: accepts nothing more, lets what is in flight finish (up to `graceMs`); `edge` sends new connections to the replacement. */
   async stop(graceMs: number): Promise<void> {
+    this.routing.unwatch();
     await Promise.all([this.listener?.stop(graceMs), this.tls?.stop(graceMs), this.control.stop()]);
     this.agent.destroy();
   }

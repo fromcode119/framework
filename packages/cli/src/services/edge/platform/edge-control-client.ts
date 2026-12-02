@@ -20,7 +20,7 @@ export class EdgeControlClient {
     return match && port >= 1 && port <= 65_535 ? { host: match[1].toLowerCase(), port } : null;
   }
 
-  request(method: string, path: string, body: unknown, trust: { ca?: string; key?: string; cert?: string; insecure?: boolean }): Promise<{ status: number; body: any; peer: tls.PeerCertificate | null }> {
+  request(method: string, path: string, body: unknown, trust: { ca?: string; key?: string; cert?: string; insecure?: boolean }): Promise<{ status: number; body: any; peer: tls.PeerCertificate | null; error?: string }> {
     return new Promise((resolve) => {
       const payload = body === undefined ? '' : JSON.stringify(body);
       const options: tls.ConnectionOptions = {
@@ -36,13 +36,16 @@ export class EdgeControlClient {
         socket.write(`${method} ${path} HTTP/1.1\r\nHost: ${this.host}\r\nUser-Agent: ${this.version}\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`);
       });
       const chunks: Buffer[] = [];
+      // Why a connection failed, so an edge that cannot reach the platform says so instead of "HTTP none":
+      // a refused port, a certificate that does not verify and a timeout look identical without it.
+      let failure = '';
       const timer = setTimeout(() => socket.destroy(new Error('timeout')), EdgeControlClient.TIMEOUT_MS);
       socket.on('data', (chunk: Buffer) => chunks.push(chunk));
-      socket.on('error', () => undefined);
+      socket.on('error', (error: NodeJS.ErrnoException) => { failure = String(error?.code || error?.message || ''); });
       socket.on('close', () => {
         clearTimeout(timer);
         const peer = socket.getPeerCertificate?.() ?? null;
-        resolve({ ...EdgeControlClient.response(Buffer.concat(chunks).toString('utf8')), peer: peer && Object.keys(peer).length ? peer : null });
+        resolve({ ...EdgeControlClient.response(Buffer.concat(chunks).toString('utf8')), peer: peer && Object.keys(peer).length ? peer : null, ...(failure ? { error: failure } : {}) });
       });
     });
   }
