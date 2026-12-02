@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Użyj tej opcji, gdy zmienił się wygląd frontendu.",
       "aSlugIsRequiredBefore": "Przed podglądem wymagany jest slug dla zakresu {{targetScope}}.",
       "chooseATarGzSql": "Wybierz archiwum kopii zapasowej .tar.gz, .sql lub .db.",
-      "delete": "Usuń"
+      "delete": "Usuń",
+      "backupKeepTitle": "Kopie zapasowe serwera",
+      "backupKeepDaily": "Kopie dzienne",
+      "backupKeepWeekly": "Kopie tygodniowe",
+      "backupKeepMonthly": "Kopie miesięczne",
+      "backupKeepDescription": "Ile jest przechowywanych, zanim najstarsza zostanie usunięta.",
+      "backupKeepAppliedOn": "Zadanie kopii zapasowych ostatnio zastosowało te liczby {{when}}: {{daily}} dziennych, {{weekly}} tygodniowych, {{monthly}} miesięcznych.",
+      "backupKeepNotApplied": "Zadanie kopii zapasowych nie zgłosiło jeszcze, że stosuje te liczby."
     },
     "personalData": {
       "unknownError": "Nieznany błąd",

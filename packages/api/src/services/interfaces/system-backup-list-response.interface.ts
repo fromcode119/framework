@@ -4,4 +4,6 @@ import type { ISystemBackupCapabilities } from '@api/services/interfaces/system-
 export interface ISystemBackupListResponse {
   groups: IBackupCatalogGroup[];
   capabilities: ISystemBackupCapabilities;
+  /** What the server's backup job last reported applying; `null` while it never has. */
+  keepReceipt: { readAt: string; daily: number; weekly: number; monthly: number } | null;
 }

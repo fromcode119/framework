@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Gebruik dit wanneer de weergave van de frontend is gewijzigd.",
       "aSlugIsRequiredBefore": "Een {{targetScope}}-slug is vereist voor het voorbeeld.",
       "chooseATarGzSql": "Kies een back-uparchief (.tar.gz, .sql of .db).",
-      "delete": "Verwijderen"
+      "delete": "Verwijderen",
+      "backupKeepTitle": "Back-upkopieën van de server",
+      "backupKeepDaily": "Dagelijkse kopieën",
+      "backupKeepWeekly": "Wekelijkse kopieën",
+      "backupKeepMonthly": "Maandelijkse kopieën",
+      "backupKeepDescription": "Hoeveel er bewaard blijven voordat de oudste wordt verwijderd.",
+      "backupKeepAppliedOn": "De back-uptaak heeft deze aantallen voor het laatst toegepast op {{when}}: {{daily}} dagelijks, {{weekly}} wekelijks, {{monthly}} maandelijks.",
+      "backupKeepNotApplied": "De back-uptaak heeft nog niet gemeld dat hij deze aantallen toepast."
     },
     "personalData": {
       "unknownError": "Onbekende fout",

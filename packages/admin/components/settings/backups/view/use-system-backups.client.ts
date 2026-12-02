@@ -18,6 +18,7 @@ export class SystemBackupHooks {
   static useBackups(): ISystemBackupHookState {
     const [groups, setGroups] = React.useState<ISystemBackupListResponseView['groups']>([]);
     const [capabilities, setCapabilities] = React.useState(SystemBackupPageUtils.createEmptyListResponse().capabilities);
+    const [keepReceipt, setKeepReceipt] = React.useState<ISystemBackupListResponseView['keepReceipt']>(null);
     const [errorMessage, setErrorMessage] = React.useState('');
     const [isLoading, setIsLoading] = React.useState(true);
     const [isRefreshing, setIsRefreshing] = React.useState(false);
@@ -43,6 +44,7 @@ export class SystemBackupHooks {
         const response = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.BACKUPS, { noDedupe: true }) as ISystemBackupListResponseView;
         setGroups(SystemBackupPageUtils.hydrateGroups(response?.groups));
         setCapabilities(response?.capabilities || SystemBackupPageUtils.createEmptyListResponse().capabilities);
+        setKeepReceipt(response?.keepReceipt ?? null);
         setErrorMessage('');
         return response;
       } catch (error) {
@@ -274,6 +276,7 @@ export class SystemBackupHooks {
     return {
       groups,
       capabilities,
+      keepReceipt,
       errorMessage,
       isLoading,
       isRefreshing,

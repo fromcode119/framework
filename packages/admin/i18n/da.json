@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Brug denne, når frontendens udseende er ændret.",
       "aSlugIsRequiredBefore": "Der kræves en {{targetScope}}-slug før forhåndsvisning.",
       "chooseATarGzSql": "Vælg et sikkerhedskopiarkiv i .tar.gz, .sql eller .db.",
-      "delete": "Slet"
+      "delete": "Slet",
+      "backupKeepTitle": "Serverens sikkerhedskopier",
+      "backupKeepDaily": "Daglige kopier",
+      "backupKeepWeekly": "Ugentlige kopier",
+      "backupKeepMonthly": "Månedlige kopier",
+      "backupKeepDescription": "Hvor mange der gemmes, før den ældste slettes.",
+      "backupKeepAppliedOn": "Sikkerhedskopieringen brugte sidst disse tal den {{when}}: {{daily}} daglige, {{weekly}} ugentlige, {{monthly}} månedlige.",
+      "backupKeepNotApplied": "Sikkerhedskopieringen har endnu ikke meldt, at den bruger disse tal."
     },
     "personalData": {
       "unknownError": "Ukendt fejl",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Uża dan meta l-preżentazzjoni tal-frontend tkun inbidlet.",
       "aSlugIsRequiredBefore": "Hemm bżonn slug ta' {{targetScope}} qabel il-previżjoni.",
       "chooseATarGzSql": "Agħżel arkivju ta' backup .tar.gz, .sql, jew .db.",
-      "delete": "Ħassar"
+      "delete": "Ħassar",
+      "backupKeepTitle": "Kopji ta' backup tas-server",
+      "backupKeepDaily": "Kopji ta' kuljum",
+      "backupKeepWeekly": "Kopji ta' kull ġimgħa",
+      "backupKeepMonthly": "Kopji ta' kull xahar",
+      "backupKeepDescription": "Kemm jinżammu qabel titħassar l-eqdem waħda.",
+      "backupKeepAppliedOn": "Il-ħidma tal-backup applikat dawn in-numri l-aħħar darba fil-{{when}}: {{daily}} ta' kuljum, {{weekly}} ta' kull ġimgħa, {{monthly}} ta' kull xahar.",
+      "backupKeepNotApplied": "Il-ħidma tal-backup għadha ma rrappurtatx li qed tapplika dawn in-numri."
     },
     "personalData": {
       "unknownError": "Żball mhux magħruf",

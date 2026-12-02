@@ -9,6 +9,7 @@ import * as http from 'http';
 import { PluginManager, ThemeManager, Logger, RecordVersions, WebSocketManager, RealtimeRoomTokens, RealtimeRoomClient, ProcessSignals, RedisProcessSignalTransport, ProcessScratchDirectory, ArchiveUploadSessionService } from '@fromcode119/core';
 import { PluginAutoUpdater } from '@api/services/plugin-auto-updater';
 import { SystemConstants, ApplicationUrlUtils, LocalizationUtils, PrivateStorageDriverFactory, RouteConstants, AsyncRouteGuard, AuditOutcome, JournalRetentionService, JournalRetentionTargets, GeoDatabaseUpdater, ApiWorkers } from '@fromcode119/core';
+import { BackupKeepSync } from '@api/services/backup-keep-sync';
 import { AuthManager } from '@fromcode119/auth';
 import { MediaManager } from '@fromcode119/media';
 import { CacheFactory, CacheManager } from '@fromcode119/cache';
@@ -60,6 +61,7 @@ export class APIServer {
         this.logger.info(`Setting updated: ${key} = ${value}`);
         this.settingsCache.set(key, value);
         await this.cache.set(`system_setting:${key}`, value);
+        BackupKeepSync.onSettingUpdated(key, this.settingsCache, this.logger);
       },
       manager.hooks,
       manager.audit
@@ -222,6 +224,7 @@ export class APIServer {
     await this.settingsService.setupSettingsSync();
     this.settingsService.subscribeToSettingsChanges();
     this.settingsInterval = (this.settingsService as any).settingsInterval;
+    BackupKeepSync.apply(this.settingsCache, this.logger);
     // Seed the i18n manager's default locale from the configured platform setting (admin Settings →
     // Localization) so server-rendered legal documents (invoices, payout statements) render in the
     // PLATFORM language rather than the env default — exposed to plugins via context.i18n.defaultLocale().

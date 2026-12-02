@@ -64,6 +64,32 @@ docker compose exec api node packages/api/dist/cli/erasure-backfill.js --out /ap
 
 It reads the database and writes only that file. Apply it with `erasure-replay --ledger` as above.
 
+## How Many Server Backup Copies Are Kept
+
+The server's nightly backup is a program on the server, outside the platform. How many copies it keeps
+is set in the console, Settings → Backups, card "Server backup copies": daily, weekly and monthly (the
+shipped values are 14, 8 and 3). The platform cannot reach into that program, so the two meet in two
+small files in the `data/` folder:
+
+- `data/backup-retention.json`, written by the platform whenever one of the three settings changes and
+  at every start:
+
+```json
+{ "keepDaily": 14, "keepWeekly": 8, "keepMonthly": 3, "writtenAt": "2026-12-02T09:00:00.000Z" }
+```
+
+- `data/backup-retention-read.json`, written by the backup program after each run, with the numbers it
+  actually used. The screen shows it under the fields; with no such file it says that nothing has
+  reported applying the numbers.
+
+```json
+{ "readAt": "2026-12-02T03:30:20Z", "keepDaily": 14, "keepWeekly": 8, "keepMonthly": 3 }
+```
+
+The program reads `backup-retention.json` before it prunes, passes the three numbers to its pruning
+command, and writes the second file. Until it does, the settings change nothing on the server. The
+monthly number is the longest a deleted account can still be inside a copy.
+
 ## Backup Permissions
 
 The following permissions are seeded by migration version `7`:

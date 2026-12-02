@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Gunakan ini apabila paparan bahagian hadapan berubah.",
       "aSlugIsRequiredBefore": "Slug {{targetScope}} diperlukan sebelum pratonton.",
       "chooseATarGzSql": "Pilih arkib sandaran .tar.gz, .sql atau .db.",
-      "delete": "Padam"
+      "delete": "Padam",
+      "backupKeepTitle": "Salinan sandaran pelayan",
+      "backupKeepDaily": "Salinan harian",
+      "backupKeepWeekly": "Salinan mingguan",
+      "backupKeepMonthly": "Salinan bulanan",
+      "backupKeepDescription": "Berapa banyak disimpan sebelum yang paling lama dipadam.",
+      "backupKeepAppliedOn": "Tugas sandaran kali terakhir menggunakan nombor ini pada {{when}}: {{daily}} harian, {{weekly}} mingguan, {{monthly}} bulanan.",
+      "backupKeepNotApplied": "Tugas sandaran belum melaporkan bahawa ia menggunakan nombor ini."
     },
     "personalData": {
       "unknownError": "Ralat tidak diketahui",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "השתמשו בזה כשתצוגת החזית השתנתה.",
       "aSlugIsRequiredBefore": "נדרש slug של {{targetScope}} לפני התצוגה המקדימה.",
       "chooseATarGzSql": "בחרו ארכיון גיבוי מסוג .tar.gz, .sql או .db.",
-      "delete": "מחיקה"
+      "delete": "מחיקה",
+      "backupKeepTitle": "עותקי גיבוי של השרת",
+      "backupKeepDaily": "עותקים יומיים",
+      "backupKeepWeekly": "עותקים שבועיים",
+      "backupKeepMonthly": "עותקים חודשיים",
+      "backupKeepDescription": "כמה נשמרים לפני שהישן ביותר נמחק.",
+      "backupKeepAppliedOn": "משימת הגיבוי החילה את המספרים האלה לאחרונה ב-{{when}}: {{daily}} יומיים, {{weekly}} שבועיים, {{monthly}} חודשיים.",
+      "backupKeepNotApplied": "משימת הגיבוי עדיין לא דיווחה שהיא מחילה את המספרים האלה."
     },
     "personalData": {
       "unknownError": "שגיאה לא ידועה",

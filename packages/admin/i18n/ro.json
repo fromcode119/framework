@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Folosiți această opțiune când s-a modificat prezentarea frontend.",
       "aSlugIsRequiredBefore": "Este necesar un slug {{targetScope}} înainte de previzualizare.",
       "chooseATarGzSql": "Alegeți o arhivă de rezervă .tar.gz, .sql sau .db.",
-      "delete": "Șterge"
+      "delete": "Șterge",
+      "backupKeepTitle": "Copii de rezervă ale serverului",
+      "backupKeepDaily": "Copii zilnice",
+      "backupKeepWeekly": "Copii săptămânale",
+      "backupKeepMonthly": "Copii lunare",
+      "backupKeepDescription": "Câte se păstrează înainte ca cea mai veche să fie ștearsă.",
+      "backupKeepAppliedOn": "Sarcina de copii a aplicat ultima dată aceste numere pe {{when}}: {{daily}} zilnice, {{weekly}} săptămânale, {{monthly}} lunare.",
+      "backupKeepNotApplied": "Sarcina de copii nu a raportat încă că aplică aceste numere."
     },
     "personalData": {
       "unknownError": "Eroare necunoscută",

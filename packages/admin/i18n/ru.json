@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Используйте, если изменилось оформление фронтенда.",
       "aSlugIsRequiredBefore": "Перед предпросмотром требуется slug для {{targetScope}}.",
       "chooseATarGzSql": "Выберите архив резервной копии .tar.gz, .sql или .db.",
-      "delete": "Удалить"
+      "delete": "Удалить",
+      "backupKeepTitle": "Резервные копии сервера",
+      "backupKeepDaily": "Ежедневные копии",
+      "backupKeepWeekly": "Еженедельные копии",
+      "backupKeepMonthly": "Ежемесячные копии",
+      "backupKeepDescription": "Сколько копий хранится, прежде чем удаляется самая старая.",
+      "backupKeepAppliedOn": "Задача резервного копирования последний раз применила эти числа {{when}}: {{daily}} ежедневных, {{weekly}} еженедельных, {{monthly}} ежемесячных.",
+      "backupKeepNotApplied": "Задача резервного копирования ещё не сообщила, что применяет эти числа."
     },
     "personalData": {
       "unknownError": "Неизвестная ошибка",

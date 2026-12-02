@@ -4,6 +4,7 @@ import { BackupCatalogRootKind } from '@fromcode119/core';
 import fs from 'fs';
 import {
   BackupCatalogService,
+  BackupKeepFile,
   BackupImportService,
   BackupRestoreGuardService,
   BackupService,
@@ -32,7 +33,13 @@ export class SystemBackupService {
     return {
       groups: await this.catalog.listBackupGroups(),
       capabilities,
+      keepReceipt: SystemBackupService.keepReceipt(),
     };
+  }
+
+  private static keepReceipt(): ISystemBackupListResponse['keepReceipt'] {
+    const receipt = new BackupKeepFile().readReceipt();
+    return receipt ? { readAt: receipt.readAt, daily: receipt.applied.daily, weekly: receipt.applied.weekly, monthly: receipt.applied.monthly } : null;
   }
 
   async createSystemBackup(actor: Record<string, unknown>, request: ICreateSystemBackupRequest = {}): Promise<ISystemBackupMutationResponse> {

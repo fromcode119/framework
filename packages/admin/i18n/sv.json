@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Använd detta när frontendens utseende har ändrats.",
       "aSlugIsRequiredBefore": "En slug för {{targetScope}} krävs före förhandsgranskning.",
       "chooseATarGzSql": "Välj ett säkerhetskopieringsarkiv i formatet .tar.gz, .sql eller .db.",
-      "delete": "Ta bort"
+      "delete": "Ta bort",
+      "backupKeepTitle": "Serverns säkerhetskopior",
+      "backupKeepDaily": "Dagliga kopior",
+      "backupKeepWeekly": "Veckovisa kopior",
+      "backupKeepMonthly": "Månatliga kopior",
+      "backupKeepDescription": "Hur många som sparas innan den äldsta raderas.",
+      "backupKeepAppliedOn": "Säkerhetskopieringen tillämpade senast dessa tal {{when}}: {{daily}} dagliga, {{weekly}} veckovisa, {{monthly}} månatliga.",
+      "backupKeepNotApplied": "Säkerhetskopieringen har ännu inte rapporterat att den tillämpar dessa tal."
     },
     "personalData": {
       "unknownError": "Okänt fel",

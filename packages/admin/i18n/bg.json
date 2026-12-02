@@ -2411,7 +2411,14 @@
       "useThisWhenFrontendPresentation": "Когато е променен външният вид на сайта.",
       "aSlugIsRequiredBefore": "Преди прегледа е нужен идентификатор за {{targetScope}}.",
       "chooseATarGzSql": "Изберете архив .tar.gz, .sql или .db.",
-      "delete": "Изтрий"
+      "delete": "Изтрий",
+      "backupKeepTitle": "Резервни копия на сървъра",
+      "backupKeepDaily": "Дневни копия",
+      "backupKeepWeekly": "Седмични копия",
+      "backupKeepMonthly": "Месечни копия",
+      "backupKeepDescription": "Колко се пазят, преди най-старото да се изтрие.",
+      "backupKeepAppliedOn": "Задачата за копия последно приложи тези числа на {{when}}: {{daily}} дневни, {{weekly}} седмични, {{monthly}} месечни.",
+      "backupKeepNotApplied": "Задачата за копия още не е съобщила, че е приложила тези числа."
     },
     "integrations": {
       "displayNameOptional": "Показвано име (по избор)",

@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "Kasutage seda, kui esikülje välimus muutus.",
       "aSlugIsRequiredBefore": "Enne eelvaadet on vaja sihi {{targetScope}} slugi.",
       "chooseATarGzSql": "Valige .tar.gz-, .sql- või .db-varukoopia arhiiv.",
-      "delete": "Kustuta"
+      "delete": "Kustuta",
+      "backupKeepTitle": "Serveri varukoopiad",
+      "backupKeepDaily": "Päevased koopiad",
+      "backupKeepWeekly": "Nädalased koopiad",
+      "backupKeepMonthly": "Kuised koopiad",
+      "backupKeepDescription": "Mitu koopiat hoitakse, enne kui vanim kustutatakse.",
+      "backupKeepAppliedOn": "Varundustöö rakendas neid numbreid viimati {{when}}: {{daily}} päevast, {{weekly}} nädalast, {{monthly}} kuist.",
+      "backupKeepNotApplied": "Varundustöö ei ole veel teatanud, et rakendab neid numbreid."
     },
     "personalData": {
       "unknownError": "Tundmatu viga",

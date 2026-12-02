@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "जब फ़्रंटएंड प्रस्तुति बदली हो, तब इसका उपयोग करें।",
       "aSlugIsRequiredBefore": "पूर्वावलोकन से पहले {{targetScope}} स्लग आवश्यक है।",
       "chooseATarGzSql": ".tar.gz, .sql, या .db बैकअप आर्काइव चुनें।",
-      "delete": "हटाएँ"
+      "delete": "हटाएँ",
+      "backupKeepTitle": "सर्वर बैकअप प्रतियाँ",
+      "backupKeepDaily": "दैनिक प्रतियाँ",
+      "backupKeepWeekly": "साप्ताहिक प्रतियाँ",
+      "backupKeepMonthly": "मासिक प्रतियाँ",
+      "backupKeepDescription": "सबसे पुरानी प्रति हटाने से पहले कितनी रखी जाती हैं।",
+      "backupKeepAppliedOn": "बैकअप कार्य ने ये संख्याएँ आख़िरी बार {{when}} को लागू कीं: {{daily}} दैनिक, {{weekly}} साप्ताहिक, {{monthly}} मासिक।",
+      "backupKeepNotApplied": "बैकअप कार्य ने अभी तक यह नहीं बताया कि उसने ये संख्याएँ लागू की हैं।"
     },
     "personalData": {
       "unknownError": "अज्ञात त्रुटि",

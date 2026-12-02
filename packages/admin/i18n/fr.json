@@ -3359,7 +3359,14 @@
       "useThisWhenFrontendPresentation": "À utiliser lorsque la présentation du site a changé.",
       "aSlugIsRequiredBefore": "Un slug {{targetScope}} est requis avant l’aperçu.",
       "chooseATarGzSql": "Choisissez une archive de sauvegarde .tar.gz, .sql ou .db.",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "backupKeepTitle": "Copies de sauvegarde du serveur",
+      "backupKeepDaily": "Copies quotidiennes",
+      "backupKeepWeekly": "Copies hebdomadaires",
+      "backupKeepMonthly": "Copies mensuelles",
+      "backupKeepDescription": "Combien sont conservées avant que la plus ancienne soit supprimée.",
+      "backupKeepAppliedOn": "La tâche de sauvegarde a appliqué ces nombres pour la dernière fois le {{when}} : {{daily}} quotidiennes, {{weekly}} hebdomadaires, {{monthly}} mensuelles.",
+      "backupKeepNotApplied": "La tâche de sauvegarde n'a pas encore indiqué qu'elle applique ces nombres."
     },
     "personalData": {
       "unknownError": "Erreur inconnue",
