@@ -23,7 +23,7 @@ export class ComposeContainerBody implements IContainerBodySource {
   private static readonly NOT_ON_A_CONTAINER = new Set(['build', 'depends_on', 'profiles']);
   private static readonly APPLIED = new Set([
     'image', 'command', 'entrypoint', 'user', 'working_dir', 'environment', 'labels', 'volumes', 'ports',
-    'networks', 'network_mode', 'restart', 'logging', 'deploy', 'mem_limit', 'cap_add', 'cap_drop',
+    'networks', 'network_mode', 'restart', 'logging', 'deploy', 'mem_limit', 'memswap_limit', 'cap_add', 'cap_drop',
     'security_opt', 'init', 'runtime', 'read_only', 'privileged', 'tmpfs', 'extra_hosts', 'shm_size', 'stop_signal',
   ]);
 
@@ -84,6 +84,8 @@ export class ComposeContainerBody implements IContainerBodySource {
       NetworkMode: definition.network_mode ? String(definition.network_mode) : firstNetwork ?? 'default',
       ...(definition.logging ? { LogConfig: { Type: String(definition.logging.driver ?? 'json-file'), Config: ComposeFileMerge.keyed(definition.logging.options) } } : {}),
       ...(memory !== undefined ? { Memory: ComposeValueParser.bytes(memory) } : {}),
+      // Memory PLUS swap, so it must not be below `Memory`; compose and Docker enforce that, not this.
+      ...(definition.memswap_limit !== undefined ? { MemorySwap: ComposeValueParser.bytes(definition.memswap_limit) } : {}),
       ...(reservations.memory !== undefined ? { MemoryReservation: ComposeValueParser.bytes(reservations.memory) } : {}),
       ...(limits.cpus !== undefined ? { NanoCpus: Math.round(Number(limits.cpus) * 1e9) } : {}),
       ...(definition.cap_add ? { CapAdd: definition.cap_add.map(String) } : {}),

@@ -20,6 +20,8 @@ export class ContainerDrift {
       ['command', !ContainerDrift.same(desired.Cmd ?? image.Cmd ?? null, config.Cmd ?? null)],
       ['entrypoint', !ContainerDrift.same(desired.Entrypoint ?? image.Entrypoint ?? null, config.Entrypoint ?? null)],
       ['memory limit', Number(want.Memory || 0) !== Number(host.Memory || 0)],
+      // Only when the release sets one: Docker fills in twice the memory for a container that never did.
+      ['memory and swap limit', want.MemorySwap !== undefined && Number(want.MemorySwap) !== Number(host.MemorySwap || 0)],
       // Docker hands the log options back with their keys sorted; compose lists them as written.
       ['logging', Boolean(want.LogConfig) && !ContainerDrift.same(
         { Type: want.LogConfig?.Type, Config: ContainerDrift.sorted(want.LogConfig?.Config ?? {}) },

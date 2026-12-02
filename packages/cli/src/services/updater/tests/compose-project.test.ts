@@ -35,6 +35,16 @@ describe('the repository\'s own compose files, as the updater applies them', () 
     }
   });
 
+  it('gives the frontend 512M of RAM and room for swap, so idle render hosts are paged out instead of evicted', () => {
+    const bodies = new ComposeContainerBody(ComposeProject.load(folderWith('VERSION=v0.2.600\n'), 'atlantis'));
+    const host = bodies.body('frontend', 'atlantis-frontend-1', 1, {}, '/opt/apps/atlantis').body.HostConfig;
+    expect(host.Memory).toBe(512 * 1024 * 1024);
+    expect(host.MemorySwap).toBe(4 * 1024 * 1024 * 1024);
+
+    const tuned = new ComposeContainerBody(ComposeProject.load(folderWith('VERSION=v0.2.600\nFRONTEND_MEMSWAP_LIMIT=6g\n'), 'atlantis'));
+    expect(tuned.body('frontend', 'atlantis-frontend-1', 1, {}, '/opt/apps/atlantis').body.HostConfig.MemorySwap).toBe(6 * 1024 * 1024 * 1024);
+  });
+
   it('resolves images, networks, ports and the sandbox the way compose does', () => {
     const bodies = new ComposeContainerBody(ComposeProject.load(folderWith('VERSION=v0.2.600\n'), 'atlantis'));
 
