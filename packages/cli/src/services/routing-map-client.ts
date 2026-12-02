@@ -12,10 +12,13 @@ export class RoutingMapClient {
   static readonly ENV_TTL = 'GATEWAY_ROUTING_TTL_MS';
   static readonly DEFAULT_TTL_MS = 30_000;
   private static readonly TIMEOUT_MS = 5000;
+  /** How often the watcher looks; it fetches only when there is no map or the map is older than the TTL. */
+  static readonly WATCH_MS = 5_000;
 
   private map: TenantRouteMap | null = null;
   private fetchedAt = 0;
   private inflight: Promise<TenantRouteMap | null> | null = null;
+  private watcher: NodeJS.Timeout | null = null;
 
   constructor(
     private readonly routingUrl: string,
@@ -42,6 +45,29 @@ export class RoutingMapClient {
 
   get ageMs(): number {
     return this.fetchedAt ? Date.now() - this.fetchedAt : -1;
+  }
+
+  /**
+   * Keeps the map current WITHOUT waiting for a request. A gateway that starts before the api answers
+   * holds no map, and every other part that reads it (the edge control channel opens only once the map
+   * says it should) would wait for a visitor's request to fetch one — which an edge that sends nothing to
+   * an unready gateway never provides. Seen on a release: the api came up a minute after the gateway and
+   * the gateway stayed at 0 hosts, with its control port closed, until it was restarted by hand.
+   */
+  watch(intervalMs: number = RoutingMapClient.WATCH_MS): void {
+    if (this.watcher) return;
+    this.watcher = setInterval(() => { void this.keepFresh(); }, intervalMs);
+    this.watcher.unref?.();
+  }
+
+  unwatch(): void {
+    if (this.watcher) clearInterval(this.watcher);
+    this.watcher = null;
+  }
+
+  private keepFresh(): Promise<TenantRouteMap | null> {
+    if (this.map && Date.now() - this.fetchedAt < this.ttlMs) return Promise.resolve(this.map);
+    return this.refresh();
   }
 
   /** The map, refreshing when stale; never throws — a failed refresh keeps the last good map. */
