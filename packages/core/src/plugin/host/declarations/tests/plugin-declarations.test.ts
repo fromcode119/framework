@@ -133,3 +133,17 @@ describe('the same declaration made again', () => {
     expect(registrar.snapshot().map((r) => (r.steps?.[1].args?.[1] as { key: string }).key)).toEqual(['card', 'transfer']);
   });
 });
+
+describe('a capability provider offered by a plugin process', () => {
+  it('is recorded like any declaration, so an api that takes the process over lists it again', async () => {
+    const sent: any[] = [];
+    const registrar = new PluginGuestRegistrar({ request: async (_type: string, payload: unknown) => { sent.push(payload); return true; } } as any);
+    const declarations = new PluginGuestDeclarations((registration) => registrar.send(registration), () => 'handler-1');
+
+    await declarations.declare('capabilities', 'provide', ['workspace-limit', { id: 'tasks', label: 'Tasks' }]);
+
+    expect(PluginDeclarations.isDeclaration('capabilities', 'provide')).toBe(true);
+    expect(registrar.snapshot()).toEqual([{ kind: 'declaration', root: 'context', steps: [{ name: 'capabilities' }, { name: 'provide', args: ['workspace-limit', { id: 'tasks', label: 'Tasks' }] }] }]);
+    expect(sent).toEqual(registrar.snapshot());
+  });
+});
