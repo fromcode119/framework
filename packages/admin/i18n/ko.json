@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "프런트엔드 로캘 선택",
       "localeUrlStrategy": "로캘 URL 방식",
       "chooseLocaleRoutingStyleLocale": "로캘 라우팅 방식을 선택하세요: `?locale=bg`, `/bg/...` 또는 URL에서 로캘 숨기기.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "쿼리 매개변수(?locale=bg)",
       "pathPrefixBg": "경로 접두사(/bg/...)",
       "noLocaleInUrl": "URL에 로캘 없음",

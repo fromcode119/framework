@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "เลือกโลแคลของฟรอนต์เอนด์",
       "localeUrlStrategy": "รูปแบบโลแคลใน URL",
       "chooseLocaleRoutingStyleLocale": "เลือกรูปแบบการกำหนดเส้นทางโลแคล: `?locale=bg`, `/bg/...` หรือซ่อนโลแคลใน URL",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "พารามิเตอร์ Query (?locale=bg)",
       "pathPrefixBg": "คำนำหน้าพาธ (/bg/...)",
       "noLocaleInUrl": "ไม่มีโลแคลใน URL",

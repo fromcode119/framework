@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Pumili ng locale ng frontend",
       "localeUrlStrategy": "Estratehiya ng Locale sa URL",
       "chooseLocaleRoutingStyleLocale": "Piliin ang istilo ng routing ng locale: `?locale=bg`, `/bg/...`, o nakatago ang locale sa URL.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Query Parameter (?locale=bg)",
       "pathPrefixBg": "Prefix ng Path (/bg/...)",
       "noLocaleInUrl": "Walang Locale sa URL",

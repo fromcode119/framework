@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Chọn ngôn ngữ giao diện người dùng",
       "localeUrlStrategy": "Cách thể hiện ngôn ngữ trong URL",
       "chooseLocaleRoutingStyleLocale": "Chọn kiểu định tuyến theo ngôn ngữ: `?locale=bg`, `/bg/...`, hoặc ẩn ngôn ngữ khỏi URL.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Tham số truy vấn (?locale=bg)",
       "pathPrefixBg": "Tiền tố đường dẫn (/bg/...)",
       "noLocaleInUrl": "Không có ngôn ngữ trong URL",
