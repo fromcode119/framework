@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ThemeLocalizedText } from '../theme-localized-text';
+import { ThemeLocalizedText } from '@/lib/theme-localized-text';
 
 describe('ThemeLocalizedText', () => {
   it('shows a plain string as the default-language text only', () => {
