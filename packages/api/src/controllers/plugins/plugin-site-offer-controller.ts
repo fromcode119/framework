@@ -1,32 +1,24 @@
 import { Request, Response } from 'express';
 import { BaseController, CoercionUtils, Logger, PluginManager, PluginOwners, PluginState, PluginTenantStateService, TenantMode } from '@fromcode119/core';
-import { PluginSiteOfferStore } from '@api/controllers/plugins/plugin-site-offer-store';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
 
 /**
- * The plugins a SITE may add to itself: the ones the platform offers.
+ * A site's own uploaded plugins: listing them and switching them on or off for that site.
  *
- * Installing stays the platform's (it puts code on the box every site runs on, and approves what that
- * code may do). What a site may do is switch an OFFERED plugin on or off for itself — reviewed code
- * the platform chose, one shared process for every site that uses it, nothing new on the box.
+ * Which of the platform's plugins a site has is the platform's decision alone (Sites, per site); a site
+ * is never shown a catalogue of the others to pick from.
  */
 export class PluginSiteOfferController extends BaseController {
   private logger = new Logger({ namespace: 'plugin-site-offer' });
-  private readonly store: PluginSiteOfferStore;
 
   constructor(private manager: PluginManager) {
     super();
-    this.store = new PluginSiteOfferStore(manager.db);
   }
 
-  /**
-   * In a site: the offered plugins it can use now (installed and running on the platform), and whether
-   * each is on here. In Platform scope: every offered slug, for the switches on the plugins' pages.
-   */
+  /** In a site: its own uploaded plugins, running or not, and whether each is on here. */
   async offered(req: Request, res: Response) {
     const tenantId = String((req as any).tenantId || '').trim();
-    const slugs = await this.store.list();
-    if (!TenantMode.isEnabled() || !tenantId) return res.json({ offered: slugs });
+    if (!TenantMode.isEnabled() || !tenantId) return res.json({ own: [] });
 
     const enabled = new Set(await this.tenantState().listEnabled(tenantId));
     // Name and description in the console's language, as the installed list shows them.
@@ -41,11 +33,6 @@ export class PluginSiteOfferController extends BaseController {
         enabledHere: enabled.has(plugin.manifest.slug),
       };
     };
-    const plugins = slugs
-      .map((slug) => this.manager.plugins.get(slug))
-      .filter((plugin) => plugin && PluginState.resolve(plugin.state) === PluginState.ACTIVE)
-      .map(describe);
-    // This site's OWN uploads, running or not, so it can switch them and remove them.
     const own = PluginOwners.ownedBy(tenantId)
       .map((slug) => this.manager.plugins.get(slug))
       .filter(Boolean)
@@ -56,32 +43,19 @@ export class PluginSiteOfferController extends BaseController {
         // Placed but waiting for the site admin's approval of what it asks for.
         needsApproval: Boolean(this.manager.consentSummary(plugin!.manifest.slug)?.requiresApproval),
       }));
-    res.json({ plugins, own });
-  }
-
-  /** The platform offering an installed plugin to sites, or no longer offering it. */
-  async setOffer(req: Request, res: Response) {
-    const slug = CoercionUtils.toString(req.params.slug);
-    if (!this.manager.plugins.get(slug)) return res.status(404).json({ error: 'plugin_not_installed', message: `Plugin "${slug}" is not installed on this platform.` });
-    if (PluginOwners.ownerOf(slug)) {
-      return res.status(409).json({ error: 'plugin_owned_by_site', message: `"${slug}" is one site's own plugin and cannot be offered to other sites.` });
-    }
-    const offered = CoercionUtils.toBoolean(req.body?.offered) === true;
-    const next = await this.store.set(slug, offered);
-    res.json({ success: true, offered: next.includes(slug) });
+    res.json({ own });
   }
 
   /**
-   * A site switching an offered plugin on or off for ITSELF. Anything the platform does not offer stays
-   * the platform's to assign, and one that is not running on the platform cannot be switched on here.
+   * A site switching ITS OWN uploaded plugin on or off. Every other plugin is the platform's to assign.
    */
   async setForSite(req: Request, res: Response) {
     const tenantId = String((req as any).tenantId || '').trim();
     if (!TenantMode.isEnabled() || !tenantId) return res.status(400).json({ error: 'site_required', message: 'Choose a site first.' });
     const slug = CoercionUtils.toString(req.params.slug);
     const ownHere = PluginOwners.ownerOf(slug) === tenantId;
-    if (!ownHere && !(await this.store.list()).includes(slug)) {
-      return res.status(403).json({ error: 'plugin_not_offered', message: `"${slug}" is not offered to sites. The platform admin chooses which plugins sites may add.` });
+    if (!ownHere) {
+      return res.status(403).json({ error: 'plugin_not_yours', message: `"${slug}" is not this site's own plugin. The platform admin chooses which plugins a site has.` });
     }
     const plugin = this.manager.plugins.get(slug);
     const enabled = CoercionUtils.toBoolean(req.body?.enabled) === true;

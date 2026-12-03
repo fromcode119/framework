@@ -2,10 +2,10 @@ import { PluginOwners, PluginTenantAccess, SystemConstants, TenantMode } from '@
 import { PluginSiteOfferController } from '@api/controllers/plugins/plugin-site-offer-controller';
 
 /**
- * A site may switch on, for itself, only the plugins the platform OFFERS — reviewed code the platform
- * installed and approved. Everything else stays the platform's to assign.
+ * A site sees and switches only its OWN uploaded plugins. Which platform plugins a site has is the
+ * platform's to assign, so a site is never shown, and can never switch on, the others.
  */
-describe('plugins offered to sites', () => {
+describe('a site\'s own plugins', () => {
   afterEach(() => { TenantMode.reset(); PluginTenantAccess.reset(); PluginOwners.forget('guestbook'); });
   const multiTenant = () => TenantMode.configure({ tenantCount: 2, dialect: 'postgres', isolationSupported: true });
 
@@ -42,101 +42,50 @@ describe('plugins offered to sites', () => {
     return res;
   };
 
-  it('keeps the offered list, and a row it cannot read offers nothing', async () => {
-    multiTenant();
-    const { db, meta } = database();
-    const controller = new PluginSiteOfferController(managerWith(db, { forms: 'active', seo: 'active' }));
-    await controller.setOffer(request(null, 'forms', { offered: true }), response());
-    await controller.setOffer(request(null, 'seo', { offered: true }), response());
-    await controller.setOffer(request(null, 'forms', { offered: false }), response());
-    const res = response();
-    await controller.offered(request(null), res);
-    expect(res.body).toEqual({ offered: ['seo'] });
-
-    meta.set('plugins:offered_to_sites', 'not json');
-    const broken = response();
-    await controller.offered(request(null), broken);
-    expect(broken.body).toEqual({ offered: [] });
-  });
-
-  it('shows a site only offered plugins that run on the platform, and whether each is on there', async () => {
-    multiTenant();
-    const { db, sitePlugins } = database();
-    const controller = new PluginSiteOfferController(managerWith(db, { forms: 'active', seo: 'inactive', gamma: 'active' }));
-    for (const slug of ['forms', 'seo']) await controller.setOffer(request(null, slug, { offered: true }), response());
-    sitePlugins.push({ tenant_id: 'site-a', plugin_slug: 'forms', state: 'active' });
-    const res = response();
-    await controller.offered(request('site-a'), res);
-    expect(res.body.plugins).toEqual([{ slug: 'forms', name: 'FORMS', description: 'forms plugin', version: '1.0.0', enabledHere: true }]);
-  });
-
-  it('lets a site switch an offered plugin on and off for itself only', async () => {
-    multiTenant();
-    const { db, sitePlugins } = database();
-    const controller = new PluginSiteOfferController(managerWith(db, { forms: 'active' }));
-    await controller.setOffer(request(null, 'forms', { offered: true }), response());
-
-    materialized = 0;
-    const on = response();
-    await controller.setForSite(request('site-a', 'forms', { enabled: true }), on);
-    expect(on.body).toEqual({ success: true, enabled: true });
-    // Its default pages are created for the site now, not at the next restart.
-    expect(materialized).toBe(1);
-    expect(sitePlugins).toEqual([expect.objectContaining({ tenant_id: 'site-a', plugin_slug: 'forms', state: 'active' })]);
-
-    await controller.setForSite(request('site-a', 'forms', { enabled: false }), response());
-    expect(sitePlugins[0].state).toBe('inactive');
-    expect(materialized).toBe(1);
-  });
-
-  it('refuses a plugin the platform does not offer, a stopped one, and a request with no site', async () => {
-    multiTenant();
-    const { db, sitePlugins } = database();
-    const controller = new PluginSiteOfferController(managerWith(db, { gamma: 'active', seo: 'inactive' }));
-    await controller.setOffer(request(null, 'seo', { offered: true }), response());
-
-    const notOffered = response();
-    await controller.setForSite(request('site-a', 'gamma', { enabled: true }), notOffered);
-    expect(notOffered.statusCode).toBe(403);
-    const stopped = response();
-    await controller.setForSite(request('site-a', 'seo', { enabled: true }), stopped);
-    expect(stopped.statusCode).toBe(409);
-    const noSite = response();
-    await controller.setForSite(request(null, 'seo', { enabled: true }), noSite);
-    expect(noSite.statusCode).toBe(400);
-    expect(sitePlugins).toEqual([]);
-  });
-
-  it('cannot offer a plugin that is not installed', async () => {
-    multiTenant();
-    const { db } = database();
-    const res = response();
-    await new PluginSiteOfferController(managerWith(db, {})).setOffer(request(null, 'ghost', { offered: true }), res);
-    expect(res.statusCode).toBe(404);
-  });
-
-  it('lists a site\'s own plugins to that site only, and never lets the platform offer one to others', async () => {
+  it('shows a site none of the platform\'s plugins, only its own', async () => {
     multiTenant();
     PluginOwners.record('guestbook', 'site-a');
     const { db } = database();
     const controller = new PluginSiteOfferController(managerWith(db, { guestbook: 'active', forms: 'active' }));
-
-    const offer = response();
-    await controller.setOffer(request(null, 'guestbook', { offered: true }), offer);
-    expect(offer.statusCode).toBe(409);
-
     const mine = response();
     await controller.offered(request('site-a'), mine);
-    expect(mine.body.own.map((plugin: any) => plugin.slug)).toEqual(['guestbook']);
+    expect(mine.body).toEqual({ own: [expect.objectContaining({ slug: 'guestbook', enabledHere: false })] });
     const theirs = response();
     await controller.offered(request('site-b'), theirs);
-    expect(theirs.body.own).toEqual([]);
+    expect(theirs.body).toEqual({ own: [] });
+  });
 
-    const onHere = response();
-    await controller.setForSite(request('site-a', 'guestbook', { enabled: true }), onHere);
-    expect(onHere.body).toEqual({ success: true, enabled: true });
-    const onThere = response();
-    await controller.setForSite(request('site-b', 'guestbook', { enabled: true }), onThere);
-    expect(onThere.statusCode).toBe(403);
+  it('lets a site switch its own plugin on and off, for itself only', async () => {
+    multiTenant();
+    PluginOwners.record('guestbook', 'site-a');
+    const { db, sitePlugins } = database();
+    const controller = new PluginSiteOfferController(managerWith(db, { guestbook: 'active' }));
+
+    materialized = 0;
+    const on = response();
+    await controller.setForSite(request('site-a', 'guestbook', { enabled: true }), on);
+    expect(on.body).toEqual({ success: true, enabled: true });
+    expect(materialized).toBe(1);
+    expect(sitePlugins).toEqual([expect.objectContaining({ tenant_id: 'site-a', plugin_slug: 'guestbook', state: 'active' })]);
+
+    await controller.setForSite(request('site-a', 'guestbook', { enabled: false }), response());
+    expect(sitePlugins[0].state).toBe('inactive');
+
+    const other = response();
+    await controller.setForSite(request('site-b', 'guestbook', { enabled: true }), other);
+    expect(other.statusCode).toBe(403);
+  });
+
+  it('refuses a platform plugin, and a request with no site', async () => {
+    multiTenant();
+    const { db, sitePlugins } = database();
+    const controller = new PluginSiteOfferController(managerWith(db, { forms: 'active' }));
+    const platformPlugin = response();
+    await controller.setForSite(request('site-a', 'forms', { enabled: true }), platformPlugin);
+    expect(platformPlugin.statusCode).toBe(403);
+    const noSite = response();
+    await controller.setForSite(request(null, 'forms', { enabled: true }), noSite);
+    expect(noSite.statusCode).toBe(400);
+    expect(sitePlugins).toEqual([]);
   });
 });

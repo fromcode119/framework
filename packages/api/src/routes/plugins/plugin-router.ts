@@ -82,10 +82,9 @@ export class PluginRouter extends BaseRouter {
     // installing a plugin puts code on the container every customer shares. Per-site plugin install
     // is not merely ungated work: it cannot be safe until the privileged spawner is on the box, since
     // the default launcher does not isolate identity.
-    // What the platform offers to sites: read by any admin (a site sees what it may add), offered by the
-    // platform, and switched on or off by a site for ITSELF — only ever an offered, running plugin.
+    // A site's own uploaded plugins, and switching one of them on or off for itself. Which platform plugins a
+    // site has is decided in Platform scope only.
     this.get(RouteConstants.SEGMENTS.PLUGINS_OFFERED, this.auth.guard(['admin']), this.siteOfferController.offered);
-    this.post(RouteConstants.SEGMENTS.PLUGINS_SLUG_OFFER, this.auth.guard(['admin']), platform, this.siteOfferController.setOffer);
     this.post(RouteConstants.SEGMENTS.PLUGINS_SLUG_SITE, this.auth.guard(['admin']), this.siteOfferController.setForSite);
     // A site's OWN plugins: admin only — the installer refuses unless the platform turned uploads on,
     // the server isolates plugin identity, and the package passes the site policy.
