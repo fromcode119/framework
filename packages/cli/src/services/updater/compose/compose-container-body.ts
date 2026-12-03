@@ -39,7 +39,7 @@ export class ComposeContainerBody implements IContainerBodySource {
    * to SHIPPED in a later change; the test over the repository's compose files refuses a compose key that
    * is only listed here.
    */
-  static readonly NEW = new Set<string>([]);
+  static readonly NEW = new Set<string>(['sysctls']);
   private static readonly APPLIED = new Set([...ComposeContainerBody.SHIPPED, ...ComposeContainerBody.NEW]);
 
   constructor(readonly project: ComposeProject) {}
@@ -112,6 +112,7 @@ export class ComposeContainerBody implements IContainerBodySource {
       ...(definition.privileged !== undefined ? { Privileged: Boolean(definition.privileged) } : {}),
       ...(definition.tmpfs ? { Tmpfs: Object.fromEntries([definition.tmpfs].flat().map((entry: string) => { const [target, options = ''] = String(entry).split(':'); return [target, options]; })) } : {}),
       ...(definition.extra_hosts ? { ExtraHosts: Object.entries(ComposeFileMerge.keyed(definition.extra_hosts)).map(([host, ip]) => ip === null ? host : `${host}:${ip}`) } : {}),
+      ...(definition.sysctls ? { Sysctls: Object.fromEntries(Object.entries(ComposeFileMerge.keyed(definition.sysctls)).map(([name, value]) => [name, String(value)])) } : {}),
       ...(definition.shm_size !== undefined ? { ShmSize: ComposeValueParser.bytes(definition.shm_size) } : {}),
     };
   }
