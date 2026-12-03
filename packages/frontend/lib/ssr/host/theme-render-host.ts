@@ -25,10 +25,15 @@ export class ThemeRenderHost {
   private static readonly BOOT_TIMEOUT_MS = 120_000;
   /**
    * Keeps a resident process small. A small theme's process measured 41 MB private by default and 22 MB
-   * with these: the young generation is capped at 1 MB (default 16) and V8 runs no background threads,
-   * which a synchronous render never used. The heap ceiling is separate (`ssrRenderMemoryMb`).
+   * with the first two: the young generation is capped at 1 MB (default 16) and V8 runs no background
+   * threads, which a synchronous render never used. The heap ceiling is separate (`ssrRenderMemoryMb`).
+   *
+   * `--jitless` keeps compiled machine code out of the process: a real theme rendering pages sat at 90 MB
+   * after 400 renders by default and at 70 MB with it, for about 5 ms more on an uncached page. And
+   * `--expose-gc` lets the guest give its garbage back (`ThemeRenderGuestMemory`), which with a 1 MB young
+   * generation would otherwise wait in the old generation until V8 chose to collect.
    */
-  private static readonly LEAN_ARGS = ['--max-semi-space-size=1', '--single-threaded'];
+  private static readonly LEAN_ARGS = ['--max-semi-space-size=1', '--single-threaded', '--jitless', '--expose-gc'];
   static readonly GUEST_MAIN = path.join('dist-host', 'theme-render-guest-main.cjs');
 
   private guest: IGuestProcess | null = null;
