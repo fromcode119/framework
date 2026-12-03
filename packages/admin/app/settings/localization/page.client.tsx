@@ -96,6 +96,8 @@ export class LocalizationSettingsPage extends LocalizationSettingsPageActions {
             setFrontendDefaultLocale={this.setFrontendDefaultLocale}
             localeUrlStrategy={this.localeUrlStrategy}
             setLocaleUrlStrategy={this.setLocaleUrlStrategy}
+            defaultLocaleOnlyPaths={this.defaultLocaleOnlyPaths}
+            setDefaultLocaleOnlyPaths={this.setDefaultLocaleOnlyPaths}
           />
 
           <MeasurementSystemCard

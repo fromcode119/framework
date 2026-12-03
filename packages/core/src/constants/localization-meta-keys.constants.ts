@@ -13,6 +13,8 @@ export class LocalizationMetaKeys {
     ADMIN_DEFAULT_LOCALE: 'admin_default_locale',
     FRONTEND_DEFAULT_LOCALE: 'frontend_default_locale',
     LOCALE_URL_STRATEGY: 'locale_url_strategy',
+    // Path prefixes (`/blog`) published in the default language only — see `DefaultLocaleOnlyPaths`.
+    DEFAULT_LOCALE_ONLY_PATHS: 'default_locale_only_paths',
     // Platform-wide measurement system (metric cm/kg | imperial in/lb). A regional format like locale —
     // domain plugins read it for their own units; the framework stays domain-agnostic.
     MEASUREMENT_SYSTEM: 'measurement_system',

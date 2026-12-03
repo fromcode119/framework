@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Selecteer frontend-landinstelling",
       "localeUrlStrategy": "URL-strategie voor landinstelling",
       "chooseLocaleRoutingStyleLocale": "Kies hoe de landinstelling in de URL staat: `?locale=bg`, `/bg/...` of verborgen in de URL.",
+      "defaultLocaleOnlyPaths": "Paden alleen in de standaardtaal",
+      "defaultLocaleOnlyPathsDescription": "Padvoorvoegsels die alleen in de standaardtaal bestaan, bijvoorbeeld `/blog`. Een pagina onder een vermeld voorvoegsel krijgt geen taalalternatieven (hreflang) en staat maar één keer in de sitemap. Het canonieke adres blijft dat van de standaardtaal, en een verzoek met taalvoorvoegsel (`/nl/blog/...`) wordt permanent doorgestuurd naar het adres in de standaardtaal. `/blog` omvat `/blog` en alles eronder, niet `/blogger`. Laat leeg als elke pagina in elke ingeschakelde taal wordt gepubliceerd.",
       "queryParameterLocaleBg": "Queryparameter (?locale=bg)",
       "pathPrefixBg": "Padvoorvoegsel (/bg/...)",
       "noLocaleInUrl": "Geen landinstelling in URL",

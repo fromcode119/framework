@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Ön yüz yerel ayarını seçin",
       "localeUrlStrategy": "Yerel Ayar URL Stratejisi",
       "chooseLocaleRoutingStyleLocale": "Yerel ayar yönlendirme stilini seçin: `?locale=bg`, `/bg/...` veya URL'de gizli yerel ayar.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Sorgu Parametresi (?locale=bg)",
       "pathPrefixBg": "Yol Öneki (/bg/...)",
       "noLocaleInUrl": "URL'de Yerel Ayar Yok",

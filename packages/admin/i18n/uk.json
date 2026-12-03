@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Виберіть локаль фронтенду",
       "localeUrlStrategy": "Стратегія локалі в URL",
       "chooseLocaleRoutingStyleLocale": "Виберіть спосіб маршрутизації локалі: `?locale=bg`, `/bg/...` або локаль, прихована в URL.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Параметр запиту (?locale=bg)",
       "pathPrefixBg": "Префікс шляху (/bg/...)",
       "noLocaleInUrl": "Без локалі в URL",

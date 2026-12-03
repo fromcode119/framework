@@ -5,7 +5,8 @@ import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { Select } from '@/components/ui/view/select.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
-import { LocaleUrlStrategy } from '@fromcode119/core/client';
+import { DefaultLocaleOnlyPaths, LocaleUrlStrategy } from '@fromcode119/core/client';
+import { ChipInputField } from '@/components/ui/view/chip-input-field.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class LocaleTargetsCard extends PureReactor {
@@ -19,10 +20,17 @@ export class LocaleTargetsCard extends PureReactor {
   @prop declare setFrontendDefaultLocale: (value: string) => void;
   @prop declare localeUrlStrategy: LocaleUrlStrategy;
   @prop declare setLocaleUrlStrategy: Dispatch<SetStateAction<LocaleUrlStrategy>>;
+  @prop declare defaultLocaleOnlyPaths: string;
+  @prop declare setDefaultLocaleOnlyPaths: (value: string) => void;
 
   @bound
   protected onLocaleUrlStrategyChange(value: string): void {
     this.setLocaleUrlStrategy(LocaleUrlStrategy.resolve(value));
+  }
+
+  @bound
+  protected onDefaultLocaleOnlyPathsChange(next: string[]): void {
+    this.setDefaultLocaleOnlyPaths(DefaultLocaleOnlyPaths.parse(next.join(',')).join(','));
   }
 
   render(): ReactNode {
@@ -93,6 +101,18 @@ export class LocaleTargetsCard extends PureReactor {
             searchable={false}
             theme={this.theme}
             className="fc-settings-short"
+          />
+        </SettingRow>
+
+        <SettingRow
+          theme={this.theme}
+          title={AdminI18n.t('settings.localization.defaultLocaleOnlyPaths')}
+          description={AdminI18n.t('settings.localization.defaultLocaleOnlyPathsDescription')}
+        >
+          <ChipInputField
+            value={DefaultLocaleOnlyPaths.parse(this.defaultLocaleOnlyPaths)}
+            onChange={this.onDefaultLocaleOnlyPathsChange}
+            field={{ admin: { placeholder: '/blog' } }}
           />
         </SettingRow>
       </Card>

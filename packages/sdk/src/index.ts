@@ -95,7 +95,7 @@ export { PublicAssetUrlUtils } from '@fromcode119/core/client';
 // the framework ask `EditorSessionParams.isEditorSession()` instead of keeping a list of their own.
 export { EditorSessionParams } from '@fromcode119/core/client';
 export { ApiVersionUtils } from '@fromcode119/core/client';
-export { LocalizationUtils } from '@fromcode119/core/client';
+export { LocalizationUtils, DefaultLocaleOnlyPaths } from '@fromcode119/core/client';
 export type { INormalizeLocaleOptions, IResolveAnyStringOptions } from '@fromcode119/core/client';
 export { CollectionUtils } from '@fromcode119/core/client';
 export { EntityDefinitionUtils } from '@fromcode119/core/client';

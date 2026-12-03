@@ -16,6 +16,7 @@ import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 import { AccountRouteGuard } from '@/lib/account-route-guard';
+import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 
 export class DynamicContentPageRoute {
   /**
@@ -122,6 +123,9 @@ export class DynamicContentPageRoute {
     // component had mounted and asked. Matched on the locale-stripped path, returned to the path the
     // visitor actually typed. A no-op everywhere outside `/account`.
     await AccountRouteGuard.enforce(`/${slug}`, `/${slugArray.join('/')}`);
+    // A path the operator publishes in the default language only has no `/<locale>/` twin: the language
+    // prefix is dropped by a permanent redirect rather than serving the fallback copy under a second address.
+    if (pathLocale && slug && await LocaleAlternateLinks.isDefaultLocaleOnly(`/${slug}`)) permanentRedirect(`/${slug}`);
     const locale = await DynamicPageResolver.resolveLocale(resolvedSearchParams, pathLocale, routingConfig.strategy);
     const fallbackLocale = LocalizationUtils.normalizeLocaleCode(QueryParamUtils.readSearchValue(resolvedSearchParams, 'fallback_locale'));
     if (!slug) {

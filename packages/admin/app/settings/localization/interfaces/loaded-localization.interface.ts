@@ -7,6 +7,8 @@ export interface ILoadedLocalization {
   adminDefaultLocale: string;
   frontendDefaultLocale: string;
   localeUrlStrategy: LocaleUrlStrategy;
+  /** The stored `default_locale_only_paths` value ('' when none are listed). */
+  defaultLocaleOnlyPaths: string;
   measurementSystem: MeasurementSystem;
   /** The stored platform country (ISO alpha-2), '' when not set. */
   country: string;

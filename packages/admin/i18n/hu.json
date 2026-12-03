@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Frontend területi beállításának kiválasztása",
       "localeUrlStrategy": "Területi beállítás az URL-ben",
       "chooseLocaleRoutingStyleLocale": "Válassza ki a nyelv szerinti útválasztás módját: `?locale=bg`, `/bg/...`, vagy a nyelv elrejtése az URL-ben.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Lekérdezési paraméter (?locale=bg)",
       "pathPrefixBg": "Útvonal-előtag (/bg/...)",
       "noLocaleInUrl": "Nincs nyelv az URL-ben",

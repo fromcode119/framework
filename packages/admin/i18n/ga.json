@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Roghnaigh logchaighdeán an tosaigh",
       "localeUrlStrategy": "Straitéis URL an Logchaighdeáin",
       "chooseLocaleRoutingStyleLocale": "Roghnaigh stíl ródaithe an logchaighdeáin: `?locale=bg`, `/bg/...`, nó logchaighdeán i bhfolach sa URL.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Paraiméadar Iarratais (?locale=bg)",
       "pathPrefixBg": "Réimír Chosáin (/bg/...)",
       "noLocaleInUrl": "Gan Logchaighdeán sa URL",

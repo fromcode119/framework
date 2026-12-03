@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Frontend-Gebietsschema auswählen",
       "localeUrlStrategy": "URL-Strategie für Gebietsschemas",
       "chooseLocaleRoutingStyleLocale": "Wählen Sie die Art des Sprach-Routings: `?locale=bg`, `/bg/...` oder Gebietsschema nicht in der URL.",
+      "defaultLocaleOnlyPaths": "Nur in der Standardsprache veröffentlichte Pfade",
+      "defaultLocaleOnlyPathsDescription": "Pfadpräfixe, die nur in der Standardsprache existieren, z. B. `/blog`. Eine Seite unter einem aufgeführten Präfix erhält keine Sprachalternativen (hreflang) und steht nur einmal in der Sitemap. Ihre kanonische Adresse bleibt die der Standardsprache, und eine Anfrage mit Sprachpräfix (`/nl/blog/...`) wird dauerhaft auf die Adresse der Standardsprache umgeleitet. `/blog` umfasst `/blog` und alles darunter, nicht `/blogger`. Leer lassen, wenn jede Seite in jeder aktivierten Sprache veröffentlicht wird.",
       "queryParameterLocaleBg": "Abfrageparameter (?locale=bg)",
       "pathPrefixBg": "Pfadpräfix (/bg/...)",
       "noLocaleInUrl": "Kein Gebietsschema in der URL",

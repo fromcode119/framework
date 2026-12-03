@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "选择前台区域设置",
       "localeUrlStrategy": "区域设置 URL 策略",
       "chooseLocaleRoutingStyleLocale": "选择区域设置路由方式：`?locale=bg`、`/bg/...`，或在 URL 中隐藏区域设置。",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "查询参数（?locale=bg）",
       "pathPrefixBg": "路径前缀（/bg/...）",
       "noLocaleInUrl": "URL 中不含区域设置",

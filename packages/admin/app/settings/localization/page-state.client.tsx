@@ -32,6 +32,8 @@ export abstract class LocalizationSettingsPageState extends AdminComponent {
   @state adminDefaultLocale = '';
   @state frontendDefaultLocale = '';
   @state localeUrlStrategy: LocaleUrlStrategy = LocaleUrlStrategy.QUERY;
+  /** Path prefixes published in the default language only, comma-separated; '' = none. */
+  @state defaultLocaleOnlyPaths = '';
   @state measurementSystem: MeasurementSystem = MeasurementSystem.METRIC;
   /** The platform country; '' = derive from the frontend language. */
   @state country = '';
@@ -44,7 +46,7 @@ export abstract class LocalizationSettingsPageState extends AdminComponent {
   /** The keys `LocalizationSettingsIo.save` PUTs — the one list this page's scope is judged on. */
   protected static readonly KEYS = [
     'localization_locales', 'enabled_locales', 'default_locale', 'admin_default_locale',
-    'frontend_default_locale', 'locale_url_strategy', 'measurement_system', 'country',
+    'frontend_default_locale', 'locale_url_strategy', 'default_locale_only_paths', 'measurement_system', 'country',
   ] as const;
 
   protected get localeSelectOptions(): { value: string; label: string }[] {
@@ -101,6 +103,11 @@ export abstract class LocalizationSettingsPageState extends AdminComponent {
     this.localeUrlStrategy = typeof update === 'function'
       ? (update as (prev: LocaleUrlStrategy) => LocaleUrlStrategy)(this.localeUrlStrategy)
       : update;
+  }
+
+  @bound
+  setDefaultLocaleOnlyPaths(value: string): void {
+    this.defaultLocaleOnlyPaths = value;
   }
 
   @bound

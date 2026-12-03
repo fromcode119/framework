@@ -2830,6 +2830,8 @@
       "selectFrontendLocale": "Pilih lokal frontend",
       "localeUrlStrategy": "Strategi URL Lokal",
       "chooseLocaleRoutingStyleLocale": "Pilih gaya routing lokal: `?locale=bg`, `/bg/...`, atau lokal disembunyikan dari URL.",
+      "defaultLocaleOnlyPaths": "Default-language-only paths",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
       "queryParameterLocaleBg": "Parameter Kueri (?locale=bg)",
       "pathPrefixBg": "Awalan Path (/bg/...)",
       "noLocaleInUrl": "Tanpa Lokal di URL",

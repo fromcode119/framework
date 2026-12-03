@@ -4,6 +4,7 @@ import { IDatabaseManager } from '@fromcode119/database';
 export class PublicFrontendSettingsService {
   private static readonly PUBLIC_KEYS = new Set<string>([
     SystemConstants.META_KEY.LOCALE_URL_STRATEGY,
+    SystemConstants.META_KEY.DEFAULT_LOCALE_ONLY_PATHS,
     SystemConstants.META_KEY.ENABLED_LOCALES,
     SystemConstants.META_KEY.LOCALIZATION_LOCALES,
     SystemConstants.META_KEY.DEFAULT_LOCALE,

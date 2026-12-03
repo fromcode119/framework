@@ -7,6 +7,7 @@ import { HomePageResolver } from '@/app/home-page-resolver';
 import { QueryParamUtils } from '@/lib/query-param-utils';
 import { AccountRouteGuard } from '@/lib/account-route-guard';
 import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
+import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
 import { DocumentMarkupRenderer } from '@/lib/document/document-markup-renderer';
@@ -58,6 +59,9 @@ export class StorefrontDocumentRenderer {
     const { pathLocale, segments } = StorefrontDocumentRenderer.stripPathLocale(request.segments, routingConfig.strategy, routingConfig.enabledLocales);
     if (RouteSegmentUtils.shouldBypassDynamicRouting(segments)) notFound();
     const slug = segments.join('/').trim();
+    // A path the operator publishes in the default language only has no `/<locale>/` twin: the language
+    // prefix is dropped by a permanent redirect rather than serving the fallback copy under a second address.
+    if (pathLocale && slug && await LocaleAlternateLinks.isDefaultLocaleOnly(`/${slug}`)) permanentRedirect(`/${slug}`);
     await timing.measure('session', AccountRouteGuard.enforce(`/${slug}`, request.pathname));
     // One language for the whole document, the one its address names: `<html lang>`, the theme's render
     // and the translations must be the locale the content was resolved in.
