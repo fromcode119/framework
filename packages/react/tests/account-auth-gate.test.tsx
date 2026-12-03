@@ -56,6 +56,31 @@ describe('AccountAuthGate across the runtime remount', () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
+  it('opens the workspace console of a site that sold the person one instead of the account front page', async () => {
+    const assign = vi.fn();
+    vi.stubGlobal('location', { ...window.location, pathname: '/account', search: '', replace, assign });
+    const url = 'https://mine.example.test/api/v1/auth/workspace-console/enter?token=k';
+    const api = { get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url })) };
+    render(inRuntime(api));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(url));
+    expect(screen.queryByText('Orders')).toBeNull();
+  });
+
+  it('keeps the account when the site sold no workspace, and every other account page whatever it sold', async () => {
+    const assign = vi.fn();
+    vi.stubGlobal('location', { ...window.location, pathname: '/account', search: '', replace, assign });
+    render(inRuntime({ get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url: '' })) }));
+    await screen.findByText('Orders');
+    expect(assign).not.toHaveBeenCalled();
+    vi.stubGlobal('location', { ...window.location, pathname: '/account/subscription', search: '', replace, assign });
+    const api = { get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url: 'https://x.test/enter' })) };
+    render(inRuntime(api));
+    await waitFor(() => expect(api.get).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(api.post).not.toHaveBeenCalled();
+    expect(assign).not.toHaveBeenCalled();
+  });
+
   it('still sends a confirmed guest to sign in', async () => {
     const api = { get: vi.fn(async () => { throw Object.assign(new Error('401'), { statusCode: 401 }); }) };
     render(inRuntime(api));
