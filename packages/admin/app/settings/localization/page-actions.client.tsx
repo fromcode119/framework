@@ -1,5 +1,6 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { bound } from '@fromcode119/react-class-components';
+import { DefaultLocaleOnlyPaths } from '@fromcode119/core/client';
 import { ContextBridge } from '@fromcode119/react';
 import { LocalizationSettingsIo } from '@/app/settings/localization/localization-settings-io';
 import { LocalizationSettingsPageState } from '@/app/settings/localization/page-state.client';
@@ -20,6 +21,7 @@ export abstract class LocalizationSettingsPageActions extends LocalizationSettin
       adminDefaultLocale: this.adminDefaultLocale,
       frontendDefaultLocale: this.frontendDefaultLocale,
       localeUrlStrategy: this.localeUrlStrategy,
+      defaultLocaleOnlyPaths: this.defaultLocaleOnlyPaths,
       measurementSystem: this.measurementSystem,
       country: this.country,
     };
@@ -48,6 +50,7 @@ export abstract class LocalizationSettingsPageActions extends LocalizationSettin
     this.adminDefaultLocale = form.adminDefaultLocale;
     this.frontendDefaultLocale = form.frontendDefaultLocale;
     this.localeUrlStrategy = form.localeUrlStrategy;
+    this.defaultLocaleOnlyPaths = form.defaultLocaleOnlyPaths;
     this.measurementSystem = form.measurementSystem;
     this.country = form.country;
   }
@@ -61,6 +64,7 @@ export abstract class LocalizationSettingsPageActions extends LocalizationSettin
       this.adminDefaultLocale = loaded.adminDefaultLocale;
       this.frontendDefaultLocale = loaded.frontendDefaultLocale;
       this.localeUrlStrategy = loaded.localeUrlStrategy;
+      this.defaultLocaleOnlyPaths = loaded.defaultLocaleOnlyPaths;
       this.measurementSystem = loaded.measurementSystem;
       this.country = loaded.country;
       this.rememberLoaded();
@@ -149,6 +153,7 @@ export abstract class LocalizationSettingsPageActions extends LocalizationSettin
         this.localeUrlStrategy,
         this.measurementSystem,
         this.country,
+        this.defaultLocaleOnlyPaths,
       );
 
       this.locales = saved.cleaned;
@@ -167,6 +172,7 @@ export abstract class LocalizationSettingsPageActions extends LocalizationSettin
         // so `settings.locale_url_strategy === 'path'` against a member object is permanently false and
         // an Enum reaching JSX renders as `[object Object]`.
         locale_url_strategy: this.localeUrlStrategy.value,
+        default_locale_only_paths: DefaultLocaleOnlyPaths.parse(this.defaultLocaleOnlyPaths).join(','),
         measurement_system: this.measurementSystem.value,
         country: this.country
       });

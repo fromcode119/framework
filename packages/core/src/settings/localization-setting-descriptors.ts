@@ -39,6 +39,8 @@ export class LocalizationSettingDescriptors {
       scope: SettingScope.SITE, writable: true, exposed: true, members: true,
       seed: { value: 'query', description: "Locale URL strategy.", group: "Localization" },
     },
+    // Not seeded: blank is a real answer (every page exists in every enabled language).
+    [SystemConstants.META_KEY.DEFAULT_LOCALE_ONLY_PATHS]: { scope: SettingScope.SITE, writable: true, exposed: true, members: true },
     // Not seeded: blank is a real answer (derive from the frontend language), and a seeded country would
     // be exactly the invented default every module used to hardcode.
     [SystemConstants.META_KEY.COUNTRY]: { scope: SettingScope.SITE, writable: true, exposed: true, members: true },

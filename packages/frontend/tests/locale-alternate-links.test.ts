@@ -32,6 +32,7 @@ describe('LocaleAlternateLinks.canonical', () => {
   const site = (strategy: LocaleUrlStrategy) => {
     vi.spyOn(DynamicPageResolver, 'getLocaleRoutingConfig').mockResolvedValue({ strategy, enabledLocales: new Set(['en', 'bg']) });
     vi.spyOn(FrontendLocaleService, 'readDefaultLocale').mockResolvedValue('en');
+    vi.spyOn(DynamicPageResolver, 'readSettingValue').mockResolvedValue('');
   };
 
   it('names the page in the language it is read in', async () => {
@@ -44,5 +45,32 @@ describe('LocaleAlternateLinks.canonical', () => {
     site(LocaleUrlStrategy.PATH);
     expect(await LocaleAlternateLinks.canonical('https://shop.example/terms', 'en')).toBe('https://shop.example/terms');
     expect(await LocaleAlternateLinks.canonical('https://shop.example/bg/terms', 'bg')).toBe('https://shop.example/bg/terms');
+  });
+});
+
+describe('paths published in the default language only', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+  const site = (strategy: LocaleUrlStrategy, onlyPaths: string) => {
+    vi.spyOn(DynamicPageResolver, 'getLocaleRoutingConfig').mockResolvedValue({ strategy, enabledLocales: new Set(['en', 'nl']) });
+    vi.spyOn(FrontendLocaleService, 'readDefaultLocale').mockResolvedValue('en');
+    vi.spyOn(DynamicPageResolver, 'readSettingValue').mockResolvedValue(onlyPaths);
+  };
+
+  it.each([LocaleUrlStrategy.PATH, LocaleUrlStrategy.QUERY])('gives a listed path no alternates and keeps its canonical (%s)', async (strategy) => {
+    site(strategy, '/blog');
+    expect(await LocaleAlternateLinks.build('/blog/post', 'https://shop.example/blog/post')).toBeUndefined();
+    expect(await LocaleAlternateLinks.canonical('https://shop.example/blog/post', 'nl')).toBe('https://shop.example/blog/post');
+  });
+
+  it('keeps alternates for a path outside the prefix, including /blogger', async () => {
+    site(LocaleUrlStrategy.PATH, '/blog');
+    expect(await LocaleAlternateLinks.build('/blogger', 'https://shop.example/blogger')).toMatchObject({ nl: 'https://shop.example/nl/blogger' });
+    expect(await LocaleAlternateLinks.canonical('https://shop.example/blogger', 'nl')).toBe('https://shop.example/nl/blogger');
+  });
+
+  it('changes nothing while the setting is empty', async () => {
+    site(LocaleUrlStrategy.PATH, '');
+    expect(await LocaleAlternateLinks.build('/blog/post', 'https://shop.example/blog/post')).toMatchObject({ nl: 'https://shop.example/nl/blog/post' });
+    expect(await LocaleAlternateLinks.isDefaultLocaleOnly('/blog/post')).toBe(false);
   });
 });
