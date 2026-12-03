@@ -2,7 +2,7 @@ import { AuthControllerConsoleHandoff } from '@api/controllers/auth/auth-control
 
 /**
  * An existing account that signed up before the site sold workspaces gets its workspace when it opens the
- * console, once, and only when it is a customer with a proved email.
+ * console, once, and only when it is a account that administers nothing, with a proved email.
  */
 function controller(user: any, offered: boolean, verified = true) {
   const owed = {
@@ -12,7 +12,11 @@ function controller(user: any, offered: boolean, verified = true) {
   };
   const c: any = Object.create(AuthControllerConsoleHandoff.prototype);
   c.pendingWorkspaces = owed;
-  c.db = { findOne: async () => user, find: async () => [], withPlatformAdmin: (fn: () => unknown) => fn() };
+  c.db = {
+    findOne: async () => user,
+    find: async () => (user?.roles?.includes('admin') ? [{ tenant_id: 'site-1', user_id: '9', roles: '["admin"]', state: 'active' }] : []),
+    withPlatformAdmin: (fn: () => unknown) => fn(),
+  };
   c.isAnonymousAccount = async () => false;
   c.isValidEmail = () => true;
   c.normalizeEmail = (e: string) => e;
@@ -23,8 +27,8 @@ function controller(user: any, offered: boolean, verified = true) {
 const call = (c: any) => c.settleOwedWorkspace({}, 'site-1', '9');
 
 describe('settleOwedWorkspace', () => {
-  it('creates the workspace for a verified customer on a site that sells one', async () => {
-    const { c, owed } = controller({ id: 9, email: 'a@b.test', roles: ['customer'], firstName: 'Meta', lastName: 'Reviewer' }, true);
+  it('creates the workspace for a verified non-operator account (any role) on a site that sells one', async () => {
+    const { c, owed } = controller({ id: 9, email: 'a@b.test', roles: ['comment-replies-reviewer'], firstName: 'Meta', lastName: 'Reviewer' }, true);
     expect(await call(c)).toBe(true);
     expect(owed.remember).toHaveBeenCalledWith('9', 'site-1', 'Meta Reviewer');
   });

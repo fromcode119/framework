@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
+import { ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, TenantMembershipService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
@@ -46,14 +46,16 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
   /**
    * An account made before the site sold workspaces, or one whose creation failed, still owes the person
    * the workspace sign-up would have given them. It is created the same way sign-up creates it, once,
-   * and only for a customer with a proved email: staff and operators opening the account page get nothing.
+   * and only for an account that administers nothing, with a proved email.
    */
   private async settleOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {
     const owed = this.pendingWorkspaces;
     if (!owed || !(await owed.offerFor(site)).enabled) return false;
     const user: any = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) });
-    const roles: string[] = Array.isArray(user?.roles) ? user.roles.map((role: unknown) => CoercionUtils.toString(role)) : [];
-    if (!user || roles.length === 0 || roles.some((role) => role !== 'customer')) return false;
+    if (!user) return false;
+    // An operator (of the platform or of any site) opening the account page is not buying anything.
+    const memberships = new TenantMembershipService(this.db);
+    if (await memberships.isPlatformAdminAccount(userId) || await memberships.administersAnyTenant(userId)) return false;
     // Same standard as a sign-in: an account with an unproved address is refused; a legacy one with no
     // record of it is treated as proved, exactly as `login` treats it.
     if (await this.requiresEmailVerification(user.id)) return false;
