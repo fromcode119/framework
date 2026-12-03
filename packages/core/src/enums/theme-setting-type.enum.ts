@@ -8,6 +8,8 @@ export class ThemeSettingType extends Enum {
   static readonly SELECT = new ThemeSettingType('select');
   static readonly FONT = new ThemeSettingType('font');
   static readonly IMAGE = new ThemeSettingType('image');
+  /** One text per enabled language, stored as a JSON locale map `{"en":"…","nl":"…"}` in the string variable; a plain string is the default-language value. */
+  static readonly LOCALIZED_TEXT = new ThemeSettingType('localizedText');
 
   private constructor(value: string) {
     super(value);
