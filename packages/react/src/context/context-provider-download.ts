@@ -8,7 +8,14 @@ import type { IApiDownloadOptions } from '@fromcode119/core/client';
  */
 export class ContextProviderDownload {
   static async run(url: string, clientType: ClientType, options: IApiDownloadOptions = {}): Promise<void> {
-    const target = await BrowserFileDownload.target(options.filename || 'download');
+    let target: Awaited<ReturnType<typeof BrowserFileDownload.target>>;
+    try {
+      target = await BrowserFileDownload.target(options.filename || 'download');
+    } catch (error) {
+      // Closing the save dialog is the user declining the download, not a failure: no request, no error.
+      if ((error as { name?: string } | null)?.name === 'AbortError') return;
+      throw error;
+    }
     const response = await fetch(url, { credentials: 'include', headers: { 'X-Framework-Client': clientType.value } });
     if (!response.ok) {
       await target?.writable.abort().catch(() => undefined);
