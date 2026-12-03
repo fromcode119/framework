@@ -4,6 +4,7 @@ import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 
 /**
@@ -29,7 +30,10 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     // Only a person signed in in the browser: an API key must not turn into a console session.
     if ((req as any).user?.isApiKey) return res.status(403).json({ error: 'Forbidden' });
     if (!site || !userId) return res.json({ url: '' });
-    const [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+    let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+    if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
+      [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+    }
     if (!workspaceId) return res.json({ url: '' });
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
     const host = CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
@@ -37,6 +41,29 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const token = await new WorkspaceConsoleHandoff(this.db).issue(userId, workspaceId, site);
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
     return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}` });
+  }
+
+  /**
+   * An account made before the site sold workspaces, or one whose creation failed, still owes the person
+   * the workspace sign-up would have given them. It is created the same way sign-up creates it, once,
+   * and only for a customer with a proved email: staff and operators opening the account page get nothing.
+   */
+  private async settleOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {
+    const owed = this.pendingWorkspaces;
+    if (!owed || !(await owed.offerFor(site)).enabled) return false;
+    const user: any = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) });
+    const roles: string[] = Array.isArray(user?.roles) ? user.roles.map((role: unknown) => CoercionUtils.toString(role)) : [];
+    if (!user || roles.length === 0 || roles.some((role) => role !== 'customer')) return false;
+    // Same standard as a sign-in: an account with an unproved address is refused; a legacy one with no
+    // record of it is treated as proved, exactly as `login` treats it.
+    if (await this.requiresEmailVerification(user.id)) return false;
+    if (await this.isAnonymousAccount(user.id) || !this.isValidEmail(this.normalizeEmail(user.email))) return false;
+    // Once per account and site: a workspace that was sold and later left is not sold again.
+    if ((await new WorkspacePlanGrants(this.db).owners(site)).includes(userId)) return false;
+    const name = [user.firstName, user.lastName].map((part) => CoercionUtils.toString(part).trim()).filter(Boolean).join(' ') || CoercionUtils.toString(user.email).split('@')[0];
+    // A row already owed (or being created by another request) is settled, never overwritten.
+    if (!(await PendingSignupWorkspace.metaStore(this.db).get(PendingSignupWorkspace.key(userId)))) await owed.remember(userId, site, name);
+    return Boolean(await owed.settle(userId, CoercionUtils.toString(user.email), this.getRequestHostAndProto(req)));
   }
 
   async enterConsole(req: Request, res: Response) {
