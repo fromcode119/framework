@@ -35,6 +35,15 @@ describe('the repository\'s own compose files, as the updater applies them', () 
     }
   });
 
+  it('uses only compose keys that every deployed updater already applies, because the running updater reads the NEXT release\'s files', () => {
+    const project = ComposeProject.load(folderWith('VERSION=v0.2.600\nCOMPOSE_FILE=docker-compose.full-stack.yml:docker-compose.images.yml:docker-compose.pdf.yml\nPDF_RENDERER_TOKEN=t\n'), 'atlantis');
+    const allowed = new Set([...ComposeContainerBody.SHIPPED, 'build', 'depends_on', 'profiles']);
+    for (const service of project.services()) {
+      const unshipped = Object.keys(project.service(service)).filter((key) => !key.startsWith('x-') && !allowed.has(key));
+      expect(unshipped, `${service} sets a key no released updater applies — ship the updater support in one release, use the key in the next`).toEqual([]);
+    }
+  });
+
   it('gives the frontend 512M of RAM and room for swap, so idle render hosts are paged out instead of evicted', () => {
     const bodies = new ComposeContainerBody(ComposeProject.load(folderWith('VERSION=v0.2.600\n'), 'atlantis'));
     const host = bodies.body('frontend', 'atlantis-frontend-1', 1, {}, '/opt/apps/atlantis').body.HostConfig;

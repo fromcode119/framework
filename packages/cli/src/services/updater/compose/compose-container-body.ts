@@ -21,11 +21,26 @@ export class ComposeContainerBody implements IContainerBodySource {
   readonly origin = 'the release\'s compose files';
   private static readonly COMPOSE_LABEL_PREFIX = 'com.docker.compose.';
   private static readonly NOT_ON_A_CONTAINER = new Set(['build', 'depends_on', 'profiles']);
-  private static readonly APPLIED = new Set([
+  /**
+   * Keys EVERY updater in the field already applies. A release's compose files are read by the updater
+   * that is running BEFORE the update, never by the one the release ships, so a key may be used in the
+   * compose files only once it is here. Adding support and using the key in the same release refuses
+   * that release on every machine until someone runs the deploy command by hand (0.2.690 did exactly that
+   * with `memswap_limit`; 0.2.689 updaters have refused every release since). `memswap_limit` is listed
+   * because it is already out: a machine still on an updater older than 0.2.690 needs the deploy command once.
+   */
+  static readonly SHIPPED = new Set([
     'image', 'command', 'entrypoint', 'user', 'working_dir', 'environment', 'labels', 'volumes', 'ports',
     'networks', 'network_mode', 'restart', 'logging', 'deploy', 'mem_limit', 'memswap_limit', 'cap_add', 'cap_drop',
     'security_opt', 'init', 'runtime', 'read_only', 'privileged', 'tmpfs', 'extra_hosts', 'shm_size', 'stop_signal',
   ]);
+  /**
+   * Keys this updater applies that no released updater does yet. Put a new key here, release, and move it
+   * to SHIPPED in a later change; the test over the repository's compose files refuses a compose key that
+   * is only listed here.
+   */
+  static readonly NEW = new Set<string>([]);
+  private static readonly APPLIED = new Set([...ComposeContainerBody.SHIPPED, ...ComposeContainerBody.NEW]);
 
   constructor(readonly project: ComposeProject) {}
 
