@@ -1,5 +1,6 @@
 import { PluginChannel } from '@fromcode119/core/process';
 import type { IMessagePort } from '@fromcode119/core/process';
+import { ThemeRenderGuestMemory } from '@/lib/ssr/host/theme-render-guest-memory';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
@@ -19,6 +20,7 @@ export class ThemeRenderGuest {
   private readonly channel: PluginChannel;
   private runtime: ThemeSsrRuntime | null = null;
   private generation: ThemeSsrGeneration | null = null;
+  private readonly memory = new ThemeRenderGuestMemory();
 
   constructor(port: IMessagePort) {
     this.channel = new PluginChannel(port);
@@ -41,6 +43,7 @@ export class ThemeRenderGuest {
     process.chdir(boot.frontendDir);
     this.generation = ThemeSsrGeneration.from(boot.config);
     this.runtime = this.generation.themeSlug ? await ThemeWorldBuilder.build(this.generation, boot.publicApiBaseUrl) : null;
+    this.memory.afterBoot();
     return { ready: this.runtime !== null, signature: this.generation.signature };
   }
 
@@ -72,6 +75,7 @@ export class ThemeRenderGuest {
       config,
       serverTranslations,
     });
+    this.memory.afterRender();
     return markup ? markup.toParts() : null;
   }
 }
