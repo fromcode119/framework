@@ -4,6 +4,7 @@ import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 
 /**
@@ -53,9 +54,15 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const user: any = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) });
     const roles: string[] = Array.isArray(user?.roles) ? user.roles.map((role: unknown) => CoercionUtils.toString(role)) : [];
     if (!user || roles.length === 0 || roles.some((role) => role !== 'customer')) return false;
+    // Same standard as a sign-in: an account with an unproved address is refused; a legacy one with no
+    // record of it is treated as proved, exactly as `login` treats it.
     if (await this.requiresEmailVerification(user.id)) return false;
+    if (await this.isAnonymousAccount(user.id) || !this.isValidEmail(this.normalizeEmail(user.email))) return false;
+    // Once per account and site: a workspace that was sold and later left is not sold again.
+    if ((await new WorkspacePlanGrants(this.db).owners(site)).includes(userId)) return false;
     const name = [user.firstName, user.lastName].map((part) => CoercionUtils.toString(part).trim()).filter(Boolean).join(' ') || CoercionUtils.toString(user.email).split('@')[0];
-    await owed.remember(userId, site, name);
+    // A row already owed (or being created by another request) is settled, never overwritten.
+    if (!(await PendingSignupWorkspace.metaStore(this.db).get(PendingSignupWorkspace.key(userId)))) await owed.remember(userId, site, name);
     return Boolean(await owed.settle(userId, CoercionUtils.toString(user.email), this.getRequestHostAndProto(req)));
   }
 

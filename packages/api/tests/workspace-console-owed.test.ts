@@ -12,7 +12,10 @@ function controller(user: any, offered: boolean, verified = true) {
   };
   const c: any = Object.create(AuthControllerConsoleHandoff.prototype);
   c.pendingWorkspaces = owed;
-  c.db = { findOne: async () => user };
+  c.db = { findOne: async () => user, find: async () => [], withPlatformAdmin: (fn: () => unknown) => fn() };
+  c.isAnonymousAccount = async () => false;
+  c.isValidEmail = () => true;
+  c.normalizeEmail = (e: string) => e;
   c.requiresEmailVerification = async () => !verified;
   c.getRequestHostAndProto = () => ({ host: 'h', proto: 'https' });
   return { c, owed };
