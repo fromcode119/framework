@@ -6,10 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.696] - 2026-12-03
+## [0.2.697] - 2026-12-03
 
 ### Fixed
 
+- **auth**: an account with any customer role gets its owed workspace; only operators are left out ([#1756](https://github.com/fromcode119/framework/pull/1756))
 - **auth**: an existing customer account gets the workspace its site sells when it opens the console ([#1754](https://github.com/fromcode119/framework/pull/1754))
 - **deploy**: a deploy moves the box's own updater to the version too ([#1752](https://github.com/fromcode119/framework/pull/1752))
 - **updater**: a compose key may be used only once every deployed updater applies it ([#1751](https://github.com/fromcode119/framework/pull/1751))
