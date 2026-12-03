@@ -1,5 +1,5 @@
 import type express from 'express';
-import { PlatformSettingsService, RequestContextUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
+import { PlatformSettingsService, RequestContextUtils, RequestSurfaceUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
 import { RobotsConstants } from '@fromcode119/core/constants/robots.constants';
 
 /**
@@ -15,6 +15,12 @@ import { RobotsConstants } from '@fromcode119/core/constants/robots.constants';
  * (`_system_tenants.visibility`, via `SiteVisibilityMiddleware`), and stamping a platform refusal on
  * a tenant's api response would let one switch silently de-index every customer — exactly the
  * coupling the operator is promised does not exist.
+ *
+ * NOT on an extension asset (`themes/<slug>/ui|public/*`, `plugins/<slug>/ui/*`). Those are served with no
+ * tenant bound on EVERY host, so a tenant's own storefront reaches them looking exactly like the console
+ * does — and the refusal then landed on a site's `/favicon.ico` (redirected to `themes/<slug>/ui/favicon.ico`),
+ * its apple-touch-icon and its logo, so Google showed no icon beside the site's search results. They are
+ * files on disk with no page content; nothing is gained by refusing them and a site loses its icon.
  *
  * FAIL-CLOSED and cached, for the same reasons as `AdminIndexingPolicy`: unset or unreadable both
  * read as "do not index", because a platform briefly refusing a crawler costs nothing while a
@@ -32,7 +38,11 @@ export class PlatformRobotsHeaderMiddleware {
   }
 
   middleware() {
-    return (_req: express.Request, res: express.Response, next: express.NextFunction): void => {
+    return (req: express.Request, res: express.Response, next: express.NextFunction): void => {
+      if (RequestSurfaceUtils.isExtensionAssetPath(req.path)) {
+        next();
+        return;
+      }
       // A bound tenant means this response belongs to a site, and the site owns the answer.
       if (RequestContextUtils.getTenantId()) {
         next();
