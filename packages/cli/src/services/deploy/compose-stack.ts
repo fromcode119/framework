@@ -35,6 +35,8 @@ export class ComposeStack implements IDeployStack {
   static readonly EXTENSION_HOSTS = [ComposeStack.EXTENSION_HOST, ComposeStack.SITE_EXTENSION_HOST];
   /** Holds the public ports in front of the gateway, so the gateway can be rolled like the apps. */
   static readonly EDGE = 'edge';
+  /** The service that updates the box from inside it, when its `.env` switches it on. */
+  static readonly UPDATER = 'updater';
   /** The ports those two listen on for plain HTTP inside their containers (`EDGE_HTTP_PORT`, the gateway's). */
   static readonly EDGE_HTTP_PORT = 80;
   static readonly GATEWAY_HTTP_PORT = 3000;
@@ -69,6 +71,22 @@ export class ComposeStack implements IDeployStack {
 
   async up(): Promise<number> {
     return this.shell.stream(`docker compose ${await this.flags()} up -d ${(await this.services()).join(' ')}`);
+  }
+
+  /**
+   * Moves the box's OWN updater onto the version just deployed, when its `.env` leaves the updater on.
+   *
+   * A deploy replaces the apps and never the updater, so a box that updates itself kept the updater of
+   * the release it was first set up with. That one then refused every later release that used something
+   * it did not know yet (a new compose key), and the box could only be moved by hand again. The updater
+   * cannot replace itself while it runs — it hands over to a copy — so the deploy, which is outside it,
+   * does it. Replaced in place with no dependencies: nothing else is touched.
+   */
+  async refreshUpdater(): Promise<number> {
+    const switched = await this.shell.run("sed -n 's/^FROMCODE_UPDATER=//p' .env | tail -1");
+    if (/^(off|false|0)$/i.test(switched.stdout.trim())) return 0;
+    if (!(await this.declared([ComposeStack.UPDATER])).length) return 0;
+    return this.shell.stream(`docker compose ${await this.flags()} up -d --no-deps ${ComposeStack.UPDATER}`);
   }
 
   /** The apps, plus each optional service the synced compose files declare. */
