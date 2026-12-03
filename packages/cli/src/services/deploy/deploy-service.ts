@@ -99,6 +99,8 @@ export class DeployService {
     if (plan.mode === DeployMode.ROLLING) await this.removeStrays(version);
 
     console.log(chalk.green(`${version} is serving.`));
+    // The box's own updater moves with it, or it keeps refusing what it was never taught.
+    if (await this.stack.refreshUpdater() !== 0) console.error(chalk.yellow('The updater could not be moved to this version; it keeps running its old one.'));
     await this.versions.rememberReplaced(replaced !== version ? replaced : '');
     await this.prune(version);
     return true;

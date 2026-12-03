@@ -29,6 +29,40 @@ describe('ComposeStack against the real deploy files', () => {
   }, 30_000);
 });
 
+describe('ComposeStack.refreshUpdater', () => {
+  const shellFor = (envValue: string, declared: string[]) => {
+    const streamed: string[] = [];
+    const shell: any = {
+      run: async (command: string) => {
+        if (command.includes('FROMCODE_UPDATER')) return { code: 0, stdout: envValue, stderr: '' };
+        if (command.includes('config --services')) return { code: 0, stdout: declared.join('\n'), stderr: '' };
+        return { code: 0, stdout: '', stderr: '' };
+      },
+      stream: async (command: string) => { streamed.push(command); return 0; },
+    };
+    return { stack: new ComposeStack(shell), streamed };
+  };
+
+  it('replaces only the updater when its .env leaves it on', async () => {
+    const { stack, streamed } = shellFor('on\n', ['api', 'updater']);
+    expect(await stack.refreshUpdater()).toBe(0);
+    expect(streamed).toHaveLength(1);
+    expect(streamed[0]).toMatch(/up -d --no-deps updater$/);
+  });
+
+  it('leaves a box whose updater is switched off alone', async () => {
+    const { stack, streamed } = shellFor('off\n', ['api', 'updater']);
+    expect(await stack.refreshUpdater()).toBe(0);
+    expect(streamed).toHaveLength(0);
+  });
+
+  it('does nothing for a release that declares no updater', async () => {
+    const { stack, streamed } = shellFor('', ['api']);
+    expect(await stack.refreshUpdater()).toBe(0);
+    expect(streamed).toHaveLength(0);
+  });
+});
+
 describe('ComposeStack.reachable', () => {
   it('reaches a wildcard bind on loopback and refuses an unpublished port', () => {
     expect(ComposeStack.reachable('0.0.0.0:80')).toBe('127.0.0.1:80');
