@@ -11,7 +11,6 @@ export class RouteEndpointSegments {
   PLUGINS_INSTALL: '/install/:slug',
   /** Plugins the platform offers to sites, and a site switching one on or off for itself. */
   PLUGINS_OFFERED: '/offered',
-  PLUGINS_SLUG_OFFER: '/:slug/offer',
   PLUGINS_SLUG_SITE: '/:slug/site',
   /** A site's OWN plugins: what it may upload, uploading one, removing one. */
   PLUGINS_MINE_QUOTA: '/mine/quota',

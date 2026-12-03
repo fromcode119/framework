@@ -18,7 +18,6 @@ import { IUploadPreviewSection } from '@/components/ui/interfaces/upload-preview
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { AdminClass } from '@/lib/admin-class';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';
-import { SitePluginOffers } from '@/app/plugins/installed/components/view/site-plugin-offers.client';
 import { SiteOwnPlugins } from '@/app/plugins/installed/components/view/site-own-plugins.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Input } from '@/components/ui/view/input.client';
@@ -195,7 +194,6 @@ export class InstalledPluginsView extends Reactor {
         <>
           {this.renderAlerts()}
           {this.siteScope ? <PlatformScopeGate what="" text={AdminI18n.t('plugins.list.platformNote')}>{null}</PlatformScopeGate> : null}
-          {this.siteScope ? <SitePluginOffers /> : null}
           {this.siteScope ? <SiteOwnPlugins /> : null}
           {this.renderProgress()}
           {this.renderTabs()}

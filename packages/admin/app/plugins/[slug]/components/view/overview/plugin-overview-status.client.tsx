@@ -6,7 +6,6 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Switch } from '@/components/ui/view/switch.client';
 import type { ILoadedPlugin } from '@fromcode119/core/client';
 import { PluginRegistryHealth, PluginState } from '@fromcode119/core/client';
-import { PluginSiteOfferSwitch } from '@/app/plugins/[slug]/components/view/offer/plugin-site-offer-switch.client';
 import { DetailBox } from '@/components/view/detail-box.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -44,7 +43,6 @@ export class PluginOverviewStatus extends PureReactor {
         <div className="fc-stack">
           {!siteScope ? <Switch checked={active} onChange={(_: boolean) => this.onToggle()} label={label} /> : null}
           {siteScope ? <Hint>{AdminI18n.t('plugins.detail.switchInPlatformScope')}</Hint> : null}
-          {!siteScope && !this.ownerSite ? <PluginSiteOfferSwitch slug={plugin.manifest.slug} /> : null}
           {!siteScope && this.ownerSite ? <Hint>{AdminI18n.t('plugins.detail.siteOwnNotOffered', { site: this.ownerSite })}</Hint> : null}
         </div>
       </DetailBox>

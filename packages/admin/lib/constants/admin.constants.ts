@@ -60,7 +60,6 @@ export class AdminConstants {
     MARKETPLACE: AdminApiPaths.v(SystemConstants.API_PATH.PLUGINS.MARKETPLACE),
     /** What the platform offers to sites; the platform's switch; a site switching one on or off for itself. */
     OFFERED: AdminApiPaths.versionedRoute(SystemConstants.API_PATH.PLUGINS.BASE, RouteConstants.SEGMENTS.PLUGINS_OFFERED),
-    OFFER: (slug: string) => AdminApiPaths.versionedRoute(SystemConstants.API_PATH.PLUGINS.BASE, RouteConstants.SEGMENTS.PLUGINS_SLUG_OFFER, { slug }),
     SITE: (slug: string) => AdminApiPaths.versionedRoute(SystemConstants.API_PATH.PLUGINS.BASE, RouteConstants.SEGMENTS.PLUGINS_SLUG_SITE, { slug }),
     /** A site's OWN plugins: its limits, uploading one, removing one. */
     MINE_QUOTA: AdminApiPaths.versionedRoute(SystemConstants.API_PATH.PLUGINS.BASE, RouteConstants.SEGMENTS.PLUGINS_MINE_QUOTA),
