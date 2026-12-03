@@ -2,7 +2,7 @@ import type { IAccountAuthGateState } from '@react/account/interfaces/account-au
 import { AuthGateState } from '@react/account/enums/auth-gate-state.enum';
 import type { ReactNode } from 'react';
 import { Platform, prop, state } from '@fromcode119/react-class-components';
-import { RouteConstants } from '@fromcode119/core/client';
+import { RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountTranslations } from '@react/account/account-translations';
@@ -53,6 +53,8 @@ export class AccountAuthGate extends PluginComponent {
       // an account that has none yet (an administrator created in the console) is still signed in.
       const res = await AccountAuthClient.of(this.api).get(RouteConstants.SEGMENTS.ME_PERSON, { silent: true });
       const ok = Boolean(res && typeof res === 'object' && 'person' in res);
+      // Still deciding while the console is asked for, so the account never flashes before it is left.
+      if (ok && await this.openedWorkspace()) return;
       if (this.mounted) this.setState({ status: ok ? AuthGateState.AUTHED : AuthGateState.GUEST });
       if (!ok) this.redirectToLogin();
     } catch (error) {
@@ -65,6 +67,34 @@ export class AccountAuthGate extends PluginComponent {
     } finally {
       this.checking = false;
     }
+  }
+
+  /** Whether this visit is to the account's front page: the account path itself or its Overview. */
+  private static isFrontPage(path: string): boolean {
+    const base = RouteConstants.SEGMENTS.ACCOUNT;
+    return path === base || path === `${base}/` || path === `${base}/overview`;
+  }
+
+  /**
+   * On a site that sold this person a workspace, the front page of the account is that workspace's console
+   * (it lives on its own address, so the server hands over a one-time key). Everything else about the
+   * account (subscription, profile, security) stays where it is, and so does the account itself when the
+   * site sold no workspace or the hand-over fails.
+   */
+  private async openedWorkspace(): Promise<boolean> {
+    if (!Platform.isBrowser || !AccountAuthGate.isFrontPage(window.location.pathname)) return false;
+    // Asking is best effort: whatever goes wrong, the person keeps the account page they came for.
+    const url = await (async () => {
+      try {
+        const data: any = await new SdkClient(this.api).getSystemAuth().workspaceConsole({ silent: true, noDedupe: true });
+        return String(data?.url || '');
+      } catch {
+        return '';
+      }
+    })();
+    if (!url || !this.mounted) return false;
+    window.location.assign(url);
+    return true;
   }
 
   private retry = (): void => {
