@@ -44,6 +44,18 @@ describe('the repository\'s own compose files, as the updater applies them', () 
     }
   });
 
+  it('applies a service\'s sysctls to its container, as strings', () => {
+    const project = ComposeProject.load(folderWith('VERSION=v0.2.600\n'), 'atlantis');
+    const bodies = new ComposeContainerBody(project);
+    const definition = project.service('api') as Record<string, any>;
+    definition.sysctls = { 'net.ipv4.tcp_migrate_req': 1 };
+    try {
+      expect(bodies.body('api', 'atlantis-api-1', 1, {}, '/opt/apps/atlantis').body.HostConfig.Sysctls).toEqual({ 'net.ipv4.tcp_migrate_req': '1' });
+    } finally {
+      delete definition.sysctls;
+    }
+  });
+
   it('gives the frontend 512M of RAM and room for swap, so idle render hosts are paged out instead of evicted', () => {
     const bodies = new ComposeContainerBody(ComposeProject.load(folderWith('VERSION=v0.2.600\n'), 'atlantis'));
     const host = bodies.body('frontend', 'atlantis-frontend-1', 1, {}, '/opt/apps/atlantis').body.HostConfig;
