@@ -53,7 +53,7 @@ export class PluginGuestContextFactory {
       api: new PluginGuestApiFactory(this.registrar, this.handlers, this.http, this.boot).create(),
       hooks: this.hooks(register),
       events: this.events(),
-      capabilities: this.capabilities(),
+      capabilities: this.capabilities(declarations),
       auth: this.auth(),
       logger: this.logger(),
       plugin: { ...this.boot.plugin },
@@ -170,15 +170,16 @@ export class PluginGuestContextFactory {
 
   /**
    * `capabilities` for an isolated plugin. `provide` routes to the host so the plugin registers as a
-   * provider (the common case — a sandboxed payment or shipping provider). `all`/`one` are synchronous
+   * provider (the common case — a sandboxed payment or shipping provider), as a DECLARATION, so an api
+   * that takes the running process over is told it again. `all`/`one` are synchronous
    * in-process and cannot be answered from another process, so they are loud here, never a silent empty;
    * an isolated plugin that consumes a capability reads it with `list`, which the api answers.
    */
-  private capabilities(): unknown {
+  private capabilities(declarations: Pick<PluginGuestDeclarations, 'declare'>): unknown {
     const remote = this.remote;
     return {
       provide: (capability: string, meta?: unknown) => {
-        void remote.call('context', [{ name: 'capabilities' }, { name: 'provide', args: PluginGuestRemote.portable([capability, meta]) }]);
+        void declarations.declare('capabilities', 'provide', [capability, meta]);
       },
       all: (_capability: string) => { throw new Error('context.capabilities.all is not available to an isolated plugin; use context.capabilities.list.'); },
       one: (_capability: string) => { throw new Error('context.capabilities.one is not available to an isolated plugin; use context.capabilities.list.'); },

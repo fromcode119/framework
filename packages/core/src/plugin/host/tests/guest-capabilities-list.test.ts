@@ -16,11 +16,22 @@ describe('context.capabilities.list', () => {
     const remote = { call: vi.fn(async () => providers) };
     const factory = Object.create(PluginGuestContextFactory.prototype);
     Object.assign(factory, { remote });
-    const capabilities = (factory as any).capabilities();
+    const capabilities = (factory as any).capabilities({ declare: vi.fn() });
 
     await expect(capabilities.list('limit')).resolves.toEqual(providers);
     expect(remote.call).toHaveBeenCalledWith('context', [{ name: 'capabilities' }, { name: 'list', args: ['limit'] }]);
     expect(() => capabilities.all('limit')).toThrow(/use context\.capabilities\.list/);
+  });
+
+  it('isolated: a provider is declared, so an api that takes the process over is told it again', async () => {
+    const remote = { call: vi.fn() };
+    const declare = vi.fn(async () => true);
+    const factory = Object.create(PluginGuestContextFactory.prototype);
+    Object.assign(factory, { remote });
+    (factory as any).capabilities({ declare }).provide('limit', { id: 'x', label: 'X' });
+
+    expect(declare).toHaveBeenCalledWith('capabilities', 'provide', ['limit', { id: 'x', label: 'X' }]);
+    expect(remote.call).not.toHaveBeenCalled();
   });
 
   it('in-process: reads the registry, the same as all', async () => {

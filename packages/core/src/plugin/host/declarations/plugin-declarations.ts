@@ -46,6 +46,10 @@ export class PluginDeclarations {
     ['people.personalData', 'registerSource'],
     ['platform', 'registerSettings'],
     ['platform', 'onDelivery'],
+    // The capability registry is in-memory too. Sent as a bare call, a provider an isolated plugin offered
+    // was gone after every api restart that took its process over: consumers listing the capability saw
+    // none until the plugin happened to restart.
+    ['capabilities', 'provide'],
   ];
 
   /**
