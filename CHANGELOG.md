@@ -6,10 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.695] - 2026-12-03
+## [0.2.696] - 2026-12-03
 
 ### Fixed
 
+- **auth**: an existing customer account gets the workspace its site sells when it opens the console ([#1754](https://github.com/fromcode119/framework/pull/1754))
 - **deploy**: a deploy moves the box's own updater to the version too ([#1752](https://github.com/fromcode119/framework/pull/1752))
 - **updater**: a compose key may be used only once every deployed updater applies it ([#1751](https://github.com/fromcode119/framework/pull/1751))
 
@@ -18,7 +19,17 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 ### Fixed
 
 - **core**: a capability an isolated plugin provides survives an api taking its process over ([#1747](https://github.com/fromcode119/framework/pull/1747))
+
+## [0.2.693] - 2026-12-03
+
+### Fixed
+
 - **account**: the account front page of a site that sold a workspace is that workspace's console ([#1748](https://github.com/fromcode119/framework/pull/1748))
+
+## [0.2.692] - 2026-12-03
+
+### Fixed
+
 - **api**: a site's favicon, apple-touch-icon and theme files are not marked noindex ([#1744](https://github.com/fromcode119/framework/pull/1744))
 
 ## [0.2.691] - 2026-12-02
