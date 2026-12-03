@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.699] - 2026-12-03
+
+### Added
+
+- **updater**: apply a service's sysctls to its container ([#1761](https://github.com/fromcode119/framework/pull/1761))
+
 ## [0.2.698] - 2026-12-03
 
 ### Fixed
