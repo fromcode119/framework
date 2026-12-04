@@ -38,13 +38,16 @@ export class ServerPluginContext {
     // collisions by registration order and swap the wording at hydration.
     // Framework copy first: in the browser it is queued when its module evaluates, ahead of every plugin
     // bundle, so a plugin registering the same key wins on both sides.
-    let registered: Record<string, Record<string, unknown>> = FrontendI18nService.foldRegistration({}, frameworkTranslations);
+    // Only this render's language: a bundle built with every language lazily (`PluginUiLazyJsonPlugin`) then
+    // parses just the one it is asked for, and the translator below reads no other bucket anyway.
+    const only = FrontendI18nService.localesFor(locale);
+    let registered: Record<string, Record<string, unknown>> = FrontendI18nService.foldRegistration({}, frameworkTranslations, only);
     for (const payload of ThemeServerRegistry.translationPayloads(signature)) {
-      registered = FrontendI18nService.foldRegistration(registered, payload);
+      registered = FrontendI18nService.foldRegistration(registered, payload, only);
     }
     let themeRegistered: Record<string, Record<string, unknown>> = {};
     for (const payload of ThemeServerRegistry.themeTranslationPayloads(signature)) {
-      themeRegistered = FrontendI18nService.foldRegistration(themeRegistered, payload);
+      themeRegistered = FrontendI18nService.foldRegistration(themeRegistered, payload, only);
     }
     const translator = new ServerTranslator(serverTranslations, registered, locale, themeRegistered);
     const pluginApiSubscription = new ServerPluginApiSubscription();

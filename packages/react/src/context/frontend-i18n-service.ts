@@ -37,17 +37,26 @@ export class FrontendI18nService {
     );
   }
 
+  /** The locale buckets a render in `locale` reads besides the wildcard: its exact tag and its base language.
+   * A server render passes this as `only` to `foldRegistration`, so a language nobody asked for is never touched. */
+  static localesFor(locale: string): Set<string> {
+    const norm = FrontendI18nService.normalizeLocale(locale);
+    return new Set([norm, FrontendI18nService.baseLocale(norm)]);
+  }
+
   /** Fold a `registerTranslations` call into the per-locale store. A per-locale map lands in each
    * locale bucket; a flat (legacy) dict lands in the wildcard bucket so it applies to every locale. */
   static foldRegistration(
     prev: Record<string, Record<string, any>>,
     input: Record<string, any>,
+    only?: ReadonlySet<string>,
   ): Record<string, Record<string, any>> {
     if (!input || typeof input !== 'object') return prev;
     const next: Record<string, Record<string, any>> = { ...prev };
     if (FrontendI18nService.isLocaleMap(input)) {
       for (const [loc, dict] of Object.entries(input)) {
         const key = FrontendI18nService.normalizeLocale(loc);
+        if (only && !only.has(key)) continue;
         next[key] = FrontendI18nService.deepMerge(next[key] || {}, dict as Record<string, any>);
       }
     } else {
