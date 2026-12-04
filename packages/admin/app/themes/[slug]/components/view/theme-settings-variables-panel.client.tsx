@@ -87,7 +87,7 @@ export class ThemeSettingsVariablesPanel extends PureReactor {
                           )}
                         </div>
                       ) : type === ThemeSettingType.LOCALIZED_TEXT ? (
-                        <ThemeLocalizedTextControl value={value} onChange={(nextValue) => page.handleVariableChange(key, nextValue)} />
+                        <ThemeLocalizedTextControl name={key} variables={tempVariables} onChange={(variableName, nextValue) => page.handleVariableChange(variableName, nextValue)} />
                       ) : type === ThemeSettingType.NUMBER ? (
                         <NumberStepper
                           value={value}
