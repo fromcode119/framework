@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.705] - 2026-12-04
+
+### Changed
+
+- **sdk, frontend**: a server bundle opens only the dictionary of the language being rendered ([#1777](https://github.com/fromcode119/framework/pull/1777))
+
+### Fixed
+
+- **admin**: an upload field of a media file reads as the file ([#1776](https://github.com/fromcode119/framework/pull/1776))
+
 ## [0.2.704] - 2026-12-04
 
 ### Fixed
