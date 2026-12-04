@@ -1,12 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-
-/** Where one name a package's barrel exports really lives: the file, and the name that file exports it as. */
-interface IBarrelTarget {
-  fileUrl: string;
-  exportedAs: string;
-}
+import type { IThemeSsrBarrelTarget } from '@/lib/ssr/interfaces/theme-ssr-barrel-target.interface';
 
 /**
  * Makes an extension's server bundle load only the exports it imports from a barrel package.
@@ -28,7 +23,7 @@ export class ThemeSsrBarrelImports {
   private static readonly IMPORT = /import\s*\{([^}]*)\}\s*from\s*(["'])([^"'./][^"']*)\2\s*;?/g;
   private static readonly REEXPORT = /export\s*\{([^}]*)\}\s*from\s*(["'])([^"']+)\2/g;
 
-  private readonly barrels = new Map<string, Map<string, IBarrelTarget> | null>();
+  private readonly barrels = new Map<string, Map<string, IThemeSsrBarrelTarget> | null>();
 
   /** `source` with every eligible named import replaced by imports of the modules that define the names. */
   rewrite(source: string, parentUrl: string): string {
@@ -59,7 +54,7 @@ export class ThemeSsrBarrelImports {
     return lines.length ? lines.join('\n') : null;
   }
 
-  private barrelOf(specifier: string, parentUrl: string): Map<string, IBarrelTarget> | null {
+  private barrelOf(specifier: string, parentUrl: string): Map<string, IThemeSsrBarrelTarget> | null {
     if (!parentUrl.startsWith('file:')) return null;
     const packageDir = ThemeSsrBarrelImports.findPackage(specifier, dirname(fileURLToPath(parentUrl)));
     if (!packageDir) return null;
@@ -77,13 +72,13 @@ export class ThemeSsrBarrelImports {
     }
   }
 
-  private static readBarrel(packageDir: string): Map<string, IBarrelTarget> | null {
+  private static readBarrel(packageDir: string): Map<string, IThemeSsrBarrelTarget> | null {
     try {
       const manifest = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8')) as Record<string, unknown>;
       if (manifest.sideEffects !== false || manifest.exports || typeof manifest.module !== 'string') return null;
       const barrelPath = join(packageDir, manifest.module);
       const text = readFileSync(barrelPath, 'utf8');
-      const names = new Map<string, IBarrelTarget>();
+      const names = new Map<string, IThemeSsrBarrelTarget>();
       for (const match of text.matchAll(ThemeSsrBarrelImports.REEXPORT)) {
         const file = match[3];
         if (!file.startsWith('./') && !file.startsWith('../')) continue;
