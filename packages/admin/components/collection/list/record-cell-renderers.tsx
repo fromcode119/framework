@@ -62,7 +62,8 @@ export class RecordCellRenderers {
       }
     }
 
-    if (field?.type === 'relationship' && field.relationTo === 'media') {
+    // An `upload` field names a media file exactly as a media relationship does, so it reads the same way.
+    if ((field?.type === 'relationship' || field?.type === 'upload') && field.relationTo === 'media') {
       return React.createElement(CollectionListMediaCellValue, { raw });
     }
 

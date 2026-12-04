@@ -59,7 +59,7 @@ export class CollectionListLayout {
     const titleField = CollectionListLayout.resolveTitle(collection, fieldNamed);
     const defaults: string[] = Array.isArray(collection.admin?.defaultColumns) ? collection.admin.defaultColumns : [];
     const mediaField = declared('media', list.media)
-      || defaults.find((name) => fieldNamed(name)?.type === 'relationship' && fieldNamed(name)?.relationTo === 'media') || '';
+      || defaults.find((name) => ['relationship', 'upload'].includes(fieldNamed(name)?.type) && fieldNamed(name)?.relationTo === 'media') || '';
     const badgeField = declared('badge', list.badge)
       || (fieldNamed('status')?.type === 'select' ? 'status' : '');
     const trailingField = declared('trailing', list.trailing);
