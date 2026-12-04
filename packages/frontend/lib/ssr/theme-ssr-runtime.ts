@@ -2,6 +2,7 @@ import { createRequire, registerHooks } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { EnvUtils } from '@fromcode119/core/client';
 import { ThemeSsrModuleUrl } from '@/lib/ssr/theme-ssr-module-url';
+import { ThemeSsrBarrelImports } from '@/lib/ssr/theme-ssr-barrel-imports';
 
 /**
  * The module world a theme's SSR bundle actually runs in — deliberately NOT the one Next bundles.
@@ -212,8 +213,17 @@ export class ThemeSsrRuntime {
     if (!prefixes.length) return;
 
     const reactSpecifier = /^(react|react-dom|scheduler)(\/.*)?$/;
+    const barrelImports = new ThemeSsrBarrelImports();
 
     registerHooks({
+      // An extension's bundle names the few exports it uses from a barrel package; load only those.
+      load(url, context, nextLoad) {
+        const loaded = nextLoad(url, context);
+        if (loaded.format !== 'module' || loaded.source == null || !prefixes.some((prefix) => url.startsWith(prefix))) return loaded;
+        const source = typeof loaded.source === 'string' ? loaded.source : Buffer.from(loaded.source as ArrayBuffer).toString('utf8');
+        const trimmed = barrelImports.rewrite(source, url);
+        return trimmed === source ? loaded : { ...loaded, source: trimmed };
+      },
       resolve(specifier, context, nextResolve) {
         const parentUrl = String(context.parentURL || '');
         const fromExtension = prefixes.some((prefix) => parentUrl.startsWith(prefix));
