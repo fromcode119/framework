@@ -16,4 +16,13 @@ export class ThemeLocalizedText {
   static read(variables: Record<string, string>, key: string, locale: string, defaultLocale: string): string {
     return String(variables[ThemeLocalizedText.variableName(key, locale, defaultLocale)] ?? '');
   }
+
+  /**
+   * True when `variable` is the per-language store of a localized setting (`navCtaLabel_nl` for the
+   * setting `navCtaLabel`). Those are edited through the setting's own control, so the Settings tab
+   * must not list them a second time as bare text fields.
+   */
+  static isLanguageVariable(variable: string, localizedKeys: string[]): boolean {
+    return localizedKeys.some((key) => variable.startsWith(`${key}_`) && /^[a-z]{2,3}(-[A-Za-z0-9]+)*$/.test(variable.slice(key.length + 1)));
+  }
 }
