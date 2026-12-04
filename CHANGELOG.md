@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.702] - 2026-12-04
+
+### Added
+
+- **themes**: localizedText theme setting type ([#1767](https://github.com/fromcode119/framework/pull/1767))
+
+### Fixed
+
+- **admin**: store each language of a localizedText theme setting in its own variable ([#1768](https://github.com/fromcode119/framework/pull/1768))
+- **frontend**: keep the main process's page and payload caches inside the container budget ([#1769](https://github.com/fromcode119/framework/pull/1769))
+
 ## [0.2.701] - 2026-12-03
 
 ### Added
