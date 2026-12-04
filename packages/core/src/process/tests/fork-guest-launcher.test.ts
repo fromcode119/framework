@@ -18,8 +18,9 @@ describe('ForkGuestLauncher', () => {
     const channel = new PluginChannel(guest.port);
     const reply = await channel.request<{ pid: number; envKeys: string[]; payload: unknown }>('hello', { n: 1 }, 5_000);
     expect(reply.pid).toBe(guest.pid);
-    // macOS stamps `__CF_USER_TEXT_ENCODING` into every child it starts; nothing of OURS may be there.
-    expect(reply.envKeys.filter((key) => key !== '__CF_USER_TEXT_ENCODING')).toEqual([]);
+    // macOS stamps `__CF_USER_TEXT_ENCODING` into every child it starts; and the build mode is passed on
+    // deliberately (see `GuestEnvironment`). Nothing else of OURS may be there.
+    expect(reply.envKeys.filter((key) => key !== '__CF_USER_TEXT_ENCODING' && key !== 'NODE_ENV')).toEqual([]);
     expect(reply.payload).toEqual({ n: 1 });
     expect(guest.socketMode).toBe(0o600);
 
