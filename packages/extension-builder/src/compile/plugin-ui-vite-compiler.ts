@@ -116,7 +116,7 @@ export class PluginUiViteCompiler {
    * after the build, exactly like the `.plugin-entry.tsx` copied into the plugin.
    */
   private async stageConfig(viteDir: string, stagingDir: string, base: string): Promise<string> {
-    for (const file of [`${base}-vite-config.ts`, 'plugin-ui-css-as-text-plugin.ts']) {
+    for (const file of PluginUiViteCompiler.stagedFiles(viteDir, base)) {
       fs.copyFileSync(path.join(viteDir, file), path.join(stagingDir, file));
     }
 
@@ -137,6 +137,26 @@ export class PluginUiViteCompiler {
       throw new Error(`Vite config entry was not generated: ${configFile}`);
     }
     return configFile;
+  }
+
+  /**
+   * The config file and every local file it imports, followed to the end. A fixed list went stale the day the
+   * SSR config gained a third import: the config then failed to load on the build server, the failure is
+   * swallowed by design (`buildSsrBundle`), and every plugin built afterwards shipped with no server bundle.
+   */
+  static stagedFiles(viteDir: string, base: string): string[] {
+    const found: string[] = [];
+    const visit = (file: string): void => {
+      if (found.includes(file)) return;
+      found.push(file);
+      const source = fs.readFileSync(path.join(viteDir, file), 'utf8');
+      for (const match of source.matchAll(/from\s+['"]\.\/([\w.-]+)['"]/g)) {
+        const local = `${match[1]}.ts`;
+        if (fs.existsSync(path.join(viteDir, local))) visit(local);
+      }
+    };
+    visit(`${base}-vite-config.ts`);
+    return found;
   }
 
   /** Per-slug so the parallel plugin builds the build server runs never collide on one staging dir. */
