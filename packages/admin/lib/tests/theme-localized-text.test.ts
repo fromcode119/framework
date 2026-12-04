@@ -19,4 +19,13 @@ describe('ThemeLocalizedText', () => {
   it('reads an empty string for a language nobody wrote', () => {
     expect(ThemeLocalizedText.read({ navCtaLabel: 'Start' }, 'navCtaLabel', 'de', 'en')).toBe('');
   });
+
+  it('recognises the per-language variable of a localized setting and nothing else', () => {
+    const localized = ['navCtaLabel'];
+    expect(ThemeLocalizedText.isLanguageVariable('navCtaLabel_nl', localized)).toBe(true);
+    expect(ThemeLocalizedText.isLanguageVariable('navCtaLabel_pt-BR', localized)).toBe(true);
+    expect(ThemeLocalizedText.isLanguageVariable('navCtaLabel', localized)).toBe(false);
+    expect(ThemeLocalizedText.isLanguageVariable('navCtaLabel_Url', localized)).toBe(false);
+    expect(ThemeLocalizedText.isLanguageVariable('navCtaUrl_nl', localized)).toBe(false);
+  });
 });

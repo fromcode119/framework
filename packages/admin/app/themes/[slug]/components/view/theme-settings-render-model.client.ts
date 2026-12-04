@@ -1,7 +1,9 @@
-import type { ThemeMode } from '@fromcode119/core/client';
+import { ThemeSettingType, type ThemeMode } from '@fromcode119/core/client';
 import type { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
 import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
 import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
+import { ThemeLocalizedText } from '@/lib/theme-localized-text';
+import { ThemeVariableControl } from '@/lib/theme-variable-control';
 import { ThemePreviewUtils } from '@/lib/theme-preview-utils';
 import { ThemePreviewSwatch } from '@/app/themes/[slug]/theme-preview-swatch';
 import { ThemeSettingsSection } from '@/app/themes/[slug]/theme-settings-section';
@@ -62,7 +64,12 @@ export class ThemeSettingsRenderModel {
     this.tempSettings = page.tempSettings;
     this.storedSettings = (page.dbConfig.settings as Record<string, unknown> | undefined) ?? {};
 
-    this.allVarKeys = Object.keys(this.tempVariables);
+    // A localized setting stores its other languages in sibling variables; the setting's own control edits
+    // them, so they are not listed again as separate fields.
+    const localizedKeys = Object.entries(themeDetail.variableSchema ?? {})
+      .filter(([key, schema]) => ThemeVariableControl.resolveType(schema?.type, this.tempVariables[key]) === ThemeSettingType.LOCALIZED_TEXT)
+      .map(([key]) => key);
+    this.allVarKeys = Object.keys(this.tempVariables).filter((key) => !ThemeLocalizedText.isLanguageVariable(key, localizedKeys));
     this.groupedVariables = ThemeSettingsRenderModel.bucketByGroup(
       this.allVarKeys,
       (key) => themeDetail.variableSchema?.[key]?.group,
