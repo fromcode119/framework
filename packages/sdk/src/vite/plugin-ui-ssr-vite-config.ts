@@ -8,6 +8,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import type { UserConfig } from 'vite';
 import { PluginUiCssAsTextPlugin } from './plugin-ui-css-as-text-plugin';
+import { PluginUiLazyJsonPlugin } from './plugin-ui-lazy-json-plugin';
 import { PluginPackageLayout } from '@fromcode119/core';
 
 /**
@@ -59,7 +60,7 @@ export class PluginUiSsrViteConfig {
       // `@plugin` entry would also swallow a package literally named `@plugin-something`.
       resolve: { alias: { '@plugin/': `${path.dirname(path.dirname(uiDir))}/` } },
       cacheDir: `/tmp/vite-plugin-${process.env.PLUGIN_SLUG || 'x'}-ssr`,
-      plugins: [PluginUiCssAsTextPlugin.create(), react({ jsxRuntime: 'automatic' })],
+      plugins: [PluginUiCssAsTextPlugin.create(), PluginUiLazyJsonPlugin.create(), react({ jsxRuntime: 'automatic' })],
       define: {
         // ONE injected object behind a dotted key, so the entry reads it through a class getter
         // instead of three bare `__plugin*` identifiers that would need an ambient declaration.
