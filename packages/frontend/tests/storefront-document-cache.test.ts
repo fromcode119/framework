@@ -80,10 +80,10 @@ describe('StorefrontDocumentCache: storing and serving', () => {
   });
 
   it('drops the least recently used entries past its size budget', async () => {
-    const big = 'x'.repeat(3 * 1024 * 1024);
-    for (let i = 0; i < 12; i += 1) await StorefrontDocumentCache.write(`big${i}`, html(big));
+    const big = 'x'.repeat(1024 * 1024);
+    for (let i = 0; i < 20; i += 1) await StorefrontDocumentCache.write(`big${i}`, html(big));
     expect(StorefrontDocumentCache.read('big0')).toBeNull();
-    expect(StorefrontDocumentCache.read('big11')).not.toBeNull();
+    expect(StorefrontDocumentCache.read('big19')).not.toBeNull();
   });
 
   it('shares site-wide payloads with a request that has a query, but never with a session or preview', () => {

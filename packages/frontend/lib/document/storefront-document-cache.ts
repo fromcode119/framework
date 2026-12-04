@@ -26,12 +26,16 @@ import type { IStoredDocument } from '@/lib/interfaces/stored-document.interface
  * calendar, a login) happens in the browser against the api and never passes through here.
  *
  * Bounded by size, least-recently-used first out: a busy catalogue cannot grow it without limit.
+ * The bound is small on purpose. The documents are Buffers, which live in malloc'd memory outside V8's heap,
+ * so they count against the container but not against any heap setting: at 32 MB this cache alone held
+ * 34 MB of ArrayBuffers in the storefront's main process (measured on production, 2026-12-04), next to the
+ * 24 MB of SiteRevisionMemo, inside a 512 MB container that also carries every theme's render process.
  */
 export class StorefrontDocumentCache {
   /** Response header saying what happened, so a measurement can tell a hit from a render. */
   static readonly STATUS_HEADER = 'X-Fc-Document-Cache';
 
-  private static readonly MAX_BYTES = 32 * 1024 * 1024;
+  private static readonly MAX_BYTES = 12 * 1024 * 1024;
 
   /** Query parameters that only choose the language, which the key already carries. */
   private static readonly NEUTRAL_PARAMS = new Set(['locale', 'lang']);
