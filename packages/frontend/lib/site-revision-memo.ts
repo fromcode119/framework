@@ -39,7 +39,7 @@ export class SiteRevisionMemo {
    * whole heap of the storefront's main process (~259 MB in its 512 MB container). Measured as the JSON
    * length of each answer once it is in; the oldest go first when the total passes the budget.
    */
-  private static readonly MAX_BYTES = 24 * 1024 * 1024;
+  private static readonly MAX_BYTES = 12 * 1024 * 1024;
   private static readonly weights = new WeakMap<Promise<unknown>, number>();
   private static bytes = 0;
   private static size = 0;
