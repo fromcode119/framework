@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.706] - 2026-12-04
+
+### Fixed
+
+- **extension-builder**: the build server stages every local import of the plugin UI vite config ([#1779](https://github.com/fromcode119/framework/pull/1779))
+
 ## [0.2.705] - 2026-12-04
 
 ### Changed
