@@ -9,6 +9,7 @@ import { UiFieldUtils } from '@/lib/ui';
 import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
 import { ThemeSettingsRenderModel } from '@/app/themes/[slug]/components/view/theme-settings-render-model.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { ThemeLocalizedTextControl } from '@/app/themes/[slug]/components/view/theme-localized-text-control.client';
 import { Input } from '@/components/ui/view/input.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 
@@ -85,6 +86,8 @@ export class ThemeSettingsVariablesPanel extends PureReactor {
                             <img src={value} className="h-8 w-8 rounded-lg object-cover border fc-tone-line" alt={AdminI18n.t('themes.preview')} />
                           )}
                         </div>
+                      ) : type === ThemeSettingType.LOCALIZED_TEXT ? (
+                        <ThemeLocalizedTextControl value={value} onChange={(nextValue) => page.handleVariableChange(key, nextValue)} />
                       ) : type === ThemeSettingType.NUMBER ? (
                         <NumberStepper
                           value={value}
