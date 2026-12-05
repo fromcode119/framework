@@ -64,6 +64,17 @@ describe('PluginPagePrefetcher', () => {
     expect(fetchEntry).toHaveBeenCalledTimes(1);
   });
 
+  it('fetches a theme entry that names pages only for a page of that slug, and never on every page', async () => {
+    const fetchEntry = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue({ html: 'p' });
+    const theme = { ui: { prefetchApis: [{ key: 'legal:policy', pluginSlug: 'legal', path: '/policy', pages: ['cookies-policy'] }] } };
+    const results = await PageDocPrefetcher.prefetch({ slug: 'cookies-policy', content: [] }, theme, [], '');
+    expect(String(fetchEntry.mock.calls[0][0])).toContain('/plugins/legal/policy');
+    expect(results['legal:policy']).toBeDefined();
+    expect(await PageDocPrefetcher.prefetch({ slug: 'home', content: [] }, theme, [], '')).toEqual({});
+    expect(await PageDocPrefetcher.prefetch({ content: [] }, theme, [], '')).toEqual({});
+    expect(fetchEntry).toHaveBeenCalledTimes(1);
+  });
+
   describe('a plugin\'s own record page', () => {
     const owning = [{ slug: 'shop', ui: { pagePrefetch: [{ collection: 'catalog', key: 'item', path: 'items/:slug' }] } }];
 

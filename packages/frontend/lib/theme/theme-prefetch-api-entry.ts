@@ -22,4 +22,10 @@ export class ThemePrefetchApiEntry {
    * For a payload too large to put in every page, such as a full index listed on one of them.
    */
   declare block?: string;
+  /**
+   * Page slugs: the entry is fetched only for those pages, by PageDocPrefetcher — for a page the theme draws
+   * from a plugin by its slug rather than from its blocks (a cookies policy), whose data must not ride on
+   * every other page.
+   */
+  declare pages?: string[];
 }
