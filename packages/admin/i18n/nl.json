@@ -649,7 +649,16 @@
       "noCamera": "De camera kon niet worden gestart. Typ de code.",
       "denied": "Cameratoegang is geweigerd. Sta het toe in de browser of typ de code.",
       "insecure": "De camera werkt alleen op een beveiligd (https) adres. Typ de code.",
-      "open": "Code scannen"
+      "open": "Code scannen",
+      "photo": "Uit een foto",
+      "photoReading": "Foto wordt gelezen…",
+      "photoNone": "Geen code gevonden op de foto. Maak hem dichterbij, bij goed licht.",
+      "photoUnreadable": "De foto kon niet worden geopend. Probeer een andere.",
+      "pick": "{{count}} codes op de foto — kies er één",
+      "read": "Gelezen codes: {{count}}",
+      "remove": "Verwijderen",
+      "addAll": "Toevoegen ({{count}})",
+      "descriptionMany": "Richt de camera om de beurt op elke code. Elke gelezen code komt in de lijst."
     }
   },
   "shell": {

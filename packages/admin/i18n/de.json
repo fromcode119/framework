@@ -649,7 +649,16 @@
       "noCamera": "Die Kamera konnte nicht gestartet werden. Geben Sie den Code ein.",
       "denied": "Der Kamerazugriff wurde verweigert. Erlauben Sie ihn im Browser oder geben Sie den Code ein.",
       "insecure": "Die Kamera funktioniert nur unter einer sicheren (https) Adresse. Geben Sie den Code ein.",
-      "open": "Code scannen"
+      "open": "Code scannen",
+      "photo": "Aus einem Foto",
+      "photoReading": "Foto wird gelesen…",
+      "photoNone": "Im Foto wurde kein Code gefunden. Näher und bei gutem Licht fotografieren.",
+      "photoUnreadable": "Das Foto konnte nicht geöffnet werden. Bitte ein anderes versuchen.",
+      "pick": "{{count}} Codes im Foto – einen auswählen",
+      "read": "Gelesene Codes: {{count}}",
+      "remove": "Entfernen",
+      "addAll": "Hinzufügen ({{count}})",
+      "descriptionMany": "Die Kamera nacheinander auf jeden Code richten. Jeder gelesene Code kommt in die Liste."
     }
   },
   "shell": {

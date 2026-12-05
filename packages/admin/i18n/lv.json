@@ -649,7 +649,16 @@
       "noCamera": "Kameru neizdevās ieslēgt. Ierakstiet kodu.",
       "denied": "Piekļuve kamerai tika liegta. Atļaujiet to pārlūkā vai ierakstiet kodu.",
       "insecure": "Kamera darbojas tikai drošā (https) adresē. Ierakstiet kodu.",
-      "open": "Skenēt kodu"
+      "open": "Skenēt kodu",
+      "photo": "No fotoattēla",
+      "photoReading": "Nolasa fotoattēlu…",
+      "photoNone": "Fotoattēlā kods netika atrasts. Fotografējiet tuvāk un labā apgaismojumā.",
+      "photoUnreadable": "Fotoattēlu neizdevās atvērt. Mēģiniet citu.",
+      "pick": "Fotoattēlā ir {{count}} kodi — izvēlieties vienu",
+      "read": "Nolasītie kodi: {{count}}",
+      "remove": "Noņemt",
+      "addAll": "Pievienot ({{count}})",
+      "descriptionMany": "Vērsiet kameru pret katru kodu pēc kārtas. Katrs nolasītais kods tiek pievienots sarakstam."
     }
   },
   "shell": {

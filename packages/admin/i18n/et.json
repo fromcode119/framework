@@ -649,7 +649,16 @@
       "noCamera": "Kaamerat ei õnnestunud käivitada. Sisesta kood.",
       "denied": "Kaamerale juurdepääs keelati. Luba see brauseris või sisesta kood.",
       "insecure": "Kaamera töötab ainult turvalisel (https) aadressil. Sisesta kood.",
-      "open": "Skanni kood"
+      "open": "Skanni kood",
+      "photo": "Fotolt",
+      "photoReading": "Loen fotot…",
+      "photoNone": "Fotolt ei leitud koodi. Pildista lähemalt ja hea valgusega.",
+      "photoUnreadable": "Fotot ei õnnestunud avada. Proovi teist.",
+      "pick": "Fotol on {{count}} koodi — vali üks",
+      "read": "Loetud koode: {{count}}",
+      "remove": "Eemalda",
+      "addAll": "Lisa ({{count}})",
+      "descriptionMany": "Suuna kaamera järjest igale koodile. Iga loetud kood lisatakse loendisse."
     }
   },
   "shell": {

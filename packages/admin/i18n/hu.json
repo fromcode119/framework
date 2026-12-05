@@ -649,7 +649,16 @@
       "noCamera": "A kamerát nem sikerült elindítani. Írja be a kódot.",
       "denied": "A kamerahozzáférés megtagadva. Engedélyezze a böngészőben, vagy írja be a kódot.",
       "insecure": "A kamera csak biztonságos (https) címen működik. Írja be a kódot.",
-      "open": "Kód beolvasása"
+      "open": "Kód beolvasása",
+      "photo": "Fényképről",
+      "photoReading": "A fénykép olvasása…",
+      "photoNone": "A fényképen nem található kód. Készítse közelebbről, jó fényben.",
+      "photoUnreadable": "A fényképet nem sikerült megnyitni. Próbáljon másikat.",
+      "pick": "{{count}} kód a fényképen — válasszon egyet",
+      "read": "Beolvasott kódok: {{count}}",
+      "remove": "Eltávolítás",
+      "addAll": "Hozzáadás ({{count}})",
+      "descriptionMany": "Irányítsa a kamerát sorban minden kódra. Minden beolvasott kód a listára kerül."
     }
   },
   "shell": {

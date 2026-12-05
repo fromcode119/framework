@@ -649,7 +649,16 @@
       "noCamera": "Camera nu a putut fi pornită. Introduceți codul.",
       "denied": "Accesul la cameră a fost refuzat. Permiteți-l în browser sau introduceți codul.",
       "insecure": "Camera funcționează doar pe o adresă securizată (https). Introduceți codul.",
-      "open": "Scanează cod"
+      "open": "Scanează cod",
+      "photo": "Dintr-o fotografie",
+      "photoReading": "Se citește fotografia…",
+      "photoNone": "Nu s-a găsit niciun cod în fotografie. Fotografiați mai de aproape, în lumină bună.",
+      "photoUnreadable": "Fotografia nu a putut fi deschisă. Încercați alta.",
+      "pick": "{{count}} coduri în fotografie — alegeți unul",
+      "read": "Coduri citite: {{count}}",
+      "remove": "Elimină",
+      "addAll": "Adaugă ({{count}})",
+      "descriptionMany": "Îndreptați camera pe rând spre fiecare cod. Fiecare cod citit se adaugă în listă."
     }
   },
   "shell": {

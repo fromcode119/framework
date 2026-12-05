@@ -649,7 +649,16 @@
       "noCamera": "Níorbh fhéidir an ceamara a thosú. Clóscríobh an cód.",
       "denied": "Diúltaíodh rochtain ar an gceamara. Ceadaigh sa bhrabhsálaí é, nó clóscríobh an cód.",
       "insecure": "Ní oibríonn an ceamara ach ar sheoladh slán (https). Clóscríobh an cód.",
-      "open": "Scan cód"
+      "open": "Scan cód",
+      "photo": "Ó ghrianghraf",
+      "photoReading": "Ag léamh an ghrianghraif…",
+      "photoNone": "Níor aimsíodh cód sa ghrianghraf. Tóg níos gaire é, i solas maith.",
+      "photoUnreadable": "Níorbh fhéidir an grianghraf a oscailt. Bain triail as ceann eile.",
+      "pick": "{{count}} cód sa ghrianghraf — roghnaigh ceann amháin",
+      "read": "Cóid léite: {{count}}",
+      "remove": "Bain",
+      "addAll": "Cuir leis ({{count}})",
+      "descriptionMany": "Dírigh an ceamara ar gach cód ina dhiaidh a chéile. Cuirtear gach cód a léitear leis an liosta."
     }
   },
   "shell": {

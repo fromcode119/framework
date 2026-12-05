@@ -649,7 +649,16 @@
       "noCamera": "Kamera tidak dapat dihidupkan. Taip kod.",
       "denied": "Akses kamera ditolak. Benarkan dalam pelayar atau taip kod.",
       "insecure": "Kamera hanya berfungsi pada alamat selamat (https). Taip kod.",
-      "open": "Imbas kod"
+      "open": "Imbas kod",
+      "photo": "Daripada foto",
+      "photoReading": "Membaca foto…",
+      "photoNone": "Tiada kod ditemui dalam foto. Ambil lebih dekat, dalam cahaya yang baik.",
+      "photoUnreadable": "Foto tidak dapat dibuka. Cuba foto lain.",
+      "pick": "{{count}} kod dalam foto — pilih satu",
+      "read": "Kod dibaca: {{count}}",
+      "remove": "Buang",
+      "addAll": "Tambah ({{count}})",
+      "descriptionMany": "Halakan kamera ke setiap kod secara bergilir. Setiap kod yang dibaca ditambah ke senarai."
     }
   },
   "shell": {

@@ -649,7 +649,16 @@
       "noCamera": "The camera could not be started. Type the code instead.",
       "denied": "Camera access was refused. Allow it in the browser, or type the code.",
       "insecure": "The camera works only on a secure (https) address. Type the code instead.",
-      "open": "Scan a code"
+      "open": "Scan a code",
+      "photo": "From a photo",
+      "photoReading": "Reading the photo…",
+      "photoNone": "No code was found in the photo. Take it closer, in good light.",
+      "photoUnreadable": "The photo could not be opened. Try another one.",
+      "pick": "{{count}} codes in the photo — choose one",
+      "read": "Codes read: {{count}}",
+      "remove": "Remove",
+      "addAll": "Add ({{count}})",
+      "descriptionMany": "Point the camera at each code in turn. Every code read is added to the list."
     }
   },
   "shell": {

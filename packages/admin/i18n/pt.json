@@ -649,7 +649,16 @@
       "noCamera": "Não foi possível iniciar a câmara. Escreva o código.",
       "denied": "O acesso à câmara foi recusado. Permita-o no navegador ou escreva o código.",
       "insecure": "A câmara só funciona num endereço seguro (https). Escreva o código.",
-      "open": "Ler código"
+      "open": "Ler código",
+      "photo": "De uma foto",
+      "photoReading": "A ler a foto…",
+      "photoNone": "Nenhum código encontrado na foto. Tire-a mais de perto, com boa luz.",
+      "photoUnreadable": "Não foi possível abrir a foto. Experimente outra.",
+      "pick": "{{count}} códigos na foto — escolha um",
+      "read": "Códigos lidos: {{count}}",
+      "remove": "Remover",
+      "addAll": "Adicionar ({{count}})",
+      "descriptionMany": "Aponte a câmara a cada código, um de cada vez. Cada código lido é adicionado à lista."
     }
   },
   "shell": {
