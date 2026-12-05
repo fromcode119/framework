@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
-import { CoercionUtils, FieldType, ICollection } from '@fromcode119/core';
+import { CoercionUtils, CollectionListScopes, FieldType, ICollection } from '@fromcode119/core';
 import { QueryHelper } from '@api/services/query-helper';
 import { SystemMetaCollectionGuard } from '@api/services/system-meta-collection-guard';
 import { UserCollectionScopeGuard } from '@api/services/user-collection-scope-guard';
 import { CollectionArchiveReadClause } from '@api/services/collection-archive-read-clause';
+import { CollectionListScopeClause } from '@api/services/collection-list-scope-clause';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
 
 /**
@@ -55,7 +56,9 @@ export class RestConsoleReadController {
         await UserCollectionScopeGuard.scopeFor(collection, req, this.runtime.db),
       );
       const where = CollectionArchiveReadClause.combine(this.runtime.db, systemMetaClause || userScopeClause || undefined,
-        CollectionArchiveReadClause.build(this.runtime.db, collection, table, false));
+        CollectionArchiveReadClause.build(this.runtime.db, collection, table, false),
+        // The list's open view (`?view=`): an export gives the records that list shows, not every record.
+        CollectionListScopeClause.build(this.runtime.db, collection, table, req.query?.[CollectionListScopes.QUERY_PARAM]));
       const passwords = RestConsoleReadController.passwordFields(collection);
       let docs = (await this.runtime.db.find(table, { where, limit: 10000 }))
         .map((doc: any) => RestConsoleReadController.without(doc, passwords));

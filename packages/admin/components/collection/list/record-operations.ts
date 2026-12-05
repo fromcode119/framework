@@ -6,6 +6,7 @@ import { CollectionListUtils } from '@/components/collection/list/utils';
 import { ExportFormat } from '@/components/collection/list/enums/export-format.enum';
 import { Platform } from '@fromcode119/react-class-components';
 import { CollectionListPageService } from '@/components/collection/list/page-service';
+import { CollectionListScopes } from '@fromcode119/core/client';
 
 /**
  * What the list screen DOES to records: fetch a page of them, import, export, bulk-update, delete,
@@ -26,7 +27,8 @@ export class RecordOperations {
     sort,
     statusFilter,
     fieldFilters,
-    showArchived
+    showArchived,
+    view
   }: {
     resolvedSlug: string;
     targetPage: number;
@@ -36,8 +38,11 @@ export class RecordOperations {
     statusFilter: string;
     fieldFilters: Record<string, string>;
     showArchived?: boolean;
+    /** The open list view (`admin.list.views`), when the collection declares any. */
+    view?: string;
   }): Promise<{ docs: any[]; totalDocs: number }> {
     const queryParams = CollectionListPageService.buildFetchQuery({ targetPage, pageSize, search, sort, statusFilter, fieldFilters, showArchived });
+    if (view) queryParams.append(CollectionListScopes.QUERY_PARAM, view);
     const result = await AdminApi.get(`${AdminConstants.ENDPOINTS.COLLECTIONS.ITEM(resolvedSlug)}?${queryParams.toString()}`);
     return result?.docs ? { docs: result.docs, totalDocs: result.totalDocs } : { docs: [], totalDocs: 0 };
   }
@@ -57,10 +62,11 @@ export class RecordOperations {
    * temporary anchor — the same pattern as the system-backup download. This replaces the old
    * `window.open(...export?token=...)`, which opened a blank tab and frequently downloaded nothing.
    */
-  static async exportRecords(resolvedSlug: string, format: ExportFormat, ids?: string[]): Promise<void> {
+  static async exportRecords(resolvedSlug: string, format: ExportFormat, ids?: string[], view?: string): Promise<void> {
     if (!Platform.hasWindow) return;
     const params = new URLSearchParams({ format: format.value });
     if (ids?.length) params.append('ids', ids.join(','));
+    if (view) params.append(CollectionListScopes.QUERY_PARAM, view);
     const { blob, filename } = await AdminApi.download(
       `${AdminConstants.ENDPOINTS.COLLECTIONS.EXPORT(resolvedSlug)}?${params.toString()}`,
     );

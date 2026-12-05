@@ -2060,6 +2060,8 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 /* The table inside the shell has no frame of its own: the shell IS the frame. Its own border and
    corners stay for the tables that still stand alone (a plugin's panel, a record's section). */
 .fc-list-shell .fc-list-frame { border: 0; border-radius: 0; background: transparent; }
+/* Under a list that has views: what this one holds, then a link to each other view. */
+.fc-collection-list__views { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
 /* The foot of the list: the ways out of it (export, import, the raw endpoint), right-aligned, each a
    quiet control of the row's height — icon, word, a hover fill — not grey text strung on 1px dots. */
 .fc-list-foot { display: flex; align-items: center; justify-content: flex-end; padding: 8px var(--fc-card-pad-x); }

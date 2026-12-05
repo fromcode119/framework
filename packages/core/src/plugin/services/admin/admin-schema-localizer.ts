@@ -1,5 +1,6 @@
 import { StringUtils } from '@core/utils/string-utils';
 import { AdminIntegrationLocalizer } from '@core/plugin/services/admin/admin-integration-localizer';
+import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-view-localizer';
 
 /**
  * A plugin's admin text in the console's language, from that plugin's own dictionary.
@@ -12,8 +13,7 @@ import { AdminIntegrationLocalizer } from '@core/plugin/services/admin/admin-int
  *
  *   admin.label                                        the plugin's short name (nav dropdown)
  *   admin.groups.<group-slug>                          a nav group heading
- *   admin.menu.<last-path-segment>                     a menu entry that is not a collection list
- *                                                      (`overview` for the plugin's root path)
+ *   admin.menu.<last-path-segment>                     a menu entry that is not a collection list (`overview` for the root)
  *   admin.collections.<collection>.label               a collection's name (also its menu entry)
  *   admin.collections.<collection>.tabs.<name>         admin tabs / sections (`.sections.<name>.label|description`)
  *   admin.collections.<collection>.fields.<field>.label | description | placeholder | patternNote | zeroLabel
@@ -22,10 +22,9 @@ import { AdminIntegrationLocalizer } from '@core/plugin/services/admin/admin-int
  *   admin.collections.<collection>.fields.<field>.keyLabels.<key> | valueLabels.<value>   a structured field's key names and stored words (dictionary only)
  *   admin.collections.<collection>.fields.<field>.fields.<sub-field>…   group / array sub-fields
  *   admin.collections.<collection>.sections.<heading-slug>.label         a field's `admin.section` heading
- *   admin.collections.<collection>.recordLinks.title | emptyHint        the related-records panel's words
- *   admin.collections.<collection>.recordLinks.parts.<term>.empty       what a section says while it holds no such record
- *   admin.settings.tabs.<id>, admin.settings.groups.<id>, admin.settings.sections.<name>.label | description,
- *   admin.settings.fields.<field>.…                    the settings form, same shape
+ *   admin.collections.<collection>.recordLinks.title | emptyHint | parts.<term>.empty   the related-records panel's words
+ *   admin.collections.<collection>.views.<key>.label | description      a list view's title (AdminListViewLocalizer)
+ *   admin.settings.tabs.<id> | groups.<id> | sections.<name>.label | description | fields.<field>.…   the settings form
  *   admin.widgets.<id>.label | description                              a dashboard widget
  *   admin.integrations.<type>…                                          Settings → Integrations (AdminIntegrationLocalizer)
  *
@@ -44,6 +43,7 @@ export class AdminSchemaLocalizer {
       ...collection.admin,
       tabs: this.labelled(pluginSlug, `${base}.tabs`, collection.admin.tabs),
       sections: this.sections(pluginSlug, `${base}.sections`, collection.admin.sections),
+      ...AdminListViewLocalizer.localize(collection.admin.list, (key, value) => this.text(pluginSlug, `${base}.${key}`, value)),
       ...(collection.admin.recordLinks ? {
         recordLinks: {
           ...collection.admin.recordLinks,

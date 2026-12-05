@@ -1,3 +1,4 @@
+import { CollectionListScopes } from '@fromcode119/core/client';
 import { SiteStorefrontClient } from '@/lib/tenants/site-storefront-client';
 import { AdminServices } from '@/lib/admin-services';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
@@ -51,6 +52,12 @@ export class CollectionListPageLifecycle {
     const searchParamsChanged = prevProps.searchParams.toString() !== self.props.searchParams.toString();
     if (searchParamsChanged) CollectionListPageLifecycle.syncPageFromUrl(self);
     if (searchParamsChanged || prevState.page !== self.state.page) CollectionListPageLifecycle.syncPageToUrl(self);
+    // Another list view is another list: it opens on its first page, with its own records.
+    if (CollectionListPageLifecycle.viewOf(prevProps) !== CollectionListPageLifecycle.viewOf(self.props)) {
+      self.updateState('fieldFilters', Object.fromEntries(Object.keys(self.state.fieldFilters || {}).map((name) => [name, 'all'])));
+      if (self.state.page !== 1) self.updateState('page', 1);
+      else self.fetchData(1);
+    }
 
     if (prevState.search !== self.state.search) CollectionListPageLifecycle.scheduleSearchDebounce(self);
 
@@ -109,6 +116,10 @@ export class CollectionListPageLifecycle {
     if (!next || next === self.state.sort) return false;
     self.updateState('sort', next);
     return true;
+  }
+
+  private static viewOf(props: ICollectionListPageViewProps): string {
+    return props.searchParams.get(CollectionListScopes.QUERY_PARAM) || '';
   }
 
   private static syncFieldFilters(self: any): void {

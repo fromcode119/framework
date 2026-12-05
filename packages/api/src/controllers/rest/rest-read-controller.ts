@@ -9,8 +9,9 @@ import { CollectionReadRedaction } from '@api/services/collection-read-redaction
 import { CollectionReadColumns } from '@api/services/collection-read-columns';
 import { ReadConstraintOperators } from '@api/services/read-constraint-operators';
 import { CollectionReadOptions } from '@api/services/collection-read-options';
+import { CollectionListScopeClause } from '@api/services/collection-list-scope-clause';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
-import { CoercionUtils, CollectionArchive } from '@fromcode119/core';
+import { CoercionUtils, CollectionArchive, CollectionListScopes } from '@fromcode119/core';
 
 export class RestReadController {
   constructor(private readonly runtime: RestControllerRuntime) {}
@@ -23,6 +24,8 @@ export class RestReadController {
       delete (filters as any).locale_mode;
       const archivedParam = CoercionUtils.toKey((filters as any)[CollectionArchive.QUERY_PARAM]);
       delete (filters as any)[CollectionArchive.QUERY_PARAM];
+      const viewKey = (filters as any)[CollectionListScopes.QUERY_PARAM];
+      delete (filters as any)[CollectionListScopes.QUERY_PARAM];
 
       const accessConstraints = await this.runtime.accessPolicy.resolveReadConstraints(collection, req);
       const rule = ReadConstraintOperators.split(accessConstraints);
@@ -51,6 +54,7 @@ export class RestReadController {
         CollectionArchiveReadClause.combine(this.runtime.db, UserCollectionScopeGuard.buildReadClause(userScope),
           ReadConstraintOperators.buildClause(this.runtime.db, table, rule.operators),
           options.where?.(this.runtime.db, table),
+          CollectionListScopeClause.build(this.runtime.db, collection, table, viewKey),
           CollectionArchiveReadClause.build(this.runtime.db, collection, table, archivedOnly)),
         partialReader,
       );
