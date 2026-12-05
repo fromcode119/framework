@@ -20,3 +20,16 @@ describe('a select is read by its option labels', () => {
     expect(ReadOnlyFieldValue.describe({ type: 'select', hasMany: true, options }, 'refund,gone')).toBe('Take a return, gone');
   });
 });
+
+describe('the choices a select holding several has stored', () => {
+  it('are read alike from a list, a JSON list or comma-separated text', async () => {
+    const { SelectChoices } = await import('@/components/collection/select-choices');
+    expect(SelectChoices.of(['a', 'b'])).toEqual(['a', 'b']);
+    expect(SelectChoices.of('["a","b"]')).toEqual(['a', 'b']);
+    expect(SelectChoices.of('a, b')).toEqual(['a', 'b']);
+    expect(SelectChoices.of('')).toEqual([]);
+    expect(SelectChoices.isMany({ hasMany: true })).toBe(true);
+    expect(SelectChoices.isMany({ admin: { multiple: true } })).toBe(true);
+    expect(SelectChoices.isMany({})).toBe(false);
+  });
+});

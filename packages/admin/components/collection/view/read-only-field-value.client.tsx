@@ -3,6 +3,7 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { CollectionListUtils } from '@/components/collection/list/utils';
+import { SelectChoices } from '@/components/collection/select-choices';
 
 /**
  * A field the operator may not edit, shown as a VALUE on the recessed surface — not as an input.
@@ -57,8 +58,8 @@ export class ReadOnlyFieldValue extends PureReactor {
     if (type === 'select') {
       // A select that holds several choices names each by its label. Stored as a list, a JSON list or
       // comma-separated text, it otherwise printed its codes run together ("refund,cashOut").
-      if (field?.hasMany || field?.admin?.multiple || field?.multiple) {
-        return ReadOnlyFieldValue.choices(value).map((choice) => ReadOnlyFieldValue.optionLabel(field, choice)).join(', ');
+      if (SelectChoices.isMany(field)) {
+        return SelectChoices.of(value).map((choice) => ReadOnlyFieldValue.optionLabel(field, choice)).join(', ');
       }
       return ReadOnlyFieldValue.optionLabel(field, value);
     }
@@ -86,21 +87,6 @@ export class ReadOnlyFieldValue extends PureReactor {
     const match = options.find((option: any) => String(option?.value ?? option) === String(value ?? ''));
     const label = match?.label ?? match?.value ?? match;
     return label === undefined || label === null ? String(value ?? '') : String(label);
-  }
-
-  private static choices(value: unknown): unknown[] {
-    if (Array.isArray(value)) return value;
-    if (typeof value !== 'string' || !value.trim()) return [];
-    const trimmed = value.trim();
-    if (trimmed.startsWith('[')) {
-      try {
-        const parsed = JSON.parse(trimmed);
-        if (Array.isArray(parsed)) return parsed;
-      } catch {
-        // Not a JSON list: read it as comma-separated text below.
-      }
-    }
-    return trimmed.split(',').map((entry) => entry.trim()).filter(Boolean);
   }
 
   private get text(): string {
