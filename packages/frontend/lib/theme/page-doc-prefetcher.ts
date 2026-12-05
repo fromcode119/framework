@@ -45,7 +45,10 @@ export class PageDocPrefetcher {
       : [];
     const embeds = theme?.ui?.blockEmbeds;
     const blockTypes = PluginPagePrefetcher.blockTypesOf(PageDocPrefetcher.asRecord(doc), embeds);
-    const pageEntries = apis.filter((entry) => (entry?.block ? blockTypes.has(entry.block) : entry?.fromPage) && entry.key && entry.pluginSlug);
+    const slug = String(PageDocPrefetcher.asRecord(doc)?.slug ?? '').trim();
+    const pageEntries = apis.filter((entry) => (entry?.block
+      ? blockTypes.has(entry.block)
+      : Array.isArray(entry?.pages) ? Boolean(slug) && entry.pages.includes(slug) : entry?.fromPage) && entry.key && entry.pluginSlug);
 
     const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
     const results: Record<string, unknown> = {};
