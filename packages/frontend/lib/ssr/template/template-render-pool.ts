@@ -19,6 +19,8 @@ export class TemplateRenderPool {
   private static readonly siteSignatures = new Map<string, string>();
   /** A plugin's template for the content display slot: `plugins/<slug>/slots/<slot>.html`. */
   private static readonly DISPLAY_TEMPLATE = `/slots/${StorefrontContentContract.DISPLAY_SLOT}.html`;
+  /** A theme's templates for plugin blocks it draws itself. */
+  private static readonly THEME_BLOCKS = 'blocks/';
 
   /** The page as markup, `'missing'` when its templates are incomplete, null when the renderer failed. */
   static async render(args: {
@@ -54,7 +56,11 @@ export class TemplateRenderPool {
     const t = TemplateTranslations.effective({ generation, themesDir: args.themesDir, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
     const report = await host.render({ ...rest, t, platform: TemplateRenderPool.platform(generation, args.pluginsDir) });
     if (report === 'missing' || report === null) return report;
-    const usedPlugins = [...new Set(report.templates.filter((name) => name.startsWith('plugins/')).map((name) => name.split('/')[1]))].sort();
+    // As `PluginUsageTracker` counts the owner of every component a slot or override renders: a plugin
+    // whose templates drew part of the page, and the theme when one of its `blocks/` templates stood in
+    // for a plugin's block — the template twin of a component the theme registers over a plugin's.
+    const owners = report.templates.map((name) => (name.startsWith('plugins/') ? name.split('/')[1] : name.startsWith(TemplateRenderPool.THEME_BLOCKS) ? generation.themeSlug : ''));
+    const usedPlugins = [...new Set(owners.filter(Boolean))].sort();
     const rendersContentSlot = report.templates.some((name) => name.startsWith('plugins/') && name.endsWith(TemplateRenderPool.DISPLAY_TEMPLATE));
     return ThemeSsrMarkup.from(report.html, rendersContentSlot, usedPlugins, report.reads.t ?? []);
   }

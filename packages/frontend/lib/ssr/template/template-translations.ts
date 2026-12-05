@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { FrameworkTranslations } from '@fromcode119/react';
+import { FrameworkTranslations } from '@fromcode119/react/i18n/framework-translations';
 import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
 import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 
@@ -31,9 +31,27 @@ export class TemplateTranslations {
       }
       return folded;
     });
-    const theme = TemplateTranslations.layer(`theme|${generation.signature}|${locale}`, () =>
-      FrontendI18nService.foldRegistration({}, TemplateTranslations.payload(path.join(themesDir, generation.themeSlug), only), only));
+    const theme = TemplateTranslations.layer(`theme|${generation.signature}|${locale}`, () => {
+      const themeDir = path.join(themesDir, generation.themeSlug);
+      return FrontendI18nService.foldRegistration({}, { ...TemplateTranslations.payload(themeDir, only), ...TemplateTranslations.ownWords(themeDir, only) }, only);
+    });
     return FrontendI18nService.resolveEffective(serverTranslations, plugins, locale, theme);
+  }
+
+  /**
+   * A theme's own words, `src/i18n/<locale>.json` — where the theme scaffold puts them, the files its
+   * boot registers as the `theme` layer, and a folder the packer keeps because runtime code reads it.
+   */
+  private static ownWords(themeDir: string, only: ReadonlySet<string>): Record<string, unknown> {
+    const dir = path.join(themeDir, 'src', 'i18n');
+    if (!existsSync(dir)) return {};
+    const payload: Record<string, unknown> = {};
+    for (const file of readdirSync(dir)) {
+      const locale = file.endsWith('.json') ? file.slice(0, -'.json'.length) : '';
+      if (!locale || !only.has(FrontendI18nService.normalizeLocale(locale))) continue;
+      payload[locale] = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
+    }
+    return payload;
   }
 
   /** A package's `{ locale: dictionary }` for the languages this render reads. */

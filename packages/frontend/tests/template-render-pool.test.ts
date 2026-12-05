@@ -77,6 +77,19 @@ describe.skipIf(!program)('TemplateRenderPool', () => {
     expect(await TemplateRenderPool.render({ ...args, request: withRecipe })).toBe('missing');
   });
 
+  it("reads a theme's own words from src/i18n and counts the theme when its block template draws a plugin block", async () => {
+    write('themes/words/src/i18n/bg.json', JSON.stringify({ nav: { home: 'Начало' } }));
+    write('themes/words/ui-templates/page.html', '<nav>{{ t.nav.home }}</nav>{% include platform.slots["frontend.content.display"] %}');
+    write('themes/words/ui-templates/blocks/text.html', '<p>{{ content.title }}</p>');
+    write('plugins/shop/ui-templates/slots/frontend.content.display.html', '{% include ["blocks/text.html", "plugins/shop/blocks/text.html"] %}');
+    const words = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'words', version: '1.0.0' } }, () => '');
+    const markup = await TemplateRenderPool.render({ ...args, generation: words, siteId: 's4' });
+    if (!markup || markup === 'missing') throw new Error('no markup');
+    expect(markup.bodyHtml).toBe('<nav>Начало</nav><p>&lt;Книга&gt;</p>');
+    expect(markup.usedPlugins).toEqual(['shop', 'words']);
+    expect(markup.translationPaths).toEqual(['nav.home']);
+  });
+
   it('says a page whose templates are incomplete is missing, so the Node world renders it', async () => {
     write('themes/demo/ui-templates/page.html', '{% include "plugins/blog/list.html" %}');
     // A changed template is a new build: a new generation stamp starts a fresh process.
