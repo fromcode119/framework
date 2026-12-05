@@ -69,7 +69,9 @@ export class EdgeTcpOrigin implements IEdgeOrigin {
     return new Promise((resolve) => {
       const socket = net.connect({ host: address, port });
       const timer = setTimeout(() => { socket.destroy(); resolve(null); }, EdgeTcpOrigin.CONNECT_TIMEOUT_MS);
-      socket.once('connect', () => { clearTimeout(timer); resolve(socket); });
+      // No Nagle: the PROXY header and the visitor's first bytes are two small writes, and the second
+      // must not wait for the first to be acknowledged (see `PlatformEdge.accept`).
+      socket.once('connect', () => { clearTimeout(timer); socket.setNoDelay(true); resolve(socket); });
       socket.once('error', () => { clearTimeout(timer); resolve(null); });
     });
   }

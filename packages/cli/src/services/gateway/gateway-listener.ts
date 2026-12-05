@@ -47,6 +47,9 @@ export class GatewayListener {
     relays: () => readonly string[] = () => [],
   ) {
     this.acceptor = net.createServer({ pauseOnConnect: true }, (socket) => {
+      // The TLS handshake and each response leave as several small writes; with Nagle's algorithm on,
+      // each waits for the previous one to be acknowledged, up to 40 ms per exchange.
+      socket.setNoDelay(true);
       this.open.add(socket);
       socket.once('close', () => this.open.delete(socket));
       GatewayProxyProtocol.accept(socket, (fromEdge) => {

@@ -49,6 +49,8 @@ export class EdgeTunnelOrigin implements IEdgeOrigin {
       socket.once('secureConnect', () => {
         clearTimeout(timer);
         if (socket.alpnProtocol !== EdgeControlPaths.TUNNEL) { socket.destroy(); resolve(null); return; }
+        // No Nagle, as for a TCP origin: forwarded bytes leave as they arrive (see `PlatformEdge.accept`).
+        socket.setNoDelay(true);
         resolve(socket);
       });
       socket.once('error', () => { clearTimeout(timer); resolve(null); });

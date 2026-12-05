@@ -165,4 +165,47 @@ describe('PlatformEdge', () => {
 
     expect(upstreams.candidates(new Set())).toEqual(['127.0.0.1']);
   }, 10_000);
+
+  it('forwards without Nagle on the visitor, the upstream and the gateway socket', async () => {
+    const gateway = await GatewayFixture.start('a', '127.0.0.1', 0);
+    const upstreams = new EdgeUpstreams('gateways', gateway.port, 200, async () => ['127.0.0.1']);
+    const edge = PlatformEdge.legacy(upstreams, [{ listen: 0, upstreamPort: gateway.port }]);
+    const [edgePort] = await edge.start();
+    stops.push(() => edge.stop(0), () => gateway.stop(0));
+    const noDelay = vi.spyOn(net.Socket.prototype, 'setNoDelay');
+
+    const body = await new Promise<string>((resolve, reject) => {
+      http.get({ host: '127.0.0.1', port: edgePort, path: '/', agent: false }, (res) => {
+        let text = '';
+        res.on('data', (chunk) => { text += chunk; });
+        res.on('end', () => resolve(text));
+      }).on('error', reject);
+    });
+
+    expect(body).toBe('a 127.0.0.1');
+    const sockets = noDelay.mock.contexts.filter((_, i) => noDelay.mock.calls[i][0] === true) as net.Socket[];
+    // Node's own http client and server switch Nagle off for themselves, so the two edge sockets are
+    // picked out by their ports: the visitor's (accepted on the edge's port) and the edge's own to the gateway.
+    expect(sockets.some((socket) => socket.localPort === edgePort)).toBe(true);
+    expect(sockets.some((socket) => socket.remotePort === gateway.port && socket.localPort !== gateway.port)).toBe(true);
+  }, 10_000);
+
+  it('accepts gateway connections without Nagle, also where TLS rather than an http server takes them', async () => {
+    const delivered: net.Socket[] = [];
+    // Delivery that never reaches Node's http server, as the TLS listener's does.
+    const listener = new GatewayListener(http.createServer(), (socket) => { delivered.push(socket); socket.resume(); });
+    await new Promise<void>((resolve) => listener.listen(0, resolve, '127.0.0.1'));
+    stops.push(() => listener.stop(0));
+    const noDelay = vi.spyOn(net.Socket.prototype, 'setNoDelay');
+
+    const client = net.connect({ host: '127.0.0.1', port: listener.port });
+    client.on('error', () => undefined);
+    await new Promise<void>((resolve) => client.once('connect', () => resolve()));
+    client.write(Buffer.from('GET / HTTP/1.1\r\n\r\n'));
+    await vi.waitFor(() => expect(delivered).toHaveLength(1));
+    client.destroy();
+
+    const accepted = noDelay.mock.contexts.filter((_, i) => noDelay.mock.calls[i][0] === true);
+    expect(accepted).toContain(delivered[0]);
+  }, 10_000);
 });
