@@ -19,6 +19,8 @@ export { IpcMessagePort } from '@core/process/ipc-message-port';
 export { PluginChannel } from '@core/plugin/host/plugin-channel';
 export type { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
 export type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
+export type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+export type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 export type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
 export type { IMessagePort } from '@core/process/interfaces/message-port.interface';
 export type { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';

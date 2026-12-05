@@ -5,6 +5,7 @@ import type { IMessagePort } from '@core/process/interfaces/message-port.interfa
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import type { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
 import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 import type { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';
 import type { ISpawnerGuestListing } from '@core/process/interfaces/spawner-guest-listing.interface';
 import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
@@ -154,6 +155,11 @@ export class SpawnerClient {
 
   spawn(spec: IGuestProcessSpec, hostSocket: string): Promise<{ pid: number }> {
     return this.channel.request<{ pid: number }>(String(SpawnerMessage.SPAWN.value), { ...spec, hostSocket }, SpawnerClient.REQUEST_TIMEOUT_MS);
+  }
+
+  /** A native program: the same SPAWN, carrying `executable` instead of a script, with no host socket. */
+  spawnNative(spec: INativeGuestSpec): Promise<{ pid: number }> {
+    return this.channel.request<{ pid: number }>(String(SpawnerMessage.SPAWN.value), spec, SpawnerClient.REQUEST_TIMEOUT_MS);
   }
 
   /** Every process the spawner runs, with what its api labelled it — how another api finds one to take over. */

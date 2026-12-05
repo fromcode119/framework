@@ -1,12 +1,15 @@
-import { fork } from 'child_process';
+import { fork, spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { ForkedGuestHandle } from '@core/process/forked-guest-handle';
 import { ForkedGuestProcess } from '@core/process/forked-guest-process';
 import { GuestProcessLauncher } from '@core/process/guest-process-launcher';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
 import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 import { GuestEnvironment } from '@core/process/guest-environment';
 
 /**
@@ -48,5 +51,33 @@ export class ForkGuestLauncher extends GuestProcessLauncher {
       fs.rmSync(socketDir, { recursive: true, force: true });
     });
     return new ForkedGuestProcess(child, socketDir, () => stoppedFor);
+  }
+
+  async launchNative(spec: INativeGuestSpec): Promise<IGuestProcessHandle> {
+    for (const dir of spec.writableDirs) fs.mkdirSync(dir, { recursive: true });
+    const socketDir = path.join(os.tmpdir(), `fromcode-${spec.id}`);
+    fs.mkdirSync(socketDir, { recursive: true, mode: 0o700 });
+    const child = spawn(spec.executable, GuestProcessLauncher.nativeArgsFor(spec, socketDir), {
+      cwd: spec.cwd,
+      env: GuestEnvironment.build(),
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stoppedFor: string | null = null;
+    const unwatch = spec.resourceLimits && child.pid
+      ? this.watchdog.watch({ pid: child.pid }, spec.resourceLimits, (reason) => {
+        stoppedFor = reason;
+        console.warn(`[guest] ${spec.id}: [resource limit] this guest ${reason} — stopping it`);
+        child.kill('SIGKILL');
+      })
+      : null;
+    child.on('exit', () => {
+      unwatch?.();
+      fs.rmSync(socketDir, { recursive: true, force: true });
+    });
+    await new Promise<void>((resolve, reject) => {
+      child.once('spawn', () => resolve());
+      child.once('error', (error) => reject(new Error(`guest "${spec.id}" could not start: ${error.message}`)));
+    });
+    return new ForkedGuestHandle(child, socketDir, () => stoppedFor);
   }
 }
