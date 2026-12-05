@@ -74,6 +74,16 @@ describe('IntegrityStamper', () => {
     expect(readFileSync(join(dir, 'manifest.json'), 'utf8')).toBe(before);
   });
 
+  it('stamps the packed copy of a worktree, because cleaning removed its .git FILE', async () => {
+    const dir = stagedExtension();
+    writeFileSync(join(dir, '.git'), 'gitdir: /somewhere/else');
+    PackCleaner.clean(dir);
+
+    expect(existsSync(join(dir, '.git'))).toBe(false);
+    const packedStamp = await IntegrityStamper.stampPackedDir(dir);
+    expect(JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')).checksum).toBe(packedStamp);
+  });
+
   it('stamps the packed copy of a checkout, because cleaning removed its .git', async () => {
     const dir = stagedExtension();
     mkdirSync(join(dir, '.git'));
