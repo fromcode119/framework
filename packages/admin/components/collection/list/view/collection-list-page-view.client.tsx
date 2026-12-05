@@ -2,6 +2,7 @@ import { ExportFormat } from '@/components/collection/list/enums/export-format.e
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import type { ReactNode } from 'react';
 import {Reactor, prop, state, Platform} from '@fromcode119/react-class-components';
+import { CollectionListScopes } from '@fromcode119/core/client';
 
 import { AdminServices } from '@/lib/admin-services';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
@@ -85,6 +86,12 @@ export class CollectionListPageView extends Reactor {
     return layout.groupField || layout.orderField ? 200 : 10;
   }
 
+  /** The list view open now (`admin.list.views`, `?view=`), or '' for a collection that declares none. */
+  get openedViewKey(): string {
+    const collection = AdminCollectionUtils.resolveCollection(this.collections, this.pluginSlug, this.slug);
+    return CollectionListScopes.opened(collection, this.searchParams?.get(CollectionListScopes.QUERY_PARAM))?.key || '';
+  }
+
   private searchTimer: any = null;
 
   componentDidMount(): void {
@@ -129,7 +136,8 @@ export class CollectionListPageView extends Reactor {
       const result = await RecordOperations.fetchCollectionData({
         resolvedSlug, targetPage: page, pageSize: this.pageSize,
         search: this.debouncedSearch, sort: this.sort,
-        statusFilter: this.statusFilter, fieldFilters: this.fieldFilters, showArchived: this.showArchived
+        statusFilter: this.statusFilter, fieldFilters: this.fieldFilters, showArchived: this.showArchived,
+        view: this.openedViewKey,
       });
       if (sequence !== this.fetchSequence) return;
       this.loadError = '';
@@ -222,7 +230,7 @@ export class CollectionListPageView extends Reactor {
     const collection = AdminCollectionUtils.resolveCollection(this.collections, this.pluginSlug, this.slug);
     const resolvedSlug = collection?.slug || this.slug;
     try {
-      await RecordOperations.exportRecords(resolvedSlug, format, ids);
+      await RecordOperations.exportRecords(resolvedSlug, format, ids, this.openedViewKey);
     } catch (error: any) {
       this.context?.notify(NotificationType.ERROR, AdminI18n.t('collection.list.exportFailed', {
         message: error?.message || AdminI18n.t('common.unknownError'),
@@ -272,6 +280,7 @@ export class CollectionListPageView extends Reactor {
         tableProps={tableProps}
         footerProps={footerProps}
         deleteDialogProps={deleteDialogProps}
+        viewKey={this.openedViewKey}
       />
     );
   }

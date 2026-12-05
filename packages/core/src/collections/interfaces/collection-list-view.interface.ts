@@ -1,4 +1,5 @@
 import type { ICollectionQuickEdit } from '@core/collections/interfaces/collection-quick-edit.interface';
+import type { ICollectionListScope } from '@core/collections/interfaces/collection-list-scope.interface';
 
 /**
  * How a collection's records read in the admin list, and which fields can be changed from it.
@@ -33,4 +34,9 @@ export interface ICollectionListView {
    * (a SKU, a barcode, a label).
    */
   readonly scan?: boolean;
+  /**
+   * The parts of the records that are lists of their own; the list opens on the first. See
+   * `ICollectionListScope`.
+   */
+  readonly views?: readonly ICollectionListScope[];
 }

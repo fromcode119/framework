@@ -3,7 +3,7 @@ import { ExportFormat } from '@/components/collection/list/enums/export-format.e
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { AdminUrlUtils } from '@/lib/url-utils';
 import { CollectionAccess } from '@/lib/collection-access';
-import { CollectionArchive } from '@fromcode119/core/client';
+import { CollectionArchive, CollectionListScopes } from '@fromcode119/core/client';
 
 import { CollectionListPageService } from '@/components/collection/list/page-service';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
@@ -29,7 +29,9 @@ export class CollectionListPageViewModelBuilder {
     const statusField = CollectionListPageService.resolveStatusField(collection);
     const statusOptions = CollectionListPageService.resolveStatusOptions(statusField);
     const allColumns = CollectionListPageService.buildAllColumns(collection);
-    const selectFilterFields = CollectionListPageService.resolveSelectFilterFields(collection);
+    // A field the open list view decides offers no filter: it could only contradict the view.
+    const fixed = CollectionListScopes.fixedFields(CollectionListScopes.opened(collection, self.props.searchParams?.get(CollectionListScopes.QUERY_PARAM)));
+    const selectFilterFields = CollectionListPageService.resolveSelectFilterFields(collection).filter((field: any) => !fixed.includes(field.name));
     const layout = CollectionListLayout.from(collection);
     layout.reportRefused(resolvedSlug);
     const columnById = new Map(allColumns.map((col: any) => [col.id, col]));

@@ -7,6 +7,7 @@ import { AdminLink } from '@/components/view/admin-link.client';
 import { ListShellHead } from '@/components/ui/view/list-shell-head.client';
 import { PureReactor, bound, prop, state } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
+import { CollectionListScopes } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Button } from '@/components/ui/view/button.client';
 import { CollectionListUtils } from '@/components/collection/list/utils';
@@ -44,6 +45,8 @@ export class CollectionListHeader extends PureReactor {
       these two quiet buttons beside Create, not in a footer band of their own. */
   @prop declare handleExport?: (format: ExportFormat) => void;
   @prop declare importRecords?: (records: unknown[]) => Promise<void>;
+  /** The open list view (`admin.list.views`), when the collection declares any. */
+  @prop declare viewKey?: string;
 
   /** A file that was read and waits for the operator to say yes — nothing is created before that. */
   @state private draft: IListImportDraft | null = null;
@@ -85,13 +88,35 @@ export class CollectionListHeader extends PureReactor {
   /** The title, or whatever a plugin puts in this list's header slot instead. */
   private title(): ReactNode {
     const { collection, pluginSlug, slug, theme } = this;
-    const plain = collection.slug === 'users' ? AdminI18n.t('collection.list.usersTitle') : this.displayName;
+    const view = CollectionListScopes.opened(collection, this.viewKey);
+    const plain = collection.slug === 'users' ? AdminI18n.t('collection.list.usersTitle') : (view?.label || this.displayName);
     return (
       <Slot
         name={`admin.collection.${pluginSlug}.${slug}.header`}
         props={{ collection, pluginSlug, slug, theme }}
         fallback={<Slot name={`admin.collection.${slug}.header`} props={{ collection, pluginSlug, slug, theme }} fallback={plain} />}
       />
+    );
+  }
+
+  /**
+   * Under a list with views: what this one holds, then a link to each other one — so a record kept in
+   * another view is one click away and never silently out of sight.
+   */
+  private viewLine(): ReactNode {
+    const views = CollectionListScopes.all(this.collection);
+    if (views.length < 2) return undefined;
+    const open = CollectionListScopes.opened(this.collection, this.viewKey);
+    const others = views.filter((view) => view.key !== open?.key);
+    return (
+      <span className="fc-collection-list__views">
+        {open?.description ? <span>{open.description}</span> : null}
+        {others.map((view) => (
+          <AdminLink key={view.key} className="fc-link" href={`/${this.pluginSlug}/${this.slug}?${CollectionListScopes.QUERY_PARAM}=${encodeURIComponent(view.key)}`}>
+            {view.label} →
+          </AdminLink>
+        ))}
+      </span>
     );
   }
 
@@ -143,7 +168,7 @@ export class CollectionListHeader extends PureReactor {
   render(): ReactNode {
     // No line under the title for a collection: "Manage and organize orders records." said the title
     // again in a sentence, on every list in the console. The users list is the one that explains itself.
-    const subtitle = this.collection.slug === 'users' ? AdminI18n.t('collection.list.usersDescription') : undefined;
+    const subtitle = this.collection.slug === 'users' ? AdminI18n.t('collection.list.usersDescription') : this.viewLine();
     return (
       /* The list's name and its actions are the CARD's head, the way the reference draws a list:
          one card holding the name and the buttons, then the tools, then the table, then the count.
