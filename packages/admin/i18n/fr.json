@@ -649,7 +649,16 @@
       "noCamera": "Impossible de démarrer la caméra. Saisissez le code.",
       "denied": "L'accès à la caméra a été refusé. Autorisez-le dans le navigateur ou saisissez le code.",
       "insecure": "La caméra ne fonctionne que sur une adresse sécurisée (https). Saisissez le code.",
-      "open": "Scanner un code"
+      "open": "Scanner un code",
+      "photo": "Depuis une photo",
+      "photoReading": "Lecture de la photo…",
+      "photoNone": "Aucun code trouvé sur la photo. Prenez-la de plus près, avec une bonne lumière.",
+      "photoUnreadable": "La photo n’a pas pu être ouverte. Essayez-en une autre.",
+      "pick": "{{count}} codes sur la photo — choisissez-en un",
+      "read": "Codes lus : {{count}}",
+      "remove": "Retirer",
+      "addAll": "Ajouter ({{count}})",
+      "descriptionMany": "Visez chaque code l’un après l’autre. Chaque code lu est ajouté à la liste."
     }
   },
   "shell": {

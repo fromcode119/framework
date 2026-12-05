@@ -649,7 +649,16 @@
       "noCamera": "Hindi mabuksan ang camera. I-type ang code.",
       "denied": "Tinanggihan ang access sa camera. Payagan ito sa browser o i-type ang code.",
       "insecure": "Gumagana lang ang camera sa secure (https) na address. I-type ang code.",
-      "open": "I-scan ang code"
+      "open": "I-scan ang code",
+      "photo": "Mula sa larawan",
+      "photoReading": "Binabasa ang larawan…",
+      "photoNone": "Walang nakitang code sa larawan. Kunan nang mas malapit at sa maliwanag.",
+      "photoUnreadable": "Hindi mabuksan ang larawan. Subukan ang iba.",
+      "pick": "{{count}} code sa larawan — pumili ng isa",
+      "read": "Mga nabasang code: {{count}}",
+      "remove": "Alisin",
+      "addAll": "Idagdag ({{count}})",
+      "descriptionMany": "Itutok ang camera sa bawat code nang isa-isa. Bawat nabasang code ay idinadagdag sa listahan."
     }
   },
   "shell": {

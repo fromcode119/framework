@@ -649,7 +649,16 @@
       "noCamera": "無法啟動相機。請輸入代碼。",
       "denied": "相機存取被拒絕。請在瀏覽器中允許，或輸入代碼。",
       "insecure": "相機僅能在安全（https）位址使用。請輸入代碼。",
-      "open": "掃描代碼"
+      "open": "掃描代碼",
+      "photo": "從照片",
+      "photoReading": "正在讀取照片…",
+      "photoNone": "照片中找不到代碼。請在光線充足處靠近拍攝。",
+      "photoUnreadable": "無法開啟照片。請換一張試試。",
+      "pick": "照片中有 {{count}} 個代碼 — 選擇一個",
+      "read": "已讀取代碼：{{count}}",
+      "remove": "移除",
+      "addAll": "新增（{{count}}）",
+      "descriptionMany": "依序將相機對準每個代碼。每個讀取到的代碼都會加入清單。"
     }
   },
   "shell": {

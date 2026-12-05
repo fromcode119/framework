@@ -649,7 +649,16 @@
       "noCamera": "无法启动摄像头。请输入代码。",
       "denied": "摄像头访问被拒绝。请在浏览器中允许，或输入代码。",
       "insecure": "摄像头仅在安全（https）地址下可用。请输入代码。",
-      "open": "扫描代码"
+      "open": "扫描代码",
+      "photo": "从照片",
+      "photoReading": "正在读取照片…",
+      "photoNone": "照片中未找到代码。请在光线充足处靠近拍摄。",
+      "photoUnreadable": "无法打开照片。请换一张试试。",
+      "pick": "照片中有 {{count}} 个代码 — 选择一个",
+      "read": "已读取代码：{{count}}",
+      "remove": "移除",
+      "addAll": "添加（{{count}}）",
+      "descriptionMany": "依次将相机对准每个代码。每个读取到的代码都会加入列表。"
     }
   },
   "shell": {

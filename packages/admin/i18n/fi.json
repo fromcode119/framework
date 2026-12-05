@@ -649,7 +649,16 @@
       "noCamera": "Kameraa ei voitu käynnistää. Kirjoita koodi.",
       "denied": "Kameran käyttö estettiin. Salli se selaimessa tai kirjoita koodi.",
       "insecure": "Kamera toimii vain suojatussa (https) osoitteessa. Kirjoita koodi.",
-      "open": "Skannaa koodi"
+      "open": "Skannaa koodi",
+      "photo": "Valokuvasta",
+      "photoReading": "Luetaan kuvaa…",
+      "photoNone": "Kuvasta ei löytynyt koodia. Ota kuva lähempää ja hyvässä valossa.",
+      "photoUnreadable": "Kuvaa ei voitu avata. Kokeile toista.",
+      "pick": "Kuvassa on {{count}} koodia — valitse yksi",
+      "read": "Luetut koodit: {{count}}",
+      "remove": "Poista",
+      "addAll": "Lisää ({{count}})",
+      "descriptionMany": "Osoita kameralla jokaista koodia vuorotellen. Jokainen luettu koodi lisätään luetteloon."
     }
   },
   "shell": {

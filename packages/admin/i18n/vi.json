@@ -649,7 +649,16 @@
       "noCamera": "Không thể bật camera. Hãy nhập mã.",
       "denied": "Quyền truy cập camera bị từ chối. Cho phép trong trình duyệt hoặc nhập mã.",
       "insecure": "Camera chỉ hoạt động trên địa chỉ bảo mật (https). Hãy nhập mã.",
-      "open": "Quét mã"
+      "open": "Quét mã",
+      "photo": "Từ ảnh",
+      "photoReading": "Đang đọc ảnh…",
+      "photoNone": "Không tìm thấy mã trong ảnh. Hãy chụp gần hơn, đủ ánh sáng.",
+      "photoUnreadable": "Không mở được ảnh. Hãy thử ảnh khác.",
+      "pick": "{{count}} mã trong ảnh — chọn một mã",
+      "read": "Mã đã đọc: {{count}}",
+      "remove": "Xóa",
+      "addAll": "Thêm ({{count}})",
+      "descriptionMany": "Lần lượt hướng camera vào từng mã. Mỗi mã đọc được sẽ thêm vào danh sách."
     }
   },
   "shell": {

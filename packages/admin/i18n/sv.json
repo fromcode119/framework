@@ -649,7 +649,16 @@
       "noCamera": "Kameran kunde inte startas. Skriv koden.",
       "denied": "Kameraåtkomst nekades. Tillåt den i webbläsaren eller skriv koden.",
       "insecure": "Kameran fungerar bara på en säker (https) adress. Skriv koden.",
-      "open": "Skanna kod"
+      "open": "Skanna kod",
+      "photo": "Från ett foto",
+      "photoReading": "Läser fotot…",
+      "photoNone": "Ingen kod hittades i fotot. Ta det närmare och i bra ljus.",
+      "photoUnreadable": "Fotot kunde inte öppnas. Prova ett annat.",
+      "pick": "{{count}} koder i fotot – välj en",
+      "read": "Lästa koder: {{count}}",
+      "remove": "Ta bort",
+      "addAll": "Lägg till ({{count}})",
+      "descriptionMany": "Rikta kameran mot varje kod i tur och ordning. Varje läst kod läggs till i listan."
     }
   },
   "shell": {

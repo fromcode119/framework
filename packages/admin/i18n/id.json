@@ -649,7 +649,16 @@
       "noCamera": "Kamera tidak dapat dinyalakan. Ketik kodenya.",
       "denied": "Akses kamera ditolak. Izinkan di browser atau ketik kodenya.",
       "insecure": "Kamera hanya berfungsi di alamat aman (https). Ketik kodenya.",
-      "open": "Pindai kode"
+      "open": "Pindai kode",
+      "photo": "Dari foto",
+      "photoReading": "Membaca foto…",
+      "photoNone": "Tidak ada kode di foto. Ambil lebih dekat, dengan cahaya yang baik.",
+      "photoUnreadable": "Foto tidak dapat dibuka. Coba foto lain.",
+      "pick": "{{count}} kode di foto — pilih satu",
+      "read": "Kode terbaca: {{count}}",
+      "remove": "Hapus",
+      "addAll": "Tambahkan ({{count}})",
+      "descriptionMany": "Arahkan kamera ke setiap kode bergantian. Setiap kode yang terbaca ditambahkan ke daftar."
     }
   },
   "shell": {

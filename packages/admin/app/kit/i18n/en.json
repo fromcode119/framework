@@ -1149,7 +1149,11 @@
       "optResult": "The code read, trimmed. Called once per opening.",
       "optTitle": "The heading; \"Scan a code\" when not given.",
       "optDescription": "The line under the heading.",
-      "optOnScan": "On SearchField: turns on the scan button and receives the code after onChange."
+      "optOnScan": "On SearchField: turns on the scan button and receives the code after onChange.",
+      "many": "Several codes at once",
+      "manyText": "With multiple the dialog collects codes instead of closing on the first: the camera keeps reading, a photo adds all the codes in it, and onResults gets the list when Add is pressed. A code read twice is in the list twice — scan an item again to sell two.",
+      "readMany": "Read:",
+      "optMultiple": "Collect several codes — from the camera one after another, typed, or all those in a photo — and hand them over together. Without it, the first code read closes the dialog; a photo with several codes asks which one."
     },
     "label-sheet": {
       "intro": "Prints labels — product stickers, box labels, shelf tags — on A4, laid out the way label paper is. Each label is markup the caller writes; the sheet places it and opens the print dialog.",

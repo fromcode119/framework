@@ -30,6 +30,21 @@ export class ScanKit {
           code: '<ScanDialog isOpen={open} onClose={close}\n  onResult={(code) => { close(); find(code); }} />',
         },
         {
+          title: KitCopy.t('docs.scan.many'), text: KitCopy.t('docs.scan.manyText'),
+          demo: (
+            <KitPlay initial={{ open: false, codes: [] as string[] }}>
+              {(value, set) => (
+                <span className="fc-kitdoc__inline">
+                  <Button variant={ButtonVariant.SECONDARY} onClick={() => set({ ...value, open: true })}>{KitCopy.t('docs.scan.scan')}</Button>
+                  <span className="fc-field-note">{value.codes.length ? `${KitCopy.t('docs.scan.readMany')} ${value.codes.join(', ')}` : KitCopy.t('docs.scan.nothingYet')}</span>
+                  <ScanDialog isOpen={value.open} multiple onClose={() => set({ ...value, open: false })} onResults={(codes: string[]) => set({ open: false, codes })} />
+                </span>
+              )}
+            </KitPlay>
+          ),
+          code: '<ScanDialog isOpen={open} multiple onClose={close}\n  onResults={(codes) => { close(); codes.forEach(addToBasket); }} />',
+        },
+        {
           title: KitCopy.t('docs.scan.inSearch'), text: KitCopy.t('docs.scan.inSearchText'),
           demo: <div className="fc-kitdoc__cell"><KitPlay initial="">{(value, set) => <SearchField value={value} onChange={set} onScan={() => undefined} placeholder={KitCopy.t('docs.scan.searchProducts')} />}</KitPlay></div>,
           code: '<SearchField value={query} onChange={setQuery}\n  onScan={(code) => openProductByCode(code)} placeholder="Search products" />',
@@ -43,6 +58,7 @@ export class ScanKit {
       options: [
         { name: 'isOpen, onClose', type: 'boolean, () => void', does: KitCopy.t('docs.scan.optOpen') },
         { name: 'onResult', type: '(code: string) => void', does: KitCopy.t('docs.scan.optResult') },
+        { name: 'multiple, onResults', type: 'boolean, (codes: string[]) => void', does: KitCopy.t('docs.scan.optMultiple') },
         { name: 'title', type: 'string', does: KitCopy.t('docs.scan.optTitle') },
         { name: 'description', type: 'ReactNode', does: KitCopy.t('docs.scan.optDescription') },
         { name: 'SearchField onScan', type: '(code: string) => void', does: KitCopy.t('docs.scan.optOnScan') },

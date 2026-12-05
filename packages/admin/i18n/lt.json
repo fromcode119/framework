@@ -649,7 +649,16 @@
       "noCamera": "Kameros įjungti nepavyko. Įveskite kodą.",
       "denied": "Prieiga prie kameros atmesta. Leiskite ją naršyklėje arba įveskite kodą.",
       "insecure": "Kamera veikia tik saugiu (https) adresu. Įveskite kodą.",
-      "open": "Nuskaityti kodą"
+      "open": "Nuskaityti kodą",
+      "photo": "Iš nuotraukos",
+      "photoReading": "Skaitoma nuotrauka…",
+      "photoNone": "Nuotraukoje kodo nerasta. Fotografuokite arčiau, esant geram apšvietimui.",
+      "photoUnreadable": "Nuotraukos atidaryti nepavyko. Bandykite kitą.",
+      "pick": "Nuotraukoje kodų: {{count}} — pasirinkite vieną",
+      "read": "Nuskaityti kodai: {{count}}",
+      "remove": "Pašalinti",
+      "addAll": "Pridėti ({{count}})",
+      "descriptionMany": "Nukreipkite kamerą į kiekvieną kodą paeiliui. Kiekvienas nuskaitytas kodas įtraukiamas į sąrašą."
     }
   },
   "shell": {

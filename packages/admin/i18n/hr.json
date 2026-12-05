@@ -649,7 +649,16 @@
       "noCamera": "Kamera se nije mogla uključiti. Upišite kod.",
       "denied": "Pristup kameri je odbijen. Dopustite ga u pregledniku ili upišite kod.",
       "insecure": "Kamera radi samo na sigurnoj (https) adresi. Upišite kod.",
-      "open": "Skeniraj kod"
+      "open": "Skeniraj kod",
+      "photo": "Iz fotografije",
+      "photoReading": "Čitam fotografiju…",
+      "photoNone": "Na fotografiji nije pronađen kod. Snimite bliže, uz dobro svjetlo.",
+      "photoUnreadable": "Fotografija se nije mogla otvoriti. Pokušajte s drugom.",
+      "pick": "Kodova na fotografiji: {{count}} — odaberite jedan",
+      "read": "Pročitani kodovi: {{count}}",
+      "remove": "Ukloni",
+      "addAll": "Dodaj ({{count}})",
+      "descriptionMany": "Usmjerite kameru redom na svaki kod. Svaki pročitani kod dodaje se na popis."
     }
   },
   "shell": {

@@ -649,7 +649,16 @@
       "noCamera": "Kameru sa nepodarilo spustiť. Zadajte kód.",
       "denied": "Prístup ku kamere bol zamietnutý. Povoľte ho v prehliadači alebo zadajte kód.",
       "insecure": "Kamera funguje len na zabezpečenej (https) adrese. Zadajte kód.",
-      "open": "Naskenovať kód"
+      "open": "Naskenovať kód",
+      "photo": "Z fotky",
+      "photoReading": "Čítam fotku…",
+      "photoNone": "Na fotke sa nenašiel žiadny kód. Odfoťte ho zblízka a pri dobrom svetle.",
+      "photoUnreadable": "Fotku sa nepodarilo otvoriť. Skúste inú.",
+      "pick": "Kódov na fotke: {{count}} — vyberte jeden",
+      "read": "Načítané kódy: {{count}}",
+      "remove": "Odobrať",
+      "addAll": "Pridať ({{count}})",
+      "descriptionMany": "Mierte kamerou postupne na jednotlivé kódy. Každý načítaný kód sa pridá do zoznamu."
     }
   },
   "shell": {

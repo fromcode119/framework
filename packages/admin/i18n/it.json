@@ -649,7 +649,16 @@
       "noCamera": "Impossibile avviare la fotocamera. Digita il codice.",
       "denied": "Accesso alla fotocamera negato. Consentilo nel browser o digita il codice.",
       "insecure": "La fotocamera funziona solo su un indirizzo sicuro (https). Digita il codice.",
-      "open": "Scansiona codice"
+      "open": "Scansiona codice",
+      "photo": "Da una foto",
+      "photoReading": "Lettura della foto…",
+      "photoNone": "Nessun codice trovato nella foto. Scattala più da vicino, con buona luce.",
+      "photoUnreadable": "Impossibile aprire la foto. Provane un’altra.",
+      "pick": "{{count}} codici nella foto: scegline uno",
+      "read": "Codici letti: {{count}}",
+      "remove": "Rimuovi",
+      "addAll": "Aggiungi ({{count}})",
+      "descriptionMany": "Inquadra un codice alla volta. Ogni codice letto viene aggiunto all’elenco."
     }
   },
   "shell": {

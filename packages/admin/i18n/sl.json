@@ -649,7 +649,16 @@
       "noCamera": "Kamere ni bilo mogoče vklopiti. Vnesite kodo.",
       "denied": "Dostop do kamere je bil zavrnjen. Dovolite ga v brskalniku ali vnesite kodo.",
       "insecure": "Kamera deluje le na varnem (https) naslovu. Vnesite kodo.",
-      "open": "Skeniraj kodo"
+      "open": "Skeniraj kodo",
+      "photo": "Iz fotografije",
+      "photoReading": "Berem fotografijo…",
+      "photoNone": "Na fotografiji ni bilo najdene kode. Fotografirajte bližje, pri dobri svetlobi.",
+      "photoUnreadable": "Fotografije ni bilo mogoče odpreti. Poskusite z drugo.",
+      "pick": "Kod na fotografiji: {{count}} — izberite eno",
+      "read": "Prebrane kode: {{count}}",
+      "remove": "Odstrani",
+      "addAll": "Dodaj ({{count}})",
+      "descriptionMany": "Kamero usmerite po vrsti v vsako kodo. Vsaka prebrana koda se doda na seznam."
     }
   },
   "shell": {

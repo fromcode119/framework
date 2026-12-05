@@ -649,7 +649,16 @@
       "noCamera": "Kamera nuk u ndez dot. Shkruani kodin.",
       "denied": "Qasja te kamera u refuzua. Lejojeni në shfletues ose shkruani kodin.",
       "insecure": "Kamera punon vetëm në një adresë të sigurt (https). Shkruani kodin.",
-      "open": "Skano kodin"
+      "open": "Skano kodin",
+      "photo": "Nga një foto",
+      "photoReading": "Po lexohet fotoja…",
+      "photoNone": "Nuk u gjet asnjë kod në foto. Bëjeni më nga afër, në dritë të mirë.",
+      "photoUnreadable": "Fotoja nuk u hap. Provoni një tjetër.",
+      "pick": "{{count}} kode në foto — zgjidhni një",
+      "read": "Kode të lexuara: {{count}}",
+      "remove": "Hiq",
+      "addAll": "Shto ({{count}})",
+      "descriptionMany": "Drejtojeni kamerën me radhë drejt çdo kodi. Çdo kod i lexuar shtohet në listë."
     }
   },
   "shell": {

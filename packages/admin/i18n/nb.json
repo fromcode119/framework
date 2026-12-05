@@ -649,7 +649,16 @@
       "noCamera": "Kameraet kunne ikke startes. Skriv inn koden.",
       "denied": "Kameratilgang ble avvist. Tillat det i nettleseren, eller skriv inn koden.",
       "insecure": "Kameraet virker bare på en sikker (https) adresse. Skriv inn koden.",
-      "open": "Skann kode"
+      "open": "Skann kode",
+      "photo": "Fra et bilde",
+      "photoReading": "Leser bildet…",
+      "photoNone": "Fant ingen kode i bildet. Ta det nærmere og i godt lys.",
+      "photoUnreadable": "Bildet kunne ikke åpnes. Prøv et annet.",
+      "pick": "{{count}} koder i bildet – velg én",
+      "read": "Leste koder: {{count}}",
+      "remove": "Fjern",
+      "addAll": "Legg til ({{count}})",
+      "descriptionMany": "Rett kameraet mot hver kode etter tur. Hver kode som leses, legges til i listen."
     }
   },
   "shell": {
