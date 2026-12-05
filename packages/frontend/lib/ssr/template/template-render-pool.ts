@@ -31,6 +31,9 @@ export class TemplateRenderPool {
     siteId: string;
   }): Promise<ThemeSsrMarkup | 'missing' | null> {
     const { generation, settings, request } = args;
+    // A page with a recipe is drawn by the default design a plugin registers for it, not by the content
+    // slot; that lookup runs in the component world, so such a page is rendered there.
+    if ((request.content as Record<string, unknown> | null)?.recipe) return 'missing';
     const key = generation.signature;
     TemplateRenderPool.touch(key);
     // Look up and register with no await in between, so concurrent requests share one start.
@@ -52,8 +55,7 @@ export class TemplateRenderPool {
     const report = await host.render({ ...rest, t, platform: TemplateRenderPool.platform(generation, args.pluginsDir) });
     if (report === 'missing' || report === null) return report;
     const usedPlugins = [...new Set(report.templates.filter((name) => name.startsWith('plugins/')).map((name) => name.split('/')[1]))].sort();
-    const recipe = (request.content as Record<string, unknown> | null)?.recipe;
-    const rendersContentSlot = !recipe && report.templates.some((name) => name.startsWith('plugins/') && name.endsWith(TemplateRenderPool.DISPLAY_TEMPLATE));
+    const rendersContentSlot = report.templates.some((name) => name.startsWith('plugins/') && name.endsWith(TemplateRenderPool.DISPLAY_TEMPLATE));
     return ThemeSsrMarkup.from(report.html, rendersContentSlot, usedPlugins, report.reads.t ?? []);
   }
 

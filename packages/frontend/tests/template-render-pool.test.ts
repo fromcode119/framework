@@ -72,6 +72,11 @@ describe.skipIf(!program)('TemplateRenderPool', () => {
     await vi.waitFor(() => expect(held.has(`template:${broken.signature}`)).toBe(false));
   });
 
+  it('leaves a page with a recipe to the component world, which resolves its default design', async () => {
+    const withRecipe = { ...request, content: { title: 'x', recipe: 'privacy.cookies' } };
+    expect(await TemplateRenderPool.render({ ...args, request: withRecipe })).toBe('missing');
+  });
+
   it('says a page whose templates are incomplete is missing, so the Node world renders it', async () => {
     write('themes/demo/ui-templates/page.html', '{% include "plugins/blog/list.html" %}');
     // A changed template is a new build: a new generation stamp starts a fresh process.
