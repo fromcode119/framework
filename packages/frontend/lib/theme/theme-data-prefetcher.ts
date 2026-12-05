@@ -66,6 +66,10 @@ export class ThemeDataPrefetcher {
         } as RequestInit);
         if (response.ok) return await response.json();
         ResponseDrain.discard(response);
+        // A 4xx is the API's answer, not the API coming up: the entry names a plugin this site does not
+        // run, or a record that is not there. Asking again gives the same answer 400 ms later — on every
+        // page of such a site — so only an API that did not answer (5xx, or no connection) is retried.
+        if (response.status < 500) return undefined;
       } catch {
         // Fall through to the retry; a second failure degrades to no prefetch for this entry.
       }
