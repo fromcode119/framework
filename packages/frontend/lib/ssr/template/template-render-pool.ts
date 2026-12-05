@@ -1,3 +1,4 @@
+import { ApiPathUtils } from '@fromcode119/core/client';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 import type { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
@@ -48,12 +49,26 @@ export class TemplateRenderPool {
 
     const { serverTranslations, ...rest } = request;
     const t = TemplateTranslations.effective({ generation, themesDir: args.themesDir, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
-    const report = await host.render({ ...rest, t });
+    const report = await host.render({ ...rest, t, platform: TemplateRenderPool.platform(generation, args.pluginsDir) });
     if (report === 'missing' || report === null) return report;
     const usedPlugins = [...new Set(report.templates.filter((name) => name.startsWith('plugins/')).map((name) => name.split('/')[1]))].sort();
     const recipe = (request.content as Record<string, unknown> | null)?.recipe;
     const rendersContentSlot = !recipe && report.templates.some((name) => name.startsWith('plugins/') && name.endsWith(TemplateRenderPool.DISPLAY_TEMPLATE));
     return ThemeSsrMarkup.from(report.html, rendersContentSlot, usedPlugins, report.reads.t ?? []);
+  }
+
+  /**
+   * What the platform tells a page's templates, which a component would have asked the framework for:
+   * where the theme's own files are served (`ThemeAssets` / `ApiPathUtils.themeUiAssetPath` — the page
+   * prints it relative), and which active plugins ship a template for each storefront slot, so a theme
+   * includes a slot without naming the plugin that fills it.
+   */
+  private static platform(generation: ThemeSsrGeneration, pluginsDir: string): Record<string, unknown> {
+    const slot = StorefrontContentContract.DISPLAY_SLOT;
+    return {
+      themeAssets: ApiPathUtils.themeUiAssetPath(generation.themeSlug),
+      slots: { [slot]: TemplateRenderHost.slotTemplates(generation, pluginsDir, slot) },
+    };
   }
 
   private static begin(key: string, args: StartArgs): Promise<TemplateRenderHost | null> {

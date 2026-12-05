@@ -44,6 +44,14 @@ export class TemplateRenderHost {
     return Boolean(themesDir && themeSlug) && existsSync(path.join(themesDir, themeSlug, TemplateRenderHost.TEMPLATES_DIR, TemplateRenderHost.ENTRY));
   }
 
+  /** The template names active plugins ship for a storefront slot: `plugins/<slug>/slots/<slot>.html`. */
+  static slotTemplates(generation: ThemeSsrGeneration, pluginsDir: string, slot: string): string[] {
+    const file = path.join('slots', `${slot}.html`);
+    return [...generation.pluginSlugs]
+      .filter((slug) => existsSync(path.join(pluginsDir, slug, TemplateRenderHost.TEMPLATES_DIR, file)))
+      .map((slug) => `plugins/${slug}/slots/${slot}.html`);
+  }
+
   get isAlive(): boolean {
     return this.alive;
   }

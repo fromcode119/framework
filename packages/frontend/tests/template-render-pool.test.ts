@@ -23,7 +23,7 @@ describe.skipIf(!program)('TemplateRenderPool', () => {
   beforeAll(() => {
     write('frontend/dist-host/template-renderer', '');
     copyFileSync(program, path.join(root, 'frontend', TemplateRenderHost.PROGRAM));
-    write('themes/demo/ui-templates/page.html', '<div class="{{ contentClassName }}">\n  <h1>{{ t.demo.title }}</h1>\n  {% include "plugins/shop/slots/frontend.content.display.html" %}\n</div>');
+    write('themes/demo/ui-templates/page.html', '<div class="{{ contentClassName }}" data-assets="{{ platform.themeAssets }}">\n  <h1>{{ t.demo.title }}</h1>\n  {% include platform.slots["frontend.content.display"] %}\n</div>');
     write('themes/demo/ui-ssr/i18n/0-bg.json', JSON.stringify({ demo: { title: 'Тема' } }));
     write('plugins/shop/ui-templates/slots/frontend.content.display.html', '<p>{{ t.shop.buy }} {{ content.title }}</p>');
     write('plugins/shop/ui-ssr/i18n/0-bg.json', JSON.stringify({ shop: { buy: 'Купи', unused: 'x' } }));
@@ -46,7 +46,7 @@ describe.skipIf(!program)('TemplateRenderPool', () => {
     const markup = await TemplateRenderPool.render(args);
     expect(markup).not.toBe('missing');
     if (!markup || markup === 'missing') throw new Error('no markup');
-    expect(markup.bodyHtml).toBe('<div class="page"><h1>Тема</h1><p>Купи &lt;Книга&gt;</p></div>');
+    expect(markup.bodyHtml).toBe('<div class="page" data-assets="/api/themes/demo/ui"><h1>Тема</h1><p>Купи &lt;Книга&gt;</p></div>');
     expect(markup.usedPlugins).toEqual(['shop']);
     expect(markup.translationPaths).toEqual(['demo.title', 'shop.buy']);
     expect(markup.rendersContentSlot).toBe(true);
