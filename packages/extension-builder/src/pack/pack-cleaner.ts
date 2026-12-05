@@ -30,6 +30,11 @@ export class PackCleaner {
     // Credential-bearing. tar SHIPS dotfiles (unlike the ZIP packer, which globs with dot:false),
     // so `.npmrc` — a registry auth token — was travelling inside published plugin tarballs.
     '.npmrc', '.yarnrc', '.yarnrc.yml', '.netrc', '.git-credentials', '.localcredentials', '.env',
+    // A git WORKTREE has a `.git` FILE (a `gitdir:` pointer to the developer's disk), not the
+    // directory a clone has, so STRIPPED_DIRS let it through. Shipped, it made the installed plugin
+    // look like a source checkout: the packed copy was never stamped, the runtime skipped its
+    // integrity check, and the admin refused every later upload of that plugin.
+    '.git',
   ]);
 
   private static readonly STRIPPED_KEY_SUFFIXES = ['.pem', '.key', '.p12', '.pfx'];
