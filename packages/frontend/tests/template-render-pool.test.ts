@@ -1,0 +1,59 @@
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
+import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
+import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
+import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+
+// The renderer is a native program shipped with the storefront build; point at one to run this suite.
+const program = process.env.TEMPLATE_RENDERER_BIN || '';
+
+describe.skipIf(!program)('TemplateRenderPool', () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'template-pool-'));
+  const write = (file: string, text: string) => {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    writeFileSync(path.join(root, file), text);
+  };
+  // Files are laid down in beforeAll: a skipped suite's body still runs to collect its tests.
+  beforeAll(() => {
+    write('frontend/dist-host/template-renderer', '');
+    copyFileSync(program, path.join(root, 'frontend', TemplateRenderHost.PROGRAM));
+    write('themes/demo/ui-templates/page.html', '<div class="{{ contentClassName }}">\n  <h1>{{ t.demo.title }}</h1>\n  {% include "plugins/shop/slots/frontend.content.display.html" %}\n</div>');
+    write('themes/demo/ui-ssr/i18n/0-bg.json', JSON.stringify({ demo: { title: 'Тема' } }));
+    write('plugins/shop/ui-templates/slots/frontend.content.display.html', '<p>{{ t.shop.buy }} {{ content.title }}</p>');
+    write('plugins/shop/ui-ssr/i18n/0-bg.json', JSON.stringify({ shop: { buy: 'Купи', unused: 'x' } }));
+    write('plugins/blog/ui-ssr/i18n/0-bg.json', JSON.stringify({ blog: { more: 'Още' } }));
+  });
+  const config = { activeTheme: { slug: 'demo', version: '1.0.0' }, plugins: [{ slug: 'shop', version: '1' }, { slug: 'blog', version: '1' }], site: { id: 's1' } };
+  const generation = ThemeSsrGeneration.from(config, () => '');
+  const settings = ThemeRenderSettings.from({});
+  const request: IThemeRenderRequest = {
+    content: { title: '<Книга>' }, locale: 'bg', contentClassName: 'page', contentStyle: null, requestPath: '/', requestOrigin: 'http://x',
+    config, serverTranslations: { demo: { title: 'Сървър' } }, prefetched: {},
+  };
+  const args = {
+    generation, settings, frontendDir: path.join(root, 'frontend'), themesDir: path.join(root, 'themes'), pluginsDir: path.join(root, 'plugins'), request, siteId: 's1',
+  };
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+  it('renders the page in a native process with the theme layer over the server dictionary', async () => {
+    expect(TemplateRenderHost.themeHasTemplates(args.themesDir, 'demo')).toBe(true);
+    const markup = await TemplateRenderPool.render(args);
+    expect(markup).not.toBe('missing');
+    if (!markup || markup === 'missing') throw new Error('no markup');
+    expect(markup.bodyHtml).toBe('<div class="page"><h1>Тема</h1><p>Купи &lt;Книга&gt;</p></div>');
+    expect(markup.usedPlugins).toEqual(['shop']);
+    expect(markup.translationPaths).toEqual(['demo.title', 'shop.buy']);
+    expect(markup.rendersContentSlot).toBe(true);
+  });
+
+  it('says a page whose templates are incomplete is missing, so the Node world renders it', async () => {
+    write('themes/demo/ui-templates/page.html', '{% include "plugins/blog/list.html" %}');
+    // A changed template is a new build: a new generation stamp starts a fresh process.
+    const next = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'demo', version: '1.0.1' } }, () => '');
+    expect(await TemplateRenderPool.render({ ...args, generation: next })).toBe('missing');
+  });
+});
