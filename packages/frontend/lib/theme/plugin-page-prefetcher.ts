@@ -33,12 +33,13 @@ export class PluginPagePrefetcher {
     results: Record<string, unknown>,
     origin: IResolvedDocOrigin = { plugin: '', type: '' },
     locale = '',
+    embeds: unknown = null,
   ): Promise<void> {
     const record = PluginPagePrefetcher.asRecord(doc);
     const recipe = String(record?.recipe ?? '').trim();
     const owner = PluginPagePrefetcher.token(origin.plugin);
     const type = PluginPagePrefetcher.token(origin.type);
-    const blockTypes = PluginPagePrefetcher.blockTypesOf(record);
+    const blockTypes = PluginPagePrefetcher.blockTypesOf(record, embeds);
     if ((!recipe && !(owner && type) && !blockTypes.size) || !Array.isArray(plugins)) return;
     const address = new URLSearchParams(requestSearch);
 
@@ -115,8 +116,13 @@ export class PluginPagePrefetcher {
   /**
    * The block types a page's content holds. A page an operator composed (a CMS page carrying a plugin's block)
    * has no recipe, so an entry may name the BLOCK instead — the page then starts from the block's data too.
+   *
+   * `embeds` is the theme's `ui.blockEmbeds` — `{ <its block>: [<blocks that block draws inside it>] }`. A theme
+   * block that draws a plugin's block within itself (a hero holding a signup form) holds that block as surely
+   * as the content does, but the content names only the theme's: without the declaration, the plugin's entry
+   * never applied and its block went out as a placeholder.
    */
-  static blockTypesOf(record: Record<string, unknown> | null): Set<string> {
+  static blockTypesOf(record: Record<string, unknown> | null, embeds: unknown = null): Set<string> {
     const content = record?.content;
     const blocks = Array.isArray(content)
       ? content
@@ -125,6 +131,15 @@ export class PluginPagePrefetcher {
     for (const block of blocks) {
       const name = String(PluginPagePrefetcher.asRecord(block)?.type ?? '').trim();
       if (name) types.add(name);
+    }
+    const declared = PluginPagePrefetcher.asRecord(embeds);
+    for (const name of [...types]) {
+      const inner = declared?.[name];
+      if (!Array.isArray(inner)) continue;
+      for (const embedded of inner) {
+        const token = String(embedded ?? '').trim();
+        if (token) types.add(token);
+      }
     }
     return types;
   }
