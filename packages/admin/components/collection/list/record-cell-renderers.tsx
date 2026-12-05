@@ -10,6 +10,7 @@ import { AdminServices } from '@/lib/admin-services';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { TimezoneUtils } from '@/lib/timezone';
 import { StatusTone } from '@/components/collection/status-tone';
+import { SelectChoices } from '@/components/collection/select-choices';
 
 /**
  * Turning one cell's raw value into what the list actually shows.
@@ -98,7 +99,7 @@ export class RecordCellRenderers {
      * because the framework does not guess a colour from a word.
      */
     if (Array.isArray(field?.options) && field.options.length) {
-      const values = (Array.isArray(raw) ? raw : [raw]).filter((value) => value !== null && value !== undefined && value !== '');
+      const values = (SelectChoices.isMany(field) ? SelectChoices.of(raw) : Array.isArray(raw) ? raw : [raw]).filter((value) => value !== null && value !== undefined && value !== '');
       if (!values.length) return CollectionListUtils.formatCellValue(raw);
       /**
        * A chip is a TOKEN: a word or two the eye takes in whole, which is why it never wraps. An
@@ -108,7 +109,7 @@ export class RecordCellRenderers {
        */
       const labels = values.map((value) => this.optionLabel(field, value) || String(value));
       if (labels.some((label) => label.length > RecordCellRenderers.CHIP_LABEL_LIMIT)) {
-        return CollectionListUtils.formatCellValue(Array.isArray(raw) ? labels : labels[0]);
+        return CollectionListUtils.formatCellValue(Array.isArray(raw) || SelectChoices.isMany(field) ? labels : labels[0]);
       }
       const chips = values.map((value, index) => React.createElement(
         Badge,

@@ -3,6 +3,7 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { CollectionListUtils } from '@/components/collection/list/utils';
+import { SelectChoices } from '@/components/collection/select-choices';
 
 /**
  * A field the operator may not edit, shown as a VALUE on the recessed surface — not as an input.
@@ -55,10 +56,12 @@ export class ReadOnlyFieldValue extends PureReactor {
     }
 
     if (type === 'select') {
-      const options = Array.isArray(field?.options) ? field.options : [];
-      const match = options.find((option: any) => String(option?.value ?? option) === String(value ?? ''));
-      const label = match?.label ?? match?.value ?? match;
-      return label === undefined || label === null ? String(value ?? '') : String(label);
+      // A select that holds several choices names each by its label. Stored as a list, a JSON list or
+      // comma-separated text, it otherwise printed its codes run together ("refund,cashOut").
+      if (SelectChoices.isMany(field)) {
+        return SelectChoices.of(value).map((choice) => ReadOnlyFieldValue.optionLabel(field, choice)).join(', ');
+      }
+      return ReadOnlyFieldValue.optionLabel(field, value);
     }
 
     /**
@@ -77,6 +80,13 @@ export class ReadOnlyFieldValue extends PureReactor {
     }
 
     return value === null || value === undefined ? '' : String(value);
+  }
+
+  private static optionLabel(field: any, value: unknown): string {
+    const options = Array.isArray(field?.options) ? field.options : [];
+    const match = options.find((option: any) => String(option?.value ?? option) === String(value ?? ''));
+    const label = match?.label ?? match?.value ?? match;
+    return label === undefined || label === null ? String(value ?? '') : String(label);
   }
 
   private get text(): string {
