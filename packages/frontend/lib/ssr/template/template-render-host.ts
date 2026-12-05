@@ -26,6 +26,7 @@ export class TemplateRenderHost {
   private guest: IGuestProcessHandle | null = null;
   private socket = '';
   private alive = false;
+  private launched = false;
   private markExited: () => void = () => {};
   /** Settles once the process is gone (or was never started), so its uid may go to another host. */
   readonly exited = new Promise<void>((resolve) => {
@@ -68,16 +69,20 @@ export class TemplateRenderHost {
       writableDirs: [],
     });
     this.guest = guest;
+    this.launched = true;
     this.socket = path.join(guest.socketDir, TemplateRenderHost.SOCKET);
     guest.onOutput((stream, line) => (stream === GuestOutputStream.STDERR ? console.warn(`[${label}] ${line}`) : console.info(`[${label}] ${line}`)));
+    let gone = false;
     guest.onExit((code, signal) => {
+      gone = true;
       this.markExited();
       if (this.guest !== guest) return;
       this.alive = false;
       console.warn(`[${label}] process ${guest.pid} exited (${signal ?? code}); the next request starts a new one.`);
     });
     const deadline = Date.now() + TemplateRenderHost.READY_TIMEOUT_MS;
-    while (Date.now() < deadline) {
+    // A renderer that exits while starting (a template that does not compile) ends the wait at once.
+    while (Date.now() < deadline && !gone) {
       if (await this.call('GET', '/health', null, 500).then((answer) => answer.status === 200, () => false)) {
         this.alive = true;
         console.info(`[${label}] process ${guest.pid} serves ${this.generation.signature}`);
@@ -113,7 +118,8 @@ export class TemplateRenderHost {
 
   stop(): void {
     this.alive = false;
-    if (!this.guest) this.markExited();
+    // Without a process there is nothing to wait for; with one, only its exit settles `exited`.
+    if (!this.launched) this.markExited();
     this.guest?.kill('SIGKILL');
     this.guest = null;
   }

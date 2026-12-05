@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ForkGuestLauncher } from '@fromcode119/core/process';
+import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
@@ -59,6 +60,16 @@ describe.skipIf(!program)('TemplateRenderPool', () => {
     expect(pages.every((page) => page && page !== 'missing')).toBe(true);
     expect(launch).toHaveBeenCalledTimes(1);
     launch.mockRestore();
+  });
+
+  it('hands back the uid of a renderer that could not start, and retries on the next request', async () => {
+    write('themes/broken/ui-templates/page.html', '{% if %}');
+    const broken = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'broken', version: '1.0.0' } }, () => '');
+    const held = (ThemeRenderIdentities as unknown as { bySignature: Map<string, number> }).bySignature;
+    const started = Date.now();
+    expect(await TemplateRenderPool.render({ ...args, generation: broken, siteId: 's3' })).toBeNull();
+    expect(Date.now() - started).toBeLessThan(2_000);
+    await vi.waitFor(() => expect(held.has(`template:${broken.signature}`)).toBe(false));
   });
 
   it('says a page whose templates are incomplete is missing, so the Node world renders it', async () => {

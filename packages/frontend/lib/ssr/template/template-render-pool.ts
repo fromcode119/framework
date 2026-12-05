@@ -57,12 +57,20 @@ export class TemplateRenderPool {
   }
 
   private static begin(key: string, args: StartArgs): Promise<TemplateRenderHost | null> {
-    const pending = TemplateRenderPool.start(key, args);
+    const pending: Promise<TemplateRenderHost | null> = TemplateRenderPool.start(key, args).then((host) => {
+      if (host.isAlive) return host;
+      // Forget the failed start so the next request retries — unless a newer start already took its
+      // place — and only then hand its uid back, once its process is gone.
+      if (TemplateRenderPool.hosts.get(key) === pending) TemplateRenderPool.hosts.delete(key);
+      TemplateRenderPool.releaseAfter(key, host);
+      return null;
+    });
     TemplateRenderPool.hosts.set(key, pending);
     return pending;
   }
 
-  private static async start(key: string, args: StartArgs): Promise<TemplateRenderHost | null> {
+  /** The host, alive when it started; a host that did not start is already stopped. */
+  private static async start(key: string, args: StartArgs): Promise<TemplateRenderHost> {
     const host = new TemplateRenderHost(args.generation, args.settings, args.frontendDir);
     try {
       if (await host.start(args.themesDir, args.pluginsDir)) return host;
@@ -70,13 +78,7 @@ export class TemplateRenderPool {
       console.warn(`[frontend] template host for ${key} could not start: ${error instanceof Error ? error.message : String(error)}`);
     }
     host.stop();
-    // Forget the failed start so the next request retries — unless a newer start already took its place.
-    const self = TemplateRenderPool.hosts.get(key);
-    void self?.then((entry) => {
-      if (entry === null && TemplateRenderPool.hosts.get(key) === self) TemplateRenderPool.hosts.delete(key);
-    });
-    TemplateRenderPool.releaseAfter(key, host);
-    return null;
+    return host;
   }
 
   /** The signature's uid goes back to the range only once its process is gone and no host took it over. */
