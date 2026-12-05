@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.713] - 2026-12-05
+
+### Added
+
+- **frontend**: let a theme prefetch entry name the pages it serves ([#1795](https://github.com/fromcode119/framework/pull/1795))
+
 ## [0.2.712] - 2026-12-05
 
 ### Added
