@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.710] - 2026-12-05
+
+### Fixed
+
+- **admin**: a multi-choice field with nothing chosen is empty on the record card ([#1787](https://github.com/fromcode119/framework/pull/1787))
+
 ## [0.2.709] - 2026-12-05
 
 ### Added
