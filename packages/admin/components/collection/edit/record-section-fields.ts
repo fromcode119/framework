@@ -1,3 +1,5 @@
+import { SelectChoices } from '@/components/collection/select-choices';
+
 /**
  * How a section of a saved record splits between what its card SHOWS and what its edit sheet EDITS.
  *
@@ -139,6 +141,8 @@ export class RecordSectionFields {
    */
   static isEmpty(field: any, value: unknown): boolean {
     if (value === null || value === undefined) return true;
+    // A select that holds several choices may be stored as text ("[]", "refund,cashOut"): none chosen is empty.
+    if (SelectChoices.isMany(field)) return SelectChoices.of(value).length === 0;
     if (typeof value === 'string') return value.trim() === '';
     if (typeof value === 'boolean') return value === false && ['boolean', 'checkbox'].includes(String(field?.type || ''));
     if (Array.isArray(value)) return value.length === 0;

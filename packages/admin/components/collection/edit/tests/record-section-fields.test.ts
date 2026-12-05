@@ -50,3 +50,16 @@ describe('RecordSectionFields.ownsItsControl', () => {
     expect(RecordSectionFields.ownsItsControl(field('text', {}))).toBe(false);
   });
 });
+
+describe('RecordSectionFields.shownFields — a select that holds several choices', () => {
+  const field = { name: 'managerOnly', type: 'select', hasMany: true, options: [{ label: 'Take a return', value: 'refund' }] };
+
+  it('leaves out one with none chosen, however it was stored', () => {
+    for (const value of ['[]', '', [], ' , ']) expect(RecordSectionFields.shownFields([field], { managerOnly: value })).toHaveLength(0);
+  });
+
+  it('lists one with a choice stored as text', () => {
+    expect(RecordSectionFields.shownFields([field], { managerOnly: '["refund"]' })).toHaveLength(1);
+    expect(RecordSectionFields.shownFields([field], { managerOnly: 'refund' })).toHaveLength(1);
+  });
+});
