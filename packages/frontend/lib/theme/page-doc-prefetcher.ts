@@ -43,7 +43,8 @@ export class PageDocPrefetcher {
     const apis = Array.isArray(theme?.ui?.prefetchApis)
       ? (theme.ui.prefetchApis as ThemePrefetchApiEntry[])
       : [];
-    const blockTypes = PluginPagePrefetcher.blockTypesOf(PageDocPrefetcher.asRecord(doc));
+    const embeds = theme?.ui?.blockEmbeds;
+    const blockTypes = PluginPagePrefetcher.blockTypesOf(PageDocPrefetcher.asRecord(doc), embeds);
     const pageEntries = apis.filter((entry) => (entry?.block ? blockTypes.has(entry.block) : entry?.fromPage) && entry.key && entry.pluginSlug);
 
     const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
@@ -68,7 +69,7 @@ export class PageDocPrefetcher {
 
     await Promise.all([
       PageDocPrefetcher.prefetchDatasourceBlocks(doc, internalBase, results, locale),
-      PluginPagePrefetcher.prefetch(doc, plugins, requestSearch, internalBase, results, origin, locale),
+      PluginPagePrefetcher.prefetch(doc, plugins, requestSearch, internalBase, results, origin, locale, embeds),
     ]);
     return results;
   }

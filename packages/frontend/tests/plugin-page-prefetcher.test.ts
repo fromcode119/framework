@@ -51,6 +51,19 @@ describe('PluginPagePrefetcher', () => {
     expect(fetchEntry).toHaveBeenCalledTimes(1);
   });
 
+  it('fetches for a block the theme declares it draws inside one of its own blocks', async () => {
+    const fetchEntry = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue([{ slug: 'p' }]);
+    const signup = [{ slug: 'shop', ui: { pagePrefetch: [{ block: 'shop-signup', key: 'programs', path: 'programs' }] } }];
+    const page = { content: [{ id: 'h', type: 'theme-hero', data: {} }] };
+    // The content names only the theme's hero; the hero draws the plugin's block within itself.
+    expect(await PageDocPrefetcher.prefetch(page, { ui: {} }, signup, '')).toEqual({});
+    const results = await PageDocPrefetcher.prefetch(page, { ui: { blockEmbeds: { 'theme-hero': ['shop-signup'] } } }, signup, '');
+    expect(results['shop:programs']).toEqual({ query: '', data: [{ slug: 'p' }] });
+    // A declaration for a block the page does not hold adds nothing.
+    expect(await PageDocPrefetcher.prefetch({ content: [{ id: 'o', type: 'other', data: {} }] }, { ui: { blockEmbeds: { 'theme-hero': ['shop-signup'] } } }, signup, '')).toEqual({});
+    expect(fetchEntry).toHaveBeenCalledTimes(1);
+  });
+
   describe('a plugin\'s own record page', () => {
     const owning = [{ slug: 'shop', ui: { pagePrefetch: [{ collection: 'catalog', key: 'item', path: 'items/:slug' }] } }];
 
