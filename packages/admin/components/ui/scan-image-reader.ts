@@ -1,7 +1,5 @@
 import type { ResultPoint } from '@zxing/library';
-
-/** The browser's own barcode reader, where it has one. */
-type NativeDetector = new () => { detect(source: ImageBitmap): Promise<Array<{ rawValue: string }>> };
+import type { IBarcodeDetector } from '@/components/ui/interfaces/barcode-detector.interface';
 
 /**
  * Reads every barcode and QR code in a still picture — a photo taken with the phone's camera app or one
@@ -49,7 +47,7 @@ export class ScanImageReader {
   }
 
   private static async native(image: ImageBitmap): Promise<string[]> {
-    const Detector = (window as unknown as { BarcodeDetector?: NativeDetector }).BarcodeDetector;
+    const Detector = (window as unknown as { BarcodeDetector?: new () => IBarcodeDetector }).BarcodeDetector;
     if (!Detector) return [];
     try {
       return ScanImageReader.unique((await new Detector().detect(image)).map((code) => code.rawValue));
