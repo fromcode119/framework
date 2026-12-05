@@ -103,6 +103,10 @@ export class PlatformEdge {
   }
 
   private accept(client: net.Socket, listener: { port: number; protocol: string; acceptProxyFrom: readonly string[]; legacy?: boolean }): void {
+    // Bytes are forwarded as they arrive. With Nagle's algorithm on, a small write waits for the
+    // acknowledgement of the one before it, which the other side delays by up to 40 ms: every TLS
+    // handshake and every response through the edge paid that wait, once per hop.
+    client.setNoDelay(true);
     this.open.add(client);
     client.once('close', () => this.open.delete(client));
     client.on('error', () => client.destroy());
