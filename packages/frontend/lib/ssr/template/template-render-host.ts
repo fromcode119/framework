@@ -26,6 +26,11 @@ export class TemplateRenderHost {
   private guest: IGuestProcessHandle | null = null;
   private socket = '';
   private alive = false;
+  private markExited: () => void = () => {};
+  /** Settles once the process is gone (or was never started), so its uid may go to another host. */
+  readonly exited = new Promise<void>((resolve) => {
+    this.markExited = resolve;
+  });
 
   constructor(readonly generation: ThemeSsrGeneration, private readonly settings: ThemeRenderSettings, private readonly frontendDir: string) {}
 
@@ -66,6 +71,7 @@ export class TemplateRenderHost {
     this.socket = path.join(guest.socketDir, TemplateRenderHost.SOCKET);
     guest.onOutput((stream, line) => (stream === GuestOutputStream.STDERR ? console.warn(`[${label}] ${line}`) : console.info(`[${label}] ${line}`)));
     guest.onExit((code, signal) => {
+      this.markExited();
       if (this.guest !== guest) return;
       this.alive = false;
       console.warn(`[${label}] process ${guest.pid} exited (${signal ?? code}); the next request starts a new one.`);
@@ -107,6 +113,7 @@ export class TemplateRenderHost {
 
   stop(): void {
     this.alive = false;
+    if (!this.guest) this.markExited();
     this.guest?.kill('SIGKILL');
     this.guest = null;
   }

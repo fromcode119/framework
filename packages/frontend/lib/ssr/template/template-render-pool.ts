@@ -32,11 +32,15 @@ export class TemplateRenderPool {
     const { generation, settings, request } = args;
     const key = generation.signature;
     TemplateRenderPool.touch(key);
-    let host = await TemplateRenderPool.hosts.get(key);
-    if (!host?.isAlive) {
-      const starting = TemplateRenderPool.start(args);
-      TemplateRenderPool.hosts.set(key, starting);
-      host = await starting;
+    // Look up and register with no await in between, so concurrent requests share one start.
+    let pending = TemplateRenderPool.hosts.get(key) ?? TemplateRenderPool.begin(key, args);
+    let host = await pending;
+    if (!host?.isAlive && TemplateRenderPool.hosts.get(key) === pending) {
+      host?.stop();
+      pending = TemplateRenderPool.begin(key, args);
+      host = await pending;
+    } else if (!host?.isAlive) {
+      host = await (TemplateRenderPool.hosts.get(key) ?? TemplateRenderPool.begin(key, args));
     }
     TemplateRenderPool.moveSite(args.siteId, key);
     TemplateRenderPool.evictAbove(settings.generationCap, key);
@@ -52,17 +56,34 @@ export class TemplateRenderPool {
     return ThemeSsrMarkup.from(report.html, rendersContentSlot, usedPlugins, report.reads.t ?? []);
   }
 
-  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; themesDir: string; pluginsDir: string }): Promise<TemplateRenderHost | null> {
+  private static begin(key: string, args: StartArgs): Promise<TemplateRenderHost | null> {
+    const pending = TemplateRenderPool.start(key, args);
+    TemplateRenderPool.hosts.set(key, pending);
+    return pending;
+  }
+
+  private static async start(key: string, args: StartArgs): Promise<TemplateRenderHost | null> {
     const host = new TemplateRenderHost(args.generation, args.settings, args.frontendDir);
     try {
       if (await host.start(args.themesDir, args.pluginsDir)) return host;
     } catch (error) {
-      console.warn(`[frontend] template host for ${args.generation.signature} could not start: ${error instanceof Error ? error.message : String(error)}`);
+      console.warn(`[frontend] template host for ${key} could not start: ${error instanceof Error ? error.message : String(error)}`);
     }
     host.stop();
-    TemplateRenderPool.hosts.delete(args.generation.signature);
-    ThemeRenderIdentities.release(`template:${args.generation.signature}`);
+    // Forget the failed start so the next request retries — unless a newer start already took its place.
+    const self = TemplateRenderPool.hosts.get(key);
+    void self?.then((entry) => {
+      if (entry === null && TemplateRenderPool.hosts.get(key) === self) TemplateRenderPool.hosts.delete(key);
+    });
+    TemplateRenderPool.releaseAfter(key, host);
     return null;
+  }
+
+  /** The signature's uid goes back to the range only once its process is gone and no host took it over. */
+  private static releaseAfter(key: string, host: TemplateRenderHost): void {
+    void host.exited.then(() => {
+      if (!TemplateRenderPool.hosts.has(key)) ThemeRenderIdentities.release(`template:${key}`);
+    });
   }
 
   private static moveSite(siteId: string, signature: string): void {
@@ -88,7 +109,12 @@ export class TemplateRenderPool {
     TemplateRenderPool.recency = TemplateRenderPool.recency.filter((entry) => entry !== signature);
     const pending = TemplateRenderPool.hosts.get(signature);
     TemplateRenderPool.hosts.delete(signature);
-    void pending?.then((host) => host?.stop());
-    ThemeRenderIdentities.release(`template:${signature}`);
+    void pending?.then((host) => {
+      if (!host) return;
+      host.stop();
+      TemplateRenderPool.releaseAfter(signature, host);
+    });
   }
 }
+
+type StartArgs = { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; themesDir: string; pluginsDir: string };

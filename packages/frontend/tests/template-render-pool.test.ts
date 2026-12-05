@@ -1,7 +1,8 @@
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { ForkGuestLauncher } from '@fromcode119/core/process';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
@@ -48,6 +49,16 @@ describe.skipIf(!program)('TemplateRenderPool', () => {
     expect(markup.usedPlugins).toEqual(['shop']);
     expect(markup.translationPaths).toEqual(['demo.title', 'shop.buy']);
     expect(markup.rendersContentSlot).toBe(true);
+  });
+
+  it('starts one process for concurrent first requests of a generation', async () => {
+    // No spawner runs in a test, so every guest starts through the fork launcher.
+    const launch = vi.spyOn(ForkGuestLauncher.prototype, 'launchNative');
+    const fresh = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'demo', version: '1.0.5' } }, () => '');
+    const pages = await Promise.all([1, 2, 3].map(() => TemplateRenderPool.render({ ...args, generation: fresh, siteId: 's2' })));
+    expect(pages.every((page) => page && page !== 'missing')).toBe(true);
+    expect(launch).toHaveBeenCalledTimes(1);
+    launch.mockRestore();
   });
 
   it('says a page whose templates are incomplete is missing, so the Node world renders it', async () => {
