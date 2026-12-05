@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.711] - 2026-12-05
+
+### Fixed
+
+- **extension-builder**: strip a worktree's .git file from a packed extension ([#1789](https://github.com/fromcode119/framework/pull/1789))
+- **frontend**: a prefetch answered with a 4xx is not retried ([#1790](https://github.com/fromcode119/framework/pull/1790))
+- **edge**: forward without Nagle's algorithm ([#1791](https://github.com/fromcode119/framework/pull/1791))
+
 ## [0.2.710] - 2026-12-05
 
 ### Fixed
