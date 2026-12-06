@@ -18,6 +18,8 @@ import { BuildToolchain } from '@extension-builder/deps/build-toolchain';
 export class AppearanceCompiler {
   static readonly STEP = 'appearance-compiler';
 
+  private static readonly ALIAS = '@appearance';
+
   /** The entry is the contract: a directory without one is not an appearance. */
   private static readonly ENTRY = 'index.ts';
 
@@ -73,6 +75,8 @@ export class AppearanceCompiler {
         tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },
         loader: { '.svg': 'text' },
         external: AppearanceCompiler.EXTERNAL,
+        // `@appearance/` is every appearance's alias for its own root, as `@plugin/` is a plugin's.
+        alias: { [AppearanceCompiler.ALIAS]: appearanceDir },
         outfile,
       });
     } catch (error) {

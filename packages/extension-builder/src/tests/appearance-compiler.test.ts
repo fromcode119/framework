@@ -50,6 +50,18 @@ describe('AppearanceCompiler', () => {
     expect(readFileSync(join(dir, 'dist/bundle.js'), 'utf8')).toContain('from "react"');
   });
 
+  /** `@appearance/` names the appearance's own root, as `@plugin/` does for a plugin. */
+  it('resolves the @appearance/ alias to the appearance root', async () => {
+    const dir = scaffold({
+      'index.ts': "import { Mark } from '@appearance/enums/mark.enum';\nexport const used = Mark.VALUE;\n",
+      'enums/mark.enum.ts': "export class Mark { static readonly VALUE = 'alias-resolved'; }\n",
+    });
+    const result = await AppearanceCompiler.compile(dir);
+
+    expect(result.failed).toBe(false);
+    expect(readFileSync(join(dir, 'dist/bundle.js'), 'utf8')).toContain('alias-resolved');
+  });
+
   /** `dist/` is the only directory the admin's asset route serves, so the brand must land there. */
   it('copies the appearance’s own assets into dist', async () => {
     const dir = scaffold({
