@@ -1,4 +1,4 @@
-import { RequestSurfaceUtils, TenantHostRole } from '@fromcode119/core';
+import { RequestSurfaceUtils, TenantHostRole, WorkspacePlanGrants } from '@fromcode119/core';
 import type { TenantRecord, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
@@ -57,6 +57,16 @@ export class WorkspaceHostService {
   static of(req: any): TenantRecord | null {
     const tenant = req?.workspaceTenant;
     return tenant && typeof tenant === 'object' && typeof tenant.id === 'string' ? (tenant as TenantRecord) : null;
+  }
+
+  /**
+   * What a site's customers' console may open for one person: the workspaces that site sold them (their
+   * own, and the ones they were invited into).
+   * Null anywhere but on a customers' console, where nothing is narrowed.
+   */
+  static async soldOnCustomerConsole(req: any, db: unknown, userId: string): Promise<string[] | null> {
+    const site = WorkspaceHostService.customerConsoleOf(req);
+    return site ? new WorkspacePlanGrants(db).memberOfSoldBy(site.id, userId) : null;
   }
 
   /** The site whose customers' console the request arrived on, as the resolver published it. */
