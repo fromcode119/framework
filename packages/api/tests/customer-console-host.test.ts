@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GatewayTarget, TenantHostRole, TenantRecord, TenantRouteMap, WorkspaceConsoleAddresses, WorkspaceSale } from '@fromcode119/core';
+import { GatewayTarget, HostPermission, HostPermissionVerdict, TenantHostRole, TenantRecord, TenantRouteMap, WorkspaceConsoleAddresses, WorkspaceSale } from '@fromcode119/core';
 import { vi } from 'vitest';
 import { AdminTenantResolver } from '@api/services/request/admin-tenant-resolver';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
@@ -81,7 +81,7 @@ describe('A site\'s customers\' console', () => {
     expect(result.reason?.isAccessRevoked).toBe(true);
   });
 
-  it('leaves a workspace it sold no address of its own: that host sends people to the console', async () => {
+  it('leaves a workspace it sold no address of its own: that host is not routed and gets no certificate', async () => {
     const product = site();
     const sold = TenantRecord.from({ id: 'ws-ana', slug: 'ana', primary_host: 'ana.product.example', state: 'active', kind: 'workspace' });
     const byHand = TenantRecord.from({ id: 'ws-own', slug: 'own', primary_host: 'own.product.example', state: 'active', kind: 'workspace' });
@@ -90,7 +90,9 @@ describe('A site\'s customers\' console', () => {
     read.mockRestore();
     expect([...consoles]).toEqual([['ws-ana', 'app.product.example']]);
     const map = TenantRouteMap.build([product, sold, byHand], { admin: 'https://console.example' }, false, consoles);
-    expect(map.resolve('ana.product.example')?.redirectHost).toBe('app.product.example');
+    expect(map.resolve('ana.product.example')).toBeUndefined();
+    expect(HostPermission.decide('ana.product.example', [product, sold, byHand], {}, consoles)).toBe(HostPermissionVerdict.UNKNOWN);
+    expect(HostPermission.decide('own.product.example', [product, sold, byHand], {}, consoles)).toBe(HostPermissionVerdict.PERMITTED);
     expect(map.resolve('own.product.example')?.redirectHost).toBe('');
     expect(map.resolve('own.product.example')?.target).toBe(GatewayTarget.ADMIN);
   });
