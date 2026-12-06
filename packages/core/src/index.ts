@@ -1,14 +1,25 @@
-// Everything browser-safe, then what only the server may load.
-export * from '@core/client';
+// Types (includes all plugin/schema types moved from @fromcode119/sdk)
+export * from '@core/contracts.generated';
+export { MarketplacePlugin } from '@core/marketplace/marketplace-plugin';
+export { PluginFrontendLayoutRegistrar } from '@core/plugin/layout/plugin-frontend-layout-registrar';
+export { ThemeFrontendLayoutRegistrar } from '@core/theme/layout/theme-frontend-layout-registrar';
+export * from '@core/plugin/plugin-context';
+export * from '@core/screenshot';
+export * from '@core/collections/collection-list-scopes';
+export { RecordVersions } from '@core/collections/record-versions';
+export { VersionChangeSummary } from '@core/collections/version-change-summary';
 
 // Core Classes (Server-only)
 export { ApiAccessGate } from '@core/plugin/context/api-access-gate';
+export { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 export { PluginSignInLink } from '@core/plugin/context/plugin-sign-in-link';
+export { LoadedPluginHydration } from '@core/plugin/services/runtime/loaded-plugin-hydration';
 export { EventDeliveryLedger } from '@core/plugin/events/event-delivery-ledger';
 export { EventListenerRegistry } from '@core/plugin/events/event-listener-registry';
 export { EventIdempotency } from '@core/plugin/events/event-idempotency';
 export { EventContractRegistry } from '@core/plugin/events/event-contract-registry';
 export { CapabilityProviderRegistry } from '@core/plugin/capabilities/capability-provider-registry';
+export { EnvUtils } from '@core/utils/env-utils';
 export { PluginManager } from '@core/plugin/plugin-manager';
 export { ThemeManager } from '@core/theme/theme-manager';
 export { ThemeScaffold } from '@core/theme/scaffold/theme-scaffold';
@@ -59,10 +70,16 @@ export { ChannelConsentStore } from '@core/notifications/channel-consent-store';
 export { PersonNotifier } from '@core/notifications/person-notifier';
 export { PhoneNumber } from '@core/notifications/phone-number';
 export { StorefrontNoticeTokens } from '@core/storefront-notice/storefront-notice-tokens';
+export { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-tone';
+export { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
+export { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';
+export { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
 
 // Capability Registry
+export { CapabilityRegistry } from '@core/capabilities';
 
 // ── Logging ─────────────────────────────────────────────────────────────────
+export { Logger } from '@core/logging';
 export { MediaFileRemoval } from '@core/media/media-file-removal';
 export { MediaOverlayStore } from '@core/media/media-overlay-store';
 export { MediaSignedTokens } from '@core/media/media-signed-tokens';
@@ -72,26 +89,78 @@ export { FileGrantRepository } from '@core/files/file-grant-repository';
 export { FileActivityRepository } from '@core/files/file-activity-repository';
 export { FileActivityService } from '@core/files/file-activity-service';
 export { GrantTokenService } from '@core/security/grant-token-service';
+export { FileRoutePaths } from '@core/files/file-route-paths';
+export { FileSharePageSlug } from '@core/files/file-share-page-slug';
 export { FileShareAccessService } from '@core/files/file-share-access-service';
 
 // ── Constants ────────────────────────────────────────────────────────────────
+export { SystemConstants } from '@core/constants/system.constants';
+export { ClientRuntimeConstants } from '@core/constants/client-runtime.constants';
+export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
+export { CookieConstants } from '@core/constants/cookie.constants';
+export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
+export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
+export { AppPathConstants } from '@core/constants/app-path.constants';
 export { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
 export { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';
+export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
+export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+export { RuntimeConstants } from '@core/constants/runtime.constants';
+export { RuntimeRegistryAccess } from '@core/runtime-registry-access';
+export { RuntimeHostModule } from '@core/constants/runtime-host-module.constants';
+export { RuntimeImportMapReadiness } from '@core/runtime-import-map-readiness';
+export { RouteConstants } from '@core/constants/route.constants';
+export { AccountRouteUtils } from '@core/utils/account-route-utils';
+export { RenderLocationUtils } from '@core/utils/render-location-utils';
+export { PagePrefetch } from '@core/page-prefetch';
+export { PublicListing } from '@core/public-listing/public-listing';
+export { PublicRouteConstants } from '@core/constants/public-route.constants';
 
 // ── Utility Classes ───────────────────────────────────────────────────────────
+export { CoercionUtils } from '@core/utils/coercion-utils';
 export { ContentPreviewAccessUtils } from '@core/utils/content-preview-access-utils';
+export { EditorSessionParams } from '@core/editor-session-params';
+export { StringUtils } from '@core/utils/string-utils';
 export { PermissionGrants } from '@core/utils/permission-grants';
 export { PermissionNames } from '@core/utils/permission-names';
 export { CollectionLabelUtils } from '@core/collections/collection-label-utils';
+export { CollectionArchive } from '@core/collections/collection-archive';
 export { FrameworkPermissions } from '@core/constants/framework-permissions.constants';
+export { NumberUtils } from '@core/utils/number-utils';
+export { MeasurementSystemUtils } from '@core/utils/measurement-system-utils';
+export { TimeFormatUtils } from '@core/utils/time-format-utils';
+export { PlatformCountryUtils } from '@core/utils/platform-country-utils';
+export { FormatUtils } from '@core/utils/format-utils';
+export { ApiRequestError, ApiRequestService, ApiQueryUtils, ApiPathUtils } from '@core/api';
+export { AdminUserClient, ApiScopeClient, CollectionScopeClient, SettingsScopeClient, SdkClient, AdminGlobalClient, AdminResourceClient, AdminSdkClient, BrowserStateClient, BrowserFileDownload, StorefrontNoticeClient, SystemAuthClient, SystemAuthSession } from '@core/clients';
 export { IBrowserCookieOptions } from '@core/clients';
+export { RouteUtils } from '@core/utils/route-utils';
+export { UrlUtils } from '@core/utils/url-utils';
+export { ApplicationUrlUtils } from '@core/utils/application-url-utils';
+export { LocalPathUtils } from '@core/utils/local-path-utils';
+export { CircleSignInPaths } from '@core/utils/circle-sign-in-paths';
+export { CircleSignInConstants } from '@core/constants/circle-sign-in.constants';
+export { ApplicationHostUtils } from '@core/utils/application-host-utils';
 export { ApplicationDomainSettingsUtils } from '@core/utils/application-domain-settings-utils';
-// CollectionHookPhase is an Enum CLASS — a VALUE export, or plugins cannot reach `.BEFORE_CREATE` and
-// are forced back to raw strings. Only the events interface is type-only.
+export { PublicAssetUrlUtils } from '@core/utils/public-asset-url-utils';
+export { ApiVersionUtils } from '@core/api-version';
+export { LocalizationUtils } from '@core/localization';
+export { CollectionUtils } from '@core/utils/collection-utils';
+export { HookEventUtils } from '@core/hook-events';
+export { PaginationUtils } from '@core/pagination';
+export { RelationUtils } from '@core/relations';
+export { ShortcodeUtils } from '@core/shortcodes';
+export { RuntimeBridge } from '@core/runtime-bridge';
 export { BasePluginRouter } from '@core/base/base-plugin-router';
 export { ManifestNormalizer } from '@core/manifest-normalizer';
+export { PluginHealthResponseBuilder } from '@core/plugin/plugin-health-response-builder';
 export { PluginHealthRouteHandler } from '@core/plugin/plugin-health-route-handler';
+export { Plugins } from '@core/plugin/plugins';
+export { PluginsFacade } from '@core/plugin/plugins-facade';
+export { NamespacedPluginsFacade } from '@core/plugin/namespaced-plugins-facade';
+export { PluginsRegistry } from '@core/plugin/plugins-registry';
+export * from '@core/data-sources';
 
 // ── Shared Utilities ──────────────────────────────────────────────────────────
 export * from '@core/utils';
@@ -133,6 +202,8 @@ export { FrameworkEmailSenderService } from '@core/email/framework-email-sender-
 export { EmailLogoUrl } from '@core/email/email-logo-url';
 export { EmailCategoryAvailability } from '@core/email/email-category-availability';
 export { MediaPickerAsset } from '@core/utils/media-picker-asset';
+export { SiteIconChoice } from '@core/theme/site-icon/site-icon-choice';
+export { SiteIcon } from '@core/theme/site-icon/site-icon';
 export { SiteIconResolver } from '@core/theme/site-icon/site-icon-resolver';
 export { MetaContextProxy } from '@core/plugin/context/meta';
 
@@ -219,6 +290,7 @@ export { SiteClockAccess } from '@core/i18n/site-clock-access';
 export { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 export { PluginConsentRequiredError } from '@core/plugin/consent/plugin-consent-required-error';
 export { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
+export { PluginConsentSummary } from '@core/plugin/consent/plugin-consent-summary';
 export { PluginNetworkDeclaration } from '@core/plugin/consent/plugin-network-declaration';
 export { PluginTenantStateService } from '@core/plugin/tenant/plugin-tenant-state-service';
 export { PluginOwners } from '@core/plugin/tenant/plugin-owners';
@@ -230,6 +302,7 @@ export { TenantPluginQuota } from '@core/plugin/tenant/tenant-plugin-quota';
 export { TenantThemeAccess } from '@core/theme/tenant-theme-access';
 export { TenantThemeChoice } from '@core/theme/tenant-theme-choice';
 export { TenantThemeStateService } from '@core/theme/tenant-theme-state-service';
+export { MarketplaceDefaults } from '@core/marketplace/marketplace-defaults';
 export { SiteMarketplaceUrl } from '@core/marketplace/site-marketplace-url';
 export { SiteBaseUrl } from '@core/tenant/site-base-url';
 export { SiteContentRevision } from '@core/tenant/site-content-revision';
@@ -288,6 +361,7 @@ export { DiscoveryService } from '@core/plugin/services/installation/discovery-s
 // `core/client` drags React components (and their decorators) into tsx-run tooling, which killed
 // `sync:versions` with "Cannot read properties of undefined (reading 'value')".
 export { PluginPackageLayout } from '@core/plugin/plugin-package-layout';
+export { ThemePackageLayout } from '@core/theme/theme-package-layout';
 export { IntegrityService } from '@core/security/integrity-service';
 export { DependencyInstaller } from '@core/plugin/services/installation/dependency-installer';
 export { PluginDependencyInstallerService } from '@core/plugin/services/installation/plugin-dependency-installer-service';
@@ -303,6 +377,7 @@ export { PluginInstalledVersionService } from '@core/plugin/services/health/plug
 
 // Security (Server-only)
 export { AuditManager } from '@core/security/audit-manager';
+export { InternalServiceAuth } from '@core/security/internal-service-auth';
 export { SecurityMonitor } from '@core/security/security-monitor';
 export { PluginPermissionsService } from '@core/security/plugin-permissions-service';
 export { PluginSignatureService } from '@core/security/plugin-signature-service';
@@ -310,6 +385,7 @@ export { PluginSignatureService } from '@core/security/plugin-signature-service'
 // Management (Server-only)
 export { PlatformSettingsService } from '@core/management/platform-settings-service';
 export { DeployCapacity } from '@core/management/deploy-capacity';
+export { ProcessRestartService } from '@core/management/process-restart-service';
 export { ApplicationRestartService } from '@core/management/application-restart-service';
 export { FrontendSsrStatusService } from '@core/management/frontend-ssr-status-service';
 export { StorefrontRendererRefreshService } from '@core/management/storefront-renderer-refresh-service';
@@ -344,14 +420,29 @@ export { AutomaticUpdatePolicy } from '@core/management/automatic-update-policy'
 
 // Base Classes for Plugin Development
 export { BaseRepository, BaseService, BaseController } from '@core/base';
+export { AutocompleteOptionService } from '@core/services/autocomplete-option-service';
 export { BaseRouter } from '@core/base/base-router';
 export { AsyncRouteGuard } from '@core/base/async-route-guard';
+export { BaseEntity } from '@core/base/base-entity';
+export { BaseEntityCollection } from '@core/base/base-entity-collection';
+export { EntityColumn } from '@core/entity-column';
+export { CollectionIdentityService } from '@core/services/collection-identity-service';
+export { EntityValueParserService } from '@core/services/entity-value-parser-service';
+export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';
+export { EntityEnumResolverService } from '@core/services/entity-enum-resolver-service';
 export { EntityMetadataService } from '@core/services/entity-metadata-service';
-// VALUE export: `IWidgetStyle.visibility` is typed as this Enum, so plugins need its MEMBERS.
+export { MediaRelationService } from '@core/services/media-relation-service';
+export { EntityDefinitionUtils } from '@core/utils/entity-definition-utils';
+export { PluginLayoutRegistryService } from '@core/plugin/layout/plugin-layout-registry-service';
+export { LayoutResolutionService } from '@core/plugin/layout/layout-resolution-service';
+export { LayoutDiagnosticService } from '@core/plugin/layout/layout-diagnostic-service';
+export { LayoutLifecycleService } from '@core/plugin/layout/layout-lifecycle-service';
+export { LayoutRuntimeBridgeService } from '@core/plugin/layout/layout-runtime-bridge-service';
+export { ThemeLayoutOverrideRegistryService } from '@core/theme/theme-layout-override-registry-service';
 
-// Enum classes plugins need to name (they were unreachable, forcing raw-string arguments).
 // Owned by @fromcode119/scheduler (core depends on it, never the reverse). Re-exported so plugins
 // keep importing it from the SDK — two copies meant `task.type === ScheduleType.CRON` was always false.
+export { ScheduleType } from '@fromcode119/scheduler/enums/schedule-type.enum';
 
 // SERVER-only core services. `CoreServices` hands these out through `ServerServiceRegistry` instead of
 // importing them, so the page-contract / seeding / collection-write modules never enter a browser
@@ -359,7 +450,9 @@ export { EntityMetadataService } from '@core/services/entity-metadata-service';
 // it is deliberately NOT a barrel side effect, which tree-shaking makes unreliable.
 export { ServerCoreServices } from '@core/services/server-core-services';
 export { SystemRedirectService } from '@core/services/system-redirect-service';
+export { VersionComparisonService } from '@core/services/version-comparison-service';
 export { ServerServiceRegistry } from '@core/services/server-service-registry';
 export { ServerServiceKey } from '@core/services/server-service-key';
 
 export { AssistantVocabularyRegistryService } from '@core/services/assistant-vocabulary-registry-service';
+export { FrameworkPageRecipe } from '@core/constants/framework-page-recipe.constants';

@@ -16,9 +16,6 @@
 
 // ── Contracts: every interface and enum of core, generated ──────────────────
 export * from '@core/contracts.generated';
-// Owned by @fromcode119/scheduler (core depends on it, never the reverse). Re-exported so plugins
-// keep importing it from the SDK — two copies meant `task.type === ScheduleType.CRON` was always false.
-export { ScheduleType } from '@fromcode119/scheduler/enums/schedule-type.enum';
 export { MarketplacePlugin } from '@core/marketplace/marketplace-plugin';
 export { PluginFrontendLayoutRegistrar } from '@core/plugin/layout/plugin-frontend-layout-registrar';
 export { ThemeFrontendLayoutRegistrar } from '@core/theme/layout/theme-frontend-layout-registrar';
@@ -91,11 +88,6 @@ export { CircleSignInPaths } from '@core/utils/circle-sign-in-paths';
 export { CircleSignInConstants } from '@core/constants/circle-sign-in.constants';
 export { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
 export { PushNotificationWorker } from '@core/push/push-notification-worker';
-// Browser-safe: a pure Enum over four strings, importing nothing but `Enum` itself. The admin needs
-// it because "plugin | theme | appearance | core" was being spelled out by hand in five places —
-// once in the form's option list, once in its state, once in its values, once in the ternary that
-// read a detected kind, and once more on the page. The list that had never heard of `appearance` is
-// how a correctly detected appearance arrived in the dialog as a Plugin.
 export { ApplicationHostUtils } from '@core/utils/application-host-utils';
 // Both are needed by the admin and frontend Next apps to serve their own internal restart endpoint,
 // and neither imports anything server-only — see the notes on those classes.
@@ -114,8 +106,6 @@ export { ApiVersionUtils } from '@core/api-version';
 export { LocalizationUtils } from '@core/localization';
 export { CollectionUtils } from '@core/utils/collection-utils';
 export { HookEventUtils } from '@core/hook-events';
-// CollectionHookPhase is an Enum CLASS — a VALUE export, or plugins cannot reach `.BEFORE_CREATE` and
-// are forced back to raw strings. Only the events interface is type-only.
 export { PaginationUtils } from '@core/pagination';
 export { RelationUtils } from '@core/relations';
 export { ShortcodeUtils } from '@core/shortcodes';
@@ -186,20 +176,7 @@ export { LiveBlocks } from '@core/live-blocks';
 export { LocalizedField } from '@core/view/localized-field.client';
 export { PublicSettings } from '@core/public-settings';
 
-// ── Backup enums (browser-safe: pure reactor `Enum` value objects, no fs/express) ─────────────
-// The backup SERVICES stay server-only, but the admin UI needs these section/group/kind values at
-// runtime (they were plain string-union TYPES before, so they used to erase at the boundary).
-
-// ── Shared UI/runtime enums (browser-safe reactor `Enum` value objects) ───────
-
-// Browser-safe: these carry only labels and identity, and depend on nothing but the Enum base.
-// The wizard's driver list and phase. Both are plain `Enum` values with no server reach, and the
-// admin needs them to render the first-run screen before any of the server-only code could load.
-
-// Enum classes plugins need to name (they were unreachable, forcing raw-string arguments).
 // Owned by @fromcode119/scheduler (core depends on it, never the reverse). Re-exported so plugins
 // keep importing it from the SDK — two copies meant `task.type === ScheduleType.CRON` was always false.
-// Duplicated in the frontend/admin before this — one class, or a cross-package `===` is always false.
-// One owner: the frontend reads it from the `locale_url_strategy` setting and the admin WRITES that
-// setting — two classes meant the admin's PATH could never equal the frontend's PATH.
+export { ScheduleType } from '@fromcode119/scheduler/enums/schedule-type.enum';
 export { FrameworkPageRecipe } from '@core/constants/framework-page-recipe.constants';
