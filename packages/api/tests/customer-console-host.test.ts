@@ -55,6 +55,12 @@ describe('A site\'s customers\' console', () => {
     expect(await hostService(product).customerConsoleSite(request('product.example'))).toBeNull();
   });
 
+  it('is found by the host on the entry from the selling site, which carries the site as its Referer', async () => {
+    // The entry navigation never passes the console's resolver, so the controller looks the host up itself.
+    const entry = { headers: { host: 'app.product.example', referer: 'https://product.example/account' }, cookies: {}, get: (name: string) => (name.toLowerCase() === 'referer' ? 'https://product.example/account' : undefined) } as any;
+    expect((await hostService(site()).customerConsoleSite(entry))?.id).toBe('product');
+  });
+
   it('opens the workspace the session chose when this site sold it', async () => {
     const req = request('app.product.example', 'fc_token=t');
     const result = await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).resolve(req);

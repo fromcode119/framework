@@ -76,7 +76,10 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     res.setHeader('Cache-Control', 'no-store');
     const login = ApiConfig.getInstance().appRoutes.auth.LOGIN;
     const token = CoercionUtils.toString(req.query?.token);
-    const customerConsole = WorkspaceHostService.customerConsoleOf(req);
+    // This navigation finds its tenant by the host and never passes the console's resolver, so the
+    // customers' console is looked up here and published for the sign-in below, which narrows by it.
+    const customerConsole = await this.db.withPlatformAdmin(() => new WorkspaceHostService(new TenantResolverService(this.db)).customerConsoleSite(req));
+    (req as any).customerConsoleSite = customerConsole;
     const handoff = new WorkspaceConsoleHandoff(this.db);
     // On the customers' console the key says which workspace to open; on a workspace host the host does.
     const key = customerConsole
