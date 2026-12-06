@@ -57,8 +57,8 @@ export class TemplateRenderPool {
     }
 
     const { serverTranslations, ...rest } = request;
-    const t = TemplateTranslations.effective({ generation, themesDir: args.themesDir, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
-    const report = await host.render({ ...rest, t, platform: TemplateRenderPool.platform(generation, args.pluginsDir) });
+    const t = TemplateTranslations.shared({ generation, themesDir: args.themesDir, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
+    const report = await host.render({ ...rest, platform: TemplateRenderPool.platform(generation, args.pluginsDir) }, { t });
     if (report === 'missing' || report === null) return report;
     // As `PluginUsageTracker` counts the owner of every component a slot or override renders: a plugin
     // whose templates drew part of the page, and the theme when one of its `blocks/` templates stood in

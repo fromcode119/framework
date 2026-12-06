@@ -3,6 +3,7 @@ import path from 'node:path';
 import { FrameworkTranslations } from '@fromcode119/react/i18n/framework-translations';
 import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
 import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import type { ISharedTemplateValue } from '@/lib/ssr/template/interfaces/shared-template-value.interface';
 
 /**
  * The dictionary a template render reads, folded in the same layers as `ServerPluginContext` folds the
@@ -14,6 +15,30 @@ import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 export class TemplateTranslations {
   private static readonly FILE = /^\d+-(.+)\.json$/;
   private static readonly cache = new Map<string, Record<string, Record<string, unknown>>>();
+  /**
+   * The effective dictionary per server dictionary object, generation and language, with a name of its
+   * own. The server dictionary is one object for every anonymous request at the site's revision, so a
+   * page's words are folded once per revision and sent to the renderer once under that name.
+   */
+  private static readonly named = new WeakMap<object, Map<string, ISharedTemplateValue>>();
+  private static sequence = 0;
+
+  /** `effective`, folded once per server dictionary and named, so the renderer keeps it between renders. */
+  static shared(args: Parameters<typeof TemplateTranslations.effective>[0]): ISharedTemplateValue {
+    const key = `${args.generation.signature}|${args.locale}`;
+    let byKey = TemplateTranslations.named.get(args.serverTranslations);
+    if (!byKey) {
+      byKey = new Map();
+      TemplateTranslations.named.set(args.serverTranslations, byKey);
+    }
+    let named = byKey.get(key);
+    if (!named) {
+      TemplateTranslations.sequence += 1;
+      named = { name: `t-${process.pid}-${TemplateTranslations.sequence}`, value: TemplateTranslations.effective(args) };
+      byKey.set(key, named);
+    }
+    return named;
+  }
 
   static effective(args: {
     generation: ThemeSsrGeneration;

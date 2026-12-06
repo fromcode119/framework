@@ -134,7 +134,7 @@ ENV MALLOC_ARENA_MAX=2
 # never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
-ARG TEMPLATE_RENDERER_REF=e900d2107d99d753fd6ac30f5456dff65c56463b
+ARG TEMPLATE_RENDERER_REF=6ca24acfe76301afa248b58437109c0ebf7aaf49
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \

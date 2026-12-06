@@ -7,6 +7,7 @@ import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 import type { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import type { ITemplateRenderReport } from '@/lib/ssr/template/interfaces/template-render-report.interface';
+import type { ISharedTemplateValue } from '@/lib/ssr/template/interfaces/shared-template-value.interface';
 
 /**
  * One generation's templates served by the template renderer, a native program run as a guest of its own
@@ -28,6 +29,8 @@ export class TemplateRenderHost {
   private socket = '';
   private alive = false;
   private launched = false;
+  /** Shared values this process already holds. */
+  private readonly stored = new Set<string>();
   private markExited: () => void = () => {};
   /** Settles once the process is gone (or was never started), so its uid may go to another host. */
   readonly exited = new Promise<void>((resolve) => {
@@ -95,7 +98,7 @@ export class TemplateRenderHost {
     const deadline = Date.now() + TemplateRenderHost.READY_TIMEOUT_MS;
     // A renderer that exits while starting (a template that does not compile) ends the wait at once.
     while (Date.now() < deadline && !gone) {
-      if (await this.call('GET', '/health', null, 500).then((answer) => answer.status === 200, () => false)) {
+      if (await this.call('GET', '/health', null, 500).then((answer) => TemplateRenderHost.answersAs(answer, guest.pid), () => false)) {
         this.alive = true;
         console.info(`[${label}] process ${guest.pid} serves ${this.generation.signature}`);
         return true;
@@ -110,11 +113,19 @@ export class TemplateRenderHost {
    * One page: its HTML and what it used, `'missing'` when a template the page needs does not exist (the
    * page then renders through the Node world), or null when the renderer failed.
    */
-  async render(data: Record<string, unknown>): Promise<ITemplateRenderReport | 'missing' | null> {
+  async render(data: Record<string, unknown>, shared: Record<string, ISharedTemplateValue> = {}): Promise<ITemplateRenderReport | 'missing' | null> {
     if (!this.alive) return null;
-    const body = JSON.stringify({ template: TemplateRenderHost.ENTRY, data, report: true, track: ['t'] });
+    const names = Object.fromEntries(Object.entries(shared).map(([key, value]) => [key, value.name]));
+    const body = JSON.stringify({ template: TemplateRenderHost.ENTRY, data, shared: names, report: true, track: ['t'] });
     try {
-      const answer = await this.call('POST', '/render', body, this.settings.timeoutMs);
+      await this.store(Object.values(shared).filter((value) => !this.stored.has(value.name)));
+      let answer = await this.call('POST', '/render', body, this.settings.timeoutMs);
+      // The renderer keeps a bounded number of values; one it let go of is sent again, once.
+      if (answer.status === 409) {
+        Object.values(shared).forEach((value) => this.stored.delete(value.name));
+        await this.store(Object.values(shared));
+        answer = await this.call('POST', '/render', body, this.settings.timeoutMs);
+      }
       if (answer.status === 404) return 'missing';
       if (answer.status !== 200) {
         console.warn(`[template-host:${this.generation.themeSlug}] render failed (${answer.status}): ${answer.body.slice(0, 300)}`);
@@ -125,6 +136,28 @@ export class TemplateRenderHost {
       console.warn(`[template-host:${this.generation.themeSlug}] render failed: ${error instanceof Error ? error.message : String(error)}`);
       this.stop();
       return null;
+    }
+  }
+
+  /** Sends values the renderer keeps between renders; each name is sent once while this process lives. */
+  private async store(values: ISharedTemplateValue[]): Promise<void> {
+    for (const value of values) {
+      const answer = await this.call('PUT', `/shared/${encodeURIComponent(value.name)}`, JSON.stringify(value.value ?? null), this.settings.timeoutMs);
+      if (answer.status !== 204) throw new Error(`could not store ${value.name} (${answer.status}): ${answer.body.slice(0, 200)}`);
+      this.stored.add(value.name);
+    }
+  }
+
+  /**
+   * Whether a health answer came from the process this host started. The socket path is the same for every
+   * start of a generation, so an older process still on it could otherwise answer for the new one.
+   */
+  private static answersAs(answer: { status: number; body: string }, pid: number | null): boolean {
+    if (answer.status !== 200) return false;
+    try {
+      return pid !== null && (JSON.parse(answer.body) as { pid?: unknown }).pid === pid;
+    } catch {
+      return false;
     }
   }
 
