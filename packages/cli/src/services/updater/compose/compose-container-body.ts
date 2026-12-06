@@ -32,14 +32,14 @@ export class ComposeContainerBody implements IContainerBodySource {
   static readonly SHIPPED = new Set([
     'image', 'command', 'entrypoint', 'user', 'working_dir', 'environment', 'labels', 'volumes', 'ports',
     'networks', 'network_mode', 'restart', 'logging', 'deploy', 'mem_limit', 'memswap_limit', 'cap_add', 'cap_drop',
-    'security_opt', 'init', 'runtime', 'read_only', 'privileged', 'tmpfs', 'extra_hosts', 'shm_size', 'stop_signal',
+    'security_opt', 'init', 'runtime', 'read_only', 'privileged', 'tmpfs', 'extra_hosts', 'shm_size', 'stop_signal', 'sysctls',
   ]);
   /**
    * Keys this updater applies that no released updater does yet. Put a new key here, release, and move it
    * to SHIPPED in a later change; the test over the repository's compose files refuses a compose key that
    * is only listed here.
    */
-  static readonly NEW = new Set<string>(['sysctls']);
+  static readonly NEW = new Set<string>([]);
   private static readonly APPLIED = new Set([...ComposeContainerBody.SHIPPED, ...ComposeContainerBody.NEW]);
 
   constructor(readonly project: ComposeProject) {}
