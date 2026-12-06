@@ -32,7 +32,7 @@ export class LoginPage extends AdminComponent {
   @state error = '';
   @state fieldErrors: ILoginFieldErrors = {};
   /** Whose console this domain is, asked publicly so a custom sign-in can name it before anyone signs in. */
-  @state workspace: { slug: string; appearance: string } | null = null;
+  @state workspace: { slug: string; name: string; appearance: string } | null = null;
   /** Settings → General → Platform name; '' until the host answers, or when the operator cleared it. */
   @state platformName = '';
 
@@ -91,8 +91,8 @@ export class LoginPage extends AdminComponent {
     const workspace = this.workspace;
     if (workspace) {
       return {
-        title: AdminI18n.t('login.signInTo', { name: workspace.slug }),
-        subtitle: AdminI18n.t('login.workspaceIntro', { name: workspace.slug, console: workspace.appearance || AdminI18n.t('login.defaultConsole') }),
+        title: AdminI18n.t('login.signInTo', { name: workspace.name }),
+        subtitle: AdminI18n.t('login.workspaceIntro', { name: workspace.name, console: workspace.appearance || AdminI18n.t('login.defaultConsole') }),
       };
     }
     return {
@@ -191,7 +191,7 @@ export class LoginPage extends AdminComponent {
       setTwoFactorMethod: (method) => { this.twoFactorMethod = method; },
       setTotpToken: (value: string) => { this.totpToken = value; },
       setRecoveryCode: (value: string) => { this.recoveryCode = value; },
-      workspace: workspace?.slug || '',
+      workspace: workspace?.name || '',
       title: this.greeting.title,
       subtitle: this.greeting.subtitle,
     };

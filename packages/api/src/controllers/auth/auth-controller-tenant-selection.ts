@@ -195,11 +195,11 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
    */
   async hostInfo(req: Request, res: Response) {
     const workspace = WorkspaceHostService.of(req) ?? WorkspaceHostService.customerConsoleOf(req);
-    // A site keeps its appearance in its own `admin_appearance` setting, not on the tenant row.
-    const appearance = workspace ? await this.boundAppearance({ id: workspace.id, kind: workspace.kind.value, appearance: workspace.appearance }) : '';
+    const appearance = workspace ? await this.boundAppearance({ id: workspace.id, kind: workspace.kind.value, appearance: workspace.appearance }) : ''; // a site keeps it in its own setting
+    const brand = this.boundBrand(appearance);
     return res.json({
       multiTenant: TenantMode.isEnabled(),
-      workspace: workspace ? { id: workspace.id, slug: workspace.slug, appearance, brand: this.boundBrand(appearance) } : null,
+      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (!WorkspaceHostService.of(req) && brand?.name) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand
       // Whether crawlers may index this console. Read before sign-in because `robots.txt` and the
       // `X-Robots-Tag` are served to requests with no session; it reveals nothing robots.txt would not.
       searchIndexing: await PlatformSettingsService.readFlag(SystemConstants.META_KEY.ADMIN_SEARCH_INDEXING),

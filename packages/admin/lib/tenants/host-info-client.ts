@@ -25,11 +25,11 @@ export class HostInfoClient {
     return HostInfoClient.pending;
   }
 
-  static async workspace(): Promise<{ id: string; slug: string; appearance: string } | null> {
+  static async workspace(): Promise<{ id: string; slug: string; name: string; appearance: string } | null> {
     const response = await HostInfoClient.fetch();
     const workspace = response?.workspace;
     if (!workspace || typeof workspace !== 'object' || !workspace.id) return null;
-    return { id: String(workspace.id), slug: String(workspace.slug || ''), appearance: String(workspace.appearance || '') };
+    return { id: String(workspace.id), slug: String(workspace.slug || ''), name: String(workspace.name || workspace.slug || ''), appearance: String(workspace.appearance || '') };
   }
 
   /** Settings → General → Platform name, or '' when the operator left it empty. */

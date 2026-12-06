@@ -76,7 +76,7 @@ export class AppearanceRuntimeLoader extends Reactor {
       const workspace = await HostInfoClient.workspace();
       if (workspace) {
         desired = workspace.appearance || 'default';
-        WorkspaceAppearanceLock.lock(workspace.appearance, workspace.slug);
+        WorkspaceAppearanceLock.lock(workspace.appearance, workspace.name);
       } else {
         WorkspaceAppearanceLock.clear();
       }
