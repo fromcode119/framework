@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "इस वर्कस्पेस के लिए डिफ़ॉल्ट — {{fallback}}",
     "defaultForThisSite": "इस साइट के लिए डिफ़ॉल्ट — {{fallback}}",
     "redirectToPrimaryHost": "प्राथमिक होस्ट पर रीडायरेक्ट करें",
+    "customerConsole": "इस साइट के ग्राहकों के लिए कंसोल",
     "hasOnePage": "इस साइट पर <strong>1</strong> पेज है।",
     "hasPages": "इस साइट पर <strong>{{count}}</strong> पेज हैं।",
     "hasNoPages": "इस साइट पर <strong>कोई पेज नहीं</strong> है, इसलिए होम पेज को छोड़कर स्टोरफ़्रंट का हर रूट 404 लौटाता है।",

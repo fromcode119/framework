@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Noklusējums šai darbvietai — {{fallback}}",
     "defaultForThisSite": "Noklusējums šai vietnei — {{fallback}}",
     "redirectToPrimaryHost": "Pāradresēt uz primāro resursdatoru",
+    "customerConsole": "Šīs vietnes klientu konsole",
     "hasOnePage": "Šajā vietnē ir <strong>1</strong> lapa.",
     "hasPages": "Šajā vietnē ir <strong>{{count}}</strong> lapas.",
     "hasNoPages": "Šajā vietnē <strong>nav lapu</strong>, tāpēc visi veikala maršruti, izņemot sākumlapu, atbild ar 404.",

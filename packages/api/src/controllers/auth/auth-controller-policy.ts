@@ -2,7 +2,7 @@ import { InspectorAccess } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { Request, Response } from 'express';
-import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants } from '@fromcode119/core';
+import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants } from '@fromcode119/core';
 import { randomUUID } from 'crypto';
 import { AuthControllerTenantSelection } from '@api/controllers/auth/auth-controller-tenant-selection';
 import { LoginTenantChoice } from '@api/controllers/auth/login-tenant-choice';
@@ -51,7 +51,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     return (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE ? String((req as any).tenant?.id ?? '') : '';
   }
 
-  protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '') {
+  protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '', preferredTenantId = '') {
     // A circle's account is the same account on each of its sites: its first sign-in on one makes it a customer there.
     if (AccountScope.isCircle(user.account_scope)) {
       await this.joinStorefrontSite(req, user.id);
@@ -104,12 +104,21 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     if (workspace && !availableTenants.some((tenant) => tenant.id === workspace.id)) {
       throw new WorkspaceAccessDeniedError(workspace.slug);
     }
+    // On a site's CUSTOMERS' console the session enters one of the workspaces that site sold this
+    // person — the one the sign-in came for, else the first. Anyone it sold nothing is refused.
+    const customerConsole = workspace ? null : WorkspaceHostService.customerConsoleOf(req);
+    let soldWorkspaceId: string | undefined;
+    if (customerConsole) {
+      const sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      if (!sold.length) throw new WorkspaceAccessDeniedError(customerConsole.slug);
+      soldWorkspaceId = sold.includes(preferredTenantId) ? preferredTenantId : sold[0];
+    }
     // On a site's STOREFRONT host that site is the one being logged into — see LoginTenantChoice.
     const storefrontId: string | null = (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE
       ? ((req as any).tenant?.id ?? null)
       : null;
     const selectedTenantId = LoginTenantChoice.choose({
-      workspaceId: workspace?.id,
+      workspaceId: workspace?.id ?? soldWorkspaceId,
       storefrontId,
       mayEnterStorefront: storefrontId ? await memberships.hasAccess(String(user.id), storefrontId) : false,
       administeredIds: availableTenants.map((tenant) => tenant.id),

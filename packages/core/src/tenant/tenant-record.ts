@@ -73,8 +73,12 @@ export class TenantRecord {
   roleFor(host: string): TenantHostRole {
     const normalized = String(host ?? '').trim().toLowerCase();
     const declared = TenantHostRole.find(this.hostRoles[normalized]);
-    const redirectsToItself = declared === TenantHostRole.REDIRECT && normalized === this.primaryHost.trim().toLowerCase();
-    return declared && !redirectsToItself ? declared : TenantHostRole.defaultFor(this.isWorkspace);
+    const isPrimary = normalized === this.primaryHost.trim().toLowerCase();
+    const redirectsToItself = declared === TenantHostRole.REDIRECT && isPrimary;
+    // Only a SITE sells workspaces, and its primary host is its own address: the customers' console is
+    // always one of its aliases.
+    const misplacedCustomerConsole = declared === TenantHostRole.CUSTOMER_CONSOLE && (isPrimary || this.isWorkspace);
+    return declared && !redirectsToItself && !misplacedCustomerConsole ? declared : TenantHostRole.defaultFor(this.isWorkspace);
   }
 
   /** The hosts DECLARED to answer as the api, for device and app traffic. */
@@ -85,6 +89,11 @@ export class TenantRecord {
   /** The hosts DECLARED to answer as this tenant's console. */
   adminHosts(): string[] {
     return this.hosts().filter((host) => this.roleFor(host) === TenantHostRole.ADMIN);
+  }
+
+  /** The hosts DECLARED to answer as the one console of the workspaces this site sells. */
+  customerConsoleHosts(): string[] {
+    return this.hosts().filter((host) => this.roleFor(host) === TenantHostRole.CUSTOMER_CONSOLE);
   }
 
   /** The hosts that serve this tenant's storefront, primary first — by role, never by name. */

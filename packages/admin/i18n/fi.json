@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Tämän työtilan oletus — {{fallback}}",
     "defaultForThisSite": "Tämän sivuston oletus — {{fallback}}",
     "redirectToPrimaryHost": "Ohjaa ensisijaiseen isäntään",
+    "customerConsole": "Konsoli sivuston asiakkaille",
     "hasOnePage": "Tällä sivustolla on <strong>1</strong> sivu.",
     "hasPages": "Tällä sivustolla on <strong>{{count}}</strong> sivua.",
     "hasNoPages": "Tällä sivustolla <strong>ei ole sivuja</strong>, joten jokainen kaupan reitti etusivua lukuun ottamatta vastaa koodilla 404.",

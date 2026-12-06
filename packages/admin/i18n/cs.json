@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Výchozí pro tento pracovní prostor — {{fallback}}",
     "defaultForThisSite": "Výchozí pro tento web — {{fallback}}",
     "redirectToPrimaryHost": "Přesměrovat na primárního hostitele",
+    "customerConsole": "Konzole pro zákazníky tohoto webu",
     "hasOnePage": "Tento web má <strong>1</strong> stránku.",
     "hasPages": "Počet stránek tohoto webu: <strong>{{count}}</strong>.",
     "hasNoPages": "Tento web <strong>nemá žádné stránky</strong>, takže všechny trasy obchodu kromě domovské stránky vracejí 404.",

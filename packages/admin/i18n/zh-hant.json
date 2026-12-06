@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "此工作區的預設值 — {{fallback}}",
     "defaultForThisSite": "此網站的預設值 — {{fallback}}",
     "redirectToPrimaryHost": "重新導向至主要主機",
+    "customerConsole": "本網站客戶專用控制台",
     "hasOnePage": "此網站有 <strong>1</strong> 個頁面。",
     "hasPages": "此網站有 <strong>{{count}}</strong> 個頁面。",
     "hasNoPages": "此網站<strong>沒有任何頁面</strong>，因此除了首頁之外，所有商店路由都會回應 404。",

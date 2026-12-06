@@ -39,6 +39,9 @@ export class SiteHostRoles extends AdminComponent<{
       { value: 'api', label: 'API' },
       // Only an alias can hand its visitors on: the primary host is where they are handed to.
       ...(isPrimary ? [] : [{ value: 'redirect', label: AdminI18n.t('sites.redirectToPrimaryHost') }]),
+      // One console address for every workspace this site sells. A site's alias only: the primary host
+      // is the site's own address, and a workspace sells nothing.
+      ...(isPrimary || this.props.isWorkspace ? [] : [{ value: 'customer-console', label: AdminI18n.t('sites.customerConsole') }]),
     ];
   }
 

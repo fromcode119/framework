@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Подразумевано за овај радни простор — {{fallback}}",
     "defaultForThisSite": "Подразумевано за овај сајт — {{fallback}}",
     "redirectToPrimaryHost": "Преусмери на примарни хост",
+    "customerConsole": "Конзола за купце овог сајта",
     "hasOnePage": "Овај сајт има <strong>1</strong> страницу.",
     "hasPages": "Број страница на овом сајту: <strong>{{count}}</strong>.",
     "hasNoPages": "Овај сајт <strong>нема страница</strong>, па свака рута продавнице осим почетне странице одговара са 404.",

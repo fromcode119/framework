@@ -28,15 +28,27 @@ export class WorkspacePlanGrants {
 
   /** The workspaces this site sold this account that the account is still an active member of. */
   async soldTo(sellerSiteId: string, userId: string): Promise<string[]> {
+    return this.soldWorkspacesOf(sellerSiteId, userId, true);
+  }
+
+  /**
+   * Every workspace this site sold that the account is an active member of — the buyer's own and the
+   * ones its buyer invited the account into. What the site's customer console may open for this person.
+   */
+  async memberOfSoldBy(sellerSiteId: string, userId: string): Promise<string[]> {
+    return this.soldWorkspacesOf(sellerSiteId, userId, false);
+  }
+
+  private async soldWorkspacesOf(sellerSiteId: string, userId: string, boughtByThem: boolean): Promise<string[]> {
     const seller = CoercionUtils.toString(sellerSiteId).trim();
-    const owner = CoercionUtils.toString(userId).trim();
-    if (!seller || !owner) return [];
-    const memberships = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: owner } }));
+    const member = CoercionUtils.toString(userId).trim();
+    if (!seller || !member) return [];
+    const memberships = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: member } }));
     const sold: string[] = [];
     for (const membership of (memberships ?? []).map((row: any) => TenantMembership.from(row))) {
       if (!membership.isActive || membership.tenantId === seller) continue;
       const sale = await WorkspaceSale.read(this.db, membership.tenantId);
-      if (sale && sale.sellerSiteId === seller && sale.ownerUserId === owner) sold.push(membership.tenantId);
+      if (sale && sale.sellerSiteId === seller && (!boughtByThem || sale.ownerUserId === member)) sold.push(membership.tenantId);
     }
     return sold;
   }

@@ -1,4 +1,4 @@
-import { Logger, TenantMembershipService, TenantResolverService } from '@fromcode119/core';
+import { Logger, TenantMembershipService, TenantResolverService, WorkspacePlanGrants } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AdminTenantResolver } from '@api/services/request/admin-tenant-resolver';
@@ -59,6 +59,7 @@ export class ServerTenantMiddlewareParts {
       this.resolver(),
       new TenantMembershipService(this.db),
       new WorkspaceHostService(this.resolver()),
+      (siteId, userId) => new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, userId),
     ));
   }
 }

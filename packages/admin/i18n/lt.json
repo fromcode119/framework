@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Numatytoji šiai darbo sričiai — {{fallback}}",
     "defaultForThisSite": "Numatytoji šiai svetainei — {{fallback}}",
     "redirectToPrimaryHost": "Nukreipti į pagrindinį serverį",
+    "customerConsole": "Šios svetainės klientų konsolė",
     "hasOnePage": "Šioje svetainėje yra <strong>1</strong> puslapis.",
     "hasPages": "Puslapių šioje svetainėje: <strong>{{count}}</strong>.",
     "hasNoPages": "Šioje svetainėje <strong>nėra puslapių</strong>, todėl visi parduotuvės maršrutai, išskyrus pradžios puslapį, atsako 404.",

@@ -31,6 +31,14 @@ export class TenantHostRole extends Enum {
    */
   static readonly REDIRECT = new TenantHostRole('redirect', 'tenants.hostRole.redirect');
 
+  /**
+   * One console address for every workspace this site sells (`app.product.com`), the way a SaaS keeps
+   * all its customers on one domain. It is not the site's own console: the signed-in person's session
+   * picks which of the site's sold workspaces is shown, and an account this site sold nothing to is
+   * turned away. The site's console appearance is its look, before and after sign-in.
+   */
+  static readonly CUSTOMER_CONSOLE = new TenantHostRole('customer-console', 'tenants.hostRole.customerConsole');
+
   private constructor(value: string, readonly translationKey: string) {
     super(value);
   }
