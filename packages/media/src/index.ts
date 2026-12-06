@@ -1,15 +1,9 @@
-export * from '@media/interfaces/media-manager.interface';
+export * from '@media/contracts.generated';
 export * from '@media/media-service';
 export * from '@media/media-collection';
 export { StorageFactory } from '@media/storage-factory';
-export * from '@media/interfaces/storage-driver.interface';
-export * from '@media/interfaces/storage-byte-range.interface';
-export * from '@media/interfaces/storage-driver-creator.interface';
 export { MediaManager } from '@media/media-manager';
 export { MediaImageOptimizer } from '@media/media-image-optimizer';
 export { MediaSvgSanitizer } from '@media/media-svg-sanitizer';
 export { MediaMagicByteValidator } from '@media/media-magic-byte-validator';
-export * from '@media/interfaces/media-image-optimization-options.interface';
-export * from '@media/interfaces/media-image-optimization-result.interface';
 export { MediaImageOverlay } from '@media/media-image-overlay';
-export * from '@media/interfaces/media-image-overlay-options.interface';

@@ -32,7 +32,6 @@ export { SystemRedirectService } from '@core/services/system-redirect-service';
 export { CanonicalPathResolverRegistryService } from '@core/services/canonical-path-resolver-registry-service';
 export * from '@core/services/interfaces/canonical-path-resolver.interface';
 export { RedirectResolution } from '@core/services/redirect-resolution';
-export { RedirectListPage } from '@core/services/redirect-list-page';
 export * from '@core/services/interfaces/redirect-resolver.interface';
 
 export { PluginEntityRecordsRegistryService } from '@core/services/entity-records/plugin-entity-records-registry-service';

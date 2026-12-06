@@ -1,5 +1,5 @@
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
 import { IAssistantSettingValue } from '@ai/admin-assistant-runtime/interfaces/assistant-setting-value.interface';
@@ -41,13 +41,13 @@ export class ActionSafetyHelpers {
   }
 
   static async filterUnsafeStagedActions(
-    actions: IAssistantAction[], availableTools: IAssistantToolSummary[],
+    actions: IAssistantRuntimeAction[], availableTools: IAssistantToolSummary[],
     options: Pick<IAdminAssistantRuntimeOptions, 'findCollectionBySlug' | 'resolveContent' | 'getSetting'>,
-  ): Promise<IAssistantAction[]> {
+  ): Promise<IAssistantRuntimeAction[]> {
     const toolMap = new Map(
       (availableTools || []).map((t) => [String(t?.tool || '').trim(), !!t?.readOnly] as const).filter(([t]) => Boolean(t)),
     );
-    const filtered: IAssistantAction[] = [];
+    const filtered: IAssistantRuntimeAction[] = [];
     for (const action of actions) {
       if (!action || typeof action !== 'object') continue;
       if (action.type === AssistantActionType.CREATE_CONTENT) {

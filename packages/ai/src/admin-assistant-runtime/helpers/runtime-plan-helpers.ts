@@ -6,19 +6,19 @@ import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-ru
 import { ResponseVerbosity } from '@ai/enums/response-verbosity.enum';
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { ComplexityTier } from '@ai/api/forge/enums/complexity-tier.enum';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
 import { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
 import { IAssistantPlanStep } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-step.interface';
 import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
-import { IAssistantUiHints } from '@ai/admin-assistant-runtime/interfaces/assistant-ui-hints.interface';
+import { IAssistantUiHints } from '@ai/interfaces/assistant-ui-hints.interface';
 import { AssistantPlanStatus } from '@ai/admin-assistant-runtime/enums/assistant-plan-status.enum';
 
 /** Plan artifact and UI hints builders extracted from AdminAssistantRuntime. */
 export class RuntimePlanHelpers {
   static buildPlanArtifact(input: {
     planId: string; goal: string; message: string; traces: IAssistantChatTrace[];
-    actions: IAssistantAction[]; loopCapReached: boolean; loopTimeLimitReached: boolean;
+    actions: IAssistantRuntimeAction[]; loopCapReached: boolean; loopTimeLimitReached: boolean;
     done: boolean; selectedSkill?: IAssistantSkillDefinition; now: () => string;
   }): IAssistantPlanArtifact {
     const { planId, goal, message, traces, actions, loopCapReached, loopTimeLimitReached, done, selectedSkill, now } = input;

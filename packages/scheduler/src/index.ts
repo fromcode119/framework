@@ -10,10 +10,8 @@ import { SchedulerInterval } from '@scheduler/scheduler-interval';
 import { SchedulerCronTimers } from '@scheduler/scheduler-cron-timers';
 
 // This package OWNS the enum; core re-exports it to plugins through the SDK.
-export { ScheduleType } from '@scheduler/enums/schedule-type.enum';
-export * from '@scheduler/interfaces/queue-manager.interface';
+export * from '@scheduler/contracts.generated';
 export { SchedulerRunJournal } from '@scheduler/scheduler-run-journal';
-export { SchedulerRunStatus } from '@scheduler/enums/scheduler-run-status.enum';
 
 export class SchedulerService {
   private static readonly logger = {

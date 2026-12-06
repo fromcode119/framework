@@ -1,6 +1,6 @@
 import { AssistantPlanStatus } from '@ai/admin-assistant-runtime/enums/assistant-plan-status.enum';
 import { ComplexityTier } from '@ai/api/forge/enums/complexity-tier.enum';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantPlanStep } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-step.interface';
 
 export interface IAssistantPlanArtifact {
@@ -9,7 +9,7 @@ export interface IAssistantPlanArtifact {
   goal: string;
   summary: string;
   steps: IAssistantPlanStep[];
-  actions: IAssistantAction[];
+  actions: IAssistantRuntimeAction[];
   risk: ComplexityTier;
   previewReady: boolean;
   createdAt: string;

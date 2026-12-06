@@ -6,6 +6,7 @@ import { TyporSyntaxPlugin } from '../tsmi-syntax-plugin';
 import { SourceWalk } from './source-walk';
 import { SourceRestore } from './source-restore';
 import { StaleEmitPrune } from '../stale-emit-prune';
+import { EmptyReExportPrune } from '../empty-re-export-prune';
 import { TyporCommand } from './tsmi-command';
 import { WorkspaceRoot } from './workspace-root';
 
@@ -66,11 +67,34 @@ export class BuildCommand extends TyporCommand {
       // tsc only writes, so output for a deleted module stays in dist and keeps shipping. Prune AFTER
       // a successful build only: a failed one may have emitted nothing, and pruning then would delete
       // the last working output over a typo.
-      if ((run.status ?? 0) === 0) BuildCommand.pruneStaleEmit(argv);
+      if ((run.status ?? 0) === 0) {
+        BuildCommand.pruneStaleEmit(argv);
+        BuildCommand.pruneEmptyReExports(argv);
+      }
       return run.status ?? 0;
     } finally {
       restore.restore();
       stopListening();
+    }
+  }
+
+  /**
+   * Drop `export *` lines that only load an empty module — see {@link EmptyReExportPrune}. For `tsc -b`
+   * the project is the one named after `-b` (or the cwd's), and every project it references.
+   *
+   * Never fails the build, for the same reason as the stale-output prune below.
+   */
+  private static pruneEmptyReExports(argv: string[]): void {
+    const projectAt = argv.findIndex((arg) => arg === '-p' || arg === '--project');
+    const buildAt = argv.findIndex((arg) => arg === '-b' || arg === '--build');
+    const named = projectAt >= 0 ? argv[projectAt + 1]
+      : buildAt >= 0 && argv[buildAt + 1] && !argv[buildAt + 1].startsWith('-') ? argv[buildAt + 1] : undefined;
+    const project = named ? path.resolve(process.cwd(), named) : path.join(process.cwd(), 'tsconfig.json');
+    try {
+      const removed = EmptyReExportPrune.apply(project);
+      if (removed) console.log(`[typescript-multiple-inheritance] dropped ${removed} re-export(s) of modules that compile to nothing.`);
+    } catch {
+      // Leaving the lines in is the state tsc produced; a throw here would fail a build that succeeded.
     }
   }
 

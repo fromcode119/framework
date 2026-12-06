@@ -5,7 +5,7 @@ import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 /** Orchestrator action utilities. Extracted from orchestrator.ts (ARC-007). */
 
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
@@ -89,7 +89,7 @@ export class OrchestratorActionUtils {
   /**
    * Restrict actions to allowed tools based on context
    */
-  static restrictActionsToAllowedTools(actions: IAssistantAction[], context: IRuntimeContext): IAssistantAction[] {
+  static restrictActionsToAllowedTools(actions: IAssistantRuntimeAction[], context: IRuntimeContext): IAssistantRuntimeAction[] {
     if (!context.allowedToolSet || context.allowedToolSet.size === 0) return actions;
     
     return actions.filter((action) => {
@@ -102,7 +102,7 @@ export class OrchestratorActionUtils {
   /**
    * Check if action is a file replace action
    */
-  static isFileReplaceAction(action: IAssistantAction): boolean {
+  static isFileReplaceAction(action: IAssistantRuntimeAction): boolean {
     if (action.type !== AssistantActionType.MCP_CALL) return false;
     const tool = String(action.tool || '');
     return tool.includes('files.replace_text') || tool === 'file_edit' || tool === 'replace_in_file';
@@ -121,7 +121,7 @@ export class OrchestratorActionUtils {
   /**
    * Collect file paths from file actions and retrieval results
    */
-  static collectFileMatchPaths(actions: IAssistantAction[], retrieval: IRuntimeRetrievalResult | null): string[] {
+  static collectFileMatchPaths(actions: IAssistantRuntimeAction[], retrieval: IRuntimeRetrievalResult | null): string[] {
     const paths = new Set<string>();
     
     // From actions
@@ -208,7 +208,7 @@ export class OrchestratorActionUtils {
       planId: string;
       goal: string;
       message: string;
-      actions: IAssistantAction[];
+      actions: IAssistantRuntimeAction[];
       model: string;
       ui: any;
       traces: any[];

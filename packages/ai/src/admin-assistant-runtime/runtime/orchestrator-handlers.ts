@@ -7,7 +7,7 @@ import { AgentRole } from '@ai/api/forge/enums/agent-role.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 /** Orchestrator intent handlers. Extracted from orchestrator.ts to reduce file size (AGENTS.md compliance). */
 
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { ClarificationBuilder } from '@ai/admin-assistant-runtime/runtime/clarification';
 import { ActionBuilder } from '@ai/admin-assistant-runtime/runtime/action-builder';
@@ -29,7 +29,7 @@ export class OrchestratorHandlers {
     const scaffold = HomepagePlanner.buildHomepageDraftScaffold(message);
     const targetResolution = OrchestratorActionUtils.chooseDraftTargetCollection(message, context.collections);
     const explicitSelector = OrchestratorActionUtils.parseExplicitUpdateSelector(message);
-    let actions: IAssistantAction[] = [];
+    let actions: IAssistantRuntimeAction[] = [];
     let needsClarification = false;
     let clarifyingQuestion = '';
     let missingInputs: string[] = [];

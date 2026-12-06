@@ -9,14 +9,14 @@ import { AssistantSkillRiskPolicy } from '@ai/admin-assistant-runtime/enums/assi
 import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-run-mode.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 import { ResponseVerbosity } from '@ai/enums/response-verbosity.enum';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
-import { IAssistantActionBatch } from '@ai/admin-assistant-runtime/interfaces/assistant-action-batch.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
+import { IAssistantActionBatch } from '@ai/interfaces/assistant-action-batch.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
 import { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
 import { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfaces/assistant-session-checkpoint.interface';
 import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
-import { IAssistantUiHints } from '@ai/admin-assistant-runtime/interfaces/assistant-ui-hints.interface';
+import { IAssistantUiHints } from '@ai/interfaces/assistant-ui-hints.interface';
 import { RuntimeUtils } from '@ai/admin-assistant-runtime/runtime/runtime-utils';
 
 export class ResponseBuilder {
@@ -91,7 +91,7 @@ export class ResponseBuilder {
     };
   }
 
-  static createActionBatch(actions: IAssistantAction[]): IAssistantActionBatch | undefined {
+  static createActionBatch(actions: IAssistantRuntimeAction[]): IAssistantActionBatch | undefined {
     if (!Array.isArray(actions) || actions.length === 0) return undefined;
     return { id: RuntimeUtils.createBatchId(), state: BatchState.STAGED, createdAt: Date.now() };
   }
@@ -180,7 +180,7 @@ export class ResponseBuilder {
 
   static finalizeResult(input: {
     message: string;
-    actions: IAssistantAction[];
+    actions: IAssistantRuntimeAction[];
     model: string;
     agentMode?: string;
     done?: boolean;
@@ -251,7 +251,7 @@ export class ResponseBuilder {
       ...result,
       message: safeMessage || 'Ready.',
       ui: normalizedUi,
-      actionBatch: result?.actionBatch || ResponseBuilder.createActionBatch(actions as IAssistantAction[]),
+      actionBatch: result?.actionBatch || ResponseBuilder.createActionBatch(actions as IAssistantRuntimeAction[]),
       checkpoint,
     };
   }
