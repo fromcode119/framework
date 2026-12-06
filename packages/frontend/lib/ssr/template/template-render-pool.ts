@@ -7,6 +7,7 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateTranslations } from '@/lib/ssr/template/template-translations';
+import type { ITemplateHostStartArgs } from '@/lib/ssr/template/interfaces/template-host-start-args.interface';
 
 /**
  * The resident template hosts, one per generation signature, least-recently-used above the operator's
@@ -79,7 +80,7 @@ export class TemplateRenderPool {
     };
   }
 
-  private static begin(key: string, args: StartArgs): Promise<TemplateRenderHost | null> {
+  private static begin(key: string, args: ITemplateHostStartArgs): Promise<TemplateRenderHost | null> {
     const pending: Promise<TemplateRenderHost | null> = TemplateRenderPool.start(key, args).then((host) => {
       if (host.isAlive) return host;
       // Forget the failed start so the next request retries — unless a newer start already took its
@@ -93,7 +94,7 @@ export class TemplateRenderPool {
   }
 
   /** The host, alive when it started; a host that did not start is already stopped. */
-  private static async start(key: string, args: StartArgs): Promise<TemplateRenderHost> {
+  private static async start(key: string, args: ITemplateHostStartArgs): Promise<TemplateRenderHost> {
     const host = new TemplateRenderHost(args.generation, args.settings, args.frontendDir);
     try {
       if (await host.start(args.themesDir, args.pluginsDir)) return host;
@@ -142,4 +143,3 @@ export class TemplateRenderPool {
   }
 }
 
-type StartArgs = { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; themesDir: string; pluginsDir: string };

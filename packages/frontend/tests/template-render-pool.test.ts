@@ -11,9 +11,8 @@ import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
 import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 // The renderer is a native program shipped with the storefront build; point at one to run this suite.
-const program = process.env.TEMPLATE_RENDERER_BIN || '';
-
-describe.skipIf(!program)('TemplateRenderPool', () => {
+describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => {
+  const program = process.env.TEMPLATE_RENDERER_BIN || '';
   const root = mkdtempSync(path.join(os.tmpdir(), 'template-pool-'));
   const write = (file: string, text: string) => {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
