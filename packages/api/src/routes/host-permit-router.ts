@@ -1,5 +1,5 @@
 import express from 'express';
-import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, HostPermission, InternalServiceAuth, RouteConstants, SystemConstants } from '@fromcode119/core';
+import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, HostPermission, InternalServiceAuth, RouteConstants, SystemConstants, WorkspaceConsoleAddresses } from '@fromcode119/core';
 import type { TenantRegistryService } from '@fromcode119/core';
 
 /**
@@ -36,6 +36,8 @@ export class HostPermitRouter {
     private readonly tenants: TenantRegistryService,
     /** The platform settings cache: a single-site install's domain aliases are certified too. */
     private readonly settingsCache: Map<string, string> = new Map(),
+    /** The database the workspace sales are read from; null on a server with no database yet. */
+    private readonly db: unknown = null,
   ) {
     this.router.get(RouteConstants.SEGMENTS.INTERNAL_HOST_PERMIT, (req, res) => { void this.permit(req, res); });
   }
@@ -50,12 +52,14 @@ export class HostPermitRouter {
       return;
     }
 
-    const verdict = HostPermission.decide(req.query?.host, await this.tenants.list(), {
+    const tenants = await this.tenants.list();
+    const consoles = this.db ? await WorkspaceConsoleAddresses.of(this.db, tenants) : new Map<string, string>();
+    const verdict = HostPermission.decide(req.query?.host, tenants, {
       admin: ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.ADMIN_APP),
       api: ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.API_APP),
       frontend: ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.FRONTEND_APP),
       aliases: ApplicationDomainSettingsUtils.parseDomainAliases(this.settingsCache.get(SystemConstants.META_KEY.DOMAIN_ALIASES)),
-    });
+    }, consoles);
 
     // The body never lists anything. A refusal says only that this name is not served — it must not
     // become a way to enumerate the platform's customers.
