@@ -6,11 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.722] - 2026-12-06
+
+### Added
+
+- **appearance**: @appearance/ alias; one base class for admin pages with route parameters ([#1818](https://github.com/fromcode119/framework/pull/1818))
+- **arch-guard**: forbid the type modifier on imports and re-exports ([#1814](https://github.com/fromcode119/framework/pull/1814))
+
+### Fixed
+
+- **media**: add the folder table's site column on a deployment with no sites ([#1816](https://github.com/fromcode119/framework/pull/1816))
+- **admin**: export the nav item and shell user an appearance shell is given ([#1817](https://github.com/fromcode119/framework/pull/1817))
+- **cli**: read edge socket ports when Nagle is switched off, not after close ([#1815](https://github.com/fromcode119/framework/pull/1815))
+
 ## [0.2.721] - 2026-12-06
 
 ### Fixed
 
 - **tenants**: a workspace sold through a customers' console answers on no host of its own ([#1811](https://github.com/fromcode119/framework/pull/1811))
+
+## [0.2.720] - 2026-12-06
+
+### Fixed
+
 - **tenants**: a workspace sold through a customers' console has no address of its own ([#1809](https://github.com/fromcode119/framework/pull/1809))
 
 ## [0.2.719] - 2026-12-06
@@ -18,6 +36,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 ### Fixed
 
 - **auth**: customers' console entry and its name ([#1807](https://github.com/fromcode119/framework/pull/1807))
+
+## [0.2.718] - 2026-12-06
 
 ### Performance
 
