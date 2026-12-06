@@ -1,4 +1,4 @@
-import dns, { type LookupAddress } from 'node:dns';
+import dns, { LookupAddress } from 'node:dns';
 import { isIP } from 'node:net';
 import { Agent, fetch as undiciFetch } from 'undici';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';

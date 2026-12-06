@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import rateLimit, { MemoryStore, RateLimitRequestHandler, type Store } from 'express-rate-limit';
+import rateLimit, { MemoryStore, RateLimitRequestHandler, Store } from 'express-rate-limit';
 import { ApiWorkers } from '@fromcode119/core';
 import { RedisRateLimitStore } from '@api/middlewares/redis-rate-limit-store';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';

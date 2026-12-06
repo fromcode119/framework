@@ -16,7 +16,7 @@ import path from 'node:path';
  * defeats file-level exemptions — `LOAD_BEARING_TYPES` names a FILE, so a second declaration added
  * beside an exempt one inherits the exemption it was never granted.
  *
- * A re-export (`export type { X } from './x'`) is not a declaration and is not counted: a barrel line
+ * A re-export (`export * from './x'`) is not a declaration and is not counted: a barrel line
  * declares nothing.
  */
 export class OneContractPerFileGuard {
@@ -24,7 +24,7 @@ export class OneContractPerFileGuard {
     'node_modules', 'dist', '.next', 'build', 'coverage', '.git', 'tests', '__tests__',
   ]);
 
-  /** `export interface X`, `export type X =`, `export class X` — but never `export type { … } from`. */
+  /** `export interface X`, `export type X =`, `export class X` — but never a re-export. */
   private static readonly DECLARATION = /^export\s+(?:interface|class)\s+\w|^export\s+type\s+\w+\s*(?:<[^=]*>)?\s*=/gm;
 
   static declarationsIn(file: string): string[] {
