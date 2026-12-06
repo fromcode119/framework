@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { GatewayTarget, TenantHostRole, TenantRecord, TenantRouteMap } from '@fromcode119/core';
+import { GatewayTarget, TenantHostRole, TenantRecord, TenantRouteMap, WorkspaceConsoleAddresses, WorkspaceSale } from '@fromcode119/core';
+import { vi } from 'vitest';
 import { AdminTenantResolver } from '@api/services/request/admin-tenant-resolver';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 
@@ -78,5 +79,27 @@ describe('A site\'s customers\' console', () => {
     const result = await resolver(site(), { id: '7', tenantId: 'product' }, []).resolve(request('app.product.example', 'fc_token=t'));
     expect(result.tenant).toBeNull();
     expect(result.reason?.isAccessRevoked).toBe(true);
+  });
+
+  it('leaves a workspace it sold no address of its own: that host sends people to the console', async () => {
+    const product = site();
+    const sold = TenantRecord.from({ id: 'ws-ana', slug: 'ana', primary_host: 'ana.product.example', state: 'active', kind: 'workspace' });
+    const byHand = TenantRecord.from({ id: 'ws-own', slug: 'own', primary_host: 'own.product.example', state: 'active', kind: 'workspace' });
+    const read = vi.spyOn(WorkspaceSale, 'read').mockImplementation(async (_db, id) => (id === 'ws-ana' ? new WorkspaceSale('product', '7') : null));
+    const consoles = await WorkspaceConsoleAddresses.of({}, [product, sold, byHand]);
+    read.mockRestore();
+    expect([...consoles]).toEqual([['ws-ana', 'app.product.example']]);
+    const map = TenantRouteMap.build([product, sold, byHand], { admin: 'https://console.example' }, false, consoles);
+    expect(map.resolve('ana.product.example')?.redirectHost).toBe('app.product.example');
+    expect(map.resolve('own.product.example')?.redirectHost).toBe('');
+    expect(map.resolve('own.product.example')?.target).toBe(GatewayTarget.ADMIN);
+  });
+
+  it('reads no sale at all when no site has a customers\' console', async () => {
+    const read = vi.spyOn(WorkspaceSale, 'read');
+    const plain = site({ host_roles: JSON.stringify({}) });
+    expect((await WorkspaceConsoleAddresses.of({}, [plain])).size).toBe(0);
+    expect(read).not.toHaveBeenCalled();
+    read.mockRestore();
   });
 });

@@ -79,7 +79,8 @@ export class TenantRouteMap {
     return new TenantRouteMap(this.byHost.values(), this.setup, this.relays, this.protection, this.stops, this.released, this.control, shortPaths);
   }
 
-  static build(tenants: readonly TenantRecord[], platform: { admin?: string; api?: string; frontend?: string; aliases?: readonly string[] }, setup = false): TenantRouteMap {
+  /** `consoles`: workspace id -> the customers' console its seller sends it to (`WorkspaceConsoleAddresses`). */
+  static build(tenants: readonly TenantRecord[], platform: { admin?: string; api?: string; frontend?: string; aliases?: readonly string[] }, setup = false, consoles: ReadonlyMap<string, string> = new Map()): TenantRouteMap {
     const routes: TenantRoute[] = [];
     const platformHost = (value: string | undefined, target: GatewayTarget, consolePath = '') => {
       const host = TenantRouteMap.hostOf(value);
@@ -108,8 +109,10 @@ export class TenantRouteMap {
         // nothing on any screen saying so. `roleFor` answers from what the operator set, falling
         // back to the tenant's own kind.
         const role = tenant.roleFor(host);
-        if (role === TenantHostRole.REDIRECT) {
-          routes.push(new TenantRoute(host, GatewayTarget.FRONTEND, tenant.id, '', TenantRouteMap.hostOf(tenant.primaryHost)));
+        // A workspace whose seller has one console for all its customers has no address of its own.
+        const console = tenant.isWorkspace ? consoles.get(tenant.id) ?? '' : '';
+        if (role === TenantHostRole.REDIRECT || console) {
+          routes.push(new TenantRoute(host, GatewayTarget.FRONTEND, tenant.id, '', console || TenantRouteMap.hostOf(tenant.primaryHost)));
           continue;
         }
         const target = TenantRouteMap.targetFor(role);
