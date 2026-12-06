@@ -15,6 +15,8 @@ import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
 import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
+import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
+import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
 
 /**
  * Renders the active theme's layout AND the page's block flow to HTML on the server, so the storefront
@@ -99,6 +101,17 @@ export class ThemeServerRenderer {
     const request: IThemeRenderRequest = { content, locale, contentClassName, contentStyle, notFoundPath, requestPath, requestOrigin, requestSearch, config, serverTranslations, prefetched };
 
     const frontendDir = process.cwd();
+    const siteId = String((config as { site?: { id?: unknown } }).site?.id ?? '');
+    // A theme that ships templates renders through the template renderer: no JavaScript runtime in that
+    // process. A page whose templates are not all there yet, or a renderer failure, falls through to the
+    // Node world below, exactly as before.
+    if (TemplateRenderHost.available(frontendDir) && TemplateRenderHost.themeHasTemplates(ThemeSsrRuntime.themesDir(), generation.themeSlug)) {
+      const templated = await timing.measure('themeTemplates', TemplateRenderPool.render({
+        generation, settings, frontendDir, themesDir: ThemeSsrRuntime.themesDir(), pluginsDir: ThemeSsrRuntime.pluginsDir(), request, siteId,
+      }));
+      if (templated && templated !== 'missing') return templated;
+    }
+
     if (ThemeRenderHost.available(frontendDir)) {
       return timing.measure('themeHost', ThemeRenderHostPool.render({
         generation,
@@ -106,7 +119,7 @@ export class ThemeServerRenderer {
         frontendDir,
         boot: { config, publicApiBaseUrl, themesDir: ThemeSsrRuntime.themesDir(), pluginsDir: ThemeSsrRuntime.pluginsDir(), frontendDir },
         request,
-        siteId: String((config as { site?: { id?: unknown } }).site?.id ?? ''),
+        siteId,
       }));
     }
 

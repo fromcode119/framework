@@ -128,6 +128,20 @@ ENV FROMCODE_DEPLOYMENT=image
 # keep that memory reusable and cost nothing measurable for a process whose JavaScript is one thread.
 ENV MALLOC_ARENA_MAX=2
 
+# The template renderer: a native program that renders a theme's `ui-templates/` to the same HTML the
+# component render writes, with no JavaScript runtime in the process. Built from a pinned commit, on the
+# same Debian release as the runtime image so it links against the same glibc. A theme without templates
+# never starts it.
+FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
+ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
+ARG TEMPLATE_RENDERER_REF=8f4583f6f2cf942929a787c0e49990fd662209cb
+ARG TEMPLATE_RENDERER_BIN=lyite
+WORKDIR /src
+RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
+    git fetch -q --depth 1 origin "$TEMPLATE_RENDERER_REF" && git checkout -q FETCH_HEAD && \
+    cargo build --release --locked && \
+    install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer
+
 FROM base AS builder
 ARG NEXT_PUBLIC_ADMIN_APPEARANCE=
 ENV NEXT_PUBLIC_ADMIN_APPEARANCE=$NEXT_PUBLIC_ADMIN_APPEARANCE
@@ -212,6 +226,9 @@ RUN npm run build:frontend-host > /tmp/build-frontend-host.log 2>&1; ec=$?; \
     tail -40 /tmp/build-frontend-host.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-host FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-host OK ==="
+
+# Step 7b: The template renderer next to the render host, where the storefront looks for it.
+COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host/template-renderer
 
 # Step 8: Runtime identities (T5c). Every app process gives up root for `node` the moment it starts
 # (`PrivilegeDrop`), so what it writes at runtime must be writable by `node`: the Next caches. The build

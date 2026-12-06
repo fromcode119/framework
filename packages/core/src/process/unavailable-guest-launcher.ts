@@ -1,6 +1,8 @@
 import { GuestProcessLauncher } from '@core/process/guest-process-launcher';
 import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
 import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 
 /**
  * The api was told to start plugin processes in the `extension-host` container and could not reach it.
@@ -15,6 +17,10 @@ export class UnavailableGuestLauncher extends GuestProcessLauncher {
   }
 
   async launch(spec: IGuestProcessSpec): Promise<IGuestProcess> {
+    throw new Error(`cannot start "${spec.id}": ${this.reason}`);
+  }
+
+  async launchNative(spec: INativeGuestSpec): Promise<IGuestProcessHandle> {
     throw new Error(`cannot start "${spec.id}": ${this.reason}`);
   }
 }

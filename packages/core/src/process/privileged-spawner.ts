@@ -10,6 +10,7 @@ import { GuestDiskUsage } from '@core/process/guest-disk-usage';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import type { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
 import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 import type { IMessagePort } from '@core/process/interfaces/message-port.interface';
 import type { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';
 import { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
@@ -87,7 +88,7 @@ export class PrivilegedSpawner {
     }
   }
 
-  private spawn(args: IGuestProcessSpec & { hostSocket: string }): { pid: number } {
+  private spawn(args: (IGuestProcessSpec & { hostSocket: string }) | INativeGuestSpec): { pid: number } {
     const id = PrivilegedSpawner.safeId(args.id);
     if (!args.identity) throw new Error(`spawner: guest "${id}" has no identity`);
     // A replaced guest (restart, reload): its predecessor may still be exiting. Kill it and forget it
@@ -97,7 +98,10 @@ export class PrivilegedSpawner {
       this.guests.removeIf(id, previous);
       previous.kill('SIGKILL');
     }
-    const launch = GuestLaunchCommand.build(process.execPath, [...args.execArgv, args.entryPath, ...args.args, '--fc-host-socket', args.hostSocket], args.resourceLimits);
+    // A native program runs as itself; a Node guest runs as this node with its script and the socket to call back on.
+    const launch = 'executable' in args
+      ? GuestLaunchCommand.build(PrivilegedSpawner.nativeProgram(args.executable), args.args, args.resourceLimits)
+      : GuestLaunchCommand.build(process.execPath, [...args.execArgv, args.entryPath, ...args.args, '--fc-host-socket', args.hostSocket], args.resourceLimits);
     const child = spawn(launch.command, launch.args, {
       cwd: args.cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
@@ -165,6 +169,14 @@ export class PrivilegedSpawner {
     for (const pid of GuestResourceWatchdog.pidsOf(uid)) {
       try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
     }
+  }
+
+  /** A native guest's program: an absolute path to a file that exists — nothing resolved through PATH. */
+  private static nativeProgram(executable: string): string {
+    if (!path.isAbsolute(executable) || !fs.statSync(executable, { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`spawner: refusing native program "${executable}"`);
+    }
+    return executable;
   }
 
   /** Ids name directories; one that is not a plain slug is refused rather than sanitised. */
