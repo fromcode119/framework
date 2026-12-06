@@ -21,6 +21,7 @@ export class TemplateRenderHost {
   static readonly TEMPLATES_DIR = 'ui-templates';
   static readonly ENTRY = 'page.html';
   private static readonly SOCKET = 'render.sock';
+  private static readonly SOCKET_MODE = '666';
   private static readonly READY_TIMEOUT_MS = 5_000;
 
   private guest: IGuestProcessHandle | null = null;
@@ -70,6 +71,9 @@ export class TemplateRenderHost {
       args: [
         'serve', path.join(themesDir, this.generation.themeSlug, TemplateRenderHost.TEMPLATES_DIR), ...mounts,
         '--listen', `unix:{socketDir}/${TemplateRenderHost.SOCKET}`,
+        // The renderer runs as its own user and the app connects as another: the socket must take a
+        // connection from any user who can reach it, and only the app can enter its directory (0710).
+        '--socket-mode', TemplateRenderHost.SOCKET_MODE,
         '--timeout', String(Math.max(1, this.settings.timeoutMs / 1000)),
       ],
       cwd: this.frontendDir,

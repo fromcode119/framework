@@ -15,7 +15,13 @@ import type { ITemplateHostStartArgs } from '@/lib/ssr/template/interfaces/templ
  * the host it leaves once no other site renders with it.
  */
 export class TemplateRenderPool {
+  /** Starts in progress or done, by signature; one per signature, so concurrent requests share it. */
   private static readonly hosts = new Map<string, Promise<TemplateRenderHost | null>>();
+  /** Renderers that answered their health check, by signature. */
+  private static readonly ready = new Map<string, TemplateRenderHost>();
+  /** When a signature's last start failed; the next start waits `RETRY_AFTER_MS` from it. */
+  private static readonly failedAt = new Map<string, number>();
+  private static readonly RETRY_AFTER_MS = 60_000;
   private static recency: string[] = [];
   private static readonly siteSignatures = new Map<string, string>();
   /** A plugin's template for the content display slot: `plugins/<slug>/slots/<slot>.html`. */
@@ -39,19 +45,16 @@ export class TemplateRenderPool {
     if ((request.content as Record<string, unknown> | null)?.recipe) return 'missing';
     const key = generation.signature;
     TemplateRenderPool.touch(key);
-    // Look up and register with no await in between, so concurrent requests share one start.
-    let pending = TemplateRenderPool.hosts.get(key) ?? TemplateRenderPool.begin(key, args);
-    let host = await pending;
-    if (!host?.isAlive && TemplateRenderPool.hosts.get(key) === pending) {
-      host?.stop();
-      pending = TemplateRenderPool.begin(key, args);
-      host = await pending;
-    } else if (!host?.isAlive) {
-      host = await (TemplateRenderPool.hosts.get(key) ?? TemplateRenderPool.begin(key, args));
-    }
+    const host = TemplateRenderPool.ready.get(key);
     TemplateRenderPool.moveSite(args.siteId, key);
     TemplateRenderPool.evictAbove(settings.generationCap, key);
-    if (!host) return null;
+    // A request never waits for a renderer to start: until one answers, the page renders the other way
+    // and the start runs beside it. A renderer that cannot start on this machine would otherwise make
+    // every page wait for the start's timeout.
+    if (!host?.isAlive) {
+      TemplateRenderPool.ensureStarting(key, args, host ?? null);
+      return null;
+    }
 
     const { serverTranslations, ...rest } = request;
     const t = TemplateTranslations.effective({ generation, themesDir: args.themesDir, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
@@ -80,12 +83,40 @@ export class TemplateRenderPool {
     };
   }
 
+  /** Settles once the generation's start settles: true when its renderer answers. */
+  static whenStarted(signature: string): Promise<boolean> {
+    return (TemplateRenderPool.hosts.get(signature) ?? Promise.resolve(null)).then((host) => Boolean(host?.isAlive));
+  }
+
+  /**
+   * Starts the generation's renderer unless a start is already running or one failed within the last
+   * `RETRY_AFTER_MS`. A renderer that died is replaced; its uid stays with the signature for the new one.
+   */
+  private static ensureStarting(key: string, args: ITemplateHostStartArgs, dead: TemplateRenderHost | null): void {
+    if (dead) {
+      TemplateRenderPool.ready.delete(key);
+      TemplateRenderPool.hosts.delete(key);
+      dead.stop();
+    }
+    if (TemplateRenderPool.hosts.has(key)) return;
+    const failedAt = TemplateRenderPool.failedAt.get(key) ?? 0;
+    if (Date.now() - failedAt < TemplateRenderPool.RETRY_AFTER_MS) return;
+    TemplateRenderPool.begin(key, args);
+  }
+
   private static begin(key: string, args: ITemplateHostStartArgs): Promise<TemplateRenderHost | null> {
     const pending: Promise<TemplateRenderHost | null> = TemplateRenderPool.start(key, args).then((host) => {
-      if (host.isAlive) return host;
-      // Forget the failed start so the next request retries — unless a newer start already took its
+      const current = TemplateRenderPool.hosts.get(key) === pending;
+      if (host.isAlive) {
+        TemplateRenderPool.failedAt.delete(key);
+        if (current) TemplateRenderPool.ready.set(key, host);
+        else host.stop();
+        return current ? host : null;
+      }
+      // Forget the failed start so a later request retries — unless a newer start already took its
       // place — and only then hand its uid back, once its process is gone.
-      if (TemplateRenderPool.hosts.get(key) === pending) TemplateRenderPool.hosts.delete(key);
+      TemplateRenderPool.failedAt.set(key, Date.now());
+      if (current) TemplateRenderPool.hosts.delete(key);
       TemplateRenderPool.releaseAfter(key, host);
       return null;
     });
@@ -135,6 +166,7 @@ export class TemplateRenderPool {
     TemplateRenderPool.recency = TemplateRenderPool.recency.filter((entry) => entry !== signature);
     const pending = TemplateRenderPool.hosts.get(signature);
     TemplateRenderPool.hosts.delete(signature);
+    TemplateRenderPool.ready.delete(signature);
     void pending?.then((host) => {
       if (!host) return;
       host.stop();

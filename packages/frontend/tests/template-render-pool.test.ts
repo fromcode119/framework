@@ -40,9 +40,17 @@ describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => 
   };
   afterAll(() => rmSync(root, { recursive: true, force: true }));
 
+  // The first request of a generation starts its renderer beside it and renders the other way.
+  const rendered = async (input: typeof args) => {
+    const first = await TemplateRenderPool.render(input);
+    if (first === 'missing') return first;
+    await TemplateRenderPool.whenStarted(input.generation.signature);
+    return TemplateRenderPool.render(input);
+  };
+
   it('renders the page in a native process with the theme layer over the server dictionary', async () => {
     expect(TemplateRenderHost.themeHasTemplates(args.themesDir, 'demo')).toBe(true);
-    const markup = await TemplateRenderPool.render(args);
+    const markup = await rendered(args);
     expect(markup).not.toBe('missing');
     if (!markup || markup === 'missing') throw new Error('no markup');
     expect(markup.bodyHtml).toBe('<div class="page" data-assets="/api/themes/demo/ui"><h1>Тема</h1><p>Купи &lt;Книга&gt;</p></div>');
@@ -55,21 +63,41 @@ describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => 
     // No spawner runs in a test, so every guest starts through the fork launcher.
     const launch = vi.spyOn(ForkGuestLauncher.prototype, 'launchNative');
     const fresh = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'demo', version: '1.0.5' } }, () => '');
+    const first = await Promise.all([1, 2, 3].map(() => TemplateRenderPool.render({ ...args, generation: fresh, siteId: 's2' })));
+    expect(first).toEqual([null, null, null]);
+    expect(await TemplateRenderPool.whenStarted(fresh.signature)).toBe(true);
     const pages = await Promise.all([1, 2, 3].map(() => TemplateRenderPool.render({ ...args, generation: fresh, siteId: 's2' })));
     expect(pages.every((page) => page && page !== 'missing')).toBe(true);
     expect(launch).toHaveBeenCalledTimes(1);
     launch.mockRestore();
   });
 
-  it('hands back the uid of a renderer that could not start, and retries on the next request', async () => {
+  it('hands back the uid of a renderer that could not start, and does not start it again on every request', async () => {
     write('themes/broken/ui-templates/page.html', '{% if %}');
     const broken = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'broken', version: '1.0.0' } }, () => '');
     const held = (ThemeRenderIdentities as unknown as { bySignature: Map<string, number> }).bySignature;
+    const launch = vi.spyOn(ForkGuestLauncher.prototype, 'launchNative');
+    expect(await TemplateRenderPool.render({ ...args, generation: broken, siteId: 's3' })).toBeNull();
+    expect(await TemplateRenderPool.whenStarted(broken.signature)).toBe(false);
+    await vi.waitFor(() => expect(held.has(`template:${broken.signature}`)).toBe(false));
     const started = Date.now();
     expect(await TemplateRenderPool.render({ ...args, generation: broken, siteId: 's3' })).toBeNull();
-    expect(Date.now() - started).toBeLessThan(2_000);
-    await vi.waitFor(() => expect(held.has(`template:${broken.signature}`)).toBe(false));
+    expect(Date.now() - started).toBeLessThan(50);
+    expect(launch).toHaveBeenCalledTimes(1);
+    launch.mockRestore();
   });
+
+  it('never makes a request wait for a renderer that does not answer', async () => {
+    // A renderer that is up but never answers its health check: the start waits its whole timeout.
+    write('themes/silent/ui-templates/page.html', '<p></p>');
+    const silent = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'silent', version: '1.0.0' } }, () => '');
+    const health = vi.spyOn(TemplateRenderHost.prototype as unknown as { call: () => Promise<unknown> }, 'call').mockRejectedValue(new Error('EACCES'));
+    const started = Date.now();
+    expect(await TemplateRenderPool.render({ ...args, generation: silent, siteId: 's6' })).toBeNull();
+    expect(Date.now() - started).toBeLessThan(50);
+    expect(await TemplateRenderPool.whenStarted(silent.signature)).toBe(false);
+    health.mockRestore();
+  }, 15_000);
 
   it('leaves a page with a recipe to the component world, which resolves its default design', async () => {
     const withRecipe = { ...request, content: { title: 'x', recipe: 'privacy.cookies' } };
@@ -82,7 +110,7 @@ describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => 
     write('themes/words/ui-templates/blocks/text.html', '<p>{{ content.title }}</p>');
     write('plugins/shop/ui-templates/slots/frontend.content.display.html', '{% include ["blocks/text.html", "plugins/shop/blocks/text.html"] %}');
     const words = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'words', version: '1.0.0' } }, () => '');
-    const markup = await TemplateRenderPool.render({ ...args, generation: words, siteId: 's4' });
+    const markup = await rendered({ ...args, generation: words, siteId: 's4' });
     if (!markup || markup === 'missing') throw new Error('no markup');
     expect(markup.bodyHtml).toBe('<nav>Начало</nav><p>&lt;Книга&gt;</p>');
     expect(markup.usedPlugins).toEqual(['shop', 'words']);
@@ -93,6 +121,6 @@ describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => 
     write('themes/demo/ui-templates/page.html', '{% include "plugins/blog/list.html" %}');
     // A changed template is a new build: a new generation stamp starts a fresh process.
     const next = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'demo', version: '1.0.1' } }, () => '');
-    expect(await TemplateRenderPool.render({ ...args, generation: next })).toBe('missing');
+    expect(await rendered({ ...args, generation: next })).toBe('missing');
   });
 });
