@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Domyślne dla tej przestrzeni roboczej — {{fallback}}",
     "defaultForThisSite": "Domyślne dla tej witryny — {{fallback}}",
     "redirectToPrimaryHost": "Przekieruj na host główny",
+    "customerConsole": "Konsola dla klientów tej witryny",
     "hasOnePage": "Ta witryna ma <strong>1</strong> stronę.",
     "hasPages": "Liczba stron w tej witrynie: <strong>{{count}}</strong>.",
     "hasNoPages": "Ta witryna <strong>nie ma stron</strong>, więc każda trasa sklepu poza stroną główną zwraca 404.",

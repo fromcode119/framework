@@ -24,7 +24,7 @@ describe('a stale session cookie must not shadow the new one', () => {
     };
     const tenants: any = { resolveById: async (id: string) => ({ id, slug: id, isActive: true }) };
     const memberships: any = { hasAccess: async () => true };
-    const workspaceHosts: any = { resolve: async () => null };
+    const workspaceHosts: any = { resolve: async () => null, customerConsoleSite: async () => null };
     return new AdminTenantResolver(auth, tenants, memberships, workspaceHosts);
   };
 

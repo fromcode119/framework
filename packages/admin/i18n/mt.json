@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Default għal dan il-workspace — {{fallback}}",
     "defaultForThisSite": "Default għal dan is-sit — {{fallback}}",
     "redirectToPrimaryHost": "Idderieġi lejn l-ospitant primarju",
+    "customerConsole": "Konsla għall-klijenti ta' dan is-sit",
     "hasOnePage": "Dan is-sit għandu <strong>1</strong> paġna.",
     "hasPages": "Dan is-sit għandu <strong>{{count}}</strong> paġni.",
     "hasNoPages": "Dan is-sit <strong>m'għandux paġni</strong>, għalhekk kull rotta tal-ħanut ħlief il-paġna ewlenija twieġeb 404.",

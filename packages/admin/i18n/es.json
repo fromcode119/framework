@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Predeterminado para este espacio de trabajo — {{fallback}}",
     "defaultForThisSite": "Predeterminado para este sitio — {{fallback}}",
     "redirectToPrimaryHost": "Redirigir al host principal",
+    "customerConsole": "Consola para los clientes de este sitio",
     "hasOnePage": "Este sitio tiene <strong>1</strong> página.",
     "hasPages": "Este sitio tiene <strong>{{count}}</strong> páginas.",
     "hasNoPages": "Este sitio <strong>no tiene páginas</strong>, por lo que todas las rutas de la tienda salvo la página de inicio responden con 404.",

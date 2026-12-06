@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Padrão deste workspace — {{fallback}}",
     "defaultForThisSite": "Padrão deste site — {{fallback}}",
     "redirectToPrimaryHost": "Redirecionar para o anfitrião principal",
+    "customerConsole": "Consola para os clientes deste site",
     "hasOnePage": "Este site tem <strong>1</strong> página.",
     "hasPages": "Este site tem <strong>{{count}}</strong> páginas.",
     "hasNoPages": "Este site <strong>não tem páginas</strong>, portanto todas as rotas da loja, exceto a página inicial, respondem 404.",

@@ -23,6 +23,8 @@ export class AdminTenantResolver {
     private readonly tenants: TenantResolverService,
     private readonly memberships: TenantMembershipService,
     private readonly workspaceHosts: WorkspaceHostService,
+    /** The workspaces a site sold that an account is a member of — what its customers' console may open. */
+    private readonly soldWorkspaces: (siteId: string, userId: string) => Promise<string[]> = async () => [],
   ) {}
 
   /**
@@ -35,6 +37,9 @@ export class AdminTenantResolver {
     // which needs to know whose console it is before anyone is signed in.
     const workspace = await this.workspaceHosts.resolve(req);
     req.workspaceTenant = workspace;
+    // A site's customers' console: published for the login page too, which wears the site's look.
+    const customerConsole = workspace ? null : await this.workspaceHosts.customerConsoleSite(req);
+    req.customerConsoleSite = customerConsole;
 
     const claim = await this.newestValidClaim(AdminTenantResolver.tokensFrom(req));
     if (!claim) return { tenant: null, reason: TenantResolutionRefusal.UNAUTHENTICATED };
@@ -50,6 +55,13 @@ export class AdminTenantResolver {
     }
 
     const tenantId = String(claim?.tenantId || '').trim();
+    if (customerConsole) {
+      // Only the workspaces this site sold the person, whatever else the account may administer: the
+      // address belongs to the site's customers, and another site's data never opens on it.
+      const sold = await this.soldWorkspaces(customerConsole.id, userId);
+      if (!sold.length) return { tenant: null, reason: TenantResolutionRefusal.TENANT_ACCESS_REVOKED };
+      if (!tenantId || !sold.includes(tenantId)) return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
+    }
     if (!tenantId) return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
 
     if (!(await this.memberships.hasAccess(userId, tenantId))) {

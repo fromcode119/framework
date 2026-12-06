@@ -59,6 +59,23 @@ export class WorkspaceConsoleHandoff {
   async spend(token: string, tenantId: string, now = Date.now()): Promise<{ userId: string; sellerSiteId: string } | null> {
     const here = CoercionUtils.toString(tenantId).trim();
     if (!token || !here) return null;
+    const key = await this.take(token, now);
+    return key && key.tenantId === here ? { userId: key.userId, sellerSiteId: key.sellerSiteId } : null;
+  }
+
+  /**
+   * Spends a key on the issuing site's CUSTOMERS' console, the one address for every workspace that site
+   * sells: the key is accepted when that site issued it, and carries which workspace to open.
+   */
+  async spendOnCustomerConsole(token: string, sellerSiteId: string, now = Date.now()): Promise<{ userId: string; sellerSiteId: string; tenantId: string } | null> {
+    const seller = CoercionUtils.toString(sellerSiteId).trim();
+    if (!token || !seller) return null;
+    const key = await this.take(token, now);
+    return key && key.sellerSiteId === seller ? key : null;
+  }
+
+  /** Takes the key once, whatever it is for: null when unknown, already spent, or expired. */
+  private async take(token: string, now: number): Promise<{ userId: string; sellerSiteId: string; tenantId: string } | null> {
     const key = WorkspaceConsoleHandoff.tokenKey(WorkspaceConsoleHandoff.hash(token));
     return this.db.withPlatformAdmin(async () => {
       const raw = CoercionUtils.toString((await this.db.findOne(SystemConstants.TABLE.META, { key }))?.value);
@@ -69,9 +86,10 @@ export class WorkspaceConsoleHandoff {
       let payload: any = null;
       try { payload = JSON.parse(raw); } catch { return null; }
       const expires = new Date(CoercionUtils.toString(payload?.expiresAt)).getTime();
-      if (CoercionUtils.toString(payload?.tenantId) !== here || !Number.isFinite(expires) || expires < now) return null;
+      if (!Number.isFinite(expires) || expires < now) return null;
       const userId = CoercionUtils.toString(payload?.userId);
-      return userId ? { userId, sellerSiteId: CoercionUtils.toString(payload?.sellerSiteId) } : null;
+      const tenantId = CoercionUtils.toString(payload?.tenantId);
+      return userId && tenantId ? { userId, tenantId, sellerSiteId: CoercionUtils.toString(payload?.sellerSiteId) } : null;
     });
   }
 

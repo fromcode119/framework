@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Bawaan untuk workspace ini — {{fallback}}",
     "defaultForThisSite": "Bawaan untuk situs ini — {{fallback}}",
     "redirectToPrimaryHost": "Alihkan ke host utama",
+    "customerConsole": "Konsol untuk pelanggan situs ini",
     "hasOnePage": "Situs ini memiliki <strong>1</strong> halaman.",
     "hasPages": "Situs ini memiliki <strong>{{count}}</strong> halaman.",
     "hasNoPages": "Situs ini <strong>tidak memiliki halaman</strong>, sehingga semua rute toko selain beranda merespons 404.",

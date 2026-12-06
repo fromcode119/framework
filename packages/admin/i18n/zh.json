@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "此工作区的默认值 — {{fallback}}",
     "defaultForThisSite": "此站点的默认值 — {{fallback}}",
     "redirectToPrimaryHost": "重定向到主主机",
+    "customerConsole": "本网站客户专用控制台",
     "hasOnePage": "此站点有 <strong>1</strong> 个页面。",
     "hasPages": "此站点有 <strong>{{count}}</strong> 个页面。",
     "hasNoPages": "此站点<strong>没有页面</strong>，因此除首页外，所有店面路由都返回 404。",

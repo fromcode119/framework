@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Standard för den här arbetsytan – {{fallback}}",
     "defaultForThisSite": "Standard för den här webbplatsen – {{fallback}}",
     "redirectToPrimaryHost": "Omdirigera till den primära värden",
+    "customerConsole": "Konsol för webbplatsens kunder",
     "hasOnePage": "Den här webbplatsen har <strong>1</strong> sida.",
     "hasPages": "Den här webbplatsen har <strong>{{count}}</strong> sidor.",
     "hasNoPages": "Den här webbplatsen har <strong>inga sidor</strong>, så alla butiksrutter utom startsidan svarar med 404.",

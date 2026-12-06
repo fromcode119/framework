@@ -124,7 +124,7 @@ export class TenantRouteMap {
   /** One declared role, as the upstream the gateway proxies to. */
   private static targetFor(role: TenantHostRole): GatewayTarget {
     if (role === TenantHostRole.API) return GatewayTarget.API;
-    if (role === TenantHostRole.ADMIN) return GatewayTarget.ADMIN;
+    if (role === TenantHostRole.ADMIN || role === TenantHostRole.CUSTOMER_CONSOLE) return GatewayTarget.ADMIN;
     return GatewayTarget.FRONTEND;
   }
 

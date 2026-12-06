@@ -43,6 +43,16 @@ describe('WorkspaceConsoleHandoff', () => {
     expect(await handoff.spend(token, 'ws-1')).toBeNull();
   });
 
+  it('on the seller\'s customers\' console, opens the workspace the key names, once, for that seller only', async () => {
+    const { db } = fakeDb();
+    const handoff = new WorkspaceConsoleHandoff(db);
+    const token = await handoff.issue('7', 'ws-1', 'seller');
+    expect(await handoff.spendOnCustomerConsole(token, 'seller')).toEqual({ userId: '7', tenantId: 'ws-1', sellerSiteId: 'seller' });
+    expect(await handoff.spendOnCustomerConsole(token, 'seller')).toBeNull();
+    const other = await handoff.issue('8', 'ws-2', 'seller');
+    expect(await handoff.spendOnCustomerConsole(other, 'another-site')).toBeNull();
+  });
+
   it('expires after a minute', async () => {
     const { db } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);

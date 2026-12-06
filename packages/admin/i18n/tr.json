@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Bu çalışma alanı için varsayılan — {{fallback}}",
     "defaultForThisSite": "Bu site için varsayılan — {{fallback}}",
     "redirectToPrimaryHost": "Birincil sunucuya yönlendir",
+    "customerConsole": "Bu sitenin müşterileri için konsol",
     "hasOnePage": "Bu sitede <strong>1</strong> sayfa var.",
     "hasPages": "Bu sitede <strong>{{count}}</strong> sayfa var.",
     "hasNoPages": "Bu sitede <strong>hiç sayfa yok</strong>; bu yüzden ana sayfa dışındaki tüm mağaza yolları 404 yanıtı veriyor.",

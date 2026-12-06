@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "A munkaterület alapértelmezése — {{fallback}}",
     "defaultForThisSite": "A webhely alapértelmezése — {{fallback}}",
     "redirectToPrimaryHost": "Átirányítás az elsődleges gazdagépre",
+    "customerConsole": "Konzol a webhely ügyfeleinek",
     "hasOnePage": "Ennek a webhelynek <strong>1</strong> oldala van.",
     "hasPages": "Ennek a webhelynek <strong>{{count}}</strong> oldala van.",
     "hasNoPages": "Ennek a webhelynek <strong>nincsenek oldalai</strong>, ezért a kezdőlap kivételével minden áruházi útvonal 404-et ad vissza.",

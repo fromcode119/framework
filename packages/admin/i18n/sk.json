@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Predvolené pre tento pracovný priestor — {{fallback}}",
     "defaultForThisSite": "Predvolené pre túto stránku — {{fallback}}",
     "redirectToPrimaryHost": "Presmerovať na primárneho hostiteľa",
+    "customerConsole": "Konzola pre zákazníkov tejto stránky",
     "hasOnePage": "Táto stránka má <strong>1</strong> podstránku.",
     "hasPages": "Počet podstránok tejto stránky: <strong>{{count}}</strong>.",
     "hasNoPages": "Táto stránka <strong>nemá žiadne podstránky</strong>, takže každá trasa obchodu okrem domovskej stránky odpovedá kódom 404.",

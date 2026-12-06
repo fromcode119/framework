@@ -166,8 +166,8 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     if (!TenantMode.isEnabled()) return res.json({ multiTenant: false, tenants: [], current: null, locked: false, mode: null, siteOwnedWrites: SiteOwnedWrites.possible(req) });
     const all = await this.resolveAvailableTenants(String(user.id));
     const workspace = WorkspaceHostService.of(req);
-    // On a workspace host there is exactly one tenant and no switching (T6 §3.2).
-    const tenants = workspace ? all.filter((tenant) => tenant.id === workspace.id) : all;
+    const sold = workspace ? null : await WorkspaceHostService.soldOnCustomerConsole(req, this.db, String(user.id));
+    const tenants = workspace ? all.filter((tenant) => tenant.id === workspace.id) : sold ? all.filter((tenant) => sold.includes(tenant.id)) : all;
     const current = String((req as any).tenantId || '') || null;
     // Where the bound site's pages are served, from its own declared hosts. The admin opens "view on
     // site" and Preview links there. Without it they fell back to guessing from the console's own
@@ -178,7 +178,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     return res.json({
       multiTenant: true,
       current,
-      locked: workspace !== null,
+      locked: workspace !== null || (sold !== null && tenants.length <= 1),
       mode: String(user?.workspaceMode || '') || null,
       platformChosen: user?.[AuthControllerTenantSelection.PLATFORM_CHOSEN_CLAIM] === true,
       storefrontUrl,
@@ -194,7 +194,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
    * Nothing here that the domain itself does not already tell; `platformName` is '' when cleared.
    */
   async hostInfo(req: Request, res: Response) {
-    const workspace = WorkspaceHostService.of(req);
+    const workspace = WorkspaceHostService.of(req) ?? WorkspaceHostService.customerConsoleOf(req);
     // A site keeps its appearance in its own `admin_appearance` setting, not on the tenant row.
     const appearance = workspace ? await this.boundAppearance({ id: workspace.id, kind: workspace.kind.value, appearance: workspace.appearance }) : '';
     return res.json({
@@ -257,7 +257,8 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     if (mode && !AuthControllerTenantSelection.WORKSPACE_MODES.includes(mode)) return res.status(400).json({ error: 'mode_invalid', modes: AuthControllerTenantSelection.WORKSPACE_MODES });
 
     const memberships = new TenantMembershipService(this.db);
-    if (!(await memberships.hasAccess(String(user.id), tenantId))) {
+    const sold = await WorkspaceHostService.soldOnCustomerConsole(req, this.db, String(user.id));
+    if (!(await memberships.hasAccess(String(user.id), tenantId)) || (sold && !sold.includes(tenantId))) {
       return res.status(403).json({ error: 'tenant_access_denied' });
     }
 
@@ -284,7 +285,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     if (!TenantMode.isEnabled()) return res.status(400).json({ error: 'not_multi_tenant' });
     // A workspace domain IS its tenant — there is no platform scope to stand in on that host, the
     // same reason selecting a different site is refused there.
-    if (WorkspaceHostService.of(req)) return res.status(403).json({ error: 'workspace_host_locks_tenant' });
+    if (WorkspaceHostService.of(req) || WorkspaceHostService.customerConsoleOf(req)) return res.status(403).json({ error: 'workspace_host_locks_tenant' });
 
     // Checked HERE rather than as a route guard, matching `selectTenant` beside it: both answer
     // "may this account go there", and one place per question beats a guard that can be forgotten

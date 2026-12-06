@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "このワークスペースの既定値 — {{fallback}}",
     "defaultForThisSite": "このサイトの既定値 — {{fallback}}",
     "redirectToPrimaryHost": "プライマリホストにリダイレクト",
+    "customerConsole": "このサイトの顧客用コンソール",
     "hasOnePage": "このサイトには <strong>1</strong> ページあります。",
     "hasPages": "このサイトには <strong>{{count}}</strong> ページあります。",
     "hasNoPages": "このサイトには<strong>ページがありません</strong>。そのため、ホームページ以外のストアフロントのルートはすべて 404 を返します。",

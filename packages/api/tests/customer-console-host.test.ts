@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { GatewayTarget, TenantHostRole, TenantRecord, TenantRouteMap } from '@fromcode119/core';
+import { AdminTenantResolver } from '@api/services/request/admin-tenant-resolver';
+import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
+
+/**
+ * A site that sells workspaces can give all its customers ONE console address (`app.product.com`), the
+ * way a SaaS keeps every customer on one domain. That host is not the site's own console and does not
+ * name a tenant: the session picks among the workspaces this site sold the person, and nothing else —
+ * not the site itself, not another site the same account happens to administer — opens there.
+ */
+const site = (over: Record<string, unknown> = {}) => TenantRecord.from({
+  id: 'product', slug: 'product', primary_host: 'product.example', state: 'active', visibility: 'public', kind: 'site',
+  host_aliases: JSON.stringify(['app.product.example']),
+  host_roles: JSON.stringify({ 'app.product.example': 'customer-console' }),
+  console_path: '/admin',
+  ...over,
+});
+
+const hostService = (record: TenantRecord) => new WorkspaceHostService({
+  resolveByHost: async (host: string) => (record.hosts().includes(host) ? record : null),
+} as never);
+
+const request = (host: string, cookie = '') => ({ headers: { host, cookie, 'x-framework-client': 'admin-ui' }, cookies: {}, get: () => undefined }) as any;
+
+const resolver = (record: TenantRecord, claim: Record<string, unknown>, sold: string[]) => new AdminTenantResolver(
+  { verifyToken: async () => claim } as never,
+  { resolveById: async (id: string) => TenantRecord.from({ id, slug: id, primary_host: `${id}.example`, state: 'active', kind: 'workspace' }) } as never,
+  { hasAccess: async () => true } as never,
+  hostService(record),
+  async (siteId) => (siteId === record.id ? sold : []),
+);
+
+describe('A site\'s customers\' console', () => {
+  it('is served by the console app, as a declared role on an alias', () => {
+    const product = site();
+    expect(product.roleFor('app.product.example')).toBe(TenantHostRole.CUSTOMER_CONSOLE);
+    expect(product.customerConsoleHosts()).toEqual(['app.product.example']);
+    const route = TenantRouteMap.build([product], { admin: 'https://console.example', api: 'https://api.example', frontend: '' }).resolve('app.product.example');
+    expect(route?.target).toBe(GatewayTarget.ADMIN);
+  });
+
+  it('is never the primary host, and never a workspace\'s', () => {
+    const onPrimary = site({ host_roles: JSON.stringify({ 'product.example': 'customer-console' }) });
+    expect(onPrimary.roleFor('product.example')).toBe(TenantHostRole.STOREFRONT);
+    const workspace = site({ kind: 'workspace' });
+    expect(workspace.roleFor('app.product.example')).toBe(TenantHostRole.ADMIN);
+  });
+
+  it('does not pin the site, though the site has a console path', async () => {
+    const product = site();
+    expect(await hostService(product).resolve(request('app.product.example'))).toBeNull();
+    expect((await hostService(product).customerConsoleSite(request('app.product.example')))?.id).toBe('product');
+    // The site's own storefront host is not its customers' console.
+    expect(await hostService(product).customerConsoleSite(request('product.example'))).toBeNull();
+  });
+
+  it('opens the workspace the session chose when this site sold it', async () => {
+    const req = request('app.product.example', 'fc_token=t');
+    const result = await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).resolve(req);
+    expect(result.tenant?.id).toBe('ws-ana');
+    expect(WorkspaceHostService.customerConsoleOf(req)?.id).toBe('product');
+  });
+
+  it('refuses a workspace this site did not sell, even one the account administers', async () => {
+    const result = await resolver(site(), { id: '7', tenantId: 'other-site' }, ['ws-ana']).resolve(request('app.product.example', 'fc_token=t'));
+    expect(result.tenant).toBeNull();
+    expect(result.reason?.value).toBe('no_tenant_selected');
+  });
+
+  it('turns away an account this site sold nothing to', async () => {
+    const result = await resolver(site(), { id: '7', tenantId: 'product' }, []).resolve(request('app.product.example', 'fc_token=t'));
+    expect(result.tenant).toBeNull();
+    expect(result.reason?.isAccessRevoked).toBe(true);
+  });
+});

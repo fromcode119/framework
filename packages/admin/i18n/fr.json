@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Valeur par défaut de cet espace de travail — {{fallback}}",
     "defaultForThisSite": "Valeur par défaut de ce site — {{fallback}}",
     "redirectToPrimaryHost": "Rediriger vers l’hôte principal",
+    "customerConsole": "Console pour les clients de ce site",
     "hasOnePage": "Ce site comporte <strong>1</strong> page.",
     "hasPages": "Ce site comporte <strong>{{count}}</strong> pages.",
     "hasNoPages": "Ce site ne comporte <strong>aucune page</strong> : toutes les routes de la boutique, sauf la page d’accueil, répondent 404.",

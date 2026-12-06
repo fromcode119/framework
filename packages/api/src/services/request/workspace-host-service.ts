@@ -1,4 +1,4 @@
-import { RequestSurfaceUtils, TenantHostRole } from '@fromcode119/core';
+import { RequestSurfaceUtils, TenantHostRole, WorkspacePlanGrants } from '@fromcode119/core';
 import type { TenantRecord, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
@@ -31,8 +31,24 @@ export class WorkspaceHostService {
     for (const host of RequestTenantService.hostCandidates(req)) {
       const tenant = await this.tenants.resolveByHost(host);
       if (!tenant) continue;
-      if (tenant.roleFor(host) === TenantHostRole.ADMIN) return tenant;
+      const role = tenant.roleFor(host);
+      if (role === TenantHostRole.ADMIN) return tenant;
+      // The customers' console belongs to the site's customers, never to the site itself.
+      if (role === TenantHostRole.CUSTOMER_CONSOLE) return null;
       if (tenant.consolePath && RequestSurfaceUtils.isAdminRequestContext(req)) return tenant;
+    }
+    return null;
+  }
+
+  /**
+   * The SITE whose customers' console this host is, or null. Unlike a workspace host it does not name
+   * the tenant: the session does, among the workspaces this site sold the person.
+   */
+  async customerConsoleSite(req: any): Promise<TenantRecord | null> {
+    for (const host of RequestTenantService.hostCandidates(req)) {
+      const tenant = await this.tenants.resolveByHost(host);
+      if (!tenant) continue;
+      return tenant.roleFor(host) === TenantHostRole.CUSTOMER_CONSOLE ? tenant : null;
     }
     return null;
   }
@@ -41,5 +57,21 @@ export class WorkspaceHostService {
   static of(req: any): TenantRecord | null {
     const tenant = req?.workspaceTenant;
     return tenant && typeof tenant === 'object' && typeof tenant.id === 'string' ? (tenant as TenantRecord) : null;
+  }
+
+  /**
+   * What a site's customers' console may open for one person: the workspaces that site sold them (their
+   * own, and the ones they were invited into).
+   * Null anywhere but on a customers' console, where nothing is narrowed.
+   */
+  static async soldOnCustomerConsole(req: any, db: unknown, userId: string): Promise<string[] | null> {
+    const site = WorkspaceHostService.customerConsoleOf(req);
+    return site ? new WorkspacePlanGrants(db).memberOfSoldBy(site.id, userId) : null;
+  }
+
+  /** The site whose customers' console the request arrived on, as the resolver published it. */
+  static customerConsoleOf(req: any): TenantRecord | null {
+    const site = req?.customerConsoleSite;
+    return site && typeof site === 'object' && typeof site.id === 'string' ? (site as TenantRecord) : null;
   }
 }

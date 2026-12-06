@@ -4055,6 +4055,7 @@
     "defaultForThisWorkspace": "Standard für diesen Workspace – {{fallback}}",
     "defaultForThisSite": "Standard für diese Website – {{fallback}}",
     "redirectToPrimaryHost": "Auf den primären Host weiterleiten",
+    "customerConsole": "Konsole für die Kunden dieser Website",
     "hasOnePage": "Diese Website hat <strong>1</strong> Seite.",
     "hasPages": "Diese Website hat <strong>{{count}}</strong> Seiten.",
     "hasNoPages": "Diese Website hat <strong>keine Seiten</strong>, daher antwortet jede Shop-Route außer der Startseite mit 404.",
