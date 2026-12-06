@@ -1,6 +1,6 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { ReactElement } from 'react';
-import { prop, state, bound } from '@fromcode119/react-class-components';
+import { state, bound } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
@@ -8,32 +8,27 @@ import { Loader } from '@/components/ui/view/loader.client';
 import { StatePage } from '@/components/ui/view/state-page.client';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { RoleChoices } from '@/app/users/components/view/role-choices.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
 
-export class UserRolesPage extends AdminComponent {
-  private mounted = false;
+export class UserRolesPage extends RouteParamsPage<{ id: string }> {
   private pending: PendingSave | null = null;
 
-  @prop declare params: Promise<{ id: string }>;
-
-  @state routeId = '';
   @state user: any = null;
   @state roles: any[] = [];
   @state selectedRoles: string[] = [];
   @state loading = true;
   @state saving = false;
 
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
+  protected beforeRoute(): void {
     this.pending = new PendingSave(() => this.selectedRoles, () => this.handleSave(), (values: string[]) => { this.selectedRoles = values; });
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.routeId = params.id;
+  }
+
+  protected routeResolved(): void {
     void this.fetchData();
   }
 
@@ -42,7 +37,7 @@ export class UserRolesPage extends AdminComponent {
   }
 
   componentWillUnmount(): void {
-    this.mounted = false;
+    super.componentWillUnmount();
     this.pending?.dispose();
   }
 
@@ -53,7 +48,7 @@ export class UserRolesPage extends AdminComponent {
         AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.ROLES)
       ]);
 
-      const foundUser = (usersRes.docs || []).find((u: any) => String(u.id) === String(this.routeId));
+      const foundUser = (usersRes.docs || []).find((u: any) => String(u.id) === String(this.route.id));
       if (foundUser && this.mounted) {
         this.user = foundUser;
         this.selectedRoles = foundUser.roles || [];
@@ -73,7 +68,7 @@ export class UserRolesPage extends AdminComponent {
     this.saving = true;
     try {
       await AdminApi.post(AdminConstants.ENDPOINTS.SYSTEM.USER_ROLES, {
-        userId: this.routeId,
+        userId: this.route.id,
         roles: this.selectedRoles
       });
     } catch (err: any) {

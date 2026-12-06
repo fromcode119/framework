@@ -5,9 +5,8 @@ import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { FulfilledThenable } from '@/lib/fulfilled-thenable';
 import { PluginNotFound } from '@/components/plugins/view/plugin-not-found.client';
 import { Loader } from '@/components/ui/view/loader.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
-import { prop, state } from '@fromcode119/react-class-components';
 import { PluginRouteResolver } from '@/lib/plugin-route-resolver';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -16,14 +15,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
  * Root route for a plugin.
  * Defaults to showing the collection that matches the plugin slug (primary collection).
  */
-export class PluginRootRoute extends AdminComponent {
-  @prop declare params: Promise<{ pluginSlug: string }>;
-
-  @state pluginSlug = '';
-  @state resolved = false;
-
-  private mounted = false;
-
+export class PluginRootRoute extends RouteParamsPage<{ pluginSlug: string }> {
   /**
    * The params promise handed to `CollectionListPage`, created ONCE.
    *
@@ -34,30 +26,12 @@ export class PluginRootRoute extends AdminComponent {
    */
   private collectionParams?: PromiseLike<{ pluginSlug: string; slug: string }>;
 
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.pluginSlug = params.pluginSlug;
-    this.collectionParams = new FulfilledThenable({ pluginSlug: params.pluginSlug, slug: params.pluginSlug });
-    this.resolved = true;
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
+  protected routeResolved(route: { pluginSlug: string }): void {
+    this.collectionParams = new FulfilledThenable({ pluginSlug: route.pluginSlug, slug: route.pluginSlug });
   }
 
   render(): ReactElement {
     const { collections, slots, plugins, isReady } = this.runtime.plugins;
-    // The URL segment is not necessarily the slug — a manifest may declare its own menu path.
-    const pluginSlug = PluginRouteResolver.resolveSlug(plugins as any, this.pluginSlug);
-
-    // Check if plugin is active
-    const isActive = plugins.some((p: any) => p.slug === pluginSlug);
-
-    const collection = AdminCollectionUtils.resolveCollection(collections as any, pluginSlug, pluginSlug);
-    const pageSlot = `admin.plugin.${pluginSlug}.page.${pluginSlug}`;
-    const hasPageSlot = !!(slots?.[pageSlot] && slots[pageSlot].length > 0);
 
     if (!this.resolved || !isReady) {
       return (
@@ -66,6 +40,16 @@ export class PluginRootRoute extends AdminComponent {
         </div>
       );
     }
+
+    // The URL segment is not necessarily the slug — a manifest may declare its own menu path.
+    const pluginSlug = PluginRouteResolver.resolveSlug(plugins as any, this.route.pluginSlug);
+
+    // Check if plugin is active
+    const isActive = plugins.some((p: any) => p.slug === pluginSlug);
+
+    const collection = AdminCollectionUtils.resolveCollection(collections as any, pluginSlug, pluginSlug);
+    const pageSlot = `admin.plugin.${pluginSlug}.page.${pluginSlug}`;
+    const hasPageSlot = !!(slots?.[pageSlot] && slots[pageSlot].length > 0);
 
     if (!isActive) {
       return <SiteScopeGate what={`/${pluginSlug}`}><PluginNotFound pluginSlug={pluginSlug} /></SiteScopeGate>;

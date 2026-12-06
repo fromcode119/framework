@@ -10,12 +10,13 @@ import { ExtensionTrees } from './extension-trees';
  *   arch-guard plugin-alias <slug>           # DRY RUN — report what would change
  *   arch-guard plugin-alias <slug> --apply   # write the files
  *   arch-guard plugin-alias --all [--apply]  # every plugin
+ *   arch-guard plugin-alias --appearance [<slug>] [--apply]  # appearances, to `@appearance/`
  *
  * Dry run is the default on purpose: this edits thousands of lines across repositories that are not
  * covered by the framework's git history.
  */
 export class PluginAliasCommand extends ArchorCommand {
-  readonly summary = 'Rewrite a plugin\'s relative in-package imports to the @plugin/ alias.';
+  readonly summary = 'Rewrite a plugin\'s (or an appearance\'s) relative in-package imports to its own alias.';
 
   /** A codemod: it REWRITES source. CI must never run it — a check that edits the tree it is
    *  checking cannot be trusted to have checked anything. */
@@ -28,7 +29,31 @@ export class PluginAliasCommand extends ArchorCommand {
       .filter((dir) => statSync(dir).isDirectory() && existsSync(path.join(dir, 'src')));
   }
 
+  private static appearanceDirs(base: string | null): string[] {
+    if (!base || !existsSync(base)) return [];
+    return readdirSync(base)
+      .map((name) => path.join(base, name))
+      .filter((dir) => statSync(dir).isDirectory() && existsSync(path.join(dir, 'index.ts')));
+  }
+
+  /** Appearances have no `src/`, so they are found by their entry and rewritten to `@appearance/`. */
+  private static runAppearances(argv: string[]): number {
+    const base = ExtensionTrees.dir('appearance');
+    const apply = argv.includes('--apply');
+    const slug = argv.find((arg) => !arg.startsWith('--'));
+    const targets = slug ? [path.join(base ?? '', slug)] : PluginAliasCommand.appearanceDirs(base);
+    let total = 0;
+    for (const dir of targets) {
+      const changes = PluginAliasMigration.run(dir, apply, PluginAliasMigration.APPEARANCE_ALIAS);
+      total += changes.length;
+      console.log(`  ${path.basename(dir).padEnd(18)} ${String(changes.length).padStart(5)} specifier(s)`);
+    }
+    console.log(`\n[plugin-alias] ${total} specifier(s) ${apply ? 'REWRITTEN' : 'would change (dry run — pass --apply)'}.`);
+    return 0;
+  }
+
   run(argv: string[]): number {
+    if (argv.includes('--appearance')) return PluginAliasCommand.runAppearances(argv);
     const plugins = ExtensionTrees.dir('plugins');
     const apply = argv.includes('--apply');
     const all = argv.includes('--all');

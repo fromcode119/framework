@@ -1,10 +1,9 @@
 import { ReactElement } from 'react';
 import { Slot } from '@fromcode119/react';
 import { FrameworkIcons } from '@fromcode119/react';
-import { prop, state } from '@fromcode119/react-class-components';
 import { AdminPathUtils } from '@/lib/admin-path';
 import { AdminLink } from '@/components/view/admin-link.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
@@ -13,28 +12,9 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Alert } from '@/components/ui/view/alert.client';
 
-export class DynamicPluginPage extends AdminComponent {
-  @prop declare params: Promise<{ path: string[] }>;
-
-  @state path: string[] = [];
-  @state resolved = false;
-
-  private mounted = false;
-
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.path = params.path;
-    this.resolved = true;
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
-  }
-
+export class DynamicPluginPage extends RouteParamsPage<{ path: string[] }> {
   private get resolvedPath(): { pathname: string; segments: string[] } {
-    return AdminPathUtils.resolveCatchAll(this.path);
+    return AdminPathUtils.resolveCatchAll(this.route.path);
   }
 
   private get menuItems(): any[] {

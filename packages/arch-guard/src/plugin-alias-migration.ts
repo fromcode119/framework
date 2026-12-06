@@ -20,6 +20,13 @@ import ts from 'typescript';
 export class PluginAliasMigration {
   static readonly ALIAS = '@plugin/';
 
+  /**
+   * An appearance's alias for its own root. An appearance has no `src/` — its sources sit at the root
+   * beside `index.ts` — so the alias maps to the appearance directory itself, which is also what the
+   * appearance compiler and the workspace typecheck map it to.
+   */
+  static readonly APPEARANCE_ALIAS = '@appearance/';
+
   private static readonly SKIP = new Set(['node_modules', 'dist', '.next', 'build', 'coverage', '.git']);
 
   /**
@@ -97,12 +104,13 @@ export class PluginAliasMigration {
   /**
    * @returns one line per rewritten specifier. `apply: false` reports without writing.
    */
-  static run(pluginDir: string, apply: boolean): string[] {
+  static run(pluginDir: string, apply: boolean, alias: string = PluginAliasMigration.ALIAS): string[] {
     // The alias root is the PLUGIN ROOT, not `src`. `settings.ts`, `seed.ts` and `index.ts` live at the
     // root, so a src-anchored alias could not name them at all and 23 imports of them stayed relative —
     // and the guard, sharing the same anchor, reported the tree clean.
     const root = path.resolve(pluginDir);
-    if (!existsSync(path.join(root, 'src'))) return [];
+    const isPlugin = alias === PluginAliasMigration.ALIAS;
+    if (isPlugin && !existsSync(path.join(root, 'src'))) return [];
     const changes: string[] = [];
 
     for (const file of PluginAliasMigration.walk(pluginDir, pluginDir)) {
@@ -114,7 +122,7 @@ export class PluginAliasMigration {
       for (const node of PluginAliasMigration.specifierNodes(source)) {
         const spec = node.text;
         // Re-anchor specifiers written against the OLD src-rooted alias.
-        if (spec.startsWith(PluginAliasMigration.ALIAS) && !spec.startsWith(`${PluginAliasMigration.ALIAS}src/`)) {
+        if (isPlugin && spec.startsWith(PluginAliasMigration.ALIAS) && !spec.startsWith(`${PluginAliasMigration.ALIAS}src/`)) {
           const next = `${PluginAliasMigration.ALIAS}src/${spec.slice(PluginAliasMigration.ALIAS.length)}`;
           if (existsSync(path.join(root, next.slice(PluginAliasMigration.ALIAS.length) + '.ts'))
             || existsSync(path.join(root, next.slice(PluginAliasMigration.ALIAS.length) + '.tsx'))
@@ -132,7 +140,7 @@ export class PluginAliasMigration {
         // Drop the extension so the specifier keeps the shape the rest of the tree uses; an
         // `index.ts` collapses to its directory, matching how it was written relatively.
         const bare = withinSrc.replace(/\.tsx?$/, '').replace(/\/index$/, '');
-        const next = `${PluginAliasMigration.ALIAS}${bare}`;
+        const next = `${alias}${bare}`;
         if (next === spec) continue;
 
         // getStart()+1 / getEnd()-1 keeps the original quote characters untouched.

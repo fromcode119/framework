@@ -12,24 +12,20 @@ import { Lightbox } from '@/components/ui/view/lightbox.client';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
 import { VersionComparisonService } from '@fromcode119/core/client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { MarketplaceDetailLoading } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-detail-loading.client';
 import { MarketplaceDetailError } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-detail-error.client';
 import { MarketplaceDetailHeader } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-detail-header.client';
 import { ScreenshotGallery } from '@/components/ui/view/screenshot-gallery.client';
 import { MarketplaceChangelog } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-changelog.client';
 import { MarketplaceDetailSidebar } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-detail-sidebar.client';
-import { prop, state } from '@fromcode119/react-class-components';
+import { state } from '@fromcode119/react-class-components';
 import { IPluginEntry } from '@fromcode119/core/client';
 import { Screenshot } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 
-export class MarketplaceDetailPage extends AdminComponent {
-  @prop declare params: Promise<{ slug: string }>;
-
-  @state routeSlug = '';
-  @state resolved = false;
+export class MarketplaceDetailPage extends RouteParamsPage<{ slug: string }> {
   @state plugin: IPluginEntry | null = null;
   @state allVersions: IPluginEntry[] = [];
   @state selectedVersion = '';
@@ -42,16 +38,10 @@ export class MarketplaceDetailPage extends AdminComponent {
   @state showLightbox = false;
   @state consentSlugs: string[] = [];
 
-  private mounted = false;
   private prevSelectedVersion = '';
 
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
+  protected routeResolved(): void {
     this.prevSelectedVersion = this.selectedVersion;
-    this.routeSlug = params.slug;
-    this.resolved = true;
     void this.fetchData();
   }
 
@@ -62,12 +52,8 @@ export class MarketplaceDetailPage extends AdminComponent {
     }
   }
 
-  componentWillUnmount(): void {
-    this.mounted = false;
-  }
-
   private async fetchData(): Promise<void> {
-    const slug = this.routeSlug;
+    const slug = this.route.slug;
     const selectedVersion = this.selectedVersion;
     this.loading = true;
     this.error = null;

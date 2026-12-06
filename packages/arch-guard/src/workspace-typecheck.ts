@@ -97,6 +97,8 @@ export class WorkspaceTypecheck {
       paths: {
         '@theme/*': ['./src/*'],
         '@plugin/*': ['./*'],
+        // An appearance's own root — the alias AppearanceCompiler passes to esbuild.
+        '@appearance/*': ['./*'],
         ...(WorkspaceTypecheck.compilerOptions(framework).paths as Record<string, string[]>),
       },
     };

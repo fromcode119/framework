@@ -14,8 +14,8 @@ import { PluginAliasMigration } from './plugin-alias-migration';
  *     `src/ui/src/` segment, and two theme imports naming a module that never existed.
  *
  *  2. **Every in-package import uses the alias — there is no relative form at all.** `@/` for admin and
- *     frontend, `@theme/` for a theme, `@plugin/` for a plugin, `@ai/` for the ai package. Not `./x`, not
- *     `./interfaces/x`, not `../lib/x`: a module is named by where it LIVES, so the specifier never
+ *     frontend, `@theme/` for a theme, `@plugin/` for a plugin, `@appearance/` for an appearance,
+ *     `@ai/` for the ai package. Not `./x`, not `./interfaces/x`, not `../lib/x`: a module is named by where it LIVES, so the specifier never
  *     changes when the importing file moves, and two files importing the same module always spell it the
  *     same way. (An earlier version of this guard exempted same-directory targets; that exemption was
  *     invented here, never asked for, and it left the two forms mixed across the tree. `plugins/` was a
@@ -67,7 +67,7 @@ export class ImportGuard {
 
   /** Every alias prefix this guard understands, longest first so `@marketplace-client/` wins over `@m…`. */
   static aliasPrefixes(): string[] {
-    return ['@/', '@theme/', PluginAliasMigration.ALIAS, ...ImportGuard.PACKAGE_ALIASES.map(([, prefix]) => prefix)]
+    return ['@/', '@theme/', PluginAliasMigration.ALIAS, PluginAliasMigration.APPEARANCE_ALIAS, ...ImportGuard.PACKAGE_ALIASES.map(([, prefix]) => prefix)]
       .sort((a, b) => b.length - a.length);
   }
 
@@ -121,6 +121,16 @@ export class ImportGuard {
       // Root, not `src`: `settings.ts` / `seed.ts` / `index.ts` live here, and a src-anchored root made
       // the guard blind to every import of them.
       if (existsSync(path.join(pluginRoot, 'src'))) return { root: pluginRoot, prefix: PluginAliasMigration.ALIAS };
+    }
+    // An appearance spells its own root `@appearance/`. It has no `src/`: its sources sit beside the
+    // `index.ts` entry, so the alias root is the appearance directory itself.
+    const appearances = ExtensionTrees.dir('appearance');
+    if (appearances && real.startsWith(appearances + path.sep)) {
+      const slug = real.slice(appearances.length + 1).split(path.sep)[0];
+      const appearanceRoot = path.resolve(appearances, slug);
+      if (existsSync(path.join(appearanceRoot, 'index.ts'))) {
+        return { root: appearanceRoot, prefix: PluginAliasMigration.APPEARANCE_ALIAS };
+      }
     }
     return null;
   }
