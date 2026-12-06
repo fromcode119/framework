@@ -73,6 +73,7 @@ describe('the repository\'s own compose files, as the updater applies them', () 
     expect(edge.Image).toBe('ghcr.io/fromcode119/framework-gateway:v0.2.600');
     expect(edge.HostConfig.PortBindings).toEqual({ '80/tcp': [{ HostIp: '127.0.0.1', HostPort: '8085' }], '443/tcp': [{ HostIp: '127.0.0.1', HostPort: '8443' }] });
     expect(edge.HostConfig.Binds).toEqual(['/opt/apps/atlantis/edge:/app/deploy-edge:ro']);
+    expect(edge.HostConfig.Sysctls).toEqual({ 'net.ipv4.tcp_migrate_req': '1' });
 
     const api = bodies.body('api', 'atlantis-api-1', 1, {}, '/opt/apps/atlantis');
     expect(api.body.HostConfig.NetworkMode).toBe('atlantis_framework');

@@ -145,6 +145,10 @@ services:
     networks:
       - framework
     restart: unless-stopped
+    # The edge listens in its own network namespace, where this is 0 whatever the host sets; with 1, queued
+    # connections move to the next edge process when it takes over the ports instead of being reset.
+    sysctls:
+      net.ipv4.tcp_migrate_req: 1
     deploy:
       resources:
         limits:
