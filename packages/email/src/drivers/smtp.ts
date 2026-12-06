@@ -1,4 +1,4 @@
-import nodemailer, { type Transporter } from 'nodemailer';
+import nodemailer, { Transporter } from 'nodemailer';
 import { IEmailDriver } from '@email/interfaces/email-driver.interface';
 import { IEmailOptions } from '@email/interfaces/email-options.interface';
 

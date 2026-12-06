@@ -54,6 +54,7 @@ import { SrcArtifactsCommand } from './src-artifacts-command';
 import { SsrStaticImportCommand } from './ssr-static-import-command';
 import { ApiVersionLiteralCommand } from './api-version-literal-command';
 import { ThemeOverrideBoundaryCommand } from './theme-override-boundary-command';
+import { TypeModifierCommand } from './type-modifier-command';
 import { WorkspaceCheckCommand } from './workspace-check-command';
 import { ArchorCommand } from './arch-guard-command';
 
@@ -127,6 +128,7 @@ export class GuardRegistry {
     ['ssr-static-imports', SsrStaticImportCommand],
     ['api-version-literals', ApiVersionLiteralCommand],
     ['theme-override-boundary', ThemeOverrideBoundaryCommand],
+    ['type-modifier', TypeModifierCommand],
     ['workspace-check', WorkspaceCheckCommand],
   ]);
 }
