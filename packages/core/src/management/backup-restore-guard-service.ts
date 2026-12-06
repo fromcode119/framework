@@ -9,11 +9,11 @@ import { BackupService } from '@core/management/backup-service';
 import { BackupCatalogService } from '@core/management/backup-catalog-service';
 import { BackupOperationError } from '@core/management/backup-operation-error';
 import { BackupRestorePreviewSessionService } from '@core/management/backup-restore-preview-session-service';
-import type { IBackupCatalogResolvedItem } from '@core/management/interfaces/backup-catalog-resolved-item.interface';
-import type { IRestoreExecutionInput } from '@core/management/interfaces/restore-execution-input.interface';
-import type { IRestoreExecutionResult } from '@core/management/interfaces/restore-execution-result.interface';
-import type { IRestorePreviewInput } from '@core/management/interfaces/restore-preview-input.interface';
-import type { IRestoreTargetResolution } from '@core/management/interfaces/restore-target-resolution.interface';
+import { IBackupCatalogResolvedItem } from '@core/management/interfaces/backup-catalog-resolved-item.interface';
+import { IRestoreExecutionInput } from '@core/management/interfaces/restore-execution-input.interface';
+import { IRestoreExecutionResult } from '@core/management/interfaces/restore-execution-result.interface';
+import { IRestorePreviewInput } from '@core/management/interfaces/restore-preview-input.interface';
+import { IRestoreTargetResolution } from '@core/management/interfaces/restore-target-resolution.interface';
 import { RestoreTarget } from '@core/management/restore-target';
 import { RestoreTargetKind } from '@core/management/enums/restore-target-kind.enum';
 

@@ -1,5 +1,5 @@
-import type { IResolvedPluginDefaultPageContract } from '@fromcode119/core';
-import type { IResolutionScanEntry } from '@api/services/helpers/interfaces/resolution-scan-entry.interface';
+import { IResolvedPluginDefaultPageContract } from '@fromcode119/core';
+import { IResolutionScanEntry } from '@api/services/helpers/interfaces/resolution-scan-entry.interface';
 
 /**
  * Finding the collection a default-page contract resolves against.

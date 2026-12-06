@@ -1,4 +1,4 @@
-import type { ICollection, IResolvedPluginDefaultPageContract } from '@fromcode119/core';
+import { ICollection, IResolvedPluginDefaultPageContract } from '@fromcode119/core';
 import { PluginDefaultPageContractMaterializationMode } from '@fromcode119/core';
 import { PluginDefaultPageContractResolutionStatus } from '@fromcode119/core';
 import { ResolutionContractPathService } from '@api/services/helpers/resolution-contract-path-service';

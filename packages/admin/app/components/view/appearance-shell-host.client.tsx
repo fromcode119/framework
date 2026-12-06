@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminShellRegistry } from '@/lib/appearance/admin-shell-registry';
@@ -7,8 +7,8 @@ import { AppearanceSurfacePolicy } from '@/lib/appearance/appearance-surface-pol
 import { ClientLayoutShell } from '@/app/components/view/client-layout-shell.client';
 import { AppearanceSecurityGate } from '@/app/components/view/appearance-security-gate.client';
 import { AppearanceRouteBlockedShell } from '@/app/components/view/appearance-route-blocked-shell.client';
-import type { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
-import type { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
+import { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
+import { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
 
 /**
  * Chooses the chrome for the active appearance. With NO appearance shell registered, it renders

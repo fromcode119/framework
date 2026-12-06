@@ -1,6 +1,6 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { UserSecurityPageController } from '@/app/users/[id]/security/user-security-page-controller';
-import type { IUserSecurityPageHost } from '@/app/users/[id]/security/interfaces/user-security-page-host.interface';
+import { IUserSecurityPageHost } from '@/app/users/[id]/security/interfaces/user-security-page-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * Orchestration for the user security page: binds {@link UserSecurityPageController} I/O to the

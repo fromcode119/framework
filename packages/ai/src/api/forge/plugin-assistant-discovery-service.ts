@@ -1,5 +1,5 @@
 import { PluginManager } from '@fromcode119/core';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 import { AssistantCatalogService } from '@ai/api/forge/catalog-service';
 import { PluginPublicApiResolver } from '@ai/api/forge/plugin-public-api-resolver';
 

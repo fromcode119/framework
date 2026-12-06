@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { CoercionUtils, PlatformOwnershipService, TenantMembershipService } from '@fromcode119/core';
 import { RequestParamUtils } from '@api/utils/request-param-utils';
-import type { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
+import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 
 /** The platform seats on an account: its one owner, and the further administrators the owner appoints. */
 export class SystemPlatformSeatController {

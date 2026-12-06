@@ -5,8 +5,8 @@ import { AdminCollectionUtils } from '@/lib/collection-utils';
 
 import { CollectionListPageService } from '@/components/collection/list/page-service';
 import { CollectionListUtils } from '@/components/collection/list/utils';
-import type { ICollectionListPageViewProps } from '@/components/collection/list/interfaces/collection-list-page-view-props.interface';
-import type { ICollectionListPageViewState } from '@/components/collection/list/interfaces/collection-list-page-view-state.interface';
+import { ICollectionListPageViewProps } from '@/components/collection/list/interfaces/collection-list-page-view-props.interface';
+import { ICollectionListPageViewState } from '@/components/collection/list/interfaces/collection-list-page-view-state.interface';
 import { RecordOperations } from '@/components/collection/list/record-operations';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
 

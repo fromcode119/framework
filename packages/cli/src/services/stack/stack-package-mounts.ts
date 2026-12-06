@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { StackLayout } from '@cli/services/stack/stack-layout';
+import { StackLayout } from '@cli/services/stack/stack-layout';
 
 /**
  * The worktree's compiled packages and its root manifest, as mounts over a released image.

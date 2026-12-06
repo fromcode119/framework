@@ -1,6 +1,6 @@
 import { AppEnv } from '@/lib/env';
-import type { IAdminExtensionBridge } from '@/lib/interfaces/admin-extension-bridge.interface';
-import type { IAdminExtensionModule } from '@/lib/interfaces/admin-extension-module.interface';
+import { IAdminExtensionBridge } from '@/lib/interfaces/admin-extension-bridge.interface';
+import { IAdminExtensionModule } from '@/lib/interfaces/admin-extension-module.interface';
 
 /**
  * Dynamic loader registry for optional core admin extensions. Each loader attempts to load an

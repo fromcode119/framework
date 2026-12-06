@@ -1,6 +1,6 @@
-import type React from 'react';
-import type { IAppearanceNavItem } from '@/lib/appearance/interfaces/appearance-nav-item.interface';
-import type { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
+import React from 'react';
+import { IAppearanceNavItem } from '@/lib/appearance/interfaces/appearance-nav-item.interface';
+import { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
 
 /**
  * Props passed to an appearance shell — it wraps the routed admin page as `children`.

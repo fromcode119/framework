@@ -3,7 +3,7 @@ import fs from 'fs-extra';
 import path from 'path';
 // TYPE-only: erased at compile time, so importing it does not eagerly pull the whole
 // extension-builder graph into every CLI invocation — same reasoning as ExtensionBuildCommandService.
-import type { ThemeBundleCompiler as ThemeBundleCompilerType } from '@fromcode119/extension-builder';
+import { ThemeBundleCompiler as ThemeBundleCompilerType } from '@fromcode119/extension-builder';
 import { CliUtils } from '@cli/utils';
 
 /**

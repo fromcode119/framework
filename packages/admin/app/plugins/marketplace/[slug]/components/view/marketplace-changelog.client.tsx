@@ -1,10 +1,10 @@
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry } from '@fromcode119/core/client';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

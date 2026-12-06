@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
@@ -11,7 +11,7 @@ import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { UserSecurityPageService } from '@/app/users/[id]/security/user-security-page-service';
-import type { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
+import { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The devices this account is signed in on, one row each, each one revocable. */

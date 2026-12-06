@@ -1,4 +1,4 @@
-import type { IDatabaseDialectResolver } from '@database/dialects/interfaces/database-dialect-resolver.interface';
+import { IDatabaseDialectResolver } from '@database/dialects/interfaces/database-dialect-resolver.interface';
 
 export class SqliteDialectResolver implements IDatabaseDialectResolver {
   readonly dialect = 'sqlite';

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { ThemePackageLayout } from '@core/theme/theme-package-layout';
-import type { IThemeDefaultPageContractOverride } from '@core/default-page-contract/interfaces/theme-default-page-contract-override.interface';
+import { IThemeDefaultPageContractOverride } from '@core/default-page-contract/interfaces/theme-default-page-contract-override.interface';
 
 export class ThemeDefaultPageContractOverrideLoader {
   private static readonly FILE_BASENAME = 'theme-default-page-contract-overrides';

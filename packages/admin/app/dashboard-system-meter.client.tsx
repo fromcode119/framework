@@ -1,5 +1,5 @@
 import { ProgressBar } from '@/components/ui/view/progress-bar.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ByteSizeFormatter } from '@/lib/byte-size-formatter';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

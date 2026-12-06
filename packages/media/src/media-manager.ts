@@ -1,11 +1,11 @@
 
 import path from 'path';
-import type { IStorageDriver } from '@media/interfaces/storage-driver.interface';
-import type { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
+import { IStorageDriver } from '@media/interfaces/storage-driver.interface';
+import { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
 import { MediaImageOptimizer } from '@media/media-image-optimizer';
 import { MediaMagicByteValidator } from '@media/media-magic-byte-validator';
 import { MediaSvgSanitizer } from '@media/media-svg-sanitizer';
-import type { IMediaWebPConversionOptions } from '@media/interfaces/media-web-p-conversion-options.interface';
+import { IMediaWebPConversionOptions } from '@media/interfaces/media-web-p-conversion-options.interface';
 
 export class MediaManager {
   /**

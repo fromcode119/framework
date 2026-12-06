@@ -1,6 +1,6 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { Logger } from '@core/logging';
-import type { PluginContext } from '@core/plugin/plugin-context';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { Logger } from '@core/logging';
+import { PluginContext } from '@core/plugin/plugin-context';
 import { PerTenantRun } from '@core/tenant/per-tenant-run';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { PluginSiteDataContext } from '@core/plugin/tenant/plugin-site-data-context';

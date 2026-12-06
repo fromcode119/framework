@@ -1,4 +1,4 @@
-import type { ISlotComponent } from '@fromcode119/react/interfaces/slot-component.interface';
+import { ISlotComponent } from '@fromcode119/react/interfaces/slot-component.interface';
 
 /**
  * Resolves every code-split override's module BEFORE `hydrateRoot`, so no block boundary suspends

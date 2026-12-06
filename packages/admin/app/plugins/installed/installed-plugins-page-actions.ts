@@ -3,8 +3,8 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { PluginState } from '@fromcode119/core/client';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { InstalledPluginsPageController } from '@/app/plugins/installed/installed-plugins-page-controller';
-import type { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
-import type { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
+import { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
+import { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
 

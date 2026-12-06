@@ -1,8 +1,8 @@
-import type { ChangeEvent, Dispatch, FormEvent, ReactNode, SetStateAction } from 'react';
+import { ChangeEvent, Dispatch, FormEvent, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Select } from '@ai/ui/select';
-import type { SelectOption } from '@ai/ui/select-option';
+import { SelectOption } from '@ai/ui/select-option';
 import { AssistantProviderUtils } from '@ai/assistant-provider-utils';
 import { GlassMorphism } from '@ai/ui/glass-morphism';
 import { AiText } from '@ai/i18n/ai-text';

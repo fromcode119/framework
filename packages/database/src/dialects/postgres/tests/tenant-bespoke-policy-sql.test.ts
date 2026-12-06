@@ -5,7 +5,7 @@ import { PlatformKeysVisiblePolicySpec } from '@database/tenant/policies/platfor
 import { SharedReadPolicySpec } from '@database/tenant/policies/shared-read-policy-spec';
 import { TenantSettingsPolicySpec } from '@database/tenant/policies/tenant-settings-policy-spec';
 import { UnownedReadPolicySpec } from '@database/tenant/policies/unowned-read-policy-spec';
-import type { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
+import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
 
 /**
  * What the driver RENDERS from a bespoke policy declaration.

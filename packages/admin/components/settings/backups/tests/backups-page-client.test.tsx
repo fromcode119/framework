@@ -9,12 +9,12 @@ import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BackupsPageClient } from '@/components/settings/backups/view/backups-page-client.client';
-import type { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
-import type { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
-import type { IRestoreExecuteResponseView } from '@/components/settings/backups/interfaces/restore-execute-response-view.interface';
-import type { IRestorePreviewResponseView } from '@/components/settings/backups/interfaces/restore-preview-response-view.interface';
-import type { ISystemBackupHookState } from '@/components/settings/backups/interfaces/system-backup-hook-state.interface';
-import type { ISystemBackupMutationResponseView } from '@/components/settings/backups/interfaces/system-backup-mutation-response-view.interface';
+import { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
+import { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
+import { IRestoreExecuteResponseView } from '@/components/settings/backups/interfaces/restore-execute-response-view.interface';
+import { IRestorePreviewResponseView } from '@/components/settings/backups/interfaces/restore-preview-response-view.interface';
+import { ISystemBackupHookState } from '@/components/settings/backups/interfaces/system-backup-hook-state.interface';
+import { ISystemBackupMutationResponseView } from '@/components/settings/backups/interfaces/system-backup-mutation-response-view.interface';
 const addNotification = vi.fn();
 
 const pluginBackup: IBackupCatalogItemView = {

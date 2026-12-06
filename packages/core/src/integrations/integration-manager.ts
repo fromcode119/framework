@@ -1,12 +1,12 @@
-import type { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
+import { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
 import { IntegrationRegistry } from '@core/integrations/integration-registry';
 import { CoreIntegrationRegistration } from '@core/integrations/core-integration-registration';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
-import type { IEmailDriver } from '@fromcode119/email';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IEmailDriver } from '@fromcode119/email';
 import { MediaManager } from '@fromcode119/media';
 import { CacheManager } from '@fromcode119/cache';
-import type { QueueManager } from '@fromcode119/queue';
+import { QueueManager } from '@fromcode119/queue';
 import { Logger } from '@core/logging';
 import { IntegrationTenantAccess } from '@core/integrations/integration-tenant-access';
 import { IntegrationTenantResolver } from '@core/integrations/integration-tenant-resolver';

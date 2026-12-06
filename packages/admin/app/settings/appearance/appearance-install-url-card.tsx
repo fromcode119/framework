@@ -1,6 +1,6 @@
 import { Text } from '@/components/ui/view/text.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';

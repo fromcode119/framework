@@ -1,6 +1,6 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { CoreServices } from '@core/services/core-services';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
 
 /**
  * Plugin-facing facade over the catalogue contribution registry.

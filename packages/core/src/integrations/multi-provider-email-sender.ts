@@ -1,4 +1,4 @@
-import type { IEmailDriver, IEmailOptions } from '@fromcode119/email';
+import { IEmailDriver, IEmailOptions } from '@fromcode119/email';
 import { Logger } from '@core/logging';
 
 export class MultiProviderEmailSender {

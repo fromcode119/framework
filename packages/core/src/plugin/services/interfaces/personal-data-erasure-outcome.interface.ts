@@ -1,4 +1,4 @@
-import type { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
+import { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
 
 /**
  * What one dataset did AND why that was the strategy — the two halves an evidence record needs.

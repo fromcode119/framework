@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { CollectionAccess } from '@/lib/collection-access';
-import type { ICollectionListController } from '@/lib/appearance/interfaces/collection-list-controller.interface';
+import { ICollectionListController } from '@/lib/appearance/interfaces/collection-list-controller.interface';
 
 /**
  * Projects a list route onto the narrow {@link ICollectionListController} an appearance's own list screen

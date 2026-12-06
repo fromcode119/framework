@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react';
+import { FormEvent } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

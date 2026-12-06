@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 
 /**
  * Registry of admin shells (chrome) keyed by appearance id. Each appearance has at most one shell.

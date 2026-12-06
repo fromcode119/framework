@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AssistantFormatUtils } from '@ai/assistant-format-utils';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 
 export class AssistantAttachments extends PureReactor {
   @prop declare entry: IAssistantMessage;

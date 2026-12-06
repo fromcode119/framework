@@ -1,4 +1,4 @@
-import type { CodeLanguage, IField } from '@fromcode119/core/client';
+import { CodeLanguage, IField } from '@fromcode119/core/client';
 import { FieldPosition } from '@fromcode119/core/client';
 
 export interface ICollectionField {

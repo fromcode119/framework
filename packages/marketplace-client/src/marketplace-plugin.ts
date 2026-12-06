@@ -1,7 +1,7 @@
 
 
 import { IMarketplaceRating } from '@marketplace-client/interfaces/marketplace-rating.interface';
-import type { Screenshot } from '@marketplace-client/screenshot';
+import { Screenshot } from '@marketplace-client/screenshot';
 
 export class MarketplacePlugin {
   declare slug: string;

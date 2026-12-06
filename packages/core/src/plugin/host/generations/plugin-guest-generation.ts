@@ -3,9 +3,9 @@ import path from 'path';
 import { randomBytes } from 'crypto';
 import { PluginGuestConnections } from '@core/plugin/host/connections/plugin-guest-connections';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
-import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
-import type { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
+import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';
 
 /**

@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import type { IHeadData } from '@/lib/interfaces/head-data.interface';
+import { Metadata } from 'next';
+import { IHeadData } from '@/lib/interfaces/head-data.interface';
 
 /**
  * The site-wide head tags a head-data provider may state beyond title and share cards: meta keywords,

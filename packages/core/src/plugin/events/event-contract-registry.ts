@@ -1,4 +1,4 @@
-import type { IEventContract } from '@core/plugin/events/interfaces/event-contract.interface';
+import { IEventContract } from '@core/plugin/events/interfaces/event-contract.interface';
 
 /**
  * The declared shape of each event, so a listener knows what it receives and a payload that has drifted

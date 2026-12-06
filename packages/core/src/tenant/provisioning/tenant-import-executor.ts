@@ -1,5 +1,5 @@
 import { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { ProjectPaths } from '@core/config/paths';
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';

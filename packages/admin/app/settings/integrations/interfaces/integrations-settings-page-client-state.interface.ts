@@ -1,6 +1,6 @@
 
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
 
 export interface IIntegrationsSettingsPageClientState {
   queryType: string;

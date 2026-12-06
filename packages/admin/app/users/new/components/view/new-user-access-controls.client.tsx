@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { Switch } from '@/components/ui/view/switch.client';
-import type { INewUserFormData } from '@/app/users/new/interfaces/new-user-form-data.interface';
+import { INewUserFormData } from '@/app/users/new/interfaces/new-user-form-data.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AccountStatus } from '@/app/users/enums/account-status.enum';
 

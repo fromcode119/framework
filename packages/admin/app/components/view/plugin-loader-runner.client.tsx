@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Platform, Reactor, bound, prop } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
@@ -7,7 +7,7 @@ import { PluginMetadataBootstrapService } from '@/app/services/plugin-metadata-b
 import { PluginAssetLoaderService } from '@/app/services/plugin-asset-loader-service';
 import { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
 import { HotReloadStreamService } from '@/app/services/hot-reload-stream-service';
-import type { IPluginLoaderValues } from '@/app/interfaces/plugin-loader-values.interface';
+import { IPluginLoaderValues } from '@/app/interfaces/plugin-loader-values.interface';
 
 // Prevents multiple concurrent "globals not ready" retry timers from accumulating.
 

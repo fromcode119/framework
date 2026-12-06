@@ -1,6 +1,6 @@
 import { LocalizationMetaKeys } from '@core/constants/localization-meta-keys.constants';
 import { PlatformCountrySource } from '@core/enums/platform-country-source.enum';
-import type { IPlatformCountry } from '@core/interfaces/platform-country.interface';
+import { IPlatformCountry } from '@core/interfaces/platform-country.interface';
 
 /**
  * The ONE country a site operates in, which every country-aware module inherits.

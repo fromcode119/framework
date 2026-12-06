@@ -1,6 +1,6 @@
 import { AggregateStatementBuilder } from '@database/dialects/aggregate-statement-builder';
 import { AggregateBucketUnit } from '@database/enums/aggregate-bucket-unit.enum';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
 import { Pool } from 'pg';
 import { Sql } from '@database/sql/sql';
 import { SqlRenderer } from '@database/sql/sql-renderer';
@@ -14,7 +14,7 @@ import { PostgresTableStatements } from '@database/dialects/postgres/postgres-ta
 import { PostgresKnownTables } from '@database/dialects/postgres/postgres-known-tables';
 import { RowWindow } from '@database/dialects/row-window';
 import { PreparedStatements } from '@database/dialects/postgres/prepared-statements';
-import type { IJsonRows } from '@database/interfaces/json-rows.interface';
+import { IJsonRows } from '@database/interfaces/json-rows.interface';
 
 /**
  * PostgresReadOperations - SELECT / count read path for the Postgres manager.

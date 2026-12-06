@@ -3,15 +3,15 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
-import type { KeyboardEvent, ReactNode } from 'react';
+import { KeyboardEvent, ReactNode } from 'react';
 
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Switch } from '@/components/ui/view/switch.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { IntegrationFieldType } from '@/app/settings/integrations/enums/integration-field-type.enum';
 import { IntegrationsPageUtils } from '@/app/settings/integrations/integrations-page-utils';
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

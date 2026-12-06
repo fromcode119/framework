@@ -1,6 +1,6 @@
 import { ReorderDirection } from '@/components/collection/list/enums/reorder-direction.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { CollectionColumnsMenu } from '@/components/collection/list/view/columns-menu.client';
 import { ListToolbar } from '@/components/ui/list-toolbar/view/list-toolbar.client';

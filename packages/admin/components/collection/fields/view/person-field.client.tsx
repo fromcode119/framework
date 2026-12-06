@@ -1,9 +1,9 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { Select } from '@/components/ui/view/select.client';
-import type { IOption } from '@/components/ui/interfaces/option.interface';
+import { IOption } from '@/components/ui/interfaces/option.interface';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PersonFieldPerson } from '@/components/collection/fields/person-field-person';

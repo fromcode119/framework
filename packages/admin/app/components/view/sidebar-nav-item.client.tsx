@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { Bridge } from '@fromcode119/react-class-components';
 import { NavItemView } from '@/app/components/view/sidebar-nav-item-view.client';
-import type { INavItemProps } from '@/app/interfaces/nav-item-props.interface';
-import type { INavItemBridgeValues } from '@/app/interfaces/nav-item-bridge-values.interface';
+import { INavItemProps } from '@/app/interfaces/nav-item-props.interface';
+import { INavItemBridgeValues } from '@/app/interfaces/nav-item-bridge-values.interface';
 
 /**
  * Hook→class bridge — the only job is to read the `usePathname()` hook and hand its value to

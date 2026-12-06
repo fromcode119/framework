@@ -1,4 +1,4 @@
-import type { IPersonFieldOption } from '@core/plugin/services/people/fields/interfaces/person-field-option.interface';
+import { IPersonFieldOption } from '@core/plugin/services/people/fields/interfaces/person-field-option.interface';
 
 export interface IPersonFieldInput {
   key: string;

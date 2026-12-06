@@ -48,7 +48,7 @@ export { LiveBlocks } from '@fromcode119/core/client';
 // definition type come through the SDK so a plugin never imports @fromcode119/mcp directly.
 // Both are pure data/builders — browser-safe.
 export { McpSchema } from '@fromcode119/mcp';
-export type { IMcpToolDefinition } from '@fromcode119/mcp';
+export { IMcpToolDefinition } from '@fromcode119/mcp';
 
 // ── Utility Classes ───────────────────────────────────────────────────────────
 export { AccessLevel } from '@fromcode119/core/client';
@@ -61,7 +61,7 @@ export { MeasurementSystemUtils } from '@fromcode119/core/client';
 export { MeasurementSystem } from '@fromcode119/core/client';
 // The one country a site operates in (Settings → Localization); country-aware plugins inherit it.
 export { PlatformCountryUtils, PlatformCountrySource, CountryCodes } from '@fromcode119/core/client';
-export type { IPlatformCountry } from '@fromcode119/core/client';
+export { IPlatformCountry } from '@fromcode119/core/client';
 export { FormatUtils } from '@fromcode119/core/client';
 export { ApiRequestError } from '@fromcode119/core/client';
 export { ApiRequestService } from '@fromcode119/core/client';
@@ -78,7 +78,7 @@ export { AdminSdkClient } from '@fromcode119/core/client';
 export { BrowserStateClient } from '@fromcode119/core/client';
 export { SystemAuthClient } from '@fromcode119/core/client';
 export { SystemAuthSession } from '@fromcode119/core/client';
-export type { IBrowserCookieOptions } from '@fromcode119/core/client';
+export { IBrowserCookieOptions } from '@fromcode119/core/client';
 export { RouteUtils } from '@fromcode119/core/client';
 export { UrlUtils } from '@fromcode119/core/client';
 export { ApplicationUrlUtils } from '@fromcode119/core/client';
@@ -96,23 +96,23 @@ export { PublicAssetUrlUtils } from '@fromcode119/core/client';
 export { EditorSessionParams } from '@fromcode119/core/client';
 export { ApiVersionUtils } from '@fromcode119/core/client';
 export { LocalizationUtils, DefaultLocaleOnlyPaths } from '@fromcode119/core/client';
-export type { INormalizeLocaleOptions, IResolveAnyStringOptions } from '@fromcode119/core/client';
+export { INormalizeLocaleOptions, IResolveAnyStringOptions } from '@fromcode119/core/client';
 export { CollectionUtils } from '@fromcode119/core/client';
 export { EntityDefinitionUtils } from '@fromcode119/core/client';
 export { EntityValueParserService } from '@fromcode119/core/client';
 export { EntityObjectMapperService } from '@fromcode119/core/client';
 export { EntityEnumResolverService } from '@fromcode119/core/client';
-export type { ICollectionListPathOptions } from '@fromcode119/core/client';
+export { ICollectionListPathOptions } from '@fromcode119/core/client';
 export { HookEventUtils } from '@fromcode119/core/client';
-export type { ICollectionHookEvents } from '@fromcode119/core/client';
+export { ICollectionHookEvents } from '@fromcode119/core/client';
 export { PaginationUtils } from '@fromcode119/core/client';
-export type { IPaginationInput, IPaginationMeta } from '@fromcode119/core/client';
+export { IPaginationInput, IPaginationMeta } from '@fromcode119/core/client';
 export { RelationUtils } from '@fromcode119/core/client';
 export { ShortcodeUtils } from '@fromcode119/core/client';
-export type { IRenderShortcodesPayload, IRenderShortcodesResponse, IShortcodeCatalogItem, IShortcodeCatalogResponse } from '@fromcode119/core/client';
-export type { IPluginManifestInput, IThemeManifestInput } from '@fromcode119/core/client';
+export { IRenderShortcodesPayload, IRenderShortcodesResponse, IShortcodeCatalogItem, IShortcodeCatalogResponse } from '@fromcode119/core/client';
+export { IPluginManifestInput, IThemeManifestInput } from '@fromcode119/core/client';
 export { PluginHealthResponseBuilder } from '@fromcode119/core/client';
-export type { IPluginHealthBuildOptions, IPluginHealthIdentity, IPluginHealthResponse } from '@fromcode119/core/client';
+export { IPluginHealthBuildOptions, IPluginHealthIdentity, IPluginHealthResponse } from '@fromcode119/core/client';
 export { Plugins } from '@fromcode119/core/client';
 export { PluginsFacade } from '@fromcode119/core/client';
 export { NamespacedPluginsFacade } from '@fromcode119/core/client';
@@ -122,7 +122,7 @@ export { CoreServices } from '@fromcode119/core/client';
 export { AssistantVocabularyRole } from '@fromcode119/core/client';
 export { AutocompleteOptionService } from '@fromcode119/core/client';
 export { MediaRelationService } from '@fromcode119/core/client';
-export type { IFrontendRuntimeMetadata } from '@fromcode119/core/client';
+export { IFrontendRuntimeMetadata } from '@fromcode119/core/client';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 export { SystemConstants } from '@fromcode119/core/client';
@@ -134,14 +134,14 @@ export { AccountRouteUtils } from '@fromcode119/core/client';
 // Listens to a room a plugin admitted this browser to (`context.realtime.roomToken`).
 export { RealtimeRoomClient } from '@fromcode119/core/client';
 export { StorefrontNoticeClient, StorefrontNoticeDisplay, StorefrontNoticeParam, StorefrontNoticeTone } from '@fromcode119/core/client';
-export type { IStorefrontNotice, IStorefrontNoticeOptions } from '@fromcode119/core/client';
+export { IStorefrontNotice, IStorefrontNoticeOptions } from '@fromcode119/core/client';
 export { PublicRouteConstants } from '@fromcode119/core/client';
 export { DataSourceConstants } from '@fromcode119/core/client';
 
 // ── Logging ───────────────────────────────────────────────────────────────────
 export { Logger } from '@fromcode119/core/client';
 export { LogLevel } from '@fromcode119/core/client';
-export type { ILoggerOptions } from '@fromcode119/core/client';
+export { ILoggerOptions } from '@fromcode119/core/client';
 
 // ── Configuration ─────────────────────────────────────────────────────────────
 // NOTE: ProjectPaths is server-only (uses path, fs, process.cwd()) — use
@@ -152,17 +152,17 @@ export type { ILoggerOptions } from '@fromcode119/core/client';
 
 // ── Registry & Context ────────────────────────────────────────────────────────
 export { CapabilityRegistry } from '@fromcode119/core/client';
-export type { ICapabilityMetadata } from '@fromcode119/core/client';
+export { ICapabilityMetadata } from '@fromcode119/core/client';
 // NOTE: IntegrationManager is server-only (@fromcode119/email, media, cache deps).
 // Use @fromcode119/sdk/server to access IntegrationManager in plugin server code.
 // IntegrationRegistry is server-only — see the note in `@fromcode119/core`'s client surface.
 export { PluginFrontendLayoutRegistrar, ThemeFrontendLayoutRegistrar } from '@fromcode119/core/client';
-export type { IRegisteredWidgetDefinition, IWidgetDefinitionInput, IWidgetSettingsRenderInput, IWidgetStyle } from '@fromcode119/core/client';
+export { IRegisteredWidgetDefinition, IWidgetDefinitionInput, IWidgetSettingsRenderInput, IWidgetStyle } from '@fromcode119/core/client';
 export { WidgetViewport } from '@fromcode119/core/client';
-export type { IIntegrationTypeDefinition } from '@fromcode119/core/client';
-export type { IIntegrationProviderDefinition, IIntegrationConfigField } from '@fromcode119/core/client';
-export type { IPluginApiResolver } from '@fromcode119/core/client';
-export type { IPluginDefaultPageContractIdentity, IPluginDefaultPageContract, IPluginDefaultPageContractRegistration, IRegisteredPluginDefaultPageContract, IThemeDefaultPageContractOverride, ILayoutDiagnosticEntry, ILayoutOwnerIdentity, IPluginLayoutDefinition, IPluginLayoutRegistration, IRegisteredPluginLayoutDefinition, IRegisteredThemeLayoutDisableDefinition, IRegisteredThemeLayoutReplacementDefinition, IResolvedLayout, IThemeLayoutDisableDefinition, IThemeLayoutOverrideRegistration, IThemeLayoutReplacementDefinition, IPluginFrontendLayoutRegistrarOptions, IThemeFrontendLayoutRegistrarOptions, IPluginFrontendLayoutRegistration, IThemeFrontendLayoutRegistration } from '@fromcode119/core/client';
+export { IIntegrationTypeDefinition } from '@fromcode119/core/client';
+export { IIntegrationProviderDefinition, IIntegrationConfigField } from '@fromcode119/core/client';
+export { IPluginApiResolver } from '@fromcode119/core/client';
+export { IPluginDefaultPageContractIdentity, IPluginDefaultPageContract, IPluginDefaultPageContractRegistration, IRegisteredPluginDefaultPageContract, IThemeDefaultPageContractOverride, ILayoutDiagnosticEntry, ILayoutOwnerIdentity, IPluginLayoutDefinition, IPluginLayoutRegistration, IRegisteredPluginLayoutDefinition, IRegisteredThemeLayoutDisableDefinition, IRegisteredThemeLayoutReplacementDefinition, IResolvedLayout, IThemeLayoutDisableDefinition, IThemeLayoutOverrideRegistration, IThemeLayoutReplacementDefinition, IPluginFrontendLayoutRegistrarOptions, IThemeFrontendLayoutRegistrarOptions, IPluginFrontendLayoutRegistration, IThemeFrontendLayoutRegistration } from '@fromcode119/core/client';
 // RequestContextUtils / RequestStore intentionally omitted — server-only (AsyncLocalStorage),
 // must not be bundled into client-side builds. Use @fromcode119/sdk/server.
 export { RecordVersions } from '@fromcode119/core/client';
@@ -171,25 +171,25 @@ export { RecordVersions } from '@fromcode119/core/client';
 // Enums and primitive types
 export { PluginCapability, MiddlewareStage } from '@fromcode119/core/client';
 
-export type { IAccess, ICandidateLookupOptions, IUpsertByCandidatesOptions } from '@fromcode119/core/client';
+export { IAccess, ICandidateLookupOptions, IUpsertByCandidatesOptions } from '@fromcode119/core/client';
 
 // Field/schema definitions
-export type { IField, ISettingsTab, ISettingsTabGroup, IPluginSettingsSchema } from '@fromcode119/core/client';
-export type { ICollection, ICollectionListView, ICollectionPublicContent, ICollectionPublicContentSource, ICollectionQuickEdit, ICollectionQuickEditField, ICollectionQueryInterface, IEntityAdminLayout, IEntityApiOptions, IEntityDefinition, IEntityDerivedField, IEntityField, IEntityFieldValidationError, IEntityIndex, IEntityInputAlias, IEntityParseOptions, IEntityParseResult, IEntityEnumOptions, IEntityFieldConfig, IEntityFieldsConfig } from '@fromcode119/core/client';
+export { IField, ISettingsTab, ISettingsTabGroup, IPluginSettingsSchema } from '@fromcode119/core/client';
+export { ICollection, ICollectionListView, ICollectionPublicContent, ICollectionPublicContentSource, ICollectionQuickEdit, ICollectionQuickEditField, ICollectionQueryInterface, IEntityAdminLayout, IEntityApiOptions, IEntityDefinition, IEntityDerivedField, IEntityField, IEntityFieldValidationError, IEntityIndex, IEntityInputAlias, IEntityParseOptions, IEntityParseResult, IEntityEnumOptions, IEntityFieldConfig, IEntityFieldsConfig } from '@fromcode119/core/client';
 
 // Manifest definitions
-export type { IMiddlewareConfig, IPluginManifest, IThemeManifest, IMenuItemManifest } from '@fromcode119/core/client';
-export type { IDatasourceDescriptor, IDatasourceOptionItem, IDatasourceOptionsPayload, IFilterDefinition } from '@fromcode119/core/client';
+export { IMiddlewareConfig, IPluginManifest, IThemeManifest, IMenuItemManifest } from '@fromcode119/core/client';
+export { IDatasourceDescriptor, IDatasourceOptionItem, IDatasourceOptionsPayload, IFilterDefinition } from '@fromcode119/core/client';
 
 // Plugin runtime interfaces
-export type { PluginContext, IFromcodePlugin, IAtlantisPlugin, ILoadedPlugin } from '@fromcode119/core/client';
-export type { IPersonField, IPersonFieldOption } from '@fromcode119/core/client';
-export type { IWorkspacePlanGrant } from '@fromcode119/core/client';
+export { PluginContext, IFromcodePlugin, IAtlantisPlugin, ILoadedPlugin } from '@fromcode119/core/client';
+export { IPersonField, IPersonFieldOption } from '@fromcode119/core/client';
+export { IWorkspacePlanGrant } from '@fromcode119/core/client';
 
 // ── Theme Registration & Style Variant Types ─────────────────────────────────
-export type { IThemeStyleVariant } from '@sdk/types/interfaces/theme-style-variant.interface';
-export type { IThemeRegistration } from '@sdk/types/interfaces/theme-registration.interface';
-export type { ITranslateFn } from '@sdk/types/interfaces/translate-fn.interface';
+export * from '@sdk/types/interfaces/theme-style-variant.interface';
+export * from '@sdk/types/interfaces/theme-registration.interface';
+export * from '@sdk/types/interfaces/translate-fn.interface';
 
 // Server-safe reactor primitives. `Enum` has no React dependency, so backend plugin code can
 // use it — unlike `@fromcode119/sdk/react`, which cannot load under Node (it requires CSS).
@@ -221,5 +221,5 @@ export { LocalizedField } from '@fromcode119/core/client';
 export { PublicSettings } from '@fromcode119/core/client';
 export { PluginPeerRegistration } from '@sdk/plugin-peer-registration';
 export { PersonalDataRows } from '@sdk/personal-data-rows';
-export type { IPersonalDataSubjectRef } from '@sdk/interfaces/personal-data-subject-ref.interface';
-export type { IPersonalDataRowsResult } from '@sdk/interfaces/personal-data-rows-result.interface';
+export * from '@sdk/interfaces/personal-data-subject-ref.interface';
+export * from '@sdk/interfaces/personal-data-rows-result.interface';

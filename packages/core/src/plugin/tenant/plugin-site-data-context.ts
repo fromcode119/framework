@@ -1,4 +1,4 @@
-import type { PluginContext } from '@core/plugin/plugin-context';
+import { PluginContext } from '@core/plugin/plugin-context';
 
 /**
  * The same plugin context, with everything that REGISTERS turned off.

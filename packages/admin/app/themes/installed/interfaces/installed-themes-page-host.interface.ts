@@ -1,8 +1,8 @@
 
 
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 
-import type { IInstalledThemesPageClientState } from '@/app/themes/installed/interfaces/installed-themes-page-client-state.interface';
+import { IInstalledThemesPageClientState } from '@/app/themes/installed/interfaces/installed-themes-page-client-state.interface';
 
 /** What {@link InstalledThemesPageActions} needs from the page-client to drive it, hook-free. */
 export interface IInstalledThemesPageHost {

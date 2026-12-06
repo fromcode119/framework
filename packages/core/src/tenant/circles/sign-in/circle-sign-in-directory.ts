@@ -3,7 +3,7 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { CircleSignIn } from '@core/tenant/circles/sign-in/circle-sign-in';
 import { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
-import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 
 /**
  * Whether a site shares a sign-in, and with whom. A circle shares one only while at least two of its

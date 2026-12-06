@@ -1,4 +1,4 @@
-import type { MetadataRoute } from 'next';
+import { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { ConsoleMountConstants } from '@fromcode119/core/constants/console-mount.constants';

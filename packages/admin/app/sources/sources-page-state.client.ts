@@ -4,8 +4,8 @@ import { SourceRow } from '@/app/sources/source-row';
 import { SourceListQuery } from '@/app/sources/source-list-query';
 import { SourceStatusFilter } from '@/app/sources/enums/source-status-filter.enum';
 import { SourceEditorMode } from '@/app/sources/enums/source-editor-mode.enum';
-import type { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
-import type { ListFilter } from '@/components/ui/list-toolbar/list-filter';
+import { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
+import { ListFilter } from '@/components/ui/list-toolbar/list-filter';
 
 /**
  * What the Sources screen holds and what it derives: the sources, what the list is narrowed to, which

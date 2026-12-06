@@ -11,8 +11,8 @@ export { ImportGuard } from './import-guard';
 // They belong here because arch-guard already owns the framework's boundary guards.
 export { OopGuard } from './oop-guard-rules/oop-guard';
 export { WorkspaceTypecheck } from './workspace-typecheck';
-export type { IWorkspaceAreaResult } from './interfaces/workspace-area-result.interface';
-export type { IWorkspaceSlugResult } from './interfaces/workspace-slug-result.interface';
+export * from './interfaces/workspace-area-result.interface';
+export * from './interfaces/workspace-slug-result.interface';
 export { AppTypecheck } from './app-typecheck';
 export { DialectSqlConfinementGuard } from './dialect-sql-confinement-guard';
 export { PluginRawSqlGuard } from './plugin-raw-sql-guard';

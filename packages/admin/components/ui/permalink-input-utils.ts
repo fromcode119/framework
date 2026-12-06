@@ -1,7 +1,7 @@
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { AdminUrlUtils } from '@/lib/url-utils';
-import type { IPermalinkInputProps } from '@/components/ui/interfaces/permalink-input-props.interface';
-import type { IPermalinkComputed } from '@/components/ui/interfaces/permalink-computed.interface';
+import { IPermalinkInputProps } from '@/components/ui/interfaces/permalink-input-props.interface';
+import { IPermalinkComputed } from '@/components/ui/interfaces/permalink-computed.interface';
 
 /**
  * Derives the permalink preview parts (base URL, prefix, display slug, suffix, custom/absolute

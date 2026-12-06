@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 /**
  * A plugin's request carries the caller's cookies as `req.cookies`, as the api's own routes do.

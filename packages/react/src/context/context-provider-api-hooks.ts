@@ -1,13 +1,13 @@
 import { ClientType } from '@fromcode119/core/client';
 import React from 'react';
 import { BrowserStateClient, CookieConstants, SystemApiPaths } from '@fromcode119/core/client';
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { ContextProviderConfigLoaderHooks } from '@react/context/context-provider-config-loader-hooks';
 import { ContextProviderApiUrl } from '@react/context/context-provider-api-url';
 import { ContextProviderDownload } from '@react/context/context-provider-download';
-import type { IApiDownloadOptions } from '@fromcode119/core/client';
+import { IApiDownloadOptions } from '@fromcode119/core/client';
 
 export class ContextProviderApiHooks {
   static useApiRuntime(args: {

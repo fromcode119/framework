@@ -1,4 +1,4 @@
-import type { ITranslationMap } from '@core/interfaces/translation-map.interface';
+import { ITranslationMap } from '@core/interfaces/translation-map.interface';
 import { RequestContextUtils } from '@core/context/request-context';
 
 export class I18nManager {

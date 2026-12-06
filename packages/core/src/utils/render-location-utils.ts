@@ -1,5 +1,5 @@
 import { EnvUtils } from '@core/utils/env-utils';
-import type { IRenderLocation } from '@core/utils/interfaces/render-location.interface';
+import { IRenderLocation } from '@core/utils/interfaces/render-location.interface';
 
 /**
  * Where the page being rendered lives, on either side of hydration.

@@ -1,8 +1,8 @@
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { EnvUtils } from '@core/utils/env-utils';
 import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
-import type { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
-import type { IApiPermissionCheck } from '@core/plugin/context/interfaces/api-permission-check.interface';
+import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
+import { IApiPermissionCheck } from '@core/plugin/context/interfaces/api-permission-check.interface';
 import { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 
 /**

@@ -1,4 +1,4 @@
-import type { CSSProperties, ComponentType, ReactNode } from 'react';
+import { CSSProperties, ComponentType, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ViewTranslations } from '@react/view/view-translations';
 

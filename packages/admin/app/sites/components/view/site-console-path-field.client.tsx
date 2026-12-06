@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { SiteFormValues } from '@/app/sites/site-form-values';

@@ -1,5 +1,5 @@
 import http from 'http';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FrontendWarmup } from '@core/process/frontend-warmup';
 import { PublicServerHandover } from '@core/process/public-server-handover';

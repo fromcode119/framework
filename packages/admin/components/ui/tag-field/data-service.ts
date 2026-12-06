@@ -2,8 +2,8 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminServices } from '@/lib/admin-services';
 import { TagFieldUtils } from '@/components/ui/tag-field/utils';
-import type { ITagFieldProps } from '@/components/ui/tag-field/interfaces/tag-field-props.interface';
-import type { ITagOption } from '@/components/ui/tag-field/interfaces/tag-option.interface';
+import { ITagFieldProps } from '@/components/ui/tag-field/interfaces/tag-field-props.interface';
+import { ITagOption } from '@/components/ui/tag-field/interfaces/tag-option.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

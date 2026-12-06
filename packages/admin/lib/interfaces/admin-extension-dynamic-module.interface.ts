@@ -1,4 +1,4 @@
-import type { IAdminExtensionModule } from '@/lib/interfaces/admin-extension-module.interface';
+import { IAdminExtensionModule } from '@/lib/interfaces/admin-extension-module.interface';
 
 /**
  * The shape a dynamically imported admin-extension module can arrive in.

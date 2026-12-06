@@ -9,7 +9,7 @@ import "@fromcode119/react/files/file-share.css";
 import "@fromcode119/react/widgets/plugin-widget-frame.css";
 // The one-time storefront notice (StorefrontNoticeBar) — same reason as the ones above.
 import "@fromcode119/react/storefront-notice/storefront-notice-bar.css";
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { StorefrontRuntimeGate } from "@/app/components/view/storefront-runtime-gate.client";
 import { ThemeAssetsView } from '@/components/theme-assets';

@@ -1,4 +1,4 @@
-import type { IPortableColumnTypes } from '@core/database/helpers/interfaces/portable-column-types.interface';
+import { IPortableColumnTypes } from '@core/database/helpers/interfaces/portable-column-types.interface';
 /**
  * The handful of column types that are spelled differently in each dialect.
  *

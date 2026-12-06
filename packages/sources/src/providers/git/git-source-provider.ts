@@ -1,7 +1,7 @@
 import { GitSyncService } from '@sources/providers/git/git-sync-service';
-import type { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
-import type { ISourceProviderDefinition } from '@sources/providers/interfaces/source-provider-definition.interface';
-import type { ISourceRevision } from '@sources/providers/interfaces/source-revision.interface';
+import { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
+import { ISourceProviderDefinition } from '@sources/providers/interfaces/source-provider-definition.interface';
+import { ISourceRevision } from '@sources/providers/interfaces/source-revision.interface';
 
 /**
  * Source from a git repository.

@@ -1,11 +1,11 @@
 import { BrowserStateClient } from '@core/clients/browser-state-client';
 import { CookieConstants } from '@core/constants/cookie.constants';
 
-import type { INormalizeLocaleOptions } from '@core/interfaces/normalize-locale-options.interface';
-import type { IResolveAnyStringOptions } from '@core/interfaces/resolve-any-string-options.interface';
+import { INormalizeLocaleOptions } from '@core/interfaces/normalize-locale-options.interface';
+import { IResolveAnyStringOptions } from '@core/interfaces/resolve-any-string-options.interface';
 import { EnvUtils } from '@core/utils/env-utils';
 import { LocaleTag } from '@core/utils/locale-tag';
-import type { TextDirection } from '@core/enums/text-direction.enum';
+import { TextDirection } from '@core/enums/text-direction.enum';
 
 /**
  * Utilities for locale code normalisation, localised value detection, and

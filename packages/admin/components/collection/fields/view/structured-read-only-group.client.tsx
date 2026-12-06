@@ -1,12 +1,12 @@
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { StructuredReadOnlyBlock } from '@/components/collection/fields/view/structured-read-only-block.client';
 import { StructuredReadOnlyList } from '@/components/collection/fields/view/structured-read-only-list.client';
 import { StructuredReadOnlyTable } from '@/components/collection/fields/view/structured-read-only-table.client';
 import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
-import type { IStructuredEntry } from '@/components/collection/fields/interfaces/structured-entry.interface';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredEntry } from '@/components/collection/fields/interfaces/structured-entry.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

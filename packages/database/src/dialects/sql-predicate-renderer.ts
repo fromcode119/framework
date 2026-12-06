@@ -1,7 +1,7 @@
 import { Sql } from '@database/sql/sql';
 import { WhereClauseParser } from '@database/dialects/where-clause-parser';
 import { WhereComparison } from '@database/dialects/where-comparison';
-import type { ISqlDialectHooks } from '@database/interfaces/sql-dialect-hooks.interface';
+import { ISqlDialectHooks } from '@database/interfaces/sql-dialect-hooks.interface';
 
 /**
  * Turns one WHERE description into SQL — as raw text with bound values, or as `Sql` condition fragments.

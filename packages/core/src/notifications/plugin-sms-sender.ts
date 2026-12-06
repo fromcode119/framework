@@ -1,5 +1,5 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
-import type { ISmsSender } from '@core/notifications/interfaces/sms-sender.interface';
+import { ISmsSender } from '@core/notifications/interfaces/sms-sender.interface';
 
 /**
  * A provider plugin's sender. The plugin hands over a `send(config, message)` function — not an object,

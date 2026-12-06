@@ -4,7 +4,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { InternalServiceAuth } from '@fromcode119/core';
 import { PlatformGateway } from '@cli/services/platform-gateway';

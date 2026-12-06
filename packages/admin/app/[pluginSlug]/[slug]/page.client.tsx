@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { Slot } from '@fromcode119/react';
 import { CollectionListPage } from '@/components/collection/list/view/index.client';
 import { AdminCollectionUtils } from '@/lib/collection-utils';

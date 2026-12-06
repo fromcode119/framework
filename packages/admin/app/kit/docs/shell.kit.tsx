@@ -10,7 +10,7 @@ import { SidebarSearch } from '@/app/sidebar-search.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** The console's own frame: the menu, its search, the big search and the notifications. */
 export class ShellKit {

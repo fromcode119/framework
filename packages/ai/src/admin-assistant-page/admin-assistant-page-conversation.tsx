@@ -7,7 +7,7 @@ import { WorkflowState } from '@ai/enums/workflow-state.enum';
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
-import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { AssistantProviderUtils } from '@ai/assistant-provider-utils';
 import { AdminAssistantPageUtils } from '@ai/admin-assistant-page/admin-assistant-page-utils';

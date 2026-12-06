@@ -1,4 +1,4 @@
-import type { IIntegrationStoredProfile } from '@core/integrations/interfaces/integration-stored-profile.interface';
+import { IIntegrationStoredProfile } from '@core/integrations/interfaces/integration-stored-profile.interface';
 
 export interface IIntegrationStoredProfiles {
   activeProfileId: string;

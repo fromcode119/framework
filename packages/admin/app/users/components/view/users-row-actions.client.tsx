@@ -1,11 +1,11 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IUser } from '@/app/users/interfaces/user.interface';
+import { IUser } from '@/app/users/interfaces/user.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminClass } from '@/lib/admin-class';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';

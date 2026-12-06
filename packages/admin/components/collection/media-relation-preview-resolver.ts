@@ -2,7 +2,7 @@ import { MediaPickerSourceService } from '@/components/media/media-picker-source
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { MediaRelationFieldUtils } from '@/components/collection/media-relation-field-utils';
-import type { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
+import { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
 
 /** What a stored media selection is — its file's address, name and type — for a field or a list cell to show. */
 export class MediaRelationPreviewResolver {

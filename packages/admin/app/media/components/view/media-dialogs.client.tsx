@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { PromptDialog } from '@/components/ui/view/prompt-dialog.client';
@@ -9,9 +9,9 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { MediaAssetInfoDialog } from '@/app/media/components/view/media-asset-info-dialog.client';
 import { MediaDetailsDialog } from '@/app/media/components/view/media-details-dialog.client';
 import { MediaShareDialog } from '@/app/media/components/view/media-share-dialog.client';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class MediaDialogs extends PureReactor {
   @prop declare theme: ThemeMode;

@@ -1,5 +1,5 @@
 import { NetworkAddressUtils } from '@fromcode119/core';
-import type { EdgeStop } from '@fromcode119/core';
+import { EdgeStop } from '@fromcode119/core';
 
 /**
  * Stops an address that keeps probing (Settings → Security → Edge protection → "Stop a scanner after"):

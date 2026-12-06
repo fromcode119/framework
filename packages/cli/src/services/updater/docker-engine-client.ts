@@ -1,8 +1,8 @@
 import http from 'http';
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
-import type { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
 
 /**
  * The Docker Engine API over the daemon's unix socket — the socket the updater service has mounted.

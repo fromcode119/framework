@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound, ref } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 
 /**
  * Keeps an edit page's sidebar in view while the form beside it scrolls.

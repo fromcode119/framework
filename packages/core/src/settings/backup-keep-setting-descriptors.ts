@@ -1,6 +1,6 @@
 import { SettingScope } from '@core/settings/enums/setting-scope.enum';
 import { BackupKeepMetaKeys } from '@core/constants/backup-keep-meta-keys.constants';
-import type { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
+import { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
 
 /**
  * The backup-copy rows of {@link SystemSettingDescriptors}.

@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IRecordsHubItem } from '@fromcode119/react';
+import { IRecordsHubItem } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

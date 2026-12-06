@@ -1,7 +1,7 @@
-import type { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
-import type { ISecurityUserRecord } from '@/app/users/[id]/security/interfaces/security-user-record.interface';
-import type { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
-import type { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
+import { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
+import { ISecurityUserRecord } from '@/app/users/[id]/security/interfaces/security-user-record.interface';
+import { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
+import { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
 
 export interface IUserSecurityPageClientState {
   loading: boolean;

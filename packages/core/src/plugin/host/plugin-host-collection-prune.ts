@@ -1,5 +1,5 @@
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { Logger } from '@core/logging';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { Logger } from '@core/logging';
 
 /**
  * After a plugin's process is replaced, the collections the replaced process registered and the new one

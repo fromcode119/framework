@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from 'react';
-import { ShortcodeUtils, type IRenderShortcodesPayload, type IRenderShortcodesResponse, type IShortcodeCatalogResponse } from '@fromcode119/core/client';
+import { ShortcodeUtils, IRenderShortcodesPayload, IRenderShortcodesResponse, IShortcodeCatalogResponse } from '@fromcode119/core/client';
 import { ContextHooks } from '@react/context-hooks/context-hooks';
-import type { IListShortcodesOptions } from '@react/interfaces/list-shortcodes-options.interface';
-import type { IRenderShortcodesOptions } from '@react/interfaces/render-shortcodes-options.interface';
+import { IListShortcodesOptions } from '@react/interfaces/list-shortcodes-options.interface';
+import { IRenderShortcodesOptions } from '@react/interfaces/render-shortcodes-options.interface';
 
 /**
  * Shared shortcode API wrapper so plugins do not hardcode system endpoints.

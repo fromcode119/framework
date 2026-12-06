@@ -1,6 +1,6 @@
 
-import type { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
-import type { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
+import { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
+import { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
 
 export interface IIntegrationRecord {
   key: string;

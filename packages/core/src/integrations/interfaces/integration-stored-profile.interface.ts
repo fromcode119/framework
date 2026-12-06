@@ -1,4 +1,4 @@
-import type { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
+import { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
 
 export interface IIntegrationStoredProfile {
   id: string;

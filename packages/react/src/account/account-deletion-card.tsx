@@ -1,5 +1,5 @@
 import { state, bound } from '@fromcode119/react-class-components';
-import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';

@@ -1,4 +1,4 @@
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { ThemeCssVariable } from '@core/theme/theme-css-variable';
 import { SystemConstants } from '@core/constants/system.constants';
 import { ThemeState } from '@core/theme/enums/theme-state.enum';

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { AdminClass } from '@/lib/admin-class';

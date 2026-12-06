@@ -1,10 +1,10 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { ICollectionQueryInterface } from '@core/collections/interfaces/collection-query-interface.interface';
-import type { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
-import type { IPluginDefaultPageContractMaterializationExecutionReport } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-execution-report.interface';
-import type { IPluginDefaultPageContractPageSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-page-snapshot.interface';
-import type { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
-import type { IThemeDefaultPageContractOverride } from '@core/default-page-contract/interfaces/theme-default-page-contract-override.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollectionQueryInterface } from '@core/collections/interfaces/collection-query-interface.interface';
+import { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
+import { IPluginDefaultPageContractMaterializationExecutionReport } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-execution-report.interface';
+import { IPluginDefaultPageContractPageSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-page-snapshot.interface';
+import { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
+import { IThemeDefaultPageContractOverride } from '@core/default-page-contract/interfaces/theme-default-page-contract-override.interface';
 import { BaseService } from '@core/services/base-service';
 import { CoreServices } from '@core/services/core-services';
 import { StorefrontPagesCollection } from '@core/services/default-page-contract/storefront-pages-collection';
@@ -14,7 +14,7 @@ import { PluginDefaultPageBackfillAssociationService } from '@core/services/defa
 import { PluginDefaultPageMaterializationExecutorService } from '@core/services/default-page-contract/plugin-default-page-materialization-executor-service';
 import { PluginDefaultPageAssociationStore } from '@core/services/default-page-contract/plugin-default-page-association-store';
 import { PluginDefaultPageRequiredRouteAssertion } from '@core/services/default-page-contract/plugin-default-page-required-route-assertion';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { PluginDefaultPageContractMaterializationExecutionOutcome } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-execution-outcome.enum';
 import { PluginDefaultPageContractMaterializationMode } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-mode.enum';
 import { DefaultPageContentValues } from '@core/services/default-page-contract/default-page-content-values';

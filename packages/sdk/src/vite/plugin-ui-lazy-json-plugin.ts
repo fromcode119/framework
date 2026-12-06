@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Plugin } from 'vite';
+import { Plugin } from 'vite';
 
 /**
  * Makes a server bundle read each `i18n/<locale>.json` from disk only when something reads that language.

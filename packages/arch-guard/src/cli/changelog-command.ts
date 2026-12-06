@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ChangelogDocument } from '../changelog/changelog-document';
 import { ChangelogHistory } from '../changelog/changelog-history';
-import type { IChangelogRelease } from '../changelog/interfaces/changelog-release.interface';
+import { IChangelogRelease } from '../changelog/interfaces/changelog-release.interface';
 import { ArchorCommand } from './arch-guard-command';
 import { FrameworkRoot } from './framework-root';
 import { GuardScope } from './guard-scope';

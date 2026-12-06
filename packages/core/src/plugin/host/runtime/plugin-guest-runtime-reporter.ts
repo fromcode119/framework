@@ -1,5 +1,5 @@
-import type { PluginGuestRegistrar } from '@core/plugin/host/registrations/plugin-guest-registrar';
-import type { IPluginGuestRuntimeReport } from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
+import { PluginGuestRegistrar } from '@core/plugin/host/registrations/plugin-guest-registrar';
+import { IPluginGuestRuntimeReport } from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
 import { PluginHostProtocol } from '@core/plugin/host/protocol/plugin-host-protocol';
 
 /** Answers the api's `runtime` request from inside the plugin process. */

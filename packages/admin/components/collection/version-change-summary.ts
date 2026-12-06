@@ -1,5 +1,5 @@
 import { CoercionUtils } from '@fromcode119/core/client';
-import type { IVersionFieldChange } from '@/components/collection/interfaces/version-field-change.interface';
+import { IVersionFieldChange } from '@/components/collection/interfaces/version-field-change.interface';
 
 /**
  * What changed between two versions of a record.

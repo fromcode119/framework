@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import { PluginsFacade, SdkClient } from '@fromcode119/core/client';
-import type { IPluginApiSubscription } from '@react/interfaces/plugin-api-subscription.interface';
+import { IPluginApiSubscription } from '@react/interfaces/plugin-api-subscription.interface';
 
 export class ContextHooksSdkService {
   static useApi(api: any) { // eslint-disable-line @typescript-eslint/no-explicit-any

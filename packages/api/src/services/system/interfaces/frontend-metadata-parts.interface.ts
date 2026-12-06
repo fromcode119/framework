@@ -2,7 +2,7 @@
  * The parts of `/system/frontend` that are the SITE's, not the caller's: the same for every visitor of
  * one site at one content revision, and the expensive part of the answer.
  */
-import type { SiteIcon } from '@fromcode119/core';
+import { SiteIcon } from '@fromcode119/core';
 
 export interface IFrontendMetadataParts {
   adminMetadata: any;

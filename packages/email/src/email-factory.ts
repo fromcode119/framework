@@ -1,6 +1,6 @@
-import type { IEmailDriver } from '@email/interfaces/email-driver.interface';
+import { IEmailDriver } from '@email/interfaces/email-driver.interface';
 
-import type { IEmailDriverCreator } from '@email/interfaces/email-driver-creator.interface';
+import { IEmailDriverCreator } from '@email/interfaces/email-driver-creator.interface';
 
 export class EmailFactory {
   private static drivers: Map<string, IEmailDriverCreator> = new Map();

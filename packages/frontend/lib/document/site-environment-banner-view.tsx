@@ -1,5 +1,5 @@
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 /**
  * Says out loud that this site sends nothing, to everyone looking at it.

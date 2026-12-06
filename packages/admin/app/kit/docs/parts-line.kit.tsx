@@ -1,6 +1,6 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { PartsLine } from '@/components/ui/view/parts-line.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** PartsLine: a whole told as its parts on one quiet line. */
 export class PartsLineKit {

@@ -9,11 +9,11 @@ import { ComplexityTier } from '@ai/api/forge/enums/complexity-tier.enum';
  */
 
 import { StepType } from '@ai/api/forge/enums/step-type.enum';
-import type { IAlternativeOption } from '@ai/api/forge/interfaces/alternative-option.interface';
-import type { IReasoningStep } from '@ai/api/forge/interfaces/reasoning-step.interface';
-import type { IRecoveryAttempt } from '@ai/api/forge/interfaces/recovery-attempt.interface';
-import type { IErrorRecovery } from '@ai/api/forge/interfaces/error-recovery.interface';
-import type { IReasoningReport } from '@ai/api/forge/interfaces/reasoning-report.interface';
+import { IAlternativeOption } from '@ai/api/forge/interfaces/alternative-option.interface';
+import { IReasoningStep } from '@ai/api/forge/interfaces/reasoning-step.interface';
+import { IRecoveryAttempt } from '@ai/api/forge/interfaces/recovery-attempt.interface';
+import { IErrorRecovery } from '@ai/api/forge/interfaces/error-recovery.interface';
+import { IReasoningReport } from '@ai/api/forge/interfaces/reasoning-report.interface';
 
 export class ReasoningChainTracker {
   private steps: IReasoningStep[] = [];

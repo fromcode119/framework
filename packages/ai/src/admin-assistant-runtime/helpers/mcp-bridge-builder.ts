@@ -1,6 +1,6 @@
 import { McpBridgeFactory } from '@fromcode119/mcp';
-import type { IMcpBridge } from '@fromcode119/mcp';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IMcpBridge } from '@fromcode119/mcp';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { McpContentTools } from '@ai/admin-assistant-runtime/helpers/mcp-content-tools';
 import { McpVersionTools } from '@ai/admin-assistant-runtime/helpers/mcp-version-tools';
 import { McpMiscTools } from '@ai/admin-assistant-runtime/helpers/mcp-misc-tools';

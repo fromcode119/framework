@@ -5,7 +5,7 @@ import * as path from 'path';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginIsolationSettings } from '@core/plugin/host/plugin-isolation-settings';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * A HOT install/update (isolated plugin, `reloadHost` swaps its process in place with no api

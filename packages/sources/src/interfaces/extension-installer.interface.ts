@@ -1,4 +1,4 @@
-import type { ExtensionScope } from '@fromcode119/core';
+import { ExtensionScope } from '@fromcode119/core';
 
 /**
  * Installing what a build produced.

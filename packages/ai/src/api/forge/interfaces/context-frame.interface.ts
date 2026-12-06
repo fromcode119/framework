@@ -1,5 +1,5 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { MessageImportance } from '@ai/api/forge/enums/message-importance.enum';
+import { MessageImportance } from '@ai/api/forge/enums/message-importance.enum';
 
 export interface IContextFrame {
   messageId: string;

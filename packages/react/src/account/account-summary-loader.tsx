@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountSummaryStore } from '@react/account/account-summary-store';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
-import type { IAccountSummaries } from '@react/account/interfaces/account-summaries.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { IAccountSummaries } from '@react/account/interfaces/account-summaries.interface';
 
 /**
  * Fills {@link AccountSummaryStore} once per account page. Every `account.overview.stats` contributor

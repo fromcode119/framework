@@ -1,6 +1,6 @@
-import type { IAccountAuthGateState } from '@react/account/interfaces/account-auth-gate-state.interface';
+import { IAccountAuthGateState } from '@react/account/interfaces/account-auth-gate-state.interface';
 import { AuthGateState } from '@react/account/enums/auth-gate-state.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Platform, prop, state } from '@fromcode119/react-class-components';
 import { RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';

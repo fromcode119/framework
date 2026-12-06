@@ -1,7 +1,7 @@
 import { MetaContextProxy } from '@core/plugin/context/meta';
 import { SigningSecretService } from '@core/security/signing-secret-service';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginContextSigning } from '@core/plugin/interfaces/plugin-context-signing.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginContextSigning } from '@core/plugin/interfaces/plugin-context-signing.interface';
 
 /**
  * `context.signing` — see {@link IPluginContextSigning}.

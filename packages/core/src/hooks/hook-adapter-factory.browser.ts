@@ -1,7 +1,7 @@
 // Light-weight HookAdapterFactory for the browser
 import { IHookMessagingAdapter } from '@core/hooks/interfaces/hook-messaging-adapter.interface';
 import { LocalHookAdapter } from '@core/hooks/adapters/local-hook-adapter';
-import type { IHookAdapterCreator } from '@core/hooks/interfaces/hook-adapter-creator.interface';
+import { IHookAdapterCreator } from '@core/hooks/interfaces/hook-adapter-creator.interface';
 
 export class HookAdapterFactory {
   private static registry: Map<string, IHookAdapterCreator> = new Map();

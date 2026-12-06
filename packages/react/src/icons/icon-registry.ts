@@ -1,5 +1,5 @@
 import { RuntimeRegistryAccess } from '@fromcode119/core/client';
-import type { ComponentType } from 'react';
+import { ComponentType } from 'react';
 import { LucideLazyLoader } from '@react/icons/lucide-lazy-loader';
 
 /**

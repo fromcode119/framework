@@ -1,17 +1,17 @@
-import type { IRowProtection } from '@database/interfaces/row-protection.interface';
-import type { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
-import type { IIndexColumn } from '@database/interfaces/index-column.interface';
-import type { IIndexCondition } from '@database/interfaces/index-condition.interface';
-import type { DatabaseRolePlan } from '@database/roles/database-role-plan';
-import type { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
-import type { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
-import type { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
-import type { IColumnStats } from '@database/interfaces/column-stats.interface';
-import type { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
-import type { IJsonRows } from '@database/interfaces/json-rows.interface';
+import { IRowProtection } from '@database/interfaces/row-protection.interface';
+import { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { IIndexColumn } from '@database/interfaces/index-column.interface';
+import { IIndexCondition } from '@database/interfaces/index-condition.interface';
+import { DatabaseRolePlan } from '@database/roles/database-role-plan';
+import { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
+import { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
+import { IColumnStats } from '@database/interfaces/column-stats.interface';
+import { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
+import { IJsonRows } from '@database/interfaces/json-rows.interface';
 
 /**
  * Interface representing a database manager: high-level CRUD operations, and statements built with

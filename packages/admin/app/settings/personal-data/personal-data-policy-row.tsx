@@ -1,11 +1,11 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { PersonalDataPolicyClient } from '@/lib/settings/personal-data-policy-client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Select } from '@/components/ui/view/select.client';
 import { Input } from '@/components/ui/view/input.client';
-import type { IPersonalDataPolicyChoice } from '@/app/settings/personal-data/interfaces/personal-data-policy-choice.interface';
-import type { IPersonalDataPolicyDataset } from '@/app/settings/personal-data/interfaces/personal-data-policy-dataset.interface';
+import { IPersonalDataPolicyChoice } from '@/app/settings/personal-data/interfaces/personal-data-policy-choice.interface';
+import { IPersonalDataPolicyDataset } from '@/app/settings/personal-data/interfaces/personal-data-policy-dataset.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { SlotsContext } from '@react/context/slots-context';
 import { AccountOverviewContent } from '@react/account/overview-content';
-import type { AccountSection } from '@react/account/account-section';
-import type { IAccountSectionNavigate } from '@react/account/interfaces/account-section-navigate.interface';
+import { AccountSection } from '@react/account/account-section';
+import { IAccountSectionNavigate } from '@react/account/interfaces/account-section-navigate.interface';
 
 /**
  * Framework Overview/landing section for the AccountShell. The framework names NO plugin here:

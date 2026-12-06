@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { AggregateFunction, DatabaseFactory, SortDirection } from '@fromcode119/database';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { DeclaredIndexEnsurer } from '@core/database/declared-index-ensurer';
 import { EntitySchemaPlanService } from '@core/database/entity-schema-plan-service';
 import { SchemaManager } from '@core/database/schema-manager';
 import { TenantMode } from '@core/tenant/tenant-mode';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 
 /**
  * Declared indexes against a real Postgres, FORCE row-level security included.

@@ -1,4 +1,4 @@
-import type { IChangelogRelease } from './interfaces/changelog-release.interface';
+import { IChangelogRelease } from './interfaces/changelog-release.interface';
 
 /**
  * Renders `CHANGELOG.md` from the release history — Keep a Changelog, newest first, one section per version.

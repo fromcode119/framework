@@ -1,6 +1,6 @@
-import type { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
-import type { IMonitoringTarget } from '@core/monitoring/interfaces/monitoring-target.interface';
-import type { MonitoringChange } from '@core/monitoring/enums/monitoring-change.enum';
+import { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
+import { IMonitoringTarget } from '@core/monitoring/interfaces/monitoring-target.interface';
+import { MonitoringChange } from '@core/monitoring/enums/monitoring-change.enum';
 
 /**
  * What a `monitoring` integration provider can do. Both halves are optional: the built-in email

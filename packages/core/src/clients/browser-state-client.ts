@@ -1,4 +1,4 @@
-import type { IBrowserCookieOptions } from '@core/clients/interfaces/browser-cookie-options.interface';
+import { IBrowserCookieOptions } from '@core/clients/interfaces/browser-cookie-options.interface';
 import { EnvUtils } from '@core/utils/env-utils';
 import { RenderLocationUtils } from '@core/utils/render-location-utils';
 

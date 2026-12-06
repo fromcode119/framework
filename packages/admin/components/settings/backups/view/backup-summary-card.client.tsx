@@ -1,13 +1,13 @@
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Badge } from '@/components/ui/view/badge.client';
 import { StatCard } from '@/components/ui/view/stat-card.client';
 import { Columns } from '@/components/ui/view/columns.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { prop } from '@fromcode119/react-class-components';
-import type { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
-import type { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
+import { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
+import { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
 import { SystemBackupPageUtils } from '@/components/settings/backups/system-backup-page-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

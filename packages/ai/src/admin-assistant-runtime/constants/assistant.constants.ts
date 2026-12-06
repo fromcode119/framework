@@ -1,5 +1,5 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 
 export class AssistantConstants {
   static readonly VALID_HISTORY_ROLES = new Set<IAssistantMessage['role']>(AssistantRole.values() as AssistantRole[]);

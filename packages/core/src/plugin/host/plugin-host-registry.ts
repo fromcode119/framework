@@ -6,7 +6,7 @@ import { PluginIsolationIdentityService } from '@core/plugin/host/plugin-isolati
 import { PluginIsolationSettings } from '@core/plugin/host/plugin-isolation-settings';
 import { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
 import { SpawnerClient } from '@core/process/spawner-client';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ExtensionHostPool } from '@core/process/extension-host/extension-host-pool';
 
 /**

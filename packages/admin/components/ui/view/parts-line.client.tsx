@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
-import type { IPartsLinePart } from '@/components/ui/interfaces/parts-line-part.interface';
+import { IPartsLinePart } from '@/components/ui/interfaces/parts-line-part.interface';
 
 /**
  * A whole told as its parts on one quiet line, under the thing it describes: each part named, with an

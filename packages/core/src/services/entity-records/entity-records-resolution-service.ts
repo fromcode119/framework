@@ -1,12 +1,12 @@
-import type { PluginEntityRecordsRegistryService } from '@core/services/entity-records/plugin-entity-records-registry-service';
+import { PluginEntityRecordsRegistryService } from '@core/services/entity-records/plugin-entity-records-registry-service';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { RequestContextUtils } from '@core/context/request-context';
-import type { IEntityRecordGroup } from '@core/services/entity-records/interfaces/entity-record-group.interface';
-import type { IEntityRecordAction } from '@core/services/entity-records/interfaces/entity-record-action.interface';
-import type { IEntityRecordItem } from '@core/services/entity-records/interfaces/entity-record-item.interface';
-import type { IEntityRecordRef } from '@core/services/entity-records/interfaces/entity-record-ref.interface';
-import type { IEntityRecordsResult } from '@core/services/entity-records/interfaces/entity-records-result.interface';
-import type { IEntityRecordSubject } from '@core/services/entity-records/interfaces/entity-record-subject.interface';
+import { IEntityRecordGroup } from '@core/services/entity-records/interfaces/entity-record-group.interface';
+import { IEntityRecordAction } from '@core/services/entity-records/interfaces/entity-record-action.interface';
+import { IEntityRecordItem } from '@core/services/entity-records/interfaces/entity-record-item.interface';
+import { IEntityRecordRef } from '@core/services/entity-records/interfaces/entity-record-ref.interface';
+import { IEntityRecordsResult } from '@core/services/entity-records/interfaces/entity-records-result.interface';
+import { IEntityRecordSubject } from '@core/services/entity-records/interfaces/entity-record-subject.interface';
 
 /**
  * Runs the registered entity-record providers a reference is ALLOWED to reach, and aggregates their

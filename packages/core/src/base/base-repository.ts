@@ -1,5 +1,5 @@
 import { SortOrder } from '@core/enums/sort-order.enum';
-import type { PluginContext } from '@core/plugin/plugin-context';
+import { PluginContext } from '@core/plugin/plugin-context';
 import { NumberUtils } from '@core/utils/number-utils';
 
 /**

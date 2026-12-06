@@ -2,7 +2,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { IconNode } from 'lucide-react';
+import { IconNode } from 'lucide-react';
 import { Loader2, Music2, Phone } from 'lucide-react';
 import { LucideLazyLoader } from '@fromcode119/react/icons/lucide-lazy-loader';
 import { LucideIconWarmup } from '@/runtime/lucide-icon-warmup';

@@ -1,5 +1,5 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';

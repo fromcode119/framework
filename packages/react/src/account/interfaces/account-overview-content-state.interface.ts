@@ -1,4 +1,4 @@
-import type { IAccountOverviewStat } from '@react/account/interfaces/account-overview-stat.interface';
+import { IAccountOverviewStat } from '@react/account/interfaces/account-overview-stat.interface';
 
 export interface IAccountOverviewContentState {
   loading: boolean;

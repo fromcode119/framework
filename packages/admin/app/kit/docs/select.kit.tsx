@@ -1,7 +1,7 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { Select } from '@/components/ui/view/select.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class SelectKit {
   private static readonly OPTIONS = [{ label: KitCopy.t('docs.select.draft'), value: 'draft' }, { label: KitCopy.t('docs.select.published'), value: 'published' }, { label: KitCopy.t('docs.select.archived'), value: 'archived' }];

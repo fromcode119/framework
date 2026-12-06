@@ -1,5 +1,5 @@
 import express from 'express';
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 /**
  * Where plugins' API routes live: one express Router PER PLUGIN, reached by the request's first path

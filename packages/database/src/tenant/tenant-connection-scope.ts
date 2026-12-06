@@ -1,11 +1,11 @@
 import { AsyncLocalStorage } from 'async_hooks';
-import type { Pool, PoolClient } from 'pg';
+import { Pool, PoolClient } from 'pg';
 import { PostgresTenantSession } from '@database/dialects/postgres/tenant/tenant-session';
 import { PlatformPool } from '@database/tenant/platform-pool';
 import { TenantScopeStore } from '@database/tenant/tenant-scope-store';
 import { LazyTenantClient } from '@database/tenant/lazy-tenant-client';
 import { OneShotTenantClient } from '@database/tenant/one-shot-tenant-client';
-import type { TenantClientParking } from '@database/tenant/tenant-client-parking';
+import { TenantClientParking } from '@database/tenant/tenant-client-parking';
 
 /**
  * Holds ONE pooled client for the duration of a request, with `app.tenant_id` set on it.

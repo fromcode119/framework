@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import type { MouseEvent, ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { DataTableCard } from '@/components/ui/view/data-table-card.client';

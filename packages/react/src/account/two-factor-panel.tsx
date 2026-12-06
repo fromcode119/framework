@@ -1,6 +1,6 @@
 import { state } from '@fromcode119/react-class-components';
-import type { IAccountTwoFactorPanelState } from '@react/account/interfaces/account-two-factor-panel-state.interface';
-import type { ReactNode } from 'react';
+import { IAccountTwoFactorPanelState } from '@react/account/interfaces/account-two-factor-panel-state.interface';
+import { ReactNode } from 'react';
 import { RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';

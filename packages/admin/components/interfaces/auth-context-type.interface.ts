@@ -1,4 +1,4 @@
-import type { IUser } from '@/components/interfaces/user.interface';
+import { IUser } from '@/components/interfaces/user.interface';
 
 /**
  * The value published on the auth context by `AuthProviderView` — mirrors its provider literal

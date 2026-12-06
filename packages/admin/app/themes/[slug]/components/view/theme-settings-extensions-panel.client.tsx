@@ -1,5 +1,5 @@
 import { ThemeConfigFieldType } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/view/switch.client';
 import { StructuredReadOnlyField } from '@/components/collection/fields/view/structured-read-only-field.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { UiFieldUtils } from '@/lib/ui';
-import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
+import { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
 import { ThemeSettingsRenderModel } from '@/app/themes/[slug]/components/view/theme-settings-render-model.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Input } from '@/components/ui/view/input.client';

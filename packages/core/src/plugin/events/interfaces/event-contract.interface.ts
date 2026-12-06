@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import { z } from 'zod';
 
 /** What an event promises its listeners: a name, an optional version, and the shape of its payload. */
 export interface IEventContract {

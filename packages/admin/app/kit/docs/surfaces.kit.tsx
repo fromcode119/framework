@@ -19,7 +19,7 @@ import { Switch } from '@/components/ui/view/switch.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class SurfacesKit {
   private static readonly ROWS = [

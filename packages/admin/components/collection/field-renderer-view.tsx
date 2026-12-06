@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { FieldRendererUtils } from '@/components/collection/field-renderer-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { FieldRendererHeader } from '@/components/collection/field-renderer-header';

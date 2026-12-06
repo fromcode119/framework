@@ -1,7 +1,7 @@
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
 import { IDatabaseManager } from '@fromcode119/database';
-import type { ICoreExtensionState } from '@core/extensions/interfaces/core-extension-state.interface';
+import { ICoreExtensionState } from '@core/extensions/interfaces/core-extension-state.interface';
 
 /**
  * CoreExtensionStateStore

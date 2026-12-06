@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { prop, state, ref, bound } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
 import { RecordPartPlace } from '@/components/collection/edit/enums/record-part-place.enum';

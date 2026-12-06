@@ -1,5 +1,5 @@
 import { use } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ContextHooks } from '@fromcode119/react';
 import { Bridge, prop } from '@fromcode119/react-class-components';
@@ -13,7 +13,7 @@ import { AdminAppearanceConstants } from '@/lib/appearance/constants/admin-appea
 import { AdminPageRegistry } from '@/lib/appearance/admin-page-registry';
 import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
-import type { ICollectionListPageValues } from '@/components/collection/list/interfaces/collection-list-page-values.interface';
+import { ICollectionListPageValues } from '@/components/collection/list/interfaces/collection-list-page-values.interface';
 
 /**
  * Hook→class bridge: the ONLY place the irreducible Next.js App Router hooks

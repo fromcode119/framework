@@ -1,10 +1,10 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { RequestContextUtils } from '@core/context/request-context';
-import type { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
-import type { IPendingSchemaDrop } from '@core/database/interfaces/pending-schema-drop.interface';
+import { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
+import { IPendingSchemaDrop } from '@core/database/interfaces/pending-schema-drop.interface';
 import { PendingSchemaDropStore } from '@core/database/pending-schema-drop-store';
 
 /**

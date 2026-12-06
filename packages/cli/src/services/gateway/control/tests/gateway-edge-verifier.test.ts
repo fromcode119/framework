@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type tls from 'tls';
+import tls from 'tls';
 import { GatewayEdgeVerifier } from '@cli/services/gateway/control/gateway-edge-verifier';
-import type { GatewayControlApi } from '@cli/services/gateway/control/gateway-control-api';
+import { GatewayControlApi } from '@cli/services/gateway/control/gateway-control-api';
 
 /** The live revocation check: kept briefly when yes, never when no, and the identity must match. */
 describe('GatewayEdgeVerifier', () => {

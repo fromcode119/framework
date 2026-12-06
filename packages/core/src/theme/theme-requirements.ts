@@ -1,5 +1,5 @@
 import { PlatformFeature } from '@core/theme/enums/platform-feature.enum';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 
 /**
  * Whether this platform can run a theme, from what the theme says it needs.

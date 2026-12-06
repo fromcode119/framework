@@ -3,7 +3,7 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { ScopedAccount } from '@core/tenant/accounts/scoped-account';
 import { TenantMembership } from '@core/tenant/tenant-membership';
 import { TenantMembershipService } from '@core/tenant/tenant-membership-service';
-import type { AccountScopeMove } from '@core/tenant/accounts/account-scope-move';
+import { AccountScopeMove } from '@core/tenant/accounts/account-scope-move';
 
 /** Reads and writes accounts' scopes, on an unbound (owner) connection: it has to see every account. */
 export class AccountScopeStore {

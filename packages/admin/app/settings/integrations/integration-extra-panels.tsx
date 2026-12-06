@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { McpRemoteAccessPanel } from '@/app/settings/integrations/mcp/components/view/mcp-remote-access-panel.client';
 import { McpTokensPanel } from '@/app/settings/integrations/mcp/components/view/mcp-tokens-panel.client';
 import { EmailPlatformSenderPanel } from '@/app/settings/integrations/email/components/view/email-platform-sender-panel.client';

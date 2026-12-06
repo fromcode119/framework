@@ -1,7 +1,7 @@
-import { ThemeSettingType, type ThemeMode } from '@fromcode119/core/client';
-import type { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
-import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
+import { ThemeSettingType, ThemeMode } from '@fromcode119/core/client';
+import { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
 import { ThemeLocalizedText } from '@/lib/theme-localized-text';
 import { ThemeVariableControl } from '@/lib/theme-variable-control';
 import { ThemePreviewUtils } from '@/lib/theme-preview-utils';

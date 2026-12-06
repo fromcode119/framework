@@ -1,6 +1,6 @@
 import { ClientType } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
-import type { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
+import { ReactNode } from 'react';
+import { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
 
 /** Props for the public PluginsProvider. */
 export interface IPluginsProviderProps {

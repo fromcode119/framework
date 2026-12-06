@@ -122,7 +122,7 @@ module.exports = { ${className} };
     // array of slot names, read directly off the class — there is no self-registration block to write,
     // the SDK's generated entry does that by gluing `import.meta.glob` to `PluginUiRegistrar.register`.
     const dashboardWidget = `
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PluginComponent } from '@fromcode119/sdk/react';
 
 /** Admin dashboard widget for ${pluginName}. Registers into this plugin's own admin dashboard slot. */
@@ -162,7 +162,7 @@ export class DashboardWidget extends PluginComponent {
     // the frontend. `PluginDefaultStyle` delivers the plugin's own default look identically on the
     // server render and in the browser, so the banner never reflows once its stylesheet mounts.
     const banner = `
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PluginComponent, PluginDefaultStyle } from '@fromcode119/sdk/react';
 import bannerCss from '@plugin/src/ui/banner.storefront.css';
 

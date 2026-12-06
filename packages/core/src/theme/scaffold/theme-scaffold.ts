@@ -1,7 +1,7 @@
 import { ThemeScaffoldLayoutFiles } from '@core/theme/scaffold/theme-scaffold-layout-files';
 import { ThemeScaffoldProjectFiles } from '@core/theme/scaffold/theme-scaffold-project-files';
 import { ThemeScaffoldStyleFiles } from '@core/theme/scaffold/theme-scaffold-style-files';
-import type { IThemeScaffoldInput } from '@core/theme/scaffold/interfaces/theme-scaffold-input.interface';
+import { IThemeScaffoldInput } from '@core/theme/scaffold/interfaces/theme-scaffold-input.interface';
 
 /**
  * The files a new theme starts with: a theme that builds, boots and renders a page inside the layouts

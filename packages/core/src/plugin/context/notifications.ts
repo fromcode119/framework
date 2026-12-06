@@ -1,8 +1,8 @@
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { TenantMembership } from '@core/tenant/tenant-membership';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { RequestContextUtils } from '@core/context/request-context';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { RolesContextProxy } from '@core/plugin/context/roles';
 import { SystemConstants } from '@core/constants/system.constants';
 import { MetaContextProxy } from '@core/plugin/context/meta';

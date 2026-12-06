@@ -7,15 +7,15 @@ import { AgentRole } from '@ai/api/forge/enums/agent-role.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 /** Orchestrator intent handlers. Extracted from orchestrator.ts to reduce file size (AGENTS.md compliance). */
 
-import type { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
-import type { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
+import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { ClarificationBuilder } from '@ai/admin-assistant-runtime/runtime/clarification';
 import { ActionBuilder } from '@ai/admin-assistant-runtime/runtime/action-builder';
 import { HomepagePlanner } from '@ai/admin-assistant-runtime/runtime/planner';
 import { RetrievalRunner } from '@ai/admin-assistant-runtime/runtime/retrieval';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
-import type { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
-import type { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
+import { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
 import { ResponseBuilder } from '@ai/admin-assistant-runtime/runtime/response';
 import { OrchestratorActionUtils } from '@ai/admin-assistant-runtime/runtime/orchestrator-action-utils';
 import { RuntimeIntentKind } from '@ai/admin-assistant-runtime/runtime/enums/runtime-intent-kind.enum';

@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { TenantColumnPreparer, TenantMode, TenantTableCatalog, TenantTableDescriptor } from '@fromcode119/core';
 
 /** The tables a site's rows live in — for an import, an export, a delete, and an adoption. */

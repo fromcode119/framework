@@ -1,8 +1,8 @@
 import { ExtensionScope } from '@fromcode119/core';
 import { BuildErrorRedactionService } from '@sources/packaging/build-error-redaction-service';
 import { Logger } from '@fromcode119/core';
-import type { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
-import type { IExtensionInstaller } from '@sources/interfaces/extension-installer.interface';
+import { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
+import { IExtensionInstaller } from '@sources/interfaces/extension-installer.interface';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 
 /**

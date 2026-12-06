@@ -1,4 +1,4 @@
-import type { IAdminSecondaryPanelNormalizedItem } from '@core/plugin/services/interfaces/admin-secondary-panel-normalized-item.interface';
+import { IAdminSecondaryPanelNormalizedItem } from '@core/plugin/services/interfaces/admin-secondary-panel-normalized-item.interface';
 
 export class AdminSecondaryPanelPrecedenceService {
   apply(items: IAdminSecondaryPanelNormalizedItem[]): IAdminSecondaryPanelNormalizedItem[] {

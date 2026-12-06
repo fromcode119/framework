@@ -1,2 +1,2 @@
 export { PluginFrontendLayoutRegistrar, ThemeFrontendLayoutRegistrar } from '@fromcode119/core/client';
-export type { IPluginFrontendLayoutRegistrarOptions, IPluginFrontendLayoutRegistration, IThemeFrontendLayoutRegistrarOptions, IThemeFrontendLayoutRegistration } from '@fromcode119/core/client';
+export { IPluginFrontendLayoutRegistrarOptions, IPluginFrontendLayoutRegistration, IThemeFrontendLayoutRegistrarOptions, IThemeFrontendLayoutRegistration } from '@fromcode119/core/client';

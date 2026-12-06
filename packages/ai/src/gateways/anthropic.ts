@@ -1,6 +1,6 @@
 import { UrlUtils } from '@fromcode119/core/client';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
-import type { IAnthropicConfig } from '@ai/gateways/interfaces/anthropic-config.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IAnthropicConfig } from '@ai/gateways/interfaces/anthropic-config.interface';
 
 export class AnthropicGateway {
   static normalizeAnthropicConfig(input: Record<string, any>): IAnthropicConfig {

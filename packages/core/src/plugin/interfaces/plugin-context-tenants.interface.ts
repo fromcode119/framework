@@ -1,4 +1,4 @@
-import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 
 /**
  * The `context.tenants` surface of {@link PluginContext}.

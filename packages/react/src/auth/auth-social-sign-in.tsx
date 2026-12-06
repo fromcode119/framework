@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
 import { ApiPathUtils, RuntimeBridge, SystemApiPaths } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialProvider } from '@react/auth/auth-social-provider';
-import type { IAuthSocialSignInState } from '@react/auth/interfaces/auth-social-sign-in-state.interface';
+import { IAuthSocialSignInState } from '@react/auth/interfaces/auth-social-sign-in-state.interface';
 
 /**
  * "Continue with Google / Microsoft / GitHub": one link per provider the site has switched on and

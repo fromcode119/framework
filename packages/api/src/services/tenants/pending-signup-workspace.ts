@@ -1,9 +1,9 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants } from '@fromcode119/core';
-import type { PluginManager } from '@fromcode119/core';
+import { PluginManager } from '@fromcode119/core';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
-import type { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
-import type { IPendingWorkspaceStore } from '@api/services/tenants/interfaces/pending-workspace-store.interface';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { IPendingWorkspaceStore } from '@api/services/tenants/interfaces/pending-workspace-store.interface';
 
 /**
  * The workspace a sign-up owes its account, from the moment the form is sent until it exists.

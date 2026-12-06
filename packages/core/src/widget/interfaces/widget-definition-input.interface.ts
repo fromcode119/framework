@@ -1,5 +1,5 @@
-import type { ComponentType } from 'react';
-import type { IWidgetSettingsRenderInput } from '@core/widget/interfaces/widget-settings-render-input.interface';
+import { ComponentType } from 'react';
+import { IWidgetSettingsRenderInput } from '@core/widget/interfaces/widget-settings-render-input.interface';
 
 export interface IWidgetDefinitionInput <TData extends Record<string, unknown> = Record<string, unknown>> {
   description?: string;

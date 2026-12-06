@@ -1,4 +1,4 @@
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
 import { RuntimeRegistryAccess } from '@fromcode119/core/client';
 
 export class AdminExportSourceBuilder {

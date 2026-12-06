@@ -1,4 +1,4 @@
-import type { IAddressDb } from '@core/plugin/services/interfaces/address-db.interface';
+import { IAddressDb } from '@core/plugin/services/interfaces/address-db.interface';
 import { NamingStrategy } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 

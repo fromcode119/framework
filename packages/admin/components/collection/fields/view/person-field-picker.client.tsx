@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { Select } from '@/components/ui/view/select.client';
 import { AdminLink } from '@/components/view/admin-link.client';
@@ -7,7 +7,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PersonFieldWords } from '@/app/users/people/fields/person-field-words';
-import type { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
+import { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
 
 /**
  * Built-in picker of one of the site's person fields (People → Person fields). A plugin field that means

@@ -7,7 +7,7 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { UpdateNoteTone } from '@/app/settings/updates/update-note-tone';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, prop, state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Switch } from '@/components/ui/view/switch.client';

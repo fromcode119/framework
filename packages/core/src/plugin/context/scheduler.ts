@@ -1,6 +1,6 @@
 import { ScheduleType } from '@fromcode119/scheduler';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { PluginScheduledTenantRun } from '@core/plugin/tenant/plugin-scheduled-tenant-run';
 

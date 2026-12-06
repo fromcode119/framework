@@ -8,7 +8,7 @@ import { AccountEmailConfirmation } from '@api/services/account-email-confirmati
 import { RoleGrantError } from '@api/services/role-grant-error';
 import { RoleScopeError } from '@api/services/role-scope-error';
 import { PlatformAccessResolver } from '@api/services/request/platform-access-resolver';
-import type { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
+import { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 
 export class SystemUserController {
   readonly seats: SystemPlatformSeatController;

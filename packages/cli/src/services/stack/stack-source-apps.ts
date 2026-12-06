@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { parse } from 'yaml';
-import type { IStackSourceApp } from '@cli/services/stack/interfaces/stack-source-app.interface';
+import { IStackSourceApp } from '@cli/services/stack/interfaces/stack-source-app.interface';
 
 /**
  * How a Next app runs from the worktree's SOURCE, taken from the framework's own dev overlay.

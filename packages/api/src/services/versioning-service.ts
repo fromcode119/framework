@@ -1,6 +1,6 @@
 import { IDatabaseManager, NamingStrategy, Schema } from '@fromcode119/database';
 import { Logger, RecordVersions, VersionChangeSummary } from '@fromcode119/core';
-import { type ICollection, FieldType, SystemConstants } from '@fromcode119/core';
+import { ICollection, FieldType, SystemConstants } from '@fromcode119/core';
 
 export class VersioningService {
   private logger = new Logger({ namespace: 'versioning' });

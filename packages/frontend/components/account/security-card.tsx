@@ -1,5 +1,5 @@
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { Reactor, prop } from '@fromcode119/react-class-components';
 

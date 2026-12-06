@@ -3,13 +3,13 @@ import { RuntimeModuleKind } from '@core/plugin/services/enums/runtime-module-ki
 import { FieldType } from '@core/enums/field-type.enum';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 
-import type { IMenuItemManifest } from '@core/interfaces/menu-item-manifest.interface';
-import type { ISecondaryPanelManifest } from '@core/interfaces/secondary-panel-manifest.interface';
-import type { IPublicRouteManifest } from '@core/interfaces/public-route-manifest.interface';
-import type { IDashboardWidgetManifest } from '@core/interfaces/dashboard-widget-manifest.interface';
-import type { IPluginNetworkDeclaration } from '@core/plugin/consent/interfaces/plugin-network-declaration.interface';
-import type { IPluginReadRoute } from '@core/plugin/interfaces/plugin-read-route.interface';
-import type { IPluginPagePrefetchEntry } from '@core/plugin/interfaces/plugin-page-prefetch-entry.interface';
+import { IMenuItemManifest } from '@core/interfaces/menu-item-manifest.interface';
+import { ISecondaryPanelManifest } from '@core/interfaces/secondary-panel-manifest.interface';
+import { IPublicRouteManifest } from '@core/interfaces/public-route-manifest.interface';
+import { IDashboardWidgetManifest } from '@core/interfaces/dashboard-widget-manifest.interface';
+import { IPluginNetworkDeclaration } from '@core/plugin/consent/interfaces/plugin-network-declaration.interface';
+import { IPluginReadRoute } from '@core/plugin/interfaces/plugin-read-route.interface';
+import { IPluginPagePrefetchEntry } from '@core/plugin/interfaces/plugin-page-prefetch-entry.interface';
 
 export interface IPluginManifest {
   // Identity

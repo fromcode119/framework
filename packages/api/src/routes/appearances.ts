@@ -3,7 +3,7 @@ import { AuthManager } from '@fromcode119/auth';
 import { AppearanceManager, Logger, RouteConstants, SystemConstants, TenantMode } from '@fromcode119/core';
 import { CoercionUtils } from '@fromcode119/core';
 import { PlatformAdminGuard } from '@api/middlewares/platform-admin-guard';
-import type { IAppearanceSummary } from '@fromcode119/core';
+import { IAppearanceSummary } from '@fromcode119/core';
 /**
  * Admin appearance management — a SETTINGS concern, deliberately separate from the plugin/theme
  * marketplace. Lists available appearances (built-in default + those in the appearances dir),

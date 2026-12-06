@@ -1,9 +1,9 @@
 import NextLink from 'next/link';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor } from '@fromcode119/react-class-components';
 import { ConsoleMountUtils } from '@fromcode119/core/utils/console-mount-utils';
 import { ConsoleMountContext } from '@/components/view/console-mount-context.client';
-import type { IAdminLinkProps } from '@/components/interfaces/admin-link-props.interface';
+import { IAdminLinkProps } from '@/components/interfaces/admin-link-props.interface';
 
 /**
  * `next/link` for the console. Use it for every in-console link.

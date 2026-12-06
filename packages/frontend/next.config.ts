@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { NextConfigEnvironment } from '../../config/next-config-environment';
 import { NextConfigAliases } from '../../config/next-config-aliases';
-import type { INextWebpackConfig } from '../../config/interfaces/next-webpack-config.interface';
-import type { INextWebpackContext } from '../../config/interfaces/next-webpack-context.interface';
+import { INextWebpackConfig } from '../../config/interfaces/next-webpack-config.interface';
+import { INextWebpackContext } from '../../config/interfaces/next-webpack-context.interface';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

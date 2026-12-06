@@ -1,5 +1,5 @@
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 
 /**
  * The `monitoring` integration descriptor — Settings → Integrations → Monitoring. Several providers may be

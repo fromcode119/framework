@@ -1,5 +1,5 @@
 import { ExtensionKind } from '@core/plugin/enums/extension-kind.enum';
-import type { ISiteClock } from '@core/i18n/interfaces/site-clock.interface';
+import { ISiteClock } from '@core/i18n/interfaces/site-clock.interface';
 
 /**
  * The `context.i18n` surface of {@link PluginContext}.

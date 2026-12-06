@@ -1,7 +1,7 @@
-import type { useRouter } from 'next/navigation';
-import type { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
-import type { IAuthContextType } from '@/components/interfaces/auth-context-type.interface';
+import { useRouter } from 'next/navigation';
+import { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { IAuthContextType } from '@/components/interfaces/auth-context-type.interface';
 
 /**
  * Hook-derived values that admin components need but which are only reachable through React

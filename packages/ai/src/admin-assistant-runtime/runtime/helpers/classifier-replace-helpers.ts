@@ -1,4 +1,4 @@
-import type { AssistantRole } from '@ai/enums/assistant-role.enum';
+import { AssistantRole } from '@ai/enums/assistant-role.enum';
 /**
  * Replace-instruction parsing helpers for the AI runtime classifier.
  * Extracted from ClassifierHelpers to keep files under the line limit.

@@ -1,7 +1,7 @@
 import { Hint } from '@/components/ui/view/hint.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { SystemConstants } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';

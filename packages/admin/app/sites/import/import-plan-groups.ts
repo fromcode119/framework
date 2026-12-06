@@ -1,5 +1,5 @@
-import type { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
-import type { IImportPlanPluginGroup } from '@/app/sites/import/interfaces/import-plan-plugin-group.interface';
+import { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
+import { IImportPlanPluginGroup } from '@/app/sites/import/interfaces/import-plan-plugin-group.interface';
 
 /**
  * Buckets tables by `pluginSlug`, `platform` for a framework table or an unmatched one.

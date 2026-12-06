@@ -1,9 +1,9 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { Reactor, prop, state, bound, ref, watch } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminServices } from '@/lib/admin-services';
 import { FieldDisplayLabel } from '@/lib/collection/field-display-label';
-import type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
+import { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
 
 /**
  * What one field renderer was handed, and what it reads from the platform around it.

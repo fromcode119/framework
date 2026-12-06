@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { LoadedPluginHydration } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -20,7 +20,7 @@ import { ScreenshotGallery } from '@/components/ui/view/screenshot-gallery.clien
 import { MarketplaceChangelog } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-changelog.client';
 import { MarketplaceDetailSidebar } from '@/app/plugins/marketplace/[slug]/components/view/marketplace-detail-sidebar.client';
 import { prop, state } from '@fromcode119/react-class-components';
-import type { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry } from '@fromcode119/core/client';
 import { Screenshot } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';

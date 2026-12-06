@@ -12,7 +12,7 @@ vi.mock('@/lib/api', () => ({
   },
 }));
 
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { SiteChangedElsewhereBar } from '@/app/components/view/site-changed-elsewhere-bar.client';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';

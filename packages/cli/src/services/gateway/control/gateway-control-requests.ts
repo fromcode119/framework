@@ -1,7 +1,7 @@
-import type http from 'http';
-import type tls from 'tls';
+import http from 'http';
+import tls from 'tls';
 import { EdgeControlPaths, EdgeRuleSnapshot, NetworkAddressUtils, RouteConstants } from '@fromcode119/core';
-import type { TenantRouteMap } from '@fromcode119/core';
+import { TenantRouteMap } from '@fromcode119/core';
 import { GatewayControlApi } from '@cli/services/gateway/control/gateway-control-api';
 import { GatewayEdgeVerifier } from '@cli/services/gateway/control/gateway-edge-verifier';
 

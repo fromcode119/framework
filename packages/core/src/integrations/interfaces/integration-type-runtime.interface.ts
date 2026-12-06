@@ -1,5 +1,5 @@
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 
 export interface IIntegrationTypeRuntime <TInstance = any> {
   definition: IIntegrationTypeDefinition<TInstance>;

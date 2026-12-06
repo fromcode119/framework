@@ -1,5 +1,5 @@
 import { DatabaseRole, DatabaseRolePlan, DatabaseConnectionUrls } from '@fromcode119/database';
-import type { DatabaseRoleOutcome } from '@fromcode119/database';
+import { DatabaseRoleOutcome } from '@fromcode119/database';
 import { Logger } from '@core/logging';
 
 /**

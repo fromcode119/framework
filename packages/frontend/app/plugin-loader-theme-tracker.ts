@@ -1,4 +1,4 @@
-import type { MutableRefObject } from 'react';
+import { MutableRefObject } from 'react';
 import { CoreServices } from '@fromcode119/core/client';
 
 export class PluginLoaderThemeTracker {

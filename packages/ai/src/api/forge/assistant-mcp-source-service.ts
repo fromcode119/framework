@@ -1,6 +1,6 @@
-import type { Request } from 'express';
+import { Request } from 'express';
 import { McpToolRegistry } from '@fromcode119/mcp';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 import { AssistantRuntimeFactoryService } from '@ai/api/forge/runtime-factory-service';
 import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
 import { McpContentTools } from '@ai/admin-assistant-runtime/helpers/mcp-content-tools';

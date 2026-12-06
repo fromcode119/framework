@@ -1,7 +1,7 @@
-import type { CollectionAccess } from '@/lib/collection-access';
+import { CollectionAccess } from '@/lib/collection-access';
 import { ExportFormat } from '@/components/collection/list/enums/export-format.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons, Slot } from '@fromcode119/react';
 import { CommandBar } from '@/components/ui/view/command-bar.client';

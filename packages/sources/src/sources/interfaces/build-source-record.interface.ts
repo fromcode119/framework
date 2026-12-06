@@ -1,4 +1,4 @@
-import type { IBuildSourceInput } from '@sources/sources/interfaces/build-source-input.interface';
+import { IBuildSourceInput } from '@sources/sources/interfaces/build-source-input.interface';
 
 export interface IBuildSourceRecord extends IBuildSourceInput {
   id?: number | string;

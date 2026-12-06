@@ -4,7 +4,7 @@ import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum
 import { ExtensionVendorGuard } from '@core/extensions/extension-vendor-guard';
 import fs from 'fs';
 import path from 'path';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { BackupService } from '@core/management/backup-service';
 import { SafeArchive } from '@core/security/safe-archive';
 import { PluginPackageValidator } from '@core/plugin/services/installation/plugin-package-validator';

@@ -1,6 +1,6 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { PureReactor, prop, state, ref, bound } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Button } from '@/components/ui/view/button.client';
 import { ScanImageReader } from '@/components/ui/scan-image-reader';

@@ -1,5 +1,5 @@
-import type { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
-import type { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
+import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
+import { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
 
 /**
  * A contributor of downloadable files to the account area.

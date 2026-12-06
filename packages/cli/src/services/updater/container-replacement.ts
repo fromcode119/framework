@@ -1,6 +1,6 @@
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
-import type { IReplacedContainer } from '@cli/services/updater/interfaces/replaced-container.interface';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IReplacedContainer } from '@cli/services/updater/interfaces/replaced-container.interface';
 
 /**
  * Replaces one running container in place — same name, same compose number — with a new one whose

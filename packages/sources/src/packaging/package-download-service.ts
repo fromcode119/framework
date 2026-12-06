@@ -2,9 +2,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { ArtifactDigestService } from '@sources/packaging/artifact-digest-service';
 import { PackageArchiver } from '@sources/packaging/package-archiver';
-import type { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
-import type { PackageBuilder } from '@sources/packaging/package-builder';
-import type { BuildSourceIdentity } from '@sources/sources/build-source-identity';
+import { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
+import { PackageBuilder } from '@sources/packaging/package-builder';
+import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 
 /**
  * The archive, made when somebody asks for it.

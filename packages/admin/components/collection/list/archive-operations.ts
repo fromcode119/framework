@@ -1,7 +1,7 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IArchiveResult } from '@/components/collection/list/interfaces/archive-result.interface';
+import { IArchiveResult } from '@/components/collection/list/interfaces/archive-result.interface';
 
 /**
  * Archive and Restore from the list screen, and what the operator is told afterwards.

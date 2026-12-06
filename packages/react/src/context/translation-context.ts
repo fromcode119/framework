@@ -1,5 +1,5 @@
 import { Context as ReactorContext } from '@fromcode119/react-class-components';
-import type { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
+import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
 
 export class TranslationContext {
   private static readonly defaultValue: ITranslationContextValue = {

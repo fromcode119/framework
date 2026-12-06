@@ -1,5 +1,5 @@
-import type { IScimName } from '@api/services/interfaces/scim-name.interface';
-import type { IScimEmail } from '@api/services/interfaces/scim-email.interface';
+import { IScimName } from '@api/services/interfaces/scim-name.interface';
+import { IScimEmail } from '@api/services/interfaces/scim-email.interface';
 
 export interface IScimUser {
   schemas: string[];

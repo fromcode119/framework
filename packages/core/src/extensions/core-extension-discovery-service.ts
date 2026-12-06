@@ -1,8 +1,8 @@
 import * as path from 'path';
 import * as fs from 'fs';
 import { Logger } from '@core/logging';
-import type { ICoreExtensionManifest } from '@core/extensions/interfaces/core-extension-manifest.interface';
-import type { ILoadedCoreExtension } from '@core/extensions/interfaces/loaded-core-extension.interface';
+import { ICoreExtensionManifest } from '@core/extensions/interfaces/core-extension-manifest.interface';
+import { ILoadedCoreExtension } from '@core/extensions/interfaces/loaded-core-extension.interface';
 import { ExtensionState } from '@core/extensions/enums/extension-state.enum';
 
 /**

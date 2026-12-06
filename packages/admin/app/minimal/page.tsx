@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 import { Reactor } from '@fromcode119/react-class-components';
 import { AppPathConstants } from '@fromcode119/core/constants/app-path.constants';
 import { redirect } from 'next/navigation';

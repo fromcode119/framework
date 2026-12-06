@@ -2,11 +2,11 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { PersonalDataStrategy } from '@core/plugin/services/people/enums/personal-data-strategy.enum';
 import { PersonalDataPolicyLayer } from '@core/plugin/services/people/enums/personal-data-policy-layer.enum';
-import type { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
-import type { IPersonalDataPolicyLayerState } from '@core/plugin/services/people/interfaces/personal-data-policy-layer-state.interface';
-import type { IPersonalDataPolicyTarget } from '@core/plugin/services/people/interfaces/personal-data-policy-target.interface';
-import type { IPersonalDataStoredChoice } from '@core/plugin/services/people/interfaces/personal-data-stored-choice.interface';
-import type { IPersonalDataStrategyChoice } from '@core/plugin/services/people/interfaces/personal-data-strategy-choice.interface';
+import { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
+import { IPersonalDataPolicyLayerState } from '@core/plugin/services/people/interfaces/personal-data-policy-layer-state.interface';
+import { IPersonalDataPolicyTarget } from '@core/plugin/services/people/interfaces/personal-data-policy-target.interface';
+import { IPersonalDataStoredChoice } from '@core/plugin/services/people/interfaces/personal-data-stored-choice.interface';
+import { IPersonalDataStrategyChoice } from '@core/plugin/services/people/interfaces/personal-data-strategy-choice.interface';
 
 /**
  * WHICH strategy applies to a dataset, and who decided it.

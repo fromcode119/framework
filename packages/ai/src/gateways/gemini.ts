@@ -1,6 +1,6 @@
 import { UrlUtils } from '@fromcode119/core/client';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
-import type { IGeminiConfig } from '@ai/gateways/interfaces/gemini-config.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IGeminiConfig } from '@ai/gateways/interfaces/gemini-config.interface';
 
 export class GeminiGateway {
   static normalizeGeminiConfig(input: Record<string, any>): IGeminiConfig {

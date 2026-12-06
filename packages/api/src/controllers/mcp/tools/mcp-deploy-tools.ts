@@ -1,5 +1,5 @@
 import { McpSchema } from '@fromcode119/mcp';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 import {
   ApplicationRestartService,
   ApplicationUrlUtils,

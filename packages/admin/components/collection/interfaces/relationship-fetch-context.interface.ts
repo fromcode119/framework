@@ -1,4 +1,4 @@
-import type { SelectOption } from '@/components/collection/select-option';
+import { SelectOption } from '@/components/collection/select-option';
 
 export interface IRelationshipFetchContext {
   field: any;

@@ -1,5 +1,5 @@
 import React from 'react';
-import type { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
+import { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
 
 export class ContextProviderValueHooks {
   static useContextValue(s: Record<string, any>): IPluginContextValue {

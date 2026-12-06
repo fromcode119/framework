@@ -3,7 +3,7 @@ import { EntityObjectMapperService } from '@core/services/entity-object-mapper-s
 import { EntityMetadataService } from '@core/services/entity-metadata-service';
 import { EntityColumn } from '@core/entity-column';
 import { BaseEntity } from '@core/base/base-entity';
-import type { IEntityFieldsConfig } from '@core/entity/interfaces/entity-fields-config.interface';
+import { IEntityFieldsConfig } from '@core/entity/interfaces/entity-fields-config.interface';
 
 /**
  * Each field config's plan (split source paths, named transforms) is now worked out once and reused

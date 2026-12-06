@@ -1,6 +1,6 @@
-import type { ChildProcess } from 'child_process';
+import { ChildProcess } from 'child_process';
 import { LineSplitter } from '@core/process/line-splitter';
-import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
 import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
 
 /** A guest that is our own child: same user, `kill` is a syscall away. */

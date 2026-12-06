@@ -1,6 +1,6 @@
 import { SortDirection } from '@database/enums/sort-direction.enum';
-import type { IIndexColumn } from '@database/interfaces/index-column.interface';
-import type { IIndexCondition } from '@database/interfaces/index-condition.interface';
+import { IIndexColumn } from '@database/interfaces/index-column.interface';
+import { IIndexCondition } from '@database/interfaces/index-condition.interface';
 
 /**
  * The schema statements a migration used to hand-write through `execute`, as validated operations.

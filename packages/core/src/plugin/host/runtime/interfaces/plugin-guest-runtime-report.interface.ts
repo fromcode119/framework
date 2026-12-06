@@ -1,4 +1,4 @@
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
 
 /** What a plugin process says about itself when asked: measured inside it, not guessed by the api. */
 export interface IPluginGuestRuntimeReport {

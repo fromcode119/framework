@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type React from 'react';
+import React from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { RepeatRowAdd } from '@/components/ui/view/repeat-row-add.client';
 import { ArrayFieldRow } from '@/components/ui/view/array-field-row.client';

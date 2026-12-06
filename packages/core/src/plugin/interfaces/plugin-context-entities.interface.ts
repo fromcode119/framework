@@ -1,6 +1,6 @@
 import { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IEntityParseOptions } from '@core/entity/interfaces/entity-parse-options.interface';
-import type { IEntityParseResult } from '@core/entity/interfaces/entity-parse-result.interface';
+import { IEntityParseOptions } from '@core/entity/interfaces/entity-parse-options.interface';
+import { IEntityParseResult } from '@core/entity/interfaces/entity-parse-result.interface';
 
 /**
  * The `context.entities` surface of {@link PluginContext}.

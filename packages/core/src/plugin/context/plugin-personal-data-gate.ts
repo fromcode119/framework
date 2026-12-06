@@ -1,7 +1,7 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMembership } from '@core/tenant/tenant-membership';

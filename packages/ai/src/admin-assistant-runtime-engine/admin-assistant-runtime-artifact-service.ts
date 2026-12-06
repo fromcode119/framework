@@ -7,10 +7,10 @@ import { ResponseVerbosity } from '@ai/enums/response-verbosity.enum';
 import { AgentRole } from '@ai/api/forge/enums/agent-role.enum';
 import { ComplexityTier } from '@ai/api/forge/enums/complexity-tier.enum';
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
-import type { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
-import type { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
-import type { IAssistantUiHints } from '@ai/admin-assistant-runtime/interfaces/assistant-ui-hints.interface';
+import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { IAssistantUiHints } from '@ai/admin-assistant-runtime/interfaces/assistant-ui-hints.interface';
 import { AssistantPlanStatus } from '@ai/admin-assistant-runtime/enums/assistant-plan-status.enum';
 
 export class AdminAssistantRuntimeArtifactService {

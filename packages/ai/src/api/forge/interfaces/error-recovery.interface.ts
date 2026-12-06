@@ -1,6 +1,6 @@
 import { RecoveryOutcome } from '@ai/api/forge/enums/recovery-outcome.enum';
 
-import type { IRecoveryAttempt } from '@ai/api/forge/interfaces/recovery-attempt.interface';
+import { IRecoveryAttempt } from '@ai/api/forge/interfaces/recovery-attempt.interface';
 
 export interface IErrorRecovery {
   errorId: string;

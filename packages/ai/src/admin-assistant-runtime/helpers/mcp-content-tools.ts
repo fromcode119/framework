@@ -1,6 +1,6 @@
 import { McpSchema } from '@fromcode119/mcp';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { SearchTextHelpers } from '@ai/admin-assistant-runtime/helpers/search-text-helpers';
 import { PathObjectHelpers } from '@ai/admin-assistant-runtime/helpers/path-object-helpers';
 import { RuntimeMiscHelpers } from '@ai/admin-assistant-runtime/helpers/runtime-misc-helpers';

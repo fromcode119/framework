@@ -1,8 +1,8 @@
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginConsentSummary } from '@core/plugin/consent/interfaces/plugin-consent-summary.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginConsentSummary } from '@core/plugin/consent/interfaces/plugin-consent-summary.interface';
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';

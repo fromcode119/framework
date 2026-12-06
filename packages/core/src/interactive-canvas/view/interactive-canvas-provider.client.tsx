@@ -1,7 +1,7 @@
 import { Provider, state, bound } from '@fromcode119/react-class-components';
 import { InteractiveCanvasChannel } from '@core/interactive-canvas/interactive-canvas-channel';
-import type { IInteractiveCanvasContextValue } from '@core/interactive-canvas/interfaces/interactive-canvas-context-value.interface';
-import type { IInteractiveCanvasState } from '@core/interactive-canvas/interfaces/interactive-canvas-state.interface';
+import { IInteractiveCanvasContextValue } from '@core/interactive-canvas/interfaces/interactive-canvas-context-value.interface';
+import { IInteractiveCanvasState } from '@core/interactive-canvas/interfaces/interactive-canvas-state.interface';
 
 /**
  * Reactive canvas state via `@state`, stable `@bound` mutators — replaces the functional

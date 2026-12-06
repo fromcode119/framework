@@ -1,12 +1,12 @@
 import { EntityParseMode } from '@core/enums/entity-parse-mode.enum';
 import { EntityFieldErrorCode } from '@core/enums/entity-field-error-code.enum';
 import { CoercionUtils } from '@core/utils/coercion-utils';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { IEntityField } from '@core/entity/interfaces/entity-field.interface';
-import type { IEntityInputAlias } from '@core/entity/interfaces/entity-input-alias.interface';
-import type { IEntityParseOptions } from '@core/entity/interfaces/entity-parse-options.interface';
-import type { IEntityParseResult } from '@core/entity/interfaces/entity-parse-result.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { IEntityField } from '@core/entity/interfaces/entity-field.interface';
+import { IEntityInputAlias } from '@core/entity/interfaces/entity-input-alias.interface';
+import { IEntityParseOptions } from '@core/entity/interfaces/entity-parse-options.interface';
+import { IEntityParseResult } from '@core/entity/interfaces/entity-parse-result.interface';
 
 export class EntityValueParserService {
   parseCollectionInput(

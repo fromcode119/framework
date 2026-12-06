@@ -1,11 +1,11 @@
 import fs from 'fs/promises';
 import { createReadStream } from 'fs';
 import path from 'path';
-import type { Readable } from 'stream';
+import { Readable } from 'stream';
 import { randomUUID } from 'crypto';
 import { IStorageDriver } from '@media/index';
 import { MediaStorageConstants } from '@media/constants/media-storage.constants';
-import type { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
+import { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
 
 export class LocalStorageDriver implements IStorageDriver {
   public readonly provider = 'local';

@@ -1,5 +1,5 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * Which site or workspace owns each external key a plugin's platform part receives traffic for

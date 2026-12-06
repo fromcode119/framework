@@ -1,4 +1,4 @@
-import type { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
+import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
 
 export interface IIntegrationConfigField {
   name: string;

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -14,7 +14,7 @@ import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client'
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { CircleRecord } from '@/lib/tenants/circle-record';
 import { CirclesClient } from '@/lib/tenants/circles-client';
-import type { CircleDraft } from '@/lib/tenants/circle-draft';
+import { CircleDraft } from '@/lib/tenants/circle-draft';
 import { SiteRecord } from '@/lib/tenants/site-record';
 import { SitesClient } from '@/lib/tenants/sites-client';
 import { CircleSheet } from '@/app/sites/circles/circle-sheet.client';

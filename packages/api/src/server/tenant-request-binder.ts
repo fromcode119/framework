@@ -1,5 +1,5 @@
 import { IntegrationTenantAccess, PluginTenantAccess, RequestContextUtils, RequestSurfaceOriginUtils, SiteLocaleAccess, TenantThemeAccess } from '@fromcode119/core';
-import type { TenantRecord } from '@fromcode119/core';
+import { TenantRecord } from '@fromcode119/core';
 
 /**
  * The one way a request becomes tenant-bound, shared by every resolver (host, admin session, api key).

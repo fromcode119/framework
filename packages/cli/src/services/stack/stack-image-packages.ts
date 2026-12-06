@@ -2,7 +2,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { RemoteShell } from '@cli/services/deploy/remote-shell';
-import type { IStackManifest } from '@cli/services/stack/interfaces/stack-manifest.interface';
+import { IStackManifest } from '@cli/services/stack/interfaces/stack-manifest.interface';
 
 /**
  * The packages a worktree needs that the image under its stack does not have.

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { IPluginDefaultPageContractAssociationPersistInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-input.interface';
-import type { IPluginDefaultPageContractAssociationPersistResult } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-result.interface';
-import type { IPluginDefaultPageContractBackfillAssociationSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-snapshot.interface';
-import type { IPluginDefaultPageContractMaterializationExecutionInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-execution-input.interface';
-import type { IPluginDefaultPageContractMaterializationPlan } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan.interface';
-import type { IPluginDefaultPageContractMaterializationPlanEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan-entry.interface';
-import type { IPluginDefaultPageContractPageSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-page-snapshot.interface';
+import { IPluginDefaultPageContractAssociationPersistInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-input.interface';
+import { IPluginDefaultPageContractAssociationPersistResult } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-result.interface';
+import { IPluginDefaultPageContractBackfillAssociationSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-snapshot.interface';
+import { IPluginDefaultPageContractMaterializationExecutionInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-execution-input.interface';
+import { IPluginDefaultPageContractMaterializationPlan } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan.interface';
+import { IPluginDefaultPageContractMaterializationPlanEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan-entry.interface';
+import { IPluginDefaultPageContractPageSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-page-snapshot.interface';
 import { PluginDefaultPageBackfillAssociationService } from '@core/services/default-page-contract/plugin-default-page-backfill-association-service';
 import { PluginDefaultPageMaterializationExecutorService } from '@core/services/default-page-contract/plugin-default-page-materialization-executor-service';
 import { PluginDefaultPageContractMaterializationMode } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-mode.enum';

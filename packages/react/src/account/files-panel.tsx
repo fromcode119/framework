@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { SlotsContext } from '@react/context/slots-context';
 import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';

@@ -1,7 +1,7 @@
 import { IMcpCall } from '@mcp/interfaces/mcp-call.interface';
-import type { IMcpBridgeOptions } from '@mcp/interfaces/mcp-bridge-options.interface';
-import type { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
-import type { IMcpBridge } from '@mcp/interfaces/mcp-bridge.interface';
+import { IMcpBridgeOptions } from '@mcp/interfaces/mcp-bridge-options.interface';
+import { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
+import { IMcpBridge } from '@mcp/interfaces/mcp-bridge.interface';
 
 /** Factory class for creating MCP bridge instances. */
 export class McpBridgeFactory {

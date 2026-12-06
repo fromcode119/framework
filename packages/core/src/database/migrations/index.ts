@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { ISystemMigration } from '@core/interfaces/system-migration.interface';
+import { ISystemMigration } from '@core/interfaces/system-migration.interface';
 
 export class MigrationLoader {
   static load(): ISystemMigration[] {

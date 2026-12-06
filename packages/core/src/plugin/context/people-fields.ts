@@ -1,7 +1,7 @@
 import { RequestContextUtils } from '@core/context/request-context';
 import { PerTenantRun } from '@core/tenant/per-tenant-run';
 import { PersonFieldService } from '@core/plugin/services/people/fields/person-field-service';
-import type { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
+import { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
 
 /** `context.people.fields`: the person fields the site declares, and the values a person holds in them. */
 export class PeopleFieldsContextProxy {

@@ -1,10 +1,10 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Badge } from '@/components/ui/view/badge.client';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IPluginHealthEntry } from '@/app/plugins/health/interfaces/plugin-health-entry.interface';
+import { IPluginHealthEntry } from '@/app/plugins/health/interfaces/plugin-health-entry.interface';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';

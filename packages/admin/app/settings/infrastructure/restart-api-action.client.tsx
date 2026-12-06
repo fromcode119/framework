@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';

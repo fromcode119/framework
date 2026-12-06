@@ -1,5 +1,5 @@
-import type { ISqlValueEncoder } from '@database/interfaces/sql-value-encoder.interface';
-import type { SqlColumnType } from '@database/sql/sql-column-type';
+import { ISqlValueEncoder } from '@database/interfaces/sql-value-encoder.interface';
+import { SqlColumnType } from '@database/sql/sql-column-type';
 
 /** One column of a declared table: its name, its type's encoding, and what an insert may leave out. */
 export class SqlColumn implements ISqlValueEncoder {

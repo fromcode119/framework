@@ -1,6 +1,6 @@
 import semver from 'semver';
 import { ApiPathUtils, RouteConstants, SystemConstants } from '@fromcode119/core';
-import type { RunningPlatformApi } from '@cli/services/running-platform-api';
+import { RunningPlatformApi } from '@cli/services/running-platform-api';
 
 /**
  * Installing or updating a plugin from the marketplace, as the admin's Install / Update button does:

@@ -1,4 +1,4 @@
-import type express from 'express';
+import express from 'express';
 import { RobotsConstants } from '@fromcode119/core/constants/robots.constants';
 
 /**

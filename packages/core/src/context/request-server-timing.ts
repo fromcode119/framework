@@ -1,9 +1,9 @@
 import { AsyncLocalStorage } from 'async_hooks';
 import { performance } from 'perf_hooks';
-import type { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { CookieConstants } from '@core/constants/cookie.constants';
 import { RequestTimingRecorder } from '@core/context/request-timing-recorder';
-import type { IRequestTimingStepTotal } from '@core/context/interfaces/request-timing-step-total.interface';
+import { IRequestTimingStepTotal } from '@core/context/interfaces/request-timing-step-total.interface';
 
 /**
  * Where the time of one request went, reported in its `Server-Timing` header.

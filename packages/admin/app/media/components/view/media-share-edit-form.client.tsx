@@ -1,7 +1,7 @@
 import { Label } from '@/components/ui/view/label.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { Alert } from '@/components/ui/view/alert.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Button } from '@/components/ui/view/button.client';

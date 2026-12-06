@@ -1,7 +1,7 @@
-import type { IPeopleResolverDb } from '@core/plugin/services/interfaces/people-resolver-db.interface';
+import { IPeopleResolverDb } from '@core/plugin/services/interfaces/people-resolver-db.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PeopleAddressRepository } from '@core/plugin/services/people/people-address-repository';
-import type { IPeopleAddressRef } from '@core/plugin/services/interfaces/people-address-ref.interface';
+import { IPeopleAddressRef } from '@core/plugin/services/interfaces/people-address-ref.interface';
 
 /**
  * Framework-owned address book service backing `context.people.addresses`. Resolves the owning

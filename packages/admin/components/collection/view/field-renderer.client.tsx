@@ -1,8 +1,8 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { PluginComponent } from '@fromcode119/react';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { FieldRendererView } from '@/components/collection/field-renderer-view';
-import type { IFieldRendererProps } from '@/components/collection/interfaces/field-renderer-props.interface';
+import { IFieldRendererProps } from '@/components/collection/interfaces/field-renderer-props.interface';
 
 /**
  * Thin shim — reads the plugin registry and system-wide settings from {@link PluginRuntimeContext}

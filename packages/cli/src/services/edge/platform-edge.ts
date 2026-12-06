@@ -7,8 +7,8 @@ import { EdgeRefusals } from '@cli/services/edge/edge-refusals';
 import { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
 import { EdgeTcpOrigin } from '@cli/services/edge/origins/edge-tcp-origin';
 import { EdgeStaticRules } from '@cli/services/edge/rules/edge-static-rules';
-import type { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
-import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
+import { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
+import { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
 
 /**
  * An edge: holds public ports and passes every connection, still encrypted, to the server for its host.

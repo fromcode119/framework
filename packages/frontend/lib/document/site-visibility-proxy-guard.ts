@@ -1,7 +1,7 @@
 import { ResponseDrain } from '@/lib/server-api/response-drain';
 import { ServerApiConfig } from '@/lib/server-api/server-api-config';
 import { ApiPathUtils, CoercionUtils, CookieConstants } from '@fromcode119/core/client';
-import type { ISiteProxyVerdict } from '@/lib/document/interfaces/site-proxy-verdict.interface';
+import { ISiteProxyVerdict } from '@/lib/document/interfaces/site-proxy-verdict.interface';
 /**
  * Answers for a site that has not been published, before any page runs.
  *

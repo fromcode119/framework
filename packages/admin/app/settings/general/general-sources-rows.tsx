@@ -1,5 +1,5 @@
-import type { ThemeMode } from '@fromcode119/core/client';
-import type { ChangeEvent, Dispatch, ReactNode, SetStateAction } from 'react';
+import { ThemeMode } from '@fromcode119/core/client';
+import { ChangeEvent, Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
@@ -7,7 +7,7 @@ import { Switch } from '@/components/ui/view/switch.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
+import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
 
 /**
  * The platform's Sources settings: where builds are made, how often sources are checked for new

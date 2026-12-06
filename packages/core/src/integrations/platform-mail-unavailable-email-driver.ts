@@ -1,5 +1,5 @@
-import type { IEmailDriver } from '@email/interfaces/email-driver.interface';
-import type { IEmailOptions } from '@email/interfaces/email-options.interface';
+import { IEmailDriver } from '@email/interfaces/email-driver.interface';
+import { IEmailOptions } from '@email/interfaces/email-options.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 
 /**

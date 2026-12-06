@@ -1,4 +1,4 @@
-import type { IAssistantSessionEntityMemory } from '@ai/admin-assistant-runtime/interfaces/assistant-session-entity-memory.interface';
+import { IAssistantSessionEntityMemory } from '@ai/admin-assistant-runtime/interfaces/assistant-session-entity-memory.interface';
 import { FactualQueryHelpers } from '@ai/admin-assistant-runtime/runtime/factual-query-helpers';
 
 /**

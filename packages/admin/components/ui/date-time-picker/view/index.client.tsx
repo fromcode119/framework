@@ -1,8 +1,8 @@
 import { TimePart } from '@/components/ui/date-time-picker/enums/time-part.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, prop, ref, state, watch } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { DateTimePickerPopover } from '@/components/ui/date-time-picker/view/popover.client';
 import { DateTimePickerTrigger } from '@/components/ui/date-time-picker/view/trigger.client';
@@ -10,7 +10,7 @@ import { DateTimePickerController } from '@/components/ui/date-time-picker/contr
 import { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enums/date-time-picker-granularity.enum';
 import { DateTimePickerGranularPopover } from '@/components/ui/date-time-picker/view/granular-popover.client';
 import { DateTimePickerTimePopover } from '@/components/ui/date-time-picker/view/time-popover.client';
-import type { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
+import { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class DateTimePicker extends AdminComponent {

@@ -9,7 +9,7 @@ import { RealtimeRoomTokens } from '@core/realtime/realtime-room-tokens';
 import { RealtimeContextProxy } from '@core/plugin/context/realtime';
 import { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
 import { ApiVersionUtils } from '@core/api-version';
-import type { IRealtimeSocketBinding } from '@core/realtime/interfaces/realtime-socket-binding.interface';
+import { IRealtimeSocketBinding } from '@core/realtime/interfaces/realtime-socket-binding.interface';
 
 /**
  * A visitor in a live chat has no administrator's session, and must hear their own conversation and

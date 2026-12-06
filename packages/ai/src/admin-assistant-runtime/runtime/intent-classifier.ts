@@ -1,7 +1,7 @@
 import { RuntimeStage } from '@ai/admin-assistant-runtime/runtime/enums/runtime-stage.enum';
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
-import type { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
+import { AssistantRole } from '@ai/enums/assistant-role.enum';
+import { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
 import { ClassifierHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/classifier-helpers';
 import { TextHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/text-helpers';
 import { FactualQueryHelpers } from '@ai/admin-assistant-runtime/runtime/factual-query-helpers';

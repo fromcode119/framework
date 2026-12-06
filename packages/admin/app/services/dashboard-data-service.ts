@@ -1,7 +1,7 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PluginHealthPageController } from '@/app/plugins/health/plugin-health-page-controller';
-import type { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
+import { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
 
 /**
  * Fetches and normalizes the admin dashboard datasets. Each method returns the parsed

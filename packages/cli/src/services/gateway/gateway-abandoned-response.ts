@@ -1,4 +1,4 @@
-import type http from 'http';
+import http from 'http';
 
 /**
  * Lets go of the frontend (or admin, or api) when the visitor a request was for has already left.

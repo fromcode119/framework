@@ -1,6 +1,6 @@
 import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@fromcode119/core';
-import type { ISystemBackupAuditRecord } from '@api/repositories/interfaces/system-backup-audit-record.interface';
+import { ISystemBackupAuditRecord } from '@api/repositories/interfaces/system-backup-audit-record.interface';
 
 export class SystemBackupRepository {
   constructor(private readonly db: IDatabaseManager) {}

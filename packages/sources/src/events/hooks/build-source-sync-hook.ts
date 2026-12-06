@@ -1,6 +1,6 @@
-import type { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
+import { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
 import { BuildService } from '@sources/packaging/build-service';
-import type { IBuildSourceInput } from '@sources/sources/interfaces/build-source-input.interface';
+import { IBuildSourceInput } from '@sources/sources/interfaces/build-source-input.interface';
 
 export class BuildSourceSyncHook {
   static readonly EVENT = 'sources:sync';

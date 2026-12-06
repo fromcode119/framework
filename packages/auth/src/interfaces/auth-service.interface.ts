@@ -1,5 +1,5 @@
-import type { SignOptions } from 'jsonwebtoken';
-import type { IUser } from '@auth/interfaces/user.interface';
+import { SignOptions } from 'jsonwebtoken';
+import { IUser } from '@auth/interfaces/user.interface';
 
 /** Password hashing + token issuing/verification contract. */
 export interface IAuthService {

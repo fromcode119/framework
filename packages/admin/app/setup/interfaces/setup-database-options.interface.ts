@@ -1,4 +1,4 @@
-import type { ISetupDatabaseDriver } from '@/app/setup/interfaces/setup-database-driver.interface';
+import { ISetupDatabaseDriver } from '@/app/setup/interfaces/setup-database-driver.interface';
 
 /**
  * What the api tells the wizard about this deployment's database choices.

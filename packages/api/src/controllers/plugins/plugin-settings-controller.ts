@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { PluginManager, Logger } from '@fromcode119/core';
-import type { ILoadedPlugin, PluginContext } from '@fromcode119/core';
+import { ILoadedPlugin, PluginContext } from '@fromcode119/core';
 import { PluginSettingsSupport } from '@api/controllers/plugins/plugin-settings-support';
 import { PluginSettingGatedPages } from '@api/controllers/plugins/plugin-setting-gated-pages';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';

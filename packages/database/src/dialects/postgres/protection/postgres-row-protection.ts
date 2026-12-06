@@ -1,5 +1,5 @@
-import type { IRowProtection } from '@database/interfaces/row-protection.interface';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { IRowProtection } from '@database/interfaces/row-protection.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 import { RowProtectionSql } from '@database/dialects/postgres/protection/row-protection-sql';
 
 /** Row protection as Postgres implements it: a trigger on each protected table (see RowProtectionSql). */

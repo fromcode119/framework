@@ -1,5 +1,5 @@
 
-import type { ILoadedCoreExtension } from '@core/extensions/interfaces/loaded-core-extension.interface';
+import { ILoadedCoreExtension } from '@core/extensions/interfaces/loaded-core-extension.interface';
 
 export interface ICoreExtensionContext {
   /** Extension metadata */

@@ -1,4 +1,4 @@
-import type { AuthVerifyStatus } from '@react/auth/enums/auth-verify-status.enum';
+import { AuthVerifyStatus } from '@react/auth/enums/auth-verify-status.enum';
 
 export interface IAuthVerifyFormState {
   status: AuthVerifyStatus;

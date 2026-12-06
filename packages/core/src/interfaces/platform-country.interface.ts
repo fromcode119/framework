@@ -1,4 +1,4 @@
-import type { PlatformCountrySource } from '@core/enums/platform-country-source.enum';
+import { PlatformCountrySource } from '@core/enums/platform-country-source.enum';
 
 /** The resolved platform country and its provenance. */
 export interface IPlatformCountry {

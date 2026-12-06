@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { TextArea } from '@/components/ui/view/text-area.client';
@@ -7,7 +7,7 @@ import { Select } from '@/components/ui/view/select.client';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
 import { BooleanToggleField } from '@/components/ui/view/boolean-toggle-field.client';
 import { PersonFieldWords } from '@/app/users/people/fields/person-field-words';
-import type { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
+import { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** One person field's control, chosen by its type — the same types an app draws its inputs from. */

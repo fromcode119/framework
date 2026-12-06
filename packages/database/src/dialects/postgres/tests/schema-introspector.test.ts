@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 import { PostgresSchemaIntrospector } from '@database/dialects/postgres/schema-introspector';
 
 /**

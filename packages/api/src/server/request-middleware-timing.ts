@@ -1,5 +1,5 @@
 import { performance } from 'perf_hooks';
-import type express from 'express';
+import express from 'express';
 import { RequestServerTiming } from '@fromcode119/core';
 
 /**

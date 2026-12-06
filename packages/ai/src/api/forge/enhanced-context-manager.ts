@@ -6,9 +6,9 @@ import { AssistantRole } from '@ai/enums/assistant-role.enum';
  * Preserves critical context while summarizing older conversations.
  */
 
-import type { IContextFrame } from '@ai/api/forge/interfaces/context-frame.interface';
+import { IContextFrame } from '@ai/api/forge/interfaces/context-frame.interface';
 
-import type { IContextSummary } from '@ai/api/forge/interfaces/context-summary.interface';
+import { IContextSummary } from '@ai/api/forge/interfaces/context-summary.interface';
 import { MessageImportance } from '@ai/api/forge/enums/message-importance.enum';
 
 export class EnhancedContextManager {

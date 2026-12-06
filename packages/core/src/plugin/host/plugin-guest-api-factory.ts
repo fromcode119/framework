@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { PluginGuestRegistrar } from '@core/plugin/host/registrations/plugin-guest-registrar';
 import { PluginGuestHandlers } from '@core/plugin/host/plugin-guest-handlers';
 import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
@@ -6,10 +6,10 @@ import { PluginHealthRouteHandler } from '@core/plugin/plugin-health-route-handl
 import { RouteConstants } from '@core/constants/route.constants';
 import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
 import { ApiAccessGate } from '@core/plugin/context/api-access-gate';
-import type { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
-import type { IPluginContextApi } from '@core/plugin/interfaces/plugin-context-api.interface';
-import type { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
+import { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { IPluginContextApi } from '@core/plugin/interfaces/plugin-context-api.interface';
+import { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
 import { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route';
 import { PluginGuestRegistrationKind } from '@core/plugin/host/enums/plugin-guest-registration-kind.enum';
 

@@ -1,11 +1,11 @@
 import { BackupPreset } from '@/components/settings/backups/enums/backup-preset.enum';
 import { BackupSectionKey } from '@fromcode119/core';
-import type { ChangeEvent, DragEvent } from 'react';
+import { ChangeEvent, DragEvent } from 'react';
 import { prop, state, ref, bound } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import type { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
-import type { IBackupProgressView } from '@/components/settings/backups/interfaces/backup-progress-view.interface';
+import { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
+import { IBackupProgressView } from '@/components/settings/backups/interfaces/backup-progress-view.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { ThemeMode } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -10,7 +10,7 @@ import { AppEnv } from '@/lib/env';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminDictionary } from '@/lib/i18n/admin-dictionary';
 import { LoginWaves } from '@/app/login/login-waves';
-import type { ILoginHelp } from '@/app/login/interfaces/login-help.interface';
+import { ILoginHelp } from '@/app/login/interfaces/login-help.interface';
 
 /**
  * The frame every signed-out screen shares — sign-in, two-step code, forgot and reset password: the

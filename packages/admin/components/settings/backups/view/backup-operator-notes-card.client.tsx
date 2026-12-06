@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { CodeBlock } from '@/components/ui/view/code-block.client';

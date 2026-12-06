@@ -1,4 +1,4 @@
-import type { ICoreExtensionContext } from '@core/extensions/interfaces/core-extension-context.interface';
+import { ICoreExtensionContext } from '@core/extensions/interfaces/core-extension-context.interface';
 
 export interface ICoreExtensionModule {
   /** Called when extension is first loaded */

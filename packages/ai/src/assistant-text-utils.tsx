@@ -1,7 +1,7 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { ReactNode } from 'react';
-import type { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { ReactNode } from 'react';
+import { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { MessageBlock } from '@ai/message-block';
 
 /**

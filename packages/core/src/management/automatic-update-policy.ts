@@ -1,6 +1,6 @@
 import semver from 'semver';
-import type { IAutomaticUpdateInput } from '@core/management/interfaces/automatic-update-input.interface';
-import type { IAutomaticUpdatePlan } from '@core/management/interfaces/automatic-update-plan.interface';
+import { IAutomaticUpdateInput } from '@core/management/interfaces/automatic-update-input.interface';
+import { IAutomaticUpdatePlan } from '@core/management/interfaces/automatic-update-plan.interface';
 
 /**
  * Whether this installation updates itself now, and to which version.

@@ -6,12 +6,12 @@ import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-ru
 import { ResponseVerbosity } from '@ai/enums/response-verbosity.enum';
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { ComplexityTier } from '@ai/api/forge/enums/complexity-tier.enum';
-import type { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
-import type { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
-import type { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
-import type { IAssistantPlanStep } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-step.interface';
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
-import type { IAssistantUiHints } from '@ai/admin-assistant-runtime/interfaces/assistant-ui-hints.interface';
+import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
+import { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
+import { IAssistantPlanStep } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-step.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { IAssistantUiHints } from '@ai/admin-assistant-runtime/interfaces/assistant-ui-hints.interface';
 import { AssistantPlanStatus } from '@ai/admin-assistant-runtime/enums/assistant-plan-status.enum';
 
 /** Plan artifact and UI hints builders extracted from AdminAssistantRuntime. */

@@ -1,6 +1,6 @@
-import type { FormEvent } from 'react';
-import type { TwoFactorMethod } from '@fromcode119/core/client';
-import type { ILoginFieldErrors } from '@/app/login/interfaces/login-field-errors.interface';
+import { FormEvent } from 'react';
+import { TwoFactorMethod } from '@fromcode119/core/client';
+import { ILoginFieldErrors } from '@/app/login/interfaces/login-field-errors.interface';
 
 /**
  * Everything an appearance needs to render a sign-in of its own design, and nothing that would let it

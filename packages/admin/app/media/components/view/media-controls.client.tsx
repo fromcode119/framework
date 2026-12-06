@@ -7,13 +7,13 @@ import { SearchField } from '@/components/ui/view/search-field.client';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ThemeMode } from '@fromcode119/core/client';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
-import type { ReactNode } from 'react';
-import type { ChangeEvent, DragEvent } from 'react';
+import { ReactNode } from 'react';
+import { ChangeEvent, DragEvent } from 'react';
 import { PureReactor, prop, bound, Ref } from '@fromcode119/react-class-components';
 import { Button } from '@/components/ui/view/button.client';
 import { Select } from '@/components/ui/view/select.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Input } from '@/components/ui/view/input.client';
 

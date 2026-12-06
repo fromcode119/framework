@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import type { IThemeSsrBarrelTarget } from '@/lib/ssr/interfaces/theme-ssr-barrel-target.interface';
+import { IThemeSsrBarrelTarget } from '@/lib/ssr/interfaces/theme-ssr-barrel-target.interface';
 
 /**
  * Makes an extension's server bundle load only the exports it imports from a barrel package.

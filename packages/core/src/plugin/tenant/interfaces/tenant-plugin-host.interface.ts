@@ -1,5 +1,5 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 
 /** What the installer needs from the plugin manager — narrow, so it can be tested without one. */
 export interface ITenantPluginHost {

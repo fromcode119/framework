@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { InstalledPluginManifestService } from '@core/plugin/services/installation/installed-plugin-manifest-service';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * The rules the boot scanner has always applied to an installed plugin's manifest, extracted so a

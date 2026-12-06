@@ -1,5 +1,5 @@
-import type { IStorageDriver } from '@media/interfaces/storage-driver.interface';
-import type { IStorageDriverCreator } from '@media/interfaces/storage-driver-creator.interface';
+import { IStorageDriver } from '@media/interfaces/storage-driver.interface';
+import { IStorageDriverCreator } from '@media/interfaces/storage-driver-creator.interface';
 
 export class StorageFactory {
   private static drivers: Map<string, IStorageDriverCreator> = new Map();

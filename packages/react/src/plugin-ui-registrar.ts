@@ -1,6 +1,6 @@
 import { RuntimeConstants } from '@fromcode119/core/client';
 import { ContextBridge } from '@react/context-bridge';
-import type { IPluginUiRegistrarContext } from '@react/interfaces/plugin-ui-registrar-context.interface';
+import { IPluginUiRegistrarContext } from '@react/interfaces/plugin-ui-registrar-context.interface';
 
 /**
  * Registers a single arbitrary module export as a plugin-UI component — IF it is one.

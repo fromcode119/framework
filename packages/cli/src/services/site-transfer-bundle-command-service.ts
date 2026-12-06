@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 import { SiteTransferBundleService } from '@fromcode119/core';
-import type { ISiteTransferBundleOptions } from '@fromcode119/core';
+import { ISiteTransferBundleOptions } from '@fromcode119/core';
 import { CliUtils } from '@cli/utils';
 
 export class SiteTransferBundleCommandService {

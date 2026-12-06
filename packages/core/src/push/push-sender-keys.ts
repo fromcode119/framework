@@ -1,6 +1,6 @@
 import { createECDH, createPrivateKey, sign } from 'node:crypto';
 import { SecretService } from '@core/security/secret-service';
-import type { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
+import { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
 
 /**
  * The key pair a site signs its push messages with (VAPID, RFC 8292).

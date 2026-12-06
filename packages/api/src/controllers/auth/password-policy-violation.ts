@@ -1,4 +1,4 @@
-import type { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
+import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 
 /** One password rule the operator set that a submitted password breaks. */
 export class PasswordPolicyViolation {

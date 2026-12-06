@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { HookEventUtils, HookManager, CollectionHookPhase, SiteContentRevision } from '@fromcode119/core';
-import type { ICollection } from '@fromcode119/core';
+import { ICollection } from '@fromcode119/core';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * A plugin collection carries FOUR names. `slug` is overwritten at registration with the physical

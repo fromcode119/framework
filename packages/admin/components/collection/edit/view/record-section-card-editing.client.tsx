@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { RecordSectionFields } from '@/components/collection/edit/record-section-fields';

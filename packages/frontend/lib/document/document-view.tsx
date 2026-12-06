@@ -1,11 +1,11 @@
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 import { LocalizationUtils } from '@fromcode119/core/client';
-import type { ReactElement, ReactNode } from 'react';
+import { ReactElement, ReactNode } from 'react';
 import { DocumentHeadView } from '@/lib/document/document-head-view';
-import type { ThemeHeadModel } from '@/lib/document/theme-head-model';
+import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
-import type { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
+import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
 import { SitePreviewBannerView } from '@/lib/document/site-preview-banner-view';

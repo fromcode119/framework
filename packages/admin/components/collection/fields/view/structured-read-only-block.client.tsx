@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { StructuredReadOnlyValue } from '@/components/collection/fields/view/structured-read-only-value.client';
 import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 
 /**
  * One recorded value as a label / value row — the same row a saved record's card lists its own fields

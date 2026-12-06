@@ -6,7 +6,7 @@
 // everywhere the TypeScript path map applies; a Node-loaded build config is not one of those places.
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
-import type { UserConfig } from 'vite';
+import { UserConfig } from 'vite';
 import { PluginUiCssAsTextPlugin } from './plugin-ui-css-as-text-plugin';
 import { PluginUiLazyJsonPlugin } from './plugin-ui-lazy-json-plugin';
 import { PluginPackageLayout } from '@fromcode119/core';

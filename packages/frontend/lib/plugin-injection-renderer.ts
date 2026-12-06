@@ -1,6 +1,6 @@
 import { InjectionTarget } from '@fromcode119/core/client';
 import React from 'react';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 
 import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 

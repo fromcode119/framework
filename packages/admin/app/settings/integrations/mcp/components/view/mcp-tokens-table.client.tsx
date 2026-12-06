@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Badge } from '@/components/ui/view/badge.client';
@@ -7,7 +7,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { DataTable } from '@/components/ui/view/data-table.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
-import type { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
+import { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

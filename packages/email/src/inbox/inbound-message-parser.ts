@@ -1,5 +1,5 @@
 import { simpleParser } from 'mailparser';
-import type { IInboundMessage } from '@email/interfaces/inbound-message.interface';
+import { IInboundMessage } from '@email/interfaces/inbound-message.interface';
 import { DeliveryReportParser } from '@email/inbox/delivery-report-parser';
 
 /** A raw RFC 822 message, reduced to what an application acts on. */

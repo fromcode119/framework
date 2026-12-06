@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
-import type { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
-import type { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
+import { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
+import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
 
 /**
  * A PostgreSQL backup through the server's own `pg_dump`.

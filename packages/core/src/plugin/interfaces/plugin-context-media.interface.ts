@@ -1,5 +1,5 @@
-import type { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
-import type { IPluginMediaIngestInput } from '@core/plugin/interfaces/plugin-media-ingest-input.interface';
+import { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
+import { IPluginMediaIngestInput } from '@core/plugin/interfaces/plugin-media-ingest-input.interface';
 
 /**
  * The `context.media` surface of {@link PluginContext}.

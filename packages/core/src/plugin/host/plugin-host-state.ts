@@ -1,15 +1,15 @@
-import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
-import type { PluginContext } from '@core/plugin/plugin-context';
+import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
+import { PluginContext } from '@core/plugin/plugin-context';
 import { Logger } from '@core/logging';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { PluginHostCallbacks } from '@core/plugin/host/plugin-host-callbacks';
 import { PluginHostDispatcher } from '@core/plugin/host/plugin-host-dispatcher';
 import { PluginHostHttpProxy } from '@core/plugin/host/plugin-host-http-proxy';
-import type { PluginHostRegistrations } from '@core/plugin/host/plugin-host-registrations';
-import type { PluginHostOutage } from '@core/plugin/host/outage/plugin-host-outage';
+import { PluginHostRegistrations } from '@core/plugin/host/plugin-host-registrations';
+import { PluginHostOutage } from '@core/plugin/host/outage/plugin-host-outage';
 import { PluginIsolationSettings } from '@core/plugin/host/plugin-isolation-settings';
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
-import type { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
 import { ExtensionHostPool } from '@core/process/extension-host/extension-host-pool';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
 

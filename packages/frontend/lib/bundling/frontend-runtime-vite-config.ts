@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
-import type { Alias, UserConfig } from 'vite';
+import { Alias, UserConfig } from 'vite';
 import { NextConfigEnvironment } from '../../../../config/next-config-environment';
 import { NextConfigAliases } from '../../../../config/next-config-aliases';
 // Relative on purpose, like the line above: Vite loads this config with its own bundler, before any

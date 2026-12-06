@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { ComponentType } from 'react';
 
 /**
  * Which component a framework shell boundary (`AccountShell`, `AuthShell`, `RecordsHub`,

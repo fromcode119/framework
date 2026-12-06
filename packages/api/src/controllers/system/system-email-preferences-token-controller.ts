@@ -1,4 +1,4 @@
-import type { Request } from 'express';
+import { Request } from 'express';
 import { EmailCategoryAudience, EmailPreferencesTokenService, MetaContextProxy, SigningSecretService } from '@fromcode119/core';
 import { SystemEmailPreferencesController } from '@api/controllers/system/system-email-preferences-controller';
 

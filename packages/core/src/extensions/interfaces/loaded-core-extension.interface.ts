@@ -1,6 +1,6 @@
 import { ExtensionState } from '@core/extensions/enums/extension-state.enum';
-import type { ICoreExtensionManifest } from '@core/extensions/interfaces/core-extension-manifest.interface';
-import type { ICoreExtensionModule } from '@core/extensions/interfaces/core-extension-module.interface';
+import { ICoreExtensionManifest } from '@core/extensions/interfaces/core-extension-manifest.interface';
+import { ICoreExtensionModule } from '@core/extensions/interfaces/core-extension-module.interface';
 
 export interface ILoadedCoreExtension {
   /** Extension metadata */

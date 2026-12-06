@@ -1,5 +1,5 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
+import { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
 
 /**
  * What the last "plugins need attention" alert was about, so the next boot does not send it again.

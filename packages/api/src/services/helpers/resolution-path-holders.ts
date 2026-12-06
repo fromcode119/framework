@@ -1,7 +1,7 @@
 import { Sql } from '@fromcode119/database';
-import type { ICollection } from '@fromcode119/core';
+import { ICollection } from '@fromcode119/core';
 import { QueryHelper } from '@api/services/query-helper';
-import type { IResolutionLookup } from '@api/services/helpers/interfaces/resolution-lookup.interface';
+import { IResolutionLookup } from '@api/services/helpers/interfaces/resolution-lookup.interface';
 
 /**
  * Which collections hold a row for a path, asked in ONE statement per batch instead of one query per collection.

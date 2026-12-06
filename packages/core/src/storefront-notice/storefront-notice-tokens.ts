@@ -4,8 +4,8 @@ import { SigningSecretService } from '@core/security/signing-secret-service';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
 import { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-tone';
-import type { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * A one-time message for the visitor a server redirect sends to the storefront — "your subscription is

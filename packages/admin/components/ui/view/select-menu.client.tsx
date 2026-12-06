@@ -1,14 +1,14 @@
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { RootFramework } from '@fromcode119/react';
 import { FrameworkIcons } from '@fromcode119/react';
 import { UiFieldUtils } from '@/lib/ui';
 import { SelectUtils } from '@/components/ui/select-utils';
-import type { IOption } from '@/components/ui/interfaces/option.interface';
-import type { ISelectOptionGroup } from '@/components/ui/interfaces/select-option-group.interface';
+import { IOption } from '@/components/ui/interfaces/option.interface';
+import { ISelectOptionGroup } from '@/components/ui/interfaces/select-option-group.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class SelectMenu extends PureReactor {

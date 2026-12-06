@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { UsageReportService } from '@fromcode119/core';
 
 /**

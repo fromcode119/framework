@@ -1,8 +1,8 @@
 import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
 import { EnvUtils } from '@core/utils/env-utils';
 import { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';
-import type { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
-import type { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
+import { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
+import { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
 
 /**
  * Reads the one-time notice a redirect put in the address (`?fc_notice=`) and asks the api what it says.

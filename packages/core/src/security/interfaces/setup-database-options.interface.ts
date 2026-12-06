@@ -1,4 +1,4 @@
-import type { IBundledDatabaseTarget } from '@core/security/interfaces/bundled-database-target.interface';
+import { IBundledDatabaseTarget } from '@core/security/interfaces/bundled-database-target.interface';
 
 /** What the wizard shows. Every field here appears on screen before anything is committed. */
 export interface ISetupDatabaseOptions {

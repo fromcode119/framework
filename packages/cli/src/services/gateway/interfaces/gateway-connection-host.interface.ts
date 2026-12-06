@@ -1,4 +1,4 @@
-import type http from 'http';
+import http from 'http';
 
 /** What serves the connections `GatewayListener` accepts: an HTTP server, or the TLS listener's connections. */
 export interface IGatewayConnectionHost {

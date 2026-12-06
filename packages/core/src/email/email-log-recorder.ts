@@ -1,4 +1,4 @@
-import type { IEmailOptions } from '@fromcode119/email';
+import { IEmailOptions } from '@fromcode119/email';
 import { SystemConstants } from '@core/constants/system.constants';
 import { EmailLogStatus } from '@core/email/enums/email-log-status.enum';
 import { EmailTemplateRegistry } from '@core/email/email-template-registry';

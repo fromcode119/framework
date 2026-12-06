@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, state, bound } from '@fromcode119/react-class-components';
 import { SettingsSaveBar } from '@/components/ui/view/settings-save-bar.client';
 import { PendingSaves } from '@/lib/settings/pending-saves';

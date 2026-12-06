@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/view/input.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class NewPiecesKit {
   private static affix(props: Record<string, any>, initial: string): any {

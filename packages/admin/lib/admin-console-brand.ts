@@ -1,6 +1,6 @@
 // Deep imports, never the sdk or core barrel: the root layout is a server graph, and those barrels
 // re-export the `Reactor` class component, which React refuses there (see `admin-indexing-policy.ts`).
-import type { IAppearanceBrand } from '@fromcode119/core/appearance/interfaces/appearance-brand.interface';
+import { IAppearanceBrand } from '@fromcode119/core/appearance/interfaces/appearance-brand.interface';
 import { ApplicationUrlUtils } from '@fromcode119/core/utils/application-url-utils';
 import { ApiPathUtils } from '@fromcode119/core/api/api-path-utils';
 import { RouteConstants } from '@fromcode119/core/constants/route.constants';

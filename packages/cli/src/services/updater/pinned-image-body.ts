@@ -1,6 +1,6 @@
-import type { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
 
 /**
  * A service's declared configuration on the image it already runs.

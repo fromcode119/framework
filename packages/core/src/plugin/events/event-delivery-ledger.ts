@@ -1,10 +1,10 @@
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { EventListenerRegistry } from '@core/plugin/events/event-listener-registry';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 
-import type { IEventDeliveryFailure } from '@core/plugin/events/interfaces/event-delivery-failure.interface';
+import { IEventDeliveryFailure } from '@core/plugin/events/interfaces/event-delivery-failure.interface';
 
 /**
  * The record of announced events a plugin listener failed to handle — the thing that turns a swallowed

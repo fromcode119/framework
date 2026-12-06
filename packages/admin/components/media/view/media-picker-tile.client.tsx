@@ -1,5 +1,5 @@
-import type { IMediaItem } from '@/components/media/interfaces/media-item.interface';
-import type { ReactNode } from 'react';
+import { IMediaItem } from '@/components/media/interfaces/media-item.interface';
+import { ReactNode } from 'react';
 import { PureReactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Tile } from '@/components/ui/view/tile.client';

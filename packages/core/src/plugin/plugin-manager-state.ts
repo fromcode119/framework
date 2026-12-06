@@ -1,6 +1,6 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { ThemeManager } from '@core/theme/theme-manager';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ThemeManager } from '@core/theme/theme-manager';
 import { AdminMetadataService } from '@core/plugin/services/admin/admin-metadata-service';
 import { AuditManager } from '@core/security/audit-manager';
 import { CoreExtensionManager } from '@core/extensions/extension-manager';
@@ -19,7 +19,7 @@ import { PluginDiscoveryCoordinatorService } from '@core/plugin/services/install
 import { PluginExtensionArchiveInstaller } from '@core/plugin/services/installation/plugin-extension-archive-installer';
 import { PluginHostRegistry } from '@core/plugin/host/plugin-host-registry';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
-import type { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
+import { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
 import { PluginManagerInitService } from '@core/plugin/services/runtime/plugin-manager-init-service';
 import { PluginManagerQueryService } from '@core/plugin/services/runtime/plugin-manager-query-service';
 import { PluginManagerShutdownService } from '@core/plugin/services/runtime/plugin-manager-shutdown-service';

@@ -1,4 +1,4 @@
-import type { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-run-mode.enum';
+import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-run-mode.enum';
 import { PrimaryAction } from '@ai/enums/primary-action.enum';
 import { WorkflowState } from '@ai/enums/workflow-state.enum';
 import { NextStep } from '@ai/enums/next-step.enum';

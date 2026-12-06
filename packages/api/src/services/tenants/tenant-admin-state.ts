@@ -1,9 +1,9 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
 import { TenantLookup } from '@api/services/tenants/tenant-lookup';
 import { TenantMembersService } from '@api/services/tenants/tenant-members-service';
 import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
-import type { AppearanceManager, BackupCatalogService, PluginManager, TenantMembershipService, TenantRegistryService, ThemeManager } from '@fromcode119/core';
+import { AppearanceManager, BackupCatalogService, PluginManager, TenantMembershipService, TenantRegistryService, ThemeManager } from '@fromcode119/core';
 
 /**
  * Everything `TenantAdminService` holds, declared once for the halves that work on it.

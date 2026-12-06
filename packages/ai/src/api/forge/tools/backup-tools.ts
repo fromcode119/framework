@@ -1,6 +1,6 @@
 import { BackupService, ProjectPaths } from '@fromcode119/core';
 import { McpSchema } from '@fromcode119/mcp';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 import * as fs from 'fs';
 import * as path from 'path';
 

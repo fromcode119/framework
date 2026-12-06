@@ -1,6 +1,6 @@
 import { lookup } from 'node:dns/promises';
 import { ImapInboxReader } from '@fromcode119/email';
-import type { IInboxAccount, IInboxFetchOptions, IInboxFetchResult } from '@fromcode119/email';
+import { IInboxAccount, IInboxFetchOptions, IInboxFetchResult } from '@fromcode119/email';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
 
 /**

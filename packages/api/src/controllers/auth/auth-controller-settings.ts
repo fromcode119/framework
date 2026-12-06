@@ -2,7 +2,7 @@ import { AuthControllerAccountState } from '@api/controllers/auth/auth-controlle
 import { NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { PasswordPolicyViolation } from '@api/controllers/auth/password-policy-violation';
-import type { IPasswordPolicySettings } from '@api/controllers/auth/interfaces/password-policy-settings.interface';
+import { IPasswordPolicySettings } from '@api/controllers/auth/interfaces/password-policy-settings.interface';
 
 /**
  * What the OPERATOR has decided, read at the moment it is needed.

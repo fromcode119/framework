@@ -2,7 +2,7 @@ import { KitCopy } from '@/app/kit/kit-copy';
 import { Badge } from '@/components/ui/view/badge.client';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { StateBadge } from '@/components/ui/view/state-badge.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class BadgeKit {
   static doc(): KitDoc {

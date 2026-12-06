@@ -1,7 +1,7 @@
-import type { McpToolRegistry } from '@fromcode119/mcp';
-import type { TenantRecord } from '@fromcode119/core';
-import type { IMcpAuditRecorder } from '@api/controllers/mcp/interfaces/mcp-audit-recorder.interface';
-import type { IMcpPermissionChecker } from '@api/controllers/mcp/interfaces/mcp-permission-checker.interface';
+import { McpToolRegistry } from '@fromcode119/mcp';
+import { TenantRecord } from '@fromcode119/core';
+import { IMcpAuditRecorder } from '@api/controllers/mcp/interfaces/mcp-audit-recorder.interface';
+import { IMcpPermissionChecker } from '@api/controllers/mcp/interfaces/mcp-permission-checker.interface';
 
 export interface IMcpRoutesContext {
   registry: McpToolRegistry;

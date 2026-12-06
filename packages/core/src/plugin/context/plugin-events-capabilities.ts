@@ -1,10 +1,10 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { Logger } from '@core/logging';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { Logger } from '@core/logging';
 import { PluginEventDelivery } from '@core/plugin/context/plugin-event-delivery';
 import { EventListenerRegistry } from '@core/plugin/events/event-listener-registry';
 import { EventContractRegistry } from '@core/plugin/events/event-contract-registry';
-import type { IEventContract } from '@core/plugin/events/interfaces/event-contract.interface';
+import { IEventContract } from '@core/plugin/events/interfaces/event-contract.interface';
 import { EventIdempotency } from '@core/plugin/events/event-idempotency';
 import { CapabilityProviderRegistry } from '@core/plugin/capabilities/capability-provider-registry';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';

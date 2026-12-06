@@ -12,7 +12,7 @@ import { PersonField } from '@/components/collection/fields/view/person-field.cl
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Hint } from '@/components/ui/view/hint.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class FieldsMoreKit {
   private static number(props: Record<string, any>, initial: number | string): any {

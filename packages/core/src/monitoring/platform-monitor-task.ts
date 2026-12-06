@@ -8,9 +8,9 @@ import { MonitoringChange } from '@core/monitoring/enums/monitoring-change.enum'
 import { MonitoringIncidentStore } from '@core/monitoring/monitoring-incident-store';
 import { MonitoringProviderFactory } from '@core/monitoring/monitoring-provider-factory';
 import { PlatformHealthChecks } from '@core/monitoring/platform-health-checks';
-import type { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
-import type { IMonitoringTarget } from '@core/monitoring/interfaces/monitoring-target.interface';
-import type { TenantRecord } from '@core/tenant/tenant-record';
+import { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
+import { IMonitoringTarget } from '@core/monitoring/interfaces/monitoring-target.interface';
+import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 

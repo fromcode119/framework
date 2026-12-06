@@ -1,4 +1,4 @@
-import type { IMediaItem } from '@/components/media/interfaces/media-item.interface';
+import { IMediaItem } from '@/components/media/interfaces/media-item.interface';
 import { CoercionUtils } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';

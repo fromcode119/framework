@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Alert } from '@/components/ui/view/alert.client';
 import { Loader } from '@/components/ui/view/loader.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';

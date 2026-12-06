@@ -1,6 +1,6 @@
 import { CoercionUtils, ExtensionScope, RouteConstants } from '@fromcode119/core';
 import { AccessLevel, BaseRouter } from '@fromcode119/core';
-import type { Request, RequestHandler, Response } from 'express';
+import { Request, RequestHandler, Response } from 'express';
 import { BuildService } from '@sources/packaging/build-service';
 import { SourceProviders } from '@sources/providers/source-providers';
 import { SourceRemoteProbeHandlers } from '@sources/http/source-remote-probe-handlers';

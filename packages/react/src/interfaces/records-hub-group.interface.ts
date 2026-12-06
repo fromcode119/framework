@@ -1,4 +1,4 @@
-import type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
+import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
 
 export interface IRecordsHubGroup {
   group: string;

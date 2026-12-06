@@ -1,10 +1,10 @@
 import { HandlePosition } from '@ai/enums/handle-position.enum';
-import type { ChangeEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { ChangeEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Reactor, prop, state, bound, watch, ref, Platform, Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { GlassMorphism } from '@ai/ui/glass-morphism';
 
-import type { SelectOption } from '@ai/ui/select-option';
+import { SelectOption } from '@ai/ui/select-option';
 import { AiText } from '@ai/i18n/ai-text';
 
 /**

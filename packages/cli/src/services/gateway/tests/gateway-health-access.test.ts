@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import type http from 'http';
+import http from 'http';
 import { InternalServiceAuth } from '@fromcode119/core';
 import { GatewayHealthAccess } from '@cli/services/gateway/gateway-health-access';
 

@@ -1,5 +1,5 @@
-import type { SqlColumn } from '@database/sql/sql-column';
-import type { SqlColumnBuilder } from '@database/sql/sql-column-builder';
+import { SqlColumn } from '@database/sql/sql-column';
+import { SqlColumnBuilder } from '@database/sql/sql-column-builder';
 
 /**
  * A declared table: its columns are its own properties (`Schema.users.email`), and its name, schema and

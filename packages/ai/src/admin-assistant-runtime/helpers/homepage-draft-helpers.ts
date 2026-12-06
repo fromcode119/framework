@@ -1,5 +1,5 @@
 import { TargetResolution } from '@ai/admin-assistant-runtime/enums/target-resolution.enum';
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 import { SearchTextHelpers } from '@ai/admin-assistant-runtime/helpers/search-text-helpers';
 import { PathObjectHelpers } from '@ai/admin-assistant-runtime/helpers/path-object-helpers';
 

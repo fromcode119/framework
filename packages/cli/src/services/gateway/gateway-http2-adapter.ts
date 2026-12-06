@@ -1,4 +1,4 @@
-import type http from 'http';
+import http from 'http';
 
 /**
  * What an HTTP/2 visitor's request and its answer need to cross an HTTP/1.1 upstream (the

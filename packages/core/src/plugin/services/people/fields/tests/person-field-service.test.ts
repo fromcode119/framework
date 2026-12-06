@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
+import { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
 import { PersonFieldService } from '@core/plugin/services/people/fields/person-field-service';
 import { PersonFieldValueError } from '@core/plugin/services/people/fields/person-field-value';
 

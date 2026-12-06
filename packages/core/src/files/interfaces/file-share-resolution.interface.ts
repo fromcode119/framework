@@ -1,6 +1,6 @@
-import type { GrantOutcome } from '@core/security/enums/grant-outcome.enum';
-import type { IFileGrantRecord } from '@core/files/interfaces/file-grant-record.interface';
-import type { IFileShareRecord } from '@core/files/interfaces/file-share-record.interface';
+import { GrantOutcome } from '@core/security/enums/grant-outcome.enum';
+import { IFileGrantRecord } from '@core/files/interfaces/file-grant-record.interface';
+import { IFileShareRecord } from '@core/files/interfaces/file-share-record.interface';
 
 /**
  * What a token resolved to.

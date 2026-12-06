@@ -1,7 +1,7 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { Logger } from '@core/logging';
-import type { PluginEntityRegistrationService } from '@core/plugin/services/plugin-entity-registration-service';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { Logger } from '@core/logging';
+import { PluginEntityRegistrationService } from '@core/plugin/services/plugin-entity-registration-service';
 
 /**
  * A plugin updated in place registers its collections again from its new code. A field the release

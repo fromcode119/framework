@@ -2,7 +2,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { TenantArchiveSource } from '@core/tenant/provisioning/tenant-archive-source';
 import { TenantArchiveWriter } from '@core/tenant/provisioning/tenant-archive-writer';
 import { TenantEraser } from '@core/tenant/provisioning/tenant-eraser';

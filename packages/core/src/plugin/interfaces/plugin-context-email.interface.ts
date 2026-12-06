@@ -1,7 +1,7 @@
-import type { IEmailDriver } from '@fromcode119/email';
-import type { IEmailCategory } from '@core/email/interfaces/email-category.interface';
-import type { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
-import type { IPluginContextEmailInbox } from '@core/plugin/interfaces/plugin-context-email-inbox.interface';
+import { IEmailDriver } from '@fromcode119/email';
+import { IEmailCategory } from '@core/email/interfaces/email-category.interface';
+import { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
+import { IPluginContextEmailInbox } from '@core/plugin/interfaces/plugin-context-email-inbox.interface';
 
 /**
  * What a plugin's `context.email` actually is: the platform mailer (`send`), the do-not-email list the

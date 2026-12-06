@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
-import type { ISdkRuntimeExportOffender } from './interfaces/sdk-runtime-export-offender.interface';
+import { ISdkRuntimeExportOffender } from './interfaces/sdk-runtime-export-offender.interface';
+import { ValueImportReader } from './value-import-reader';
 
 /**
  * An extension may only import from `@fromcode119/sdk` what the RUNTIME import map actually provides.
@@ -28,8 +29,8 @@ import type { ISdkRuntimeExportOffender } from './interfaces/sdk-runtime-export-
  * WHY SOURCE AND NOT THE BUNDLES. Reading the built `frontend.js` / `bundle.js` import specifiers
  * would be exact, but those are gitignored build output: in a fresh CI checkout there is nothing to
  * read, and a guard that silently scans an empty set is indistinguishable from a clean one. So this
- * reads source — which means it has to tell a VALUE import from a type one, because `import type` and
- * a name used only in a type position are both erased by esbuild and reach no import map. That
+ * reads source — which means it has to tell a VALUE import from a type one, because a name used only in a
+ * type position is erased by esbuild and reaches no import map. That
  * distinction is not cosmetic: a shop plugin imports `MeasurementSystem`, which is NOT on the list and is
  * NOT a defect, because every use of it is a type annotation.
  */
@@ -101,52 +102,17 @@ export class SdkRuntimeExportsGuard {
     return names;
   }
 
-  /** Is this identifier inside a type annotation, and therefore erased before any bundle sees it? */
-  private static inTypePosition(node: ts.Node): boolean {
-    for (let current: ts.Node | undefined = node.parent; current; current = current.parent) {
-      if (ts.isTypeNode(current) || ts.isTypeAliasDeclaration(current) || ts.isInterfaceDeclaration(current)) return true;
-      // The value half of `typeof X` IS a value reference at runtime for a bundler's purposes only in
-      // a type query — which is erased. Treat it as a type.
-      if (ts.isTypeQueryNode(current)) return true;
-      if (ts.isImportDeclaration(current)) return true;
-    }
-    return false;
-  }
-
   /**
    * The names this file imports from the SDK as VALUES — the ones that must resolve at runtime.
    *
-   * Skipped: `import type { … }`, an individual `type X` specifier, and any name every occurrence of
-   * which sits in a type position. Each is erased, so none reaches the import map.
+   * Skipped: any name every occurrence of which sits in a type position — it is erased, so it never
+   * reaches the import map — and a namespace import, which asks for the module rather than a name.
    */
   static valueImports(file: string): string[] {
-    const source = SdkRuntimeExportsGuard.parse(file);
-    const candidates = new Map<string, string>();
-
-    for (const statement of source.statements) {
-      if (!ts.isImportDeclaration(statement)) continue;
-      if (!ts.isStringLiteralLike(statement.moduleSpecifier)) continue;
-      if (statement.moduleSpecifier.text !== SdkRuntimeExportsGuard.SPECIFIER) continue;
-      const clause = statement.importClause;
-      if (!clause || clause.isTypeOnly || !clause.namedBindings) continue;
-      if (!ts.isNamedImports(clause.namedBindings)) continue;
-      for (const element of clause.namedBindings.elements) {
-        if (element.isTypeOnly) continue;
-        // `local` is what the file refers to it by; the reported name is what the map must publish.
-        candidates.set(element.name.text, (element.propertyName ?? element.name).text);
-      }
-    }
-    if (!candidates.size) return [];
-
-    const used = new Set<string>();
-    const visit = (node: ts.Node): void => {
-      if (ts.isIdentifier(node) && candidates.has(node.text) && !SdkRuntimeExportsGuard.inTypePosition(node)) {
-        used.add(candidates.get(node.text) as string);
-      }
-      ts.forEachChild(node, visit);
-    };
-    visit(source);
-    return [...used];
+    return ValueImportReader.valueImports(
+      SdkRuntimeExportsGuard.parse(file),
+      (specifier) => specifier === SdkRuntimeExportsGuard.SPECIFIER,
+    ).filter((name) => name !== '*');
   }
 
   /** Every authored source file under an extension's `src/ui`. */

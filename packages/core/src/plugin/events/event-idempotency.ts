@@ -1,8 +1,8 @@
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 
-import type { IOnceOutcome } from '@core/plugin/events/interfaces/once-outcome.interface';
+import { IOnceOutcome } from '@core/plugin/events/interfaces/once-outcome.interface';
 
 /**
  * Run a side effect at most once per key, so the same logical event handled twice does its work once —

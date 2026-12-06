@@ -1,11 +1,11 @@
-import type { Root } from 'react-dom/client';
+import { Root } from 'react-dom/client';
 import { EditorSessionParams } from '@fromcode119/core/client';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
 import { ReactDomRoots, Transition, bound } from '@fromcode119/react-class-components';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { DocumentContactRestore } from '@/lib/contact/document-contact-restore';
 import { StorefrontHydrationReason } from '@/runtime/storefront-hydration-reason';
-import type { IStorefrontHydratorArgs } from '@/runtime/interfaces/storefront-hydrator-args.interface';
+import { IStorefrontHydratorArgs } from '@/runtime/interfaces/storefront-hydrator-args.interface';
 
 /**
  * Decides HOW the runtime takes over the server-rendered page, then does it.

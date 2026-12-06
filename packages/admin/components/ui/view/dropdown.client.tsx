@@ -1,7 +1,7 @@
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
 import { DropdownDirection } from '@/components/ui/enums/dropdown-direction.enum';
 import { Fragment } from 'react';
-import type { MouseEvent, ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 import { ref, watch, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons, RootFramework } from '@fromcode119/react';
 import { DropdownPositioning } from '@/components/ui/view/dropdown-positioning.client';

@@ -2,7 +2,7 @@ import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { Heading } from '@/components/ui/view/heading.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -13,7 +13,7 @@ import { Select } from '@/components/ui/view/select.client';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
+import { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

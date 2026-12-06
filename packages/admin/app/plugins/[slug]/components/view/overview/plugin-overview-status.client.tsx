@@ -1,10 +1,10 @@
 import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Switch } from '@/components/ui/view/switch.client';
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { PluginRegistryHealth, PluginState } from '@fromcode119/core/client';
 import { DetailBox } from '@/components/view/detail-box.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

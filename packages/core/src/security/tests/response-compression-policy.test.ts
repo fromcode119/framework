@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { IncomingMessage } from 'http';
+import { IncomingMessage } from 'http';
 import { ResponseCompressionPolicy } from '@core/security/response-compression-policy';
 import { CookieConstants } from '@core/constants/cookie.constants';
 

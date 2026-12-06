@@ -1,18 +1,18 @@
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
 import React from 'react';
 
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { prop, state, watch } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminPathUtils } from '@/lib/admin-path';
 import { MediaPageView } from '@/app/media/components/view/media-page-view.client';
 import { MediaPageActions } from '@/app/media/media-page-actions';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
-import type { IMediaPageHost } from '@/app/media/interfaces/media-page-host.interface';
-import type { IMediaPageModel } from '@/app/media/interfaces/media-page-model.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
+import { IMediaPageHost } from '@/app/media/interfaces/media-page-host.interface';
+import { IMediaPageModel } from '@/app/media/interfaces/media-page-model.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 
 export class MediaPageClient extends AdminComponent implements IMediaPageHost {
   private static readonly FETCH_DEBOUNCE_MS = 300;

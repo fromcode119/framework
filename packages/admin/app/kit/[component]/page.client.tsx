@@ -1,5 +1,5 @@
 import { KitCopy } from '@/app/kit/kit-copy';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { DataTable } from '@/components/ui/view/data-table.client';

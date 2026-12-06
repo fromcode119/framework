@@ -3,7 +3,7 @@ import { ListRow } from '@/components/ui/view/list-row.client';
 import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';

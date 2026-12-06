@@ -5,11 +5,11 @@ import { BackupSectionKey, BackupCatalogGroupKey, BackupCatalogRootKind } from '
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IBackupDownloadProgressView } from '@/components/settings/backups/interfaces/backup-download-progress-view.interface';
-import type { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
-import type { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
-import type { IRestoreDialogState } from '@/components/settings/backups/interfaces/restore-dialog-state.interface';
-import type { ISystemBackupListResponseView } from '@/components/settings/backups/interfaces/system-backup-list-response-view.interface';
+import { IBackupDownloadProgressView } from '@/components/settings/backups/interfaces/backup-download-progress-view.interface';
+import { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
+import { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
+import { IRestoreDialogState } from '@/components/settings/backups/interfaces/restore-dialog-state.interface';
+import { ISystemBackupListResponseView } from '@/components/settings/backups/interfaces/system-backup-list-response-view.interface';
 import { BackupSectionOptions } from '@/components/settings/backups/backup-section-options';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

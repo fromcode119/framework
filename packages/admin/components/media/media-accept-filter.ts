@@ -1,5 +1,5 @@
 import { CoercionUtils } from '@fromcode119/core/client';
-import type { IMediaItem } from '@/components/media/interfaces/media-item.interface';
+import { IMediaItem } from '@/components/media/interfaces/media-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

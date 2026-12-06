@@ -1,15 +1,15 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
 import { Fragment } from 'react';
-import type { MouseEvent, ReactNode } from 'react';
-import type { DragEvent } from 'react';
+import { MouseEvent, ReactNode } from 'react';
+import { DragEvent } from 'react';
 import { PureReactor, prop, bound, Ref } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class MediaToolbar extends PureReactor {
   @prop declare theme: ThemeMode;

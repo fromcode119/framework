@@ -1,8 +1,8 @@
 import { MarketplaceArtifactDigest } from '@core/marketplace/marketplace-artifact-digest';
 import fs from 'fs';
 import path from 'path';
-import type { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { CoreServices } from '@core/services/core-services';
 import { MarketplaceClient, MarketplacePlugin, MarketplaceUrlService } from '@fromcode119/marketplace-client';

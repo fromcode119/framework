@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
 import { EdgeStop } from '@core/security/edge/edge-stop';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
-import type { TenantRouteMap } from '@core/tenant/tenant-route-map';
+import { TenantRouteMap } from '@core/tenant/tenant-route-map';
 
 /**
  * What an edge refuses at connect, before a single byte reaches a site: the addresses refused on EVERY

@@ -1,4 +1,4 @@
-import type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
+import { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
 
 export interface IFieldTextInputProps {
   field: ICollectionField;

@@ -1,8 +1,8 @@
 import { EngineStack } from '@cli/services/updater/engine-stack';
 import { ComposeContainerBody } from '@cli/services/updater/compose/compose-container-body';
 import { ComposeProject } from '@cli/services/updater/compose/compose-project';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
 
 /**
  * Moves the updater itself onto the version it just installed.

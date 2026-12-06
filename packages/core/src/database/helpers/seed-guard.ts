@@ -1,5 +1,5 @@
 import { Sql } from '@fromcode119/database';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * Insert a row only if it is not already there.

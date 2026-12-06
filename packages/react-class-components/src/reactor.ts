@@ -1,6 +1,6 @@
 import { Component, createRef } from 'react';
 import { createPortal } from 'react-dom';
-import type { ReactNode, RefObject } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { ReactiveMetadata } from '@fromcode119/react-class-components/lang';
 import { WatcherDescriptor } from '@fromcode119/react-class-components/lang';
 import { ReactiveWatchers } from './reactive-watchers';

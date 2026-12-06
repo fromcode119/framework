@@ -1,4 +1,4 @@
-import type express from 'express';
+import express from 'express';
 import { EnvUtils, NetworkAddressUtils, RequestServerTiming } from '@fromcode119/core';
 import { RequestMiddlewareTiming } from '@api/server/request-middleware-timing';
 

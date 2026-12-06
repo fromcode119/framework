@@ -1,4 +1,4 @@
-import type { TaskStatus } from '@ai/api/forge/enums/task-status.enum';
+import { TaskStatus } from '@ai/api/forge/enums/task-status.enum';
 
 export interface ISubtask {
   id: string;

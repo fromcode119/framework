@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import type { RemoteShell } from '@cli/services/deploy/remote-shell';
+import { RemoteShell } from '@cli/services/deploy/remote-shell';
 
 /**
  * Brings the deploy directory's compose files to what the release being deployed shipped.

@@ -1,9 +1,9 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode, SetStateAction } from 'react';
+import { ReactNode, SetStateAction } from 'react';
 
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { NumberStepper } from '@/components/ui/number-stepper';
-import type { SettingsPageScope } from '@/lib/settings/settings-page-scope';
+import { SettingsPageScope } from '@/lib/settings/settings-page-scope';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 
 /**

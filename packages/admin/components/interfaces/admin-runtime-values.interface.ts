@@ -1,4 +1,4 @@
-import type { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 /** Every context/router hook value the {@link AdminRuntimeProvider} bridge reads in one place. */
 export interface IAdminRuntimeValues {

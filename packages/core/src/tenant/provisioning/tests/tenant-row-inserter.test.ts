@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { TenantColumnReference } from '@core/tenant/provisioning/tenant-column-reference';
 import { TenantIdRemap } from '@core/tenant/provisioning/tenant-id-remap';
 import { TenantImportFiles } from '@core/tenant/provisioning/tenant-import-files';

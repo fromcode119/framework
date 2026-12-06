@@ -6,9 +6,9 @@ import * as tar from 'tar';
 import { IDatabaseManager, Schema, Sql } from '@fromcode119/database';
 import { ProjectPaths } from '@core/config/paths';
 import { BackupService } from '@core/management/backup-service';
-import type { ISiteTransferBundleManifest } from '@core/management/interfaces/site-transfer-bundle-manifest.interface';
-import type { ISiteTransferBundleOptions } from '@core/management/interfaces/site-transfer-bundle-options.interface';
-import type { ISiteTransferBundleResult } from '@core/management/interfaces/site-transfer-bundle-result.interface';
+import { ISiteTransferBundleManifest } from '@core/management/interfaces/site-transfer-bundle-manifest.interface';
+import { ISiteTransferBundleOptions } from '@core/management/interfaces/site-transfer-bundle-options.interface';
+import { ISiteTransferBundleResult } from '@core/management/interfaces/site-transfer-bundle-result.interface';
 
 export class SiteTransferBundleService {
   constructor(private readonly db: IDatabaseManager) {}

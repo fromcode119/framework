@@ -1,5 +1,5 @@
-import type { ResultPoint } from '@zxing/library';
-import type { IBarcodeDetector } from '@/components/ui/interfaces/barcode-detector.interface';
+import { ResultPoint } from '@zxing/library';
+import { IBarcodeDetector } from '@/components/ui/interfaces/barcode-detector.interface';
 
 /**
  * Reads every barcode and QR code in a still picture — a photo taken with the phone's camera app or one

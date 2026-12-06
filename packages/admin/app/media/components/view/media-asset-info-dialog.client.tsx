@@ -1,12 +1,12 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Platform, bound, prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Button } from '@/components/ui/view/button.client';
 import { Dialog } from '@/components/ui/view/dialog.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';
 import { AdminServices } from '@/lib/admin-services';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

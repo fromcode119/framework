@@ -1,8 +1,8 @@
 import { McpSchema } from '@fromcode119/mcp';
 import { CoercionUtils } from '@fromcode119/core/client';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 
 /**
  * MCP tool definitions over the framework's record versions (`_system_record_versions`).

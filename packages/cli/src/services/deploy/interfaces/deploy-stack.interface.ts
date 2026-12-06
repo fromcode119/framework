@@ -1,5 +1,5 @@
-import type { DeployCapacity } from '@fromcode119/core';
-import type { ShippedMigration } from '@cli/services/deploy/shipped-migration';
+import { DeployCapacity } from '@fromcode119/core';
+import { ShippedMigration } from '@cli/services/deploy/shipped-migration';
 
 /**
  * What a rolling swap and the choice of deploy mode need from a running stack.

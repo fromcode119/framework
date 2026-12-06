@@ -1,5 +1,5 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
+import { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
 
 /**
  * The incidents open right now, kept in one platform row of `_system_meta`. Small by nature — one entry

@@ -1,5 +1,5 @@
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
-import type { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
+import { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
 
 /**
  * A tenant's own rows, PLUS the ones nobody owns — readable by every tenant, writable only by the

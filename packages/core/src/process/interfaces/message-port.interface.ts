@@ -1,4 +1,4 @@
-import type { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
+import { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
 
 /**
  * One end of a message pipe between two processes — Node IPC (a forked child) or a framed Unix

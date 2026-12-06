@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PluginGuestLocals } from '@core/plugin/host/plugin-guest-locals';
-import type { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
+import { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
 
 /**
  * An ISOLATED plugin's `context.i18n.registerTranslations` writes to a LOCAL `I18nManager` so

@@ -1,4 +1,4 @@
-import type { EdgeRuleSnapshot } from '@fromcode119/core';
+import { EdgeRuleSnapshot } from '@fromcode119/core';
 
 /** Where an edge's refusals come from (configuration `rules.source`). Another source is a new class, not a change to the edge. */
 export interface IEdgeRuleSource {

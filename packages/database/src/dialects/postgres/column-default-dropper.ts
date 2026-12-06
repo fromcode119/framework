@@ -1,5 +1,5 @@
 import { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 /**
  * Removes a column's DEFAULT — the one schema change a plugin used raw SQL for that no helper offered.

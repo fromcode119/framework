@@ -1,8 +1,8 @@
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { ApiResponseCache, CoercionUtils, Logger, PluginState, PluginTenantAccess, ReadRouteMatch, RequestServerTiming, TenantMode } from '@fromcode119/core';
-import type { ICollection, IPluginReadRoute, PluginManager } from '@fromcode119/core';
+import { ICollection, IPluginReadRoute, PluginManager } from '@fromcode119/core';
 import { Sql } from '@fromcode119/database';
-import type { RESTController } from '@api/controllers/rest/rest-controller';
+import { RESTController } from '@api/controllers/rest/rest-controller';
 import { CollectionReadOptions } from '@api/services/collection-read-options';
 import { CollectionReadColumns } from '@api/services/collection-read-columns';
 import { PluginReadRoutePath } from '@api/server/plugin-read-route-path';

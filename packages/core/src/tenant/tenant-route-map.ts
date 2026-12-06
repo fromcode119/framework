@@ -5,7 +5,7 @@ import { EdgeControlEndpoint } from '@core/security/edge/identity/edge-control-e
 import { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantRoute } from '@core/tenant/tenant-route';
-import type { TenantRecord } from '@core/tenant/tenant-record';
+import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
  * Host → app, derived from the tenant table and nothing else (T6 §3.1).

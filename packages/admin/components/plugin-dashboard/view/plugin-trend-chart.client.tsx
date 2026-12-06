@@ -1,6 +1,6 @@
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IPluginTrendSeries } from '@/components/plugin-dashboard/interfaces/plugin-trend-series.interface';
+import { IPluginTrendSeries } from '@/components/plugin-dashboard/interfaces/plugin-trend-series.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

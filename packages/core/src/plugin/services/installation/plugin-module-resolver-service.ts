@@ -1,4 +1,4 @@
-import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
+import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 
 /**
  * PluginModuleResolverService

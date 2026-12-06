@@ -1,4 +1,4 @@
-import type { INetworkEdgeProvider } from '@core/security/interfaces/network-edge-provider.interface';
+import { INetworkEdgeProvider } from '@core/security/interfaces/network-edge-provider.interface';
 import { CloudflareEdgeProvider } from '@core/security/providers/cloudflare/cloudflare-edge-provider';
 
 /**

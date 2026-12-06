@@ -1,5 +1,5 @@
 import { KitCopy } from '@/app/kit/kit-copy';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { KitCatalog } from '@/app/kit/kit-catalog';

@@ -1,6 +1,6 @@
-import type { IField } from '@fromcode119/core/client';
+import { IField } from '@fromcode119/core/client';
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 
 /**
  * Reading a TABLE of a structured value: when it stops being read and starts being searched, which of

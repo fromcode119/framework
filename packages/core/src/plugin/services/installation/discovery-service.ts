@@ -3,11 +3,11 @@ import { DependencyIssueKind } from '@core/plugin/services/enums/dependency-issu
 import path from 'path';
 import semver from 'semver';
 import { Logger } from '@core/logging';
-import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 
-import type { IDependencyIssue } from '@core/plugin/services/interfaces/dependency-issue.interface';
+import { IDependencyIssue } from '@core/plugin/services/interfaces/dependency-issue.interface';
 import { PluginDependencyInstallerService } from '@core/plugin/services/installation/plugin-dependency-installer-service';
 import { PluginArchiveInstallerService } from '@core/plugin/services/installation/plugin-archive-installer-service';
 import { PluginDirectoryScannerService } from '@core/plugin/services/installation/plugin-directory-scanner-service';

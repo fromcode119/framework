@@ -1,4 +1,4 @@
-import type { IAdminAppearanceManifest } from '@/lib/appearance/interfaces/admin-appearance-manifest.interface';
+import { IAdminAppearanceManifest } from '@/lib/appearance/interfaces/admin-appearance-manifest.interface';
 /**
  * In-memory registry of selectable admin appearances. The built-in default registers at boot;
  * additional appearances (admin-appearances/<slug>/) register their manifest here. A shared singleton is

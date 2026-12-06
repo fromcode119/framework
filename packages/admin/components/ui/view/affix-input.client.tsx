@@ -1,4 +1,4 @@
-import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
+import { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
 import { FieldErrorMark } from '@/components/ui/view/field-error-mark.client';

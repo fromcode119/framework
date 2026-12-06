@@ -1,7 +1,7 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { RestoreTargetScope } from '@/components/settings/backups/enums/restore-target-scope.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Button } from '@/components/ui/view/button.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/view/input.client';
 import { Select } from '@/components/ui/view/select.client';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IRestoreDialogState } from '@/components/settings/backups/interfaces/restore-dialog-state.interface';
+import { IRestoreDialogState } from '@/components/settings/backups/interfaces/restore-dialog-state.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 

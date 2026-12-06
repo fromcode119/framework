@@ -5,10 +5,10 @@ import { PluginLoader } from '@/app/components/view/plugin-loader.client';
 import { WorkspaceAccessDenied } from '@/app/components/view/workspace-access-denied.client';
 import { WorkspaceConsoleExitBar } from '@/app/components/view/workspace-console-exit-bar.client';
 import { SiteChangedElsewhereBar } from '@/app/components/view/site-changed-elsewhere-bar.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Bridge } from '@fromcode119/react-class-components';
-import type { IAppearanceSecurityGateProps } from '@/lib/appearance/interfaces/appearance-security-gate-props.interface';
-import type { IAppearanceSecurityGateValues } from '@/lib/appearance/interfaces/appearance-security-gate-values.interface';
+import { IAppearanceSecurityGateProps } from '@/lib/appearance/interfaces/appearance-security-gate-props.interface';
+import { IAppearanceSecurityGateValues } from '@/lib/appearance/interfaces/appearance-security-gate-values.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 

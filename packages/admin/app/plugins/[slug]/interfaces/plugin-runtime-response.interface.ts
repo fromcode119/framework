@@ -1,4 +1,4 @@
-import type { IPluginRuntimeRegistration } from '@/app/plugins/[slug]/interfaces/plugin-runtime-registration.interface';
+import { IPluginRuntimeRegistration } from '@/app/plugins/[slug]/interfaces/plugin-runtime-registration.interface';
 
 /** GET /plugins/:slug/runtime — the plugin's process as the api sees it, and what the process reports. */
 export interface IPluginRuntimeResponse {

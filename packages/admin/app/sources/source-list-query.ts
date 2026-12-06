@@ -1,7 +1,7 @@
 import { ExtensionScope } from '@fromcode119/core/client';
 import { ListFilter } from '@/components/ui/list-toolbar/list-filter';
 import { SourceStatusFilter } from '@/app/sources/enums/source-status-filter.enum';
-import type { SourceRow } from '@/app/sources/source-row';
+import { SourceRow } from '@/app/sources/source-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

@@ -1,4 +1,4 @@
-import type { ISitePluginOffer } from '@/app/plugins/installed/interfaces/site-plugin-offer.interface';
+import { ISitePluginOffer } from '@/app/plugins/installed/interfaces/site-plugin-offer.interface';
 
 /** A plugin this site uploaded itself. */
 export interface ISiteOwnPlugin extends ISitePluginOffer {

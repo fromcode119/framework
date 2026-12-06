@@ -3,7 +3,7 @@ import rateLimit, { MemoryStore, RateLimitRequestHandler, type Store } from 'exp
 import { ApiWorkers } from '@fromcode119/core';
 import { RedisRateLimitStore } from '@api/middlewares/redis-rate-limit-store';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';
-import type { IRateLimitOptions } from '@api/middlewares/interfaces/rate-limit-options.interface';
+import { IRateLimitOptions } from '@api/middlewares/interfaces/rate-limit-options.interface';
 import { PublicSystemRouteUtils } from '@api/utils/public-system-route-utils';
 import { RateLimitBucketUtils } from '@api/utils/rate-limit-bucket-utils';
 import { RateLimitSettingsUtils } from '@api/utils/rate-limit-settings-utils';

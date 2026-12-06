@@ -1,7 +1,7 @@
 import { MissedResolutionFetch } from '@/lib/missed-resolution-fetch';
 import { ServerApiUnreachableError } from '@/lib/server-api-unreachable-error';
-import type { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
-import type { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
+import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
+import { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
 
 /** The configured redirect rule, if any, for a storefront path that resolved to no content. */
 export class StorefrontMissRedirect {

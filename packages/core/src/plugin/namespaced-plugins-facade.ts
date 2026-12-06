@@ -1,4 +1,4 @@
-import type { IPluginApiResolver } from '@core/plugin/interfaces/plugin-api-resolver.interface';
+import { IPluginApiResolver } from '@core/plugin/interfaces/plugin-api-resolver.interface';
 
 export class NamespacedPluginsFacade {
   // The facade is Proxy-backed: `namespace('org.fromcode').billing` resolves the `billing` plugin's public

@@ -3,7 +3,7 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { StringUtils } from '@core/utils/string-utils';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { RoleScope } from '@core/tenant/enums/role-scope.enum';
-import type { IRoleCatalogEntry } from '@core/tenant/interfaces/role-catalog-entry.interface';
+import { IRoleCatalogEntry } from '@core/tenant/interfaces/role-catalog-entry.interface';
 
 /**
  * The roles in force for a site: the PLATFORM's roles, then that site's own.

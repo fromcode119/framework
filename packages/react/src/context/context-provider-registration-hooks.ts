@@ -1,10 +1,10 @@
 import React from 'react';
 import { RenderableContentTransformerRegistry } from '@react/renderable-content-transformer-registry';
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { IMenuItem } from '@react/interfaces/menu-item.interface';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { FrontendI18nService } from '@react/context/frontend-i18n-service';
-import type { PluginApiRegistryStore } from '@react/context/plugin-api-registry-store';
+import { PluginApiRegistryStore } from '@react/context/plugin-api-registry-store';
 import { ContextProviderSlotRegistrationHooks } from '@react/context/context-provider-slot-registration-hooks';
 
 export class ContextProviderRegistrationHooks {

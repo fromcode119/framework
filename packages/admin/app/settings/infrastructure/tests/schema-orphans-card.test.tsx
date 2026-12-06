@@ -12,7 +12,7 @@ vi.mock('@/lib/api', () => ({
   },
 }));
 
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { SchemaOrphansCard } from '@/app/settings/infrastructure/schema-orphans-card.client';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
 

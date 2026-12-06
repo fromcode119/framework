@@ -1,4 +1,4 @@
-import type { IField } from '@core/interfaces/field.interface';
+import { IField } from '@core/interfaces/field.interface';
 
 /**
  * Which fields of a registered collection are its OWNER's own declaration.

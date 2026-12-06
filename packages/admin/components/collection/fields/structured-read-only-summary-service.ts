@@ -1,5 +1,5 @@
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
 
 /**

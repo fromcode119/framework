@@ -1,4 +1,4 @@
-import type { Hint } from '@/components/ui/view/hint.client';
+import { Hint } from '@/components/ui/view/hint.client';
 
 /** The tone an update panel gives its status line, as the note under the row draws it. */
 export class UpdateNoteTone {

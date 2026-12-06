@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
+import { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
 import { RecordPartActionButton } from '@/components/collection/edit/view/record-part-action-button.client';
 
 /**

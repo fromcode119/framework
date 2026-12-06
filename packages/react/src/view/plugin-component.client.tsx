@@ -1,9 +1,9 @@
 import { Reactor } from '@fromcode119/react-class-components';
 import { PluginsFacade, RuntimeBootHintConstants } from '@fromcode119/core/client';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
-import type { PluginRuntimeValue } from '@react/plugin-runtime-value';
+import { PluginRuntimeValue } from '@react/plugin-runtime-value';
 import { PluginNavigation } from '@react/plugin-navigation';
-import type { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
+import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
 
 /**
  * Base class for hook-free plugin UI components. Extends {@link Reactor}, so subclasses get the

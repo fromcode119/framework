@@ -1,4 +1,4 @@
-import type { IResolvedPluginDefaultPageContract } from '@fromcode119/core';
+import { IResolvedPluginDefaultPageContract } from '@fromcode119/core';
 
 export class ResolutionContractPathService {
   static findMatchingPattern(contract: IResolvedPluginDefaultPageContract, inputPath: string): string | null {

@@ -2,8 +2,8 @@ import { Logger } from '@core/logging';
 import { IDatabaseManager } from '@fromcode119/database';
 import { CapabilityRegistry } from '@core/capabilities';
 import { McpRegistryProvider } from '@core/mcp/mcp-registry-provider';
-import type { ILoadedCoreExtension } from '@core/extensions/interfaces/loaded-core-extension.interface';
-import type { ICoreExtensionContext } from '@core/extensions/interfaces/core-extension-context.interface';
+import { ILoadedCoreExtension } from '@core/extensions/interfaces/loaded-core-extension.interface';
+import { ICoreExtensionContext } from '@core/extensions/interfaces/core-extension-context.interface';
 
 /**
  * CoreExtensionContextFactory

@@ -4,10 +4,10 @@ import { SocketMessagePort } from '@core/process/socket-message-port';
 import { SpawnedGuestHandle } from '@core/process/spawned-guest-handle';
 import { SpawnedGuestProcess } from '@core/process/spawned-guest-process';
 import { SpawnerClient } from '@core/process/spawner-client';
-import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
-import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
-import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
-import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
+import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
+import { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 
 /**
  * Starts a guest as ITS OWN unprivileged user through the privileged spawner.

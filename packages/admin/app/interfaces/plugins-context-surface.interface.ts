@@ -1,4 +1,4 @@
-import type { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
+import { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
 
 /** The plugins-context surface the plugin loader consumes. */
 export interface IPluginsContextSurface {

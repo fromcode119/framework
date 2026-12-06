@@ -1,5 +1,5 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { ActivityMode } from '@/app/activity/enums/activity-mode.enum';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
@@ -9,7 +9,7 @@ import { CodeBlock } from '@/components/ui/view/code-block.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { Button } from '@/components/ui/view/button.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
+import { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

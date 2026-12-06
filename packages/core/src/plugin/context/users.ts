@@ -1,7 +1,7 @@
 import { AccountDirectory } from '@core/tenant/accounts/account-directory';
 import { randomBytes } from 'crypto';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMembership } from '@core/tenant/tenant-membership';
@@ -11,7 +11,7 @@ import { StringUtils } from '@core/utils/string-utils';
 import { PluginAccountRoles } from '@core/plugin/context/plugin-account-roles';
 import { PluginPasswordSetup } from '@core/plugin/context/plugin-password-setup';
 import { PluginSignInLink } from '@core/plugin/context/plugin-sign-in-link';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
 
 export class UsersContextProxy {
   /**

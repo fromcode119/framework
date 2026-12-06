@@ -1,4 +1,4 @@
-import type { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-renderer';
 import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
 import { StorefrontDocumentCache } from '@/lib/document/storefront-document-cache';

@@ -1,5 +1,5 @@
-import type { AssistantViewport } from '@ai/enums/assistant-viewport.enum';
-import type { SidebarOverlay } from '@ai/enums/sidebar-overlay.enum';
+import { AssistantViewport } from '@ai/enums/assistant-viewport.enum';
+import { SidebarOverlay } from '@ai/enums/sidebar-overlay.enum';
 
 export interface IAssistantLayoutState {
   viewport: AssistantViewport;

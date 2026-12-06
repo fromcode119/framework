@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { bound, prop, state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/view/input.client';
 import { Select } from '@/components/ui/view/select.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { AdminServices } from '@/lib/admin-services';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** A file's own words and where its bytes are kept, edited in the console's sheet. */

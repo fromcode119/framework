@@ -1,4 +1,4 @@
-import { FieldType, type ICollection } from '@fromcode119/core';
+import { FieldType, ICollection } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 
 export class SwaggerGenerator {

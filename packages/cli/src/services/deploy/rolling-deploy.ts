@@ -1,7 +1,7 @@
 import chalk from 'chalk';
 import { ComposeStack } from '@cli/services/deploy/compose-stack';
 import { DeployStrategy } from '@cli/services/deploy/deploy-strategy';
-import type { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
+import { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
 import { ReleaseHealthProbe } from '@cli/services/deploy/release-health-probe';
 import { ApiPathUtils, RouteConstants, SystemConstants } from '@fromcode119/core';
 

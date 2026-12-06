@@ -1,7 +1,7 @@
 import { PluginHostPublicApi } from '@core/plugin/host/plugin-host-public-api';
 import path from 'path';
 import { TenantConnectionScope } from '@fromcode119/database';
-import type { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { Logger } from '@core/logging';
 import { RequestContextUtils } from '@core/context/request-context';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
@@ -14,12 +14,12 @@ import { PluginHostRegistrations } from '@core/plugin/host/plugin-host-registrat
 import { PluginInvocationTokens } from '@core/plugin/host/plugin-invocation-tokens';
 import { PluginIsolationSettings } from '@core/plugin/host/plugin-isolation-settings';
 import { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
-import type { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
-import type { IPluginInvocation } from '@core/plugin/host/interfaces/plugin-invocation.interface';
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { PluginContext } from '@core/plugin/plugin-context';
+import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
+import { IPluginInvocation } from '@core/plugin/host/interfaces/plugin-invocation.interface';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { PluginContext } from '@core/plugin/plugin-context';
 import { PluginHostSharedProcesses } from '@core/plugin/host/generations/plugin-host-shared-processes';
 import { PluginHostState } from '@core/plugin/host/plugin-host-state';
 import { PluginInvocationKind } from '@core/plugin/host/enums/plugin-invocation-kind.enum';

@@ -5,9 +5,9 @@ import { PhoneNumber } from '@core/notifications/phone-number';
 import { PluginSmsSender } from '@core/notifications/plugin-sms-sender';
 import { SmsIntegrationDefinition } from '@core/integrations/providers/sms-integration-definition';
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginContextSms } from '@core/plugin/interfaces/plugin-context-sms.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginContextSms } from '@core/plugin/interfaces/plugin-context-sms.interface';
 
 /**
  * `context.sms` — see {@link IPluginContextSms}.

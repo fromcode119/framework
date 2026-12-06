@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { IPluginDefaultPageContractDiagnosticInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-diagnostic-input.interface';
-import type { IPluginDefaultPageContractRegistration } from '@core/default-page-contract/interfaces/plugin-default-page-contract-registration.interface';
+import { IPluginDefaultPageContractDiagnosticInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-diagnostic-input.interface';
+import { IPluginDefaultPageContractRegistration } from '@core/default-page-contract/interfaces/plugin-default-page-contract-registration.interface';
 import { PluginDefaultPageBackfillService } from '@core/services/default-page-contract/plugin-default-page-backfill-service';
 import { PluginDefaultPageContractRegistryService } from '@core/services/default-page-contract/plugin-default-page-contract-registry-service';
 import { PluginDefaultPageContractResolutionService } from '@core/services/default-page-contract/plugin-default-page-contract-resolution-service';

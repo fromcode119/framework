@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
 
 export class NotificationHooks {

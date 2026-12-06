@@ -1,7 +1,7 @@
 import { Logger } from '@core/logging';
 import { PluginRuntimeRestartService } from '@core/plugin/services/runtime/plugin-runtime-restart-service';
-import type { ISandboxHostReloadResult } from '@core/plugin/interfaces/sandbox-host-reload-result.interface';
-import type { IPluginSandboxHostAccess } from '@core/plugin/interfaces/plugin-sandbox-host-access.interface';
+import { ISandboxHostReloadResult } from '@core/plugin/interfaces/sandbox-host-reload-result.interface';
+import { IPluginSandboxHostAccess } from '@core/plugin/interfaces/plugin-sandbox-host-access.interface';
 
 /**
  * What happens to an isolated plugin's PROCESS once an operator saves its sandbox config.

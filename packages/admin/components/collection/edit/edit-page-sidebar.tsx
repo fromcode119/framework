@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
@@ -10,7 +10,7 @@ import { FieldRenderer } from '@/components/collection/view/field-renderer.clien
 import { RecordSectionCard } from '@/components/collection/edit/view/record-section-card.client';
 import { RecordPartPlace } from '@/components/collection/edit/enums/record-part-place.enum';
 import { CollectionRecordPart } from '@/components/collection/edit/view/collection-record-part.client';
-import type { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
+import { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
 import { PageDesignCard } from '@/components/collection/edit/view/page-design-card.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

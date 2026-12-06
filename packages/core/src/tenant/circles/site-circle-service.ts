@@ -9,8 +9,8 @@ import { AccountScopeStore } from '@core/tenant/accounts/account-scope-store';
 import { SiteCircleError } from '@core/tenant/circles/site-circle-error';
 import { CircleSessionService } from '@core/tenant/circles/sign-in/circle-session-service';
 import { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
-import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
-import type { TenantRecord } from '@core/tenant/tenant-record';
+import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
  * The writer of circles. A site is in one circle or in none; moving it is two explicit steps

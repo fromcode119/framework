@@ -1,5 +1,5 @@
-import type { Request, Response, NextFunction } from 'express';
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { Request, Response, NextFunction } from 'express';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
 import { PluginHostGuestBridge } from '@core/plugin/host/plugin-host-guest-bridge';
 import { PluginInvocationKind } from '@core/plugin/host/enums/plugin-invocation-kind.enum';
 import { PluginSiteDataReplay } from '@core/plugin/tenant/plugin-site-data-replay';

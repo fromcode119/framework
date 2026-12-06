@@ -1,11 +1,11 @@
 import { IDatabaseManager, Sql } from '@fromcode119/database';
 import { Logger } from '@core/logging';
-import type { ISystemMigration } from '@core/interfaces/system-migration.interface';
+import { ISystemMigration } from '@core/interfaces/system-migration.interface';
 import { MigrationLoader } from '@core/database/migrations';
 import { MigrationConsolidationGuard } from '@core/database/migration-consolidation-guard';
 import { MigrationTenantScope } from '@core/database/migration-tenant-scope';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
+import { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
 
 export class MigrationManager {
   private logger = new Logger({ namespace: 'migration-manager' });

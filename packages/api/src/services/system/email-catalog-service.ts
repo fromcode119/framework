@@ -1,5 +1,5 @@
 import { EmailTemplateRegistry, SystemConstants } from '@fromcode119/core';
-import type { IRenderedEmail } from '@fromcode119/core';
+import { IRenderedEmail } from '@fromcode119/core';
 
 /**
  * The email catalog as one scope sees it: every kind of email the platform and the site's extensions

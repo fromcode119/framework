@@ -4,9 +4,9 @@ import { SecretService } from '@core/security/secret-service';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 import { PluginPlatformHandoffState } from '@core/plugin/platform/enums/plugin-platform-handoff-state.enum';
-import type { IDatabaseManager } from '@fromcode119/database';
-import type { IPluginPlatformHandoff } from '@core/plugin/platform/interfaces/plugin-platform-handoff.interface';
-import type { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plugin-platform-ticket.interface';
+import { IDatabaseManager } from '@fromcode119/database';
+import { IPluginPlatformHandoff } from '@core/plugin/platform/interfaces/plugin-platform-handoff.interface';
+import { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plugin-platform-ticket.interface';
 
 /**
  * Every used `context.platform` ticket, and the claim it carries until the console that asked finishes it

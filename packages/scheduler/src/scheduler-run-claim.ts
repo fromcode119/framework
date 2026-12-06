@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * Makes ONE api instance run each scheduled firing, however many are up.

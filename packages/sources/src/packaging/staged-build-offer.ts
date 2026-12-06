@@ -1,7 +1,7 @@
 import { CoercionUtils } from '@fromcode119/core';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 import { BuiltPackageInstaller } from '@sources/packaging/built-package-installer';
-import type { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
+import { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
 
 /**
  * Offers a build that already exists to the installer when the operator turns an install switch ON.

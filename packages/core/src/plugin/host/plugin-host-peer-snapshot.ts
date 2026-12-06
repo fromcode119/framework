@@ -1,5 +1,5 @@
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
-import type { Logger } from '@core/logging';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { Logger } from '@core/logging';
 import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
 import { PluginGuest } from '@core/plugin/host/plugin-guest';
 

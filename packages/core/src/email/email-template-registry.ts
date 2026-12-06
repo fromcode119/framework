@@ -1,6 +1,6 @@
-import type { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
-import type { IEmailTemplateEntry } from '@core/email/interfaces/email-template-entry.interface';
-import type { IRenderedEmail } from '@core/email/interfaces/rendered-email.interface';
+import { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
+import { IEmailTemplateEntry } from '@core/email/interfaces/email-template-entry.interface';
+import { IRenderedEmail } from '@core/email/interfaces/rendered-email.interface';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { RequestContextUtils } from '@core/context/request-context';
 

@@ -1,9 +1,9 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { PluginState } from '@fromcode119/core/client';
-import type { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry } from '@fromcode119/core/client';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { RecordCard } from '@/components/ui/view/record-card.client';

@@ -1,4 +1,4 @@
-import type { IDeliveryReport, IInboxFetchResult } from '@fromcode119/email';
+import { IDeliveryReport, IInboxFetchResult } from '@fromcode119/email';
 import { SystemConstants } from '@core/constants/system.constants';
 import { EmailLogStatus } from '@core/email/enums/email-log-status.enum';
 import { EmailSuppressionService } from '@core/email/email-suppression-service';

@@ -1,9 +1,9 @@
-import type { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
-import type { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
+import { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
+import { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantScopedTables } from '@core/database/tenant-scoped-tables';
-import type { Logger } from '@core/logging';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { Logger } from '@core/logging';
+import { IDatabaseManager } from '@fromcode119/database';
 import { AggregateFunction, SortDirection, TenantColumn } from '@fromcode119/database';
 
 /**

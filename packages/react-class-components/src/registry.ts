@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { ComponentType } from 'react';
 
 /**
  * A key → component registry. Register what a surface uses ONCE (bulk), then resolve by key — so a

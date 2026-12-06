@@ -1,4 +1,4 @@
-import type { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
+import { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
 
 /** Lightweight summary of an available admin appearance (for the Settings → Appearance picker). */
 export interface IAppearanceSummary {

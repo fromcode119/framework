@@ -1,5 +1,5 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';

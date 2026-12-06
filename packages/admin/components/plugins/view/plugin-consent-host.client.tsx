@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { PluginConsentDialog } from '@/components/plugins/view/plugin-consent-dialog.client';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
 import { PluginConsentScope } from '@/components/plugins/enums/plugin-consent-scope.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

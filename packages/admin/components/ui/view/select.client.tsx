@@ -1,15 +1,15 @@
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound, ref, watch } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { UiFieldUtils } from '@/lib/ui';
 import { SelectUtils } from '@/components/ui/select-utils';
 import { SelectMenu } from '@/components/ui/view/select-menu.client';
-import type { IOption } from '@/components/ui/interfaces/option.interface';
+import { IOption } from '@/components/ui/interfaces/option.interface';
 import { ThemeContext } from '@/components/view/theme-context-store.client';
-import type { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
+import { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Spinner } from '@/components/ui/view/spinner.client';
 

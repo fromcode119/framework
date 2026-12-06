@@ -1,6 +1,6 @@
 import { ReorderDirection } from '@/components/collection/list/enums/reorder-direction.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type React from 'react';
+import React from 'react';
 
 import { AdminServices } from '@/lib/admin-services';
 

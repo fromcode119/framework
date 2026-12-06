@@ -9,9 +9,9 @@ import { PersonalDataRegistry } from '@core/plugin/services/people/personal-data
 import { AppliedErasureStore } from '@core/plugin/services/people/replay/applied-erasure-store';
 import { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
 import { ErasureRecorder } from '@core/plugin/services/people/replay/erasure-recorder';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
-import type { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
-import type { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
+import { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
 
 /**
  * Erases again whoever a restored database brought back: every ledger record this database has not had

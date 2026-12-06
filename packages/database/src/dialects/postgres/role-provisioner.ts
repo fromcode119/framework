@@ -1,5 +1,5 @@
 import { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
-import type { DatabaseRolePlan } from '@database/roles/database-role-plan';
+import { DatabaseRolePlan } from '@database/roles/database-role-plan';
 
 /**
  * Creating and realigning the deployment's PostgreSQL logins, and granting the runtime role its

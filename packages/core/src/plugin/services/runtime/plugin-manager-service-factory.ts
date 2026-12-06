@@ -17,14 +17,14 @@ import { PluginScaffoldService } from '@core/plugin/services/installation/plugin
 import { PluginAdminRuntimeService } from '@core/plugin/services/admin/plugin-admin-runtime-service';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
 import { PluginSchemaDatabaseProxy } from '@core/plugin/context/plugin-schema-database-proxy';
-import type { IDatabaseManager } from '@core/interfaces/database-manager.interface';
+import { IDatabaseManager } from '@core/interfaces/database-manager.interface';
 import { PluginRuntimeStateService } from '@core/plugin/services/runtime/plugin-runtime-state-service';
 import { PluginRuntimeRestartService } from '@core/plugin/services/runtime/plugin-runtime-restart-service';
 import { PluginManagerInitService } from '@core/plugin/services/runtime/plugin-manager-init-service';
 import { PluginDiscoveryCoordinatorService } from '@core/plugin/services/installation/plugin-discovery-coordinator-service';
 import { PluginManagerShutdownService } from '@core/plugin/services/runtime/plugin-manager-shutdown-service';
 import { PluginExtensionArchiveInstaller } from '@core/plugin/services/installation/plugin-extension-archive-installer';
-import type { IPluginManagerServiceBundle } from '@core/plugin/services/interfaces/plugin-manager-service-bundle.interface';
+import { IPluginManagerServiceBundle } from '@core/plugin/services/interfaces/plugin-manager-service-bundle.interface';
 
 /**
  * PluginManagerServiceFactory

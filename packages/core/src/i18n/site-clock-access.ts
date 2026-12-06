@@ -1,5 +1,5 @@
-import type { ISiteClock } from '@core/i18n/interfaces/site-clock.interface';
-import type { ISiteClockSettings } from '@core/i18n/interfaces/site-clock-settings.interface';
+import { ISiteClock } from '@core/i18n/interfaces/site-clock.interface';
+import { ISiteClockSettings } from '@core/i18n/interfaces/site-clock-settings.interface';
 import { TimeFormatUtils } from '@core/utils/time-format-utils';
 
 /**

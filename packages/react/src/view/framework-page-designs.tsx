@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { CoreServices, FrameworkPageRecipe, LayoutTargetKind } from '@fromcode119/core/client';
 import { AuthShell } from '@react/auth/auth-shell';

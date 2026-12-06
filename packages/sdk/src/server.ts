@@ -9,7 +9,7 @@
 // empty copy of each, and importing the api for them cost about 70 MB in every plugin process.
 export { BasePluginRouter, BaseRouter, BaseController, AccessLevel, EnvConfig, EnvUtils, PluginHealthResponseBuilder, PluginHealthRouteHandler, Plugins, Logger, ProjectPaths, RequestContextUtils, MediaPathUtils, OutboundUrlSecurityPolicy, NetworkAddressUtils } from '@fromcode119/core/plugin-server';
 
-export type { IBasePluginRouterOptions, IPluginHealthBuildOptions, IPluginHealthIdentity, IPluginHealthProbeResult, IPluginHealthResponse, IPluginHealthRouteHandlerOptions, PluginHealthStatus, IRequestStore } from '@fromcode119/core/plugin-server';
+export { IBasePluginRouterOptions, IPluginHealthBuildOptions, IPluginHealthIdentity, IPluginHealthProbeResult, IPluginHealthResponse, IPluginHealthRouteHandlerOptions, PluginHealthStatus, IRequestStore } from '@fromcode119/core/plugin-server';
 
 // Server-only core services must be REGISTERED before `CoreServices.defaultPageContracts` (and the
 // other server-side registries) can be reached. `ServerCoreServices.register()` is called explicitly
@@ -29,7 +29,7 @@ export { SigningSecretService } from '@fromcode119/core/plugin-server';
 // framework's own `_system_file_grants` table. `SigningSecretService` above is the other half of the
 // choice: sign when the link must be stateless, mint a row when it must be revocable.
 export { GrantTokenService, GrantOutcome } from '@fromcode119/core/plugin-server';
-export type { IGrantEvaluable } from '@fromcode119/core/plugin-server';
+export { IGrantEvaluable } from '@fromcode119/core/plugin-server';
 
 // URL redirects are FRAMEWORK-owned (`_system_redirects`, migration 019) — routing is framework
 // territory, and the capability used to be duplicated in two plugins. A theme or plugin
@@ -39,7 +39,7 @@ export { SystemRedirectService } from '@fromcode119/core/plugin-server';
 
 export { PluginRegistry } from '@fromcode119/plugins';
 export { MediaImageOptimizer } from '@fromcode119/media';
-export type { IMediaImageOptimizationOptions, IMediaImageOptimizationResult } from '@fromcode119/media';
+export { IMediaImageOptimizationOptions, IMediaImageOptimizationResult } from '@fromcode119/media';
 
 // zod, for declaring event-contract schemas in a plugin's server registration
 // (`context.events.define({ schema: z.object({...}) })`). Server-only — zod must not reach a browser

@@ -1,6 +1,6 @@
 import { WhereClauseParser } from '@database/dialects/where-clause-parser';
 import { WhereComparison } from '@database/dialects/where-comparison';
-import type { IRawStatementHooks } from '@database/interfaces/raw-statement-hooks.interface';
+import { IRawStatementHooks } from '@database/interfaces/raw-statement-hooks.interface';
 
 /**
  * The two statements built as raw SQL text rather than as `Sql` fragments: a grouped count, and a

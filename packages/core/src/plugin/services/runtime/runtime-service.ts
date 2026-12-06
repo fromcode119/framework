@@ -5,8 +5,8 @@ import { RuntimeConstants } from '@core/constants/runtime.constants';
 import { RuntimeRegistryAccess } from '@core/runtime-registry-access';
 import { IconBridgeTemplate } from '@core/plugin/services/bridges/icon-bridge-template';
 import { LibBridgeTemplate } from '@core/plugin/services/bridges/lib-bridge-template';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IRuntimeModuleConfig } from '@core/plugin/services/interfaces/runtime-module-config.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IRuntimeModuleConfig } from '@core/plugin/services/interfaces/runtime-module-config.interface';
 
 // React runtime bridge exports — framework integration API only.
 // All registration and hook access must go through ContextBridge.* and ContextHooks.* class-based namespaces.

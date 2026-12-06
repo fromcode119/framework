@@ -1,4 +1,4 @@
-import type { Pool, PoolClient } from 'pg';
+import { Pool, PoolClient } from 'pg';
 
 /** One open tenant scope: which pool, which tenant (or the platform-admin marker), and the client it holds right now, if any. */
 export class TenantScopeStore {

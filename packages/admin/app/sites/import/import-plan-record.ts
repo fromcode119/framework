@@ -1,5 +1,5 @@
-import type { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
-import type { IImportPlanSentence } from '@/app/sites/import/interfaces/import-plan-sentence.interface';
+import { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
+import { IImportPlanSentence } from '@/app/sites/import/interfaces/import-plan-sentence.interface';
 import { SystemConstants, TenantImportIdBasis, TenantImportIdMode } from '@fromcode119/core/client';
 import { ImportPlanOutcome } from '@/app/sites/import/enums/import-plan-outcome.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

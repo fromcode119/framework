@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { Logger } from '@core/logging';
 import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
 import { TenantIdRemap } from '@core/tenant/provisioning/tenant-id-remap';

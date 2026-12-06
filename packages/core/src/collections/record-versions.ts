@@ -1,4 +1,4 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { SystemTables } from '@core/constants/system-tables.constants';
 import { FieldType } from '@core/enums/field-type.enum';
 

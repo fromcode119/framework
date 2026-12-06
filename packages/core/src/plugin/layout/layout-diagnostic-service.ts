@@ -2,8 +2,8 @@ import { LayoutDiagnosticCode } from '@core/layout/enums/layout-diagnostic-code.
 import { LayoutDiagnosticSeverity } from '@core/layout/enums/layout-diagnostic-severity.enum';
 import { LayoutResolutionSource } from '@core/layout/enums/layout-resolution-source.enum';
 import { LayoutResolutionStatus } from '@core/layout/enums/layout-resolution-status.enum';
-import type { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
-import type { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
+import { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
+import { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
 import { PluginLayoutRegistryService } from '@core/plugin/layout/plugin-layout-registry-service';
 import { LayoutResolutionService } from '@core/plugin/layout/layout-resolution-service';
 

@@ -2,13 +2,13 @@ import { AssistantSkillRiskPolicy } from '@ai/admin-assistant-runtime/enums/assi
 import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-run-mode.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
-import type { IAssistantThemeContext } from '@ai/admin-assistant-runtime/interfaces/assistant-theme-context.interface';
-import type { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { IAssistantThemeContext } from '@ai/admin-assistant-runtime/interfaces/assistant-theme-context.interface';
+import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
 
-import type { IAssistantPluginContext } from '@ai/admin-assistant-runtime/interfaces/assistant-plugin-context.interface';
+import { IAssistantPluginContext } from '@ai/admin-assistant-runtime/interfaces/assistant-plugin-context.interface';
 import { AssistantCopyUtils } from '@ai/assistant-copy';
 import { AssistantConstants } from '@ai/admin-assistant-runtime/constants/assistant.constants';
 

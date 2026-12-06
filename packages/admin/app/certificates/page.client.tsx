@@ -1,6 +1,6 @@
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { Alert } from '@/components/ui/view/alert.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { AdminScope } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';

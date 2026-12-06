@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, bound, Platform } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Dialog } from '@/components/ui/view/dialog.client';
@@ -7,7 +7,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Switch } from '@/components/ui/view/switch.client';
 import { PluginConsentEntries } from '@/components/plugins/view/plugin-consent-entries.client';
 import { PluginConsentFacts } from '@/components/plugins/view/plugin-consent-facts.client';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
 import { PluginConsentScope } from '@/components/plugins/enums/plugin-consent-scope.enum';
 import { AdminClass } from '@/lib/admin-class';

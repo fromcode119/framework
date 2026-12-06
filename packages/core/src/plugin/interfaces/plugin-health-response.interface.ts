@@ -1,4 +1,4 @@
-import type { PluginHealthStatus } from '@core/enums/plugin-health-status.enum';
+import { PluginHealthStatus } from '@core/enums/plugin-health-status.enum';
 
 export interface IPluginHealthResponse {
   status: PluginHealthStatus;

@@ -1,4 +1,4 @@
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { LoadedPluginHydration } from '@fromcode119/core/client';
 import { PluginHeldReason, PluginRegistryHealth, PluginState } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
@@ -7,8 +7,8 @@ import { PluginInstallOperationService } from '@/lib/plugin-install-operation-se
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { VersionComparisonService } from '@fromcode119/core/client';
 import { InstalledPluginsUploadService } from '@/app/plugins/installed/installed-plugins-upload-service';
-import type { IInstalledPluginMarketplaceItem } from '@/app/plugins/installed/interfaces/installed-plugin-marketplace-item.interface';
-import type { IInstalledPluginsArchiveInspection } from '@/app/plugins/installed/interfaces/installed-plugins-archive-inspection.interface';
+import { IInstalledPluginMarketplaceItem } from '@/app/plugins/installed/interfaces/installed-plugin-marketplace-item.interface';
+import { IInstalledPluginsArchiveInspection } from '@/app/plugins/installed/interfaces/installed-plugins-archive-inspection.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

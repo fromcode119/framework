@@ -1,5 +1,5 @@
-import type { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
-import type { IMcpToolSummary } from '@mcp/interfaces/mcp-tool-summary.interface';
+import { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
+import { IMcpToolSummary } from '@mcp/interfaces/mcp-tool-summary.interface';
 
 /**
  * Process-wide registry of MCP tools.

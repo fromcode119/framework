@@ -3,7 +3,7 @@ import * as path from 'path';
 import { BackupService } from '@core/management/backup-service';
 import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum';
 import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';
-import type { Logger } from '@core/logging';
+import { Logger } from '@core/logging';
 import { ProcessScratchDirectory } from '@core/management/process-scratch-directory';
 
 /**

@@ -1,9 +1,9 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import { KeyboardEvent, ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Icon } from '@/components/view/icon.client';
 import { NavUtils } from '@/lib/nav-utils';
-import type { ISecondaryPanelItem } from '@fromcode119/react';
+import { ISecondaryPanelItem } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminNavText } from '@/lib/i18n/admin-nav-text';
 

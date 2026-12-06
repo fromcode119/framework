@@ -1,11 +1,11 @@
 import { WorkspaceAppearanceLock } from '@/lib/appearance/workspace-appearance-lock';
-import type { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
-import type { ReactNode } from 'react';
+import { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { AppPathConstants } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminAppearanceRegistry } from '@/lib/appearance/admin-appearance-registry';
-import type { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
+import { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Button } from '@/components/ui/view/button.client';

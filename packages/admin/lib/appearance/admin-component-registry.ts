@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 
 /**
  * Registry of UI primitives an admin appearance can override. Holds a default set (today's admin

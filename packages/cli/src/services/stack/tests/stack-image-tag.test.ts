@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { StackImageTag } from '@cli/services/stack/stack-image-tag';
-import type { IStackReleases } from '@cli/services/stack/interfaces/stack-releases.interface';
+import { IStackReleases } from '@cli/services/stack/interfaces/stack-releases.interface';
 
 describe('StackImageTag', () => {
   const images = ['registry/api', 'registry/admin'];

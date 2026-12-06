@@ -1,6 +1,6 @@
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
 import { RuntimeStage } from '@ai/admin-assistant-runtime/runtime/enums/runtime-stage.enum';
-import type { AssistantRole } from '@ai/enums/assistant-role.enum';
+import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { ClassifierUrlHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/classifier-url-helpers';
 import { ClassifierReplaceHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/classifier-replace-helpers';
 import { ClassifierFollowupHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/classifier-followup-helpers';

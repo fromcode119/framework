@@ -6,7 +6,7 @@ import { RecordCard } from '@/components/ui/view/record-card.client';
 import { Alert } from '@/components/ui/view/alert.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
@@ -16,7 +16,7 @@ import { AdminLink } from '@/components/view/admin-link.client';
 import { Button } from '@/components/ui/view/button.client';
 import { PersonFieldControl } from '@/app/users/people/fields/components/view/person-field-control.client';
 import { PersonFieldWords } from '@/app/users/people/fields/person-field-words';
-import type { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
+import { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 

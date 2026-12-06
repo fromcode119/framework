@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { PureReactor, bound, prop, state } from '@fromcode119/react-class-components';
 import { CircleRecognition, CircleSignInPage } from '@fromcode119/core/client';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
@@ -6,7 +6,7 @@ import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Input } from '@/components/ui/view/input.client';
 import { CircleAdmins } from '@/app/sites/circles/circle-admins.client';
 import { CircleRecord } from '@/lib/tenants/circle-record';
-import type { CircleDraft } from '@/lib/tenants/circle-draft';
+import { CircleDraft } from '@/lib/tenants/circle-draft';
 import { CircleSignInFields } from '@/app/sites/circles/circle-sign-in-fields.client';
 import { SiteRecord } from '@/lib/tenants/site-record';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

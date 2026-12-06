@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'crypto';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantMembership } from '@core/tenant/tenant-membership';
 import { TenantMembershipService } from '@core/tenant/tenant-membership-service';

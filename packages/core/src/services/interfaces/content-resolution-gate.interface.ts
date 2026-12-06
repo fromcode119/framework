@@ -1,5 +1,5 @@
-import type { IContentResolutionGateOptions } from '@core/services/interfaces/content-resolution-gate-options.interface';
-import type { ContentResolutionResult } from '@core/services/content-resolution-result';
+import { IContentResolutionGateOptions } from '@core/services/interfaces/content-resolution-gate-options.interface';
+import { ContentResolutionResult } from '@core/services/content-resolution-result';
 
 /**
  * A plugin-supplied transformer applied to a resolved document before it leaves the server.

@@ -1,4 +1,4 @@
-import type { IGeoLocation } from '@core/geo/interfaces/geo-location.interface';
+import { IGeoLocation } from '@core/geo/interfaces/geo-location.interface';
 
 /**
  * The `context.geo` surface of {@link PluginContext}: where an IP address approximately is.

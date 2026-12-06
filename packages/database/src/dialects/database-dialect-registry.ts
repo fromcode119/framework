@@ -1,6 +1,6 @@
-import type { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
-import type { IDatabaseDialectDefinition } from '@database/dialects/interfaces/database-dialect-definition.interface';
-import type { IDatabaseDialectResolver } from '@database/dialects/interfaces/database-dialect-resolver.interface';
+import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
+import { IDatabaseDialectDefinition } from '@database/dialects/interfaces/database-dialect-definition.interface';
+import { IDatabaseDialectResolver } from '@database/dialects/interfaces/database-dialect-resolver.interface';
 import { DatabaseDialectDefinitionLoader } from '@database/dialects/database-dialect-definition-loader';
 
 export class DatabaseDialectRegistry {

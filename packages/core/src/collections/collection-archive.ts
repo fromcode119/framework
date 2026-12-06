@@ -1,8 +1,8 @@
 import { FieldType } from '@core/enums/field-type.enum';
 import { FieldPosition } from '@core/enums/field-position.enum';
 import { FieldLevel } from '@core/enums/field-level.enum';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IField } from '@core/interfaces/field.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IField } from '@core/interfaces/field.interface';
 
 /**
  * The one place that knows what "archived" means for a collection declaring `archive`

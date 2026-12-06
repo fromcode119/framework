@@ -1,6 +1,6 @@
 import { ReorderDirection } from '@/components/collection/list/enums/reorder-direction.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { DragEvent, ReactNode } from 'react';
+import { DragEvent, ReactNode } from 'react';
 import { PureReactor, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Checkbox } from '@/components/ui/view/checkbox.client';

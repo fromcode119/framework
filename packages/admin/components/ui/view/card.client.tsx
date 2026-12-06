@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { HTMLAttributes, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { twMerge } from 'tailwind-merge';
 import { AdminClass } from '@/lib/admin-class';

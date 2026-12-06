@@ -2,7 +2,7 @@ import { RecordCard } from '@/components/ui/view/record-card.client';
 import { Alert } from '@/components/ui/view/alert.client';
 import { Skeleton } from '@/components/ui/view/skeleton.client';
 import { Text } from '@/components/ui/view/text.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminApi } from '@/lib/api';

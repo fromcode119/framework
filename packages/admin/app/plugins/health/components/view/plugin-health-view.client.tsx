@@ -1,7 +1,7 @@
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Badge } from '@/components/ui/view/badge.client';
 import { Button } from '@/components/ui/view/button.client';
@@ -15,8 +15,8 @@ import { RecordCard } from '@/components/ui/view/record-card.client';
 import { Tooltip } from '@/components/ui/view/tooltip.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { PluginHeldLabel } from '@/components/plugins/plugin-held-label';
-import type { IPluginHealthEntry } from '@/app/plugins/health/interfaces/plugin-health-entry.interface';
-import type { IPluginHealthReport } from '@/app/plugins/health/interfaces/plugin-health-report.interface';
+import { IPluginHealthEntry } from '@/app/plugins/health/interfaces/plugin-health-entry.interface';
+import { IPluginHealthReport } from '@/app/plugins/health/interfaces/plugin-health-report.interface';
 import { PluginRestartPendingList } from '@/app/plugins/health/components/view/plugin-restart-pending-list.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

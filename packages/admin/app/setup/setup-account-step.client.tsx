@@ -1,8 +1,8 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { AdminDictionary } from '@/lib/i18n/admin-dictionary';
-import type { ISetupAccountErrors } from '@/app/setup/interfaces/setup-account-errors.interface';
+import { ISetupAccountErrors } from '@/app/setup/interfaces/setup-account-errors.interface';
 import { Alert } from '@/components/ui/view/alert.client';
 
 /**

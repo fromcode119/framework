@@ -2,7 +2,7 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { GeoDatabaseSource } from '@core/geo/geo-database-source';
 import { GeoDatabaseStore } from '@core/geo/geo-database-store';
-import type { IGeoDatabaseStatus } from '@core/geo/interfaces/geo-database-status.interface';
+import { IGeoDatabaseStatus } from '@core/geo/interfaces/geo-database-status.interface';
 import fs from 'fs';
 
 /**

@@ -1,4 +1,4 @@
-import type { SqlRenderer } from '@fromcode119/database/sql/sql-renderer';
+import { SqlRenderer } from '@fromcode119/database/sql/sql-renderer';
 
 /**
  * A built `Sql` statement is an object graph of chunks, not data — it cannot cross to the host. The

@@ -1,12 +1,12 @@
-import type { IPersonField } from '@core/plugin/services/people/fields/interfaces/person-field.interface';
-import type { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
-import type { IPersonalDataDataset } from '@core/plugin/services/interfaces/personal-data-dataset.interface';
-import type { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
-import type { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
-import type { IPersonalDataRegisteredSource } from '@core/plugin/services/interfaces/personal-data-registered-source.interface';
-import type { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
-import type { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
+import { IPersonField } from '@core/plugin/services/people/fields/interfaces/person-field.interface';
+import { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
+import { IPersonalDataDataset } from '@core/plugin/services/interfaces/personal-data-dataset.interface';
+import { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
+import { IPersonalDataRegisteredSource } from '@core/plugin/services/interfaces/personal-data-registered-source.interface';
+import { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
+import { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
 
 /**
  * The `context.people` surface of {@link PluginContext}.

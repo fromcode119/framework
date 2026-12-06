@@ -1,6 +1,6 @@
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';

@@ -2,9 +2,9 @@ import { ContainerDrift } from '@cli/services/updater/container-drift';
 import { ContainerReplacement } from '@cli/services/updater/container-replacement';
 import { ComposeContainerBody } from '@cli/services/updater/compose/compose-container-body';
 import { PinnedImageBody } from '@cli/services/updater/pinned-image-body';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
 
 /**
  * The rest of the deployment brought to what the release's compose files declare, once its apps run the

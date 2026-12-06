@@ -1,5 +1,5 @@
-import type { IDatabaseManager } from '@fromcode119/database';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IDatabaseManager } from '@fromcode119/database';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { NamingStrategy } from '@fromcode119/database';
 
 /** Applies a collection's declared `protect` to its table when the driver can enforce it (Postgres). */

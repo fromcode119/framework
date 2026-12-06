@@ -1,7 +1,7 @@
 import { Alert } from '@/components/ui/view/alert.client';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';
@@ -17,10 +17,10 @@ import { Loader } from '@/components/ui/view/loader.client';
 import { SiteRequiredNotice } from '@/components/view/site-required-notice.client';
 import { AdminSystemSettingsClient } from '@/lib/settings/admin-system-settings-client';
 import { SystemLocaleOptionsService } from '@/components/collection/fields/system-locale-options-service';
-import type { ISystemLocaleOption } from '@/components/collection/fields/interfaces/system-locale-option.interface';
+import { ISystemLocaleOption } from '@/components/collection/fields/interfaces/system-locale-option.interface';
 import { PersonFieldEditor } from '@/app/users/people/fields/components/view/person-field-editor.client';
 import { PersonFieldWords } from '@/app/users/people/fields/person-field-words';
-import type { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
+import { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
 
 /**
  * People → Person fields. What the site knows about a person beyond name and contact — a birth name, a

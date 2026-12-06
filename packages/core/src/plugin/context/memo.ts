@@ -1,4 +1,4 @@
-import type { IPluginContextMemo } from '@core/plugin/interfaces/plugin-context-memo.interface';
+import { IPluginContextMemo } from '@core/plugin/interfaces/plugin-context-memo.interface';
 
 /**
  * `context.memo` on the api side. Plugins run in their own processes, which keep these answers

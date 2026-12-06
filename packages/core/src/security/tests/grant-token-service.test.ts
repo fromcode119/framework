@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { GrantTokenService } from '@core/security/grant-token-service';
 import { GrantOutcome } from '@core/security/enums/grant-outcome.enum';
-import type { IGrantEvaluable } from '@core/security/interfaces/grant-evaluable.interface';
+import { IGrantEvaluable } from '@core/security/interfaces/grant-evaluable.interface';
 
 const NOW = new Date('2026-08-15T12:00:00.000Z');
 

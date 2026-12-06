@@ -79,8 +79,7 @@ export class InterfaceSplitMigration {
           .split(path.sep).join('/');
         spec = rebased.startsWith('.') ? rebased : `./${rebased}`;
       }
-      const typeOnly = clause.isTypeOnly ? 'type ' : '';
-      out.push(`import ${typeOnly}{ ${kept.join(', ')} } from '${spec}';`);
+      out.push(`import { ${kept.join(', ')} } from '${spec}';`);
     }
     return out;
   }
@@ -134,12 +133,12 @@ export class InterfaceSplitMigration {
         const needed = InterfaceSplitMigration.importsFor(source, used, text);
         for (const [sibling, modulePath] of siblings) {
           if (sibling === name || !used.has(sibling)) continue;
-          needed.push(`import type { ${sibling} } from './${path.basename(modulePath)}';`);
+          needed.push(`import { ${sibling} } from './${path.basename(modulePath)}';`);
         }
         // An alias that STAYED behind is one directory up now.
         const usedAliases = [...aliasNames].filter((alias) => used.has(alias));
         if (usedAliases.length) {
-          needed.push(`import type { ${usedAliases.join(', ')} } from '../${path.basename(file).replace(/\.tsx?$/, '')}';`);
+          needed.push(`import { ${usedAliases.join(', ')} } from '../${path.basename(file).replace(/\.tsx?$/, '')}';`);
         }
         // getFullText keeps the leading JSDoc with its interface
         const body = declaration.getFullText(source).replace(/^\s*\n/, '');
@@ -164,7 +163,7 @@ export class InterfaceSplitMigration {
           }
           const backImports = [...referenced].map((usedName) => {
             const rel = path.relative(path.dirname(file), map.get(usedName)!).split(path.sep).join('/');
-            return `import type { ${usedName} } from '${rel.startsWith('.') ? rel : `./${rel}`}';`;
+            return `import { ${usedName} } from '${rel.startsWith('.') ? rel : `./${rel}`}';`;
           });
           const kept = InterfaceSplitMigration.importsFor(
             source,

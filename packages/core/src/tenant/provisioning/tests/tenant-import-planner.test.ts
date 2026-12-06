@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantBespokePolicies } from '@core/database/tenant-bespoke-policies';
 import { TenantArchiveManifest } from '@core/tenant/provisioning/tenant-archive-manifest';
-import type { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
+import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 import { TenantImportPlanner } from '@core/tenant/provisioning/tenant-import-planner';
-import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 import { TenantTableDescriptor } from '@core/tenant/provisioning/tenant-table-descriptor';
 
 function fakeRegistry(): TenantRegistryService {

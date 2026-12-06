@@ -1,7 +1,7 @@
 import { IntegrationConfigSanitizer } from '@core/integrations/integration-config-sanitizer';
 import { SecretService } from '@core/security/secret-service';
-import type { IntegrationStoredProviderService } from '@core/integrations/integration-stored-provider-service';
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IntegrationStoredProviderService } from '@core/integrations/integration-stored-provider-service';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
 
 /**
  * Puts a saved provider's real secret back where a config carries the placeholder for it.

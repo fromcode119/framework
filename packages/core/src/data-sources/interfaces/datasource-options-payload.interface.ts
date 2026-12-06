@@ -1,4 +1,4 @@
-import type { IDatasourceOptionItem } from '@core/data-sources/interfaces/datasource-option-item.interface';
+import { IDatasourceOptionItem } from '@core/data-sources/interfaces/datasource-option-item.interface';
 
 export interface IDatasourceOptionsPayload {
   pluginSlug: string;

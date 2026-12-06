@@ -3,8 +3,8 @@ import { AssistantConstants } from '@ai/constants/assistant.constants';
 import { AssistantTextUtils } from '@ai/assistant-text-utils';
 import { AdminAssistantMessageService } from '@ai/admin-assistant-page/admin-assistant-message-service';
 import { AdminAssistantPageUtils } from '@ai/admin-assistant-page/admin-assistant-page-utils';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
-import type { IForgeHistorySession } from '@ai/interfaces/forge-history-session.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IForgeHistorySession } from '@ai/interfaces/forge-history-session.interface';
 
 export class AdminAssistantPageSessionService {
   static loadHistoryFromLocal(

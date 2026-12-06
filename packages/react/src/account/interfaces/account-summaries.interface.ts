@@ -1,4 +1,4 @@
-import type { IAccountSectionSummary } from '@react/account/interfaces/account-section-summary.interface';
+import { IAccountSectionSummary } from '@react/account/interfaces/account-section-summary.interface';
 
 /**
  * What a stat contributor's optional `loadSummaries(context)` returns: per-section summaries keyed by

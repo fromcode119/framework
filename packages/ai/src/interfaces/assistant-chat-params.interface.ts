@@ -1,6 +1,6 @@
 import { CapabilityTier } from '@ai/api/forge/enums/capability-tier.enum';
 
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 
 export interface IAssistantChatParams {
   messages: IAssistantMessage[];

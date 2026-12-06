@@ -1,7 +1,7 @@
 import { CollectionEditDerivations } from '@/components/collection/edit/view/collection-edit-derivations.client';
 import { CollectionEditPageHandlers } from '@/components/collection/edit/view/collection-edit-page-handlers.client';
 import { CollectionEditRecordReload } from '@/components/collection/edit/view/collection-edit-record-reload.client';
-import type { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
+import { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
 
 /**
  * Assembles the `CollectionEditPageViewModel` consumed by the edit-page subcomponents (header, body,

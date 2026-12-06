@@ -1,4 +1,4 @@
-import type { IRecordsHubItem } from '@fromcode119/react';
+import { IRecordsHubItem } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';
 
 /**

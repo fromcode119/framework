@@ -13,7 +13,7 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';

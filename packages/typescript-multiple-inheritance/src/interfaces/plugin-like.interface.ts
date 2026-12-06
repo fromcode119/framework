@@ -1,4 +1,4 @@
-import type { IBuildLike } from './build-like.interface';
+import { IBuildLike } from './build-like.interface';
 
 /**
  * The shape esbuild expects a plugin object to have. A behavioural contract (it declares `setup`), so it

@@ -1,6 +1,6 @@
 
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
 
 export interface IMediaLibraryPage {
   items: IMediaItem[];

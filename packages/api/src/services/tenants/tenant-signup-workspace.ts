@@ -1,6 +1,6 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants, TenantIdentity, TenantKindPresets } from '@fromcode119/core';
-import type { TenantKindPreset } from '@fromcode119/core';
+import { TenantKindPreset } from '@fromcode119/core';
 
 /**
  * Whether sign-up on a SITE also creates the new account its own workspace — and from which preset,

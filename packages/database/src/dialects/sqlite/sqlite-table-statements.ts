@@ -1,5 +1,5 @@
-import type Database from 'better-sqlite3';
-import type { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
+import Database from 'better-sqlite3';
+import { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
 import { SqlRenderer } from '@database/sql/sql-renderer';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
 import { SqlTableWrites } from '@database/sql/sql-table-writes';

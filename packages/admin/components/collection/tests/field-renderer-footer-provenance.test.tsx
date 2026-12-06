@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { FieldRendererFooter } from '@/components/collection/field-renderer-footer';
 import { FieldProvenance } from '@/lib/collection/field-provenance';
-import type { IFieldFallbackRule } from '@/lib/collection/interfaces/field-fallback-rule.interface';
+import { IFieldFallbackRule } from '@/lib/collection/interfaces/field-fallback-rule.interface';
 
 /**
  * Renders the real footer, so this asserts what an operator SEES under an empty field — not just what

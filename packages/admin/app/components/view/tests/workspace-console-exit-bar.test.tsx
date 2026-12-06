@@ -16,7 +16,7 @@ vi.mock('@/lib/tenants/platform-access', () => ({
   PlatformAccess: { canManagePlatform: () => canManagePlatform() },
 }));
 
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { WorkspaceConsoleExitBar } from '@/app/components/view/workspace-console-exit-bar.client';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
 import { SessionAppearanceChoice } from '@/lib/appearance/session-appearance-choice';

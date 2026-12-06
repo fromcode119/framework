@@ -1,4 +1,4 @@
-import type { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
+import { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
 
 /** One running process in a spawner's inventory. */
 export interface ISpawnerGuestListing {

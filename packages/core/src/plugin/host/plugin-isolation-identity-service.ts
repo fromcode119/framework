@@ -1,5 +1,5 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
+import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
 
 /**
  * Which OS user an isolated plugin runs as — `PLUGIN_UID_BASE` plus a number that is assigned on the

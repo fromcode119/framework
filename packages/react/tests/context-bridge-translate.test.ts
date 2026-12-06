@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { ContextBridge } from '@react/context-bridge';
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
 
 /**
  * `ContextBridge.t` is what copy outside a component (an option list, a lazy-loader fallback) reads.

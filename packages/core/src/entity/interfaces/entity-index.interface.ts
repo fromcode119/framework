@@ -1,4 +1,4 @@
-import type { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
+import { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
 
 export interface IEntityIndex {
   name?: string;

@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
+import { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
 
 /**
  * One action another plugin offers from this record, as a button. An action that cannot be started now

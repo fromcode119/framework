@@ -1,4 +1,4 @@
-import type { IIndexCondition } from '@fromcode119/database';
+import { IIndexCondition } from '@fromcode119/database';
 
 export interface IDeclaredIndex {
   /** Never longer than the engine's identifier limit — see EntitySchemaPlanService. */

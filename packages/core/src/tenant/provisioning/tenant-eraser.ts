@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { ProjectPaths } from '@core/config/paths';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantRecord } from '@core/tenant/tenant-record';

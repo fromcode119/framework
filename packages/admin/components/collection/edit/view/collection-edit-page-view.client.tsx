@@ -1,6 +1,6 @@
 import { CollectionAccess } from '@/lib/collection-access';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 
 import { AdminCollectionUtils } from '@/lib/collection-utils';
@@ -25,7 +25,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminPageRegistry } from '@/lib/appearance/admin-page-registry';
 import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { CollectionEditControllerBuilder } from '@/components/collection/edit/view/collection-edit-controller-builder.client';
 import { RecordSkeleton } from '@/components/collection/edit/view/record-skeleton.client';
 

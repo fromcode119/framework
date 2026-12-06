@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EdgeAlerts } from '@core/security/edge/edge-alerts';
-import type { IEdgeStopRecord } from '@core/security/edge/interfaces/edge-stop-record.interface';
+import { IEdgeStopRecord } from '@core/security/edge/interfaces/edge-stop-record.interface';
 
 class MemoryStops {
   rows: IEdgeStopRecord[] = [];

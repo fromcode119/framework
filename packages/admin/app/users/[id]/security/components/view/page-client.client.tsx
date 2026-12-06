@@ -1,21 +1,21 @@
 import { PermissionGrants } from '@fromcode119/core/utils/permission-grants';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state } from '@fromcode119/react-class-components';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { UserSecurityView } from '@/app/users/[id]/security/components/view/user-security-view.client';
 import { UserSecurityPageActions } from '@/app/users/[id]/security/user-security-page-actions';
 import { UserSecurityPageController } from '@/app/users/[id]/security/user-security-page-controller';
 import { UserSecurityPageService } from '@/app/users/[id]/security/user-security-page-service';
-import type { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
-import type { IAuthUserRecord } from '@/app/users/[id]/security/interfaces/auth-user-record.interface';
-import type { ISecurityUserRecord } from '@/app/users/[id]/security/interfaces/security-user-record.interface';
-import type { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
-import type { IUserSecurityPageClientState } from '@/app/users/[id]/security/interfaces/user-security-page-client-state.interface';
-import type { IUserSecurityPageHost } from '@/app/users/[id]/security/interfaces/user-security-page-host.interface';
-import type { IUserSecurityPageModel } from '@/app/users/[id]/security/interfaces/user-security-page-model.interface';
-import type { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
+import { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
+import { IAuthUserRecord } from '@/app/users/[id]/security/interfaces/auth-user-record.interface';
+import { ISecurityUserRecord } from '@/app/users/[id]/security/interfaces/security-user-record.interface';
+import { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
+import { IUserSecurityPageClientState } from '@/app/users/[id]/security/interfaces/user-security-page-client-state.interface';
+import { IUserSecurityPageHost } from '@/app/users/[id]/security/interfaces/user-security-page-host.interface';
+import { IUserSecurityPageModel } from '@/app/users/[id]/security/interfaces/user-security-page-model.interface';
+import { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
 
 export class UserSecurityPageClient extends AdminComponent implements IUserSecurityPageHost {
   mounted = false;

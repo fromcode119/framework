@@ -1,9 +1,9 @@
 import { WebSocket } from 'ws';
-import type { WebSocketServer } from 'ws';
+import { WebSocketServer } from 'ws';
 import { Logger } from '@core/logging';
 import { HookManager } from '@core/hooks/hook-manager';
-import type { IMessage } from '@core/realtime/interfaces/message.interface';
-import type { IRealtimeSocketBinding } from '@core/realtime/interfaces/realtime-socket-binding.interface';
+import { IMessage } from '@core/realtime/interfaces/message.interface';
+import { IRealtimeSocketBinding } from '@core/realtime/interfaces/realtime-socket-binding.interface';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { ApiWorkers } from '@core/cluster/api-workers';

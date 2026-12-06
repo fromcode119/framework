@@ -5,10 +5,10 @@ import { AgentRole } from '@ai/api/forge/enums/agent-role.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 /** Orchestrator finalize stage. Extracted from orchestrator.ts (ARC-007). */
 
-import type { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
-import type { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
-import type { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
+import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
+import { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
 import { ResponseBuilder } from '@ai/admin-assistant-runtime/runtime/response';
 import { ChatResponder } from '@ai/admin-assistant-runtime/runtime/chat-responder';
 import { FactualQueryService } from '@ai/admin-assistant-runtime/runtime/factual-query-service';

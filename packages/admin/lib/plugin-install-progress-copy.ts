@@ -1,5 +1,5 @@
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
+import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 
 /**
  * An install or update's progress in the console's language. The api reports each step in English

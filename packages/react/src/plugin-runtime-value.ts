@@ -1,5 +1,5 @@
-import type { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
-import type { PluginNavigation } from '@react/plugin-navigation';
+import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
+import { PluginNavigation } from '@react/plugin-navigation';
 
 /**
  * Context-backed values plugin UI components need, read ONCE by {@link PluginRuntimeProvider}

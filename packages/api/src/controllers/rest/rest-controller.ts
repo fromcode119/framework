@@ -1,4 +1,4 @@
-import type { IRestAuditSink } from '@api/controllers/rest/interfaces/rest-audit-sink.interface';
+import { IRestAuditSink } from '@api/controllers/rest/interfaces/rest-audit-sink.interface';
 import { AuditOutcome } from '@fromcode119/core';
 import { Request, Response } from 'express';
 import { AuthManager } from '@fromcode119/auth';

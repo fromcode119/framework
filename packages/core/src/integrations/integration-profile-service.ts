@@ -4,11 +4,11 @@ import { IntegrationConfigFieldType } from '@core/integrations/enums/integration
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoreServices } from '@core/services';
-import type { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
-import type { IIntegrationStoredProfile } from '@core/integrations/interfaces/integration-stored-profile.interface';
-import type { IIntegrationStoredProfiles } from '@core/integrations/interfaces/integration-stored-profiles.interface';
+import { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
+import { IIntegrationStoredProfile } from '@core/integrations/interfaces/integration-stored-profile.interface';
+import { IIntegrationStoredProfiles } from '@core/integrations/interfaces/integration-stored-profiles.interface';
 
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
 
 export class IntegrationProfileService {
   constructor(

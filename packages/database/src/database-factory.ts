@@ -1,9 +1,9 @@
-import type { IDatabaseManager } from '@database/interfaces/database-manager.interface';
-import type { IDatabaseDriverCreator } from '@database/interfaces/database-driver-creator.interface';
+import { IDatabaseManager } from '@database/interfaces/database-manager.interface';
+import { IDatabaseDriverCreator } from '@database/interfaces/database-driver-creator.interface';
 import { TableArgMethods } from '@database/table-arg-methods';
 import { TableResolver } from '@database/table-resolver';
-import type { IDatabaseDialectDefinition } from '@database/dialects/interfaces/database-dialect-definition.interface';
-import type { IDatabaseDialectResolver } from '@database/dialects/interfaces/database-dialect-resolver.interface';
+import { IDatabaseDialectDefinition } from '@database/dialects/interfaces/database-dialect-definition.interface';
+import { IDatabaseDialectResolver } from '@database/dialects/interfaces/database-dialect-resolver.interface';
 import { DatabaseDialectDefinitionLoader } from '@database/dialects/database-dialect-definition-loader';
 import { DatabaseDialectRegistry } from '@database/dialects/database-dialect-registry';
 

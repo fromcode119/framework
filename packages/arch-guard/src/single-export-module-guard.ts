@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
-import type { IModuleExport } from './interfaces/module-export.interface';
-import type { ISingleExportOffender } from './interfaces/single-export-offender.interface';
+import { IModuleExport } from './interfaces/module-export.interface';
+import { ISingleExportOffender } from './interfaces/single-export-offender.interface';
 import { ModuleExportReader } from './module-export-reader';
 import { PublishedEntries } from './published-entries';
 

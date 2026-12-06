@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { InstalledThemesPageController } from '@/app/themes/installed/installed-themes-page-controller';
-import type { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
+import { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
 
 const theme = (version: string) => ({ slug: 'shop', version }) as IInstalledThemeManifest;
 

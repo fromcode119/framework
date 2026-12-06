@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import type { IChangelogRelease } from './interfaces/changelog-release.interface';
+import { IChangelogRelease } from './interfaces/changelog-release.interface';
 
 /**
  * The release history, read from git: every `vX.Y.Z` tag, the commit subjects between it and the tag

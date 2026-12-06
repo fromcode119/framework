@@ -1,6 +1,6 @@
 import { ComposeStack } from '@cli/services/deploy/compose-stack';
 import { DeployMode } from '@fromcode119/core';
-import type { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
+import { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
 
 /**
  * Rolling or restart — the operator's choice, unless the release or the box rules it out.

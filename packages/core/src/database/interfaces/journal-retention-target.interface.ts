@@ -1,4 +1,4 @@
-import type { IJournalPruneSummary } from '@core/database/interfaces/journal-prune-summary.interface';
+import { IJournalPruneSummary } from '@core/database/interfaces/journal-prune-summary.interface';
 
 /** What a journal-retention sweep needs to know about one table. */
 export interface IJournalRetentionTarget {

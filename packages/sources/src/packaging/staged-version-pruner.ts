@@ -1,6 +1,6 @@
 import * as fs from 'fs';
-import type { ExtensionScope } from '@fromcode119/core';
-import type { PackageBuilder } from '@sources/packaging/package-builder';
+import { ExtensionScope } from '@fromcode119/core';
+import { PackageBuilder } from '@sources/packaging/package-builder';
 
 /**
  * Keeps the newest few staged versions of each extension and removes the rest, after every build.

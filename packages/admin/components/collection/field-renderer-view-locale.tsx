@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { bound, watch } from '@fromcode119/react-class-components';
 import { AdminPathUtils } from '@/lib/admin-path';
 import { AdminConstants } from '@/lib/constants/admin.constants';

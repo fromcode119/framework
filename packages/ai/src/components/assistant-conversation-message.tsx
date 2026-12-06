@@ -1,6 +1,6 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { GlassMorphism } from '@ai/ui/glass-morphism';
@@ -9,7 +9,7 @@ import { AssistantAttachments } from '@ai/components/assistant-attachments';
 import { AssistantExecutionCard } from '@ai/components/assistant-execution-card';
 import { AssistantMessageContent } from '@ai/components/assistant-message-content';
 import { AssistantTechnicalDetails } from '@ai/components/assistant-technical-details';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 export class AssistantConversationMessage extends PureReactor {

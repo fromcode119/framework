@@ -2,7 +2,7 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantMembership } from '@core/tenant/tenant-membership';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
-import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 
 /**
  * A selling site setting the plan on the workspaces it sold.

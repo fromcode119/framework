@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';
@@ -12,8 +12,8 @@ import { Input } from '@/components/ui/view/input.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { Select } from '@/components/ui/view/select.client';
 import { BooleanToggleField } from '@/components/ui/view/boolean-toggle-field.client';
-import type { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
-import type { ISystemLocaleOption } from '@/components/collection/fields/interfaces/system-locale-option.interface';
+import { IPersonFieldDefinition } from '@/app/users/people/fields/interfaces/person-field.interface';
+import { ISystemLocaleOption } from '@/components/collection/fields/interfaces/system-locale-option.interface';
 
 /** Declares one person field: its key, type, words per site language, options and who may set it. */
 export class PersonFieldEditor extends Reactor {

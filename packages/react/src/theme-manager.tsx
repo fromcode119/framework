@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { ThemeCssVariable } from '@fromcode119/core/client';
 import { PluginsProvider } from '@react/context/view/plugins-provider.client';
-import type { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
+import { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
 
 export class ThemeManager extends Reactor {
   @prop declare apiUrl: string;

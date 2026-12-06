@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
 import { ListShell } from '@/components/ui/view/list-shell.client';
@@ -6,7 +6,7 @@ import { ListRow } from '@/components/ui/view/list-row.client';
 import { DataTable } from '@/components/ui/view/data-table.client';
 import { Text } from '@/components/ui/view/text.client';
 import { RolePermissionSelection } from '@/app/users/roles/services/role-permission-selection';
-import type { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
+import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

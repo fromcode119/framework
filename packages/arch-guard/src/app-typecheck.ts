@@ -8,7 +8,7 @@ import { TyporSyntaxPlugin } from '@fromcode119/typescript-multiple-inheritance/
  *
  * Both apps set `typescript.ignoreBuildErrors`, so a green `next build` proves only that the bundle
  * resolves — it does not type-check. This is the gate that actually does, and it has caught shipped bugs
- * (an `Enum` compared to a raw string is always false; an `import type` of a runtime value throws).
+ * (an `Enum` compared to a raw string is always false; a value imported under a name that only exists as a type throws).
  *
  * typescript-multiple-inheritance owns it because the source uses typescript-multiple-inheritance's extended syntax, which `tsc` cannot parse: the affected
  * files are rewritten in place for the duration of the check and always restored.

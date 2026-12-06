@@ -1,5 +1,5 @@
 import { AuditOutcome, EdgeStopStore, NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
-import type { IEdgeStopRecord } from '@fromcode119/core';
+import { IEdgeStopRecord } from '@fromcode119/core';
 import { GatewayReloadClient } from '@api/services/tenants/gateway-reload-client';
 
 /**

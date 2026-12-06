@@ -1,6 +1,6 @@
 import { Logger } from '@core/logging';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { PluginSchemaDatabaseProxy } from '@core/plugin/context/plugin-schema-database-proxy';
 
 /**

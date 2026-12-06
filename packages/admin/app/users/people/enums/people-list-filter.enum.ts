@@ -1,5 +1,5 @@
 import { Enum } from '@fromcode119/react-class-components';
-import type { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { IPerson } from '@/app/users/people/interfaces/person.interface';
 
 /** The counted tabs of the people list. `labelKey` is the i18n key the tab shows. */
 export class PeopleListFilter extends Enum {

@@ -2,7 +2,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { Request, Response } from 'express';
 import { Logger, MediaOverlayStore, SystemConstants } from '@fromcode119/core';
-import type { IMediaOverlaySpec } from '@fromcode119/core';
+import { IMediaOverlaySpec } from '@fromcode119/core';
 import { MediaImageOverlay, MediaManager } from '@fromcode119/media';
 
 /**

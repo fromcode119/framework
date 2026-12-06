@@ -1,5 +1,5 @@
-import type { ICollection } from '@fromcode119/core';
-import type { IReadRedactionShape } from '@api/services/interfaces/read-redaction-shape.interface';
+import { ICollection } from '@fromcode119/core';
+import { IReadRedactionShape } from '@api/services/interfaces/read-redaction-shape.interface';
 
 /**
  * What the framework's generic reads hold back from a PARTIAL reader — anyone who does not read the

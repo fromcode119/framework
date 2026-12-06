@@ -1,4 +1,4 @@
-import type { IMarketplaceData } from '@marketplace-client/interfaces/marketplace-data.interface';
+import { IMarketplaceData } from '@marketplace-client/interfaces/marketplace-data.interface';
 import { MarketplaceClientConstants } from '@marketplace-client/constants/marketplace-client.constants';
 import { MarketplaceClientLogger } from '@marketplace-client/marketplace-client-logger';
 import { MarketplaceUrlService } from '@marketplace-client/marketplace-url-service';

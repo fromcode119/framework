@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { ExtensionTrees } from './cli/extension-trees';
 import path from 'node:path';
-import type { IWorkspaceAreaResult } from './interfaces/workspace-area-result.interface';
+import { IWorkspaceAreaResult } from './interfaces/workspace-area-result.interface';
 
 /**
  * Type-checks EVERY authored area of the workspace — plugins, themes, appearances.

@@ -4,9 +4,9 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { CoreServices } from '@core/services';
 import { IntegrationProfileService } from '@core/integrations/integration-profile-service';
 import { SecretService } from '@core/security/secret-service';
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
-import type { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
-import type { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
+import { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
 
 export class IntegrationStoredProviderService {
   constructor(

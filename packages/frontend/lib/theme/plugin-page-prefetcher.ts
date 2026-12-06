@@ -1,7 +1,7 @@
 import { ApiVersionUtils } from '@fromcode119/core/client';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
-import type { IResolvedDocOrigin } from '@/lib/interfaces/resolved-doc-origin.interface';
+import { IResolvedDocOrigin } from '@/lib/interfaces/resolved-doc-origin.interface';
 
 /**
  * The records a PLUGIN's own page needs in its first response — the plugin's manifest `ui.pagePrefetch`

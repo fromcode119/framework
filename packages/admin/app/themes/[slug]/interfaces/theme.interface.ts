@@ -1,5 +1,5 @@
-import type { ThemeConfigFieldType, ThemeSettingType } from '@fromcode119/core/client';
-import type { ThemeState } from '@fromcode119/core/client';
+import { ThemeConfigFieldType, ThemeSettingType } from '@fromcode119/core/client';
+import { ThemeState } from '@fromcode119/core/client';
 
 /**
  * An installed theme as the theme settings page consumes it — AFTER `ThemeRecordHydrator` has turned

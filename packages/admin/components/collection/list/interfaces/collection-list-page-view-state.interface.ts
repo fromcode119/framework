@@ -1,4 +1,4 @@
-import type { ListGroup } from '@/components/collection/list/list-group';
+import { ListGroup } from '@/components/collection/list/list-group';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 
 export interface ICollectionListPageViewState {

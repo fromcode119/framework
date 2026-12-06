@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
-import type { QuickEditField } from '@/components/collection/list/quick-edit-field';
-import type { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
-import type { CollectionAccess } from '@/lib/collection-access';
-import type { ListArrangement } from '@/components/collection/list/list-arrangement';
-import type { ListRecordChange } from '@/components/collection/list/list-record-change';
+import { ReactNode } from 'react';
+import { QuickEditField } from '@/components/collection/list/quick-edit-field';
+import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
+import { CollectionAccess } from '@/lib/collection-access';
+import { ListArrangement } from '@/components/collection/list/list-arrangement';
+import { ListRecordChange } from '@/components/collection/list/list-record-change';
 import { ExportFormat } from '@/components/collection/list/enums/export-format.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type React from 'react';
+import React from 'react';
 
 export interface ICollectionListPageViewModel {
   router: any;

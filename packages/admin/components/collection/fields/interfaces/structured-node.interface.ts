@@ -1,5 +1,5 @@
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
-import type { IStructuredEntry } from '@/components/collection/fields/interfaces/structured-entry.interface';
+import { IStructuredEntry } from '@/components/collection/fields/interfaces/structured-entry.interface';
 
 /**
  * A normalised node in the row tree `StructuredReadOnlyFieldService` builds out of an arbitrary

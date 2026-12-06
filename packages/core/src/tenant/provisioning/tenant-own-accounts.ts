@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantSql } from '@core/tenant/provisioning/tenant-sql';
 import { AccountScope } from '@core/tenant/accounts/account-scope';

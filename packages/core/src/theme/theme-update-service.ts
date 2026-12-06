@@ -1,4 +1,4 @@
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { Logger } from '@core/logging';
 import { MarketplaceClient } from '@fromcode119/marketplace-client';
 import { CatalogEntry } from '@core/marketplace/contributions/catalog-entry';

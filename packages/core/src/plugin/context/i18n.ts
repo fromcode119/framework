@@ -1,12 +1,12 @@
 import { SiteClockAccess } from '@core/i18n/site-clock-access';
-import type { IPluginPathContext } from '@core/plugin/context/interfaces/plugin-path-context.interface';
+import { IPluginPathContext } from '@core/plugin/context/interfaces/plugin-path-context.interface';
 import { ExtensionKind } from '@core/plugin/enums/extension-kind.enum';
 import fs from 'fs';
 import path from 'path';
-import type { ITranslationMap } from '@core/interfaces/translation-map.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ITranslationMap } from '@core/interfaces/translation-map.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { LocalizationUtils } from '@core/localization';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { RequestContextUtils } from '@core/context/request-context';
 

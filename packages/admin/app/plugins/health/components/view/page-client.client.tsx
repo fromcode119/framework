@@ -1,12 +1,12 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { PluginHealthView } from '@/app/plugins/health/components/view/plugin-health-view.client';
 import { PluginHealthPageController } from '@/app/plugins/health/plugin-health-page-controller';
-import type { IPluginHealthReport } from '@/app/plugins/health/interfaces/plugin-health-report.interface';
+import { IPluginHealthReport } from '@/app/plugins/health/interfaces/plugin-health-report.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 

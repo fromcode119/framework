@@ -1,5 +1,5 @@
 import { StatColor } from '@/components/plugin-dashboard/enums/stat-color.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 export interface IStatItem {
   label: string;

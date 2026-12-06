@@ -1,7 +1,7 @@
 import { PluginManager, Logger, SecretService } from '@fromcode119/core';
 import { SystemConstants, EntityFieldErrorCode } from '@fromcode119/core';
-import type { IEntityFieldValidationError } from '@fromcode119/core';
-import type { IPluginSettingsRefusal } from '@api/controllers/plugins/interfaces/plugin-settings-refusal.interface';
+import { IEntityFieldValidationError } from '@fromcode119/core';
+import { IPluginSettingsRefusal } from '@api/controllers/plugins/interfaces/plugin-settings-refusal.interface';
 
 /**
  * Schema resolution, password/secret field handling, settings validation and

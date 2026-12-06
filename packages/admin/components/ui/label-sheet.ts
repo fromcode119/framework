@@ -1,5 +1,5 @@
 import { Platform } from '@fromcode119/react-class-components';
-import type { ILabelSheetLayout } from '@/components/ui/interfaces/label-sheet-layout.interface';
+import { ILabelSheetLayout } from '@/components/ui/interfaces/label-sheet-layout.interface';
 
 /**
  * Prints labels — product stickers, box labels, shelf tags — on A4 the way label paper is laid out, or on a

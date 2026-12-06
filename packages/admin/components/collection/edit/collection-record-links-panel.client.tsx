@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ThemeMode } from '@fromcode119/core/client';
 import { Reactor, bound, prop, state, watch } from '@fromcode119/react-class-components';
-import type { IRecordsHubItem } from '@fromcode119/react';
+import { IRecordsHubItem } from '@fromcode119/react';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { RecordPartRow } from '@/components/collection/edit/view/record-part-row.client';
 import { AdminApi } from '@/lib/api';
 import { RecordsHubOpenItem } from '@/lib/records-hub-open-item';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { RecordPartActions } from '@/components/collection/edit/view/record-part-actions.client';
-import type { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
+import { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
 
 /**
  * "What else relates to this record?" — the list an order, a client or a subscription gets once its

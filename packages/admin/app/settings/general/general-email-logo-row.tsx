@@ -1,5 +1,5 @@
-import type { ThemeMode } from '@fromcode119/core/client';
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { ThemeMode } from '@fromcode119/core/client';
+import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { MediaRelationField } from '@/components/collection/view/media-relation-field.client';

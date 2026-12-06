@@ -1,12 +1,12 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import React from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { CustomFieldErrorBoundary } from '@/components/collection/custom-field-error-boundary';
 import { RecordReloadContext } from '@/components/collection/edit/record-reload-context.client';
-import type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
+import { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class FieldCustomComponent extends PureReactor {
   /**

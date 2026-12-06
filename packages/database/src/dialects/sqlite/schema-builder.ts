@@ -1,7 +1,7 @@
 import { RowTimestampColumn } from '@database/row-timestamp-column';
 import { Sql } from '@database/sql/sql';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
 import { NamingStrategy } from '@database/naming-strategy';
 import { SchemaKeyField } from '@database/schema-key-field';
 import { ISchemaBuilderHost } from '@database/dialects/interfaces/schema-builder-host.interface';

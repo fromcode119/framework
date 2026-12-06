@@ -1,5 +1,5 @@
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 export interface IDropdownItem {
   label: string;

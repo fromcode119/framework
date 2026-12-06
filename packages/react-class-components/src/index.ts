@@ -10,7 +10,7 @@ export { html } from './html';
 export { Protocol } from './protocol';
 export { implement } from './implement';
 export { ref } from './ref.decorator';
-export type { Ref } from './interfaces/ref.interface';
+export * from './interfaces/ref.interface';
 export { template } from './template.decorator';
 export { ReactPrimitives } from './react-primitives';
 export { ReactDomRoots } from './react-dom-roots';

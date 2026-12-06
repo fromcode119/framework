@@ -12,8 +12,8 @@ import { PluginPlatformReceivers } from '@core/plugin/platform/plugin-platform-r
 import { PluginPlatformSettings } from '@core/plugin/platform/plugin-platform-settings';
 import { PluginPlatformTicket } from '@core/plugin/platform/plugin-platform-ticket';
 import { PluginPlatformDeliveryReason } from '@core/plugin/platform/enums/plugin-platform-delivery-reason.enum';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginContextPlatform } from '@core/plugin/interfaces/plugin-context-platform.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginContextPlatform } from '@core/plugin/interfaces/plugin-context-platform.interface';
 
 /**
  * `context.platform` — see {@link IPluginContextPlatform}.

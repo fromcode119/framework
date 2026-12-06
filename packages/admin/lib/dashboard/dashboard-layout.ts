@@ -1,6 +1,6 @@
 import { DashboardWidgetSize } from '@fromcode119/core/client';
-import type { IDashboardLayoutEntry } from '@/lib/dashboard/interfaces/dashboard-layout-entry.interface';
-import type { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
+import { IDashboardLayoutEntry } from '@/lib/dashboard/interfaces/dashboard-layout-entry.interface';
+import { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
 
 /**
  * A person's dashboard: which widgets, in what order, how wide. Pure — the board owns state and saving.

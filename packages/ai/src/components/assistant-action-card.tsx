@@ -1,11 +1,11 @@
-import type { ChangeEvent, CSSProperties, ReactNode } from 'react';
+import { ChangeEvent, CSSProperties, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { GlassMorphism } from '@ai/ui/glass-morphism';
 import { AssistantActionCardUtils } from '@ai/components/assistant-action-card-utils';
 import { BatchState } from '@ai/components/enums/batch-state.enum';
-import type { IAssistantActionBatch } from '@ai/interfaces/assistant-action-batch.interface';
-import type { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
+import { IAssistantActionBatch } from '@ai/interfaces/assistant-action-batch.interface';
+import { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
 import { ConversationMode } from '@ai/enums/conversation-mode.enum';
 import { AiText } from '@ai/i18n/ai-text';
 

@@ -1,5 +1,5 @@
-import type { IDeliveryReport } from '@email/interfaces/delivery-report.interface';
-import type { IDeliveryReportRecipient } from '@email/interfaces/delivery-report-recipient.interface';
+import { IDeliveryReport } from '@email/interfaces/delivery-report.interface';
+import { IDeliveryReportRecipient } from '@email/interfaces/delivery-report-recipient.interface';
 
 /**
  * Reads the machine part of a bounce (`message/delivery-status`, RFC 3464) or a spam complaint

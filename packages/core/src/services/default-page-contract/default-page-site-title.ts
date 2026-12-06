@@ -1,7 +1,7 @@
 import { RequestContextUtils } from '@core/context/request-context';
 import { SiteLocaleAccess } from '@core/i18n/site-locale-access';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
 
 /**
  * The title of a default page, in the language of the SITE it is created for.

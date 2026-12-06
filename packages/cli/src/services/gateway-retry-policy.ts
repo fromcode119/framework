@@ -1,4 +1,4 @@
-import type http from 'http';
+import http from 'http';
 
 /**
  * When the gateway may send a failed request to the app again instead of answering 502.

@@ -1,8 +1,8 @@
 import { CollectionQueryUtils } from '@fromcode119/react';
 import { AdminServices } from '@/lib/admin-services';
 import { RelationshipSelectLocalUtils } from '@/components/collection/relationship-select-local-utils';
-import type { IRelationshipFetchContext } from '@/components/collection/interfaces/relationship-fetch-context.interface';
-import type { SelectOption } from '@/components/collection/select-option';
+import { IRelationshipFetchContext } from '@/components/collection/interfaces/relationship-fetch-context.interface';
+import { SelectOption } from '@/components/collection/select-option';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class RelationshipSelectLocalFetcher {

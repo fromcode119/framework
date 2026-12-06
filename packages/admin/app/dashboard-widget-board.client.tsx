@@ -1,5 +1,5 @@
 import { Hint } from '@/components/ui/view/hint.client';
-import type { PointerEvent, ReactElement, ReactNode } from 'react';
+import { PointerEvent, ReactElement, ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { DashboardWidgetSize } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -14,8 +14,8 @@ import { DashboardPluginWidgets } from '@/lib/dashboard/dashboard-plugin-widgets
 import { DashboardPointerDrag } from '@/lib/dashboard/dashboard-pointer-drag';
 import { DashboardWidgetFrame } from '@/app/dashboard-widget-frame.client';
 import { DashboardWidgetPicker } from '@/app/dashboard-widget-picker.client';
-import type { IDashboardLayoutEntry } from '@/lib/dashboard/interfaces/dashboard-layout-entry.interface';
-import type { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
+import { IDashboardLayoutEntry } from '@/lib/dashboard/interfaces/dashboard-layout-entry.interface';
+import { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
 
 /**
  * The dashboard's widgets, arranged by the person looking at it.

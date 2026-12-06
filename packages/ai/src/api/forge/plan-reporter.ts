@@ -7,9 +7,9 @@ import { TaskStatus } from '@ai/api/forge/enums/task-status.enum';
  * files under the line limit. Operates on a resolved TaskPlan.
  */
 
-import type { ITaskPlan } from '@ai/api/forge/interfaces/task-plan.interface';
+import { ITaskPlan } from '@ai/api/forge/interfaces/task-plan.interface';
 
-import type { IPlanStatusSummary } from '@ai/api/forge/interfaces/plan-status-summary.interface';
+import { IPlanStatusSummary } from '@ai/api/forge/interfaces/plan-status-summary.interface';
 
 export class PlanReporter {
   /**

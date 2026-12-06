@@ -1,7 +1,7 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode, SetStateAction } from 'react';
+import { ReactNode, SetStateAction } from 'react';
 
-import type { SettingsPageScope } from '@/lib/settings/settings-page-scope';
+import { SettingsPageScope } from '@/lib/settings/settings-page-scope';
 import { SystemConstants } from '@fromcode119/core/client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AccountDefenseCard } from '@/app/settings/security/account-defense-card';

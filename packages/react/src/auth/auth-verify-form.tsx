@@ -1,8 +1,8 @@
-import type { FormEvent, ReactNode } from 'react';
+import { FormEvent, ReactNode } from 'react';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthVerifyStatus } from '@react/auth/enums/auth-verify-status.enum';
-import type { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
-import type { IAuthVerifyFormState } from '@react/auth/interfaces/auth-verify-form-state.interface';
+import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
+import { IAuthVerifyFormState } from '@react/auth/interfaces/auth-verify-form-state.interface';
 
 /**
  * Framework-default "confirm your email" page. The emailed link carries `?token=`; the page redeems it

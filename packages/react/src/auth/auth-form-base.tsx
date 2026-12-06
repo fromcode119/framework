@@ -1,4 +1,4 @@
-import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
 import { SdkClient, BrowserStateClient, LocalPathUtils, RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';

@@ -1,9 +1,9 @@
 import { CapabilityTier } from '@ai/api/forge/enums/capability-tier.enum';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
-import type { IAssistantChatParams } from '@ai/interfaces/assistant-chat-params.interface';
-import type { IAssistantChatResponse } from '@ai/interfaces/assistant-chat-response.interface';
-import type { IAiActAuditEntry } from '@ai/interfaces/ai-act-audit-entry.interface';
-import type { IAiActAuditSink } from '@ai/interfaces/ai-act-audit-sink.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IAssistantChatParams } from '@ai/interfaces/assistant-chat-params.interface';
+import { IAssistantChatResponse } from '@ai/interfaces/assistant-chat-response.interface';
+import { IAiActAuditEntry } from '@ai/interfaces/ai-act-audit-entry.interface';
+import { IAiActAuditSink } from '@ai/interfaces/ai-act-audit-sink.interface';
 
 /**
  * EU AI Act compliance decorator for any {@link AssistantClient}. Applied once at the gateway `create()`

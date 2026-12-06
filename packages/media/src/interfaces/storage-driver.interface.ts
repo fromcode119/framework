@@ -1,5 +1,5 @@
-import type { Readable } from 'stream';
-import type { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
+import { Readable } from 'stream';
+import { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
 
 /** Storage driver interface */
 export interface IStorageDriver {

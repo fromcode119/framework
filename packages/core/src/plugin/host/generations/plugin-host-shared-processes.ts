@@ -1,7 +1,7 @@
 import { ApiWorkers } from '@core/cluster/api-workers';
 import { SpawnerClient } from '@core/process/spawner-client';
 import { PluginHostGenerations } from '@core/plugin/host/generations/plugin-host-generations';
-import type { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
+import { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
 
 /**
  * Several api processes (`API_WORKERS`) share ONE process per plugin. Process 0 starts them — at boot,

@@ -1,4 +1,4 @@
-import type { Plugin } from 'vite';
+import { Plugin } from 'vite';
 
 /**
  * A plugin's `import styles from '@sdk/vite/x.css'` yields the CSS as a STRING, which the plugin injects itself

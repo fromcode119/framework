@@ -1,10 +1,10 @@
-import type { IDynamicFieldState } from '@/app/settings/integrations/interfaces/dynamic-field-state.interface';
+import { IDynamicFieldState } from '@/app/settings/integrations/interfaces/dynamic-field-state.interface';
 import { IntegrationFieldType } from '@/app/settings/integrations/enums/integration-field-type.enum';
-import type { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
-import type { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
-import type { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
+import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
+import { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

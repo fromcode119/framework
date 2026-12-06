@@ -5,9 +5,9 @@ import { OpenAiGateway } from '@ai/gateways/openai';
 import { AnthropicGateway } from '@ai/gateways/anthropic';
 import { GeminiGateway } from '@ai/gateways/gemini';
 import { AiActComplianceWrapper } from '@ai/gateways/ai-act-compliance-wrapper';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
-import type { IProviderCapabilities } from '@ai/admin-assistant-runtime/interfaces/provider-capabilities.interface';
-import type { IIntegrationTypeDefinition } from '@ai/gateways/interfaces/integration-type-definition.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IProviderCapabilities } from '@ai/admin-assistant-runtime/interfaces/provider-capabilities.interface';
+import { IIntegrationTypeDefinition } from '@ai/gateways/interfaces/integration-type-definition.interface';
 
 export class ProviderCapabilitiesUtils {
 

@@ -1,5 +1,5 @@
 import { PluginTenantAccess, RequestContextUtils, RoleCatalog, StringUtils, SystemConstants, TenantMembership, TenantMembershipService, TenantMode } from '@fromcode119/core';
-import type { IRoleCatalogEntry } from '@fromcode119/core';
+import { IRoleCatalogEntry } from '@fromcode119/core';
 
 /**
  * Roles as ONE SITE sees them: which exist there, and which each member holds there.

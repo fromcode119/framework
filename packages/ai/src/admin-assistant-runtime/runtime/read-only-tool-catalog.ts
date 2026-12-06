@@ -1,4 +1,4 @@
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
 import { FactualQueryToolService } from '@ai/admin-assistant-runtime/runtime/factual-query-tool-service';
 
 /**

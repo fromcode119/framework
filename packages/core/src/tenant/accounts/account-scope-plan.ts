@@ -1,6 +1,6 @@
 import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { AccountScopeMove } from '@core/tenant/accounts/account-scope-move';
-import type { ScopedAccount } from '@core/tenant/accounts/scoped-account';
+import { ScopedAccount } from '@core/tenant/accounts/scoped-account';
 
 /**
  * Where every account belongs, given the scope each site now has.

@@ -1,5 +1,5 @@
 import { AdminAssistantPage } from '@ai/view/admin-assistant-page.client';
-import type { IAdminExtensionBridge } from '@ai/interfaces/admin-extension-bridge.interface';
+import { IAdminExtensionBridge } from '@ai/interfaces/admin-extension-bridge.interface';
 import { AppPathConstants } from '@fromcode119/core/client';
 
 export class AdminExtensionRegistry {

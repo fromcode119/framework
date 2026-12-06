@@ -1,6 +1,6 @@
 import { IpcMessagePort } from '@core/process/ipc-message-port';
 import { SocketMessagePort } from '@core/process/socket-message-port';
-import type { IMessagePort } from '@core/process/interfaces/message-port.interface';
+import { IMessagePort } from '@core/process/interfaces/message-port.interface';
 
 /**
  * How a guest process finds its host, decided by how it was started.

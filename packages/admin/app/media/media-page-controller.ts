@@ -2,10 +2,10 @@ import { MovingItemType } from '@/app/media/enums/moving-item-type.enum';
 import { AdminApi } from '@/lib/api';
 import { MediaPickerSourceService } from '@/components/media/media-picker-source-service';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMediaLibraryPage } from '@/app/media/interfaces/media-library-page.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaLibraryPage } from '@/app/media/interfaces/media-library-page.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 /**
  * Data access + business logic for the media library. Hook-free by contract: the page-client class
  * owns React state and lifecycle; this controller owns "how to fetch/do it".

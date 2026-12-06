@@ -1,4 +1,4 @@
-import type { IPluginConsentSummary } from '@core/plugin/consent/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@core/plugin/consent/interfaces/plugin-consent-summary.interface';
 
 /**
  * Refuses to run a plugin that asks for something nobody approved. Carries the summary, so the console

@@ -1,7 +1,7 @@
 import { SystemConstants } from '@core/constants/system.constants';
 import { SettingsContextProxy } from '@core/plugin/context/settings';
 import { CoercionUtils } from '@core/utils/coercion-utils';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * The settings of a plugin's PLATFORM part (`_system_plugin_platform_settings`): one value per

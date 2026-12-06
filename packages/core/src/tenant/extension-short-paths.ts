@@ -1,7 +1,7 @@
 import { ApiPathUtils } from '@core/api/api-path-utils';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
-import type { IShortPathClaimant } from '@core/tenant/interfaces/short-path-claimant.interface';
+import { IShortPathClaimant } from '@core/tenant/interfaces/short-path-claimant.interface';
 
 /**
  * Short root addresses an extension answers on every host of a site: `https://shop.com/r/<code>` instead

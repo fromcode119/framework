@@ -1,4 +1,4 @@
-import type { IPendingSchemaDrop } from '@core/database/interfaces/pending-schema-drop.interface';
+import { IPendingSchemaDrop } from '@core/database/interfaces/pending-schema-drop.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 
 /**

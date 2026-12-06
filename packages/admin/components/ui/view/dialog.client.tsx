@@ -1,5 +1,5 @@
 import { OverlayPresence } from '@/components/ui/overlay-presence';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound, Platform } from '@fromcode119/react-class-components';
 import { RootFramework } from '@fromcode119/react';
 

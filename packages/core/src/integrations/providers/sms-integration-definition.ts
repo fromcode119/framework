@@ -1,6 +1,6 @@
 import { UnconfiguredSmsSender } from '@core/notifications/unconfigured-sms-sender';
-import type { ISmsSender } from '@core/notifications/interfaces/sms-sender.interface';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { ISmsSender } from '@core/notifications/interfaces/sms-sender.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 
 /**
  * Text messages. The framework names no provider: one arrives with the plugin that implements it

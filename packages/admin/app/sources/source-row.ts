@@ -1,4 +1,4 @@
-import type { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
+import { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
 
 /**
  * One source as the Sources table shows it: the stored record, plus whether the last update check

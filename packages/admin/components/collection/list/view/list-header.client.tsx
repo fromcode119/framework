@@ -2,7 +2,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ExportFormat } from '@/components/collection/list/enums/export-format.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { ListShellHead } from '@/components/ui/view/list-shell-head.client';
 import { PureReactor, bound, prop, state } from '@fromcode119/react-class-components';
@@ -16,9 +16,9 @@ import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { ListImportFile } from '@/components/collection/list/list-import-file';
-import type { IListImportDraft } from '@/components/collection/list/interfaces/list-import-draft.interface';
+import { IListImportDraft } from '@/components/collection/list/interfaces/list-import-draft.interface';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 
 /**

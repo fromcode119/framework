@@ -1,6 +1,6 @@
 import http from 'http';
-import type { PlatformEdge } from '@cli/services/edge/platform-edge';
-import type { EdgeIdentityStore } from '@cli/services/edge/platform/edge-identity-store';
+import { PlatformEdge } from '@cli/services/edge/platform-edge';
+import { EdgeIdentityStore } from '@cli/services/edge/platform/edge-identity-store';
 
 /**
  * `/health` (the process is up) and `/ready` (it can serve: every server reachable, rules current, and —

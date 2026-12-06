@@ -1,5 +1,5 @@
-import type { KitExample } from '@/app/kit/kit-example';
-import type { KitOption } from '@/app/kit/kit-option';
+import { KitExample } from '@/app/kit/kit-example';
+import { KitOption } from '@/app/kit/kit-option';
 
 /** A component's page in the kit. */
 export class KitDoc {

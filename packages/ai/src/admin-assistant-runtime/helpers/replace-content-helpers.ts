@@ -1,8 +1,8 @@
 import { ScopedSearchTool } from '@ai/admin-assistant-runtime/enums/scoped-search-tool.enum';
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
-import type { IMcpBridge } from '@fromcode119/mcp';
-import type { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IMcpBridge } from '@fromcode119/mcp';
+import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { SearchTextHelpers } from '@ai/admin-assistant-runtime/helpers/search-text-helpers';
 import { PathObjectHelpers } from '@ai/admin-assistant-runtime/helpers/path-object-helpers';
 import { IntentClassifier } from '@ai/admin-assistant-runtime/intents';

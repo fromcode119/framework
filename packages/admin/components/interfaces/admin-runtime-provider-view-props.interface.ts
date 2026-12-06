@@ -1,5 +1,5 @@
-import type React from 'react';
-import type { IAdminRuntimeValue } from '@/components/interfaces/admin-runtime-value.interface';
+import React from 'react';
+import { IAdminRuntimeValue } from '@/components/interfaces/admin-runtime-value.interface';
 
 export interface IAdminRuntimeProviderViewProps {
   children: React.ReactNode;

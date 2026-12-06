@@ -1,4 +1,4 @@
-import type { IPhysicalTableReference } from '@database/interfaces/physical-table-reference.interface';
+import { IPhysicalTableReference } from '@database/interfaces/physical-table-reference.interface';
 import { NamingStrategy } from '@database/naming-strategy';
 
 export class PhysicalTableNameUtils {

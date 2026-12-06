@@ -1,4 +1,4 @@
-import type { IUser } from '@auth/interfaces/user.interface';
+import { IUser } from '@auth/interfaces/user.interface';
 
 /**
  * Resolves an API key to its owning user, or null. Receives the request so a validator can reuse a

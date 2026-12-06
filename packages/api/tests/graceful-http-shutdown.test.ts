@@ -1,5 +1,5 @@
 import http from 'http';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { describe, expect, it } from 'vitest';
 import { GracefulHttpShutdown } from '@api/server/graceful-http-shutdown';
 

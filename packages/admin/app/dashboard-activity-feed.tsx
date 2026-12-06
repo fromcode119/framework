@@ -3,7 +3,7 @@ import { ListRow } from '@/components/ui/view/list-row.client';
 import { IconBadge } from '@/components/ui/view/icon-badge.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
 import { Card } from '@/components/ui/view/card.client';

@@ -1,5 +1,5 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { Alert } from '@/components/ui/view/alert.client';
@@ -7,7 +7,7 @@ import { Text } from '@/components/ui/view/text.client';
 import { Button } from '@/components/ui/view/button.client';
 import { RolePermissionGroup } from '@/app/users/roles/components/view/role-permission-group.client';
 import { RolePermissionSelection } from '@/app/users/roles/services/role-permission-selection';
-import type { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
+import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 

@@ -1,6 +1,6 @@
-import type { Dispatch, MouseEvent as ReactMouseEvent, ReactNode, SetStateAction } from 'react';
+import { Dispatch, MouseEvent as ReactMouseEvent, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound, Platform, Ref } from '@fromcode119/react-class-components';
-import type { IAssistantToolOption } from '@ai/interfaces/assistant-tool-option.interface';
+import { IAssistantToolOption } from '@ai/interfaces/assistant-tool-option.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 /**

@@ -1,16 +1,16 @@
 import { RequestServerTiming } from '@fromcode119/core';
 import { ResolutionMatchKind } from '@api/services/helpers/enums/resolution-match-kind.enum';
-import { CoercionUtils, type ICollection } from '@fromcode119/core';
+import { CoercionUtils, ICollection } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 import { QueryHelper } from '@api/services/query-helper';
 import { CollectionReadRedaction } from '@api/services/collection-read-redaction';
 import { ResolutionCacheService } from '@api/services/helpers/resolution-cache-service';
 import { CollectionAccessPolicyService } from '@api/services/collection-access-policy-service';
-import type { IResolutionPriorityScanContext } from '@api/services/helpers/interfaces/resolution-priority-scan-context.interface';
+import { IResolutionPriorityScanContext } from '@api/services/helpers/interfaces/resolution-priority-scan-context.interface';
 import { ResolutionPathHolders } from '@api/services/helpers/resolution-path-holders';
-import type { IResolutionLookup } from '@api/services/helpers/interfaces/resolution-lookup.interface';
-import type { IResolutionScanResult } from '@api/services/helpers/interfaces/resolution-scan-result.interface';
-import type { IResolutionStructureScanContext } from '@api/services/helpers/interfaces/resolution-structure-scan-context.interface';
+import { IResolutionLookup } from '@api/services/helpers/interfaces/resolution-lookup.interface';
+import { IResolutionScanResult } from '@api/services/helpers/interfaces/resolution-scan-result.interface';
+import { IResolutionStructureScanContext } from '@api/services/helpers/interfaces/resolution-structure-scan-context.interface';
 /**
  * The two collection scan passes of route resolution, restructured for latency WITHOUT changing
  * resolution semantics: collections are still visited strictly in registration order and the first

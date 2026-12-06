@@ -2,7 +2,7 @@ import { ProjectPaths } from '@core/config/paths';
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
 import { MediaManager, StorageFactory } from '@fromcode119/media';
 import { PrivateStorageDriverFactory } from '@core/integrations/providers/private-storage-driver-factory';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 import path from 'path';
 
 export class StorageIntegrationDefinition {

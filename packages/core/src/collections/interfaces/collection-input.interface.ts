@@ -1,8 +1,8 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
-import type { IFieldInput } from '@core/interfaces/field-input.interface';
-import type { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
-import type { ICollectionRecordView } from '@core/collections/interfaces/collection-record-view.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
+import { IFieldInput } from '@core/interfaces/field-input.interface';
+import { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
+import { ICollectionRecordView } from '@core/collections/interfaces/collection-record-view.interface';
 
 /**
  * A collection as a PLUGIN declares it, before the framework normalizes it.

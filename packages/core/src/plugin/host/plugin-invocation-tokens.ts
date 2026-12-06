@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto';
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
-import type { ITenantScopeLease } from '@fromcode119/database';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { ITenantScopeLease } from '@fromcode119/database';
 
 /**
  * The host's memory of WHY a guest is running right now.

@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/view/badge.client';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { ListRow } from '@/components/ui/view/list-row.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -10,10 +10,10 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminClass } from '@/lib/admin-class';
-import type { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
+import { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
 import { ThemeState } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

@@ -1,5 +1,5 @@
 import { Logger } from '@core/logging';
-import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
+import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 import { PluginSignatureService } from '@core/security/plugin-signature-service';
 import { IntegrityService } from '@core/security/integrity-service';
 

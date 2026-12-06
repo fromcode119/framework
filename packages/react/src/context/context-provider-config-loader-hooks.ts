@@ -1,8 +1,8 @@
 import React from 'react';
 import { Platform } from '@fromcode119/react-class-components';
 import { ApplicationHostUtils, ApiPathUtils, PublicAssetUrlUtils, RuntimeImportMapReadiness } from '@fromcode119/core/client';
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { ThemeCssScoper } from '@react/context/theme-css-scoper';
 import { ClientType } from '@fromcode119/core/client';

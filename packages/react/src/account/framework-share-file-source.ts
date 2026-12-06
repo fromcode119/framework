@@ -1,6 +1,6 @@
 import { ApiVersionUtils, ApplicationUrlUtils, FileRoutePaths, SdkClient } from '@fromcode119/core/client';
-import type { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
-import type { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
+import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
+import { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
 import { AccountBadgeTone } from '@react/account/enums/account-badge-tone.enum';
 
 /**

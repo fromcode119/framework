@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { Logger } from '@core/logging';
-import type { ProcessSignal } from '@core/signals/enums/process-signal.enum';
-import type { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
+import { ProcessSignal } from '@core/signals/enums/process-signal.enum';
+import { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
 
 /**
  * Tells every api process that a copy it holds is stale.

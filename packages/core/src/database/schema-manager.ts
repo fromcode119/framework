@@ -1,13 +1,13 @@
 import { SchemaRowProtection } from '@core/database/schema-row-protection';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { IDatabaseManager, TenantColumn } from '@fromcode119/database';
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
 import { EntitySchemaPlanService } from '@core/database/entity-schema-plan-service';
 import { SchemaReconciliationService } from '@core/database/schema-reconciliation-service';
-import type { IPendingSchemaDrop } from '@core/database/interfaces/pending-schema-drop.interface';
-import type { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
-import type { IField } from '@core/interfaces/field.interface';
+import { IPendingSchemaDrop } from '@core/database/interfaces/pending-schema-drop.interface';
+import { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
+import { IField } from '@core/interfaces/field.interface';
 import { SchemaTenantIsolationService } from '@core/database/schema-tenant-isolation-service';
 import { DeclaredSchemaReconciler } from '@core/database/declared-schema-reconciler';
 import { DeclaredIndexEnsurer } from '@core/database/declared-index-ensurer';

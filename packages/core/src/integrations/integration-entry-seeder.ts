@@ -3,8 +3,8 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { IntegrationProfileService } from '@core/integrations/integration-profile-service';
 import { IntegrationStoredProviderService } from '@core/integrations/integration-stored-provider-service';
-import type { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
-import type { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
+import { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
+import { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
 
 /**
  * Lets a plugin put a STARTING entry into an integration type's list — "create it if it is missing, touch

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { ITenantPluginHost } from '@core/plugin/tenant/interfaces/tenant-plugin-host.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { ITenantPluginHost } from '@core/plugin/tenant/interfaces/tenant-plugin-host.interface';
 import { ProjectPaths } from '@core/config/paths';
 import { SafeArchive } from '@core/security/safe-archive';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';

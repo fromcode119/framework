@@ -1,5 +1,5 @@
 import { Hint } from '@/components/ui/view/hint.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { ApiPathUtils, SystemConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';

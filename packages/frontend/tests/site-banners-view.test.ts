@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createElement, Fragment, type ReactNode } from 'react';
+import { createElement, Fragment, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SiteBannersView } from '@/lib/document/site-banners-view';
 import { SitePreviewBannerView } from '@/lib/document/site-preview-banner-view';

@@ -1,17 +1,17 @@
 import { Fragment } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, bound, prop, state, watch } from '@fromcode119/react-class-components';
-import type { IRecordsHubItem } from '@fromcode119/react';
+import { IRecordsHubItem } from '@fromcode119/react';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { RecordsHubOpenItem } from '@/lib/records-hub-open-item';
 import { MenuAction } from '@/components/ui/view/menu-action.client';
-import type { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
+import { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
 import { RecordPartPlace } from '@/components/collection/edit/enums/record-part-place.enum';
 import { RecordPartRow } from '@/components/collection/edit/view/record-part-row.client';
 import { RecordPartSource } from '@/components/collection/edit/view/record-part-source.client';
 import { RecordPartActionButton } from '@/components/collection/edit/view/record-part-action-button.client';
-import type { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
+import { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
 
 /**
  * What other plugins hold about this record, drawn INSIDE the section it belongs to.

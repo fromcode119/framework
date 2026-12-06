@@ -3,7 +3,7 @@ import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason
 import { randomBytes } from 'crypto';
 import { CircleSessionService, SystemConstants } from '@fromcode119/core';
 import { AuthControllerEmailVerification } from '@api/controllers/auth/auth-controller-email-verification';
-import type { IApiTokenRecord } from '@api/controllers/auth/interfaces/api-token-record.interface';
+import { IApiTokenRecord } from '@api/controllers/auth/interfaces/api-token-record.interface';
 
 export class AuthControllerTokenSupport extends AuthControllerEmailVerification {
   protected getPasswordResetTokenHashKey(userId: number) {

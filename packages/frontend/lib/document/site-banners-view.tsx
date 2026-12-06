@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
 
 /**

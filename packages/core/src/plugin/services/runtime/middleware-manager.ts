@@ -1,4 +1,4 @@
-import type { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
+import { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
 import { MiddlewareStage } from '@core/enums/middleware-stage.enum';
 
 /**

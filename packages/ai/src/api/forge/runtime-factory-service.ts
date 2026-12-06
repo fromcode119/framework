@@ -10,7 +10,7 @@ import { AssistantCatalogService } from '@ai/api/forge/catalog-service';
 import { AssistantRuntimeContentResolver } from '@ai/api/forge/runtime-content-resolver';
 import { AssistantRuntimeContentOperations } from '@ai/api/forge/runtime-content-operations';
 import { PluginAssistantDiscoveryService } from '@ai/api/forge/plugin-assistant-discovery-service';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 
 export class AssistantRuntimeFactoryService {
   constructor(

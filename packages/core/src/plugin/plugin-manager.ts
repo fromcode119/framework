@@ -1,14 +1,14 @@
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { ExtensionScope } from '@core/plugin/enums/extension-scope.enum';
-import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { PluginContext } from '@core/plugin/plugin-context';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { PluginHostRegistry } from '@core/plugin/host/plugin-host-registry';
 
 import { HookManager } from '@core/hooks/hook-manager';
-import type { QueueManager } from '@fromcode119/queue';
+import { QueueManager } from '@fromcode119/queue';
 import { QueueSettingsReader } from '@core/queue/queue-settings-reader';
 import { SchemaManager } from '@core/database/schema-manager';
 import { MigrationManager } from '@core/database/migration-manager';
@@ -26,11 +26,11 @@ import { AuditManager } from '@core/security/audit-manager';
 import { SecurityMonitor } from '@core/security/security-monitor';
 import { MarketplaceCatalogService } from '@core/marketplace/marketplace-catalog-service';
 import { PluginContextFactory } from '@core/plugin/context';
-import type { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { CoreExtensionManager } from '@core/extensions/extension-manager';
 import { ProjectPaths } from '@core/config/paths';
-import type { ThemeManager } from '@core/theme/theme-manager';
+import { ThemeManager } from '@core/theme/theme-manager';
 
 // Services
 import { RuntimeService } from '@core/plugin/services/runtime/runtime-service';
@@ -57,8 +57,8 @@ import { PluginExtensionArchiveInstaller } from '@core/plugin/services/installat
 import { PluginManagerServiceFactory } from '@core/plugin/services/runtime/plugin-manager-service-factory';
 import { StorefrontRendererRefreshService } from '@core/management/storefront-renderer-refresh-service';
 import { PluginManagerQueryService } from '@core/plugin/services/runtime/plugin-manager-query-service';
-import type { IScaffoldPluginInput } from '@core/plugin/services/interfaces/scaffold-plugin-input.interface';
-import type { IScaffoldPluginResult } from '@core/plugin/services/interfaces/scaffold-plugin-result.interface';
+import { IScaffoldPluginInput } from '@core/plugin/services/interfaces/scaffold-plugin-input.interface';
+import { IScaffoldPluginResult } from '@core/plugin/services/interfaces/scaffold-plugin-result.interface';
 import { PluginManagerApi } from '@core/plugin/plugin-manager-api';
 
 export class PluginManager extends PluginManagerApi implements IPluginManagerInterface {

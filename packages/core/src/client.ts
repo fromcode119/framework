@@ -30,10 +30,10 @@ export * from '@core/collections/interfaces/collection-quick-edit-field.interfac
 export * from '@core/collections/interfaces/collection-public-content.interface';
 export * from '@core/collections/interfaces/collection-public-content-source.interface';
 export * from '@core/interfaces/field-input.interface';
-export type { IPersonField } from '@core/plugin/services/people/fields/interfaces/person-field.interface';
-export type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
-export type { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
-export type { IPersonFieldOption } from '@core/plugin/services/people/fields/interfaces/person-field-option.interface';
+export * from '@core/plugin/services/people/fields/interfaces/person-field.interface';
+export * from '@core/tenant/interfaces/workspace-plan-grant.interface';
+export * from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
+export * from '@core/plugin/services/people/fields/interfaces/person-field-option.interface';
 
 // ── Collections ───────────────────────────────────────────────────────────────
 export { RecordVersions } from '@core/collections/record-versions';
@@ -42,14 +42,14 @@ export { CollectionArchive } from '@core/collections/collection-archive';
 
 // ── Capability Registry ───────────────────────────────────────────────────────
 export { CapabilityRegistry } from '@core/capabilities';
-export type { ICapabilityMetadata } from '@core/interfaces/capability-metadata.interface';
+export * from '@core/interfaces/capability-metadata.interface';
 
 // ── Logging ───────────────────────────────────────────────────────────────────
 export { Logger } from '@core/logging';
 export { LogLevel } from '@core/enums/log-level.enum';
 export { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
 export { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
-export type { ILoggerOptions } from '@core/interfaces/logger-options.interface';
+export * from '@core/interfaces/logger-options.interface';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 export { SystemConstants } from '@core/constants/system.constants';
@@ -75,7 +75,7 @@ export { RuntimeImportMapReadiness } from '@core/runtime-import-map-readiness';
 export { RouteConstants } from '@core/constants/route.constants';
 export { AccountRouteUtils } from '@core/utils/account-route-utils';
 export { RenderLocationUtils } from '@core/utils/render-location-utils';
-export type { IRenderLocation } from '@core/utils/interfaces/render-location.interface';
+export * from '@core/utils/interfaces/render-location.interface';
 export { PagePrefetch } from '@core/page-prefetch';
 export { PublicListing } from '@core/public-listing/public-listing';
 export { PublicListingSurface } from '@core/public-listing/enums/public-listing-surface.enum';
@@ -94,17 +94,17 @@ export { DefaultLocaleOnlyPaths } from '@core/utils/default-locale-only-paths';
 export { CountryCodes } from '@core/utils/country-codes';
 export { PlatformCountrySource } from '@core/enums/platform-country-source.enum';
 export { EmailDeliveryRoute } from '@core/integrations/enums/email-delivery-route.enum';
-export type { IPlatformCountry } from '@core/interfaces/platform-country.interface';
+export * from '@core/interfaces/platform-country.interface';
 export { FormatUtils } from '@core/utils/format-utils';
 export { ApiRequestError, ApiRequestService, ApiQueryUtils, ApiPathUtils } from '@core/api';
 export { AdminUserClient, ApiScopeClient, CollectionScopeClient, SettingsScopeClient, SdkClient, AdminGlobalClient, AdminResourceClient, AdminSdkClient, BrowserStateClient, BrowserFileDownload, StorefrontNoticeClient, SystemAuthClient, SystemAuthSession } from '@core/clients';
-export type { IApiDownloadOptions } from '@core/clients';
+export * from '@core/clients/interfaces/api-download-options.interface';
 export { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-tone';
 export { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
 export { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';
-export type { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
-export type { IStorefrontNoticeOptions } from '@core/storefront-notice/interfaces/storefront-notice-options.interface';
-export type { IBrowserCookieOptions } from '@core/clients';
+export * from '@core/storefront-notice/interfaces/storefront-notice.interface';
+export * from '@core/storefront-notice/interfaces/storefront-notice-options.interface';
+export * from '@core/clients/interfaces/browser-cookie-options.interface';
 export { PluginFrontendRuntimeUtils } from '@core/utils/plugin-frontend-runtime-utils';
 export { RouteUtils } from '@core/utils/route-utils';
 export { UrlUtils } from '@core/utils/url-utils';
@@ -139,32 +139,32 @@ export { SiteIconChoice } from '@core/theme/site-icon/site-icon-choice';
 export { SiteIcon } from '@core/theme/site-icon/site-icon';
 export { ApiVersionUtils } from '@core/api-version';
 export { LocalizationUtils } from '@core/localization';
-export type { INormalizeLocaleOptions } from '@core/interfaces/normalize-locale-options.interface';
-export type { IResolveAnyStringOptions } from '@core/interfaces/resolve-any-string-options.interface';
+export * from '@core/interfaces/normalize-locale-options.interface';
+export * from '@core/interfaces/resolve-any-string-options.interface';
 export { CollectionUtils } from '@core/utils/collection-utils';
-export type { ICollectionListPathOptions } from '@core/collections/interfaces/collection-list-path-options.interface';
+export * from '@core/collections/interfaces/collection-list-path-options.interface';
 export { HookEventUtils } from '@core/hook-events';
 // CollectionHookPhase is an Enum CLASS — a VALUE export, or plugins cannot reach `.BEFORE_CREATE` and
 // are forced back to raw strings. Only the events interface is type-only.
 export { CollectionHookPhase } from '@core/enums/collection-hook-phase.enum';
-export type { ICollectionHookEvents } from '@core/collections/interfaces/collection-hook-events.interface';
+export * from '@core/collections/interfaces/collection-hook-events.interface';
 export { PaginationUtils } from '@core/pagination';
-export type { IPaginationInput } from '@core/interfaces/pagination-input.interface';
-export type { IPaginationMeta } from '@core/interfaces/pagination-meta.interface';
+export * from '@core/interfaces/pagination-input.interface';
+export * from '@core/interfaces/pagination-meta.interface';
 export { RelationUtils } from '@core/relations';
 export { ShortcodeUtils } from '@core/shortcodes';
-export type { IRenderShortcodesPayload } from '@core/interfaces/render-shortcodes-payload.interface';
-export type { IRenderShortcodesResponse } from '@core/interfaces/render-shortcodes-response.interface';
-export type { IShortcodeCatalogItem } from '@core/interfaces/shortcode-catalog-item.interface';
-export type { IShortcodeCatalogResponse } from '@core/interfaces/shortcode-catalog-response.interface';
+export * from '@core/interfaces/render-shortcodes-payload.interface';
+export * from '@core/interfaces/render-shortcodes-response.interface';
+export * from '@core/interfaces/shortcode-catalog-item.interface';
+export * from '@core/interfaces/shortcode-catalog-response.interface';
 export { RuntimeBridge } from '@core/runtime-bridge';
-export type { IFrontendRuntimeMetadata } from '@core/interfaces/frontend-runtime-metadata.interface';
-export type { IPluginManifestInput } from '@core/plugin/interfaces/plugin-manifest-input.interface';
-export type { IThemeManifestInput } from '@core/theme/interfaces/theme-manifest-input.interface';
+export * from '@core/interfaces/frontend-runtime-metadata.interface';
+export * from '@core/plugin/interfaces/plugin-manifest-input.interface';
+export * from '@core/theme/interfaces/theme-manifest-input.interface';
 export { PluginHealthResponseBuilder } from '@core/plugin/plugin-health-response-builder';
-export type { IPluginHealthBuildOptions } from '@core/plugin/interfaces/plugin-health-build-options.interface';
-export type { IPluginHealthIdentity } from '@core/plugin/interfaces/plugin-health-identity.interface';
-export type { IPluginHealthResponse } from '@core/plugin/interfaces/plugin-health-response.interface';
+export * from '@core/plugin/interfaces/plugin-health-build-options.interface';
+export * from '@core/plugin/interfaces/plugin-health-identity.interface';
+export * from '@core/plugin/interfaces/plugin-health-response.interface';
 export { LoadedPluginHydration } from '@core/plugin/services/runtime/loaded-plugin-hydration';
 export { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 export { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
@@ -206,10 +206,16 @@ export { LayoutDiagnosticService } from '@core/plugin/layout/layout-diagnostic-s
 export { LayoutLifecycleService } from '@core/plugin/layout/layout-lifecycle-service';
 export { LayoutRuntimeBridgeService } from '@core/plugin/layout/layout-runtime-bridge-service';
 export { PluginFrontendLayoutRegistrar, ThemeFrontendLayoutRegistrar } from '@core/layout';
-export type { IRegisteredWidgetDefinition, IWidgetDefinitionInput, IWidgetSettingsRenderInput, IWidgetStyle } from '@core/widget';
+export * from '@core/widget/interfaces/registered-widget-definition.interface';
+export * from '@core/widget/interfaces/widget-definition-input.interface';
+export * from '@core/widget/interfaces/widget-settings-render-input.interface';
+export * from '@core/widget/interfaces/widget-style.interface';
 // VALUE export: `IWidgetStyle.visibility` is typed as this Enum, so plugins need its MEMBERS.
 export { WidgetViewport } from '@core/widget';
-export type { IPluginFrontendLayoutRegistrarOptions, IPluginFrontendLayoutRegistration, IThemeFrontendLayoutRegistrarOptions, IThemeFrontendLayoutRegistration } from '@core/layout';
+export * from '@core/plugin/layout/interfaces/plugin-frontend-layout-registrar-options.interface';
+export * from '@core/plugin/layout/interfaces/plugin-frontend-layout-registration.interface';
+export * from '@core/theme/layout/interfaces/theme-frontend-layout-registrar-options.interface';
+export * from '@core/theme/layout/interfaces/theme-frontend-layout-registration.interface';
 export { ThemeLayoutOverrideRegistryService } from '@core/theme/theme-layout-override-registry-service';
 export { TypeUtils } from '@core/utils/type-utils';
 
@@ -235,10 +241,10 @@ export { EntityColumn } from '@core/entity-column';
 // credentials are resolved SERVER-side; nothing in any browser bundle — framework, plugin UI or theme —
 // referenced it, while it pulled the whole integration service tree (~17 KB) into every client bundle.
 // It stays on `@fromcode119/core` for server code.
-export type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
-export type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
-export type { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
-export type { IPluginApiResolver } from '@core/plugin/interfaces/plugin-api-resolver.interface';
+export * from '@core/integrations/interfaces/integration-type-definition.interface';
+export * from '@core/integrations/interfaces/integration-provider-definition.interface';
+export * from '@core/integrations/interfaces/integration-config-field.interface';
+export * from '@core/plugin/interfaces/plugin-api-resolver.interface';
 
 // ── Interactive Canvas (visual editor primitives) ─────────────────────────────
 export { InteractiveCanvas } from '@core/interactive-canvas/view/interactive-canvas-context.client';
@@ -259,7 +265,7 @@ export { UiScope } from '@core/enums/ui-scope.enum';
 export { AdminScope } from '@core/enums/admin-scope.enum';
 export { ThemeMode } from '@core/enums/theme-mode.enum';
 export { DashboardWidgetSize } from '@core/enums/dashboard-widget-size.enum';
-export type { IDashboardWidgetManifest } from '@core/interfaces/dashboard-widget-manifest.interface';
+export * from '@core/interfaces/dashboard-widget-manifest.interface';
 
 // Browser-safe: these carry only labels and identity, and depend on nothing but the Enum base.
 export { AcmeDirectory } from '@core/certificates/acme/enums/acme-directory.enum';
@@ -306,5 +312,5 @@ export { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-impor
 export { TenantImportIdBasis } from '@core/tenant/provisioning/enums/tenant-import-id-basis.enum';
 export { DeployMode } from '@core/management/enums/deploy-mode.enum';
 export { FrameworkPageRecipe } from '@core/constants/framework-page-recipe.constants';
-export type { IEdgeStopRecord } from '@core/security/edge/interfaces/edge-stop-record.interface';
-export type { IEdgeRecord } from '@core/security/edge/identity/interfaces/edge-record.interface';
+export * from '@core/security/edge/interfaces/edge-stop-record.interface';
+export * from '@core/security/edge/identity/interfaces/edge-record.interface';

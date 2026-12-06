@@ -1,16 +1,16 @@
 import fs from 'fs';
 import path from 'path';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { Logger } from '@core/logging';
 
 import { SystemConstants } from '@core/constants/system.constants';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { ApiPathUtils } from '@core/api/api-path-utils';
-import type { IAdminSecondaryPanelAllowlistEntry } from '@core/plugin/services/interfaces/admin-secondary-panel-allowlist-entry.interface';
-import type { IAdminSecondaryPanelInputItem } from '@core/plugin/services/interfaces/admin-secondary-panel-input-item.interface';
-import type { IAdminSecondaryPanelNormalizedItem } from '@core/plugin/services/interfaces/admin-secondary-panel-normalized-item.interface';
-import type { IAdminSecondaryPanelRejection } from '@core/plugin/services/interfaces/admin-secondary-panel-rejection.interface';
+import { IAdminSecondaryPanelAllowlistEntry } from '@core/plugin/services/interfaces/admin-secondary-panel-allowlist-entry.interface';
+import { IAdminSecondaryPanelInputItem } from '@core/plugin/services/interfaces/admin-secondary-panel-input-item.interface';
+import { IAdminSecondaryPanelNormalizedItem } from '@core/plugin/services/interfaces/admin-secondary-panel-normalized-item.interface';
+import { IAdminSecondaryPanelRejection } from '@core/plugin/services/interfaces/admin-secondary-panel-rejection.interface';
 import { AdminSecondaryPanelNormalizer } from '@core/plugin/services/admin/admin-secondary-panel-normalizer';
 import { AdminSecondaryPanelGuard } from '@core/plugin/services/admin/admin-secondary-panel-guard';
 import { AdminSecondaryPanelGovernanceService } from '@core/plugin/services/admin/admin-secondary-panel-governance-service';

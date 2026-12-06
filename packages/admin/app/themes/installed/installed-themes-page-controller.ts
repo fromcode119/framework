@@ -2,10 +2,10 @@ import { ThemeState, VersionComparisonService } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { InstalledThemesUploadService } from '@/app/themes/installed/installed-themes-upload-service';
-import type { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
-import type { IInstalledThemesArchiveInspection } from '@/app/themes/installed/interfaces/installed-themes-archive-inspection.interface';
-import type { IInstalledThemesFetchResult } from '@/app/themes/installed/interfaces/installed-themes-fetch-result.interface';
-import type { IInstalledThemesSiteQuota } from '@/app/themes/installed/interfaces/installed-themes-site-quota.interface';
+import { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
+import { IInstalledThemesArchiveInspection } from '@/app/themes/installed/interfaces/installed-themes-archive-inspection.interface';
+import { IInstalledThemesFetchResult } from '@/app/themes/installed/interfaces/installed-themes-fetch-result.interface';
+import { IInstalledThemesSiteQuota } from '@/app/themes/installed/interfaces/installed-themes-site-quota.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * Data access + business logic for the installed-themes page. Hook-free by contract: the page-client

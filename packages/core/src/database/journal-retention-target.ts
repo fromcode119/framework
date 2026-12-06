@@ -1,6 +1,6 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IJournalRetentionTarget } from '@core/database/interfaces/journal-retention-target.interface';
-import type { IJournalPruneSummary } from '@core/database/interfaces/journal-prune-summary.interface';
+import { IJournalRetentionTarget } from '@core/database/interfaces/journal-retention-target.interface';
+import { IJournalPruneSummary } from '@core/database/interfaces/journal-prune-summary.interface';
 
 /**
  * The journals this platform prunes, and the rules each one is pruned by.

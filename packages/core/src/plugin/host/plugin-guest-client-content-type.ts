@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 /**
  * The media type the CLIENT declared, carried across the host → guest hop.

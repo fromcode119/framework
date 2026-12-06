@@ -1,5 +1,5 @@
 import { CoreServices, Logger, PluginManager } from '@fromcode119/core';
-import type { ILoadedPlugin } from '@fromcode119/core';
+import { ILoadedPlugin } from '@fromcode119/core';
 
 /**
  * A page contract gated by a plugin setting (`enabledBySetting`) is created when a site turns that

@@ -1,4 +1,4 @@
-import type { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
+import { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
 
 export interface IBuildSourceFormState {
   /** Which provider fetches this source. */

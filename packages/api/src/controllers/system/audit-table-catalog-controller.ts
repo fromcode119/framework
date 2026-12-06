@@ -1,5 +1,5 @@
-import type { Request, Response } from 'express';
-import type { PluginManager } from '@fromcode119/core';
+import { Request, Response } from 'express';
+import { PluginManager } from '@fromcode119/core';
 
 /**
  * The plugin tables the audit-trail exclusion can name (Settings → Security → Audit Trail).

@@ -1,5 +1,5 @@
 import { StringUtils } from '@core/utils/string-utils';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * An AREA of the console's menu: the work a page belongs to, named by a key several plugins share.

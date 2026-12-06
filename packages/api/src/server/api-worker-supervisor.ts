@@ -1,5 +1,5 @@
 import cluster from 'cluster';
-import type { Worker } from 'cluster';
+import { Worker } from 'cluster';
 import { ApiWorkers } from '@fromcode119/core';
 import { ExtensionHostSocket } from '@fromcode119/core/process';
 

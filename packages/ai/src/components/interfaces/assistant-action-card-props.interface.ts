@@ -1,5 +1,5 @@
-import type { IAssistantActionBatch } from '@ai/interfaces/assistant-action-batch.interface';
-import type { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
+import { IAssistantActionBatch } from '@ai/interfaces/assistant-action-batch.interface';
+import { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
 import { ConversationMode } from '@ai/enums/conversation-mode.enum';
 
 export interface IAssistantActionCardProps {

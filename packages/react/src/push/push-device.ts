@@ -1,5 +1,5 @@
 import { Platform } from '@fromcode119/react-class-components';
-import type { IPushDeviceRequests } from '@react/push/interfaces/push-device-requests.interface';
+import { IPushDeviceRequests } from '@react/push/interfaces/push-device-requests.interface';
 
 /**
  * THIS browser's push notifications for one surface of the site — on or off.

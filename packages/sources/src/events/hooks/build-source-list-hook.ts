@@ -1,4 +1,4 @@
-import type { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
+import { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
 import { BuildService } from '@sources/packaging/build-service';
 
 export class BuildSourceListHook {

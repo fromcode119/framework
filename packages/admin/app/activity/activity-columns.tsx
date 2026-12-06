@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { ActivityMessage } from '@/app/activity/activity-message';
 import { StateBadge } from '@/components/ui/view/state-badge.client';

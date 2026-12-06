@@ -6,7 +6,7 @@ import { RecordCard } from '@/components/ui/view/record-card.client';
 import { Text } from '@/components/ui/view/text.client';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { IntegrationFieldType } from '@/app/settings/integrations/enums/integration-field-type.enum';
-import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { ChangeEvent, FormEvent, ReactNode } from 'react';
 
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
@@ -14,11 +14,11 @@ import { Select } from '@/components/ui/view/select.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { IntegrationFieldInput } from '@/app/settings/integrations/integration-field-input';
 import { IntegrationSetupAddresses } from '@/app/settings/integrations/integration-setup-addresses';
-import type { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
-import type { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
-import type { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
+import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
+import { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { EmailDeliveryRoute } from '@fromcode119/core/client';
 

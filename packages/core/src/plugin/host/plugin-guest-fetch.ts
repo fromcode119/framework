@@ -1,4 +1,4 @@
-import type { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
+import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
 
 /**
  * An isolated plugin's `context.fetch`. The host performs the request and the body comes back as

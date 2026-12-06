@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto';
 import { SecretService } from '@core/security/secret-service';
-import type { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plugin-platform-ticket.interface';
+import { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plugin-platform-ticket.interface';
 
 /**
  * The ticket a plugin's TENANT part hands its PLATFORM part (`context.platform.connectUrl` → `claim`).

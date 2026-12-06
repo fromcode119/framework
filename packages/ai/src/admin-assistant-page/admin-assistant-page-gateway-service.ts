@@ -2,8 +2,8 @@ import { ApiVersionUtils } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 import { AssistantConstants } from '@ai/constants/assistant.constants';
 import { AdminAssistantPageUtils } from '@ai/admin-assistant-page/admin-assistant-page-utils';
-import type { IAssistantSkill } from '@ai/interfaces/assistant-skill.interface';
-import type { IAssistantToolOption } from '@ai/interfaces/assistant-tool-option.interface';
+import { IAssistantSkill } from '@ai/interfaces/assistant-skill.interface';
+import { IAssistantToolOption } from '@ai/interfaces/assistant-tool-option.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 export class AdminAssistantPageGatewayService {

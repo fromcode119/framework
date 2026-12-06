@@ -1,6 +1,6 @@
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
 import { QueueManager, LocalQueueAdapter, BullQueueAdapter } from '@fromcode119/queue';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 
 /**
  * Which driver runs background jobs — the operator's choice, declared like every other integration.

@@ -1,7 +1,7 @@
 import { Logger } from '@core/logging';
 import { CoreServices } from '@core/services/core-services';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';

@@ -1,4 +1,4 @@
-import type { IPersonFieldOption } from '@core/plugin/services/people/fields/interfaces/person-field-option.interface';
+import { IPersonFieldOption } from '@core/plugin/services/people/fields/interfaces/person-field-option.interface';
 
 /** A person field as the operator declared it. Words are per language: `{ en: 'Favourite colour', bg: 'Любим цвят' }`. */
 export interface IPersonField {

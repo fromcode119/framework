@@ -1,4 +1,4 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { Logger } from '@core/logging';
 import { DiscoveryService } from '@core/plugin/services/installation/discovery-service';
 import { PluginPublicSettingsService } from '@core/plugin/services/settings/plugin-public-settings-service';

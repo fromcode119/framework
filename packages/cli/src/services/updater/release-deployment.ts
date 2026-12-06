@@ -2,11 +2,11 @@ import { ComposeContainerBody } from '@cli/services/updater/compose/compose-cont
 import { ComposeProject } from '@cli/services/updater/compose/compose-project';
 import { ReleaseComposeFiles } from '@cli/services/updater/compose/release-compose-files';
 import { ContainerCopyBody } from '@cli/services/updater/container-copy-body';
-import type { ComposeDirectory } from '@cli/services/updater/compose/compose-directory';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
-import type { IVersionFile } from '@cli/services/updater/interfaces/version-file.interface';
+import { ComposeDirectory } from '@cli/services/updater/compose/compose-directory';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IVersionFile } from '@cli/services/updater/interfaces/version-file.interface';
 
 /**
  * The deployment folder brought to a release before any container changes: its compose files, its

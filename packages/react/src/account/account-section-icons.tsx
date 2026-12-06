@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 /**
  * Inline SVG glyphs for the AccountShell section nav.

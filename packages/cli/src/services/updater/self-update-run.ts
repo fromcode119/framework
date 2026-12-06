@@ -6,16 +6,16 @@ import { ContainerReplacement } from '@cli/services/updater/container-replacemen
 import { EngineStack } from '@cli/services/updater/engine-stack';
 import { ReleaseDeployment } from '@cli/services/updater/release-deployment';
 import { ServiceConvergence } from '@cli/services/updater/service-convergence';
-import type { ComposeContainerBody } from '@cli/services/updater/compose/compose-container-body';
-import type { ComposeDirectory } from '@cli/services/updater/compose/compose-directory';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
-import type { IReplacedContainer } from '@cli/services/updater/interfaces/replaced-container.interface';
-import type { IUpdaterHealth } from '@cli/services/updater/interfaces/updater-health.interface';
-import type { IVersionFile } from '@cli/services/updater/interfaces/version-file.interface';
-import type { IUpdateOutcome } from '@cli/services/updater/interfaces/update-outcome.interface';
+import { ComposeContainerBody } from '@cli/services/updater/compose/compose-container-body';
+import { ComposeDirectory } from '@cli/services/updater/compose/compose-directory';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IReplacedContainer } from '@cli/services/updater/interfaces/replaced-container.interface';
+import { IUpdaterHealth } from '@cli/services/updater/interfaces/updater-health.interface';
+import { IVersionFile } from '@cli/services/updater/interfaces/version-file.interface';
+import { IUpdateOutcome } from '@cli/services/updater/interfaces/update-outcome.interface';
 
 /**
  * One update of this deployment from the version it runs to a newer published one, done by the

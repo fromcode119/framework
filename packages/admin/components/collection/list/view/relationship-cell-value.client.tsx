@@ -1,5 +1,5 @@
-import type { IRelationToken } from '@/components/collection/list/interfaces/relation-token.interface';
-import type { ReactNode } from 'react';
+import { IRelationToken } from '@/components/collection/list/interfaces/relation-token.interface';
+import { ReactNode } from 'react';
 import { prop, state, watch } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 

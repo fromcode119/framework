@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { prop, state } from '@fromcode119/react-class-components';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';

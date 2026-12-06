@@ -1,6 +1,6 @@
-import type { AssistantRole } from '@ai/enums/assistant-role.enum';
+import { AssistantRole } from '@ai/enums/assistant-role.enum';
 
-import type { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfaces/assistant-session-checkpoint.interface';
+import { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfaces/assistant-session-checkpoint.interface';
 
 export interface IAssistantChatInput {
   message: string;

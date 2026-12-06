@@ -1,6 +1,6 @@
 import { HookManager, PluginManager, CoreServices } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
-import type { IShortcodeDefinition } from '@api/services/interfaces/shortcode-definition.interface';
+import { IShortcodeDefinition } from '@api/services/interfaces/shortcode-definition.interface';
 
 export class ShortcodeService {
   constructor(

@@ -3,7 +3,7 @@ import path from 'path';
 import { Logger } from '@core/logging';
 import { ProjectPaths } from '@core/config/paths';
 import { PluginModuleLoader } from '@core/plugin/services/installation/plugin-module-loader';
-import type { IPluginScanRoots } from '@core/plugin/services/interfaces/plugin-scan-roots.interface';
+import { IPluginScanRoots } from '@core/plugin/services/interfaces/plugin-scan-roots.interface';
 
 /** Every directory a discovery pass reads plugins from, and what each means: the framework's bundled root, or one site's. */
 export class PluginScanRoots {

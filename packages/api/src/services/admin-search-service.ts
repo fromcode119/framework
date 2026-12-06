@@ -1,7 +1,7 @@
 import { PluginManager } from '@fromcode119/core';
 import { IDatabaseManager, PhysicalTableNameUtils } from '@fromcode119/database';
-import type { IAdminSearchResponse } from '@api/services/interfaces/admin-search-response.interface';
-import type { IAdminSearchResult } from '@api/services/interfaces/admin-search-result.interface';
+import { IAdminSearchResponse } from '@api/services/interfaces/admin-search-response.interface';
+import { IAdminSearchResult } from '@api/services/interfaces/admin-search-result.interface';
 
 /**
  * Global admin search — the data source behind the command palette. Fans out one LIKE query per

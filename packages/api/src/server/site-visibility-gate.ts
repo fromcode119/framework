@@ -1,6 +1,6 @@
 import { PublicSystemRouteUtils } from '@api/utils/public-system-route-utils';
 import { CookieConstants, PluginOpenRoutes, SitePreviewGrantService, TenantMembershipService, TenantRecord } from '@fromcode119/core';
-import type { Request } from 'express';
+import { Request } from 'express';
 
 /**
  * Whether a request may read a site that is not open to the public.

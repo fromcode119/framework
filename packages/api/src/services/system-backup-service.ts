@@ -8,17 +8,17 @@ import {
   BackupImportService,
   BackupRestoreGuardService,
   BackupService,
-  type IBackupCatalogItem,
+  IBackupCatalogItem,
 } from '@fromcode119/core';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
-import type { IBackupImportChunkResponse } from '@api/services/interfaces/backup-import-chunk-response.interface';
-import type { IBackupImportSessionResponse } from '@api/services/interfaces/backup-import-session-response.interface';
-import type { ICreateSystemBackupRequest } from '@api/services/interfaces/create-system-backup-request.interface';
-import type { IRestoreExecuteResponse } from '@api/services/interfaces/restore-execute-response.interface';
-import type { IRestorePreviewResponse } from '@api/services/interfaces/restore-preview-response.interface';
-import type { ISystemBackupCapabilities } from '@api/services/interfaces/system-backup-capabilities.interface';
-import type { ISystemBackupListResponse } from '@api/services/interfaces/system-backup-list-response.interface';
-import type { ISystemBackupMutationResponse } from '@api/services/interfaces/system-backup-mutation-response.interface';
+import { IBackupImportChunkResponse } from '@api/services/interfaces/backup-import-chunk-response.interface';
+import { IBackupImportSessionResponse } from '@api/services/interfaces/backup-import-session-response.interface';
+import { ICreateSystemBackupRequest } from '@api/services/interfaces/create-system-backup-request.interface';
+import { IRestoreExecuteResponse } from '@api/services/interfaces/restore-execute-response.interface';
+import { IRestorePreviewResponse } from '@api/services/interfaces/restore-preview-response.interface';
+import { ISystemBackupCapabilities } from '@api/services/interfaces/system-backup-capabilities.interface';
+import { ISystemBackupListResponse } from '@api/services/interfaces/system-backup-list-response.interface';
+import { ISystemBackupMutationResponse } from '@api/services/interfaces/system-backup-mutation-response.interface';
 
 export class SystemBackupService {
   private readonly catalog: BackupCatalogService;

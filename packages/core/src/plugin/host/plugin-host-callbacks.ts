@@ -1,5 +1,5 @@
 import { RequestContextUtils } from '@core/context/request-context';
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
 
 /**
  * Functions that cross the process boundary as HANDLES.

@@ -1,6 +1,6 @@
-import type { ChildProcess } from 'child_process';
-import type { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
-import type { ISpawnerGuestListing } from '@core/process/interfaces/spawner-guest-listing.interface';
+import { ChildProcess } from 'child_process';
+import { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
+import { ISpawnerGuestListing } from '@core/process/interfaces/spawner-guest-listing.interface';
 
 /**
  * The processes a spawner has started, and which apis hold each one.

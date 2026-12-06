@@ -1,11 +1,11 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { EventDeliveriesPageController } from '@/app/plugins/events/event-deliveries-page-controller';
-import type { IEventDeliveryFailure } from '@/app/plugins/events/interfaces/event-delivery-failure.interface';
+import { IEventDeliveryFailure } from '@/app/plugins/events/interfaces/event-delivery-failure.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

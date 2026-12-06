@@ -1,7 +1,7 @@
-import type { IPluginDefaultPageContractBackfillCandidatePage } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-candidate-page.interface';
-import type { IPluginDefaultPageContractBackfillPageMatch } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-page-match.interface';
-import type { IPluginDefaultPageContractBackfillPlanInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-input.interface';
-import type { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
+import { IPluginDefaultPageContractBackfillCandidatePage } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-candidate-page.interface';
+import { IPluginDefaultPageContractBackfillPageMatch } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-page-match.interface';
+import { IPluginDefaultPageContractBackfillPlanInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-input.interface';
+import { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
 import { BaseService } from '@core/services/base-service';
 import { SeedPageService } from '@core/services/seed-page-service';
 import { PluginDefaultPageContractBackfillMatchSource } from '@core/default-page-contract/enums/plugin-default-page-contract-backfill-match-source.enum';

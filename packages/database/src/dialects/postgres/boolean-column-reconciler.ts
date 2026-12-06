@@ -1,5 +1,5 @@
 import { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 /**
  * Turns a TEXT column that a collection declares as a boolean (`boolean` or `checkbox`) into BOOLEAN.

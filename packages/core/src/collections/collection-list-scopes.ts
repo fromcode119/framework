@@ -1,4 +1,4 @@
-import type { ICollectionListScope } from '@core/collections/interfaces/collection-list-scope.interface';
+import { ICollectionListScope } from '@core/collections/interfaces/collection-list-scope.interface';
 
 /** Reads a collection's list views (`admin.list.views`) the same way for the api and the admin. */
 export class CollectionListScopes {

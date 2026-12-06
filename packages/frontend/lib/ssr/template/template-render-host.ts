@@ -2,12 +2,12 @@ import { existsSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
-import type { IGuestProcessHandle } from '@fromcode119/core/process';
+import { IGuestProcessHandle } from '@fromcode119/core/process';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
-import type { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import type { ITemplateRenderReport } from '@/lib/ssr/template/interfaces/template-render-report.interface';
-import type { ISharedTemplateValue } from '@/lib/ssr/template/interfaces/shared-template-value.interface';
+import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
+import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { ITemplateRenderReport } from '@/lib/ssr/template/interfaces/template-render-report.interface';
+import { ISharedTemplateValue } from '@/lib/ssr/template/interfaces/shared-template-value.interface';
 
 /**
  * One generation's templates served by the template renderer, a native program run as a guest of its own

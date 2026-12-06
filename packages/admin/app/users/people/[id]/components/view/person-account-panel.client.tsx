@@ -6,14 +6,14 @@ import { Label } from '@/components/ui/view/label.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Badge } from '@/components/ui/view/badge.client';
 import { Button } from '@/components/ui/view/button.client';
-import type { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The linked login-account facet of a person: login status, effective roles, and a link out to the

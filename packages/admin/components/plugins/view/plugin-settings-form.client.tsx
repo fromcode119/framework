@@ -2,7 +2,7 @@ import { Tabs } from '@/components/ui/view/tabs.client';
 import { Alert } from '@/components/ui/view/alert.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { FieldRenderer } from '@/components/collection/view/field-renderer.client';
-import type { IPluginSettingsFormHandle } from '@/components/plugins/interfaces/plugin-settings-form-handle.interface';
+import { IPluginSettingsFormHandle } from '@/components/plugins/interfaces/plugin-settings-form-handle.interface';
 import { PluginSettingsFormActions } from '@/components/plugins/view/plugin-settings-form-actions.client';
 import { PluginSettingsEmpty } from '@/components/plugins/view/plugin-settings-empty.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

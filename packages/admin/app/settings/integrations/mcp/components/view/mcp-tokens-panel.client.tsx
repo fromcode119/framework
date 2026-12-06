@@ -3,7 +3,7 @@ import { RecordCard } from '@/components/ui/view/record-card.client';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { CodeBlock } from '@/components/ui/view/code-block.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -19,7 +19,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
+import { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

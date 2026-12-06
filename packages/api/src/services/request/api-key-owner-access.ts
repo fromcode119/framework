@@ -1,5 +1,5 @@
 import { TenantMembershipService, TenantMode } from '@fromcode119/core';
-import type { McpTokenRecord } from '@api/controllers/mcp/mcp-token-record';
+import { McpTokenRecord } from '@api/controllers/mcp/mcp-token-record';
 
 /**
  * Whether a key's OWNER may still act where the key is being used. A key is never more than its owner: a token

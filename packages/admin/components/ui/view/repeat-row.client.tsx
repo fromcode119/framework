@@ -1,6 +1,6 @@
-import type { CSSProperties, DragEventHandler, ReactNode } from 'react';
+import { CSSProperties, DragEventHandler, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IRepeatRowField } from '@/components/ui/interfaces/repeat-row-field.interface';
+import { IRepeatRowField } from '@/components/ui/interfaces/repeat-row-field.interface';
 
 /**
  * One row of a repeating group whose rows hold several fields: a raised card with each field's words

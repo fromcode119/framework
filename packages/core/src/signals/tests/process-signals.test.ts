@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProcessSignals } from '@core/signals/process-signals';
 import { ProcessSignal } from '@core/signals/enums/process-signal.enum';
-import type { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
+import { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { TenantThemeAccess } from '@core/theme/tenant-theme-access';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';

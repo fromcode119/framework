@@ -1,7 +1,7 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BackupPreset } from '@/components/settings/backups/enums/backup-preset.enum';
 import { BackupSectionKey } from '@fromcode119/core';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Button } from '@/components/ui/view/button.client';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { ListCard } from '@/components/ui/view/list-card.client';

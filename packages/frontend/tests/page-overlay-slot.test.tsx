@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createElement, type ReactNode } from 'react';
+import { createElement, ReactNode } from 'react';
 import { PluginContextRegistry } from '@fromcode119/react/plugin-context';
 import { SlotsContext } from '@fromcode119/react';
 import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';

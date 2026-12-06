@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Badge } from '@/components/ui/view/badge.client';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { CollectionListRelationshipCellValue } from '@/components/collection/list/view/relationship-cell-value.client';

@@ -1,10 +1,10 @@
 import { CookieConstants, Logger, RequestSurfaceUtils, RouteConstants } from '@fromcode119/core';
-import type { IUser } from '@auth/interfaces/user.interface';
-import type { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
+import { IUser } from '@auth/interfaces/user.interface';
+import { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
 import { UserPermissionChecker } from '@auth/permission-checker';
 import { InspectorAccess } from '@auth/inspector-access';
 import { StorefrontVisitorUser } from '@auth/storefront-visitor-user';
-import type { ISessionValidator } from '@auth/interfaces/session-validator.interface';
+import { ISessionValidator } from '@auth/interfaces/session-validator.interface';
 
 /**
  * What every incoming request has to get past: identify the caller, then decide if they may.

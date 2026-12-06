@@ -1,4 +1,4 @@
-import type { IRowProtection } from '@database/interfaces/row-protection.interface';
+import { IRowProtection } from '@database/interfaces/row-protection.interface';
 
 /**
  * The row protection of a driver that has none: it REFUSES rather than doing nothing, so nobody is told

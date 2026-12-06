@@ -8,7 +8,7 @@ import fs from 'fs';
 import AdmZip from 'adm-zip';
 import { Logger } from '@core/logging';
 import { ThemeRequirements } from '@core/theme/theme-requirements';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { BackupService } from '@core/management/backup-service';
 import { SafeArchive } from '@core/security/safe-archive';
 import { MarketplaceClient, MarketplaceUrlService } from '@fromcode119/marketplace-client';

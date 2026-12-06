@@ -1,7 +1,7 @@
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
-import type { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
-import type { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
-import type { IAccountFileSource } from '@react/account/interfaces/account-file-source.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
+import { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
+import { IAccountFileSource } from '@react/account/interfaces/account-file-source.interface';
 
 /**
  * Collects every plugin that has files for the signed-in user, from the `account.files.sources` slot.

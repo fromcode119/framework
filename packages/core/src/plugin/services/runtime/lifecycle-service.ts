@@ -4,10 +4,10 @@ import { PluginApprovalMode } from '@core/plugin/services/enums/plugin-approval-
 import { randomUUID } from 'crypto';
 import { Logger } from '@core/logging';
 import { PluginArchiveInstallerService } from '@core/plugin/services/installation/plugin-archive-installer-service';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
 import { DiscoveryService } from '@core/plugin/services/installation/discovery-service';

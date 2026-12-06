@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { PluginPlatformHandoffs } from '@core/plugin/platform/plugin-platform-handoffs';
 import { HandoffsTable } from '@core/plugin/platform/tests/handoffs-table';
-import type { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plugin-platform-ticket.interface';
+import { IPluginPlatformTicket } from '@core/plugin/platform/interfaces/plugin-platform-ticket.interface';
 
 /** A used ticket is used for good, and what it carries is handed over once, to whoever spends the handoff first. */
 describe('PluginPlatformHandoffs', () => {

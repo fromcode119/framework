@@ -1,9 +1,9 @@
 import { AggregateStatementBuilder } from '@database/dialects/aggregate-statement-builder';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
 import Database from 'better-sqlite3';
 import { Sql } from '@database/sql/sql';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
-import type { SqliteTableStatements } from '@database/dialects/sqlite/sqlite-table-statements';
+import { SqliteTableStatements } from '@database/dialects/sqlite/sqlite-table-statements';
 import { BaseDialect } from '@database/dialects/base-dialect';
 import { SqliteColumnNormalizer } from '@database/dialects/sqlite/column-normalizer';
 import { SqliteDateUtils } from '@database/dialects/sqlite/date-utils';

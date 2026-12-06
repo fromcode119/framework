@@ -2,8 +2,8 @@ import { JoinType } from '@database/enums/join-type.enum';
 import { OrderByBuilder } from '@database/dialects/order-by-builder';
 import { NamingStrategy } from '@database/naming-strategy';
 import { WhereClauseParser } from '@database/dialects/where-clause-parser';
-import type { WhereComparison } from '@database/dialects/where-comparison';
-import type { IJoinClause } from '@database/interfaces/join-clause.interface';
+import { WhereComparison } from '@database/dialects/where-comparison';
+import { IJoinClause } from '@database/interfaces/join-clause.interface';
 import { RowWindow } from '@database/dialects/row-window';
 
 /**

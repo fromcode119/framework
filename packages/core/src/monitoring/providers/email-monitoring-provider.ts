@@ -2,8 +2,8 @@ import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { MonitoringChange } from '@core/monitoring/enums/monitoring-change.enum';
 import { MonitoringIncidentKind } from '@core/monitoring/enums/monitoring-incident-kind.enum';
-import type { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
-import type { IMonitoringProvider } from '@core/monitoring/interfaces/monitoring-provider.interface';
+import { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
+import { IMonitoringProvider } from '@core/monitoring/interfaces/monitoring-provider.interface';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
 
 /**

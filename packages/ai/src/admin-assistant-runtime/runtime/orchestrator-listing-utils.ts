@@ -1,8 +1,8 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 /** Orchestrator listing and record inspection utilities. Extracted from orchestrator.ts (ARC-007). */
 
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
-import type { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfaces/assistant-session-checkpoint.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfaces/assistant-session-checkpoint.interface';
 import { ListingFieldResolver } from '@ai/admin-assistant-runtime/runtime/listing-field-resolver';
 
 /**

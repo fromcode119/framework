@@ -1,4 +1,4 @@
-import type { IAccountFile } from '@react/account/interfaces/account-file.interface';
+import { IAccountFile } from '@react/account/interfaces/account-file.interface';
 import { AccountBadgeTone } from '@react/account/enums/account-badge-tone.enum';
 
 /**

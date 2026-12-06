@@ -1,7 +1,7 @@
-import type { IMediaFolder } from '@/components/ui/interfaces/media-folder.interface';
+import { IMediaFolder } from '@/components/ui/interfaces/media-folder.interface';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Fragment } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Button } from '@/components/ui/view/button.client';

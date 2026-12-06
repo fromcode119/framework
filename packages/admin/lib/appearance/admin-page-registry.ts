@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 
 /**
  * Registry of admin page bodies an appearance can override, keyed by AdminPageKeys. Holds an

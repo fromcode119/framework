@@ -1,7 +1,7 @@
 import { prop } from '@fromcode119/react-class-components';
 import { ShellBoundary } from '@react/view/shell-boundary';
 import { ShellImplementation } from '@react/shell-implementation';
-import type { AuthMode } from '@react/auth/enums/auth-mode.enum';
+import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 
 /**
  * The framework-default auth page (login / register / forgot-password / reset-password), rendered

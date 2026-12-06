@@ -1,5 +1,5 @@
-import type { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
-import type { IMonitoringProvider } from '@core/monitoring/interfaces/monitoring-provider.interface';
+import { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
+import { IMonitoringProvider } from '@core/monitoring/interfaces/monitoring-provider.interface';
 import { EmailMonitoringProvider } from '@core/monitoring/providers/email-monitoring-provider';
 import { UptimeRobotMonitoringProvider } from '@core/monitoring/providers/uptimerobot-monitoring-provider';
 import { BetterStackMonitoringProvider } from '@core/monitoring/providers/betterstack-monitoring-provider';

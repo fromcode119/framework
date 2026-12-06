@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import express from 'express';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { PluginHostDeclaredRoutes } from '@core/plugin/host/plugin-host-declared-routes';
 import { PluginHostRegistrations } from '@core/plugin/host/plugin-host-registrations';
 import { PluginGuestRegistrationKind } from '@core/plugin/host/enums/plugin-guest-registration-kind.enum';

@@ -1,12 +1,12 @@
 import { I18nManager } from '@core/i18n/i18n-manager';
 import { I18nContextProxy } from '@core/plugin/context/i18n';
-import type { PluginGuestDeclarations } from '@core/plugin/host/declarations/plugin-guest-declarations';
+import { PluginGuestDeclarations } from '@core/plugin/host/declarations/plugin-guest-declarations';
 import { PluginPathContextProxy } from '@core/plugin/context/paths';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
 import { PluginGuestPaths } from '@core/plugin/host/plugin-guest-paths';
-import type { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { ITranslationMap } from '@core/interfaces/translation-map.interface';
+import { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ITranslationMap } from '@core/interfaces/translation-map.interface';
 
 /**
  * The parts of the context that must answer SYNCHRONOUSLY and therefore live in the guest.

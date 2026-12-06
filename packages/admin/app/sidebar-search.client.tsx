@@ -1,8 +1,8 @@
 import { Kbd } from '@/components/ui/view/kbd.client';
-import type { ChangeEvent, KeyboardEvent, ReactNode } from 'react';
+import { ChangeEvent, KeyboardEvent, ReactNode } from 'react';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Reactor, bound, prop, ref } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

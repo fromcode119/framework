@@ -1,7 +1,7 @@
 import { ApiPathUtils, ApiScopeClient } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 import { PreBootRegistrationSeed } from '@react/context/pre-boot-registration-seed';
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
 
 export class ContextBridge {
   private static _args: IRuntimeBridgeInstallArgs | null = null;

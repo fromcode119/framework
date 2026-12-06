@@ -4,7 +4,7 @@
 // here fails every plugin and theme UI build with "Cannot find module". Everything else in the SDK
 // uses the alias.
 export { FromcodeThemeOverridesPlugin } from './fromcode-theme-overrides-plugin';
-export type { IFromcodeThemeOverridesOptions } from './interfaces/fromcode-theme-overrides-options.interface';
+export * from './interfaces/fromcode-theme-overrides-options.interface';
 /** @deprecated The release-named spellings of the two names above; use those. */
 export { FromcodeThemeOverridesPlugin as AtlantisThemeOverridesPlugin } from './fromcode-theme-overrides-plugin';
-export type { IFromcodeThemeOverridesOptions as IAtlantisThemeOverridesOptions } from './interfaces/fromcode-theme-overrides-options.interface';
+export { IFromcodeThemeOverridesOptions as IAtlantisThemeOverridesOptions } from './interfaces/fromcode-theme-overrides-options.interface';

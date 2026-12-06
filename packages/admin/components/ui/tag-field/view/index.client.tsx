@@ -1,14 +1,14 @@
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, bound, prop, state, ref, watch } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { TagFieldUtils } from '@/components/ui/tag-field/utils';
 import { TagFieldDataService } from '@/components/ui/tag-field/data-service';
 import { TagFieldChips } from '@/components/ui/tag-field/view/chips.client';
 import { TagFieldSuggestions } from '@/components/ui/tag-field/view/suggestions.client';
-import type { ITagOption } from '@/components/ui/tag-field/interfaces/tag-option.interface';
-import type { ITagFieldProps } from '@/components/ui/tag-field/interfaces/tag-field-props.interface';
+import { ITagOption } from '@/components/ui/tag-field/interfaces/tag-option.interface';
+import { ITagFieldProps } from '@/components/ui/tag-field/interfaces/tag-field-props.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class TagField extends Reactor {

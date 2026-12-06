@@ -1,5 +1,5 @@
 import { AuditOutcome, EdgeIdentity, EdgeX509, SystemConstants } from '@fromcode119/core';
-import type { IEdgeRecord } from '@fromcode119/core';
+import { IEdgeRecord } from '@fromcode119/core';
 
 /**
  * Settings → Security → Edges: the edges added to the platform, adding one, a new token for one that has

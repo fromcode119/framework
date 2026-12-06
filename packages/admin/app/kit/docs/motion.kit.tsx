@@ -1,7 +1,7 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Reactor, state, bound } from '@fromcode119/react-class-components';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { FocusModal } from '@/components/ui/view/focus-modal.client';
@@ -18,9 +18,9 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** Saving, as the console shows it: the button spins, the sheet leaves, a toast says it is done. */
 class SavingDemo extends Reactor {

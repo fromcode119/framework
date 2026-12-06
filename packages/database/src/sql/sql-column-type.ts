@@ -1,4 +1,4 @@
-import type { SqlColumn } from '@database/sql/sql-column';
+import { SqlColumn } from '@database/sql/sql-column';
 
 /**
  * A column's type: how a value is encoded for the driver and decoded from it. Each is the conversion

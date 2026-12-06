@@ -1,9 +1,9 @@
 import { PluginHealthStatus } from '@core/enums/plugin-health-status.enum';
-import type { RequestHandler } from 'express';
+import { RequestHandler } from 'express';
 import { PluginHealthResponseBuilder } from '@core/plugin/plugin-health-response-builder';
-import type { IPluginHealthIdentity } from '@core/plugin/interfaces/plugin-health-identity.interface';
-import type { IPluginHealthProbeResult } from '@core/plugin/interfaces/plugin-health-probe-result.interface';
-import type { IPluginHealthRouteHandlerOptions } from '@core/plugin/interfaces/plugin-health-route-handler-options.interface';
+import { IPluginHealthIdentity } from '@core/plugin/interfaces/plugin-health-identity.interface';
+import { IPluginHealthProbeResult } from '@core/plugin/interfaces/plugin-health-probe-result.interface';
+import { IPluginHealthRouteHandlerOptions } from '@core/plugin/interfaces/plugin-health-route-handler-options.interface';
 
 export class PluginHealthRouteHandler {
   static createForPlugin(plugin: IPluginHealthIdentity, probe?: () => IPluginHealthProbeResult | Promise<IPluginHealthProbeResult>): RequestHandler {

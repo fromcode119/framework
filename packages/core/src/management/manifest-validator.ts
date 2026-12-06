@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { PluginManifestSchema } from '@core/management/plugin-manifest-schema';
 import { RegistryManifestSchema } from '@core/management/registry-manifest-schema';
 

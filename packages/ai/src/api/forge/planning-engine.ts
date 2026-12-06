@@ -6,11 +6,11 @@ import { TaskStatus } from '@ai/api/forge/enums/task-status.enum';
  * Decomposes complex tasks into structured plans with checkpoints and dependencies.
  */
 
-import type { ISubtask } from '@ai/api/forge/interfaces/subtask.interface';
-import type { ICheckpoint } from '@ai/api/forge/interfaces/checkpoint.interface';
-import type { ITaskPlan } from '@ai/api/forge/interfaces/task-plan.interface';
-import type { IExecutionResult } from '@ai/api/forge/interfaces/execution-result.interface';
-import type { IPlanStatusSummary } from '@ai/api/forge/interfaces/plan-status-summary.interface';
+import { ISubtask } from '@ai/api/forge/interfaces/subtask.interface';
+import { ICheckpoint } from '@ai/api/forge/interfaces/checkpoint.interface';
+import { ITaskPlan } from '@ai/api/forge/interfaces/task-plan.interface';
+import { IExecutionResult } from '@ai/api/forge/interfaces/execution-result.interface';
+import { IPlanStatusSummary } from '@ai/api/forge/interfaces/plan-status-summary.interface';
 import { PlanReporter } from '@ai/api/forge/plan-reporter';
 
 export class PlanningEngine {

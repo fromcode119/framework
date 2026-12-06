@@ -1,4 +1,4 @@
-import type { IEmailCategory } from '@core/email/interfaces/email-category.interface';
+import { IEmailCategory } from '@core/email/interfaces/email-category.interface';
 import { EmailCategoryAudience } from '@core/email/enums/email-category-audience.enum';
 
 /**

@@ -4,9 +4,9 @@ import { SourcesPageState } from '@/app/sources/sources-page-state.client';
 import { SourceUpdateSummary } from '@/app/sources/source-update-summary';
 import { SourceStatusFilter } from '@/app/sources/enums/source-status-filter.enum';
 import { SourceEditorMode } from '@/app/sources/enums/source-editor-mode.enum';
-import type { SourceRow } from '@/app/sources/source-row';
-import type { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
-import type { ListFilter } from '@/components/ui/list-toolbar/list-filter';
+import { SourceRow } from '@/app/sources/source-row';
+import { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
+import { ListFilter } from '@/components/ui/list-toolbar/list-filter';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

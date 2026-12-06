@@ -1,5 +1,5 @@
-import type { IPluginDefaultPageContractAssociationPersistInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-input.interface';
-import type { IPluginDefaultPageContractAssociationPersistResult } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-result.interface';
+import { IPluginDefaultPageContractAssociationPersistInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-input.interface';
+import { IPluginDefaultPageContractAssociationPersistResult } from '@core/default-page-contract/interfaces/plugin-default-page-contract-association-persist-result.interface';
 
 export interface IPluginDefaultPageContractAssociationPersistRepository {
   persistAssociation(

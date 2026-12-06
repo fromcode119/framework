@@ -1,11 +1,11 @@
 import { MovingItemType } from '@/app/media/enums/moving-item-type.enum';
 import { ThemeMode } from '@fromcode119/core/client';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { AdminServices } from '@/lib/admin-services';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 
 /**
  * What one media card knows about its file, and what it may do with it.

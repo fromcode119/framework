@@ -1,4 +1,4 @@
-import type { IPersonAccountFacet } from '@/app/users/people/interfaces/person-account-facet.interface';
+import { IPersonAccountFacet } from '@/app/users/people/interfaces/person-account-facet.interface';
 
 export interface IPerson {
   id: string | number;

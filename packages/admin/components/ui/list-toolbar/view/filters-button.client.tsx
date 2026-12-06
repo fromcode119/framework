@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound, ref } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { ListFilter } from '@/components/ui/list-toolbar/list-filter';
 import { FilterPanel } from '@/components/ui/list-toolbar/view/filter-panel.client';

@@ -2,8 +2,8 @@ import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { SocketMessagePort } from '@core/process/socket-message-port';
 import { PluginHostProtocol } from '@core/plugin/host/protocol/plugin-host-protocol';
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';
-import type { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
 
 /**
  * An api connecting to a plugin process it did NOT start — the api side of `PluginGuestConnections`.

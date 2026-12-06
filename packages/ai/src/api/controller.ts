@@ -3,7 +3,7 @@ import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { Request, Response } from 'express';
 import { PluginManager, ThemeManager } from '@fromcode119/core';
 
-import type { IRestController } from '@ai/api/interfaces/rest-controller.interface';
+import { IRestController } from '@ai/api/interfaces/rest-controller.interface';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
 import { AssistantSessionStore } from '@ai/api/forge/session-store';
@@ -20,7 +20,7 @@ import { SessionContinueHandler } from '@ai/api/helpers/session-continue-handler
 import { ExecuteActionsHandler } from '@ai/api/helpers/execute-actions-handler';
 import { AssistantModelsHandler } from '@ai/api/helpers/assistant-models-handler';
 import { SessionManagementHandlers } from '@ai/api/helpers/session-management-handlers';
-import type { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
+import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
 import { RuntimeStage } from '@ai/admin-assistant-runtime/runtime/enums/runtime-stage.enum';
 import { CoercionUtils } from '@fromcode119/core';

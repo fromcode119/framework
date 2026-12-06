@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import zlib from 'zlib';
 import { CookieConstants } from '@core/constants/cookie.constants';
 import { RequestContextUtils } from '@core/context/request-context';
@@ -7,8 +7,8 @@ import { ProcessSignals } from '@core/signals/process-signals';
 import { ProcessSignal } from '@core/signals/enums/process-signal.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IStoredApiResponse } from '@core/plugin/context/interfaces/stored-api-response.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IStoredApiResponse } from '@core/plugin/context/interfaces/stored-api-response.interface';
 
 /**
  * Answers to anonymous GETs of plugin routes that DECLARED they are the same for every anonymous

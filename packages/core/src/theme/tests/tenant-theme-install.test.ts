@@ -5,7 +5,7 @@ import AdmZip from 'adm-zip';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProjectPaths } from '@core/config/paths';
 import { ThemeInstallerService } from '@core/theme/theme-installer-service';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 
 /**
  * Installing a theme a SITE uploaded.

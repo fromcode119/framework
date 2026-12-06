@@ -1,4 +1,4 @@
-import type http from 'http';
+import http from 'http';
 import { InternalServiceAuth, NetworkAddressUtils } from '@fromcode119/core';
 
 /**

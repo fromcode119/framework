@@ -1,8 +1,8 @@
-import type { IIndexColumn } from '@database/interfaces/index-column.interface';
-import type { IDatabaseManager } from '@database/interfaces/database-manager.interface';
-import type { IMigrationTenantScope } from '@database/interfaces/migration-tenant-scope.interface';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { IIndexColumn } from '@database/interfaces/index-column.interface';
+import { IDatabaseManager } from '@database/interfaces/database-manager.interface';
+import { IMigrationTenantScope } from '@database/interfaces/migration-tenant-scope.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
 import { TableResolver } from '@database/table-resolver';
 
 /**

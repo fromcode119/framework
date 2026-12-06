@@ -1,8 +1,8 @@
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { RuntimeImportMapReadiness } from '@fromcode119/core/client';
 import { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
-import type { IPluginAssetLoaderCallbacks } from '@/app/services/interfaces/plugin-asset-loader-callbacks.interface';
-import type { IPluginAssetLoaderContext } from '@/app/services/interfaces/plugin-asset-loader-context.interface';
+import { IPluginAssetLoaderCallbacks } from '@/app/services/interfaces/plugin-asset-loader-callbacks.interface';
+import { IPluginAssetLoaderContext } from '@/app/services/interfaces/plugin-asset-loader-context.interface';
 
 /**
  * Applies plugin admin metadata to the running document: replaces/registers collections,

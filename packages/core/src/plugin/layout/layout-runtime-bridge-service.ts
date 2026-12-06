@@ -1,8 +1,8 @@
-import type { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
-import type { IPluginLayoutRegistration } from '@core/layout/interfaces/plugin-layout-registration.interface';
-import type { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
-import type { IResolvedLayout } from '@core/layout/interfaces/resolved-layout.interface';
-import type { IThemeLayoutOverrideRegistration } from '@core/layout/interfaces/theme-layout-override-registration.interface';
+import { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
+import { IPluginLayoutRegistration } from '@core/layout/interfaces/plugin-layout-registration.interface';
+import { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
+import { IResolvedLayout } from '@core/layout/interfaces/resolved-layout.interface';
+import { IThemeLayoutOverrideRegistration } from '@core/layout/interfaces/theme-layout-override-registration.interface';
 import { ThemeLayoutOverrideRegistryService } from '@core/theme/theme-layout-override-registry-service';
 import { LayoutDiagnosticService } from '@core/plugin/layout/layout-diagnostic-service';
 import { LayoutLifecycleService } from '@core/plugin/layout/layout-lifecycle-service';

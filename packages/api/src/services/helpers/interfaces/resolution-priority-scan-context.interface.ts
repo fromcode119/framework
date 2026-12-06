@@ -1,4 +1,4 @@
-import type { ICollection } from '@fromcode119/core';
+import { ICollection } from '@fromcode119/core';
 import { IResolutionScanContext } from '@api/services/helpers/interfaces/resolution-scan-context.interface';
 
 export interface IResolutionPriorityScanContext extends IResolutionScanContext {

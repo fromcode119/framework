@@ -1,11 +1,11 @@
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
-import type { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
-import type { IAssistantWorkspaceMap } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map.interface';
-import type { IAssistantWorkspaceMapCollection } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-collection.interface';
-import type { IAssistantWorkspaceMapPlugin } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-plugin.interface';
-import type { IAssistantWorkspaceMapTheme } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-theme.interface';
-import type { IAssistantWorkspaceMapTool } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-tool.interface';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
+import { IAssistantWorkspaceMap } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map.interface';
+import { IAssistantWorkspaceMapCollection } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-collection.interface';
+import { IAssistantWorkspaceMapPlugin } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-plugin.interface';
+import { IAssistantWorkspaceMapTheme } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-theme.interface';
+import { IAssistantWorkspaceMapTool } from '@ai/admin-assistant-runtime/interfaces/assistant-workspace-map-tool.interface';
 import { TextHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/text-helpers';
 
 export class WorkspaceMapService {

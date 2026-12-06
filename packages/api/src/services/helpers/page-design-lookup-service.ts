@@ -1,7 +1,7 @@
-import { StorefrontPagesCollection, type IResolvedPluginDefaultPageContract, type PluginManager } from '@fromcode119/core';
-import type { RESTController } from '@api/controllers/rest/rest-controller';
+import { StorefrontPagesCollection, IResolvedPluginDefaultPageContract, PluginManager } from '@fromcode119/core';
+import { RESTController } from '@api/controllers/rest/rest-controller';
 import { ExactPageContractPresenter } from '@api/services/helpers/exact-page-contract-presenter';
-import type { IPageDesign } from '@api/services/helpers/interfaces/page-design.interface';
+import { IPageDesign } from '@api/services/helpers/interfaces/page-design.interface';
 
 /**
  * Which plugin's design a storefront page shows while its content is empty — the admin's half of

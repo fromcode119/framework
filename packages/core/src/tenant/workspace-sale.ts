@@ -1,6 +1,6 @@
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
-import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 
 /**
  * Which site sold a workspace, to whom, and the plan that site grants it.

@@ -1,5 +1,5 @@
-import type sharpModule from 'sharp';
-import type { IMediaImageOverlayOptions } from '@media/interfaces/media-image-overlay-options.interface';
+import sharpModule from 'sharp';
+import { IMediaImageOverlayOptions } from '@media/interfaces/media-image-overlay-options.interface';
 
 /**
  * Lays one image over another — a watermark, a badge, a frame — and returns a new WebP.

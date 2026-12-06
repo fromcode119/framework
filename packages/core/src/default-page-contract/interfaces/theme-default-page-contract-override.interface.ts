@@ -1,4 +1,4 @@
-import type { IPluginDefaultPageContractIdentity } from '@core/default-page-contract/interfaces/plugin-default-page-contract-identity.interface';
+import { IPluginDefaultPageContractIdentity } from '@core/default-page-contract/interfaces/plugin-default-page-contract-identity.interface';
 
 export interface IThemeDefaultPageContractOverride {
   contract: IPluginDefaultPageContractIdentity;

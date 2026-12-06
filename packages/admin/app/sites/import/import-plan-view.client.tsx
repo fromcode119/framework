@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
+import { ReactNode } from 'react';
+import { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ImportPlanRecord } from '@/app/sites/import/import-plan-record';
 import { ImportPlanSummary } from '@/app/sites/import/import-plan-summary.client';

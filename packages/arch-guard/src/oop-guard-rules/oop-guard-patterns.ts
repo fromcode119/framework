@@ -7,9 +7,10 @@
  */
 export class OopGuardPatterns {
   // --- detectors -------------------------------------------------------------
-  // Non-type react import: an `import ... from 'react'|'react-dom'` statement NOT beginning with `import type`.
-
-  static readonly REACT_IMPORT = /^\s*import\s+(?!type\b)[^;]*?\bfrom\s+['"]react(?:-dom)?(?:\/[^'"]*)?['"]/m;
+  // An `import ... from 'react'|'react-dom'` statement. Only a PREFILTER: the rule is broken only when an
+  // imported name is used as a value (OopGuardFileScanner asks ValueImportReader), because a name used
+  // only in type positions is erased and never brings React into the file.
+  static readonly REACT_IMPORT = /^\s*import\s+[^;]*?\bfrom\s+['"]react(?:-dom)?(?:\/[^'"]*)?['"]/m;
 
   // Built-in hooks.
   // A hook CALL — the trailing `(` matters: `ReturnType<typeof Hooks.useState>` in a .interfaces.ts file is a

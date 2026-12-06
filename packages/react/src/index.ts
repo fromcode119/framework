@@ -5,17 +5,17 @@ export { PluginsProvider } from '@react/context/view/plugins-provider.client';
 export { ContextHooks } from '@react/context-hooks/context-hooks';
 export { ContextBridge } from '@react/context-bridge';
 export { PluginUiRegistrar } from '@react/plugin-ui-registrar';
-export type { IPluginUiRegistrarContext } from '@react/interfaces/plugin-ui-registrar-context.interface';
+export * from '@react/interfaces/plugin-ui-registrar-context.interface';
 export { RenderableContentTransformerRegistry } from '@react/renderable-content-transformer-registry';
-export type { ISlotComponent } from '@react/interfaces/slot-component.interface';
-export type { IMenuItem } from '@react/interfaces/menu-item.interface';
-export type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-export type { ISecondaryPanelItem } from '@react/interfaces/secondary-panel-item.interface';
-export type { ISecondaryPanelContext } from '@react/interfaces/secondary-panel-context.interface';
-export type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
-export type { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
-export type { IRenderableContentTransformer } from '@react/interfaces/renderable-content-transformer.interface';
-export type { IRenderableContentTransformerMetadata } from '@react/interfaces/renderable-content-transformer-metadata.interface';
+export * from '@react/interfaces/slot-component.interface';
+export * from '@react/interfaces/menu-item.interface';
+export * from '@react/interfaces/collection-metadata.interface';
+export * from '@react/interfaces/secondary-panel-item.interface';
+export * from '@react/interfaces/secondary-panel-context.interface';
+export * from '@react/interfaces/secondary-panel-state.interface';
+export * from '@react/interfaces/plugin-context-value.interface';
+export * from '@react/interfaces/renderable-content-transformer.interface';
+export * from '@react/interfaces/renderable-content-transformer-metadata.interface';
 // NOTE: `export * from 'lucide-react'` was removed here on purpose. Eagerly
 // re-exporting the whole barrel pulled all ~5,730 icons (~171KB gz) into every
 // downstream bundle that imports anything from @fromcode119/react — including the
@@ -63,17 +63,17 @@ export { NotFoundBody } from '@react/view/not-found-body';
 export { PluginUsageTracker } from '@react/plugin-usage-tracker';
 export { RecordsHub } from '@react/records-hub';
 export { RecordsHubImplementation } from '@react/records-hub-implementation';
-export type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
-export type { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
-export type { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
-export type { IRecordsHubProps } from '@react/interfaces/records-hub-props.interface';
+export * from '@react/interfaces/records-hub-item.interface';
+export * from '@react/interfaces/records-hub-group.interface';
+export * from '@react/interfaces/records-hub-result.interface';
+export * from '@react/interfaces/records-hub-props.interface';
 export { RootFramework } from '@react/root-framework';
 export { SystemShortcodes } from '@react/system-shortcodes';
 export { CollectionQueryUtils } from '@react/collection-queries';
 export { BrowserLocalization } from '@react/browser-localization';
 export { AsyncDataController } from '@react/async-data-controller';
 export { DebouncedSearchController } from '@react/debounced-search-controller';
-export type { IDebouncedSearchCallbacks } from '@react/interfaces/debounced-search-callbacks.interface';
+export * from '@react/interfaces/debounced-search-callbacks.interface';
 // Fail-closed lookup of admin components from the runtime registry, so a plugin/theme never
 // has to name the admin package (which the SDK boundary forbids).
 export { AdminComponentRegistry } from '@react/admin-component-registry';
@@ -89,13 +89,13 @@ export { ThemeProvider } from '@react/theme-runtime/theme-provider';
 export { ThemeLayoutShell } from '@react/theme-runtime/theme-layout-shell';
 export { ThemeEditorSession } from '@react/theme-runtime/theme-editor-session';
 export { NullPluginsFacade } from '@react/theme-runtime/null-plugins-facade';
-export type { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
-export type { IThemeProviderValues } from '@react/theme-runtime/interfaces/theme-provider-values.interface';
+export * from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
+export * from '@react/theme-runtime/interfaces/theme-provider-values.interface';
 // Class-consumable contexts (for hook-free framework/admin components via `static contextType`).
 export { PluginContextRegistry } from '@react/plugin-context';
 export { SettingsContext } from '@react/context/settings-context';
 export { TranslationContext } from '@react/context/translation-context';
-export type { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
+export * from '@react/context/interfaces/translation-context-value.interface';
 export { CollectionsContext } from '@react/context/collections-context';
 export { MenuContext } from '@react/context/menu-context';
 export { PluginStateContext } from '@react/context/plugin-state-context';
@@ -106,7 +106,7 @@ export { OverridesContext } from '@react/context/overrides-context';
 export { FrontendI18nService } from '@react/context/frontend-i18n-service';
 export { FrameworkTranslations } from '@react/i18n/framework-translations';
 export { PageStyleHooks } from '@react/page-style-hooks';
-export type { IPageStyleContextValue } from '@react/interfaces/page-style-context-value.interface';
+export * from '@react/interfaces/page-style-context-value.interface';
 export { ThemeOverrideRegistrar } from '@react/theme-override-registrar';
 // Plugin OOP runtime: hook-free plugin UI components via `static contextType`.
 export { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
@@ -115,12 +115,10 @@ export { PluginRuntimeProvider } from '@react/view/plugin-runtime-provider.clien
 export { PluginComponent } from '@react/view/plugin-component.client';
 export { StorefrontNoticeBar } from '@react/storefront-notice/storefront-notice-bar';
 export { PluginDefaultStyle } from '@react/view/plugin-default-style';
-export type { PluginRuntimeValue } from '@react/plugin-runtime-value';
+export { PluginRuntimeValue } from '@react/plugin-runtime-value';
 
 // reactor's OOP surface, re-exported so plugins/themes reach it through the SDK boundary.
 export { Reactor, PureReactor, Provider, Bridge, Enum, Context, ReactPrimitives, prop, state, bound, watch, ref } from '@fromcode119/react-class-components';
-// reactor's ref TYPE — type-only, so it needs no runtime shim entry, only a package export.
-export type { Ref } from '@fromcode119/react-class-components';
 // THIS browser's push notifications for one surface of the site — the console and the account use it.
 export { PushDevice } from '@react/push/push-device';
-export type { IPushDeviceRequests } from '@react/push/interfaces/push-device-requests.interface';
+export * from '@react/push/interfaces/push-device-requests.interface';

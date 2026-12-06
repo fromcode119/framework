@@ -11,5 +11,5 @@ export { BrowserFileDownload } from '@core/clients/browser-file-download';
 export { CollectionScopeClient } from '@core/clients/collection-scope-client';
 export { SettingsScopeClient } from '@core/clients/settings-scope-client';
 export { SdkClient } from '@core/clients/sdk-client';
-export type { IBrowserCookieOptions } from '@core/clients/interfaces/browser-cookie-options.interface';
-export type { IApiDownloadOptions } from '@core/clients/interfaces/api-download-options.interface';
+export * from '@core/clients/interfaces/browser-cookie-options.interface';
+export * from '@core/clients/interfaces/api-download-options.interface';

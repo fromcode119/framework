@@ -1,4 +1,4 @@
-import type { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
+import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 
 /** What `fromPlugins` reads of a loaded plugin. */
 export interface IShortPathClaimant {

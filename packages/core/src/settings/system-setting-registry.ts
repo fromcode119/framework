@@ -3,7 +3,7 @@ import { SettingScope } from '@core/settings/enums/setting-scope.enum';
 import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
 import { NetworkEdgeProviderRegistry } from '@core/security/providers/network-edge-provider-registry';
-import type { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
+import { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
 import { SystemSettingDescriptors } from '@core/settings/system-setting-descriptors';
 
 

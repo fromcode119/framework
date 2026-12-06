@@ -1,5 +1,5 @@
 import { FieldType } from '@core/enums/field-type.enum';
-import type { IField } from '@core/interfaces/field.interface';
+import { IField } from '@core/interfaces/field.interface';
 import { EntityFieldTransform } from '@core/enums/entity-field-transform.enum';
 
 export interface IEntityFieldConfig {

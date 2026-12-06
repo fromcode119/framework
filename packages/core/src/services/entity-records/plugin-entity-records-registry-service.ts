@@ -1,5 +1,5 @@
-import type { IEntityRecordProviderRegistration } from '@core/services/entity-records/interfaces/entity-record-provider-registration.interface';
-import type { IRegisteredEntityRecordProvider } from '@core/services/entity-records/interfaces/registered-entity-record-provider.interface';
+import { IEntityRecordProviderRegistration } from '@core/services/entity-records/interfaces/entity-record-provider-registration.interface';
+import { IRegisteredEntityRecordProvider } from '@core/services/entity-records/interfaces/registered-entity-record-provider.interface';
 
 /**
  * Registry of entity-record providers.

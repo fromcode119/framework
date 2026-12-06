@@ -1,4 +1,4 @@
-import type { IAppearanceSummary } from '@core/appearance/interfaces/appearance-summary.interface';
+import { IAppearanceSummary } from '@core/appearance/interfaces/appearance-summary.interface';
 import { TenantKindPreset } from '@core/tenant/provisioning/tenant-kind-preset';
 
 /**

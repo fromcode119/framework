@@ -1,5 +1,5 @@
-import type { IPluginConsentEntry } from '@/components/plugins/interfaces/plugin-consent-entry.interface';
-import type { IPluginConsentCopy } from '@/components/plugins/interfaces/plugin-consent-copy.interface';
+import { IPluginConsentEntry } from '@/components/plugins/interfaces/plugin-consent-entry.interface';
+import { IPluginConsentCopy } from '@/components/plugins/interfaces/plugin-consent-copy.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

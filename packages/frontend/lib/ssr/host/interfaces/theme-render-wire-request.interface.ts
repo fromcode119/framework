@@ -1,4 +1,4 @@
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 /**
  * A render request as it crosses into the host: `config` and `serverTranslations` — together a few

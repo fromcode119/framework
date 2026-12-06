@@ -1,5 +1,5 @@
-import type { ISourceProviderDefinition } from '@sources/providers/interfaces/source-provider-definition.interface';
-import type { ISourceRevision } from '@sources/providers/interfaces/source-revision.interface';
+import { ISourceProviderDefinition } from '@sources/providers/interfaces/source-provider-definition.interface';
+import { ISourceRevision } from '@sources/providers/interfaces/source-revision.interface';
 
 /**
  * Where an extension's source comes FROM.

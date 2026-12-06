@@ -1,7 +1,7 @@
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { ReactNode, TextareaHTMLAttributes } from 'react';
+import { ReactNode, TextareaHTMLAttributes } from 'react';
 import { PureReactor, prop, ref } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { FieldErrorMark } from '@/components/ui/view/field-error-mark.client';
 import { UiFieldUtils } from '@/lib/ui';
 

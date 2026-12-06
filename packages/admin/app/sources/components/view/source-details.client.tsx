@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { BuildChangelog } from '@/app/sources/components/view/build-changelog.client';
 import { SourceVersionsPanel } from '@/app/sources/components/view/source-versions-panel.client';
-import type { SourceRow } from '@/app/sources/source-row';
+import { SourceRow } from '@/app/sources/source-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Alert } from '@/components/ui/view/alert.client';
 

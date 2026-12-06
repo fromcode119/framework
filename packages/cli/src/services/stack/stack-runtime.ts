@@ -9,8 +9,8 @@ import { StackReleaseSource } from '@cli/services/stack/stack-release-source';
 import { StackService } from '@cli/services/stack/stack-service';
 import { StackStore } from '@cli/services/stack/stack-store';
 import { StackTemplate } from '@cli/services/stack/stack-template';
-import type { IStackRuntime } from '@cli/services/stack/interfaces/stack-runtime.interface';
-import type { IStackRuntimeQuery } from '@cli/services/stack/interfaces/stack-runtime-query.interface';
+import { IStackRuntime } from '@cli/services/stack/interfaces/stack-runtime.interface';
+import { IStackRuntimeQuery } from '@cli/services/stack/interfaces/stack-runtime-query.interface';
 
 /**
  * What platform a stack runs: whose files, and which release's images.

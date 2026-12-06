@@ -1,10 +1,10 @@
 import { PhysicalTableNameUtils } from '@fromcode119/database';
 import { PluginMigrationLoader } from '@core/database/plugin-migration-loader';
-import type { MigrationManager } from '@core/database/migration-manager';
-import type { IDatabaseManager } from '@core/interfaces/database-manager.interface';
-import type { ISystemMigration } from '@core/interfaces/system-migration.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
+import { MigrationManager } from '@core/database/migration-manager';
+import { IDatabaseManager } from '@core/interfaces/database-manager.interface';
+import { ISystemMigration } from '@core/interfaces/system-migration.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
 
 /**
  * Runs a plugin's own migrations — on that plugin's `PluginSchemaDatabaseProxy`, never the owner connection.

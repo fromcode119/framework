@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 import { LazyComponentLoaderService } from '@react/lazy-component-loader-service';
 
 export class LazyLoadClass {

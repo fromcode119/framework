@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { GitBranch, Hammer, Play, RefreshCw } from 'lucide-react';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';
 import { Button } from '@/components/ui/view/button.client';

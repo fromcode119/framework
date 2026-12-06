@@ -1,5 +1,5 @@
 
-import type { ICollection, IResolvedPluginDefaultPageContract } from '@fromcode119/core';
+import { ICollection, IResolvedPluginDefaultPageContract } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 import { CollectionReadRedaction } from '@api/services/collection-read-redaction';
 import { ResolutionContractPresentationService } from '@api/services/helpers/resolution-contract-presentation-service';

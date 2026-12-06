@@ -1,6 +1,6 @@
 import { ComplexityTier } from '@ai/api/forge/enums/complexity-tier.enum';
 
-import type { IErrorRecovery } from '@ai/api/forge/interfaces/error-recovery.interface';
+import { IErrorRecovery } from '@ai/api/forge/interfaces/error-recovery.interface';
 
 export interface IReasoningReport {
   totalSteps: number;

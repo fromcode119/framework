@@ -2,7 +2,7 @@ import http from 'http';
 import { performance } from 'perf_hooks';
 import { RequestServerTiming } from '@core/context/request-server-timing';
 import zlib from 'zlib';
-import type { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { PluginGuestConnections } from '@core/plugin/host/connections/plugin-guest-connections';
 import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
 import { PluginGuestClientContentType } from '@core/plugin/host/plugin-guest-client-content-type';

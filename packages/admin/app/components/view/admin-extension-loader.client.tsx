@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminExtensions } from '@/lib/admin-extensions';
-import type { IAdminExtensionBridge } from '@/lib/interfaces/admin-extension-bridge.interface';
-import type { IAdminExtensionModule } from '@/lib/interfaces/admin-extension-module.interface';
-import type { IAdminExtensionDynamicModule } from '@/lib/interfaces/admin-extension-dynamic-module.interface';
+import { IAdminExtensionBridge } from '@/lib/interfaces/admin-extension-bridge.interface';
+import { IAdminExtensionModule } from '@/lib/interfaces/admin-extension-module.interface';
+import { IAdminExtensionDynamicModule } from '@/lib/interfaces/admin-extension-dynamic-module.interface';
 
 export class AdminExtensionLoader extends AdminComponent {
   /**

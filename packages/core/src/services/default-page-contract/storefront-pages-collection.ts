@@ -1,4 +1,4 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 
 /**
  * Which registered collection holds a storefront's pages.

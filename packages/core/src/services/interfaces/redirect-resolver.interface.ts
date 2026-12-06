@@ -1,4 +1,4 @@
-import type { RedirectResolution } from '@core/services/redirect-resolution';
+import { RedirectResolution } from '@core/services/redirect-resolution';
 
 /**
  * A plugin-supplied rule lookup: given a request path that resolved to no content, return where it

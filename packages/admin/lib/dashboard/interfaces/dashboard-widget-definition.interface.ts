@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { DashboardWidgetSize } from '@fromcode119/core/client';
+import { ReactNode } from 'react';
+import { DashboardWidgetSize } from '@fromcode119/core/client';
 
 /** One widget the dashboard can show — a built-in panel or one a plugin declares in its manifest. */
 export interface IDashboardWidgetDefinition {

@@ -2,7 +2,7 @@ import { RuntimeRegistryAccess } from '@core/runtime-registry-access';
 import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
 import { RuntimeConstants } from '@core/constants/runtime.constants';
-import type { IFrontendRuntimeMetadata } from '@core/interfaces/frontend-runtime-metadata.interface';
+import { IFrontendRuntimeMetadata } from '@core/interfaces/frontend-runtime-metadata.interface';
 import { EnvUtils } from '@core/utils/env-utils';
 import { RenderLocationUtils } from '@core/utils/render-location-utils';
 

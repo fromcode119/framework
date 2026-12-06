@@ -1,4 +1,4 @@
-import { vi, type Mock } from 'vitest';
+import { vi, Mock } from 'vitest';
 import { McpVersionTools } from '@ai/admin-assistant-runtime/helpers/mcp-version-tools';
 
 /**

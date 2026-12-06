@@ -1,7 +1,7 @@
 import { StatCard as Tile } from '@/components/ui/view/stat-card.client';
-import type { IStatItem } from '@/components/plugin-dashboard/interfaces/stat-item.interface';
+import { IStatItem } from '@/components/plugin-dashboard/interfaces/stat-item.interface';
 import { StatColor } from '@/components/plugin-dashboard/enums/stat-color.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
 /** A plugin's figure, drawn with the console's own stat tile so it looks like every other one. */

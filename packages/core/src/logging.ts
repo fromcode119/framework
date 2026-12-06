@@ -1,5 +1,5 @@
 import { LogLevel } from '@core/enums/log-level.enum';
-import type { ILoggerOptions } from '@core/interfaces/logger-options.interface';
+import { ILoggerOptions } from '@core/interfaces/logger-options.interface';
 
 export class Logger {
   /** `LOG_LEVEL` from the environment, or DEBUG. `resolve()` replaces an `in LogLevel` + cast probe. */

@@ -1,4 +1,4 @@
-import type { IntegrationConfigFieldType } from '@fromcode119/core/client';
+import { IntegrationConfigFieldType } from '@fromcode119/core/client';
 
 /** One configurable field an integration provider asks for (rendered in the admin settings form). */
 export interface IIntegrationConfigField {

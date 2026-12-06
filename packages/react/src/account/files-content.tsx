@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state, prop } from '@fromcode119/react-class-components';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountClass } from '@react/account/account-class';
 import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';
 import { FrameworkShareFileSource } from '@react/account/framework-share-file-source';
-import type { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
+import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
 
 /**
  * Renders every registered file source. Split from the panel for the same reason the overview is:

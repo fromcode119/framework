@@ -5,8 +5,8 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { Logger } from '@core/logging';
 import { ProjectPaths } from '@core/config/paths';
-import type { IScaffoldPluginInput } from '@core/plugin/services/interfaces/scaffold-plugin-input.interface';
-import type { IScaffoldPluginResult } from '@core/plugin/services/interfaces/scaffold-plugin-result.interface';
+import { IScaffoldPluginInput } from '@core/plugin/services/interfaces/scaffold-plugin-input.interface';
+import { IScaffoldPluginResult } from '@core/plugin/services/interfaces/scaffold-plugin-result.interface';
 
 export class PluginScaffoldService {
   constructor(

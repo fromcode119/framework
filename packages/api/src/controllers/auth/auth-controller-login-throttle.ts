@@ -1,7 +1,7 @@
 import { AuthControllerSettings } from '@api/controllers/auth/auth-controller-settings';
 import { NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
-import type { ILoginThrottleSettings } from '@api/controllers/auth/interfaces/login-throttle-settings.interface';
-import type { ILoginThrottleState } from '@api/controllers/auth/interfaces/login-throttle-state.interface';
+import { ILoginThrottleSettings } from '@api/controllers/auth/interfaces/login-throttle-settings.interface';
+import { ILoginThrottleState } from '@api/controllers/auth/interfaces/login-throttle-state.interface';
 
 /**
  * Slowing down repeated failed logins, and deciding when to demand a CAPTCHA.

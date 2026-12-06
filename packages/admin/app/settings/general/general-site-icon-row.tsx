@@ -1,5 +1,5 @@
 import { SiteIcon, SiteIconSource } from '@fromcode119/core/client';
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';

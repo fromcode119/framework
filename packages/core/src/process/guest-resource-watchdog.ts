@@ -1,7 +1,7 @@
 import fs from 'fs';
-import type { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
+import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
 
-import type { IGuestResourceTarget } from '@core/process/interfaces/guest-resource-target.interface';
+import { IGuestResourceTarget } from '@core/process/interfaces/guest-resource-target.interface';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
 
 /**

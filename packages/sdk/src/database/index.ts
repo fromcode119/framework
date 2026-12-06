@@ -5,6 +5,6 @@ export { TableResolver } from '@fromcode119/database';
 // Base class for plugin database migrations.
 export { BaseMigration } from '@fromcode119/database';
 // Database manager interface and schema field/collection types for migrations.
-export type { IDatabaseManager, ISchemaField, ISchemaCollection } from '@fromcode119/database';
+export { IDatabaseManager, ISchemaField, ISchemaCollection } from '@fromcode119/database';
 // Handed to `up()` as its third argument: reach every site's rows in a data migration.
-export type { IMigrationTenantScope } from '@fromcode119/database';
+export { IMigrationTenantScope } from '@fromcode119/database';

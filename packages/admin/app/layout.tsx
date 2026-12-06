@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { connection } from 'next/server';
 import { headers } from 'next/headers';
 import '@/app/admin.css';

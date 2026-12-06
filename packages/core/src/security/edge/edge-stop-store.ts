@@ -1,8 +1,8 @@
 import { SystemConstants } from '@core/constants/system.constants';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
 import { EdgeStop } from '@core/security/edge/edge-stop';
-import type { IEdgeStopRecord } from '@core/security/edge/interfaces/edge-stop-record.interface';
-import type { IEdgeStopReport } from '@core/security/edge/interfaces/edge-stop-report.interface';
+import { IEdgeStopRecord } from '@core/security/edge/interfaces/edge-stop-record.interface';
+import { IEdgeStopReport } from '@core/security/edge/interfaces/edge-stop-report.interface';
 
 /**
  * The stopped addresses (`_system_edge_stops`): written when the gateway reports a stop, read by the

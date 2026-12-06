@@ -1,7 +1,7 @@
-import type { IIntegrationSetupAddress } from '@core/integrations/interfaces/integration-setup-address.interface';
+import { IIntegrationSetupAddress } from '@core/integrations/interfaces/integration-setup-address.interface';
 
-import type { Logger } from '@core/logging';
-import type { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
+import { Logger } from '@core/logging';
+import { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
 
 export interface IIntegrationProviderDefinition <TInstance = any> {
   key: string;

@@ -1,4 +1,4 @@
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 
 /** Path traversal and object utility methods extracted from AdminAssistantRuntime. */
 export class PathObjectHelpers {

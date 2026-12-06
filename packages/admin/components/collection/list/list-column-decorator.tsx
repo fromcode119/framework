@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { CollectionAccess } from '@/lib/collection-access';
+import { CollectionAccess } from '@/lib/collection-access';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
 import { CollectionListMediaCellValue } from '@/components/collection/list/view/media-cell-value.client';
 import { InlineEditValue } from '@/components/collection/list/view/inline-edit-value.client';

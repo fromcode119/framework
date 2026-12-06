@@ -1,4 +1,4 @@
-import type { IPluginCollectionLike } from '@core/plugin/services/interfaces/plugin-collection-like.interface';
+import { IPluginCollectionLike } from '@core/plugin/services/interfaces/plugin-collection-like.interface';
 
 export class AdminRouteUtils {
   static normalizePathSegments(pathValue: string): string[] {

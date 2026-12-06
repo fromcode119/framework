@@ -1,9 +1,9 @@
 import { X509Certificate } from 'crypto';
-import type * as pkijs from 'pkijs';
+import * as pkijs from 'pkijs';
 import { SystemConstants } from '@core/constants/system.constants';
 import { SecretService } from '@core/security/secret-service';
 import { EdgeX509 } from '@core/security/edge/identity/edge-x509';
-import type { EdgeIdentityPolicy } from '@core/security/edge/identity/edge-identity-policy';
+import { EdgeIdentityPolicy } from '@core/security/edge/identity/edge-identity-policy';
 
 /**
  * The platform's authority for edges: the only thing that can say "this is one of our edges".

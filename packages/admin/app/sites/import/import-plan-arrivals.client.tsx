@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { IArrivalItem } from '@/app/sites/import/interfaces/arrival-item.interface';
+import { ReactNode } from 'react';
+import { IArrivalItem } from '@/app/sites/import/interfaces/arrival-item.interface';
 import { Reactor, bound, prop, state } from '@fromcode119/react-class-components';
 import { ImportPlanRecord } from '@/app/sites/import/import-plan-record';
 import { ImportPlanGrouping } from '@/app/sites/import/import-plan-groups';

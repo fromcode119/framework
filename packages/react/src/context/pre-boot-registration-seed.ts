@@ -1,4 +1,4 @@
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { FrontendI18nService } from '@react/context/frontend-i18n-service';
 import { RegistrationStateReducers } from '@react/context/registration-state-reducers';
 import { RenderableContentTransformerRegistry } from '@react/renderable-content-transformer-registry';

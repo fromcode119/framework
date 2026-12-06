@@ -4,7 +4,7 @@ import { EdgeControlEndpoint } from '@core/security/edge/identity/edge-control-e
 import { EdgeEnrollmentService } from '@core/security/edge/identity/edge-enrollment-service';
 import { EdgeIdentityPolicy } from '@core/security/edge/identity/edge-identity-policy';
 import { EdgeX509 } from '@core/security/edge/identity/edge-x509';
-import type { IEdgeIssued } from '@core/security/edge/identity/interfaces/edge-issued.interface';
+import { IEdgeIssued } from '@core/security/edge/identity/interfaces/edge-issued.interface';
 
 /**
  * Edge identity for one deployment, over its database and its settings: the authority, adding and

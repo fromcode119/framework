@@ -1,11 +1,11 @@
-import type { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
+import { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
 import { NamingStrategy } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PersonFieldType } from '@core/plugin/services/people/fields/enums/person-field-type.enum';
 import { PersonFieldValue } from '@core/plugin/services/people/fields/person-field-value';
 import { PersonFieldValueError } from '@core/plugin/services/people/fields/person-field-value-error';
-import type { IPersonField } from '@core/plugin/services/people/fields/interfaces/person-field.interface';
-import type { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
+import { IPersonField } from '@core/plugin/services/people/fields/interfaces/person-field.interface';
+import { IPersonFieldInput } from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
 
 /**
  * The site's person fields and each person's values for them. Every reader — the admin, a plugin through

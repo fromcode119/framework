@@ -5,7 +5,7 @@ export * from '@/components/ui/view/input.client';
 export * from '@/components/ui/view/select.client';
 // `Select.options` is typed `IOption[]`; like `Column` below, a caller outside this package could not
 // name it and fell back to `Record<string, unknown>[]`.
-export type { IOption } from '@/components/ui/interfaces/option.interface';
+export * from '@/components/ui/interfaces/option.interface';
 export * from '@/components/ui/view/text-area.client';
 export * from '@/components/ui/view/localized-field.client';
 export * from '@/components/ui/tag-field/view/index.client';
@@ -14,7 +14,7 @@ export * from '@/components/ui/view/spinner.client';
 export * from '@/components/ui/view/switch.client';
 export * from '@/components/ui/view/checkbox.client';
 export * from '@/components/ui/view/file-dropzone.client';
-export type { IFileDropzoneProps } from '@/components/ui/view/interfaces/file-dropzone-props.interface';
+export * from '@/components/ui/view/interfaces/file-dropzone-props.interface';
 export * from '@/components/ui/view/page-heading.client';
 export * from '@/components/ui/view/compact-page-header.client';
 export * from '@/components/ui/view/card.client';
@@ -26,8 +26,8 @@ export * from '@/components/ui/view/empty-state.client';
 // plugin's components. They belong here for the same reason the field renderer does.
 export * from '@/components/ui/view/admin-panel.client';
 export * from '@/components/ui/view/admin-fact-grid.client';
-export type { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
-export type { IRepeatRowField } from '@/components/ui/interfaces/repeat-row-field.interface';
+export * from '@/components/ui/interfaces/admin-fact.interface';
+export * from '@/components/ui/interfaces/repeat-row-field.interface';
 export * from '@/components/ui/view/badge.client';
 export * from '@/components/ui/view/menu-action.client';
 export * from '@/components/ui/view/state-badge.client';
@@ -38,8 +38,8 @@ export * from '@/components/ui/view/record-summary-row.client';
 export * from '@/components/ui/view/qr-code.client';
 export * from '@/components/ui/view/scan-dialog.client';
 export * from '@/components/ui/label-sheet';
-export type { ILabelSheetLayout } from '@/components/ui/interfaces/label-sheet-layout.interface';
-export type { IPartsLinePart } from '@/components/ui/interfaces/parts-line-part.interface';
+export * from '@/components/ui/interfaces/label-sheet-layout.interface';
+export * from '@/components/ui/interfaces/parts-line-part.interface';
 export * from '@/components/ui/view/tabs.client';
 export * from '@/components/ui/view/search-field.client';
 export * from '@/components/ui/view/alert.client';
@@ -112,16 +112,16 @@ export * from '@/components/plugin-dashboard';
 // Exposed so appearance shells edit records through the SAME renderer as the default admin instead of a
 // limited hand-rolled control set (which silently drops most fields).
 export * from '@/components/collection/view/field-renderer.client';
-export type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
-export type { IFieldRendererProps } from '@/components/collection/interfaces/field-renderer-props.interface';
-export type { IFieldLocaleSwitcherProps } from '@/components/collection/interfaces/field-locale-switcher-props.interface';
-export type { IFieldRendererHeaderProps } from '@/components/collection/interfaces/field-renderer-header-props.interface';
-export type { IFieldControlRendererProps } from '@/components/collection/interfaces/field-control-renderer-props.interface';
-export type { IFieldCustomComponentProps } from '@/components/collection/interfaces/field-custom-component-props.interface';
-export type { IFieldRendererFooterProps } from '@/components/collection/interfaces/field-renderer-footer-props.interface';
-export type { IFieldSelectControlProps } from '@/components/collection/interfaces/field-select-control-props.interface';
-export type { IFieldTextInputProps } from '@/components/collection/interfaces/field-text-input-props.interface';
-export type { IFieldTextualControlProps } from '@/components/collection/interfaces/field-textual-control-props.interface';
+export * from '@/components/collection/interfaces/collection-field.interface';
+export * from '@/components/collection/interfaces/field-renderer-props.interface';
+export * from '@/components/collection/interfaces/field-locale-switcher-props.interface';
+export * from '@/components/collection/interfaces/field-renderer-header-props.interface';
+export * from '@/components/collection/interfaces/field-control-renderer-props.interface';
+export * from '@/components/collection/interfaces/field-custom-component-props.interface';
+export * from '@/components/collection/interfaces/field-renderer-footer-props.interface';
+export * from '@/components/collection/interfaces/field-select-control-props.interface';
+export * from '@/components/collection/interfaces/field-text-input-props.interface';
+export * from '@/components/collection/interfaces/field-textual-control-props.interface';
 // The platform number stepper + preset color control, exposed so appearance screens use the SAME controls
 // as the field renderer (not raw <input type=number> / text) — one look everywhere.
 export * from '@/components/ui/number-stepper';
@@ -143,14 +143,14 @@ export * from '@/lib/appearance/admin-appearance-registry';
 export * from '@/lib/appearance/admin-shell-registry';
 export * from '@/lib/appearance/admin-component-registry';
 export * from '@/lib/appearance/admin-page-registry';
-export type { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
+export * from '@/lib/appearance/interfaces/appearance-shell-props.interface';
 /** What an appearance's own sign-in is given: values, setters and `submit` — never a way to mint a session. */
-export type { ILoginController } from '@/lib/appearance/interfaces/login-controller.interface';
+export * from '@/lib/appearance/interfaces/login-controller.interface';
 /** What an appearance's own record editor is given: the layout, a field renderer bound to the record, save and delete. */
-export type { ICollectionEditController } from '@/lib/appearance/interfaces/collection-edit-controller.interface';
+export * from '@/lib/appearance/interfaces/collection-edit-controller.interface';
 /** What an appearance's own list screen is given: the collection, where its records open, what the person may do, and the standard list. */
-export type { ICollectionListController } from '@/lib/appearance/interfaces/collection-list-controller.interface';
-export type { ICollectionEditSection } from '@/lib/appearance/interfaces/collection-edit-section.interface';
-export type { IAdminAppearanceManifest } from '@/lib/appearance/interfaces/admin-appearance-manifest.interface';
-export type { IAppearanceSurfaces } from '@/lib/appearance/interfaces/appearance-surfaces.interface';
+export * from '@/lib/appearance/interfaces/collection-list-controller.interface';
+export * from '@/lib/appearance/interfaces/collection-edit-section.interface';
+export * from '@/lib/appearance/interfaces/admin-appearance-manifest.interface';
+export * from '@/lib/appearance/interfaces/appearance-surfaces.interface';
 export * from '@/lib/appearance/appearance-surface-policy';

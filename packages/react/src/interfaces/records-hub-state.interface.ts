@@ -1,4 +1,4 @@
-import type { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
+import { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
 
 export interface IRecordsHubState {
   loading: boolean;

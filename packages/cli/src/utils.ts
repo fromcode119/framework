@@ -1,6 +1,6 @@
 import fs from 'fs-extra';
 import * as readline from 'readline';
-import { DatabaseConnectionUrls, DatabaseFactory, DatabaseManager } from '@fromcode119/database';
+import { DatabaseConnectionUrls, DatabaseFactory, IDatabaseManager } from '@fromcode119/database';
 import { ProjectPaths, DiscoveryService, MarketplaceCatalogService } from '@fromcode119/core';
 import { MarketplaceClient } from '@fromcode119/marketplace-client';
 
@@ -54,7 +54,7 @@ export class CliUtils {
     });
   }
 
-  static async getDatabase(): Promise<DatabaseManager> {
+  static async getDatabase(): Promise<IDatabaseManager> {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error('DATABASE_URL is not defined. Please check your .env file.');
     const db = DatabaseFactory.create(url);
@@ -71,7 +71,7 @@ export class CliUtils {
    * separated. `DatabaseConnectionUrls.migration()` falls back to `DATABASE_URL`, so a single-role
    * install behaves exactly as before.
    */
-  static async getSchemaDatabase(): Promise<DatabaseManager> {
+  static async getSchemaDatabase(): Promise<IDatabaseManager> {
     const url = DatabaseConnectionUrls.migration();
     if (!url) throw new Error('DATABASE_URL is not defined. Please check your .env file.');
     const db = DatabaseFactory.create(url);

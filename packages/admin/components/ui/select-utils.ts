@@ -1,5 +1,5 @@
-import type { IOption } from '@/components/ui/interfaces/option.interface';
-import type { ISelectOptionGroup } from '@/components/ui/interfaces/select-option-group.interface';
+import { IOption } from '@/components/ui/interfaces/option.interface';
+import { ISelectOptionGroup } from '@/components/ui/interfaces/select-option-group.interface';
 
 /**
  * Pure helpers for {@link Select}: option-value normalization, search filtering, and

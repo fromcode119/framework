@@ -1,6 +1,6 @@
-import type { IPluginReadRouteParam } from '@core/plugin/interfaces/plugin-read-route-param.interface';
-import type { IPluginReadRouteFilter } from '@core/plugin/interfaces/plugin-read-route-filter.interface';
-import type { IPluginReadRouteSort } from '@core/plugin/interfaces/plugin-read-route-sort.interface';
+import { IPluginReadRouteParam } from '@core/plugin/interfaces/plugin-read-route-param.interface';
+import { IPluginReadRouteFilter } from '@core/plugin/interfaces/plugin-read-route-filter.interface';
+import { IPluginReadRouteSort } from '@core/plugin/interfaces/plugin-read-route-sort.interface';
 
 /**
  * A public GET route of the plugin that the framework answers itself, from records the plugin keeps

@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ICollectionEditSection } from '@/lib/appearance/interfaces/collection-edit-section.interface';
+import { ReactNode } from 'react';
+import { ICollectionEditSection } from '@/lib/appearance/interfaces/collection-edit-section.interface';
 
 /**
  * What an appearance's own record editor is given: the record's layout, a way to draw each field, and

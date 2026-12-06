@@ -1,5 +1,5 @@
 import { Context } from '@fromcode119/react-class-components';
-import type { IInteractiveCanvasContextValue } from '@core/interactive-canvas/interfaces/interactive-canvas-context-value.interface';
+import { IInteractiveCanvasContextValue } from '@core/interactive-canvas/interfaces/interactive-canvas-context-value.interface';
 
 /**
  * The context the canvas provider publishes on and its wrapper/consumer read from.

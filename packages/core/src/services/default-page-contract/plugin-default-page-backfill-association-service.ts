@@ -1,7 +1,7 @@
-import type { IPluginDefaultPageContractBackfillAssociationConflicts } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-conflicts.interface';
-import type { IPluginDefaultPageContractBackfillAssociationMaps } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-maps.interface';
-import type { IPluginDefaultPageContractBackfillAssociationRecord } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-record.interface';
-import type { IPluginDefaultPageContractBackfillAssociationSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-snapshot.interface';
+import { IPluginDefaultPageContractBackfillAssociationConflicts } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-conflicts.interface';
+import { IPluginDefaultPageContractBackfillAssociationMaps } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-maps.interface';
+import { IPluginDefaultPageContractBackfillAssociationRecord } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-record.interface';
+import { IPluginDefaultPageContractBackfillAssociationSnapshot } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-association-snapshot.interface';
 import { BaseService } from '@core/services/base-service';
 
 export class PluginDefaultPageBackfillAssociationService extends BaseService {

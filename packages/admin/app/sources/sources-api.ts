@@ -1,6 +1,6 @@
 import { AdminApi } from '@/lib/api';
 import { SourcesRouteService } from '@/app/sources/sources-route-service';
-import type { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
+import { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
 
 /**
  * The admin's calls to the Sources API.

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { CircleRecognition, CircleSignInPage } from '@fromcode119/core/client';
 import { Select } from '@/components/ui/view/select.client';

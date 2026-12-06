@@ -1,11 +1,11 @@
 import { AggregateStatementBuilder } from '@database/dialects/aggregate-statement-builder';
 import { AggregateBucketUnit } from '@database/enums/aggregate-bucket-unit.enum';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
-import type { Pool } from 'mysql2/promise';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { Pool } from 'mysql2/promise';
 import { Sql } from '@database/sql/sql';
 import { SqlRenderer } from '@database/sql/sql-renderer';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
-import type { MysqlTableStatements } from '@database/dialects/mysql/mysql-table-statements';
+import { MysqlTableStatements } from '@database/dialects/mysql/mysql-table-statements';
 import { BaseDialect } from '@database/dialects/base-dialect';
 import { MysqlColumnNormalizer } from '@database/dialects/mysql/column-normalizer';
 

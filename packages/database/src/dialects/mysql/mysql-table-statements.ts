@@ -1,5 +1,5 @@
-import type mysql from 'mysql2/promise';
-import type { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
+import mysql from 'mysql2/promise';
+import { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
 import { SqlRenderer } from '@database/sql/sql-renderer';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
 import { SqlTableWrites } from '@database/sql/sql-table-writes';

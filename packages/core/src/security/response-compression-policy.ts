@@ -1,4 +1,4 @@
-import type { IncomingMessage } from 'http';
+import { IncomingMessage } from 'http';
 import { CookieConstants } from '@core/constants/cookie.constants';
 
 /**

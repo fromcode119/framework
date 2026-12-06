@@ -1,23 +1,23 @@
 import React from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state } from '@fromcode119/react-class-components';
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { IDependencyIssue } from '@/components/ui/interfaces/dependency-issue.interface';
 import { IUploadPreviewSection } from '@/components/ui/interfaces/upload-preview-section.interface';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { InstalledPluginsView } from '@/app/plugins/installed/components/view/installed-plugins-view.client';
 import { InstalledPluginsPageActions } from '@/app/plugins/installed/installed-plugins-page-actions';
 import { InstalledPluginsPageController } from '@/app/plugins/installed/installed-plugins-page-controller';
-import type { IInstalledPluginMarketplaceItem } from '@/app/plugins/installed/interfaces/installed-plugin-marketplace-item.interface';
-import type { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
-import type { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
+import { IInstalledPluginMarketplaceItem } from '@/app/plugins/installed/interfaces/installed-plugin-marketplace-item.interface';
+import { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
+import { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 import { PluginVersionsDialog } from '@/components/plugins/view/plugin-versions-dialog.client';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 
 export class InstalledPluginsPageClient
   extends AdminComponent

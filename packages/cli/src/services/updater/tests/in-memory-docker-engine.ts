@@ -1,7 +1,7 @@
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
-import type { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
 import { ShippedMigration } from '@cli/services/deploy/shipped-migration';
 import { DeployFolderFixture } from '@cli/services/updater/tests/deploy-folder-fixture';
 import { TarFixture } from '@cli/services/updater/tests/tar-fixture';

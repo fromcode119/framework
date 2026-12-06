@@ -1,4 +1,4 @@
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 
 export class HomepagePlanner {
   static homepageCandidateCollections(collections: IAssistantCollectionContext[]): IAssistantCollectionContext[] {

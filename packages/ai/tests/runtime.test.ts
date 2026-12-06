@@ -1,6 +1,6 @@
-import { vi, type Mock } from 'vitest';
+import { vi, Mock } from 'vitest';
 import { AdminAssistantRuntime } from '@ai/admin-assistant-runtime';
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
 

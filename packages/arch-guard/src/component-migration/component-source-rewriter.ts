@@ -31,8 +31,8 @@ export class ComponentSourceRewriter {
         module = rel.startsWith('.') ? rel : `./${rel}`;
       }
       additions.push(exported === name
-        ? `import type { ${name} } from '${module}';`
-        : `import type { ${exported} as ${name} } from '${module}';`);
+        ? `import { ${name} } from '${module}';`
+        : `import { ${exported} as ${name} } from '${module}';`);
     }
     if (!additions.length) return source;
     // after the last existing import, so the file keeps one contiguous import block

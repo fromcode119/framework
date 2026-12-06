@@ -1,6 +1,6 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IPluginHealthReport } from '@/app/plugins/health/interfaces/plugin-health-report.interface';
+import { IPluginHealthReport } from '@/app/plugins/health/interfaces/plugin-health-report.interface';
 /**
  * Data access + business logic for the plugin health page. Hook-free by contract: the page-client
  * class owns React state, lifecycle and notifications; this controller owns "how to fetch/do it".

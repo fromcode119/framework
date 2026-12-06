@@ -1,5 +1,5 @@
-import type { IMessagePort } from '@core/process/interfaces/message-port.interface';
-import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import { IMessagePort } from '@core/process/interfaces/message-port.interface';
+import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
 
 /** A running Node guest with its channel to the host. */
 export interface IGuestProcess extends IGuestProcessHandle {

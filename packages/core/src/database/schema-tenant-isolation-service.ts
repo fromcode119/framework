@@ -2,7 +2,7 @@ import { IDatabaseManager, TenantColumn } from '@fromcode119/database';
 import { TenantBespokePolicies } from '@core/database/tenant-bespoke-policies';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantScopedTables } from '@core/database/tenant-scoped-tables';
-import type { Logger } from '@core/logging';
+import { Logger } from '@core/logging';
 
 /**
  * Brings every table's row-level security into line with what the deployment currently IS.

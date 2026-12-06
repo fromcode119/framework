@@ -1,7 +1,7 @@
-import type { IPluginApiResolver } from '@core/plugin/interfaces/plugin-api-resolver.interface';
+import { IPluginApiResolver } from '@core/plugin/interfaces/plugin-api-resolver.interface';
 import { PluginsFacade } from '@core/plugin/plugins-facade';
 import { RuntimePluginsResolver } from '@core/plugin/runtime-plugins-resolver';
-import type { NamespacedPluginsFacade } from '@core/plugin/namespaced-plugins-facade';
+import { NamespacedPluginsFacade } from '@core/plugin/namespaced-plugins-facade';
 
 export class Plugins {
   private static instance: PluginsFacade | null = null;

@@ -1,5 +1,5 @@
-import type React from 'react';
-import type { useRouter } from 'next/navigation';
+import React from 'react';
+import { useRouter } from 'next/navigation';
 
 export interface IAuthProviderViewProps {
   children: React.ReactNode;

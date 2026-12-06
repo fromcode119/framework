@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { PluginSitesForEach } from '@core/plugin/tenant/plugin-sites-for-each';
 import { RequestContextUtils } from '@core/context/request-context';
 import { CoreServices } from '@core/services/core-services';
@@ -8,9 +8,9 @@ import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
 import { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
 import { PluginHostHttpProxy } from '@core/plugin/host/plugin-host-http-proxy';
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
-import type { PluginContext } from '@core/plugin/plugin-context';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { PluginContext } from '@core/plugin/plugin-context';
 import { PluginGuestRegistrationKind } from '@core/plugin/host/enums/plugin-guest-registration-kind.enum';
 import { PluginHostState } from '@core/plugin/host/plugin-host-state';
 import { TenantPluginRuntimePolicy } from '@core/plugin/tenant/tenant-plugin-runtime-policy';

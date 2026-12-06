@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ApiPathUtils, CoercionUtils } from '@fromcode119/core/client';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 

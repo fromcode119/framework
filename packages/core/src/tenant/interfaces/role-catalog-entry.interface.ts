@@ -1,4 +1,4 @@
-import type { RoleScope } from '@core/tenant/enums/role-scope.enum';
+import { RoleScope } from '@core/tenant/enums/role-scope.enum';
 
 /** One role as a reader sees it, with where it is defined (see RoleCatalog). */
 export interface IRoleCatalogEntry {

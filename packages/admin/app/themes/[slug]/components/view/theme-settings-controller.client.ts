@@ -2,7 +2,7 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { ThemeRecordHydrator } from '@/app/themes/[slug]/theme-record-hydrator';
-import type { IThemeSettingsPageHost } from '@/app/themes/[slug]/interfaces/theme-settings-page-host.interface';
+import { IThemeSettingsPageHost } from '@/app/themes/[slug]/interfaces/theme-settings-page-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

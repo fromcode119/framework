@@ -1,4 +1,4 @@
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AdminConsoleLanguage } from '@/lib/i18n/admin-console-language';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

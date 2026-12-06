@@ -11,7 +11,7 @@ import { ListColumnDecorator } from '@/components/collection/list/list-column-de
 import { ListRecordChange } from '@/components/collection/list/list-record-change';
 import { ListArrangement } from '@/components/collection/list/list-arrangement';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { ICollectionListPageViewModel } from '@/components/collection/list/interfaces/collection-list-page-view-model.interface';
+import { ICollectionListPageViewModel } from '@/components/collection/list/interfaces/collection-list-page-view-model.interface';
 
 /**
  * Assembles the `CollectionListPageViewModel` consumed by `CollectionListPageProps.build`. Derived

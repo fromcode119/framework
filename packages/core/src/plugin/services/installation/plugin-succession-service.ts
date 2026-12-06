@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';
-import type { IDatabaseManager } from '@fromcode119/database';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IDatabaseManager } from '@fromcode119/database';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { ProjectPaths } from '@core/config/paths';
 import { Logger } from '@core/logging';

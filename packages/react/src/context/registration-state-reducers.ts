@@ -1,4 +1,4 @@
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 
 /**
  * The PURE state transitions behind `registerSlotComponent` / `registerOverride` / `registerTheme`.

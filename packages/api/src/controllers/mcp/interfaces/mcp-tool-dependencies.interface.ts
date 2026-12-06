@@ -1,5 +1,5 @@
-import type { MediaManager } from '@fromcode119/media';
-import type { PeopleManagementService } from '@api/services/people-management-service';
+import { MediaManager } from '@fromcode119/media';
+import { PeopleManagementService } from '@api/services/people-management-service';
 
 /** What framework MCP tools need from the running server. */
 export interface IMcpToolDependencies {

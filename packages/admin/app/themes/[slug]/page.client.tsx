@@ -1,6 +1,6 @@
 import { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { Platform, bound, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -14,11 +14,11 @@ import { ThemeSettingsSections } from '@/app/themes/[slug]/components/view/theme
 import { ThemeSettingsMaintenancePanel } from '@/app/themes/[slug]/components/view/theme-settings-maintenance-panel.client';
 import { ThemeDetailTabs } from '@/app/themes/[slug]/components/view/theme-detail-tabs.client';
 import { ThemeSettingsDialogs } from '@/app/themes/[slug]/components/view/theme-settings-dialogs.client';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
-import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
-import type { IThemeSettingsPageHost } from '@/app/themes/[slug]/interfaces/theme-settings-page-host.interface';
-import type { IPluginsContextSurface } from '@/app/interfaces/plugins-context-surface.interface';
-import type { NotificationType } from '@/components/enums/notification-type.enum';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
+import { IThemeSettingsPageHost } from '@/app/themes/[slug]/interfaces/theme-settings-page-host.interface';
+import { IPluginsContextSurface } from '@/app/interfaces/plugins-context-surface.interface';
+import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { SiteStorefrontClient } from '@/lib/tenants/site-storefront-client';
 import { PendingSave } from '@/lib/settings/pending-save';

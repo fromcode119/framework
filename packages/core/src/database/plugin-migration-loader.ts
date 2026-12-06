@@ -3,7 +3,7 @@ import path from 'path';
 import { createRequire } from 'module';
 import { pathToFileURL } from 'url';
 import { Logger } from '@core/logging';
-import type { ISystemMigration } from '@core/interfaces/system-migration.interface';
+import { ISystemMigration } from '@core/interfaces/system-migration.interface';
 
 /**
  * A CommonJS require bound to this module.

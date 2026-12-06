@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
-import type { IMessagePort } from '@core/process/interfaces/message-port.interface';
+import { IMessagePort } from '@core/process/interfaces/message-port.interface';
 
 /**
  * Request/response over a Node IPC channel (`process.send` / `child.send`), in both directions.

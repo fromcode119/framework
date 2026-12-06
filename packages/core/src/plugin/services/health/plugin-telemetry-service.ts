@@ -2,7 +2,7 @@
 
 import { SystemConstants } from '@core/constants/system.constants';
 import { FrameworkEmailSenderService } from '@core/email/framework-email-sender-service';
-import type { FrameworkEmailSender } from '@core/email/framework-email-sender';
+import { FrameworkEmailSender } from '@core/email/framework-email-sender';
 import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { IDatabaseManager } from '@fromcode119/database';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';

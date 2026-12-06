@@ -1,4 +1,4 @@
-import type { FrameworkEmailSender } from '@fromcode119/core';
+import { FrameworkEmailSender } from '@fromcode119/core';
 import { AccountSecurityRows, ApplicationUrlUtils, EmailLogoUrl, FrameworkEmailSenderService, LocalizationUtils, Logger, SystemConstants, SecretService } from '@fromcode119/core';
 import { SecurityNotificationEmailTemplate } from '@api/controllers/auth/email-templates/security-notification-email-template';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';

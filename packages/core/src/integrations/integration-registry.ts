@@ -9,13 +9,13 @@ import { IntegrationStoredProviderService } from '@core/integrations/integration
 import { IntegrationResolverService } from '@core/integrations/integration-resolver-service';
 import { IntegrationEntrySeeder } from '@core/integrations/integration-entry-seeder';
 import { IntegrationMaskedSecretRestorer } from '@core/integrations/integration-masked-secret-restorer';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
-import type { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
-import type { IIntegrationTypeSummary } from '@core/integrations/interfaces/integration-type-summary.interface';
-import type { IIntegrationStoredProfiles } from '@core/integrations/interfaces/integration-stored-profiles.interface';
-import type { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
-import type { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
+import { IIntegrationTypeSummary } from '@core/integrations/interfaces/integration-type-summary.interface';
+import { IIntegrationStoredProfiles } from '@core/integrations/interfaces/integration-stored-profiles.interface';
+import { IIntegrationStoredProvider } from '@core/integrations/interfaces/integration-stored-provider.interface';
+import { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
 
 export class IntegrationRegistry {
   private readonly types = new Map<string, IIntegrationTypeRuntime<any>>();

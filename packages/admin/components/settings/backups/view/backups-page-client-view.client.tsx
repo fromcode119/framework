@@ -1,6 +1,6 @@
 import { Alert } from '@/components/ui/view/alert.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { Loader } from '@/components/ui/view/loader.client';
@@ -11,8 +11,8 @@ import { BackupListCard } from '@/components/settings/backups/view/backup-list-c
 import { BackupOperatorNotesCard } from '@/components/settings/backups/view/backup-operator-notes-card.client';
 import { BackupRestoreDialog } from '@/components/settings/backups/view/backup-restore-dialog.client';
 import { BackupSummaryCard } from '@/components/settings/backups/view/backup-summary-card.client';
-import type { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
-import type { IBackupsPageControllerState } from '@/components/settings/backups/interfaces/backups-page-controller-state.interface';
+import { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
+import { IBackupsPageControllerState } from '@/components/settings/backups/interfaces/backups-page-controller-state.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
 import { FrameworkIcons } from '@fromcode119/react';

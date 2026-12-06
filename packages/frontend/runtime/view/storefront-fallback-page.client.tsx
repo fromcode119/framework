@@ -1,12 +1,12 @@
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { PluginContextRegistry } from '@fromcode119/react/plugin-context';
-import type { IPluginContextValue } from '@fromcode119/react';
+import { IPluginContextValue } from '@fromcode119/react';
 import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';
 import { HomeClient } from '@/app/components/view/home-client.client';
 import { ServerMarkupHandoff } from '@/app/components/view/server-markup-handoff.client';
 import { ThemeSsrShell } from '@/app/components/view/theme-ssr-shell.client';
-import type { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
+import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 import { StorefrontPageView } from '@/runtime/view/storefront-page-view.client';
 

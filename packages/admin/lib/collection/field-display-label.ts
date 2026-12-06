@@ -1,5 +1,5 @@
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
+import { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
 
 /** The label a field is shown under in the console — its own control, and any message about it. */
 export class FieldDisplayLabel {

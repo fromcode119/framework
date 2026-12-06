@@ -1,4 +1,4 @@
-import type { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
+import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
 
 /**
  * Capabilities handed to a stat contributor's `loadStats` by the overview panel: the cross-plugin

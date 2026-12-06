@@ -3,7 +3,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { ProjectPaths } from '@core/config/paths';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
+import { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
 
 /**
  * Where an extension's image overlay (a watermark) is kept, and the derived images made with it.

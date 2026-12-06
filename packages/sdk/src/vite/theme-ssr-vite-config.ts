@@ -7,7 +7,7 @@
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { UserConfig } from 'vite';
+import { UserConfig } from 'vite';
 import { FromcodeThemeOverridesPlugin } from './fromcode-theme-overrides-plugin';
 import { ThemeEntryGenerator } from './theme-entry-generator';
 

@@ -1,6 +1,6 @@
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
 import { EmailManager, EmailFactory } from '@fromcode119/email';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 import { EmailGateway } from '@core/integrations/providers/email-gateway';
 
 export class EmailIntegrationDefinition {

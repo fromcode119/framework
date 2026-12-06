@@ -1,5 +1,5 @@
 import { ExtensionScope } from '@fromcode119/core/client';
-import type { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
+import { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
 import { SourcesApi } from '@/app/sources/sources-api';
 import { SitesClient } from '@/lib/tenants/sites-client';
 import { bound } from '@fromcode119/react-class-components';

@@ -1,9 +1,9 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { NumberUtils } from '@core/utils/number-utils';
 import { EntityEnumResolverService } from '@core/services/entity-enum-resolver-service';
-import type { IEntityFieldConfig } from '@core/entity/interfaces/entity-field-config.interface';
-import type { IEntityFieldsConfig } from '@core/entity/interfaces/entity-fields-config.interface';
-import type { IEntityFieldPlan } from '@core/entity/interfaces/entity-field-plan.interface';
+import { IEntityFieldConfig } from '@core/entity/interfaces/entity-field-config.interface';
+import { IEntityFieldsConfig } from '@core/entity/interfaces/entity-fields-config.interface';
+import { IEntityFieldPlan } from '@core/entity/interfaces/entity-field-plan.interface';
 
 export class EntityObjectMapperService {
   /**

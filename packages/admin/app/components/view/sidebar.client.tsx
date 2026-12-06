@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { SidebarNavPart } from '@/app/enums/sidebar-nav-part.enum';
 import { Platform, bound, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons, Slot } from '@fromcode119/react';

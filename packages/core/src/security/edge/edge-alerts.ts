@@ -2,7 +2,7 @@ import { Logger } from '@core/logging';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
-import type { EdgeStopStore } from '@core/security/edge/edge-stop-store';
+import { EdgeStopStore } from '@core/security/edge/edge-stop-store';
 
 /**
  * Tells the platform's administrators what the gateway did on its own (the "Edge security" alert, which

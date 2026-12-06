@@ -1,5 +1,5 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { AssistantPlanStatus } from '@ai/admin-assistant-runtime/enums/assistant-plan-status.enum';
 
 export class AssistantIntentUtils {

@@ -1,5 +1,5 @@
 import { ExtensionBuildPipeline, ExtensionKind } from '@fromcode119/extension-builder';
-import type { IThemeBuilder } from '@fromcode119/core';
+import { IThemeBuilder } from '@fromcode119/core';
 
 /**
  * Compiles a theme in place with the same pipeline `fromcode build theme` runs, so a theme the platform

@@ -1,5 +1,5 @@
 import { Enum } from '@fromcode119/react-class-components/lang';
-import type { IFieldInput } from '@core/interfaces/field-input.interface';
+import { IFieldInput } from '@core/interfaces/field-input.interface';
 import { PublicListingSurface } from '@core/public-listing/enums/public-listing-surface.enum';
 
 /**

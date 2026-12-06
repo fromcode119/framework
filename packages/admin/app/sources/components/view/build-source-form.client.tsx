@@ -1,8 +1,8 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { bound } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { Select } from '@/components/ui/view/select.client';
-import type { IBuildSourceFormProps } from '@/app/sources/interfaces/build-source-form-props.interface';
+import { IBuildSourceFormProps } from '@/app/sources/interfaces/build-source-form-props.interface';
 import { BuildSourceFormFields } from '@/app/sources/components/view/build-source-form-fields.client';
 import { BuildSourceFormState } from '@/app/sources/components/view/build-source-form-state.client';
 import { SourceIdentitySummary } from '@/app/sources/components/view/source-identity-summary.client';

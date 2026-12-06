@@ -1,10 +1,10 @@
 import { ThemeMode, SystemConstants } from '@fromcode119/core/client';
-import type { ChangeEvent, ReactNode, SetStateAction } from 'react';
+import { ChangeEvent, ReactNode, SetStateAction } from 'react';
 
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { Input } from '@/components/ui/view/input.client';
-import type { SettingsPageScope } from '@/lib/settings/settings-page-scope';
+import { SettingsPageScope } from '@/lib/settings/settings-page-scope';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingNumberRow } from '@/app/settings/security/setting-number-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

@@ -1,4 +1,4 @@
-import type { IMessagePort } from '@core/process/interfaces/message-port.interface';
+import { IMessagePort } from '@core/process/interfaces/message-port.interface';
 import { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
 
 /**

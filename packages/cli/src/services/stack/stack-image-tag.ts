@@ -3,8 +3,8 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { StackLayout } from '@cli/services/stack/stack-layout';
 import { StackReleaseOrder } from '@cli/services/stack/stack-release-order';
-import type { IStackImageChoice } from '@cli/services/stack/interfaces/stack-image-choice.interface';
-import type { IStackImageQuery } from '@cli/services/stack/interfaces/stack-image-query.interface';
+import { IStackImageChoice } from '@cli/services/stack/interfaces/stack-image-choice.interface';
+import { IStackImageQuery } from '@cli/services/stack/interfaces/stack-image-query.interface';
 
 /**
  * Which released image tag a stack runs on.

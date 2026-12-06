@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { Logger, PluginManager, TenantMode, TenantRegistryService, TenantResolverService, ThemeManager } from '@fromcode119/core';
 import { PendingSiteSeed } from '@api/services/tenants/pending-site-seed';
 import { TenantLookup } from '@api/services/tenants/tenant-lookup';

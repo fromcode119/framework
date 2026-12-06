@@ -1,5 +1,5 @@
 import { Hint } from '@/components/ui/view/hint.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { CertificateHost } from '@/lib/certificates/certificate-host';
