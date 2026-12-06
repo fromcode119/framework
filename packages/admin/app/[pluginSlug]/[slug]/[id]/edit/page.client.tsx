@@ -2,43 +2,19 @@ import { ReactElement } from 'react';
 import { Slot } from '@fromcode119/react';
 import { CollectionEditPage } from '@/components/collection/view/collection-edit-page.client';
 import { Loader } from '@/components/ui/view/loader.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
-import { prop, state } from '@fromcode119/react-class-components';
 
-export class CollectionEditSubRoute extends AdminComponent {
-  @prop declare params: Promise<{ pluginSlug: string; slug: string; id: string }>;
-
-  @state pluginSlug = '';
-  @state slug = '';
-  @state id = '';
-  @state resolved = false;
-
-  private mounted = false;
-
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.pluginSlug = params.pluginSlug;
-    this.slug = params.slug;
-    this.id = params.id;
-    this.resolved = true;
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
-  }
-
+export class CollectionEditSubRoute extends RouteParamsPage<{ pluginSlug: string; slug: string; id: string }> {
   private get editSlot(): string {
-    return `admin.plugin.${this.pluginSlug}.page.${this.pluginSlug}.${this.slug}.edit`;
+    return `admin.plugin.${this.route.pluginSlug}.page.${this.route.pluginSlug}.${this.route.slug}.edit`;
   }
 
   render(): ReactElement {
     const { slots, plugins, isReady } = this.runtime.plugins;
-    const pluginSlug = this.pluginSlug;
-    const slug = this.slug;
-    const id = this.id;
+    const pluginSlug = this.route.pluginSlug;
+    const slug = this.route.slug;
+    const id = this.route.id;
 
     const editSlot = this.editSlot;
     const activePlugin = plugins.find((p: any) => p.slug === pluginSlug);

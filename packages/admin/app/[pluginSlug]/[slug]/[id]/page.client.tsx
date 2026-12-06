@@ -2,29 +2,12 @@ import { ReactElement } from 'react';
 import { Slot } from '@fromcode119/react';
 import { CollectionEditPage } from '@/components/collection/view/collection-edit-page.client';
 import { Loader } from '@/components/ui/view/loader.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
-import { prop, state } from '@fromcode119/react-class-components';
 
-export class CollectionEditRoute extends AdminComponent {
-  @prop declare params: Promise<{ pluginSlug: string; slug: string; id: string }>;
-
-  @state pluginSlug = '';
-  @state slug = '';
-  @state id = '';
-  @state resolved = false;
-
-  private mounted = false;
-
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.pluginSlug = params.pluginSlug;
-    this.slug = params.slug;
-    this.id = params.id;
-    this.resolved = true;
+export class CollectionEditRoute extends RouteParamsPage<{ pluginSlug: string; slug: string; id: string }> {
+  protected routeResolved(): void {
     this.maybeRedirect();
   }
 
@@ -38,8 +21,8 @@ export class CollectionEditRoute extends AdminComponent {
    */
   private get ownerRoute(): string | null {
     if (!this.resolved || !this.runtime.plugins.isReady) return null;
-    const route = AdminCollectionUtils.ownerRoute(this.runtime.plugins.collections as any, this.pluginSlug, this.slug);
-    return route ? `${route}/${this.id}` : null;
+    const route = AdminCollectionUtils.ownerRoute(this.runtime.plugins.collections as any, this.route.pluginSlug, this.route.slug);
+    return route ? `${route}/${this.route.id}` : null;
   }
 
   private maybeRedirect(): void {
@@ -47,12 +30,8 @@ export class CollectionEditRoute extends AdminComponent {
     if (ownerRoute) this.router.replace(ownerRoute);
   }
 
-  componentWillUnmount(): void {
-    this.mounted = false;
-  }
-
   private get detailSlot(): string {
-    return `admin.plugin.${this.pluginSlug}.page.${this.pluginSlug}.${this.slug}.detail`;
+    return `admin.plugin.${this.route.pluginSlug}.page.${this.route.pluginSlug}.${this.route.slug}.detail`;
   }
 
   private get hasDetailSlot(): boolean {
@@ -63,7 +42,7 @@ export class CollectionEditRoute extends AdminComponent {
 
   private get hasDeclaredDetailSlot(): boolean {
     const { plugins } = this.runtime.plugins;
-    const activePlugin = plugins.find((p: any) => p.slug === this.pluginSlug);
+    const activePlugin = plugins.find((p: any) => p.slug === this.route.pluginSlug);
     return Boolean(
       activePlugin?.admin?.slots?.some((entry: any) => entry?.slot === this.detailSlot),
     );
@@ -77,7 +56,7 @@ export class CollectionEditRoute extends AdminComponent {
     }
 
     if (this.hasDetailSlot) {
-      return <Slot name={this.detailSlot} props={{ id: this.id, pluginSlug: this.pluginSlug, entitySlug: this.slug }} errorFallback={PluginMountErrorFallback.render} />;
+      return <Slot name={this.detailSlot} props={{ id: this.route.id, pluginSlug: this.route.pluginSlug, entitySlug: this.route.slug }} errorFallback={PluginMountErrorFallback.render} />;
     }
 
     // Manifest declares the slot but the bundle hasn't yet registered its component.

@@ -2,11 +2,11 @@ import { ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { Loader } from '@/components/ui/view/loader.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { EditUserHeader } from '@/app/users/[id]/edit/components/view/edit-user-header.client';
 import { EditUserFormFields } from '@/app/users/[id]/edit/components/view/edit-user-form-fields.client';
 import { EditUserNotifications } from '@/app/users/[id]/edit/components/view/edit-user-notifications.client';
-import { prop, state } from '@fromcode119/react-class-components';
+import { state } from '@fromcode119/react-class-components';
 import { IEditUserFormData } from '@/app/users/[id]/edit/interfaces/edit-user-form-data.interface';
 import { SelfAccount } from '@/lib/self-account';
 import { AdminClass } from '@/lib/admin-class';
@@ -17,10 +17,7 @@ import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
 
-export class EditUserPage extends AdminComponent {
-  @prop declare params: Promise<{ id: string }>;
-
-  @state routeId = '';
+export class EditUserPage extends RouteParamsPage<{ id: string }> {
   @state loading = true;
   @state saving = false;
   @state formData: IEditUserFormData = {
@@ -37,15 +34,13 @@ export class EditUserPage extends AdminComponent {
   /** The API's word that this member's sign-in account is not this site's to change. */
   @state identityLocked = false;
 
-  private mounted = false;
   private pending: PendingSave | null = null;
 
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
+  protected beforeRoute(): void {
     this.pending = new PendingSave(() => this.formData, () => this.save(), (values: IEditUserFormData) => { this.formData = values; this.errors = {}; });
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.routeId = params.id;
+  }
+
+  protected routeResolved(): void {
     void this.fetchUser();
   }
 
@@ -54,20 +49,20 @@ export class EditUserPage extends AdminComponent {
   }
 
   componentWillUnmount(): void {
-    this.mounted = false;
+    super.componentWillUnmount();
     this.pending?.dispose();
   }
 
   /** Your own account without `users:manage` — see {@link SelfAccount}. */
   private get selfService(): boolean {
-    return SelfAccount.isSelfService(this.auth?.user, this.routeId, 'users:manage');
+    return SelfAccount.isSelfService(this.auth?.user, this.route.id, 'users:manage');
   }
 
   private async fetchUser(): Promise<void> {
     try {
       const data = this.selfService
         ? (await AdminApi.get(AdminConstants.ENDPOINTS.AUTH.SECURITY))?.user
-        : await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.USER(this.routeId));
+        : await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.USER(this.route.id));
       if (!this.mounted) return;
       this.identityLocked = Boolean(data.identityLocked);
       this.formData = {
@@ -98,7 +93,7 @@ export class EditUserPage extends AdminComponent {
     this.errors = {};
 
     const formData = this.formData;
-    const routeId = this.routeId;
+    const routeId = this.route.id;
     if (formData.password && formData.password !== formData.confirmPassword) {
       this.errors = { confirmPassword: AdminI18n.t('users.passwordsDoNotMatch') };
       this.saving = false;
@@ -135,7 +130,7 @@ export class EditUserPage extends AdminComponent {
 
   render(): ReactElement {
     const theme = this.theme;
-    const id = this.routeId;
+    const id = this.route.id;
     const { loading, formData, errors } = this;
 
     if (loading) {

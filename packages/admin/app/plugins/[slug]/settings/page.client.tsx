@@ -1,22 +1,10 @@
 import { ReactElement } from 'react';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { AdminComponent } from '@/components/view/admin-component.client';
-import { prop } from '@fromcode119/react-class-components';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 
-export class PluginSettingsRedirectPage extends AdminComponent {
-  @prop declare params: Promise<{ slug: string }>;
-
-  private mounted = false;
-
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.router.replace(AdminConstants.ROUTES.PLUGINS.SETTINGS_TAB(params.slug));
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
+export class PluginSettingsRedirectPage extends RouteParamsPage<{ slug: string }> {
+  protected routeResolved(route: { slug: string }): void {
+    this.router.replace(AdminConstants.ROUTES.PLUGINS.SETTINGS_TAB(route.slug));
   }
 
   render(): ReactElement {

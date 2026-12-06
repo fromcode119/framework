@@ -9,12 +9,12 @@ import { Input } from '@/components/ui/view/input.client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { Loader } from '@/components/ui/view/loader.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { RolePermissionsEditor } from '@/app/users/roles/components/view/role-permissions-editor.client';
 import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
 import { EditRoleSummarySidebar } from '@/app/users/roles/[slug]/edit/components/view/edit-role-summary-sidebar.client';
 import { IEditRoleFormData } from '@/app/users/roles/[slug]/edit/interfaces/edit-role-form-data.interface';
-import { prop, state } from '@fromcode119/react-class-components';
+import { state } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { TextArea } from '@/components/ui/view/text-area.client';
@@ -23,10 +23,7 @@ import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
 
-export class EditRolePage extends AdminComponent {
-  @prop declare params: Promise<{ slug: string }>;
-
-  @state roleSlug = '';
+export class EditRolePage extends RouteParamsPage<{ slug: string }> {
   @state loading = false;
   @state fetching = true;
   @state catalog: IPermissionCatalogGroup[] = [];
@@ -40,15 +37,13 @@ export class EditRolePage extends AdminComponent {
     permissions: []
   };
 
-  private mounted = false;
   private pending: PendingSave | null = null;
 
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
+  protected beforeRoute(): void {
     this.pending = new PendingSave(() => this.formData, () => this.save(), (values: IEditRoleFormData) => { this.formData = values; });
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.roleSlug = params.slug;
+  }
+
+  protected routeResolved(): void {
     void this.loadData();
   }
 
@@ -57,7 +52,7 @@ export class EditRolePage extends AdminComponent {
   }
 
   componentWillUnmount(): void {
-    this.mounted = false;
+    super.componentWillUnmount();
     this.pending?.dispose();
   }
 
@@ -67,7 +62,7 @@ export class EditRolePage extends AdminComponent {
       this.fetching = true;
       const [catalog, roleData] = await Promise.all([
         AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.PERMISSIONS),
-        AdminApi.get(`${AdminConstants.ENDPOINTS.SYSTEM.ROLES}/${this.roleSlug}`)
+        AdminApi.get(`${AdminConstants.ENDPOINTS.SYSTEM.ROLES}/${this.route.slug}`)
       ]);
 
       if (!this.mounted) return;
@@ -101,7 +96,7 @@ export class EditRolePage extends AdminComponent {
     if (!this.editable) return;
     this.loading = true;
     try {
-      await AdminApi.put(`${AdminConstants.ENDPOINTS.SYSTEM.ROLES}/${this.roleSlug}`, this.formData);
+      await AdminApi.put(`${AdminConstants.ENDPOINTS.SYSTEM.ROLES}/${this.route.slug}`, this.formData);
     } catch (e: any) {
       console.error("Failed to update role", e);
       this.pending?.failed();

@@ -8,7 +8,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { Loader } from '@/components/ui/view/loader.client';
 import { AdminLink } from '@/components/view/admin-link.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { UserProfileHeader } from '@/app/users/[id]/components/view/user-profile-header.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
@@ -17,31 +17,18 @@ import { AccountStatus } from '@/app/users/enums/account-status.enum';
 import { UserAdministratorCard } from '@/app/users/[id]/components/view/user-administrator-card.client';
 import { UserOwnershipCard } from '@/app/users/[id]/components/view/user-ownership-card.client';
 import { UserEmailConfirmationRow } from '@/app/users/[id]/components/view/user-email-confirmation-row.client';
-import { prop, state, bound } from '@fromcode119/react-class-components';
+import { state, bound } from '@fromcode119/react-class-components';
 import { SelfAccount } from '@/lib/self-account';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
-export class UserProfilePage extends AdminComponent {
-  @prop declare params: Promise<{ id: string }>;
-
-  @state routeId = '';
+export class UserProfilePage extends RouteParamsPage<{ id: string }> {
   @state user: any = null;
   @state loading = true;
   /** role slug → the name the operator gave it under Roles. */
   @state roleNames: Record<string, string> = {};
 
-  private mounted = false;
-
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.routeId = params.id;
+  protected routeResolved(): void {
     void this.fetchUser();
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
   }
 
   /** After a transfer both accounts changed, so the page re-reads rather than guessing the new state. */
@@ -51,12 +38,12 @@ export class UserProfilePage extends AdminComponent {
 
   /** Your own account, viewed without `users:view` — see {@link SelfAccount}. */
   private get selfService(): boolean {
-    return SelfAccount.isSelfService(this.auth?.user, this.routeId, 'users:view');
+    return SelfAccount.isSelfService(this.auth?.user, this.route.id, 'users:view');
   }
 
   private async fetchUser(): Promise<void> {
     try {
-      const data = this.selfService ? await this.fetchOwnAccount() : await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.USER(this.routeId));
+      const data = this.selfService ? await this.fetchOwnAccount() : await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.USER(this.route.id));
       if (this.mounted) this.user = data;
       if (!this.selfService) {
         // The operator's names for the roles; the record carries only their slugs.
@@ -78,7 +65,7 @@ export class UserProfilePage extends AdminComponent {
 
   render(): ReactElement {
     const theme = this.theme;
-    const id = this.routeId;
+    const id = this.route.id;
     const selfService = this.selfService;
     const user = this.user;
     const loading = this.loading;

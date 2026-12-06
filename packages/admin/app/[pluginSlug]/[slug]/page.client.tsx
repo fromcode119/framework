@@ -7,38 +7,20 @@ import { CollectionNotFound } from '@/components/collection/view/collection-not-
 import { PluginNotFound } from '@/components/plugins/view/plugin-not-found.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
-import { prop, state } from '@fromcode119/react-class-components';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
-export class CollectionListRoute extends AdminComponent {
-  @prop declare params: Promise<{ pluginSlug: string; slug: string }>;
-
-  @state pluginSlug = '';
-  @state slug = '';
-  @state resolved = false;
-
-  private mounted = false;
+export class CollectionListRoute extends RouteParamsPage<{ pluginSlug: string; slug: string }> {
   private prevShouldRedirect = false;
 
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.pluginSlug = params.pluginSlug;
-    this.slug = params.slug;
-    this.resolved = true;
+  protected routeResolved(): void {
     this.maybeRedirect();
   }
 
   componentDidUpdate(): void {
     this.maybeRedirect();
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
   }
 
   private maybeRedirect(): void {
@@ -49,15 +31,15 @@ export class CollectionListRoute extends AdminComponent {
     }
     const shouldRedirect = this.shouldRedirectToPluginSettings;
     if (shouldRedirect && !this.prevShouldRedirect) {
-      this.router.replace(AdminConstants.ROUTES.PLUGINS.SETTINGS_TAB(this.pluginSlug));
+      this.router.replace(AdminConstants.ROUTES.PLUGINS.SETTINGS_TAB(this.route.pluginSlug));
     }
     this.prevShouldRedirect = shouldRedirect;
   }
 
   private get resolvedPageSlot(): string | null {
     const { slots } = this.runtime.plugins;
-    const pluginSlug = this.pluginSlug;
-    const slug = this.slug;
+    const pluginSlug = this.route.pluginSlug;
+    const slug = this.route.slug;
     // Plugins register sub-page slots as `admin.plugin.<plugin>.<slug>` (the simple convention).
     // The verbose `…page.<plugin>.<slug>` form is also accepted for backward compatibility.
     const verbosePageSlot = `admin.plugin.${pluginSlug}.page.${pluginSlug}.${slug}`;
@@ -71,8 +53,8 @@ export class CollectionListRoute extends AdminComponent {
 
   private get shouldRedirectToPluginSettings(): boolean {
     const { isReady, plugins } = this.runtime.plugins;
-    const pluginSlug = this.pluginSlug;
-    const slug = this.slug;
+    const pluginSlug = this.route.pluginSlug;
+    const slug = this.route.slug;
     if (!this.resolved) return false;
     const collection = AdminCollectionUtils.resolveCollection(this.collectionsList as any, pluginSlug, slug);
     const activePlugin = plugins.find((plugin: any) => plugin.slug === pluginSlug);
@@ -88,7 +70,7 @@ export class CollectionListRoute extends AdminComponent {
   /** A plugin collection reached through the global `/collections/<slug>` form moves to its plugin's route. */
   private get ownerRoute(): string | null {
     if (!this.resolved || !this.runtime.plugins.isReady) return null;
-    return AdminCollectionUtils.ownerRoute(this.collectionsList as any, this.pluginSlug, this.slug);
+    return AdminCollectionUtils.ownerRoute(this.collectionsList as any, this.route.pluginSlug, this.route.slug);
   }
 
   private get collectionsList(): any[] {
@@ -97,8 +79,8 @@ export class CollectionListRoute extends AdminComponent {
 
   render(): ReactElement {
     const { isReady, plugins } = this.runtime.plugins;
-    const pluginSlug = this.pluginSlug;
-    const slug = this.slug;
+    const pluginSlug = this.route.pluginSlug;
+    const slug = this.route.slug;
 
     if (!this.resolved || !isReady) {
       return (

@@ -1,9 +1,8 @@
 import { ReactElement } from 'react';
 import { Slot } from '@fromcode119/react';
 import { Loader } from '@/components/ui/view/loader.client';
-import { AdminComponent } from '@/components/view/admin-component.client';
+import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
-import { prop, state } from '@fromcode119/react-class-components';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Alert } from '@/components/ui/view/alert.client';
 
@@ -20,34 +19,9 @@ import { Alert } from '@/components/ui/view/alert.client';
  * name) mounts the page exactly once. (The standard collection route never flashed for
  * the same reason — it never swapped its root.)
  */
-export class NestedEntityRoute extends AdminComponent {
-  @prop declare params: Promise<{ pluginSlug: string; slug: string; id: string; subSlug: string }>;
-
-  @state pluginSlug = '';
-  @state slug = '';
-  @state id = '';
-  @state subSlug = '';
-  @state resolved = false;
-
-  private mounted = false;
-
-  async componentDidMount(): Promise<void> {
-    this.mounted = true;
-    const params = await this.params;
-    if (!this.mounted) return;
-    this.pluginSlug = params.pluginSlug;
-    this.slug = params.slug;
-    this.id = params.id;
-    this.subSlug = params.subSlug;
-    this.resolved = true;
-  }
-
-  componentWillUnmount(): void {
-    this.mounted = false;
-  }
-
+export class NestedEntityRoute extends RouteParamsPage<{ pluginSlug: string; slug: string; id: string; subSlug: string }> {
   private get slotName(): string {
-    return `admin.plugin.${this.pluginSlug}.page.${this.pluginSlug}.${this.slug}.${this.subSlug}`;
+    return `admin.plugin.${this.route.pluginSlug}.page.${this.route.pluginSlug}.${this.route.slug}.${this.route.subSlug}`;
   }
 
   private get hasSlot(): boolean {
@@ -58,7 +32,7 @@ export class NestedEntityRoute extends AdminComponent {
 
   private get hasDeclaredSlot(): boolean {
     const { plugins } = this.runtime.plugins;
-    const activePlugin = plugins.find((p: any) => p.slug === this.pluginSlug);
+    const activePlugin = plugins.find((p: any) => p.slug === this.route.pluginSlug);
     const slotName = this.slotName;
     return Boolean(
       activePlugin?.admin?.slots?.some((entry: any) => entry?.slot === slotName),
@@ -89,7 +63,7 @@ export class NestedEntityRoute extends AdminComponent {
         name={slotName}
         // `theme`: a nested plugin page renders framework components that take the admin's mode as a
         // prop (RecordsHub on the customer and partner hubs); without it they stayed light on a dark admin.
-        props={{ id: this.id, pluginSlug: this.pluginSlug, entitySlug: this.slug, subSlug: this.subSlug, theme: this.theme.value }}
+        props={{ id: this.route.id, pluginSlug: this.route.pluginSlug, entitySlug: this.route.slug, subSlug: this.route.subSlug, theme: this.theme.value }}
         fallback={loader}
         errorFallback={PluginMountErrorFallback.render}
       />
