@@ -6,25 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.714] - 2026-12-06
+
+### Added
+
+- **frontend**: render themes that ship templates through a native renderer ([#1797](https://github.com/fromcode119/framework/pull/1797))
+
 ## [0.2.713] - 2026-12-05
 
 ### Added
 
 - **frontend**: let a theme prefetch entry name the pages it serves ([#1795](https://github.com/fromcode119/framework/pull/1795))
-
-## [0.2.712] - 2026-12-05
-
-### Added
-
 - **frontend**: a theme block that draws another block inside it counts that block as on the page ([#1793](https://github.com/fromcode119/framework/pull/1793))
 
 ## [0.2.711] - 2026-12-05
 
 ### Fixed
 
-- **extension-builder**: strip a worktree's .git file from a packed extension ([#1789](https://github.com/fromcode119/framework/pull/1789))
-- **frontend**: a prefetch answered with a 4xx is not retried ([#1790](https://github.com/fromcode119/framework/pull/1790))
 - **edge**: forward without Nagle's algorithm ([#1791](https://github.com/fromcode119/framework/pull/1791))
+- **frontend**: a prefetch answered with a 4xx is not retried ([#1790](https://github.com/fromcode119/framework/pull/1790))
+- **extension-builder**: strip a worktree's .git file from a packed extension ([#1789](https://github.com/fromcode119/framework/pull/1789))
 
 ## [0.2.710] - 2026-12-05
 
@@ -58,25 +59,24 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ## [0.2.705] - 2026-12-04
 
-### Changed
-
-- **sdk, frontend**: a server bundle opens only the dictionary of the language being rendered ([#1777](https://github.com/fromcode119/framework/pull/1777))
-
 ### Fixed
 
 - **admin**: an upload field of a media file reads as the file ([#1776](https://github.com/fromcode119/framework/pull/1776))
 
+### Performance
+
+- **sdk,frontend**: a server bundle opens only the dictionary of the language being rendered ([#1777](https://github.com/fromcode119/framework/pull/1777))
+
 ## [0.2.704] - 2026-12-04
 
-### Fixed
-
-- **frontend**: a render host loads only the exports a bundle imports from a barrel package ([#1773](https://github.com/fromcode119/framework/pull/1773))
-- **core**: a guest process loads the production build of React ([#1774](https://github.com/fromcode119/framework/pull/1774))
+_No user-facing changes._
 
 ## [0.2.703] - 2026-12-04
 
 ### Fixed
 
+- **core**: a guest process loads the production build of React ([#1774](https://github.com/fromcode119/framework/pull/1774))
+- **frontend**: a render host loads only the exports a bundle imports from a barrel package ([#1773](https://github.com/fromcode119/framework/pull/1773))
 - **admin**: do not list the per-language variables of a localized setting a second time ([#1771](https://github.com/fromcode119/framework/pull/1771))
 
 ## [0.2.702] - 2026-12-04
@@ -87,8 +87,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Fixed
 
-- **admin**: store each language of a localizedText theme setting in its own variable ([#1768](https://github.com/fromcode119/framework/pull/1768))
 - **frontend**: keep the main process's page and payload caches inside the container budget ([#1769](https://github.com/fromcode119/framework/pull/1769))
+- **admin**: store each language of a localizedText theme setting in its own variable ([#1768](https://github.com/fromcode119/framework/pull/1768))
 
 ## [0.2.701] - 2026-12-03
 
@@ -98,7 +98,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ## [0.2.700] - 2026-12-03
 
-### Changed
+### Performance
 
 - **frontend**: render hosts run without JIT and return their garbage ([#1763](https://github.com/fromcode119/framework/pull/1763))
 
@@ -108,13 +108,32 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - **updater**: apply a service's sysctls to its container ([#1761](https://github.com/fromcode119/framework/pull/1761))
 
+### Fixed
+
+- **plugins**: a site no longer browses the platform's plugins to switch on ([#1760](https://github.com/fromcode119/framework/pull/1760))
+
 ## [0.2.698] - 2026-12-03
 
 ### Fixed
 
 - **react**: closing the save dialog cancels a download instead of showing an error ([#1758](https://github.com/fromcode119/framework/pull/1758))
+
+## [0.2.697] - 2026-12-03
+
+### Fixed
+
 - **auth**: an account with any customer role gets its owed workspace; only operators are left out ([#1756](https://github.com/fromcode119/framework/pull/1756))
+
+## [0.2.696] - 2026-12-03
+
+### Fixed
+
 - **auth**: an existing customer account gets the workspace its site sells when it opens the console ([#1754](https://github.com/fromcode119/framework/pull/1754))
+
+## [0.2.695] - 2026-12-03
+
+### Fixed
+
 - **deploy**: a deploy moves the box's own updater to the version too ([#1752](https://github.com/fromcode119/framework/pull/1752))
 - **updater**: a compose key may be used only once every deployed updater applies it ([#1751](https://github.com/fromcode119/framework/pull/1751))
 
