@@ -527,6 +527,7 @@ export * from '@core/services/enums/assistant-vocabulary-role.enum';
 export * from '@core/services/interfaces/canonical-path-resolver.interface';
 export * from '@core/services/interfaces/content-resolution-gate-options.interface';
 export * from '@core/services/interfaces/content-resolution-gate.interface';
+export * from '@core/services/interfaces/redirect-list-page.interface';
 export * from '@core/services/interfaces/redirect-resolver.interface';
 export * from '@core/settings/enums/setting-scope.enum';
 export * from '@core/settings/enums/setting-source.enum';

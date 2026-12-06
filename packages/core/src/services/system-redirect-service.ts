@@ -1,7 +1,7 @@
 import { IDatabaseManager } from '@fromcode119/database';
 import { CoreServices } from '@core/services/core-services';
 import { RedirectResolution } from '@core/services/redirect-resolution';
-import { RedirectListPage } from '@core/services/redirect-list-page';
+import { IRedirectListPage } from '@core/services/interfaces/redirect-list-page.interface';
 
 /**
  * The framework's own URL-redirect rules — ONE store (`_system_redirects`), one admin surface
@@ -50,7 +50,7 @@ export class SystemRedirectService {
    * (an import writes one per retired URL), so the operator pages and searches instead of seeing a
    * silently truncated slice. `search` matches the From path, To path and notes.
    */
-  async list(options: { search?: string; page?: number; limit?: number } = {}): Promise<RedirectListPage> {
+  async list(options: { search?: string; page?: number; limit?: number } = {}): Promise<IRedirectListPage> {
     const limit = Math.min(SystemRedirectService.LIST_MAX, Math.max(1, Math.floor(Number(options.limit) || SystemRedirectService.PAGE_DEFAULT)));
     const page = Math.max(1, Math.floor(Number(options.page) || 1));
     const value = String(options.search ?? '').trim();

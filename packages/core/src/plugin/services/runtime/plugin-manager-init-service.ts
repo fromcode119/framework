@@ -249,8 +249,8 @@ export class PluginManagerInitService {
     const inactive = [...this.manager.plugins.values()].filter((plugin) => plugin.state !== PluginState.ACTIVE);
     const registered = new Set([...this.manager.registeredCollections.values()].map((entry) => entry.collection.slug));
     const absentTables = (await this.manager.schemaManager.listTables())
-      .filter((table) => !registered.has(table))
-      .filter((table) => inactive.some((plugin) => table.startsWith(`fcp_${String(plugin.manifest.slug).replace(/-/g, '_')}_`)));
+      .filter((table: string) => !registered.has(table))
+      .filter((table: string) => inactive.some((plugin) => table.startsWith(`fcp_${String(plugin.manifest.slug).replace(/-/g, '_')}_`)));
 
     await this.manager.schemaManager.recordUndeclaredColumns(
       [...this.manager.registeredCollections.values()].map((entry) => ({
