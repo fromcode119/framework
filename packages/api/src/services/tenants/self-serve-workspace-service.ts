@@ -31,7 +31,7 @@ export class SelfServeWorkspaceService {
   }
 
   /**
-   * Creates the workspace for a verified sign-up and returns its host, or `null` when the site no longer
+   * Creates the workspace for a verified sign-up and returns the host it is opened on, or `null` when the site no longer
    * offers one (the operator turned it off between sign-up and verification). The full address is the
    * caller's to build: only the request knows the scheme and port the person reached the platform on.
    */
@@ -47,7 +47,9 @@ export class SelfServeWorkspaceService {
     );
     // Who sold it and to whom: what lets the selling site set this workspace's plan later.
     await new WorkspaceSale(input.siteId, input.userId).write(this.db, created.tenant.id);
-    return { slug, host };
+    // Where the person opens it: the site's one console for its customers when it has one.
+    const seller = await this.registry.get(input.siteId);
+    return { slug, host: seller?.customerConsoleHosts()[0] || host };
   }
 
   /**

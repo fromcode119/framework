@@ -1,5 +1,5 @@
 import express from 'express';
-import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, EdgeControlEndpoint, ExtensionShortPaths, EdgeProtectionReader, EdgeStopStore, InternalServiceAuth, NetworkAddressUtils, RouteConstants, SystemConstants, TenantRouteMap } from '@fromcode119/core';
+import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, EdgeControlEndpoint, ExtensionShortPaths, EdgeProtectionReader, EdgeStopStore, InternalServiceAuth, WorkspaceConsoleAddresses, NetworkAddressUtils, RouteConstants, SystemConstants, TenantRouteMap } from '@fromcode119/core';
 import type { IShortPathClaimant, TenantRegistryService } from '@fromcode119/core';
 import { SetupMode } from '@fromcode119/core';
 
@@ -24,6 +24,8 @@ export class RoutingRouter {
     private readonly stops: EdgeStopStore | null = null,
     /** The installed plugins, for the short root addresses their manifests claim. */
     private readonly plugins: () => Iterable<IShortPathClaimant> = () => [],
+    /** The database the workspace sales are read from; null on a server with no database yet. */
+    private readonly db: unknown = null,
   ) {
     this.router.get(RouteConstants.SEGMENTS.INTERNAL_ROUTING, (req, res) => { void this.map(req, res); });
   }
@@ -39,7 +41,7 @@ export class RoutingRouter {
       api: ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.API_APP),
       frontend: ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.FRONTEND_APP),
       aliases: ApplicationDomainSettingsUtils.parseDomainAliases(this.settingsCache.get(SystemConstants.META_KEY.DOMAIN_ALIASES)),
-    }, SetupMode.isActive()).withRelays(NetworkAddressUtils.parseList(this.settingsCache.get(SystemConstants.META_KEY.TRUSTED_RELAYS)));
+    }, SetupMode.isActive(), this.db ? await WorkspaceConsoleAddresses.of(this.db, tenants) : new Map()).withRelays(NetworkAddressUtils.parseList(this.settingsCache.get(SystemConstants.META_KEY.TRUSTED_RELAYS)));
     const protectedMap = this.protection ? built.withProtection(await this.protection.read(tenants.map((tenant) => tenant.id))) : built;
     const stopped = this.stops ? protectedMap.withStops(await this.stops.stops(), await this.stops.released()) : protectedMap;
     const keys = SystemConstants.META_KEY;

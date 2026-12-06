@@ -341,6 +341,7 @@ export { AppearanceWorkspaceDeclarationReader } from '@core/appearance/appearanc
 export type { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
 export { GatewayTarget } from '@core/tenant/gateway-target';
 export { TenantRoute } from '@core/tenant/tenant-route';
+export { WorkspaceConsoleAddresses } from '@core/tenant/workspace-console-addresses';
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
 export type { IShortPathClaimant } from '@core/tenant/interfaces/short-path-claimant.interface';
