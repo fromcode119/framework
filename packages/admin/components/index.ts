@@ -144,6 +144,9 @@ export * from '@/lib/appearance/admin-shell-registry';
 export * from '@/lib/appearance/admin-component-registry';
 export * from '@/lib/appearance/admin-page-registry';
 export * from '@/lib/appearance/interfaces/appearance-shell-props.interface';
+/** The navigation entries and the signed-in person a shell's props carry, so an appearance can name their types. */
+export * from '@/lib/appearance/interfaces/appearance-nav-item.interface';
+export * from '@/lib/appearance/interfaces/appearance-shell-user.interface';
 /** What an appearance's own sign-in is given: values, setters and `submit` — never a way to mint a session. */
 export * from '@/lib/appearance/interfaces/login-controller.interface';
 /** What an appearance's own record editor is given: the layout, a field renderer bound to the record, save and delete. */
