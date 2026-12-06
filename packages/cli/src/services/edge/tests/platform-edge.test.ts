@@ -172,7 +172,13 @@ describe('PlatformEdge', () => {
     const edge = PlatformEdge.legacy(upstreams, [{ listen: 0, upstreamPort: gateway.port }]);
     const [edgePort] = await edge.start();
     stops.push(() => edge.stop(0), () => gateway.stop(0));
-    const noDelay = vi.spyOn(net.Socket.prototype, 'setNoDelay');
+    // Ports are read when Nagle is switched off: once a socket has closed, Node no longer reports its local port.
+    const sockets: Array<{ localPort?: number; remotePort?: number }> = [];
+    const setNoDelay = net.Socket.prototype.setNoDelay;
+    vi.spyOn(net.Socket.prototype, 'setNoDelay').mockImplementation(function (this: net.Socket, noDelay?: boolean) {
+      if (noDelay === true) sockets.push({ localPort: this.localPort, remotePort: this.remotePort });
+      return setNoDelay.call(this, noDelay);
+    });
 
     const body = await new Promise<string>((resolve, reject) => {
       http.get({ host: '127.0.0.1', port: edgePort, path: '/', agent: false }, (res) => {
@@ -183,7 +189,6 @@ describe('PlatformEdge', () => {
     });
 
     expect(body).toBe('a 127.0.0.1');
-    const sockets = noDelay.mock.contexts.filter((_, i) => noDelay.mock.calls[i][0] === true) as net.Socket[];
     // Node's own http client and server switch Nagle off for themselves, so the two edge sockets are
     // picked out by their ports: the visitor's (accepted on the edge's port) and the edge's own to the gateway.
     expect(sockets.some((socket) => socket.localPort === edgePort)).toBe(true);
