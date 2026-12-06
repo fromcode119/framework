@@ -16,7 +16,7 @@ vi.mock('@/lib/api', () => ({
   AdminApi: { get: vi.fn().mockResolvedValue({ initialized: true }), post: vi.fn(), put: vi.fn() },
 }));
 
-const workspace = { id: 'chi-app', slug: 'chi-app', appearance: 'chi' };
+const workspace = { id: 'chi-app', slug: 'chi-app', name: 'chi-app', appearance: 'chi' };
 vi.mock('@/lib/tenants/host-info-client', () => ({
   HostInfoClient: { workspace: () => Promise.resolve(workspace), platformName: () => Promise.resolve('') },
 }));

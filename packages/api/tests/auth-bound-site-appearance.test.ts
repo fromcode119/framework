@@ -66,20 +66,25 @@ describe('the appearance of the bound scope', () => {
 });
 
 describe('the login on a console host', () => {
-  async function hostInfo(tenant: Record<string, unknown>) {
+  async function hostInfo(tenant: Record<string, unknown>, on: 'workspaceTenant' | 'customerConsoleSite' = 'workspaceTenant') {
     vi.spyOn(TenantMode, 'isEnabled').mockReturnValue(true);
     vi.spyOn(PlatformSettingsService, 'readFlag').mockResolvedValue(false);
     const json = vi.fn();
-    await probe.hostInfo({ workspaceTenant: tenant } as any, { json } as any);
+    await probe.hostInfo({ [on]: tenant } as any, { json } as any);
     return json.mock.calls[0][0].workspace;
   }
 
   it("wears a site's own appearance on its console path, not the built-in console", async () => {
     installed([{ slug: 'replybird', name: 'Replybird', icon: 'mark.png', builtIn: false }]);
     expect(await hostInfo({ id: 'rb', slug: 'rb', kind: { value: 'site' }, appearance: '' })).toEqual({
-      id: 'rb', slug: 'rb', appearance: 'replybird',
+      id: 'rb', slug: 'rb', name: 'rb', appearance: 'replybird',
       brand: { name: 'Replybird', icon: '/appearances/replybird/ui/mark.png' },
     });
+  });
+
+  it("names a site's customers' console by its brand, not by the site's slug", async () => {
+    installed([{ slug: 'replybird', name: 'Replybird', icon: 'mark.png', builtIn: false }]);
+    expect((await hostInfo({ id: 'rb', slug: 'rb', kind: { value: 'site' }, appearance: '' }, 'customerConsoleSite')).name).toBe('Replybird');
   });
 
   it("wears a workspace's kind lock", async () => {
