@@ -59,6 +59,19 @@ describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => 
     expect(markup.rendersContentSlot).toBe(true);
   });
 
+  it('sends the dictionary once and names it in every later render', async () => {
+    const once = ThemeSsrGeneration.from({ ...config, activeTheme: { slug: 'demo', version: '1.0.7' } }, () => '');
+    const calls = vi.spyOn(TemplateRenderHost.prototype as unknown as { call: (method: string, route: string) => Promise<unknown> }, 'call');
+    for (let i = 0; i < 3; i += 1) {
+      const markup = await rendered({ ...args, generation: once, siteId: 's7' });
+      if (!markup || markup === 'missing') throw new Error('no markup');
+      expect(markup.bodyHtml).toContain('<h1>Тема</h1>');
+    }
+    const stores = calls.mock.calls.filter(([method]) => method === 'PUT');
+    expect(stores).toHaveLength(1);
+    calls.mockRestore();
+  });
+
   it('starts one process for concurrent first requests of a generation', async () => {
     // No spawner runs in a test, so every guest starts through the fork launcher.
     const launch = vi.spyOn(ForkGuestLauncher.prototype, 'launchNative');
