@@ -62,8 +62,13 @@ export class ImportGuard {
     ['ai', '@ai/'], ['core', '@core/'], ['database', '@database/'], ['react', '@react/'],
     ['api', '@api/'], ['auth', '@auth/'], ['cache', '@cache/'], ['marketplace-client', '@marketplace-client/'],
     ['media', '@media/'], ['email', '@email/'], ['scheduler', '@scheduler/'], ['plugins', '@plugins/'],
-    ['mcp', '@mcp/'], ['sdk', '@sdk/'], ['next', '@nextjs/'], ['cli', '@cli/'],
+    ['mcp', '@mcp/'], ['sdk', '@sdk/'], ['queue', '@queue/'], ['next', '@nextjs/'], ['cli', '@cli/'],
   ];
+
+  /** Each typescript-multiple-inheritance-built package's own alias, as `package -> prefix`. */
+  static packageAliases(): ReadonlyArray<readonly [string, string]> {
+    return ImportGuard.PACKAGE_ALIASES;
+  }
 
   /** Every alias prefix this guard understands, longest first so `@marketplace-client/` wins over `@m…`. */
   static aliasPrefixes(): string[] {

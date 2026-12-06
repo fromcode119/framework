@@ -1,6 +1,6 @@
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
 
-export interface IAssistantAction {
+export interface IAssistantRuntimeAction {
   type: AssistantActionType;
   collectionSlug?: string;
   data?: Record<string, any>;

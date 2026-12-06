@@ -1,7 +1,7 @@
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
 import { IMcpBridge } from '@fromcode119/mcp';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantExecuteInput } from '@ai/admin-assistant-runtime/interfaces/assistant-execute-input.interface';
 import { IAssistantExecuteResult } from '@ai/admin-assistant-runtime/interfaces/assistant-execute-result.interface';
 import { IAssistantSettingValue } from '@ai/admin-assistant-runtime/interfaces/assistant-setting-value.interface';
@@ -53,7 +53,7 @@ export class AdminAssistantRuntimeActionExecutor {
     };
   }
 
-  private sanitizeActions(actions: any[]): IAssistantAction[] {
+  private sanitizeActions(actions: any[]): IAssistantRuntimeAction[] {
     return (Array.isArray(actions) ? actions : [])
       .filter((action: any) => action && typeof action === 'object')
       .map((action: any) => ({
@@ -66,11 +66,11 @@ export class AdminAssistantRuntimeActionExecutor {
         tool: action.tool ? String(action.tool) : undefined,
         input: action.input && typeof action.input === 'object' ? action.input : undefined,
       }))
-      .filter((action: any) => ['create_content', 'update_setting', 'mcp_call'].includes(action.type)) as IAssistantAction[];
+      .filter((action: any) => ['create_content', 'update_setting', 'mcp_call'].includes(action.type)) as IAssistantRuntimeAction[];
   }
 
   private async executeCreateContent(
-    rawAction: IAssistantAction,
+    rawAction: IAssistantRuntimeAction,
     dryRun: boolean,
     context: Record<string, any>,
     results: any[],
@@ -92,7 +92,7 @@ export class AdminAssistantRuntimeActionExecutor {
   }
 
   private async executeUpdateSetting(
-    rawAction: IAssistantAction,
+    rawAction: IAssistantRuntimeAction,
     dryRun: boolean,
     results: any[],
   ): Promise<void> {
@@ -121,7 +121,7 @@ export class AdminAssistantRuntimeActionExecutor {
   }
 
   private async executeMcpCall(
-    rawAction: IAssistantAction,
+    rawAction: IAssistantRuntimeAction,
     dryRun: boolean,
     context: Record<string, any>,
     mcpBridge: IMcpBridge,

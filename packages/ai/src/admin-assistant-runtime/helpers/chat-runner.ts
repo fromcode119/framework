@@ -12,7 +12,7 @@ import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
@@ -123,7 +123,7 @@ export class ChatRunner {
     const scaffold = HomepageDraftHelpers.buildHomepageDraftScaffold(message);
     const explicitTarget = HomepageDraftHelpers.parseExplicitHomepageDraftTarget(message, collections);
     const collectionResolution = HomepageDraftHelpers.resolveHomepageDraftCollection(message, collections);
-    let draftActions: IAssistantAction[] = [];
+    let draftActions: IAssistantRuntimeAction[] = [];
     let draftStageMode: SettingsChangeKind = SettingsChangeKind.NONE;
     let needsClarification = false; let clarifyingQuestion = ''; let missingInputs: string[] = []; let loopRecoveryMode: ClarifyMode = ClarifyMode.NONE; let checkpoint: IAssistantSessionCheckpoint | undefined;
     if (explicitTarget) {

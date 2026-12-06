@@ -5,7 +5,6 @@
  * field name normalization and table resolution.
  */
 
-export * from '@plugins/interfaces/collection-query-builder.interface';
-export * from '@plugins/interfaces/plugin-proxy.interface';
+export * from '@plugins/contracts.generated';
 export * from '@plugins/plugin-registry';
 

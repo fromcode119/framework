@@ -1,7 +1,7 @@
 import { ScopedSearchTool } from '@ai/admin-assistant-runtime/enums/scoped-search-tool.enum';
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
 import { IMcpBridge } from '@fromcode119/mcp';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { SearchTextHelpers } from '@ai/admin-assistant-runtime/helpers/search-text-helpers';
 import { PathObjectHelpers } from '@ai/admin-assistant-runtime/helpers/path-object-helpers';
@@ -121,10 +121,10 @@ export class ReplaceContentHelpers {
   }
 
   static filterReplaceActionsByEvidence(
-    actions: IAssistantAction[],
+    actions: IAssistantRuntimeAction[],
     replaceInstruction: { from: string; to: string },
     toolResults: Array<{ tool: string; input: Record<string, any>; result: any }>,
-  ): IAssistantAction[] {
+  ): IAssistantRuntimeAction[] {
     const pluginMatches = ReplaceContentHelpers.collectConfigSearchMatches(toolResults, ScopedSearchTool.PLUGIN_CONFIG);
     const themeMatches = ReplaceContentHelpers.collectConfigSearchMatches(toolResults, ScopedSearchTool.THEME_CONFIG);
     const pluginFileMatches = ReplaceContentHelpers.collectScopedFileSearchMatches(toolResults, ScopedSearchTool.PLUGIN_FILES);
@@ -184,7 +184,7 @@ export class ReplaceContentHelpers {
     toolResults: Array<{ tool: string; input: Record<string, any>; result: any }>,
     mcpBridge: IMcpBridge,
     options: Pick<IAdminAssistantRuntimeOptions, 'resolveContent' | 'findCollectionBySlug'>,
-  ): Promise<IAssistantAction[]> {
+  ): Promise<IAssistantRuntimeAction[]> {
     const replaceInstruction = ReplaceContentHelpers.parseReplaceInstruction(message);
     if (!replaceInstruction) return [];
     const grouped = new Map<string, Array<{ collectionSlug: string; recordId: string | number; field: string; value: string }>>();
@@ -194,7 +194,7 @@ export class ReplaceContentHelpers {
       list.push(match);
       grouped.set(key, list);
     }
-    const staged: IAssistantAction[] = [];
+    const staged: IAssistantRuntimeAction[] = [];
     if (typeof options.resolveContent === 'function') {
       for (const [groupKey, groupMatches] of grouped.entries()) {
         const [collectionSlug, recordIdRaw] = groupKey.split('::');

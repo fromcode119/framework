@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { ContractBarrel } from './contract-barrel';
 
 /**
  * The source files a package PUBLISHES as entry points, derived from its own `package.json`.
@@ -27,6 +28,8 @@ export class PublishedEntries {
     const entries = new Set<string>();
     entries.add(path.join(packageDir, 'src', 'index.ts'));
     entries.add(path.join(packageDir, 'src', 'index.tsx'));
+    // The generated contract barrel is a barrel by construction: it exists only to re-export.
+    entries.add(path.join(packageDir, 'src', ContractBarrel.FILE));
 
     let manifest: any;
     try {

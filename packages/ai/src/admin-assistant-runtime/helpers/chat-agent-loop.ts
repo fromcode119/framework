@@ -9,7 +9,7 @@ import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 import { IMcpBridge } from '@fromcode119/mcp';
 import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
@@ -38,7 +38,7 @@ export class ChatAgentLoopHelpers {
   ): Promise<IAssistantChatResult> {
     const collections = options.getCollections();
     const loopHistory: IAssistantMessage[] = [...normalizedHistory];
-    const stagedActions: IAssistantAction[] = [];
+    const stagedActions: IAssistantRuntimeAction[] = [];
     const traces: IAssistantChatTrace[] = [];
     let assistantMessage: string = AssistantCopyUtils.RUNTIME_COPY.noResponseGenerated;
     let usedModel = ''; let loopDone = false; let loopCapReached = false; let iterationsRan = 0; let loopTimeLimitReached = false;
@@ -149,7 +149,7 @@ export class ChatAgentLoopHelpers {
    * model returned was silently discarded. `fromValue` yields `undefined` for an unknown type, which
    * also keeps garbage out; `resolve()` would have coerced it to CREATE_CONTENT.
    */
-  private static _sanitizeActions(actions: any[]): IAssistantAction[] {
-    return (Array.isArray(actions) ? actions : []).filter((a: any) => a && typeof a === 'object').map((a: any) => ({ type: AssistantActionType.fromValue(String(a?.type ?? '').trim()), collectionSlug: a.collectionSlug ? String(a.collectionSlug) : undefined, data: a.data && typeof a.data === 'object' ? a.data : undefined, key: a.key ? String(a.key) : undefined, value: a.value !== undefined ? String(a.value) : undefined, reason: a.reason ? String(a.reason) : undefined, tool: a.tool ? String(a.tool) : undefined, input: a.input && typeof a.input === 'object' ? a.input : undefined })).filter((a: any) => !!a.type) as IAssistantAction[];
+  private static _sanitizeActions(actions: any[]): IAssistantRuntimeAction[] {
+    return (Array.isArray(actions) ? actions : []).filter((a: any) => a && typeof a === 'object').map((a: any) => ({ type: AssistantActionType.fromValue(String(a?.type ?? '').trim()), collectionSlug: a.collectionSlug ? String(a.collectionSlug) : undefined, data: a.data && typeof a.data === 'object' ? a.data : undefined, key: a.key ? String(a.key) : undefined, value: a.value !== undefined ? String(a.value) : undefined, reason: a.reason ? String(a.reason) : undefined, tool: a.tool ? String(a.tool) : undefined, input: a.input && typeof a.input === 'object' ? a.input : undefined })).filter((a: any) => !!a.type) as IAssistantRuntimeAction[];
   }
 }

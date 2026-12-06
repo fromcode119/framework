@@ -1,6 +1,6 @@
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { IAssistantExecuteInput } from '@ai/admin-assistant-runtime/interfaces/assistant-execute-input.interface';
@@ -27,7 +27,7 @@ export class AdminAssistantRuntime {
     return bridge.listTools();
   }
 
-  sanitizeActions(actions: any[]): IAssistantAction[] {
+  sanitizeActions(actions: any[]): IAssistantRuntimeAction[] {
     return (Array.isArray(actions) ? actions : [])
       .filter((action: any) => action && typeof action === 'object')
       .map((action: any) => ({
@@ -40,7 +40,7 @@ export class AdminAssistantRuntime {
         tool: action.tool ? String(action.tool) : undefined,
         input: action.input && typeof action.input === 'object' ? action.input : undefined,
       }))
-      .filter((action: any) => ['create_content', 'update_setting', 'mcp_call'].includes(action.type)) as IAssistantAction[];
+      .filter((action: any) => ['create_content', 'update_setting', 'mcp_call'].includes(action.type)) as IAssistantRuntimeAction[];
   }
 
   async chat(input: IAssistantChatInput): Promise<IAssistantChatResult> {

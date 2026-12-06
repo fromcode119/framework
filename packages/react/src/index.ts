@@ -5,17 +5,8 @@ export { PluginsProvider } from '@react/context/view/plugins-provider.client';
 export { ContextHooks } from '@react/context-hooks/context-hooks';
 export { ContextBridge } from '@react/context-bridge';
 export { PluginUiRegistrar } from '@react/plugin-ui-registrar';
-export * from '@react/interfaces/plugin-ui-registrar-context.interface';
+export * from '@react/contracts.generated';
 export { RenderableContentTransformerRegistry } from '@react/renderable-content-transformer-registry';
-export * from '@react/interfaces/slot-component.interface';
-export * from '@react/interfaces/menu-item.interface';
-export * from '@react/interfaces/collection-metadata.interface';
-export * from '@react/interfaces/secondary-panel-item.interface';
-export * from '@react/interfaces/secondary-panel-context.interface';
-export * from '@react/interfaces/secondary-panel-state.interface';
-export * from '@react/interfaces/plugin-context-value.interface';
-export * from '@react/interfaces/renderable-content-transformer.interface';
-export * from '@react/interfaces/renderable-content-transformer-metadata.interface';
 // NOTE: `export * from 'lucide-react'` was removed here on purpose. Eagerly
 // re-exporting the whole barrel pulled all ~5,730 icons (~171KB gz) into every
 // downstream bundle that imports anything from @fromcode119/react — including the
@@ -52,8 +43,6 @@ export { TokenEmailPreferencesPanel } from '@react/account/token-email-preferenc
 export { TokenEmailPreferencesPanelImplementation } from '@react/account/token-email-preferences-panel-implementation.client';
 export { AuthShell } from '@react/auth/auth-shell';
 export { AuthShellImplementation } from '@react/auth/auth-shell-implementation';
-export { AuthMode } from '@react/auth/enums/auth-mode.enum';
-export { AuthVerifyStatus } from '@react/auth/enums/auth-verify-status.enum';
 export { AuthVerifyForm } from '@react/auth/auth-verify-form';
 // Evaluated for its registration: the framework's sign-in and account page designs (`auth.*`, `account.shell`).
 export { FrameworkPageDesigns } from '@react/view/framework-page-designs';
@@ -63,17 +52,12 @@ export { NotFoundBody } from '@react/view/not-found-body';
 export { PluginUsageTracker } from '@react/plugin-usage-tracker';
 export { RecordsHub } from '@react/records-hub';
 export { RecordsHubImplementation } from '@react/records-hub-implementation';
-export * from '@react/interfaces/records-hub-item.interface';
-export * from '@react/interfaces/records-hub-group.interface';
-export * from '@react/interfaces/records-hub-result.interface';
-export * from '@react/interfaces/records-hub-props.interface';
 export { RootFramework } from '@react/root-framework';
 export { SystemShortcodes } from '@react/system-shortcodes';
 export { CollectionQueryUtils } from '@react/collection-queries';
 export { BrowserLocalization } from '@react/browser-localization';
 export { AsyncDataController } from '@react/async-data-controller';
 export { DebouncedSearchController } from '@react/debounced-search-controller';
-export * from '@react/interfaces/debounced-search-callbacks.interface';
 // Fail-closed lookup of admin components from the runtime registry, so a plugin/theme never
 // has to name the admin package (which the SDK boundary forbids).
 export { AdminComponentRegistry } from '@react/admin-component-registry';
@@ -89,13 +73,10 @@ export { ThemeProvider } from '@react/theme-runtime/theme-provider';
 export { ThemeLayoutShell } from '@react/theme-runtime/theme-layout-shell';
 export { ThemeEditorSession } from '@react/theme-runtime/theme-editor-session';
 export { NullPluginsFacade } from '@react/theme-runtime/null-plugins-facade';
-export * from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
-export * from '@react/theme-runtime/interfaces/theme-provider-values.interface';
 // Class-consumable contexts (for hook-free framework/admin components via `static contextType`).
 export { PluginContextRegistry } from '@react/plugin-context';
 export { SettingsContext } from '@react/context/settings-context';
 export { TranslationContext } from '@react/context/translation-context';
-export * from '@react/context/interfaces/translation-context-value.interface';
 export { CollectionsContext } from '@react/context/collections-context';
 export { MenuContext } from '@react/context/menu-context';
 export { PluginStateContext } from '@react/context/plugin-state-context';
@@ -106,7 +87,6 @@ export { OverridesContext } from '@react/context/overrides-context';
 export { FrontendI18nService } from '@react/context/frontend-i18n-service';
 export { FrameworkTranslations } from '@react/i18n/framework-translations';
 export { PageStyleHooks } from '@react/page-style-hooks';
-export * from '@react/interfaces/page-style-context-value.interface';
 export { ThemeOverrideRegistrar } from '@react/theme-override-registrar';
 // Plugin OOP runtime: hook-free plugin UI components via `static contextType`.
 export { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
@@ -121,4 +101,3 @@ export { PluginRuntimeValue } from '@react/plugin-runtime-value';
 export { Reactor, PureReactor, Provider, Bridge, Enum, Context, ReactPrimitives, prop, state, bound, watch, ref } from '@fromcode119/react-class-components';
 // THIS browser's push notifications for one surface of the site — the console and the account use it.
 export { PushDevice } from '@react/push/push-device';
-export * from '@react/push/interfaces/push-device-requests.interface';

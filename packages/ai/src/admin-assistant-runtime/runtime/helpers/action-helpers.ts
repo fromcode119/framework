@@ -1,5 +1,5 @@
 import { AssistantActionType } from '@ai/admin-assistant-runtime/enums/assistant-action-type.enum';
-import { IAssistantAction } from '@ai/admin-assistant-runtime/interfaces/assistant-action.interface';
+import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { RuntimeUtils } from '@ai/admin-assistant-runtime/runtime/runtime-utils';
 import { IRuntimeRetrievalResult } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-retrieval-result.interface';
 import { TextHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/text-helpers';
@@ -82,8 +82,8 @@ export class ActionHelpers {
    * const actions = ActionHelpers.stageContentUpdates(matches, 'old', 'new');
    * // => [{ type: 'mcp_call', tool: 'content.update', ... }]
    */
-  static stageContentUpdates(matches: any[], from: string, to: string): IAssistantAction[] {
-    const actions: IAssistantAction[] = [];
+  static stageContentUpdates(matches: any[], from: string, to: string): IAssistantRuntimeAction[] {
+    const actions: IAssistantRuntimeAction[] = [];
     const seen = new Set<string>();
     for (const match of matches) {
       const collectionSlug = String((match as any)?.collectionSlug || '').trim();
@@ -129,8 +129,8 @@ export class ActionHelpers {
     matches: any[],
     from: string,
     to: string,
-  ): IAssistantAction[] {
-    const actions: IAssistantAction[] = [];
+  ): IAssistantRuntimeAction[] {
+    const actions: IAssistantRuntimeAction[] = [];
     const grouped = new Map<string, Record<string, any>>();
     for (const match of matches) {
       const slug = String((match as any)?.slug || '').trim();
@@ -173,8 +173,8 @@ export class ActionHelpers {
     matches: any[],
     from: string,
     to: string,
-  ): IAssistantAction[] {
-    const actions: IAssistantAction[] = [];
+  ): IAssistantRuntimeAction[] {
+    const actions: IAssistantRuntimeAction[] = [];
     const seen = new Set<string>();
     for (const match of matches) {
       const slug = String((match as any)?.slug || '').trim();

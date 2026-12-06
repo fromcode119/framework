@@ -1,12 +1,4 @@
 export { EmailFactory } from '@email/email-factory';
-export * from '@email/interfaces/email-options.interface';
-export * from '@email/interfaces/email-driver.interface';
-export * from '@email/interfaces/email-driver-creator.interface';
+export * from '@email/contracts.generated';
 export { EmailManager } from '@email/email-manager';export { ImapInboxReader } from '@email/inbox/imap-inbox-reader';
-export * from '@email/interfaces/inbox-account.interface';
-export * from '@email/interfaces/inbox-fetch-options.interface';
-export * from '@email/interfaces/inbox-fetch-result.interface';
-export * from '@email/interfaces/inbound-message.interface';
 export { DeliveryReportParser } from '@email/inbox/delivery-report-parser';
-export * from '@email/interfaces/delivery-report.interface';
-export * from '@email/interfaces/delivery-report-recipient.interface';
