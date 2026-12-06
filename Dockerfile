@@ -133,8 +133,8 @@ ENV MALLOC_ARENA_MAX=2
 # same Debian release as the runtime image so it links against the same glibc. A theme without templates
 # never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
-ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyite.git
-ARG TEMPLATE_RENDERER_REF=1543d932a1c0a28934fee15703b575e470fb41e8
+ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
+ARG TEMPLATE_RENDERER_REF=8f4583f6f2cf942929a787c0e49990fd662209cb
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
