@@ -1,6 +1,6 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IEventDeliveryFailure } from '@/app/plugins/events/interfaces/event-delivery-failure.interface';
+import { IEventDeliveryFailure } from '@/app/plugins/events/interfaces/event-delivery-failure.interface';
 
 /**
  * Data access for the event-deliveries page. Hook-free by contract: the page-client owns React state

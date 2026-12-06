@@ -1,7 +1,7 @@
-import type net from 'net';
-import type tls from 'tls';
+import net from 'net';
+import tls from 'tls';
 import { GatewayProxyProtocol } from '@cli/services/gateway/gateway-proxy-protocol';
-import type { GatewayListener } from '@cli/services/gateway/gateway-listener';
+import { GatewayListener } from '@cli/services/gateway/gateway-listener';
 
 /**
  * A visitor's connection arriving through an edge's tunnel: inside the edge's mutual TLS, a PROXY v2

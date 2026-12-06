@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Card } from '@/components/ui/view/card.client';
@@ -8,12 +8,12 @@ import { Switch } from '@/components/ui/view/switch.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { ISitePluginQuota } from '@/app/plugins/installed/interfaces/site-plugin-quota.interface';
-import type { ISiteOwnPlugin } from '@/app/plugins/installed/interfaces/site-own-plugin.interface';
+import { ISitePluginQuota } from '@/app/plugins/installed/interfaces/site-plugin-quota.interface';
+import { ISiteOwnPlugin } from '@/app/plugins/installed/interfaces/site-own-plugin.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 import { PluginConsentScope } from '@/components/plugins/enums/plugin-consent-scope.enum';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 
 /**
  * In a site: the plugins it uploaded itself — an upload of its own, a switch for each, and removing one.

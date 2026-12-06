@@ -1,9 +1,9 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { Logger } from '@core/logging';
 import { PluginPermissionsService } from '@core/security/plugin-permissions-service';
 import { PluginApprovalCoverage } from '@core/plugin/consent/plugin-approval-coverage';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 export class ContextSecurityProxy {
   static createSecurityHelpers(plugin: ILoadedPlugin, manager: IPluginManagerInterface, rootLogger: Logger) {

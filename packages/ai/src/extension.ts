@@ -1,5 +1,5 @@
 import { AuditOutcome } from '@fromcode119/core';
-import type { ICoreExtensionContext } from '@fromcode119/core';
+import { ICoreExtensionContext } from '@fromcode119/core';
 import { AuditManager } from '@fromcode119/core';
 import { ProviderCapabilitiesUtils } from '@ai/gateways/integration-provider';
 import { AiActComplianceWrapper } from '@ai/gateways/ai-act-compliance-wrapper';

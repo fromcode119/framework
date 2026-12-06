@@ -1,7 +1,7 @@
 import { PlatformOwnershipService, RequestContextUtils, SystemConstants, TenantMembershipService } from '@fromcode119/core';
 import { UserManagementService } from '@api/services/user-management-service';
-import type { IScimListResponse } from '@api/services/interfaces/scim-list-response.interface';
-import type { IScimUser } from '@api/services/interfaces/scim-user.interface';
+import { IScimListResponse } from '@api/services/interfaces/scim-list-response.interface';
+import { IScimUser } from '@api/services/interfaces/scim-user.interface';
 
 /**
  * SCIM 2.0 user provisioning — the enterprise IdP (Okta, Entra ID, OneLogin) creates, updates and

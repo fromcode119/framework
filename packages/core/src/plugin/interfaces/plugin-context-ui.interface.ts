@@ -1,6 +1,6 @@
 import { InjectionTarget } from '@core/enums/injection-target.enum';
-import type { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
-import type { IStorefrontNoticeOptions } from '@core/storefront-notice/interfaces/storefront-notice-options.interface';
+import { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
+import { IStorefrontNoticeOptions } from '@core/storefront-notice/interfaces/storefront-notice-options.interface';
 
 /**
  * The `context.ui` surface of {@link PluginContext}.

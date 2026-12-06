@@ -1,5 +1,5 @@
 
-import type { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
+import { IIntegrationProviderDefinition } from '@core/integrations/interfaces/integration-provider-definition.interface';
 
 export interface IIntegrationTypeDefinition <TInstance = any> {
   key: string;

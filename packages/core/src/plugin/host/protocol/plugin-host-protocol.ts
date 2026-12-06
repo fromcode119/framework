@@ -1,4 +1,4 @@
-import type { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
+import { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
 import { PluginJsonRows } from '@core/plugin/host/plugin-json-rows';
 
 /**

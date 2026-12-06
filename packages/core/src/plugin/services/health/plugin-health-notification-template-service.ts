@@ -1,4 +1,4 @@
-import type { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
+import { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 
 /**

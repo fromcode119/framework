@@ -1,5 +1,5 @@
 import { CoercionUtils } from '@fromcode119/core/client';
-import type { IFieldFallbackRule } from '@/lib/collection/interfaces/field-fallback-rule.interface';
+import { IFieldFallbackRule } from '@/lib/collection/interfaces/field-fallback-rule.interface';
 import { FieldProvenanceKind } from '@/lib/collection/enums/field-provenance-kind.enum';
 
 /**

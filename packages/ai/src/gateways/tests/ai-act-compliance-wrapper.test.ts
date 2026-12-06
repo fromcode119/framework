@@ -1,7 +1,7 @@
 import { CapabilityTier } from '@ai/api/forge/enums/capability-tier.enum';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { AiActComplianceWrapper } from '@ai/gateways/ai-act-compliance-wrapper';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
 function innerReturning(content: string): IAssistantClient {
   return { chat: async () => ({ content, model: 'test-model' }) };
 }

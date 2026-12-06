@@ -1,4 +1,4 @@
-import type { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
+import { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
 
 /**
  * The lease of a driver that keeps nothing between scopes: every run is its own `withTenant`.

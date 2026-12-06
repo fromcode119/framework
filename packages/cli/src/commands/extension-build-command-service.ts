@@ -1,6 +1,6 @@
 import { Command } from 'commander';
 // TYPE-only: erased at compile time, so it does not reintroduce the eager load fixed below.
-import type { ExtensionKind } from '@fromcode119/extension-builder';
+import { ExtensionKind } from '@fromcode119/extension-builder';
 import chalk from 'chalk';
 import * as path from 'path';
 import { CliUtils } from '@cli/utils';

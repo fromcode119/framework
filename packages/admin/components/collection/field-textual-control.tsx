@@ -1,10 +1,10 @@
 import { TextualFieldKind } from '@/components/collection/enums/textual-field-kind.enum';
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ReadOnlyFieldValue } from '@/components/collection/view/read-only-field-value.client';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { Input } from '@/components/ui/view/input.client';
-import type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
+import { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class FieldTextualControl extends PureReactor {

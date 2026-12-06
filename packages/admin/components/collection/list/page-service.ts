@@ -1,7 +1,7 @@
 import { CollectionArchive } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 import { ExportFormat } from '@/components/collection/list/enums/export-format.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/view/badge.client';
 import { AdminApi } from '@/lib/api';

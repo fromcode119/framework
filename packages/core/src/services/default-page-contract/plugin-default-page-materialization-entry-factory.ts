@@ -1,9 +1,9 @@
-import type { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
-import type { IPluginDefaultPageContractMaterializationCandidatePage } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-candidate-page.interface';
-import type { IPluginDefaultPageContractMaterializationPageMatch } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-page-match.interface';
-import type { IPluginDefaultPageContractMaterializationPlanEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan-entry.interface';
-import type { IPluginDefaultPageContractMaterializationPlanInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan-input.interface';
-import type { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
+import { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
+import { IPluginDefaultPageContractMaterializationCandidatePage } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-candidate-page.interface';
+import { IPluginDefaultPageContractMaterializationPageMatch } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-page-match.interface';
+import { IPluginDefaultPageContractMaterializationPlanEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan-entry.interface';
+import { IPluginDefaultPageContractMaterializationPlanInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-materialization-plan-input.interface';
+import { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
 import { PluginDefaultPageEntryFactory } from '@core/services/default-page-contract/plugin-default-page-entry-factory';
 import { SeedPageService } from '@core/services/seed-page-service';
 import { PluginDefaultPageContractMaterializationAction } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-action.enum';

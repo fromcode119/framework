@@ -1,5 +1,5 @@
-import type { StepType } from '@ai/api/forge/enums/step-type.enum';
-import type { IAlternativeOption } from '@ai/api/forge/interfaces/alternative-option.interface';
+import { StepType } from '@ai/api/forge/enums/step-type.enum';
+import { IAlternativeOption } from '@ai/api/forge/interfaces/alternative-option.interface';
 
 export interface IReasoningStep {
   stepNumber: number;

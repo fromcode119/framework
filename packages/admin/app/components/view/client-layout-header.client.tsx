@@ -1,5 +1,5 @@
 import { ApiStatus } from '@/app/enums/api-status.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';

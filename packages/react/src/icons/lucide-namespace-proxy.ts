@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 import { LucideLazyLoader } from '@react/icons/lucide-lazy-loader';
 
 /**

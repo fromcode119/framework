@@ -1,5 +1,5 @@
-import type { NextFunction, Request, RequestHandler, Response, Router } from 'express';
-import type { IRouteFailureOrigin } from '@core/base/interfaces/route-failure-origin.interface';
+import { NextFunction, Request, RequestHandler, Response, Router } from 'express';
+import { IRouteFailureOrigin } from '@core/base/interfaces/route-failure-origin.interface';
 
 /**
  * Routes a rejected async route handler into Express's error channel.

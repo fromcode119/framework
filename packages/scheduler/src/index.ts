@@ -1,9 +1,9 @@
 import { ScheduleType } from '@scheduler/enums/schedule-type.enum';
 import { IDatabaseManager } from '@fromcode119/database';
-import type { ISchedulerTaskHandler } from '@scheduler/interfaces/scheduler-task-handler.interface';
-import type { IQueueManager } from '@scheduler/interfaces/queue-manager.interface';
-import type { ISchedulerTask } from '@scheduler/interfaces/scheduler-task.interface';
-import type { ISchedulerOptions } from '@scheduler/interfaces/scheduler-options.interface';
+import { ISchedulerTaskHandler } from '@scheduler/interfaces/scheduler-task-handler.interface';
+import { IQueueManager } from '@scheduler/interfaces/queue-manager.interface';
+import { ISchedulerTask } from '@scheduler/interfaces/scheduler-task.interface';
+import { ISchedulerOptions } from '@scheduler/interfaces/scheduler-options.interface';
 import { SchedulerRunClaim } from '@scheduler/scheduler-run-claim';
 import { SchedulerRunJournal } from '@scheduler/scheduler-run-journal';
 import { SchedulerInterval } from '@scheduler/scheduler-interval';
@@ -11,7 +11,7 @@ import { SchedulerCronTimers } from '@scheduler/scheduler-cron-timers';
 
 // This package OWNS the enum; core re-exports it to plugins through the SDK.
 export { ScheduleType } from '@scheduler/enums/schedule-type.enum';
-export type { IQueueManager } from '@scheduler/interfaces/queue-manager.interface';
+export * from '@scheduler/interfaces/queue-manager.interface';
 export { SchedulerRunJournal } from '@scheduler/scheduler-run-journal';
 export { SchedulerRunStatus } from '@scheduler/enums/scheduler-run-status.enum';
 

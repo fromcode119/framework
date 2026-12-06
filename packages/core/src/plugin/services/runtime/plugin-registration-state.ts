@@ -3,7 +3,7 @@ import { PluginBootHealthReporter } from '@core/plugin/services/runtime/plugin-b
 import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
-import type { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
+import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
 import { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
 

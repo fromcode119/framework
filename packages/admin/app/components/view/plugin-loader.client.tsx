@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Bridge } from '@fromcode119/react-class-components';
 import { ContextHooks } from '@fromcode119/react';
 import { AuthHooks } from '@/components/view/use-auth.client';
 import { PluginLoaderRunner } from '@/app/components/view/plugin-loader-runner.client';
-import type { IPluginLoaderValues } from '@/app/interfaces/plugin-loader-values.interface';
-import type { IPluginsContextSurface } from '@/app/interfaces/plugins-context-surface.interface';
+import { IPluginLoaderValues } from '@/app/interfaces/plugin-loader-values.interface';
+import { IPluginsContextSurface } from '@/app/interfaces/plugins-context-surface.interface';
 
 /**
  * Hook→class bridge for the admin plugin data layer: reads the plugins context + auth state and hands

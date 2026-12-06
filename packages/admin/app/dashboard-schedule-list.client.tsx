@@ -1,7 +1,7 @@
 import { Text } from '@/components/ui/view/text.client';
 import { Label } from '@/components/ui/view/label.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { RelativeTimeFormatter } from '@/lib/relative-time-formatter';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

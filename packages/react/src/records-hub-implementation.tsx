@@ -1,11 +1,11 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 import { Reactor, prop, state, watch } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@react/icons/view/framework-icons.client';
 import { LucideLazyLoader } from '@react/icons/lucide-lazy-loader';
-import type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
-import type { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
-import type { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
+import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
+import { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
+import { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
 import { RecordsHub } from '@react/records-hub';
 import { RecordsHubGroupSection } from '@react/records-hub-group-section';
 import { ViewTranslations } from '@react/view/view-translations';

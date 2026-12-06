@@ -1,5 +1,5 @@
 import { Alert } from '@/components/ui/view/alert.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { CertificateNoticeTone } from '@/app/certificates/enums/certificate-notice-tone.enum';

@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import { RefObject } from 'react';
 
 /**
  * Shorthand for a React ref that starts `null` — lets `@ref` fields read

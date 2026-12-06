@@ -1,4 +1,4 @@
-import type { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
+import { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 export class AssistantActionCardUtils {

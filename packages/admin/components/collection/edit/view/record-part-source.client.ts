@@ -1,6 +1,6 @@
-import type { IRecordsHubItem } from '@fromcode119/react';
+import { IRecordsHubItem } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';
-import type { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
+import { IRecordPartAction } from '@/components/collection/edit/interfaces/record-part-action.interface';
 
 /**
  * The records other plugins hold about this one, asked for ONCE while a page draws: every card and every

@@ -1,7 +1,7 @@
 import { spawnSync } from 'child_process';
 import chalk from 'chalk';
-import type { StackImageTag } from '@cli/services/stack/stack-image-tag';
-import type { StackReleaseCatalog } from '@cli/services/stack/stack-release-catalog';
+import { StackImageTag } from '@cli/services/stack/stack-image-tag';
+import { StackReleaseCatalog } from '@cli/services/stack/stack-release-catalog';
 
 /** Brings the images of one tag onto this machine, before compose would try to. */
 export class StackImagePull {

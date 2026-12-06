@@ -1,7 +1,7 @@
-import type { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
 
 /**
  * A new container as a copy of a running one, on another image tag.

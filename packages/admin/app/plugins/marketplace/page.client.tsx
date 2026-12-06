@@ -1,11 +1,11 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { MouseEvent, ReactElement } from 'react';
+import { MouseEvent, ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry } from '@fromcode119/core/client';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
 import { PluginBatchUpdateWaitService } from '@/lib/plugin-batch-update-wait-service';
-import type { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
+import { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
 import { VersionComparisonService } from '@fromcode119/core/client';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';

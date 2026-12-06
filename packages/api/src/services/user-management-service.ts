@@ -5,7 +5,7 @@ import { PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformO
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SystemConstants } from '@fromcode119/core';
 import { RoleManagementService } from '@api/services/role-management-service';
-import type { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
+import { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 import { PermissionCatalogService } from '@api/services/permission-catalog-service';
 import { SiteRoleScope } from '@api/services/tenants/site-role-scope';
 import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';

@@ -1,6 +1,6 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { Dispatch, KeyboardEvent, ReactNode, SetStateAction } from 'react';
+import { Dispatch, KeyboardEvent, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { FieldRenderer } from '@/components/collection/view/field-renderer.client';

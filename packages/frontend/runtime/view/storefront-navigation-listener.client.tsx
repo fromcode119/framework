@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, bound } from '@fromcode119/react-class-components';
 
 /**

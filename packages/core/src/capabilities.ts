@@ -5,7 +5,7 @@
  * Extensions register their capabilities during initialization.
  * Code can check capabilities before using extension-specific features.
  */
-import type { ICapabilityMetadata } from '@core/interfaces/capability-metadata.interface';
+import { ICapabilityMetadata } from '@core/interfaces/capability-metadata.interface';
 
 export class CapabilityRegistry {
   private static _instance: CapabilityRegistry;

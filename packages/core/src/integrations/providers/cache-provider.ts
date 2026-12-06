@@ -1,6 +1,6 @@
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
 import { CacheManager, CacheFactory } from '@fromcode119/cache';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 
 export class CacheIntegrationDefinition {
   static readonly definition: IIntegrationTypeDefinition<CacheManager> = {

@@ -6,7 +6,7 @@ import { RecordCard } from '@/components/ui/view/record-card.client';
 import { ValueRow } from '@/components/ui/view/value-row.client';
 import { Crumbs } from '@/components/ui/view/crumbs.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** The pieces a record page is drawn from, for a plugin screen that is laid out like one. */
 export class RecordPiecesKit {

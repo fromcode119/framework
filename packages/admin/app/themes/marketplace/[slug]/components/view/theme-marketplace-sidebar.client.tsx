@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IMarketplaceTheme } from '@fromcode119/core/client';
+import { IMarketplaceTheme } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';

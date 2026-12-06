@@ -5,7 +5,7 @@ import { PasswordResetEmailTemplate } from '@api/controllers/auth/email-template
 import { SecurityNotificationEmailTemplate } from '@api/controllers/auth/email-templates/security-notification-email-template';
 import { VerifyEmailFallbackTemplate } from '@api/controllers/auth/email-templates/verify-email-fallback-template';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';
-import type { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
+import { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 import { AuthControllerSignupEmailInfrastructure } from '@api/controllers/auth/auth-controller-infrastructure/auth-controller-signup-email-infrastructure';
 

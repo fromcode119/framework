@@ -1,5 +1,5 @@
 import { EdgeRuleSnapshot } from '@fromcode119/core';
-import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
+import { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
 
 /** `rules.source: none` — the edge refuses nothing on its own; every connection goes to its server. */
 export class EdgeStaticRules implements IEdgeRuleSource {

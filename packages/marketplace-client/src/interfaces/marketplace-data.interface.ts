@@ -1,7 +1,7 @@
 import { IMarketplaceCoreInfo } from '@marketplace-client/interfaces/marketplace-core-info.interface';
-import type { MarketplacePlugin } from '@marketplace-client/marketplace-plugin';
-import type { IMarketplaceTheme } from '@marketplace-client/interfaces/marketplace-theme.interface';
-import type { IMarketplaceAppearance } from '@marketplace-client/interfaces/marketplace-appearance.interface';
+import { MarketplacePlugin } from '@marketplace-client/marketplace-plugin';
+import { IMarketplaceTheme } from '@marketplace-client/interfaces/marketplace-theme.interface';
+import { IMarketplaceAppearance } from '@marketplace-client/interfaces/marketplace-appearance.interface';
 
 export interface IMarketplaceData {
   version?: string;

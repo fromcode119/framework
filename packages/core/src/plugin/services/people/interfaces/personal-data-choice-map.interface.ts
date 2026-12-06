@@ -1,4 +1,4 @@
-import type { IPersonalDataStoredChoice } from '@core/plugin/services/people/interfaces/personal-data-stored-choice.interface';
+import { IPersonalDataStoredChoice } from '@core/plugin/services/people/interfaces/personal-data-stored-choice.interface';
 
 /**
  * Stored choices, keyed `<pluginSlug>:<dataset>` — one layer's worth.

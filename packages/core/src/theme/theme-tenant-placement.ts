@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { ThemeRequirements } from '@core/theme/theme-requirements';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { ProjectPaths } from '@core/config/paths';
 import { TenantThemePackagePolicy } from '@core/theme/tenant-theme-package-policy';
 import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';

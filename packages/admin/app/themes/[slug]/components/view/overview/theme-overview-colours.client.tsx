@@ -1,7 +1,7 @@
 import { Text } from '@/components/ui/view/text.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { DetailBox } from '@/components/view/detail-box.client';
 import { ThemePreviewSwatch } from '@/app/themes/[slug]/theme-preview-swatch';

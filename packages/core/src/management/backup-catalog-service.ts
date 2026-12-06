@@ -6,9 +6,9 @@ import { BackupService } from '@core/management/backup-service';
 import { BackupOperationError } from '@core/management/backup-operation-error';
 import { BackupCatalogRootKind } from '@core/management/enums/backup-catalog-root-kind.enum';
 import { BackupCatalogGroupKey } from '@core/management/enums/backup-catalog-group-key.enum';
-import type { IBackupCatalogItem } from '@core/management/interfaces/backup-catalog-item.interface';
-import type { IBackupCatalogResolvedItem } from '@core/management/interfaces/backup-catalog-resolved-item.interface';
-import type { IBackupCatalogGroup } from '@core/management/interfaces/backup-catalog-group.interface';
+import { IBackupCatalogItem } from '@core/management/interfaces/backup-catalog-item.interface';
+import { IBackupCatalogResolvedItem } from '@core/management/interfaces/backup-catalog-resolved-item.interface';
+import { IBackupCatalogGroup } from '@core/management/interfaces/backup-catalog-group.interface';
 
 export class BackupCatalogService {
   private static readonly GROUP_LABELS: Record<string, string> = {

@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { FrameworkIcons } from '@fromcode119/react';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { StatCard } from '@/components/ui/view/stat-card.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /**
  * The page pieces that are classes, not components: a screen writes the class on its own markup.

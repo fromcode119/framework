@@ -2,7 +2,7 @@ import { Response } from 'express';
 import { randomBytes } from 'crypto';
 import { NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
 import { AuthControllerEmailChange } from '@api/controllers/auth/auth-controller-email-change';
-import type { IApiTokenRecord } from '@api/controllers/auth/interfaces/api-token-record.interface';
+import { IApiTokenRecord } from '@api/controllers/auth/interfaces/api-token-record.interface';
 import { CoercionUtils } from '@fromcode119/core';
 
 export class AuthControllerSecurity extends AuthControllerEmailChange {

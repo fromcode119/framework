@@ -1,5 +1,5 @@
 import http from 'http';
-import type { TenantRouteMap } from '@fromcode119/core';
+import { TenantRouteMap } from '@fromcode119/core';
 
 /**
  * A host the operator set to "Redirect to primary host": answered at the edge, so pages, files and the

@@ -1,6 +1,6 @@
 import { AuthEmailTemplateRenderService } from '@api/controllers/auth/email-templates/auth-email-template-render-service';
-import type { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
-import type { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
+import { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
+import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 
 /**
  * "Something changed on your account." The sender names WHAT happened and the facts it knows; the

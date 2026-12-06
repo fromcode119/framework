@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { PermissionGrants } from '@fromcode119/core/utils/permission-grants';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { DataTable } from '@/components/ui/view/data-table.client';
 import { Badge } from '@/components/ui/view/badge.client';
 import { RolePermissionSelection } from '@/app/users/roles/services/role-permission-selection';
-import type { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
+import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

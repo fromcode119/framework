@@ -1,4 +1,4 @@
-import type { IIntegrationConfigField } from '@ai/gateways/interfaces/integration-config-field.interface';
+import { IIntegrationConfigField } from '@ai/gateways/interfaces/integration-config-field.interface';
 
 /**
  * One provider behind an integration type — its identity, the config it needs, and how to instantiate it.

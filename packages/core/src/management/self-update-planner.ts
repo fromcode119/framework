@@ -5,7 +5,7 @@ import { PlatformSettingsService } from '@core/management/platform-settings-serv
 import { SystemConstants } from '@core/constants/system.constants';
 import { SystemSettingRegistry } from '@core/settings/system-setting-registry';
 import { UpdaterState } from '@core/management/enums/updater-state.enum';
-import type { IAutomaticUpdatePlan } from '@core/management/interfaces/automatic-update-plan.interface';
+import { IAutomaticUpdatePlan } from '@core/management/interfaces/automatic-update-plan.interface';
 
 /**
  * The update an image installation should perform now, from the settings an operator controls.

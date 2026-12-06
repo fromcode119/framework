@@ -5,8 +5,8 @@ import { EnvUtils } from '@core/utils/env-utils';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { MonitoringIncidentKind } from '@core/monitoring/enums/monitoring-incident-kind.enum';
 import { ApiOutcomeCounter } from '@core/monitoring/api-outcome-counter';
-import type { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
-import type { TenantRecord } from '@core/tenant/tenant-record';
+import { IMonitoringIncident } from '@core/monitoring/interfaces/monitoring-incident.interface';
+import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
  * What is wrong with the platform right now, as incidents without timestamps (the monitor stamps them).

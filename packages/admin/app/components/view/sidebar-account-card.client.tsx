@@ -1,5 +1,5 @@
 import { Avatar } from '@/components/ui/view/avatar.client';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
@@ -10,7 +10,7 @@ import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { DropdownPlacement } from '@/components/ui/enums/dropdown-placement.enum';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AvatarSize } from '@/app/components/enums/avatar-size.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminConsoleLanguage } from '@/lib/i18n/admin-console-language';

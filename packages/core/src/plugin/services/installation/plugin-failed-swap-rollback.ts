@@ -1,8 +1,8 @@
-import type { Logger } from '@core/logging';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { Logger } from '@core/logging';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin-release-rollback';
-import type { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
+import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
 
 /**
  * An isolated plugin's process could not start on the files an update put in place. The previous files

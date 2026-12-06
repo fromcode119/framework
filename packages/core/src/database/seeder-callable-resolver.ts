@@ -1,5 +1,5 @@
 import { SeederCallableResolverErrorCodes } from '@core/database/seeder-callable-resolver-error-codes';
-import type { ISeederCallableResolution } from '@core/database/interfaces/seeder-callable-resolution.interface';
+import { ISeederCallableResolution } from '@core/database/interfaces/seeder-callable-resolution.interface';
 import { SeederCallableSymbol } from '@core/database/enums/seeder-callable-symbol.enum';
 import { SeederCallableSourceType } from '@core/database/enums/seeder-callable-source-type.enum';
 

@@ -1,6 +1,6 @@
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
-import type { TenantOption } from '@/lib/tenants/tenant-option';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { TenantOption } from '@/lib/tenants/tenant-option';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

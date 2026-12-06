@@ -1,9 +1,9 @@
 import { RuntimeModuleKind } from '@core/plugin/services/enums/runtime-module-kind.enum';
 import { ExtensionScope } from '@core/plugin/enums/extension-scope.enum';
 import { PluginContext } from '@core/plugin/plugin-context';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { Logger } from '@core/logging';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { ApiContextProxy } from '@core/plugin/context/api';
 import { AuthContextProxy } from '@core/plugin/context/auth';

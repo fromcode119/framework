@@ -5,7 +5,7 @@ import * as path from 'path';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginMigrationLoader } from '@core/database/plugin-migration-loader';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * A HOT install/update — no api restart, the plugin's own (isolated) process is just swapped for

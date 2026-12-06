@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { TyporSyntaxPlugin } from './tsmi-syntax-plugin';
 
-import type { IBuildLike } from './interfaces/build-like.interface';
-import type { IPluginLike } from './interfaces/plugin-like.interface';
+import { IBuildLike } from './interfaces/build-like.interface';
+import { IPluginLike } from './interfaces/plugin-like.interface';
 
 /**
  * esbuild plugin for typescript-multiple-inheritance's extended syntax — the plugin/theme/appearance builds go through esbuild,

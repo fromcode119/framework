@@ -1,4 +1,4 @@
-import type { IEmailDriver, IEmailOptions } from '@fromcode119/email';
+import { IEmailDriver, IEmailOptions } from '@fromcode119/email';
 import { EmailSuppressionService } from '@core/email/email-suppression-service';
 import { Logger } from '@core/logging';
 import { EmailLogRecorder } from '@core/email/email-log-recorder';

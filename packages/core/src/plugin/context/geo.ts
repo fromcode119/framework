@@ -1,6 +1,6 @@
 import { GeoIpLookup } from '@core/geo/geo-ip-lookup';
 import { GeoDatabaseSource } from '@core/geo/geo-database-source';
-import type { IPluginContextGeo } from '@core/plugin/interfaces/plugin-context-geo.interface';
+import { IPluginContextGeo } from '@core/plugin/interfaces/plugin-context-geo.interface';
 
 /**
  * `context.geo` — see {@link IPluginContextGeo}.

@@ -1,5 +1,5 @@
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
-import type { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
 
 /** Where a new container of a service gets its configuration from. */
 export interface IContainerBodySource {

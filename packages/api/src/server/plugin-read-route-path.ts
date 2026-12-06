@@ -1,4 +1,4 @@
-import type { IPluginReadRoute } from '@fromcode119/core';
+import { IPluginReadRoute } from '@fromcode119/core';
 
 /**
  * Whether a request path is a read route's path, and what its named segments say (`/products/:slug`).

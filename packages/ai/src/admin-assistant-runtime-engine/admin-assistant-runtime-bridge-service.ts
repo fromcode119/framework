@@ -1,6 +1,6 @@
-import { McpBridgeFactory, type IMcpBridge, type IMcpToolDefinition } from '@fromcode119/mcp';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import type { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
+import { McpBridgeFactory, IMcpBridge, IMcpToolDefinition } from '@fromcode119/mcp';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
 
 export class AdminAssistantRuntimeBridgeService {
   constructor(private readonly options: IAdminAssistantRuntimeOptions) {}

@@ -1,5 +1,5 @@
 import { RequestContextUtils } from '@fromcode119/core';
-import type { HookManager } from '@fromcode119/core';
+import { HookManager } from '@fromcode119/core';
 
 /**
  * Registers Sources' hooks so they answer at PLATFORM scope only.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * A peer whose PROCESS is down is absent, not present-and-broken.

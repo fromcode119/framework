@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
@@ -11,7 +11,7 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { Alert } from '@/components/ui/view/alert.client';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
-import type { IAlertPreference } from '@/app/users/[id]/edit/interfaces/alert-preference.interface';
+import { IAlertPreference } from '@/app/users/[id]/edit/interfaces/alert-preference.interface';
 
 /**
  * What a person is emailed, and the switch for each.

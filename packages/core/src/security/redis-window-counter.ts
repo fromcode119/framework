@@ -1,4 +1,4 @@
-import type Redis from 'ioredis';
+import Redis from 'ioredis';
 
 /**
  * Fixed-window hit counters in Redis, shared by every api worker: the count and the window's

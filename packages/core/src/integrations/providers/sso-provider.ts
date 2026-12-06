@@ -1,6 +1,6 @@
 import { IntegrationConfigFieldType } from '@core/integrations/enums/integration-config-field-type.enum';
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
-import type { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
 import { SsoProviderUtils } from '@core/integrations/providers/sso-provider-utils';
 import { ApiPathUtils } from '@core/api/api-path-utils';
 import { SystemApiPaths } from '@core/constants/system-api-paths.constants';

@@ -1,5 +1,5 @@
 import { types } from 'pg';
-import type { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
+import { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
 import { SqlTableWrites } from '@database/sql/sql-table-writes';
 

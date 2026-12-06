@@ -1,4 +1,4 @@
-import type { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
+import { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
 
 export interface IAdminSecondaryPanelInputItem {
   sourceNamespace: string;

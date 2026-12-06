@@ -1,4 +1,4 @@
-import type { ISettingsTabGroup } from '@fromcode119/core/client';
+import { ISettingsTabGroup } from '@fromcode119/core/client';
 import { AuthHooks } from '@/components/view/use-auth.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
@@ -7,7 +7,7 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { useEffect, useRef, useState } from 'react';
 
 import { ContextHooks } from '@fromcode119/react';
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { PluginConsentSummary, PluginState } from '@fromcode119/core/client';
 import { ThemeHooks } from '@/components/view/use-theme.client';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
@@ -16,16 +16,16 @@ import { NotificationHooks } from '@/components/view/use-notification.client';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { PluginDetailTab } from '@/app/plugins/[slug]/enums/plugin-detail-tab.enum';
-import type { IPluginDetailPageModel } from '@/app/plugins/[slug]/interfaces/plugin-detail-page-model.interface';
-import type { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
-import type { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
-import type { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
+import { IPluginDetailPageModel } from '@/app/plugins/[slug]/interfaces/plugin-detail-page-model.interface';
+import { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
+import { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
+import { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
 import { PluginDetailPageService } from '@/app/plugins/[slug]/plugin-detail-page-service';
 import { PluginAssetLoaderService } from '@/app/services/plugin-asset-loader-service';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 
 export class PluginDetailPageController {
   static useModel(slug: string): IPluginDetailPageModel {

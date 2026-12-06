@@ -1,14 +1,14 @@
 import { MovingItemType } from '@/app/media/enums/moving-item-type.enum';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Tile } from '@/components/ui/view/tile.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** One folder of the library, as a tile or a list row: pressing it goes inside, its menu works on it. */

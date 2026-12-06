@@ -1,10 +1,10 @@
 import { TenantColumnSource } from '@core/tenant/provisioning/enums/tenant-column-source.enum';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { NamingStrategy, PhysicalTableNameUtils, TableResolver, TenantColumn } from '@fromcode119/database';
 import { CollectionLabelUtils } from '@core/collections/collection-label-utils';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { INestedFieldReference } from '@core/tenant/provisioning/interfaces/nested-field-reference.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { INestedFieldReference } from '@core/tenant/provisioning/interfaces/nested-field-reference.interface';
 import { FieldType } from '@core/enums/field-type.enum';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantColumnReference } from '@core/tenant/provisioning/tenant-column-reference';

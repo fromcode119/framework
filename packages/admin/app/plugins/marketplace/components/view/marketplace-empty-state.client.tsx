@@ -1,7 +1,7 @@
 import { ListCard } from '@/components/ui/view/list-card.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { EmptyState } from '@/components/ui/view/empty-state.client';

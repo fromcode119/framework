@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { IntegrationsSettingsPageClient } from '@/app/settings/integrations/components/view/integrations-settings-page-client.client';
 

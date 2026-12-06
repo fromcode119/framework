@@ -1,4 +1,4 @@
-import type { ILiveBlocksSnapshot } from '@core/interfaces/live-blocks-snapshot.interface';
+import { ILiveBlocksSnapshot } from '@core/interfaces/live-blocks-snapshot.interface';
 import React from 'react';
 import { RuntimeConstants } from '@core/constants/runtime.constants';
 import { EnvUtils } from '@core/utils/env-utils';

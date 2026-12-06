@@ -2,7 +2,7 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
 import { AccountRemovalError } from '@core/plugin/services/people/account-removal-error';
-import type { IPersonalDataErasureOutcome } from '@core/plugin/services/interfaces/personal-data-erasure-outcome.interface';
+import { IPersonalDataErasureOutcome } from '@core/plugin/services/interfaces/personal-data-erasure-outcome.interface';
 
 /**
  * Erases everything about an account before an administrator removes it, on EVERY site that holds it,

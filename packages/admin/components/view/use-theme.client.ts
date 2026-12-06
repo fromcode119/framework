@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import type { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
+import { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
 import { ThemeContext } from '@/components/view/theme-context-store.client';
 
 export class ThemeHooks {

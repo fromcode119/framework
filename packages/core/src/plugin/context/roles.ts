@@ -1,5 +1,5 @@
 import { NamingStrategy } from '@fromcode119/database';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMembership } from '@core/tenant/tenant-membership';
 import { TenantMode } from '@core/tenant/tenant-mode';

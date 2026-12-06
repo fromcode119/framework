@@ -1,4 +1,4 @@
-import type http from 'http';
+import http from 'http';
 
 /**
  * Stops the api the way a rolling deploy needs it stopped: finish what was asked, then go.

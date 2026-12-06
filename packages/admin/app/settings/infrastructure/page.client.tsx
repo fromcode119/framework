@@ -1,6 +1,6 @@
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';
 import { Loader } from '@/components/ui/view/loader.client';

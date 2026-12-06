@@ -1,7 +1,7 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
-import type { PluginManager } from '@fromcode119/core';
-import type { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import { PluginManager } from '@fromcode119/core';
+import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /**

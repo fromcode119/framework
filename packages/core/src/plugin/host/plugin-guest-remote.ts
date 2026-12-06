@@ -4,7 +4,7 @@ import { AsyncLocalStorage } from 'async_hooks';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { CopyOnChange } from '@core/plugin/host/copy-on-change';
 import { PluginJsonRows } from '@core/plugin/host/plugin-json-rows';
-import type { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
+import { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';
 
 /**

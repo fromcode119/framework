@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { ThemeRuntimeContext } from '@react/theme-runtime/theme-runtime-context';
-import type { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
-import type { IThemeProviderValues } from '@react/theme-runtime/interfaces/theme-provider-values.interface';
+import { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
+import { IThemeProviderValues } from '@react/theme-runtime/interfaces/theme-provider-values.interface';
 
 /** Publishes the theme runtime, rebuilt only when one of its inputs changes so consumers do not re-render for nothing. */
 export class ThemeProviderView extends Reactor {

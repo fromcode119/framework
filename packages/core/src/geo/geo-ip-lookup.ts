@@ -2,7 +2,7 @@ import fs from 'fs';
 import { Reader } from 'mmdb-lib';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
 import { GeoDatabaseStore } from '@core/geo/geo-database-store';
-import type { IGeoLocation } from '@core/geo/interfaces/geo-location.interface';
+import { IGeoLocation } from '@core/geo/interfaces/geo-location.interface';
 
 /**
  * Looks an address up in the installed database — `context.geo.lookup` for plugins.

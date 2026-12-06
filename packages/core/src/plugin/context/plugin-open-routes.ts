@@ -1,4 +1,4 @@
-import type { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
+import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
 import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
 import { ApiPathUtils } from '@core/api/api-path-utils';
 

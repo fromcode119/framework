@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { IMenuItem, ISecondaryPanelState } from '@fromcode119/react';
+import { IMenuItem, ISecondaryPanelState } from '@fromcode119/react';
 import { SecondarySidebarContextResolver } from '@/app/services/secondary-sidebar-context-resolver';
 
 describe('SecondarySidebarContextResolver', () => {

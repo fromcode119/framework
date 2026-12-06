@@ -1,4 +1,4 @@
-import type { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
+import { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
 
 /** A circle: sites that share one account and one sign-in. */
 export class SiteCircle {

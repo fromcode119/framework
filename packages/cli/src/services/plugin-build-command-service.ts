@@ -4,7 +4,7 @@ import path from 'path';
 import { PluginPackageLayout } from '@fromcode119/core';
 // TYPE-only: erased at compile time, so importing it does not eagerly pull the whole
 // extension-builder graph into every CLI invocation — same reasoning as ExtensionBuildCommandService.
-import type { BuildStepResult as BuildStepResultType, ExtensionBuildPipeline as ExtensionBuildPipelineType } from '@fromcode119/extension-builder';
+import { BuildStepResult as BuildStepResultType, ExtensionBuildPipeline as ExtensionBuildPipelineType } from '@fromcode119/extension-builder';
 import { CliUtils } from '@cli/utils';
 
 /**

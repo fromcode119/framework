@@ -1,6 +1,6 @@
-import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { PureReactor, prop, state, ref, bound, Platform } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Button } from '@/components/ui/view/button.client';
 import { Dialog } from '@/components/ui/view/dialog.client';
@@ -9,7 +9,7 @@ import { ScanCodeList } from '@/components/ui/view/scan-code-list.client';
 import { ScanPhotoButton } from '@/components/ui/view/scan-photo-button.client';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IScanControls } from '@/components/ui/interfaces/scan-controls.interface';
+import { IScanControls } from '@/components/ui/interfaces/scan-controls.interface';
 
 /**
  * Reads a barcode or a QR code with the device's camera and hands back the text in it.

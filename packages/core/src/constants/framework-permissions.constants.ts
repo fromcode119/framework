@@ -1,4 +1,4 @@
-import type { IPermissionDefinition } from '@core/interfaces/permission-definition.interface';
+import { IPermissionDefinition } from '@core/interfaces/permission-definition.interface';
 import { PermissionNames } from '@core/utils/permission-names';
 
 /**

@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { OopGuard } from './oop-guard';
 import { ReactNativePackage } from './react-native-package';
 import { ExpoRouterRoute } from './expo-router-route';
+import { ValueImportReader } from '../value-import-reader';
 
 /**
  * Reads every source file in one package and fills that package's violation buckets.
@@ -19,6 +20,14 @@ import { ExpoRouterRoute } from './expo-router-route';
  * returning, because the caller owns that map and also reads it for the areas.
  */
 export class OopGuardFileScanner {
+  private static readonly REACT_SPECIFIER = /^react(?:-dom)?(?:\/|$)/;
+
+  /** Does the file use something it imports from React as a value — the only way React reaches it? */
+  private static usesReactValue(file: string, src: string): boolean {
+    const source = ValueImportReader.parse(file, src);
+    return ValueImportReader.valueImports(source, (specifier) => OopGuardFileScanner.REACT_SPECIFIER.test(specifier)).length > 0;
+  }
+
   /**
    * `implementedNames` is every interface some class names in an `implements` clause, collected by the
    * caller across BOTH trees first. It has to be tree-wide: an interface implemented in one package and
@@ -71,7 +80,7 @@ export class OopGuardFileScanner {
         // the screen and nothing generates it, so that one function is its contract, as a Next route's is.
         const isExpoRouterRoute = isNativePackage && ExpoRouterRoute.is(file);
         if (!isNativePackage) {
-          if (OopGuardPatterns.REACT_IMPORT.test(src) && !isKeyedFragmentOnly) found.push(`${rel}: non-type import from 'react'`);
+          if (OopGuardPatterns.REACT_IMPORT.test(src) && !isKeyedFragmentOnly && OopGuardFileScanner.usesReactValue(file, src)) found.push(`${rel}: value import from 'react'`);
           if (OopGuardPatterns.BUILTIN_HOOK.test(src)) found.push(`${rel}: React hook call`);
           else if (file.endsWith('.tsx') && OopGuardPatterns.CUSTOM_HOOK.test(src)) found.push(`${rel}: custom hook invocation (use<X>())`);
           if (OopGuardPatterns.RAW_REACT.test(src)) found.push(`${rel}: raw React escape hatch (createElement/forwardRef/createContext/memo/…)`);

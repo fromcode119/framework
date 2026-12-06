@@ -1,5 +1,5 @@
 import { AdminAppearanceConstants } from '@/lib/appearance/constants/admin-appearance.constants';
-import type { IAdminAppearanceResolutionInput } from '@/lib/appearance/interfaces/admin-appearance-resolution-input.interface';
+import { IAdminAppearanceResolutionInput } from '@/lib/appearance/interfaces/admin-appearance-resolution-input.interface';
 
 /**
  * Pure resolver that picks the active admin appearance id. Precedence: tenant override → deployment

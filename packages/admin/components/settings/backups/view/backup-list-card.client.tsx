@@ -1,5 +1,5 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Badge } from '@/components/ui/view/badge.client';
@@ -12,10 +12,10 @@ import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
-import type { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
-import type { IBackupDownloadProgressView } from '@/components/settings/backups/interfaces/backup-download-progress-view.interface';
-import type { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
+import { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
+import { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
+import { IBackupDownloadProgressView } from '@/components/settings/backups/interfaces/backup-download-progress-view.interface';
+import { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
 import { SystemBackupPageUtils } from '@/components/settings/backups/system-backup-page-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

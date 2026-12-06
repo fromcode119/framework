@@ -1,4 +1,4 @@
-import type { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
+import { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class PluginBatchUpdateWaitService {

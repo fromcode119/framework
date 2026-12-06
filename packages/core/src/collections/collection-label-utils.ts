@@ -1,4 +1,4 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 
 /**
  * The one place a collection's human label is derived. A plugin author names a collection with

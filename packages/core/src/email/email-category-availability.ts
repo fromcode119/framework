@@ -1,4 +1,4 @@
-import type { IEmailCategory } from '@core/email/interfaces/email-category.interface';
+import { IEmailCategory } from '@core/email/interfaces/email-category.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PluginConfigValueService } from '@core/plugin/services/settings/plugin-config-value-service';
 

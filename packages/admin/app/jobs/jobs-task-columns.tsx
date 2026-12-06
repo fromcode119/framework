@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { RelativeTimeFormatter } from '@/lib/relative-time-formatter';
 import { JobScheduleText } from '@/app/jobs/job-schedule-text';

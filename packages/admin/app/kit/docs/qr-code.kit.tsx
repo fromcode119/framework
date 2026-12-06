@@ -1,6 +1,6 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { QrCode } from '@/components/ui/view/qr-code.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** QrCode: a value drawn as a QR code, on screen or on a printed label. */
 export class QrCodeKit {

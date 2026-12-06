@@ -3,7 +3,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { ProgressTabs } from '@/components/ui/view/progress-tabs.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class TabsKit {
   private static tabs(props: Record<string, any>, initial: string): any {

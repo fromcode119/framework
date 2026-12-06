@@ -1,4 +1,4 @@
-import type { ISettingsTabGroup } from '@fromcode119/core/client';
+import { ISettingsTabGroup } from '@fromcode119/core/client';
 
 /**
  * How a plugin's settings tabs sort into the page's tabs when the plugin groups them (`schema.groups`,

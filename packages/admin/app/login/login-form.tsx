@@ -1,5 +1,5 @@
 import { TwoFactorMethod } from '@fromcode119/core/client';
-import type { FormEvent, ReactNode } from 'react';
+import { FormEvent, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
 import { LoginField } from '@/app/login/login-field';
@@ -8,7 +8,7 @@ import { LoginFieldType } from '@/app/login/enums/login-field-type.enum';
 import { LoginNoticeTone } from '@/app/login/enums/login-notice-tone.enum';
 import { LoginOtpInput } from '@/app/login/login-otp-input';
 import { LoginSubmit } from '@/app/login/login-submit';
-import type { ILoginFieldErrors } from '@/app/login/interfaces/login-field-errors.interface';
+import { ILoginFieldErrors } from '@/app/login/interfaces/login-field-errors.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

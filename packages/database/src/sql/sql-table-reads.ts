@@ -1,4 +1,4 @@
-import type { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
+import { ITableReadParts } from '@database/interfaces/table-read-parts.interface';
 import { Sql } from '@database/sql/sql';
 import { SqlColumn } from '@database/sql/sql-column';
 import { SqlRenderer } from '@database/sql/sql-renderer';

@@ -1,5 +1,5 @@
 
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 
 export interface IAssistantSession {
   id: string;

@@ -1,5 +1,5 @@
-import type { ThemeMode } from '@fromcode119/core/client';
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { ThemeMode } from '@fromcode119/core/client';
+import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { Input } from '@/components/ui/view/input.client';

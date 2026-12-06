@@ -1,4 +1,4 @@
-import type { IForeignKeyReference } from '@database/interfaces/foreign-key-reference.interface';
+import { IForeignKeyReference } from '@database/interfaces/foreign-key-reference.interface';
 
 /**
  * What the database itself says about its own tables.

@@ -1,9 +1,9 @@
 import { PluginDefaultPageContractResolutionStatus } from '@core/default-page-contract/enums/plugin-default-page-contract-resolution-status.enum';
 import { PluginDefaultPageContractSiteStateMatch } from '@core/default-page-contract/enums/plugin-default-page-contract-site-state-match.enum';
 import { PluginDefaultPageContractResolutionSource } from '@core/default-page-contract/enums/plugin-default-page-contract-resolution-source.enum';
-import type { IPluginDefaultPageContractResolutionInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-resolution-input.interface';
-import type { IPluginDefaultPageContractSiteStateEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-site-state-entry.interface';
-import type { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
+import { IPluginDefaultPageContractResolutionInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-resolution-input.interface';
+import { IPluginDefaultPageContractSiteStateEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-site-state-entry.interface';
+import { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
 
 /**
  * Derives the site-state-driven status/prerequisite/reason fields for a single resolved

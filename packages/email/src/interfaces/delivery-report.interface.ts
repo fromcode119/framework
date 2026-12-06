@@ -1,4 +1,4 @@
-import type { IDeliveryReportRecipient } from '@email/interfaces/delivery-report-recipient.interface';
+import { IDeliveryReportRecipient } from '@email/interfaces/delivery-report-recipient.interface';
 
 /**
  * What a bounce or complaint message says about mail the platform sent: which message (its

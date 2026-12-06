@@ -1,7 +1,7 @@
-import type { ISettingsTab } from '@core/interfaces/settings-tab.interface';
-import type { ISettingsTabGroup } from '@core/interfaces/settings-tab-group.interface';
-import type { ISettingsSection } from '@core/interfaces/settings-section.interface';
-import type { IPluginSettingsField } from '@core/plugin/interfaces/plugin-settings-field.interface';
+import { ISettingsTab } from '@core/interfaces/settings-tab.interface';
+import { ISettingsTabGroup } from '@core/interfaces/settings-tab-group.interface';
+import { ISettingsSection } from '@core/interfaces/settings-section.interface';
+import { IPluginSettingsField } from '@core/plugin/interfaces/plugin-settings-field.interface';
 
 export interface IPluginSettingsSchema {
   fields: IPluginSettingsField[];

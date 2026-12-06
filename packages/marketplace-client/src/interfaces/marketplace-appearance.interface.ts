@@ -1,5 +1,5 @@
 
-import type { Screenshot } from '@marketplace-client/screenshot';
+import { Screenshot } from '@marketplace-client/screenshot';
 
 export interface IMarketplaceAppearance {
   slug: string;

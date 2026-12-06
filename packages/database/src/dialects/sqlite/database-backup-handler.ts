@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import type { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
-import type { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
+import { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
+import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
 
 export class SqliteDatabaseBackupHandler implements IDatabaseBackupHandler {
   readonly dialect = 'sqlite';

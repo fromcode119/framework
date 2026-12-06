@@ -1,6 +1,6 @@
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { IMenuItem } from '@react/interfaces/menu-item.interface';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 
 /**
  * What `PluginsProviderInternal.read()` hands to `present()` — only the values the provider TREE

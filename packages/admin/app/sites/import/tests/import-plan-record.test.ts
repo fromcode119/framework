@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ImportPlanRecord } from '@/app/sites/import/import-plan-record';
 import { ImportPlanOutcome } from '@/app/sites/import/enums/import-plan-outcome.enum';
-import type { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
+import { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
 
 /**
  * The one derivation the whole panel reads from, so a count and a sentence can never disagree.

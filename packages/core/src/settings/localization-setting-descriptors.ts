@@ -1,6 +1,6 @@
 import { SettingScope } from '@core/settings/enums/setting-scope.enum';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
+import { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
 
 /**
  * The Localization rows of {@link SystemSettingDescriptors}: locales, the default language per surface,

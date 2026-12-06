@@ -1,7 +1,7 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { MediaPageController } from '@/app/media/media-page-controller';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
 
 /** API traffic for sharing files from the Media library. */
 export class MediaShareController {

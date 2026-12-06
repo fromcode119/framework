@@ -1,5 +1,5 @@
-import type { Pool } from 'pg';
-import type { IDatabasePoolSnapshot } from '@database/interfaces/database-pool-snapshot.interface';
+import { Pool } from 'pg';
+import { IDatabasePoolSnapshot } from '@database/interfaces/database-pool-snapshot.interface';
 import { PlatformPool } from '@database/tenant/platform-pool';
 
 /**

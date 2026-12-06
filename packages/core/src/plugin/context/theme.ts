@@ -1,5 +1,5 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 export class ThemeContextProxy {
   static createThemeProxy(plugin: ILoadedPlugin, manager: IPluginManagerInterface) {

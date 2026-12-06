@@ -1,7 +1,7 @@
-import type { PluginIsolationSettings } from '@core/plugin/host/plugin-isolation-settings';
-import type { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
-import type { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
-import type { IRequestStore } from '@core/context/interfaces/request-store.interface';
+import { PluginIsolationSettings } from '@core/plugin/host/plugin-isolation-settings';
+import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
+import { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
+import { IRequestStore } from '@core/context/interfaces/request-store.interface';
 import { PluginHostState } from '@core/plugin/host/plugin-host-state';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
@@ -9,12 +9,12 @@ import { PluginInvocationKind } from '@core/plugin/host/enums/plugin-invocation-
 import { LogLevel } from '@core/enums/log-level.enum';
 import { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
 import { PluginHostRuntimeReader } from '@core/plugin/host/runtime/plugin-host-runtime-reader';
-import type { IPluginHostRuntime } from '@core/plugin/host/runtime/interfaces/plugin-host-runtime.interface';
+import { IPluginHostRuntime } from '@core/plugin/host/runtime/interfaces/plugin-host-runtime.interface';
 import { PluginGuestRegistrationKind } from '@core/plugin/host/enums/plugin-guest-registration-kind.enum';
 import { PluginGuestRegistrar } from '@core/plugin/host/registrations/plugin-guest-registrar';
 import { PluginSiteDataContext } from '@core/plugin/tenant/plugin-site-data-context';
 import { PluginSiteDataReplay } from '@core/plugin/tenant/plugin-site-data-replay';
-import type { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
+import { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
 import { PluginHostPeerSnapshot } from '@core/plugin/host/plugin-host-peer-snapshot';
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';

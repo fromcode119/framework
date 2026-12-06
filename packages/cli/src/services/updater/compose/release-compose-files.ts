@@ -1,6 +1,6 @@
 import { ComposeStack } from '@cli/services/deploy/compose-stack';
 import { TarArchiveReader } from '@cli/services/updater/compose/tar-archive-reader';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
 
 /**
  * The deployment folder a release ships, read out of its own api image.

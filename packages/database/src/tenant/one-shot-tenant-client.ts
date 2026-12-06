@@ -1,7 +1,7 @@
-import type { PoolClient } from 'pg';
+import { PoolClient } from 'pg';
 import { PostgresTenantSession } from '@database/dialects/postgres/tenant/tenant-session';
 import { PlatformPool } from '@database/tenant/platform-pool';
-import type { TenantScopeStore } from '@database/tenant/tenant-scope-store';
+import { TenantScopeStore } from '@database/tenant/tenant-scope-store';
 
 /**
  * The client a CLOSED scope hands to a late statement.

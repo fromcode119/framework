@@ -1,9 +1,9 @@
-import type { RestoreTargetScope } from '@/components/settings/backups/enums/restore-target-scope.enum';
+import { RestoreTargetScope } from '@/components/settings/backups/enums/restore-target-scope.enum';
 import { BackupPreset } from '@/components/settings/backups/enums/backup-preset.enum';
 import { BackupSectionKey } from '@fromcode119/core';
-import type { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
-import type { ISystemBackupHookState } from '@/components/settings/backups/interfaces/system-backup-hook-state.interface';
-import type { IRestoreDialogState } from '@/components/settings/backups/interfaces/restore-dialog-state.interface';
+import { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
+import { ISystemBackupHookState } from '@/components/settings/backups/interfaces/system-backup-hook-state.interface';
+import { IRestoreDialogState } from '@/components/settings/backups/interfaces/restore-dialog-state.interface';
 
 export interface IBackupsPageControllerState {
   backupState: ISystemBackupHookState;

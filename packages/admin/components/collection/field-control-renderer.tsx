@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
@@ -22,7 +22,7 @@ import { ReadOnlyFieldValue } from '@/components/collection/view/read-only-field
 import { FieldTextInput } from '@/components/collection/field-text-input';
 import { FieldTextualControl } from '@/components/collection/field-textual-control';
 import { TextualFieldKind } from '@/components/collection/enums/textual-field-kind.enum';
-import type { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
+import { ICollectionField } from '@/components/collection/interfaces/collection-field.interface';
 
 export class FieldControlRenderer extends PureReactor {
   @prop declare field: ICollectionField;

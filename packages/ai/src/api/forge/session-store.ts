@@ -1,7 +1,7 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@fromcode119/core/client';
-import type { IAssistantHistoryEntry } from '@ai/api/forge/interfaces/assistant-history-entry.interface';
+import { IAssistantHistoryEntry } from '@ai/api/forge/interfaces/assistant-history-entry.interface';
 
 export class AssistantSessionStore {
   constructor(

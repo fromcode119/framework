@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
-import type { IModuleExport } from './interfaces/module-export.interface';
+import { IModuleExport } from './interfaces/module-export.interface';
 
 /**
  * Every top-level export a `.ts`/`.tsx` file declares, read from the TypeScript AST rather than a

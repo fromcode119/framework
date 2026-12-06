@@ -1,5 +1,5 @@
 import { SystemApiPaths } from '@fromcode119/core/client';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 
 export class ContextProviderStateService {
   static readonly inFlightGetRequests = new Map<string, Promise<any>>();

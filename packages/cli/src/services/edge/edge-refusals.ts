@@ -1,4 +1,4 @@
-import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
+import { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
 
 /**
  * Connections refused by the rules: counted per address and reported to the rule source every

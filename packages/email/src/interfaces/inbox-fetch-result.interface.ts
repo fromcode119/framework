@@ -1,4 +1,4 @@
-import type { IInboundMessage } from '@email/interfaces/inbound-message.interface';
+import { IInboundMessage } from '@email/interfaces/inbound-message.interface';
 
 /**
  * What a read found. `uidValidity` changes when the server renumbers the folder; a caller that stored a

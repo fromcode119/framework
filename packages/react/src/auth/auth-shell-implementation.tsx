@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
 import { LocalPathUtils, RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
@@ -8,8 +8,8 @@ import { AuthForgotForm } from '@react/auth/auth-forgot-form';
 import { AuthResetForm } from '@react/auth/auth-reset-form';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
-import type { IAuthShellProps } from '@react/auth/interfaces/auth-shell-props.interface';
-import type { IAuthShellState } from '@react/auth/interfaces/auth-shell-state.interface';
+import { IAuthShellProps } from '@react/auth/interfaces/auth-shell-props.interface';
+import { IAuthShellState } from '@react/auth/interfaces/auth-shell-state.interface';
 import { AuthShell } from '@react/auth/auth-shell';
 import { AuthTranslations } from '@react/auth/auth-translations';
 

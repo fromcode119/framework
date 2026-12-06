@@ -1,4 +1,4 @@
-import type { EmailCategoryAudience } from '@core/email/enums/email-category-audience.enum';
+import { EmailCategoryAudience } from '@core/email/enums/email-category-audience.enum';
 
 /**
  * One opt-outable email stream, as declared by the plugin that sends it.

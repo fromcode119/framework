@@ -1,4 +1,4 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * A plugin that used a capability it does not declare while it was starting does not start — even when

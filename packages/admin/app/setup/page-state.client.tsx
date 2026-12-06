@@ -4,9 +4,9 @@ import { AdminDictionary } from '@/lib/i18n/admin-dictionary';
 import { SetupStep } from '@/app/setup/enums/setup-step.enum';
 import { LocalizationUtils, SetupPhase } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { ISetupDatabaseOptions } from '@/app/setup/interfaces/setup-database-options.interface';
-import type { ISetupDatabaseServer } from '@/app/setup/interfaces/setup-database-server.interface';
-import type { ISetupAccountErrors } from '@/app/setup/interfaces/setup-account-errors.interface';
+import { ISetupDatabaseOptions } from '@/app/setup/interfaces/setup-database-options.interface';
+import { ISetupDatabaseServer } from '@/app/setup/interfaces/setup-database-server.interface';
+import { ISetupAccountErrors } from '@/app/setup/interfaces/setup-account-errors.interface';
 import { SetupAccountValidation } from '@/app/setup/setup-account-validation';
 
 /**

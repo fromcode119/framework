@@ -1,7 +1,7 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { ILoadedPlugin, ISettingsTabGroup } from '@fromcode119/core/client';
-import type { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
+import { ILoadedPlugin, ISettingsTabGroup } from '@fromcode119/core/client';
+import { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
 import { LoadedPluginHydration, SystemConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
@@ -10,10 +10,10 @@ import { AdminSystemSettingsClient } from '@/lib/settings/admin-system-settings-
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
 import { PluginDetailTab } from '@/app/plugins/[slug]/enums/plugin-detail-tab.enum';
-import type { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
-import type { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
-import type { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
-import type { IPluginRuntimeResponse } from '@/app/plugins/[slug]/interfaces/plugin-runtime-response.interface';
+import { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
+import { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
+import { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
+import { IPluginRuntimeResponse } from '@/app/plugins/[slug]/interfaces/plugin-runtime-response.interface';
 
 export class PluginDetailPageService {
   /**

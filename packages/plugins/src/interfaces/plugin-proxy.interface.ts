@@ -1,4 +1,4 @@
-import type { ICollectionQueryBuilder } from '@plugins/interfaces/collection-query-builder.interface';
+import { ICollectionQueryBuilder } from '@plugins/interfaces/collection-query-builder.interface';
 
 export interface IPluginProxy {
   slug: string;

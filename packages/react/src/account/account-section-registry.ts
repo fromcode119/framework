@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AccountSection } from '@react/account/account-section';
 import { AccountOverviewPanel } from '@react/account/overview-panel';
 import { AccountProfilePanel } from '@react/account/profile-panel';
@@ -8,7 +8,7 @@ import { AccountTwoFactorPanel } from '@react/account/two-factor-panel';
 import { AccountEmailPreferencesPanel } from '@react/account/email-preferences-panel';
 import { AccountFilesPanel } from '@react/account/files-panel';
 import { AccountPushNotificationsPanel } from '@react/account/push-notifications-panel';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { PluginUsageTracker } from '@react/plugin-usage-tracker';
 import { SystemConstants } from '@fromcode119/core/client';
 

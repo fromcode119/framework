@@ -2,7 +2,7 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { MetaContextProxy } from '@core/plugin/context/meta';
 import { SigningSecretService } from '@core/security/signing-secret-service';
 import { TenantMode } from '@core/tenant/tenant-mode';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * A short-lived address for one stored file, whatever space it lives in (`context.media.signedUrl`).

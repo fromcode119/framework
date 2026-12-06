@@ -1,5 +1,5 @@
 import { ScheduleType } from '@scheduler/enums/schedule-type.enum';
-import type { ISchedulerTaskHandler } from '@scheduler/interfaces/scheduler-task-handler.interface';
+import { ISchedulerTaskHandler } from '@scheduler/interfaces/scheduler-task-handler.interface';
 
 export interface ISchedulerTask {
   name: string;

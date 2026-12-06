@@ -1,6 +1,6 @@
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { Request, Response } from 'express';
-import type { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
+import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { CoercionUtils } from '@fromcode119/core';
 
 /** Handles the continueAssistantSession endpoint logic. */

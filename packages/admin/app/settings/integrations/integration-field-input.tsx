@@ -2,7 +2,7 @@ import { Hint } from '@/components/ui/view/hint.client';
 import { Label } from '@/components/ui/view/label.client';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { IntegrationFieldType } from '@/app/settings/integrations/enums/integration-field-type.enum';
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 
 import { PureReactor, prop, bound, state } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
@@ -12,9 +12,9 @@ import { Switch } from '@/components/ui/view/switch.client';
 import { FileDropzone } from '@/components/ui/view/file-dropzone.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { IntegrationsPageUtils } from '@/app/settings/integrations/integrations-page-utils';
-import type { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
-import type { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
+import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class IntegrationFieldInput extends PureReactor {

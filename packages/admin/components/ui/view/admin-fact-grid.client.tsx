@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
+import { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
 
 /**
  * Values that were RECORDED rather than entered, as the label / value rows a saved record's card lists

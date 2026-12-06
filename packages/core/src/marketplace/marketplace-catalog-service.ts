@@ -1,5 +1,5 @@
 import { Logger } from '@core/logging';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { DiscoveryService } from '@core/plugin/services/installation/discovery-service';
 import { MarketplaceClient, MarketplacePlugin } from '@fromcode119/marketplace-client';
 import { MarketplaceUrlService } from '@fromcode119/marketplace-client';
@@ -8,7 +8,7 @@ import path from 'path';
 import os from 'os';
 import fs from 'fs';
 import { pipeline } from 'stream/promises';
-import type { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
+import { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { CoreServices } from '@core/services/core-services';
 import { CatalogEntry } from '@core/marketplace/contributions/catalog-entry';

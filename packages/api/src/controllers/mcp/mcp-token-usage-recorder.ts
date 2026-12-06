@@ -1,4 +1,4 @@
-import type { Logger } from '@fromcode119/core';
+import { Logger } from '@fromcode119/core';
 import { McpTokenRecord } from '@api/controllers/mcp/mcp-token-record';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 

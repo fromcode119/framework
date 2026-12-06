@@ -3,7 +3,7 @@ import { DeclaredIndexEnsurer } from '@core/database/declared-index-ensurer';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { EntitySchemaPlanService } from '@core/database/entity-schema-plan-service';
 import { SchemaManager } from '@core/database/schema-manager';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 
 const collection: ICollection = {
   slug: 'fcp_sample_progress',

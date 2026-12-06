@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { PluginRegistry } from '@fromcode119/plugins';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { TenantColumnReference } from '@core/tenant/provisioning/tenant-column-reference';
 import { TenantTableCatalog } from '@core/tenant/provisioning/tenant-table-catalog';
 import { TenantTableDescriptor } from '@core/tenant/provisioning/tenant-table-descriptor';

@@ -1,4 +1,4 @@
-import type { IAggregateOptions } from '@fromcode119/database';
+import { IAggregateOptions } from '@fromcode119/database';
 export interface IDatabaseManager {
   readonly dialect: string;
   execute(query: any): Promise<any>;

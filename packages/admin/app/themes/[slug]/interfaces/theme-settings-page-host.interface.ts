@@ -1,5 +1,5 @@
-import type { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { NotificationType } from '@/components/enums/notification-type.enum';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
 
 /**
  * What `ThemeSettingsController` needs to drive `ThemeSettingsPage` — the async fetch/action half,

@@ -1,9 +1,9 @@
-import type { IPluginPlatformAbandonResult } from '@core/plugin/platform/interfaces/plugin-platform-abandon-result.interface';
-import type { IPluginPlatformClaimResult } from '@core/plugin/platform/interfaces/plugin-platform-claim-result.interface';
-import type { IPluginPlatformCompletion } from '@core/plugin/platform/interfaces/plugin-platform-completion.interface';
-import type { IPluginPlatformConnectOptions } from '@core/plugin/platform/interfaces/plugin-platform-connect-options.interface';
-import type { IPluginPlatformDeliveryResult } from '@core/plugin/platform/interfaces/plugin-platform-delivery-result.interface';
-import type { IPluginSettingsSchema } from '@core/plugin/interfaces/plugin-settings-schema.interface';
+import { IPluginPlatformAbandonResult } from '@core/plugin/platform/interfaces/plugin-platform-abandon-result.interface';
+import { IPluginPlatformClaimResult } from '@core/plugin/platform/interfaces/plugin-platform-claim-result.interface';
+import { IPluginPlatformCompletion } from '@core/plugin/platform/interfaces/plugin-platform-completion.interface';
+import { IPluginPlatformConnectOptions } from '@core/plugin/platform/interfaces/plugin-platform-connect-options.interface';
+import { IPluginPlatformDeliveryResult } from '@core/plugin/platform/interfaces/plugin-platform-delivery-result.interface';
+import { IPluginSettingsSchema } from '@core/plugin/interfaces/plugin-settings-schema.interface';
 
 /**
  * The `context.platform` surface of {@link PluginContext}: one plugin with a PLATFORM part that answers

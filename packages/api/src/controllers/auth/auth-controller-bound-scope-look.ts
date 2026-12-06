@@ -1,6 +1,6 @@
 import { AuthControllerLoginThrottle } from '@api/controllers/auth/auth-controller-login-throttle';
 import { AppearanceManager, AppPathConstants, Logger, SystemConstants, TenantKind } from '@fromcode119/core';
-import type { IAppearanceBrand } from '@fromcode119/core';
+import { IAppearanceBrand } from '@fromcode119/core';
 
 /** What the bound scope's console looks like — readable by every member who may enter it. */
 export class AuthControllerBoundScopeLook extends AuthControllerLoginThrottle {

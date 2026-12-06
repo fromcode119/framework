@@ -1,4 +1,4 @@
-import type { IField } from '@core/interfaces/field.interface';
+import { IField } from '@core/interfaces/field.interface';
 
 export interface IEntitySchemaColumnPlan {
   field: IField;

@@ -1,8 +1,8 @@
 import * as fs from 'fs';
 import { CoercionUtils } from '@fromcode119/core';
-import type { BuildSourceIdentity } from '@sources/sources/build-source-identity';
-import type { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
-import type { PackageBuilder } from '@sources/packaging/package-builder';
+import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
+import { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
+import { PackageBuilder } from '@sources/packaging/package-builder';
 import { GitCommitProvenance } from '@sources/providers/git/git-commit-provenance';
 import { BuildErrorRedactionService } from '@sources/packaging/build-error-redaction-service';
 

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { ProjectPaths } from '@core/config/paths';
 import { Logger } from '@core/logging';
-import type { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
+import { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
 
 /**
  * The list of erasures, kept in a FILE beside the database and not in it: restoring an older database

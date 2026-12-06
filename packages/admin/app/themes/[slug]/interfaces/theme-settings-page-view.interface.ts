@@ -1,5 +1,5 @@
-import type { ThemeMode } from '@fromcode119/core/client';
-import type { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
+import { ThemeMode } from '@fromcode119/core/client';
+import { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
 
 /**
  * The slice of `ThemeSettingsPage` its VIEW components read: the `@state` fields they render plus the

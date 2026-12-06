@@ -1,6 +1,6 @@
 import { Logger, UrlUtils } from '@fromcode119/core/client';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
-import type { IOpenAiConfig } from '@ai/gateways/interfaces/open-ai-config.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IOpenAiConfig } from '@ai/gateways/interfaces/open-ai-config.interface';
 
 export class OpenAiGateway {
   private static readonly logger = new Logger({ namespace: 'ai-openai' });

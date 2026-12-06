@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import type { IValidationOptions } from '@api/middlewares/validation/interfaces/validation-options.interface';
+import { IValidationOptions } from '@api/middlewares/validation/interfaces/validation-options.interface';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';
 
 export class ValidationMiddleware extends BaseMiddleware {

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';

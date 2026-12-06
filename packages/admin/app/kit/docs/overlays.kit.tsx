@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { Lightbox } from '@/components/ui/view/lightbox.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class OverlaysKit {
   /** A button that opens what `render` gives, and the way to close it. */

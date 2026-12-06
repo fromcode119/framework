@@ -1,5 +1,5 @@
-import type { QueueSettings } from '@queue/queue-settings';
-import type { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
+import { QueueSettings } from '@queue/queue-settings';
+import { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
 
 export interface IQueueAdapter {
   /** Take the operator's job policy. The in-memory adapter has nothing to do with it. */

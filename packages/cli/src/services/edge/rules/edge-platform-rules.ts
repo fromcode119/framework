@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { EdgeControlPaths, EdgeRuleSnapshot } from '@fromcode119/core';
 import { EdgeControlClient } from '@cli/services/edge/platform/edge-control-client';
-import type { EdgeIdentityStore } from '@cli/services/edge/platform/edge-identity-store';
-import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
+import { EdgeIdentityStore } from '@cli/services/edge/platform/edge-identity-store';
+import { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
 
 /**
  * `rules.source: fromcode` — the rules from the platform this edge joined, over its control channel.

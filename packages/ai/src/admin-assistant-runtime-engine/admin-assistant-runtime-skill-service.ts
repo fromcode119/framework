@@ -2,9 +2,9 @@ import { AssistantSkillRiskPolicy } from '@ai/admin-assistant-runtime/enums/assi
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-run-mode.enum';
 import { AssistantCopyUtils } from '@ai/assistant-copy';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import type { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
 
 export class AdminAssistantRuntimeSkillService {
   constructor(private readonly options: IAdminAssistantRuntimeOptions) {}

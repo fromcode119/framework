@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import type { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
+import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { CoercionUtils } from '@fromcode119/core';
 
 /** Handles the assistantModels endpoint logic. */

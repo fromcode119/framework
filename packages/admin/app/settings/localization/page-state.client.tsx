@@ -1,5 +1,5 @@
 import { MeasurementSystem } from '@fromcode119/core/client';
-import type { SetStateAction } from 'react';
+import { SetStateAction } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { LocalizationSettingsIo } from '@/app/settings/localization/localization-settings-io';

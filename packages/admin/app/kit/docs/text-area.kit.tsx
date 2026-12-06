@@ -1,7 +1,7 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class TextAreaKit {
   private static field(props: Record<string, any>, initial = ''): any {

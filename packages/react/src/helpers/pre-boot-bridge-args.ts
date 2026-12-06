@@ -1,6 +1,6 @@
-import type { IPreBootBridgeInputs } from '@react/interfaces/pre-boot-bridge-inputs.interface';
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
-import type { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
+import { IPreBootBridgeInputs } from '@react/interfaces/pre-boot-bridge-inputs.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
 import { RuntimeBridgeStaticRefs } from '@react/context/runtime-bridge-static-refs';
 import { PreBootApiBridge } from '@react/helpers/pre-boot-api-bridge';
 import { PreBootBridgeState } from '@react/helpers/pre-boot-bridge-state';

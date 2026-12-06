@@ -1,6 +1,6 @@
 import { PluginConsentSet, PluginInstalledVersionService } from '@fromcode119/core';
-import type { ILoadedPlugin } from '@fromcode119/core/interfaces/loaded-plugin.interface';
-import type { IPluginHealthEntryInput } from '@fromcode119/core/plugin/services/interfaces/plugin-health-entry-input.interface';
+import { ILoadedPlugin } from '@fromcode119/core/interfaces/loaded-plugin.interface';
+import { IPluginHealthEntryInput } from '@fromcode119/core/plugin/services/interfaces/plugin-health-entry-input.interface';
 
 /**
  * Turns a loaded plugin into the health report's input shape.

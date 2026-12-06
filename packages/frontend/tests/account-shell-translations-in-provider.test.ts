@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { createRoot, Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ClientType } from '@fromcode119/core/client';
 import { PluginApiRegistryStore } from '@fromcode119/react/context/plugin-api-registry-store';

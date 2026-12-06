@@ -1,5 +1,5 @@
 import { StorageFactory } from '@fromcode119/media';
-import type { IStorageDriver } from '@fromcode119/media';
+import { IStorageDriver } from '@fromcode119/media';
 import { ProjectPaths } from '@core/config/paths';
 import { Logger } from '@core/logging';
 

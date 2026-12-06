@@ -1,7 +1,7 @@
-import type { RuntimeIntentKind } from '@ai/admin-assistant-runtime/runtime/enums/runtime-intent-kind.enum';
-import type { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
-import type { IProviderCapabilities } from '@ai/admin-assistant-runtime/interfaces/provider-capabilities.interface';
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { RuntimeIntentKind } from '@ai/admin-assistant-runtime/runtime/enums/runtime-intent-kind.enum';
+import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
+import { IProviderCapabilities } from '@ai/admin-assistant-runtime/interfaces/provider-capabilities.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
 
 /**
  * What `ModelRouter` needs in order to pick a generation profile: the kind of request, how much context

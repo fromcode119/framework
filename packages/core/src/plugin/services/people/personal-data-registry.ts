@@ -2,8 +2,8 @@ import { Logger } from '@core/logging';
 import { RequestContextUtils } from '@core/context/request-context';
 import { PersonalDataStrategy } from '@core/plugin/services/people/enums/personal-data-strategy.enum';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
-import type { IPersonalDataRegisteredSource } from '@core/plugin/services/interfaces/personal-data-registered-source.interface';
-import type { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
+import { IPersonalDataRegisteredSource } from '@core/plugin/services/interfaces/personal-data-registered-source.interface';
+import { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
 
 /**
  * Who holds personal data on this platform.

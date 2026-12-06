@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { ClientType } from '@fromcode119/core/client';
 import { PluginContextRegistry } from '@react/plugin-context';
 import { PluginsProviderInternal } from '@react/context/view/plugins-provider-internal.client';
-import type { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
+import { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
 
 /**
  * Public entry point for the plugin runtime context.

@@ -1,6 +1,6 @@
-import type { IPluginDefaultPageContract } from '@core/default-page-contract/interfaces/plugin-default-page-contract.interface';
-import type { IPluginDefaultPageContractRegistration } from '@core/default-page-contract/interfaces/plugin-default-page-contract-registration.interface';
-import type { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
+import { IPluginDefaultPageContract } from '@core/default-page-contract/interfaces/plugin-default-page-contract.interface';
+import { IPluginDefaultPageContractRegistration } from '@core/default-page-contract/interfaces/plugin-default-page-contract-registration.interface';
+import { IRegisteredPluginDefaultPageContract } from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
 import { PluginDefaultPageContractDependency } from '@core/default-page-contract/enums/plugin-default-page-contract-dependency.enum';
 import { BaseService } from '@core/services/base-service';
 import { PluginDefaultPageContractKind } from '@core/default-page-contract/enums/plugin-default-page-contract-kind.enum';

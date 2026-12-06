@@ -4,7 +4,7 @@ import { NamingStrategy } from '@fromcode119/database';
 import { UserCollectionScopeGuard } from '@api/services/user-collection-scope-guard';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
 import { ArchiveCascadeSkip } from '@api/controllers/rest/enums/archive-cascade-skip.enum';
-import type { IArchiveCascadeOutcome } from '@api/controllers/rest/interfaces/archive-cascade-outcome.interface';
+import { IArchiveCascadeOutcome } from '@api/controllers/rest/interfaces/archive-cascade-outcome.interface';
 
 /**
  * Archive and Restore for a collection declaring `archive` (see `ICollectionArchive`).

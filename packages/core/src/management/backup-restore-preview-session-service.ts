@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from 'crypto';
 import { BackupOperationError } from '@core/management/backup-operation-error';
-import type { IRestorePreviewSession } from '@core/management/interfaces/restore-preview-session.interface';
-import type { RestoreTarget } from '@core/management/restore-target';
+import { IRestorePreviewSession } from '@core/management/interfaces/restore-preview-session.interface';
+import { RestoreTarget } from '@core/management/restore-target';
 
 export class BackupRestorePreviewSessionService {
   private static readonly SESSION_TTL_MS = 10 * 60 * 1000;

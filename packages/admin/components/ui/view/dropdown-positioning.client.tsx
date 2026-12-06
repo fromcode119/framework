@@ -1,11 +1,11 @@
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
-import type { IDropdownCoords } from '@/components/ui/interfaces/dropdown-coords.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownCoords } from '@/components/ui/interfaces/dropdown-coords.interface';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { DropdownDirection } from '@/components/ui/enums/dropdown-direction.enum';
 import { DropdownPlacement } from '@/components/ui/enums/dropdown-placement.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound, ref, watch } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 
 /**
  * Where an open dropdown menu is drawn, and what closes it.

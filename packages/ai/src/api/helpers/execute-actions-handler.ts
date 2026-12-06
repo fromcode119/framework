@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { TypeUtils } from '@fromcode119/core';
-import type { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
+import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { BatchState } from '@ai/components/enums/batch-state.enum';
 
 /** Handles the executeAssistantActions endpoint logic. */

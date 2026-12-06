@@ -1,5 +1,5 @@
 import { TenantBespokePolicies } from '@core/database/tenant-bespoke-policies';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 
 /**
  * Tables whose rows record what HAPPENED, rather than things an operator manages.

@@ -1,14 +1,14 @@
 import * as crypto from 'crypto';
 import { NamingStrategy } from '@fromcode119/database';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { MediaIngestBridge } from '@core/plugin/media-ingest-bridge';
 import { MediaFileRemoval } from '@core/media/media-file-removal';
-import type { IPluginMediaIngestInput } from '@core/plugin/interfaces/plugin-media-ingest-input.interface';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { IPluginMediaIngestInput } from '@core/plugin/interfaces/plugin-media-ingest-input.interface';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { MediaOverlayContext } from '@core/plugin/context/media-overlay';
 import { MediaSignedAddress } from '@core/plugin/context/media-signed-address';
-import type { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
+import { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
 
 export class MediaContextProxy {
   /** Never resolve more than this many ids in one statement, so one call cannot become an unbounded IN list. */

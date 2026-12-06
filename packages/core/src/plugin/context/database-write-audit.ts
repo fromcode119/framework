@@ -2,7 +2,7 @@ import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-nam
 import { NamingStrategy } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { SettingChangeInvalidators } from '@core/settings/setting-change-invalidators';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * Audits plugin `context.db` writes — one row per CALL, naming the target table (and, when the

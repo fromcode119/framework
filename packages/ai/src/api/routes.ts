@@ -3,7 +3,7 @@ import express from 'express';
 import { AssistantController } from '@ai/api/controller';
 import { AssistantMcpSourceService } from '@ai/api/forge/assistant-mcp-source-service';
 import { AssistantRouteConstants } from '@ai/api/constants/assistant-route.constants';
-import type { IAssistantRoutesContext } from '@ai/api/interfaces/assistant-routes-context.interface';
+import { IAssistantRoutesContext } from '@ai/api/interfaces/assistant-routes-context.interface';
 
 /**
  * Register Assistant API routes

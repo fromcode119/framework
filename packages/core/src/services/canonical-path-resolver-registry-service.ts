@@ -1,4 +1,4 @@
-import type { ICanonicalPathResolver } from '@core/services/interfaces/canonical-path-resolver.interface';
+import { ICanonicalPathResolver } from '@core/services/interfaces/canonical-path-resolver.interface';
 
 /**
  * Generic registry of canonical-path resolvers.

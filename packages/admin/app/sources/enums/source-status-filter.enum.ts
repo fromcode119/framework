@@ -1,5 +1,5 @@
 import { Enum } from '@fromcode119/react-class-components';
-import type { SourceRow } from '@/app/sources/source-row';
+import { SourceRow } from '@/app/sources/source-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The values of the Sources status filter, and which rows each one keeps. */

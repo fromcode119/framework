@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@core/interfaces/database-manager.interface';
+import { IDatabaseManager } from '@core/interfaces/database-manager.interface';
 
 /**
  * A plugin's `context.db`: the database manager surface, plus `stored`.

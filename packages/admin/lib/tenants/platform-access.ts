@@ -1,4 +1,4 @@
-import type { IUser } from '@/components/interfaces/user.interface';
+import { IUser } from '@/components/interfaces/user.interface';
 
 /**
  * May this admin act on the PLATFORM — the one container every site runs on?

@@ -1,6 +1,6 @@
-import type { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
-import type { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
-import type { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
+import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
+import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
+import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
 
 /**
  * One plugin's raw inputs to the health report.

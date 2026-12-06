@@ -1,5 +1,5 @@
 import { BrowserFileDownload, ClientType } from '@fromcode119/core/client';
-import type { IApiDownloadOptions } from '@fromcode119/core/client';
+import { IApiDownloadOptions } from '@fromcode119/core/client';
 
 /**
  * A file the api hands out, saved by the browser — sent as this surface's own requests are (its

@@ -1,4 +1,4 @@
-import type { PendingSave } from '@/lib/settings/pending-save';
+import { PendingSave } from '@/lib/settings/pending-save';
 
 /**
  * Every part of one settings page that has something unsaved, so the page saves with ONE bar.

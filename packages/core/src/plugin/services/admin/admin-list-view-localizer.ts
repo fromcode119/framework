@@ -1,4 +1,4 @@
-import type { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
+import { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
 
 /**
  * A collection list's views (`admin.list.views`) in the reader's language: each view's title and line

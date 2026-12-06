@@ -5,7 +5,7 @@ import { MembershipAccountScope } from '@core/tenant/accounts/membership-account
 import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { CircleAdmin } from '@core/tenant/circles/circle-admin';
 import { SiteCircleError } from '@core/tenant/circles/site-circle-error';
-import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 
 /**
  * Administrators of a whole circle: each is an administrator of every site in it, the ones added

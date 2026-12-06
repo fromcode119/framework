@@ -1,10 +1,10 @@
 import { createHash } from 'crypto';
-import type { IIndexCondition } from '@fromcode119/database';
-import type { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
+import { IIndexCondition } from '@fromcode119/database';
+import { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
 
 export class EntitySchemaPlanService {
   private static readonly IDENTIFIER_LIMIT = 63;

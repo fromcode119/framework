@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { Bridge, prop } from '@fromcode119/react-class-components';
 import { AuthProviderView } from '@/components/view/auth-provider-view.client';
-import type { IAuthContextBridgeValues } from '@/components/interfaces/auth-context-bridge-values.interface';
+import { IAuthContextBridgeValues } from '@/components/interfaces/auth-context-bridge-values.interface';
 
 /**
  * Hook→class bridge — reads the `useRouter()` hook and hands it to the hook-free

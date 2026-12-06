@@ -1,7 +1,7 @@
-import type { RequestHandler } from 'express';
-import type { HookManager } from '@fromcode119/core';
-import type { IExtensionInstaller } from '@sources/interfaces/extension-installer.interface';
-import type { ISitePackagePublisher } from '@sources/packaging/interfaces/site-package-publisher.interface';
+import { RequestHandler } from 'express';
+import { HookManager } from '@fromcode119/core';
+import { IExtensionInstaller } from '@sources/interfaces/extension-installer.interface';
+import { ISitePackagePublisher } from '@sources/packaging/interfaces/site-package-publisher.interface';
 
 /**
  * What Sources needs from the framework to run.

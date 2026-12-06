@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ImportPlanSummary } from '@/app/sites/import/import-plan-summary.client';
 import { ImportPlanRecord } from '@/app/sites/import/import-plan-record';
 import { ImportPlanOutcome } from '@/app/sites/import/enums/import-plan-outcome.enum';
-import type { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
+import { IImportPlanTable } from '@/app/sites/import/interfaces/import-plan-table.interface';
 
 /**
  * "You get" must count only rows that actually land. A non-SKIP table's `rows` count (from the

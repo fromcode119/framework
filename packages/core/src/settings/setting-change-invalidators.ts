@@ -1,5 +1,5 @@
 import { Logger } from '@core/logging';
-import type { ISettingWrite } from '@core/settings/interfaces/setting-write.interface';
+import { ISettingWrite } from '@core/settings/interfaces/setting-write.interface';
 
 /**
  * What a saved system setting must make each in-process cache forget.

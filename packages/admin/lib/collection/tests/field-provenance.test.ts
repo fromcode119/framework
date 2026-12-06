@@ -1,5 +1,5 @@
 import { FieldProvenance } from '@/lib/collection/field-provenance';
-import type { IFieldFallbackRule } from '@/lib/collection/interfaces/field-fallback-rule.interface';
+import { IFieldFallbackRule } from '@/lib/collection/interfaces/field-fallback-rule.interface';
 import { FieldProvenanceKind } from '@/lib/collection/enums/field-provenance-kind.enum';
 
 /**

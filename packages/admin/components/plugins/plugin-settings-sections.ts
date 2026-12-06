@@ -1,5 +1,5 @@
-import type { ISettingsSection } from '@fromcode119/core/client';
-import type { IPluginSettingsSectionCard } from '@/components/plugins/interfaces/plugin-settings-section-card.interface';
+import { ISettingsSection } from '@fromcode119/core/client';
+import { IPluginSettingsSectionCard } from '@/components/plugins/interfaces/plugin-settings-section-card.interface';
 
 
 /**

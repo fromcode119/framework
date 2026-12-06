@@ -1,5 +1,5 @@
-import type { IField } from '@core/interfaces/field.interface';
-import type { IJsonFieldReference } from '@core/interfaces/json-field-reference.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { IJsonFieldReference } from '@core/interfaces/json-field-reference.interface';
 
 /**
  * A field as a PLUGIN declares it, before the framework normalizes it.

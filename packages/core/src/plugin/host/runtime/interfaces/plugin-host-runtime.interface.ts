@@ -1,4 +1,4 @@
-import type { IPluginGuestRuntimeReport } from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
+import { IPluginGuestRuntimeReport } from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
 
 /** One isolated plugin's process as the api sees it, plus what the process reported about itself. */
 export interface IPluginHostRuntime {

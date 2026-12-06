@@ -5,7 +5,7 @@ import { HookManager } from '@core/hooks/hook-manager';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { WebSocketManager } from '@core/realtime/web-socket-manager';
-import type { IRealtimeSocketBinding } from '@core/realtime/interfaces/realtime-socket-binding.interface';
+import { IRealtimeSocketBinding } from '@core/realtime/interfaces/realtime-socket-binding.interface';
 
 /**
  * The live socket carries every collection write, whole rows included. Every connection used to join

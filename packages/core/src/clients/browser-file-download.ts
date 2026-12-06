@@ -1,4 +1,4 @@
-import type { IApiDownloadOptions } from '@core/clients/interfaces/api-download-options.interface';
+import { IApiDownloadOptions } from '@core/clients/interfaces/api-download-options.interface';
 
 /**
  * Saves a file the api answered with, in the browser, as it arrives.

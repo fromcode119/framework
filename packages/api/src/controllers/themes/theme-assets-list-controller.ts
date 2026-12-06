@@ -3,8 +3,8 @@ import fs from 'fs';
 import path from 'path';
 import { ThemeManager, Logger, ApiPathUtils } from '@fromcode119/core';
 import { ApiUrlUtils } from '@api/utils/url';
-import type { IThemeAssetEntry } from '@api/controllers/themes/interfaces/theme-asset-entry.interface';
-import type { IThemeAssetsListResponse } from '@api/controllers/themes/interfaces/theme-assets-list-response.interface';
+import { IThemeAssetEntry } from '@api/controllers/themes/interfaces/theme-asset-entry.interface';
+import { IThemeAssetsListResponse } from '@api/controllers/themes/interfaces/theme-assets-list-response.interface';
 
 export class ThemeAssetsListController {
   private static readonly IMAGE_MIME: Record<string, string> = {

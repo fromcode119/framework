@@ -1,4 +1,4 @@
-import type { IPluginReadRoute } from '@fromcode119/core';
+import { IPluginReadRoute } from '@fromcode119/core';
 import { Sql } from '@fromcode119/database';
 
 /**

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
 import { CollectionListMediaCellValue } from '@/components/collection/list/view/media-cell-value.client';

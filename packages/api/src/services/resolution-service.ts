@@ -1,12 +1,12 @@
 import { ProcessSignal, ProcessSignals, RequestServerTiming } from '@fromcode119/core';
-import { CoreServices, PluginManager, PluginTenantAccess, RequestContextUtils, type IResolvedPluginDefaultPageContract, ThemeManager, SystemConstants, type ICollection, PluginState } from '@fromcode119/core';
+import { CoreServices, PluginManager, PluginTenantAccess, RequestContextUtils, IResolvedPluginDefaultPageContract, ThemeManager, SystemConstants, ICollection, PluginState } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 import { ResolutionContractMatchService } from '@api/services/helpers/resolution-contract-match-service';
 import { ResolutionCacheService } from '@api/services/helpers/resolution-cache-service';
 import { ExactPageContractPresenter } from '@api/services/helpers/exact-page-contract-presenter';
 import { ResolutionCollectionScanService } from '@api/services/helpers/resolution-collection-scan-service';
-import type { IResolutionScanEntry } from '@api/services/helpers/interfaces/resolution-scan-entry.interface';
-import type { IPageDesign } from '@api/services/helpers/interfaces/page-design.interface';
+import { IResolutionScanEntry } from '@api/services/helpers/interfaces/resolution-scan-entry.interface';
+import { IPageDesign } from '@api/services/helpers/interfaces/page-design.interface';
 import { PageDesignLookupService } from '@api/services/helpers/page-design-lookup-service';
 import { CollectionAccessPolicyService } from '@api/services/collection-access-policy-service';
 import { CollectionReadRedaction } from '@api/services/collection-read-redaction';

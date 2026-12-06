@@ -1,7 +1,7 @@
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 
 /**
  * What {@link MediaPageActions} needs from the page-client to drive it, hook-free.

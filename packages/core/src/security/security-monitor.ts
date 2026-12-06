@@ -4,7 +4,7 @@ import { IDatabaseManager } from '@fromcode119/database';
 import { Logger } from '@core/logging';
 import { PluginManager } from '@core/plugin/plugin-manager';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { ISecurityEvent } from '@core/security/interfaces/security-event.interface';
+import { ISecurityEvent } from '@core/security/interfaces/security-event.interface';
 
 /**
  * SecurityMonitor analyzes audit logs for suspicious patterns

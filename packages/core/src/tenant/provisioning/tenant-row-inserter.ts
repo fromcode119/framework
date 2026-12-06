@@ -1,5 +1,5 @@
 import { TenantColumnSource } from '@core/tenant/provisioning/enums/tenant-column-source.enum';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantColumnReference } from '@core/tenant/provisioning/tenant-column-reference';
 import { TenantIdRemap } from '@core/tenant/provisioning/tenant-id-remap';

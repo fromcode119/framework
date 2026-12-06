@@ -1,5 +1,5 @@
-import type { Pool, PoolClient } from 'pg';
-import type { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
+import { Pool, PoolClient } from 'pg';
+import { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
 import { TenantConnectionScope } from '@database/tenant/tenant-connection-scope';
 
 /**

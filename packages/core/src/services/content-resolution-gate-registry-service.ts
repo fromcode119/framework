@@ -1,6 +1,6 @@
-import type { IContentResolutionGate } from '@core/services/interfaces/content-resolution-gate.interface';
-import type { IContentResolutionGateOptions } from '@core/services/interfaces/content-resolution-gate-options.interface';
-import type { ContentResolutionResult } from '@core/services/content-resolution-result';
+import { IContentResolutionGate } from '@core/services/interfaces/content-resolution-gate.interface';
+import { IContentResolutionGateOptions } from '@core/services/interfaces/content-resolution-gate-options.interface';
+import { ContentResolutionResult } from '@core/services/content-resolution-result';
 
 /**
  * Generic registry of content-resolution gates.

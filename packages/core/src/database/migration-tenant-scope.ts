@@ -1,4 +1,4 @@
-import type { IDatabaseManager, IMigrationTenantScope } from '@fromcode119/database';
+import { IDatabaseManager, IMigrationTenantScope } from '@fromcode119/database';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 

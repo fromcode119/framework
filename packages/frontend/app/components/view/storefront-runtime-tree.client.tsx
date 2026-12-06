@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { GlobalInitializer } from '@/app/components/view/global-initializer.client';
 import { RootProvider } from '@/app/components/view/root-provider.client';

@@ -1,6 +1,6 @@
 import { DependencyIssueType } from '@/components/ui/enums/dependency-issue-type.enum';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Button } from '@/components/ui/view/button.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';

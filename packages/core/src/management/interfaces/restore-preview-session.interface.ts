@@ -1,4 +1,4 @@
-import type { RestoreTarget } from '@core/management/restore-target';
+import { RestoreTarget } from '@core/management/restore-target';
 
 export interface IRestorePreviewSession {
   token: string;

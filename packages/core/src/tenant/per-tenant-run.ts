@@ -3,7 +3,7 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { SiteLocaleAccess } from '@core/i18n/site-locale-access';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
-import type { TenantRecord } from '@core/tenant/tenant-record';
+import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
  * Runs work once per tenant, for the paths that have no request to borrow a tenant from.

@@ -1,6 +1,6 @@
 import { PluginLoaderMountService } from '@/app/plugin-loader-mount-service';
 import { RuntimeImportMapReadiness } from '@fromcode119/core/client';
-import type { RuntimeModuleRef } from '@/app/runtime-module-ref';
+import { RuntimeModuleRef } from '@/app/runtime-module-ref';
 
 /**
  * Evaluates the theme bundle and every EAGER plugin bundle before the provider mounts, so their

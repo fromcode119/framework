@@ -1,5 +1,5 @@
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
-import type { IImportMapSources } from '@react/helpers/interfaces/import-map-sources.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { IImportMapSources } from '@react/helpers/interfaces/import-map-sources.interface';
 import { RuntimeConstants, RuntimeImportMapReadiness, RuntimeRegistryAccess } from '@fromcode119/core/client';
 import { LucideIconAssetUrl } from '@react/icons/lucide-icon-asset-url';
 

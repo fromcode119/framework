@@ -1,6 +1,6 @@
 import { InlineTip } from '@/components/ui/view/inline-tip.client';
 import { Text } from '@/components/ui/view/text.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

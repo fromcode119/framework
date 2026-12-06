@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ThemeHooks } from '@/components/view/use-theme.client';
 import { AuthHooks } from '@/components/view/use-auth.client';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
@@ -7,7 +7,7 @@ import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { Bridge } from '@fromcode119/react-class-components';
 import { BackupsPageControllerHooks } from '@/components/settings/backups/view/backups-page-controller.client';
 import { BackupsPageClientView } from '@/components/settings/backups/view/backups-page-client-view.client';
-import type { IBackupsPageBridgeValues } from '@/components/settings/backups/interfaces/backups-page-bridge-values.interface';
+import { IBackupsPageBridgeValues } from '@/components/settings/backups/interfaces/backups-page-bridge-values.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

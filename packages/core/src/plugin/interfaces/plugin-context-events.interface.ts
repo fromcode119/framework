@@ -1,5 +1,5 @@
-import type { IEventContract } from '@core/plugin/events/interfaces/event-contract.interface';
-import type { IOnceOutcome } from '@core/plugin/events/interfaces/once-outcome.interface';
+import { IEventContract } from '@core/plugin/events/interfaces/event-contract.interface';
+import { IOnceOutcome } from '@core/plugin/events/interfaces/once-outcome.interface';
 
 /**
  * Declared events and idempotent effects on the plugin context.

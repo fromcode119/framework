@@ -1,6 +1,6 @@
-import type { IAdminSecondaryPanelContext } from '@core/plugin/services/interfaces/admin-secondary-panel-context.interface';
-import type { IAdminSecondaryPanelNormalizedItem } from '@core/plugin/services/interfaces/admin-secondary-panel-normalized-item.interface';
-import type { IAdminSecondaryPanelPayload } from '@core/plugin/services/interfaces/admin-secondary-panel-payload.interface';
+import { IAdminSecondaryPanelContext } from '@core/plugin/services/interfaces/admin-secondary-panel-context.interface';
+import { IAdminSecondaryPanelNormalizedItem } from '@core/plugin/services/interfaces/admin-secondary-panel-normalized-item.interface';
+import { IAdminSecondaryPanelPayload } from '@core/plugin/services/interfaces/admin-secondary-panel-payload.interface';
 
 export class AdminSecondaryPanelResolver {
   resolve(items: IAdminSecondaryPanelNormalizedItem[], allowlistEntriesCount: number): IAdminSecondaryPanelPayload {

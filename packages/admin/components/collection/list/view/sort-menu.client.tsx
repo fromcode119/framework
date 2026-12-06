@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react';
 import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

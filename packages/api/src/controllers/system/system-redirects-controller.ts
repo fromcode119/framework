@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { SystemRedirectService } from '@fromcode119/core';
 
 /**

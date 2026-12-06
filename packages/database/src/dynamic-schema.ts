@@ -1,7 +1,7 @@
 import { SqlColumns } from '@database/sql/sql-columns';
 import { SqlTable } from '@database/sql/sql-table';
 
-import type { IDynamicTableOptions } from '@database/interfaces/dynamic-table-options.interface';
+import { IDynamicTableOptions } from '@database/interfaces/dynamic-table-options.interface';
 
 export class DynamicSchema {
   static createDynamicTable(options: IDynamicTableOptions) {

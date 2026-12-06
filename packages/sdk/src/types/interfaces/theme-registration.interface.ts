@@ -1,4 +1,4 @@
-import type { IThemeStyleVariant } from '@sdk/types/interfaces/theme-style-variant.interface';
+import { IThemeStyleVariant } from '@sdk/types/interfaces/theme-style-variant.interface';
 
 export interface IThemeRegistration {
   layouts?: Record<string, any>;

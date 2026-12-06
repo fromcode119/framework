@@ -1,8 +1,8 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { AdminLink } from '@/components/view/admin-link.client';
-import type { ButtonHTMLAttributes } from 'react';
-import type { ReactNode, Ref } from 'react';
+import { ButtonHTMLAttributes } from 'react';
+import { ReactNode, Ref } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
 export class Button extends PureReactor {

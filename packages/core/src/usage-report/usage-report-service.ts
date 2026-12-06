@@ -8,8 +8,8 @@ import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { UsageReportDefaults } from '@core/usage-report/usage-report-defaults';
-import type { IUsageReport } from '@core/usage-report/interfaces/usage-report.interface';
-import type { IUsageReportStatus } from '@core/usage-report/interfaces/usage-report-status.interface';
+import { IUsageReport } from '@core/usage-report/interfaces/usage-report.interface';
+import { IUsageReportStatus } from '@core/usage-report/interfaces/usage-report-status.interface';
 
 /**
  * The usage report: what it says, where it goes, and sending it.

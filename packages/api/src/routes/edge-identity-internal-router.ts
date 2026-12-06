@@ -1,6 +1,6 @@
 import express from 'express';
 import { AuditOutcome, CoercionUtils, EdgeIdentity, InternalServiceAuth, Logger, RouteConstants } from '@fromcode119/core';
-import type { IEdgeIssued } from '@fromcode119/core';
+import { IEdgeIssued } from '@fromcode119/core';
 
 /**
  * What the gateway forwards from its control channel, and its own certificate for it. Secret-only: an

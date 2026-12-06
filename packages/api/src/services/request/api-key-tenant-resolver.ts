@@ -1,5 +1,5 @@
 import { McpWirePaths } from '@fromcode119/mcp';
-import type { TenantRecord } from '@fromcode119/core';
+import { TenantRecord } from '@fromcode119/core';
 import { McpTokenLookupService } from '@api/controllers/mcp/mcp-token-lookup-service';
 import { McpTokenRecord } from '@api/controllers/mcp/mcp-token-record';
 import { ApiKeyRefusalReason } from '@api/services/request/enums/api-key-refusal-reason.enum';

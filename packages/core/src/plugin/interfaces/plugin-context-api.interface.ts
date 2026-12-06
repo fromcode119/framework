@@ -1,7 +1,7 @@
-import type { RequestHandler } from 'express';
-import type { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
-import type { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
-import type { IPluginHealthProbeResult } from '@core/plugin/interfaces/plugin-health-probe-result.interface';
+import { RequestHandler } from 'express';
+import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
+import { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
+import { IPluginHealthProbeResult } from '@core/plugin/interfaces/plugin-health-probe-result.interface';
 
 /**
  * The `context.api` surface of {@link PluginContext}.

@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { ChannelConsentStore, ConsentChannel, NotificationCategory, PersonNotifier, PhoneNumber, SystemConstants } from '@fromcode119/core';
 import { PhoneVerificationService } from '@api/services/phone-verification-service';
 

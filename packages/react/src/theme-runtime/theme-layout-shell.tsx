@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Bridge, prop } from '@fromcode119/react-class-components';
 import { ContextHooks } from '@react/context-hooks/context-hooks';
 import { PageStyleProvider } from '@react/page-style-provider';

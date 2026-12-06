@@ -1,6 +1,6 @@
 import React from 'react';
 import { ContextBridge } from '@react/context-bridge';
-import type { IBlockRendererLoader } from '@react/interfaces/block-renderer-loader.interface';
+import { IBlockRendererLoader } from '@react/interfaces/block-renderer-loader.interface';
 
 export class ThemeOverrideRegistrar {
   private static readonly BASE_PRIORITY = 11;

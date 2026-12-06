@@ -4,7 +4,7 @@ import { randomUUID } from 'crypto';
 import { S3Client, DeleteObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { Upload } from "@aws-sdk/lib-storage";
 import { IStorageDriver } from '@media/index';
-import type { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
+import { IStorageByteRange } from '@media/interfaces/storage-byte-range.interface';
 
 export class S3StorageDriver implements IStorageDriver {
     public readonly provider: string;

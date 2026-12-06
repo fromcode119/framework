@@ -1,6 +1,6 @@
 import http from 'http';
 import { NetworkAddressUtils } from '@fromcode119/core';
-import type { TenantRouteMap } from '@fromcode119/core';
+import { TenantRouteMap } from '@fromcode119/core';
 import { GatewayChallenge } from '@cli/services/gateway/challenge/gateway-challenge';
 import { GatewayRateLimit } from '@cli/services/gateway/challenge/gateway-rate-limit';
 import { GatewayAttackFilter } from '@cli/services/gateway/challenge/gateway-attack-filter';

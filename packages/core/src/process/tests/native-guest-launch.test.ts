@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { ForkGuestLauncher } from '@core/process/fork-guest-launcher';
 import { GuestProcessLauncher } from '@core/process/guest-process-launcher';
 import { SpawnerGuestLauncher } from '@core/process/spawner-guest-launcher';
-import type { SpawnerClient } from '@core/process/spawner-client';
-import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
-import type { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';
+import { SpawnerClient } from '@core/process/spawner-client';
+import { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
+import { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';
 
 describe('native guests', () => {
   it('fills {socketDir} into every argument that names it', () => {

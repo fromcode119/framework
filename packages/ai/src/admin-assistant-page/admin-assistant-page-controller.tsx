@@ -1,5 +1,5 @@
 import { ChatMode } from '@ai/enums/chat-mode.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { watch } from '@fromcode119/react-class-components';
 import { AdminAssistantPageView } from '@ai/admin-assistant-page/admin-assistant-page-view';
 import { AdminAssistantPageConversation } from '@ai/admin-assistant-page/admin-assistant-page-conversation';

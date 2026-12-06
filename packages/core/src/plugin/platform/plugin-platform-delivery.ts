@@ -3,7 +3,7 @@ import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { SiteLocaleAccess } from '@core/i18n/site-locale-access';
 import { PluginPlatformReceivers } from '@core/plugin/platform/plugin-platform-receivers';
 import { PluginPlatformDeliveryReason } from '@core/plugin/platform/enums/plugin-platform-delivery-reason.enum';
-import type { IPluginPlatformDeliveryResult } from '@core/plugin/platform/interfaces/plugin-platform-delivery-result.interface';
+import { IPluginPlatformDeliveryResult } from '@core/plugin/platform/interfaces/plugin-platform-delivery-result.interface';
 
 /**
  * Hands what a plugin's platform part received to the TENANT part that owns it.

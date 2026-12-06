@@ -2,7 +2,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { CircleAdminRecord } from '@/lib/tenants/circle-admin-record';
 import { CircleRecord } from '@/lib/tenants/circle-record';
-import type { CircleDraft } from '@/lib/tenants/circle-draft';
+import { CircleDraft } from '@/lib/tenants/circle-draft';
 
 /** The admin's client for `/system/admin/circles`. Platform-admin calls only. */
 export class CirclesClient {

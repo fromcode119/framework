@@ -1,4 +1,4 @@
-import type { IOption } from '@/components/ui/interfaces/option.interface';
+import { IOption } from '@/components/ui/interfaces/option.interface';
 
 export interface ISelectOptionGroup {
   name: string;

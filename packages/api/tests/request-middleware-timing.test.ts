@@ -1,5 +1,5 @@
 import express from 'express';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { RequestServerTiming } from '@fromcode119/core';
 import { RequestMiddlewareTiming } from '@api/server/request-middleware-timing';
 

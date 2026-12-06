@@ -1,4 +1,4 @@
-import type { IPluginLayoutDefinition } from '@core/layout/interfaces/plugin-layout-definition.interface';
+import { IPluginLayoutDefinition } from '@core/layout/interfaces/plugin-layout-definition.interface';
 
 export interface IPluginFrontendLayoutRegistration {
   layouts: IPluginLayoutDefinition[];

@@ -17,7 +17,7 @@ import { VisualMenuField } from '@/components/ui/view/visual-menu-field.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { FrameworkIcons } from '@fromcode119/react';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** The fields that are not a line of text: pictures, colours, lists of words, code, files. */
 export class FieldsRichKit {

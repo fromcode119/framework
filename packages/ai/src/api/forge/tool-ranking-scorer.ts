@@ -8,11 +8,11 @@ import { CostTier } from '@ai/api/forge/enums/cost-tier.enum';
  * keep files under the line limit.
  */
 
-import type { IToolMetadata } from '@ai/api/forge/interfaces/tool-metadata.interface';
+import { IToolMetadata } from '@ai/api/forge/interfaces/tool-metadata.interface';
 
-import type { IToolWithMetadata } from '@ai/api/forge/interfaces/tool-with-metadata.interface';
+import { IToolWithMetadata } from '@ai/api/forge/interfaces/tool-with-metadata.interface';
 
-import type { ITaskContext } from '@ai/api/forge/interfaces/task-context.interface';
+import { ITaskContext } from '@ai/api/forge/interfaces/task-context.interface';
 
 export class ToolRankingScorer {
   static calculateRelevance(task: ITaskContext, tool: IToolWithMetadata, metadata: IToolMetadata): number {

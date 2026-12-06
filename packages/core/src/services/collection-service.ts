@@ -1,7 +1,7 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { ICollectionQueryInterface } from '@core/collections/interfaces/collection-query-interface.interface';
-import type { ICandidateLookupOptions } from '@core/interfaces/candidate-lookup-options.interface';
-import type { IUpsertByCandidatesOptions } from '@core/interfaces/upsert-by-candidates-options.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollectionQueryInterface } from '@core/collections/interfaces/collection-query-interface.interface';
+import { ICandidateLookupOptions } from '@core/interfaces/candidate-lookup-options.interface';
+import { IUpsertByCandidatesOptions } from '@core/interfaces/upsert-by-candidates-options.interface';
 import { BaseService } from '@core/services/base-service';
 import { EditorSessionParams } from '@core/editor-session-params';
 

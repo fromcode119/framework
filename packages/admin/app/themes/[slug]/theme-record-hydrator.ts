@@ -1,5 +1,5 @@
 import { ThemeConfigFieldType, ThemeSettingType, ThemeState } from '@fromcode119/core/client';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
 
 /**
  * Turns a raw themes-API row into an {@link ITheme}.

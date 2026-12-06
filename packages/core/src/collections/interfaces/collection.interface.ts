@@ -1,13 +1,13 @@
-import type { ICollectionPublicListing } from '@core/collections/interfaces/collection-public-listing.interface';
-import type { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
+import { ICollectionPublicListing } from '@core/collections/interfaces/collection-public-listing.interface';
+import { IIndexWhere } from '@core/collections/interfaces/index-where.interface';
 import { CollectionKind } from '@core/enums/collection-kind.enum';
-import type { IAccess } from '@core/interfaces/access.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { ICollectionArchive } from '@core/collections/interfaces/collection-archive.interface';
-import type { ICollectionProtection } from '@core/collections/interfaces/collection-protection.interface';
-import type { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
-import type { ICollectionRecordView } from '@core/collections/interfaces/collection-record-view.interface';
-import type { ICollectionPublicContent } from '@core/collections/interfaces/collection-public-content.interface';
+import { IAccess } from '@core/interfaces/access.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { ICollectionArchive } from '@core/collections/interfaces/collection-archive.interface';
+import { ICollectionProtection } from '@core/collections/interfaces/collection-protection.interface';
+import { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
+import { ICollectionRecordView } from '@core/collections/interfaces/collection-record-view.interface';
+import { ICollectionPublicContent } from '@core/collections/interfaces/collection-public-content.interface';
 
 
 export interface ICollection {

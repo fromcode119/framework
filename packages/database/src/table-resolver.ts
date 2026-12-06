@@ -1,4 +1,4 @@
-import type { ITableNameResolver } from '@database/interfaces/table-name-resolver.interface';
+import { ITableNameResolver } from '@database/interfaces/table-name-resolver.interface';
 import { NamingStrategy } from '@database/naming-strategy';
 import { PhysicalTableNameUtils } from '@database/physical-table-name-utils';
 

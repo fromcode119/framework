@@ -1,7 +1,7 @@
-import type { PluginChannel } from '@core/plugin/host/plugin-channel';
+import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { PluginProcessHost } from '@core/plugin/host/runtime/enums/plugin-process-host.enum';
-import type { IPluginGuestRuntimeReport } from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
-import type { IPluginHostRuntime } from '@core/plugin/host/runtime/interfaces/plugin-host-runtime.interface';
+import { IPluginGuestRuntimeReport } from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
+import { IPluginHostRuntime } from '@core/plugin/host/runtime/interfaces/plugin-host-runtime.interface';
 import { SpawnerClient } from '@core/process/spawner-client';
 import { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';

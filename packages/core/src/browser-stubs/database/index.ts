@@ -6,4 +6,4 @@ export { DatabaseFactory } from '@core/browser-stubs/database/database-factory';
 export { DatabaseConnectionUrls } from '@core/browser-stubs/database/database-connection-urls';
 export { Schema } from '@core/browser-stubs/database/schema';
 export { Sql } from '@core/browser-stubs/database/sql';
-export type { IDatabaseManager } from '@core/browser-stubs/database/interfaces/database-manager.interface';
+export * from '@core/browser-stubs/database/interfaces/database-manager.interface';

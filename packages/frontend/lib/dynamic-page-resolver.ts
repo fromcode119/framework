@@ -13,7 +13,7 @@ import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interfa
 import { ServerApiUnreachableError } from '@/lib/server-api-unreachable-error';
 import { MissedResolutionFetch } from '@/lib/missed-resolution-fetch';
 import { StorefrontMissRedirect } from '@/lib/storefront-miss-redirect';
-import type { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
+import { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
 
 export class DynamicPageResolver {
   /**

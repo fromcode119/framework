@@ -1,23 +1,23 @@
 import { PortableSchemaOperations } from '@database/dialects/portable-schema-operations';
-import type { IIndexColumn } from '@database/interfaces/index-column.interface';
-import type { IIndexCondition } from '@database/interfaces/index-condition.interface';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { IIndexColumn } from '@database/interfaces/index-column.interface';
+import { IIndexCondition } from '@database/interfaces/index-condition.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
 import Database from 'better-sqlite3';
 import { Sql } from '@database/sql/sql';
 import { SqlColumns } from '@database/sql/sql-columns';
 import { SqlTable } from '@database/sql/sql-table';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
 import { SqliteTableStatements } from '@database/dialects/sqlite/sqlite-table-statements';
-import type { IDatabaseManager } from '@database/interfaces/database-manager.interface';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { IDatabaseManager } from '@database/interfaces/database-manager.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
 import { BaseDialect } from '@database/dialects/base-dialect';
 import { NamingStrategy } from '@database/naming-strategy';
 import { SqliteDateUtils } from '@database/dialects/sqlite/date-utils';
 import { SqliteColumnNormalizer } from '@database/dialects/sqlite/column-normalizer';
 import { SqliteSchemaBuilder } from '@database/dialects/sqlite/schema-builder';
 import { SqliteReadOperations } from '@database/dialects/sqlite/read-operations';
-import type { IJsonRows } from '@database/interfaces/json-rows.interface';
+import { IJsonRows } from '@database/interfaces/json-rows.interface';
 
 export class SqliteDatabaseManager extends BaseDialect implements IDatabaseManager {
   private sqlite: Database.Database;

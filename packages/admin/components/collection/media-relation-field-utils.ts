@@ -1,5 +1,5 @@
 import { AdminServices } from '@/lib/admin-services';
-import type { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
+import { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
 
 export class MediaRelationFieldUtils {
   static resolvePreviewUrl(pathOrUrl: string): string {

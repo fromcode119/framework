@@ -1,11 +1,11 @@
 import { AgentRole } from '@ai/api/forge/enums/agent-role.enum';
-import type { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
-import type { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
+import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
+import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 
 import { IntentClassifier } from '@ai/admin-assistant-runtime/runtime/intent-classifier';
 import { RuntimeUtils } from '@ai/admin-assistant-runtime/runtime/runtime-utils';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
-import type { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
 import { WorkspaceMapService } from '@ai/admin-assistant-runtime/runtime/workspace-map';
 import { OrchestratorActionUtils } from '@ai/admin-assistant-runtime/runtime/orchestrator-action-utils';
 import { OrchestratorFinalizeUtils } from '@ai/admin-assistant-runtime/runtime/orchestrator-finalize';

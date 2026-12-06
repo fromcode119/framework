@@ -1,7 +1,7 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
-import type { IStorefrontNoticeOptions } from '@core/storefront-notice/interfaces/storefront-notice-options.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IStorefrontNotice } from '@core/storefront-notice/interfaces/storefront-notice.interface';
+import { IStorefrontNoticeOptions } from '@core/storefront-notice/interfaces/storefront-notice-options.interface';
 import { StorefrontNoticeTokens } from '@core/storefront-notice/storefront-notice-tokens';
 import { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
 import { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';

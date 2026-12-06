@@ -3,7 +3,7 @@ import fs from 'fs-extra';
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { SystemConstants, PluginHealthReportService } from '@fromcode119/core';
-import type { IPluginHealthEntry, IPluginHealthEntryInput, IPluginHealthReport } from '@fromcode119/core';
+import { IPluginHealthEntry, IPluginHealthEntryInput, IPluginHealthReport } from '@fromcode119/core';
 import { CliUtils } from '@cli/utils';
 import { PluginState, PluginRegistryHealth, PluginHeldReason } from '@fromcode119/core';
 

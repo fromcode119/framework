@@ -1,8 +1,8 @@
 import { Request } from 'express';
 import { AuthManager } from '@fromcode119/auth';
 import { ApplicationUrlUtils, BaseController, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry, AccountSecurityRows } from '@fromcode119/core';
-import type { FrameworkEmailSender } from '@fromcode119/core';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { FrameworkEmailSender } from '@fromcode119/core';
+import { IDatabaseManager } from '@fromcode119/database';
 import { ApiUrlUtils } from '@api/utils/url';
 import { AuthUtils } from '@api/utils/auth';
 

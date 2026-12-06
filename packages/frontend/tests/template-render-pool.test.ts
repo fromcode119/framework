@@ -8,7 +8,7 @@ import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 // The renderer is a native program shipped with the storefront build; point at one to run this suite.
 describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => {

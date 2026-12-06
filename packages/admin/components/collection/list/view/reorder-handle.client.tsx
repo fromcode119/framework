@@ -1,4 +1,4 @@
-import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
+import { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { GripVertical } from 'lucide-react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

@@ -5,7 +5,7 @@ import { IntegrationCoreRefreshService } from '@core/integrations/integration-co
 import { TenantEmailPolicy } from '@core/integrations/tenant-email-policy';
 import { UnconfiguredTenantEmailDriver } from '@core/integrations/unconfigured-tenant-email-driver';
 import { PlatformMailUnavailableEmailDriver } from '@core/integrations/platform-mail-unavailable-email-driver';
-import type { IEmailDriver } from '@fromcode119/email';
+import { IEmailDriver } from '@fromcode119/email';
 import { NonProductionEmailDriver } from '@core/integrations/non-production-email-driver';
 import { TenantEnvironmentGate } from '@core/tenant/tenant-environment-gate';
 import { AuditManager } from '@core/security/audit-manager';

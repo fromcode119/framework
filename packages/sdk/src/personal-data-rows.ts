@@ -1,5 +1,5 @@
-import type { IPersonalDataSubjectRef } from '@sdk/interfaces/personal-data-subject-ref.interface';
-import type { IPersonalDataRowsResult } from '@sdk/interfaces/personal-data-rows-result.interface';
+import { IPersonalDataSubjectRef } from '@sdk/interfaces/personal-data-subject-ref.interface';
+import { IPersonalDataRowsResult } from '@sdk/interfaces/personal-data-rows-result.interface';
 
 
 /**

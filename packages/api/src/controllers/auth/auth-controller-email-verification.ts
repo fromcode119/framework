@@ -1,7 +1,7 @@
 import { TwoFactorMethod, AccountSecurityRows } from '@fromcode119/core';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import * as speakeasy from 'speakeasy';
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { randomBytes } from 'crypto';
 import { NetworkAddressUtils, SystemConstants, SecretService } from '@fromcode119/core';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';

@@ -2,7 +2,7 @@ import { NamingStrategy } from '@fromcode119/database';
 import { TenantColumnReference } from '@core/tenant/provisioning/tenant-column-reference';
 import { TenantColumnSource } from '@core/tenant/provisioning/enums/tenant-column-source.enum';
 import { TenantTableDescriptor } from '@core/tenant/provisioning/tenant-table-descriptor';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 
 /**
  * References a `json` field DECLARES inside its own document (`IField.jsonReferences`).

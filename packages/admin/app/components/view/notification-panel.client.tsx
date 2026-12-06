@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons, PushDevice } from '@fromcode119/react';
 import { NotificationRow } from '@/app/components/view/notification-row.client';

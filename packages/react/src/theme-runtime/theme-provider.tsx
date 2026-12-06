@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Bridge, prop } from '@fromcode119/react-class-components';
 import { ContextHooks } from '@react/context-hooks/context-hooks';
 import { ThemeProviderView } from '@react/theme-runtime/theme-provider-view';
-import type { IThemeProviderValues } from '@react/theme-runtime/interfaces/theme-provider-values.interface';
+import { IThemeProviderValues } from '@react/theme-runtime/interfaces/theme-provider-values.interface';
 
 /** The theme's one hook boundary: framework hooks are read here and handed to a plain class. */
 export class ThemeProvider extends Bridge<IThemeProviderValues> {

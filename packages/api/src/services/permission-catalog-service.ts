@@ -9,9 +9,9 @@ import {
   CollectionPermissionAction,
   CollectionLabelUtils,
 } from '@fromcode119/core';
-import type { ICollection, IPermissionDefinition } from '@fromcode119/core';
-import type { IPermissionCatalogGroup } from '@api/services/interfaces/permission-catalog-group.interface';
-import type { IPermissionCatalogCollection } from '@api/services/interfaces/permission-catalog-collection.interface';
+import { ICollection, IPermissionDefinition } from '@fromcode119/core';
+import { IPermissionCatalogGroup } from '@api/services/interfaces/permission-catalog-group.interface';
+import { IPermissionCatalogCollection } from '@api/services/interfaces/permission-catalog-collection.interface';
 
 /**
  * Every permission a role can be given here, grouped the way the role editor shows them.

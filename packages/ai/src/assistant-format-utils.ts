@@ -1,5 +1,5 @@
 import { ExecutionKind } from '@ai/enums/assistant-execution-kind.enum';
-import type { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
+import { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
 import { HumanActionPreview } from '@ai/human-action-preview';
 import { AssistantConstants } from '@ai/constants/assistant.constants';
 import { AssistantCoreUtils } from '@ai/assistant-core-utils';

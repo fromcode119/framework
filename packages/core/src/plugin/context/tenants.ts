@@ -5,8 +5,8 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 import { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
-import type { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * `context.tenants` — how a plugin does work that belongs to every site.

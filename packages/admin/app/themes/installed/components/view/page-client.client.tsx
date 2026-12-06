@@ -1,18 +1,18 @@
-import type { ChangeEvent, DragEvent, ReactNode } from 'react';
+import { ChangeEvent, DragEvent, ReactNode } from 'react';
 import { bound, ref, state } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
-import type { IInstalledThemesSiteQuota } from '@/app/themes/installed/interfaces/installed-themes-site-quota.interface';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { IInstalledThemesSiteQuota } from '@/app/themes/installed/interfaces/installed-themes-site-quota.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { IUploadPreviewSection } from '@/components/ui/interfaces/upload-preview-section.interface';
 import { InstalledThemesView } from '@/app/themes/installed/components/view/installed-themes-view.client';
 import { InstalledThemesPageActions } from '@/app/themes/installed/installed-themes-page-actions';
 import { InstalledThemesPageController } from '@/app/themes/installed/installed-themes-page-controller';
-import type { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
-import type { IInstalledThemesPageClientState } from '@/app/themes/installed/interfaces/installed-themes-page-client-state.interface';
-import type { IInstalledThemesPageHost } from '@/app/themes/installed/interfaces/installed-themes-page-host.interface';
+import { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
+import { IInstalledThemesPageClientState } from '@/app/themes/installed/interfaces/installed-themes-page-client-state.interface';
+import { IInstalledThemesPageHost } from '@/app/themes/installed/interfaces/installed-themes-page-host.interface';
 
 export class InstalledThemesPageClient
   extends AdminComponent

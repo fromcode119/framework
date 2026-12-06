@@ -1,5 +1,5 @@
-import type { useRouter } from 'next/navigation';
-import type { ThemeHooks } from '@/components/view/use-theme.client';
+import { useRouter } from 'next/navigation';
+import { ThemeHooks } from '@/components/view/use-theme.client';
 
 /** Hook values the {@link CollectionEditPage} bridge reads and forwards to its view. */
 export interface ICollectionEditPageValues {

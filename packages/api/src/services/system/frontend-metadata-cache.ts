@@ -1,5 +1,5 @@
 import { ApiResponseCache, RequestContextUtils, SiteContentRevision } from '@fromcode119/core';
-import type { IFrontendMetadataParts } from '@api/services/system/interfaces/frontend-metadata-parts.interface';
+import { IFrontendMetadataParts } from '@api/services/system/interfaces/frontend-metadata-parts.interface';
 
 /**
  * The site's parts of `/system/frontend`, kept per site.

@@ -1,5 +1,5 @@
 import * as path from 'path';
-import type { IBuildResult } from '@sources/packaging/interfaces/build-result.interface';
+import { IBuildResult } from '@sources/packaging/interfaces/build-result.interface';
 import { BuildErrorRedactionService } from '@sources/packaging/build-error-redaction-service';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 import { BuiltPackageInstaller } from '@sources/packaging/built-package-installer';
@@ -7,10 +7,10 @@ import { ExtensionScope } from '@fromcode119/core';
 import { GitUrlPolicy } from '@sources/providers/git/git-url-policy';
 import { GitCommitProvenance } from '@sources/providers/git/git-commit-provenance';
 import { SourceProviders } from '@sources/providers/source-providers';
-import type { IPackageBuiltEvent } from '@sources/packaging/interfaces/package-built-event.interface';
-import type { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
+import { IPackageBuiltEvent } from '@sources/packaging/interfaces/package-built-event.interface';
+import { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
 import { PackageBuilder } from '@sources/packaging/package-builder';
-import type { SourcePackagePublication } from '@sources/packaging/source-package-publication';
+import { SourcePackagePublication } from '@sources/packaging/source-package-publication';
 
 /**
  * Runs ONE build: fetch from the provider, pack it, record what happened, and announce it.

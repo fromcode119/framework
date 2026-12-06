@@ -1,4 +1,4 @@
-import type { INetworkEdgeProvider } from '@core/security/interfaces/network-edge-provider.interface';
+import { INetworkEdgeProvider } from '@core/security/interfaces/network-edge-provider.interface';
 
 /**
  * Cloudflare's published edge IP ranges (https://www.cloudflare.com/ips/) — the addresses

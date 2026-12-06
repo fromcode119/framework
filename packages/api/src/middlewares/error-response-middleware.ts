@@ -1,4 +1,4 @@
-import type { ErrorRequestHandler, NextFunction, Request, Response } from 'express';
+import { ErrorRequestHandler, NextFunction, Request, Response } from 'express';
 import { AsyncRouteGuard, EnvUtils, Logger } from '@fromcode119/core';
 
 /**

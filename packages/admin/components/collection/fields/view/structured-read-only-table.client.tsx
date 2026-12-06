@@ -1,7 +1,7 @@
-import type { ReactNode, RefObject } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { PureReactor, prop, state, bound, ref } from '@fromcode119/react-class-components';
 import { StructuredReadOnlyCell } from '@/components/collection/fields/view/structured-read-only-cell.client';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 import { StructuredReadOnlyTableService } from '@/components/collection/fields/structured-read-only-table-service';
 import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
 import { FrameworkIcons } from '@fromcode119/react';

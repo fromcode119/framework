@@ -2,7 +2,7 @@ import { Card } from '@/components/ui/view/card.client';
 import { WorkspaceAppearanceLock } from '@/lib/appearance/workspace-appearance-lock';
 import { ThemeMode } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { RouteConstants, ApiVersionUtils, SystemConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminSystemSettingsClient } from '@/lib/settings/admin-system-settings-client';

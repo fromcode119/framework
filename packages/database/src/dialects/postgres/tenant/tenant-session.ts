@@ -1,8 +1,8 @@
 import { TenantBindingSql } from '@database/dialects/postgres/tenant/tenant-binding-sql';
 import { TenantBindingKey } from '@database/dialects/postgres/tenant/tenant-binding-key';
-import type { ITenantSessionBinding } from '@database/dialects/postgres/tenant/interfaces/tenant-session-binding.interface';
-import type { IPostgresQueryable } from '@database/dialects/postgres/tenant/interfaces/postgres-queryable.interface';
-import type { IOpenedBinding } from '@database/dialects/postgres/tenant/interfaces/opened-binding.interface';
+import { ITenantSessionBinding } from '@database/dialects/postgres/tenant/interfaces/tenant-session-binding.interface';
+import { IPostgresQueryable } from '@database/dialects/postgres/tenant/interfaces/postgres-queryable.interface';
+import { IOpenedBinding } from '@database/dialects/postgres/tenant/interfaces/opened-binding.interface';
 
 /**
  * Binds and clears the tenancy of ONE pooled client.

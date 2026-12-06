@@ -1,13 +1,13 @@
 import { PluginChannel } from '@fromcode119/core/process';
-import type { IMessagePort } from '@fromcode119/core/process';
+import { IMessagePort } from '@fromcode119/core/process';
 import { ThemeRenderGuestMemory } from '@/lib/ssr/host/theme-render-guest-memory';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
-import type { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
-import type { IThemeRenderWireRequest } from '@/lib/ssr/host/interfaces/theme-render-wire-request.interface';
-import type { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
+import { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
+import { IThemeRenderWireRequest } from '@/lib/ssr/host/interfaces/theme-render-wire-request.interface';
+import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 
 /**
  * The render host's side: builds ONE world at boot and renders pages for it until told to stop.

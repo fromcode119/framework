@@ -3,7 +3,7 @@ import { PageBar } from '@/components/ui/view/page-bar.client';
 import { SearchField } from '@/components/ui/view/search-field.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { ListCard } from '@/components/ui/view/list-card.client';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -15,7 +15,7 @@ import { CompactPageHeader } from '@/components/ui/view/compact-page-header.clie
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { state, bound } from '@fromcode119/react-class-components';
-import type { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { SiteRequiredNotice } from '@/components/view/site-required-notice.client';

@@ -1,6 +1,6 @@
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminApi } from '@/lib/api';

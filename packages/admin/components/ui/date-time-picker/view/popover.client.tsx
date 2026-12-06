@@ -1,7 +1,7 @@
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { TimePart } from '@/components/ui/date-time-picker/enums/time-part.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { DayPicker } from 'react-day-picker';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -10,7 +10,7 @@ import { DateTimePickerConstants } from '@/components/ui/date-time-picker/consta
 import { DateTimePickerDayClassNames } from '@/components/ui/date-time-picker/day-classnames';
 import { DateTimePickerJumpView } from '@/components/ui/date-time-picker/view/jump-view.client';
 import { DateTimePickerFooter } from '@/components/ui/date-time-picker/view/footer.client';
-import type { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
+import { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class DateTimePickerPopover extends PureReactor {

@@ -1,7 +1,7 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Reactor } from '@fromcode119/react-class-components';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminPanel } from '@/components/ui/view/admin-panel.client';
 import { StatCard } from '@/components/ui/view/stat-card.client';
 import { Columns } from '@/components/ui/view/columns.client';
@@ -10,8 +10,8 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** Buttons that raise each kind of toast through the console's own notifier. */
 class ToastButtons extends Reactor {

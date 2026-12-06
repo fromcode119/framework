@@ -4,11 +4,11 @@ import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-nam
 import { CollectionLabelUtils } from '@core/collections/collection-label-utils';
 import { PluginCollectionFieldOwnership } from '@core/plugin/services/plugin-collection-field-ownership';
 import { CollectionArchive } from '@core/collections/collection-archive';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
-import type { IFieldInput } from '@core/interfaces/field-input.interface';
-import type { IPluginEntityRegistrationResult } from '@core/plugin/services/interfaces/plugin-entity-registration-result.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
+import { IFieldInput } from '@core/interfaces/field-input.interface';
+import { IPluginEntityRegistrationResult } from '@core/plugin/services/interfaces/plugin-entity-registration-result.interface';
 import { FieldType } from '@core/enums/field-type.enum';
 
 export class PluginEntityRegistrationService {

@@ -1,8 +1,8 @@
-import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AssistantFormatUtils } from '@ai/assistant-format-utils';
-import type { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
+import { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 export class AssistantComposerAttachments extends PureReactor {

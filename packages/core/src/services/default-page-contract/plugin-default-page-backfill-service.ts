@@ -1,7 +1,7 @@
-import type { IPluginDefaultPageContractBackfillPlan } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan.interface';
-import type { IPluginDefaultPageContractBackfillPlanEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-entry.interface';
-import type { IPluginDefaultPageContractBackfillPlanInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-input.interface';
-import type { IPluginDefaultPageContractBackfillPlanSummary } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-summary.interface';
+import { IPluginDefaultPageContractBackfillPlan } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan.interface';
+import { IPluginDefaultPageContractBackfillPlanEntry } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-entry.interface';
+import { IPluginDefaultPageContractBackfillPlanInput } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-input.interface';
+import { IPluginDefaultPageContractBackfillPlanSummary } from '@core/default-page-contract/interfaces/plugin-default-page-contract-backfill-plan-summary.interface';
 import { BaseService } from '@core/services/base-service';
 import { PluginDefaultPageBackfillAssociationService } from '@core/services/default-page-contract/plugin-default-page-backfill-association-service';
 import { PluginDefaultPageBackfillEntryFactory } from '@core/services/default-page-contract/plugin-default-page-backfill-entry-factory';

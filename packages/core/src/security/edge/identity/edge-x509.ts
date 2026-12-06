@@ -2,7 +2,7 @@ import { createHash, randomBytes, webcrypto, X509Certificate } from 'crypto';
 import { isIPv4, isIPv6 } from 'net';
 import * as asn1js from 'asn1js';
 import * as pkijs from 'pkijs';
-import type { IEdgeCertificateSpec } from '@core/security/edge/identity/interfaces/edge-certificate-spec.interface';
+import { IEdgeCertificateSpec } from '@core/security/edge/identity/interfaces/edge-certificate-spec.interface';
 
 /**
  * The X.509 the edge authority needs, and nothing more: ECDSA P-256 keys, certificates for the authority

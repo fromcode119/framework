@@ -22,7 +22,7 @@ vi.mock('@/lib/settings/admin-system-settings-client', () => ({
   },
 }));
 
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { GeneralSettingsPage } from '@/app/settings/general/page.client';
 import { RoutingPage } from '@/app/settings/routing/page.client';
 import { SecuritySettingsPage } from '@/app/settings/security/page.client';

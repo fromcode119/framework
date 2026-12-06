@@ -1,4 +1,4 @@
-import type { ICollection } from '@fromcode119/core/client';
+import { ICollection } from '@fromcode119/core/client';
 
 export interface IPermalinkInputProps {
   value: string;

@@ -2,8 +2,8 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { GrantOutcome } from '@core/security/enums/grant-outcome.enum';
 import { FileGrantRepository } from '@core/files/file-grant-repository';
 import { GrantTokenService } from '@core/security/grant-token-service';
-import type { IFileGrantRecord } from '@core/files/interfaces/file-grant-record.interface';
-import type { IFileShareResolution } from '@core/files/interfaces/file-share-resolution.interface';
+import { IFileGrantRecord } from '@core/files/interfaces/file-grant-record.interface';
+import { IFileShareResolution } from '@core/files/interfaces/file-share-resolution.interface';
 
 /**
  * Turns a raw token into "what may this caller see, and why".

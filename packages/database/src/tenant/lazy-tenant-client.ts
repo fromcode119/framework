@@ -1,5 +1,5 @@
-import type { PoolClient } from 'pg';
-import type { OneShotTenantClient } from '@database/tenant/one-shot-tenant-client';
+import { PoolClient } from 'pg';
+import { OneShotTenantClient } from '@database/tenant/one-shot-tenant-client';
 
 /**
  * What the executors see as "the request's client": the pg `query` surface, backed by

@@ -1,8 +1,8 @@
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
-import type { IPluginRedirectRule } from '@core/plugin/interfaces/plugin-redirect-rule.interface';
-import type { IPluginRedirectEnsureResult } from '@core/plugin/interfaces/plugin-redirect-ensure-result.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { IPluginRedirectRule } from '@core/plugin/interfaces/plugin-redirect-rule.interface';
+import { IPluginRedirectEnsureResult } from '@core/plugin/interfaces/plugin-redirect-ensure-result.interface';
 import { SystemRedirectService } from '@core/services/system-redirect-service';
 
 /**

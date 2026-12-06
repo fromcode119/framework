@@ -1,15 +1,15 @@
-import type { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
+import { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
 import { PassThroughTenantLease } from '@database/tenant/pass-through-tenant-lease';
 import { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
-import type { DatabaseRolePlan } from '@database/roles/database-role-plan';
+import { DatabaseRolePlan } from '@database/roles/database-role-plan';
 import { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
 import { RefusingTenantIsolation } from '@database/tenant/refusing-tenant-isolation';
 import { RefusingRowProtection } from '@database/protection/refusing-row-protection';
-import type { IRowProtection } from '@database/interfaces/row-protection.interface';
+import { IRowProtection } from '@database/interfaces/row-protection.interface';
 import { BlindSchemaIntrospection } from '@database/introspection/blind-schema-introspection';
-import type { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
-import type { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
-import type { IColumnStats } from '@database/interfaces/column-stats.interface';
+import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
+import { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
+import { IColumnStats } from '@database/interfaces/column-stats.interface';
 
 /**
  * What a driver can do, and the honest answer when it cannot.

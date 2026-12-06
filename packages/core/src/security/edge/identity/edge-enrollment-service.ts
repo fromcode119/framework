@@ -1,10 +1,10 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
 import { SystemConstants } from '@core/constants/system.constants';
 import { EdgeX509 } from '@core/security/edge/identity/edge-x509';
-import type { EdgeCertificateAuthority } from '@core/security/edge/identity/edge-certificate-authority';
-import type { EdgeIdentityPolicy } from '@core/security/edge/identity/edge-identity-policy';
-import type { IEdgeRecord } from '@core/security/edge/identity/interfaces/edge-record.interface';
-import type { IEdgeIssued } from '@core/security/edge/identity/interfaces/edge-issued.interface';
+import { EdgeCertificateAuthority } from '@core/security/edge/identity/edge-certificate-authority';
+import { EdgeIdentityPolicy } from '@core/security/edge/identity/edge-identity-policy';
+import { IEdgeRecord } from '@core/security/edge/identity/interfaces/edge-record.interface';
+import { IEdgeIssued } from '@core/security/edge/identity/interfaces/edge-issued.interface';
 
 /**
  * Adding, renewing and removing edges — SPIFFE/SPIRE's model, without a shared password anywhere:

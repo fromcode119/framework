@@ -1,6 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { GrantOutcome } from '@core/security/enums/grant-outcome.enum';
-import type { IGrantEvaluable } from '@core/security/interfaces/grant-evaluable.interface';
+import { IGrantEvaluable } from '@core/security/interfaces/grant-evaluable.interface';
 
 /**
  * The framework's ONE implementation of a revocable, expiring, countable access token.

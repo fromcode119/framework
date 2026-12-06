@@ -1,4 +1,4 @@
-import type { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
+import { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
 import { PluginDeclarations } from '@core/plugin/host/declarations/plugin-declarations';
 import { PluginInvocationKind } from '@core/plugin/host/enums/plugin-invocation-kind.enum';
 import { PluginRemoteCallRoot } from '@core/plugin/host/enums/plugin-remote-call-root.enum';

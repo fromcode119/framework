@@ -1,18 +1,18 @@
 import { PostgresTableRename } from '@database/dialects/postgres/postgres-table-rename';
 import { PortableSchemaOperations } from '@database/dialects/portable-schema-operations';
-import type { IIndexColumn } from '@database/interfaces/index-column.interface';
-import type { IIndexCondition } from '@database/interfaces/index-condition.interface';
-import type { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
+import { IIndexColumn } from '@database/interfaces/index-column.interface';
+import { IIndexCondition } from '@database/interfaces/index-condition.interface';
+import { ITenantScopeLease } from '@database/interfaces/tenant-scope-lease.interface';
 import { TenantClientParking } from '@database/tenant/tenant-client-parking';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
 import { BaseDialect } from '@database/dialects/base-dialect';
 import { NamingStrategy } from '@database/naming-strategy';
 import { PostgresTimestampPredicate } from '@database/dialects/postgres/timestamp-predicate';
 import { Sql } from '@database/sql/sql';
 import { PostgresTableStatements } from '@database/dialects/postgres/postgres-table-statements';
-import type { IJsonRows } from '@database/interfaces/json-rows.interface';
+import { IJsonRows } from '@database/interfaces/json-rows.interface';
 
 /**
  * Reading and writing rows, and the schema calls that sit beside them.

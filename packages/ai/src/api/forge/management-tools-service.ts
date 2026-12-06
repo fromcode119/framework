@@ -1,5 +1,5 @@
 import { PluginManager, ThemeManager } from '@fromcode119/core';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 import { BackupTools } from '@ai/api/forge/tools/backup-tools';
 import { AssistantToolingHelpers } from '@ai/api/forge/tools/helpers';
 import { PluginTools } from '@ai/api/forge/tools/plugin-tools';

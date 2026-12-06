@@ -1,6 +1,6 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
+import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
 
 /**
  * The operator's isolation LIMITS — declared platform settings (Settings → Infrastructure →

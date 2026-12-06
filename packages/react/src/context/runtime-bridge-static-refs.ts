@@ -27,7 +27,7 @@ import { SystemShortcodes } from '@react/system-shortcodes';
 import { ContextBridgeHooks } from '@react/context/context-bridge-hooks';
 import { Slot } from '@react/slot';
 import { Override } from '@react/view/override.client';
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
 
 /**
  * The part of the bridge that does not depend on a mounted provider: SDK utilities, reactor's OOP

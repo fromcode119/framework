@@ -1,5 +1,5 @@
 import { ApiRequestService } from '@core/api/api-request-service';
-import type { IApiDownloadOptions } from '@core/clients/interfaces/api-download-options.interface';
+import { IApiDownloadOptions } from '@core/clients/interfaces/api-download-options.interface';
 
 export class ApiScopeClient {
   constructor(

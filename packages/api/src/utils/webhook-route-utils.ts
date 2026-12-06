@@ -1,5 +1,5 @@
 import express from 'express';
-import type { RequestHandler } from 'express';
+import { RequestHandler } from 'express';
 import { PluginPlatformRoute, RouteConstants } from '@fromcode119/core';
 
 /**

@@ -1,5 +1,5 @@
-import type { ICacheDriver } from '@cache/interfaces/cache-driver.interface';
-import type { ICacheDriverCreator } from '@cache/interfaces/cache-driver-creator.interface';
+import { ICacheDriver } from '@cache/interfaces/cache-driver.interface';
+import { ICacheDriverCreator } from '@cache/interfaces/cache-driver-creator.interface';
 
 export class CacheFactory {
   private static drivers: Map<string, ICacheDriverCreator> = new Map();

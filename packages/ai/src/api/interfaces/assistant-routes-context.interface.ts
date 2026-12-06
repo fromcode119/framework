@@ -1,7 +1,7 @@
-import type { PluginManager, ThemeManager } from '@fromcode119/core';
-import type { AuthManager } from '@fromcode119/auth';
-import type { McpToolRegistry } from '@fromcode119/mcp';
-import type { IRestController } from '@ai/api/interfaces/rest-controller.interface';
+import { PluginManager, ThemeManager } from '@fromcode119/core';
+import { AuthManager } from '@fromcode119/auth';
+import { McpToolRegistry } from '@fromcode119/mcp';
+import { IRestController } from '@ai/api/interfaces/rest-controller.interface';
 
 export interface IAssistantRoutesContext {
   manager: PluginManager;

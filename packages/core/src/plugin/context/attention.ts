@@ -1,4 +1,4 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { CoreServices } from '@core/services/core-services';
 
 /**

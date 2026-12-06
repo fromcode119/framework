@@ -1,7 +1,7 @@
 import { ProjectPaths } from '@core/config/paths';
 import path from 'path';
 import { EmailFactory, EmailManager } from '@fromcode119/email';
-import type { IEmailDriver } from '@fromcode119/email';
+import { IEmailDriver } from '@fromcode119/email';
 import { MediaManager, StorageFactory } from '@fromcode119/media';
 import { PrivateStorageDriverFactory } from '@core/integrations/providers/private-storage-driver-factory';
 import { CacheManager, CacheFactory } from '@fromcode119/cache';

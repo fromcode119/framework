@@ -1,8 +1,8 @@
 import { Text } from '@/components/ui/view/text.client';
 import { ThemeMode } from '@fromcode119/core/client';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
-import type { ReactNode } from 'react';
-import type { ChangeEvent, DragEvent } from 'react';
+import { ReactNode } from 'react';
+import { ChangeEvent, DragEvent } from 'react';
 import { PureReactor, prop, bound, Ref } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
 import { MediaToolbar } from '@/app/media/components/view/media-toolbar.client';
@@ -11,9 +11,9 @@ import { MediaGrid } from '@/app/media/components/view/media-grid.client';
 import { MediaSharesPanel } from '@/app/media/components/view/media-shares-panel.client';
 import { MediaActivityPanel } from '@/app/media/components/view/media-activity-panel.client';
 import { MediaDialogs } from '@/app/media/components/view/media-dialogs.client';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class MediaPageView extends PureReactor {

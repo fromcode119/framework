@@ -1,5 +1,5 @@
-import type { RequestHandler } from 'express';
-import type { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
+import { RequestHandler } from 'express';
+import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
 
 /**
  * The handler list a `BaseRouter` route method accepts: express handlers, optionally preceded by a

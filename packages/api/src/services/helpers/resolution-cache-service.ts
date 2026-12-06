@@ -1,4 +1,4 @@
-import { EnvUtils, RequestContextUtils, SiteContentRevision, type ICollection } from '@fromcode119/core';
+import { EnvUtils, RequestContextUtils, SiteContentRevision, ICollection } from '@fromcode119/core';
 
 /**
  * In-process caches for route resolution (`/system/resolve`) — the hottest storefront SSR path.

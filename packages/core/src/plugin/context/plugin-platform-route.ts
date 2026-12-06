@@ -1,5 +1,5 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
 import { RequestContextUtils } from '@core/context/request-context';
 import { ApiPathUtils } from '@core/api/api-path-utils';
 

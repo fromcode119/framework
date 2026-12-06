@@ -1,11 +1,11 @@
-import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
-import type { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
-import type { IAuthLoginFormState } from '@react/auth/interfaces/auth-login-form-state.interface';
+import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
+import { IAuthLoginFormState } from '@react/auth/interfaces/auth-login-form-state.interface';
 
 /**
  * Framework-default sign-in form: email + password → `systemAuth.login` → stores the session via the

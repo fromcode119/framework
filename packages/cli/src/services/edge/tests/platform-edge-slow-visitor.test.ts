@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import net from 'net';
 import { Duplex } from 'stream';
 import { PlatformEdge } from '@cli/services/edge/platform-edge';
-import type { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
+import { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
 
 /** A server that hands over its whole answer at once and closes, while the visitor has not read it yet. */
 class ClosingServerFixture {

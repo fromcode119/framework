@@ -1,10 +1,10 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { TenantImportIdBasis } from '@core/tenant/provisioning/enums/tenant-import-id-basis.enum';
 import { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
 import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
 import { TenantSql } from '@core/tenant/provisioning/tenant-sql';
 import { TenantTableDescriptor } from '@core/tenant/provisioning/tenant-table-descriptor';
-import type { ITenantImportIdDecision } from '@core/tenant/provisioning/interfaces/tenant-import-id-decision.interface';
+import { ITenantImportIdDecision } from '@core/tenant/provisioning/interfaces/tenant-import-id-decision.interface';
 
 /**
  * Whether an import may keep the ids its archive arrives with, per table.

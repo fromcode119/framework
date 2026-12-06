@@ -1,5 +1,5 @@
 import http from 'node:http';
-import type { AddressInfo } from 'node:net';
+import { AddressInfo } from 'node:net';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
 import { PublicNetworkFetch } from '@core/security/public-network-fetch';

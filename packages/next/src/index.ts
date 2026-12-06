@@ -1,5 +1,5 @@
 
-import type { IHeadInjection } from '@nextjs/interfaces/head-injection.interface';
+import { IHeadInjection } from '@nextjs/interfaces/head-injection.interface';
 
 export class SSRRegistry {
   private injections: Map<string, IHeadInjection[]> = new Map();

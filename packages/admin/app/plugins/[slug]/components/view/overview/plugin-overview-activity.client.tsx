@@ -5,10 +5,10 @@ import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
+import { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
 import { DetailBox } from '@/components/view/detail-box.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

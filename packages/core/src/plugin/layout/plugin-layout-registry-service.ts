@@ -1,7 +1,7 @@
 import { LayoutTargetKind } from '@core/layout/enums/layout-target-kind.enum';
-import type { IPluginLayoutDefinition } from '@core/layout/interfaces/plugin-layout-definition.interface';
-import type { IPluginLayoutRegistration } from '@core/layout/interfaces/plugin-layout-registration.interface';
-import type { IRegisteredPluginLayoutDefinition } from '@core/layout/interfaces/registered-plugin-layout-definition.interface';
+import { IPluginLayoutDefinition } from '@core/layout/interfaces/plugin-layout-definition.interface';
+import { IPluginLayoutRegistration } from '@core/layout/interfaces/plugin-layout-registration.interface';
+import { IRegisteredPluginLayoutDefinition } from '@core/layout/interfaces/registered-plugin-layout-definition.interface';
 
 export class PluginLayoutRegistryService {
   private readonly entries = new Map<string, IRegisteredPluginLayoutDefinition>();

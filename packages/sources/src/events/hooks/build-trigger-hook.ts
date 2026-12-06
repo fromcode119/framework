@@ -1,5 +1,5 @@
 import { CoercionUtils } from '@fromcode119/core';
-import type { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
+import { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
 import { BuildService } from '@sources/packaging/build-service';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 

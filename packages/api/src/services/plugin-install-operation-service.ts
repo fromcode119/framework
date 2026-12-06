@@ -1,6 +1,6 @@
 import crypto from 'crypto';
-import type { IPluginInstallProgress } from '@fromcode119/core';
-import type { IPluginInstallOperationState } from '@api/services/interfaces/plugin-install-operation-state.interface';
+import { IPluginInstallProgress } from '@fromcode119/core';
+import { IPluginInstallOperationState } from '@api/services/interfaces/plugin-install-operation-state.interface';
 
 import { Logger } from '@fromcode119/core';
 

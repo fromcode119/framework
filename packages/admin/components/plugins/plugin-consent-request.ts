@@ -1,7 +1,7 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminPluginConsentEndpoints } from '@/lib/constants/admin-plugin-consent-endpoints';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 import { PluginConsentScope } from '@/components/plugins/enums/plugin-consent-scope.enum';
 
 /**

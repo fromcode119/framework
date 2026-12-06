@@ -1,7 +1,7 @@
 import { EventEmitter } from 'events';
-import type http from 'http';
-import type http2 from 'http2';
-import type tls from 'tls';
+import http from 'http';
+import http2 from 'http2';
+import tls from 'tls';
 
 /**
  * The TLS listener's open connections, as `GatewayListener` needs to see them to stop gracefully:

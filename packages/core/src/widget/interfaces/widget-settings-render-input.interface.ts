@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { IWidgetStyle } from '@core/widget/interfaces/widget-style.interface';
+import { IWidgetStyle } from '@core/widget/interfaces/widget-style.interface';
 
 export interface IWidgetSettingsRenderInput <TData extends Record<string, unknown> = Record<string, unknown>> {
   data: TData;

@@ -11,7 +11,7 @@ import { PluginsProvider } from '@fromcode119/react/context/view/plugins-provide
 import { BridgeObjectBuilder } from '@fromcode119/react/helpers/bridge-object-builder';
 import { PreBootBridgeArgs } from '@fromcode119/react/helpers/pre-boot-bridge-args';
 import { ReactExportSourceBuilder } from '@fromcode119/react/helpers/react-export-source-builder';
-import type { IRuntimeBridgeInstallArgs } from '@fromcode119/react/interfaces/runtime-bridge-install-args.interface';
+import { IRuntimeBridgeInstallArgs } from '@fromcode119/react/interfaces/runtime-bridge-install-args.interface';
 import * as ReactPackage from '@fromcode119/react';
 
 /**

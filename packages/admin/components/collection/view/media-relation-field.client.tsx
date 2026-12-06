@@ -1,10 +1,10 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type React from 'react';
+import React from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { MediaRelationPreviewResolver } from '@/components/collection/media-relation-preview-resolver';
 import { MediaRelationFieldUtils } from '@/components/collection/media-relation-field-utils';
 import { MediaRelationFieldView } from '@/components/collection/view/media-relation-field-view.client';
-import type { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
+import { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
 
 export class MediaRelationField extends Reactor {
   @prop declare value: any;

@@ -1,5 +1,5 @@
 import { PlatformCountrySource } from '@fromcode119/core/client';
-import type { IPlatformCountry } from '@fromcode119/core/client';
+import { IPlatformCountry } from '@fromcode119/core/client';
 import { CountryCatalog } from '@/components/collection/fields/country-catalog';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

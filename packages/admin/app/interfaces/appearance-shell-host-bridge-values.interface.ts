@@ -1,4 +1,4 @@
-import type { ISecondaryPanelState } from '@fromcode119/react';
+import { ISecondaryPanelState } from '@fromcode119/react';
 
 /** Hook values the {@link AppearanceShellHostShim} bridge reads before projecting the nav model. */
 export interface IAppearanceShellHostBridgeValues {

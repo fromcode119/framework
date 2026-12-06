@@ -1,9 +1,9 @@
 import tls from 'tls';
 import net from 'net';
 import { EdgeControlPaths } from '@fromcode119/core';
-import type { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
-import type { EdgeIdentityStore } from '@cli/services/edge/platform/edge-identity-store';
-import type { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
+import { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
+import { EdgeIdentityStore } from '@cli/services/edge/platform/edge-identity-store';
+import { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
 
 /**
  * The Fromcode platform this edge joined, through the mutual-TLS tunnel on its control address. Each

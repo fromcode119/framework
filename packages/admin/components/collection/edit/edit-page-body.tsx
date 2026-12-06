@@ -1,5 +1,5 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
@@ -16,7 +16,7 @@ import { RecordInfo } from '@/components/collection/record-info';
 import { SidebarVersions } from '@/components/collection/edit/view/sidebar-versions.client';
 import { CollectionEditRecordMore } from '@/components/collection/edit/view/collection-edit-record-more.client';
 import { EditMoreSectionsCard } from '@/components/collection/edit/view/edit-more-sections-card.client';
-import type { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
+import { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Button } from '@/components/ui/view/button.client';

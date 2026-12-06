@@ -1,5 +1,5 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
 
 /**
  * Finding every row a subject owns, across the tables the framework holds them in.

@@ -1,9 +1,9 @@
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { MouseEvent, ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry } from '@fromcode119/core/client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { Badge } from '@/components/ui/view/badge.client';
 import { Button } from '@/components/ui/view/button.client';

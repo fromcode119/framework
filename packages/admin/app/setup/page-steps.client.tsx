@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { SetupStep } from '@/app/setup/enums/setup-step.enum';
 import { SetupLanguageStep } from '@/app/setup/setup-language-step.client';
 import { SetupAccountStep } from '@/app/setup/setup-account-step.client';

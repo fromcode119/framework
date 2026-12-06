@@ -1,5 +1,5 @@
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
-import type { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
 
 /**
  * What a running container does differently from the body the compose files declare for it — the

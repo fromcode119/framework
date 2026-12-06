@@ -1,8 +1,8 @@
 import { SearchField } from '@/components/ui/view/search-field.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { Reactor, prop, bound, ref } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Button } from '@/components/ui/view/button.client';
 import { Badge } from '@/components/ui/view/badge.client';

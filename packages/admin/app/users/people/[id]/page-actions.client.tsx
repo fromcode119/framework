@@ -1,8 +1,8 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IRecordsHubItem } from '@fromcode119/react';
+import { IRecordsHubItem } from '@fromcode119/react';
 import { RecordsHubOpenItem } from '@/lib/records-hub-open-item';
-import type { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { bound } from '@fromcode119/react-class-components';
 import { PersonEditPageState } from '@/app/users/people/[id]/page-state.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

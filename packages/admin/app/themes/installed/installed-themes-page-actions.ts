@@ -1,7 +1,7 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { ThemeState } from '@fromcode119/core/client';
 import { InstalledThemesPageController } from '@/app/themes/installed/installed-themes-page-controller';
-import type { IInstalledThemesPageHost } from '@/app/themes/installed/interfaces/installed-themes-page-host.interface';
+import { IInstalledThemesPageHost } from '@/app/themes/installed/interfaces/installed-themes-page-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * Orchestration for the installed-themes page: binds {@link InstalledThemesPageController} I/O to the

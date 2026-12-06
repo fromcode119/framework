@@ -1,14 +1,14 @@
 import { RequestServerTiming } from '@core/context/request-server-timing';
 import fs from 'fs';
 import express from 'express';
-import type { Express, Router, Request, Response, NextFunction } from 'express';
+import { Express, Router, Request, Response, NextFunction } from 'express';
 import { RequestContextUtils } from '@core/context/request-context';
 import { PermissionGrants } from '@core/utils/permission-grants';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
 import { PluginGuestConnections } from '@core/plugin/host/connections/plugin-guest-connections';
 import { PluginGuestClientContentType } from '@core/plugin/host/plugin-guest-client-content-type';
 import { PluginGuestCookies } from '@core/plugin/host/plugin-guest-cookies';
-import type { PluginChannel } from '@core/plugin/host/plugin-channel';
+import { PluginChannel } from '@core/plugin/host/plugin-channel';
 
 /**
  * The guest's own Express app, served on a Unix socket the host proxies to.

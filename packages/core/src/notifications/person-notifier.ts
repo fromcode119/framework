@@ -9,8 +9,8 @@ import { NotificationCategory } from '@core/notifications/enums/notification-cat
 import { UnconfiguredSmsSender } from '@core/notifications/unconfigured-sms-sender';
 import { SmsIntegrationDefinition } from '@core/integrations/providers/sms-integration-definition';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { ISmsSender } from '@core/notifications/interfaces/sms-sender.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ISmsSender } from '@core/notifications/interfaces/sms-sender.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * Tells a customer something outside the site, the ways THEY chose (`context.notifications.notifyPerson`).

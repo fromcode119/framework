@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -14,7 +14,7 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminApi } from '@/lib/api';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IUndeclaredColumn } from '@/app/settings/infrastructure/interfaces/undeclared-column.interface';
+import { IUndeclaredColumn } from '@/app/settings/infrastructure/interfaces/undeclared-column.interface';
 
 /**
  * The database-schema review (Settings → Infrastructure): columns the database holds that nothing

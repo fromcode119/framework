@@ -1,5 +1,5 @@
-import type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
-import type { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
+import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
+import { IRecordsHubGroup } from '@react/interfaces/records-hub-group.interface';
 
 export interface IRecordsHubResult {
   items?: IRecordsHubItem[];

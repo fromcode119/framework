@@ -1,4 +1,4 @@
-import type { Request } from 'express';
+import { Request } from 'express';
 import { CoercionUtils, CookieConstants } from '@fromcode119/core';
 
 /**

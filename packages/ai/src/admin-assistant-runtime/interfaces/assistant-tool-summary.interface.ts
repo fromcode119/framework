@@ -1,5 +1,5 @@
-import type { IAssistantToolMetadata } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-metadata.interface';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IAssistantToolMetadata } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-metadata.interface';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 
 /**
  * The slice of an MCP tool definition the assistant surfaces, plus our own metadata.

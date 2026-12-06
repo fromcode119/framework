@@ -1,5 +1,5 @@
 import { PluginSuccessionService } from '@core/plugin/services/installation/plugin-succession-service';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { Logger } from '@core/logging';
 import { MigrationCoordinator } from '@core/management/migration-coordinator';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';

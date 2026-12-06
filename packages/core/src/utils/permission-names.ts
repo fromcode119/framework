@@ -1,4 +1,4 @@
-import type { CollectionPermissionAction } from '@core/enums/collection-permission-action.enum';
+import { CollectionPermissionAction } from '@core/enums/collection-permission-action.enum';
 
 /**
  * How a permission is spelled, stated once.

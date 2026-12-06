@@ -1,4 +1,4 @@
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { LoadedPluginHydration } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';

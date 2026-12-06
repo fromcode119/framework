@@ -1,6 +1,6 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class PeopleColumns {

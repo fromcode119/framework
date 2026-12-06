@@ -3,7 +3,7 @@ import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
 import express from 'express';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
 import { PluginHostHttpProxy } from '@core/plugin/host/plugin-host-http-proxy';

@@ -1,5 +1,5 @@
 import { SpawnerClient } from '@core/process/spawner-client';
-import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
 import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
 
 /**

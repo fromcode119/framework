@@ -1,4 +1,4 @@
-import type { AggregateBucketUnit } from '@database/enums/aggregate-bucket-unit.enum';
+import { AggregateBucketUnit } from '@database/enums/aggregate-bucket-unit.enum';
 
 /**
  * A timestamp column grouped by calendar unit. `timeZone` is an IANA zone (`Europe/Sofia`); Postgres

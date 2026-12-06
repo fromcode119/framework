@@ -1,6 +1,6 @@
 import { CapabilityScope } from '@core/enums/capability-scope.enum';
 import { AppPathConstants } from '@core/constants/app-path.constants';
-import type { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
+import { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
 
 /**
  * The Sites panel: the list of sites, their circles, and the two doors that add another site.

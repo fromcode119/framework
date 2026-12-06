@@ -1,4 +1,4 @@
-import type { IDatabaseDialectDefinition } from '@database/dialects/interfaces/database-dialect-definition.interface';
+import { IDatabaseDialectDefinition } from '@database/dialects/interfaces/database-dialect-definition.interface';
 import { BuiltInDatabaseDialectDefinitions } from '@database/dialects/built-in-database-dialect-definitions';
 
 /**

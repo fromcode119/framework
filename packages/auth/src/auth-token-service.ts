@@ -1,13 +1,13 @@
 import * as jwt from 'jsonwebtoken';
 import * as bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
-import type { SignOptions } from 'jsonwebtoken';
+import { SignOptions } from 'jsonwebtoken';
 import { CookieConstants, Logger, RequestSurfaceUtils, RouteConstants } from '@fromcode119/core';
 import { UserPermissionChecker } from '@auth/permission-checker';
 import { LegacyPasswordVerifier } from '@auth/passwords/legacy-password-verifier';
-import type { IUser } from '@auth/interfaces/user.interface';
-import type { ISessionValidator } from '@auth/interfaces/session-validator.interface';
-import type { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
+import { IUser } from '@auth/interfaces/user.interface';
+import { ISessionValidator } from '@auth/interfaces/session-validator.interface';
+import { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
 
 /**
  * Hashing passwords and minting/verifying the JWTs.

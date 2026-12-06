@@ -1,5 +1,5 @@
 import { TenantMode } from '@fromcode119/core';
-import type { TenantRecord } from '@fromcode119/core';
+import { TenantRecord } from '@fromcode119/core';
 import { McpTokenRecord } from '@api/controllers/mcp/mcp-token-record';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 

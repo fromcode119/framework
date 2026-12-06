@@ -1,11 +1,11 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { bound, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AuthUtils } from '@/lib/auth-utils';
-import type { TenantOption } from '@/lib/tenants/tenant-option';
+import { TenantOption } from '@/lib/tenants/tenant-option';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 import { AdminPathUtils } from '@/lib/admin-path';

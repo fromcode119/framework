@@ -3,7 +3,7 @@ import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Button } from '@/components/ui/view/button.client';

@@ -1,9 +1,9 @@
 import path from 'path';
-import type sharpModule from 'sharp';
-import type { IMediaImageOptimizationOptions } from '@media/interfaces/media-image-optimization-options.interface';
-import type { IMediaImageOptimizationResult } from '@media/interfaces/media-image-optimization-result.interface';
-import type { IMediaWebPConversionOptions } from '@media/interfaces/media-web-p-conversion-options.interface';
-import type { IMediaWebPConversionResult } from '@media/interfaces/media-web-p-conversion-result.interface';
+import sharpModule from 'sharp';
+import { IMediaImageOptimizationOptions } from '@media/interfaces/media-image-optimization-options.interface';
+import { IMediaImageOptimizationResult } from '@media/interfaces/media-image-optimization-result.interface';
+import { IMediaWebPConversionOptions } from '@media/interfaces/media-web-p-conversion-options.interface';
+import { IMediaWebPConversionResult } from '@media/interfaces/media-web-p-conversion-result.interface';
 
 export class MediaImageOptimizer {
   /**

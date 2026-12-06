@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { StorefrontNoticeClient, StorefrontNoticeDisplay, StorefrontNoticeTone } from '@fromcode119/core/client';
-import type { IStorefrontNotice } from '@fromcode119/core/client';
+import { IStorefrontNotice } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { StorefrontNoticeTranslations } from '@react/storefront-notice/storefront-notice-translations';
 

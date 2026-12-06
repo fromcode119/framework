@@ -1,6 +1,6 @@
 import { IHookMessagingAdapter } from '@core/hooks/interfaces/hook-messaging-adapter.interface';
 import { HookAdapterFactory } from '@core/hooks/hook-adapter-factory';
-import type { IHookHandler } from '@core/hooks/interfaces/hook-handler.interface';
+import { IHookHandler } from '@core/hooks/interfaces/hook-handler.interface';
 
 export class HookManager {
   private handlers: Map<string, Set<IHookHandler>> = new Map();

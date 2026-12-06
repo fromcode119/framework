@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 import { Logger } from '@core/logging';
 import { CoercionUtils } from '@core/utils/coercion-utils';

@@ -1,5 +1,5 @@
-import type { IMediaItem } from '@/components/media/interfaces/media-item.interface';
-import type { ReactNode } from 'react';
+import { IMediaItem } from '@/components/media/interfaces/media-item.interface';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound, watch } from '@fromcode119/react-class-components';
 import { CoercionUtils } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';

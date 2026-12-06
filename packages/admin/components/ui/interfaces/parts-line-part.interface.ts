@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 /** One named part of a `PartsLine`: what it is, and optionally a short detail, a count and a link. */
 export interface IPartsLinePart {

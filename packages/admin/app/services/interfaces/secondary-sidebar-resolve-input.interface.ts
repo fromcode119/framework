@@ -1,4 +1,4 @@
-import type { IMenuItem, ISecondaryPanelState } from '@fromcode119/react';
+import { IMenuItem, ISecondaryPanelState } from '@fromcode119/react';
 
 export interface ISecondarySidebarResolveInput {
   pathname: string;

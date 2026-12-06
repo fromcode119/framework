@@ -1,6 +1,6 @@
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
-import type { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IImageDefaults } from '@cli/services/updater/interfaces/image-defaults.interface';
 
 /**
  * The slice of the Docker Engine API the updater uses.

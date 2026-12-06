@@ -1,6 +1,6 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { BlockList, isIP } from 'net';
-import type { INetworkEdgeProvider } from '@core/security/interfaces/network-edge-provider.interface';
+import { INetworkEdgeProvider } from '@core/security/interfaces/network-edge-provider.interface';
 import { Ipv6Groups } from '@core/security/ipv6-groups';
 import { NetworkEdgeProviderRegistry } from '@core/security/providers/network-edge-provider-registry';
 

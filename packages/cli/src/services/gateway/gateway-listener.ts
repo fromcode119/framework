@@ -3,7 +3,7 @@ import net from 'net';
 import { Duplex } from 'stream';
 import { NetworkAddressUtils } from '@fromcode119/core';
 import { GatewayProxyProtocol } from '@cli/services/gateway/gateway-proxy-protocol';
-import type { IGatewayConnectionHost } from '@cli/services/gateway/interfaces/gateway-connection-host.interface';
+import { IGatewayConnectionHost } from '@cli/services/gateway/interfaces/gateway-connection-host.interface';
 
 /**
  * One of the gateway's ports: accepts connections itself, reads the PROXY header (`GatewayProxyProtocol`),

@@ -1,10 +1,10 @@
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { RecordSummaryRow } from '@/components/ui/view/record-summary-row.client';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 import { StructuredReadOnlyBlock } from '@/components/collection/fields/view/structured-read-only-block.client';
 import { StructuredReadOnlyGroup } from '@/components/collection/fields/view/structured-read-only-group.client';
 import { StructuredReadOnlyTable } from '@/components/collection/fields/view/structured-read-only-table.client';

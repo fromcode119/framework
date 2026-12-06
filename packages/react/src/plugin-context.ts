@@ -1,5 +1,5 @@
 import { Context as ReactorContext } from '@fromcode119/react-class-components';
-import type { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
+import { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
 
 /**
  * Registry holding the React context for plugin context values.

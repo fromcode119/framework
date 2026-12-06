@@ -1,7 +1,7 @@
 import { CoercionUtils } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { SettingsPageScope } from '@/lib/settings/settings-page-scope';
+import { SettingsPageScope } from '@/lib/settings/settings-page-scope';
 import { SecuritySettingsKeys } from '@/app/settings/security/security-settings-keys';
 
 /**

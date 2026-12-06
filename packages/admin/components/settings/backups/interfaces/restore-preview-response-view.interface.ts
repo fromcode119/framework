@@ -1,5 +1,5 @@
 import { SnapshotType } from '@fromcode119/core/client';
-import type { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
+import { IBackupCatalogItemView } from '@/components/settings/backups/interfaces/backup-catalog-item-view.interface';
 
 export interface IRestorePreviewResponseView {
   backup: IBackupCatalogItemView;

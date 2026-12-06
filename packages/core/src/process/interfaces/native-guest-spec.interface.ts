@@ -1,6 +1,6 @@
-import type { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
-import type { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
-import type { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
+import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
+import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
+import { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
 
 /**
  * A guest that is a native program rather than a Node script. It gets no channel to the host: it serves

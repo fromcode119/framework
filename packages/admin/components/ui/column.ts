@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 
 /**
  * One column of a {@link DataTable}: its heading, how to read the cell out of a row, and its display

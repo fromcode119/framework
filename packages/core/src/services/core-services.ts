@@ -6,26 +6,26 @@ import { CollectionIdentityService } from '@core/services/collection-identity-se
 import { EntityValueParserService } from '@core/services/entity-value-parser-service';
 // TYPE-only: these are SERVER services, resolved through ServerServiceRegistry so their modules never
 // enter a client bundle. `import type` is erased at compile time — a value import would put them back.
-import type { CollectionWriteCompatibilityService } from '@core/services/collection-write-compatibility-service';
-import type { PluginDefaultPageBackfillService } from '@core/services/default-page-contract/plugin-default-page-backfill-service';
-import type { PluginDefaultPageDiagnosticService } from '@core/services/default-page-contract/plugin-default-page-diagnostic-service';
-import type { PluginDefaultPageMaterializationService } from '@core/services/default-page-contract/plugin-default-page-materialization-service';
-import type { PluginDefaultPageContractRegistryService } from '@core/services/default-page-contract/plugin-default-page-contract-registry-service';
-import type { PluginDefaultPageContractResolutionService } from '@core/services/default-page-contract/plugin-default-page-contract-resolution-service';
-import type { SeedPageService } from '@core/services/seed-page-service';
-import type { AssistantVocabularyRegistryService } from '@core/services/assistant-vocabulary-registry-service';
-import type { ContentResolutionGateRegistryService } from '@core/services/content-resolution-gate-registry-service';
-import type { RedirectResolverRegistryService } from '@core/services/redirect-resolver-registry-service';
-import type { CanonicalPathResolverRegistryService } from '@core/services/canonical-path-resolver-registry-service';
-import type { PluginAttentionRegistryService } from '@core/services/attention/plugin-attention-registry-service';
-import type { PluginEntityRecordsRegistryService } from '@core/services/entity-records/plugin-entity-records-registry-service';
-import type { EntityFactsRegistryService } from '@core/services/entity-facts/entity-facts-registry-service';
-import type { EntityRecordsResolutionService } from '@core/services/entity-records/entity-records-resolution-service';
+import { CollectionWriteCompatibilityService } from '@core/services/collection-write-compatibility-service';
+import { PluginDefaultPageBackfillService } from '@core/services/default-page-contract/plugin-default-page-backfill-service';
+import { PluginDefaultPageDiagnosticService } from '@core/services/default-page-contract/plugin-default-page-diagnostic-service';
+import { PluginDefaultPageMaterializationService } from '@core/services/default-page-contract/plugin-default-page-materialization-service';
+import { PluginDefaultPageContractRegistryService } from '@core/services/default-page-contract/plugin-default-page-contract-registry-service';
+import { PluginDefaultPageContractResolutionService } from '@core/services/default-page-contract/plugin-default-page-contract-resolution-service';
+import { SeedPageService } from '@core/services/seed-page-service';
+import { AssistantVocabularyRegistryService } from '@core/services/assistant-vocabulary-registry-service';
+import { ContentResolutionGateRegistryService } from '@core/services/content-resolution-gate-registry-service';
+import { RedirectResolverRegistryService } from '@core/services/redirect-resolver-registry-service';
+import { CanonicalPathResolverRegistryService } from '@core/services/canonical-path-resolver-registry-service';
+import { PluginAttentionRegistryService } from '@core/services/attention/plugin-attention-registry-service';
+import { PluginEntityRecordsRegistryService } from '@core/services/entity-records/plugin-entity-records-registry-service';
+import { EntityFactsRegistryService } from '@core/services/entity-facts/entity-facts-registry-service';
+import { EntityRecordsResolutionService } from '@core/services/entity-records/entity-records-resolution-service';
 import { ServerServiceRegistry } from '@core/services/server-service-registry';
 import { ServerServiceKey } from '@core/services/server-service-key';
 import { LayoutRuntimeBridgeService } from '@core/plugin/layout/layout-runtime-bridge-service';
 import { CoreDesignServices } from '@core/services/core-design-services';
-import type { CatalogContributionRegistry } from '@core/marketplace/contributions/catalog-contribution-registry';
+import { CatalogContributionRegistry } from '@core/marketplace/contributions/catalog-contribution-registry';
 
 /**
  * Core Services Singleton.

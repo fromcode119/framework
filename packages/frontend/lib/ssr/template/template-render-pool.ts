@@ -1,13 +1,13 @@
 import { ApiPathUtils } from '@fromcode119/core/client';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
-import type { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
-import type { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateTranslations } from '@/lib/ssr/template/template-translations';
-import type { ITemplateHostStartArgs } from '@/lib/ssr/template/interfaces/template-host-start-args.interface';
+import { ITemplateHostStartArgs } from '@/lib/ssr/template/interfaces/template-host-start-args.interface';
 
 /**
  * The resident template hosts, one per generation signature, least-recently-used above the operator's

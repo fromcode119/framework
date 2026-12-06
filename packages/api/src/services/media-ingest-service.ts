@@ -1,8 +1,8 @@
 import { randomUUID } from 'crypto';
 import { lookup } from 'dns/promises';
-import { MediaMagicByteValidator, type MediaManager } from '@fromcode119/media';
+import { MediaMagicByteValidator, MediaManager } from '@fromcode119/media';
 import { CoercionUtils, MediaVisibility, NetworkAddressUtils } from '@fromcode119/core';
-import type { IMediaIngestInput } from '@api/services/interfaces/media-ingest-input.interface';
+import { IMediaIngestInput } from '@api/services/interfaces/media-ingest-input.interface';
 
 /**
  * Store bytes from a URL or base64 as a media record — the ONE path for every caller that is not a

@@ -1,4 +1,4 @@
-import type { IPluginConsentEntry } from '@core/plugin/consent/interfaces/plugin-consent-entry.interface';
+import { IPluginConsentEntry } from '@core/plugin/consent/interfaces/plugin-consent-entry.interface';
 
 /** Everything the consent dialog shows before an operator approves a plugin. */
 export interface IPluginConsentSummary {

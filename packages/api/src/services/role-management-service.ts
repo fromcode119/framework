@@ -1,10 +1,10 @@
 import { Schema } from '@fromcode119/database';
 import { StringUtils, RequestContextUtils, PermissionGrants, RoleCatalog, RoleScope, SystemConstants } from '@fromcode119/core';
-import type { IRoleCatalogEntry } from '@fromcode119/core';
+import { IRoleCatalogEntry } from '@fromcode119/core';
 import { RoleGrantError } from '@api/services/role-grant-error';
 import { RoleScopeError } from '@api/services/role-scope-error';
 import { SiteRoleScope } from '@api/services/tenants/site-role-scope';
-import type { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
+import { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 
 /**
  * Roles and the permissions attached to them — read and written as one thing, because they are one.

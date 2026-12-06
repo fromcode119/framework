@@ -4,8 +4,8 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { SystemSettingsExposureUtils } from '@core/security/system-settings-exposure-utils';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
 import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
 
 /**
  * Fills the `{{name}}` placeholders of a default page's content for the SITE it is created in.

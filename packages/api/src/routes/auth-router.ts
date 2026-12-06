@@ -6,7 +6,7 @@ import { CircleSignInConstants, FrameworkAlertCatalog, RouteConstants } from '@f
 import { SsoUserResolverService } from '@api/controllers/auth/sso/sso-user-resolver-service';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
-import type { ThemeManager } from '@fromcode119/core';
+import { ThemeManager } from '@fromcode119/core';
 
 /**
  * Authentication router (class-based implementation).

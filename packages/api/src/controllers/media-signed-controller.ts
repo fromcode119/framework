@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { CoercionUtils, Logger, MediaSignedAddress, MediaSignedTokens, MediaVisibility, RequestContextUtils, SystemConstants } from '@fromcode119/core';
-import type { IPluginManagerInterface } from '@fromcode119/core';
+import { IPluginManagerInterface } from '@fromcode119/core';
 import { MediaManager } from '@fromcode119/media';
 import { MediaByteRange } from '@api/controllers/media-byte-range';
 

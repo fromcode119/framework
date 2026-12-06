@@ -1,4 +1,4 @@
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantPluginPackagePolicy } from '@core/plugin/tenant/tenant-plugin-package-policy';
 

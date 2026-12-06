@@ -1,13 +1,13 @@
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { RefObject } from 'react';
-import type { ILoadedPlugin, ISettingsTabGroup } from '@fromcode119/core/client';
-import type { IPluginSettingsFormHandle } from '@/components/plugins/interfaces/plugin-settings-form-handle.interface';
+import { RefObject } from 'react';
+import { ILoadedPlugin, ISettingsTabGroup } from '@fromcode119/core/client';
+import { IPluginSettingsFormHandle } from '@/components/plugins/interfaces/plugin-settings-form-handle.interface';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { PluginDetailTab } from '@/app/plugins/[slug]/enums/plugin-detail-tab.enum';
-import type { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
-import type { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
-import type { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
+import { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
+import { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
+import { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
 
 export interface IPluginDetailPageModel {
   /** The consent dialog for this plugin, when turning it on needs an approval first. */

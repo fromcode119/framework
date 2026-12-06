@@ -1,4 +1,4 @@
-import type { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
+import { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
 
 /** Manifest for an installable admin appearance (appearance.json at the package root). */
 export interface IAppearanceManifest {

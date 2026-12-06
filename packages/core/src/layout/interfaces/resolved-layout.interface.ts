@@ -1,7 +1,7 @@
-import type { LayoutResolutionSource } from '@core/layout/enums/layout-resolution-source.enum';
-import type { LayoutResolutionStatus } from '@core/layout/enums/layout-resolution-status.enum';
-import type { LayoutTargetKind } from '@core/layout/enums/layout-target-kind.enum';
-import type { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
+import { LayoutResolutionSource } from '@core/layout/enums/layout-resolution-source.enum';
+import { LayoutResolutionStatus } from '@core/layout/enums/layout-resolution-status.enum';
+import { LayoutTargetKind } from '@core/layout/enums/layout-target-kind.enum';
+import { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
 
 export interface IResolvedLayout {
   diagnostics: ILayoutDiagnosticEntry[];

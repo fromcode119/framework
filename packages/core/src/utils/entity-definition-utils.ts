@@ -1,5 +1,5 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IEntityDefinition } from '@core/entity/interfaces/entity-definition.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IEntityDefinition } from '@core/entity/interfaces/entity-definition.interface';
 
 export class EntityDefinitionUtils {
   static define<TDefinition extends IEntityDefinition>(definition: TDefinition): TDefinition {

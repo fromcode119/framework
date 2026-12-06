@@ -1,10 +1,10 @@
 import { TenantBespokePolicySql } from '@database/dialects/postgres/tenant/tenant-bespoke-policy-sql';
-import type { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
-import type { JournalPolicySpec } from '@database/tenant/policies/journal-policy-spec';
-import type { PlatformKeysVisiblePolicySpec } from '@database/tenant/policies/platform-keys-visible-policy-spec';
-import type { SharedReadPolicySpec } from '@database/tenant/policies/shared-read-policy-spec';
-import type { TenantSettingsPolicySpec } from '@database/tenant/policies/tenant-settings-policy-spec';
-import type { UnownedReadPolicySpec } from '@database/tenant/policies/unowned-read-policy-spec';
+import { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
+import { JournalPolicySpec } from '@database/tenant/policies/journal-policy-spec';
+import { PlatformKeysVisiblePolicySpec } from '@database/tenant/policies/platform-keys-visible-policy-spec';
+import { SharedReadPolicySpec } from '@database/tenant/policies/shared-read-policy-spec';
+import { TenantSettingsPolicySpec } from '@database/tenant/policies/tenant-settings-policy-spec';
+import { UnownedReadPolicySpec } from '@database/tenant/policies/unowned-read-policy-spec';
 
 /**
  * Renders each declared policy as Postgres DDL.

@@ -9,9 +9,9 @@ import { AssistantSurfaceUtils } from '@ai/assistant-surface-utils';
 import { AssistantTextUtils } from '@ai/assistant-text-utils';
 import { AdminAssistantMessageService } from '@ai/admin-assistant-page/admin-assistant-message-service';
 import { AdminAssistantPageUtils } from '@ai/admin-assistant-page/admin-assistant-page-utils';
-import type { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
-import type { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
+import { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
 
 export class AdminAssistantPageExecutionService {
   static shouldAutoApprove(content: string, lastActions: IAssistantAction[], selectedActionCount: number, executing: boolean): boolean {

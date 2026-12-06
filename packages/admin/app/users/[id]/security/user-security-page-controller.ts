@@ -1,13 +1,13 @@
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { UserSecurityPageService } from '@/app/users/[id]/security/user-security-page-service';
-import type { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
-import type { ISecurityUserRecord } from '@/app/users/[id]/security/interfaces/security-user-record.interface';
-import type { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
-import type { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
-import type { IUserTwoFactorSetupResponse } from '@/app/users/[id]/security/interfaces/user-two-factor-setup-response.interface';
-import type { IUserTwoFactorStatusResponse } from '@/app/users/[id]/security/interfaces/user-two-factor-status-response.interface';
-import type { IUserTwoFactorVerifyResponse } from '@/app/users/[id]/security/interfaces/user-two-factor-verify-response.interface';
+import { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
+import { ISecurityUserRecord } from '@/app/users/[id]/security/interfaces/security-user-record.interface';
+import { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
+import { IUserSessionRecord } from '@/app/users/[id]/security/interfaces/user-session-record.interface';
+import { IUserTwoFactorSetupResponse } from '@/app/users/[id]/security/interfaces/user-two-factor-setup-response.interface';
+import { IUserTwoFactorStatusResponse } from '@/app/users/[id]/security/interfaces/user-two-factor-status-response.interface';
+import { IUserTwoFactorVerifyResponse } from '@/app/users/[id]/security/interfaces/user-two-factor-verify-response.interface';
 
 /**
  * Data access + business logic for the user security page. Hook-free by contract: the page-client

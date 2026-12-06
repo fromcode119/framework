@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { DatabaseDriverChoice } from '@fromcode119/core/client';
 import { AdminDictionary } from '@/lib/i18n/admin-dictionary';
 import { Input } from '@/components/ui/view/input.client';
 import { RadioGroup } from '@/components/ui/view/radio-group.client';
 import { Alert } from '@/components/ui/view/alert.client';
-import type { ISetupDatabaseOptions } from '@/app/setup/interfaces/setup-database-options.interface';
-import type { ISetupDatabaseServer } from '@/app/setup/interfaces/setup-database-server.interface';
+import { ISetupDatabaseOptions } from '@/app/setup/interfaces/setup-database-options.interface';
+import { ISetupDatabaseServer } from '@/app/setup/interfaces/setup-database-server.interface';
 
 /**
  * The step before every other one: which database this installation will use.

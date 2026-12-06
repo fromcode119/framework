@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor } from '@fromcode119/react-class-components';
 import { EventDeliveriesPageClient } from '@/app/plugins/events/components/view/page-client.client';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';

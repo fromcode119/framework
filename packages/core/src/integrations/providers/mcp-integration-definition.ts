@@ -1,4 +1,4 @@
-import type { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
+import { IIntegrationTypeDefinition } from '@core/integrations/interfaces/integration-type-definition.interface';
 
 /**
  * Model Context Protocol — how external AI clients reach this installation's tools.

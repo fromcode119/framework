@@ -1,6 +1,6 @@
 import { UrlUtils } from '@fromcode119/core/client';
-import type { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
-import type { IOllamaConfig } from '@ai/gateways/interfaces/ollama-config.interface';
+import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
+import { IOllamaConfig } from '@ai/gateways/interfaces/ollama-config.interface';
 
 export class OllamaGateway {
   static normalizeOllamaConfig(input: Record<string, any>): IOllamaConfig {

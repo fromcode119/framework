@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
 import { FrameworkIcons } from '@fromcode119/react';

@@ -1,8 +1,8 @@
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';
 import { Sql, TableArgMethods, TableResolver } from '@fromcode119/database';
 import { PluginDbResultNames } from '@core/plugin/context/plugin-db-result-names';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { DatabaseWriteAudit } from '@core/plugin/context/database-write-audit';
 import { EnumValueCoercion } from '@core/plugin/context/enum-value-coercion';

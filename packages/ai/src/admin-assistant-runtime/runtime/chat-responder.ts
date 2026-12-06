@@ -7,10 +7,10 @@ import { ModelRouter } from '@ai/admin-assistant-runtime/runtime/model-router';
 import { WorkspaceMapService } from '@ai/admin-assistant-runtime/runtime/workspace-map';
 import { ChatHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/chat-helpers';
 import { FactualQueryHelpers } from '@ai/admin-assistant-runtime/runtime/factual-query-helpers';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
-import type { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
-import type { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
-import type { IChatReply } from '@ai/admin-assistant-runtime/runtime/interfaces/chat-reply.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IRuntimeDependencies } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-dependencies.interface';
+import { IRuntimeIntent } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-intent.interface';
+import { IChatReply } from '@ai/admin-assistant-runtime/runtime/interfaces/chat-reply.interface';
 import { ReadOnlyChatToolLoop } from '@ai/admin-assistant-runtime/runtime/read-only-chat-tool-loop';
 import { RuntimeIntentKind } from '@ai/admin-assistant-runtime/runtime/enums/runtime-intent-kind.enum';
 

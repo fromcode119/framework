@@ -1,11 +1,11 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { MediaPicker } from '@/components/media/view/media-picker.client';
 import { MediaRelationFieldUtils } from '@/components/collection/media-relation-field-utils';
 import { MediaRelationFileRow } from '@/components/collection/view/media-relation-file-row.client';
-import type { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
+import { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminClass } from '@/lib/admin-class';
 import { Button } from '@/components/ui/view/button.client';

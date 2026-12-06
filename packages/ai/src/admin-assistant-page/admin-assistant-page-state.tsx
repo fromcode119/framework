@@ -4,7 +4,7 @@ import { SidebarOverlay } from '@ai/enums/sidebar-overlay.enum';
 import { AssistantViewport } from '@ai/enums/assistant-viewport.enum';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
 import { ModelLocation } from '@ai/api/forge/enums/model-location.enum';
-import type { SetStateAction } from 'react';
+import { SetStateAction } from 'react';
 import { Reactor, state, bound, ref, Ref } from '@fromcode119/react-class-components';
 import { PluginContextRegistry } from '@fromcode119/react';
 import { AssistantConstants } from '@ai/constants/assistant.constants';
@@ -14,12 +14,12 @@ import { AdminAssistantBrowserStateService } from '@ai/services/admin-assistant-
 import { AdminAssistantMessageService } from '@ai/admin-assistant-page/admin-assistant-message-service';
 import { AdminAssistantPageUtils } from '@ai/admin-assistant-page/admin-assistant-page-utils';
 import { SelectOption } from '@ai/ui/select-option';
-import type { IAssistantLayoutState } from '@ai/interfaces/assistant-layout-state.interface';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
-import type { IAssistantSkill } from '@ai/interfaces/assistant-skill.interface';
-import type { IAssistantToolOption } from '@ai/interfaces/assistant-tool-option.interface';
-import type { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
-import type { IForgeHistorySession } from '@ai/interfaces/forge-history-session.interface';
+import { IAssistantLayoutState } from '@ai/interfaces/assistant-layout-state.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantSkill } from '@ai/interfaces/assistant-skill.interface';
+import { IAssistantToolOption } from '@ai/interfaces/assistant-tool-option.interface';
+import { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
+import { IForgeHistorySession } from '@ai/interfaces/forge-history-session.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 /**

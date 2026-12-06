@@ -1,5 +1,5 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { IAssistantHistoryEntry } from '@ai/api/forge/interfaces/assistant-history-entry.interface';
+import { IAssistantHistoryEntry } from '@ai/api/forge/interfaces/assistant-history-entry.interface';
 
 export class AssistantRequestPayloadService {
   constructor(private normalizeHistory: (input: any) => IAssistantHistoryEntry[]) {}

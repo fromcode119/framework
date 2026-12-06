@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, state } from '@fromcode119/react-class-components';
 import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
@@ -17,7 +17,7 @@ import { Label } from '@/components/ui/view/label.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { Loader } from '@/components/ui/view/loader.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
+import { IUserApiTokenRecord } from '@/app/users/[id]/security/interfaces/user-api-token-record.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

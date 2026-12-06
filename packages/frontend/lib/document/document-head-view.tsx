@@ -1,12 +1,12 @@
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
-import type { Metadata } from 'next';
-import type { ReactElement, ReactNode } from 'react';
+import { Metadata } from 'next';
+import { ReactElement, ReactNode } from 'react';
 import { ColorSchemeBootScript } from '@/lib/color-scheme-boot-script';
 import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
 import { RuntimeBootTrigger } from '@/lib/document/runtime-boot-trigger';
 import { MetadataHeadView } from '@/lib/document/metadata-head-view';
-import type { ThemeHeadModel } from '@/lib/document/theme-head-model';
-import type { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
+import { ThemeHeadModel } from '@/lib/document/theme-head-model';
+import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 
 /**
  * The `<head>` of the islands document. Same content as the App Router head, as plain elements:

@@ -1,5 +1,5 @@
 import { SqlIdentifier } from '@database/dialects/postgres/sql-identifier';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 /**
  * Re-keys a table whose `id` was created as TEXT back to an integer primary key.

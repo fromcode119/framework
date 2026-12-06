@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor } from '@fromcode119/react-class-components';
 import { TranslationContext } from '@fromcode119/react';
-import type { ITranslationContextValue } from '@fromcode119/react';
+import { ITranslationContextValue } from '@fromcode119/react';
 import { AdminConsoleLanguage } from '@/lib/i18n/admin-console-language';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

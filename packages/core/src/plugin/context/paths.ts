@@ -2,9 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import { SystemConstants } from '@core/constants/system.constants';
 import { ProjectPaths } from '@core/config/paths';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { PluginContextFileReader } from '@core/plugin/context/plugin-context-file-reader';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ThemeState } from '@core/theme/enums/theme-state.enum';
 
 export class PluginPathContextProxy {

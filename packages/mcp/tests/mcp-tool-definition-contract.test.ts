@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
-import type { IMcpToolSummary } from '@mcp/interfaces/mcp-tool-summary.interface';
+import { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
+import { IMcpToolSummary } from '@mcp/interfaces/mcp-tool-summary.interface';
 
 describe('IMcpToolDefinition', () => {
   it('carries an input schema, a permission and a title', () => {

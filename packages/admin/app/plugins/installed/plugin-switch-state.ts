@@ -1,5 +1,5 @@
 import { PluginState } from '@fromcode119/core/client';
-import type { IPluginSwitchInput } from '@/app/plugins/installed/interfaces/plugin-switch-input.interface';
+import { IPluginSwitchInput } from '@/app/plugins/installed/interfaces/plugin-switch-input.interface';
 
 /**
  * What an installed plugin's switch and badge show.

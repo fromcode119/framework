@@ -1,9 +1,9 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { KeyboardEvent, ReactNode } from 'react';
+import { KeyboardEvent, ReactNode } from 'react';
 import { prop, state, bound, watch } from '@fromcode119/react-class-components';
-import type { ICollection } from '@fromcode119/core/client';
+import { ICollection } from '@fromcode119/core/client';
 import { Button } from '@/components/ui/view/button.client';
 import { Badge } from '@/components/ui/view/badge.client';
 import { Switch } from '@/components/ui/view/switch.client';
@@ -11,7 +11,7 @@ import { AffixInput } from '@/components/ui/view/affix-input.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PermalinkInputUtils } from '@/components/ui/permalink-input-utils';
-import type { IPermalinkComputed } from '@/components/ui/interfaces/permalink-computed.interface';
+import { IPermalinkComputed } from '@/components/ui/interfaces/permalink-computed.interface';
 import { SiteStorefrontClient } from '@/lib/tenants/site-storefront-client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

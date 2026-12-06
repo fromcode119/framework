@@ -1,5 +1,5 @@
-import type { ISqlTag } from '@database/interfaces/sql-tag.interface';
-import type { ISqlValueEncoder } from '@database/interfaces/sql-value-encoder.interface';
+import { ISqlTag } from '@database/interfaces/sql-tag.interface';
+import { ISqlValueEncoder } from '@database/interfaces/sql-value-encoder.interface';
 import { SqlFragment } from '@database/sql/sql-fragment';
 import { SqlName } from '@database/sql/sql-name';
 import { SqlParam } from '@database/sql/sql-param';

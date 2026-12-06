@@ -1,17 +1,17 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { Request, Response } from 'express';
-import type { PluginManager, ThemeManager } from '@fromcode119/core';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { Request, Response } from 'express';
+import { PluginManager, ThemeManager } from '@fromcode119/core';
+import { IDatabaseManager } from '@fromcode119/database';
 
-import type { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
-import type { AssistantSessionStore } from '@ai/api/forge/session-store';
-import type { AssistantCatalogService } from '@ai/api/forge/catalog-service';
-import type { AssistantRuntimeFactoryService } from '@ai/api/forge/runtime-factory-service';
-import type { AssistantRequestPayloadService } from '@ai/api/forge/request-payload-service';
-import type { EnhancedContextManager } from '@ai/api/forge/enhanced-context-manager';
-import type { ReasoningChainTracker } from '@ai/api/forge/reasoning-chain-tracker';
-import type { IntelligentToolSelector } from '@ai/api/forge/intelligent-tool-selector';
-import type { TaskComplexityDetector } from '@ai/api/forge/task-complexity-detector';
+import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
+import { AssistantSessionStore } from '@ai/api/forge/session-store';
+import { AssistantCatalogService } from '@ai/api/forge/catalog-service';
+import { AssistantRuntimeFactoryService } from '@ai/api/forge/runtime-factory-service';
+import { AssistantRequestPayloadService } from '@ai/api/forge/request-payload-service';
+import { EnhancedContextManager } from '@ai/api/forge/enhanced-context-manager';
+import { ReasoningChainTracker } from '@ai/api/forge/reasoning-chain-tracker';
+import { IntelligentToolSelector } from '@ai/api/forge/intelligent-tool-selector';
+import { TaskComplexityDetector } from '@ai/api/forge/task-complexity-detector';
 
 /** Dependencies bundle passed to controller helper handlers. */
 export interface IControllerDeps {

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ContextRuntimeBridge } from '@fromcode119/react/context-runtime-bridge';
 import { PluginApiRegistryStore } from '@fromcode119/react/context/plugin-api-registry-store';
 import { PluginsProviderSeed } from '@fromcode119/react/context/plugins-provider-seed';

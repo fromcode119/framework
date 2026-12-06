@@ -1,6 +1,6 @@
-import type { IAggregateBucket } from '@database/interfaces/aggregate-bucket.interface';
-import type { IAggregateMeasure } from '@database/interfaces/aggregate-measure.interface';
-import type { IAggregateOrder } from '@database/interfaces/aggregate-order.interface';
+import { IAggregateBucket } from '@database/interfaces/aggregate-bucket.interface';
+import { IAggregateMeasure } from '@database/interfaces/aggregate-measure.interface';
+import { IAggregateOrder } from '@database/interfaces/aggregate-order.interface';
 
 /**
  * Options for `IDatabaseManager.aggregate` — grouped SQL aggregation for a string-named table.

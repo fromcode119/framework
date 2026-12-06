@@ -4,7 +4,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
 import { ThemeMode } from '@fromcode119/core/client';
 import { PluginConsentDialog } from '@/components/plugins/view/plugin-consent-dialog.client';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 
 /**
  * The consent dialog is the only way a plugin gets approved. These pin what it promises the operator:

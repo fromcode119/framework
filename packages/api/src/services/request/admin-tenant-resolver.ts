@@ -1,5 +1,5 @@
 import { CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService } from '@fromcode119/core';
-import type { AuthManager } from '@fromcode119/auth';
+import { AuthManager } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 
 /**

@@ -1,6 +1,6 @@
 import { ExportFormat } from '@/components/collection/list/enums/export-format.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import {Reactor, prop, state, Platform} from '@fromcode119/react-class-components';
 import { CollectionListScopes } from '@fromcode119/core/client';
 
@@ -18,7 +18,7 @@ import { RecordOperations } from '@/components/collection/list/record-operations
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
 import { ArchiveOperations } from '@/components/collection/list/archive-operations';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
 import { ListGroup } from '@/components/collection/list/list-group';

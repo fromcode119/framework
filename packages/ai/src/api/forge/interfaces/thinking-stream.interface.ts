@@ -1,4 +1,4 @@
-import type { IThinkingSegment } from '@ai/api/forge/interfaces/thinking-segment.interface';
+import { IThinkingSegment } from '@ai/api/forge/interfaces/thinking-segment.interface';
 
 export interface IThinkingStream {
   sessionId: string;

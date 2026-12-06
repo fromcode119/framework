@@ -1,11 +1,11 @@
-import type { ReactElement, ReactNode } from 'react';
+import { ReactElement, ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { BrowserStateClient, CookieConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AuthUtils } from '@/lib/auth-utils';
-import type { IAuthContextType } from '@/components/interfaces/auth-context-type.interface';
-import type { IUser } from '@/components/interfaces/user.interface';
+import { IAuthContextType } from '@/components/interfaces/auth-context-type.interface';
+import { IUser } from '@/components/interfaces/user.interface';
 import { AuthStore } from '@/components/view/auth-store.client';
 
 /**

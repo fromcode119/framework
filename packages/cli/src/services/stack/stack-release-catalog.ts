@@ -1,6 +1,6 @@
 import { StackCommand } from '@cli/services/stack/stack-command';
 import { StackReleaseOrder } from '@cli/services/stack/stack-release-order';
-import type { IStackReleases } from '@cli/services/stack/interfaces/stack-releases.interface';
+import { IStackReleases } from '@cli/services/stack/interfaces/stack-releases.interface';
 
 /**
  * The releases there are to run: the repository's own tags, checked against the registry.

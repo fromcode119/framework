@@ -1,5 +1,5 @@
-import type { IRawStatementHooks } from '@database/interfaces/raw-statement-hooks.interface';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { IRawStatementHooks } from '@database/interfaces/raw-statement-hooks.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
 import { AggregateBucketUnit } from '@database/enums/aggregate-bucket-unit.enum';
 import { AggregateFunction } from '@database/enums/aggregate-function.enum';
 import { SortDirection } from '@database/enums/sort-direction.enum';

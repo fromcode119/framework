@@ -1,5 +1,5 @@
 import { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 
 /**

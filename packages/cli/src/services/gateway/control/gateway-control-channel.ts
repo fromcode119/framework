@@ -1,7 +1,7 @@
 import http from 'http';
 import tls from 'tls';
 import { EdgeControlPaths } from '@fromcode119/core';
-import type { TenantRouteMap } from '@fromcode119/core';
+import { TenantRouteMap } from '@fromcode119/core';
 import { GatewayControlApi } from '@cli/services/gateway/control/gateway-control-api';
 import { GatewayControlIdentity } from '@cli/services/gateway/control/gateway-control-identity';
 import { GatewayControlRequests } from '@cli/services/gateway/control/gateway-control-requests';

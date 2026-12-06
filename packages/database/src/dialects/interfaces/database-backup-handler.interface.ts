@@ -1,4 +1,4 @@
-import type { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
+import { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
 
 export interface IDatabaseBackupHandler {
   readonly dialect: string;

@@ -7,9 +7,9 @@ import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
 import { AssistantFormatUtils } from '@ai/assistant-format-utils';
 import { AssistantTextUtils } from '@ai/assistant-text-utils';
-import type { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
-import type { IForgeHistorySession } from '@ai/interfaces/forge-history-session.interface';
+import { IAssistantAction } from '@ai/interfaces/assistant-action.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IForgeHistorySession } from '@ai/interfaces/forge-history-session.interface';
 import { AssistantPlanStatus } from '@ai/admin-assistant-runtime/enums/assistant-plan-status.enum';
 import { AiText } from '@ai/i18n/ai-text';
 

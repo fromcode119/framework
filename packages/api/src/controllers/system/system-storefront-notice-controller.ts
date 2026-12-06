@@ -1,6 +1,6 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { RequestContextUtils, StorefrontNoticeDisplay, StorefrontNoticeTokens } from '@fromcode119/core';
-import type { IPluginManagerInterface } from '@fromcode119/core';
+import { IPluginManagerInterface } from '@fromcode119/core';
 
 /**
  * What a one-time storefront notice says (`?fc_notice=` — see StorefrontNoticeTokens).

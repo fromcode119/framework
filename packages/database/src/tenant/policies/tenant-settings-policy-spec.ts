@@ -1,5 +1,5 @@
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
-import type { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
+import { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
 
 /**
  * Per tenant with no shared keys, plus the untenanted branch that keeps a deployment with no tenants

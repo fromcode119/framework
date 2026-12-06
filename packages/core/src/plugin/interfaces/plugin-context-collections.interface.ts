@@ -1,6 +1,6 @@
 import { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
-import type { ICollectionPublicContentSource } from '@core/collections/interfaces/collection-public-content-source.interface';
+import { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
+import { ICollectionPublicContentSource } from '@core/collections/interfaces/collection-public-content-source.interface';
 
 /**
  * The `context.collections` surface of {@link PluginContext}.

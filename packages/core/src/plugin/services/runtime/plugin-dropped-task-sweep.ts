@@ -1,5 +1,5 @@
-import type { SchedulerService } from '@fromcode119/scheduler';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { SchedulerService } from '@fromcode119/scheduler';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * Stops the scheduled tasks a running plugin no longer registers.

@@ -2,7 +2,7 @@ import { ListCard } from '@/components/ui/view/list-card.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { StatCard } from '@/components/ui/view/stat-card.client';
 import { Loader } from '@/components/ui/view/loader.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Badge } from '@/components/ui/view/badge.client';

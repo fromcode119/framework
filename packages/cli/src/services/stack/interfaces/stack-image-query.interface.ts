@@ -1,4 +1,4 @@
-import type { IStackReleases } from '@cli/services/stack/interfaces/stack-releases.interface';
+import { IStackReleases } from '@cli/services/stack/interfaces/stack-releases.interface';
 
 /** What the image tag is chosen from. */
 export interface IStackImageQuery {

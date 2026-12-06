@@ -1,5 +1,5 @@
-import type { IPaginationInput } from '@core/interfaces/pagination-input.interface';
-import type { IPaginationMeta } from '@core/interfaces/pagination-meta.interface';
+import { IPaginationInput } from '@core/interfaces/pagination-input.interface';
+import { IPaginationMeta } from '@core/interfaces/pagination-meta.interface';
 
 /**
  * Pagination parsing and meta generation utilities.

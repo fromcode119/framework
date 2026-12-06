@@ -1,4 +1,4 @@
-import type { IEntityRecordSubject } from '@core/services/entity-records/interfaces/entity-record-subject.interface';
+import { IEntityRecordSubject } from '@core/services/entity-records/interfaces/entity-record-subject.interface';
 
 /**
  * Entity Records — a framework-owned "what records does this person have?" registry.

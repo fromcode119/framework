@@ -1,5 +1,5 @@
 import { ICollectionListPathOptions, CollectionUtils } from '@fromcode119/core/client';
-import type { ICollectionApiClient } from '@react/interfaces/collection-api-client.interface';
+import { ICollectionApiClient } from '@react/interfaces/collection-api-client.interface';
 
 export class CollectionQueryUtils {
   static async queryCollectionDocs(

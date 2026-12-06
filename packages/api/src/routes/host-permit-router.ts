@@ -1,6 +1,6 @@
 import express from 'express';
 import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, HostPermission, InternalServiceAuth, RouteConstants, SystemConstants, WorkspaceConsoleAddresses } from '@fromcode119/core';
-import type { TenantRegistryService } from '@fromcode119/core';
+import { TenantRegistryService } from '@fromcode119/core';
 
 /**
  * `GET /internal/hosts/permit?host=<name>` — "is this one of yours, and should it have a certificate?"

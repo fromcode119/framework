@@ -1,5 +1,5 @@
-import type { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
-import type { IRenderedEmail } from '@core/email/interfaces/rendered-email.interface';
+import { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
+import { IRenderedEmail } from '@core/email/interfaces/rendered-email.interface';
 
 /** A declared email as the registry holds it: who declared it, and how to draw it. */
 export interface IEmailTemplateEntry extends IEmailTemplateDescriptor {

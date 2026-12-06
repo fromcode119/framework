@@ -22,7 +22,7 @@ import { IntegrityStamper } from '@extension-builder/pack/integrity-stamper';
 import { PluginEnginesStamper } from '@extension-builder/pack/plugin-engines-stamper';
 import { ArchiveWriter } from '@extension-builder/pack/archive-writer';
 import { AppearanceCompiler } from '@extension-builder/compile/appearance-compiler';
-import type { IBuildPipelineInput } from '@extension-builder/interfaces/build-pipeline-input.interface';
+import { IBuildPipelineInput } from '@extension-builder/interfaces/build-pipeline-input.interface';
 
 /**
  * The only class that knows the ORDER of a build. Every other class does one step and reports.

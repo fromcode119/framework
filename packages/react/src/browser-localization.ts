@@ -1,6 +1,6 @@
 import { Platform } from '@fromcode119/react-class-components';
 import { BrowserStateClient, CookieConstants, LocalizationUtils } from '@fromcode119/core/client';
-import type { IPreferredLocaleOptions } from '@react/interfaces/preferred-locale-options.interface';
+import { IPreferredLocaleOptions } from '@react/interfaces/preferred-locale-options.interface';
 
 export class BrowserLocalization {
   private static readonly browserState = new BrowserStateClient();

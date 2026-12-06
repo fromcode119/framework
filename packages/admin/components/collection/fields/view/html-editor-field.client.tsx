@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, bound } from '@fromcode119/react-class-components';
 import { CodeEditor } from '@/components/ui/view/code-editor.client';
 import { UiFieldUtils } from '@/lib/ui';

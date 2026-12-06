@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { UsageReportDefaults } from '@fromcode119/core/client';
-import type { ChangeEvent, Dispatch, ReactNode, SetStateAction } from 'react';
+import { ChangeEvent, Dispatch, ReactNode, SetStateAction } from 'react';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -15,8 +15,8 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
-import type { UsageReportView } from '@/app/settings/general/interfaces/usage-report-view.interface';
+import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
+import { UsageReportView } from '@/app/settings/general/interfaces/usage-report-view.interface';
 
 /**
  * Settings → General → Usage report. Off unless the operator turns it on. Beside the switch: the exact

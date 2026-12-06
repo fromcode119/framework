@@ -3,11 +3,11 @@ import { LayoutDiagnosticCode } from '@core/layout/enums/layout-diagnostic-code.
 import { LayoutTargetKind } from '@core/layout/enums/layout-target-kind.enum';
 import { LayoutResolutionSource } from '@core/layout/enums/layout-resolution-source.enum';
 import { LayoutResolutionStatus } from '@core/layout/enums/layout-resolution-status.enum';
-import type { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
-import type { IRegisteredPluginLayoutDefinition } from '@core/layout/interfaces/registered-plugin-layout-definition.interface';
-import type { IRegisteredThemeLayoutDisableDefinition } from '@core/layout/interfaces/registered-theme-layout-disable-definition.interface';
-import type { IRegisteredThemeLayoutReplacementDefinition } from '@core/layout/interfaces/registered-theme-layout-replacement-definition.interface';
-import type { IResolvedLayout } from '@core/layout/interfaces/resolved-layout.interface';
+import { ILayoutDiagnosticEntry } from '@core/layout/interfaces/layout-diagnostic-entry.interface';
+import { IRegisteredPluginLayoutDefinition } from '@core/layout/interfaces/registered-plugin-layout-definition.interface';
+import { IRegisteredThemeLayoutDisableDefinition } from '@core/layout/interfaces/registered-theme-layout-disable-definition.interface';
+import { IRegisteredThemeLayoutReplacementDefinition } from '@core/layout/interfaces/registered-theme-layout-replacement-definition.interface';
+import { IResolvedLayout } from '@core/layout/interfaces/resolved-layout.interface';
 import { ThemeLayoutOverrideRegistryService } from '@core/theme/theme-layout-override-registry-service';
 import { PluginLayoutRegistryService } from '@core/plugin/layout/plugin-layout-registry-service';
 

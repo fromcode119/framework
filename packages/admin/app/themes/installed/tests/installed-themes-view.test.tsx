@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { vi } from 'vitest';
 import { ThemeMode } from '@fromcode119/core/client';
 import { InstalledThemesView } from '@/app/themes/installed/components/view/installed-themes-view.client';
-import type { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
+import { IInstalledThemeManifest } from '@/app/themes/installed/interfaces/installed-theme-manifest.interface';
 import { AdminClass } from '@/lib/admin-class';
 
 /**

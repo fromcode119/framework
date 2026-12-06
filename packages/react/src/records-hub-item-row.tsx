@@ -1,9 +1,9 @@
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@react/icons/view/framework-icons.client';
 import { LucideLazyLoader } from '@react/icons/lucide-lazy-loader';
 import { ViewTranslations } from '@react/view/view-translations';
-import type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
+import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
 
 /**
  * One row of the records hub: icon, title/status/badges, trailing label + date, and its actions.

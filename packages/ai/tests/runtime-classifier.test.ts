@@ -1,4 +1,4 @@
-import { vi, type Mock } from 'vitest';
+import { vi, Mock } from 'vitest';
 import { AssistantVocabularyRole, CoreServices, ServerCoreServices } from '@fromcode119/core';
 
 // `assistantVocabulary` is a SERVER-only core service: it reaches the registry rather than being
@@ -8,9 +8,9 @@ ServerCoreServices.register();
 import { McpBridgeFactory } from '@fromcode119/mcp';
 import { IntentClassifier } from '@ai/admin-assistant-runtime/runtime/intent-classifier';
 import { OrchestratorRunner } from '@ai/admin-assistant-runtime/runtime/orchestrator';
-import type { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
-import type { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
 import { ProviderCapabilitiesUtils } from '@ai/gateways/integration-provider';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { AssistantRunMode } from '@ai/admin-assistant-runtime/enums/assistant-run-mode.enum';

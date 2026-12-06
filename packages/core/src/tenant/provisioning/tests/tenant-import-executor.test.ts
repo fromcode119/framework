@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SystemSettingRegistry } from '@core/settings/system-setting-registry';
 import { TenantArchiveManifest } from '@core/tenant/provisioning/tenant-archive-manifest';
-import type { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
+import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
 import { TenantColumnReference } from '@core/tenant/provisioning/tenant-column-reference';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 import { TenantImportExecutor } from '@core/tenant/provisioning/tenant-import-executor';
 import { TenantImportPlan } from '@core/tenant/provisioning/tenant-import-plan';
-import type { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
+import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
 import { TenantTableCatalog } from '@core/tenant/provisioning/tenant-table-catalog';
 import { TenantTableDescriptor } from '@core/tenant/provisioning/tenant-table-descriptor';
 

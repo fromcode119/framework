@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import { NextConfigAliases } from './next-config-aliases';
-import type { IRemotePatternCandidate } from './interfaces/remote-pattern-candidate.interface';
+import { IRemotePatternCandidate } from './interfaces/remote-pattern-candidate.interface';
 
 export class NextConfigEnvironment {
   static environmentInitialized: boolean;

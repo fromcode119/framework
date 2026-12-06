@@ -1,4 +1,4 @@
-import type { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
+import { IMcpToolDefinition } from '@mcp/interfaces/mcp-tool-definition.interface';
 
 /** Interface describing a live MCP bridge instance. */
 export interface IMcpBridge {

@@ -1,4 +1,4 @@
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 
 /**
  * A plugin's window onto the framework MCP registry.

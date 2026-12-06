@@ -1,6 +1,6 @@
 import { ThemeSettingType } from '@fromcode119/core/client';
 import { ThemeVariableControl } from '@/lib/theme-variable-control';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
 
 /**
  * One colour the operator actually configured, as the Visual Preview card renders it.

@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Input } from '@/components/ui/view/input.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import type { IPerson } from '@/app/users/people/interfaces/person.interface';
-import type { IPersonEditPageFields } from '@/app/users/people/[id]/interfaces/person-edit-page-fields.interface';
+import { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { IPersonEditPageFields } from '@/app/users/people/[id]/interfaces/person-edit-page-fields.interface';
 import { prop, state } from '@fromcode119/react-class-components';
-import type { PendingSave } from '@/lib/settings/pending-save';
+import { PendingSave } from '@/lib/settings/pending-save';
 
 /**
  * The person being edited, as a list of FIELDS rather than a fixed form.

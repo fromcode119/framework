@@ -1,4 +1,4 @@
-import type { FormEvent, ReactElement } from 'react';
+import { FormEvent, ReactElement } from 'react';
 import { state } from '@fromcode119/react-class-components';
 
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -12,7 +12,7 @@ import { LoginSubmit } from '@/app/login/login-submit';
 import { LoginNotice } from '@/app/login/login-notice';
 import { LoginFieldType } from '@/app/login/enums/login-field-type.enum';
 import { LoginNoticeTone } from '@/app/login/enums/login-notice-tone.enum';
-import type { ILoginHelp } from '@/app/login/interfaces/login-help.interface';
+import { ILoginHelp } from '@/app/login/interfaces/login-help.interface';
 
 export class ForgotPasswordPage extends AdminComponent {
   @state email = '';

@@ -1,13 +1,13 @@
 import { Badge } from '@/components/ui/view/badge.client';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { ListRow } from '@/components/ui/view/list-row.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IUser } from '@/app/users/interfaces/user.interface';
+import { IUser } from '@/app/users/interfaces/user.interface';
 import { AccountStatus } from '@/app/users/enums/account-status.enum';
 
 /**

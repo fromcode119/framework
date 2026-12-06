@@ -1,5 +1,5 @@
-import type { IDatabaseManager } from '@core/interfaces/database-manager.interface';
-import type { IMigrationTenantScope } from '@fromcode119/database';
+import { IDatabaseManager } from '@core/interfaces/database-manager.interface';
+import { IMigrationTenantScope } from '@fromcode119/database';
 
 export interface ISystemMigration {
   version: number;

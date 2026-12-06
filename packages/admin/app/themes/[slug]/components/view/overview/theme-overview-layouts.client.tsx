@@ -2,10 +2,10 @@ import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { Badge } from '@/components/ui/view/badge.client';
 import { ThemeMode, LocalizationUtils } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { DetailBox } from '@/components/view/detail-box.client';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The layouts the theme offers, the one pages get when they choose none marked as the default. Absent when it offers none. */

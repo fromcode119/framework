@@ -1,11 +1,11 @@
 import { ThemeMode, PluginConsentSummary } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { Card } from '@/components/ui/view/card.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { PluginConsentEntries } from '@/components/plugins/view/plugin-consent-entries.client';
-import type { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
+import { IPluginConsentSummary } from '@/components/plugins/interfaces/plugin-consent-summary.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

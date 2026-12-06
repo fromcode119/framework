@@ -1,4 +1,4 @@
-import type { DragEvent, ReactNode } from 'react';
+import { DragEvent, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminClass } from '@/lib/admin-class';

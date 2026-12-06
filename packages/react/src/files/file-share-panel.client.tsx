@@ -1,5 +1,5 @@
 import { EnvUtils } from '@fromcode119/core/utils/env-utils';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, bound } from '@fromcode119/react-class-components';
 import { ApiVersionUtils, ApplicationUrlUtils, FileRoutePaths } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';

@@ -1,5 +1,5 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IField } from '@core/interfaces/field.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IField } from '@core/interfaces/field.interface';
 
 /**
  * Who provides the `order`, the `product`, the `invoice` — so a plugin can point a relationship at one

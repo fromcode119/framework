@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { DashboardWidgetSize } from '@fromcode119/core/client';
 import { Slot } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -10,7 +10,7 @@ import { DashboardActivityChart } from '@/app/dashboard-activity-chart';
 import { DashboardSystemPanel } from '@/app/dashboard-system-panel.client';
 import { DashboardActivityBreakdown } from '@/app/dashboard-activity-breakdown';
 import { DashboardSupportCard } from '@/app/dashboard-support-card';
-import type { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
+import { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
 
 /**
  * The console's own panels, offered as widgets like any plugin's. Listed in the order a fresh dashboard

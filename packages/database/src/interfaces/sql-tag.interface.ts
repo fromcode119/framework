@@ -1,7 +1,7 @@
-import type { SqlFragment } from '@database/sql/sql-fragment';
-import type { SqlName } from '@database/sql/sql-name';
-import type { SqlParam } from '@database/sql/sql-param';
-import type { ISqlValueEncoder } from '@database/interfaces/sql-value-encoder.interface';
+import { SqlFragment } from '@database/sql/sql-fragment';
+import { SqlName } from '@database/sql/sql-name';
+import { SqlParam } from '@database/sql/sql-param';
+import { ISqlValueEncoder } from '@database/interfaces/sql-value-encoder.interface';
 
 /** The `sql` template tag, and its helpers for SQL that a template cannot write. */
 export interface ISqlTag {

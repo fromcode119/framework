@@ -1,4 +1,4 @@
-import type express from 'express';
+import express from 'express';
 import { PlatformSettingsService, RequestContextUtils, RequestSurfaceUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
 import { RobotsConstants } from '@fromcode119/core/constants/robots.constants';
 

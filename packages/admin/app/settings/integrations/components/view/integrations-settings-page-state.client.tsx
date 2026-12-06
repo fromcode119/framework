@@ -2,10 +2,10 @@ import { IntegrationsFieldOptionsService } from '@/app/settings/integrations/int
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { IntegrationSelectors } from '@/app/settings/integrations/integration-selectors';
 import { prop, state } from '@fromcode119/react-class-components';
-import type { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
-import type { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
+import { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
 
 /**
  * What the integrations screen knows: the records it loaded, which type and provider are selected,

@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ThemeMode } from '@fromcode119/core/client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry } from '@fromcode119/core/client';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';
 import { Text } from '@/components/ui/view/text.client';

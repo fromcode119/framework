@@ -9,7 +9,7 @@ import { FrontendMetadataCachePolicy } from '@api/services/system/frontend-metad
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
 import { StepTimer } from '@api/services/system/step-timer';
 import { FrontendMetadataCache } from '@api/services/system/frontend-metadata-cache';
-import type { IFrontendMetadataParts } from '@api/services/system/interfaces/frontend-metadata-parts.interface';
+import { IFrontendMetadataParts } from '@api/services/system/interfaces/frontend-metadata-parts.interface';
 
 /**
  * The metadata documents the admin and the storefront boot from — navigation, enabled plugins,

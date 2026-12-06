@@ -2,7 +2,7 @@ import { DashboardWidgetSize } from '@fromcode119/core/client';
 import { Slot } from '@fromcode119/react';
 import { PermissionGrants } from '@fromcode119/core/utils/permission-grants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
+import { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
 
 /**
  * The widgets active plugins declare in `manifest.json` → `admin.widgets[]` (already in the reader's

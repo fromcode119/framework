@@ -1,5 +1,5 @@
-import type { TenantRecord } from '@core/tenant/tenant-record';
-import type { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
+import { TenantRecord } from '@core/tenant/tenant-record';
+import { CircleSignInSettings } from '@core/tenant/circles/sign-in/circle-sign-in-settings';
 
 /** The shared sign-in as one of its sites sees it. */
 export class CircleSignIn {

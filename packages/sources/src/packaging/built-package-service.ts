@@ -1,4 +1,4 @@
-import type { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
+import { IBuiltPackageArtifact } from '@sources/packaging/interfaces/built-package-artifact.interface';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 import { BuiltPackageInstaller } from '@sources/packaging/built-package-installer';
 import { CoercionUtils } from '@fromcode119/core';
@@ -6,7 +6,7 @@ import { ExtensionScope } from '@fromcode119/core';
 import { PackageDownloadService } from '@sources/packaging/package-download-service';
 import * as fs from 'fs';
 import * as path from 'path';
-import type { IExtensionInstaller } from '@sources/interfaces/extension-installer.interface';
+import { IExtensionInstaller } from '@sources/interfaces/extension-installer.interface';
 import { PackageBuilder } from '@sources/packaging/package-builder';
 
 /**

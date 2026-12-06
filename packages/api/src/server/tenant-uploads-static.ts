@@ -1,6 +1,6 @@
 import path from 'path';
 import express from 'express';
-import type { NextFunction, Request, RequestHandler, Response } from 'express';
+import { NextFunction, Request, RequestHandler, Response } from 'express';
 import { Logger, ProjectPaths, TenantMode, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 

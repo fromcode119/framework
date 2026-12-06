@@ -1,7 +1,7 @@
 import { CoercionUtils } from '@fromcode119/core';
 import { ArtifactDigestService } from '@sources/packaging/artifact-digest-service';
-import type { ISitePackagePublisher } from '@sources/packaging/interfaces/site-package-publisher.interface';
-import type { BuildSourceIdentity } from '@sources/sources/build-source-identity';
+import { ISitePackagePublisher } from '@sources/packaging/interfaces/site-package-publisher.interface';
+import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 
 /**
  * Hands a successful build to the site its source publishes to.

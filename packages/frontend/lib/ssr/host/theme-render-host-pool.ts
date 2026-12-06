@@ -3,8 +3,8 @@ import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
-import type { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 /**
  * The resident render hosts, one per generation signature, least-recently-used above the cap.

@@ -1,12 +1,12 @@
 import express, { Router, RequestHandler, Request, Response, NextFunction } from 'express';
 import { PluginHealthRouteHandler } from '@core/plugin/plugin-health-route-handler';
-import type { IPluginHealthRouteHandlerOptions } from '@core/plugin/interfaces/plugin-health-route-handler-options.interface';
+import { IPluginHealthRouteHandlerOptions } from '@core/plugin/interfaces/plugin-health-route-handler-options.interface';
 import { RouteConstants } from '@core/constants/route.constants';
 import { ApiAccessGate } from '@core/plugin/context/api-access-gate';
 import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
-import type { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
-import type { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
-import type { IRouteHandlerList } from '@core/interfaces/route-handler-list.interface';
+import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
+import { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
+import { IRouteHandlerList } from '@core/interfaces/route-handler-list.interface';
 import { AsyncRouteGuard } from '@core/base/async-route-guard';
 
 /**

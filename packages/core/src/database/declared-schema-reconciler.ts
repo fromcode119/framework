@@ -1,7 +1,7 @@
-import type { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
+import { IEntitySchemaPlan } from '@core/database/interfaces/entity-schema-plan.interface';
 import { SystemConstants } from '@core/constants/system.constants';
-import type { Logger } from '@core/logging';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { Logger } from '@core/logging';
+import { IDatabaseManager } from '@fromcode119/database';
 import { NamingStrategy, SchemaReconcileState } from '@fromcode119/database';
 
 /**

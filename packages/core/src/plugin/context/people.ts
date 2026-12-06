@@ -1,10 +1,10 @@
 import { NamingStrategy } from '@fromcode119/database';
-import type { ContextSecurityProxy } from '@core/plugin/context/utils';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { PluginPersonalDataGate } from '@core/plugin/context/plugin-personal-data-gate';
 import { PerTenantRun } from '@core/tenant/per-tenant-run';
 import { RequestContextUtils } from '@core/context/request-context';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PeopleFieldsContextProxy } from '@core/plugin/context/people-fields';
 import { PersonCatalogService } from '@core/plugin/services/people/person-catalog-service';
@@ -14,11 +14,11 @@ import { PersonalDataErasureService } from '@core/plugin/services/people/persona
 import { PersonalDataRegistry } from '@core/plugin/services/people/personal-data-registry';
 import { PersonalDataErasurePolicy } from '@core/plugin/services/people/personal-data-erasure-policy';
 import { PluginPersonalDataSources } from '@core/plugin/services/people/plugin-personal-data-sources';
-import type { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
-import type { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
-import type { IPluginContextPeople } from '@core/plugin/interfaces/plugin-context-people.interface';
+import { IPersonalDataChoiceMap } from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
+import { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
+import { IPluginContextPeople } from '@core/plugin/interfaces/plugin-context-people.interface';
 import { MetaContextProxy } from '@core/plugin/context/meta';
-import type { IPeopleAddressRef } from '@core/plugin/services/interfaces/people-address-ref.interface';
+import { IPeopleAddressRef } from '@core/plugin/services/interfaces/people-address-ref.interface';
 import { PeopleRowMapper } from '@core/plugin/context/people-row-mapper';
 
 export class PeopleContextProxy {

@@ -1,6 +1,6 @@
 import { ExtensionScope } from '@fromcode119/core';
 import * as path from 'path';
-import type { RequestHandler } from 'express';
+import { RequestHandler } from 'express';
 import { Logger } from '@fromcode119/core';
 import { BuildService } from '@sources/packaging/build-service';
 import { BuildSourceSecretService } from '@sources/sources/build-source-secret-service';
@@ -21,7 +21,7 @@ import { BuildSourceSyncHook } from '@sources/events/hooks/build-source-sync-hoo
 import { BuildTriggerHook } from '@sources/events/hooks/build-trigger-hook';
 import { BuildUpdatesCheckHook } from '@sources/events/hooks/build-updates-check-hook';
 import { PlatformScopedHooks } from '@sources/events/hooks/platform-scoped-hooks';
-import type { ISourcesModuleInput } from '@sources/interfaces/sources-module-input.interface';
+import { ISourcesModuleInput } from '@sources/interfaces/sources-module-input.interface';
 
 /**
  * Wires Sources into the running framework.

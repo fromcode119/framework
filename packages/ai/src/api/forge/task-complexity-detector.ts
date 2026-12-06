@@ -6,7 +6,7 @@ import { TaskComplexity } from '@ai/api/forge/enums/task-complexity.enum';
  * Reduces AI overhead and improves response time for basic operations.
  */
 
-import type { ITaskComplexityAssessment } from '@ai/api/forge/interfaces/task-complexity-assessment.interface';
+import { ITaskComplexityAssessment } from '@ai/api/forge/interfaces/task-complexity-assessment.interface';
 
 export class TaskComplexityDetector {
   /**

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { FieldHelpButton } from '@/components/collection/view/field-help-button.client';
 import { Card } from '@/components/ui/view/card.client';

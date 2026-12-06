@@ -1,6 +1,6 @@
 import { EntityFieldErrorCode } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { IEntityFieldValidationError } from '@fromcode119/core/client';
+import { IEntityFieldValidationError } from '@fromcode119/core/client';
 
 /** Settings the server refused, as the words under each field — in the console's language when the refusal has a code. */
 export class PluginSettingsRefusal {

@@ -1,5 +1,5 @@
-import type { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
-import type { SpawnerClient } from '@core/process/spawner-client';
+import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
+import { SpawnerClient } from '@core/process/spawner-client';
 
 /** A running guest, however it was started and whether or not it has a channel back to its host. */
 export interface IGuestProcessHandle {

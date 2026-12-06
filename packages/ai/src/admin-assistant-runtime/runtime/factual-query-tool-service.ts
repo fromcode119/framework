@@ -1,6 +1,6 @@
 import { TextHelpers } from '@ai/admin-assistant-runtime/runtime/helpers/text-helpers';
 import { FactualQueryHelpers } from '@ai/admin-assistant-runtime/runtime/factual-query-helpers';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
 
 export class FactualQueryToolService {
   static rankReadOnlyTools(

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ExtensionTrees } from './cli/extension-trees';
 import { GuardScope } from './cli/guard-scope';
+import { ValueImportReader } from './value-import-reader';
 
 /**
  * A plugin's ADMIN screens draw form controls with the console's own components.
@@ -95,8 +96,7 @@ export class PluginAdminControlsGuard {
   /** The plugin's own `.tsx` files a source imports statically (`./`, `../` or `@plugin/`). */
   private static imports(plugin: string, file: string, source: string): string[] {
     const out: string[] = [];
-    for (const match of source.matchAll(/^import\s+(?!type\b)[^'"]*['"]([^'"]+)['"]/gm)) {
-      const specifier = match[1] ?? '';
+    for (const specifier of ValueImportReader.valueSpecifiers(ValueImportReader.parse(file, source))) {
       const base = specifier.startsWith('@plugin/') ? path.join(plugin, specifier.slice('@plugin/'.length))
         : specifier.startsWith('.') ? path.resolve(path.dirname(file), specifier) : '';
       if (base) out.push(`${base}.tsx`, path.join(base, 'index.tsx'));

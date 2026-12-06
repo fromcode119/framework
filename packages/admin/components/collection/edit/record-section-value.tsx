@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { RecordSectionFields } from '@/components/collection/edit/record-section-fields';
 import { RecordSectionChips } from '@/components/collection/edit/record-section-chips';
 import { RecordCellRenderers } from '@/components/collection/list/record-cell-renderers';

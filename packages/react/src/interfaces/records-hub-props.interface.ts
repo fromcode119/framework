@@ -1,6 +1,6 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
-import type { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
+import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
+import { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
 
 export interface IRecordsHubProps {
   /** Fetch the aggregated records (host owns auth). */

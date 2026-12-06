@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, state } from '@fromcode119/react-class-components';
 import { Crumbs } from '@/components/ui/view/crumbs.client';
 import { AdminServices } from '@/lib/admin-services';

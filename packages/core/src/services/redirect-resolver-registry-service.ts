@@ -1,5 +1,5 @@
-import type { IRedirectResolver } from '@core/services/interfaces/redirect-resolver.interface';
-import type { RedirectResolution } from '@core/services/redirect-resolution';
+import { IRedirectResolver } from '@core/services/interfaces/redirect-resolver.interface';
+import { RedirectResolution } from '@core/services/redirect-resolution';
 
 /**
  * Generic registry of redirect resolvers.

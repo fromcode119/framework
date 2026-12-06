@@ -1,5 +1,5 @@
-import type Redis from 'ioredis';
-import type { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
+import Redis from 'ioredis';
+import { IProcessSignalTransport } from '@core/signals/interfaces/process-signal-transport.interface';
 
 /** Process signals over Redis pub/sub: one connection publishes, one listens (a subscribed connection can do nothing else). */
 export class RedisProcessSignalTransport implements IProcessSignalTransport {

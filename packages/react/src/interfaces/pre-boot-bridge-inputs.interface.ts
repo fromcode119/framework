@@ -1,4 +1,4 @@
-import type { PluginApiRegistryStore } from '@react/context/plugin-api-registry-store';
+import { PluginApiRegistryStore } from '@react/context/plugin-api-registry-store';
 
 /** What the islands runtime knows before any provider exists — enough to install the pre-boot bridge. */
 export interface IPreBootBridgeInputs {

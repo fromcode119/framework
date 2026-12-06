@@ -1,5 +1,5 @@
 import dns from 'dns';
-import type { LookupAddress, LookupOptions } from 'dns';
+import { LookupAddress, LookupOptions } from 'dns';
 
 /**
  * Picks an app's address the way the gateway's retry needs: not the one that just refused a connection.

@@ -1,4 +1,4 @@
-import type { ClipboardEvent, KeyboardEvent, ChangeEvent, ReactNode } from 'react';
+import { ClipboardEvent, KeyboardEvent, ChangeEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
 

@@ -1,9 +1,9 @@
 import { ComposeFileMerge } from '@cli/services/updater/compose/compose-file-merge';
 import { ComposeValueParser } from '@cli/services/updater/compose/compose-value-parser';
-import type { ComposeProject } from '@cli/services/updater/compose/compose-project';
-import type { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { ComposeProject } from '@cli/services/updater/compose/compose-project';
+import { IContainerBody } from '@cli/services/updater/interfaces/container-body.interface';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
 
 /**
  * One compose service definition as the Engine API container it declares.

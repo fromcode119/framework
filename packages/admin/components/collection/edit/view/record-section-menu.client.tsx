@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Dropdown } from '@/components/ui/view/dropdown.client';

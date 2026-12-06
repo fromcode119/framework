@@ -1,6 +1,6 @@
 import { BaseService } from '@/lib/services/base-service';
 import { LocalizationUtils } from '@fromcode119/core/client';
-import type { IResolveAnyStringOptions } from '@fromcode119/core/client';
+import { IResolveAnyStringOptions } from '@fromcode119/core/client';
 
 /**
  * Service for localization and internationalization.

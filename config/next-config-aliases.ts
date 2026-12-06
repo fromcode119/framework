@@ -1,6 +1,6 @@
 import path from 'node:path';
-import type { ISourceAlias } from './interfaces/source-alias.interface';
-import type { ISourceAliasInput } from './interfaces/source-alias-input.interface';
+import { ISourceAlias } from './interfaces/source-alias.interface';
+import { ISourceAliasInput } from './interfaces/source-alias-input.interface';
 
 // ---------------------------------------------------------------------------------------------
 // The ONE alias / stub / builtin map for every bundler that compiles the storefront client graph.

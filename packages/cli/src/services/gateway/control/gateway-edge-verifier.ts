@@ -1,4 +1,4 @@
-import type tls from 'tls';
+import tls from 'tls';
 import { NetworkAddressUtils, RouteConstants } from '@fromcode119/core';
 import { GatewayControlApi } from '@cli/services/gateway/control/gateway-control-api';
 

@@ -1,10 +1,10 @@
-import type { ComponentType } from 'react';
+import { ComponentType } from 'react';
 import { Reactor } from '@fromcode119/react-class-components';
 // Value import, NOT `import type`: ThemeMode.LIGHT is dereferenced at runtime below.
 import { ThemeMode } from '@fromcode119/core/client';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
-import type { IAdminRuntimeValue } from '@/components/interfaces/admin-runtime-value.interface';
-import type { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
+import { IAdminRuntimeValue } from '@/components/interfaces/admin-runtime-value.interface';
+import { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
 import { AdminAppearanceConstants } from '@/lib/appearance/constants/admin-appearance.constants';
 import { AdminComponentRegistry } from '@/lib/appearance/admin-component-registry';
 import { AdminPageRegistry } from '@/lib/appearance/admin-page-registry';

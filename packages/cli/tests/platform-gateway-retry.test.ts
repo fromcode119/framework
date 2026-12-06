@@ -1,5 +1,5 @@
 import http from 'http';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PlatformGateway } from '@cli/services/platform-gateway';
 

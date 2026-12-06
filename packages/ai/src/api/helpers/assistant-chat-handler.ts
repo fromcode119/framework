@@ -2,7 +2,7 @@ import { TaskComplexity } from '@ai/api/forge/enums/task-complexity.enum';
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { Request, Response } from 'express';
 import { TypeUtils } from '@fromcode119/core';
-import type { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
+import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
 import { CoercionUtils } from '@fromcode119/core';
 

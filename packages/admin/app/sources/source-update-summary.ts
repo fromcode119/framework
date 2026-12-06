@@ -1,4 +1,4 @@
-import type { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
+import { ISourceUpdateCheck } from '@/app/sources/interfaces/source-update-check.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

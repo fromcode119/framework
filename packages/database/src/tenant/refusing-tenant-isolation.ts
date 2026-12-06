@@ -1,6 +1,6 @@
-import type { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
-import type { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
-import type { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
+import { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
+import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
+import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
 
 /**
  * The isolation capability of a driver that has none: every method REFUSES.

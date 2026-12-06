@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'async_hooks';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SchedulerRunStatus } from '@scheduler/enums/scheduler-run-status.enum';
 
 /**

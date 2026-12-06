@@ -1,7 +1,7 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import { KeyboardEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound, Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { ISecondaryPanelItem } from '@fromcode119/react';
+import { ISecondaryPanelItem } from '@fromcode119/react';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { SecondarySidebarPanelBody } from '@/app/components/view/secondary-sidebar-panel-body.client';
 import { SecondarySidebarMode } from '@/app/services/enums/secondary-sidebar-mode.enum';

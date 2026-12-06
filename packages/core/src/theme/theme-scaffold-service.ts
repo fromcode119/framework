@@ -4,9 +4,9 @@ import path from 'path';
 import fs from 'fs';
 import { Logger } from '@core/logging';
 import { ThemeScaffold } from '@core/theme/scaffold/theme-scaffold';
-import type { IScaffoldThemeInput } from '@core/theme/interfaces/scaffold-theme-input.interface';
-import type { IScaffoldThemeResult } from '@core/theme/interfaces/scaffold-theme-result.interface';
-import type { IThemeBuilder } from '@core/theme/interfaces/theme-builder.interface';
+import { IScaffoldThemeInput } from '@core/theme/interfaces/scaffold-theme-input.interface';
+import { IScaffoldThemeResult } from '@core/theme/interfaces/scaffold-theme-result.interface';
+import { IThemeBuilder } from '@core/theme/interfaces/theme-builder.interface';
 
 export class ThemeScaffoldService {
   constructor(

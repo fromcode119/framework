@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { Input } from '@/components/ui/view/input.client';
-import type { INewUserFormData } from '@/app/users/new/interfaces/new-user-form-data.interface';
+import { INewUserFormData } from '@/app/users/new/interfaces/new-user-form-data.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class NewUserAccountFields extends PureReactor {
   @prop declare formData: INewUserFormData;

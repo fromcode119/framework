@@ -1,4 +1,4 @@
-import type { ExtensionKind } from '@extension-builder/extension-kind';
+import { ExtensionKind } from '@extension-builder/extension-kind';
 
 /** The inputs a single build/pack run takes. Shared by `ExtensionBuildPipeline.run` and `runSteps`. */
 export interface IBuildPipelineInput {

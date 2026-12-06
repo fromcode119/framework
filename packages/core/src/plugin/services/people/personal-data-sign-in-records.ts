@@ -1,8 +1,8 @@
 import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PersonalDataStrategy } from '@core/plugin/services/people/enums/personal-data-strategy.enum';
-import type { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
 import { PersonalDataSubjectReader } from '@core/plugin/services/people/personal-data-subject-reader';
 
 /**

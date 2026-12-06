@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { CoercionUtils, EmailCategoryAudience, StringUtils, SystemConstants } from '@fromcode119/core';
 import { SystemEmailPreferencesController } from '@api/controllers/system/system-email-preferences-controller';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';

@@ -1,6 +1,6 @@
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { RequestContextUtils } from '@core/context/request-context';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 import { PluginCollectionActivationService } from '@core/plugin/services/plugin-collection-activation-service';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';

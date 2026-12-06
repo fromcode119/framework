@@ -1,5 +1,5 @@
-import type { IMonitoringProvider } from '@core/monitoring/interfaces/monitoring-provider.interface';
-import type { IMonitoringTarget } from '@core/monitoring/interfaces/monitoring-target.interface';
+import { IMonitoringProvider } from '@core/monitoring/interfaces/monitoring-provider.interface';
+import { IMonitoringTarget } from '@core/monitoring/interfaces/monitoring-target.interface';
 
 /**
  * UptimeRobot watches the platform's addresses from outside and alerts through its own alert contacts —

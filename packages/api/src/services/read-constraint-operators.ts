@@ -1,5 +1,5 @@
-import { Sql, type IDatabaseManager } from '@fromcode119/database';
-import type { IReadConstraintOperator } from '@api/services/interfaces/read-constraint-operator.interface';
+import { Sql, IDatabaseManager } from '@fromcode119/database';
+import { IReadConstraintOperator } from '@api/services/interfaces/read-constraint-operator.interface';
 
 /**
  * The comparisons a collection's `access.read` rule may use besides an exact value. A rule could only

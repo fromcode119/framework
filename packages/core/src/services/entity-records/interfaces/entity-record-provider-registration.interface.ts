@@ -1,6 +1,6 @@
-import type { IEntityRecordRef } from '@core/services/entity-records/interfaces/entity-record-ref.interface';
-import type { IEntityRecordAction } from '@core/services/entity-records/interfaces/entity-record-action.interface';
-import type { IEntityRecordItem } from '@core/services/entity-records/interfaces/entity-record-item.interface';
+import { IEntityRecordRef } from '@core/services/entity-records/interfaces/entity-record-ref.interface';
+import { IEntityRecordAction } from '@core/services/entity-records/interfaces/entity-record-action.interface';
+import { IEntityRecordItem } from '@core/services/entity-records/interfaces/entity-record-item.interface';
 
 /** What a plugin passes to context.entityRecords.registerProvider(). */
 export interface IEntityRecordProviderRegistration {

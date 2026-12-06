@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 // Deep imports, not core's `client` barrel: this is MIDDLEWARE. The barrel re-exports core's enums,
 // which import reactor's barrel, which exports the `Reactor` class component and react-dom — and React
 // refuses a class component in a server graph, so one barrel import 500s every admin request. Both

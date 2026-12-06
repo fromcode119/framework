@@ -1,10 +1,10 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IField } from '@core/interfaces/field.interface';
-import type { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
-import type { ICollectionPublicContentSource } from '@core/collections/interfaces/collection-public-content-source.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IField } from '@core/interfaces/field.interface';
+import { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
+import { ICollectionPublicContentSource } from '@core/collections/interfaces/collection-public-content-source.interface';
 import { Logger } from '@core/logging';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { PluginRegistry } from '@fromcode119/plugins';
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';

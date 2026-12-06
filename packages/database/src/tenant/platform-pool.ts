@@ -1,4 +1,4 @@
-import type { Pool } from 'pg';
+import { Pool } from 'pg';
 
 /**
  * The mark that says a pool's every client acts for the PLATFORM — the DDL/migration pool.

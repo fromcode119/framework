@@ -3,7 +3,7 @@ import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { VersionChangeSummary } from '@/components/collection/version-change-summary';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type React from 'react';
+import React from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Button } from '@/components/ui/view/button.client';

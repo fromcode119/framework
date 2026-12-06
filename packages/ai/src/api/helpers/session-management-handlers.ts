@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { TypeUtils } from '@fromcode119/core';
 import { SystemConstants } from '@fromcode119/core/client';
-import type { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
+import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 
 /** Handles session CRUD and reasoning report endpoints. */
 export class SessionManagementHandlers {

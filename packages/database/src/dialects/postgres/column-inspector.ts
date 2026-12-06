@@ -1,5 +1,5 @@
-import type { IColumnStats } from '@database/interfaces/column-stats.interface';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { IColumnStats } from '@database/interfaces/column-stats.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 
 /**

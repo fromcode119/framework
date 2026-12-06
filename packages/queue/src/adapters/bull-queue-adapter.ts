@@ -1,7 +1,7 @@
-import type { ConnectionOptions, Job, Queue, Worker } from 'bullmq';
+import { ConnectionOptions, Job, Queue, Worker } from 'bullmq';
 import { IQueueAdapter } from '@queue/interfaces/queue-adapter.interface';
 import { QueueSettings } from '@queue/queue-settings';
-import type { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
+import { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
 import { QueueJobState } from '@queue/enums/queue-job-state.enum';
 
 export class BullQueueAdapter implements IQueueAdapter {

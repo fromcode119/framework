@@ -1,7 +1,7 @@
-import type { IJsonRows } from '@fromcode119/database';
+import { IJsonRows } from '@fromcode119/database';
 import { LocalizedReadResolver } from '@core/plugin/context/localized-read-resolver';
-import type { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
-import type { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
+import { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
+import { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
 import { PluginRemoteCallRoot } from '@core/plugin/host/enums/plugin-remote-call-root.enum';
 
 /**

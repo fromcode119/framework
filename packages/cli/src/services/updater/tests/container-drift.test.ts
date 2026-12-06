@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ContainerDrift } from '@cli/services/updater/container-drift';
-import type { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
+import { IContainerInspect } from '@cli/services/updater/interfaces/container-inspect.interface';
 
 const IMAGE = { Env: [], Cmd: null, Entrypoint: null, WorkingDir: '/app' };
 

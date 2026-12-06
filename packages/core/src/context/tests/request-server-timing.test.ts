@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import express from 'express';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { RequestServerTiming } from '@core/context/request-server-timing';
 import { CookieConstants } from '@core/constants/cookie.constants';
 

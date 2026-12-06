@@ -1,4 +1,4 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@fromcode119/core';
 
 /**

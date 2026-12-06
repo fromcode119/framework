@@ -4,7 +4,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Logger } from '@core/logging';
 import { ThemeScaffoldService } from '@core/theme/theme-scaffold-service';
-import type { IThemeBuilder } from '@core/theme/interfaces/theme-builder.interface';
+import { IThemeBuilder } from '@core/theme/interfaces/theme-builder.interface';
 
 /** What the assistant's `themes.create.scaffold` runs: a new theme, built, and activated only if it built. */
 describe('ThemeScaffoldService', () => {

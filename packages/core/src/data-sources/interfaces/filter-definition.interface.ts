@@ -1,5 +1,5 @@
 import { FilterKind } from '@core/data-sources/enums/filter-kind.enum';
-import type { ILegacyProjection } from '@core/data-sources/interfaces/legacy-projection.interface';
+import { ILegacyProjection } from '@core/data-sources/interfaces/legacy-projection.interface';
 
 export interface IFilterDefinition {
   key: string;

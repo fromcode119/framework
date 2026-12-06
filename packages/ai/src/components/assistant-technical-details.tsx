@@ -1,8 +1,8 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { IAssistantTrace } from '@ai/interfaces/assistant-trace.interface';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantTrace } from '@ai/interfaces/assistant-trace.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { AiText } from '@ai/i18n/ai-text';
 
 export class AssistantTechnicalDetails extends PureReactor {

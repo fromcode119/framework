@@ -1,5 +1,5 @@
-import type net from 'net';
-import type { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
+import net from 'net';
+import { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
 
 /** A server the edge passes connections to. Another transport is a new class, not a change to the edge. */
 export interface IEdgeOrigin {

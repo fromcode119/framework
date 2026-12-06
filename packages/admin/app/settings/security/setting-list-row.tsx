@@ -1,15 +1,15 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode, SetStateAction } from 'react';
+import { ReactNode, SetStateAction } from 'react';
 
 import { PureReactor, bound, prop, state } from '@fromcode119/react-class-components';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { Select } from '@/components/ui/view/select.client';
 import { TagFieldChips } from '@/components/ui/tag-field/view/chips.client';
-import type { IOption } from '@/components/ui/interfaces/option.interface';
-import type { SettingsPageScope } from '@/lib/settings/settings-page-scope';
+import { IOption } from '@/components/ui/interfaces/option.interface';
+import { SettingsPageScope } from '@/lib/settings/settings-page-scope';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingListValue } from '@/app/settings/security/setting-list-value';
-import type { SettingListSeparator } from '@/app/settings/security/enums/setting-list-separator.enum';
+import { SettingListSeparator } from '@/app/settings/security/enums/setting-list-separator.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

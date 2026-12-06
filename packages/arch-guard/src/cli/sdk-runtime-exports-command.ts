@@ -38,7 +38,7 @@ export class SdkRuntimeExportsCommand extends ArchorCommand {
         + '\nit fails to LOAD ("does not provide an export named …") and the whole extension is gone, with'
         + '\nnothing but one line in the browser console. Either add the name to'
         + '\n`SdkExportSourceBuilder.SDK_EXPORT_KEYS` AND `BridgeObjectBuilder` (both, or it is `undefined`),'
-        + '\nor stop importing it as a value — `import type` and type-only uses are erased and need nothing.');
+        + '\nor stop using it as a value — a name used only as a type is erased and needs nothing.');
     }
     return 1;
   }

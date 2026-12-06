@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import express from 'express';
-import type { AddressInfo } from 'node:net';
-import type { Server } from 'node:http';
+import { AddressInfo } from 'node:net';
+import { Server } from 'node:http';
 import { PluginApiHost } from '@api/server/plugin-api-host';
 
 /**

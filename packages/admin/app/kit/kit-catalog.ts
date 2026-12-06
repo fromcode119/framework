@@ -1,4 +1,4 @@
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 import { ButtonKit } from '@/app/kit/docs/button.kit';
 import { InputKit } from '@/app/kit/docs/input.kit';
 import { TextAreaKit } from '@/app/kit/docs/text-area.kit';

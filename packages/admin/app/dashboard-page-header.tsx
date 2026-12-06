@@ -1,10 +1,10 @@
 import { Text } from '@/components/ui/view/text.client';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
-import type { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
+import { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class DashboardPageHeader extends PureReactor {

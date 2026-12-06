@@ -1,5 +1,5 @@
 import { IMarketplaceChangelogEntry } from '@marketplace-client/interfaces/marketplace-changelog-entry.interface';
-import type { Screenshot } from '@marketplace-client/screenshot';
+import { Screenshot } from '@marketplace-client/screenshot';
 
 export interface IMarketplaceTheme {
   slug: string;

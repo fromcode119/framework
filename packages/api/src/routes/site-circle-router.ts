@@ -1,6 +1,6 @@
 import { AuthManager } from '@fromcode119/auth';
 import { BaseRouter, PluginManager, RouteConstants, SiteCircleService, TenantRegistryService, TenantResolverService } from '@fromcode119/core';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { SiteCircleController } from '@api/controllers/system/site-circle-controller';
 import { PlatformAdminGuard } from '@api/middlewares/platform-admin-guard';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';

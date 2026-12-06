@@ -1,7 +1,7 @@
 import { StringUtils } from '@core/utils/string-utils';
 import { AdminMenuAreaService } from '@core/plugin/services/admin/admin-menu-area-service';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { CollectionLabelUtils } from '@core/collections/collection-label-utils';
 import { Logger } from '@core/logging';
 import { CoreServices } from '@core/services';

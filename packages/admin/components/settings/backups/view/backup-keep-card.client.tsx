@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, prop, state } from '@fromcode119/react-class-components';
 import { SystemConstants } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -7,7 +7,7 @@ import { NumberStepper } from '@/components/ui/number-stepper';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { IBackupKeepReceiptView } from '@/components/settings/backups/interfaces/backup-keep-receipt-view.interface';
+import { IBackupKeepReceiptView } from '@/components/settings/backups/interfaces/backup-keep-receipt-view.interface';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { AdminSystemSettingsClient } from '@/lib/settings/admin-system-settings-client';

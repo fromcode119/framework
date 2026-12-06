@@ -1,7 +1,7 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { FieldRenderer } from '@/components/collection/view/field-renderer.client';
-import type { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
-import type { ICollectionEditController } from '@/lib/appearance/interfaces/collection-edit-controller.interface';
+import { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
+import { ICollectionEditController } from '@/lib/appearance/interfaces/collection-edit-controller.interface';
 
 /**
  * Projects the edit page's view model onto the narrow {@link ICollectionEditController} an appearance's

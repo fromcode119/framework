@@ -1,5 +1,5 @@
-import type { IAccountSessionsPanelState } from '@react/account/interfaces/account-sessions-panel-state.interface';
-import type { ReactNode } from 'react';
+import { IAccountSessionsPanelState } from '@react/account/interfaces/account-sessions-panel-state.interface';
+import { ReactNode } from 'react';
 import { Platform, state } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';

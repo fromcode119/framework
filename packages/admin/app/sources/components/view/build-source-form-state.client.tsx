@@ -1,8 +1,8 @@
 import { ExtensionScope } from '@fromcode119/core/client';
-import type { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
+import { IBuildSourceFormValues } from '@/app/sources/interfaces/build-source-form-values.interface';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import type { IBuildSourceFormProps } from '@/app/sources/interfaces/build-source-form-props.interface';
-import type { IBuildSourceFormState } from '@/app/sources/interfaces/build-source-form-state.interface';
+import { IBuildSourceFormProps } from '@/app/sources/interfaces/build-source-form-props.interface';
+import { IBuildSourceFormState } from '@/app/sources/interfaces/build-source-form-state.interface';
 import { SourceEditorMode } from '@/app/sources/enums/source-editor-mode.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

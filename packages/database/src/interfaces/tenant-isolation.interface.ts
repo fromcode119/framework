@@ -1,5 +1,5 @@
-import type { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
-import type { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
+import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
+import { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
 
 /**
  * Tenant isolation, as a capability of the driver that implements it.

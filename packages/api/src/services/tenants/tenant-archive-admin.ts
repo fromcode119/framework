@@ -4,7 +4,7 @@ import { StandaloneImportExecutor } from '@fromcode119/core';
 import { TenantAdminState } from '@api/services/tenants/tenant-admin-state';
 import { TenantMembersService } from '@api/services/tenants/tenant-members-service';
 import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
-import type { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
+import { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { SiteSupport } from '@api/services/tenants/site-support';

@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import type { IVersionFile } from '@cli/services/updater/interfaces/version-file.interface';
+import { IVersionFile } from '@cli/services/updater/interfaces/version-file.interface';
 
 /**
  * The deployment's `.env`, where `VERSION=` decides which images `docker compose` runs.

@@ -1,9 +1,9 @@
 import { Logger } from '@core/logging';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
-import type { MarketplaceClient } from '@fromcode119/marketplace-client';
-import type { Seeder } from '@core/database/seeder';
-import type { ThemeConfigService } from '@core/theme/theme-config-service';
-import type { ThemeInstallerService } from '@core/theme/theme-installer-service';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { MarketplaceClient } from '@fromcode119/marketplace-client';
+import { Seeder } from '@core/database/seeder';
+import { ThemeConfigService } from '@core/theme/theme-config-service';
+import { ThemeInstallerService } from '@core/theme/theme-installer-service';
 
 /**
  * The state every half of ThemeManager works on, declared once.

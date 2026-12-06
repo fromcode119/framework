@@ -1,6 +1,6 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { Avatar } from '@/components/ui/view/avatar.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class AvatarKit {
   static doc(): KitDoc {

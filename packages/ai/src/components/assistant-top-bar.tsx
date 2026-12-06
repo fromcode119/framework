@@ -1,6 +1,6 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AiText } from '@ai/i18n/ai-text';

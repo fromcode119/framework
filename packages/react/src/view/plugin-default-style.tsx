@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Platform, PureReactor, prop } from '@fromcode119/react-class-components';
 
 /**

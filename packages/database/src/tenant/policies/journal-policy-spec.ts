@@ -1,5 +1,5 @@
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
-import type { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
+import { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
 
 /**
  * A tenant's own record of what happened on its site.

@@ -1,9 +1,9 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { INotification } from '@/components/interfaces/notification.interface';
-import type { INotificationPayload } from '@/components/interfaces/notification-payload.interface';
+import { INotification } from '@/components/interfaces/notification.interface';
+import { INotificationPayload } from '@/components/interfaces/notification-payload.interface';
 import { NotificationContextStore } from '@/components/view/notification-context-store.client';
 
 /** Toast surface for the admin: a list of live notifications plus the API to add and dismiss them. */

@@ -1,5 +1,5 @@
-import type { IAccountSummaries } from '@react/account/interfaces/account-summaries.interface';
-import type { IAccountSectionSummary } from '@react/account/interfaces/account-section-summary.interface';
+import { IAccountSummaries } from '@react/account/interfaces/account-summaries.interface';
+import { IAccountSectionSummary } from '@react/account/interfaces/account-section-summary.interface';
 
 /**
  * The one copy of the account summaries for the page, shared by the menu, the person block and the

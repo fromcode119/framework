@@ -1,7 +1,7 @@
 import { PluginManager, ThemeManager } from '@fromcode119/core';
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 import { Request } from 'express';
-import type { IRestController } from '@ai/api/interfaces/rest-controller.interface';
+import { IRestController } from '@ai/api/interfaces/rest-controller.interface';
 
 export class AssistantCatalogService {
   constructor(

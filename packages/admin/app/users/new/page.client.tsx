@@ -1,4 +1,4 @@
-import type { FormEvent, ReactElement } from 'react';
+import { FormEvent, ReactElement } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
@@ -8,7 +8,7 @@ import { NewUserHeader } from '@/app/users/new/components/view/new-user-header.c
 import { NewUserRolesCard } from '@/app/users/new/components/view/new-user-roles-card.client';
 import { NewUserAccountFields } from '@/app/users/new/components/view/new-user-account-fields.client';
 import { NewUserAccessControls } from '@/app/users/new/components/view/new-user-access-controls.client';
-import type { INewUserFormData } from '@/app/users/new/interfaces/new-user-form-data.interface';
+import { INewUserFormData } from '@/app/users/new/interfaces/new-user-form-data.interface';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AccountStatus } from '@/app/users/enums/account-status.enum';

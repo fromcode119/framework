@@ -11,9 +11,9 @@ import { SettingSource } from '@core/settings/enums/setting-source.enum';
 
 import { Logger } from '@core/logging';
 import { IntegrationStoredProviderService } from '@core/integrations/integration-stored-provider-service';
-import type { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
-import type { IIntegrationStoredProfiles } from '@core/integrations/interfaces/integration-stored-profiles.interface';
-import type { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
+import { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
+import { IIntegrationStoredProfiles } from '@core/integrations/interfaces/integration-stored-profiles.interface';
+import { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
 
 export class IntegrationResolverService {
   constructor(

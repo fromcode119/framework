@@ -7,7 +7,7 @@ import { PushSenderKeys } from '@core/push/push-sender-keys';
 import { PushSubscriptionStore } from '@core/push/push-subscription-store';
 import { ExpoPushTransport } from '@core/push/expo-push-transport';
 import { PushSurface } from '@core/push/enums/push-surface.enum';
-import type { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
+import { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
 
 /**
  * Sends a push message to a person's devices on the site this code runs for.

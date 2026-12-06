@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ThemeMode } from '@fromcode119/core/client';
 import { PureReactor, prop, state, bound, ref } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
 import { FieldHelpButton } from '@/components/collection/view/field-help-button.client';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';

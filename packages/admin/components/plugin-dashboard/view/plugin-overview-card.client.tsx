@@ -1,6 +1,6 @@
 import { StatCard } from '@/components/ui/view/stat-card.client';
-import type { IPluginOverviewCardTrend } from '@/components/plugin-dashboard/interfaces/plugin-overview-card-trend.interface';
-import type { ReactNode } from 'react';
+import { IPluginOverviewCardTrend } from '@/components/plugin-dashboard/interfaces/plugin-overview-card-trend.interface';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
 export class PluginOverviewCard extends PureReactor {

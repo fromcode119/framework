@@ -1,7 +1,7 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { SearchField } from '@/components/ui/view/search-field.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class SearchFieldKit {
   static doc(): KitDoc {

@@ -3,9 +3,9 @@ import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { PluginPagePrefetcher } from '@/lib/theme/plugin-page-prefetcher';
-import type { ThemePrefetchApiEntry } from '@/lib/theme/theme-prefetch-api-entry';
-import type { ThemePrefetchFromPageConfig } from '@/lib/theme/theme-prefetch-from-page-config';
-import type { IResolvedDocOrigin } from '@/lib/interfaces/resolved-doc-origin.interface';
+import { ThemePrefetchApiEntry } from '@/lib/theme/theme-prefetch-api-entry';
+import { ThemePrefetchFromPageConfig } from '@/lib/theme/theme-prefetch-from-page-config';
+import { IResolvedDocOrigin } from '@/lib/interfaces/resolved-doc-origin.interface';
 
 /**
  * Per-PAGE companion to ThemeDataPrefetcher. Static `ui.prefetchApis` entries are

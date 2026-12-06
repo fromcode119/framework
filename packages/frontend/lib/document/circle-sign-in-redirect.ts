@@ -1,7 +1,7 @@
-import type { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 import { CircleRecognition, CircleSignInConstants, CircleSignInPaths, CookieConstants } from '@fromcode119/core/client';
 import { CircleSessionProbe } from '@/lib/document/circle-session-probe';
-import type { ISiteProxyVerdict } from '@/lib/document/interfaces/site-proxy-verdict.interface';
+import { ISiteProxyVerdict } from '@/lib/document/interfaces/site-proxy-verdict.interface';
 
 /**
  * Whether this page view first goes through the circle's shared sign-in, and where. Only a person

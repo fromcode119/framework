@@ -1,6 +1,6 @@
 import { SystemConstants } from '@core/constants/system.constants';
-import type { ConsentChannel } from '@core/notifications/enums/consent-channel.enum';
-import type { NotificationCategory } from '@core/notifications/enums/notification-category.enum';
+import { ConsentChannel } from '@core/notifications/enums/consent-channel.enum';
+import { NotificationCategory } from '@core/notifications/enums/notification-category.enum';
 
 /**
  * A person's consents on this site (`_system_channel_consents`). A row is one agreement; withdrawing

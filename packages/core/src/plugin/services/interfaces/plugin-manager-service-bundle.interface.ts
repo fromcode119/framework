@@ -1,4 +1,4 @@
-import type { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
+import { PluginUpdateApproval } from '@core/plugin/services/installation/plugin-update-approval';
 import { MarketplaceCatalogService } from '@core/marketplace/marketplace-catalog-service';
 import { CoreExtensionManager } from '@core/extensions/extension-manager';
 import { RuntimeService } from '@core/plugin/services/runtime/runtime-service';

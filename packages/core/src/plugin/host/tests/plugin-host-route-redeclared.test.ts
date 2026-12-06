@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import express from 'express';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { ApiContextProxy } from '@core/plugin/context/api';
 import { ApiResponseCache } from '@core/plugin/context/api-response-cache';
 import { PluginHostRegistrations } from '@core/plugin/host/plugin-host-registrations';

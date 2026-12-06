@@ -1,5 +1,5 @@
 import { RequestSurfaceUtils, TenantHostRole, WorkspacePlanGrants } from '@fromcode119/core';
-import type { TenantRecord, TenantResolverService } from '@fromcode119/core';
+import { TenantRecord, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
 /**

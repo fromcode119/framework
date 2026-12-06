@@ -1,6 +1,6 @@
-import type * as http from 'http';
+import * as http from 'http';
 import { CookieConstants, TenantMode } from '@fromcode119/core';
-import type { IRealtimeSocketBinding } from '@fromcode119/core';
+import { IRealtimeSocketBinding } from '@fromcode119/core';
 
 /**
  * Who may open the live socket, and which site it then hears.

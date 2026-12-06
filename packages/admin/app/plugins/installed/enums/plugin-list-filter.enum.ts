@@ -1,6 +1,6 @@
 import { Enum } from '@fromcode119/react-class-components';
 import { PluginState } from '@fromcode119/core/client';
-import type { ILoadedPlugin } from '@fromcode119/core/client';
+import { ILoadedPlugin } from '@fromcode119/core/client';
 import { PluginSwitchState } from '@/app/plugins/installed/plugin-switch-state';
 
 /**

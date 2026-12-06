@@ -1,7 +1,7 @@
 import { GitSourceProvider } from '@sources/providers/git/git-source-provider';
 import { GitSyncService } from '@sources/providers/git/git-sync-service';
-import type { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
-import type { ISourceProviderDefinition } from '@sources/providers/interfaces/source-provider-definition.interface';
+import { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
+import { ISourceProviderDefinition } from '@sources/providers/interfaces/source-provider-definition.interface';
 
 /**
  * THE list of source providers. The only file that names one.

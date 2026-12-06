@@ -1,4 +1,4 @@
-import type { ICatalogContributor } from '@core/marketplace/contributions/interfaces/catalog-contributor.interface';
+import { ICatalogContributor } from '@core/marketplace/contributions/interfaces/catalog-contributor.interface';
 
 /**
  * Registry of things that can offer installable versions besides the remote marketplace.

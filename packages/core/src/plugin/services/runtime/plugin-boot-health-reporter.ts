@@ -1,14 +1,14 @@
 import { PluginApprovalMode } from '@core/plugin/services/enums/plugin-approval-mode.enum';
 import { Logger } from '@core/logging';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 
 import { PluginCapabilityApprovalPolicy } from '@core/plugin/services/security/plugin-capability-approval-policy';
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
 import { PluginHealthNotificationTemplateService } from '@core/plugin/services/health/plugin-health-notification-template-service';
-import type { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
+import { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
 import { PluginHealthReportService } from '@core/plugin/services/health/plugin-health-report-service';
 import { PluginHealthAlertMemory } from '@core/plugin/services/health/plugin-health-alert-memory';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';

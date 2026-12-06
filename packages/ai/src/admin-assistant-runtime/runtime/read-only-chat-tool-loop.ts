@@ -5,8 +5,8 @@ import { ReplyMessageBuilders } from '@ai/admin-assistant-runtime/helpers/reply-
 import { FactualQueryHelpers } from '@ai/admin-assistant-runtime/runtime/factual-query-helpers';
 import { FactualQueryToolService } from '@ai/admin-assistant-runtime/runtime/factual-query-tool-service';
 import { ReadOnlyChatToolLoopRepairService } from '@ai/admin-assistant-runtime/runtime/read-only-chat-tool-loop-repair-service';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
-import type { IChatReply } from '@ai/admin-assistant-runtime/runtime/interfaces/chat-reply.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IChatReply } from '@ai/admin-assistant-runtime/runtime/interfaces/chat-reply.interface';
 import { ReadOnlyToolCatalog } from '@ai/admin-assistant-runtime/runtime/read-only-tool-catalog';
 
 export class ReadOnlyChatToolLoop {

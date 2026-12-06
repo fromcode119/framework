@@ -2,7 +2,7 @@ import { KitCopy } from '@/app/kit/kit-copy';
 import { Alert } from '@/components/ui/view/alert.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class AlertKit {
   static doc(): KitDoc {

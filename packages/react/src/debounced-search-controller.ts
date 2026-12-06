@@ -1,5 +1,5 @@
 import { AsyncDataController } from '@react/async-data-controller';
-import type { IDebouncedSearchCallbacks } from '@react/interfaces/debounced-search-callbacks.interface';
+import { IDebouncedSearchCallbacks } from '@react/interfaces/debounced-search-callbacks.interface';
 
 /**
  * The typed text, asked of the server once the operator pauses.

@@ -5,7 +5,7 @@ import { ExtensionBuildPipeline, ExtensionKind } from '@fromcode119/extension-bu
 import * as fs from 'fs';
 import { PackageArchiver } from '@sources/packaging/package-archiver';
 import { ArtifactDigestService } from '@sources/packaging/artifact-digest-service';
-import type { IPackageResult } from '@sources/packaging/interfaces/package-result.interface';
+import { IPackageResult } from '@sources/packaging/interfaces/package-result.interface';
 
 /**
  * Builds and packages plugins, themes and appearances into installable staged directories.

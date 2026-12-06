@@ -1,14 +1,14 @@
 import { PortableSchemaOperations } from '@database/dialects/portable-schema-operations';
-import type { IIndexColumn } from '@database/interfaces/index-column.interface';
-import type { IIndexCondition } from '@database/interfaces/index-condition.interface';
-import type { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { IIndexColumn } from '@database/interfaces/index-column.interface';
+import { IIndexCondition } from '@database/interfaces/index-condition.interface';
+import { IAggregateOptions } from '@database/interfaces/aggregate-options.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
 import { BaseDialect } from '@database/dialects/base-dialect';
 import { Sql } from '@database/sql/sql';
 import { SqlTableReads } from '@database/sql/sql-table-reads';
-import type { MysqlTableStatements } from '@database/dialects/mysql/mysql-table-statements';
-import type { IJsonRows } from '@database/interfaces/json-rows.interface';
+import { MysqlTableStatements } from '@database/dialects/mysql/mysql-table-statements';
+import { IJsonRows } from '@database/interfaces/json-rows.interface';
 
 /**
  * Reading and writing rows, and the schema calls beside them — the MySQL half.

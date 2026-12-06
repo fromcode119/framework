@@ -1,6 +1,6 @@
-import type { IForeignKeyReference } from '@database/interfaces/foreign-key-reference.interface';
-import type { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { IForeignKeyReference } from '@database/interfaces/foreign-key-reference.interface';
+import { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 /**
  * Reads the Postgres catalog: which tables carry a column, their types, their sequences, their keys.

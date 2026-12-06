@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ClientType } from '@fromcode119/core/client';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import * as ReactorRuntime from '@fromcode119/react-class-components';

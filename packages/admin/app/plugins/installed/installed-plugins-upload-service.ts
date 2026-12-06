@@ -3,7 +3,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentCopy } from '@/components/plugins/plugin-consent-copy';
-import type { IPluginConsentEntry } from '@/components/plugins/interfaces/plugin-consent-entry.interface';
+import { IPluginConsentEntry } from '@/components/plugins/interfaces/plugin-consent-entry.interface';
 
 export class InstalledPluginsUploadService {
   private static readonly MAX_CHUNK_RETRIES = 3;

@@ -2,10 +2,10 @@ import { randomUUID } from 'crypto';
 import { RequestContextUtils } from '@core/context/request-context';
 import { Logger } from '@core/logging';
 import { AppliedErasureStore } from '@core/plugin/services/people/replay/applied-erasure-store';
-import type { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
+import { ErasureLedger } from '@core/plugin/services/people/replay/erasure-ledger';
 import { PersonalDataSubjectReader } from '@core/plugin/services/people/personal-data-subject-reader';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
-import type { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
 
 /** Writes each erasure down as an ids-only record that can find the same rows again in a backup. */
 export class ErasureRecorder {

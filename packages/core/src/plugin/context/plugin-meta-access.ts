@@ -1,4 +1,4 @@
-import type { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
+import { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
 import { SecretService } from '@core/security/secret-service';
 
 /**

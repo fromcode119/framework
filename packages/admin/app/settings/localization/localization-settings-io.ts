@@ -1,5 +1,5 @@
-import type { ILoadedLocalization } from '@/app/settings/localization/interfaces/loaded-localization.interface';
-import type { ISavedLocalization } from '@/app/settings/localization/interfaces/saved-localization.interface';
+import { ILoadedLocalization } from '@/app/settings/localization/interfaces/loaded-localization.interface';
+import { ISavedLocalization } from '@/app/settings/localization/interfaces/saved-localization.interface';
 import { AdminSystemSettingsClient } from '@/lib/settings/admin-system-settings-client';
 import { LocalizationPageUtils } from '@/app/settings/localization/localization-page-utils';
 import { ILocaleItem } from '@/app/settings/localization/interfaces/locale-item.interface';

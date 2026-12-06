@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor } from '@fromcode119/react-class-components';
 import { PersonalDataSettingsPage } from '@/app/settings/personal-data/page.client';
 

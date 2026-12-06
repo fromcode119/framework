@@ -1,8 +1,8 @@
 import net from 'net';
 import { EdgeConnectionLog } from '@cli/services/edge/edge-connection-log';
 import { EdgeUpstreams } from '@cli/services/edge/edge-upstreams';
-import type { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
-import type { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
+import { EdgeOriginConfig } from '@cli/services/edge/config/edge-origin-config';
+import { IEdgeOrigin } from '@cli/services/edge/interfaces/edge-origin.interface';
 
 /**
  * A server reached over plain TCP: every address its name resolves to, the healthy ones first

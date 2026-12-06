@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ThemeComponent } from '@react/theme-runtime/theme-component';
 import { ThemeRuntimeContext } from '@react/theme-runtime/theme-runtime-context';
-import type { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
+import { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
 
 /** Shows what a theme component can read: a word, and one of the operator's theme settings. */
 class Probe extends ThemeComponent {

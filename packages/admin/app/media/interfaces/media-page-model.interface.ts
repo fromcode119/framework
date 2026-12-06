@@ -1,9 +1,9 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
-import type { ChangeEvent, DragEvent, RefObject } from 'react';
-import type { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
+import { ChangeEvent, DragEvent, RefObject } from 'react';
+import { IMediaFolder } from '@/app/media/interfaces/media-folder.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMovingItem } from '@/app/media/interfaces/moving-item.interface';
 
 export interface IMediaPageModel {
   theme: ThemeMode;

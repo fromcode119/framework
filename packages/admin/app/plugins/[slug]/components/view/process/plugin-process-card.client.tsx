@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { bound, prop, state } from '@fromcode119/react-class-components';
 import { PluginProcessHost } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -12,7 +12,7 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { PluginDetailPageService } from '@/app/plugins/[slug]/plugin-detail-page-service';
 import { PluginProcessFormat } from '@/app/plugins/[slug]/components/view/process/plugin-process-format';
 import { PluginProcessRegistrations } from '@/app/plugins/[slug]/components/view/process/plugin-process-registrations.client';
-import type { IPluginRuntimeResponse } from '@/app/plugins/[slug]/interfaces/plugin-runtime-response.interface';
+import { IPluginRuntimeResponse } from '@/app/plugins/[slug]/interfaces/plugin-runtime-response.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

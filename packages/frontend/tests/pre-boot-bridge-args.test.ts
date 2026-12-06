@@ -10,7 +10,7 @@ import { PluginsProviderSeed } from '@fromcode119/react/context/plugins-provider
 import { PreBootRegistrationSeed } from '@fromcode119/react/context/pre-boot-registration-seed';
 import { PluginsProvider } from '@fromcode119/react/context/view/plugins-provider.client';
 import { PreBootBridgeArgs } from '@fromcode119/react/helpers/pre-boot-bridge-args';
-import type { IPreBootBridgeInputs } from '@fromcode119/react/interfaces/pre-boot-bridge-inputs.interface';
+import { IPreBootBridgeInputs } from '@fromcode119/react/interfaces/pre-boot-bridge-inputs.interface';
 
 /**
  * The pre-boot bridge must never answer a lie. During the FIRST (hydrating) render the live provider has

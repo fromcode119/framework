@@ -1,5 +1,5 @@
-import type { IRenderableContentTransformer } from '@react/interfaces/renderable-content-transformer.interface';
-import type { IRenderableContentTransformerMetadata } from '@react/interfaces/renderable-content-transformer-metadata.interface';
+import { IRenderableContentTransformer } from '@react/interfaces/renderable-content-transformer.interface';
+import { IRenderableContentTransformerMetadata } from '@react/interfaces/renderable-content-transformer-metadata.interface';
 
 export class RenderableContentTransformerRegistry {
   private static readonly transformers = new Map<string, IRenderableContentTransformer>();

@@ -1,7 +1,7 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { CoreServices } from '@core/services/core-services';
-import type { IEntityRecordProviderRegistration } from '@core/services/entity-records/interfaces/entity-record-provider-registration.interface';
-import type { IEntityRecordRef } from '@core/services/entity-records/interfaces/entity-record-ref.interface';
+import { IEntityRecordProviderRegistration } from '@core/services/entity-records/interfaces/entity-record-provider-registration.interface';
+import { IEntityRecordRef } from '@core/services/entity-records/interfaces/entity-record-ref.interface';
 
 /**
  * Plugin-facing facade over the framework's entity-records registry.

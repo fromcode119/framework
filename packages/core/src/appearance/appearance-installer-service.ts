@@ -6,7 +6,7 @@ import { Logger } from '@core/logging';
 import { BackupService } from '@core/management/backup-service';
 import { SafeArchive } from '@core/security/safe-archive';
 import { MarketplaceClient, MarketplaceUrlService } from '@fromcode119/marketplace-client';
-import type { IAppearanceManifest } from '@core/appearance/interfaces/appearance-manifest.interface';
+import { IAppearanceManifest } from '@core/appearance/interfaces/appearance-manifest.interface';
 import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';
 
 /**

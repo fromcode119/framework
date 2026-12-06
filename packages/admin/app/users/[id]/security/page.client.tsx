@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor } from '@fromcode119/react-class-components';
 import { UserSecurityPageClient } from '@/app/users/[id]/security/components/view/page-client.client';
 

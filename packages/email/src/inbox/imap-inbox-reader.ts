@@ -1,8 +1,8 @@
 import { ImapFlow } from 'imapflow';
-import type { IInboxAccount } from '@email/interfaces/inbox-account.interface';
-import type { IInboxFetchOptions } from '@email/interfaces/inbox-fetch-options.interface';
-import type { IInboxFetchResult } from '@email/interfaces/inbox-fetch-result.interface';
-import type { IInboundMessage } from '@email/interfaces/inbound-message.interface';
+import { IInboxAccount } from '@email/interfaces/inbox-account.interface';
+import { IInboxFetchOptions } from '@email/interfaces/inbox-fetch-options.interface';
+import { IInboxFetchResult } from '@email/interfaces/inbox-fetch-result.interface';
+import { IInboundMessage } from '@email/interfaces/inbound-message.interface';
 import { InboundMessageParser } from '@email/inbox/inbound-message-parser';
 
 /**

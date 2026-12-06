@@ -2,11 +2,11 @@ import { Hint } from '@/components/ui/view/hint.client';
 import { Label } from '@/components/ui/view/label.client';
 import { CopyValue } from '@/components/ui/view/copy-value.client';
 import { Heading } from '@/components/ui/view/heading.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { SiteStorefrontClient } from '@/lib/tenants/site-storefront-client';
-import type { IIntegrationSetupAddress } from '@/app/settings/integrations/interfaces/integration-setup-address.interface';
+import { IIntegrationSetupAddress } from '@/app/settings/integrations/interfaces/integration-setup-address.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

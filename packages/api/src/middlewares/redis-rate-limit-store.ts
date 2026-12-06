@@ -1,4 +1,4 @@
-import type { IncrementResponse, Options, Store } from 'express-rate-limit';
+import { IncrementResponse, Options, Store } from 'express-rate-limit';
 import { RedisWindowCounter } from '@fromcode119/core';
 
 /**

@@ -1,5 +1,5 @@
 import { DatasourceLayout } from '@core/data-sources/enums/datasource-layout.enum';
-import type { IFilterDefinition } from '@core/data-sources/interfaces/filter-definition.interface';
+import { IFilterDefinition } from '@core/data-sources/interfaces/filter-definition.interface';
 
 export interface IDatasourceDescriptor {
   pluginSlug: string;

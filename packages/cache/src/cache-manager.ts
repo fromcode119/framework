@@ -1,5 +1,5 @@
 
-import type { ICacheDriver } from '@cache/interfaces/cache-driver.interface';
+import { ICacheDriver } from '@cache/interfaces/cache-driver.interface';
 
 export class CacheManager {
   constructor(private driver: ICacheDriver) {}

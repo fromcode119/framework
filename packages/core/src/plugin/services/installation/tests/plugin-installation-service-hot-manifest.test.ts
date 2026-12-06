@@ -4,7 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { PluginInstallationService } from '@core/plugin/services/installation/plugin-installation-service';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * A hot update starts the new process WHILE the old manifest was still the loaded one, and the host

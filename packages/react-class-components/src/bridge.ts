@@ -1,5 +1,5 @@
 import { createElement } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor } from './reactor';
 
 /**

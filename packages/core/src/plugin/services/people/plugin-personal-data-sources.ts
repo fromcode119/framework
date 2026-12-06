@@ -1,8 +1,8 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
 import { PersonalDataRegistry } from '@core/plugin/services/people/personal-data-registry';
-import type { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
+import { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
 
 /**
  * One plugin's say over the personal-data registry: its OWN datasets, and nobody else's. A plugin that

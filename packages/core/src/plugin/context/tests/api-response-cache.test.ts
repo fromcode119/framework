@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import express from 'express';
 import zlib from 'zlib';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 import { ApiResponseCache } from '@core/plugin/context/api-response-cache';
 import { RequestContextUtils } from '@core/context/request-context';
 import { SiteContentRevision } from '@core/tenant/site-content-revision';

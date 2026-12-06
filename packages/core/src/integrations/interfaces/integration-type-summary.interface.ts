@@ -1,5 +1,5 @@
-import type { IIntegrationSetupAddress } from '@core/integrations/interfaces/integration-setup-address.interface';
-import type { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
+import { IIntegrationSetupAddress } from '@core/integrations/interfaces/integration-setup-address.interface';
+import { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
 
 export interface IIntegrationTypeSummary {
   key: string;

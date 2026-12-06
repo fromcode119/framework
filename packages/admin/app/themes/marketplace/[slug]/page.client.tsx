@@ -1,5 +1,5 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { Lightbox } from '@/components/ui/view/lightbox.client';
@@ -15,7 +15,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { ThemeMarketplaceAbout } from '@/app/themes/marketplace/[slug]/components/view/theme-marketplace-about.client';
 import { ThemeMarketplaceSidebar } from '@/app/themes/marketplace/[slug]/components/view/theme-marketplace-sidebar.client';
 import { prop, state } from '@fromcode119/react-class-components';
-import type { IMarketplaceTheme } from '@fromcode119/core/client';
+import { IMarketplaceTheme } from '@fromcode119/core/client';
 import { Screenshot } from '@fromcode119/core/client';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

@@ -3,10 +3,10 @@ import { IntegrationCoreRefreshService } from '@core/integrations/integration-co
 import { IntegrationTenantAccess } from '@core/integrations/integration-tenant-access';
 import { IntegrationTenantResolver } from '@core/integrations/integration-tenant-resolver';
 import { TenantScopedIntegration } from '@core/integrations/tenant-scoped-integration';
-import type { IEmailDriver } from '@fromcode119/email';
-import type { MediaManager } from '@fromcode119/media';
-import type { CacheManager } from '@fromcode119/cache';
-import type { QueueManager } from '@fromcode119/queue';
+import { IEmailDriver } from '@fromcode119/email';
+import { MediaManager } from '@fromcode119/media';
+import { CacheManager } from '@fromcode119/cache';
+import { QueueManager } from '@fromcode119/queue';
 
 /**
  * Builds the four core integrations that every request touches, each one wrapped so it resolves to

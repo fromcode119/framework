@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { PluginNetworkDeclaration } from '@core/plugin/consent/plugin-network-declaration';
 
 /**

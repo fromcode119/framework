@@ -1,6 +1,6 @@
 import { CookieConstants } from '@fromcode119/core/client';
 import { PayloadFingerprint } from '@/lib/payload-fingerprint';
-import type { IStoredDocument } from '@/lib/interfaces/stored-document.interface';
+import { IStoredDocument } from '@/lib/interfaces/stored-document.interface';
 
 /**
  * Rendered storefront documents, kept for anonymous visitors.

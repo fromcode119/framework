@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { QrCode } from '@/components/ui/view/qr-code.client';
 import { LabelSheet } from '@/components/ui/label-sheet';
-import type { ILabelSheetLayout } from '@/components/ui/interfaces/label-sheet-layout.interface';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { ILabelSheetLayout } from '@/components/ui/interfaces/label-sheet-layout.interface';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** LabelSheet: labels printed on A4 the way label paper is laid out. */
 export class LabelSheetKit {

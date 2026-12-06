@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { Context as ReactContext } from 'react';
+import { Context as ReactContext } from 'react';
 
 /**
  * OOP wrapper around `React.createContext`, so no bare `createContext` calls live in app code.

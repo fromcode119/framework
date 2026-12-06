@@ -1,4 +1,4 @@
-import type { IDeliveryReport } from '@email/interfaces/delivery-report.interface';
+import { IDeliveryReport } from '@email/interfaces/delivery-report.interface';
 
 /** One received email, reduced to what an application acts on. */
 export interface IInboundMessage {

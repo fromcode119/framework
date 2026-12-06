@@ -1,5 +1,5 @@
-import type React from 'react';
-import type { IconNode } from 'lucide-react';
+import React from 'react';
+import { IconNode } from 'lucide-react';
 import { Platform } from '@fromcode119/react-class-components';
 import { LucideIconAssetUrl } from '@react/icons/lucide-icon-asset-url';
 import lucideIconNames from '@react/icons/lucide-icon-names.generated.json';

@@ -1,4 +1,4 @@
-import type { IValidatorFunction } from '@api/middlewares/validation/interfaces/validator-function.interface';
+import { IValidatorFunction } from '@api/middlewares/validation/interfaces/validator-function.interface';
 
 /**
  * Quick validator helpers for common validation patterns.

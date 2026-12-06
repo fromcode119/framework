@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 import { PureReactor, prop, state, bound, Platform } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Download, Pencil, Play, Trash2 } from 'lucide-react';
@@ -7,9 +7,9 @@ import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { SourcesApi } from '@/app/sources/sources-api';
-import type { SourceRow } from '@/app/sources/source-row';
+import { SourceRow } from '@/app/sources/source-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

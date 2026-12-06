@@ -1,4 +1,4 @@
-import type { Screenshot } from '@core/screenshot';
+import { Screenshot } from '@core/screenshot';
 
 export class MarketplacePlugin {
   declare slug: string;

@@ -1,5 +1,5 @@
 import { CoercionUtils, LocalizationUtils, RequestContextUtils } from '@fromcode119/core';
-import type { IPluginReadRoute } from '@fromcode119/core';
+import { IPluginReadRoute } from '@fromcode119/core';
 
 /**
  * Which entry of a stored per-language document (`documentByLocale`) a request is answered with: the

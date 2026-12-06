@@ -1,11 +1,11 @@
-import type { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginInstallProgressReporter } from '@core/plugin/interfaces/plugin-install-progress-reporter.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { ExtensionScope } from '@core/plugin/enums/extension-scope.enum';
 import { PluginManagerQueryService } from '@core/plugin/services/runtime/plugin-manager-query-service';
 import { PluginManagerState } from '@core/plugin/plugin-manager-state';
 import { StorefrontRendererRefreshService } from '@core/management/storefront-renderer-refresh-service';
 import { TenantPluginInstaller } from '@core/plugin/tenant/tenant-plugin-installer';
-import type { ITenantPluginHost } from '@core/plugin/tenant/interfaces/tenant-plugin-host.interface';
+import { ITenantPluginHost } from '@core/plugin/tenant/interfaces/tenant-plugin-host.interface';
 
 /**
  * Getting an extension ONTO this deployment: from the marketplace, an uploaded archive, or a

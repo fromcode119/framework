@@ -3,10 +3,10 @@ import { FrameworkIntegrationCopy } from '@/app/settings/integrations/framework-
 import { IntegrationsPageUtils } from '@/app/settings/integrations/integrations-page-utils';
 import { IntegrationProviderFormHelper } from '@/app/settings/integrations/integration-provider-form-helper';
 import { IntegrationReconciler } from '@/app/settings/integrations/integration-reconciler';
-import type { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
-import type { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
+import { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
 import { IntegrationsSettingsPageState } from '@/app/settings/integrations/components/view/integrations-settings-page-state.client';
 
 /**

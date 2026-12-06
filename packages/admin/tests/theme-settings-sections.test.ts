@@ -3,8 +3,8 @@ import { ThemeMode } from '@fromcode119/core/client';
 import { ThemeSettingsRenderModel } from '@/app/themes/[slug]/components/view/theme-settings-render-model.client';
 import { ThemeSettingsSection } from '@/app/themes/[slug]/theme-settings-section';
 import { ThemeSettingsTab } from '@/app/themes/[slug]/enums/theme-settings-tab.enum';
-import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
-import type { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
+import { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
+import { ITheme } from '@/app/themes/[slug]/interfaces/theme.interface';
 
 const theme = {
   slug: 'demo',

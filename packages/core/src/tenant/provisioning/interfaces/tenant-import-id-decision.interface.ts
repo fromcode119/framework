@@ -1,4 +1,4 @@
-import type { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
+import { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
 
 /** What an import decided about one table's ids, and the two figures the operator is shown about it. */
 export interface ITenantImportIdDecision {

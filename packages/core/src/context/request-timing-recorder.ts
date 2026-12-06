@@ -1,5 +1,5 @@
 import { performance } from 'perf_hooks';
-import type { IRequestTimingStepTotal } from '@core/context/interfaces/request-timing-step-total.interface';
+import { IRequestTimingStepTotal } from '@core/context/interfaces/request-timing-step-total.interface';
 
 /** What one request records: when it began, and the time each named step took. */
 export class RequestTimingRecorder {

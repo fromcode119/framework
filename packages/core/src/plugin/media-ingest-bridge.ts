@@ -1,4 +1,4 @@
-import type { IPluginMediaIngestInput } from '@core/plugin/interfaces/plugin-media-ingest-input.interface';
+import { IPluginMediaIngestInput } from '@core/plugin/interfaces/plugin-media-ingest-input.interface';
 
 /**
  * The in-plugin media WRITE path: `context.media.ingest()` forwards here.

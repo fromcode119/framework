@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ReactNode } from 'react';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 
 /**
  * One section of the account area, as derived from a registered panel's static `accountSection`

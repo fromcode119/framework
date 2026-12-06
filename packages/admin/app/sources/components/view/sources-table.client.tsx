@@ -2,7 +2,7 @@ import { ListShell } from '@/components/ui/view/list-shell.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { DataTable } from '@/components/ui/view/data-table.client';
 import { Badge } from '@/components/ui/view/badge.client';
@@ -11,7 +11,7 @@ import { Column } from '@/components/ui/column';
 import { BuildStatusBadge } from '@/app/sources/components/view/build-status-badge.client';
 import { SourceRowActions } from '@/app/sources/components/view/source-row-actions.client';
 import { SourceDetails } from '@/app/sources/components/view/source-details.client';
-import type { SourceRow } from '@/app/sources/source-row';
+import { SourceRow } from '@/app/sources/source-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

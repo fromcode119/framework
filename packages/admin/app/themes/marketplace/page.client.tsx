@@ -1,6 +1,6 @@
 import { VersionComparisonService } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { ListCard } from '@/components/ui/view/list-card.client';
@@ -11,7 +11,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { Badge } from '@/components/ui/view/badge.client';
 import { FrameworkIcons } from '@fromcode119/react';
-import type { IMarketplaceTheme } from '@fromcode119/core/client';
+import { IMarketplaceTheme } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { state } from '@fromcode119/react-class-components';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';

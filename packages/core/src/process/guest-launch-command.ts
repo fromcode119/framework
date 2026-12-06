@@ -1,5 +1,5 @@
 import fs from 'fs';
-import type { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
+import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
 
 /**
  * The command a guest is started with. A guest held to a number of processes is started through

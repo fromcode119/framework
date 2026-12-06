@@ -1,6 +1,6 @@
 import { SystemConstants } from '@core/constants/system.constants';
 import { ErasureRecorder } from '@core/plugin/services/people/replay/erasure-recorder';
-import type { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
+import { IErasureRecord } from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
 
 /**
  * Ledger records for accounts erased before there was a ledger, built from what the database still

@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { state, prop, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Button } from '@/components/ui/view/button.client';
@@ -15,7 +15,7 @@ import { NumberStepper } from '@/components/ui/number-stepper';
 import { TagField } from '@/components/ui/tag-field/view/index.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { MediaShareController } from '@/app/media/media-share-controller';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

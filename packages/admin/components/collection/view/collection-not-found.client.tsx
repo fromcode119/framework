@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type React from 'react';
+import React from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { StatePage } from '@/components/ui/view/state-page.client';

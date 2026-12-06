@@ -1,7 +1,7 @@
 import { KitCopy } from '@/app/kit/kit-copy';
 import { RadioGroup } from '@/components/ui/view/radio-group.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 export class RadioGroupKit {
   private static readonly PLAIN = [{ value: 'all', label: KitCopy.t('docs.radio-group.everyProduct') }, { value: 'some', label: KitCopy.t('docs.radio-group.chosenProducts') }, { value: 'none', label: KitCopy.t('docs.radio-group.noProducts'), disabled: true }];

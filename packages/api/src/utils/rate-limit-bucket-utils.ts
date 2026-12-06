@@ -1,7 +1,7 @@
 import { NetworkAddressUtils } from '@fromcode119/core';
 import { AdminBootstrapRateLimitUtils } from '@api/utils/admin-bootstrap-rate-limit-utils';
 import { RateLimitSettingsUtils } from '@api/utils/rate-limit-settings-utils';
-import type { IRateLimitRequest } from '@api/utils/interfaces/rate-limit-request.interface';
+import { IRateLimitRequest } from '@api/utils/interfaces/rate-limit-request.interface';
 
 /**
  * The single place that answers "which bucket does this request count against, and how big is it?".

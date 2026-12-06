@@ -1,7 +1,7 @@
 import { Platform, ReactDomRoots } from '@fromcode119/react-class-components';
 import { RuntimeRegistryAccess } from '@fromcode119/core/client';
-import type { IGlobalStubSetupArgs } from '@react/interfaces/global-stub-setup-args.interface';
-import type { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
+import { IGlobalStubSetupArgs } from '@react/interfaces/global-stub-setup-args.interface';
+import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
 import { ContextBridge } from '@react/context-bridge';
 import { AdminExportSourceBuilder } from '@react/helpers/admin-export-source-builder';
 import { BridgeObjectBuilder } from '@react/helpers/bridge-object-builder';

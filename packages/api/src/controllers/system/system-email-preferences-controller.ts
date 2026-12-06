@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { EmailCategoryAudience, EmailCategoryAvailability } from '@fromcode119/core';
 
 /**

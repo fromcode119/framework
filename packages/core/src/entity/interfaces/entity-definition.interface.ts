@@ -1,9 +1,9 @@
 import { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IEntityInputAlias } from '@core/entity/interfaces/entity-input-alias.interface';
-import type { IEntityIndex } from '@core/entity/interfaces/entity-index.interface';
-import type { IEntityDerivedField } from '@core/entity/interfaces/entity-derived-field.interface';
-import type { IEntityApiOptions } from '@core/entity/interfaces/entity-api-options.interface';
-import type { IEntityAdminLayout } from '@core/entity/interfaces/entity-admin-layout.interface';
+import { IEntityInputAlias } from '@core/entity/interfaces/entity-input-alias.interface';
+import { IEntityIndex } from '@core/entity/interfaces/entity-index.interface';
+import { IEntityDerivedField } from '@core/entity/interfaces/entity-derived-field.interface';
+import { IEntityApiOptions } from '@core/entity/interfaces/entity-api-options.interface';
+import { IEntityAdminLayout } from '@core/entity/interfaces/entity-admin-layout.interface';
 
 export interface IEntityDefinition extends ICollection {
   indexes?: IEntityIndex[];

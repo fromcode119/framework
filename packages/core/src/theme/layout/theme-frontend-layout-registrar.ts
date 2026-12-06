@@ -1,6 +1,6 @@
 import { CoreServices } from '@core/services/core-services';
-import type { IThemeFrontendLayoutRegistrarOptions } from '@core/theme/layout/interfaces/theme-frontend-layout-registrar-options.interface';
-import type { IThemeFrontendLayoutRegistration } from '@core/theme/layout/interfaces/theme-frontend-layout-registration.interface';
+import { IThemeFrontendLayoutRegistrarOptions } from '@core/theme/layout/interfaces/theme-frontend-layout-registrar-options.interface';
+import { IThemeFrontendLayoutRegistration } from '@core/theme/layout/interfaces/theme-frontend-layout-registration.interface';
 
 export abstract class ThemeFrontendLayoutRegistrar {
   constructor(private readonly options: IThemeFrontendLayoutRegistrarOptions) {}

@@ -1,5 +1,5 @@
 import { SystemConstants, SystemSettingsExposureUtils } from '@fromcode119/core';
-import type { PluginManager } from '@fromcode119/core';
+import { PluginManager } from '@fromcode119/core';
 import { PeopleSelfService } from '@api/services/people-self-service';
 
 /**

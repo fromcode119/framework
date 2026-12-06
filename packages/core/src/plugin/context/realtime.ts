@@ -3,8 +3,8 @@ import { RealtimeRoomTokens } from '@core/realtime/realtime-room-tokens';
 import { ProcessSignals } from '@core/signals/process-signals';
 import { ProcessSignal } from '@core/signals/enums/process-signal.enum';
 import { TenantMode } from '@core/tenant/tenant-mode';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IPluginContextRealtime } from '@core/plugin/interfaces/plugin-context-realtime.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginContextRealtime } from '@core/plugin/interfaces/plugin-context-realtime.interface';
 
 /**
  * `context.realtime` — see {@link IPluginContextRealtime}.

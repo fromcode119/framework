@@ -1,13 +1,13 @@
 import React from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import ReactDOM from 'react-dom';
 import { Bridge, prop } from '@fromcode119/react-class-components';
 import { ClientType } from '@fromcode119/core/client';
 import { BrowserStateClient } from '@fromcode119/core/client';
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { IMenuItem } from '@react/interfaces/menu-item.interface';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { PluginContextRegistry } from '@react/plugin-context';
 import { ContextProviderApiHooks } from '@react/context/context-provider-api-hooks';
 import { ContextProviderI18nHooks } from '@react/context/context-provider-i18n-hooks';
@@ -25,7 +25,7 @@ import { PluginStateContext } from '@react/context/plugin-state-context';
 import { SettingsContext } from '@react/context/settings-context';
 import { SlotsContext } from '@react/context/slots-context';
 import { TranslationContext } from '@react/context/translation-context';
-import type { IPluginsProviderRuntimeValues } from '@react/context/interfaces/plugins-provider-runtime-values.interface';
+import { IPluginsProviderRuntimeValues } from '@react/context/interfaces/plugins-provider-runtime-values.interface';
 
 /**
  * The plugin runtime context: two dozen state slices, seven hook aggregators, and the provider tree

@@ -1,5 +1,5 @@
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { ISecondarySidebarLayoutInput } from '@/app/services/interfaces/secondary-sidebar-layout-input.interface';
+import { ISecondarySidebarLayoutInput } from '@/app/services/interfaces/secondary-sidebar-layout-input.interface';
 import { SecondarySidebarMode } from '@/app/services/enums/secondary-sidebar-mode.enum';
 
 export class SecondarySidebarStateService {

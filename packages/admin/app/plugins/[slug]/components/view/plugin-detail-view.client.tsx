@@ -1,9 +1,9 @@
 import { PluginState } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { prop, state, Ref } from '@fromcode119/react-class-components';
-import type { ILoadedPlugin, ISettingsTabGroup } from '@fromcode119/core/client';
+import { ILoadedPlugin, ISettingsTabGroup } from '@fromcode119/core/client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
@@ -20,10 +20,10 @@ import { PluginDetailResources } from '@/app/plugins/[slug]/components/view/plug
 import { PluginProcessCard } from '@/app/plugins/[slug]/components/view/process/plugin-process-card.client';
 import { PluginDetailTabs } from '@/app/plugins/[slug]/components/view/plugin-detail-tabs.client';
 import { PluginManifestModal } from '@/app/plugins/[slug]/components/view/plugin-manifest-modal.client';
-import type { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
-import type { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
+import { IPluginLogEntry } from '@/app/plugins/[slug]/interfaces/plugin-log-entry.interface';
+import { IPluginMarketplaceItem } from '@/app/plugins/[slug]/interfaces/plugin-marketplace-item.interface';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
-import type { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
+import { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
 import { PluginDetailTab } from '@/app/plugins/[slug]/enums/plugin-detail-tab.enum';
 import { AdminClass } from '@/lib/admin-class';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';

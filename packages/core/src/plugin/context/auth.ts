@@ -1,4 +1,4 @@
-import type { IPluginContextAuth } from '@core/plugin/interfaces/plugin-context-auth.interface';
+import { IPluginContextAuth } from '@core/plugin/interfaces/plugin-context-auth.interface';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';

@@ -1,9 +1,9 @@
 import { CapabilityScope } from '@core/enums/capability-scope.enum';
 import { AppPathConstants } from '@core/constants/app-path.constants';
-import type { IMenuItemManifest } from '@core/interfaces/menu-item-manifest.interface';
-import type { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
+import { IMenuItemManifest } from '@core/interfaces/menu-item-manifest.interface';
+import { ISecondaryPanelItemManifest } from '@core/interfaces/secondary-panel-item-manifest.interface';
 import { AdminSitesPanelMetadata } from '@core/plugin/services/admin/admin-sites-panel-metadata';
-import type { IAdminSecondaryPanelInputItem } from '@core/plugin/services/interfaces/admin-secondary-panel-input-item.interface';
+import { IAdminSecondaryPanelInputItem } from '@core/plugin/services/interfaces/admin-secondary-panel-input-item.interface';
 
 export class AdminSystemNavigationMetadataService {
   private static readonly SYSTEM_NAMESPACE = 'org.fromcode';

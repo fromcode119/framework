@@ -1,4 +1,4 @@
-import type { PluginContext } from '@fromcode119/sdk';
+import { PluginContext } from '@fromcode119/sdk';
 import { BenchItems } from '@plugin/src/items';
 import { BenchWide } from '@plugin/src/wide';
 

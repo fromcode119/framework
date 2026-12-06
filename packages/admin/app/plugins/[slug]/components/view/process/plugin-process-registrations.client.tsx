@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import type { ThemeMode } from '@fromcode119/core/client';
+import { ThemeMode } from '@fromcode119/core/client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
-import type { IPluginRuntimeRegistration } from '@/app/plugins/[slug]/interfaces/plugin-runtime-registration.interface';
+import { IPluginRuntimeRegistration } from '@/app/plugins/[slug]/interfaces/plugin-runtime-registration.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

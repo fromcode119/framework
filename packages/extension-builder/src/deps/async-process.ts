@@ -1,4 +1,4 @@
-import { spawn, type SpawnOptions } from 'child_process';
+import { spawn, SpawnOptions } from 'child_process';
 
 /**
  * Runs a build tool WITHOUT stopping the event loop, and answers what `spawnSync` answered: its exit

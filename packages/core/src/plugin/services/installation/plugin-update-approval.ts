@@ -1,8 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import type { Logger } from '@core/logging';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { Logger } from '@core/logging';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { BackupService } from '@core/management/backup-service';
 import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum';
 import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';
@@ -11,7 +11,7 @@ import { PluginConsentSummary } from '@core/plugin/consent/plugin-consent-summar
 import { PluginConsentRequiredError } from '@core/plugin/consent/plugin-consent-required-error';
 import { SystemConstants } from '@core/constants/system.constants';
 import { VersionComparisonService } from '@core/services/version-comparison-service';
-import type { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
+import { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
 
 /**
  * A new version of an installed plugin that asks for more than was approved is not installed until it is.

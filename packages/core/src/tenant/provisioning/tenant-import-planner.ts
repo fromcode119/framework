@@ -2,7 +2,7 @@ import { AccountScope } from '@core/tenant/accounts/account-scope';
 import { TenantImportIdMode } from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
 import fs from 'fs';
 import path from 'path';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { PhysicalTableNameUtils } from '@fromcode119/database';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { SystemConstants } from '@core/constants/system.constants';
@@ -13,7 +13,7 @@ import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-re
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 import { TenantImportIdBasis } from '@core/tenant/provisioning/enums/tenant-import-id-basis.enum';
 import { TenantImportIdDecision } from '@core/tenant/provisioning/tenant-import-id-decision';
-import type { ITenantImportIdDecision } from '@core/tenant/provisioning/interfaces/tenant-import-id-decision.interface';
+import { ITenantImportIdDecision } from '@core/tenant/provisioning/interfaces/tenant-import-id-decision.interface';
 import { TenantImportPlan } from '@core/tenant/provisioning/tenant-import-plan';
 import { TenantInstalledPluginSlugs } from '@core/tenant/provisioning/tenant-installed-plugin-slugs';
 import { TenantOwningPluginResolver } from '@core/tenant/provisioning/tenant-owning-plugin-resolver';

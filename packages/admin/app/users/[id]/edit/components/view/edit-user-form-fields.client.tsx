@@ -1,11 +1,11 @@
 import { Alert } from '@/components/ui/view/alert.client';
 import { Text } from '@/components/ui/view/text.client';
 import { NewUserAccessControls } from '@/app/users/new/components/view/new-user-access-controls.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { Input } from '@/components/ui/view/input.client';
-import type { IEditUserFormData } from '@/app/users/[id]/edit/interfaces/edit-user-form-data.interface';
+import { IEditUserFormData } from '@/app/users/[id]/edit/interfaces/edit-user-form-data.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class EditUserFormFields extends PureReactor {

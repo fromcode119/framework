@@ -1,6 +1,6 @@
 import { InternalServiceAuth, RouteConstants } from '@fromcode119/core';
-import type { IUpdaterHealth } from '@cli/services/updater/interfaces/updater-health.interface';
-import type { IUpdaterStatus } from '@cli/services/updater/interfaces/updater-status.interface';
+import { IUpdaterHealth } from '@cli/services/updater/interfaces/updater-health.interface';
+import { IUpdaterStatus } from '@cli/services/updater/interfaces/updater-status.interface';
 
 /**
  * The updater's line to the api, inside the deployment's own network: the plan, the reports, and the

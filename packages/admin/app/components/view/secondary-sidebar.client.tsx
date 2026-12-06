@@ -1,12 +1,12 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import { KeyboardEvent, ReactNode } from 'react';
 import { prop, ref, bound } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { NavUtils } from '@/lib/nav-utils';
 import { SecondarySidebarDesktop } from '@/app/components/view/secondary-sidebar-desktop.client';
 import { SecondarySidebarMobile } from '@/app/components/view/secondary-sidebar-mobile.client';
 import { SecondarySidebarAccessibilityService } from '@/app/services/secondary-sidebar-accessibility-service';
-import type { ISecondaryPanelContext, ISecondaryPanelItem } from '@fromcode119/react';
+import { ISecondaryPanelContext, ISecondaryPanelItem } from '@fromcode119/react';
 import { SecondarySidebarMode } from '@/app/services/enums/secondary-sidebar-mode.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

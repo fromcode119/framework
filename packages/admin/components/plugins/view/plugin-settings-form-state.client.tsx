@@ -1,6 +1,6 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { prop, state, ref, watch } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PluginSettingsGroups } from '@/components/plugins/plugin-settings-groups';
 import { AdminConstants } from '@/lib/constants/admin.constants';

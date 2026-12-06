@@ -1,4 +1,4 @@
-import type { MouseEvent as ReactMouseEvent } from 'react';
+import { MouseEvent as ReactMouseEvent } from 'react';
 
 /**
  * In-shell section navigation, handed by the AccountShell to every panel it mounts.

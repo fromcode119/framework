@@ -1,4 +1,4 @@
-import type { IJsonFieldReference } from '@core/interfaces/json-field-reference.interface';
+import { IJsonFieldReference } from '@core/interfaces/json-field-reference.interface';
 import { ConditionOperator } from '@core/enums/condition-operator.enum';
 import { CodeLanguage } from '@core/enums/code-language.enum';
 import { FieldWidth } from '@core/enums/field-width.enum';

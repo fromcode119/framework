@@ -1,4 +1,4 @@
-import type { ICollectionQuickEditField } from '@core/collections/interfaces/collection-quick-edit-field.interface';
+import { ICollectionQuickEditField } from '@core/collections/interfaces/collection-quick-edit-field.interface';
 
 /** What a collection lets the operator change from its admin list. */
 export interface ICollectionQuickEdit {

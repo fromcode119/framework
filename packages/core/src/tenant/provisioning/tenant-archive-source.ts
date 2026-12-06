@@ -1,5 +1,5 @@
 import { TenantArchiveKind } from '@core/tenant/provisioning/enums/tenant-archive-kind.enum';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * Where an export reads from.

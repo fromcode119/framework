@@ -1,7 +1,7 @@
 import { ExtensionArea } from '@ai/api/forge/enums/extension-area.enum';
 import { TypeUtils, PluginManager } from '@fromcode119/core';
 import { McpSchema } from '@fromcode119/mcp';
-import type { IMcpToolDefinition } from '@fromcode119/mcp';
+import { IMcpToolDefinition } from '@fromcode119/mcp';
 import { AssistantToolingHelpers } from '@ai/api/forge/tools/helpers';
 import { PluginReadTools } from '@ai/api/forge/tools/plugin-read-tools';
 import { PluginWriteTools } from '@ai/api/forge/tools/plugin-write-tools';

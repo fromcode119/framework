@@ -7,7 +7,7 @@ import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { ThemeCssUrlRewriter } from '@/lib/theme/theme-css-url-rewriter';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { ThemePrefetchRequestCache } from '@/lib/theme/theme-prefetch-request-cache';
-import type { ILcpImagePreload } from '@/lib/theme/interfaces/lcp-image-preload.interface';
+import { ILcpImagePreload } from '@/lib/theme/interfaces/lcp-image-preload.interface';
 import { ThemeHeadLink } from '@/lib/document/theme-head-link';
 
 /**

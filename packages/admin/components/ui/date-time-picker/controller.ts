@@ -1,7 +1,7 @@
 import { TimePart } from '@/components/ui/date-time-picker/enums/time-part.enum';
 import { TimezoneUtils } from '@/lib/timezone';
-import type { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
-import type { IDateTimePickerProps } from '@/components/ui/date-time-picker/interfaces/date-time-picker-props.interface';
+import { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
+import { IDateTimePickerProps } from '@/components/ui/date-time-picker/interfaces/date-time-picker-props.interface';
 import { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enums/date-time-picker-granularity.enum';
 
 /**

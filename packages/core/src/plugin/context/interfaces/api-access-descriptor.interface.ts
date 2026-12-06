@@ -1,5 +1,5 @@
-import type { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
-import type { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
+import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
+import { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 
 /**
  * The optional first argument of a plugin route registration, declaring how the route is guarded:

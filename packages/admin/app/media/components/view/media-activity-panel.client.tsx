@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PageBar } from '@/components/ui/view/page-bar.client';
 import { Text } from '@/components/ui/view/text.client';
 import { Button } from '@/components/ui/view/button.client';

@@ -1,6 +1,6 @@
-import type { AbstractConstructor } from './abstract-constructor';
-import type { UnionToIntersection } from './union-to-intersection';
-import type { IConstructor } from './interfaces/constructor.interface';
+import { AbstractConstructor } from './abstract-constructor';
+import { UnionToIntersection } from './union-to-intersection';
+import { IConstructor } from './interfaces/constructor.interface';
 
 /**
  * Extends TypeScript for real OOP.

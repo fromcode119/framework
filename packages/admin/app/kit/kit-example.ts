@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 /** One way of using a component: what it is for, the component itself, and how it is written. */
 export class KitExample {

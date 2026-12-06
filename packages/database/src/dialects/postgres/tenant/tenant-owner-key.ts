@@ -1,6 +1,6 @@
 import { SqlIdentifier } from '@database/dialects/postgres/sql-identifier';
 import { TenantColumn } from '@database/tenant/tenant-column';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 
 /**
  * Takes the site out of a table's KEY, for a deployment that has no sites.

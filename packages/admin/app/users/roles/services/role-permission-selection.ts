@@ -1,5 +1,5 @@
 import { PermissionGrants } from '@fromcode119/core/utils/permission-grants';
-import type { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
+import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
 
 /**
  * What a role's permission list looks like in the editor. Pure: the component asks, this answers.

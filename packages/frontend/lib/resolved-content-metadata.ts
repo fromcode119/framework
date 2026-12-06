@@ -1,8 +1,8 @@
-import type { IHeadData } from '@/lib/interfaces/head-data.interface';
+import { IHeadData } from '@/lib/interfaces/head-data.interface';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';

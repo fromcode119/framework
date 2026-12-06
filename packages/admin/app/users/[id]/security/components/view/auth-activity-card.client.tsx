@@ -1,5 +1,5 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ListShell } from '@/components/ui/view/list-shell.client';
@@ -10,7 +10,7 @@ import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import type { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
+import { IAuthActivityEntry } from '@/app/users/[id]/security/interfaces/auth-activity-entry.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The account's latest sign-in and session events, read from the system log; the whole log is one link away. */

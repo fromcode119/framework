@@ -1,8 +1,8 @@
-import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
-import type { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
-import type { IAuthForgotFormState } from '@react/auth/interfaces/auth-forgot-form-state.interface';
+import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
+import { IAuthForgotFormState } from '@react/auth/interfaces/auth-forgot-form-state.interface';
 
 /**
  * Framework-default "forgot password" form: email → `systemAuth.forgotPassword`. The endpoint always

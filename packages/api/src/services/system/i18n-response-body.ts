@@ -1,4 +1,4 @@
-import { LocalizationUtils, type I18nManager } from '@fromcode119/core';
+import { LocalizationUtils, I18nManager } from '@fromcode119/core';
 
 /**
  * The serialized `/system/i18n` body, built once per locale and set of plugins.

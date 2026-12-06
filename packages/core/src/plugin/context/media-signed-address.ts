@@ -2,7 +2,7 @@ import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
 import { ApiPathUtils } from '@core/api/api-path-utils';
 import { MediaSignedTokens } from '@core/media/media-signed-tokens';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * The address `context.media.signedUrl` hands out: the API's signed route for one file, on this site's API

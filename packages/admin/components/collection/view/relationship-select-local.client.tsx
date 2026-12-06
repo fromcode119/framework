@@ -1,12 +1,12 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, bound, watch } from '@fromcode119/react-class-components';
 import { Select } from '@/components/ui/view/select.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { CollectionKeyUtils } from '@/components/collection/collection-key-utils';
 import { RelationshipSelectLocalUtils } from '@/components/collection/relationship-select-local-utils';
 import { RelationshipSelectLocalFetcher } from '@/components/collection/relationship-select-local-fetcher';
-import type { SelectOption } from '@/components/collection/select-option';
+import { SelectOption } from '@/components/collection/select-option';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class RelationshipSelectLocal extends AdminComponent {

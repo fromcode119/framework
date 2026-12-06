@@ -1,4 +1,4 @@
-import type { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
+import { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
 
 /**
  * A policy the generic `tenant_id = current_tenant` rule cannot express.

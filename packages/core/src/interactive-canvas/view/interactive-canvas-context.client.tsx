@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { InteractiveCanvasChannel } from '@core/interactive-canvas/interactive-canvas-channel';
 import { InteractiveCanvasProvider } from '@core/interactive-canvas/view/interactive-canvas-provider.client';
 import { InteractiveCanvasWrapper } from '@core/interactive-canvas/view/interactive-canvas-wrapper.client';
-import type { IInteractiveCanvasContextValue } from '@core/interactive-canvas/interfaces/interactive-canvas-context-value.interface';
+import { IInteractiveCanvasContextValue } from '@core/interactive-canvas/interfaces/interactive-canvas-context-value.interface';
 
 /**
  * The canvas namespace: Provider, Wrapper, a render-prop Consumer, and a hook accessor.

@@ -1,6 +1,6 @@
 import { IQueueAdapter } from '@queue/interfaces/queue-adapter.interface';
-import type { QueueSettings } from '@queue/queue-settings';
-import type { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
+import { QueueSettings } from '@queue/queue-settings';
+import { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
 
 /**
  * The queue, as the rest of the framework sees it.

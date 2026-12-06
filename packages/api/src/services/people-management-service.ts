@@ -1,7 +1,7 @@
 import { SystemConstants } from '@fromcode119/core';
 import { PeopleSelfService } from '@api/services/people-self-service';
 import { AuthUtils } from '@api/utils/auth';
-import type { UserManagementService } from '@api/services/user-management-service';
+import { UserManagementService } from '@api/services/user-management-service';
 
 /**
  * Admin-facing management of the unified `people` model: list person records and promote a person

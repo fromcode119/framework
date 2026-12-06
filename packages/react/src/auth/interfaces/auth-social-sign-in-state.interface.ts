@@ -1,4 +1,4 @@
-import type { AuthSocialProvider } from '@react/auth/auth-social-provider';
+import { AuthSocialProvider } from '@react/auth/auth-social-provider';
 
 export interface IAuthSocialSignInState {
   providers: AuthSocialProvider[];

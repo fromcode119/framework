@@ -1,4 +1,4 @@
-import { type ICollection, SystemConstants } from '@fromcode119/core';
+import { ICollection, SystemConstants } from '@fromcode119/core';
 import { MediaCollection } from '@fromcode119/media';
 import { FieldType } from '@fromcode119/core';
 

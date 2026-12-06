@@ -1,4 +1,4 @@
-import type { IIntegrationProviderDefinition } from '@ai/gateways/interfaces/integration-provider-definition.interface';
+import { IIntegrationProviderDefinition } from '@ai/gateways/interfaces/integration-provider-definition.interface';
 
 /** A category of integration (e.g. a model gateway) and the providers that can serve it. */
 export interface IIntegrationTypeDefinition<TInstance = any> {

@@ -1,9 +1,9 @@
-import type { ComponentType } from 'react';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
-import type { IMenuItem } from '@react/interfaces/menu-item.interface';
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
-import type { IPluginApiSubscription } from '@react/interfaces/plugin-api-subscription.interface';
+import { ComponentType } from 'react';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { IPluginApiSubscription } from '@react/interfaces/plugin-api-subscription.interface';
 
 export interface IPluginContextValue {
   slots: Record<string, ISlotComponent[]>;

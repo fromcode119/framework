@@ -1,10 +1,10 @@
 import { IntegrationFieldType } from '@/app/settings/integrations/enums/integration-field-type.enum';
 import { IntegrationsPageUtils } from '@/app/settings/integrations/integrations-page-utils';
-import type { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
-import type { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
-import type { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
-import type { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
-import type { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
+import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
+import { IIntegrationProvider } from '@/app/settings/integrations/interfaces/integration-provider.interface';
+import { IIntegrationRecord } from '@/app/settings/integrations/interfaces/integration-record.interface';
+import { IProviderEditorState } from '@/app/settings/integrations/interfaces/provider-editor-state.interface';
+import { IStoredProvider } from '@/app/settings/integrations/interfaces/stored-provider.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * Pure helpers for the integrations provider editor: validation, payload

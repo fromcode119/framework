@@ -1,7 +1,7 @@
 import { FactualQueryHelpers } from '@ai/admin-assistant-runtime/runtime/factual-query-helpers';
 import { FactualQueryToolService } from '@ai/admin-assistant-runtime/runtime/factual-query-tool-service';
-import type { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
-import type { IAssistantSessionEntityMemory } from '@ai/admin-assistant-runtime/interfaces/assistant-session-entity-memory.interface';
+import { IRuntimeContext } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-context.interface';
+import { IAssistantSessionEntityMemory } from '@ai/admin-assistant-runtime/interfaces/assistant-session-entity-memory.interface';
 import { FactualMemory } from '@ai/admin-assistant-runtime/runtime/factual-memory';
 
 export class FactualQueryService {

@@ -1,4 +1,4 @@
-import type { ICapabilityProvider } from '@core/plugin/capabilities/interfaces/capability-provider.interface';
+import { ICapabilityProvider } from '@core/plugin/capabilities/interfaces/capability-provider.interface';
 
 /**
  * Who provides each capability, so a consumer asks for WHAT it needs — `payment.method`,

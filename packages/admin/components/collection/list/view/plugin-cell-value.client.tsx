@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PluginComponent } from '@fromcode119/react';
 import { CustomFieldErrorBoundary } from '@/components/collection/custom-field-error-boundary';
 

@@ -2,7 +2,7 @@ import { KitCopy } from '@/app/kit/kit-copy';
 import { RecordSummaryRow } from '@/components/ui/view/record-summary-row.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';
 import { StructuredReadOnlyField } from '@/components/collection/fields/view/structured-read-only-field.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** RecordSummaryRow: a record too big for a card, told as one row that opens a drawer. */
 export class RecordSummaryRowKit {

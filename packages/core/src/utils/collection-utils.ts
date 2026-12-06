@@ -1,6 +1,6 @@
 import { ApiVersionUtils } from '@core/api-version';
 import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
-import type { ICollectionListPathOptions } from '@core/collections/interfaces/collection-list-path-options.interface';
+import { ICollectionListPathOptions } from '@core/collections/interfaces/collection-list-path-options.interface';
 
 /**
  * Collection path and data utilities.

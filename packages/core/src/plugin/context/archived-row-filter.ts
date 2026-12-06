@@ -1,7 +1,7 @@
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';
 import { CollectionArchive } from '@core/collections/collection-archive';
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * Leaves ARCHIVED rows out of what a plugin lists and counts through `context.db`.

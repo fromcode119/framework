@@ -9,7 +9,7 @@ import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
-import type { IHomePageProps } from '@/app/interfaces/home-page-props.interface';
+import { IHomePageProps } from '@/app/interfaces/home-page-props.interface';
 
 export class HomePageRoute {
   static async generateMetadata({ searchParams }: IHomePageProps) {

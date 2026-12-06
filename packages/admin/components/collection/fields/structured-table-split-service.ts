@@ -1,6 +1,6 @@
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
-import type { IStructuredTable } from '@/components/collection/fields/interfaces/structured-table.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredTable } from '@/components/collection/fields/interfaces/structured-table.interface';
 
 /**
  * Splitting a column of objects into a column per key, once an array has been arranged as a table.

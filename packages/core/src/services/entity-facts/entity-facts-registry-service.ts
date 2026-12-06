@@ -1,4 +1,4 @@
-import type { IEntityFactProviderRegistration } from '@core/services/entity-facts/interfaces/entity-fact-provider-registration.interface';
+import { IEntityFactProviderRegistration } from '@core/services/entity-facts/interfaces/entity-fact-provider-registration.interface';
 
 /**
  * Facts one plugin holds about another plugin's records — the average rating of a product, say — so the

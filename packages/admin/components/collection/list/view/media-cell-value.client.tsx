@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state, watch } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { MediaRelationFieldUtils } from '@/components/collection/media-relation-field-utils';
 import { MediaRelationPreviewResolver } from '@/components/collection/media-relation-preview-resolver';
-import type { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
+import { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
 
 /**
  * A media field in a list row: the first file as a thumbnail (an image) or a file icon (anything

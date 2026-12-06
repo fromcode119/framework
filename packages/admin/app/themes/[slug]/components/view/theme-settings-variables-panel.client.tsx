@@ -1,12 +1,12 @@
 import { ThemeSettingType } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Select } from '@/components/ui/view/select.client';
 import { ColorPicker } from '@/components/ui/view/color-picker.client';
 import { ThemeSettingsConstants } from '@/app/themes/[slug]/components/constants/theme-settings.constants';
 import { ThemeVariableControl } from '@/lib/theme-variable-control';
 import { UiFieldUtils } from '@/lib/ui';
-import type { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
+import { IThemeSettingsPageView } from '@/app/themes/[slug]/interfaces/theme-settings-page-view.interface';
 import { ThemeSettingsRenderModel } from '@/app/themes/[slug]/components/view/theme-settings-render-model.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { ThemeLocalizedTextControl } from '@/app/themes/[slug]/components/view/theme-localized-text-control.client';

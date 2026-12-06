@@ -1,6 +1,6 @@
-import type { AccountSection } from '@react/account/account-section';
-import type { IAccountSectionNavigate } from '@react/account/interfaces/account-section-navigate.interface';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { AccountSection } from '@react/account/account-section';
+import { IAccountSectionNavigate } from '@react/account/interfaces/account-section-navigate.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 
 export interface IAccountOverviewContentProps {
   contributors: ISlotComponent[];

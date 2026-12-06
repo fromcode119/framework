@@ -6,7 +6,7 @@ import { PersonalDataErasureService } from '@fromcode119/core';
 import { Logger } from '@fromcode119/core';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { SystemSettingRegistry } from '@fromcode119/core';
-import type { ISettingWrite } from '@fromcode119/core';
+import { ISettingWrite } from '@fromcode119/core';
 import { SystemSettingsWriter } from '@api/controllers/system/system-settings-writer';
 
 /**

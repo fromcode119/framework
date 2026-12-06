@@ -1,5 +1,5 @@
 import { SectionCard } from '@/components/plugin-dashboard/view/section-card.client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
 export class PluginChartCard extends PureReactor {

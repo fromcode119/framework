@@ -1,4 +1,4 @@
-import type { IBasePluginRouterOptions } from '@core/base/interfaces/base-plugin-router-options.interface';
+import { IBasePluginRouterOptions } from '@core/base/interfaces/base-plugin-router-options.interface';
 import { BaseRouter } from '@core/base/base-router';
 
 export class BasePluginRouter extends BaseRouter {

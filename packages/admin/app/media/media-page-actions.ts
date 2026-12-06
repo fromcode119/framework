@@ -1,8 +1,8 @@
-import type React from 'react';
+import React from 'react';
 import { MediaPageController } from '@/app/media/media-page-controller';
-import type { IMediaItem } from '@/app/media/interfaces/media-item.interface';
-import type { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
-import type { IMediaPageHost } from '@/app/media/interfaces/media-page-host.interface';
+import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
+import { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
+import { IMediaPageHost } from '@/app/media/interfaces/media-page-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * Orchestration for the media library: binds {@link MediaPageController} I/O to the page-client's

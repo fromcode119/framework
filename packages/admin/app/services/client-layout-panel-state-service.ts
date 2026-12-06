@@ -1,4 +1,4 @@
-import type { ISecondaryPanelState } from '@fromcode119/react';
+import { ISecondaryPanelState } from '@fromcode119/react';
 
 export class ClientLayoutPanelStateService {
   static createEmptyState(): ISecondaryPanelState {

@@ -3,8 +3,8 @@ import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
 import { ApiPathUtils } from '@core/api/api-path-utils';
 import { MediaOverlayStore } from '@core/media/media-overlay-store';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
-import type { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IMediaOverlaySpec } from '@core/media/interfaces/media-overlay-spec.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 
 /**
  * `context.media.overlayUrls` — an extension lays its own picture (a watermark)

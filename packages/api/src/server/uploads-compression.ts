@@ -1,6 +1,6 @@
 import path from 'path';
 import compression from 'compression';
-import type { Request, RequestHandler } from 'express';
+import { Request, RequestHandler } from 'express';
 
 /**
  * Compressing the uploads that shrink: scripts and other text a client downloads whole.

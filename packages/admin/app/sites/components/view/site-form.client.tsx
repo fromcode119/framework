@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { Explanation } from '@/components/ui/view/explanation.client';

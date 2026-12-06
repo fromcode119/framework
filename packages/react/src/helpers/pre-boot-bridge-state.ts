@@ -1,9 +1,9 @@
 import { bound } from '@fromcode119/react-class-components';
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { IMenuItem } from '@react/interfaces/menu-item.interface';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
-import type { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { PluginsProviderSeed } from '@react/context/plugins-provider-seed';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { FrontendI18nService } from '@react/context/frontend-i18n-service';
 

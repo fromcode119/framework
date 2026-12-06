@@ -1,9 +1,9 @@
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import type { CollectionAccess } from '@/lib/collection-access';
+import { CollectionAccess } from '@/lib/collection-access';
 import { ThemeMode } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
-import type { Dispatch, MouseEvent, PointerEvent, ReactNode, SetStateAction } from 'react';
+import { Dispatch, MouseEvent, PointerEvent, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react';
 

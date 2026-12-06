@@ -1,4 +1,4 @@
-import type { IAttentionProviderRegistration } from '@core/services/attention/interfaces/attention-provider-registration.interface';
+import { IAttentionProviderRegistration } from '@core/services/attention/interfaces/attention-provider-registration.interface';
 
 /**
  * Registry of "needs you" providers.

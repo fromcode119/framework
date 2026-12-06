@@ -3,10 +3,10 @@ import path from 'path';
 import { ProjectPaths } from '@core/config/paths';
 import { DatabaseConnectionFileService } from '@core/security/database-connection-file-service';
 import { DatabaseDriverChoice } from '@core/security/enums/database-driver-choice.enum';
-import type { IBundledDatabaseTarget } from '@core/security/interfaces/bundled-database-target.interface';
-import type { IExternalDatabaseServer } from '@core/security/interfaces/external-database-server.interface';
-import type { ISetupDatabaseRequest } from '@core/security/interfaces/setup-database-request.interface';
-import type { ISetupDatabaseOptions } from '@core/security/interfaces/setup-database-options.interface';
+import { IBundledDatabaseTarget } from '@core/security/interfaces/bundled-database-target.interface';
+import { IExternalDatabaseServer } from '@core/security/interfaces/external-database-server.interface';
+import { ISetupDatabaseRequest } from '@core/security/interfaces/setup-database-request.interface';
+import { ISetupDatabaseOptions } from '@core/security/interfaces/setup-database-options.interface';
 
 /**
  * Turns "which database" — the one question the first-run wizard asks before anything exists — into

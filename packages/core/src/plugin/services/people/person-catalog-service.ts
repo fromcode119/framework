@@ -1,4 +1,4 @@
-import type { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
+import { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 
 export class PersonCatalogService {

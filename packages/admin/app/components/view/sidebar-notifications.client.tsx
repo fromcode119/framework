@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { prop, state, ref, bound } from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons, PushDevice } from '@fromcode119/react';
 import { CoercionUtils } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';

@@ -1,17 +1,17 @@
 import { PostgresRowProtection } from '@database/dialects/postgres/protection/postgres-row-protection';
-import type { IRowProtection } from '@database/interfaces/row-protection.interface';
+import { IRowProtection } from '@database/interfaces/row-protection.interface';
 import { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
-import type { DatabaseRolePlan } from '@database/roles/database-role-plan';
-import { Client, type Pool } from 'pg';
+import { DatabaseRolePlan } from '@database/roles/database-role-plan';
+import { Client, Pool } from 'pg';
 import { Sql } from '@database/sql/sql';
 import { SqlColumns } from '@database/sql/sql-columns';
 import { SqlFragment } from '@database/sql/sql-fragment';
 import { SqlRenderer } from '@database/sql/sql-renderer';
 import { SqlTable } from '@database/sql/sql-table';
 import { PostgresTableStatements } from '@database/dialects/postgres/postgres-table-statements';
-import type { IDatabaseManager } from '@database/interfaces/database-manager.interface';
-import type { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { IDatabaseManager } from '@database/interfaces/database-manager.interface';
+import { ISchemaCollection } from '@database/interfaces/schema-collection.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
 import { BaseDialect } from '@database/dialects/base-dialect';
 import { NamingStrategy } from '@database/naming-strategy';
 import { PostgresColumnNormalizer } from '@database/dialects/postgres/column-normalizer';
@@ -29,13 +29,13 @@ import { PostgresBooleanColumnReconciler } from '@database/dialects/postgres/boo
 import { PostgresColumnInspector } from '@database/dialects/postgres/column-inspector';
 import { PlatformPool } from '@database/tenant/platform-pool';
 import { PostgresPoolFactory } from '@database/dialects/postgres/postgres-pool-factory';
-import type { IColumnStats } from '@database/interfaces/column-stats.interface';
-import type { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
-import type { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
+import { IColumnStats } from '@database/interfaces/column-stats.interface';
+import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
+import { SchemaReconcileOutcome } from '@database/schema-reconcile-outcome';
 
 import { PostgresRoleProvisioner } from '@database/dialects/postgres/role-provisioner';
 import { PostgresTextIdPrimaryKeyRepair } from '@database/dialects/postgres/text-id-primary-key-repair';
-import type { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
+import { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
 import { PostgresSchemaIntrospector } from '@database/dialects/postgres/schema-introspector';
 import { PostgresCrudOperations } from '@database/dialects/postgres/postgres-crud-operations';
 

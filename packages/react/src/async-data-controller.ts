@@ -1,4 +1,4 @@
-import type { IAsyncDataControllerCallbacks } from '@react/interfaces/async-data-controller-callbacks.interface';
+import { IAsyncDataControllerCallbacks } from '@react/interfaces/async-data-controller-callbacks.interface';
 
 export class AsyncDataController<T> {
   private requestId = 0;

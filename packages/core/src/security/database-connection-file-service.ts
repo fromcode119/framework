@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { ProjectPaths } from '@core/config/paths';
 import { DatabaseDriverChoice } from '@core/security/enums/database-driver-choice.enum';
-import type { IDatabaseConnectionFile } from '@core/security/interfaces/database-connection-file.interface';
-import type { IStoredDatabaseConnection } from '@core/security/interfaces/stored-database-connection.interface';
+import { IDatabaseConnectionFile } from '@core/security/interfaces/database-connection-file.interface';
+import { IStoredDatabaseConnection } from '@core/security/interfaces/stored-database-connection.interface';
 
 /**
  * Where a deployment's database connection comes from when nobody put one in the environment.

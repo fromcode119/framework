@@ -1,13 +1,13 @@
 import { ThemeMode, SystemConstants } from '@fromcode119/core/client';
-import type { ReactNode, SetStateAction } from 'react';
-import type { SettingsPageScope } from '@/lib/settings/settings-page-scope';
+import { ReactNode, SetStateAction } from 'react';
+import { SettingsPageScope } from '@/lib/settings/settings-page-scope';
 
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { TagFieldUtils } from '@/components/ui/tag-field/utils';
-import type { IOption } from '@/components/ui/interfaces/option.interface';
+import { IOption } from '@/components/ui/interfaces/option.interface';
 import { SettingListRow } from '@/app/settings/security/setting-list-row';
 import { SettingListSeparator } from '@/app/settings/security/enums/setting-list-separator.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

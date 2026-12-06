@@ -7,7 +7,7 @@
 // consumers import from the actual source file, never through a re-export barrel.
 import { PluginNavigation } from '@fromcode119/react/plugin-navigation';
 import { PagePrefetch, RenderLocationUtils } from '@fromcode119/core/client';
-import type { IRenderLocation } from '@fromcode119/core/client';
+import { IRenderLocation } from '@fromcode119/core/client';
 import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { ServerPluginContext } from '@/lib/ssr/server-plugin-context';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
@@ -15,7 +15,7 @@ import { ThemeSsrContentTree } from '@/lib/ssr/theme-ssr-content-tree';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 /**
  * Renders one page against a BUILT world: the theme's layout around the page's block flow, with every

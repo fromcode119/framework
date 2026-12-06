@@ -1,10 +1,10 @@
-import type { IBuildPageClientPropsArgs } from '@/components/collection/list/interfaces/build-page-client-props-args.interface';
+import { IBuildPageClientPropsArgs } from '@/components/collection/list/interfaces/build-page-client-props-args.interface';
 import { ReorderDirection } from '@/components/collection/list/enums/reorder-direction.enum';
-import type React from 'react';
+import React from 'react';
 
 import { CollectionListPageActions } from '@/components/collection/list/page-actions';
 import { CollectionListUtils } from '@/components/collection/list/utils';
-import type { ICollectionListPageViewModel } from '@/components/collection/list/interfaces/collection-list-page-view-model.interface';
+import { ICollectionListPageViewModel } from '@/components/collection/list/interfaces/collection-list-page-view-model.interface';
 
 export class CollectionListPageProps {
   static build({ pluginSlug, slug, state }: IBuildPageClientPropsArgs) {

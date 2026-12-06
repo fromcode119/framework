@@ -1,4 +1,4 @@
-import type { IScimUser } from '@api/services/interfaces/scim-user.interface';
+import { IScimUser } from '@api/services/interfaces/scim-user.interface';
 
 export interface IScimListResponse {
   schemas: string[];

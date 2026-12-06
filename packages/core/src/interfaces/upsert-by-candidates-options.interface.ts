@@ -1,4 +1,4 @@
-import type { ICandidateLookupOptions } from '@core/interfaces/candidate-lookup-options.interface';
+import { ICandidateLookupOptions } from '@core/interfaces/candidate-lookup-options.interface';
 
 /**
  * Candidate lookup, plus the two knobs an upsert needs on top of it.

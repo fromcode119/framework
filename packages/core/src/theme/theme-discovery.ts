@@ -1,12 +1,12 @@
 import fs from 'fs';
 import path from 'path';
-import type { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { ManifestNormalizer } from '@core/manifest-normalizer';
 import { ProjectPaths } from '@core/config/paths';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { ThemeState } from '@core/theme/enums/theme-state.enum';
-import type { Logger } from '@core/logging';
+import { Logger } from '@core/logging';
 import { ThemeManagerState } from '@core/theme/theme-manager-state';
 
 /**

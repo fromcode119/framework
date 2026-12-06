@@ -1,8 +1,8 @@
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
 import { CoercionUtils } from '@fromcode119/core/client';
-import type { IStructuredEntry } from '@/components/collection/fields/interfaces/structured-entry.interface';
-import type { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
-import type { IStructuredTable } from '@/components/collection/fields/interfaces/structured-table.interface';
+import { IStructuredEntry } from '@/components/collection/fields/interfaces/structured-entry.interface';
+import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
+import { IStructuredTable } from '@/components/collection/fields/interfaces/structured-table.interface';
 import { StructuredTableSplitService } from '@/components/collection/fields/structured-table-split-service';
 import { TagFieldUtils } from '@/components/ui/tag-field/utils';
 

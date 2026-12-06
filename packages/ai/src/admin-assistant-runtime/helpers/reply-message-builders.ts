@@ -1,10 +1,10 @@
 import { ReplyIntent } from '@ai/admin-assistant-runtime/enums/reply-intent.enum';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
-import type { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
-import type { IAssistantPluginContext } from '@ai/admin-assistant-runtime/interfaces/assistant-plugin-context.interface';
-import type { IAssistantThemeContext } from '@ai/admin-assistant-runtime/interfaces/assistant-theme-context.interface';
-import type { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
+import { IAssistantPluginContext } from '@ai/admin-assistant-runtime/interfaces/assistant-plugin-context.interface';
+import { IAssistantThemeContext } from '@ai/admin-assistant-runtime/interfaces/assistant-theme-context.interface';
+import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
 
 import { ReplaceContentHelpers } from '@ai/admin-assistant-runtime/helpers/replace-content-helpers';
 

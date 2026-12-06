@@ -1,7 +1,7 @@
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { CoreServices } from '@core/services/core-services';
-import type { RedirectResolution } from '@core/services/redirect-resolution';
-import type { RedirectListPage } from '@core/services/redirect-list-page';
+import { RedirectResolution } from '@core/services/redirect-resolution';
+import { RedirectListPage } from '@core/services/redirect-list-page';
 
 /**
  * The framework's own URL-redirect rules — ONE store (`_system_redirects`), one admin surface

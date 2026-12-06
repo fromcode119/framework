@@ -1,4 +1,4 @@
-import type { IStorageByteRange } from '@fromcode119/media';
+import { IStorageByteRange } from '@fromcode119/media';
 
 /**
  * The one part of a file an HTTP `Range` header asks for (`bytes=0-`, `bytes=100-199`, `bytes=-500`), as both

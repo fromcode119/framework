@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
-import type { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
+import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
 import { AccountTranslations } from '@react/account/account-translations';
 import { SdkClient } from '@fromcode119/core/client';
 

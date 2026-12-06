@@ -1,9 +1,9 @@
-import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
-import type { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
-import type { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
+import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
+import { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
 import { SystemConstants } from '@fromcode119/core/client';
 
 /**

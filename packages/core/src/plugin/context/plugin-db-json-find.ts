@@ -1,4 +1,4 @@
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { LocalizedReadResolver } from '@core/plugin/context/localized-read-resolver';
 import { PluginJsonRows } from '@core/plugin/host/plugin-json-rows';
 

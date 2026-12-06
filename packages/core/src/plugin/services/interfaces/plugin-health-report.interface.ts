@@ -1,4 +1,4 @@
-import type { IPluginHealthEntry } from '@core/plugin/services/interfaces/plugin-health-entry.interface';
+import { IPluginHealthEntry } from '@core/plugin/services/interfaces/plugin-health-entry.interface';
 
 export interface IPluginHealthReport {
   ok: boolean;

@@ -2,14 +2,14 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { SystemConstants } from '@fromcode119/core/client';
 import { GuestOutputStream, GuestProcessLaunchers, PluginChannel } from '@fromcode119/core/process';
-import type { IGuestProcess } from '@fromcode119/core/process';
+import { IGuestProcess } from '@fromcode119/core/process';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import type { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
-import type { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
-import type { IThemeRenderWireRequest } from '@/lib/ssr/host/interfaces/theme-render-wire-request.interface';
+import { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeRenderWireRequest } from '@/lib/ssr/host/interfaces/theme-render-wire-request.interface';
 import { PayloadFingerprint } from '@/lib/payload-fingerprint';
-import type { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
+import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 
 /**

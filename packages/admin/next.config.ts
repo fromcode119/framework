@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import { NextConfigEnvironment } from '../../config/next-config-environment';
 import { NextConfigAliases } from '../../config/next-config-aliases';
 import { ConsoleAssetConstants } from '../core/src/constants/console-asset.constants';
-import type { INextWebpackConfig } from '../../config/interfaces/next-webpack-config.interface';
-import type { INextWebpackContext } from '../../config/interfaces/next-webpack-context.interface';
+import { INextWebpackConfig } from '../../config/interfaces/next-webpack-config.interface';
+import { INextWebpackContext } from '../../config/interfaces/next-webpack-context.interface';
 
 /** The admin's Next configuration, as a class. Not exported: the one export is the config Next reads. */
 class AdminNextConfig {

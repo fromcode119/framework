@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';

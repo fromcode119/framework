@@ -7,7 +7,7 @@ import { EdgeFileRules } from '@cli/services/edge/rules/edge-file-rules';
 import { EdgePlatformRules } from '@cli/services/edge/rules/edge-platform-rules';
 import { EdgeStaticRules } from '@cli/services/edge/rules/edge-static-rules';
 import { PlatformEdge } from '@cli/services/edge/platform-edge';
-import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
+import { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
 
 /**
  * An edge built from its configuration file. A configuration that uses a Fromcode platform needs this

@@ -1,7 +1,7 @@
-import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
-import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
-import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
-import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
+import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
+import { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 
 /**
  * Starts guest processes — isolated plugins, theme render hosts — for whoever hosts them.

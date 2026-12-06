@@ -1,7 +1,7 @@
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 import { ExtensionScope } from '@fromcode119/core';
 import { SourceProviders } from '@sources/providers/source-providers';
-import type { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
+import { ISourceProvider } from '@sources/providers/interfaces/source-provider.interface';
 import { BuildSourceService } from '@sources/sources/build-source-service';
 
 /**

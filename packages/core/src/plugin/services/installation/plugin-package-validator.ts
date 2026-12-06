@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
 import { PluginPackageLayout } from '@core/plugin/plugin-package-layout';
 import { ProjectPaths } from '@core/config/paths';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';

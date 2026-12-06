@@ -1,7 +1,7 @@
 import { Alert } from '@/components/ui/view/alert.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { prop, PureReactor } from '@fromcode119/react-class-components';
 import { AppEnv } from '@/lib/env';

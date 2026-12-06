@@ -1,5 +1,5 @@
 import { AdminSchemaLocalizer } from '@fromcode119/core';
-import type { PluginManager } from '@fromcode119/core';
+import { PluginManager } from '@fromcode119/core';
 import { AdminConsoleLocale } from '@api/services/system/admin-console-locale';
 
 /**

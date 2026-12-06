@@ -1,5 +1,5 @@
-import type { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
-import type { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
+import { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
+import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-data-subject.interface';
 import { PersonalDataDatasetKey } from '@core/plugin/services/people/enums/personal-data-dataset-key.enum';
 import { PersonalDataJournal } from '@core/plugin/services/people/enums/personal-data-journal.enum';
 import { PersonalDataSubjectReader } from '@core/plugin/services/people/personal-data-subject-reader';

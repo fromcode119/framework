@@ -1,5 +1,5 @@
-import type { ICollectionQuickEdit } from '@core/collections/interfaces/collection-quick-edit.interface';
-import type { ICollectionListScope } from '@core/collections/interfaces/collection-list-scope.interface';
+import { ICollectionQuickEdit } from '@core/collections/interfaces/collection-quick-edit.interface';
+import { ICollectionListScope } from '@core/collections/interfaces/collection-list-scope.interface';
 
 /**
  * How a collection's records read in the admin list, and which fields can be changed from it.

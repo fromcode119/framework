@@ -1,7 +1,7 @@
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ISettingsTabGroup } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ISettingsTabGroup } from '@fromcode119/core/client';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { PluginDetailTab } from '@/app/plugins/[slug]/enums/plugin-detail-tab.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

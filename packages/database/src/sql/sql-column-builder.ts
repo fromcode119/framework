@@ -1,5 +1,5 @@
 import { SqlColumn } from '@database/sql/sql-column';
-import type { SqlColumnType } from '@database/sql/sql-column-type';
+import { SqlColumnType } from '@database/sql/sql-column-type';
 import { Sql } from '@database/sql/sql';
 
 /** Declares a column — `SqlColumns.text('email').notNull().unique()` — built when its table is defined. */

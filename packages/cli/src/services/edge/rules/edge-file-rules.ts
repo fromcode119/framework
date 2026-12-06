@@ -1,7 +1,7 @@
 import fs from 'fs';
 import YAML from 'yaml';
 import { EdgeRuleSnapshot, EdgeStop, NetworkAddressUtils } from '@fromcode119/core';
-import type { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
+import { IEdgeRuleSource } from '@cli/services/edge/interfaces/edge-rule-source.interface';
 
 /**
  * `rules.source: file` — for an edge in front of servers that are not a Fromcode platform. The file:

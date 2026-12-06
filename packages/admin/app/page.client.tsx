@@ -1,6 +1,6 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import type { ReactElement } from 'react';
+import { ReactElement } from 'react';
 import { Button } from '@/components/ui/view/button.client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
@@ -18,7 +18,7 @@ import { DashboardWidgetBoard } from '@/app/dashboard-widget-board.client';
 import { DashboardSystemWidgets } from '@/app/dashboard-system-widgets';
 import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
 import { state } from '@fromcode119/react-class-components';
-import type { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
+import { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class AdminPage extends AdminComponent {

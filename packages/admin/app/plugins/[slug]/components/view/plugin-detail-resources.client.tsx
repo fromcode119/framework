@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
@@ -7,7 +7,7 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
-import type { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
+import { IPluginSandboxSettings } from '@/app/plugins/[slug]/interfaces/plugin-sandbox-settings.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The plugin's resource policy: two limits on settings rows, saved through the page's one save bar (drawn by the view). */

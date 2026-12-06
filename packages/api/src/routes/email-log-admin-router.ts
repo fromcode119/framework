@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { AuthManager } from '@fromcode119/auth';
 import { BaseRouter, RouteConstants } from '@fromcode119/core';
 import { EmailLogAdminController } from '@api/controllers/system/email-log-admin-controller';

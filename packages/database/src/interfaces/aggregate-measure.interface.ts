@@ -1,4 +1,4 @@
-import type { AggregateFunction } from '@database/enums/aggregate-function.enum';
+import { AggregateFunction } from '@database/enums/aggregate-function.enum';
 
 /** One computed value per group, returned under `as`. */
 export interface IAggregateMeasure {

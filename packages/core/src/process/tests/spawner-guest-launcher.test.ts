@@ -4,9 +4,9 @@ import os from 'os';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { SpawnerGuestLauncher } from '@core/process/spawner-guest-launcher';
-import type { SpawnerClient } from '@core/process/spawner-client';
-import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
-import type { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';
+import { SpawnerClient } from '@core/process/spawner-client';
+import { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import { ISpawnerPrepared } from '@core/process/interfaces/spawner-prepared.interface';
 
 type ExitListener = (code: number | null, signal: string | null, pid: number | null) => void;
 

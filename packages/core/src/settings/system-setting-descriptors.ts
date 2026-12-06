@@ -1,7 +1,7 @@
 import { SettingScope } from '@core/settings/enums/setting-scope.enum';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RetentionMetaKeys } from '@core/constants/retention-meta-keys.constants';
-import type { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
+import { ISystemSettingDescriptor } from '@core/settings/interfaces/system-setting-descriptor.interface';
 import { SystemSettingSeedDefaults } from '@core/settings/system-setting-seed-defaults';
 import { LocalizationSettingDescriptors } from '@core/settings/localization-setting-descriptors';
 import { BackupKeepSettingDescriptors } from '@core/settings/backup-keep-setting-descriptors';

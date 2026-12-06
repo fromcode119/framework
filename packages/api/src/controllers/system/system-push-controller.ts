@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { ExpoPushTransport, MetaContextProxy, PushSenderKeys, PushSubscriptionStore, PushSurface } from '@fromcode119/core';
 
 /**

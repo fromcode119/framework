@@ -2,7 +2,7 @@ import fs from 'fs';
 import net from 'net';
 import path from 'path';
 import v8 from 'v8';
-import type { IMessagePort } from '@core/process/interfaces/message-port.interface';
+import { IMessagePort } from '@core/process/interfaces/message-port.interface';
 import { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
 
 /**

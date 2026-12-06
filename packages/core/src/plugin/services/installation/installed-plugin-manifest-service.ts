@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { ManifestNormalizer } from '@core/manifest-normalizer';
 import { TypeUtils } from '@core/utils/type-utils';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 
 /**
  * InstalledPluginManifestService

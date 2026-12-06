@@ -1,4 +1,4 @@
-import type { IPluginInvocation } from '@core/plugin/host/interfaces/plugin-invocation.interface';
+import { IPluginInvocation } from '@core/plugin/host/interfaces/plugin-invocation.interface';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
 
 /**

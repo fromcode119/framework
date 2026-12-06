@@ -1,6 +1,6 @@
 import React from 'react';
 
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { Override } from '@fromcode119/react/view/override.client';
 import { SystemApiPaths } from '@fromcode119/core/client';

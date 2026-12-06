@@ -1,4 +1,4 @@
-import type * as pkijs from 'pkijs';
+import * as pkijs from 'pkijs';
 
 /** What one certificate the edge authority signs says, and what signs it. */
 export interface IEdgeCertificateSpec {

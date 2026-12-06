@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse, NextRequest } from 'next/server';
 import { ApplicationUrlUtils, CookieConstants, FileSharePageSlug } from '@fromcode119/core/client';
 import { CircleSignInRedirect } from '@/lib/document/circle-sign-in-redirect';
 import { SiteVisibilityProxyGuard } from '@/lib/document/site-visibility-proxy-guard';

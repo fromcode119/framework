@@ -1,4 +1,4 @@
-import type { EmailCategoryRegistry } from '@core/email/email-category-registry';
+import { EmailCategoryRegistry } from '@core/email/email-category-registry';
 import { EmailCategoryAudience } from '@core/email/enums/email-category-audience.enum';
 
 /**

@@ -1,8 +1,8 @@
-import type { ChangeEvent, DragEvent, ReactNode } from 'react';
+import { ChangeEvent, DragEvent, ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import type { IFileDropzoneProps } from '@/components/ui/view/interfaces/file-dropzone-props.interface';
+import { IFileDropzoneProps } from '@/components/ui/view/interfaces/file-dropzone-props.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

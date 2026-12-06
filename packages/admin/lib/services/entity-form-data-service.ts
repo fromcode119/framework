@@ -1,6 +1,6 @@
 import { EntityParseMode } from '@fromcode119/core/client';
 import { EntityValueParserService } from '@fromcode119/core/client';
-import type { ICollection } from '@fromcode119/core/client';
+import { ICollection } from '@fromcode119/core/client';
 import { FieldType } from '@fromcode119/core';
 
 export class EntityFormDataService {

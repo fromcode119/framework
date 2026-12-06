@@ -1,6 +1,6 @@
 import { AppPathConstants } from '@fromcode119/core/client';
 import { AdminRouteUtils } from '@/lib/admin-route-utils';
-import type { IAppearanceSurfaces } from '@/lib/appearance/interfaces/appearance-surfaces.interface';
+import { IAppearanceSurfaces } from '@/lib/appearance/interfaces/appearance-surfaces.interface';
 /**
  * Decides whether a given admin path is exposed by an appearance's surface allowlist.
  *

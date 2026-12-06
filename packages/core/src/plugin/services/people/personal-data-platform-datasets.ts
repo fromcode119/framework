@@ -1,4 +1,4 @@
-import type { IPersonalDataDataset } from '@core/plugin/services/interfaces/personal-data-dataset.interface';
+import { IPersonalDataDataset } from '@core/plugin/services/interfaces/personal-data-dataset.interface';
 import { PersonalDataDatasetKey } from '@core/plugin/services/people/enums/personal-data-dataset-key.enum';
 import { PersonalDataStrategy } from '@core/plugin/services/people/enums/personal-data-strategy.enum';
 

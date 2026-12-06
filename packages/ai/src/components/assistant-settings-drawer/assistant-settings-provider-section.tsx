@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Select } from '@ai/ui/select';
-import type { SelectOption } from '@ai/ui/select-option';
+import { SelectOption } from '@ai/ui/select-option';
 import { GlassMorphism } from '@ai/ui/glass-morphism';
 import { AiText } from '@ai/i18n/ai-text';
 

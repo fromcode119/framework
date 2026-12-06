@@ -2,11 +2,11 @@ import { ModelStrategy } from '@ai/admin-assistant-runtime/enums/model-strategy.
 import { ModelQuality } from '@ai/admin-assistant-runtime/enums/model-quality.enum';
 import { AssistantSkillRiskPolicy } from '@ai/admin-assistant-runtime/enums/assistant-skill-risk-policy.enum';
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
-import type { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
-import type { IProviderCapabilities } from '@ai/admin-assistant-runtime/interfaces/provider-capabilities.interface';
+import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
+import { IProviderCapabilities } from '@ai/admin-assistant-runtime/interfaces/provider-capabilities.interface';
 import { RuntimeIntentKind } from '@ai/admin-assistant-runtime/runtime/enums/runtime-intent-kind.enum';
-import type { RoutingInput } from '@ai/admin-assistant-runtime/runtime/routing-input';
-import type { IRuntimeGenerationProfile } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-generation-profile.interface';
+import { RoutingInput } from '@ai/admin-assistant-runtime/runtime/routing-input';
+import { IRuntimeGenerationProfile } from '@ai/admin-assistant-runtime/runtime/interfaces/runtime-generation-profile.interface';
 
 export class ModelRouter {
   static selectGenerationProfile(input: RoutingInput): IRuntimeGenerationProfile {

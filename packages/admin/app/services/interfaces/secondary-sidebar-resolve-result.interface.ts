@@ -1,4 +1,4 @@
-import type { ISecondaryPanelContext, ISecondaryPanelItem } from '@fromcode119/react';
+import { ISecondaryPanelContext, ISecondaryPanelItem } from '@fromcode119/react';
 
 export interface ISecondarySidebarResolveResult {
   activeContextId: string;

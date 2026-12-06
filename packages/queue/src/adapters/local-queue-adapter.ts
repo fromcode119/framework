@@ -1,5 +1,5 @@
 import { IQueueAdapter } from '@queue/interfaces/queue-adapter.interface';
-import type { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
+import { IQueueJobSnapshot } from '@queue/interfaces/queue-job-snapshot.interface';
 import { QueueJobState } from '@queue/enums/queue-job-state.enum';
 
 /**

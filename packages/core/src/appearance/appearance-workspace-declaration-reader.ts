@@ -1,4 +1,4 @@
-import type { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
+import { IAppearanceWorkspaceDeclaration } from '@core/appearance/interfaces/appearance-workspace-declaration.interface';
 
 /** Reads the optional `workspace` block of an appearance.json; absent or shapeless → undefined. */
 export class AppearanceWorkspaceDeclarationReader {

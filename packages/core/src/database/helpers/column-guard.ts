@@ -1,5 +1,5 @@
 import { Sql } from '@fromcode119/database';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 
 /**
  * Adds a column only when the table does not already have it.

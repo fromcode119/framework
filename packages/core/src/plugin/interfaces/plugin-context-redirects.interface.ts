@@ -1,5 +1,5 @@
-import type { IPluginRedirectRule } from '@core/plugin/interfaces/plugin-redirect-rule.interface';
-import type { IPluginRedirectEnsureResult } from '@core/plugin/interfaces/plugin-redirect-ensure-result.interface';
+import { IPluginRedirectRule } from '@core/plugin/interfaces/plugin-redirect-rule.interface';
+import { IPluginRedirectEnsureResult } from '@core/plugin/interfaces/plugin-redirect-ensure-result.interface';
 
 /**
  * The `context.redirects` surface of {@link PluginContext}: add rules to the site's own redirect store

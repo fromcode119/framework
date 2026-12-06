@@ -1,5 +1,5 @@
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
-import type { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
 
 /** What {@link InstalledPluginsPageActions} needs from the page-client to drive it, hook-free. */
 export interface IInstalledPluginsPageHost {

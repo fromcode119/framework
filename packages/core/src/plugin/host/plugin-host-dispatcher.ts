@@ -4,17 +4,17 @@ import { CoreServices } from '@core/services/core-services';
 import { AssistantVocabularyRole } from '@core/services/enums/assistant-vocabulary-role.enum';
 import { PluginHostCallbacks } from '@core/plugin/host/plugin-host-callbacks';
 import { PluginInvocationTokens } from '@core/plugin/host/plugin-invocation-tokens';
-import type { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
+import { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
 import { PluginHostPortableView } from '@core/plugin/host/plugin-host-portable-view';
 import { PluginPeerUnavailableError } from '@core/plugin/host/plugin-peer-unavailable-error';
 import { PluginUnknownInvocationError } from '@core/plugin/host/plugin-unknown-invocation-error';
-import type { PluginContext } from '@core/plugin/plugin-context';
-import type { ITenantScopeLease } from '@fromcode119/database';
+import { PluginContext } from '@core/plugin/plugin-context';
+import { ITenantScopeLease } from '@fromcode119/database';
 import { PluginRemoteCallRoot } from '@core/plugin/host/enums/plugin-remote-call-root.enum';
 import { TenantPluginRuntimePolicy } from '@core/plugin/tenant/tenant-plugin-runtime-policy';
 import { PluginHostCallPolicy } from '@core/plugin/host/plugin-host-call-policy';
 import { PluginJsonRows } from '@core/plugin/host/plugin-json-rows';
-import type { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
+import { IPluginProtocolIdentity } from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
 
 /**
  * Runs one guest call against the REAL context, under the tenant the call's token was minted for.

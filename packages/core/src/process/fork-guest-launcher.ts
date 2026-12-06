@@ -6,10 +6,10 @@ import { ForkedGuestHandle } from '@core/process/forked-guest-handle';
 import { ForkedGuestProcess } from '@core/process/forked-guest-process';
 import { GuestProcessLauncher } from '@core/process/guest-process-launcher';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
-import type { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
-import type { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
-import type { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
-import type { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
+import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
+import { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
+import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
+import { INativeGuestSpec } from '@core/process/interfaces/native-guest-spec.interface';
 import { GuestEnvironment } from '@core/process/guest-environment';
 
 /**

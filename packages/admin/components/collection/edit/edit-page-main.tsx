@@ -1,10 +1,10 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { PureReactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { RecordSectionRepeatedLabel } from '@/components/collection/edit/record-section-repeated-label';
 import { RecordCard } from '@/components/ui/view/record-card.client';
-import type { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
+import { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
 import { CollectionRecordPart } from '@/components/collection/edit/view/collection-record-part.client';
 import { RecordPartPlace } from '@/components/collection/edit/enums/record-part-place.enum';
 import { FieldRenderer } from '@/components/collection/view/field-renderer.client';

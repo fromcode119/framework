@@ -3,7 +3,7 @@ import * as path from 'path';
 import Module from 'module';
 import { BackupService } from '@core/management/backup-service';
 import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum';
-import type { Logger } from '@core/logging';
+import { Logger } from '@core/logging';
 import { PluginInstallRollback } from '@core/plugin/services/installation/plugin-install-rollback';
 
 /**

@@ -1,4 +1,4 @@
-import type { IModuleExport } from './module-export.interface';
+import { IModuleExport } from './module-export.interface';
 
 /** A file that exports more than the one thing its kind allows. */
 export interface ISingleExportOffender {

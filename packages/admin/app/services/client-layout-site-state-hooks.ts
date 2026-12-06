@@ -4,7 +4,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { TenantOption } from '@/lib/tenants/tenant-option';
-import type { IUser } from '@/components/interfaces/user.interface';
+import { IUser } from '@/components/interfaces/user.interface';
 
 /**
  * Which site is this admin session working in — and must it choose one before anything else?

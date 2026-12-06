@@ -1,10 +1,10 @@
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { PluginContextRegistry } from '@fromcode119/react/plugin-context';
-import type { IPluginContextValue } from '@fromcode119/react';
+import { IPluginContextValue } from '@fromcode119/react';
 import { PluginMountErrorBoundary } from '@fromcode119/react';
 import { PassthroughLayout } from '@/components/view/passthrough-layout.client';
-import type { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
+import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
 import { StorefrontPageTree } from '@/runtime/view/storefront-page-tree.client';
 import { Slot } from '@fromcode119/react/slot';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';

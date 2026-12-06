@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import { StandaloneImportExecutor } from '@core/tenant/provisioning/standalone-import-executor';
-import type { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
+import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
 
 /**
  * Taking a site back OFF the platform.

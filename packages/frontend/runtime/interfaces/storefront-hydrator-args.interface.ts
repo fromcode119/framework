@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
-import type { PreBootRegistrationSeed } from '@fromcode119/react/context/pre-boot-registration-seed';
+import { ReactNode } from 'react';
+import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
+import { PreBootRegistrationSeed } from '@fromcode119/react/context/pre-boot-registration-seed';
 
 /** What `StorefrontHydrator` decides and mounts from. */
 export interface IStorefrontHydratorArgs {

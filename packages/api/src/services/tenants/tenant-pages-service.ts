@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { IDatabaseManager } from '@fromcode119/database';
+import { IDatabaseManager } from '@fromcode119/database';
 import {
   AuditOutcome, BackupCatalogService, BackupService, CoercionUtils, PluginManager, PluginState, PluginTenantStateService, SystemConstants,
   TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity,
@@ -19,7 +19,7 @@ import {
  * Every operation that changes what exists is recorded in the backup audit table, with the actor.
  */
 import { TenantLookup } from '@api/services/tenants/tenant-lookup';
-import type { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
+import { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
 import { PendingSiteSeed } from '@api/services/tenants/pending-site-seed';
 
 /**

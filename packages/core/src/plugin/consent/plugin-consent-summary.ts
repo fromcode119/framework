@@ -1,6 +1,6 @@
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { IPluginConsentEntry } from '@core/plugin/consent/interfaces/plugin-consent-entry.interface';
-import type { IPluginConsentSummary } from '@core/plugin/consent/interfaces/plugin-consent-summary.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginConsentEntry } from '@core/plugin/consent/interfaces/plugin-consent-entry.interface';
+import { IPluginConsentSummary } from '@core/plugin/consent/interfaces/plugin-consent-summary.interface';
 import { PluginCapabilityRisk } from '@core/plugin/consent/plugin-capability-risk';
 import { PluginConsentEntryKind } from '@core/plugin/consent/enums/plugin-consent-entry-kind.enum';
 import { PluginConsentRisk } from '@core/plugin/consent/enums/plugin-consent-risk.enum';

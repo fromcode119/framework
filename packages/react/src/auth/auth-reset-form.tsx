@@ -1,10 +1,10 @@
-import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { Platform } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
-import type { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
-import type { IAuthResetFormState } from '@react/auth/interfaces/auth-reset-form-state.interface';
+import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
+import { IAuthResetFormState } from '@react/auth/interfaces/auth-reset-form-state.interface';
 
 /**
  * Framework-default "set a new password" form: reads the `?token=` from the reset email link via the

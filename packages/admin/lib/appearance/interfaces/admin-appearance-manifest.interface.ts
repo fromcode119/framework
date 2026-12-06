@@ -1,4 +1,4 @@
-import type { IAppearanceSurfaces } from '@/lib/appearance/interfaces/appearance-surfaces.interface';
+import { IAppearanceSurfaces } from '@/lib/appearance/interfaces/appearance-surfaces.interface';
 
 /**
  * Descriptor for one selectable admin appearance — the built-in default, or an additional appearance that

@@ -6,9 +6,9 @@
  * into the AI decision-making process. Handles real-time thinking display during planning and execution.
  */
 
-import type { IThinkingSegment } from '@ai/api/forge/interfaces/thinking-segment.interface';
+import { IThinkingSegment } from '@ai/api/forge/interfaces/thinking-segment.interface';
 
-import type { IThinkingStream } from '@ai/api/forge/interfaces/thinking-stream.interface';
+import { IThinkingStream } from '@ai/api/forge/interfaces/thinking-stream.interface';
 
 export class ThinkingStreamManager {
   private streams: Map<string, IThinkingStream> = new Map();

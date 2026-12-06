@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ScanDialog } from '@/components/ui/view/scan-dialog.client';
 import { SearchField } from '@/components/ui/view/search-field.client';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** ScanDialog: the camera reads a barcode or QR code; also the scan button of SearchField. */
 export class ScanKit {

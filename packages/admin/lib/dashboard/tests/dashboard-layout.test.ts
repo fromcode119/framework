@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DashboardWidgetSize } from '@fromcode119/core/client';
 import { DashboardLayout } from '@/lib/dashboard/dashboard-layout';
-import type { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
+import { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard-widget-definition.interface';
 
 const widget = (key: string, defaultVisible = true, size = DashboardWidgetSize.SMALL): IDashboardWidgetDefinition => ({
   key, label: key, description: '', source: '', size, defaultVisible, render: () => null,

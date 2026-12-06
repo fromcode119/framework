@@ -1,5 +1,5 @@
 import { SystemConstants } from '@fromcode119/core/client';
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { ListShell } from '@/components/ui/view/list-shell.client';

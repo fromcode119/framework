@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
+import { Metadata } from 'next';
+import { ReactNode } from 'react';
 import { CoercionUtils } from '@fromcode119/core/client';
 
 /**

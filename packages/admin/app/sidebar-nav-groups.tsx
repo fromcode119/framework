@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { SidebarNavPart } from '@/app/enums/sidebar-nav-part.enum';
 import { PureReactor, prop } from '@fromcode119/react-class-components';

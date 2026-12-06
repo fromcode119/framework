@@ -1,7 +1,7 @@
-import type { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
-import type { IMenuItem } from '@react/interfaces/menu-item.interface';
-import type { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { FrontendI18nService } from '@react/context/frontend-i18n-service';
 import { PluginApiRegistryStore } from '@react/context/plugin-api-registry-store';

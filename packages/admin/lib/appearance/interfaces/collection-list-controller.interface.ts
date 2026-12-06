@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 /**
  * What an appearance's own list screen is given: which collection this is, where its records open, what

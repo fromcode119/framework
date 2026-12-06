@@ -1,5 +1,5 @@
-import type { ILoadedPlugin } from '@fromcode119/core/client';
-import type { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
+import { ILoadedPlugin } from '@fromcode119/core/client';
+import { IAdminFact } from '@/components/ui/interfaces/admin-fact.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

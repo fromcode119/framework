@@ -1,10 +1,10 @@
-import type { ComponentType, ReactNode } from 'react';
+import { ComponentType, ReactNode } from 'react';
 import { Reactor } from '@fromcode119/react-class-components';
 import { SlotsContext } from '@react/context/slots-context';
 import { PluginUsageTracker } from '@react/plugin-usage-tracker';
 import { PluginMountErrorBoundary } from '@react/view/plugin-mount-error-boundary';
-import type { ISlotComponent } from '@react/interfaces/slot-component.interface';
-import type { ISlotProps } from '@react/interfaces/slot-props.interface';
+import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { ISlotProps } from '@react/interfaces/slot-props.interface';
 import { CoercionUtils } from '@fromcode119/core/client';
 import { PluginContextRegistry } from '@react/plugin-context';
 import { PluginWidgetHost } from '@react/widgets/plugin-widget-host';

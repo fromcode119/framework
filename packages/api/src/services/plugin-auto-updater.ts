@@ -1,8 +1,8 @@
 import { ApiWorkers, SystemConstants, SystemSettingRegistry, PlatformSettingsService } from '@fromcode119/core';
-import type { PluginManager } from '@fromcode119/core';
+import { PluginManager } from '@fromcode119/core';
 import { PluginsChangedSignal } from '@api/services/plugins-changed-signal';
 import { PlatformMetaStore } from '@api/services/system/platform-meta-store';
-import type { IPluginAutoUpdateStatus } from '@api/services/interfaces/plugin-auto-update-status.interface';
+import { IPluginAutoUpdateStatus } from '@api/services/interfaces/plugin-auto-update-status.interface';
 
 /**
  * Installs newer marketplace versions of the installed plugins while the operator's switch

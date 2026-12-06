@@ -1,5 +1,5 @@
 import { SqlTable } from '@fromcode119/database';
-import type { ICollection } from '@fromcode119/core';
+import { ICollection } from '@fromcode119/core';
 import { CollectionReadRedaction } from '@api/services/collection-read-redaction';
 
 /**

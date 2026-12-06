@@ -1,5 +1,5 @@
-import type { IBuildSourceRecord } from '@sources/sources/interfaces/build-source-record.interface';
-import type { IBuildSourceSummary } from '@sources/sources/interfaces/build-source-summary.interface';
+import { IBuildSourceRecord } from '@sources/sources/interfaces/build-source-record.interface';
+import { IBuildSourceSummary } from '@sources/sources/interfaces/build-source-summary.interface';
 import { ExtensionScope } from '@fromcode119/core';
 import { GitBranchPolicy } from '@sources/providers/git/git-branch-policy';
 import { GitUrlPolicy } from '@sources/providers/git/git-url-policy';

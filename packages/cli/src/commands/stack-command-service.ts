@@ -9,7 +9,7 @@ import { StackPluginBuild } from '@cli/services/stack/stack-plugin-build';
 import { StackThemeBuild } from '@cli/services/stack/stack-theme-build';
 import { StackCapacity } from '@cli/services/stack/stack-capacity';
 import { StackSourceApps } from '@cli/services/stack/stack-source-apps';
-import type { IStackRequest } from '@cli/services/stack/interfaces/stack-request.interface';
+import { IStackRequest } from '@cli/services/stack/interfaces/stack-request.interface';
 import { execFileSync } from 'child_process';
 
 /**

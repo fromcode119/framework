@@ -4,7 +4,7 @@ import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
-import type { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { AcmeDirectory } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';

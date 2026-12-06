@@ -16,7 +16,7 @@ import { CodeBlock } from '@/components/ui/view/code-block.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
-import type { KitDoc } from '@/app/kit/kit-doc';
+import { KitDoc } from '@/app/kit/kit-doc';
 
 /** The small pieces: each has few options, so each page is short. */
 export class SmallKit {

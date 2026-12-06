@@ -1,6 +1,6 @@
 import express from 'express';
 import { ApplicationDomainSettingsUtils, ApplicationUrlUtils, EdgeControlEndpoint, ExtensionShortPaths, EdgeProtectionReader, EdgeStopStore, InternalServiceAuth, WorkspaceConsoleAddresses, NetworkAddressUtils, RouteConstants, SystemConstants, TenantRouteMap } from '@fromcode119/core';
-import type { IShortPathClaimant, TenantRegistryService } from '@fromcode119/core';
+import { IShortPathClaimant, TenantRegistryService } from '@fromcode119/core';
 import { SetupMode } from '@fromcode119/core';
 
 /**

@@ -1,6 +1,6 @@
 import { ThemeSsrStyleGroup } from '@/lib/ssr/theme-ssr-style-group';
 import { ThemeSsrPluginStyle } from '@/lib/ssr/theme-ssr-plugin-style';
-import type { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
+import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 
 /**
  * A server-rendered theme, split into the part that belongs in `<head>` and the part that belongs in

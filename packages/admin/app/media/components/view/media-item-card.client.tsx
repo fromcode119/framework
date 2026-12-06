@@ -1,12 +1,12 @@
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
 import { ViewMode } from '@/app/media/enums/view-mode.enum';
-import type React from 'react';
+import React from 'react';
 import { Badge } from '@/components/ui/view/badge.client';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
 import { Tile } from '@/components/ui/view/tile.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { FrameworkIcons } from '@fromcode119/react';
 import { MediaItemCardState } from '@/app/media/components/view/media-item-card-state.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';

@@ -1,5 +1,5 @@
 import { NamingStrategy } from '@database/naming-strategy';
-import type { ISchemaField } from '@database/interfaces/schema-field.interface';
+import { ISchemaField } from '@database/interfaces/schema-field.interface';
 
 /**
  * The primary key column is the schema builder's to emit — never a declared field's.

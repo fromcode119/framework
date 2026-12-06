@@ -1,4 +1,4 @@
-import type { IPersonalDataPolicyChoice } from '@/app/settings/personal-data/interfaces/personal-data-policy-choice.interface';
+import { IPersonalDataPolicyChoice } from '@/app/settings/personal-data/interfaces/personal-data-policy-choice.interface';
 
 /**
  * One layer's stored choices, keyed `<pluginSlug>:<dataset>`.

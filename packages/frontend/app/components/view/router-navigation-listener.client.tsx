@@ -1,6 +1,6 @@
 import { Reactor, bound, prop } from '@fromcode119/react-class-components';
-import type { ReactNode } from 'react';
-import type { useRouter } from 'next/navigation';
+import { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 
 /**
  * Turns the theme-level `fromcode:navigate` DOM event into a real App Router navigation, so themes

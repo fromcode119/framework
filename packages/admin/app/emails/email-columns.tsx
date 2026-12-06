@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { EmailStatusBadge } from '@/app/emails/email-status-badge';
 import { EmailNames } from '@/app/emails/email-names';

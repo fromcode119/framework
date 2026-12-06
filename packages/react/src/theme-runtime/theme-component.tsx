@@ -1,7 +1,7 @@
 import { Reactor } from '@fromcode119/react-class-components';
 import { ThemeRuntimeContext } from '@react/theme-runtime/theme-runtime-context';
 import { NullPluginsFacade } from '@react/theme-runtime/null-plugins-facade';
-import type { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
+import { IThemeRuntimeValue } from '@react/theme-runtime/interfaces/theme-runtime-value.interface';
 
 /**
  * The base of every theme component: reads the runtime from `this.runtime` without calling a hook.

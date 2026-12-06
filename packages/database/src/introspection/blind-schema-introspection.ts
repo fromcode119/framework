@@ -1,5 +1,5 @@
-import type { IForeignKeyReference } from '@database/interfaces/foreign-key-reference.interface';
-import type { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
+import { IForeignKeyReference } from '@database/interfaces/foreign-key-reference.interface';
+import { ISchemaIntrospection } from '@database/interfaces/schema-introspection.interface';
 
 /**
  * The answer from a driver that cannot be asked about its own schema: nothing.

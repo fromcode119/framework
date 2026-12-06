@@ -1,7 +1,7 @@
 import { ApiPathUtils, DeployCapacity, RouteConstants } from '@fromcode119/core';
 import { RemoteShell } from '@cli/services/deploy/remote-shell';
 import { ShippedMigration } from '@cli/services/deploy/shipped-migration';
-import type { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
+import { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
 
 /**
  * The compose stack on the target.

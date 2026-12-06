@@ -1,6 +1,6 @@
-import type { ICollection } from '@core/collections/interfaces/collection.interface';
-import type { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
-import type { IEntitySchemaColumnPlan } from '@core/database/interfaces/entity-schema-column-plan.interface';
+import { ICollection } from '@core/collections/interfaces/collection.interface';
+import { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
+import { IEntitySchemaColumnPlan } from '@core/database/interfaces/entity-schema-column-plan.interface';
 
 export interface IEntitySchemaPlan {
   collection: ICollection;

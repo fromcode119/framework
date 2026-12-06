@@ -1,5 +1,5 @@
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { CommandBar } from '@/components/ui/view/command-bar.client';
 import { CommandBarCommand } from '@/components/ui/view/command-bar-command.client';

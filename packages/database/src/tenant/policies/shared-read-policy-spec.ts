@@ -1,5 +1,5 @@
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
-import type { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
+import { ITenantPolicyRenderer } from '@database/interfaces/tenant-policy-renderer.interface';
 
 /**
  * An asset may be marked shared: READABLE by every tenant, writable by none but its owner.

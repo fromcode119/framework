@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 
 export interface IConsoleMountProviderProps {
   /** The sanitized mount the request carried (`ConsoleMountConstants.HEADER`); `''` when not mounted. */

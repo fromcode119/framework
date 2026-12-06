@@ -1,7 +1,7 @@
 import { state } from '@fromcode119/react-class-components';
-import type { IAccountSecurityPanelState } from '@react/account/interfaces/account-security-panel-state.interface';
+import { IAccountSecurityPanelState } from '@react/account/interfaces/account-security-panel-state.interface';
 import { PasswordFieldName } from '@react/account/enums/password-field-name.enum';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';

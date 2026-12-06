@@ -2,13 +2,13 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { TimePart } from '@/components/ui/date-time-picker/enums/time-part.enum';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { RootFramework } from '@fromcode119/react';
 import { Button } from '@/components/ui/view/button.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { TimeOfDayUtils } from '@/components/ui/date-time-picker/time-of-day-utils';
-import type { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
+import { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**

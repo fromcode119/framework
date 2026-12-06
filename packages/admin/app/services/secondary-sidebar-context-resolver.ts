@@ -1,9 +1,9 @@
 import { PermissionGrants } from '@fromcode119/core/utils/permission-grants';
 import { AdminPageAccessService } from '@/app/services/admin-page-access-service';
 import { NavUtils } from '@/lib/nav-utils';
-import type { IMenuItem, ISecondaryPanelItem } from '@fromcode119/react';
-import type { ISecondarySidebarResolveInput } from '@/app/services/interfaces/secondary-sidebar-resolve-input.interface';
-import type { ISecondarySidebarResolveResult } from '@/app/services/interfaces/secondary-sidebar-resolve-result.interface';
+import { IMenuItem, ISecondaryPanelItem } from '@fromcode119/react';
+import { ISecondarySidebarResolveInput } from '@/app/services/interfaces/secondary-sidebar-resolve-input.interface';
+import { ISecondarySidebarResolveResult } from '@/app/services/interfaces/secondary-sidebar-resolve-result.interface';
 
 export class SecondarySidebarContextResolver {
   private static readonly EMPTY_RESULT: ISecondarySidebarResolveResult = { activeContextId: '', activeContext: null, activeSourcePath: '', items: [] };

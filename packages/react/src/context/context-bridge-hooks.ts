@@ -2,7 +2,7 @@ import React from 'react';
 import { PluginStateContext } from '@react/context/plugin-state-context';
 import { TranslationContext } from '@react/context/translation-context';
 import { PluginContextRegistry } from '@react/plugin-context';
-import type { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
+import { IPluginContextValue } from '@react/interfaces/plugin-context-value.interface';
 
 export class ContextBridgeHooks {
   static usePluginsBridgeHook(): IPluginContextValue {

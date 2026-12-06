@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import http from 'node:http';
-import type net from 'node:net';
+import net from 'node:net';
 import express from 'express';
 import { ApiPathUtils, InternalServiceAuth, RouteConstants } from '@fromcode119/core';
 import { EdgeInternalRouter } from '@api/routes/edge-internal-router';

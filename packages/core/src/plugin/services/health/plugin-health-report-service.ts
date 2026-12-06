@@ -1,6 +1,6 @@
-import type { IPluginHealthEntry } from '@core/plugin/services/interfaces/plugin-health-entry.interface';
-import type { IPluginHealthEntryInput } from '@core/plugin/services/interfaces/plugin-health-entry-input.interface';
-import type { IPluginHealthReport } from '@core/plugin/services/interfaces/plugin-health-report.interface';
+import { IPluginHealthEntry } from '@core/plugin/services/interfaces/plugin-health-entry.interface';
+import { IPluginHealthEntryInput } from '@core/plugin/services/interfaces/plugin-health-entry-input.interface';
+import { IPluginHealthReport } from '@core/plugin/services/interfaces/plugin-health-report.interface';
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginHealthBucket } from '@core/plugin/services/enums/plugin-health-bucket.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';

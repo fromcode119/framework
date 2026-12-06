@@ -1,5 +1,5 @@
-import type { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
-import type { IUserSecurityPageClientState } from '@/app/users/[id]/security/interfaces/user-security-page-client-state.interface';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { IUserSecurityPageClientState } from '@/app/users/[id]/security/interfaces/user-security-page-client-state.interface';
 
 /** What {@link UserSecurityPageActions} needs from the page-client to drive it, hook-free. */
 export interface IUserSecurityPageHost {

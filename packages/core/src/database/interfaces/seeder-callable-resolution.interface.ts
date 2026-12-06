@@ -1,5 +1,5 @@
-import type { SeederCallableSymbol } from '@core/database/enums/seeder-callable-symbol.enum';
-import type { SeederCallableSourceType } from '@core/database/enums/seeder-callable-source-type.enum';
+import { SeederCallableSymbol } from '@core/database/enums/seeder-callable-symbol.enum';
+import { SeederCallableSourceType } from '@core/database/enums/seeder-callable-source-type.enum';
 
 /** A resolved seeder callable plus how it was found. */
 export interface ISeederCallableResolution {

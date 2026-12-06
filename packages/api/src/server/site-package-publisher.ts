@@ -1,7 +1,7 @@
 import fs from 'fs';
 import { PluginManager, PluginTenantAccess, RequestContextUtils, SystemConstants, TenantResolverService } from '@fromcode119/core';
 import { SourcesEvents } from '@fromcode119/sources';
-import type { IPackagePublishedEvent, ISitePackagePublisher } from '@fromcode119/sources';
+import { IPackagePublishedEvent, ISitePackagePublisher } from '@fromcode119/sources';
 
 /**
  * The platform half of a source's "Publish builds to site".

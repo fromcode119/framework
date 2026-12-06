@@ -1,6 +1,6 @@
 import fs from 'fs';
 import multer from 'multer';
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { BaseController, CoercionUtils, Logger, PluginConsentRequiredError, PluginManager, PluginOwners, PluginTenantStateService, TenantPluginQuota, TenantPluginRefusal, TenantPluginRefusalReason } from '@fromcode119/core';
 
 /**

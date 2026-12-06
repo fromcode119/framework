@@ -1,4 +1,4 @@
-import type { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
+import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
 
 export interface IPluginHealthNotificationEntry {
   /** Absent only for a malformed manifest — the template supplies the fallback wording. */

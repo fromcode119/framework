@@ -1,5 +1,5 @@
 import { CollectionListScopes, ICollection } from '@fromcode119/core';
-import { Sql, type IDatabaseManager } from '@fromcode119/database';
+import { Sql, IDatabaseManager } from '@fromcode119/database';
 
 /**
  * The records an admin list view (`admin.list.views`, opened with `?view=<key>`) holds, as one WHERE

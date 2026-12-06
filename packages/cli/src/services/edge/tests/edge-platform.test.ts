@@ -16,7 +16,7 @@ import { GatewayTunnel } from '@cli/services/gateway/control/gateway-tunnel';
 import { GatewayListener } from '@cli/services/gateway/gateway-listener';
 import { GatewayProxyProtocol } from '@cli/services/gateway/gateway-proxy-protocol';
 import { GatewayTlsListener } from '@cli/services/gateway-tls-listener';
-import type { CertificateBundleClient } from '@cli/services/certificate-bundle-client';
+import { CertificateBundleClient } from '@cli/services/certificate-bundle-client';
 import { EdgeConfig } from '@cli/services/edge/config/edge-config';
 import { EdgeTcpOrigin } from '@cli/services/edge/origins/edge-tcp-origin';
 import { EdgeTunnelOrigin } from '@cli/services/edge/origins/edge-tunnel-origin';

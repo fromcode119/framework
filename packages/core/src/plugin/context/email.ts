@@ -1,6 +1,6 @@
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
-import type { IEmailCategory } from '@core/email/interfaces/email-category.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IEmailCategory } from '@core/email/interfaces/email-category.interface';
 import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { EmailPreferencesTokenService } from '@core/email/email-preferences-token-service';
 import { EmailLogoUrl } from '@core/email/email-logo-url';
@@ -10,9 +10,9 @@ import { SigningSecretService } from '@core/security/signing-secret-service';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
 import { PluginInbox } from '@core/email/plugin-inbox';
 import { EmailTemplateRegistry } from '@core/email/email-template-registry';
-import type { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
+import { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
 import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
-import type { IInboxAccount, IInboxFetchOptions } from '@fromcode119/email';
+import { IInboxAccount, IInboxFetchOptions } from '@fromcode119/email';
 
 /**
  * `context.email` — the mail driver, plus the ability to DECLARE an opt-outable stream.

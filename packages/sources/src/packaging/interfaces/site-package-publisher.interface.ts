@@ -1,4 +1,4 @@
-import type { IPackagePublishedEvent } from '@sources/packaging/interfaces/package-published-event.interface';
+import { IPackagePublishedEvent } from '@sources/packaging/interfaces/package-published-event.interface';
 
 /**
  * How Sources hands a built package to a site. Implemented by the platform, which owns the sites,

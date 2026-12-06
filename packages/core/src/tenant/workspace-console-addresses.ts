@@ -1,5 +1,5 @@
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
-import type { TenantRecord } from '@core/tenant/tenant-record';
+import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
  * Where a sold workspace's console lives when its seller gives all its customers one address.

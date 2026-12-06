@@ -1,5 +1,5 @@
 import { PlatformFeature } from '@core/theme/enums/platform-feature.enum';
-import type { IThemeScaffoldInput } from '@core/theme/scaffold/interfaces/theme-scaffold-input.interface';
+import { IThemeScaffoldInput } from '@core/theme/scaffold/interfaces/theme-scaffold-input.interface';
 
 /**
  * What surrounds the source: the manifest with its editable settings, the package and compiler

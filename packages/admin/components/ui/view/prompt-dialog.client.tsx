@@ -1,8 +1,8 @@
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { PromptInputType } from '@/components/ui/enums/prompt-input-type.enum';
-import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { ChangeEvent, FormEvent, ReactNode } from 'react';
 import {prop, state, ref, bound, Platform} from '@fromcode119/react-class-components';
-import type { Ref } from '@fromcode119/react-class-components';
+import { Ref } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Button } from '@/components/ui/view/button.client';
 import { Input } from '@/components/ui/view/input.client';

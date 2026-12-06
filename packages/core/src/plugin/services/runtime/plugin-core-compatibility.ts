@@ -1,6 +1,6 @@
 import semver from 'semver';
-import type { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
-import type { IPluginCoreCompatibility } from '@core/plugin/services/runtime/interfaces/plugin-core-compatibility.interface';
+import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { IPluginCoreCompatibility } from '@core/plugin/services/runtime/interfaces/plugin-core-compatibility.interface';
 
 /**
  * One place that answers "can this plugin run on this core?". A plugin may declare `engines.core` — a

@@ -1,4 +1,4 @@
-import type { IPluginConsentEntry } from '@/components/plugins/interfaces/plugin-consent-entry.interface';
+import { IPluginConsentEntry } from '@/components/plugins/interfaces/plugin-consent-entry.interface';
 
 /** What a plugin asks to be approved for (`GET /plugins/:slug/consent`). */
 export interface IPluginConsentSummary {

@@ -1,8 +1,8 @@
-import type { IMenuItem, ISecondaryPanelItem, ISecondaryPanelState } from '@fromcode119/react';
+import { IMenuItem, ISecondaryPanelItem, ISecondaryPanelState } from '@fromcode119/react';
 import { SecondarySidebarContextResolver } from '@/app/services/secondary-sidebar-context-resolver';
 import { SidebarMenuService } from '@/app/services/sidebar-menu-service';
-import type { IAppearanceNavItem } from '@/lib/appearance/interfaces/appearance-nav-item.interface';
-import type { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
+import { IAppearanceNavItem } from '@/lib/appearance/interfaces/appearance-nav-item.interface';
+import { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
 
 /**
  * Projects the plugin-driven admin menu (MenuItem[]) into the read-only nav model handed to

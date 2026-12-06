@@ -1,6 +1,6 @@
 import { RuntimeConstants } from '@fromcode119/core/client';
-import type { IThemeLcpConfig } from '@/lib/theme/interfaces/theme-lcp-config.interface';
-import type { ThemePrefetchFromPageConfig } from '@/lib/theme/theme-prefetch-from-page-config';
+import { IThemeLcpConfig } from '@/lib/theme/interfaces/theme-lcp-config.interface';
+import { ThemePrefetchFromPageConfig } from '@/lib/theme/theme-prefetch-from-page-config';
 
 export class ThemePrefetchApiEntry {
   declare key: string;

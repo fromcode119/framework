@@ -4,13 +4,13 @@
  * Smart tool selection based on task context, prerequisites, and historical success rates.
  */
 
-import type { IToolMetadata } from '@ai/api/forge/interfaces/tool-metadata.interface';
+import { IToolMetadata } from '@ai/api/forge/interfaces/tool-metadata.interface';
 
-import type { IToolWithMetadata } from '@ai/api/forge/interfaces/tool-with-metadata.interface';
+import { IToolWithMetadata } from '@ai/api/forge/interfaces/tool-with-metadata.interface';
 
-import type { IToolRanking } from '@ai/api/forge/interfaces/tool-ranking.interface';
+import { IToolRanking } from '@ai/api/forge/interfaces/tool-ranking.interface';
 
-import type { ITaskContext } from '@ai/api/forge/interfaces/task-context.interface';
+import { ITaskContext } from '@ai/api/forge/interfaces/task-context.interface';
 import { ToolRankingScorer } from '@ai/api/forge/tool-ranking-scorer';
 
 export class IntelligentToolSelector {

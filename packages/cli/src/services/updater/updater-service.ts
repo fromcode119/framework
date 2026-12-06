@@ -8,8 +8,8 @@ import { EnvVersionFile } from '@cli/services/updater/env-version-file';
 import { UpdaterHandover } from '@cli/services/updater/updater-handover';
 import { ComposeDirectory } from '@cli/services/updater/compose/compose-directory';
 import { LocalDeploymentLock } from '@cli/services/updater/local-deployment-lock';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
-import type { IUpdaterStatus } from '@cli/services/updater/interfaces/updater-status.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IUpdaterStatus } from '@cli/services/updater/interfaces/updater-status.interface';
 
 /**
  * The updater service: once a minute it asks the api what to install, installs it, and says how it went.

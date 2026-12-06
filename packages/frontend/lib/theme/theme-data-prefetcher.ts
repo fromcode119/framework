@@ -2,8 +2,8 @@ import { ResponseDrain } from '@/lib/server-api/response-drain';
 import { ApiVersionUtils, RuntimeConstants } from '@fromcode119/core/client';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import type { ThemePrefetchApiEntry } from '@/lib/theme/theme-prefetch-api-entry';
-import type { ILcpImagePreload } from '@/lib/theme/interfaces/lcp-image-preload.interface';
+import { ThemePrefetchApiEntry } from '@/lib/theme/theme-prefetch-api-entry';
+import { ILcpImagePreload } from '@/lib/theme/interfaces/lcp-image-preload.interface';
 
 /**
  * Fetches plugin data server-side based on theme.json `ui.prefetchApis` config

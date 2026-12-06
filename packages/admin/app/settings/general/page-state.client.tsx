@@ -1,4 +1,4 @@
-import type { SetStateAction } from 'react';
+import { SetStateAction } from 'react';
 import { state, bound } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { TimezoneUtils } from '@/lib/timezone';

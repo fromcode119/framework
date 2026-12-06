@@ -2,8 +2,8 @@ import { ThemeMode } from '@fromcode119/core/client';
 import { prop } from '@fromcode119/react-class-components';
 import { ShellBoundary } from '@react/view/shell-boundary';
 import { ShellImplementation } from '@react/shell-implementation';
-import type { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
-import type { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
+import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
+import { IRecordsHubResult } from '@react/interfaces/records-hub-result.interface';
 
 /**
  * Grouped, newest-first timeline of every record a person owns across plugins, rendered inside its

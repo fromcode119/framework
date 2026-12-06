@@ -1,6 +1,6 @@
-import type { CollectionAccess } from '@/lib/collection-access';
+import { CollectionAccess } from '@/lib/collection-access';
 import { ThemeMode } from '@fromcode119/core/client';
-import type { MouseEvent, ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Slot, FrameworkIcons } from '@fromcode119/react';
@@ -9,7 +9,7 @@ import { CollectionArchive } from '@fromcode119/core/client';
 import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
-import type { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
+import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 

@@ -3,11 +3,11 @@ import { TenantIsolationSql } from '@database/dialects/postgres/tenant/tenant-is
 import { TenantOwnershipSql } from '@database/dialects/postgres/tenant/tenant-ownership-sql';
 import { PostgresTenantOwnerKey } from '@database/dialects/postgres/tenant/tenant-owner-key';
 import { TenantColumn } from '@database/tenant/tenant-column';
-import type { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
-import type { ITenantBlindUniqueRule } from '@database/interfaces/tenant-blind-unique-rule.interface';
-import type { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
-import type { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
-import type { ISqlRunner } from '@database/interfaces/sql-runner.interface';
+import { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
+import { ITenantBlindUniqueRule } from '@database/interfaces/tenant-blind-unique-rule.interface';
+import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
+import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
+import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 import { PostgresTenantPolicyRenderer } from '@database/dialects/postgres/tenant/postgres-tenant-policy-renderer';
 import { TenantBindingSql } from '@database/dialects/postgres/tenant/tenant-binding-sql';
 import { TenantBindingKey } from '@database/dialects/postgres/tenant/tenant-binding-key';

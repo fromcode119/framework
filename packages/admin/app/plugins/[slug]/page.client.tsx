@@ -1,10 +1,10 @@
 import { use } from 'react';
-import type { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Bridge, prop } from '@fromcode119/react-class-components';
 import { Loader } from '@/components/ui/view/loader.client';
 import { PluginDetailView } from '@/app/plugins/[slug]/components/view/plugin-detail-view.client';
 import { PluginDetailPageController } from '@/app/plugins/[slug]/plugin-detail-page-controller';
-import type { IPluginDetailPageValues } from '@/app/plugins/[slug]/interfaces/plugin-detail-page-values.interface';
+import { IPluginDetailPageValues } from '@/app/plugins/[slug]/interfaces/plugin-detail-page-values.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 import { PluginNotFound } from '@/components/plugins/view/plugin-not-found.client';

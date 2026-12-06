@@ -1,4 +1,4 @@
-import { vi, type Mock } from 'vitest';
+import { vi, Mock } from 'vitest';
 import { AssistantController } from '@ai/api/controller';
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
 

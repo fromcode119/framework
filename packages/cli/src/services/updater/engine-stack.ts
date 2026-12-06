@@ -2,10 +2,10 @@ import os from 'os';
 import { DeployCapacity } from '@fromcode119/core';
 import { ShippedMigration } from '@cli/services/deploy/shipped-migration';
 import { ContainerReplacement } from '@cli/services/updater/container-replacement';
-import type { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
-import type { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
-import type { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
-import type { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
+import { IDeployStack } from '@cli/services/deploy/interfaces/deploy-stack.interface';
+import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
+import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
+import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
 
 /**
  * The compose project this updater belongs to, driven through the Docker Engine API, as a stack

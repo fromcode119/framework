@@ -1,5 +1,5 @@
-import type { ThemeHooks } from '@/components/view/use-theme.client';
-import type { BackupsPageControllerHooks } from '@/components/settings/backups/view/backups-page-controller.client';
+import { ThemeHooks } from '@/components/view/use-theme.client';
+import { BackupsPageControllerHooks } from '@/components/settings/backups/view/backups-page-controller.client';
 
 /** Hook values the {@link BackupsPageClient} bridge reads and forwards to its view. */
 export interface IBackupsPageBridgeValues {

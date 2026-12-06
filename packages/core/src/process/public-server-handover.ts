@@ -1,5 +1,5 @@
 import http from 'http';
-import type { AddressInfo } from 'net';
+import { AddressInfo } from 'net';
 
 /**
  * Lets an app start on a private port and take the public one later — with the same request handler,

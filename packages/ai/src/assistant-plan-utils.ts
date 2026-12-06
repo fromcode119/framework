@@ -1,7 +1,7 @@
 import { ExecutionKind } from '@ai/enums/assistant-execution-kind.enum';
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 
-import type { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
+import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { PlanCardSummary } from '@ai/plan-card-summary';
 import { ExecutionCardSummary } from '@ai/execution-card-summary';
 import { AssistantSurfaceUtils } from '@ai/assistant-surface-utils';

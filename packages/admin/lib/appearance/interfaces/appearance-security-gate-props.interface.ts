@@ -1,6 +1,6 @@
-import type React from 'react';
-import type { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
-import type { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
+import React from 'react';
+import { IAppearanceShellProps } from '@/lib/appearance/interfaces/appearance-shell-props.interface';
+import { IAppearanceShellUser } from '@/lib/appearance/interfaces/appearance-shell-user.interface';
 
 /**
  * Props for the shared appearance security gate. The gate runs the framework's auth state and renders

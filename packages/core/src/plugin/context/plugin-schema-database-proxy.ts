@@ -1,6 +1,6 @@
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';
-import type { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
-import type { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
+import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PluginPermissionsService } from '@core/security/plugin-permissions-service';
 
