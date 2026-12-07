@@ -24,6 +24,15 @@ export class AdminNavText {
     return AdminI18n.optional(`nav.panel.${item.id}`) || label;
   }
 
+  /**
+   * Either kind of entry. The settings menu lists menu entries and panel entries side by side, and it
+   * named them all as menu entries: a panel entry has no `nav.items` key, so General, Security, Updates
+   * and the rest stayed English in every other language though `nav.panel.<id>` translates them.
+   */
+  static label(item: { label?: string; id?: string; path?: string; pluginSlug?: string; sourcePlugin?: string }): string {
+    return item?.sourcePlugin ? AdminNavText.panelLabel(item) : AdminNavText.menuLabel(item);
+  }
+
   static group(name: string): string {
     const key = StringUtils.slugify(name, '');
     return (key && AdminI18n.optional(`nav.groups.${key}`)) || name;

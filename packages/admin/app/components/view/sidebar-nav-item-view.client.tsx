@@ -206,7 +206,7 @@ export class NavItemView extends PureReactor {
         aria-current={current ? 'page' : undefined}
         className={`fc-nav-sub__item${nested ? ' fc-nav-sub__item--nested' : ''}${current ? ' fc-nav-sub__item--active' : ''}`}
       >
-        <span className="fc-nav-sub__label">{page.sourcePlugin ? AdminNavText.panelLabel(page) : AdminNavText.menuLabel(page)}</span>
+        <span className="fc-nav-sub__label">{AdminNavText.label(page)}</span>
         {this.renderTrailing(page.path, current, false)}
       </AdminLink>
     );

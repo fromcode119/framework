@@ -49,10 +49,10 @@ export class Sidebar extends AdminComponent {
     const rows: Array<{ id: string; label: string; hint?: string; onSelect: () => void }> = [];
     const add = (item: any, parent?: any): void => {
       const path = NavUtils.normalizePath(item?.path);
-      const label = AdminNavText.menuLabel(item);
+      const label = AdminNavText.label(item);
       if (!path || seen.has(path) || !label.toLocaleLowerCase().includes(needle)) return;
       seen.add(path);
-      rows.push({ id: path, label, hint: parent ? AdminNavText.menuLabel(parent) : undefined, onSelect: () => { this.closePalette(); this.router.push(path); } });
+      rows.push({ id: path, label, hint: parent ? AdminNavText.label(parent) : undefined, onSelect: () => { this.closePalette(); this.router.push(path); } });
     };
     for (const item of [...this.groupedMenuItems, this.footerSettingsItem].filter(Boolean)) {
       add(item);
