@@ -119,7 +119,9 @@ export class TenantRouteMap {
         const target = TenantRouteMap.targetFor(role);
         // A storefront host may also carry the tenant's console on a path the operator chose.
         const consolePath = target === GatewayTarget.FRONTEND ? tenant.consolePath : '';
-        routes.push(new TenantRoute(host, target, tenant.id, consolePath));
+        // An api host may answer one extension at its root, where the operator bound one.
+        const rootPlugin = target === GatewayTarget.API ? tenant.rootPluginFor(host) : '';
+        routes.push(new TenantRoute(host, target, tenant.id, consolePath, '', rootPlugin));
       }
     }
     return new TenantRouteMap(routes, setup);

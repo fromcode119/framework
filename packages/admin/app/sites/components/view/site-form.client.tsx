@@ -119,6 +119,12 @@ export class SiteForm extends PureReactor {
   }
 
   /** The rows the filter leaves, matched on the name and the slug an operator would type. */
+  /** The extensions an api host may answer at its root: those this site runs, named from the inventory when it is loaded. */
+  private rootPluginChoices(values: SiteFormValues): Array<{ value: string; label: string }> {
+    const named = new Map((this.inventory?.plugins ?? []).map((plugin) => [plugin.slug, plugin.name] as const));
+    return values.plugins.map((slug) => ({ value: slug, label: named.get(slug) || slug }));
+  }
+
   private visiblePlugins(inventory: SiteInventory): SiteInventory['plugins'] {
     const term = this.pluginSearch.trim().toLowerCase();
     if (!term) return inventory.plugins;
@@ -234,8 +240,10 @@ export class SiteForm extends PureReactor {
           hosts={[values.primaryHost, ...values.aliasList]}
           primaryHost={values.primaryHost}
           roles={values.hostRoles}
+          plugins={this.rootPluginChoices(values)}
+          bindings={values.hostPlugins}
           isWorkspace={values.isWorkspace}
-          onChange={(hostRoles: Record<string, string>) => this.emit({ hostRoles })}
+          onChange={(patch: Partial<SiteFormValues>) => this.emit(patch)}
         />
         {values.isWorkspace ? null : <SiteConsolePathField values={values} onChange={this.emit} />}
         {this.isNew ? null : (

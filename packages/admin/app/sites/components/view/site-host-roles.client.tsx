@@ -25,9 +25,13 @@ export class SiteHostRoles extends AdminComponent<{
   primaryHost: string;
   /** Host -> role, where one has been chosen. */
   roles: Record<string, string>;
+  /** The extensions this site runs — what an api host may answer at its root. */
+  plugins: Array<{ value: string; label: string }>;
+  /** Host -> the extension that api host answers at its root. */
+  bindings: Record<string, string>;
   /** A workspace defaults to the console, a site to its storefront. */
   isWorkspace: boolean;
-  onChange: (roles: Record<string, string>) => void;
+  onChange: (patch: { hostRoles: Record<string, string>; hostPlugins: Record<string, string> }) => void;
 }> {
   /** The default is offered as a real choice, so picking it back is possible and says what it means. */
   private options(isPrimary: boolean): Array<{ value: string; label: string }> {
@@ -50,7 +54,27 @@ export class SiteHostRoles extends AdminComponent<{
     // Choosing the default REMOVES the entry rather than writing the default down. A stored value
     // that merely repeats the rule would stop following it the day the site's kind changed.
     if (value) next[host.toLowerCase()] = value; else delete next[host.toLowerCase()];
-    this.props.onChange(next);
+    // A host that stops being the api has no extension at its root any more.
+    const bindings = { ...this.props.bindings };
+    if (value !== 'api') delete bindings[host.toLowerCase()];
+    this.props.onChange({ hostRoles: next, hostPlugins: bindings });
+  }
+
+  @bound private onBinding(host: string, slug: string): void {
+    const bindings = { ...this.props.bindings };
+    if (slug) bindings[host.toLowerCase()] = slug; else delete bindings[host.toLowerCase()];
+    this.props.onChange({ hostRoles: this.props.roles, hostPlugins: bindings });
+  }
+
+  /** Every extension the site runs, plus the one already bound even if the site no longer runs it, so a stored choice is never hidden. */
+  private extensionOptions(host: string): Array<{ value: string; label: string }> {
+    const bound = this.props.bindings[host.toLowerCase()] ?? '';
+    const known = this.props.plugins.some((plugin) => plugin.value === bound);
+    return [
+      { value: '', label: AdminI18n.t('sites.hostRootExtensionNone') },
+      ...this.props.plugins,
+      ...(bound && !known ? [{ value: bound, label: bound }] : []),
+    ];
   }
 
   render(): ReactNode {
@@ -86,6 +110,18 @@ export class SiteHostRoles extends AdminComponent<{
                 onChange={(value: string) => this.onRole(host, value)}
                 options={this.options(host.toLowerCase() === primary)}
               />
+              {this.props.roles[host.toLowerCase()] === 'api' ? (
+                <div className="fc-site-host-roles__extension">
+                  <Select
+                    label={AdminI18n.t('sites.hostRootExtension')}
+                    theme={this.theme}
+                    value={this.props.bindings[host.toLowerCase()] ?? ''}
+                    onChange={(value: string) => this.onBinding(host, value)}
+                    options={this.extensionOptions(host)}
+                  />
+                  <span className="fc-site-form__hint">{AdminI18n.t('sites.hostRootExtensionHint')}</span>
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>

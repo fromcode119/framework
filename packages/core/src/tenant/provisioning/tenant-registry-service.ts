@@ -56,6 +56,7 @@ export class TenantRegistryService {
       primary_host: identity.primaryHost,
       host_aliases: JSON.stringify(identity.hostAliases),
       host_roles: JSON.stringify(identity.hostRoles),
+      host_plugins: Object.keys(identity.hostPlugins).length ? JSON.stringify(identity.hostPlugins) : null,
       state: identity.state,
       kind: identity.kind.value,
       visibility: String(identity.visibility.value),
@@ -72,7 +73,7 @@ export class TenantRegistryService {
   }
 
   /** The kind never changes after creation (it decides routing and login); the appearance of a workspace may. */
-  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; consolePath?: unknown }): Promise<TenantRecord> {
+  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): Promise<TenantRecord> {
     const current = await this.get(id);
     if (!current) throw new Error(`Tenant "${id}" does not exist.`);
     const identity = TenantIdentity.from({
@@ -90,6 +91,8 @@ export class TenantRegistryService {
       appearance: patch.appearance ?? current.appearance,
       // Unstated means UNCHANGED, like visibility and environment above.
       hostRoles: patch.hostRoles ?? current.hostRoles,
+      // Unstated means UNCHANGED; an explicit `{}` unbinds every host.
+      hostPlugins: patch.hostPlugins ?? current.hostPlugins,
       // Unstated means UNCHANGED; an explicit '' clears it.
       consolePath: patch.consolePath ?? current.consolePath,
     });
@@ -101,6 +104,7 @@ export class TenantRegistryService {
       // Written, like every other resolved field — see the note below about `visibility`, which was
       // carried this far and dropped, leaving its control dead for months.
       host_roles: JSON.stringify(identity.hostRoles),
+      host_plugins: Object.keys(identity.hostPlugins).length ? JSON.stringify(identity.hostPlugins) : null,
       state: identity.state,
       // Resolved above and then NEVER WRITTEN. The Sites form's "Visible to" dropdown sent a value on
       // every save, the identity carried it here, and this statement dropped it on the floor — so a

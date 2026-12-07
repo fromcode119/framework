@@ -62,6 +62,8 @@ export class TenantSummary {
       id: tenant.id, slug: tenant.slug, primaryHost: tenant.primaryHost, hostAliases: tenant.hostAliases,
       // Host -> role, for the hosts where the operator chose one. Absent means the tenant default.
       hostRoles: tenant.hostRoles,
+      // Host -> the extension that api host answers at its root. Absent means the api itself.
+      hostPlugins: tenant.hostPlugins,
       // Where the site's storefront hosts also serve its console (`/admin`); '' for nowhere.
       consolePath: tenant.consolePath,
       state: tenant.state, isActive: tenant.isActive, kind: tenant.kind.value,

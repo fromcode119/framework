@@ -4,6 +4,7 @@ import { TenantVisibility } from '@core/enums/tenant-visibility.enum';
 import { TenantEnvironment } from '@core/enums/tenant-environment.enum';
 import { TenantKind } from '@core/tenant/tenant-kind';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
+import { TenantHostPlugins } from '@core/tenant/tenant-host-plugins';
 
 /**
  * One tenant.
@@ -33,6 +34,11 @@ export class TenantRecord {
    */
   readonly hostRoles: Readonly<Record<string, string>>;
   /**
+   * The extension each api host answers at its root, where the operator bound one. Host -> plugin slug.
+   * Read through {@link rootPluginFor}, which only honours it on a host whose role is the api.
+   */
+  readonly hostPlugins: Readonly<Record<string, string>>;
+  /**
    * The path on this tenant's storefront hosts where its console answers (`/admin`, `/backend`);
    * `''` = none, the console lives only on its admin-role hosts. Set on the site's form.
    */
@@ -43,7 +49,7 @@ export class TenantRecord {
   private constructor(input: {
     id: string; slug: string; primaryHost: string; hostAliases: string[]; state: string; kind: TenantKind;
     visibility: TenantVisibility; environment: TenantEnvironment; appearance: string;
-    hostRoles: Record<string, string>; consolePath: string; circleId: string;
+    hostRoles: Record<string, string>; hostPlugins: Record<string, string>; consolePath: string; circleId: string;
   }) {
     this.id = input.id;
     this.slug = input.slug;
@@ -55,6 +61,7 @@ export class TenantRecord {
     this.environment = input.environment;
     this.appearance = input.appearance;
     this.hostRoles = Object.freeze({ ...input.hostRoles });
+    this.hostPlugins = Object.freeze({ ...input.hostPlugins });
     this.consolePath = input.consolePath;
     this.circleId = input.circleId;
   }
@@ -79,6 +86,18 @@ export class TenantRecord {
     // always one of its aliases.
     const misplacedCustomerConsole = declared === TenantHostRole.CUSTOMER_CONSOLE && (isPrimary || this.isWorkspace);
     return declared && !redirectsToItself && !misplacedCustomerConsole ? declared : TenantHostRole.defaultFor(this.isWorkspace);
+  }
+
+  /**
+   * The slug of the extension this host answers at its root, or `''` for none.
+   *
+   * Only an api host has one: the binding is read from what the operator set, and a host that is not
+   * (or is no longer) the api answers nothing of the kind.
+   */
+  rootPluginFor(host: string): string {
+    const normalized = String(host ?? '').trim().toLowerCase();
+    if (this.roleFor(normalized) !== TenantHostRole.API) return '';
+    return this.hostPlugins[normalized] ?? '';
   }
 
   /** The hosts DECLARED to answer as the api, for device and app traffic. */
@@ -157,6 +176,8 @@ export class TenantRecord {
       environment: TenantEnvironment.find(row?.environment) ?? TenantEnvironment.PRODUCTION,
       appearance: CoercionUtils.toString(row?.appearance),
       hostRoles: TenantRecord.parseHostRoles(row?.host_roles),
+      // Migration 086 adds it nullable; NULL means no host is bound to an extension.
+      hostPlugins: TenantHostPlugins.parse(row?.host_plugins),
       // Migration 067 adds it nullable; NULL means no console path, exactly as before it existed.
       consolePath: CoercionUtils.toString(row?.console_path),
       // Migration 079 adds it nullable; NULL means the site is on its own.

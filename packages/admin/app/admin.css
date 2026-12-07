@@ -668,10 +668,13 @@ html.dark {
 .fc-site-host-roles__host { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .fc-site-host-roles__name { font-family: var(--font-mono, monospace); font-size: 12.5px; overflow-wrap: anywhere; }
 .fc-site-host-roles__kind { font-size: 11px; color: var(--muted-foreground); }
+/* Under the host's role select, in the same column: it configures the api host above it. */
+.fc-site-host-roles__extension { grid-column: 2; display: flex; flex-direction: column; gap: 4px; }
 /* Stacks by the LIST's width, not the window's: beside the Pages card at 1280 the card is ~430px, and
    side by side the name column shrank to 74px and broke the hostname into fragments. */
 @container (max-width: 560px) {
   .fc-site-host-roles__row { grid-template-columns: minmax(0, 1fr); }
+  .fc-site-host-roles__extension { grid-column: 1; }
 }
 /* Paging for an unbounded roster — see SiteMembersCard. */
 .fc-sites__overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px; align-items: start; }
