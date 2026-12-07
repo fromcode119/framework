@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Velges her, gjettes aldri ut fra navnet. En vert som heter <code>api.example.com</code> viser administrasjonskonsollen som alle andre, med mindre du angir noe annet.",
     "hostRolesHintSite": "Velges her, gjettes aldri ut fra navnet. En vert som heter <code>api.example.com</code> viser butikken som alle andre, med mindre du angir noe annet.",
     "workspaceNeverListed": "Et arbeidsområde er en konsoll, så det vises aldri offentlig. Søkeindeksering for domenet følger",
-    "siteIdFixed": "Nettsteds-id <code>{{id}}</code> – fast så lenge nettstedet finnes. Gi nytt navn med slug og verter ovenfor.",
+    "siteIdWhereToChange": "Nettsted-ID <code>{{id}}</code>. Endre under Fare → Nettsted-ID.",
     "pluginsThisSiteRuns": "Programtillegg dette nettstedet bruker",
     "countOf": "{{count}} av {{total}}",
     "membersCount": "Medlemmer ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registrering",
     "signupWorkspaceText": "Alle som registrerer seg på dette nettstedet får også sitt eget arbeidsområde fra denne malen på <navn>.<domene> og blir administrator for det. La begge stå tomme, så oppretter registreringen bare en konto.",
     "signupWorkspaceNone": "Ingen arbeidsområde — registreringen oppretter bare en konto",
-    "signupWorkspaceDomain": "Domene for arbeidsområdene, f.eks. example.com"
+    "signupWorkspaceDomain": "Domene for arbeidsområdene, f.eks. example.com",
+    "siteId": "Nettsted-ID",
+    "siteIdExplained": "ID-en til dette nettstedet er <strong>{{id}}</strong>. Hver rad og hver mappe på nettstedet ligger under den. En endring flytter alle på én gang; først skrives en eksport til Sikkerhetskopier → Nettsteder, og alle som er logget inn, logger inn på nytt.",
+    "changeId": "Endre ID…",
+    "newIdFor": "Ny ID for {{slug}}",
+    "newIdRules": "Bokstaver, sifre, bindestreker eller understreker.",
+    "changeIdFromTo": "Endre {{from}} til {{to}}",
+    "exportAndChangeId": "Eksporter og endre ID",
+    "idChanged": "ID endret",
+    "idChangedMessage": "{{from}} er nå {{to}}. Eksport: {{archive}}.",
+    "idNotChanged": "ID ikke endret"
   },
   "themes": {
     "installed": "Installert",

@@ -138,6 +138,12 @@ export class TenantRegistryService {
     this.invalidate(tenantId);
   }
 
+  /** After a site's id changed underneath the registry (`TenantIdRenamer`): forget both. */
+  forgetRenamed(oldId: string, newId: string): void {
+    this.invalidate(oldId);
+    this.invalidate(newId);
+  }
+
   private invalidate(tenantId: string): void {
     this.resolver.invalidate();
     PluginTenantAccess.invalidate(tenantId);

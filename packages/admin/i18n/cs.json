@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Volí se zde, nikdy se neodvozuje z názvu. Hostitel s názvem <code>api.example.com</code> obsluhuje administrační konzoli jako kterýkoli jiný, pokud neurčíte jinak.",
     "hostRolesHintSite": "Volí se zde, nikdy se neodvozuje z názvu. Hostitel s názvem <code>api.example.com</code> obsluhuje obchod jako kterýkoli jiný, pokud neurčíte jinak.",
     "workspaceNeverListed": "Pracovní prostor je konzole, proto se nikdy veřejně nezobrazuje. Indexace jeho domény vyhledávači se řídí nastavením",
-    "siteIdFixed": "Id webu <code>{{id}}</code> — neměnné po celou dobu existence webu. Přejmenovat lze pomocí slugu a hostitelů výše.",
+    "siteIdWhereToChange": "ID webu <code>{{id}}</code>. Změna: Nebezpečí → ID webu.",
     "pluginsThisSiteRuns": "Pluginy, které tento web používá",
     "countOf": "{{count}} z {{total}}",
     "membersCount": "Členové ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registrace",
     "signupWorkspaceText": "Každý, kdo se na tomto webu zaregistruje, dostane i vlastní pracovní prostor z této šablony na adrese <název>.<doména> a stane se jeho správcem. Nechte obě pole prázdná a registrace vytvoří jen účet.",
     "signupWorkspaceNone": "Bez prostoru — registrace vytvoří jen účet",
-    "signupWorkspaceDomain": "Doména prostorů, např. example.com"
+    "signupWorkspaceDomain": "Doména prostorů, např. example.com",
+    "siteId": "ID webu",
+    "siteIdExplained": "ID tohoto webu je <strong>{{id}}</strong>. Každý řádek a každá složka webu jsou uloženy pod ním. Změna je přesune všechny najednou; nejprve se zapíše export do Zálohy → Weby a všichni přihlášení se přihlásí znovu.",
+    "changeId": "Změnit ID…",
+    "newIdFor": "Nové ID pro {{slug}}",
+    "newIdRules": "Písmena, číslice, pomlčky nebo podtržítka.",
+    "changeIdFromTo": "Změnit {{from}} na {{to}}",
+    "exportAndChangeId": "Exportovat a změnit ID",
+    "idChanged": "ID změněno",
+    "idChangedMessage": "{{from}} je nyní {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID nezměněno"
   },
   "themes": {
     "installed": "Nainstalované",

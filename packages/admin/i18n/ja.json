@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "ここで明示的に選択します。名前から推測されることはありません。<code>api.example.com</code> という名前のホストも、指定しない限り他のホストと同様に管理コンソールを提供します。",
     "hostRolesHintSite": "ここで明示的に選択します。名前から推測されることはありません。<code>api.example.com</code> という名前のホストも、指定しない限り他のホストと同様にストアフロントを提供します。",
     "workspaceNeverListed": "ワークスペースはコンソールであるため、公開されることはありません。そのドメインの検索インデックスは次の設定に従います:",
-    "siteIdFixed": "サイト ID <code>{{id}}</code> — サイトが存在する限り変わりません。名前を変更するには上のスラッグとホストを使用してください。",
+    "siteIdWhereToChange": "サイトID <code>{{id}}</code>。変更は 危険 → サイトID から。",
     "pluginsThisSiteRuns": "このサイトで実行するプラグイン",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "メンバー({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "サインアップ",
     "signupWorkspaceText": "このサイトでサインアップした人は、このテンプレートから <名前>.<ドメイン> に自分のワークスペースも作成され、その管理者になります。両方を空にすると、サインアップはアカウントのみを作成します。",
     "signupWorkspaceNone": "ワークスペースなし — サインアップはアカウントのみ作成",
-    "signupWorkspaceDomain": "ワークスペースのドメイン（例: example.com）"
+    "signupWorkspaceDomain": "ワークスペースのドメイン（例: example.com）",
+    "siteId": "サイトID",
+    "siteIdExplained": "このサイトのIDは <strong>{{id}}</strong> です。サイトのすべての行とフォルダーはこのIDで保存されています。変更するとすべてが一度に移動します。先に バックアップ → サイト にエクスポートが書き出され、ログイン中の全員が再ログインします。",
+    "changeId": "IDを変更…",
+    "newIdFor": "{{slug}} の新しいID",
+    "newIdRules": "英字、数字、ハイフン、アンダースコア。",
+    "changeIdFromTo": "{{from}} を {{to}} に変更",
+    "exportAndChangeId": "エクスポートしてIDを変更",
+    "idChanged": "IDを変更しました",
+    "idChangedMessage": "{{from}} は {{to}} になりました。エクスポート: {{archive}}",
+    "idNotChanged": "IDは変更されていません"
   },
   "themes": {
     "installed": "インストール済み",

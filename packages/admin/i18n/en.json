@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Chosen here, never guessed from the name. A host called <code>api.example.com</code> serves the admin console like any other unless you say otherwise.",
     "hostRolesHintSite": "Chosen here, never guessed from the name. A host called <code>api.example.com</code> serves the storefront like any other unless you say otherwise.",
     "workspaceNeverListed": "A workspace is a console, so it is never listed publicly. Search indexing for its domain follows",
-    "siteIdFixed": "Site id <code>{{id}}</code> — fixed for the life of the site. Rename with the slug and hosts above.",
+    "siteIdWhereToChange": "Site id <code>{{id}}</code>. To change it, use Danger → Site ID.",
     "pluginsThisSiteRuns": "Plugins this site runs",
     "countOf": "{{count}} of {{total}}",
     "membersCount": "Members ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Sign-up",
     "signupWorkspaceText": "Everyone who signs up on this site also gets their own workspace from this preset, at <name>.<domain>, and becomes its administrator. Leave both empty and sign-up creates an account only.",
     "signupWorkspaceNone": "No workspace — sign-up creates an account only",
-    "signupWorkspaceDomain": "Domain for the workspaces, e.g. example.com"
+    "signupWorkspaceDomain": "Domain for the workspaces, e.g. example.com",
+    "siteId": "Site ID",
+    "siteIdExplained": "This site's id is <strong>{{id}}</strong>. Every row and every folder of the site is filed under it. Changing it moves all of them at once; an export is written to Backups → Sites first, and everyone signed in to this site signs in again.",
+    "changeId": "Change ID…",
+    "newIdFor": "New ID for {{slug}}",
+    "newIdRules": "Letters, digits, dashes or underscores.",
+    "changeIdFromTo": "Change {{from}} to {{to}}",
+    "exportAndChangeId": "Export and change ID",
+    "idChanged": "ID changed",
+    "idChangedMessage": "{{from}} is now {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID not changed"
   },
   "themes": {
     "installed": "Installed",

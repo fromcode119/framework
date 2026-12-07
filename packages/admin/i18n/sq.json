@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Zgjidhen këtu, nuk hamendësohen kurrë nga emri. Një host i quajtur <code>api.example.com</code> shërben konsolën e administrimit si çdo tjetër, përveç nëse përcaktoni ndryshe.",
     "hostRolesHintSite": "Zgjidhen këtu, nuk hamendësohen kurrë nga emri. Një host i quajtur <code>api.example.com</code> shërben dyqanin si çdo tjetër, përveç nëse përcaktoni ndryshe.",
     "workspaceNeverListed": "Një hapësirë pune është konsolë, prandaj nuk listohet kurrë publikisht. Indeksimi në kërkim për domenin e saj ndjek",
-    "siteIdFixed": "Id-ja e sajtit <code>{{id}}</code> — e pandryshueshme gjatë gjithë jetës së sajtit. Riemërtojeni me slug-un dhe hostet më sipër.",
+    "siteIdWhereToChange": "ID e sajtit <code>{{id}}</code>. Ndryshimi: Rrezik → ID e sajtit.",
     "pluginsThisSiteRuns": "Shtojcat që përdor ky sajt",
     "countOf": "{{count}} nga {{total}}",
     "membersCount": "Anëtarët ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Regjistrimi",
     "signupWorkspaceText": "Kushdo që regjistrohet në këtë faqe merr edhe hapësirën e vet të punës nga ky model, në <emri>.<domeni>, dhe bëhet administratori i saj. Lërini të dyja bosh dhe regjistrimi krijon vetëm një llogari.",
     "signupWorkspaceNone": "Pa hapësirë — regjistrimi krijon vetëm një llogari",
-    "signupWorkspaceDomain": "Domeni për hapësirat, p.sh. example.com"
+    "signupWorkspaceDomain": "Domeni për hapësirat, p.sh. example.com",
+    "siteId": "ID e sajtit",
+    "siteIdExplained": "ID e këtij sajti është <strong>{{id}}</strong>. Çdo rresht dhe çdo dosje e sajtit ruhen nën të. Ndryshimi i zhvendos të gjitha njëherësh; fillimisht shkruhet një eksport te Kopjet rezervë → Sajtet, dhe të gjithë të kyçurit kyçen sërish.",
+    "changeId": "Ndrysho ID-në…",
+    "newIdFor": "ID e re për {{slug}}",
+    "newIdRules": "Shkronja, shifra, viza ose nënvizime.",
+    "changeIdFromTo": "Ndrysho {{from}} në {{to}}",
+    "exportAndChangeId": "Eksporto dhe ndrysho ID-në",
+    "idChanged": "ID u ndryshua",
+    "idChangedMessage": "{{from}} tani është {{to}}. Eksporti: {{archive}}.",
+    "idNotChanged": "ID nuk u ndryshua"
   },
   "themes": {
     "installed": "Të instaluara",

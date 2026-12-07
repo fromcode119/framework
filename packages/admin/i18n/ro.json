@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Se aleg aici, nu se deduc niciodată din nume. O gazdă numită <code>api.example.com</code> servește consola de administrare ca oricare alta, dacă nu specificați altfel.",
     "hostRolesHintSite": "Se aleg aici, nu se deduc niciodată din nume. O gazdă numită <code>api.example.com</code> servește magazinul ca oricare alta, dacă nu specificați altfel.",
     "workspaceNeverListed": "Un spațiu de lucru este o consolă, deci nu este listat niciodată public. Indexarea în motoarele de căutare pentru domeniul său urmează",
-    "siteIdFixed": "Id-ul site-ului <code>{{id}}</code> — fix pe toată durata de viață a site-ului. Redenumiți prin slug și gazdele de mai sus.",
+    "siteIdWhereToChange": "ID-ul site-ului <code>{{id}}</code>. Schimbare: Pericol → ID-ul site-ului.",
     "pluginsThisSiteRuns": "Pluginuri rulate de acest site",
     "countOf": "{{count}} din {{total}}",
     "membersCount": "Membri ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Înregistrare",
     "signupWorkspaceText": "Oricine se înregistrează pe acest site primește și propriul spațiu de lucru din acest șablon, la <nume>.<domeniu>, și devine administratorul lui. Lăsați ambele goale și înregistrarea creează doar un cont.",
     "signupWorkspaceNone": "Fără spațiu — înregistrarea creează doar un cont",
-    "signupWorkspaceDomain": "Domeniul spațiilor, ex. example.com"
+    "signupWorkspaceDomain": "Domeniul spațiilor, ex. example.com",
+    "siteId": "ID-ul site-ului",
+    "siteIdExplained": "ID-ul acestui site este <strong>{{id}}</strong>. Fiecare rând și fiecare dosar al site-ului sunt păstrate sub el. Schimbarea le mută pe toate deodată; mai întâi se scrie un export în Copii de rezervă → Site-uri, iar toți cei conectați se conectează din nou.",
+    "changeId": "Schimbă ID-ul…",
+    "newIdFor": "ID nou pentru {{slug}}",
+    "newIdRules": "Litere, cifre, cratime sau liniuțe de subliniere.",
+    "changeIdFromTo": "Schimbă {{from}} în {{to}}",
+    "exportAndChangeId": "Exportă și schimbă ID-ul",
+    "idChanged": "ID schimbat",
+    "idChangedMessage": "{{from}} este acum {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID neschimbat"
   },
   "themes": {
     "installed": "Instalate",

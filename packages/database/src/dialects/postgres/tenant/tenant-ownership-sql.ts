@@ -65,4 +65,22 @@ export class TenantOwnershipSql {
       restore: `ALTER TABLE "${name}" FORCE ROW LEVEL SECURITY`,
     };
   }
+
+  /**
+   * Whether `table` FORCEs row-level security on a role that would actually be held to it — a role
+   * that bypasses row security is never hidden from a row, so there is nothing to lift for it.
+   */
+  static forcedForCurrentRoleStatement(table: string): string {
+    const name = SqlIdentifier.assert(table, 'TenantOwnershipSql');
+    return `SELECT (c.relforcerowsecurity AND NOT (r.rolsuper OR r.rolbypassrls)) AS forced `
+      + `FROM pg_class c, pg_roles r WHERE c.oid = to_regclass('"${name}"') AND r.rolname = current_user`;
+  }
+
+  /** Every base table of the current schema with a column named in `$1`. */
+  static columnsNamedStatement(): string {
+    return `SELECT c.table_name AS table, c.column_name AS column FROM information_schema.columns c `
+      + `JOIN information_schema.tables t ON t.table_schema = c.table_schema AND t.table_name = c.table_name `
+      + `WHERE c.table_schema = current_schema() AND t.table_type = 'BASE TABLE' AND c.column_name = ANY($1) `
+      + `ORDER BY c.table_name, c.column_name`;
+  }
 }

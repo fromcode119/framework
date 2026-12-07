@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "於此處選擇，絕不會從名稱推測。名為 <code>api.example.com</code> 的主機，除非您另行指定，否則會如同其他主機一樣提供管理主控台。",
     "hostRolesHintSite": "於此處選擇，絕不會從名稱推測。名為 <code>api.example.com</code> 的主機，除非您另行指定，否則會如同其他主機一樣提供商店前台。",
     "workspaceNeverListed": "工作區屬於主控台，因此絕不會公開列出。其網域的搜尋索引設定依循",
-    "siteIdFixed": "網站 ID <code>{{id}}</code> — 在網站存續期間固定不變。如需重新命名，請使用上方的代稱與主機。",
+    "siteIdWhereToChange": "網站 ID <code>{{id}}</code>。變更請前往 危險 → 網站 ID。",
     "pluginsThisSiteRuns": "此網站執行的外掛",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "成員（{{count}}）",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "註冊",
     "signupWorkspaceText": "在本站註冊的每個人還會從此範本取得自己的工作區，位址為 <名稱>.<網域>，並成為其管理員。兩項都留空，則註冊只建立帳戶。",
     "signupWorkspaceNone": "無工作區 — 註冊只建立帳戶",
-    "signupWorkspaceDomain": "工作區的網域，例如 example.com"
+    "signupWorkspaceDomain": "工作區的網域，例如 example.com",
+    "siteId": "網站 ID",
+    "siteIdExplained": "此網站的 ID 是 <strong>{{id}}</strong>。網站的每一列資料和每個資料夾都以它歸檔。變更會一次搬移全部內容；會先在 備份 → 網站 中寫入一份匯出，所有已登入的人需要重新登入。",
+    "changeId": "變更 ID…",
+    "newIdFor": "{{slug}} 的新 ID",
+    "newIdRules": "字母、數字、連字號或底線。",
+    "changeIdFromTo": "將 {{from}} 改為 {{to}}",
+    "exportAndChangeId": "匯出並變更 ID",
+    "idChanged": "ID 已變更",
+    "idChangedMessage": "{{from}} 現在是 {{to}}。匯出：{{archive}}。",
+    "idNotChanged": "ID 未變更"
   },
   "themes": {
     "installed": "已安裝",

@@ -28,9 +28,9 @@ import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-works
 import { TenantLookup } from '@api/services/tenants/tenant-lookup';
 import { TenantMembersService } from '@api/services/tenants/tenant-members-service';
 import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
-import { TenantArchiveAdmin } from '@api/services/tenants/tenant-archive-admin';
+import { TenantIdAdmin } from '@api/services/tenants/tenant-id-admin';
 
-export class TenantAdminService extends TenantArchiveAdmin {
+export class TenantAdminService extends TenantIdAdmin {
 
 
   constructor(

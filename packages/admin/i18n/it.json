@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Scelto qui, mai dedotto dal nome. Un host chiamato <code>api.example.com</code> serve la console di amministrazione come qualsiasi altro, salvo diversa indicazione.",
     "hostRolesHintSite": "Scelto qui, mai dedotto dal nome. Un host chiamato <code>api.example.com</code> serve il negozio come qualsiasi altro, salvo diversa indicazione.",
     "workspaceNeverListed": "Un workspace è una console, quindi non viene mai elencato pubblicamente. L'indicizzazione del suo dominio segue",
-    "siteIdFixed": "Id sito <code>{{id}}</code> — fisso per tutta la vita del sito. Per rinominarlo usare lo slug e gli host qui sopra.",
+    "siteIdWhereToChange": "ID del sito <code>{{id}}</code>. Per cambiarlo: Pericolo → ID del sito.",
     "pluginsThisSiteRuns": "Plugin in uso su questo sito",
     "countOf": "{{count}} di {{total}}",
     "membersCount": "Membri ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registrazione",
     "signupWorkspaceText": "Chi si registra su questo sito riceve anche un proprio spazio di lavoro da questo modello, all’indirizzo <nome>.<dominio>, e ne diventa amministratore. Lasciali entrambi vuoti e la registrazione crea solo un account.",
     "signupWorkspaceNone": "Nessuno spazio — la registrazione crea solo un account",
-    "signupWorkspaceDomain": "Dominio degli spazi, es. example.com"
+    "signupWorkspaceDomain": "Dominio degli spazi, es. example.com",
+    "siteId": "ID del sito",
+    "siteIdExplained": "L'ID di questo sito è <strong>{{id}}</strong>. Ogni riga e ogni cartella del sito sono archiviate con esso. Cambiarlo le sposta tutte insieme; prima viene scritta un'esportazione in Backup → Siti e chi ha effettuato l'accesso dovrà accedere di nuovo.",
+    "changeId": "Cambia ID…",
+    "newIdFor": "Nuovo ID per {{slug}}",
+    "newIdRules": "Lettere, cifre, trattini o trattini bassi.",
+    "changeIdFromTo": "Cambia {{from}} in {{to}}",
+    "exportAndChangeId": "Esporta e cambia ID",
+    "idChanged": "ID cambiato",
+    "idChangedMessage": "{{from}} ora è {{to}}. Esportazione: {{archive}}.",
+    "idNotChanged": "ID non cambiato"
   },
   "themes": {
     "installed": "Installati",

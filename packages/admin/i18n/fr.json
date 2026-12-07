@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Défini ici, jamais déduit du nom. Un hôte nommé <code>api.example.com</code> sert la console d’administration comme n’importe quel autre, sauf indication contraire.",
     "hostRolesHintSite": "Défini ici, jamais déduit du nom. Un hôte nommé <code>api.example.com</code> sert la boutique comme n’importe quel autre, sauf indication contraire.",
     "workspaceNeverListed": "Un espace de travail est une console : il n’est donc jamais référencé publiquement. L’indexation de son domaine par les moteurs de recherche suit",
-    "siteIdFixed": "Id du site <code>{{id}}</code> — fixé pour toute la durée de vie du site. Renommez-le via le slug et les hôtes ci-dessus.",
+    "siteIdWhereToChange": "ID du site <code>{{id}}</code>. Pour le changer : Danger → ID du site.",
     "pluginsThisSiteRuns": "Extensions utilisées par ce site",
     "countOf": "{{count}} sur {{total}}",
     "membersCount": "Membres ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Inscription",
     "signupWorkspaceText": "Chaque personne qui s’inscrit sur ce site reçoit aussi son propre espace de travail à partir de ce modèle, à l’adresse <nom>.<domaine>, et en devient l’administrateur. Laissez les deux vides et l’inscription crée seulement un compte.",
     "signupWorkspaceNone": "Aucun espace — l’inscription crée seulement un compte",
-    "signupWorkspaceDomain": "Domaine des espaces, ex. example.com"
+    "signupWorkspaceDomain": "Domaine des espaces, ex. example.com",
+    "siteId": "ID du site",
+    "siteIdExplained": "L'ID de ce site est <strong>{{id}}</strong>. Chaque ligne et chaque dossier du site sont classés sous cet ID. Le changer les déplace tous d'un coup ; un export est d'abord écrit dans Sauvegardes → Sites, et toute personne connectée devra se reconnecter.",
+    "changeId": "Changer l'ID…",
+    "newIdFor": "Nouvel ID pour {{slug}}",
+    "newIdRules": "Lettres, chiffres, tirets ou tirets bas.",
+    "changeIdFromTo": "Changer {{from}} en {{to}}",
+    "exportAndChangeId": "Exporter et changer l'ID",
+    "idChanged": "ID modifié",
+    "idChangedMessage": "{{from}} devient {{to}}. Export : {{archive}}.",
+    "idNotChanged": "ID non modifié"
   },
   "themes": {
     "installed": "Installés",

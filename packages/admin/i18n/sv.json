@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Väljs här och gissas aldrig utifrån namnet. En värd som heter <code>api.example.com</code> visar administrationskonsolen som alla andra om du inte anger något annat.",
     "hostRolesHintSite": "Väljs här och gissas aldrig utifrån namnet. En värd som heter <code>api.example.com</code> visar butiken som alla andra om du inte anger något annat.",
     "workspaceNeverListed": "En arbetsyta är en konsol och listas därför aldrig offentligt. Sökindexering för dess domän följer",
-    "siteIdFixed": "Webbplats-id <code>{{id}}</code> – oförändrat under webbplatsens hela livstid. Byt namn med hjälp av slug och värdar ovan.",
+    "siteIdWhereToChange": "Webbplats-ID <code>{{id}}</code>. Ändra under Fara → Webbplats-ID.",
     "pluginsThisSiteRuns": "Tillägg som webbplatsen kör",
     "countOf": "{{count}} av {{total}}",
     "membersCount": "Medlemmar ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registrering",
     "signupWorkspaceText": "Alla som registrerar sig på den här webbplatsen får också en egen arbetsyta från den här mallen på <namn>.<domän> och blir dess administratör. Lämna båda tomma så skapar registreringen bara ett konto.",
     "signupWorkspaceNone": "Ingen arbetsyta — registreringen skapar bara ett konto",
-    "signupWorkspaceDomain": "Domän för arbetsytorna, t.ex. example.com"
+    "signupWorkspaceDomain": "Domän för arbetsytorna, t.ex. example.com",
+    "siteId": "Webbplats-ID",
+    "siteIdExplained": "Den här webbplatsens ID är <strong>{{id}}</strong>. Varje rad och varje mapp på webbplatsen lagras under det. En ändring flyttar alla på en gång; först skrivs en export till Säkerhetskopior → Webbplatser och alla inloggade loggar in igen.",
+    "changeId": "Ändra ID…",
+    "newIdFor": "Nytt ID för {{slug}}",
+    "newIdRules": "Bokstäver, siffror, bindestreck eller understreck.",
+    "changeIdFromTo": "Ändra {{from}} till {{to}}",
+    "exportAndChangeId": "Exportera och ändra ID",
+    "idChanged": "ID ändrat",
+    "idChangedMessage": "{{from}} heter nu {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID inte ändrat"
   },
   "themes": {
     "installed": "Installerade",

@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Pinipili rito, hindi kailanman hinuhulaan mula sa pangalan. Ang host na tinatawag na <code>api.example.com</code> ay nagsisilbi ng admin console gaya ng iba maliban kung iba ang sabihin mo.",
     "hostRolesHintSite": "Pinipili rito, hindi kailanman hinuhulaan mula sa pangalan. Ang host na tinatawag na <code>api.example.com</code> ay nagsisilbi ng storefront gaya ng iba maliban kung iba ang sabihin mo.",
     "workspaceNeverListed": "Console ang workspace, kaya hindi ito kailanman nakalista sa publiko. Ang search indexing para sa domain nito ay sumusunod sa",
-    "siteIdFixed": "Site id <code>{{id}}</code> — permanente habang umiiral ang site. Palitan ang pangalan gamit ang slug at mga host sa itaas.",
+    "siteIdWhereToChange": "ID ng site <code>{{id}}</code>. Palitan sa Panganib → ID ng site.",
     "pluginsThisSiteRuns": "Mga plugin na pinapatakbo ng site na ito",
     "countOf": "{{count}} sa {{total}}",
     "membersCount": "Mga Miyembro ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Pag-sign up",
     "signupWorkspaceText": "Ang bawat mag-sign up sa site na ito ay makakakuha rin ng sariling workspace mula sa template na ito sa <pangalan>.<domain> at magiging administrator nito. Iwanang blangko ang dalawa at account lang ang gagawin ng pag-sign up.",
     "signupWorkspaceNone": "Walang workspace — account lang ang ginagawa ng pag-sign up",
-    "signupWorkspaceDomain": "Domain para sa mga workspace, hal. example.com"
+    "signupWorkspaceDomain": "Domain para sa mga workspace, hal. example.com",
+    "siteId": "ID ng site",
+    "siteIdExplained": "Ang ID ng site na ito ay <strong>{{id}}</strong>. Bawat row at bawat folder ng site ay nakatala sa ilalim nito. Inililipat silang lahat nang sabay kapag binago; unang isinusulat ang export sa Mga Backup → Mga Site, at muling magsa-sign in ang lahat ng naka-sign in.",
+    "changeId": "Palitan ang ID…",
+    "newIdFor": "Bagong ID para sa {{slug}}",
+    "newIdRules": "Mga titik, numero, gitling o underscore.",
+    "changeIdFromTo": "Palitan ang {{from}} ng {{to}}",
+    "exportAndChangeId": "I-export at palitan ang ID",
+    "idChanged": "Napalitan ang ID",
+    "idChangedMessage": "Ang {{from}} ay {{to}} na ngayon. Export: {{archive}}.",
+    "idNotChanged": "Hindi napalitan ang ID"
   },
   "themes": {
     "installed": "Naka-install",

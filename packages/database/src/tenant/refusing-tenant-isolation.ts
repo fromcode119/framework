@@ -82,6 +82,14 @@ export class RefusingTenantIsolation implements ITenantIsolation {
     return this.refuse('assign unassigned rows in', table);
   }
 
+  async writeAcrossSites<T>(table: string): Promise<T> {
+    return this.refuse('move rows across sites in', table);
+  }
+
+  async columnsNamed(): Promise<Array<{ table: string; column: string }>> {
+    return this.refuse('list the site columns of', 'the schema');
+  }
+
   /**
    * ASYNC, so the refusal arrives as a rejected promise rather than a synchronous throw.
    *

@@ -236,6 +236,11 @@ export class ProjectPaths extends UploadPaths {
    * A plugin's own data directory. A SITE's plugin keeps its data under `tenants/<site>/`, apart from the
    * platform's plugins, so the sandbox it runs in can be given its sites' data and nothing else.
    */
+  /** `<data>/plugins` — the parent of every plugin's data directory, and of the sites' own (`tenants/<site>`). */
+  static getPluginDataRoot(projectRoot: string = ProjectPaths.getProjectRoot()): string {
+      return path.join(ProjectPaths.getDataDir(projectRoot), ProjectPaths.PLUGIN_DATA_DIR);
+  }
+
   static getPluginDataDir(slug: string, projectRoot: string = ProjectPaths.getProjectRoot(), ownerTenantId?: string | null): string {
       return path.join(ProjectPaths.getDataDir(projectRoot), ProjectPaths.PLUGIN_DATA_DIR, ...ProjectPaths.ownerSegments(ownerTenantId), slug);
   }

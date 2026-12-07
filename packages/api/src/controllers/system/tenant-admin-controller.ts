@@ -125,6 +125,17 @@ export class TenantAdminController extends BaseController {
     }
   }
 
+  async changeId(req: Request, res: Response): Promise<void> {
+    try {
+      const body = TenantAdminController.body(req);
+      res.json(await this.service.changeId(
+        CoercionUtils.toString(req.params.id), CoercionUtils.toString(body.newId), CoercionUtils.toString(body.confirmSlug), this.actor(req),
+      ));
+    } catch (error) {
+      this.fail(res, error);
+    }
+  }
+
   async startImportSession(req: Request, res: Response): Promise<void> {
     try {
       const body = TenantAdminController.body(req);

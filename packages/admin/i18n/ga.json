@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Roghnaithe anseo, ní buille faoi thuairim ón ainm riamh. Freastalaíonn óstach darb ainm <code>api.example.com</code> ar chonsól an riaracháin mar aon cheann eile mura ndeir tú a mhalairt.",
     "hostRolesHintSite": "Roghnaithe anseo, ní buille faoi thuairim ón ainm riamh. Freastalaíonn óstach darb ainm <code>api.example.com</code> ar an siopa mar aon cheann eile mura ndeir tú a mhalairt.",
     "workspaceNeverListed": "Is consól é spás oibre, mar sin ní liostaítear go poiblí é riamh. Leanann innéacsú cuardaigh dá fhearann",
-    "siteIdFixed": "Id an tsuímh <code>{{id}}</code> — seasta ar feadh shaolré an tsuímh. Athainmnigh leis an slug agus na hóstaigh thuas.",
+    "siteIdWhereToChange": "ID an tsuímh <code>{{id}}</code>. Le hathrú: Contúirt → ID an tsuímh.",
     "pluginsThisSiteRuns": "Breiseáin a ritheann an suíomh seo",
     "countOf": "{{count}} as {{total}}",
     "membersCount": "Baill ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Clárú",
     "signupWorkspaceText": "Faigheann gach duine a chláraíonn ar an suíomh seo a spás oibre féin ón teimpléad seo freisin, ag <ainm>.<fearann>, agus is é a riarthóir é. Fág an dá cheann folamh agus ní chruthaíonn an clárú ach cuntas.",
     "signupWorkspaceNone": "Gan spás oibre — ní chruthaíonn an clárú ach cuntas",
-    "signupWorkspaceDomain": "Fearann do na spásanna, m.sh. example.com"
+    "signupWorkspaceDomain": "Fearann do na spásanna, m.sh. example.com",
+    "siteId": "ID an tsuímh",
+    "siteIdExplained": "Is é <strong>{{id}}</strong> ID an tsuímh seo. Tá gach ró agus gach fillteán den suíomh comhdaithe faoi. Bogann an t-athrú iad go léir le chéile; scríobhtar easpórtáil chuig Cúltacaí → Suíomhanna ar dtús, agus sínítear isteach arís gach duine atá sínithe isteach.",
+    "changeId": "Athraigh an ID…",
+    "newIdFor": "ID nua do {{slug}}",
+    "newIdRules": "Litreacha, digití, fleiscíní nó fostríocanna.",
+    "changeIdFromTo": "Athraigh {{from}} go {{to}}",
+    "exportAndChangeId": "Easpórtáil agus athraigh an ID",
+    "idChanged": "ID athraithe",
+    "idChangedMessage": "Is é {{to}} anois {{from}}. Easpórtáil: {{archive}}.",
+    "idNotChanged": "Níor athraíodh an ID"
   },
   "themes": {
     "installed": "Suiteáilte",

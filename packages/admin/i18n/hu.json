@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Itt kell kiválasztani, a névből sosem következtetünk. Egy <code>api.example.com</code> nevű hoszt is az adminkonzolt szolgálja ki, mint bármely más, hacsak másként nem rendelkezik.",
     "hostRolesHintSite": "Itt kell kiválasztani, a névből sosem következtetünk. Egy <code>api.example.com</code> nevű hoszt is az áruházat szolgálja ki, mint bármely más, hacsak másként nem rendelkezik.",
     "workspaceNeverListed": "A munkaterület konzol, ezért sosem jelenik meg nyilvánosan. A domainjének keresőindexelése ezt követi:",
-    "siteIdFixed": "Webhelyazonosító: <code>{{id}}</code> — a webhely teljes élettartama alatt változatlan. Átnevezni a fenti slug és hosztok segítségével lehet.",
+    "siteIdWhereToChange": "Webhely-azonosító <code>{{id}}</code>. Módosítás: Veszély → Webhely-azonosító.",
     "pluginsThisSiteRuns": "A webhelyen futó bővítmények",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "Tagok ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Regisztráció",
     "signupWorkspaceText": "Aki regisztrál ezen az oldalon, saját munkaterületet is kap ebből a sablonból a <név>.<domain> címen, és annak adminisztrátora lesz. Hagyja mindkettőt üresen, és a regisztráció csak fiókot hoz létre.",
     "signupWorkspaceNone": "Nincs munkaterület — a regisztráció csak fiókot hoz létre",
-    "signupWorkspaceDomain": "A munkaterületek domainje, pl. example.com"
+    "signupWorkspaceDomain": "A munkaterületek domainje, pl. example.com",
+    "siteId": "Webhely-azonosító",
+    "siteIdExplained": "A webhely azonosítója <strong>{{id}}</strong>. A webhely minden sora és mappája ezen van tárolva. A módosítás egyszerre mozgatja át mindet; előbb exportálás készül a Biztonsági mentések → Webhelyek alá, és minden bejelentkezett felhasználó újra bejelentkezik.",
+    "changeId": "Azonosító módosítása…",
+    "newIdFor": "Új azonosító ehhez: {{slug}}",
+    "newIdRules": "Betűk, számjegyek, kötőjelek vagy aláhúzásjelek.",
+    "changeIdFromTo": "{{from}} módosítása erre: {{to}}",
+    "exportAndChangeId": "Exportálás és azonosító módosítása",
+    "idChanged": "Azonosító módosítva",
+    "idChangedMessage": "{{from}} mostantól {{to}}. Export: {{archive}}.",
+    "idNotChanged": "Az azonosító nem módosult"
   },
   "themes": {
     "installed": "Telepítve",

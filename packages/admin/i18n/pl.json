@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Wybierane tutaj, nigdy nie zgadywane na podstawie nazwy. Host o nazwie <code>api.example.com</code> obsługuje konsolę administracyjną jak każdy inny, chyba że wskażesz inaczej.",
     "hostRolesHintSite": "Wybierane tutaj, nigdy nie zgadywane na podstawie nazwy. Host o nazwie <code>api.example.com</code> obsługuje sklep jak każdy inny, chyba że wskażesz inaczej.",
     "workspaceNeverListed": "Przestrzeń robocza to konsola, więc nigdy nie jest publicznie widoczna. Indeksowanie jej domeny przez wyszukiwarki jest zgodne z ustawieniem",
-    "siteIdFixed": "Id witryny <code>{{id}}</code> — niezmienne przez cały czas istnienia witryny. Zmień nazwę za pomocą sluga i hostów powyżej.",
+    "siteIdWhereToChange": "ID witryny <code>{{id}}</code>. Zmiana: Strefa zagrożenia → ID witryny.",
     "pluginsThisSiteRuns": "Wtyczki używane przez tę witrynę",
     "countOf": "{{count}} z {{total}}",
     "membersCount": "Członkowie ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Rejestracja",
     "signupWorkspaceText": "Każdy, kto zarejestruje się na tej stronie, otrzymuje też własną przestrzeń roboczą z tego szablonu pod adresem <nazwa>.<domena> i zostaje jej administratorem. Zostaw oba pola puste, a rejestracja utworzy tylko konto.",
     "signupWorkspaceNone": "Bez przestrzeni — rejestracja tworzy tylko konto",
-    "signupWorkspaceDomain": "Domena przestrzeni, np. example.com"
+    "signupWorkspaceDomain": "Domena przestrzeni, np. example.com",
+    "siteId": "ID witryny",
+    "siteIdExplained": "ID tej witryny to <strong>{{id}}</strong>. Każdy wiersz i każdy folder witryny są pod nim zapisane. Zmiana przenosi je wszystkie naraz; najpierw zapisywany jest eksport w Kopie zapasowe → Witryny, a wszyscy zalogowani logują się ponownie.",
+    "changeId": "Zmień ID…",
+    "newIdFor": "Nowe ID dla {{slug}}",
+    "newIdRules": "Litery, cyfry, myślniki lub podkreślenia.",
+    "changeIdFromTo": "Zmień {{from}} na {{to}}",
+    "exportAndChangeId": "Eksportuj i zmień ID",
+    "idChanged": "ID zmienione",
+    "idChangedMessage": "{{from}} to teraz {{to}}. Eksport: {{archive}}.",
+    "idNotChanged": "ID nie zostało zmienione"
   },
   "themes": {
     "installed": "Zainstalowane",

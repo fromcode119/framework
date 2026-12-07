@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "נבחר כאן, לעולם לא מנוחש לפי השם. מארח בשם <code>api.example.com</code> מגיש את מסוף הניהול כמו כל מארח אחר, אלא אם תציינו אחרת.",
     "hostRolesHintSite": "נבחר כאן, לעולם לא מנוחש לפי השם. מארח בשם <code>api.example.com</code> מגיש את החנות כמו כל מארח אחר, אלא אם תציינו אחרת.",
     "workspaceNeverListed": "סביבת עבודה היא מסוף, ולכן היא לעולם אינה מופיעה בפומבי. אינדוקס החיפוש עבור הדומיין שלה נקבע לפי",
-    "siteIdFixed": "מזהה אתר <code>{{id}}</code> — קבוע לכל חיי האתר. לשינוי השם יש להשתמש ב-slug ובמארחים שלמעלה.",
+    "siteIdWhereToChange": "מזהה האתר <code>{{id}}</code>. לשינוי: סכנה ← מזהה האתר.",
     "pluginsThisSiteRuns": "תוספים שאתר זה מריץ",
     "countOf": "{{count}} מתוך {{total}}",
     "membersCount": "חברים ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "הרשמה",
     "signupWorkspaceText": "כל מי שנרשם לאתר הזה מקבל גם סביבת עבודה משלו מהתבנית הזו בכתובת <שם>.<דומיין> ונעשה המנהל שלה. השאירו את שני השדות ריקים וההרשמה תיצור חשבון בלבד.",
     "signupWorkspaceNone": "ללא סביבת עבודה — ההרשמה יוצרת חשבון בלבד",
-    "signupWorkspaceDomain": "דומיין לסביבות העבודה, למשל example.com"
+    "signupWorkspaceDomain": "דומיין לסביבות העבודה, למשל example.com",
+    "siteId": "מזהה האתר",
+    "siteIdExplained": "המזהה של האתר הזה הוא <strong>{{id}}</strong>. כל שורה וכל תיקייה של האתר שמורות תחתיו. שינוי מעביר את כולן בבת אחת; קודם נכתב ייצוא אל גיבויים → אתרים, וכל המחוברים יתחברו מחדש.",
+    "changeId": "שינוי מזהה…",
+    "newIdFor": "מזהה חדש עבור {{slug}}",
+    "newIdRules": "אותיות, ספרות, מקפים או קווים תחתונים.",
+    "changeIdFromTo": "שינוי {{from}} ל-{{to}}",
+    "exportAndChangeId": "ייצוא ושינוי מזהה",
+    "idChanged": "המזהה שונה",
+    "idChangedMessage": "{{from}} הוא עכשיו {{to}}. ייצוא: {{archive}}.",
+    "idNotChanged": "המזהה לא שונה"
   },
   "themes": {
     "installed": "מותקנות",

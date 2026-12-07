@@ -21,6 +21,7 @@ import { SitePreviewLauncher } from '@/lib/tenants/site-preview-launcher';
 import { SiteFormValues } from '@/app/sites/site-form-values';
 import { SiteDomainsCard } from '@/app/sites/[id]/site-domains-card.client';
 import { SiteMembersCard } from '@/app/sites/[id]/site-members-card.client';
+import { SiteIdCard } from '@/app/sites/[id]/site-id-card.client';
 import { SiteDangerCard } from '@/app/sites/[id]/site-danger-card.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminPathUtils } from '@/lib/admin-path';
@@ -182,6 +183,10 @@ export class SiteDetailPageClient extends AdminComponent {
     }
   }
 
+  @bound onIdChanged(id: string): void {
+    this.router.replace(AdminConstants.ROUTES.SITES.DETAIL(id));
+  }
+
   @bound onDeleted(): void {
     this.router.push(AdminConstants.ROUTES.SITES.ROOT);
   }
@@ -219,6 +224,7 @@ export class SiteDetailPageClient extends AdminComponent {
             {this.tab.value === SiteTab.DOMAINS.value ? <SiteDomainsCard tenantId={site.id} /> : null}
             {this.tab.value === SiteTab.MEMBERS.value ? <SiteMembersCard site={site} onChanged={this.apply} /> : null}
             {this.tab.value === SiteTab.EXPORTS.value ? <SiteExportsCard site={site} theme={this.theme} /> : null}
+            {this.tab.value === SiteTab.DANGER.value ? <SiteIdCard site={site} onIdChanged={this.onIdChanged} /> : null}
             {this.tab.value === SiteTab.DANGER.value ? <SiteDangerCard site={site} onDeleted={this.onDeleted} /> : null}
           </div>
         ) : null}

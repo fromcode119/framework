@@ -69,6 +69,12 @@ export class SitesClient {
     return AdminApi.delete(AdminConstants.ENDPOINTS.SYSTEM.TENANT(id), { body: JSON.stringify({ confirmSlug }), headers: { 'Content-Type': 'application/json' } });
   }
 
+  /** Gives the site a new id; an export is written first. The typed slug is the confirmation. */
+  static async changeId(id: string, newId: string, confirmSlug: string): Promise<{ id: string; archive: string }> {
+    const response = await AdminApi.post(AdminConstants.ENDPOINTS.SYSTEM.TENANT_CHANGE_ID(id), { newId, confirmSlug });
+    return { id: CoercionUtils.toString(response?.id), archive: CoercionUtils.toString(response?.archive) };
+  }
+
   /** One page of a site's members. The roster is unbounded, so it is never fetched whole. */
   static async members(id: string, options: { q?: string; limit?: number; offset?: number } = {}): Promise<{ members: SiteMember[]; total: number }> {
     const query = new URLSearchParams();

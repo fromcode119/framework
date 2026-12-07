@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Dipilih di sini, tidak pernah ditebak dari nama. Host bernama <code>api.example.com</code> melayani konsol admin seperti host lain kecuali Anda menentukan lain.",
     "hostRolesHintSite": "Dipilih di sini, tidak pernah ditebak dari nama. Host bernama <code>api.example.com</code> melayani toko seperti host lain kecuali Anda menentukan lain.",
     "workspaceNeverListed": "Workspace adalah konsol, jadi tidak pernah ditampilkan secara publik. Pengindeksan mesin pencari untuk domainnya mengikuti",
-    "siteIdFixed": "Id situs <code>{{id}}</code> — tetap selama situs ada. Ganti nama melalui slug dan host di atas.",
+    "siteIdWhereToChange": "ID situs <code>{{id}}</code>. Ubah di Bahaya → ID situs.",
     "pluginsThisSiteRuns": "Plugin yang dijalankan situs ini",
     "countOf": "{{count}} dari {{total}}",
     "membersCount": "Anggota ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Pendaftaran",
     "signupWorkspaceText": "Setiap orang yang mendaftar di situs ini juga mendapat ruang kerja sendiri dari templat ini di <nama>.<domain> dan menjadi administratornya. Biarkan keduanya kosong dan pendaftaran hanya membuat akun.",
     "signupWorkspaceNone": "Tanpa ruang kerja — pendaftaran hanya membuat akun",
-    "signupWorkspaceDomain": "Domain untuk ruang kerja, mis. example.com"
+    "signupWorkspaceDomain": "Domain untuk ruang kerja, mis. example.com",
+    "siteId": "ID situs",
+    "siteIdExplained": "ID situs ini adalah <strong>{{id}}</strong>. Setiap baris dan setiap folder situs disimpan di bawahnya. Mengubahnya memindahkan semuanya sekaligus; ekspor ditulis lebih dulu ke Cadangan → Situs, dan semua yang masuk akan masuk lagi.",
+    "changeId": "Ubah ID…",
+    "newIdFor": "ID baru untuk {{slug}}",
+    "newIdRules": "Huruf, angka, tanda hubung, atau garis bawah.",
+    "changeIdFromTo": "Ubah {{from}} menjadi {{to}}",
+    "exportAndChangeId": "Ekspor dan ubah ID",
+    "idChanged": "ID diubah",
+    "idChangedMessage": "{{from}} sekarang {{to}}. Ekspor: {{archive}}.",
+    "idNotChanged": "ID tidak diubah"
   },
   "themes": {
     "installed": "Terpasang",

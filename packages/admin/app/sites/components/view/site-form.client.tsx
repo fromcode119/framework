@@ -242,7 +242,7 @@ export class SiteForm extends PureReactor {
           /* The id is the row-level-security discriminator stamped into every row this site owns, so it
              cannot change without rewriting them all. Shown as the fact it is, rather than as a greyed
              out input that reads like something that ought to work. */
-          <p className="fc-site-form__meta"><AdminRichText k="sites.siteIdFixed" vars={{ id: values.id }} /></p>
+          <p className="fc-site-form__meta"><AdminRichText k="sites.siteIdWhereToChange" vars={{ id: values.id }} /></p>
         )}
         {/* No word here about "api." aliases: the name stopped choosing a host's role (TenantRecord.roleFor
             reads only the declared role), so that promise now contradicted the list right above it. */}
