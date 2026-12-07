@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.741] - 2026-12-07
+
+### Added
+
+- **tenants**: an api host can answer one extension at its root ([#1858](https://github.com/fromcode119/framework/pull/1858))
+
+### Performance
+
+- **frontend**: native renderer renders style-library pages in half the time ([#1863](https://github.com/fromcode119/framework/pull/1863))
+
 ## [0.2.740] - 2026-12-07
 
 ### Fixed
