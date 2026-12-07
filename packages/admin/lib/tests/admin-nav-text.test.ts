@@ -16,6 +16,13 @@ describe('AdminNavText.label', () => {
     expect(AdminNavText.label({ id: 'updates', label: 'Updates', path: '/settings/updates', sourcePlugin: 'system' })).toBe('Обновления');
   });
 
+  it('never names a Bulgarian settings page like the Platform area of the menu', () => {
+    // "Framework" read "Платформа", the same word as the Platform area two rows above it.
+    AdminI18n.setLocale('bg');
+    expect(AdminNavText.label({ id: 'framework', label: 'Framework', path: '/settings/framework', sourcePlugin: 'system' }))
+      .not.toBe(AdminNavText.group('Platform'));
+  });
+
   it('still names a menu entry from the menu words', () => {
     AdminI18n.setLocale('bg');
     expect(AdminNavText.label({ label: 'Users', path: '/users' })).toBe(AdminNavText.menuLabel({ label: 'Users', path: '/users' }));
