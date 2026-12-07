@@ -28,6 +28,8 @@ export class SiteForm extends PureReactor {
   @prop declare values: SiteFormValues;
   @prop declare onChange: (values: SiteFormValues) => void;
   @prop declare inventory?: SiteInventory;
+  /** What is installed, on an existing site: read only for names (a host's root extension), never to offer choices. */
+  @prop declare installed?: SiteInventory | null;
   @prop declare isNew: boolean;
 
   @state pluginSearch = '';
@@ -230,7 +232,7 @@ export class SiteForm extends PureReactor {
             ]}
           />
         </div>
-        <SiteHostRoles values={values} inventory={inventory} onChange={this.emit} />
+        <SiteHostRoles values={values} inventory={inventory ?? this.installed ?? undefined} onChange={this.emit} />
         {values.isWorkspace ? null : <SiteConsolePathField values={values} onChange={this.emit} />}
         {this.isNew ? null : (
           /* The id is the row-level-security discriminator stamped into every row this site owns, so it
