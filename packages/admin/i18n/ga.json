@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Sign in with Apple ó d'aip iOS.",
+              "description": "Sínigh isteach le Apple ó d'aip iOS agus, le Services ID agus eochair, ar do shuíomh gréasáin.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID d'aipe iOS, mar shampla com.example.app. Luann Apple é i ngach comhartha sínithe isteach."
+                  "description": "Bundle ID d'aipe iOS, mar shampla com.example.app. Luann Apple é i ngach comhartha sínithe isteach ón aip. Folamh: gan síniú isteach ó aip."
                 },
                 "appClientIds": {
                   "label": "Aitheantais cliaint na haipe móibílí",
                   "description": "Ceann amháin in aghaidh na líne. Ní ghlactar le síniú isteach ó d'aip iOS nó Android ach amháin do na haitheantais atá liostaithe anseo."
+                },
+                "servicesId": {
+                  "label": "Services ID (suíomh gréasáin)",
+                  "description": "Aitheantóir an Services ID a chruthaigh tú don suíomh gréasáin in Apple Developer, mar shampla com.example.web. Folamh: gan cnaipe «Continue with Apple» ar an suíomh."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID d'fhoireann Apple Developer, deich gcarachtar, le feiceáil ag barr na láimhe deise de chuntas Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID na heochrach a bhfuil Sign in with Apple cumasaithe di, ó Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Eochair phríobháideach (.p8)",
+                  "description": "Inneachar iomlán an chomhaid .p8 a lig Apple duit a íoslódáil uair amháin don eochair sin."
                 }
               }
             },

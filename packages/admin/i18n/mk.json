@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Најава со Apple од вашата iOS апликација.",
+              "description": "Најава со Apple од вашата iOS апликација и, со Services ID и клуч, на вашата веб-страница.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID на вашата iOS апликација, на пример com.example.app. Apple го наведува во секој токен за најава."
+                  "description": "Bundle ID на вашата iOS апликација, на пример com.example.app. Apple го наведува во секој токен за најава од апликацијата. Празно: нема најава од апликација."
                 },
                 "appClientIds": {
                   "label": "Client ID на мобилни апликации",
                   "description": "Еден по ред. Најавата од вашата iOS или Android апликација се прифаќа само за овде наведените ID."
+                },
+                "servicesId": {
+                  "label": "Services ID (веб-страница)",
+                  "description": "Идентификаторот на Services ID што го создадовте за веб-страницата во Apple Developer, на пример com.example.web. Празно: нема копче „Continue with Apple“ на страницата."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID на вашиот тим во Apple Developer, десет знаци, прикажан горе десно во сметката на Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID на клучот со овозможен Sign in with Apple, од Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Приватен клуч (.p8)",
+                  "description": "Целата содржина на .p8 датотеката што Apple ви дозволи да ја преземете еднаш за тој клуч."
                 }
               }
             },

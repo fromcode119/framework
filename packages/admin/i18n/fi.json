@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Kirjautuminen Apple-tunnuksella iOS-sovelluksesta.",
+              "description": "Kirjautuminen Applella iOS-sovelluksestasi ja, Services ID:n ja avaimen kanssa, verkkosivustoltasi.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "iOS-sovelluksesi bundle ID, esimerkiksi com.example.app. Apple mainitsee sen jokaisessa kirjautumistunnisteessa."
+                  "description": "iOS-sovelluksesi bundle ID, esimerkiksi com.example.app. Apple mainitsee sen jokaisessa sovelluksesta tulevassa kirjautumistunnisteessa. Tyhjä: ei kirjautumista sovelluksesta."
                 },
                 "appClientIds": {
                   "label": "Mobiilisovellusten client ID:t",
                   "description": "Yksi per rivi. Kirjautuminen iOS- tai Android-sovelluksesta hyväksytään vain tässä luetelluille ID:ille."
+                },
+                "servicesId": {
+                  "label": "Services ID (verkkosivusto)",
+                  "description": "Sen Services ID:n tunniste, jonka loit verkkosivustolle Apple Developerissa, esimerkiksi com.example.web. Tyhjä: sivustolla ei ole „Continue with Apple“ -painiketta."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Apple Developer -tiimisi tunnus, kymmenen merkkiä, näkyy Apple Developer -tilin oikeassa yläkulmassa."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Sen avaimen tunnus, jolle Sign in with Apple on otettu käyttöön, kohdasta Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Yksityinen avain (.p8)",
+                  "description": "Koko .p8-tiedoston sisältö, jonka Apple antoi ladata kerran kyseiselle avaimelle."
                 }
               }
             },

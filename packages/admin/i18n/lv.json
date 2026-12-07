@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Pieteikšanās ar Apple no jūsu iOS lietotnes.",
+              "description": "Pieteikšanās ar Apple no jūsu iOS lietotnes un, ar Services ID un atslēgu, jūsu vietnē.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Jūsu iOS lietotnes Bundle ID, piemēram, com.example.app. Apple to norāda katrā pieteikšanās marķierī."
+                  "description": "Jūsu iOS lietotnes Bundle ID, piemēram, com.example.app. Apple to norāda katrā no lietotnes saņemtajā pieteikšanās pilnvarā. Tukšs: pieteikšanās no lietotnes nav."
                 },
                 "appClientIds": {
                   "label": "Mobilās lietotnes klientu ID",
                   "description": "Pa vienam katrā rindā. Pieteikšanās no jūsu iOS vai Android lietotnes tiek pieņemta tikai šeit norādītajiem ID."
+                },
+                "servicesId": {
+                  "label": "Services ID (vietne)",
+                  "description": "Services ID identifikators, ko izveidojāt vietnei Apple Developer, piemēram, com.example.web. Tukšs: vietnē nav pogas „Continue with Apple“."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Jūsu Apple Developer komandas ID, desmit rakstzīmes, redzams Apple Developer konta augšējā labajā stūrī."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Atslēgas, kurai ieslēgts Sign in with Apple, ID sadaļā Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Privātā atslēga (.p8)",
+                  "description": "Viss .p8 faila saturs, ko Apple ļāva lejupielādēt vienu reizi šai atslēgai."
                 }
               }
             },

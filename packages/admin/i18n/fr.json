@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Connexion avec Apple depuis votre application iOS.",
+              "description": "Connexion avec Apple depuis votre application iOS et, avec un Services ID et une clé, sur votre site web.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Le bundle ID de votre application iOS, par exemple com.example.app. Apple l’indique dans chaque jeton de connexion."
+                  "description": "Le bundle ID de votre application iOS, par exemple com.example.app. Apple l'indique dans chaque jeton de connexion venant de l'application. Vide : pas de connexion depuis une application."
                 },
                 "appClientIds": {
                   "label": "Client IDs des applications mobiles",
                   "description": "Un par ligne. La connexion depuis votre application iOS ou Android n’est acceptée que pour les ID indiqués ici."
+                },
+                "servicesId": {
+                  "label": "Services ID (site web)",
+                  "description": "L'identifiant du Services ID que vous avez créé pour le site web dans Apple Developer, par exemple com.example.web. Vide : pas de bouton « Continue with Apple » sur le site."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "L'ID de votre équipe Apple Developer, dix caractères, affiché en haut à droite du compte Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "L'ID de la clé pour laquelle Sign in with Apple est activé, dans Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Clé privée (.p8)",
+                  "description": "Tout le contenu du fichier .p8 qu'Apple vous a permis de télécharger une seule fois pour cette clé."
                 }
               }
             },

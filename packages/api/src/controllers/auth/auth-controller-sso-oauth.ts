@@ -16,7 +16,8 @@ import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-acce
  * same rules as every other SSO login, and returns the visitor to where they started. Every refusal is
  * a redirect back with `?ssoError=<code>`, which the storefront's sign-in buttons translate.
  *
- * The address a site registers with a provider is `<site>/api/auth/sso/<provider>/callback`.
+ * The address a site registers with a provider is `<site>/api/auth/sso/<provider>/callback`. Apple
+ * answers it with a form POST instead of a redirect; both arrive at the same `callback`.
  */
 export class AuthControllerSsoOauth extends AuthControllerAnonymous {
   private static readonly HANDOFF_SECONDS = 60;
@@ -35,7 +36,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
       { expiresIn: SsoOauthState.TTL_SECONDS },
     );
     res.cookie(CookieConstants.SSO_STATE, state.serialize(grant), this.stateCookieOptions(req, provider));
-    return res.redirect(302, client.authorizationUrl(state.redirectUri, state.state, state.challenge));
+    return res.redirect(302, client.authorizationUrl(state.redirectUri, state.state, state.challenge, state.nonce));
   }
 
   async ssoCallback(req: Request, res: Response) {
@@ -44,20 +45,23 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     if (provider) res.clearCookie(CookieConstants.SSO_STATE, { ...this.stateCookieOptions(req, provider), maxAge: undefined });
     const errorTo = parsed?.state.errorTo || ApiConfig.getInstance().appRoutes.auth.LOGIN;
 
-    if (!provider || !parsed || !parsed.state.matches(CoercionUtils.toString(req.query?.state))) return this.refuse(res, errorTo, SsoSignInError.INVALID_STATE);
+    const answer = AuthControllerSsoOauth.providerAnswer(req);
+    // A provider that answers by POST is never answered by a link: its callback takes only the POST.
+    if (provider?.returnsByPost && req.method !== 'POST') return this.refuse(res, errorTo, SsoSignInError.INVALID_STATE);
+    if (!provider || !parsed || !parsed.state.matches(CoercionUtils.toString(answer.state))) return this.refuse(res, errorTo, SsoSignInError.INVALID_STATE);
     const scope = parsed.state.scope(provider.value, RequestContextUtils.getTenantId() ?? null);
     if (!(await this.auth.verifyGrantToken(parsed.grant, { userId: provider.value, purpose: SsoOauthState.PURPOSE, scope }))) {
       return this.refuse(res, errorTo, SsoSignInError.INVALID_STATE);
     }
     if (!(await this.isStorefrontSignInEnabled())) return this.refuse(res, errorTo, SsoSignInError.SIGN_IN_DISABLED);
-    const code = CoercionUtils.toString(req.query?.code);
-    if (req.query?.error || !code) return this.refuse(res, errorTo, SsoSignInError.PROVIDER);
+    const code = CoercionUtils.toString(answer.code);
+    if (answer.error || !code) return this.refuse(res, errorTo, SsoSignInError.PROVIDER);
     const client = await new SsoOauthClientFactory(this.manager).forProvider(provider);
     if (!client) return this.refuse(res, errorTo, SsoSignInError.NOT_ENABLED);
 
     let identity;
     try {
-      identity = await client.identify(code, parsed.state.redirectUri, parsed.state.verifier);
+      identity = await client.identify(code, parsed.state.redirectUri, parsed.state.verifier, AuthControllerSsoOauth.postedName(answer.user), parsed.state.nonce);
     } catch (error: any) {
       this.logger.warn(`[AuthController] ${provider.value} sign-in failed at the provider: ${error?.message || error}`);
       return this.refuse(res, errorTo, SsoSignInError.PROVIDER);
@@ -101,17 +105,40 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     return `${await this.getFrontendBaseUrl(req)}${path}`;
   }
 
+  /** The provider's answer: the query of a redirect, or the form fields of Apple's POST. */
+  private static providerAnswer(req: Request): Record<string, unknown> {
+    const source = req.method === 'POST' ? req.body : req.query;
+    return source && typeof source === 'object' ? source as Record<string, unknown> : {};
+  }
+
+  /** The name Apple posts as JSON in `user` on a person's first sign-in; nothing on later ones. */
+  private static postedName(raw: unknown): { firstName?: string; lastName?: string } {
+    try {
+      const name = JSON.parse(CoercionUtils.toString(raw) || '{}')?.name;
+      if (!name) return {};
+      return { firstName: CoercionUtils.toString(name.firstName), lastName: CoercionUtils.toString(name.lastName) };
+    } catch {
+      return {};
+    }
+  }
+
   /** A redirect sign-in is always a storefront sign-in, whatever surface the provider's redirect looks like. */
   private async isStorefrontSignInEnabled(): Promise<boolean> {
     return this.getSettingBoolean(SystemConstants.META_KEY.FRONTEND_AUTH_ENABLED, true);
   }
 
-  /** The state cookie travels only to this provider's callback, and lives as long as the grant sealing it. */
+  /**
+   * The state cookie travels only to this provider's callback, and lives as long as the grant sealing it.
+   * A provider that answers with a cross-site form POST (Apple) only gets it back as `SameSite=None`,
+   * which a browser accepts only on a Secure cookie; the sealed grant and the state match are what
+   * protect that callback, not the cookie's site rule.
+   */
   private stateCookieOptions(req: Request, provider: SsoOauthProvider) {
-    return {
+    const options = {
       ...this.getCookieOptions(req, false, SsoOauthState.TTL_SECONDS * 1000),
       path: ApiPathUtils.versioned(ApiPathUtils.fillPath(SystemConstants.API_PATH.AUTH.SSO_CALLBACK, { provider: provider.value })),
     };
+    return provider.returnsByPost ? { ...options, sameSite: 'none', secure: true } : options;
   }
 
   private refuse(res: Response, path: string, error: SsoSignInError) {

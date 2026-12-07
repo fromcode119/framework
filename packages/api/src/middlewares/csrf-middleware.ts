@@ -6,6 +6,7 @@ import { ApiUrlUtils } from '@api/utils/url';
 import { InternalRouteUtils } from '@api/utils/internal-route-utils';
 import { McpRouteUtils } from '@api/utils/mcp-route-utils';
 import { WebhookRouteUtils } from '@api/utils/webhook-route-utils';
+import { SsoCallbackRouteUtils } from '@api/utils/sso-callback-route-utils';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';
 
 export class CSRFMiddleware extends BaseMiddleware {
@@ -74,6 +75,12 @@ export class CSRFMiddleware extends BaseMiddleware {
 
     // 4. Skip for webhooks (usually have their own signature verification)
     if (WebhookRouteUtils.isWebhookPath(req.path)) {
+        return next();
+    }
+
+    // 4a. Skip for a sign-in provider's form POST back to its callback (Apple): the sealed OAuth state
+    // is that route's protection, and the provider's page cannot send this site's CSRF header.
+    if (SsoCallbackRouteUtils.isPostedCallback(req.method, req.path)) {
         return next();
     }
 

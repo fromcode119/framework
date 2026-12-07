@@ -20,6 +20,7 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
   };
 
   componentDidMount(): void {
+    super.componentDidMount();
     const token = this.browserState.readQueryParamFromWindow('token');
     if (!token) {
       this.setState({ status: AuthVerifyStatus.NO_TOKEN });
@@ -75,10 +76,10 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
     const { email, resending, resendNotice, resendError } = this.state;
     if (resendNotice) return <div className="fc-auth__notice">{resendNotice}</div>;
     return (
-      <form onSubmit={(event) => this.handleResend(event)}>
+      <form method="post" onSubmit={(event) => this.handleResend(event)}>
         {resendError ? <div className="fc-auth__error">{resendError}</div> : null}
         {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
-        <button type="submit" disabled={resending} className="fc-auth__button">
+        <button type="submit" disabled={resending || !this.ready} className="fc-auth__button">
           {resending ? this.tr('auth.verify.resending', 'Sending…') : this.tr('auth.verify.resendSubmit', 'Send a new link')}
         </button>
       </form>

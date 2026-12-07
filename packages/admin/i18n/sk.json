@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Prihlásenie cez Apple",
-              "description": "Prihlásenie cez Apple z vašej aplikácie pre iOS.",
+              "description": "Prihlásenie cez Apple z vašej aplikácie pre iOS a, so Services ID a kľúčom, na vašom webe.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID vašej aplikácie pre iOS, napríklad com.example.app. Apple ho uvádza v každom prihlasovacom tokene."
+                  "description": "Bundle ID vašej aplikácie pre iOS, napríklad com.example.app. Apple ho uvádza v každom prihlasovacom tokene z aplikácie. Prázdne: žiadne prihlásenie z aplikácie."
                 },
                 "appClientIds": {
                   "label": "Client ID mobilných aplikácií",
                   "description": "Jedno na riadok. Prihlásenie z vašej aplikácie pre iOS alebo Android sa prijme len pre tu uvedené ID."
+                },
+                "servicesId": {
+                  "label": "Services ID (web)",
+                  "description": "Identifikátor Services ID, ktorý ste pre web vytvorili v Apple Developer, napríklad com.example.web. Prázdne: na webe sa nezobrazí tlačidlo „Continue with Apple“."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID vášho tímu v Apple Developer, desať znakov, zobrazené vpravo hore v účte Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID kľúča so zapnutým Sign in with Apple, z Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Súkromný kľúč (.p8)",
+                  "description": "Celý obsah súboru .p8, ktorý vám Apple umožnil stiahnuť raz pre tento kľúč."
                 }
               }
             },

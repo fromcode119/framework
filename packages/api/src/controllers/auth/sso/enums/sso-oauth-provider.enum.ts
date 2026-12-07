@@ -16,6 +16,12 @@ export class SsoOauthProvider extends Enum {
   static readonly GITHUB = new SsoOauthProvider('github', 'GitHub',
     'https://github.com/login/oauth/authorize', 'https://github.com/login/oauth/access_token',
     'https://api.github.com/user', 'https://api.github.com/user/emails', 'read:user user:email');
+  /**
+   * The website side of Sign in with Apple. Apple sends the visitor back with a form POST (it does so
+   * whenever the name or email is asked for) and has no userinfo address: the identity is in the id token.
+   */
+  static readonly APPLE = new SsoOauthProvider('apple', 'Apple',
+    'https://appleid.apple.com/auth/authorize', 'https://appleid.apple.com/auth/token', '', '', 'name email');
   static readonly OPENID = new SsoOauthProvider('openid', 'OpenID Connect', '', '', '', '', 'openid email profile');
 
   /**
@@ -35,6 +41,16 @@ export class SsoOauthProvider extends Enum {
     readonly defaultScopes: string,
   ) {
     super(value);
+  }
+
+  /** Apple answers with a form POST to the callback, not a redirect with the code in the query. */
+  get returnsByPost(): boolean {
+    return this === SsoOauthProvider.APPLE;
+  }
+
+  /** Apple's authorize and token endpoints take no PKCE parameters; the signed client secret binds the exchange. */
+  get usesPkce(): boolean {
+    return this !== SsoOauthProvider.APPLE;
   }
 
   static resolve(value: unknown): SsoOauthProvider | undefined {

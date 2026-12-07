@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Prijava z Apple",
-              "description": "Prijava z Apple iz vaše aplikacije za iOS.",
+              "description": "Prijava z Apple iz vaše aplikacije za iOS in, s Services ID in ključem, na vašem spletnem mestu.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID vaše aplikacije za iOS, na primer com.example.app. Apple ga navede v vsakem žetonu za prijavo."
+                  "description": "Bundle ID vaše aplikacije za iOS, na primer com.example.app. Apple ga navede v vsakem prijavnem žetonu iz aplikacije. Prazno: brez prijave iz aplikacije."
                 },
                 "appClientIds": {
                   "label": "ID-ji odjemalcev mobilnih aplikacij",
                   "description": "En na vrstico. Prijava iz vaše aplikacije za iOS ali Android je sprejeta samo za tukaj navedene ID-je."
+                },
+                "servicesId": {
+                  "label": "Services ID (spletno mesto)",
+                  "description": "Identifikator Services ID, ki ste ga ustvarili za spletno mesto v Apple Developer, na primer com.example.web. Prazno: na spletnem mestu ni gumba „Continue with Apple“."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID vaše ekipe v Apple Developer, deset znakov, prikazan zgoraj desno v računu Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID ključa z vklopljenim Sign in with Apple, v Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Zasebni ključ (.p8)",
+                  "description": "Celotna vsebina datoteke .p8, ki vam jo je Apple dovolil prenesti enkrat za ta ključ."
                 }
               }
             },

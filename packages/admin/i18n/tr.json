@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Apple ile Giriş Yap",
-              "description": "iOS uygulamanızdan Apple ile oturum açın.",
+              "description": "iOS uygulamanızdan Apple ile giriş yapın ve, bir Services ID ve anahtarla, web sitenizde de kullanın.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "iOS uygulamanızın bundle ID'si, örneğin com.example.app. Apple bunu her oturum açma belirtecinde belirtir."
+                  "description": "iOS uygulamanızın bundle ID'si, örneğin com.example.app. Apple, uygulamadan gelen her giriş belirtecinde bunu belirtir. Boş: uygulamadan giriş yok."
                 },
                 "appClientIds": {
                   "label": "Mobil uygulama istemci kimlikleri",
                   "description": "Her satıra bir tane. iOS veya Android uygulamanızdan oturum açma yalnızca burada listelenen kimlikler için kabul edilir."
+                },
+                "servicesId": {
+                  "label": "Services ID (web sitesi)",
+                  "description": "Apple Developer'da web sitesi için oluşturduğunuz Services ID'nin tanımlayıcısı, örneğin com.example.web. Boş: sitede \"Continue with Apple\" düğmesi olmaz."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Apple Developer ekip kimliğiniz, on karakter, Apple Developer hesabının sağ üstünde görünür."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Sign in with Apple etkinleştirilmiş anahtarın kimliği, Certificates, Identifiers & Profiles, Keys bölümünde."
+                },
+                "privateKey": {
+                  "label": "Özel anahtar (.p8)",
+                  "description": "Apple'ın o anahtar için bir kez indirmenize izin verdiği .p8 dosyasının tüm içeriği."
                 }
               }
             },

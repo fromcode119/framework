@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Sisselogimine Apple'iga teie iOS-rakendusest.",
+              "description": "Apple'iga sisselogimine teie iOS-rakendusest ja, Services ID ja võtmega, teie veebisaidilt.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Teie iOS-rakenduse bundle ID, näiteks com.example.app. Apple märgib selle igasse sisselogimistõendisse."
+                  "description": "Teie iOS-rakenduse bundle ID, näiteks com.example.app. Apple märgib selle iga rakendusest tuleva sisselogimistõendi sisse. Tühi: rakendusest sisselogimist pole."
                 },
                 "appClientIds": {
                   "label": "Mobiilirakenduse kliendi ID-d",
                   "description": "Üks rea kohta. Sisselogimine teie iOS- või Android-rakendusest on lubatud ainult siin loetletud ID-dega."
+                },
+                "servicesId": {
+                  "label": "Services ID (veebisait)",
+                  "description": "Services ID tunnus, mille lõite veebisaidi jaoks Apple Developeris, näiteks com.example.web. Tühi: saidil pole nuppu „Continue with Apple“."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Teie Apple Developeri meeskonna ID, kümme märki, kuvatakse Apple Developeri konto paremas ülanurgas."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Võtme ID, millel on Sign in with Apple lubatud, asukohast Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Privaatvõti (.p8)",
+                  "description": "Kogu .p8-faili sisu, mille Apple lasi teil selle võtme jaoks ühe korra alla laadida."
                 }
               }
             },

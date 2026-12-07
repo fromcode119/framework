@@ -60,11 +60,11 @@ export class SsoIntegrationDefinition {
       fields: [...SsoIntegrationDefinition.commonOauthFields, ...extraFields],
       // The storefront's "Continue with …" button returns here; the provider refuses any redirect it
       // was not told about.
-      setupAddresses: [{
-        label: 'Redirect URI',
-        path: ApiPathUtils.versioned(ApiPathUtils.fillPath(SystemApiPaths.ALL.AUTH.SSO_CALLBACK, { provider: key })),
-        description: 'Add this address to the allowed redirect URIs of the app you created with the provider.',
-      }],
+      setupAddresses: [SsoIntegrationDefinition.redirectAddress(
+        key,
+        'Redirect URI',
+        'Add this address to the allowed redirect URIs of the app you created with the provider.',
+      )],
       normalizeConfig: SsoProviderUtils.normalizeSsoConfig,
       create: (config: Record<string, unknown>) => ({
         provider: key,
@@ -73,25 +73,64 @@ export class SsoIntegrationDefinition {
     };
   }
 
+  /** The "Redirect URI" a provider must be told about, for the storefront's "Continue with …" button. */
+  private static redirectAddress(key: string, label: string, description: string) {
+    return {
+      label,
+      path: ApiPathUtils.versioned(ApiPathUtils.fillPath(SystemApiPaths.ALL.AUTH.SSO_CALLBACK, { provider: key })),
+      description,
+    };
+  }
+
   /**
-   * Sign in with Apple, as an app does it: the app gets Apple's identity token from the device and
-   * posts it to `/auth/sso/login`. There is no redirect sign-in for Apple here, so no secret and no
-   * redirect address — only the IDs Apple writes into the token as its audience.
+   * Sign in with Apple, two ways. The iOS app gets Apple's identity token on the device and posts it to
+   * `/auth/sso/login`: that needs only the bundle ID Apple names in the token. The website's "Continue
+   * with Apple" button is a redirect sign-in: it needs a Services ID, and Apple's client secret is a token
+   * the site signs with a private key from Apple, named by the team and key IDs. Leaving the website
+   * fields empty keeps the button away.
    */
   private static readonly apple = {
     key: 'apple',
     label: 'Sign in with Apple',
-    description: 'Sign in with Apple from your iOS app.',
+    description: 'Sign in with Apple from your iOS app and, with a Services ID and key, on your website.',
     fields: [
       {
         name: 'clientId',
         label: 'Bundle ID',
         type: IntegrationConfigFieldType.TEXT,
-        required: true,
-        description: 'Your iOS app\'s bundle ID, for example com.example.app. Apple names it in every sign-in token.',
+        description: 'Your iOS app\'s bundle ID, for example com.example.app. Apple names it in every sign-in token from the app. Empty: no sign-in from an app.',
       },
       SsoIntegrationDefinition.appClientIdsField,
+      {
+        name: 'servicesId',
+        label: 'Services ID (website)',
+        type: IntegrationConfigFieldType.TEXT,
+        description: 'The identifier of the Services ID you created for the website in Apple Developer, for example com.example.web. Empty: no "Continue with Apple" button on the site.',
+      },
+      {
+        name: 'teamId',
+        label: 'Team ID',
+        type: IntegrationConfigFieldType.TEXT,
+        description: 'Your Apple Developer team ID, ten characters, shown at the top right of the Apple Developer account.',
+      },
+      {
+        name: 'keyId',
+        label: 'Key ID',
+        type: IntegrationConfigFieldType.TEXT,
+        description: 'The ID of the key with Sign in with Apple enabled, from Certificates, Identifiers & Profiles, Keys.',
+      },
+      {
+        name: 'privateKey',
+        label: 'Private key (.p8)',
+        type: IntegrationConfigFieldType.PASSWORD,
+        description: 'The whole contents of the .p8 file Apple let you download once for that key.',
+      },
     ],
+    setupAddresses: [SsoIntegrationDefinition.redirectAddress(
+      'apple',
+      'Return URL',
+      'Add this address to the Return URLs of the Services ID, and the site\'s domain to its Domains.',
+    )],
     normalizeConfig: SsoProviderUtils.normalizeSsoConfig,
     create: (config: Record<string, unknown>) => ({
       provider: 'apple',

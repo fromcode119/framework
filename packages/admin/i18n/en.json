@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Sign in with Apple from your iOS app.",
+              "description": "Sign in with Apple from your iOS app and, with a Services ID and key, on your website.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Your iOS app's bundle ID, for example com.example.app. Apple names it in every sign-in token."
+                  "description": "Your iOS app's bundle ID, for example com.example.app. Apple names it in every sign-in token from the app. Empty: no sign-in from an app."
                 },
                 "appClientIds": {
                   "label": "Mobile app client IDs",
                   "description": "One per line. Sign-in from your iOS or Android app is accepted only for the IDs listed here."
+                },
+                "servicesId": {
+                  "label": "Services ID (website)",
+                  "description": "The identifier of the Services ID you created for the website in Apple Developer, for example com.example.web. Empty: no \"Continue with Apple\" button on the site."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Your Apple Developer team ID, ten characters, shown at the top right of the Apple Developer account."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "The ID of the key with Sign in with Apple enabled, from Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Private key (.p8)",
+                  "description": "The whole contents of the .p8 file Apple let you download once for that key."
                 }
               }
             },

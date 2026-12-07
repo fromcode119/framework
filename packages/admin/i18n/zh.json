@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "通过 Apple 登录",
-              "description": "在您的 iOS 应用中通过 Apple 登录。",
+              "description": "可从您的 iOS 应用使用 Apple 登录，并通过 Services ID 和密钥在您的网站上使用。",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "您的 iOS 应用的 Bundle ID，例如 com.example.app。Apple 会在每个登录令牌中注明该 ID。"
+                  "description": "您的 iOS 应用的 Bundle ID，例如 com.example.app。Apple 会在来自应用的每个登录令牌中注明该 ID。留空：不提供从应用登录。"
                 },
                 "appClientIds": {
                   "label": "移动应用客户端 ID",
                   "description": "每行一个。仅接受此处列出的 ID 从您的 iOS 或 Android 应用登录。"
+                },
+                "servicesId": {
+                  "label": "Services ID (网站)",
+                  "description": "您在 Apple Developer 中为网站创建的 Services ID 标识符，例如 com.example.web。留空：网站上不显示“Continue with Apple”按钮。"
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "您的 Apple Developer 团队 ID，共十个字符，显示在 Apple Developer 账号的右上角。"
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "已启用 Sign in with Apple 的密钥 ID，位于 Certificates, Identifiers & Profiles 的 Keys。"
+                },
+                "privateKey": {
+                  "label": "私钥 (.p8)",
+                  "description": "Apple 允许您为该密钥下载一次的 .p8 文件的完整内容。"
                 }
               }
             },

@@ -133,7 +133,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
       <div className="fc-auth__card">
         <h1 className="fc-auth__title">{this.tr('auth.register.title', 'Create your account')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.register.subtitle', 'It only takes a moment to get started.')}</p>
-        <form onSubmit={(event) => this.handleSubmit(event)}>
+        <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {createsWorkspace ? this.renderField(this.tr('auth.register.workspaceName', 'Business or brand name'), 'text', workspaceName, (v) => this.setState({ workspaceName: v }), { autoComplete: 'organization', name: 'workspaceName' }) : null}
           {this.renderField(this.tr('auth.register.firstName', 'First name'), 'text', firstName, (v) => this.setState({ firstName: v }), { autoComplete: 'given-name', name: 'firstName' })}
@@ -141,7 +141,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
           {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password' })}
           {this.renderField(this.tr('auth.register.confirmPassword', 'Confirm password'), 'password', confirmPassword, (v) => this.setState({ confirmPassword: v }), { autoComplete: 'new-password', name: 'confirmPassword' })}
-          <button type="submit" disabled={loading} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
             {loading ? this.tr('auth.register.submitting', 'Creating account…') : this.tr('auth.register.submit', 'Create account')}
           </button>
         </form>

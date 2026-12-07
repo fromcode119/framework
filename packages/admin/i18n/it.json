@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Accedi con Apple",
-              "description": "Accesso con Apple dalla tua app iOS.",
+              "description": "Accesso con Apple dalla tua app iOS e, con un Services ID e una chiave, sul tuo sito web.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Il bundle ID della tua app iOS, ad esempio com.example.app. Apple lo indica in ogni token di accesso."
+                  "description": "Il bundle ID della tua app iOS, ad esempio com.example.app. Apple lo indica in ogni token di accesso dall'app. Vuoto: nessun accesso da un'app."
                 },
                 "appClientIds": {
                   "label": "Client ID delle app mobile",
                   "description": "Uno per riga. L'accesso dalla tua app iOS o Android è accettato solo per gli ID elencati qui."
+                },
+                "servicesId": {
+                  "label": "Services ID (sito web)",
+                  "description": "L'identificativo del Services ID che hai creato per il sito web in Apple Developer, ad esempio com.example.web. Vuoto: nessun pulsante «Continue with Apple» sul sito."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "L'ID del tuo team Apple Developer, dieci caratteri, mostrato in alto a destra nell'account Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "L'ID della chiave con Sign in with Apple abilitato, in Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Chiave privata (.p8)",
+                  "description": "L'intero contenuto del file .p8 che Apple ti ha permesso di scaricare una sola volta per quella chiave."
                 }
               }
             },

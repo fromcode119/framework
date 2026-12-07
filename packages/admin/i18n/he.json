@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "התחברות עם Apple מאפליקציית ה-iOS שלכם.",
+              "description": "כניסה עם Apple מאפליקציית ה-iOS שלכם, ובאמצעות Services ID ומפתח, גם באתר שלכם.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "ה-Bundle ID של אפליקציית ה-iOS שלכם, לדוגמה com.example.app. Apple מציינת אותו בכל אסימון התחברות."
+                  "description": "ה-Bundle ID של אפליקציית ה-iOS שלכם, לדוגמה com.example.app. Apple מציינת אותו בכל אסימון כניסה מהאפליקציה. ריק: אין כניסה מאפליקציה."
                 },
                 "appClientIds": {
                   "label": "מזהי לקוח של אפליקציות מובייל",
                   "description": "מזהה אחד בכל שורה. התחברות מאפליקציית iOS או Android מתקבלת רק עבור המזהים הרשומים כאן."
+                },
+                "servicesId": {
+                  "label": "Services ID (אתר)",
+                  "description": "המזהה של ה-Services ID שיצרתם עבור האתר ב-Apple Developer, לדוגמה com.example.web. ריק: אין כפתור „Continue with Apple“ באתר."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "מזהה הצוות שלכם ב-Apple Developer, עשרה תווים, מוצג בפינה הימנית העליונה של חשבון Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "המזהה של המפתח שבו Sign in with Apple מופעל, מתוך Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "מפתח פרטי (.p8)",
+                  "description": "כל תוכן קובץ ה-.p8 ש-Apple אפשרה לכם להוריד פעם אחת עבור המפתח הזה."
                 }
               }
             },

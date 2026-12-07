@@ -16,6 +16,18 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
   extends PluginComponent<P, S> {
   protected readonly browserState = new BrowserStateClient();
 
+  /**
+   * False until this browser has taken the form over. The form arrives as server markup first, and a
+   * submission in that window is the browser's own: it reloads the page with what was typed and
+   * signs nobody in. The submit button stays disabled until then, which also stops Enter.
+   */
+  protected ready = false;
+
+  componentDidMount(): void {
+    this.ready = true;
+    this.forceUpdate();
+  }
+
   /** Framework auth calls: login / register / forgotPassword / resetPassword / resendVerification. */
   protected get systemAuth(): any {
     return new SdkClient(this.api).getSystemAuth();

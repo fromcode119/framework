@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Idħol b'Apple mill-app iOS tiegħek.",
+              "description": "Idħol b'Apple mill-app iOS tiegħek u, b'Services ID u ċavetta, fuq il-websajt tiegħek.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Il-bundle ID tal-app iOS tiegħek, pereżempju com.example.app. Apple issemmih f'kull token tal-login."
+                  "description": "Il-bundle ID tal-app iOS tiegħek, pereżempju com.example.app. Apple isemmih f'kull token tal-idħol mill-app. Vojt: ebda idħol minn app."
                 },
                 "appClientIds": {
                   "label": "Client IDs tal-app mobbli",
                   "description": "Wieħed f'kull linja. Il-login mill-app iOS jew Android tiegħek jiġi aċċettat biss għall-IDs elenkati hawn."
+                },
+                "servicesId": {
+                  "label": "Services ID (websajt)",
+                  "description": "L-identifikatur tas-Services ID li holqt għall-websajt f'Apple Developer, pereżempju com.example.web. Vojt: ebda buttuna \"Continue with Apple\" fuq is-sit."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "L-ID tat-tim tiegħek f'Apple Developer, għaxar karattri, murija fin-naħa ta' fuq tal-lemin tal-kont ta' Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "L-ID taċ-ċavetta li fiha Sign in with Apple huwa attivat, minn Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Ċavetta privata (.p8)",
+                  "description": "Il-kontenut sħiħ tal-fajl .p8 li Apple ħallietek tniżżel darba għal dik iċ-ċavetta."
                 }
               }
             },

@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Пријава преко Apple-а",
-              "description": "Пријава преко Apple-а из ваше iOS апликације.",
+              "description": "Пријава преко Apple-а из ваше iOS апликације и, уз Services ID и кључ, на вашем сајту.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID ваше iOS апликације, на пример com.example.app. Apple га наводи у сваком токену за пријаву."
+                  "description": "Bundle ID ваше iOS апликације, на пример com.example.app. Apple га наводи у сваком токену за пријаву из апликације. Празно: нема пријаве из апликације."
                 },
                 "appClientIds": {
                   "label": "Client ID-јеви мобилних апликација",
                   "description": "Један по реду. Пријава из ваше iOS или Android апликације прихвата се само за овде наведене ID-јеве."
+                },
+                "servicesId": {
+                  "label": "Services ID (сајт)",
+                  "description": "Идентификатор Services ID-а који сте направили за сајт у Apple Developer-у, на пример com.example.web. Празно: на сајту нема дугмета „Continue with Apple“."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID вашег тима у Apple Developer-у, десет знакова, приказан горе десно у налогу Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID кључа са укљученим Sign in with Apple, у Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Приватни кључ (.p8)",
+                  "description": "Цео садржај .p8 датотеке коју вам је Apple дозволио да преузмете једном за тај кључ."
                 }
               }
             },

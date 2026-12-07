@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "iOS 앱에서 Apple로 로그인합니다.",
+              "description": "iOS 앱에서 Apple로 로그인하고, Services ID와 키를 사용해 웹사이트에서도 로그인할 수 있습니다.",
               "fields": {
                 "clientId": {
                   "label": "번들 ID",
-                  "description": "iOS 앱의 번들 ID입니다(예: com.example.app). Apple은 모든 로그인 토큰에 이 ID를 포함합니다."
+                  "description": "iOS 앱의 번들 ID입니다(예: com.example.app). Apple은 앱에서 오는 모든 로그인 토큰에 이 ID를 기재합니다. 비워 두면 앱에서의 로그인은 사용하지 않습니다."
                 },
                 "appClientIds": {
                   "label": "모바일 앱 클라이언트 ID",
                   "description": "한 줄에 하나씩 입력하세요. iOS 또는 Android 앱에서의 로그인은 여기에 나열된 ID에 대해서만 허용됩니다."
+                },
+                "servicesId": {
+                  "label": "Services ID (웹사이트)",
+                  "description": "Apple Developer에서 웹사이트용으로 만든 Services ID의 식별자입니다(예: com.example.web). 비워 두면 사이트에 \"Continue with Apple\" 버튼이 표시되지 않습니다."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Apple Developer 팀 ID로, 10자이며 Apple Developer 계정 오른쪽 위에 표시됩니다."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Sign in with Apple을 사용 설정한 키의 ID입니다. Certificates, Identifiers & Profiles의 Keys에서 확인합니다."
+                },
+                "privateKey": {
+                  "label": "개인 키(.p8)",
+                  "description": "해당 키에 대해 Apple이 한 번만 다운로드하도록 허용한 .p8 파일의 전체 내용입니다."
                 }
               }
             },
