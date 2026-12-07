@@ -116,6 +116,20 @@ describe('ThemeRenderHostPool superseded worlds', () => {
     expect([...pool.hosts.keys()]).toEqual(['v4']);
   });
 
+  it('retires a site\'s Node world once the native renderer serves it, unless another site still renders with it', async () => {
+    await render('a', 'v1');
+    await render('b', 'v1');
+    ThemeRenderHostPool.leave('a', 'v1');
+    expect(started[0].retired).toBe(false);
+    ThemeRenderHostPool.leave('b', 'v1');
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    expect(started[0].retired).toBe(true);
+    expect([...pool.hosts.keys()]).toEqual([]);
+    // A later fallback for the site boots a fresh world instead of reaching the retired one.
+    await render('a', 'v1');
+    expect(started.map((host) => [host.signature, host.retired])).toEqual([['v1', true], ['v1', false]]);
+  });
+
   it('does not boot a world that a newer request overtook before its turn', async () => {
     await render('shop', 'v1');
     const overtaken = render('shop', 'v2');

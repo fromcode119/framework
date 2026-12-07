@@ -149,6 +149,24 @@ export class ThemeRenderHostPool {
     console.info(`[frontend] SSR render host superseded for site ${siteId}: ${previous}`);
   }
 
+  /**
+   * The site is served by another renderer now (the native one). Its Node world was only the fallback for the
+   * pages it served while that renderer was not ready, so it is retired once no other site renders with it.
+   */
+  static leave(siteId: string, signature: string): void {
+    const site = siteId || ThemeRenderHostPool.STANDALONE_SITE;
+    if (ThemeRenderHostPool.siteSignatures.get(site) !== signature) return;
+    ThemeRenderHostPool.siteSignatures.delete(site);
+    ThemeRenderHostPool.wanted.delete(site);
+    if ([...ThemeRenderHostPool.siteSignatures.values()].includes(signature)) return;
+    ThemeRenderHostPool.recency = ThemeRenderHostPool.recency.filter((entry) => entry !== signature);
+    const pending = ThemeRenderHostPool.hosts.get(signature);
+    ThemeRenderHostPool.hosts.delete(signature);
+    void pending?.then((host) => host?.retire());
+    ThemeRenderIdentities.release(signature);
+    console.info(`[frontend] SSR render host retired, site ${site} is served by the native renderer: ${signature}`);
+  }
+
   private static touch(signature: string): void {
     ThemeRenderHostPool.recency = ThemeRenderHostPool.recency.filter((entry) => entry !== signature);
     ThemeRenderHostPool.recency.push(signature);
