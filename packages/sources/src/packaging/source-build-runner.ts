@@ -137,8 +137,9 @@ export class SourceBuildRunner {
       // Every successful build, manual or scheduled, offers itself to the installer. What happens
       // next is the source's own two settings; this is just the one place a build ends.
       // The package is staged under the slug its OWN manifest declares, which is not always the source's
-      // slug: a plugin renamed in its repository (`replacedBy`) keeps the source it was added under. So the
-      // artifact is looked up, installed and published by the built package's slug.
+      // slug: an extension renamed in its repository is still recorded under the source's old slug until
+      // this build ends (`followBuiltSlug`). So the artifact is looked up, installed and published by the
+      // built package's slug.
       const built = BuildSourceIdentity.parse(type, pkg.slug);
       if (BuiltPackageInstaller.readFlag(entry.installAfterBuild ?? entry.install_after_build)) {
         const identity = built;
@@ -157,7 +158,10 @@ export class SourceBuildRunner {
         await this.upsertBuildRecord(slug, type, gitUrl, branch, { last_publish: outcome });
       }
 
-      return { slug, type, success: true, version: pkg.version, fileName: pkg.fileName, changelog: changelog.join('\n') };
+      // Once the renamed package is installed, the row takes the name it now builds, so the Sources
+      // screen never lists a source under a slug that no longer exists anywhere else.
+      const rowSlug = await this.followBuiltSlug(slug, type, pkg.slug);
+      return { slug: rowSlug, type, success: true, version: pkg.version, fileName: pkg.fileName, changelog: changelog.join('\n') };
     } catch (err: any) {
       // git and npm routinely echo the remote URL and registry URLs, either of which can carry a
       // credential. This message is persisted AND rendered verbatim in the admin, so it is redacted
@@ -170,6 +174,22 @@ export class SourceBuildRunner {
       });
       return { slug, type, success: false, error: errorMsg };
     }
+  }
+
+  /**
+   * Re-keys a source to the slug its repository's manifest now declares. Left alone when the names
+   * already match, or when another source of the same kind holds that slug (two rows cannot share it).
+   * Returns the slug the row carries afterwards.
+   */
+  private async followBuiltSlug(rowSlug: string, type: ExtensionScope, builtSlug: string): Promise<string> {
+    if (!builtSlug || builtSlug === rowSlug) return rowSlug;
+    const kind = String(type.value);
+    if (await this.db.findOne(this.buildsSlug, { slug: builtSlug, type: kind })) return rowSlug;
+    const row = await this.db.findOne(this.buildsSlug, { slug: rowSlug, type: kind });
+    if (!row) return rowSlug;
+    await this.db.update(this.buildsSlug, { id: row.id }, { slug: builtSlug });
+    this.logger.info(`Source ${kind}/${rowSlug} now builds "${builtSlug}"; the source is renamed to match.`);
+    return builtSlug;
   }
 
   /**
