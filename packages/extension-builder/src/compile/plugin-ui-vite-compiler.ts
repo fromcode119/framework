@@ -80,6 +80,10 @@ export class PluginUiViteCompiler {
    * The server twin of the storefront bundle. Additive and non-fatal, exactly as in build-plugins.sh:
    * a plugin whose storefront code is not Node-importable simply has no server bundle and its surfaces
    * render client-side as before, so a failure here must not fail the plugin's build.
+   *
+   * Non-fatal is not silent: the build says which plugin went without a server bundle and why. A
+   * swallowed failure here once looked like a successful build while the storefront quietly stopped
+   * server-rendering the plugin.
    */
   private async buildSsrBundle(
     viteDir: string,
@@ -97,8 +101,9 @@ export class PluginUiViteCompiler {
         PLUGIN_SLUG: slug,
         PLUGIN_SSR_OUT_DIR: ssrOutDir,
       });
-    } catch {
-      // Intentionally swallowed — see the doc comment above.
+    } catch (error: unknown) {
+      const reason = error instanceof Error ? error.message : String(error);
+      process.stderr.write(`${slug}: built without a server bundle (ui-ssr), so the storefront renders it in the browser only: ${reason}\n`);
     }
   }
 
