@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.724] - 2026-12-07
+
+### Fixed
+
+- new sites keep their host roles; a site sees only its own plugins' capabilities ([#1823](https://github.com/fromcode119/framework/pull/1823))
+- **extension-builder**: name the plugin and the reason when its server bundle is not built ([#1822](https://github.com/fromcode119/framework/pull/1822))
+
 ## [0.2.723] - 2026-12-06
 
 _No user-facing changes._
