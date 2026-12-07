@@ -1,6 +1,7 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantKind } from '@core/tenant/tenant-kind';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
+import { TenantHostPlugins } from '@core/tenant/tenant-host-plugins';
 import { TenantVisibility } from '@core/enums/tenant-visibility.enum';
 import { TenantEnvironment } from '@core/enums/tenant-environment.enum';
 import { ApiVersionUtils } from '@core/api-version';
@@ -41,6 +42,13 @@ export class TenantIdentity {
      */
     readonly hostRoles: Record<string, string>,
     /**
+     * The extension an api host answers at its root. Host -> plugin slug.
+     *
+     * Only hosts this tenant has whose DECLARED role is the api: a binding on any other host would
+     * read as a choice and do nothing.
+     */
+    readonly hostPlugins: Record<string, string>,
+    /**
      * Where this tenant's console answers on its own storefront hosts (`/admin`, `/team/console`), or
      * `''` for nowhere: the console is then reached only on the hosts whose role says so.
      */
@@ -61,7 +69,7 @@ export class TenantIdentity {
     return id;
   }
 
-  static from(input: { id?: unknown; slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; kind?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; consolePath?: unknown }): TenantIdentity {
+  static from(input: { id?: unknown; slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; kind?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): TenantIdentity {
     const slug = CoercionUtils.toKey(input.slug);
     if (!TenantIdentity.SLUG.test(slug)) {
       throw new Error(`Tenant slug "${slug}" must be lowercase letters, digits and dashes, starting with a letter or digit.`);
@@ -92,10 +100,11 @@ export class TenantIdentity {
     const environment = TenantEnvironment.find(input.environment) ?? TenantEnvironment.PRODUCTION;
     const appearance = TenantIdentity.appearanceFor(kind, input.appearance);
     const hostRoles = TenantIdentity.rolesFor([primaryHost, ...aliases], input.hostRoles);
+    const hostPlugins = TenantIdentity.pluginsFor(hostRoles, input.hostPlugins);
     const consolePath = TenantIdentity.consolePathFor(input.consolePath);
     // A workspace's hosts already ARE its console; a path on them would name nothing.
     if (consolePath && kind.isWorkspace) throw new Error('A workspace is served as a console on its own hosts, so it takes no console path.');
-    return new TenantIdentity(id, slug, primaryHost, aliases, state, kind, visibility, environment, appearance, hostRoles, consolePath);
+    return new TenantIdentity(id, slug, primaryHost, aliases, state, kind, visibility, environment, appearance, hostRoles, hostPlugins, consolePath);
   }
 
   /**
@@ -148,6 +157,23 @@ export class TenantIdentity {
     }
 
     return roles;
+  }
+
+  /**
+   * The extension bound to each api host, kept to hosts that are still the tenant's AND still declared
+   * as the api. Dropped otherwise, for the reason `rolesFor` drops a role: an entry for a removed host
+   * would come back to life the day that name is re-added, and one on a non-api host would describe a
+   * binding nothing honours.
+   */
+  private static pluginsFor(hostRoles: Record<string, string>, value: unknown): Record<string, string> {
+    const bound = TenantHostPlugins.parse(value);
+    const plugins: Record<string, string> = {};
+
+    for (const [host, slug] of Object.entries(bound)) {
+      if (hostRoles[host] === String(TenantHostRole.API.value)) plugins[host] = slug;
+    }
+
+    return plugins;
   }
 
   private static roleObject(value: unknown): Record<string, unknown> {

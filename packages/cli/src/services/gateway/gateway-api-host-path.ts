@@ -1,4 +1,4 @@
-import { ApiVersionUtils, ExtensionShortPaths, GatewayTarget, RequestSurfaceUtils, TenantRouteMap } from '@fromcode119/core';
+import { ApiPathUtils, ApiVersionUtils, ExtensionShortPaths, GatewayTarget, RequestSurfaceUtils, TenantRouteMap } from '@fromcode119/core';
 
 /**
  * A host DECLARED to be the api serves the api at its root.
@@ -13,6 +13,10 @@ import { ApiVersionUtils, ExtensionShortPaths, GatewayTarget, RequestSurfaceUtil
  * that already names the api — the base path itself, the public uploads, extension assets — passes
  * unchanged, so every client that calls `api.example.com/api/...` today keeps working.
  *
+ * An api host the operator bound to ONE extension (Sites -> site -> "What each host serves") answers
+ * that extension at its root: `api.product.com/tasks/1` reaches the api as `/api/plugins/<slug>/tasks/1`.
+ * The paths that already name the api still pass unchanged, so `api.product.com/api/...` keeps working.
+ *
  * On ANY routed host, a short address an extension claims (`/r/<code>`, see ExtensionShortPaths) becomes
  * that extension's own api path, which every host hands to the api — with the Host unchanged, so the api
  * resolves the same site the long address would.
@@ -22,8 +26,17 @@ export class GatewayApiHostPath {
     if (!map || map.setup) return url;
     const short = map.resolve(host) ? ExtensionShortPaths.upstream(map.shortPaths, url) : null;
     if (short) return short;
-    if (map.resolve(host)?.target.value !== GatewayTarget.API.value) return url;
+    const route = map.resolve(host);
+    if (route?.target.value !== GatewayTarget.API.value) return url;
     if (RequestSurfaceUtils.isApiPathOnAppHost(url)) return url;
+    if (route.rootPlugin) return GatewayApiHostPath.boundUpstream(route.rootPlugin, url);
     return `${ApiVersionUtils.API_BASE_PATH}${url.startsWith('/') ? url : `/${url}`}`;
+  }
+
+  /** The bound extension's own api path for `url`, with the query string carried over untouched. */
+  private static boundUpstream(slug: string, url: string): string {
+    const match = /^([^?#]*)(\?.*)?$/.exec(url);
+    const path = match?.[1] ?? '';
+    return `${ApiPathUtils.pluginPath(slug, path)}${match?.[2] ?? ''}`;
   }
 }

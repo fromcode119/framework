@@ -86,3 +86,28 @@ describe('SiteFormValues — saving what each host serves', () => {
     expect(payload.hostAliases).toEqual(['api.shop.example.com', 'backend.shop.example.com']);
   });
 });
+
+describe('SiteFormValues — the extension an api host answers at its root', () => {
+  const site = (): SiteFormValues => SiteFormValues.empty().with({
+    slug: 'shop',
+    id: 'shop',
+    primaryHost: 'shop.example.com',
+    hostAliases: 'api.shop.example.com, www.shop.example.com',
+    hostRoles: { 'api.shop.example.com': 'api' },
+    hostPlugins: { 'api.shop.example.com': 'tasks' },
+  });
+
+  it('sends the binding on update and on create', () => {
+    expect(site().toUpdatePayload().hostPlugins).toEqual({ 'api.shop.example.com': 'tasks' });
+    expect(site().toCreatePayload().hostPlugins).toEqual({ 'api.shop.example.com': 'tasks' });
+  });
+
+  it('sends an empty map once unbound, so the server clears it', () => {
+    expect(site().with({ hostPlugins: {} }).toUpdatePayload().hostPlugins).toEqual({});
+  });
+
+  it('drops a binding whose host stopped being the api or was removed', () => {
+    expect(site().with({ hostRoles: {} }).toUpdatePayload().hostPlugins).toEqual({});
+    expect(site().with({ hostAliases: 'www.shop.example.com' }).toUpdatePayload().hostPlugins).toEqual({});
+  });
+});

@@ -29,6 +29,8 @@ export class SiteFormValues {
     readonly signupPreset: string = '',
     /** Site only: the domain those workspaces are addressed under (`<name>.<domain>`). */
     readonly signupDomain: string = '',
+    /** Host -> the extension slug an api host answers at its root. Absent means the api itself. */
+    readonly hostPlugins: Record<string, string> = {},
   ) {}
 
   static empty(): SiteFormValues {
@@ -41,7 +43,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins);
   }
 
   get isWorkspace(): boolean {
@@ -68,6 +70,7 @@ export class SiteFormValues {
       patch.consolePath ?? this.consolePath,
       patch.signupPreset ?? this.signupPreset,
       patch.signupDomain ?? this.signupDomain,
+      patch.hostPlugins ?? this.hostPlugins,
     );
   }
 
@@ -76,6 +79,18 @@ export class SiteFormValues {
     const hosts = new Set([this.primaryHost.trim().toLowerCase(), ...this.aliasList.map((h) => h.toLowerCase())]);
     return Object.fromEntries(
       Object.entries(this.hostRoles).filter(([host]) => hosts.has(host.toLowerCase())),
+    );
+  }
+
+  /**
+   * The extension bound to each api host, narrowed to hosts still in the form whose chosen role is the
+   * api: a binding left behind by a removed host, or by a host switched to another role, would describe
+   * nothing and spring back to life the day the name or the role came back.
+   */
+  get declaredPlugins(): Record<string, string> {
+    const roles = this.declaredRoles;
+    return Object.fromEntries(
+      Object.entries(this.hostPlugins).filter(([host, slug]) => slug && roles[host.toLowerCase()] === 'api'),
     );
   }
 
@@ -90,6 +105,7 @@ export class SiteFormValues {
       // What each host serves is picked on the New site form too; without this a host set to redirect
       // (www -> the primary host) was created serving the storefront instead.
       hostRoles: this.declaredRoles,
+      hostPlugins: this.declaredPlugins,
       adminEmail: this.adminEmail.trim() || undefined, theme: this.isWorkspace ? undefined : (this.theme || undefined), plugins: this.plugins,
       kind: this.kind, visibility: this.visibility, environment: this.environment, appearance: this.isWorkspace ? this.appearance : undefined, preset: this.isWorkspace && this.preset ? this.preset : undefined,
       consolePath: this.isWorkspace ? undefined : (this.consolePath.trim() || undefined),
@@ -105,6 +121,9 @@ export class SiteFormValues {
       // Only roles for hosts that still exist: a role left behind by a removed host would describe
       // nothing, and would spring back to life the day somebody re-used that name.
       hostRoles: this.declaredRoles,
+      // Always sent, `{}` included: an absent field means UNCHANGED on the server, so unbinding every
+      // host has to be expressible.
+      hostPlugins: this.declaredPlugins,
       state: this.state,
       visibility: this.visibility,
       environment: this.environment,

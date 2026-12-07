@@ -230,13 +230,7 @@ export class SiteForm extends PureReactor {
             ]}
           />
         </div>
-        <SiteHostRoles
-          hosts={[values.primaryHost, ...values.aliasList]}
-          primaryHost={values.primaryHost}
-          roles={values.hostRoles}
-          isWorkspace={values.isWorkspace}
-          onChange={(hostRoles: Record<string, string>) => this.emit({ hostRoles })}
-        />
+        <SiteHostRoles values={values} inventory={inventory} onChange={this.emit} />
         {values.isWorkspace ? null : <SiteConsolePathField values={values} onChange={this.emit} />}
         {this.isNew ? null : (
           /* The id is the row-level-security discriminator stamped into every row this site owns, so it

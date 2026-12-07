@@ -1,4 +1,5 @@
 import { GatewayTarget } from '@core/tenant/gateway-target';
+import { TenantHostPlugins } from '@core/tenant/tenant-host-plugins';
 
 /** One host the gateway knows, and the app it belongs to. */
 export class TenantRoute {
@@ -6,11 +7,13 @@ export class TenantRoute {
    * @param consolePath where this host also answers with its tenant's console (`/admin`), `''` for
    *   nowhere. Only a storefront host carries one: an admin host IS the console already.
    * @param redirectHost the host every request on this one is sent to instead, `''` to serve it.
+   * @param rootPlugin the slug of the one extension this host answers at its root, `''` for none. Only an
+   *   api host carries one: the gateway puts `/api/plugins/<slug>` in front of the request path.
    */
-  constructor(readonly host: string, readonly target: GatewayTarget, readonly tenantId: string | null, readonly consolePath = '', readonly redirectHost = '') {}
+  constructor(readonly host: string, readonly target: GatewayTarget, readonly tenantId: string | null, readonly consolePath = '', readonly redirectHost = '', readonly rootPlugin = '') {}
 
   toJSON(): Record<string, unknown> {
-    return { host: this.host, target: this.target.value, tenantId: this.tenantId, consolePath: this.consolePath, redirectHost: this.redirectHost };
+    return { host: this.host, target: this.target.value, tenantId: this.tenantId, consolePath: this.consolePath, redirectHost: this.redirectHost, rootPlugin: this.rootPlugin };
   }
 
   static from(raw: unknown): TenantRoute | null {
@@ -20,7 +23,8 @@ export class TenantRoute {
     if (!host || !target) return null;
     const consolePath = target === GatewayTarget.FRONTEND ? String(input.consolePath ?? '').trim() : '';
     const redirectHost = String(input.redirectHost ?? '').trim().toLowerCase();
-    return new TenantRoute(host, target, input.tenantId ? String(input.tenantId) : null, consolePath, redirectHost === host ? '' : redirectHost);
+    const rootPlugin = target === GatewayTarget.API && TenantHostPlugins.isSlug(input.rootPlugin) ? String(input.rootPlugin).trim() : '';
+    return new TenantRoute(host, target, input.tenantId ? String(input.tenantId) : null, consolePath, redirectHost === host ? '' : redirectHost, rootPlugin);
   }
 
   /**

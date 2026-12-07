@@ -35,6 +35,8 @@ export class SiteRecord {
     readonly consolePath: string,
     /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>`. Both blank: off. */
     readonly signupWorkspace: { preset: string; domain: string } = { preset: '', domain: '' },
+    /** Host -> the extension that api host answers at its root, where the operator bound one. */
+    readonly hostPlugins: Record<string, string> = {},
   ) {}
 
   get isWorkspace(): boolean {
@@ -97,10 +99,11 @@ export class SiteRecord {
         preset: CoercionUtils.toString(input.signupWorkspace?.preset),
         domain: CoercionUtils.toString(input.signupWorkspace?.domain),
       },
+      SiteRecord.roles(input.hostPlugins),
     );
   }
 
-  /** Host -> role, as the api sends it. Anything that is not a plain object reads as "none declared". */
+  /** Host -> role (or -> extension slug), as the api sends it. Anything that is not a plain object reads as "none declared". */
   private static roles(value: unknown): Record<string, string> {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
     return Object.fromEntries(
