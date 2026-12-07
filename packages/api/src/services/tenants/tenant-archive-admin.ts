@@ -9,7 +9,7 @@ import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
-import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdRenamer, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
+import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
 
 /**
  * Moving a whole SITE: exporting it to an archive, previewing an import, executing one, adopting a
@@ -51,27 +51,6 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     await this.record('tenant.delete', tenant.slug, actor, { id: tenant.id, archive: path.basename(exported.archivePath), ...outcome });
     await this.gateway.notify();
     return { archive: path.basename(exported.archivePath), ...outcome };
-  }
-
-  /**
-   * Gives a site a new id. An export is written first, as for a deletion: the archive is what "undo"
-   * means if anything outside the database refers to the old id. The typed slug is the confirmation.
-   */
-  async changeId(id: string, newIdInput: string, confirmSlug: string, actor: Record<string, unknown>): Promise<{ id: string; archive: string; rows: Record<string, number>; directories: string[]; sales: number }> {
-    SiteSupport.assert();
-    const tenant = await this.requireTenant(id);
-    if (CoercionUtils.toString(confirmSlug) !== tenant.slug) {
-      throw new Error(`Type the site's slug ("${tenant.slug}") to confirm changing its id.`);
-    }
-    const newId = TenantIdentity.id(newIdInput);
-    if (newId === tenant.id) throw new Error(`The site's id is already "${newId}".`);
-    if (await this.registry.get(newId)) throw new Error(`A site with the id "${newId}" already exists.`);
-    const exported = await this.writeArchive(tenant);
-    const outcome = await new TenantIdRenamer(this.db, this.uploadsDir).rename(tenant.id, newId);
-    this.registry.forgetRenamed(tenant.id, newId);
-    await this.record('tenant.change-id', tenant.slug, actor, { from: tenant.id, to: newId, archive: path.basename(exported.archivePath), ...outcome });
-    await this.gateway.notify();
-    return { id: newId, archive: path.basename(exported.archivePath), ...outcome };
   }
 
   async previewImport(archivePath: string, identityInput: Record<string, unknown>): Promise<TenantImportPlan> {

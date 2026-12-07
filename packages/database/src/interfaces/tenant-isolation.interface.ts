@@ -126,4 +126,15 @@ export interface ITenantIsolation {
 
   /** Assigns those rows to `tenantId`. Never invents one — the caller names the tenant. */
   assignUnassigned(table: string, tenantId: string): Promise<number>;
+
+  /**
+   * Runs `write` while the owner may move rows of `table` from one site to another, for giving a site a
+   * new id. FORCE is lifted only when it is in place and the role does not bypass row security anyway,
+   * and put back afterwards. Meant to run inside the caller's transaction, so no other connection ever
+   * sees it lifted and a failure rolls the lift back with everything else.
+   */
+  writeAcrossSites<T>(table: string, write: () => Promise<T>): Promise<T>;
+
+  /** Every table of the current schema with a column of one of these names — where a site id may be kept. */
+  columnsNamed(names: string[]): Promise<Array<{ table: string; column: string }>>;
 }

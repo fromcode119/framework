@@ -149,6 +149,23 @@ export class PostgresTenantIsolation implements ITenantIsolation {
     }
   }
 
+  async writeAcrossSites<T>(table: string, write: () => Promise<T>): Promise<T> {
+    const forced = await this.run(TenantOwnershipSql.forcedForCurrentRoleStatement(table));
+    const lift = forced?.[0]?.forced === true || forced?.[0]?.forced === 't';
+    const { relax, restore } = TenantOwnershipSql.distinctOwnerStatements(table);
+    if (lift) await this.run(relax);
+    const result = await write();
+    // Not in a `finally`: after a failed write the transaction is aborted and refuses the restore,
+    // and its rollback undoes the lift anyway.
+    if (lift) await this.run(restore);
+    return result;
+  }
+
+  async columnsNamed(names: string[]): Promise<Array<{ table: string; column: string }>> {
+    const rows = await this.run(TenantOwnershipSql.columnsNamedStatement(), [names]);
+    return (rows ?? []).map((row: any) => ({ table: String(row.table), column: String(row.column) }));
+  }
+
   async countUnassigned(table: string): Promise<number> {
     const rows = await this.run(TenantIsolationSql.unassignedCountStatement(table));
     return Number(rows?.[0]?.unassigned ?? 0);

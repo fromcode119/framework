@@ -1,8 +1,6 @@
 /**
- * The auth router's own segments — login, session, SSO, password and email-change flows.
- *
- * The largest single group by far, and the one with the most rules written into its comments, so it
- * gets its own file. Reached as `RouteConstants.SEGMENTS.*` exactly as before.
+ * The auth router's own segments (login, session, SSO, password, email change): the largest group, with
+ * the most rules written into its comments, so it gets its own file. Reached as `RouteConstants.SEGMENTS.*`.
  */
 export class RouteAuthSegments {
   static readonly ALL = {
@@ -177,7 +175,6 @@ export class RouteAuthSegments {
   GEO_UPDATE: '/update',
   TENANTS_ID: '/:id',
   TENANTS_ID_EXPORT: '/:id/export',
-  /** Give a site a new id (its primary key and every row's `tenant_id`). */
   TENANTS_ID_CHANGE_ID: '/:id/change-id',
   TENANTS_ID_PAGES: '/:id/pages',
   TENANTS_ID_MEMBERS_LIST: '/:id/members',
