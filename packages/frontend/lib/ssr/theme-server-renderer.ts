@@ -115,7 +115,10 @@ export class ThemeServerRenderer {
       : null;
     if (native && renderer === SystemConstants.SSR_RENDERER_NATIVE) {
       const markup = await timing.measure('themeNative', native());
-      if (markup) return markup;
+      if (markup) {
+        ThemeRenderHostPool.leave(siteId, generation.signature);
+        return markup;
+      }
     }
     const markup = await ThemeServerRenderer.renderInNode({ generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing });
     if (native && markup && renderer === SystemConstants.SSR_RENDERER_COMPARE) ProgramRenderCheck.compare(markup, native(), requestPath);
