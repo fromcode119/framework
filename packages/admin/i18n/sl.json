@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Ali se lastni naslovi platforme pojavijo v iskalnikih.",
       "frontendAuthCardDescription": "Kako se obiskovalci prijavijo in registrirajo na spletnem mestu in v aplikaciji.",
       "signUpEmailCardDescription": "E-poštno sporočilo, s katerim nov račun potrdi naslov.",
-      "usageReportCardDescription": "Poročilo o uporabi po e-pošti in kam gre."
+      "usageReportCardDescription": "Poročilo o uporabi po e-pošti in kam gre.",
+      "serverRendering": "Upodabljanje na strežniku",
+      "serverRenderingCardDescription": "Kako se strani tega spletnega mesta zgradijo na strežniku, preden pridejo do brskalnika.",
+      "serverRenderer": "Upodabljalnik",
+      "serverRendererDescription": "Node zgradi vsako stran, kot doslej. Primerjava obdrži Node in preverja izvorni upodabljalnik glede nanj, v dnevniku trgovine. Izvorni postreže stran izvornega upodabljalnika, Nodovo pa, kadar ta ne more.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, primerjan z izvornim (lyite.js)",
+      "serverRendererNative": "Izvorni (lyite.js), z Node kot rezervo"
     },
     "appearance": {
       "appearance": "Videz",

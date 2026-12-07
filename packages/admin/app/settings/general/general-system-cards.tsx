@@ -17,6 +17,7 @@ import { TimeFormat, TimeFormatUtils } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 import { GeneralSignInCard } from '@/app/settings/general/general-sign-in-card';
+import { GeneralServerRenderingCard } from '@/app/settings/general/general-server-rendering-card';
 
 export class GeneralSystemCards extends PureReactor {
   /** Which of these belong to the PLATFORM — asked of the server, never listed here. */
@@ -243,6 +244,8 @@ export class GeneralSystemCards extends PureReactor {
         )}
 
         {this.renderSiteCard()}
+
+        <GeneralServerRenderingCard platformLocks={this.platformLocks} settings={settings} setSettings={this.setSettings} theme={theme} />
 
         {this.shown('admin_search_indexing') && (
           <Card title={AdminI18n.t('settings.general.searchEngines')} description={AdminI18n.t('settings.general.searchEnginesCardDescription')}>

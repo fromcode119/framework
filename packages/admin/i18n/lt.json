@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Ar pačios platformos adresai rodomi paieškos sistemose.",
       "frontendAuthCardDescription": "Kaip lankytojai prisijungia ir registruojasi svetainėje ir programėlėje.",
       "signUpEmailCardDescription": "El. laiškas, kuriuo nauja paskyra patvirtina adresą.",
-      "usageReportCardDescription": "Naudojimo ataskaita el. paštu ir kur ji siunčiama."
+      "usageReportCardDescription": "Naudojimo ataskaita el. paštu ir kur ji siunčiama.",
+      "serverRendering": "Atvaizdavimas serveryje",
+      "serverRenderingCardDescription": "Kaip šios svetainės puslapiai sukuriami serveryje, prieš jiems pasiekiant naršyklę.",
+      "serverRenderer": "Atvaizdavimo variklis",
+      "serverRendererDescription": "Node sukuria kiekvieną puslapį, kaip iki šiol. Palyginimas palieka Node ir parduotuvės žurnale tikrina pagal jį vietinį variklį. Vietinis pateikia vietinio variklio puslapį, o Node puslapį tada, kai jis negali.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, lyginamas su vietiniu (lyite.js)",
+      "serverRendererNative": "Vietinis (lyite.js), su Node atsargai"
     },
     "appearance": {
       "appearance": "Išvaizda",

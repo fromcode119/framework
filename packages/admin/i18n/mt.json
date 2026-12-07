@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Jekk l-indirizzi tal-pjattaforma nnifisha jidhrux fil-magni tat-tiftix.",
       "frontendAuthCardDescription": "Kif il-viżitaturi jidħlu u jirreġistraw fis-sit u fl-app.",
       "signUpEmailCardDescription": "L-email li kont ġdid jirċievi biex jikkonferma l-indirizz tiegħu.",
-      "usageReportCardDescription": "Ir-rapport tal-użu bl-email, u fejn imur."
+      "usageReportCardDescription": "Ir-rapport tal-użu bl-email, u fejn imur.",
+      "serverRendering": "Rendering fuq is-server",
+      "serverRenderingCardDescription": "Kif il-paġni ta' dan is-sit jinbnew fuq is-server qabel ma jaslu fil-browser.",
+      "serverRenderer": "Renderer",
+      "serverRendererDescription": "Node jibni kull paġna, bħal qabel. Qabbel iżomm Node u jiċċekkja r-renderer nattiv kontrih, fil-log tal-ħanut. Nattiv iservi l-paġna tar-renderer nattiv, u dik ta' Node kull meta ma jistax.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, imqabbel man-nattiv (lyite.js)",
+      "serverRendererNative": "Nattiv (lyite.js), b'Node bħala riżerva"
     },
     "appearance": {
       "appearance": "Dehra",

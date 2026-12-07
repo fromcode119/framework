@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Nëse adresat e vetë platformës shfaqen në motorët e kërkimit.",
       "frontendAuthCardDescription": "Si hyjnë dhe regjistrohen vizitorët në faqe dhe në aplikacion.",
       "signUpEmailCardDescription": "Emaili me të cilin një llogari e re konfirmon adresën.",
-      "usageReportCardDescription": "Raporti i përdorimit me email dhe ku shkon."
+      "usageReportCardDescription": "Raporti i përdorimit me email dhe ku shkon.",
+      "serverRendering": "Paraqitja në server",
+      "serverRenderingCardDescription": "Si ndërtohen faqet e kësaj faqeje interneti në server para se të arrijnë në shfletues.",
+      "serverRenderer": "Paraqitësi",
+      "serverRendererDescription": "Node ndërton çdo faqe, si më parë. Krahasimi e mban Node-in dhe kontrollon paraqitësin vendas kundrejt tij, në regjistrin e dyqanit. Vendas shërben faqen e paraqitësit vendas, dhe atë të Node-it sa herë që ai nuk mundet.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, krahasuar me vendasin (lyite.js)",
+      "serverRendererNative": "Vendas (lyite.js), me Node si rezervë"
     },
     "appearance": {
       "appearance": "Pamja",

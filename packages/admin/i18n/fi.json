@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Näkyvätkö alustan omat osoitteet hakukoneissa.",
       "frontendAuthCardDescription": "Miten kävijät kirjautuvat ja rekisteröityvät sivustolla ja sovelluksessa.",
       "signUpEmailCardDescription": "Sähköposti, jolla uusi tili vahvistaa osoitteensa.",
-      "usageReportCardDescription": "Sähköpostilla lähetettävä käyttöraportti ja sen vastaanottaja."
+      "usageReportCardDescription": "Sähköpostilla lähetettävä käyttöraportti ja sen vastaanottaja.",
+      "serverRendering": "Palvelinpuolen renderöinti",
+      "serverRenderingCardDescription": "Miten tämän sivuston sivut rakennetaan palvelimella ennen kuin ne saapuvat selaimeen.",
+      "serverRenderer": "Renderöijä",
+      "serverRendererDescription": "Node rakentaa jokaisen sivun kuten ennenkin. Vertailu pitää Noden ja tarkistaa natiivin renderöijän sitä vasten kaupan lokissa. Natiivi tarjoaa natiivin renderöijän sivun ja Noden sivun aina, kun se ei pysty.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, verrattuna natiiviin (lyite.js)",
+      "serverRendererNative": "Natiivi (lyite.js), Node varalla"
     },
     "appearance": {
       "appearance": "Ulkoasu",

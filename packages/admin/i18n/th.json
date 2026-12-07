@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "ที่อยู่ของแพลตฟอร์มเองแสดงในเครื่องมือค้นหาหรือไม่",
       "frontendAuthCardDescription": "ผู้เยี่ยมชมเข้าสู่ระบบและสมัครสมาชิกบนเว็บไซต์และในแอปอย่างไร",
       "signUpEmailCardDescription": "อีเมลที่บัญชีใหม่ได้รับเพื่อยืนยันที่อยู่",
-      "usageReportCardDescription": "รายงานการใช้งานที่ส่งทางอีเมล และส่งไปที่ใด"
+      "usageReportCardDescription": "รายงานการใช้งานที่ส่งทางอีเมล และส่งไปที่ใด",
+      "serverRendering": "การเรนเดอร์บนเซิร์ฟเวอร์",
+      "serverRenderingCardDescription": "วิธีที่หน้าของไซต์นี้ถูกสร้างบนเซิร์ฟเวอร์ก่อนไปถึงเบราว์เซอร์",
+      "serverRenderer": "ตัวเรนเดอร์",
+      "serverRendererDescription": "Node สร้างทุกหน้าเหมือนเดิม เปรียบเทียบยังใช้ Node และตรวจตัวเรนเดอร์เนทีฟเทียบกับมันในบันทึกของหน้าร้าน เนทีฟให้หน้าจากตัวเรนเดอร์เนทีฟ และของ Node เมื่อทำไม่ได้",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node เปรียบเทียบกับเนทีฟ (lyite.js)",
+      "serverRendererNative": "เนทีฟ (lyite.js) โดยมี Node สำรอง"
     },
     "appearance": {
       "appearance": "รูปลักษณ์",

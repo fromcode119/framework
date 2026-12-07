@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Sama ada alamat platform sendiri muncul dalam enjin carian.",
       "frontendAuthCardDescription": "Cara pelawat log masuk dan mendaftar di tapak dan dalam aplikasi.",
       "signUpEmailCardDescription": "E-mel yang diterima akaun baharu untuk mengesahkan alamatnya.",
-      "usageReportCardDescription": "Laporan penggunaan yang dihantar melalui e-mel, dan destinasinya."
+      "usageReportCardDescription": "Laporan penggunaan yang dihantar melalui e-mel, dan destinasinya.",
+      "serverRendering": "Pemaparan di pelayan",
+      "serverRenderingCardDescription": "Cara halaman tapak ini dibina di pelayan sebelum sampai ke pelayar.",
+      "serverRenderer": "Pemapar",
+      "serverRendererDescription": "Node membina setiap halaman, seperti sebelum ini. Banding mengekalkan Node dan menyemak pemapar asli terhadapnya, dalam log kedai. Asli menyajikan halaman pemapar asli, dan halaman Node setiap kali ia tidak dapat.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, dibandingkan dengan asli (lyite.js)",
+      "serverRendererNative": "Asli (lyite.js), dengan Node sebagai sandaran"
     },
     "appearance": {
       "appearance": "Penampilan",

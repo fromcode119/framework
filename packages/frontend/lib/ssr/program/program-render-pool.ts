@@ -1,0 +1,102 @@
+import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
+import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
+import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
+import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
+import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
+
+/**
+ * The resident native program hosts, one per generation, least-recently-used above the operator's cap:
+ * the same residency rule as the template and Node render hosts.
+ *
+ * A request never waits for a translation or a start. Until the generation's host answers, the page renders
+ * in the Node world and the translation and start run beside it.
+ */
+export class ProgramRenderPool {
+  private static readonly hosts = new Map<string, Promise<ProgramRenderHost | null>>();
+  private static readonly ready = new Map<string, ProgramRenderHost>();
+  /** When a generation's last translation or start failed; the next attempt waits `RETRY_AFTER_MS` from it. */
+  private static readonly failedAt = new Map<string, number>();
+  private static readonly RETRY_AFTER_MS = 60_000;
+  private static recency: string[] = [];
+
+  /** The page as the native renderer draws it, or null when it cannot yet (or failed). */
+  static async render(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest }): Promise<ThemeSsrMarkup | null> {
+    const key = args.generation.token;
+    ProgramRenderPool.touch(key);
+    ProgramRenderPool.evictAbove(args.settings.generationCap, key);
+    const host = ProgramRenderPool.ready.get(key);
+    if (!host?.isAlive) {
+      ProgramRenderPool.ensureStarting(key, args, host ?? null);
+      return null;
+    }
+    const parts = await host.render(args.request);
+    return parts ? ThemeSsrMarkup.fromParts(parts) : null;
+  }
+
+  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string }, dead: ProgramRenderHost | null): void {
+    if (dead) {
+      ProgramRenderPool.ready.delete(key);
+      ProgramRenderPool.hosts.delete(key);
+      dead.stop();
+    }
+    if (ProgramRenderPool.hosts.has(key)) return;
+    if (Date.now() - (ProgramRenderPool.failedAt.get(key) ?? 0) < ProgramRenderPool.RETRY_AFTER_MS) return;
+    const pending: Promise<ProgramRenderHost | null> = ProgramRenderPool.start(args).then((host) => {
+      const current = ProgramRenderPool.hosts.get(key) === pending;
+      if (host?.isAlive) {
+        ProgramRenderPool.failedAt.delete(key);
+        if (current) ProgramRenderPool.ready.set(key, host);
+        else host.stop();
+        return current ? host : null;
+      }
+      ProgramRenderPool.failedAt.set(key, Date.now());
+      if (current) ProgramRenderPool.hosts.delete(key);
+      if (host) ProgramRenderPool.releaseAfter(args.generation, host);
+      return null;
+    });
+    ProgramRenderPool.hosts.set(key, pending);
+  }
+
+  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string }): Promise<ProgramRenderHost | null> {
+    const program = await ProgramTranslation.programFor(args.generation, args.frontendDir, ThemeWorldBuilder.pluginsWithServerBundle());
+    if (!program) return null;
+    const host = new ProgramRenderHost(args.generation, args.settings, args.frontendDir);
+    try {
+      if (await host.start(program)) return host;
+    } catch (error) {
+      console.warn(`[frontend] program host for ${args.generation.signature} could not start: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    host.stop();
+    return host;
+  }
+
+  /** The generation's uid goes back to the range only once its process is gone and no host took it over. */
+  private static releaseAfter(generation: ThemeSsrGeneration, host: ProgramRenderHost): void {
+    void host.exited.then(() => {
+      if (!ProgramRenderPool.hosts.has(generation.token)) ThemeRenderIdentities.release(`program:${generation.signature}`);
+    });
+  }
+
+  private static touch(key: string): void {
+    ProgramRenderPool.recency = [...ProgramRenderPool.recency.filter((entry) => entry !== key), key];
+  }
+
+  private static evictAbove(cap: number, keep: string): void {
+    while (ProgramRenderPool.recency.length > cap) {
+      const victim = ProgramRenderPool.recency.find((entry) => entry !== keep);
+      if (!victim) return;
+      ProgramRenderPool.recency = ProgramRenderPool.recency.filter((entry) => entry !== victim);
+      const pending = ProgramRenderPool.hosts.get(victim);
+      ProgramRenderPool.hosts.delete(victim);
+      ProgramRenderPool.ready.delete(victim);
+      void pending?.then((host) => {
+        if (!host) return;
+        host.stop();
+        ProgramRenderPool.releaseAfter(host.generation, host);
+      });
+    }
+  }
+}

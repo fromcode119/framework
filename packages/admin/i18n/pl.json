@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Czy własne adresy platformy pojawiają się w wyszukiwarkach.",
       "frontendAuthCardDescription": "Jak odwiedzający logują się i rejestrują na stronie i w aplikacji.",
       "signUpEmailCardDescription": "E-mail, którym nowe konto potwierdza swój adres.",
-      "usageReportCardDescription": "Raport użycia wysyłany e-mailem i dokąd trafia."
+      "usageReportCardDescription": "Raport użycia wysyłany e-mailem i dokąd trafia.",
+      "serverRendering": "Renderowanie na serwerze",
+      "serverRenderingCardDescription": "Jak strony tej witryny są budowane na serwerze, zanim trafią do przeglądarki.",
+      "serverRenderer": "Renderer",
+      "serverRendererDescription": "Node buduje każdą stronę, jak dotąd. Porównanie zostawia Node i sprawdza względem niego natywny renderer, w logu sklepu. Natywny podaje stronę natywnego renderera, a stronę z Node zawsze, gdy ten nie może.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, porównywany z natywnym (lyite.js)",
+      "serverRendererNative": "Natywny (lyite.js), z Node w zapasie"
     },
     "appearance": {
       "appearance": "Wygląd",

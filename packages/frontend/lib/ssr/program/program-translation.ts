@@ -1,0 +1,138 @@
+import { spawn } from 'node:child_process';
+import { existsSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
+import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+
+/**
+ * Translates one generation's theme and plugin server bundles into the program the native renderer runs.
+ *
+ * The framework's own part of the world (`ProgramWorld`, the SDK) is translated once, when the framework is
+ * built, into the prelude (`dist-host/lyite-prelude/`). Each generation is translated against it, so only the
+ * bundles are read: under a second and a few hundred MB, in a process of its own that ends with it. One
+ * translation runs at a time. The program is kept on disk for the generation's token, so a restart reuses it.
+ */
+export class ProgramTranslation {
+  /** The translator and the prelude, both shipped with the storefront build. */
+  static readonly COMPILER = path.join('dist-host', 'lyite-compile', 'src', 'cli.ts');
+  static readonly PRELUDE = path.join('dist-host', 'lyite-prelude', 'prelude.json');
+  /** The module the prelude exposes for a generation's program to call. */
+  static readonly WORLD = '@/lib/ssr/program/program-world';
+  private static readonly HEAP_MB = 768;
+  private static readonly TIMEOUT_MS = 120_000;
+  private static queue: Promise<unknown> = Promise.resolve();
+
+  static available(frontendDir: string): boolean {
+    return existsSync(path.join(frontendDir, ProgramTranslation.COMPILER)) && existsSync(path.join(frontendDir, ProgramTranslation.PRELUDE));
+  }
+
+  /** The program file of the generation, translated now unless an earlier translation left it. Null when it failed. */
+  static programFor(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[]): Promise<string | null> {
+    const root = ProgramTranslation.ownedRoot();
+    if (!root) return Promise.resolve(null);
+    const dir = path.join(root, generation.token);
+    const program = path.join(dir, 'program.json');
+    if (existsSync(program)) return Promise.resolve(program);
+    const run = ProgramTranslation.queue.then(() => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir));
+    ProgramTranslation.queue = run.catch(() => null);
+    return run;
+  }
+
+  private static async translate(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[], dir: string): Promise<string | null> {
+    // Written beside the final place and moved there whole, so a half-written program is never loaded.
+    const work = `${dir}.${process.pid}.work`;
+    rmSync(work, { recursive: true, force: true });
+    mkdirSync(work, { recursive: true });
+    const frameworkRoot = path.resolve(frontendDir, '..', '..');
+    const plugins = pluginsWithBundles.filter((slug) => generation.pluginSlugs.has(slug));
+    const imports = [
+      `  theme: () => import(${JSON.stringify(ThemeSsrBundles.themeEntry(generation.themeSlug))}),`,
+      '  plugins: {',
+      ...plugins.map((slug) => `    ${JSON.stringify(slug)}: { load: () => import(${JSON.stringify(ThemeSsrBundles.pluginEntry(slug))}) },`),
+      '  },',
+    ];
+    writeFileSync(path.join(work, 'entry.ts'), [
+      `import { ProgramWorld } from '${ProgramTranslation.WORLD}';`,
+      'const IMPORTS = {', ...imports, '};',
+      'export function page(request: any): Promise<unknown> {',
+      '  return ProgramWorld.render(request, IMPORTS);',
+      '}',
+      '',
+    ].join('\n'));
+    // Only the bundles are opened: what the prelude exposes is never resolved, and no type library is read.
+    writeFileSync(path.join(work, 'tsconfig.json'), JSON.stringify({
+      compilerOptions: {
+        module: 'esnext', moduleResolution: 'bundler', target: 'esnext', allowJs: true, jsx: 'react-jsx', skipLibCheck: true,
+        resolveJsonModule: true, noLib: true, types: [], baseUrl: frameworkRoot, paths: { '*': [path.join(frameworkRoot, 'node_modules', '*')] },
+      },
+      include: [path.join(work, 'entry.ts')],
+    }));
+    writeFileSync(path.join(work, 'build.json'), JSON.stringify({
+      tsconfig: 'tsconfig.json',
+      root: ProgramTranslation.commonRoot([frameworkRoot, path.dirname(ThemeSsrBundles.themeEntry(generation.themeSlug)), ...plugins.map((slug) => path.dirname(ThemeSsrBundles.pluginEntry(slug)))]),
+      entries: [{ file: 'entry.ts', export: 'page' }],
+      link: path.join(frontendDir, ProgramTranslation.PRELUDE),
+      out: 'program.json',
+    }));
+    const started = Date.now();
+    const ok = await ProgramTranslation.run(frontendDir, work, generation.signature);
+    if (!ok) {
+      rmSync(work, { recursive: true, force: true });
+      return null;
+    }
+    rmSync(dir, { recursive: true, force: true });
+    renameSync(work, dir);
+    console.info(`[frontend] native program for ${generation.signature} translated in ${Date.now() - started} ms`);
+    return path.join(dir, 'program.json');
+  }
+
+  /**
+   * The translator, as its own process: what it parses is gone when it exits. Code it cannot translate (an
+   * editor panel the server never draws) is written as code that fails the render if reached, so a page that
+   * reaches it renders in the Node world instead.
+   */
+  private static run(frontendDir: string, work: string, signature: string): Promise<boolean> {
+    return new Promise((resolve) => {
+      const child = spawn(process.execPath, [`--max-old-space-size=${ProgramTranslation.HEAP_MB}`, path.join(frontendDir, ProgramTranslation.COMPILER), 'build', path.join(work, 'build.json'), '--allow-problems'], {
+        cwd: work,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      const output: string[] = [];
+      child.stdout.on('data', (chunk: Buffer) => output.push(chunk.toString('utf8')));
+      child.stderr.on('data', (chunk: Buffer) => output.push(chunk.toString('utf8')));
+      const timer = setTimeout(() => child.kill('SIGKILL'), ProgramTranslation.TIMEOUT_MS);
+      child.on('error', () => resolve(false));
+      child.on('close', (code) => {
+        clearTimeout(timer);
+        const text = output.join('').trim();
+        if (code !== 0) console.warn(`[frontend] native program for ${signature} not translated (exit ${code}): ${text.slice(-2000)}`);
+        else if (/could not be translated/.test(text)) console.info(`[frontend] native program for ${signature}: ${text.split('\n').slice(1, 6).join(' | ')}`);
+        resolve(code === 0 && existsSync(path.join(work, 'program.json')));
+      });
+    });
+  }
+
+  /**
+   * This process's own directory for programs: a program found there is run, so nobody else may have put it
+   * there. Created traversable but not listable or writable by other users (the native renderer runs as one of
+   * them and reads the program by its path), and refused when it is a link, belongs to another user, or is
+   * writable by one. Null when it is refused, and pages render in the Node world.
+   */
+  private static ownedRoot(): string | null {
+    const root = path.join(os.tmpdir(), `fromcode-native-${process.getuid?.() ?? 0}`);
+    mkdirSync(root, { recursive: true, mode: 0o711 });
+    const stat = lstatSync(root);
+    const owned = stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === (process.getuid?.() ?? stat.uid) && (stat.mode & 0o022) === 0;
+    if (!owned) console.warn(`[frontend] native programs not used: ${root} is not this process's own directory`);
+    return owned ? root : null;
+  }
+
+  /** The deepest directory holding every one of these directories: the root module ids are written relative to. */
+  private static commonRoot(dirs: string[]): string {
+    const parts = dirs.map((dir) => path.resolve(dir).split(path.sep));
+    const common: string[] = [];
+    for (let i = 0; parts.every((p) => i < p.length && p[i] === parts[0][i]); i += 1) common.push(parts[0][i]);
+    return common.join(path.sep) || path.sep;
+  }
+}

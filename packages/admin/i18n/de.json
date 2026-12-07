@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Ob die eigenen Adressen der Plattform in Suchmaschinen erscheinen.",
       "frontendAuthCardDescription": "Wie Besucher sich auf der Website und in der App anmelden und registrieren.",
       "signUpEmailCardDescription": "Die E-Mail, mit der ein neues Konto seine Adresse bestätigt.",
-      "usageReportCardDescription": "Der Nutzungsbericht per E-Mail und wohin er geht."
+      "usageReportCardDescription": "Der Nutzungsbericht per E-Mail und wohin er geht.",
+      "serverRendering": "Server-Rendering",
+      "serverRenderingCardDescription": "Wie die Seiten dieser Website auf dem Server erstellt werden, bevor sie den Browser erreichen.",
+      "serverRenderer": "Renderer",
+      "serverRendererDescription": "Node erstellt jede Seite wie bisher. Vergleich behält Node bei und prüft den nativen Renderer dagegen, im Log des Shops. Nativ liefert die Seite des nativen Renderers und die von Node, wann immer er es nicht kann.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, mit nativ verglichen (lyite.js)",
+      "serverRendererNative": "Nativ (lyite.js), mit Node als Ausweichlösung"
     },
     "appearance": {
       "appearance": "Erscheinungsbild",

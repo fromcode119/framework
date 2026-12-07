@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Видны ли собственные адреса платформы в поисковиках.",
       "frontendAuthCardDescription": "Как посетители входят и регистрируются на сайте и в приложении.",
       "signUpEmailCardDescription": "Письмо, которым новый аккаунт подтверждает свой адрес.",
-      "usageReportCardDescription": "Отчёт об использовании по почте и куда он уходит."
+      "usageReportCardDescription": "Отчёт об использовании по почте и куда он уходит.",
+      "serverRendering": "Рендеринг на сервере",
+      "serverRenderingCardDescription": "Как страницы этого сайта собираются на сервере, прежде чем попасть в браузер.",
+      "serverRenderer": "Рендерер",
+      "serverRendererDescription": "Node собирает каждую страницу, как и раньше. «Сравнение» оставляет Node и сверяет с ним нативный рендерер в журнале витрины. «Нативный» отдаёт страницу нативного рендерера, а страницу Node — когда он не может.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, со сравнением с нативным (lyite.js)",
+      "serverRendererNative": "Нативный (lyite.js), с Node в запасе"
     },
     "appearance": {
       "appearance": "Оформление",

@@ -1,5 +1,4 @@
 import { existsSync } from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
 import { IGuestProcessHandle } from '@fromcode119/core/process';
@@ -8,6 +7,7 @@ import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ITemplateRenderReport } from '@/lib/ssr/template/interfaces/template-render-report.interface';
 import { ISharedTemplateValue } from '@/lib/ssr/template/interfaces/shared-template-value.interface';
+import { NativeRenderSocket } from '@/lib/ssr/native-render-socket';
 
 /**
  * One generation's templates served by the template renderer, a native program run as a guest of its own
@@ -98,7 +98,7 @@ export class TemplateRenderHost {
     const deadline = Date.now() + TemplateRenderHost.READY_TIMEOUT_MS;
     // A renderer that exits while starting (a template that does not compile) ends the wait at once.
     while (Date.now() < deadline && !gone) {
-      if (await this.call('GET', '/health', null, 500).then((answer) => TemplateRenderHost.answersAs(answer, guest.pid), () => false)) {
+      if (await this.call('GET', '/health', null, 500).then((answer) => NativeRenderSocket.answersAs(answer, guest.pid), () => false)) {
         this.alive = true;
         console.info(`[${label}] process ${guest.pid} serves ${this.generation.signature}`);
         return true;
@@ -148,19 +148,6 @@ export class TemplateRenderHost {
     }
   }
 
-  /**
-   * Whether a health answer came from the process this host started. The socket path is the same for every
-   * start of a generation, so an older process still on it could otherwise answer for the new one.
-   */
-  private static answersAs(answer: { status: number; body: string }, pid: number | null): boolean {
-    if (answer.status !== 200) return false;
-    try {
-      return pid !== null && (JSON.parse(answer.body) as { pid?: unknown }).pid === pid;
-    } catch {
-      return false;
-    }
-  }
-
   stop(): void {
     this.alive = false;
     // Without a process there is nothing to wait for; with one, only its exit settles `exited`.
@@ -170,16 +157,6 @@ export class TemplateRenderHost {
   }
 
   private call(method: string, route: string, body: string | null, timeoutMs: number): Promise<{ status: number; body: string }> {
-    return new Promise((resolve, reject) => {
-      const request = http.request({ socketPath: this.socket, path: route, method, headers: body ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } : {} }, (response) => {
-        const chunks: Buffer[] = [];
-        response.on('data', (chunk: Buffer) => chunks.push(chunk));
-        response.on('end', () => resolve({ status: response.statusCode ?? 0, body: Buffer.concat(chunks).toString('utf8') }));
-        response.on('error', reject);
-      });
-      request.setTimeout(timeoutMs, () => request.destroy(new Error(`no answer in ${timeoutMs} ms`)));
-      request.on('error', reject);
-      request.end(body ?? undefined);
-    });
+    return NativeRenderSocket.request(this.socket, method, route, body, timeoutMs);
   }
 }

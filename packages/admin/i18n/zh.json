@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "平台自身的地址是否出现在搜索引擎中。",
       "frontendAuthCardDescription": "访客如何在网站和应用中登录和注册。",
       "signUpEmailCardDescription": "新账户用于确认邮箱地址的邮件。",
-      "usageReportCardDescription": "通过邮件发送的使用报告及其收件方。"
+      "usageReportCardDescription": "通过邮件发送的使用报告及其收件方。",
+      "serverRendering": "服务器端渲染",
+      "serverRenderingCardDescription": "此站点的页面在到达浏览器之前如何在服务器上生成。",
+      "serverRenderer": "渲染器",
+      "serverRendererDescription": "Node 照旧生成每个页面。“对比”保留 Node,并在店面日志中将原生渲染器与其对照。“原生”提供原生渲染器生成的页面,无法生成时改用 Node 的页面。",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node,与原生对比 (lyite.js)",
+      "serverRendererNative": "原生 (lyite.js),以 Node 兜底"
     },
     "appearance": {
       "appearance": "外观",

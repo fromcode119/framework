@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Дали адресите на самата платформа се појавуваат во пребарувачите.",
       "frontendAuthCardDescription": "Како посетителите се најавуваат и регистрираат на сајтот и во апликацијата.",
       "signUpEmailCardDescription": "Е-поштата со која нова сметка ја потврдува адресата.",
-      "usageReportCardDescription": "Извештајот за користење по е-пошта и каде оди."
+      "usageReportCardDescription": "Извештајот за користење по е-пошта и каде оди.",
+      "serverRendering": "Рендерирање на серверот",
+      "serverRenderingCardDescription": "Како страниците на овој сајт се градат на серверот пред да стигнат до прелистувачот.",
+      "serverRenderer": "Рендерер",
+      "serverRendererDescription": "Node ја гради секоја страница, како досега. „Споредба“ го задржува Node и го проверува изворниот рендерер во однос на него, во логот на продавницата. „Изворен“ ја дава страницата на изворниот рендерер, а онаа на Node кога тој не може.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, споредуван со изворниот (lyite.js)",
+      "serverRendererNative": "Изворен (lyite.js), со Node како резерва"
     },
     "appearance": {
       "appearance": "Изглед",

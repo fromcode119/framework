@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Of de eigen adressen van het platform in zoekmachines verschijnen.",
       "frontendAuthCardDescription": "Hoe bezoekers inloggen en zich registreren op de site en in de app.",
       "signUpEmailCardDescription": "De e-mail waarmee een nieuw account zijn adres bevestigt.",
-      "usageReportCardDescription": "Het gebruiksrapport per e-mail en waar het naartoe gaat."
+      "usageReportCardDescription": "Het gebruiksrapport per e-mail en waar het naartoe gaat.",
+      "serverRendering": "Serverrendering",
+      "serverRenderingCardDescription": "Hoe de pagina's van deze site op de server worden opgebouwd voordat ze de browser bereiken.",
+      "serverRenderer": "Renderer",
+      "serverRendererDescription": "Node bouwt elke pagina op, zoals voorheen. Vergelijken houdt Node en controleert de native renderer ertegen, in het log van de winkel. Native levert de pagina van de native renderer, en die van Node wanneer hij dat niet kan.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, vergeleken met native (lyite.js)",
+      "serverRendererNative": "Native (lyite.js), met Node als terugval"
     },
     "appearance": {
       "appearance": "Weergave",

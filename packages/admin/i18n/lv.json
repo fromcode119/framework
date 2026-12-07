@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Vai platformas pašas adreses parādās meklētājos.",
       "frontendAuthCardDescription": "Kā apmeklētāji piesakās un reģistrējas vietnē un lietotnē.",
       "signUpEmailCardDescription": "E-pasts, ar kuru jauns konts apstiprina adresi.",
-      "usageReportCardDescription": "Lietojuma pārskats pa e-pastu un kur tas nonāk."
+      "usageReportCardDescription": "Lietojuma pārskats pa e-pastu un kur tas nonāk.",
+      "serverRendering": "Renderēšana serverī",
+      "serverRenderingCardDescription": "Kā šīs vietnes lapas tiek veidotas serverī, pirms tās nonāk pārlūkā.",
+      "serverRenderer": "Renderētājs",
+      "serverRendererDescription": "Node veido katru lapu, kā līdz šim. Salīdzināt patur Node un pārbauda pret to vietējo renderētāju veikala žurnālā. Vietējais pasniedz vietējā renderētāja lapu un Node lapu, kad tas to nevar.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, salīdzināts ar vietējo (lyite.js)",
+      "serverRendererNative": "Vietējais (lyite.js), ar Node rezervē"
     },
     "appearance": {
       "appearance": "Izskats",

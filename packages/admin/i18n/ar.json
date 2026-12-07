@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "هل تظهر عناوين المنصة نفسها في محركات البحث.",
       "frontendAuthCardDescription": "كيف يسجّل الزوار الدخول وينشئون حسابًا في الموقع والتطبيق.",
       "signUpEmailCardDescription": "الرسالة التي يتلقاها الحساب الجديد لتأكيد عنوانه.",
-      "usageReportCardDescription": "تقرير الاستخدام المرسل بالبريد، وإلى أين يذهب."
+      "usageReportCardDescription": "تقرير الاستخدام المرسل بالبريد، وإلى أين يذهب.",
+      "serverRendering": "العرض على الخادم",
+      "serverRenderingCardDescription": "كيف تُبنى صفحات هذا الموقع على الخادم قبل وصولها إلى المتصفح.",
+      "serverRenderer": "أداة العرض",
+      "serverRendererDescription": "يبني Node كل صفحة كما من قبل. تُبقي «المقارنة» على Node وتفحص أداة العرض الأصلية مقابلها في سجل المتجر. تقدّم «الأصلية» صفحة أداة العرض الأصلية، وصفحة Node كلما تعذّر عليها ذلك.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node، مع المقارنة بالأصلية (lyite.js)",
+      "serverRendererNative": "الأصلية (lyite.js)، مع Node احتياطيًا"
     },
     "appearance": {
       "appearance": "المظهر",

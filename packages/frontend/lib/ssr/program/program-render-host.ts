@@ -1,0 +1,118 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
+import { IGuestProcessHandle } from '@fromcode119/core/process';
+import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
+import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
+import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
+import { NativeRenderSocket } from '@/lib/ssr/native-render-socket';
+import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
+import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
+
+/**
+ * One generation's translated program served by the native renderer (the same program the template host
+ * runs), as a guest of its own user, with no JavaScript runtime in the process.
+ *
+ * It answers on a socket in its own directory, which only this process can reach. Every render sends the
+ * whole request; the program keeps its world between renders, as a Node render host does.
+ */
+export class ProgramRenderHost {
+  private static readonly SOCKET = 'render.sock';
+  private static readonly SOCKET_MODE = '666';
+  private static readonly READY_TIMEOUT_MS = 10_000;
+  private static readonly ENTRY = 'page';
+
+  private guest: IGuestProcessHandle | null = null;
+  private socket = '';
+  private alive = false;
+  private launched = false;
+  private markExited: () => void = () => {};
+  /** Settles once the process is gone (or was never started), so its uid may go to another host. */
+  readonly exited = new Promise<void>((resolve) => {
+    this.markExited = resolve;
+  });
+
+  constructor(readonly generation: ThemeSsrGeneration, private readonly settings: ThemeRenderSettings, private readonly frontendDir: string) {}
+
+  /** Whether this deployment shipped the renderer, the translator and the prelude. */
+  static available(frontendDir: string): boolean {
+    return existsSync(path.join(frontendDir, TemplateRenderHost.PROGRAM)) && ProgramTranslation.available(frontendDir);
+  }
+
+  get isAlive(): boolean {
+    return this.alive;
+  }
+
+  async start(program: string): Promise<boolean> {
+    const uid = ThemeRenderIdentities.uidFor(`program:${this.generation.signature}`);
+    const label = `program-host:${this.generation.themeSlug}`;
+    const guest = await GuestProcessLaunchers.current().launchNative({
+      id: `program-${this.generation.token}`,
+      executable: path.join(this.frontendDir, TemplateRenderHost.PROGRAM),
+      args: [
+        // No templates: only the program is served.
+        'serve', path.join(path.dirname(program), 'no-templates'),
+        '--program', program,
+        '--listen', `unix:{socketDir}/${ProgramRenderHost.SOCKET}`,
+        // The renderer runs as its own user and the app connects as another: the socket must take a
+        // connection from any user who can reach it, and only the app can enter its directory (0710).
+        '--socket-mode', ProgramRenderHost.SOCKET_MODE,
+        '--timeout', String(Math.max(1, this.settings.timeoutMs / 1000)),
+      ],
+      cwd: this.frontendDir,
+      identity: { uid, gid: uid },
+      writableDirs: [],
+    });
+    this.guest = guest;
+    this.launched = true;
+    this.socket = path.join(guest.socketDir, ProgramRenderHost.SOCKET);
+    guest.onOutput((stream, line) => (stream === GuestOutputStream.STDERR ? console.warn(`[${label}] ${line}`) : console.info(`[${label}] ${line}`)));
+    let gone = false;
+    guest.onExit((code, signal) => {
+      gone = true;
+      this.markExited();
+      if (this.guest !== guest) return;
+      this.alive = false;
+      console.warn(`[${label}] process ${guest.pid} exited (${signal ?? code}); the next request starts a new one.`);
+    });
+    const deadline = Date.now() + ProgramRenderHost.READY_TIMEOUT_MS;
+    while (Date.now() < deadline && !gone) {
+      const answer = await NativeRenderSocket.request(this.socket, 'GET', '/health', null, 500).catch(() => null);
+      if (answer && NativeRenderSocket.answersAs(answer, guest.pid)) {
+        this.alive = true;
+        console.info(`[${label}] process ${guest.pid} serves ${this.generation.signature}`);
+        return true;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    this.stop();
+    return false;
+  }
+
+  /** One page as the program renders it, or null when it could not: the page then renders in the Node world. */
+  async render(request: IThemeRenderRequest): Promise<IThemeSsrMarkupParts | null> {
+    if (!this.alive) return null;
+    const body = JSON.stringify({ args: [request], now: Date.now() });
+    try {
+      const answer = await NativeRenderSocket.request(this.socket, 'POST', `/logic/${ProgramRenderHost.ENTRY}`, body, this.settings.timeoutMs);
+      if (answer.status !== 200) {
+        console.warn(`[program-host:${this.generation.themeSlug}] render failed (${answer.status}): ${answer.body.slice(0, 300)}`);
+        return null;
+      }
+      return JSON.parse(answer.body) as IThemeSsrMarkupParts | null;
+    } catch (error) {
+      console.warn(`[program-host:${this.generation.themeSlug}] render failed: ${error instanceof Error ? error.message : String(error)}`);
+      this.stop();
+      return null;
+    }
+  }
+
+  stop(): void {
+    this.alive = false;
+    if (!this.launched) this.markExited();
+    this.guest?.kill('SIGKILL');
+    this.guest = null;
+  }
+}

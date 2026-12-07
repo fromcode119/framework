@@ -1,0 +1,30 @@
+{
+  "tsconfig": "tsconfig.prelude.json",
+  "projects": [
+    {
+      "dir": "../../admin",
+      "tsconfig": "tsconfig.admin.json"
+    }
+  ],
+  "root": "../../..",
+  "entries": [],
+  "expose": [
+    {
+      "specifier": "@/lib/ssr/program/program-world",
+      "from": "../lib/ssr/program/program-world.ts"
+    },
+    {
+      "specifier": "@fromcode119/sdk",
+      "from": "../lib/ssr/program/program-world.ts"
+    },
+    {
+      "specifier": "@fromcode119/sdk/react",
+      "from": "../lib/ssr/program/program-world.ts"
+    },
+    {
+      "specifier": "@fromcode119/sdk/admin",
+      "from": "../lib/ssr/program/program-world.ts"
+    }
+  ],
+  "out": "../dist-host/lyite-prelude/prelude.json"
+}

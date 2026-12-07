@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Zda se vlastní adresy platformy objevují ve vyhledávačích.",
       "frontendAuthCardDescription": "Jak se návštěvníci přihlašují a registrují na webu a v aplikaci.",
       "signUpEmailCardDescription": "E-mail, kterým nový účet potvrzuje svou adresu.",
-      "usageReportCardDescription": "Přehled využití zasílaný e-mailem a kam jde."
+      "usageReportCardDescription": "Přehled využití zasílaný e-mailem a kam jde.",
+      "serverRendering": "Vykreslování na serveru",
+      "serverRenderingCardDescription": "Jak se stránky tohoto webu sestavují na serveru, než dorazí do prohlížeče.",
+      "serverRenderer": "Vykreslovač",
+      "serverRendererDescription": "Node sestaví každou stránku jako dosud. Porovnání ponechá Node a kontroluje proti němu nativní vykreslovač v logu obchodu. Nativní poskytne stránku nativního vykreslovače, a stránku z Node, kdykoli to nedokáže.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, porovnaný s nativním (lyite.js)",
+      "serverRendererNative": "Nativní (lyite.js), s Node jako zálohou"
     },
     "appearance": {
       "appearance": "Vzhled",
