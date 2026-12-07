@@ -6,8 +6,6 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
  * page whether the two are identical, and where they first differ when they are not.
  */
 export class ProgramRenderCheck {
-  private static readonly CONTEXT = 80;
-
   static compare(node: ThemeSsrMarkup, native: Promise<ThemeSsrMarkup | null>, requestPath: string): void {
     const started = Date.now();
     void native.then((markup) => {
@@ -32,8 +30,8 @@ export class ProgramRenderCheck {
       if (a === b) continue;
       let at = 0;
       while (at < a.length && a[at] === b[at]) at += 1;
-      const from = Math.max(0, at - ProgramRenderCheck.CONTEXT);
-      return `${key} at ${at}: node «${a.slice(from, at + ProgramRenderCheck.CONTEXT)}» native «${b.slice(from, at + ProgramRenderCheck.CONTEXT)}»`;
+      // Where, not what: a page can carry a signed-in visitor's own details, and the log keeps none of them.
+      return `${key} at character ${at} (node ${a.length}, native ${b.length} characters)`;
     }
     return null;
   }

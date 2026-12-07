@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
@@ -29,7 +29,9 @@ export class ProgramTranslation {
 
   /** The program file of the generation, translated now unless an earlier translation left it. Null when it failed. */
   static programFor(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[]): Promise<string | null> {
-    const dir = path.join(os.tmpdir(), 'fromcode-native', generation.token);
+    const root = ProgramTranslation.ownedRoot();
+    if (!root) return Promise.resolve(null);
+    const dir = path.join(root, generation.token);
     const program = path.join(dir, 'program.json');
     if (existsSync(program)) return Promise.resolve(program);
     const run = ProgramTranslation.queue.then(() => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir));
@@ -109,6 +111,21 @@ export class ProgramTranslation {
         resolve(code === 0 && existsSync(path.join(work, 'program.json')));
       });
     });
+  }
+
+  /**
+   * This process's own directory for programs: a program found there is run, so nobody else may have put it
+   * there. Created traversable but not listable or writable by other users (the native renderer runs as one of
+   * them and reads the program by its path), and refused when it is a link, belongs to another user, or is
+   * writable by one. Null when it is refused, and pages render in the Node world.
+   */
+  private static ownedRoot(): string | null {
+    const root = path.join(os.tmpdir(), `fromcode-native-${process.getuid?.() ?? 0}`);
+    mkdirSync(root, { recursive: true, mode: 0o711 });
+    const stat = lstatSync(root);
+    const owned = stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === (process.getuid?.() ?? stat.uid) && (stat.mode & 0o022) === 0;
+    if (!owned) console.warn(`[frontend] native programs not used: ${root} is not this process's own directory`);
+    return owned ? root : null;
   }
 
   /** The deepest directory holding every one of these directories: the root module ids are written relative to. */
