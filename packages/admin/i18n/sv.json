@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Uppdatera plattformen först",
+      "updatesWaitForCore": "De här tilläggsuppdateringarna kräver plattform {{required}} eller senare, och den här installationen kör {{running}}: {{plugins}}. Uppdatera plattformen under Inställningar → Uppdateringar och klicka sedan på Uppdatera alla igen.",
+      "someUpdatesInstalled": "{{count}} uppdatering(ar) installerade och API:t är igång igen.",
+      "someUpdatesFailed": "{{count}} uppdatering(ar) misslyckades"
     },
     "upload": {
       "name": "Namn: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Tillägget \"{{pluginSlug}}\" väntar på godkännande av sina ändrade behörigheter.",
       "refreshingRegistry": "Uppdaterar tilläggsregistret för \"{{pluginSlug}}\"...",
       "activating": "Aktiverar \"{{pluginSlug}}\"...",
-      "ready": "Tillägget \"{{pluginSlug}}\" är klart."
+      "ready": "Tillägget \"{{pluginSlug}}\" är klart.",
+      "updatesHeldForCore": "Tilläggsuppdateringar väntar på plattform {{required}} eller senare; den här installationen kör {{running}}."
     },
     "versions": {
       "menu": "Versions…",

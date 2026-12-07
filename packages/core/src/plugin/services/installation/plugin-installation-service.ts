@@ -23,6 +23,7 @@ import { PluginReleaseRollback } from '@core/plugin/services/installation/plugin
 import { PluginFailedSwapRollback } from '@core/plugin/services/installation/plugin-failed-swap-rollback';
 import { PluginCoreCompatibility } from '@core/plugin/services/runtime/plugin-core-compatibility';
 import { PluginCoreIncompatibleError } from '@core/plugin/services/installation/plugin-core-incompatible-error';
+import { PluginBatchEndReport } from '@core/plugin/services/installation/plugin-batch-end-report';
 
 export class PluginInstallationService {
   constructor(
@@ -173,7 +174,7 @@ export class PluginInstallationService {
     const failed: { slug: string; error: string }[] = [];
 
     if (!updates.length) {
-      options.progressReporter?.({ phase: 'completed', message: 'Every installed plugin is already at its latest marketplace version.', messageKey: 'allUpToDate', pluginSlug: 'all' });
+      PluginBatchEndReport.report({ updated, failed, held: heldForCore, running, restarting: false }, options.progressReporter);
       return { updated, failed, heldForCore };
     }
 
@@ -189,19 +190,20 @@ export class PluginInstallationService {
         });
         updated.push(entry.slug);
       } catch (error) {
+        if (error instanceof PluginCoreIncompatibleError) { // the PACKAGE named a core the catalogue did not: same hold as above
+          heldForCore.push({ slug: entry.slug, version: entry.version, required: error.compatibility.required || '' });
+          this.logger.warn(`Update for "${entry.slug}" to v${entry.version} held back: ${error.message}`);
+          continue;
+        }
         failed.push({ slug: entry.slug, error: (error as Error).message });
         options.progressReporter?.({ phase: 'plugin-failed', message: `Update failed for ${entry.slug}: ${(error as Error).message} — continuing with the rest.`, messageKey: 'pluginUpdateFailed', messageParams: { pluginSlug: entry.slug, error: String((error as Error).message) }, pluginSlug: entry.slug });
       }
     }
 
-    if (updated.length && this.restartOwed) {
-      this.restartOwed = false;
-      options.progressReporter?.({ phase: 'restart-required', message: `All ${updated.length} update(s) installed — restarting the API for the plugin(s) that run inside it...`, messageKey: 'allUpdatesRestarting', messageParams: { count: updated.length }, pluginSlug: 'all' });
-      this.runtimeRestart.scheduleRestart(`Batch update replaced ${updated.length} plugin(s).`);
-    } else if (updated.length) {
-      options.progressReporter?.({ phase: 'completed', message: `All ${updated.length} update(s) installed; each plugin's process was replaced in place.`, messageKey: 'allUpdatesReplaced', messageParams: { count: updated.length }, pluginSlug: 'all' });
-    }
-
+    const restarting = updated.length > 0 && this.restartOwed;
+    if (restarting) this.restartOwed = false;
+    PluginBatchEndReport.report({ updated, failed, held: heldForCore, running, restarting }, options.progressReporter);
+    if (restarting) this.runtimeRestart.scheduleRestart(`Batch update replaced ${updated.length} plugin(s).`);
     return { updated, failed, heldForCore };
   }
 

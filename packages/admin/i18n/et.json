@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Uuenda kõigepealt platvormi",
+      "updatesWaitForCore": "Need pistikprogrammide uuendused vajavad platvormi {{required}} või uuemat, see paigaldus töötab versioonil {{running}}: {{plugins}}. Uuenda platvormi menüüs Seaded → Uuendused ja klõpsa siis uuesti Uuenda kõik.",
+      "someUpdatesInstalled": "{{count}} uuendust paigaldatud ja API töötab jälle.",
+      "someUpdatesFailed": "{{count}} uuendust ebaõnnestus"
     },
     "upload": {
       "name": "Nimi: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Plugin „{{pluginSlug}}” ootab muudetud õiguste kinnitamist.",
       "refreshingRegistry": "Pluginaregistri värskendamine plugina „{{pluginSlug}}” jaoks...",
       "activating": "Plugina „{{pluginSlug}}” aktiveerimine...",
-      "ready": "Plugin „{{pluginSlug}}” on valmis."
+      "ready": "Plugin „{{pluginSlug}}” on valmis.",
+      "updatesHeldForCore": "Pistikprogrammide uuendused ootavad platvormi {{required}} või uuemat; see paigaldus töötab versioonil {{running}}."
     },
     "versions": {
       "menu": "Versions…",

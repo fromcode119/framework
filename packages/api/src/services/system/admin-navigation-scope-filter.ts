@@ -26,6 +26,17 @@ export class AdminNavigationScopeFilter {
   }
 
   /**
+   * Whether the platform's own screens are withheld here: only when this installation HAS a platform
+   * scope to step out to. A single-tenant deployment is always on its one site, so withholding them
+   * there hid Updates, Backups and Infrastructure for good — the pages still opened by URL, and the
+   * plugin store's "update the core first" pointed at a screen no menu reached. Same rule as the
+   * page-side `PlatformScopeGate`, which renders unchanged on a single-tenant deployment.
+   */
+  static withholdsPlatformScreens(): boolean {
+    return TenantMode.isEnabled() && AdminNavigationScopeFilter.hasSite();
+  }
+
+  /**
    * The menu for this scope, and the paths that were removed.
    *
    * The removed paths are returned rather than dropped silently: the admin needs them to tell "this
@@ -38,6 +49,7 @@ export class AdminNavigationScopeFilter {
   ): { menu: unknown[]; removedPaths: string[]; platformPaths: string[] } {
     const items = Array.isArray(menu) ? menu : [];
     const onSite = AdminNavigationScopeFilter.hasSite();
+    const withholdPlatform = AdminNavigationScopeFilter.withholdsPlatformScreens();
     const removedPaths: string[] = [];
     const platformPaths: string[] = [];
 
@@ -48,7 +60,7 @@ export class AdminNavigationScopeFilter {
         if (path) removedPaths.push(path);
         return false;
       }
-      if (onSite && item?.platformScopeOnly === true) {
+      if (withholdPlatform && item?.platformScopeOnly === true) {
         const path = String(item?.path ?? '').trim();
         if (path) platformPaths.push(path);
         return false;

@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Kemas kini platform dahulu",
+      "updatesWaitForCore": "Kemas kini pemalam ini memerlukan platform {{required}} atau lebih baharu, dan pemasangan ini menjalankan {{running}}: {{plugins}}. Kemas kini platform di Tetapan → Kemas kini, kemudian klik Kemas kini semua sekali lagi.",
+      "someUpdatesInstalled": "{{count}} kemas kini dipasang dan API berjalan semula.",
+      "someUpdatesFailed": "{{count}} kemas kini gagal"
     },
     "upload": {
       "name": "Nama: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Pemalam \"{{pluginSlug}}\" menunggu kelulusan untuk keupayaannya yang telah berubah.",
       "refreshingRegistry": "Menyegarkan daftar pemalam untuk \"{{pluginSlug}}\"...",
       "activating": "Mengaktifkan \"{{pluginSlug}}\"...",
-      "ready": "Pemalam \"{{pluginSlug}}\" sedia digunakan."
+      "ready": "Pemalam \"{{pluginSlug}}\" sedia digunakan.",
+      "updatesHeldForCore": "Kemas kini pemalam menunggu platform {{required}} atau lebih baharu; pemasangan ini menjalankan {{running}}."
     },
     "versions": {
       "menu": "Versions…",

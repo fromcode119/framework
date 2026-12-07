@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Najprije ažurirajte platformu",
+      "updatesWaitForCore": "Ova ažuriranja dodataka traže platformu {{required}} ili noviju, a ova instalacija radi na {{running}}: {{plugins}}. Ažurirajte platformu u Postavke → Ažuriranja, zatim ponovno kliknite Ažuriraj sve.",
+      "someUpdatesInstalled": "Instalirano je {{count}} ažuriranja i API ponovno radi.",
+      "someUpdatesFailed": "{{count}} ažuriranja nije uspjelo"
     },
     "upload": {
       "name": "Naziv: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Dodatak \"{{pluginSlug}}\" čeka odobrenje svojih promijenjenih mogućnosti.",
       "refreshingRegistry": "Osvježavanje registra dodataka za \"{{pluginSlug}}\"...",
       "activating": "Aktiviranje \"{{pluginSlug}}\"...",
-      "ready": "Dodatak \"{{pluginSlug}}\" je spreman."
+      "ready": "Dodatak \"{{pluginSlug}}\" je spreman.",
+      "updatesHeldForCore": "Ažuriranja dodataka čekaju platformu {{required}} ili noviju; ova instalacija radi na {{running}}."
     },
     "versions": {
       "menu": "Versions…",

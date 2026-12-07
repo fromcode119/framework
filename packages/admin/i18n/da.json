@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Opdater platformen først",
+      "updatesWaitForCore": "Disse plugin-opdateringer kræver platform {{required}} eller nyere, og denne installation kører {{running}}: {{plugins}}. Opdater platformen under Indstillinger → Opdateringer, og klik derefter på Opdater alle igen.",
+      "someUpdatesInstalled": "{{count}} opdatering(er) installeret, og API'et kører igen.",
+      "someUpdatesFailed": "{{count}} opdatering(er) mislykkedes"
     },
     "upload": {
       "name": "Navn: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Pluginet \"{{pluginSlug}}\" afventer godkendelse af sine ændrede rettigheder.",
       "refreshingRegistry": "Opdaterer plugin-registret for \"{{pluginSlug}}\"...",
       "activating": "Aktiverer \"{{pluginSlug}}\"...",
-      "ready": "Pluginet \"{{pluginSlug}}\" er klar."
+      "ready": "Pluginet \"{{pluginSlug}}\" er klar.",
+      "updatesHeldForCore": "Plugin-opdateringer venter på platform {{required}} eller nyere; denne installation kører {{running}}."
     },
     "versions": {
       "menu": "Versions…",

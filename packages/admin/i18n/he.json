@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "עדכנו קודם את הפלטפורמה",
+      "updatesWaitForCore": "עדכוני התוספים האלה דורשים פלטפורמה {{required}} ומעלה, וההתקנה הזו מריצה {{running}}: {{plugins}}. עדכנו את הפלטפורמה בהגדרות ← עדכונים, ואז לחצו שוב על עדכון הכול.",
+      "someUpdatesInstalled": "הותקנו {{count}} עדכונים וה-API פועל שוב.",
+      "someUpdatesFailed": "{{count}} עדכונים נכשלו"
     },
     "upload": {
       "name": "שם: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "התוסף \"{{pluginSlug}}\" ממתין לאישור היכולות ששונו בו.",
       "refreshingRegistry": "מרענן את רישום התוספים עבור \"{{pluginSlug}}\"...",
       "activating": "מפעיל את \"{{pluginSlug}}\"...",
-      "ready": "התוסף \"{{pluginSlug}}\" מוכן."
+      "ready": "התוסף \"{{pluginSlug}}\" מוכן.",
+      "updatesHeldForCore": "עדכוני תוספים ממתינים לפלטפורמה {{required}} ומעלה; ההתקנה הזו מריצה {{running}}."
     },
     "versions": {
       "menu": "Versions…",

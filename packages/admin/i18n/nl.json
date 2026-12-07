@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Werk eerst het platform bij",
+      "updatesWaitForCore": "Deze plugin-updates vereisen platform {{required}} of nieuwer, en deze installatie draait {{running}}: {{plugins}}. Werk het platform bij via Instellingen → Updates en klik daarna opnieuw op Alles bijwerken.",
+      "someUpdatesInstalled": "{{count}} update(s) geïnstalleerd en de API draait weer.",
+      "someUpdatesFailed": "{{count}} update(s) mislukt"
     },
     "upload": {
       "name": "Naam: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Plugin \"{{pluginSlug}}\" wacht op goedkeuring van de gewijzigde rechten.",
       "refreshingRegistry": "Pluginregister vernieuwen voor \"{{pluginSlug}}\"...",
       "activating": "\"{{pluginSlug}}\" activeren...",
-      "ready": "Plugin \"{{pluginSlug}}\" is klaar."
+      "ready": "Plugin \"{{pluginSlug}}\" is klaar.",
+      "updatesHeldForCore": "Plugin-updates wachten op platform {{required}} of nieuwer; deze installatie draait {{running}}."
     },
     "versions": {
       "menu": "Versions…",

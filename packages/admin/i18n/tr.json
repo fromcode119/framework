@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Önce platformu güncelleyin",
+      "updatesWaitForCore": "Bu eklenti güncellemeleri platform {{required}} veya daha yenisini gerektiriyor, bu kurulum ise {{running}} çalıştırıyor: {{plugins}}. Platformu Ayarlar → Güncellemeler bölümünden güncelleyin, ardından Tümünü güncelle'ye yeniden tıklayın.",
+      "someUpdatesInstalled": "{{count}} güncelleme yüklendi ve API yeniden çalışıyor.",
+      "someUpdatesFailed": "{{count}} güncelleme başarısız oldu"
     },
     "upload": {
       "name": "Ad: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "\"{{pluginSlug}}\" eklentisi, değişen yeteneklerinin onaylanmasını bekliyor.",
       "refreshingRegistry": "\"{{pluginSlug}}\" için eklenti kaydı yenileniyor...",
       "activating": "\"{{pluginSlug}}\" etkinleştiriliyor...",
-      "ready": "\"{{pluginSlug}}\" eklentisi hazır."
+      "ready": "\"{{pluginSlug}}\" eklentisi hazır.",
+      "updatesHeldForCore": "Eklenti güncellemeleri platform {{required}} veya daha yenisini bekliyor; bu kurulum {{running}} çalıştırıyor."
     },
     "versions": {
       "menu": "Versions…",

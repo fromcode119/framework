@@ -70,6 +70,42 @@ describe('PluginInstallationService — core compatibility gate', () => {
     expect(result.updated).toEqual(['sample-courses']);
   });
 
+  it('updateAll holds, not fails, an update whose PACKAGE needs a newer core than the catalogue said, and reports one summary', async () => {
+    const plugins = new Map<string, any>([
+      ['sample-stats', { manifest: { slug: 'sample-stats', version: '0.1.61' } }],
+      ['sample-find', { manifest: { slug: 'sample-find', version: '0.1.35' } }],
+    ]);
+    // The catalogue carries no requirement; the downloaded manifests do, and the installer refuses them.
+    const marketplace: any = { fetchCatalog: vi.fn(async () => [{ slug: 'sample-stats', version: '0.1.62' }, { slug: 'sample-find', version: '0.1.36' }]) };
+    const svc = service(marketplace, '0.2.710', plugins);
+    vi.spyOn(svc, 'installOrUpdateFromMarketplace').mockImplementation(async (slug: string) => {
+      const required = slug === 'sample-stats' ? '>=0.2.721' : '>=0.2.715';
+      throw new PluginCoreIncompatibleError(slug, { ok: false, required, running: '0.2.710' }, 'too old');
+    });
+    const reports: any[] = [];
+
+    const result = await svc.updateAllFromMarketplace({ progressReporter: (progress) => reports.push(progress) });
+
+    expect(result.failed).toEqual([]);
+    expect(result.heldForCore.map((h) => h.slug)).toEqual(['sample-stats', 'sample-find']);
+    const last = reports[reports.length - 1];
+    expect(last.phase).toBe('held-for-core');
+    expect(last.messageKey).toBe('updatesHeldForCore');
+    // ONE requirement for all of them: the highest minimum, so updating to it lets every one land.
+    expect(last.heldForCore).toEqual({ slugs: ['sample-stats', 'sample-find'], required: '0.2.721', running: '0.2.710' });
+  });
+
+  it('updateAll never calls a batch "up to date" while updates wait for the core', async () => {
+    const plugins = new Map<string, any>([['sample-shop', { manifest: { slug: 'sample-shop', version: '0.1.480' } }]]);
+    const marketplace: any = { fetchCatalog: vi.fn(async () => [{ slug: 'sample-shop', version: '0.1.483', engines: { core: '>=0.2.603' } }]) };
+    const reports: any[] = [];
+
+    await service(marketplace, '0.2.602', plugins).updateAllFromMarketplace({ progressReporter: (progress) => reports.push(progress) });
+
+    expect(reports.map((r) => r.messageKey)).not.toContain('allUpToDate');
+    expect(reports[reports.length - 1]).toMatchObject({ phase: 'held-for-core', heldForCore: { slugs: ['sample-shop'], required: '0.2.603', running: '0.2.602' } });
+  });
+
   it('updateAll does not install again a version that was rolled back, but does install the next one', async () => {
     const plugins = new Map<string, any>([
       ['sample-shop', { manifest: { slug: 'sample-shop', version: '0.1.480' } }],

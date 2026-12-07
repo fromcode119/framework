@@ -1,3 +1,5 @@
+import { IPluginCoreHoldSummary } from '@core/plugin/interfaces/plugin-core-hold-summary.interface';
+
 export interface IPluginInstallProgress {
   phase: string;
   message: string;
@@ -7,4 +9,8 @@ export interface IPluginInstallProgress {
   pluginSlug: string;
   migrationName?: string;
   dependencySlug?: string;
+  /** Set on a batch's last step when updates were held back for the core; the console states it once. */
+  heldForCore?: IPluginCoreHoldSummary;
+  /** Set on a batch's last step when some updates failed while others landed or were held, so none goes unreported. */
+  failedUpdates?: { slug: string; error: string }[];
 }

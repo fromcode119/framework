@@ -29,6 +29,17 @@ describe('plugin install progress across api workers', () => {
     expect(await polled.get(operation.id)).toMatchObject({ status: 'completed', phase: 'completed' });
   });
 
+  it('a batch that only held updates for the core finishes as held, carrying the summary', async () => {
+    const worker = new (PluginInstallOperationService as any)() as PluginInstallOperationService;
+    const heldForCore = { slugs: ['sample-a'], required: '0.2.721', running: '0.2.700' };
+    const operation = worker.start('all', 'marketplace update-all', async (report) => {
+      report({ phase: 'held-for-core', message: 'held', messageKey: 'updatesHeldForCore', pluginSlug: 'all', heldForCore });
+    });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    // Overwriting the phase with 'completed' made the console report "0 updates installed" beside the notice.
+    expect(await worker.get(operation.id)).toMatchObject({ status: 'completed', phase: 'held-for-core', heldForCore });
+  });
+
   it('without a shared store, an unknown id is simply not found', async () => {
     const worker = new (PluginInstallOperationService as any)() as PluginInstallOperationService;
     expect(await worker.get('missing')).toBeNull();

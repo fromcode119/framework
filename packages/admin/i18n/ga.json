@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Nuashonraigh an t-ardán ar dtús",
+      "updatesWaitForCore": "Teastaíonn ardán {{required}} nó níos nuaí ó na nuashonruithe breiseán seo, agus tá {{running}} ar an suiteáil seo: {{plugins}}. Nuashonraigh an t-ardán i Socruithe → Nuashonruithe, ansin cliceáil Nuashonraigh gach rud arís.",
+      "someUpdatesInstalled": "Suiteáladh {{count}} nuashonrú agus tá an API ag obair arís.",
+      "someUpdatesFailed": "Theip ar {{count}} nuashonrú"
     },
     "upload": {
       "name": "Ainm: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Tá an breiseán \"{{pluginSlug}}\" ag fanacht le ceadú dá chumais athraithe.",
       "refreshingRegistry": "Clárlann na mbreiseán á hathnuachan do \"{{pluginSlug}}\"...",
       "activating": "\"{{pluginSlug}}\" á ghníomhachtú...",
-      "ready": "Tá an breiseán \"{{pluginSlug}}\" réidh."
+      "ready": "Tá an breiseán \"{{pluginSlug}}\" réidh.",
+      "updatesHeldForCore": "Tá nuashonruithe breiseán ag fanacht ar ardán {{required}} nó níos nuaí; tá {{running}} ar an suiteáil seo."
     },
     "versions": {
       "menu": "Versions…",

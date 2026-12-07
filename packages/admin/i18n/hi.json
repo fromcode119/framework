@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "पहले प्लेटफ़ॉर्म अपडेट करें",
+      "updatesWaitForCore": "इन प्लगइन अपडेट के लिए प्लेटफ़ॉर्म {{required}} या नया चाहिए, और यह इंस्टॉलेशन {{running}} पर है: {{plugins}}। सेटिंग्स → अपडेट में प्लेटफ़ॉर्म अपडेट करें, फिर दोबारा सभी अपडेट करें पर क्लिक करें।",
+      "someUpdatesInstalled": "{{count}} अपडेट इंस्टॉल हुए और API फिर से चालू है।",
+      "someUpdatesFailed": "{{count}} अपडेट विफल रहे"
     },
     "upload": {
       "name": "नाम: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "प्लगइन \"{{pluginSlug}}\" अपनी बदली हुई क्षमताओं की स्वीकृति की प्रतीक्षा कर रहा है।",
       "refreshingRegistry": "\"{{pluginSlug}}\" के लिए प्लगइन रजिस्ट्री रीफ़्रेश की जा रही है...",
       "activating": "\"{{pluginSlug}}\" सक्रिय किया जा रहा है...",
-      "ready": "प्लगइन \"{{pluginSlug}}\" तैयार है।"
+      "ready": "प्लगइन \"{{pluginSlug}}\" तैयार है।",
+      "updatesHeldForCore": "प्लगइन अपडेट प्लेटफ़ॉर्म {{required}} या नए की प्रतीक्षा कर रहे हैं; यह इंस्टॉलेशन {{running}} पर है।"
     },
     "versions": {
       "menu": "Versions…",

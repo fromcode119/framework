@@ -4,6 +4,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { IPluginEntry } from '@fromcode119/core/client';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
+import { PluginBatchUpdateReport } from '@/lib/plugin-batch-update-report';
 import { PluginBatchUpdateWaitService } from '@/lib/plugin-batch-update-wait-service';
 import { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
@@ -44,6 +45,8 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
   @state part = 'all';
   @state imageErrors: Record<string, boolean> = {};
   @state consentSlugs: string[] = [];
+  /** Updates the last batch held back for the core; they stay listed as updates until the core is newer. */
+  private heldForCoreSlugs: string[] = [];
 
   /** Installing code onto the shared container is the platform's act, never a site's. */
   private get canManagePlatform(): boolean {
@@ -155,21 +158,29 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
     const triggerRefresh = this.runtime.plugins?.triggerRefresh;
     try {
       this.updatingAll = true;
+      this.heldForCoreSlugs = [];
       this.updateAllProgress = AdminI18n.t('plugins.list.startingUpdates', { count: updateCount });
       const response = await AdminApi.post(AdminConstants.ENDPOINTS.PLUGINS.UPDATE_ALL);
       if (!response?.operationId) throw new Error(response?.error || AdminI18n.t('plugins.list.batchNotStarted'));
       // The server leads each message with the remaining count ("6 updates remaining — ...") and
       // ends with "restarting the API" — shown verbatim so the operator watches it count down.
-      await PluginInstallOperationService.waitForCompletion(response.operationId, (operation) => {
+      const finished = await PluginInstallOperationService.waitForCompletion(response.operationId, (operation) => {
         if (this.mounted && operation?.message) this.updateAllProgress = operation.message;
       });
-      const settled = await PluginBatchUpdateWaitService.waitUntilSettled(this);
+      // An update held back for the core stays "available" in the catalogue until the core is updated,
+      // so the settle wait must not wait for it — it would never land and the batch would read as failed.
+      this.heldForCoreSlugs = finished.heldForCore?.slugs || [];
+      const anyUpdated = finished.phase !== 'held-for-core';
+      const settled = anyUpdated ? await PluginBatchUpdateWaitService.waitUntilSettled(this) : true;
       if (triggerRefresh) await Promise.resolve(triggerRefresh());
-      if (settled) {
+      if (!settled) {
+        if (this.mounted) notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateNotConfirmed'), AdminI18n.t('plugins.list.theUpdatesWereAppliedBut'));
+      } else if (anyUpdated && !finished.heldForCore && !finished.failedUpdates) {
         notify(NotificationType.SUCCESS, AdminI18n.t('plugins.list.pluginsUpdated'), AdminI18n.t('plugins.list.everyAvailableUpdateIsInstalled'));
-      } else if (this.mounted) {
-        notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateNotConfirmed'), AdminI18n.t('plugins.list.theUpdatesWereAppliedBut'));
+      } else if (anyUpdated) {
+        notify(NotificationType.SUCCESS, AdminI18n.t('plugins.list.pluginsUpdated'), AdminI18n.t('plugins.list.someUpdatesInstalled', { count: updateCount - this.heldForCoreSlugs.length - (finished.failedUpdates?.length || 0) }));
       }
+      PluginBatchUpdateReport.notifyHeldAndFailed(notify, finished, (slug) => this.pluginName(slug));
     } catch (err: any) {
       console.error('[Marketplace] Batch update failed:', err);
       notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateAllFailed'), err.message || AdminI18n.t('plugins.list.theBatchUpdateDidNot'));
@@ -179,12 +190,19 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
     }
   }
 
+  /** The console's name for a plugin, so the operator reads its name, not its slug. */
+  private pluginName(slug: string): string {
+    const plugin = this.plugins.find((entry) => entry.slug === slug);
+    const installed = this.installedPlugins.find((entry) => (entry.manifest?.slug || entry.slug) === slug);
+    return MarketplacePluginCopy.label(plugin || {}, installed) || slug;
+  }
+
   async refetchCatalogInBackground(): Promise<void> {
     return this.fetchData(true, true);
   }
 
   isCatalogSettled(): boolean {
-    return !this.plugins.some((p) => this.hasPendingUpdateFor(p));
+    return !this.plugins.some((p) => this.hasPendingUpdateFor(p) && !this.heldForCoreSlugs.includes(p.slug));
   }
 
   isStillMounted(): boolean {

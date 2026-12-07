@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Actualizați mai întâi platforma",
+      "updatesWaitForCore": "Aceste actualizări de pluginuri necesită platforma {{required}} sau mai nouă, iar această instalare rulează {{running}}: {{plugins}}. Actualizați platforma din Setări → Actualizări, apoi apăsați din nou Actualizează tot.",
+      "someUpdatesInstalled": "{{count}} actualizare(i) instalată(e), iar API-ul funcționează din nou.",
+      "someUpdatesFailed": "{{count}} actualizare(i) au eșuat"
     },
     "upload": {
       "name": "Nume: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Pluginul „{{pluginSlug}}” așteaptă aprobarea capabilităților modificate.",
       "refreshingRegistry": "Se reîmprospătează registrul de pluginuri pentru „{{pluginSlug}}”...",
       "activating": "Se activează „{{pluginSlug}}”...",
-      "ready": "Pluginul „{{pluginSlug}}” este gata."
+      "ready": "Pluginul „{{pluginSlug}}” este gata.",
+      "updatesHeldForCore": "Actualizările de pluginuri așteaptă platforma {{required}} sau mai nouă; această instalare rulează {{running}}."
     },
     "versions": {
       "menu": "Versions…",

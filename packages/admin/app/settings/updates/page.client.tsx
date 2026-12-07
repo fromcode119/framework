@@ -78,6 +78,18 @@ export class UpdatesPage extends AdminComponent {
     return this.status?.canApplyInPlace !== false;
   }
 
+  /**
+   * The updater service was asked for a version, or is installing one. The request returns at once and
+   * the work happens in that service, so without this the button went straight back to "Install core"
+   * and pressing it looked like nothing had happened. A held update (rolling was not possible) is not
+   * in progress: the panel below offers the restart for it.
+   */
+  private get updateInProgress(): boolean {
+    const selfUpdate = this.status?.selfUpdate;
+    if (!selfUpdate || selfUpdate.plan?.reason === 'heldRolling') return false;
+    return Boolean(selfUpdate.requested) || selfUpdate.status?.state === 'updating';
+  }
+
   /** True when we do not know what the latest version is — distinct from "you are up to date". */
   private get latestVersionUnknown(): boolean {
     return Boolean(this.checkError) || !this.latestVersion;
@@ -210,8 +222,8 @@ export class UpdatesPage extends AdminComponent {
                   {/* An image installation's button asks its updater service; any other installs in place. */}
                   <Alert tone="warning" title={AdminI18n.t('settings.updates.recommendedUpdate', { version: latestVersion })}
                     action={this.canApplyInPlace || this.status?.selfUpdate ? (
-                      <Button variant={ButtonVariant.PRIMARY} isLoading={updating} onClick={this.openConfirm}>
-                        {updating ? AdminI18n.t('settings.updates.applyingUpdate') : AdminI18n.t('settings.updates.installCore', { version: latestVersion })}
+                      <Button variant={ButtonVariant.PRIMARY} isLoading={updating || this.updateInProgress} onClick={this.openConfirm}>
+                        {updating || this.updateInProgress ? AdminI18n.t('settings.updates.applyingUpdate') : AdminI18n.t('settings.updates.installCore', { version: latestVersion })}
                       </Button>
                     ) : undefined} />
                   {/* The notes are the release's own; nothing is written here for a release that said nothing. */}

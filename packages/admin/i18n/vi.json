@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Hãy cập nhật nền tảng trước",
+      "updatesWaitForCore": "Các bản cập nhật plugin này cần nền tảng {{required}} trở lên, trong khi bản cài đặt này đang chạy {{running}}: {{plugins}}. Hãy cập nhật nền tảng trong Cài đặt → Cập nhật, rồi nhấn lại Cập nhật tất cả.",
+      "someUpdatesInstalled": "Đã cài {{count}} bản cập nhật và API đã chạy lại.",
+      "someUpdatesFailed": "{{count}} bản cập nhật thất bại"
     },
     "upload": {
       "name": "Tên: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Plugin \"{{pluginSlug}}\" đang chờ phê duyệt các quyền hạn đã thay đổi.",
       "refreshingRegistry": "Đang làm mới danh mục plugin cho \"{{pluginSlug}}\"...",
       "activating": "Đang kích hoạt \"{{pluginSlug}}\"...",
-      "ready": "Plugin \"{{pluginSlug}}\" đã sẵn sàng."
+      "ready": "Plugin \"{{pluginSlug}}\" đã sẵn sàng.",
+      "updatesHeldForCore": "Các bản cập nhật plugin đang chờ nền tảng {{required}} trở lên; bản cài đặt này đang chạy {{running}}."
     },
     "versions": {
       "menu": "Versions…",

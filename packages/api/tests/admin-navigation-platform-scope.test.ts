@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { TenantMode } from '@fromcode119/core';
 import { AdminNavigationScopeFilter } from '@api/services/system/admin-navigation-scope-filter';
 
 /**
@@ -27,7 +28,10 @@ const MENU = [
 
 const labels = (menu: unknown[]) => menu.map((item: any) => item.label);
 
-const onSite = (yes: boolean) => vi.spyOn(AdminNavigationScopeFilter, 'hasSite').mockReturnValue(yes);
+const onSite = (yes: boolean) => {
+  vi.spyOn(TenantMode, 'isEnabled').mockReturnValue(true);
+  return vi.spyOn(AdminNavigationScopeFilter, 'hasSite').mockReturnValue(yes);
+};
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -125,5 +129,18 @@ describe('admin navigation by scope', () => {
     expect(result.panel.version).toBe(3);
     expect(result.panel.policy).toEqual({ mode: 'merge' });
     expect(result.panel.precedence).toEqual(['a', 'b']);
+  });
+
+  /**
+   * A single-tenant installation is always on its one site and has no platform scope to switch to, so
+   * withholding the platform's screens there hid Updates, Backups and Infrastructure from every menu.
+   */
+  it('keeps the platform screens on a single-tenant installation, where there is no other scope', () => {
+    vi.spyOn(TenantMode, 'isEnabled').mockReturnValue(false);
+
+    const result = AdminNavigationScopeFilter.apply(MENU, true);
+
+    expect(labels(result.menu)).toEqual(['Dashboard', 'Sites', 'Sources', 'Orders']);
+    expect(result.platformPaths).toEqual([]);
   });
 });

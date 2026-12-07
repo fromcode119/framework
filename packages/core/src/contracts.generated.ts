@@ -383,6 +383,7 @@ export * from '@core/plugin/interfaces/plugin-context-tenants.interface';
 export * from '@core/plugin/interfaces/plugin-context-theme.interface';
 export * from '@core/plugin/interfaces/plugin-context-ui.interface';
 export * from '@core/plugin/interfaces/plugin-context-users.interface';
+export * from '@core/plugin/interfaces/plugin-core-hold-summary.interface';
 export * from '@core/plugin/interfaces/plugin-entry.interface';
 export * from '@core/plugin/interfaces/plugin-health-build-options.interface';
 export * from '@core/plugin/interfaces/plugin-health-identity.interface';
