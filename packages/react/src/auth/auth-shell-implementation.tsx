@@ -12,6 +12,7 @@ import { IAuthShellProps } from '@react/auth/interfaces/auth-shell-props.interfa
 import { IAuthShellState } from '@react/auth/interfaces/auth-shell-state.interface';
 import { AuthShell } from '@react/auth/auth-shell';
 import { AuthTranslations } from '@react/auth/auth-translations';
+import { LayoutPageContext } from '@react/theme-runtime/layout-page-context';
 
 /**
  * The auth surface `AuthShell` renders inside its boundary — the framework-default auth page. A complete,
@@ -112,14 +113,26 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     );
   }
 
+  /**
+   * The form, with the sign-in providers the page carries: passed in by a page design, or read from the page
+   * the theme layout is drawing — most layouts place this shell by URL and pass it nothing else.
+   */
   private renderForm(): ReactNode {
+    return (
+      <LayoutPageContext.context.Consumer>
+        {(page) => this.renderFormFor(this.props.ssoProviders ?? page?.ssoProviders)}
+      </LayoutPageContext.context.Consumer>
+    );
+  }
+
+  private renderFormFor(ssoProviders: unknown): ReactNode {
     const onSwitchMode = (mode: AuthMode) => this.switchMode(mode);
     switch (this.state.mode) {
-      case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
+      case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
       case AuthMode.FORGOT: return <AuthForgotForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
       case AuthMode.RESET: return <AuthResetForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
       case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
-      default: return <AuthLoginForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
+      default: return <AuthLoginForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
     }
   }
 

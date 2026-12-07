@@ -1,4 +1,5 @@
-import { AccountRouteUtils, FrameworkPageRecipe, RouteConstants } from '@fromcode119/core/client';
+import { AccountRouteUtils, FrameworkPageRecipe, RouteConstants, SystemConstants } from '@fromcode119/core/client';
+import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { FrontendAuthUtils } from '@/lib/frontend-auth-settings';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 import { IFrameworkSitePageRoute } from '@/lib/document/interfaces/framework-site-page-route.interface';
@@ -18,14 +19,14 @@ import { IFrameworkSitePageRoute } from '@/lib/document/interfaces/framework-sit
  */
 export class FrameworkSitePage {
   private static readonly ROUTES: Record<string, IFrameworkSitePageRoute> = {
-    [RouteConstants.SEGMENTS.LOGIN]: { recipe: FrameworkPageRecipe.LOGIN, titleKey: 'login', needsAuth: true, needsRegistration: false },
-    [RouteConstants.SEGMENTS.REGISTER]: { recipe: FrameworkPageRecipe.REGISTER, titleKey: 'register', needsAuth: true, needsRegistration: true },
-    [RouteConstants.SEGMENTS.FORGOT_PASSWORD]: { recipe: FrameworkPageRecipe.FORGOT_PASSWORD, titleKey: 'forgotPassword', needsAuth: true, needsRegistration: false },
-    [RouteConstants.SEGMENTS.RESET_PASSWORD]: { recipe: FrameworkPageRecipe.RESET_PASSWORD, titleKey: 'resetPassword', needsAuth: false, needsRegistration: false },
-    [RouteConstants.SEGMENTS.VERIFY_EMAIL]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL, titleKey: 'verifyEmail', needsAuth: false, needsRegistration: false },
+    [RouteConstants.SEGMENTS.LOGIN]: { recipe: FrameworkPageRecipe.LOGIN, titleKey: 'login', needsAuth: true, needsRegistration: false, listsProviders: true },
+    [RouteConstants.SEGMENTS.REGISTER]: { recipe: FrameworkPageRecipe.REGISTER, titleKey: 'register', needsAuth: true, needsRegistration: true, listsProviders: true },
+    [RouteConstants.SEGMENTS.FORGOT_PASSWORD]: { recipe: FrameworkPageRecipe.FORGOT_PASSWORD, titleKey: 'forgotPassword', needsAuth: true, needsRegistration: false, listsProviders: false },
+    [RouteConstants.SEGMENTS.RESET_PASSWORD]: { recipe: FrameworkPageRecipe.RESET_PASSWORD, titleKey: 'resetPassword', needsAuth: false, needsRegistration: false, listsProviders: false },
+    [RouteConstants.SEGMENTS.VERIFY_EMAIL]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL, titleKey: 'verifyEmail', needsAuth: false, needsRegistration: false, listsProviders: false },
   };
 
-  private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false };
+  private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false };
 
   /** The framework page for `slug` (no leading slash), or null when the path is not one or is switched off. */
   static async resolve(slug: string, locale: string): Promise<Record<string, unknown> | null> {
@@ -40,6 +41,17 @@ export class FrameworkSitePage {
       title: FrontendCopy.t(locale, `frontend.frameworkPages.${route.titleKey}.title`),
       recipe: route.recipe,
       locale,
+      ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
     };
+  }
+
+  /**
+   * The sign-in providers, listed with the page so their buttons are in the first paint. Asked for in the
+   * browser instead, they arrived after the form and pushed it down under the visitor's pointer. No answer
+   * leaves the key out, and the form asks for them itself as before.
+   */
+  private static async providers(): Promise<{ ssoProviders?: unknown }> {
+    const listed = await ServerApiUtils.serverFetchJson(SystemConstants.API_PATH.AUTH.SSO_PROVIDERS);
+    return listed && typeof listed === 'object' ? { ssoProviders: listed } : {};
   }
 }

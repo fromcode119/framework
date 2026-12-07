@@ -29,6 +29,7 @@ export * from '@react/auth/interfaces/auth-register-form-state.interface';
 export * from '@react/auth/interfaces/auth-reset-form-state.interface';
 export * from '@react/auth/interfaces/auth-shell-props.interface';
 export * from '@react/auth/interfaces/auth-shell-state.interface';
+export * from '@react/auth/interfaces/auth-social-sign-in-props.interface';
 export * from '@react/auth/interfaces/auth-social-sign-in-state.interface';
 export * from '@react/auth/interfaces/auth-verify-form-state.interface';
 export * from '@react/context/interfaces/plugin-state-context-value.interface';

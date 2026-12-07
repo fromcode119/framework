@@ -9,4 +9,9 @@ export interface IAuthFormProps {
    * so without it the server paints English and the browser repaints in the site's language.
    */
   documentLocale?: string;
+  /**
+   * The site's sign-in providers as the server listed them for this page (`GET /auth/sso/providers`).
+   * Given, the provider buttons are in the first paint; absent, the form asks for them after it mounts.
+   */
+  ssoProviders?: unknown;
 }
