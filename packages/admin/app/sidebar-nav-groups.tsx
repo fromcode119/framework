@@ -147,7 +147,9 @@ export class SidebarNavGroups extends PureReactor {
       );
     }
     if (this.query?.trim()) {
-      return this.renderMatches([...main, ...(settingsItem ? [{ ...settingsItem, children: settingsChildren }] : upkeep)], this.query);
+      // Every settings page is searchable, not only the section's own entries: "Updates" and the rest
+      // live in the settings menu, and the filter used to answer "nothing matches" for them.
+      return this.renderMatches([...main, ...(settingsItem ? [{ ...settingsItem, children: settingsMenu }] : upkeep)], this.query);
     }
     return (
       <>
