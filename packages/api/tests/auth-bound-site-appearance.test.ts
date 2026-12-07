@@ -42,12 +42,12 @@ const installed = (items: Array<Record<string, unknown>>) =>
 
 const KEY = SystemConstants.META_KEY.ADMIN_APPEARANCE;
 const SHADOWS = SystemConstants.META_KEY.ADMIN_SHADOWS;
-const db = new MetaStub({ platform: { [KEY]: 'platform-brand', [SHADOWS]: 'false' }, rb: { [KEY]: 'replybird', [SHADOWS]: 'false' }, bare: {} });
+const db = new MetaStub({ platform: { [KEY]: 'platform-brand', [SHADOWS]: 'false' }, rb: { [KEY]: 'acme', [SHADOWS]: 'false' }, bare: {} });
 const probe = new AppearanceProbe({ db, hooks: { call: vi.fn() } } as any, {} as any);
 
 describe('the appearance of the bound scope', () => {
   it("is a site's own admin_appearance setting, read on that site's scope", async () => {
-    expect(await probe.read({ id: 'rb', kind: 'site', appearance: '' })).toBe('replybird');
+    expect(await probe.read({ id: 'rb', kind: 'site', appearance: '' })).toBe('acme');
   });
 
   it("is blank for a site with no setting — never the platform's choice", async () => {
@@ -75,16 +75,16 @@ describe('the login on a console host', () => {
   }
 
   it("wears a site's own appearance on its console path, not the built-in console", async () => {
-    installed([{ slug: 'replybird', name: 'Replybird', icon: 'mark.png', builtIn: false }]);
+    installed([{ slug: 'acme', name: 'Acme', icon: 'mark.png', builtIn: false }]);
     expect(await hostInfo({ id: 'rb', slug: 'rb', kind: { value: 'site' }, appearance: '' })).toEqual({
-      id: 'rb', slug: 'rb', name: 'rb', appearance: 'replybird',
-      brand: { name: 'Replybird', icon: '/appearances/replybird/ui/mark.png' },
+      id: 'rb', slug: 'rb', name: 'rb', appearance: 'acme',
+      brand: { name: 'Acme', icon: '/appearances/acme/ui/mark.png' },
     });
   });
 
   it("names a site's customers' console by its brand, not by the site's slug", async () => {
-    installed([{ slug: 'replybird', name: 'Replybird', icon: 'mark.png', builtIn: false }]);
-    expect((await hostInfo({ id: 'rb', slug: 'rb', kind: { value: 'site' }, appearance: '' }, 'customerConsoleSite')).name).toBe('Replybird');
+    installed([{ slug: 'acme', name: 'Acme', icon: 'mark.png', builtIn: false }]);
+    expect((await hostInfo({ id: 'rb', slug: 'rb', kind: { value: 'site' }, appearance: '' }, 'customerConsoleSite')).name).toBe('Acme');
   });
 
   it("wears a workspace's kind lock", async () => {
@@ -99,8 +99,8 @@ describe('the login on a console host', () => {
  */
 describe('the brand of the bound appearance', () => {
   it("is the installed appearance's name and its icon's admin path", () => {
-    installed([{ slug: 'replybird', name: 'Replybird', icon: 'mark.png', builtIn: false }]);
-    expect(probe.brand('replybird')).toEqual({ name: 'Replybird', icon: '/appearances/replybird/ui/mark.png' });
+    installed([{ slug: 'acme', name: 'Acme', icon: 'mark.png', builtIn: false }]);
+    expect(probe.brand('acme')).toEqual({ name: 'Acme', icon: '/appearances/acme/ui/mark.png' });
   });
 
   it('names the appearance with no icon when it declares none', () => {
