@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Địa chỉ riêng của nền tảng có xuất hiện trên công cụ tìm kiếm không.",
       "frontendAuthCardDescription": "Cách khách truy cập đăng nhập và đăng ký trên trang web và trong ứng dụng.",
       "signUpEmailCardDescription": "Email mà tài khoản mới nhận để xác nhận địa chỉ.",
-      "usageReportCardDescription": "Báo cáo sử dụng gửi qua email và nơi nhận."
+      "usageReportCardDescription": "Báo cáo sử dụng gửi qua email và nơi nhận.",
+      "serverRendering": "Kết xuất trên máy chủ",
+      "serverRenderingCardDescription": "Cách các trang của trang web này được dựng trên máy chủ trước khi đến trình duyệt.",
+      "serverRenderer": "Trình kết xuất",
+      "serverRendererDescription": "Node dựng mọi trang như trước. So sánh giữ Node và kiểm tra trình kết xuất gốc so với nó, trong nhật ký cửa hàng. Gốc phục vụ trang của trình kết xuất gốc, và trang của Node bất cứ khi nào nó không thể.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, so sánh với gốc",
+      "serverRendererNative": "Gốc, có Node dự phòng"
     },
     "appearance": {
       "appearance": "Giao diện quản trị",

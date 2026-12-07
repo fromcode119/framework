@@ -129,18 +129,20 @@ ENV FROMCODE_DEPLOYMENT=image
 ENV MALLOC_ARENA_MAX=2
 
 # The template renderer: a native program that renders a theme's `ui-templates/` to the same HTML the
-# component render writes, with no JavaScript runtime in the process. Built from a pinned commit, on the
-# same Debian release as the runtime image so it links against the same glibc. A theme without templates
-# never starts it.
+# component render writes, with no JavaScript runtime in the process, and runs a site's translated program
+# (`ssr_renderer`). Built from a pinned commit, on the same Debian release as the runtime image so it links
+# against the same glibc. Its translator (TypeScript, run by Node) ships beside it. A theme without
+# templates on a site that renders with Node never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
-ARG TEMPLATE_RENDERER_REF=6ca24acfe76301afa248b58437109c0ebf7aaf49
+ARG TEMPLATE_RENDERER_REF=f77db151ccc07efd6014120e85a46472cddb760e
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
     git fetch -q --depth 1 origin "$TEMPLATE_RENDERER_REF" && git checkout -q FETCH_HEAD && \
     cargo build --release --locked && \
-    install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer
+    install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer && \
+    mkdir -p /out/lyite-compile && cp -R compiler/src compiler/package.json /out/lyite-compile/
 
 FROM base AS builder
 ARG NEXT_PUBLIC_ADMIN_APPEARANCE=
@@ -229,6 +231,15 @@ RUN npm run build:frontend-host > /tmp/build-frontend-host.log 2>&1; ec=$?; \
 
 # Step 7b: The template renderer next to the render host, where the storefront looks for it.
 COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host/template-renderer
+
+# Step 7c: The translator and the prelude: the framework's half of every site's translated program
+# (`ProgramWorld` and the SDK), translated once here, so a site's own program translates only its theme and
+# plugin bundles when they change — under a second, in a few hundred MB.
+COPY --from=template-renderer /out/lyite-compile packages/frontend/dist-host/lyite-compile
+RUN npm run build:frontend-lyite > /tmp/build-frontend-lyite.log 2>&1; ec=$?; \
+    tail -40 /tmp/build-frontend-lyite.log; \
+    [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-lyite FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
+    echo "=== build:frontend-lyite OK ==="
 
 # Step 8: Runtime identities (T5c). Every app process gives up root for `node` the moment it starts
 # (`PrivilegeDrop`), so what it writes at runtime must be writable by `node`: the Next caches. The build

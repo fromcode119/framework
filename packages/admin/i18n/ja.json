@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "プラットフォーム自体のアドレスを検索エンジンに表示するかどうか。",
       "frontendAuthCardDescription": "訪問者がサイトとアプリでログイン・登録する方法。",
       "signUpEmailCardDescription": "新しいアカウントがアドレスを確認するためのメール。",
-      "usageReportCardDescription": "メールで送る利用状況レポートとその送信先。"
+      "usageReportCardDescription": "メールで送る利用状況レポートとその送信先。",
+      "serverRendering": "サーバーでのレンダリング",
+      "serverRenderingCardDescription": "このサイトのページがブラウザーに届く前にサーバーでどのように作られるか。",
+      "serverRenderer": "レンダラー",
+      "serverRendererDescription": "Node がこれまでどおりすべてのページを作ります。比較では Node のまま、ストアのログでネイティブレンダラーを Node と照合します。ネイティブではネイティブレンダラーのページを返し、できないときは Node のページを返します。",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node(ネイティブと比較)",
+      "serverRendererNative": "ネイティブ(Node で代替)"
     },
     "appearance": {
       "appearance": "外観",

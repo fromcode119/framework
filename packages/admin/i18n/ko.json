@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "플랫폼 자체 주소가 검색 엔진에 표시되는지 여부.",
       "frontendAuthCardDescription": "방문자가 사이트와 앱에서 로그인하고 가입하는 방법.",
       "signUpEmailCardDescription": "새 계정이 주소를 확인하기 위해 받는 이메일.",
-      "usageReportCardDescription": "이메일로 보내는 사용 보고서와 그 수신처."
+      "usageReportCardDescription": "이메일로 보내는 사용 보고서와 그 수신처.",
+      "serverRendering": "서버 렌더링",
+      "serverRenderingCardDescription": "이 사이트의 페이지가 브라우저에 도달하기 전에 서버에서 어떻게 만들어지는지입니다.",
+      "serverRenderer": "렌더러",
+      "serverRendererDescription": "Node가 이전처럼 모든 페이지를 만듭니다. 비교는 Node를 유지하고 상점 로그에서 네이티브 렌더러를 Node와 대조합니다. 네이티브는 네이티브 렌더러의 페이지를 제공하고, 그럴 수 없을 때는 Node의 페이지를 제공합니다.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, 네이티브와 비교",
+      "serverRendererNative": "네이티브, Node로 대체"
     },
     "appearance": {
       "appearance": "모양",

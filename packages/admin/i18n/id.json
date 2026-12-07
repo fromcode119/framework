@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Apakah alamat milik platform sendiri muncul di mesin pencari.",
       "frontendAuthCardDescription": "Cara pengunjung masuk dan mendaftar di situs dan di aplikasi.",
       "signUpEmailCardDescription": "Email yang diterima akun baru untuk mengonfirmasi alamatnya.",
-      "usageReportCardDescription": "Laporan penggunaan yang dikirim lewat email, dan tujuannya."
+      "usageReportCardDescription": "Laporan penggunaan yang dikirim lewat email, dan tujuannya.",
+      "serverRendering": "Rendering di server",
+      "serverRenderingCardDescription": "Bagaimana halaman situs ini dibuat di server sebelum sampai ke peramban.",
+      "serverRenderer": "Perender",
+      "serverRendererDescription": "Node membuat setiap halaman, seperti sebelumnya. Bandingkan tetap memakai Node dan memeriksa perender bawaan terhadapnya, di log toko. Bawaan menyajikan halaman perender bawaan, dan halaman Node setiap kali tidak bisa.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, dibandingkan dengan bawaan",
+      "serverRendererNative": "Bawaan, dengan Node sebagai cadangan"
     },
     "appearance": {
       "appearance": "Tampilan",

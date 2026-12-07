@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "平台本身的位址是否出現在搜尋引擎中。",
       "frontendAuthCardDescription": "訪客如何在網站和應用程式中登入和註冊。",
       "signUpEmailCardDescription": "新帳戶用來確認電子郵件地址的郵件。",
-      "usageReportCardDescription": "以郵件寄送的使用報告及其收件方。"
+      "usageReportCardDescription": "以郵件寄送的使用報告及其收件方。",
+      "serverRendering": "伺服器端算繪",
+      "serverRenderingCardDescription": "此網站的頁面在送達瀏覽器之前如何在伺服器上產生。",
+      "serverRenderer": "算繪器",
+      "serverRendererDescription": "Node 照舊產生每個頁面。「比對」保留 Node,並在商店前台的日誌中將原生算繪器與其比對。「原生」提供原生算繪器產生的頁面,無法產生時改用 Node 的頁面。",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node,與原生比對",
+      "serverRendererNative": "原生,以 Node 備援"
     },
     "appearance": {
       "appearance": "外觀",

@@ -97,6 +97,7 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
       sources_check_interval_minutes: String(settings.sources_check_interval_minutes ?? '').trim(),
       domain_aliases: JSON.stringify(Array.isArray(settings.domain_aliases) ? settings.domain_aliases : []),
       timezone: String(settings.timezone ?? '').trim(),
+      ssr_renderer: String(settings.ssr_renderer ?? '').trim(),
       frontend_auth_enabled: Boolean(settings.frontend_auth_enabled),
       frontend_registration_enabled: Boolean(settings.frontend_registration_enabled),
       app_auth_enabled: Boolean(settings.app_auth_enabled),

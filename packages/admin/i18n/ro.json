@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Dacă adresele proprii ale platformei apar în motoarele de căutare.",
       "frontendAuthCardDescription": "Cum se autentifică și se înregistrează vizitatorii pe site și în aplicație.",
       "signUpEmailCardDescription": "E-mailul prin care un cont nou își confirmă adresa.",
-      "usageReportCardDescription": "Raportul de utilizare trimis prin e-mail și unde ajunge."
+      "usageReportCardDescription": "Raportul de utilizare trimis prin e-mail și unde ajunge.",
+      "serverRendering": "Randare pe server",
+      "serverRenderingCardDescription": "Cum sunt construite paginile acestui site pe server înainte să ajungă în browser.",
+      "serverRenderer": "Motor de randare",
+      "serverRendererDescription": "Node construiește fiecare pagină, ca până acum. Comparare păstrează Node și verifică motorul nativ față de el, în jurnalul magazinului. Nativ servește pagina motorului nativ și pe cea a lui Node ori de câte ori acesta nu poate.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, comparat cu nativul",
+      "serverRendererNative": "Nativ, cu Node ca rezervă"
     },
     "appearance": {
       "appearance": "Aspect",

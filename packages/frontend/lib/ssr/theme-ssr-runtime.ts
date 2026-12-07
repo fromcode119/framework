@@ -123,7 +123,20 @@ export class ThemeSsrRuntime {
     const frameworkReact = appRequire('@fromcode119/react');
     const frameworkCore = frameworkRequire('@fromcode119/core/client');
 
-    return new ThemeSsrRuntime(react, reactDomServer.renderToString, frameworkReact, frameworkCore);
+    return ThemeSsrRuntime.of(react, reactDomServer.renderToString, frameworkReact, frameworkCore);
+  }
+
+  /**
+   * A runtime over modules the caller already holds. The Node world resolves them itself (`load`); the
+   * native renderer's world (`ProgramWorld`) is handed the ones its translation provides.
+   */
+  static of(
+    react: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    renderToString: (element: unknown) => string,
+    frameworkReact: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    frameworkCore: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+  ): ThemeSsrRuntime {
+    return new ThemeSsrRuntime(react, renderToString, frameworkReact, frameworkCore);
   }
 
   /**

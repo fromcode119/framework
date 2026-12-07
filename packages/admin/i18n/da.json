@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Om platformens egne adresser vises i søgemaskiner.",
       "frontendAuthCardDescription": "Hvordan besøgende logger ind og tilmelder sig på sitet og i appen.",
       "signUpEmailCardDescription": "Den e-mail, en ny konto får for at bekræfte sin adresse.",
-      "usageReportCardDescription": "Brugsrapporten sendt på e-mail, og hvor den går hen."
+      "usageReportCardDescription": "Brugsrapporten sendt på e-mail, og hvor den går hen.",
+      "serverRendering": "Servergengivelse",
+      "serverRenderingCardDescription": "Hvordan dette websteds sider bygges på serveren, før de når browseren.",
+      "serverRenderer": "Renderer",
+      "serverRendererDescription": "Node bygger hver side som før. Sammenlign beholder Node og kontrollerer den indbyggede renderer mod den i butikkens log. Indbygget leverer den indbyggede renderers side og Nodes, når den ikke kan.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, sammenlignet med indbygget",
+      "serverRendererNative": "Indbygget, med Node som reserve"
     },
     "appearance": {
       "appearance": "Udseende",

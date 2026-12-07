@@ -140,6 +140,8 @@ export class SystemMetaKeys {
   AUTH_SESSION_DURATION: 'auth_session_duration_minutes',
   /** How many distinct server-render worlds (theme+plugin version sets) the storefront keeps resident. Settings → Infrastructure. */
   SSR_GENERATION_CAP: 'ssr_generation_cap',
+  /** Which renderer draws this site's pages on the server (`SystemConstants.SSR_RENDERER_*`). Settings → General. */
+  SSR_RENDERER: 'ssr_renderer',
   DEPLOY_MODE: 'deploy_mode',
   ...PluginIsolationMetaKeys.ALL,
   ...MonitoringMetaKeys.ALL,

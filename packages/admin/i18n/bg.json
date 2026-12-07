@@ -2027,7 +2027,14 @@
       "searchEnginesCardDescription": "Дали адресите на самата платформа се появяват в търсачките.",
       "frontendAuthCardDescription": "Как посетителите влизат и се регистрират в сайта и в приложението.",
       "signUpEmailCardDescription": "Имейлът, с който нов профил потвърждава адреса си.",
-      "usageReportCardDescription": "Отчетът за използването, изпращан по имейл, и къде отива."
+      "usageReportCardDescription": "Отчетът за използването, изпращан по имейл, и къде отива.",
+      "serverRendering": "Рендиране на сървъра",
+      "serverRenderingCardDescription": "Как страниците на този сайт се изграждат на сървъра, преди да стигнат до браузъра.",
+      "serverRenderer": "Рендер",
+      "serverRendererDescription": "Node изгражда всяка страница, както досега. „Сравнение“ оставя Node и проверява родния рендер спрямо него в лога на витрината. „Роден“ дава страницата на родния рендер, а на Node — когато той не може.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, сравнен с родния",
+      "serverRendererNative": "Роден, с Node при нужда"
     },
     "infrastructure": {
       "siteUploadLimitsUnavailable": "Ограниченията за качване на сайтове не са налични",

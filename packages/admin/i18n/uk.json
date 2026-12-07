@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Чи видно власні адреси платформи в пошуковиках.",
       "frontendAuthCardDescription": "Як відвідувачі входять і реєструються на сайті та в застосунку.",
       "signUpEmailCardDescription": "Лист, яким новий обліковий запис підтверджує адресу.",
-      "usageReportCardDescription": "Звіт про використання поштою і куди він іде."
+      "usageReportCardDescription": "Звіт про використання поштою і куди він іде.",
+      "serverRendering": "Рендеринг на сервері",
+      "serverRenderingCardDescription": "Як сторінки цього сайту збираються на сервері, перш ніж потрапити до браузера.",
+      "serverRenderer": "Рендерер",
+      "serverRendererDescription": "Node збирає кожну сторінку, як і раніше. «Порівняння» залишає Node і звіряє з ним нативний рендерер у журналі вітрини. «Нативний» віддає сторінку нативного рендерера, а сторінку Node — коли він не може.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, з порівнянням із нативним",
+      "serverRendererNative": "Нативний, з Node у запасі"
     },
     "appearance": {
       "appearance": "Оформлення",

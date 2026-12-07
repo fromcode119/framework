@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Kas platvormi enda aadressid ilmuvad otsingumootorites.",
       "frontendAuthCardDescription": "Kuidas külastajad saidil ja rakenduses sisse logivad ja registreeruvad.",
       "signUpEmailCardDescription": "E-kiri, millega uus konto oma aadressi kinnitab.",
-      "usageReportCardDescription": "E-postiga saadetav kasutusaruanne ja kuhu see läheb."
+      "usageReportCardDescription": "E-postiga saadetav kasutusaruanne ja kuhu see läheb.",
+      "serverRendering": "Serveripoolne renderdamine",
+      "serverRenderingCardDescription": "Kuidas selle saidi lehed serveris valmivad, enne kui need brauserisse jõuavad.",
+      "serverRenderer": "Renderdaja",
+      "serverRendererDescription": "Node koostab iga lehe nagu varem. Võrdlus jätab Node'i ja kontrollib natiivset renderdajat selle vastu poe logis. Natiivne serveerib natiivse renderdaja lehe ja Node'i oma alati, kui see ei suuda.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, võrreldud natiivsega",
+      "serverRendererNative": "Natiivne, Node varuks"
     },
     "appearance": {
       "appearance": "Välimus",

@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Se os endereços próprios da plataforma aparecem nos motores de busca.",
       "frontendAuthCardDescription": "Como os visitantes entram e se registam no site e na app.",
       "signUpEmailCardDescription": "O e-mail que uma conta nova recebe para confirmar o endereço.",
-      "usageReportCardDescription": "O relatório de utilização enviado por e-mail e para onde vai."
+      "usageReportCardDescription": "O relatório de utilização enviado por e-mail e para onde vai.",
+      "serverRendering": "Renderização no servidor",
+      "serverRenderingCardDescription": "Como as páginas deste site são geradas no servidor antes de chegarem ao navegador.",
+      "serverRenderer": "Motor de renderização",
+      "serverRendererDescription": "O Node gera cada página, como antes. Comparar mantém o Node e verifica o motor nativo em relação a ele, no registo da loja. Nativo serve a página do motor nativo, e a do Node sempre que este não consegue.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, comparado com o nativo",
+      "serverRendererNative": "Nativo, com Node como alternativa"
     },
     "appearance": {
       "appearance": "Aparência",

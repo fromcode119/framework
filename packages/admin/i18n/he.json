@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "האם הכתובות של הפלטפורמה עצמה מופיעות במנועי חיפוש.",
       "frontendAuthCardDescription": "איך מבקרים נכנסים ונרשמים באתר ובאפליקציה.",
       "signUpEmailCardDescription": "המייל שחשבון חדש מקבל כדי לאשר את כתובתו.",
-      "usageReportCardDescription": "דוח השימוש שנשלח במייל, ולאן הוא הולך."
+      "usageReportCardDescription": "דוח השימוש שנשלח במייל, ולאן הוא הולך.",
+      "serverRendering": "רינדור בשרת",
+      "serverRenderingCardDescription": "איך הדפים של האתר הזה נבנים בשרת לפני שהם מגיעים לדפדפן.",
+      "serverRenderer": "מנוע רינדור",
+      "serverRendererDescription": "Node בונה כל דף, כמו קודם. ״השוואה״ משאירה את Node ובודקת מולו את המנוע המקורי, ביומן החנות. ״מקורי״ מגיש את הדף של המנוע המקורי, ואת זה של Node בכל פעם שהוא לא יכול.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, בהשוואה למקורי",
+      "serverRendererNative": "מקורי, עם Node כגיבוי"
     },
     "appearance": {
       "appearance": "מראה",

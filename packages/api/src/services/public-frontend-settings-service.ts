@@ -16,6 +16,8 @@ export class PublicFrontendSettingsService {
     SystemConstants.META_KEY.FRONTEND_AUTH_ENABLED,
     SystemConstants.META_KEY.FRONTEND_REGISTRATION_ENABLED,
     SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION,
+    // Which renderer draws the site's pages on the server — the storefront decides per render.
+    SystemConstants.META_KEY.SSR_RENDERER,
     // The customer account menu order — the account shell sorts its sections by it.
     SystemConstants.META_KEY.ACCOUNT_SECTION_ORDER,
     // Whether sign-up here also creates a workspace, and under which domain — the sign-up form then

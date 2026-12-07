@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Да ли се адресе саме платформе појављују у претраживачима.",
       "frontendAuthCardDescription": "Како се посетиоци пријављују и региструју на сајту и у апликацији.",
       "signUpEmailCardDescription": "Имејл којим нови налог потврђује адресу.",
-      "usageReportCardDescription": "Извештај о коришћењу имејлом и где иде."
+      "usageReportCardDescription": "Извештај о коришћењу имејлом и где иде.",
+      "serverRendering": "Рендеровање на серверу",
+      "serverRenderingCardDescription": "Како се странице овог сајта граде на серверу пре него што стигну до прегледача.",
+      "serverRenderer": "Рендерер",
+      "serverRendererDescription": "Node гради сваку страницу, као до сада. „Поређење“ задржава Node и проверава изворни рендерер у односу на њега, у логу продавнице. „Изворни“ даје страницу изворног рендерера, а Node-ову кад он не може.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, поређен са изворним",
+      "serverRendererNative": "Изворни, са Node-ом као резервом"
     },
     "appearance": {
       "appearance": "Изглед",

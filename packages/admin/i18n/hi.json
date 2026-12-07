@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "क्या प्लेटफ़ॉर्म के अपने पते सर्च इंजन में दिखते हैं।",
       "frontendAuthCardDescription": "विज़िटर साइट और ऐप में कैसे साइन इन और साइन अप करते हैं।",
       "signUpEmailCardDescription": "वह ईमेल जिससे नया खाता अपना पता पुष्टि करता है।",
-      "usageReportCardDescription": "ईमेल से भेजी जाने वाली उपयोग रिपोर्ट, और वह कहाँ जाती है।"
+      "usageReportCardDescription": "ईमेल से भेजी जाने वाली उपयोग रिपोर्ट, और वह कहाँ जाती है।",
+      "serverRendering": "सर्वर पर रेंडरिंग",
+      "serverRenderingCardDescription": "इस साइट के पेज ब्राउज़र तक पहुँचने से पहले सर्वर पर कैसे बनाए जाते हैं।",
+      "serverRenderer": "रेंडरर",
+      "serverRendererDescription": "Node हर पेज पहले की तरह बनाता है। तुलना Node को रखती है और स्टोरफ़्रंट के लॉग में नेटिव रेंडरर को उससे जाँचती है। नेटिव, नेटिव रेंडरर का पेज देता है, और जब वह न कर सके तब Node का।",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, नेटिव से तुलना के साथ",
+      "serverRendererNative": "नेटिव, Node बैकअप के साथ"
     },
     "appearance": {
       "appearance": "रूप-रंग",

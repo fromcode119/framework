@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Pojavljuju li se vlastite adrese platforme u tražilicama.",
       "frontendAuthCardDescription": "Kako se posjetitelji prijavljuju i registriraju na stranici i u aplikaciji.",
       "signUpEmailCardDescription": "E-poruka kojom novi račun potvrđuje adresu.",
-      "usageReportCardDescription": "Izvješće o korištenju e-poštom i kamo ide."
+      "usageReportCardDescription": "Izvješće o korištenju e-poštom i kamo ide.",
+      "serverRendering": "Renderiranje na poslužitelju",
+      "serverRenderingCardDescription": "Kako se stranice ove web-lokacije grade na poslužitelju prije nego što stignu do preglednika.",
+      "serverRenderer": "Renderer",
+      "serverRendererDescription": "Node gradi svaku stranicu, kao i dosad. Usporedba zadržava Node i provjerava izvorni renderer prema njemu, u zapisniku trgovine. Izvorni poslužuje stranicu izvornog renderera, a Nodeovu kad on ne može.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, uspoređen s izvornim",
+      "serverRendererNative": "Izvorni, s Nodeom kao rezervom"
     },
     "appearance": {
       "appearance": "Izgled",

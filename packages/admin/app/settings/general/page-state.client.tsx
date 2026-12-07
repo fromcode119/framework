@@ -40,6 +40,7 @@ export abstract class GeneralSettingsPageState extends AdminComponent {
     'sources_check_interval_minutes',
     'timezone',
     'time_format',
+    'ssr_renderer',
     'signup_email_subject',
     'signup_email_greeting',
     'signup_email_title',

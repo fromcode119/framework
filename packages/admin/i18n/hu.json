@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Megjelennek-e a platform saját címei a keresőkben.",
       "frontendAuthCardDescription": "Hogyan lépnek be és regisztrálnak a látogatók a webhelyen és az alkalmazásban.",
       "signUpEmailCardDescription": "Az e-mail, amellyel egy új fiók megerősíti a címét.",
-      "usageReportCardDescription": "Az e-mailben küldött használati jelentés, és hová megy."
+      "usageReportCardDescription": "Az e-mailben küldött használati jelentés, és hová megy.",
+      "serverRendering": "Szerveroldali megjelenítés",
+      "serverRenderingCardDescription": "Hogyan készülnek el a webhely oldalai a szerveren, mielőtt a böngészőbe érnek.",
+      "serverRenderer": "Megjelenítő",
+      "serverRendererDescription": "A Node készít el minden oldalt, mint eddig. Az Összevetés megtartja a Node-ot, és a bolt naplójában összeveti vele a natív megjelenítőt. A Natív a natív megjelenítő oldalát adja, és a Node-ét, amikor az nem tudja.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, a natívval összevetve",
+      "serverRendererNative": "Natív, Node tartalékkal"
     },
     "appearance": {
       "appearance": "Megjelenés",

@@ -17,6 +17,11 @@ import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-requ
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
+import { ProgramRenderCheck } from '@/lib/ssr/program/program-render-check';
+import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
+import { ProgramRenderMode } from '@/lib/ssr/program/program-render-mode';
+import { ProgramRenderPool } from '@/lib/ssr/program/program-render-pool';
+import { SystemConstants } from '@fromcode119/core/client';
 
 /**
  * Renders the active theme's layout AND the page's block flow to HTML on the server, so the storefront
@@ -102,6 +107,33 @@ export class ThemeServerRenderer {
 
     const frontendDir = process.cwd();
     const siteId = String((config as { site?: { id?: unknown } }).site?.id ?? '');
+    // The site's `ssr_renderer`: NATIVE serves the native renderer's page when it has one, COMPARE serves the
+    // Node world's and checks the native one against it. Either way the Node world below is the fallback.
+    const renderer = ProgramRenderMode.of(config);
+    const native = renderer !== SystemConstants.SSR_RENDERER_NODE && ProgramRenderHost.available(frontendDir)
+      ? () => ProgramRenderPool.render({ generation, settings, frontendDir, request })
+      : null;
+    if (native && renderer === SystemConstants.SSR_RENDERER_NATIVE) {
+      const markup = await timing.measure('themeNative', native());
+      if (markup) return markup;
+    }
+    const markup = await ThemeServerRenderer.renderInNode({ generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing });
+    if (native && markup && renderer === SystemConstants.SSR_RENDERER_COMPARE) ProgramRenderCheck.compare(markup, native(), requestPath);
+    return markup;
+  }
+
+  /** The page from a Node world: the template renderer's when the theme ships templates, a render host's, or this process's. */
+  private static async renderInNode(args: {
+    generation: ThemeSsrGeneration;
+    settings: ThemeRenderSettings;
+    frontendDir: string;
+    config: Record<string, unknown>;
+    publicApiBaseUrl: string;
+    request: IThemeRenderRequest;
+    siteId: string;
+    timing: DocumentRenderTiming;
+  }): Promise<ThemeSsrMarkup | null> {
+    const { generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing } = args;
     // A theme that ships templates renders through the template renderer: no JavaScript runtime in that
     // process. A page whose templates are not all there yet, or a renderer failure, falls through to the
     // Node world below, exactly as before.

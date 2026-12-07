@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "Αν οι διευθύνσεις της ίδιας της πλατφόρμας εμφανίζονται στις μηχανές αναζήτησης.",
       "frontendAuthCardDescription": "Πώς οι επισκέπτες συνδέονται και εγγράφονται στον ιστότοπο και στην εφαρμογή.",
       "signUpEmailCardDescription": "Το email με το οποίο ένας νέος λογαριασμός επιβεβαιώνει τη διεύθυνσή του.",
-      "usageReportCardDescription": "Η αναφορά χρήσης μέσω email και πού πηγαίνει."
+      "usageReportCardDescription": "Η αναφορά χρήσης μέσω email και πού πηγαίνει.",
+      "serverRendering": "Απόδοση στον διακομιστή",
+      "serverRenderingCardDescription": "Πώς δημιουργούνται οι σελίδες αυτού του ιστότοπου στον διακομιστή πριν φτάσουν στο πρόγραμμα περιήγησης.",
+      "serverRenderer": "Μηχανή απόδοσης",
+      "serverRendererDescription": "Το Node δημιουργεί κάθε σελίδα, όπως πριν. Η Σύγκριση κρατά το Node και ελέγχει την εγγενή μηχανή απέναντί του, στο αρχείο καταγραφής του καταστήματος. Η Εγγενής σερβίρει τη σελίδα της εγγενούς μηχανής, και του Node όποτε εκείνη δεν μπορεί.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, σε σύγκριση με την εγγενή",
+      "serverRendererNative": "Εγγενής, με εφεδρεία το Node"
     },
     "appearance": {
       "appearance": "Εμφάνιση",

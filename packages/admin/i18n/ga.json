@@ -1990,7 +1990,14 @@
       "searchEnginesCardDescription": "An bhfeictear seoltaí an ardáin féin in innill chuardaigh.",
       "frontendAuthCardDescription": "Conas a shíníonn cuairteoirí isteach agus a chláraíonn siad ar an suíomh agus san aip.",
       "signUpEmailCardDescription": "An ríomhphost a fhaigheann cuntas nua chun a sheoladh a dhearbhú.",
-      "usageReportCardDescription": "An tuarascáil úsáide trí ríomhphost, agus cá dtéann sí."
+      "usageReportCardDescription": "An tuarascáil úsáide trí ríomhphost, agus cá dtéann sí.",
+      "serverRendering": "Rindreáil ar an bhfreastalaí",
+      "serverRenderingCardDescription": "Conas a thógtar leathanaigh an tsuímh seo ar an bhfreastalaí sula sroicheann siad an brabhsálaí.",
+      "serverRenderer": "Rindreálaí",
+      "serverRendererDescription": "Tógann Node gach leathanach, mar a rinne roimhe. Coinníonn Comparáid Node agus seiceálann sí an rindreálaí dúchasach ina choinne, i loga an tsiopa. Freastalaíonn Dúchasach leathanach an rindreálaí dhúchasaigh, agus leathanach Node aon uair nach féidir leis.",
+      "serverRendererNode": "Node",
+      "serverRendererCompare": "Node, i gcomparáid leis an dúchasach",
+      "serverRendererNative": "Dúchasach, le Node mar chúltaca"
     },
     "appearance": {
       "appearance": "Cuma",

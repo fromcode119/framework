@@ -204,6 +204,9 @@ export class OopGuardBaselines {
     'frontend/lib/request-scope.ts',
     // Builds React elements for plugin head/body injections.
     'frontend/lib/plugin-injection-renderer.ts',
+    // The native renderer's world is handed React and `renderToString` as module values, because it is
+    // translated, not run by Node: the `createRequire` that `ThemeSsrRuntime` uses has no translation.
+    'frontend/lib/ssr/program/program-world.ts',
     // Async SERVER component (injects theme CSS/head hints). Async server components cannot be React classes.
     'frontend/components/theme-assets.tsx',
 
