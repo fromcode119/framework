@@ -13,10 +13,10 @@ describe('AdminConsoleBrand', () => {
   const answering = (body: unknown, ok = true) => vi.fn(async () => ({ ok, json: async () => body })) as never;
 
   it('reads the brand of the appearance the host wears', async () => {
-    vi.stubGlobal('fetch', answering({ workspace: { brand: { name: 'Replybird', icon: '/appearances/replybird/ui/mark.png' } } }));
+    vi.stubGlobal('fetch', answering({ workspace: { brand: { name: 'Acme', icon: '/appearances/acme/ui/mark.png' } } }));
 
-    expect(await AdminConsoleBrand.forHost('replybird.example.com'))
-      .toEqual({ name: 'Replybird', icon: '/appearances/replybird/ui/mark.png' });
+    expect(await AdminConsoleBrand.forHost('acme.example.com'))
+      .toEqual({ name: 'Acme', icon: '/appearances/acme/ui/mark.png' });
   });
 
   it('forwards the host and names the admin client — a console at a path is only answered for it', async () => {
@@ -24,10 +24,10 @@ describe('AdminConsoleBrand', () => {
     vi.stubGlobal('fetch', fetcher);
     process.env.API_URL = 'http://api:3000';
 
-    await AdminConsoleBrand.forHost('Replybird.Example.com');
+    await AdminConsoleBrand.forHost('Acme.Example.com');
 
     expect(fetcher).toHaveBeenCalledWith('http://api:3000/api/auth/host', expect.objectContaining({
-      headers: { accept: 'application/json', 'x-forwarded-host': 'replybird.example.com', 'x-framework-client': 'admin-ui' },
+      headers: { accept: 'application/json', 'x-forwarded-host': 'acme.example.com', 'x-framework-client': 'admin-ui' },
       signal: expect.any(AbortSignal),
     }));
   });

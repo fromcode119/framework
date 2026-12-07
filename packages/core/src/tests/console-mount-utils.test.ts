@@ -57,7 +57,7 @@ describe('ConsoleMountUtils', () => {
   });
 
   it('reads the mount the console document declares', () => {
-    mountedAt('/backend', 'https://replybird.test/backend/settings');
+    mountedAt('/backend', 'https://acme.test/backend/settings');
     expect(ConsoleMountUtils.current()).toBe('/backend');
     expect(ConsoleMountUtils.prefix('/settings')).toBe('/backend/settings');
   });
@@ -68,7 +68,7 @@ describe('ConsoleMountUtils', () => {
     process.env.ADMIN_URL = 'https://console.test';
     process.env.NEXT_PUBLIC_ADMIN_BASE_PATH = '';
     try {
-      mountedAt('/backend', 'https://replybird.test/backend/plugins/x');
+      mountedAt('/backend', 'https://acme.test/backend/plugins/x');
       expect(RuntimeLocationUtils.toAdminPath('/plugins/x')).toBe('/backend/plugins/x');
       expect(RuntimeLocationUtils.toAdminPath('/backend/plugins/x')).toBe('/backend/plugins/x');
     } finally {
