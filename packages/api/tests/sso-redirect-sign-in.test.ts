@@ -249,7 +249,7 @@ describe('the redirect round trip', () => {
     const res = response();
     await instance.ssoCallback(request({ state: state.state, code: 'the-code' }, { [CookieConstants.SSO_STATE]: cookie }) as any, res as any);
 
-    expect(client.identify).toHaveBeenCalledWith('the-code', 'https://shop.example/api/auth/sso/google/callback', state.verifier);
+    expect(client.identify).toHaveBeenCalledWith('the-code', 'https://shop.example/api/auth/sso/google/callback', state.verifier, {});
     const handoff = res.cookie.mock.calls.find((call: any[]) => call[0] === CookieConstants.SSO_HANDOFF);
     expect(handoff?.[2]).toMatchObject({ httpOnly: false, domain: undefined });
     expect(JSON.parse(Buffer.from(handoff?.[1], 'base64url').toString('utf8'))).toEqual({ id: '7', email: 'owner@example.com', roles: ['customer'] });
@@ -267,7 +267,35 @@ describe('the redirect URI', () => {
     // Arriving from the provider, the request carries no storefront referer to work the address out from.
     vi.spyOn(self, 'getFrontendBaseUrl').mockResolvedValue('http://internal-api:3000');
     await instance.ssoCallback(request({ state: state.state, code: 'c' }, { [CookieConstants.SSO_STATE]: cookie }) as any, response() as any);
-    expect(client.identify).toHaveBeenCalledWith('c', 'https://shop.example/api/auth/sso/google/callback', state.verifier);
+    expect(client.identify).toHaveBeenCalledWith('c', 'https://shop.example/api/auth/sso/google/callback', state.verifier, {});
+  });
+});
+
+describe("Apple's form POST answer", () => {
+  it('reads state, code and the first-time name from the posted form and signs in', async () => {
+    const { instance, self } = controller(new DatabaseStub([{ id: 7, email: 'owner@example.com' }]));
+    const client = fakeClient(new SsoIdentity('owner@example.com', true));
+    vi.spyOn(SsoOauthClientFactory.prototype, 'forProvider').mockResolvedValue(client as any);
+    vi.spyOn(self, 'completeSsoSignIn').mockResolvedValue({ token: 't', user: { id: '7' } });
+    const { state, cookie } = await startedCookie('apple', '/account');
+    const res = response();
+    const posted = {
+      ...request({}, { [CookieConstants.SSO_STATE]: cookie }, 'apple'),
+      method: 'POST',
+      body: { state: state.state, code: 'apple-code', user: JSON.stringify({ name: { firstName: 'Мария', lastName: 'Петрова' }, email: 'owner@example.com' }) },
+    };
+    await instance.ssoCallback(posted as any, res as any);
+    expect(client.identify).toHaveBeenCalledWith('apple-code', 'https://shop.example/api/auth/sso/apple/callback', state.verifier, { firstName: 'Мария', lastName: 'Петрова' });
+    expect(res.redirect).toHaveBeenCalledWith(302, '/account');
+  });
+
+  it("start seals Apple's state in a cookie its cross-site POST brings back", async () => {
+    const { instance } = controller();
+    vi.spyOn(SsoOauthClientFactory.prototype, 'forProvider').mockResolvedValue(fakeClient(new SsoIdentity('x@example.com', true)) as any);
+    const res = response();
+    await instance.ssoStart({ ...request({ returnTo: '/account' }, {}, 'apple'), path: '/api/auth/sso/apple/start' } as any, res as any);
+    const stateCookie = res.cookie.mock.calls.find((call: any[]) => call[0] === CookieConstants.SSO_STATE);
+    expect(stateCookie?.[2]).toMatchObject({ sameSite: 'none', secure: true, path: '/api/auth/sso/apple/callback' });
   });
 });
 

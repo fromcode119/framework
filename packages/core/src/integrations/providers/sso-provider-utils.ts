@@ -27,6 +27,11 @@ export class SsoProviderUtils {
       authorizeUrl: String(input?.authorizeUrl || '').trim(),
       tokenUrl: String(input?.tokenUrl || '').trim(),
       userInfoUrl: String(input?.userInfoUrl || '').trim(),
+      servicesId: String(input?.servicesId || '').trim(),
+      teamId: String(input?.teamId || '').trim(),
+      keyId: String(input?.keyId || '').trim(),
+      // A key keeps its line breaks; trimming only the ends.
+      privateKey: String(input?.privateKey || '').trim(),
       [SsoProviderUtils.APP_CLIENT_IDS]: SsoProviderUtils.appClientIdList(input).join('\n'),
     };
   }

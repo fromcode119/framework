@@ -25,10 +25,11 @@ describe('integration setup addresses', () => {
     expect(SsoIntegrationDefinition.definition.allowMultipleActiveProviders).toBe(true);
   });
 
-  it('Sign in with Apple is token-only: a bundle ID and app IDs, no secret and no redirect address', () => {
+  it("Sign in with Apple: the app's bundle ID, and the website's Services ID, team, key and its Return URL", () => {
     const apple = registry.getTypeSummary('sso')?.providers.find((provider) => provider.key === 'apple');
-    expect(apple?.fields.map((field) => field.name)).toEqual(['clientId', 'appClientIds']);
-    expect(apple?.setupAddresses ?? []).toEqual([]);
+    expect(apple?.fields.map((field) => field.name)).toEqual(['clientId', 'appClientIds', 'servicesId', 'teamId', 'keyId', 'privateKey']);
+    expect(String(apple?.fields.find((field) => field.name === 'privateKey')?.type)).toBe('password');
+    expect(apple?.setupAddresses?.[0]?.path).toBe('/api/auth/sso/apple/callback');
   });
 
   it('Google also lists the client IDs of the mobile apps that sign in with it', () => {

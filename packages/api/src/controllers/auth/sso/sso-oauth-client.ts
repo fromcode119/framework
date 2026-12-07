@@ -1,6 +1,7 @@
 import * as jwt from 'jsonwebtoken';
 import { SsoOauthProvider } from '@api/controllers/auth/sso/enums/sso-oauth-provider.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
+import { AppleClientSecret } from '@api/controllers/auth/sso/apple-client-secret';
 
 /**
  * The provider side of a redirect sign-in (OAuth 2.0 authorization code with PKCE): the address the
@@ -18,6 +19,7 @@ export class SsoOauthClient {
 
   /** Whether this provider has everything a redirect sign-in needs. */
   get configured(): boolean {
+    if (this.provider === SsoOauthProvider.APPLE) return this.appleSecret.usable;
     return Boolean(this.clientId && this.clientSecret && SsoOauthClient.isHttpUrl(this.authorizeEndpoint) && SsoOauthClient.isHttpUrl(this.tokenEndpoint));
   }
 
@@ -28,20 +30,46 @@ export class SsoOauthClient {
     url.searchParams.set('redirect_uri', redirectUri);
     url.searchParams.set('scope', this.scopes);
     url.searchParams.set('state', state);
-    url.searchParams.set('code_challenge', challenge);
-    url.searchParams.set('code_challenge_method', 'S256');
+    if (this.provider.returnsByPost) url.searchParams.set('response_mode', 'form_post');
+    if (this.provider.usesPkce) {
+      url.searchParams.set('code_challenge', challenge);
+      url.searchParams.set('code_challenge_method', 'S256');
+    }
     return url.toString();
   }
 
-  async identify(code: string, redirectUri: string, verifier: string): Promise<SsoIdentity> {
+  /**
+   * `postedName` is the name Apple posts beside the code on a person's FIRST sign-in only; its id token
+   * never carries one.
+   */
+  async identify(code: string, redirectUri: string, verifier: string, postedName: { firstName?: string; lastName?: string } = {}): Promise<SsoIdentity> {
     const tokens = await this.exchange(code, redirectUri, verifier);
     if (this.provider === SsoOauthProvider.GITHUB) return this.githubIdentity(String(tokens.access_token || ''));
     if (this.userInfoEndpoint) return this.userInfoIdentity(String(tokens.access_token || ''));
-    return this.idTokenIdentity(String(tokens.id_token || ''));
+    const identity = this.idTokenIdentity(String(tokens.id_token || ''));
+    if (identity.firstName || identity.lastName) return identity;
+    const first = String(postedName.firstName || '').trim() || null;
+    const last = String(postedName.lastName || '').trim() || null;
+    return new SsoIdentity(identity.email, identity.emailVerified, first, last);
   }
 
-  private get clientId(): string { return String(this.config?.clientId || '').trim(); }
-  private get clientSecret(): string { return String(this.config?.clientSecret || '').trim(); }
+  /** Apple's website client is its Services ID; the bundle ID beside it is for the iOS app's tokens. */
+  private get clientId(): string {
+    return String((this.provider === SsoOauthProvider.APPLE ? this.config?.servicesId : this.config?.clientId) || '').trim();
+  }
+
+  private get clientSecret(): string {
+    return this.provider === SsoOauthProvider.APPLE ? this.appleSecret.sign() : String(this.config?.clientSecret || '').trim();
+  }
+
+  private get appleSecret(): AppleClientSecret {
+    return new AppleClientSecret(
+      String(this.config?.teamId || '').trim(),
+      String(this.config?.keyId || '').trim(),
+      this.clientId,
+      String(this.config?.privateKey || ''),
+    );
+  }
   private get scopes(): string { return String(this.config?.scopes || '').trim() || this.provider.defaultScopes; }
   private get authorizeEndpoint(): string { return this.provider.authorizeUrl || String(this.config?.authorizeUrl || '').trim(); }
   private get tokenEndpoint(): string { return this.provider.tokenUrl || String(this.config?.tokenUrl || '').trim(); }
@@ -52,8 +80,9 @@ export class SsoOauthClient {
   private async exchange(code: string, redirectUri: string, verifier: string): Promise<any> {
     const body = new URLSearchParams({
       grant_type: 'authorization_code', code, redirect_uri: redirectUri,
-      client_id: this.clientId, client_secret: this.clientSecret, code_verifier: verifier,
+      client_id: this.clientId, client_secret: this.clientSecret,
     });
+    if (this.provider.usesPkce) body.set('code_verifier', verifier);
     const response = await fetch(this.tokenEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
@@ -117,6 +146,7 @@ export class SsoOauthClient {
 
   private issuerMatches(issuer: string, tenantId: string): boolean {
     if (this.provider === SsoOauthProvider.MICROSOFT) return Boolean(tenantId) && issuer === `https://login.microsoftonline.com/${tenantId}/v2.0`;
+    if (this.provider === SsoOauthProvider.APPLE) return issuer === AppleClientSecret.AUDIENCE;
     return issuer.replace(/\/+$/, '') === String(this.config?.issuer || '').trim().replace(/\/+$/, '');
   }
 
