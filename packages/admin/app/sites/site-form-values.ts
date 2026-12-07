@@ -87,6 +87,9 @@ export class SiteFormValues {
   toCreatePayload(): Record<string, unknown> {
     return {
       slug: this.slug.trim(), id: this.id.trim() || undefined, primaryHost: this.primaryHost.trim(), hostAliases: this.aliasList,
+      // What each host serves is picked on the New site form too; without this a host set to redirect
+      // (www -> the primary host) was created serving the storefront instead.
+      hostRoles: this.declaredRoles,
       adminEmail: this.adminEmail.trim() || undefined, theme: this.isWorkspace ? undefined : (this.theme || undefined), plugins: this.plugins,
       kind: this.kind, visibility: this.visibility, environment: this.environment, appearance: this.isWorkspace ? this.appearance : undefined, preset: this.isWorkspace && this.preset ? this.preset : undefined,
       consolePath: this.isWorkspace ? undefined : (this.consolePath.trim() || undefined),

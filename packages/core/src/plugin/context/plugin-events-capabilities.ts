@@ -8,6 +8,9 @@ import { IEventContract } from '@core/plugin/events/interfaces/event-contract.in
 import { EventIdempotency } from '@core/plugin/events/event-idempotency';
 import { CapabilityProviderRegistry } from '@core/plugin/capabilities/capability-provider-registry';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
+import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
+import { RequestContextUtils } from '@core/context/request-context';
+import { ICapabilityProvider } from '@core/plugin/capabilities/interfaces/capability-provider.interface';
 
 /**
  * The plugin's event / hook / capability surface: instrumented `hooks`, declared `events`
@@ -98,11 +101,23 @@ export class PluginEventsCapabilities {
           id: meta.id, label: meta.label, priority: meta.priority,
         });
       },
-      all: (capability: string) => CapabilityProviderRegistry.providersOf(capability),
-      one: (capability: string) => CapabilityProviderRegistry.oneOf(capability),
-      list: async (capability: string) => CapabilityProviderRegistry.providersOf(capability),
+      all: (capability: string) => PluginEventsCapabilities.forCurrentSite(CapabilityProviderRegistry.providersOf(capability)),
+      one: (capability: string) => PluginEventsCapabilities.forCurrentSite(CapabilityProviderRegistry.providersOf(capability))[0] ?? null,
+      list: async (capability: string) => PluginEventsCapabilities.forCurrentSite(CapabilityProviderRegistry.providersOf(capability)),
     };
 
     return { hooks, events, capabilities };
+  }
+
+  /**
+   * The providers a site may see: during a site's request, only those its plugins provide (or the
+   * framework ships). The registry holds every platform plugin's providers, so without this a site
+   * was offered capabilities of plugins it does not run — another product's plan limits in its plan
+   * editor and on its pricing page. Work with no site (boot, the platform) still sees all of them, as
+   * `PluginEventDelivery.forPluginEvent` does for events.
+   */
+  static forCurrentSite(providers: ICapabilityProvider[]): ICapabilityProvider[] {
+    if (!RequestContextUtils.getTenantId()) return providers;
+    return providers.filter((provider) => PluginTenantAccess.isBundledSlug(provider.slug) || PluginTenantAccess.isEnabledForCurrentTenant(provider.slug));
   }
 }

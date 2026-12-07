@@ -26,6 +26,12 @@ describe('SiteFormValues — saving what each host serves', () => {
     expect(values.toUpdatePayload().hostRoles).toEqual({ 'backend.shop.example.com': 'admin' });
   });
 
+  it('carries a chosen role through to the create payload', () => {
+    const values = site().with({ hostRoles: { 'backend.shop.example.com': 'redirect' } });
+
+    expect(values.toCreatePayload().hostRoles).toEqual({ 'backend.shop.example.com': 'redirect' });
+  });
+
   it('sends an empty map when nothing has been chosen, not undefined', () => {
     // An absent field means UNCHANGED on the server, so a site whose last role was just cleared
     // would keep it for ever. Clearing has to be expressible.
