@@ -2033,8 +2033,8 @@
       "serverRenderer": "Рендер",
       "serverRendererDescription": "Node изгражда всяка страница, както досега. „Сравнение“ оставя Node и проверява родния рендер спрямо него в лога на витрината. „Роден“ дава страницата на родния рендер, а на Node — когато той не може.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, сравнен с родния",
-      "serverRendererNative": "Роден, с Node при нужда"
+      "serverRendererCompare": "Node, сравнен с родния (lyite.js)",
+      "serverRendererNative": "Роден (lyite.js), с Node при нужда"
     },
     "infrastructure": {
       "siteUploadLimitsUnavailable": "Ограниченията за качване на сайтове не са налични",

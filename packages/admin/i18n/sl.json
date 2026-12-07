@@ -1996,8 +1996,8 @@
       "serverRenderer": "Upodabljalnik",
       "serverRendererDescription": "Node zgradi vsako stran, kot doslej. Primerjava obdrži Node in preverja izvorni upodabljalnik glede nanj, v dnevniku trgovine. Izvorni postreže stran izvornega upodabljalnika, Nodovo pa, kadar ta ne more.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, primerjan z izvornim",
-      "serverRendererNative": "Izvorni, z Node kot rezervo"
+      "serverRendererCompare": "Node, primerjan z izvornim (lyite.js)",
+      "serverRendererNative": "Izvorni (lyite.js), z Node kot rezervo"
     },
     "appearance": {
       "appearance": "Videz",

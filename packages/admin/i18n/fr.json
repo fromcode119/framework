@@ -1996,8 +1996,8 @@
       "serverRenderer": "Moteur de rendu",
       "serverRendererDescription": "Node construit chaque page, comme avant. Comparaison garde Node et vérifie le moteur natif par rapport à lui, dans le journal de la boutique. Natif sert la page du moteur natif, et celle de Node chaque fois qu'il ne peut pas.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, comparé au natif",
-      "serverRendererNative": "Natif, avec Node en secours"
+      "serverRendererCompare": "Node, comparé au natif (lyite.js)",
+      "serverRendererNative": "Natif (lyite.js), avec Node en secours"
     },
     "appearance": {
       "appearance": "Apparence",

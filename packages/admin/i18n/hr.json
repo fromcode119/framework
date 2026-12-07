@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderer",
       "serverRendererDescription": "Node gradi svaku stranicu, kao i dosad. Usporedba zadržava Node i provjerava izvorni renderer prema njemu, u zapisniku trgovine. Izvorni poslužuje stranicu izvornog renderera, a Nodeovu kad on ne može.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, uspoređen s izvornim",
-      "serverRendererNative": "Izvorni, s Nodeom kao rezervom"
+      "serverRendererCompare": "Node, uspoređen s izvornim (lyite.js)",
+      "serverRendererNative": "Izvorni (lyite.js), s Nodeom kao rezervom"
     },
     "appearance": {
       "appearance": "Izgled",

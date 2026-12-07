@@ -1996,8 +1996,8 @@
       "serverRenderer": "İşleyici",
       "serverRendererDescription": "Node her sayfayı eskisi gibi oluşturur. Karşılaştır Node'u korur ve yerel işleyiciyi mağazanın günlüğünde ona göre denetler. Yerel, yerel işleyicinin sayfasını sunar; yapamadığı her durumda Node'unkini.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, yerel ile karşılaştırmalı",
-      "serverRendererNative": "Yerel, yedekte Node ile"
+      "serverRendererCompare": "Node, yerel ile karşılaştırmalı (lyite.js)",
+      "serverRendererNative": "Yerel (lyite.js), yedekte Node ile"
     },
     "appearance": {
       "appearance": "Görünüm",

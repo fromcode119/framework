@@ -1996,8 +1996,8 @@
       "serverRenderer": "Trình kết xuất",
       "serverRendererDescription": "Node dựng mọi trang như trước. So sánh giữ Node và kiểm tra trình kết xuất gốc so với nó, trong nhật ký cửa hàng. Gốc phục vụ trang của trình kết xuất gốc, và trang của Node bất cứ khi nào nó không thể.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, so sánh với gốc",
-      "serverRendererNative": "Gốc, có Node dự phòng"
+      "serverRendererCompare": "Node, so sánh với gốc (lyite.js)",
+      "serverRendererNative": "Gốc (lyite.js), có Node dự phòng"
     },
     "appearance": {
       "appearance": "Giao diện quản trị",

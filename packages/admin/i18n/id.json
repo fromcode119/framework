@@ -1996,8 +1996,8 @@
       "serverRenderer": "Perender",
       "serverRendererDescription": "Node membuat setiap halaman, seperti sebelumnya. Bandingkan tetap memakai Node dan memeriksa perender bawaan terhadapnya, di log toko. Bawaan menyajikan halaman perender bawaan, dan halaman Node setiap kali tidak bisa.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, dibandingkan dengan bawaan",
-      "serverRendererNative": "Bawaan, dengan Node sebagai cadangan"
+      "serverRendererCompare": "Node, dibandingkan dengan bawaan (lyite.js)",
+      "serverRendererNative": "Bawaan (lyite.js), dengan Node sebagai cadangan"
     },
     "appearance": {
       "appearance": "Tampilan",

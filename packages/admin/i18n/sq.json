@@ -1996,8 +1996,8 @@
       "serverRenderer": "Paraqitësi",
       "serverRendererDescription": "Node ndërton çdo faqe, si më parë. Krahasimi e mban Node-in dhe kontrollon paraqitësin vendas kundrejt tij, në regjistrin e dyqanit. Vendas shërben faqen e paraqitësit vendas, dhe atë të Node-it sa herë që ai nuk mundet.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, krahasuar me vendasin",
-      "serverRendererNative": "Vendas, me Node si rezervë"
+      "serverRendererCompare": "Node, krahasuar me vendasin (lyite.js)",
+      "serverRendererNative": "Vendas (lyite.js), me Node si rezervë"
     },
     "appearance": {
       "appearance": "Pamja",

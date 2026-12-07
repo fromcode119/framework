@@ -1996,8 +1996,8 @@
       "serverRenderer": "Рендерер",
       "serverRendererDescription": "Node збирає кожну сторінку, як і раніше. «Порівняння» залишає Node і звіряє з ним нативний рендерер у журналі вітрини. «Нативний» віддає сторінку нативного рендерера, а сторінку Node — коли він не може.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, з порівнянням із нативним",
-      "serverRendererNative": "Нативний, з Node у запасі"
+      "serverRendererCompare": "Node, з порівнянням із нативним (lyite.js)",
+      "serverRendererNative": "Нативний (lyite.js), з Node у запасі"
     },
     "appearance": {
       "appearance": "Оформлення",

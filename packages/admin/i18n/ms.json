@@ -1996,8 +1996,8 @@
       "serverRenderer": "Pemapar",
       "serverRendererDescription": "Node membina setiap halaman, seperti sebelum ini. Banding mengekalkan Node dan menyemak pemapar asli terhadapnya, dalam log kedai. Asli menyajikan halaman pemapar asli, dan halaman Node setiap kali ia tidak dapat.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, dibandingkan dengan asli",
-      "serverRendererNative": "Asli, dengan Node sebagai sandaran"
+      "serverRendererCompare": "Node, dibandingkan dengan asli (lyite.js)",
+      "serverRendererNative": "Asli (lyite.js), dengan Node sebagai sandaran"
     },
     "appearance": {
       "appearance": "Penampilan",

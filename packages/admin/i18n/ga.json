@@ -1996,8 +1996,8 @@
       "serverRenderer": "Rindreálaí",
       "serverRendererDescription": "Tógann Node gach leathanach, mar a rinne roimhe. Coinníonn Comparáid Node agus seiceálann sí an rindreálaí dúchasach ina choinne, i loga an tsiopa. Freastalaíonn Dúchasach leathanach an rindreálaí dhúchasaigh, agus leathanach Node aon uair nach féidir leis.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, i gcomparáid leis an dúchasach",
-      "serverRendererNative": "Dúchasach, le Node mar chúltaca"
+      "serverRendererCompare": "Node, i gcomparáid leis an dúchasach (lyite.js)",
+      "serverRendererNative": "Dúchasach (lyite.js), le Node mar chúltaca"
     },
     "appearance": {
       "appearance": "Cuma",

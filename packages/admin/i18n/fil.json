@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderer",
       "serverRendererDescription": "Binubuo ng Node ang bawat page, gaya ng dati. Pinapanatili ng Ihambing ang Node at sinusuri laban dito ang native renderer, sa log ng storefront. Ibinibigay ng Native ang page ng native renderer, at ang sa Node tuwing hindi nito kaya.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, inihahambing sa native",
-      "serverRendererNative": "Native, may Node bilang reserba"
+      "serverRendererCompare": "Node, inihahambing sa native (lyite.js)",
+      "serverRendererNative": "Native (lyite.js), may Node bilang reserba"
     },
     "appearance": {
       "appearance": "Hitsura",

@@ -1996,8 +1996,8 @@
       "serverRenderer": "Motor de randare",
       "serverRendererDescription": "Node construiește fiecare pagină, ca până acum. Comparare păstrează Node și verifică motorul nativ față de el, în jurnalul magazinului. Nativ servește pagina motorului nativ și pe cea a lui Node ori de câte ori acesta nu poate.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, comparat cu nativul",
-      "serverRendererNative": "Nativ, cu Node ca rezervă"
+      "serverRendererCompare": "Node, comparat cu nativul (lyite.js)",
+      "serverRendererNative": "Nativ (lyite.js), cu Node ca rezervă"
     },
     "appearance": {
       "appearance": "Aspect",

@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderer",
       "serverRendererDescription": "Node jibni kull paġna, bħal qabel. Qabbel iżomm Node u jiċċekkja r-renderer nattiv kontrih, fil-log tal-ħanut. Nattiv iservi l-paġna tar-renderer nattiv, u dik ta' Node kull meta ma jistax.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, imqabbel man-nattiv",
-      "serverRendererNative": "Nattiv, b'Node bħala riżerva"
+      "serverRendererCompare": "Node, imqabbel man-nattiv (lyite.js)",
+      "serverRendererNative": "Nattiv (lyite.js), b'Node bħala riżerva"
     },
     "appearance": {
       "appearance": "Dehra",

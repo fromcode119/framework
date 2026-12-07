@@ -1996,8 +1996,8 @@
       "serverRenderer": "Megjelenítő",
       "serverRendererDescription": "A Node készít el minden oldalt, mint eddig. Az Összevetés megtartja a Node-ot, és a bolt naplójában összeveti vele a natív megjelenítőt. A Natív a natív megjelenítő oldalát adja, és a Node-ét, amikor az nem tudja.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, a natívval összevetve",
-      "serverRendererNative": "Natív, Node tartalékkal"
+      "serverRendererCompare": "Node, a natívval összevetve (lyite.js)",
+      "serverRendererNative": "Natív (lyite.js), Node tartalékkal"
     },
     "appearance": {
       "appearance": "Megjelenés",

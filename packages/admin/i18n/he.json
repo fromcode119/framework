@@ -1996,8 +1996,8 @@
       "serverRenderer": "מנוע רינדור",
       "serverRendererDescription": "Node בונה כל דף, כמו קודם. ״השוואה״ משאירה את Node ובודקת מולו את המנוע המקורי, ביומן החנות. ״מקורי״ מגיש את הדף של המנוע המקורי, ואת זה של Node בכל פעם שהוא לא יכול.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, בהשוואה למקורי",
-      "serverRendererNative": "מקורי, עם Node כגיבוי"
+      "serverRendererCompare": "Node, בהשוואה למקורי (lyite.js)",
+      "serverRendererNative": "מקורי (lyite.js), עם Node כגיבוי"
     },
     "appearance": {
       "appearance": "מראה",

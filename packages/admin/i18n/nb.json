@@ -1996,8 +1996,8 @@
       "serverRenderer": "Gjengiver",
       "serverRendererDescription": "Node bygger hver side, som før. Sammenlign beholder Node og kontrollerer den innebygde gjengiveren mot den, i butikkens logg. Innebygd leverer den innebygde gjengiverens side, og Nodes når den ikke kan.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, sammenlignet med innebygd",
-      "serverRendererNative": "Innebygd, med Node som reserve"
+      "serverRendererCompare": "Node, sammenlignet med innebygd (lyite.js)",
+      "serverRendererNative": "Innebygd (lyite.js), med Node som reserve"
     },
     "appearance": {
       "appearance": "Utseende",

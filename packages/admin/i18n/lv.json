@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderētājs",
       "serverRendererDescription": "Node veido katru lapu, kā līdz šim. Salīdzināt patur Node un pārbauda pret to vietējo renderētāju veikala žurnālā. Vietējais pasniedz vietējā renderētāja lapu un Node lapu, kad tas to nevar.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, salīdzināts ar vietējo",
-      "serverRendererNative": "Vietējais, ar Node rezervē"
+      "serverRendererCompare": "Node, salīdzināts ar vietējo (lyite.js)",
+      "serverRendererNative": "Vietējais (lyite.js), ar Node rezervē"
     },
     "appearance": {
       "appearance": "Izskats",

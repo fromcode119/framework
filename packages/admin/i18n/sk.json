@@ -1996,8 +1996,8 @@
       "serverRenderer": "Vykresľovač",
       "serverRendererDescription": "Node zostaví každú stránku ako doteraz. Porovnanie ponechá Node a kontroluje proti nemu natívny vykresľovač v logu obchodu. Natívny poskytne stránku natívneho vykresľovača a stránku z Node vždy, keď to nedokáže.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, porovnaný s natívnym",
-      "serverRendererNative": "Natívny, s Node ako zálohou"
+      "serverRendererCompare": "Node, porovnaný s natívnym (lyite.js)",
+      "serverRendererNative": "Natívny (lyite.js), s Node ako zálohou"
     },
     "appearance": {
       "appearance": "Vzhľad",

@@ -1996,8 +1996,8 @@
       "serverRenderer": "렌더러",
       "serverRendererDescription": "Node가 이전처럼 모든 페이지를 만듭니다. 비교는 Node를 유지하고 상점 로그에서 네이티브 렌더러를 Node와 대조합니다. 네이티브는 네이티브 렌더러의 페이지를 제공하고, 그럴 수 없을 때는 Node의 페이지를 제공합니다.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, 네이티브와 비교",
-      "serverRendererNative": "네이티브, Node로 대체"
+      "serverRendererCompare": "Node, 네이티브와 비교 (lyite.js)",
+      "serverRendererNative": "네이티브 (lyite.js), Node로 대체"
     },
     "appearance": {
       "appearance": "모양",

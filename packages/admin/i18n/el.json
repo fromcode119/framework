@@ -1996,8 +1996,8 @@
       "serverRenderer": "Μηχανή απόδοσης",
       "serverRendererDescription": "Το Node δημιουργεί κάθε σελίδα, όπως πριν. Η Σύγκριση κρατά το Node και ελέγχει την εγγενή μηχανή απέναντί του, στο αρχείο καταγραφής του καταστήματος. Η Εγγενής σερβίρει τη σελίδα της εγγενούς μηχανής, και του Node όποτε εκείνη δεν μπορεί.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, σε σύγκριση με την εγγενή",
-      "serverRendererNative": "Εγγενής, με εφεδρεία το Node"
+      "serverRendererCompare": "Node, σε σύγκριση με την εγγενή (lyite.js)",
+      "serverRendererNative": "Εγγενής (lyite.js), με εφεδρεία το Node"
     },
     "appearance": {
       "appearance": "Εμφάνιση",

@@ -1996,8 +1996,8 @@
       "serverRenderer": "Motor de renderizado",
       "serverRendererDescription": "Node genera cada página, como hasta ahora. Comparar mantiene Node y contrasta el motor nativo con él, en el registro de la tienda. Nativo sirve la página del motor nativo, y la de Node cuando no puede.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, comparado con el nativo",
-      "serverRendererNative": "Nativo, con Node como respaldo"
+      "serverRendererCompare": "Node, comparado con el nativo (lyite.js)",
+      "serverRendererNative": "Nativo (lyite.js), con Node como respaldo"
     },
     "appearance": {
       "appearance": "Apariencia",

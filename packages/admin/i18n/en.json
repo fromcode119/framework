@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderer",
       "serverRendererDescription": "Node draws every page, as before. Compare keeps Node and checks the native renderer against it, in the storefront's log. Native serves the native renderer's page, and Node's whenever it cannot.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, compared with native",
-      "serverRendererNative": "Native, with Node as fallback"
+      "serverRendererCompare": "Node, compared with native (lyite.js)",
+      "serverRendererNative": "Native (lyite.js), with Node as fallback"
     },
     "appearance": {
       "appearance": "Appearance",

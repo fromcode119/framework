@@ -1996,8 +1996,8 @@
       "serverRenderer": "रेंडरर",
       "serverRendererDescription": "Node हर पेज पहले की तरह बनाता है। तुलना Node को रखती है और स्टोरफ़्रंट के लॉग में नेटिव रेंडरर को उससे जाँचती है। नेटिव, नेटिव रेंडरर का पेज देता है, और जब वह न कर सके तब Node का।",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, नेटिव से तुलना के साथ",
-      "serverRendererNative": "नेटिव, Node बैकअप के साथ"
+      "serverRendererCompare": "Node, नेटिव से तुलना के साथ (lyite.js)",
+      "serverRendererNative": "नेटिव (lyite.js), Node बैकअप के साथ"
     },
     "appearance": {
       "appearance": "रूप-रंग",

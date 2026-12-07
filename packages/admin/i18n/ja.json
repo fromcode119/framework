@@ -1996,8 +1996,8 @@
       "serverRenderer": "レンダラー",
       "serverRendererDescription": "Node がこれまでどおりすべてのページを作ります。比較では Node のまま、ストアのログでネイティブレンダラーを Node と照合します。ネイティブではネイティブレンダラーのページを返し、できないときは Node のページを返します。",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node(ネイティブと比較)",
-      "serverRendererNative": "ネイティブ(Node で代替)"
+      "serverRendererCompare": "Node(ネイティブと比較) (lyite.js)",
+      "serverRendererNative": "ネイティブ (lyite.js)(Node で代替)"
     },
     "appearance": {
       "appearance": "外観",

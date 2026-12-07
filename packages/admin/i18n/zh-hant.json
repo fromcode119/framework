@@ -1996,8 +1996,8 @@
       "serverRenderer": "算繪器",
       "serverRendererDescription": "Node 照舊產生每個頁面。「比對」保留 Node,並在商店前台的日誌中將原生算繪器與其比對。「原生」提供原生算繪器產生的頁面,無法產生時改用 Node 的頁面。",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node,與原生比對",
-      "serverRendererNative": "原生,以 Node 備援"
+      "serverRendererCompare": "Node,與原生比對 (lyite.js)",
+      "serverRendererNative": "原生 (lyite.js),以 Node 備援"
     },
     "appearance": {
       "appearance": "外觀",

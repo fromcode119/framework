@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderer",
       "serverRendererDescription": "Node bouwt elke pagina op, zoals voorheen. Vergelijken houdt Node en controleert de native renderer ertegen, in het log van de winkel. Native levert de pagina van de native renderer, en die van Node wanneer hij dat niet kan.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, vergeleken met native",
-      "serverRendererNative": "Native, met Node als terugval"
+      "serverRendererCompare": "Node, vergeleken met native (lyite.js)",
+      "serverRendererNative": "Native (lyite.js), met Node als terugval"
     },
     "appearance": {
       "appearance": "Weergave",

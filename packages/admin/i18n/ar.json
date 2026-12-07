@@ -1996,8 +1996,8 @@
       "serverRenderer": "أداة العرض",
       "serverRendererDescription": "يبني Node كل صفحة كما من قبل. تُبقي «المقارنة» على Node وتفحص أداة العرض الأصلية مقابلها في سجل المتجر. تقدّم «الأصلية» صفحة أداة العرض الأصلية، وصفحة Node كلما تعذّر عليها ذلك.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node، مع المقارنة بالأصلية",
-      "serverRendererNative": "الأصلية، مع Node احتياطيًا"
+      "serverRendererCompare": "Node، مع المقارنة بالأصلية (lyite.js)",
+      "serverRendererNative": "الأصلية (lyite.js)، مع Node احتياطيًا"
     },
     "appearance": {
       "appearance": "المظهر",

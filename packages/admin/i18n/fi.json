@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderöijä",
       "serverRendererDescription": "Node rakentaa jokaisen sivun kuten ennenkin. Vertailu pitää Noden ja tarkistaa natiivin renderöijän sitä vasten kaupan lokissa. Natiivi tarjoaa natiivin renderöijän sivun ja Noden sivun aina, kun se ei pysty.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, verrattuna natiiviin",
-      "serverRendererNative": "Natiivi, Node varalla"
+      "serverRendererCompare": "Node, verrattuna natiiviin (lyite.js)",
+      "serverRendererNative": "Natiivi (lyite.js), Node varalla"
     },
     "appearance": {
       "appearance": "Ulkoasu",

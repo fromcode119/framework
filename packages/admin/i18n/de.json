@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderer",
       "serverRendererDescription": "Node erstellt jede Seite wie bisher. Vergleich behält Node bei und prüft den nativen Renderer dagegen, im Log des Shops. Nativ liefert die Seite des nativen Renderers und die von Node, wann immer er es nicht kann.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, mit nativ verglichen",
-      "serverRendererNative": "Nativ, mit Node als Ausweichlösung"
+      "serverRendererCompare": "Node, mit nativ verglichen (lyite.js)",
+      "serverRendererNative": "Nativ (lyite.js), mit Node als Ausweichlösung"
     },
     "appearance": {
       "appearance": "Erscheinungsbild",

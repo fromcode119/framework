@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderare",
       "serverRendererDescription": "Node bygger varje sida, som tidigare. Jämför behåller Node och kontrollerar den inbyggda renderaren mot den, i butikens logg. Inbyggd levererar den inbyggda renderarens sida, och Nodes när den inte kan.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, jämförd med inbyggd",
-      "serverRendererNative": "Inbyggd, med Node som reserv"
+      "serverRendererCompare": "Node, jämförd med inbyggd (lyite.js)",
+      "serverRendererNative": "Inbyggd (lyite.js), med Node som reserv"
     },
     "appearance": {
       "appearance": "Utseende",

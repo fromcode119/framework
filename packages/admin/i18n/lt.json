@@ -1996,8 +1996,8 @@
       "serverRenderer": "Atvaizdavimo variklis",
       "serverRendererDescription": "Node sukuria kiekvieną puslapį, kaip iki šiol. Palyginimas palieka Node ir parduotuvės žurnale tikrina pagal jį vietinį variklį. Vietinis pateikia vietinio variklio puslapį, o Node puslapį tada, kai jis negali.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, lyginamas su vietiniu",
-      "serverRendererNative": "Vietinis, su Node atsargai"
+      "serverRendererCompare": "Node, lyginamas su vietiniu (lyite.js)",
+      "serverRendererNative": "Vietinis (lyite.js), su Node atsargai"
     },
     "appearance": {
       "appearance": "Išvaizda",

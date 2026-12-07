@@ -1996,8 +1996,8 @@
       "serverRenderer": "Рендерер",
       "serverRendererDescription": "Node ја гради секоја страница, како досега. „Споредба“ го задржува Node и го проверува изворниот рендерер во однос на него, во логот на продавницата. „Изворен“ ја дава страницата на изворниот рендерер, а онаа на Node кога тој не може.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, споредуван со изворниот",
-      "serverRendererNative": "Изворен, со Node како резерва"
+      "serverRendererCompare": "Node, споредуван со изворниот (lyite.js)",
+      "serverRendererNative": "Изворен (lyite.js), со Node како резерва"
     },
     "appearance": {
       "appearance": "Изглед",

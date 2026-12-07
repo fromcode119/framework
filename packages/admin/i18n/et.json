@@ -1996,8 +1996,8 @@
       "serverRenderer": "Renderdaja",
       "serverRendererDescription": "Node koostab iga lehe nagu varem. Võrdlus jätab Node'i ja kontrollib natiivset renderdajat selle vastu poe logis. Natiivne serveerib natiivse renderdaja lehe ja Node'i oma alati, kui see ei suuda.",
       "serverRendererNode": "Node",
-      "serverRendererCompare": "Node, võrreldud natiivsega",
-      "serverRendererNative": "Natiivne, Node varuks"
+      "serverRendererCompare": "Node, võrreldud natiivsega (lyite.js)",
+      "serverRendererNative": "Natiivne (lyite.js), Node varuks"
     },
     "appearance": {
       "appearance": "Välimus",
