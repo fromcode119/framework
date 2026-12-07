@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.738] - 2026-12-07
+
+### Fixed
+
+- **frontend**: native renderer frees a component library's per-render theme ([#1856](https://github.com/fromcode119/framework/pull/1856))
+
 ## [0.2.737] - 2026-12-07
 
 ### Fixed
