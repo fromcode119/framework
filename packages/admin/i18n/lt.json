@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Pirmiausia atnaujinkite platformą",
+      "updatesWaitForCore": "{{count}} papildinių atnaujinimams reikia {{required}} ar naujesnės platformos, o ši įdiegtis veikia su {{running}}: {{plugins}}. Atnaujinkite platformą skiltyje Nustatymai → Atnaujinimai, tada dar kartą spustelėkite Atnaujinti viską.",
+      "someUpdatesInstalled": "Įdiegta atnaujinimų: {{count}}, API vėl veikia.",
+      "someUpdatesFailed": "Nepavyko atnaujinimų: {{count}}"
     },
     "upload": {
       "name": "Pavadinimas: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Papildinys „{{pluginSlug}}“ laukia, kol bus patvirtintos jo pakeistos galimybės.",
       "refreshingRegistry": "Atnaujinamas papildinių registras dėl „{{pluginSlug}}“...",
       "activating": "Aktyvinamas „{{pluginSlug}}“...",
-      "ready": "Papildinys „{{pluginSlug}}“ paruoštas."
+      "ready": "Papildinys „{{pluginSlug}}“ paruoštas.",
+      "updatesHeldForCore": "{{count}} atnaujinimams reikia {{required}} ar naujesnės platformos; ši įdiegtis veikia su {{running}}."
     },
     "versions": {
       "menu": "Versions…",

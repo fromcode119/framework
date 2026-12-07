@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Nejprve aktualizujte platformu",
+      "updatesWaitForCore": "{{count}} aktualizací pluginů vyžaduje platformu {{required}} nebo novější, tato instalace běží na {{running}}: {{plugins}}. Aktualizujte platformu v Nastavení → Aktualizace a pak znovu klikněte na Aktualizovat vše.",
+      "someUpdatesInstalled": "Nainstalováno {{count}} aktualizací a API opět běží.",
+      "someUpdatesFailed": "{{count}} aktualizací selhalo"
     },
     "upload": {
       "name": "Název: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Plugin „{{pluginSlug}}“ čeká na schválení změněných oprávnění.",
       "refreshingRegistry": "Obnovování registru pluginů pro „{{pluginSlug}}“...",
       "activating": "Aktivace „{{pluginSlug}}“...",
-      "ready": "Plugin „{{pluginSlug}}“ je připraven."
+      "ready": "Plugin „{{pluginSlug}}“ je připraven.",
+      "updatesHeldForCore": "{{count}} aktualizací vyžaduje platformu {{required}} nebo novější; tato instalace běží na {{running}}."
     },
     "versions": {
       "menu": "Versions…",

@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "請先更新平台",
+      "updatesWaitForCore": "{{count}} 個外掛更新需要平台 {{required}} 或更新版本，而此安裝執行的是 {{running}}：{{plugins}}。請在 設定 → 更新 中更新平台，然後再次點擊「全部更新」。",
+      "someUpdatesInstalled": "已安裝 {{count}} 個更新，API 已恢復運作。",
+      "someUpdatesFailed": "{{count}} 個更新失敗"
     },
     "upload": {
       "name": "名稱：{{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "外掛「{{pluginSlug}}」的權限已變更，正在等待核准。",
       "refreshingRegistry": "正在為「{{pluginSlug}}」重新整理外掛登錄...",
       "activating": "正在啟用「{{pluginSlug}}」...",
-      "ready": "外掛「{{pluginSlug}}」已就緒。"
+      "ready": "外掛「{{pluginSlug}}」已就緒。",
+      "updatesHeldForCore": "{{count}} 個更新需要平台 {{required}} 或更新版本；此安裝執行的是 {{running}}。"
     },
     "versions": {
       "menu": "Versions…",

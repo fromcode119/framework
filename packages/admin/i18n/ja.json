@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "先にプラットフォームを更新してください",
+      "updatesWaitForCore": "{{count}} 件のプラグイン更新にはプラットフォーム {{required}} 以降が必要ですが、このインストールは {{running}} です: {{plugins}}。設定 → 更新 でプラットフォームを更新してから、もう一度「すべて更新」をクリックしてください。",
+      "someUpdatesInstalled": "{{count}} 件の更新をインストールし、API が再び稼働しています。",
+      "someUpdatesFailed": "{{count}} 件の更新に失敗しました"
     },
     "upload": {
       "name": "名前: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "プラグイン「{{pluginSlug}}」は、変更された権限の承認を待っています。",
       "refreshingRegistry": "「{{pluginSlug}}」のプラグインレジストリを更新しています...",
       "activating": "「{{pluginSlug}}」を有効化しています...",
-      "ready": "プラグイン「{{pluginSlug}}」の準備ができました。"
+      "ready": "プラグイン「{{pluginSlug}}」の準備ができました。",
+      "updatesHeldForCore": "{{count}} 件の更新にはプラットフォーム {{required}} 以降が必要です。このインストールは {{running}} です。"
     },
     "versions": {
       "menu": "Versions…",

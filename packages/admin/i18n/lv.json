@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Vispirms atjauniniet platformu",
+      "updatesWaitForCore": "{{count}} spraudņu atjauninājumiem vajag platformu {{required}} vai jaunāku, bet šī instalācija darbojas ar {{running}}: {{plugins}}. Atjauniniet platformu sadaļā Iestatījumi → Atjauninājumi un pēc tam vēlreiz noklikšķiniet uz Atjaunināt visu.",
+      "someUpdatesInstalled": "Instalēti {{count}} atjauninājumi, un API atkal darbojas.",
+      "someUpdatesFailed": "Neizdevās {{count}} atjauninājumi"
     },
     "upload": {
       "name": "Nosaukums: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Spraudnis \"{{pluginSlug}}\" gaida tā mainīto iespēju apstiprinājumu.",
       "refreshingRegistry": "Atsvaidzina spraudņu reģistru spraudnim \"{{pluginSlug}}\"...",
       "activating": "Aktivizē \"{{pluginSlug}}\"...",
-      "ready": "Spraudnis \"{{pluginSlug}}\" ir gatavs."
+      "ready": "Spraudnis \"{{pluginSlug}}\" ir gatavs.",
+      "updatesHeldForCore": "{{count}} atjauninājumiem vajag platformu {{required}} vai jaunāku; šī instalācija darbojas ar {{running}}."
     },
     "versions": {
       "menu": "Versions…",

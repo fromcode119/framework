@@ -1631,7 +1631,11 @@
       "updateWaitingAsks": "Новата версия иска: {{missing}}. Текущата си работи, докато не я одобриш.",
       "updatesWaitingOne": "{{count}} нова версия чака одобрението ви за това, което иска. Текущата си работи, докато не я одобрите.",
       "updatesWaitingMany": "{{count}} нови версии чакат одобрението ви за това, което искат. Текущите си работят, докато не ги одобрите.",
-      "reviewWaitingUpdates": "Прегледай"
+      "reviewWaitingUpdates": "Прегледай",
+      "updateTheCoreFirst": "Първо обнови платформата",
+      "updatesWaitForCore": "{{count}} обновления на плъгини искат платформа {{required}} или по-нова, а тази инсталация е на {{running}}: {{plugins}}. Обнови платформата от Настройки → Обновления, после натисни „Обнови всички“ отново.",
+      "someUpdatesInstalled": "Инсталирани са {{count}} обновления и API работи отново.",
+      "someUpdatesFailed": "{{count}} обновления не успяха"
     },
     "upload": {
       "name": "Име: {{value}}",
@@ -1840,7 +1844,7 @@
       "allUpToDate": "Всички инсталирани плъгини вече са на последната си версия.",
       "updatingPlugin": "Остават {{remaining}} — обновяване на {{pluginSlug}} до v{{version}}...",
       "pluginUpdateFailed": "Обновяването на {{pluginSlug}} не успя: {{error}} — продължава с останалите.",
-      "pluginUpdateHeldForCore": "{{pluginSlug}} v{{version}} needs a newer platform (core {{required}}) — held back until you update the core.",
+      "pluginUpdateHeldForCore": "{{pluginSlug}} v{{version}} иска по-нова платформа ({{required}}) — изчаква, докато обновиш платформата.",
       "allUpdatesRestarting": "Всички обновления ({{count}}) са инсталирани — API се рестартира заради плъгините, които работят в него...",
       "allUpdatesReplaced": "Всички обновления ({{count}}) са инсталирани; процесът на всеки плъгин е подменен на място.",
       "pluginReloaded": "Плъгинът „{{pluginSlug}}“ е подменен и процесът му е рестартиран с новия код. Не е нужен рестарт на API.",
@@ -1849,7 +1853,8 @@
       "awaitingCapabilityApproval": "Плъгинът „{{pluginSlug}}“ чака одобрение на променените си правомощия.",
       "refreshingRegistry": "Обновяване на регистъра на плъгините за „{{pluginSlug}}“...",
       "activating": "Активиране на „{{pluginSlug}}“...",
-      "ready": "Плъгинът „{{pluginSlug}}“ е готов."
+      "ready": "Плъгинът „{{pluginSlug}}“ е готов.",
+      "updatesHeldForCore": "{{count}} обновления искат платформа {{required}} или по-нова; тази инсталация е на {{running}}."
     },
     "versions": {
       "menu": "Версии…",

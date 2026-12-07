@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "I-update muna ang platform",
+      "updatesWaitForCore": "{{count}} update ng plugin ang nangangailangan ng platform {{required}} o mas bago, at {{running}} ang tumatakbo sa installation na ito: {{plugins}}. I-update ang platform sa Settings → Updates, saka i-click muli ang Update all.",
+      "someUpdatesInstalled": "{{count}} update ang na-install at gumagana na ulit ang API.",
+      "someUpdatesFailed": "{{count}} update ang nabigo"
     },
     "upload": {
       "name": "Pangalan: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Naghihintay ang plugin na \"{{pluginSlug}}\" ng pag-apruba sa mga binago nitong kakayahan.",
       "refreshingRegistry": "Nire-refresh ang registry ng plugin para sa \"{{pluginSlug}}\"...",
       "activating": "Ina-activate ang \"{{pluginSlug}}\"...",
-      "ready": "Handa na ang plugin na \"{{pluginSlug}}\"."
+      "ready": "Handa na ang plugin na \"{{pluginSlug}}\".",
+      "updatesHeldForCore": "{{count}} update ang nangangailangan ng platform {{required}} o mas bago; {{running}} ang tumatakbo sa installation na ito."
     },
     "versions": {
       "menu": "Versions…",

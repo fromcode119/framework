@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "حدّث المنصة أولاً",
+      "updatesWaitForCore": "{{count}} من تحديثات الإضافات تتطلب المنصة {{required}} أو أحدث، وهذا التثبيت يعمل بالإصدار {{running}}: {{plugins}}. حدّث المنصة من الإعدادات ← التحديثات، ثم انقر «تحديث الكل» مرة أخرى.",
+      "someUpdatesInstalled": "تم تثبيت {{count}} من التحديثات وعادت واجهة API للعمل.",
+      "someUpdatesFailed": "فشل {{count}} من التحديثات"
     },
     "upload": {
       "name": "الاسم: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "الإضافة \"{{pluginSlug}}\" بانتظار الموافقة على صلاحياتها المتغيرة.",
       "refreshingRegistry": "جارٍ تحديث سجل الإضافات لـ \"{{pluginSlug}}\"...",
       "activating": "جارٍ تفعيل \"{{pluginSlug}}\"...",
-      "ready": "الإضافة \"{{pluginSlug}}\" جاهزة."
+      "ready": "الإضافة \"{{pluginSlug}}\" جاهزة.",
+      "updatesHeldForCore": "{{count}} من التحديثات تتطلب المنصة {{required}} أو أحدث؛ هذا التثبيت يعمل بالإصدار {{running}}."
     },
     "versions": {
       "menu": "Versions…",

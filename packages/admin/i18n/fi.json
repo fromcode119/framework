@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Päivitä ensin alusta",
+      "updatesWaitForCore": "{{count}} lisäosapäivitystä vaatii alustan {{required}} tai uudemman, ja tämä asennus käyttää versiota {{running}}: {{plugins}}. Päivitä alusta kohdassa Asetukset → Päivitykset ja napsauta sitten uudelleen Päivitä kaikki.",
+      "someUpdatesInstalled": "{{count}} päivitystä asennettu ja API toimii taas.",
+      "someUpdatesFailed": "{{count}} päivitystä epäonnistui"
     },
     "upload": {
       "name": "Nimi: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Lisäosa \"{{pluginSlug}}\" odottaa muuttuneiden oikeuksiensa hyväksyntää.",
       "refreshingRegistry": "Päivitetään lisäosarekisteriä lisäosalle \"{{pluginSlug}}\"...",
       "activating": "Otetaan käyttöön \"{{pluginSlug}}\"...",
-      "ready": "Lisäosa \"{{pluginSlug}}\" on valmis."
+      "ready": "Lisäosa \"{{pluginSlug}}\" on valmis.",
+      "updatesHeldForCore": "{{count}} päivitystä vaatii alustan {{required}} tai uudemman; tämä asennus käyttää versiota {{running}}."
     },
     "versions": {
       "menu": "Versions…",

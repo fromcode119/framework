@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Először frissítse a platformot",
+      "updatesWaitForCore": "{{count}} bővítményfrissítéshez {{required}} vagy újabb platform kell, ez a telepítés pedig {{running}} verziót futtat: {{plugins}}. Frissítse a platformot a Beállítások → Frissítések menüben, majd kattintson újra az Összes frissítése gombra.",
+      "someUpdatesInstalled": "{{count}} frissítés telepítve, az API újra működik.",
+      "someUpdatesFailed": "{{count}} frissítés sikertelen"
     },
     "upload": {
       "name": "Név: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "A(z) „{{pluginSlug}}” bővítmény megváltozott képességei jóváhagyásra várnak.",
       "refreshingRegistry": "A bővítményjegyzék frissítése a(z) „{{pluginSlug}}” számára...",
       "activating": "A(z) „{{pluginSlug}}” aktiválása...",
-      "ready": "A(z) „{{pluginSlug}}” bővítmény készen áll."
+      "ready": "A(z) „{{pluginSlug}}” bővítmény készen áll.",
+      "updatesHeldForCore": "{{count}} frissítéshez {{required}} vagy újabb platform kell; ez a telepítés {{running}} verziót futtat."
     },
     "versions": {
       "menu": "Versions…",

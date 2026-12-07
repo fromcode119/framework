@@ -12,4 +12,8 @@ export interface IPluginInstallOperation {
   dependencySlugs: string[];
   migrationNames: string[];
   error?: string;
+  /** A batch's updates held back because the core is too old: which, the core they need, the core running. */
+  heldForCore?: { slugs: string[]; required: string; running: string };
+  /** A batch's updates that failed while the rest landed or were held. */
+  failedUpdates?: { slug: string; error: string }[];
 }

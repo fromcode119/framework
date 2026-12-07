@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "อัปเดตแพลตฟอร์มก่อน",
+      "updatesWaitForCore": "การอัปเดตปลั๊กอิน {{count}} รายการต้องใช้แพลตฟอร์ม {{required}} ขึ้นไป แต่การติดตั้งนี้ใช้ {{running}}: {{plugins}} อัปเดตแพลตฟอร์มที่ การตั้งค่า → การอัปเดต แล้วคลิก อัปเดตทั้งหมด อีกครั้ง",
+      "someUpdatesInstalled": "ติดตั้งการอัปเดต {{count}} รายการแล้ว และ API กลับมาทำงานแล้ว",
+      "someUpdatesFailed": "การอัปเดต {{count}} รายการล้มเหลว"
     },
     "upload": {
       "name": "ชื่อ: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "ปลั๊กอิน \"{{pluginSlug}}\" กำลังรอการอนุมัติความสามารถที่เปลี่ยนแปลง",
       "refreshingRegistry": "กำลังรีเฟรชรีจิสทรีปลั๊กอินสำหรับ \"{{pluginSlug}}\"...",
       "activating": "กำลังเปิดใช้งาน \"{{pluginSlug}}\"...",
-      "ready": "ปลั๊กอิน \"{{pluginSlug}}\" พร้อมใช้งานแล้ว"
+      "ready": "ปลั๊กอิน \"{{pluginSlug}}\" พร้อมใช้งานแล้ว",
+      "updatesHeldForCore": "การอัปเดต {{count}} รายการต้องใช้แพลตฟอร์ม {{required}} ขึ้นไป การติดตั้งนี้ใช้ {{running}}"
     },
     "versions": {
       "menu": "Versions…",

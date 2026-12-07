@@ -244,8 +244,8 @@ export class PluginController extends BaseController {
   async updateAll(_req: Request, res: Response) {
     try {
       const operation = this.operations.start('all', 'marketplace update-all', async (reportProgress) => {
-        const result = await PluginsChangedSignal.around<{ updated: string[]; failed: { slug: string; error: string }[] }>('', () => this.manager.updateAllFromMarketplace({ progressReporter: reportProgress }));
-        if (result.failed.length && !result.updated.length) {
+        const result = await PluginsChangedSignal.around<{ updated: string[]; failed: { slug: string; error: string }[]; heldForCore?: unknown[] }>('', () => this.manager.updateAllFromMarketplace({ progressReporter: reportProgress }));
+        if (result.failed.length && !result.updated.length && !result.heldForCore?.length) { // held is not failed
           throw new Error(`Every update failed: ${result.failed.map((f) => `${f.slug} (${f.error})`).join('; ')}`);
         }
       });

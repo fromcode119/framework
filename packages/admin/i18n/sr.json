@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Прво ажурирајте платформу",
+      "updatesWaitForCore": "{{count}} ажурирања додатака захтева платформу {{required}} или новију, а ова инсталација ради на {{running}}: {{plugins}}. Ажурирајте платформу у Подешавања → Ажурирања, па поново кликните Ажурирај све.",
+      "someUpdatesInstalled": "Инсталирано је {{count}} ажурирања и API поново ради.",
+      "someUpdatesFailed": "{{count}} ажурирања није успело"
     },
     "upload": {
       "name": "Назив: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Додатак „{{pluginSlug}}“ чека одобрење измењених могућности.",
       "refreshingRegistry": "Освежавање регистра додатака за „{{pluginSlug}}“...",
       "activating": "Активирање „{{pluginSlug}}“...",
-      "ready": "Додатак „{{pluginSlug}}“ је спреман."
+      "ready": "Додатак „{{pluginSlug}}“ је спреман.",
+      "updatesHeldForCore": "{{count}} ажурирања захтева платформу {{required}} или новију; ова инсталација ради на {{running}}."
     },
     "versions": {
       "menu": "Versions…",

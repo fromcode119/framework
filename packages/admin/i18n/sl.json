@@ -1594,7 +1594,11 @@
       "updateWaitingAsks": "The new version asks for: {{missing}}. The current one keeps running until you approve it.",
       "updatesWaitingOne": "{{count}} new plugin version waits for your approval of what it asks for. The current version keeps running until you approve it.",
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
-      "reviewWaitingUpdates": "Review"
+      "reviewWaitingUpdates": "Review",
+      "updateTheCoreFirst": "Najprej posodobite platformo",
+      "updatesWaitForCore": "{{count}} posodobitev vtičnikov zahteva platformo {{required}} ali novejšo, ta namestitev pa teče na {{running}}: {{plugins}}. Posodobite platformo v Nastavitve → Posodobitve, nato znova kliknite Posodobi vse.",
+      "someUpdatesInstalled": "Nameščenih je {{count}} posodobitev in API spet deluje.",
+      "someUpdatesFailed": "{{count}} posodobitev ni uspelo"
     },
     "upload": {
       "name": "Ime: {{value}}",
@@ -1812,7 +1816,8 @@
       "awaitingCapabilityApproval": "Vtičnik »{{pluginSlug}}« čaka na odobritev spremenjenih zmožnosti.",
       "refreshingRegistry": "Osveževanje registra vtičnikov za »{{pluginSlug}}« ...",
       "activating": "Aktiviranje »{{pluginSlug}}« ...",
-      "ready": "Vtičnik »{{pluginSlug}}« je pripravljen."
+      "ready": "Vtičnik »{{pluginSlug}}« je pripravljen.",
+      "updatesHeldForCore": "{{count}} posodobitev zahteva platformo {{required}} ali novejšo; ta namestitev teče na {{running}}."
     },
     "versions": {
       "menu": "Versions…",
