@@ -216,7 +216,7 @@ export class SiteDetailPageClient extends AdminComponent {
           <div className="fc-sites__stack">
             <SiteTabBar current={this.tab} onSelect={this.selectTab} />
             {this.tab.value === SiteTab.OVERVIEW.value
-              ? <SiteOverviewTab site={site} values={this.values} onChange={this.onChange} onRebuilt={this.load} />
+              ? <SiteOverviewTab site={site} values={this.values} inventory={this.inventory} onChange={this.onChange} onRebuilt={this.load} />
               : null}
             {this.tab.value === SiteTab.ACCESS.value
               ? <SiteAccessCard values={this.values} inventory={this.inventory} onChange={this.onChange} onActivated={this.reloadInventory} />

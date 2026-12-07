@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { Card } from '@/components/ui/view/card.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { SiteRecord } from '@/lib/tenants/site-record';
+import { SiteInventory } from '@/lib/tenants/site-inventory';
 import { SiteFormValues } from '@/app/sites/site-form-values';
 import { SiteForm } from '@/app/sites/components/view/site-form.client';
 import { SiteStatStrip } from '@/app/sites/[id]/site-stat-strip.client';
@@ -26,10 +27,12 @@ import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
  * justification is rendered by one component and performed by another is two places to keep in step.
  */
 export class SiteOverviewTab extends AdminComponent {
-  declare props: Pick<SiteOverviewTab, 'site' | 'values' | 'onChange' | 'onRebuilt'>;
+  declare props: Pick<SiteOverviewTab, 'site' | 'values' | 'inventory' | 'onChange' | 'onRebuilt'>;
 
   @prop declare site: SiteRecord;
   @prop declare values: SiteFormValues;
+  /** What is installed on the platform, so a host's root extension is shown by its name. */
+  @prop declare inventory: SiteInventory | null;
   @prop declare onChange: (values: SiteFormValues) => void;
   /** Re-reads the site, so the page count this card prints is the one the rebuild produced. */
   @prop declare onRebuilt: () => void;
@@ -87,7 +90,7 @@ export class SiteOverviewTab extends AdminComponent {
         <SiteStatStrip site={this.site} theme={theme} />
         <div className="fc-sites__overview">
           <Card title={AdminI18n.t('sites.identityAndHosts')}>
-            <SiteForm theme={theme} values={this.values} onChange={this.onChange} isNew={false} />
+            <SiteForm theme={theme} values={this.values} installed={this.inventory} onChange={this.onChange} isNew={false} />
           </Card>
           {this.renderPages()}
         </div>
