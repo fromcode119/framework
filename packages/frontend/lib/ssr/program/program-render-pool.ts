@@ -36,7 +36,7 @@ export class ProgramRenderPool {
     return parts ? ThemeSsrMarkup.fromParts(parts) : null;
   }
 
-  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string }, dead: ProgramRenderHost | null): void {
+  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest }, dead: ProgramRenderHost | null): void {
     if (dead) {
       ProgramRenderPool.ready.delete(key);
       ProgramRenderPool.hosts.delete(key);
@@ -60,12 +60,18 @@ export class ProgramRenderPool {
     ProgramRenderPool.hosts.set(key, pending);
   }
 
-  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string }): Promise<ProgramRenderHost | null> {
+  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest }): Promise<ProgramRenderHost | null> {
     const program = await ProgramTranslation.programFor(args.generation, args.frontendDir, ThemeWorldBuilder.pluginsWithServerBundle());
     if (!program) return null;
     const host = new ProgramRenderHost(args.generation, args.settings, args.frontendDir);
     try {
-      if (await host.start(program)) return host;
+      if (await host.start(program)) {
+        // A fresh program has not loaded what its pages import lazily, so its first render shows those parts as
+        // boundaries left to the browser, as a fresh Node world would. The page that started it is drawn once and
+        // set aside, so the first visitor it serves gets the whole page.
+        await host.render(args.request);
+        return host;
+      }
     } catch (error) {
       console.warn(`[frontend] program host for ${args.generation.signature} could not start: ${error instanceof Error ? error.message : String(error)}`);
     }
