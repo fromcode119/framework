@@ -14,7 +14,7 @@ const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime
 const pem = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
 const config = { clientId: 'com.example.app', servicesId: 'com.example.web', teamId: 'TEAM123456', keyId: 'KEY1234567', privateKey: pem };
 const idToken = (claims: Record<string, unknown>) => jwt.sign(
-  { aud: 'com.example.web', iss: 'https://appleid.apple.com', email: 'Maria@Example.com', email_verified: 'true', ...claims },
+  { aud: 'com.example.web', iss: 'https://appleid.apple.com', email: 'Maria@Example.com', email_verified: 'true', nonce: 'n-1', ...claims },
   'irrelevant', { expiresIn: '5m' },
 );
 
@@ -32,12 +32,12 @@ describe('Apple website sign-in', () => {
     expect(new SsoOauthClient(SsoOauthProvider.APPLE, { ...config, privateKey: flattened }).configured).toBe(true);
   });
 
-  it('asks for a form POST answer with the Services ID, and sends no PKCE', () => {
-    const url = new URL(new SsoOauthClient(SsoOauthProvider.APPLE, config).authorizationUrl('https://site.example/api/auth/sso/apple/callback', 'st', 'ch'));
+  it('asks for a form POST answer with the Services ID and a nonce instead of PKCE', () => {
+    const url = new URL(new SsoOauthClient(SsoOauthProvider.APPLE, config).authorizationUrl('https://site.example/api/auth/sso/apple/callback', 'st', 'ch', 'n-1'));
     expect(url.origin + url.pathname).toBe('https://appleid.apple.com/auth/authorize');
     expect(Object.fromEntries(url.searchParams)).toEqual({
       response_type: 'code', client_id: 'com.example.web', redirect_uri: 'https://site.example/api/auth/sso/apple/callback',
-      scope: 'name email', state: 'st', response_mode: 'form_post',
+      scope: 'name email', state: 'st', response_mode: 'form_post', nonce: 'n-1',
     });
   });
 
@@ -51,7 +51,7 @@ describe('Apple website sign-in', () => {
   it('exchanges the code with the signed secret, and takes the name Apple posted the first time', async () => {
     const fetchMock = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ access_token: 'at', id_token: idToken({}) }) }));
     vi.stubGlobal('fetch', fetchMock);
-    const identity = await new SsoOauthClient(SsoOauthProvider.APPLE, config).identify('code-1', 'https://site.example/cb', 'v', { firstName: 'Мария', lastName: 'Петрова' });
+    const identity = await new SsoOauthClient(SsoOauthProvider.APPLE, config).identify('code-1', 'https://site.example/cb', 'v', { firstName: 'Мария', lastName: 'Петрова' }, 'n-1');
     expect(identity).toMatchObject({ email: 'maria@example.com', emailVerified: true, firstName: 'Мария', lastName: 'Петрова' });
     const body = new URLSearchParams(String((fetchMock.mock.calls[0] as any)[1].body));
     expect(body.get('client_id')).toBe('com.example.web');
@@ -62,10 +62,19 @@ describe('Apple website sign-in', () => {
   it('refuses an id token from another issuer or for another client', async () => {
     const run = (claims: Record<string, unknown>) => {
       vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ id_token: idToken(claims) }) })));
-      return new SsoOauthClient(SsoOauthProvider.APPLE, config).identify('c', 'u', 'v');
+      return new SsoOauthClient(SsoOauthProvider.APPLE, config).identify('c', 'u', 'v', {}, 'n-1');
     };
     await expect(run({ iss: 'https://evil.example' })).rejects.toThrow(/issuer/);
     await expect(run({ aud: 'com.example.app' })).rejects.toThrow(/different application/);
+  });
+
+  it('refuses an id token whose nonce is not the one this sign-in sent', async () => {
+    const run = (claims: Record<string, unknown>) => {
+      vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ id_token: idToken(claims) }) })));
+      return new SsoOauthClient(SsoOauthProvider.APPLE, config).identify('c', 'u', 'v', {}, 'n-1');
+    };
+    await expect(run({ nonce: 'from-another-browser' })).rejects.toThrow(/does not belong/);
+    await expect(run({ nonce: undefined })).rejects.toThrow(/does not belong/);
   });
 
   it('lets only a POST-answering provider past CSRF at its callback', () => {

@@ -36,7 +36,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
       { expiresIn: SsoOauthState.TTL_SECONDS },
     );
     res.cookie(CookieConstants.SSO_STATE, state.serialize(grant), this.stateCookieOptions(req, provider));
-    return res.redirect(302, client.authorizationUrl(state.redirectUri, state.state, state.challenge));
+    return res.redirect(302, client.authorizationUrl(state.redirectUri, state.state, state.challenge, state.nonce));
   }
 
   async ssoCallback(req: Request, res: Response) {
@@ -46,6 +46,8 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     const errorTo = parsed?.state.errorTo || ApiConfig.getInstance().appRoutes.auth.LOGIN;
 
     const answer = AuthControllerSsoOauth.providerAnswer(req);
+    // A provider that answers by POST is never answered by a link: its callback takes only the POST.
+    if (provider?.returnsByPost && req.method !== 'POST') return this.refuse(res, errorTo, SsoSignInError.INVALID_STATE);
     if (!provider || !parsed || !parsed.state.matches(CoercionUtils.toString(answer.state))) return this.refuse(res, errorTo, SsoSignInError.INVALID_STATE);
     const scope = parsed.state.scope(provider.value, RequestContextUtils.getTenantId() ?? null);
     if (!(await this.auth.verifyGrantToken(parsed.grant, { userId: provider.value, purpose: SsoOauthState.PURPOSE, scope }))) {
@@ -59,7 +61,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
 
     let identity;
     try {
-      identity = await client.identify(code, parsed.state.redirectUri, parsed.state.verifier, AuthControllerSsoOauth.postedName(answer.user));
+      identity = await client.identify(code, parsed.state.redirectUri, parsed.state.verifier, AuthControllerSsoOauth.postedName(answer.user), parsed.state.nonce);
     } catch (error: any) {
       this.logger.warn(`[AuthController] ${provider.value} sign-in failed at the provider: ${error?.message || error}`);
       return this.refuse(res, errorTo, SsoSignInError.PROVIDER);

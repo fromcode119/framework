@@ -23,7 +23,7 @@ export class SsoOauthClient {
     return Boolean(this.clientId && this.clientSecret && SsoOauthClient.isHttpUrl(this.authorizeEndpoint) && SsoOauthClient.isHttpUrl(this.tokenEndpoint));
   }
 
-  authorizationUrl(redirectUri: string, state: string, challenge: string): string {
+  authorizationUrl(redirectUri: string, state: string, challenge: string, nonce = ''): string {
     const url = new URL(this.authorizeEndpoint);
     url.searchParams.set('response_type', 'code');
     url.searchParams.set('client_id', this.clientId);
@@ -34,6 +34,8 @@ export class SsoOauthClient {
     if (this.provider.usesPkce) {
       url.searchParams.set('code_challenge', challenge);
       url.searchParams.set('code_challenge_method', 'S256');
+    } else {
+      url.searchParams.set('nonce', nonce);
     }
     return url.toString();
   }
@@ -42,11 +44,11 @@ export class SsoOauthClient {
    * `postedName` is the name Apple posts beside the code on a person's FIRST sign-in only; its id token
    * never carries one.
    */
-  async identify(code: string, redirectUri: string, verifier: string, postedName: { firstName?: string; lastName?: string } = {}): Promise<SsoIdentity> {
+  async identify(code: string, redirectUri: string, verifier: string, postedName: { firstName?: string; lastName?: string } = {}, nonce = ''): Promise<SsoIdentity> {
     const tokens = await this.exchange(code, redirectUri, verifier);
     if (this.provider === SsoOauthProvider.GITHUB) return this.githubIdentity(String(tokens.access_token || ''));
     if (this.userInfoEndpoint) return this.userInfoIdentity(String(tokens.access_token || ''));
-    const identity = this.idTokenIdentity(String(tokens.id_token || ''));
+    const identity = this.idTokenIdentity(String(tokens.id_token || ''), nonce);
     if (identity.firstName || identity.lastName) return identity;
     const first = String(postedName.firstName || '').trim() || null;
     const last = String(postedName.lastName || '').trim() || null;
@@ -127,9 +129,11 @@ export class SsoOauthClient {
     return new SsoIdentity(String(primary?.email || '').trim().toLowerCase(), primary?.verified === true, firstName || null, rest.join(' ') || null);
   }
 
-  private idTokenIdentity(idToken: string): SsoIdentity {
+  private idTokenIdentity(idToken: string, nonce: string): SsoIdentity {
     const claims: any = jwt.decode(idToken);
     if (!claims?.aud) throw new Error('The provider returned no id token');
+    // Without PKCE the nonce is what ties the code to the browser that started the sign-in.
+    if (!this.provider.usesPkce && (!nonce || String(claims.nonce || '') !== nonce)) throw new Error('The id token does not belong to this sign-in');
     const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
     if (!audiences.includes(this.clientId)) throw new Error('The id token was issued to a different application');
     if (!claims.exp || Number(claims.exp) * 1000 < Date.now()) throw new Error('The id token has expired');

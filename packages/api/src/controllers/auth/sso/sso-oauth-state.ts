@@ -31,6 +31,14 @@ export class SsoOauthState {
     return createHash('sha256').update(this.verifier).digest('base64url');
   }
 
+  /**
+   * The OpenID `nonce` for a provider without PKCE (Apple): derived from the sealed verifier, sent with
+   * the authorization and required back in the id token, so a code started in another browser is useless.
+   */
+  get nonce(): string {
+    return createHash('sha256').update(`nonce:${this.verifier}`).digest('base64url');
+  }
+
   /** What the grant is scoped to: this exact state, for this provider, on this site. */
   scope(provider: string, tenantId: string | null): string {
     return createHash('sha256')
