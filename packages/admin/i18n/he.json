@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "פעולה זו תסיר לצמיתות את {{pluginToDelete}} ואת כל הנתונים שלו.",
       "pluginCouldNotBeRe": "לא ניתן היה לאשר מחדש {{length}} תוספים.",
       "pluginHealth": "תקינות תוספים",
-      "synchronizingModuleContext": "מסנכרן את הקשר המודול...",
       "pluginNotFoundInMarketplace": "התוסף לא נמצא בחנות.",
       "failedToConnectToThe": "ההתחברות לחנות נכשלה.",
       "updateStarted": "העדכון התחיל",

@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Tindakan ini akan mengalih keluar {{pluginToDelete}} dan semua datanya secara kekal.",
       "pluginCouldNotBeRe": "{{length}} plugin tidak dapat diluluskan semula.",
       "pluginHealth": "Kesihatan plugin",
-      "synchronizingModuleContext": "Menyegerakkan Konteks Modul...",
       "pluginNotFoundInMarketplace": "Plugin tidak ditemui dalam pasaran.",
       "failedToConnectToThe": "Gagal menyambung ke pasaran.",
       "updateStarted": "Kemas Kini Dimulakan",

@@ -1,3 +1,4 @@
+import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { Response } from 'express';
 import { NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
 import { AuthControllerSession } from '@api/controllers/auth/auth-controller-session';
@@ -122,7 +123,7 @@ export class AuthControllerAccount extends AuthControllerSession {
 
     const currentMatches = await this.auth.comparePassword(String(currentPassword), String(user.password || ''));
     if (!currentMatches) {
-      return res.status(400).json({ error: 'Current password is invalid' });
+      return res.status(400).json(AuthErrorCode.CURRENT_PASSWORD_INVALID.body('Current password is invalid'));
     }
 
     const passwordError = await this.validatePasswordAgainstPolicy(String(newPassword), {

@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "這將永久移除 {{pluginToDelete}} 及其所有資料。",
       "pluginCouldNotBeRe": "有 {{length}} 個外掛無法重新核准。",
       "pluginHealth": "外掛健康狀態",
-      "synchronizingModuleContext": "正在同步模組環境...",
       "pluginNotFoundInMarketplace": "在市集中找不到此外掛。",
       "failedToConnectToThe": "無法連線至市集。",
       "updateStarted": "已開始更新",

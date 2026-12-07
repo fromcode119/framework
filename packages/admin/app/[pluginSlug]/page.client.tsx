@@ -36,7 +36,7 @@ export class PluginRootRoute extends RouteParamsPage<{ pluginSlug: string }> {
     if (!this.resolved || !isReady) {
       return (
         <div className="flex-1 flex items-center justify-center">
-          <Loader label={AdminI18n.t('plugins.list.synchronizingModuleContext')} />
+          <Loader label={AdminI18n.t('common.loading')} />
         </div>
       );
     }

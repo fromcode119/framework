@@ -21,4 +21,9 @@ export interface IAdminAppearanceManifest {
    * exposing nothing until the author opts in.
    */
   readonly surfaces?: IAppearanceSurfaces;
+  /**
+   * The one colour scheme this appearance is drawn for: 'light' or 'dark', the admin's theme classes. While it is active the whole
+   * admin keeps that scheme, whatever light/dark choice the visitor made. Absent: the visitor's choice holds.
+   */
+  readonly colorScheme?: string;
 }

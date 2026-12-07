@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Bainfear {{pluginToDelete}} agus a chuid sonraí go léir go buan.",
       "pluginCouldNotBeRe": "Níorbh fhéidir {{length}} breiseán a athcheadú.",
       "pluginHealth": "Sláinte na mbreiseán",
-      "synchronizingModuleContext": "Comhthéacs an mhodúil á shioncronú...",
       "pluginNotFoundInMarketplace": "Níor aimsíodh an breiseán sa mhargadh.",
       "failedToConnectToThe": "Theip ar cheangal leis an margadh.",
       "updateStarted": "Tosaíodh an Nuashonrú",

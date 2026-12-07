@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Ова трајно ќе го отстрани {{pluginToDelete}} и сите негови податоци.",
       "pluginCouldNotBeRe": "{{length}} приклучок(и) не може повторно да се одобрат.",
       "pluginHealth": "Состојба на приклучоците",
-      "synchronizingModuleContext": "Се синхронизира контекстот на модулот...",
       "pluginNotFoundInMarketplace": "Приклучокот не е пронајден на пазарот.",
       "failedToConnectToThe": "Не успеа поврзувањето со пазарот.",
       "updateStarted": "Ажурирањето започна",

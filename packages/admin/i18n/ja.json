@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "{{pluginToDelete}} とそのすべてのデータが完全に削除されます。",
       "pluginCouldNotBeRe": "{{length}} 件のプラグインを再承認できませんでした。",
       "pluginHealth": "プラグインの状態",
-      "synchronizingModuleContext": "モジュールコンテキストを同期しています...",
       "pluginNotFoundInMarketplace": "マーケットプレイスにプラグインが見つかりません。",
       "failedToConnectToThe": "マーケットプレイスに接続できませんでした。",
       "updateStarted": "更新を開始しました",

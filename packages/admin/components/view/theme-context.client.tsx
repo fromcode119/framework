@@ -4,6 +4,7 @@ import { IThemeContextType } from '@/components/interfaces/theme-context-type.in
 import { ThemeContext } from '@/components/view/theme-context-store.client';
 import { ThemeMode } from '@fromcode119/core/client';
 import { AdminServices } from '@/lib/admin-services';
+import { AppearanceColorScheme } from '@/lib/appearance/appearance-color-scheme';
 
 /**
  * Publishes the admin's light/dark mode and the toggle that changes it.
@@ -28,7 +29,14 @@ export class ThemeProvider extends Reactor {
       this.theme = ThemeMode.DARK;
     }
     this.mounted = true;
+    this.unsubscribe = AppearanceColorScheme.subscribe(this.applyThemeClass);
     this.applyThemeClass();
+  }
+
+  private unsubscribe: (() => void) | null = null;
+
+  componentWillUnmount(): void {
+    this.unsubscribe?.();
   }
 
   /** Replaces `componentDidUpdate` + a prevState comparison. */
@@ -37,11 +45,13 @@ export class ThemeProvider extends Reactor {
     this.applyThemeClass();
   }
 
+  /** The visitor's choice, unless the active appearance holds the admin to its one scheme. */
+  @bound
   private applyThemeClass(): void {
     if (!this.mounted) return;
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
-    root.classList.add(this.theme.value);
+    root.classList.add(AppearanceColorScheme.forced ?? this.theme.value);
   }
 
   @bound

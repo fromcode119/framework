@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "See eemaldab jäädavalt plugina {{pluginToDelete}} ja kõik selle andmed.",
       "pluginCouldNotBeRe": "{{length}} pluginat ei õnnestunud uuesti kinnitada.",
       "pluginHealth": "Pluginate seisund",
-      "synchronizingModuleContext": "Mooduli konteksti sünkroonimine...",
       "pluginNotFoundInMarketplace": "Pluginat ei leitud turult.",
       "failedToConnectToThe": "Turuga ühenduse loomine ebaõnnestus.",
       "updateStarted": "Uuendamine alustatud",

@@ -1411,7 +1411,6 @@
       "thisWillPermanentlyRemoveAnd": "Това ще премахне окончателно {{pluginToDelete}} и всичките му данни.",
       "pluginCouldNotBeRe": "Плъгини, които не можаха да се одобрят отново: {{length}}.",
       "pluginHealth": "Състоянието на плъгините",
-      "synchronizingModuleContext": "Синхронизиране…",
       "pluginNotFoundInMarketplace": "Плъгинът не е намерен в магазина.",
       "failedToConnectToThe": "Няма връзка с магазина.",
       "updateStarted": "Обновлението започна",

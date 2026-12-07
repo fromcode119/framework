@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "{{pluginToDelete}} 및 모든 데이터가 영구적으로 삭제됩니다.",
       "pluginCouldNotBeRe": "플러그인 {{length}}개를 재승인할 수 없습니다.",
       "pluginHealth": "플러그인 상태",
-      "synchronizingModuleContext": "모듈 컨텍스트 동기화 중...",
       "pluginNotFoundInMarketplace": "마켓플레이스에서 플러그인을 찾을 수 없습니다.",
       "failedToConnectToThe": "마켓플레이스에 연결하지 못했습니다.",
       "updateStarted": "업데이트 시작됨",

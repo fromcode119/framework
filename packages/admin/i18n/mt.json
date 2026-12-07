@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Dan se jneħħi b'mod permanenti {{pluginToDelete}} u d-data kollha tiegħu.",
       "pluginCouldNotBeRe": "{{length}} plugin(s) ma setgħux jiġu approvati mill-ġdid.",
       "pluginHealth": "Saħħa tal-plugins",
-      "synchronizingModuleContext": "Qed jiġi sinkronizzat il-kuntest tal-modulu...",
       "pluginNotFoundInMarketplace": "Il-plugin ma nstabx fil-marketplace.",
       "failedToConnectToThe": "Ma setgħetx issir konnessjoni mal-marketplace.",
       "updateStarted": "L-aġġornament beda",

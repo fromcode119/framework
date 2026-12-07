@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Bu işlem {{pluginToDelete}} eklentisini ve tüm verilerini kalıcı olarak kaldırır.",
       "pluginCouldNotBeRe": "{{length}} eklenti yeniden onaylanamadı.",
       "pluginHealth": "Eklenti durumu",
-      "synchronizingModuleContext": "Modül bağlamı eşitleniyor...",
       "pluginNotFoundInMarketplace": "Eklenti mağazada bulunamadı.",
       "failedToConnectToThe": "Mağazaya bağlanılamadı.",
       "updateStarted": "Güncelleme Başladı",

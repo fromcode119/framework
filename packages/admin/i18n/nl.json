@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Hiermee worden {{pluginToDelete}} en alle bijbehorende gegevens definitief verwijderd.",
       "pluginCouldNotBeRe": "{{length}} plugin(s) konden niet opnieuw worden goedgekeurd.",
       "pluginHealth": "Pluginstatus",
-      "synchronizingModuleContext": "Modulecontext synchroniseren...",
       "pluginNotFoundInMarketplace": "Plugin niet gevonden in de marketplace.",
       "failedToConnectToThe": "Kan geen verbinding maken met de marketplace.",
       "updateStarted": "Update gestart",

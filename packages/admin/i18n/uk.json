@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "{{pluginToDelete}} і всі його дані буде остаточно видалено.",
       "pluginCouldNotBeRe": "Не вдалося повторно схвалити плагінів: {{length}}.",
       "pluginHealth": "Стан плагінів",
-      "synchronizingModuleContext": "Синхронізація контексту модуля...",
       "pluginNotFoundInMarketplace": "Плагін не знайдено в маркетплейсі.",
       "failedToConnectToThe": "Не вдалося підключитися до маркетплейсу.",
       "updateStarted": "Оновлення розпочато",

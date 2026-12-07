@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "S tem boste trajno odstranili {{pluginToDelete}} in vse njegove podatke.",
       "pluginCouldNotBeRe": "Število vtičnikov, ki jih ni bilo mogoče ponovno odobriti: {{length}}.",
       "pluginHealth": "Stanje vtičnikov",
-      "synchronizingModuleContext": "Sinhronizacija konteksta modula ...",
       "pluginNotFoundInMarketplace": "Vtičnika ni mogoče najti v tržnici.",
       "failedToConnectToThe": "Povezava s tržnico ni uspela.",
       "updateStarted": "Posodobitev se je začela",

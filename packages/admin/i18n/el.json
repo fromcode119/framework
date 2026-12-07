@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Θα αφαιρεθεί οριστικά η προσθήκη {{pluginToDelete}} και όλα τα δεδομένα της.",
       "pluginCouldNotBeRe": "Δεν ήταν δυνατή η επανέγκριση {{length}} προσθηκών.",
       "pluginHealth": "Κατάσταση προσθηκών",
-      "synchronizingModuleContext": "Συγχρονισμός περιβάλλοντος λειτουργικής μονάδας...",
       "pluginNotFoundInMarketplace": "Η προσθήκη δεν βρέθηκε στο marketplace.",
       "failedToConnectToThe": "Αποτυχία σύνδεσης με το marketplace.",
       "updateStarted": "Η ενημέρωση ξεκίνησε",

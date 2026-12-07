@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "การดำเนินการนี้จะลบ {{pluginToDelete}} และข้อมูลทั้งหมดอย่างถาวร",
       "pluginCouldNotBeRe": "ไม่สามารถอนุมัติซ้ำปลั๊กอิน {{length}} รายการ",
       "pluginHealth": "สถานะปลั๊กอิน",
-      "synchronizingModuleContext": "กำลังซิงโครไนซ์บริบทของโมดูล...",
       "pluginNotFoundInMarketplace": "ไม่พบปลั๊กอินในมาร์เก็ตเพลส",
       "failedToConnectToThe": "ไม่สามารถเชื่อมต่อกับมาร์เก็ตเพลสได้",
       "updateStarted": "เริ่มการอัปเดตแล้ว",

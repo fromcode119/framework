@@ -1,3 +1,4 @@
+import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { Request, Response } from 'express';
 import { CoercionUtils, NetworkAddressUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
@@ -37,7 +38,7 @@ export class AuthControllerEmailChange extends AuthControllerAccountDeletion {
 
     const passwordOk = await this.auth.comparePassword(currentPassword, String(user.password || ''));
     if (!passwordOk) {
-      return res.status(400).json({ error: 'Current password is invalid' });
+      return res.status(400).json(AuthErrorCode.CURRENT_PASSWORD_INVALID.body('Current password is invalid'));
     }
 
     const existing = await AccountDirectory.findByEmail(this.db, newEmail);

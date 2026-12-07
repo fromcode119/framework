@@ -82,6 +82,7 @@
       "credentialsRequired": "Please fill in all required fields.",
       "emailTaken": "An account with this email already exists. Sign in or reset your password.",
       "invalidCredentials": "Incorrect email or password.",
+      "currentPasswordInvalid": "Your current password is not right.",
       "accountSuspended": "This account is suspended. Please contact us.",
       "emailNotVerified": "Please confirm your email first — open the link we sent you.",
       "passwordResetRequired": "You need to set a new password before signing in.",

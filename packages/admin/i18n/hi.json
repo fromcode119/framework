@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "इससे {{pluginToDelete}} और उसका सारा डेटा स्थायी रूप से हट जाएगा।",
       "pluginCouldNotBeRe": "{{length}} प्लगइन पुनः स्वीकृत नहीं हो सके।",
       "pluginHealth": "प्लगइन स्थिति",
-      "synchronizingModuleContext": "मॉड्यूल संदर्भ सिंक हो रहा है...",
       "pluginNotFoundInMarketplace": "मार्केटप्लेस में प्लगइन नहीं मिला।",
       "failedToConnectToThe": "मार्केटप्लेस से कनेक्ट नहीं हो सका।",
       "updateStarted": "अपडेट शुरू हुआ",

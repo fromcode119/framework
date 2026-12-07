@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Spowoduje to trwałe usunięcie {{pluginToDelete}} i wszystkich jej danych.",
       "pluginCouldNotBeRe": "Nie udało się ponownie zatwierdzić wtyczek: {{length}}.",
       "pluginHealth": "Stan wtyczek",
-      "synchronizingModuleContext": "Synchronizowanie kontekstu modułu...",
       "pluginNotFoundInMarketplace": "Nie znaleziono wtyczki w marketplace.",
       "failedToConnectToThe": "Nie udało się połączyć z marketplace.",
       "updateStarted": "Rozpoczęto aktualizację",
