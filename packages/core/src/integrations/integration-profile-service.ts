@@ -3,6 +3,8 @@ import { IntegrationConfigFieldType } from '@core/integrations/enums/integration
 
 import { Logger } from '@core/logging';
 import { SystemConstants } from '@core/constants/system.constants';
+import { RequestContextUtils } from '@core/context/request-context';
+import { SiteContentRevision } from '@core/tenant/site-content-revision';
 import { CoreServices } from '@core/services';
 import { IIntegrationTypeRuntime } from '@core/integrations/interfaces/integration-type-runtime.interface';
 import { IIntegrationStoredProfile } from '@core/integrations/interfaces/integration-stored-profile.interface';
@@ -203,14 +205,17 @@ export class IntegrationProfileService {
           updated_at: new Date(),
         },
       );
-      return;
+    } else {
+      await this.db.insert(SystemConstants.TABLE.META, {
+        key: entry.key,
+        value: entry.value,
+        group: entry.group || 'integrations',
+        description: entry.description || null,
+      });
     }
-    await this.db.insert(SystemConstants.TABLE.META, {
-      key: entry.key,
-      value: entry.value,
-      group: entry.group || 'integrations',
-      description: entry.description || null,
-    });
+    // An integration can be on a page — the sign-in page lists its providers — so a cached page drawn
+    // before this save must not be served after it. A platform row reaches every site.
+    SiteContentRevision.bump(RequestContextUtils.getTenantId() ?? null);
   }
 
   getProvidersSettingKey(typeKey: string) { return `integration_${typeKey}_providers`; }

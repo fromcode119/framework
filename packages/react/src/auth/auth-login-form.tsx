@@ -105,7 +105,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
             {loading ? this.tr('auth.login.submitting', 'Signing in…') : this.tr('auth.login.submit', 'Sign in')}
           </button>
         </form>
-        <AuthSocialSignIn />
+        <AuthSocialSignIn listed={this.props.ssoProviders} />
         <p className="fc-auth__switch">
           {this.tr('auth.login.noAccount', "Don't have an account?")}{' '}
           <a href={this.withNext(RouteConstants.SEGMENTS.REGISTER)} className="fc-auth__link" onClick={(e) => this.switchTo(AuthMode.REGISTER, e)}>

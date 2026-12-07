@@ -146,7 +146,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
           </button>
         </form>
         {/* A provider sign-up creates the account alone; where sign-up also makes a workspace it is not offered. */}
-        {createsWorkspace ? null : <AuthSocialSignIn />}
+        {createsWorkspace ? null : <AuthSocialSignIn listed={this.props.ssoProviders} />}
         <p className="fc-auth__switch">
           {this.tr('auth.register.haveAccount', 'Already have an account?')}{' '}
           <a href={this.loginHref} className="fc-auth__link" onClick={(e) => this.switchToLogin(e)}>

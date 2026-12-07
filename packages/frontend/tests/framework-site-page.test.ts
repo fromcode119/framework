@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FrameworkPageRecipe } from '@fromcode119/core/client';
 import { FrameworkSitePage } from '@/lib/document/framework-site-page';
 import { FrontendAuthUtils } from '@/lib/frontend-auth-settings';
+import { ServerApiUtils } from '@/lib/server-api/server-api';
 
 /**
  * A site whose theme seeds no sign-in or account page still has them: the storefront gives the path a
@@ -11,9 +12,12 @@ import { FrontendAuthUtils } from '@/lib/frontend-auth-settings';
 describe('FrameworkSitePage', () => {
   afterEach(() => { vi.restoreAllMocks(); });
 
-  function settings(auth: boolean, registration: boolean): void {
+  const listed = { providers: [{ key: 'google', label: 'Google' }] };
+
+  function settings(auth: boolean, registration: boolean, providers: unknown = listed): void {
     vi.spyOn(FrontendAuthUtils, 'isFrontendAuthEnabled').mockResolvedValue(auth);
     vi.spyOn(FrontendAuthUtils, 'isFrontendRegistrationEnabled').mockResolvedValue(registration);
+    vi.spyOn(ServerApiUtils, 'serverFetchJson').mockResolvedValue(providers);
   }
 
   it('gives every sign-in path and the account its recipe, titled in the page language', async () => {
@@ -28,8 +32,23 @@ describe('FrameworkSitePage', () => {
       'account/orders': [FrameworkPageRecipe.ACCOUNT, 'Моят профил'],
     };
     for (const [slug, [recipe, title]] of Object.entries(expected)) {
-      expect(await FrameworkSitePage.resolve(slug, 'bg'), slug).toEqual({ slug, title, recipe, locale: 'bg' });
+      const providers = slug === 'login' || slug === 'register' ? { ssoProviders: listed } : {};
+      expect(await FrameworkSitePage.resolve(slug, 'bg'), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers });
     }
+  });
+
+  it('lists the sign-in providers only with the pages that show their buttons', async () => {
+    settings(true, true);
+    await FrameworkSitePage.resolve('forgot-password', 'en');
+    await FrameworkSitePage.resolve('account', 'en');
+    expect(ServerApiUtils.serverFetchJson).not.toHaveBeenCalled();
+    await FrameworkSitePage.resolve('login', 'en');
+    expect(ServerApiUtils.serverFetchJson).toHaveBeenCalledWith('/auth/sso/providers');
+  });
+
+  it('leaves the providers out when the api gave no answer, so the form asks for them itself', async () => {
+    settings(true, true, null);
+    expect(await FrameworkSitePage.resolve('login', 'en')).not.toHaveProperty('ssoProviders');
   });
 
   it('is not a page for any other path', async () => {

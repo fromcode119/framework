@@ -4,6 +4,7 @@ import { ApiPathUtils, RuntimeBridge, SystemApiPaths } from '@fromcode119/core/c
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialProvider } from '@react/auth/auth-social-provider';
 import { IAuthSocialSignInState } from '@react/auth/interfaces/auth-social-sign-in-state.interface';
+import { IAuthSocialSignInProps } from '@react/auth/interfaces/auth-social-sign-in-props.interface';
 
 /**
  * "Continue with Google / Microsoft / GitHub": one link per provider the site has switched on and
@@ -12,12 +13,14 @@ import { IAuthSocialSignInState } from '@react/auth/interfaces/auth-social-sign-
  * Each link starts the server's redirect sign-in and brings the visitor back to `?next=` (or the
  * account page); a refusal returns here with `?ssoError=<code>`, shown above the buttons.
  */
-export class AuthSocialSignIn extends AuthFormBase<Record<string, never>, IAuthSocialSignInState> {
-  state: IAuthSocialSignInState = { providers: [], error: '' };
+export class AuthSocialSignIn extends AuthFormBase<IAuthSocialSignInProps, IAuthSocialSignInState> {
+  state: IAuthSocialSignInState = { providers: AuthSocialProvider.list(this.props.listed), error: '' };
 
   componentDidMount(): void {
     this.setState({ error: this.browserState.readQueryParamFromWindow('ssoError') });
-    void this.loadProviders();
+    // Listed by the server with the page: the buttons are already painted, and asking again would only
+    // repeat the answer. Without that list they arrive after this request, pushing the form down.
+    if (this.props.listed === undefined) void this.loadProviders();
   }
 
   private async loadProviders(): Promise<void> {

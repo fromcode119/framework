@@ -6,4 +6,6 @@ export interface IAuthShellProps {
   mode?: AuthMode;
   /** See `IAuthFormProps.documentLocale`. */
   documentLocale?: string;
+  /** See `IAuthFormProps.ssoProviders`. */
+  ssoProviders?: unknown;
 }

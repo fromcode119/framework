@@ -11,7 +11,7 @@ class AuthPageDesign extends Reactor {
 
   render(): ReactNode {
     const mode = AuthMode.fromRecipe(this.entry?.recipe) ?? AuthMode.LOGIN;
-    return <AuthShell mode={mode} documentLocale={String(this.entry?.locale || '') || undefined} />;
+    return <AuthShell mode={mode} documentLocale={String(this.entry?.locale || '') || undefined} ssoProviders={this.entry?.ssoProviders} />;
   }
 }
 
