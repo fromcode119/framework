@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Dadurch werden {{pluginToDelete}} und alle zugehörigen Daten dauerhaft entfernt.",
       "pluginCouldNotBeRe": "{{length}} Plugin(s) konnten nicht erneut freigegeben werden.",
       "pluginHealth": "Plugin-Zustand",
-      "synchronizingModuleContext": "Modulkontext wird synchronisiert …",
       "pluginNotFoundInMarketplace": "Plugin im Marketplace nicht gefunden.",
       "failedToConnectToThe": "Verbindung zum Marketplace fehlgeschlagen.",
       "updateStarted": "Aktualisierung gestartet",

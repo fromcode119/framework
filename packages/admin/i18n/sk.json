@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Týmto natrvalo odstránite {{pluginToDelete}} a všetky jeho údaje.",
       "pluginCouldNotBeRe": "Počet pluginov, ktoré sa nepodarilo opätovne schváliť: {{length}}.",
       "pluginHealth": "Stav pluginov",
-      "synchronizingModuleContext": "Synchronizuje sa kontext modulu...",
       "pluginNotFoundInMarketplace": "Plugin sa v marketplace nenašiel.",
       "failedToConnectToThe": "Nepodarilo sa pripojiť k marketplace.",
       "updateStarted": "Aktualizácia spustená",

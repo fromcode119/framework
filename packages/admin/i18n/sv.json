@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Detta tar permanent bort {{pluginToDelete}} och alla dess data.",
       "pluginCouldNotBeRe": "{{length}} tillägg kunde inte godkännas på nytt.",
       "pluginHealth": "Tilläggshälsa",
-      "synchronizingModuleContext": "Synkroniserar modulkontext...",
       "pluginNotFoundInMarketplace": "Tillägget hittades inte på marknadsplatsen.",
       "failedToConnectToThe": "Det gick inte att ansluta till marknadsplatsen.",
       "updateStarted": "Uppdateringen har startat",

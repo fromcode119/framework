@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "此操作将永久移除 {{pluginToDelete}} 及其所有数据。",
       "pluginCouldNotBeRe": "{{length}} 个插件无法重新批准。",
       "pluginHealth": "插件健康状况",
-      "synchronizingModuleContext": "正在同步模块上下文...",
       "pluginNotFoundInMarketplace": "在市场中未找到该插件。",
       "failedToConnectToThe": "无法连接到市场。",
       "updateStarted": "更新已开始",

@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Dette fjerner {{pluginToDelete}} og alle tilhørende data permanent.",
       "pluginCouldNotBeRe": "{{length}} utvidelse(r) kunne ikke godkjennes på nytt.",
       "pluginHealth": "Utvidelsestilstand",
-      "synchronizingModuleContext": "Synkroniserer modulkontekst …",
       "pluginNotFoundInMarketplace": "Fant ikke utvidelsen på markedsplassen.",
       "failedToConnectToThe": "Kunne ikke koble til markedsplassen.",
       "updateStarted": "Oppdatering startet",

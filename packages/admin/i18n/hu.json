@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Ez véglegesen eltávolítja a(z) {{pluginToDelete}} bővítményt és minden adatát.",
       "pluginCouldNotBeRe": "{{length}} bővítményt nem sikerült újra jóváhagyni.",
       "pluginHealth": "Bővítmények állapota",
-      "synchronizingModuleContext": "Modulkörnyezet szinkronizálása...",
       "pluginNotFoundInMarketplace": "A bővítmény nem található a piactéren.",
       "failedToConnectToThe": "Nem sikerült csatlakozni a piactérhez.",
       "updateStarted": "A frissítés elindult",

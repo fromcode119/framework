@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "سيؤدي هذا إلى إزالة {{pluginToDelete}} وجميع بياناتها نهائيًا.",
       "pluginCouldNotBeRe": "تعذّرت إعادة الموافقة على {{length}} من الإضافات.",
       "pluginHealth": "سلامة الإضافات",
-      "synchronizingModuleContext": "جارٍ مزامنة سياق الوحدة...",
       "pluginNotFoundInMarketplace": "لم يُعثر على الإضافة في المتجر.",
       "failedToConnectToThe": "تعذّر الاتصال بالمتجر.",
       "updateStarted": "بدأ التحديث",

@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Questa operazione rimuoverà definitivamente {{pluginToDelete}} e tutti i suoi dati.",
       "pluginCouldNotBeRe": "Impossibile riapprovare {{length}} plugin.",
       "pluginHealth": "Stato dei plugin",
-      "synchronizingModuleContext": "Sincronizzazione del contesto del modulo...",
       "pluginNotFoundInMarketplace": "Plugin non trovato nel marketplace.",
       "failedToConnectToThe": "Impossibile connettersi al marketplace.",
       "updateStarted": "Aggiornamento avviato",

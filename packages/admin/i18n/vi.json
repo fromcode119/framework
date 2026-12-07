@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Thao tác này sẽ xóa vĩnh viễn {{pluginToDelete}} cùng toàn bộ dữ liệu của nó.",
       "pluginCouldNotBeRe": "Không thể phê duyệt lại {{length}} plugin.",
       "pluginHealth": "Tình trạng plugin",
-      "synchronizingModuleContext": "Đang đồng bộ ngữ cảnh mô-đun...",
       "pluginNotFoundInMarketplace": "Không tìm thấy plugin trên chợ ứng dụng.",
       "failedToConnectToThe": "Không thể kết nối tới chợ ứng dụng.",
       "updateStarted": "Đã bắt đầu cập nhật",

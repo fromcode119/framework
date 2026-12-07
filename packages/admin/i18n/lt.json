@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Tai visam laikui pašalins {{pluginToDelete}} ir visus jo duomenis.",
       "pluginCouldNotBeRe": "Nepavyko iš naujo patvirtinti įskiepių: {{length}}.",
       "pluginHealth": "Įskiepių būklė",
-      "synchronizingModuleContext": "Sinchronizuojamas modulio kontekstas...",
       "pluginNotFoundInMarketplace": "Įskiepis kataloge nerastas.",
       "failedToConnectToThe": "Nepavyko prisijungti prie katalogo.",
       "updateStarted": "Atnaujinimas pradėtas",

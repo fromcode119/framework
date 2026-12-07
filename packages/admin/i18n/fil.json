@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Permanenteng aalisin nito ang {{pluginToDelete}} at ang lahat ng data nito.",
       "pluginCouldNotBeRe": "{{length}} plugin ang hindi muling maaprubahan.",
       "pluginHealth": "Kalusugan ng plugin",
-      "synchronizingModuleContext": "Sini-sync ang Konteksto ng Module...",
       "pluginNotFoundInMarketplace": "Hindi nahanap ang plugin sa marketplace.",
       "failedToConnectToThe": "Hindi makakonekta sa marketplace.",
       "updateStarted": "Nagsimula ang Pag-update",

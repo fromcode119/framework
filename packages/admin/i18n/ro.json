@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Această acțiune va elimina definitiv {{pluginToDelete}} și toate datele sale.",
       "pluginCouldNotBeRe": "{{length}} plugin(uri) nu au putut fi reaprobate.",
       "pluginHealth": "Starea pluginurilor",
-      "synchronizingModuleContext": "Se sincronizează contextul modulului...",
       "pluginNotFoundInMarketplace": "Pluginul nu a fost găsit în marketplace.",
       "failedToConnectToThe": "Conectarea la marketplace a eșuat.",
       "updateStarted": "Actualizare pornită",

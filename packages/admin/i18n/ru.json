@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Плагин {{pluginToDelete}} и все его данные будут удалены безвозвратно.",
       "pluginCouldNotBeRe": "Не удалось повторно одобрить плагинов: {{length}}.",
       "pluginHealth": "Состояние плагинов",
-      "synchronizingModuleContext": "Синхронизация контекста модуля...",
       "pluginNotFoundInMarketplace": "Плагин не найден в каталоге.",
       "failedToConnectToThe": "Не удалось подключиться к каталогу.",
       "updateStarted": "Обновление начато",

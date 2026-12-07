@@ -85,7 +85,7 @@ export class CollectionListRoute extends RouteParamsPage<{ pluginSlug: string; s
     if (!this.resolved || !isReady) {
       return (
         <div className="flex-1 flex items-center justify-center">
-          <Loader label={AdminI18n.t('plugins.list.synchronizingModuleContext')} />
+          <Loader label={AdminI18n.t('common.loading')} />
         </div>
       );
     }

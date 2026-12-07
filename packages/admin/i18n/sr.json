@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Ово ће трајно уклонити {{pluginToDelete}} и све његове податке.",
       "pluginCouldNotBeRe": "Број додатака који није могуће поново одобрити: {{length}}.",
       "pluginHealth": "Стање додатака",
-      "synchronizingModuleContext": "Синхронизација контекста модула...",
       "pluginNotFoundInMarketplace": "Додатак није пронађен на маркетплејсу.",
       "failedToConnectToThe": "Повезивање са маркетплејсом није успело.",
       "updateStarted": "Ажурирање је започето",

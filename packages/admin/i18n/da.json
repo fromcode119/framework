@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Dette fjerner {{pluginToDelete}} og alle dets data permanent.",
       "pluginCouldNotBeRe": "{{length}} plugin(s) kunne ikke godkendes igen.",
       "pluginHealth": "Plugintilstand",
-      "synchronizingModuleContext": "Synkroniserer modulkontekst...",
       "pluginNotFoundInMarketplace": "Pluginet blev ikke fundet på markedspladsen.",
       "failedToConnectToThe": "Der kunne ikke oprettes forbindelse til markedspladsen.",
       "updateStarted": "Opdatering startet",

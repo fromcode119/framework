@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Tindakan ini akan menghapus {{pluginToDelete}} beserta semua datanya secara permanen.",
       "pluginCouldNotBeRe": "{{length}} plugin tidak dapat disetujui ulang.",
       "pluginHealth": "Kesehatan plugin",
-      "synchronizingModuleContext": "Menyinkronkan Konteks Modul...",
       "pluginNotFoundInMarketplace": "Plugin tidak ditemukan di marketplace.",
       "failedToConnectToThe": "Gagal terhubung ke marketplace.",
       "updateStarted": "Pembaruan Dimulai",

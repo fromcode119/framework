@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Tämä poistaa lisäosan {{pluginToDelete}} ja kaikki sen tiedot pysyvästi.",
       "pluginCouldNotBeRe": "{{length}} lisäosaa ei voitu hyväksyä uudelleen.",
       "pluginHealth": "Lisäosien tila",
-      "synchronizingModuleContext": "Synkronoidaan moduulin kontekstia...",
       "pluginNotFoundInMarketplace": "Lisäosaa ei löytynyt kauppapaikasta.",
       "failedToConnectToThe": "Yhteyden muodostaminen kauppapaikkaan epäonnistui.",
       "updateStarted": "Päivitys aloitettu",

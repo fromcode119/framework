@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Kjo do të heqë përgjithmonë {{pluginToDelete}} dhe të gjitha të dhënat e saj.",
       "pluginCouldNotBeRe": "{{length}} shtojcë/shtojca nuk mund të rimiratoheshin.",
       "pluginHealth": "Gjendja e shtojcave",
-      "synchronizingModuleContext": "Po sinkronizohet konteksti i modulit...",
       "pluginNotFoundInMarketplace": "Shtojca nuk u gjet në treg.",
       "failedToConnectToThe": "Lidhja me tregun dështoi.",
       "updateStarted": "Përditësimi filloi",

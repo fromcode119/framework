@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Ovo će trajno ukloniti {{pluginToDelete}} i sve njegove podatke.",
       "pluginCouldNotBeRe": "Broj dodataka koje nije moguće ponovno odobriti: {{length}}.",
       "pluginHealth": "Stanje dodataka",
-      "synchronizingModuleContext": "Sinkronizacija konteksta modula...",
       "pluginNotFoundInMarketplace": "Dodatak nije pronađen na tržnici.",
       "failedToConnectToThe": "Povezivanje s tržnicom nije uspjelo.",
       "updateStarted": "Ažuriranje pokrenuto",

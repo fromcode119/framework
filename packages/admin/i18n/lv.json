@@ -1374,7 +1374,6 @@
       "thisWillPermanentlyRemoveAnd": "Tiks neatgriezeniski noņemts {{pluginToDelete}} un visi tā dati.",
       "pluginCouldNotBeRe": "Neizdevās atkārtoti apstiprināt spraudņus: {{length}}.",
       "pluginHealth": "Spraudņu stāvoklis",
-      "synchronizingModuleContext": "Sinhronizē moduļa kontekstu...",
       "pluginNotFoundInMarketplace": "Spraudnis tirgū nav atrasts.",
       "failedToConnectToThe": "Neizdevās izveidot savienojumu ar tirgu.",
       "updateStarted": "Atjaunināšana sākta",
