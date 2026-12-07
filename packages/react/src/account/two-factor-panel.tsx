@@ -99,7 +99,7 @@ export class AccountTwoFactorPanel extends PluginComponent {
                 <code className={AccountClass.of('code')}>{recoveryCodes.join('  ')}</code>
               </div>
             ) : null}
-            <form className={AccountClass.of('inline-form')} onSubmit={(e) => { e.preventDefault(); void this.verify(); }}>
+            <form method="post" className={AccountClass.of('inline-form')} onSubmit={(e) => { e.preventDefault(); void this.verify(); }}>
               <input
                 className={AccountClass.of('input')}
                 value={token}

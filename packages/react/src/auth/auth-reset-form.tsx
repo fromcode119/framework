@@ -15,6 +15,7 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
   state: IAuthResetFormState = { token: '', password: '', confirm: '', loading: false, done: false, error: '' };
 
   componentDidMount(): void {
+    super.componentDidMount();
     this.setState({ token: this.browserState.readQueryParamFromWindow('token') });
   }
 
@@ -68,11 +69,11 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
       <div className="fc-auth__card">
         <h1 className="fc-auth__title">{this.tr('auth.reset.title', 'Set a new password')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.reset.subtitle', 'Choose a new password for your account.')}</p>
-        <form onSubmit={(event) => this.handleSubmit(event)}>
+        <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {this.renderField(this.tr('auth.reset.newPassword', 'New password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password', placeholder: this.tr('auth.register.passwordHint', 'At least 8 characters') })}
           {this.renderField(this.tr('auth.reset.confirmPassword', 'Confirm password'), 'password', confirm, (v) => this.setState({ confirm: v }), { autoComplete: 'new-password', name: 'confirmPassword' })}
-          <button type="submit" disabled={loading} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
             {loading ? this.tr('auth.reset.submitting', 'Saving…') : this.tr('auth.reset.submit', 'Save new password')}
           </button>
         </form>

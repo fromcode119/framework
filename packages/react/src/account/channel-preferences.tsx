@@ -92,7 +92,7 @@ export class AccountChannelPreferences extends PluginComponent {
     return (
       <div className={AccountClass.of('block')}>
         <div className={AccountClass.of('block-label')}>{this.t('account.notifications.codeSent', { phone: this.phone }, 'We sent a code to {{phone}}. Enter it to switch texts on.')}</div>
-        <form className={AccountClass.of('inline-form')} onSubmit={(event) => { event.preventDefault(); this.confirmCode(); }}>
+        <form method="post" className={AccountClass.of('inline-form')} onSubmit={(event) => { event.preventDefault(); this.confirmCode(); }}>
           <input className={AccountClass.of('input')} value={this.code} onChange={this.changeCode} autoComplete="one-time-code" inputMode="numeric" />
           <button className={AccountClass.of('btn')} type="submit" disabled={!this.code.trim() || Boolean(this.busy)}>{this.t('account.notifications.confirmCode', {}, 'Confirm')}</button>
         </form>

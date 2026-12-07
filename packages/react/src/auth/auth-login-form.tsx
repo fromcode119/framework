@@ -23,6 +23,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
   };
 
   componentDidMount(): void {
+    super.componentDidMount();
     const code = this.browserState.readQueryParamFromWindow('signInLinkError');
     if (!code) return;
     const known = code in AuthLoginForm.LINK_ERRORS ? code : 'invalid';
@@ -91,7 +92,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
       <div className="fc-auth__card">
         <h1 className="fc-auth__title">{this.tr('auth.login.title', 'Sign in')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.login.subtitle', 'Welcome back. Enter your details to continue.')}</p>
-        <form onSubmit={(event) => this.handleSubmit(event)}>
+        <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
           {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'current-password', name: 'password' })}
@@ -100,7 +101,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
               {this.tr('auth.login.forgot', 'Forgot password?')}
             </a>
           </div>
-          <button type="submit" disabled={loading} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
             {loading ? this.tr('auth.login.submitting', 'Signing in…') : this.tr('auth.login.submit', 'Sign in')}
           </button>
         </form>
