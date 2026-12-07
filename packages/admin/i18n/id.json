@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Sign in with Apple dari aplikasi iOS Anda.",
+              "description": "Masuk dengan Apple dari aplikasi iOS Anda dan, dengan Services ID dan kunci, di situs web Anda.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID aplikasi iOS Anda, misalnya com.example.app. Apple mencantumkannya di setiap token login."
+                  "description": "Bundle ID aplikasi iOS Anda, misalnya com.example.app. Apple mencantumkannya di setiap token masuk dari aplikasi. Kosong: tidak ada masuk dari aplikasi."
                 },
                 "appClientIds": {
                   "label": "Client ID aplikasi seluler",
                   "description": "Satu per baris. Login dari aplikasi iOS atau Android Anda hanya diterima untuk ID yang tercantum di sini."
+                },
+                "servicesId": {
+                  "label": "Services ID (situs web)",
+                  "description": "Pengenal Services ID yang Anda buat untuk situs web di Apple Developer, misalnya com.example.web. Kosong: tidak ada tombol \"Continue with Apple\" di situs."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID tim Apple Developer Anda, sepuluh karakter, ditampilkan di kanan atas akun Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID kunci yang mengaktifkan Sign in with Apple, dari Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Kunci privat (.p8)",
+                  "description": "Seluruh isi file .p8 yang diizinkan Apple untuk Anda unduh satu kali untuk kunci tersebut."
                 }
               }
             },

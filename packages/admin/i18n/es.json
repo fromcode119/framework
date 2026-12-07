@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Iniciar sesión con Apple",
-              "description": "Iniciar sesión con Apple desde su app de iOS.",
+              "description": "Inicio de sesión con Apple desde su app de iOS y, con un Services ID y una clave, en su sitio web.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "El bundle ID de su app de iOS, por ejemplo com.example.app. Apple lo incluye en cada token de inicio de sesión."
+                  "description": "El bundle ID de su app de iOS, por ejemplo com.example.app. Apple lo indica en cada token de inicio de sesión de la app. Vacío: sin inicio de sesión desde una app."
                 },
                 "appClientIds": {
                   "label": "ID de cliente de apps móviles",
                   "description": "Uno por línea. Solo se acepta el inicio de sesión desde su app de iOS o Android para los ID indicados aquí."
+                },
+                "servicesId": {
+                  "label": "Services ID (sitio web)",
+                  "description": "El identificador del Services ID que creó para el sitio web en Apple Developer, por ejemplo com.example.web. Vacío: sin botón «Continue with Apple» en el sitio."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "El ID de su equipo de Apple Developer, de diez caracteres, que aparece arriba a la derecha en la cuenta de Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "El ID de la clave con Sign in with Apple activado, en Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Clave privada (.p8)",
+                  "description": "Todo el contenido del archivo .p8 que Apple le permitió descargar una sola vez para esa clave."
                 }
               }
             },

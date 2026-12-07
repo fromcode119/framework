@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Σύνδεση με Apple",
-              "description": "Σύνδεση με Apple από την εφαρμογή σας για iOS.",
+              "description": "Σύνδεση με Apple από την εφαρμογή σας για iOS και, με ένα Services ID και ένα κλειδί, στον ιστότοπό σας.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Το bundle ID της εφαρμογής σας για iOS, για παράδειγμα com.example.app. Η Apple το αναγράφει σε κάθε token σύνδεσης."
+                  "description": "Το bundle ID της εφαρμογής σας για iOS, για παράδειγμα com.example.app. Η Apple το αναφέρει σε κάθε διακριτικό σύνδεσης από την εφαρμογή. Κενό: χωρίς σύνδεση από εφαρμογή."
                 },
                 "appClientIds": {
                   "label": "Client ID εφαρμογών κινητού",
                   "description": "Ένα ανά γραμμή. Η σύνδεση από την εφαρμογή σας για iOS ή Android γίνεται δεκτή μόνο για τα ID που αναφέρονται εδώ."
+                },
+                "servicesId": {
+                  "label": "Services ID (ιστότοπος)",
+                  "description": "Το αναγνωριστικό του Services ID που δημιουργήσατε για τον ιστότοπο στο Apple Developer, για παράδειγμα com.example.web. Κενό: χωρίς κουμπί «Continue with Apple» στον ιστότοπο."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Το αναγνωριστικό της ομάδας σας στο Apple Developer, δέκα χαρακτήρες, που εμφανίζεται πάνω δεξιά στον λογαριασμό Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Το αναγνωριστικό του κλειδιού με ενεργοποιημένο το Sign in with Apple, από Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Ιδιωτικό κλειδί (.p8)",
+                  "description": "Ολόκληρο το περιεχόμενο του αρχείου .p8 που σας επέτρεψε η Apple να κατεβάσετε μία φορά για αυτό το κλειδί."
                 }
               }
             },

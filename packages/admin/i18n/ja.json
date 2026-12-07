@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "iOS アプリから Apple でサインインします。",
+              "description": "iOS アプリから Apple でサインインできます。Services ID とキーを使えば、ウェブサイトでも利用できます。",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "iOS アプリのバンドル ID(例: com.example.app)。Apple はすべてのサインイントークンにこの ID を記載します。"
+                  "description": "iOS アプリのバンドル ID(例: com.example.app)。Apple はアプリからのすべてのサインイントークンにこの ID を記載します。空欄の場合、アプリからのサインインは行われません。"
                 },
                 "appClientIds": {
                   "label": "モバイルアプリのクライアント ID",
                   "description": "1 行に 1 つずつ入力します。iOS または Android アプリからのサインインは、ここに記載された ID の場合のみ受け付けます。"
+                },
+                "servicesId": {
+                  "label": "Services ID (ウェブサイト)",
+                  "description": "Apple Developer でウェブサイト用に作成した Services ID の識別子(例: com.example.web)。空欄の場合、サイトに「Continue with Apple」ボタンは表示されません。"
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Apple Developer のチーム ID(10 文字)。Apple Developer アカウントの右上に表示されます。"
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Sign in with Apple を有効にしたキーの ID。Certificates, Identifiers & Profiles の Keys にあります。"
+                },
+                "privateKey": {
+                  "label": "秘密鍵(.p8)",
+                  "description": "そのキーについて Apple が 1 回だけダウンロードを許可した .p8 ファイルの全内容。"
                 }
               }
             },

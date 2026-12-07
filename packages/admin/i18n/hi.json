@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "अपने iOS ऐप से Apple के साथ साइन इन करें।",
+              "description": "अपने iOS ऐप से Apple के साथ साइन इन करें और, Services ID और की के साथ, अपनी वेबसाइट पर भी।",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "आपके iOS ऐप का bundle ID, उदाहरण के लिए com.example.app। Apple इसे हर साइन-इन टोकन में शामिल करता है।"
+                  "description": "आपके iOS ऐप का bundle ID, उदाहरण के लिए com.example.app। Apple इसे ऐप से आने वाले हर साइन-इन टोकन में बताता है। खाली: ऐप से साइन-इन नहीं।"
                 },
                 "appClientIds": {
                   "label": "मोबाइल ऐप क्लाइंट ID",
                   "description": "हर पंक्ति में एक। आपके iOS या Android ऐप से साइन-इन केवल यहाँ सूचीबद्ध ID के लिए स्वीकार किया जाता है।"
+                },
+                "servicesId": {
+                  "label": "Services ID (वेबसाइट)",
+                  "description": "वह Services ID पहचानकर्ता जो आपने Apple Developer में वेबसाइट के लिए बनाया है, उदाहरण के लिए com.example.web। खाली: साइट पर \"Continue with Apple\" बटन नहीं दिखेगा।"
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Apple Developer में आपकी टीम का ID, दस अक्षरों का, Apple Developer खाते में ऊपर दाईं ओर दिखता है।"
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "उस की का ID जिसमें Sign in with Apple चालू है, Certificates, Identifiers & Profiles, Keys में।"
+                },
+                "privateKey": {
+                  "label": "निजी की (.p8)",
+                  "description": "उस की के लिए Apple ने आपको एक बार जो .p8 फ़ाइल डाउनलोड करने दी, उसकी पूरी सामग्री।"
                 }
               }
             },

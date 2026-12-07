@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Log ind med Apple",
-              "description": "Log ind med Apple fra din iOS-app.",
+              "description": "Log ind med Apple fra din iOS-app og, med et Services ID og en nøgle, på dit websted.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Din iOS-apps bundle ID, f.eks. com.example.app. Apple angiver det i hvert login-token."
+                  "description": "Din iOS-apps bundle ID, f.eks. com.example.app. Apple angiver det i hvert login-token fra appen. Tomt: intet login fra en app."
                 },
                 "appClientIds": {
                   "label": "Klient-id'er for mobilapps",
                   "description": "Ét pr. linje. Login fra din iOS- eller Android-app accepteres kun for de id'er, der er angivet her."
+                },
+                "servicesId": {
+                  "label": "Services ID (websted)",
+                  "description": "Identifikatoren for det Services ID, du har oprettet til webstedet i Apple Developer, f.eks. com.example.web. Tomt: ingen knap «Continue with Apple» på webstedet."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Dit team-ID i Apple Developer, ti tegn, vist øverst til højre i Apple Developer-kontoen."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID'et på nøglen med Sign in with Apple aktiveret, fra Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Privat nøgle (.p8)",
+                  "description": "Hele indholdet af .p8-filen, som Apple lod dig downloade én gang for den nøgle."
                 }
               }
             },

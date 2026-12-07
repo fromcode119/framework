@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Hyrje me Apple nga aplikacioni juaj iOS.",
+              "description": "Hyrje me Apple nga aplikacioni juaj iOS dhe, me një Services ID dhe një çelës, në faqen tuaj të internetit.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID e aplikacionit tuaj iOS, për shembull com.example.app. Apple e përfshin atë në çdo token hyrjeje."
+                  "description": "Bundle ID e aplikacionit tuaj iOS, për shembull com.example.app. Apple e përmend në çdo token hyrjeje nga aplikacioni. Bosh: pa hyrje nga aplikacioni."
                 },
                 "appClientIds": {
                   "label": "ID-të e klientit të aplikacionit celular",
                   "description": "Një për rresht. Hyrja nga aplikacioni juaj iOS ose Android pranohet vetëm për ID-të e listuara këtu."
+                },
+                "servicesId": {
+                  "label": "Services ID (faqja e internetit)",
+                  "description": "Identifikuesi i Services ID që krijuat për faqen e internetit në Apple Developer, për shembull com.example.web. Bosh: pa butonin «Continue with Apple» në faqe."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID e ekipit tuaj në Apple Developer, dhjetë karaktere, e shfaqur lart djathtas në llogarinë Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID e çelësit me Sign in with Apple të aktivizuar, te Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Çelësi privat (.p8)",
+                  "description": "I gjithë përmbajtja e skedarit .p8 që Apple ju lejoi ta shkarkoni një herë për atë çelës."
                 }
               }
             },

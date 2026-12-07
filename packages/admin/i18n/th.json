@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "ลงชื่อเข้าใช้ด้วย Apple",
-              "description": "ลงชื่อเข้าใช้ด้วย Apple จากแอป iOS ของคุณ",
+              "description": "ลงชื่อเข้าใช้ด้วย Apple จากแอป iOS ของคุณ และด้วย Services ID กับคีย์ บนเว็บไซต์ของคุณ",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID ของแอป iOS ของคุณ เช่น com.example.app ซึ่ง Apple จะระบุไว้ในโทเค็นการลงชื่อเข้าใช้ทุกรายการ"
+                  "description": "Bundle ID ของแอป iOS ของคุณ เช่น com.example.app ซึ่ง Apple ระบุไว้ในโทเค็นลงชื่อเข้าใช้ทุกรายการจากแอป เว้นว่าง: ไม่มีการลงชื่อเข้าใช้จากแอป"
                 },
                 "appClientIds": {
                   "label": "Client ID ของแอปมือถือ",
                   "description": "หนึ่งรายการต่อบรรทัด ระบบจะยอมรับการลงชื่อเข้าใช้จากแอป iOS หรือ Android เฉพาะ ID ที่ระบุไว้ที่นี่เท่านั้น"
+                },
+                "servicesId": {
+                  "label": "Services ID (เว็บไซต์)",
+                  "description": "ตัวระบุของ Services ID ที่คุณสร้างสำหรับเว็บไซต์ใน Apple Developer เช่น com.example.web เว้นว่าง: ไม่มีปุ่ม \"Continue with Apple\" บนเว็บไซต์"
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID ทีม Apple Developer ของคุณ ความยาวสิบอักขระ แสดงที่มุมขวาบนของบัญชี Apple Developer"
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID ของคีย์ที่เปิดใช้ Sign in with Apple จาก Certificates, Identifiers & Profiles, Keys"
+                },
+                "privateKey": {
+                  "label": "คีย์ส่วนตัว (.p8)",
+                  "description": "เนื้อหาทั้งหมดของไฟล์ .p8 ที่ Apple ให้คุณดาวน์โหลดได้เพียงครั้งเดียวสำหรับคีย์นั้น"
                 }
               }
             },

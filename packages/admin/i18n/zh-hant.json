@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "使用 Apple 登入",
-              "description": "從您的 iOS 應用程式使用 Apple 登入。",
+              "description": "可從您的 iOS 應用程式使用 Apple 登入，並透過 Services ID 和金鑰在您的網站上使用。",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "您 iOS 應用程式的 Bundle ID，例如 com.example.app。Apple 會在每個登入權杖中註明此 ID。"
+                  "description": "您 iOS 應用程式的 Bundle ID，例如 com.example.app。Apple 會在來自應用程式的每個登入權杖中註明此 ID。留空：不提供從應用程式登入。"
                 },
                 "appClientIds": {
                   "label": "行動應用程式用戶端 ID",
                   "description": "每行一個。只有此處列出的 ID 才接受來自您 iOS 或 Android 應用程式的登入。"
+                },
+                "servicesId": {
+                  "label": "Services ID (網站)",
+                  "description": "您在 Apple Developer 中為網站建立的 Services ID 識別碼，例如 com.example.web。留空：網站上不顯示「Continue with Apple」按鈕。"
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "您的 Apple Developer 團隊 ID，共十個字元，顯示在 Apple Developer 帳號的右上角。"
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "已啟用 Sign in with Apple 的金鑰 ID，位於 Certificates, Identifiers & Profiles 的 Keys。"
+                },
+                "privateKey": {
+                  "label": "私密金鑰 (.p8)",
+                  "description": "Apple 讓您為該金鑰下載一次的 .p8 檔案的完整內容。"
                 }
               }
             },

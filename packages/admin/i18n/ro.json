@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Autentificare cu Apple din aplicația iOS.",
+              "description": "Autentificare cu Apple din aplicația iOS și, cu un Services ID și o cheie, pe site-ul dvs.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID-ul aplicației iOS, de exemplu com.example.app. Apple îl include în fiecare token de autentificare."
+                  "description": "Bundle ID-ul aplicației iOS, de exemplu com.example.app. Apple îl menționează în fiecare token de autentificare din aplicație. Gol: fără autentificare din aplicație."
                 },
                 "appClientIds": {
                   "label": "ID-uri client ale aplicației mobile",
                   "description": "Câte unul pe linie. Autentificarea din aplicația iOS sau Android este acceptată doar pentru ID-urile listate aici."
+                },
+                "servicesId": {
+                  "label": "Services ID (site)",
+                  "description": "Identificatorul Services ID-ului creat pentru site în Apple Developer, de exemplu com.example.web. Gol: fără butonul „Continue with Apple” pe site."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID-ul echipei dvs. din Apple Developer, zece caractere, afișat în dreapta sus în contul Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID-ul cheii cu Sign in with Apple activat, din Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Cheie privată (.p8)",
+                  "description": "Tot conținutul fișierului .p8 pe care Apple ți-a permis să îl descarci o singură dată pentru acea cheie."
                 }
               }
             },

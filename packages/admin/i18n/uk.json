@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Вхід через Apple",
-              "description": "Вхід через Apple з вашого застосунку для iOS.",
+              "description": "Вхід через Apple із вашого застосунку для iOS і, зі Services ID та ключем, на вашому сайті.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID вашого застосунку для iOS, наприклад com.example.app. Apple вказує його в кожному токені входу."
+                  "description": "Bundle ID вашого застосунку для iOS, наприклад com.example.app. Apple вказує його в кожному токені входу із застосунку. Порожньо: входу із застосунку немає."
                 },
                 "appClientIds": {
                   "label": "Client ID мобільних застосунків",
                   "description": "По одному в рядку. Вхід із вашого застосунку для iOS чи Android приймається лише для вказаних тут ID."
+                },
+                "servicesId": {
+                  "label": "Services ID (сайт)",
+                  "description": "Ідентифікатор Services ID, який ви створили для сайту в Apple Developer, наприклад com.example.web. Порожньо: на сайті немає кнопки «Continue with Apple»."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID вашої команди в Apple Developer, десять символів, відображається у верхньому правому куті облікового запису Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID ключа з увімкненим Sign in with Apple, у розділі Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Закритий ключ (.p8)",
+                  "description": "Увесь вміст файлу .p8, який Apple дозволила завантажити один раз для цього ключа."
                 }
               }
             },

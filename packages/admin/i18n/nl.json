@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Inloggen met Apple",
-              "description": "Inloggen met Apple vanuit uw iOS-app.",
+              "description": "Inloggen met Apple vanuit uw iOS-app en, met een Services ID en sleutel, op uw website.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "De bundle ID van uw iOS-app, bijvoorbeeld com.example.app. Apple vermeldt deze in elk inlogtoken."
+                  "description": "De bundle ID van uw iOS-app, bijvoorbeeld com.example.app. Apple vermeldt die in elk inlogtoken vanuit de app. Leeg: geen inloggen vanuit een app."
                 },
                 "appClientIds": {
                   "label": "Client-ID's van mobiele apps",
                   "description": "Eén per regel. Inloggen vanuit uw iOS- of Android-app wordt alleen geaccepteerd voor de hier vermelde ID's."
+                },
+                "servicesId": {
+                  "label": "Services ID (website)",
+                  "description": "De identifier van de Services ID die u voor de website hebt aangemaakt in Apple Developer, bijvoorbeeld com.example.web. Leeg: geen knop „Continue with Apple“ op de site."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Uw Apple Developer-team-ID, tien tekens, rechtsboven in het Apple Developer-account weergegeven."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "De ID van de sleutel waarvoor Sign in with Apple is ingeschakeld, onder Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Privésleutel (.p8)",
+                  "description": "De volledige inhoud van het .p8-bestand dat Apple u eenmalig liet downloaden voor die sleutel."
                 }
               }
             },

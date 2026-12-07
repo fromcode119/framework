@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "تسجيل الدخول باستخدام Apple",
-              "description": "تسجيل الدخول باستخدام Apple من تطبيق iOS الخاص بك.",
+              "description": "تسجيل الدخول باستخدام Apple من تطبيق iOS الخاص بك، ومن موقعك الإلكتروني باستخدام Services ID ومفتاح.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "معرّف الحزمة لتطبيق iOS الخاص بك، مثل com.example.app. تذكره Apple في كل رمز تسجيل دخول."
+                  "description": "معرّف الحزمة لتطبيق iOS الخاص بك، مثل com.example.app. تذكره Apple في كل رمز تسجيل دخول قادم من التطبيق. إذا تُرك فارغًا: لا يوجد تسجيل دخول من تطبيق."
                 },
                 "appClientIds": {
                   "label": "معرّفات عملاء تطبيقات الجوال",
                   "description": "معرّف واحد في كل سطر. لا يُقبل تسجيل الدخول من تطبيق iOS أو Android إلا للمعرّفات المدرجة هنا."
+                },
+                "servicesId": {
+                  "label": "Services ID (الموقع)",
+                  "description": "معرّف Services ID الذي أنشأته للموقع في Apple Developer، مثل com.example.web. إذا تُرك فارغًا: لا يظهر زر «Continue with Apple» في الموقع."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "معرّف فريقك في Apple Developer، من عشرة أحرف، ويظهر أعلى يمين حساب Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "معرّف المفتاح الذي فُعّل فيه Sign in with Apple، من Certificates, Identifiers & Profiles، ثم Keys."
+                },
+                "privateKey": {
+                  "label": "المفتاح الخاص (.p8)",
+                  "description": "المحتوى الكامل لملف .p8 الذي أتاحت لك Apple تنزيله مرة واحدة لهذا المفتاح."
                 }
               }
             },

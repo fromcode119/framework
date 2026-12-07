@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Sign in with Apple",
-              "description": "Prisijungimas su Apple iš jūsų iOS programėlės.",
+              "description": "Prisijungimas su Apple iš jūsų iOS programėlės ir, su Services ID bei raktu, jūsų svetainėje.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Jūsų iOS programėlės bundle ID, pavyzdžiui, com.example.app. Apple jį nurodo kiekviename prisijungimo žetone."
+                  "description": "Jūsų iOS programėlės bundle ID, pavyzdžiui, com.example.app. Apple nurodo jį kiekviename iš programėlės gautame prisijungimo žetone. Tuščia: prisijungimo iš programėlės nėra."
                 },
                 "appClientIds": {
                   "label": "Mobiliųjų programėlių kliento ID",
                   "description": "Po vieną eilutėje. Prisijungimas iš jūsų iOS ar Android programėlės priimamas tik čia nurodytiems ID."
+                },
+                "servicesId": {
+                  "label": "Services ID (svetainė)",
+                  "description": "Services ID, kurį sukūrėte svetainei Apple Developer, identifikatorius, pavyzdžiui, com.example.web. Tuščia: svetainėje nėra mygtuko „Continue with Apple“."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Jūsų Apple Developer komandos ID, dešimt simbolių, rodomas Apple Developer paskyros viršutiniame dešiniajame kampe."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Rakto, kuriam įjungtas Sign in with Apple, ID iš Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Privatusis raktas (.p8)",
+                  "description": "Visas .p8 failo turinys, kurį Apple leido vieną kartą atsisiųsti šiam raktui."
                 }
               }
             },

@@ -2719,15 +2719,31 @@
             },
             "apple": {
               "label": "Вход с Apple",
-              "description": "Вход с Apple от вашето iOS приложение.",
+              "description": "Вход с Apple от вашето iOS приложение и, със Services ID и ключ, на вашия сайт.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID на вашето iOS приложение, например com.example.app. Apple го посочва във всеки токен за вход."
+                  "description": "Bundle ID на вашето iOS приложение, например com.example.app. Apple го посочва във всеки токен за вход от приложението. Празно: няма вход от приложение."
                 },
                 "appClientIds": {
                   "label": "Client ID на мобилните приложения",
                   "description": "По един на ред. Вход от вашето iOS или Android приложение се приема само за изброените тук."
+                },
+                "servicesId": {
+                  "label": "Services ID (сайт)",
+                  "description": "Идентификаторът на Services ID, който сте създали за сайта в Apple Developer, например com.example.web. Празно: няма бутон „Continue with Apple“ на сайта."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Идентификаторът на вашия екип в Apple Developer, десет знака, показан горе вдясно в акаунта в Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "Идентификаторът на ключа с включен Sign in with Apple, от Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Частен ключ (.p8)",
+                  "description": "Цялото съдържание на .p8 файла, който Apple ви позволи да изтеглите веднъж за този ключ."
                 }
               }
             },

@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Đăng nhập bằng Apple",
-              "description": "Đăng nhập bằng Apple từ ứng dụng iOS của bạn.",
+              "description": "Đăng nhập bằng Apple từ ứng dụng iOS của bạn và, với Services ID và khóa, trên trang web của bạn.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Bundle ID của ứng dụng iOS, ví dụ com.example.app. Apple ghi giá trị này trong mọi token đăng nhập."
+                  "description": "Bundle ID của ứng dụng iOS, ví dụ com.example.app. Apple ghi nó trong mọi token đăng nhập từ ứng dụng. Để trống: không đăng nhập từ ứng dụng."
                 },
                 "appClientIds": {
                   "label": "Client ID của ứng dụng di động",
                   "description": "Mỗi dòng một ID. Chỉ chấp nhận đăng nhập từ ứng dụng iOS hoặc Android của bạn với các ID được liệt kê ở đây."
+                },
+                "servicesId": {
+                  "label": "Services ID (trang web)",
+                  "description": "Mã định danh của Services ID bạn đã tạo cho trang web trong Apple Developer, ví dụ com.example.web. Để trống: không có nút \"Continue with Apple\" trên trang."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "ID nhóm Apple Developer của bạn, mười ký tự, hiển thị ở góc trên bên phải tài khoản Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID của khóa đã bật Sign in with Apple, trong Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Khóa riêng tư (.p8)",
+                  "description": "Toàn bộ nội dung tệp .p8 mà Apple cho phép bạn tải xuống một lần cho khóa đó."
                 }
               }
             },

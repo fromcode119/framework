@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Iniciar sessão com a Apple",
-              "description": "Iniciar sessão com a Apple a partir da sua aplicação iOS.",
+              "description": "Início de sessão com Apple a partir da sua aplicação iOS e, com um Services ID e uma chave, no seu site.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "O Bundle ID da sua aplicação iOS, por exemplo com.example.app. A Apple indica-o em cada token de início de sessão."
+                  "description": "O Bundle ID da sua aplicação iOS, por exemplo com.example.app. A Apple indica-o em cada token de início de sessão vindo da aplicação. Vazio: sem início de sessão a partir de uma aplicação."
                 },
                 "appClientIds": {
                   "label": "IDs de cliente das aplicações móveis",
                   "description": "Um por linha. O início de sessão a partir da sua aplicação iOS ou Android só é aceite para os IDs aqui indicados."
+                },
+                "servicesId": {
+                  "label": "Services ID (site)",
+                  "description": "O identificador do Services ID que criou para o site no Apple Developer, por exemplo com.example.web. Vazio: sem botão «Continue with Apple» no site."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "O ID da sua equipa no Apple Developer, dez caracteres, apresentado no canto superior direito da conta Apple Developer."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "O ID da chave com Sign in with Apple ativado, em Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Chave privada (.p8)",
+                  "description": "Todo o conteúdo do ficheiro .p8 que a Apple lhe permitiu transferir uma única vez para essa chave."
                 }
               }
             },

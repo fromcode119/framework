@@ -2573,15 +2573,31 @@
             },
             "apple": {
               "label": "Logga in med Apple",
-              "description": "Logga in med Apple från din iOS-app.",
+              "description": "Logga in med Apple från din iOS-app och, med ett Services ID och en nyckel, på din webbplats.",
               "fields": {
                 "clientId": {
                   "label": "Bundle ID",
-                  "description": "Din iOS-apps bundle ID, till exempel com.example.app. Apple anger det i varje inloggningstoken."
+                  "description": "Din iOS-apps bundle ID, till exempel com.example.app. Apple anger det i varje inloggningstoken från appen. Tomt: ingen inloggning från en app."
                 },
                 "appClientIds": {
                   "label": "Klient-ID:n för mobilappar",
                   "description": "Ett per rad. Inloggning från din iOS- eller Android-app godkänns bara för de ID:n som anges här."
+                },
+                "servicesId": {
+                  "label": "Services ID (webbplats)",
+                  "description": "Identifieraren för det Services ID du skapade för webbplatsen i Apple Developer, till exempel com.example.web. Tomt: ingen knapp «Continue with Apple» på webbplatsen."
+                },
+                "teamId": {
+                  "label": "Team ID",
+                  "description": "Ditt team-ID i Apple Developer, tio tecken, visas uppe till höger i Apple Developer-kontot."
+                },
+                "keyId": {
+                  "label": "Key ID",
+                  "description": "ID:t för nyckeln med Sign in with Apple aktiverat, under Certificates, Identifiers & Profiles, Keys."
+                },
+                "privateKey": {
+                  "label": "Privat nyckel (.p8)",
+                  "description": "Hela innehållet i .p8-filen som Apple lät dig ladda ned en gång för den nyckeln."
                 }
               }
             },
