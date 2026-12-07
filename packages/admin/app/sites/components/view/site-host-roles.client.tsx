@@ -119,7 +119,7 @@ export class SiteHostRoles extends AdminComponent<{
                     onChange={(value: string) => this.onBinding(host, value)}
                     options={this.extensionOptions(host)}
                   />
-                  <span className="fc-site-form__hint">{AdminI18n.t('sites.hostRootExtensionHint')}</span>
+                  {this.bindings[host.toLowerCase()] ? <span className="fc-site-form__hint">{AdminI18n.t('sites.hostRootExtensionHint')}</span> : null}
                 </div>
               ) : null}
             </li>
