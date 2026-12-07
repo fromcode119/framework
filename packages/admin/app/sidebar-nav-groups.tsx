@@ -73,7 +73,7 @@ export class SidebarNavGroups extends PureReactor {
       <NavItem
         key={`${item.pluginSlug || 'system'}-${item.path}`}
         icon={<Icon name={item.icon || 'Package'} size={18} />}
-        label={AdminNavText.menuLabel(item)}
+        label={AdminNavText.label(item)}
         href={href || item.path}
         active={active}
         onClick={this.onClose}
@@ -98,7 +98,7 @@ export class SidebarNavGroups extends PureReactor {
     const pages = all.flatMap((item) => [item, ...(item.children || []).map((child: any) => ({ ...child, icon: child.icon || item.icon, pluginSlug: child.pluginSlug || item.pluginSlug }))])
       .filter((item) => {
         const path = NavUtils.normalizePath(item.path);
-        if (!path || seen.has(path) || !AdminNavText.menuLabel(item).toLocaleLowerCase().includes(needle)) return false;
+        if (!path || seen.has(path) || !AdminNavText.label(item).toLocaleLowerCase().includes(needle)) return false;
         seen.add(path);
         return true;
       });
