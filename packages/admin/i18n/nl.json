@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Hier gekozen, nooit afgeleid uit de naam. Een host met de naam <code>api.example.com</code> serveert de beheerconsole zoals elke andere, tenzij u anders aangeeft.",
     "hostRolesHintSite": "Hier gekozen, nooit afgeleid uit de naam. Een host met de naam <code>api.example.com</code> serveert de winkel zoals elke andere, tenzij u anders aangeeft.",
     "workspaceNeverListed": "Een werkruimte is een console en wordt dus nooit openbaar vermeld. Indexering door zoekmachines voor het domein volgt",
-    "siteIdFixed": "Site-id <code>{{id}}</code> — vast voor de hele levensduur van de site. Wijzig de naam via de slug en hosts hierboven.",
+    "siteIdWhereToChange": "Site-ID <code>{{id}}</code>. Wijzigen via Gevaar → Site-ID.",
     "pluginsThisSiteRuns": "Plugins die deze site gebruikt",
     "countOf": "{{count}} van {{total}}",
     "membersCount": "Leden ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registratie",
     "signupWorkspaceText": "Wie zich op deze site registreert, krijgt ook een eigen werkruimte uit dit sjabloon op <naam>.<domein> en wordt daar beheerder van. Laat beide leeg en registratie maakt alleen een account aan.",
     "signupWorkspaceNone": "Geen werkruimte — registratie maakt alleen een account aan",
-    "signupWorkspaceDomain": "Domein voor de werkruimtes, bijv. example.com"
+    "signupWorkspaceDomain": "Domein voor de werkruimtes, bijv. example.com",
+    "siteId": "Site-ID",
+    "siteIdExplained": "De ID van deze site is <strong>{{id}}</strong>. Elke rij en elke map van de site staat eronder. Wijzigen verplaatst alles tegelijk; eerst wordt een export naar Back-ups → Sites geschreven en iedereen die is ingelogd, logt opnieuw in.",
+    "changeId": "ID wijzigen…",
+    "newIdFor": "Nieuwe ID voor {{slug}}",
+    "newIdRules": "Letters, cijfers, streepjes of underscores.",
+    "changeIdFromTo": "{{from}} wijzigen in {{to}}",
+    "exportAndChangeId": "Exporteren en ID wijzigen",
+    "idChanged": "ID gewijzigd",
+    "idChangedMessage": "{{from}} is nu {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID niet gewijzigd"
   },
   "themes": {
     "installed": "Geïnstalleerd",

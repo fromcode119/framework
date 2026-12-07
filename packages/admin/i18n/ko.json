@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "이름으로 추측하지 않고 여기서 직접 지정합니다. 따로 지정하지 않으면 <code>api.example.com</code>이라는 호스트도 다른 호스트처럼 관리 콘솔을 제공합니다.",
     "hostRolesHintSite": "이름으로 추측하지 않고 여기서 직접 지정합니다. 따로 지정하지 않으면 <code>api.example.com</code>이라는 호스트도 다른 호스트처럼 스토어프런트를 제공합니다.",
     "workspaceNeverListed": "워크스페이스는 콘솔이므로 공개 목록에 표시되지 않습니다. 해당 도메인의 검색 색인 설정은 다음을 따릅니다:",
-    "siteIdFixed": "사이트 ID <code>{{id}}</code> — 사이트가 존재하는 동안 변경되지 않습니다. 이름을 바꾸려면 위의 슬러그와 호스트를 수정하세요.",
+    "siteIdWhereToChange": "사이트 ID <code>{{id}}</code>. 변경: 위험 → 사이트 ID.",
     "pluginsThisSiteRuns": "이 사이트에서 실행하는 플러그인",
     "countOf": "{{total}}개 중 {{count}}개",
     "membersCount": "멤버({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "가입",
     "signupWorkspaceText": "이 사이트에서 가입하는 모든 사람은 이 템플릿으로 <이름>.<도메인>에 자신의 워크스페이스도 받고 그 관리자가 됩니다. 둘 다 비워 두면 가입 시 계정만 만들어집니다.",
     "signupWorkspaceNone": "워크스페이스 없음 — 가입 시 계정만 생성",
-    "signupWorkspaceDomain": "워크스페이스 도메인 (예: example.com)"
+    "signupWorkspaceDomain": "워크스페이스 도메인 (예: example.com)",
+    "siteId": "사이트 ID",
+    "siteIdExplained": "이 사이트의 ID는 <strong>{{id}}</strong>입니다. 사이트의 모든 행과 폴더가 이 ID로 저장됩니다. 변경하면 모두 한 번에 옮겨집니다. 먼저 백업 → 사이트에 내보내기가 기록되고, 로그인한 모든 사람은 다시 로그인합니다.",
+    "changeId": "ID 변경…",
+    "newIdFor": "{{slug}}의 새 ID",
+    "newIdRules": "문자, 숫자, 하이픈 또는 밑줄.",
+    "changeIdFromTo": "{{from}}을(를) {{to}}(으)로 변경",
+    "exportAndChangeId": "내보내고 ID 변경",
+    "idChanged": "ID가 변경됨",
+    "idChangedMessage": "{{from}}은(는) 이제 {{to}}입니다. 내보내기: {{archive}}.",
+    "idNotChanged": "ID가 변경되지 않음"
   },
   "themes": {
     "installed": "설치됨",

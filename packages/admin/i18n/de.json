@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Wird hier festgelegt, nie aus dem Namen abgeleitet. Ein Host namens <code>api.example.com</code> stellt wie jeder andere die Admin-Konsole bereit, sofern Sie nichts anderes festlegen.",
     "hostRolesHintSite": "Wird hier festgelegt, nie aus dem Namen abgeleitet. Ein Host namens <code>api.example.com</code> stellt wie jeder andere den Shop bereit, sofern Sie nichts anderes festlegen.",
     "workspaceNeverListed": "Ein Workspace ist eine Konsole und wird daher nie öffentlich gelistet. Die Suchindexierung seiner Domain richtet sich nach",
-    "siteIdFixed": "Website-ID <code>{{id}}</code> – unveränderlich für die gesamte Lebensdauer der Website. Umbenennen über Slug und Hosts oben.",
+    "siteIdWhereToChange": "Website-ID <code>{{id}}</code>. Ändern unter Gefahr → Website-ID.",
     "pluginsThisSiteRuns": "Plugins dieser Website",
     "countOf": "{{count}} von {{total}}",
     "membersCount": "Mitglieder ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registrierung",
     "signupWorkspaceText": "Wer sich auf dieser Website registriert, erhält auch einen eigenen Arbeitsbereich aus dieser Vorlage unter <name>.<domain> und wird dessen Administrator. Lassen Sie beides leer, legt die Registrierung nur ein Konto an.",
     "signupWorkspaceNone": "Kein Arbeitsbereich — die Registrierung legt nur ein Konto an",
-    "signupWorkspaceDomain": "Domain für die Arbeitsbereiche, z. B. example.com"
+    "signupWorkspaceDomain": "Domain für die Arbeitsbereiche, z. B. example.com",
+    "siteId": "Website-ID",
+    "siteIdExplained": "Die ID dieser Website ist <strong>{{id}}</strong>. Jede Zeile und jeder Ordner der Website ist darunter abgelegt. Eine Änderung verschiebt alles auf einmal; zuvor wird ein Export unter Sicherungen → Websites geschrieben, und alle Angemeldeten melden sich neu an.",
+    "changeId": "ID ändern…",
+    "newIdFor": "Neue ID für {{slug}}",
+    "newIdRules": "Buchstaben, Ziffern, Bindestriche oder Unterstriche.",
+    "changeIdFromTo": "{{from}} in {{to}} ändern",
+    "exportAndChangeId": "Exportieren und ID ändern",
+    "idChanged": "ID geändert",
+    "idChangedMessage": "{{from}} heißt jetzt {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID nicht geändert"
   },
   "themes": {
     "installed": "Installiert",

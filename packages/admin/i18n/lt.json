@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Pasirenkama čia, niekada nespėjama iš pavadinimo. Pagrindinis kompiuteris <code>api.example.com</code> teikia administravimo konsolę kaip ir bet kuris kitas, nebent nurodysite kitaip.",
     "hostRolesHintSite": "Pasirenkama čia, niekada nespėjama iš pavadinimo. Pagrindinis kompiuteris <code>api.example.com</code> teikia parduotuvę kaip ir bet kuris kitas, nebent nurodysite kitaip.",
     "workspaceNeverListed": "Darbo sritis yra konsolė, todėl ji niekada nerodoma viešai. Jos domeno indeksavimas paieškos sistemose atitinka",
-    "siteIdFixed": "Svetainės id <code>{{id}}</code> — nekinta visą svetainės gyvavimą. Pervadinkite naudodami trumpinį ir pagrindinius kompiuterius aukščiau.",
+    "siteIdWhereToChange": "Svetainės ID <code>{{id}}</code>. Keisti: Pavojinga → Svetainės ID.",
     "pluginsThisSiteRuns": "Šios svetainės papildiniai",
     "countOf": "{{count}} iš {{total}}",
     "membersCount": "Nariai ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registracija",
     "signupWorkspaceText": "Kiekvienas, užsiregistravęs šioje svetainėje, taip pat gauna savo darbo erdvę iš šio šablono adresu <pavadinimas>.<domenas> ir tampa jos administratoriumi. Palikite abu tuščius ir registracija sukurs tik paskyrą.",
     "signupWorkspaceNone": "Be erdvės — registracija sukuria tik paskyrą",
-    "signupWorkspaceDomain": "Erdvių domenas, pvz. example.com"
+    "signupWorkspaceDomain": "Erdvių domenas, pvz. example.com",
+    "siteId": "Svetainės ID",
+    "siteIdExplained": "Šios svetainės ID yra <strong>{{id}}</strong>. Kiekviena svetainės eilutė ir aplankas saugomi pagal jį. Pakeitimas juos visus perkelia iš karto; pirmiausia įrašomas eksportas į Atsarginės kopijos → Svetainės, o visi prisijungę prisijungia iš naujo.",
+    "changeId": "Keisti ID…",
+    "newIdFor": "Naujas ID svetainei {{slug}}",
+    "newIdRules": "Raidės, skaitmenys, brūkšneliai arba pabraukimai.",
+    "changeIdFromTo": "Keisti {{from}} į {{to}}",
+    "exportAndChangeId": "Eksportuoti ir keisti ID",
+    "idChanged": "ID pakeistas",
+    "idChangedMessage": "{{from}} dabar yra {{to}}. Eksportas: {{archive}}.",
+    "idNotChanged": "ID nepakeistas"
   },
   "themes": {
     "installed": "Įdiegtos",

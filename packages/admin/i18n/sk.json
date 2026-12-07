@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Určuje sa tu, nikdy sa neodhaduje z názvu. Hostiteľ s názvom <code>api.example.com</code> obsluhuje administračnú konzolu ako ktorýkoľvek iný, pokiaľ neurčíte inak.",
     "hostRolesHintSite": "Určuje sa tu, nikdy sa neodhaduje z názvu. Hostiteľ s názvom <code>api.example.com</code> obsluhuje obchod ako ktorýkoľvek iný, pokiaľ neurčíte inak.",
     "workspaceNeverListed": "Pracovný priestor je konzola, preto sa nikdy nezobrazuje verejne. Indexovanie jeho domény vyhľadávačmi sa riadi nastavením",
-    "siteIdFixed": "Id stránky <code>{{id}}</code> — nemenné po celú dobu existencie stránky. Premenujte ju pomocou slugu a hostiteľov vyššie.",
+    "siteIdWhereToChange": "ID webu <code>{{id}}</code>. Zmena: Nebezpečenstvo → ID webu.",
     "pluginsThisSiteRuns": "Pluginy používané touto stránkou",
     "countOf": "{{count}} z {{total}}",
     "membersCount": "Členovia ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registrácia",
     "signupWorkspaceText": "Každý, kto sa na tejto stránke zaregistruje, dostane aj vlastný pracovný priestor z tejto šablóny na adrese <názov>.<doména> a stane sa jeho správcom. Nechajte obe polia prázdne a registrácia vytvorí len účet.",
     "signupWorkspaceNone": "Bez priestoru — registrácia vytvorí len účet",
-    "signupWorkspaceDomain": "Doména priestorov, napr. example.com"
+    "signupWorkspaceDomain": "Doména priestorov, napr. example.com",
+    "siteId": "ID webu",
+    "siteIdExplained": "ID tohto webu je <strong>{{id}}</strong>. Každý riadok a každý priečinok webu sú uložené pod ním. Zmena ich presunie všetky naraz; najprv sa zapíše export do Zálohy → Weby a všetci prihlásení sa prihlásia znova.",
+    "changeId": "Zmeniť ID…",
+    "newIdFor": "Nové ID pre {{slug}}",
+    "newIdRules": "Písmená, číslice, pomlčky alebo podčiarkovníky.",
+    "changeIdFromTo": "Zmeniť {{from}} na {{to}}",
+    "exportAndChangeId": "Exportovať a zmeniť ID",
+    "idChanged": "ID zmenené",
+    "idChangedMessage": "{{from}} je teraz {{to}}. Export: {{archive}}.",
+    "idNotChanged": "ID nezmenené"
   },
   "themes": {
     "installed": "Nainštalované",

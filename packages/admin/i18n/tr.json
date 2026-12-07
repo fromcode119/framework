@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Burada seçilir, asla addan tahmin edilmez. Aksini belirtmediğiniz sürece <code>api.example.com</code> adlı bir ana bilgisayar da diğerleri gibi yönetim konsolunu sunar.",
     "hostRolesHintSite": "Burada seçilir, asla addan tahmin edilmez. Aksini belirtmediğiniz sürece <code>api.example.com</code> adlı bir ana bilgisayar da diğerleri gibi mağazayı sunar.",
     "workspaceNeverListed": "Çalışma alanı bir konsoldur, bu yüzden asla herkese açık olarak listelenmez. Alan adının arama motorlarında dizine eklenmesi şu ayarı izler:",
-    "siteIdFixed": "Site id'si <code>{{id}}</code> — site var olduğu sürece sabittir. Yeniden adlandırmak için yukarıdaki kısa adı ve ana bilgisayarları kullanın.",
+    "siteIdWhereToChange": "Site kimliği <code>{{id}}</code>. Değiştirmek için: Tehlike → Site kimliği.",
     "pluginsThisSiteRuns": "Bu sitenin çalıştırdığı eklentiler",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "Üyeler ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Kayıt",
     "signupWorkspaceText": "Bu sitede kaydolan herkes bu şablondan <ad>.<alan-adı> adresinde kendi çalışma alanını da alır ve yöneticisi olur. İkisini de boş bırakırsanız kayıt yalnızca bir hesap oluşturur.",
     "signupWorkspaceNone": "Çalışma alanı yok — kayıt yalnızca hesap oluşturur",
-    "signupWorkspaceDomain": "Çalışma alanlarının alan adı, ör. example.com"
+    "signupWorkspaceDomain": "Çalışma alanlarının alan adı, ör. example.com",
+    "siteId": "Site kimliği",
+    "siteIdExplained": "Bu sitenin kimliği <strong>{{id}}</strong>. Sitenin her satırı ve her klasörü bu kimlikle tutulur. Değiştirmek hepsini aynı anda taşır; önce Yedekler → Siteler altına bir dışa aktarım yazılır ve oturum açmış herkes yeniden oturum açar.",
+    "changeId": "Kimliği değiştir…",
+    "newIdFor": "{{slug}} için yeni kimlik",
+    "newIdRules": "Harf, rakam, tire veya alt çizgi.",
+    "changeIdFromTo": "{{from}} → {{to}} olarak değiştir",
+    "exportAndChangeId": "Dışa aktar ve kimliği değiştir",
+    "idChanged": "Kimlik değiştirildi",
+    "idChangedMessage": "{{from}} artık {{to}}. Dışa aktarım: {{archive}}.",
+    "idNotChanged": "Kimlik değiştirilmedi"
   },
   "themes": {
     "installed": "Yüklü",

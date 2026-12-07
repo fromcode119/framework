@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Jintgħażlu hawn, qatt ma jiġu dedotti mill-isem. Host imsejjaħ <code>api.example.com</code> iservi l-console tal-amministrazzjoni bħal kull ieħor sakemm ma tgħidx mod ieħor.",
     "hostRolesHintSite": "Jintgħażlu hawn, qatt ma jiġu dedotti mill-isem. Host imsejjaħ <code>api.example.com</code> iservi l-ħanut bħal kull ieħor sakemm ma tgħidx mod ieħor.",
     "workspaceNeverListed": "Workspace huwa console, għalhekk qatt ma jidher pubblikament. L-indiċizzar fit-tfittxija għad-dominju tiegħu jsegwi",
-    "siteIdFixed": "Id tas-sit <code>{{id}}</code> — fiss għall-ħajja kollha tas-sit. Biddel l-isem permezz tas-slug u l-hosts ta' hawn fuq.",
+    "siteIdWhereToChange": "ID tas-sit <code>{{id}}</code>. Biex tibdlu: Periklu → ID tas-sit.",
     "pluginsThisSiteRuns": "Plugins li jħaddem dan is-sit",
     "countOf": "{{count}} minn {{total}}",
     "membersCount": "Membri ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Reġistrazzjoni",
     "signupWorkspaceText": "Kull min jirreġistra f’dan is-sit jieħu wkoll spazju tax-xogħol tiegħu minn dan il-mudell, f’<isem>.<dominju>, u jsir l-amministratur tiegħu. Ħalli t-tnejn vojta u r-reġistrazzjoni toħloq kont biss.",
     "signupWorkspaceNone": "L-ebda spazju — ir-reġistrazzjoni toħloq kont biss",
-    "signupWorkspaceDomain": "Dominju għall-ispazji, eż. example.com"
+    "signupWorkspaceDomain": "Dominju għall-ispazji, eż. example.com",
+    "siteId": "ID tas-sit",
+    "siteIdExplained": "L-ID ta' dan is-sit huwa <strong>{{id}}</strong>. Kull ringiela u kull folder tas-sit huma maħżuna taħtu. Il-bidla ċċaqlaqhom kollha f'daqqa; l-ewwel tinkiteb esportazzjoni f'Backups → Siti, u kull min hu dieħel jerġa' jidħol.",
+    "changeId": "Ibdel l-ID…",
+    "newIdFor": "ID ġdid għal {{slug}}",
+    "newIdRules": "Ittri, numri, sing jew sing taħt.",
+    "changeIdFromTo": "Ibdel {{from}} għal {{to}}",
+    "exportAndChangeId": "Esporta u ibdel l-ID",
+    "idChanged": "L-ID inbidel",
+    "idChangedMessage": "{{from}} issa huwa {{to}}. Esportazzjoni: {{archive}}.",
+    "idNotChanged": "L-ID ma nbidilx"
   },
   "themes": {
     "installed": "Installati",

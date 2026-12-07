@@ -177,6 +177,8 @@ export class RouteAuthSegments {
   GEO_UPDATE: '/update',
   TENANTS_ID: '/:id',
   TENANTS_ID_EXPORT: '/:id/export',
+  /** Give a site a new id (its primary key and every row's `tenant_id`). */
+  TENANTS_ID_CHANGE_ID: '/:id/change-id',
   TENANTS_ID_PAGES: '/:id/pages',
   TENANTS_ID_MEMBERS_LIST: '/:id/members',
   INTERNAL: '/internal',

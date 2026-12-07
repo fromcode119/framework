@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Dipilih di sini, tidak sekali-kali diteka daripada nama. Hos bernama <code>api.example.com</code> menyajikan konsol pentadbir seperti hos lain melainkan anda menyatakan sebaliknya.",
     "hostRolesHintSite": "Dipilih di sini, tidak sekali-kali diteka daripada nama. Hos bernama <code>api.example.com</code> menyajikan kedai seperti hos lain melainkan anda menyatakan sebaliknya.",
     "workspaceNeverListed": "Ruang kerja ialah konsol, jadi ia tidak pernah disenaraikan secara umum. Pengindeksan carian untuk domainnya mengikut",
-    "siteIdFixed": "Id tapak <code>{{id}}</code> — tetap sepanjang hayat tapak. Tukar nama melalui slug dan hos di atas.",
+    "siteIdWhereToChange": "ID tapak <code>{{id}}</code>. Tukar di Bahaya → ID tapak.",
     "pluginsThisSiteRuns": "Pemalam yang dijalankan tapak ini",
     "countOf": "{{count}} daripada {{total}}",
     "membersCount": "Ahli ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Pendaftaran",
     "signupWorkspaceText": "Setiap orang yang mendaftar di laman ini juga mendapat ruang kerja sendiri daripada templat ini di <nama>.<domain> dan menjadi pentadbirnya. Biarkan kedua-duanya kosong dan pendaftaran hanya mencipta akaun.",
     "signupWorkspaceNone": "Tiada ruang kerja — pendaftaran hanya mencipta akaun",
-    "signupWorkspaceDomain": "Domain untuk ruang kerja, cth. example.com"
+    "signupWorkspaceDomain": "Domain untuk ruang kerja, cth. example.com",
+    "siteId": "ID tapak",
+    "siteIdExplained": "ID tapak ini ialah <strong>{{id}}</strong>. Setiap baris dan setiap folder tapak disimpan di bawahnya. Menukarnya memindahkan semuanya serentak; eksport ditulis dahulu ke Sandaran → Tapak, dan semua yang log masuk akan log masuk semula.",
+    "changeId": "Tukar ID…",
+    "newIdFor": "ID baharu untuk {{slug}}",
+    "newIdRules": "Huruf, digit, sengkang atau garis bawah.",
+    "changeIdFromTo": "Tukar {{from}} kepada {{to}}",
+    "exportAndChangeId": "Eksport dan tukar ID",
+    "idChanged": "ID ditukar",
+    "idChangedMessage": "{{from}} kini {{to}}. Eksport: {{archive}}.",
+    "idNotChanged": "ID tidak ditukar"
   },
   "themes": {
     "installed": "Dipasang",

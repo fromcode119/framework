@@ -52,15 +52,21 @@ export class TenantIdentity {
     return [...new Set([this.primaryHost, ...this.hostAliases])];
   }
 
+  /** A valid tenant id, or an error saying why not. The id is a path segment, so it is confined to `[A-Za-z0-9_-]`. */
+  static id(value: unknown): string {
+    const id = CoercionUtils.toString(value);
+    if (!TenantIdentity.ID.test(id)) {
+      throw new Error(`Tenant id "${id}" must be letters, digits, dashes or underscores (it becomes a path segment).`);
+    }
+    return id;
+  }
+
   static from(input: { id?: unknown; slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; kind?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; consolePath?: unknown }): TenantIdentity {
     const slug = CoercionUtils.toKey(input.slug);
     if (!TenantIdentity.SLUG.test(slug)) {
       throw new Error(`Tenant slug "${slug}" must be lowercase letters, digits and dashes, starting with a letter or digit.`);
     }
-    const id = CoercionUtils.toString(input.id) || slug;
-    if (!TenantIdentity.ID.test(id)) {
-      throw new Error(`Tenant id "${id}" must be letters, digits, dashes or underscores (it becomes a path segment).`);
-    }
+    const id = TenantIdentity.id(CoercionUtils.toString(input.id) || slug);
     const primaryHost = TenantIdentity.host(input.primaryHost, 'primary host');
     const aliases = TenantIdentity.aliases(input.hostAliases).filter((alias) => alias !== primaryHost);
     const state = CoercionUtils.toString(input.state) || 'active';

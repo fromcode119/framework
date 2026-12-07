@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Izvēlas šeit, nekad netiek minēts pēc nosaukuma. Resursdators ar nosaukumu <code>api.example.com</code> apkalpo administrēšanas konsoli tāpat kā jebkurš cits, ja vien nenorādāt citādi.",
     "hostRolesHintSite": "Izvēlas šeit, nekad netiek minēts pēc nosaukuma. Resursdators ar nosaukumu <code>api.example.com</code> apkalpo veikalu tāpat kā jebkurš cits, ja vien nenorādāt citādi.",
     "workspaceNeverListed": "Darbvieta ir konsole, tāpēc tā nekad netiek publiski uzskaitīta. Tās domēna indeksēšana meklētājprogrammās atbilst",
-    "siteIdFixed": "Vietnes id <code>{{id}}</code> — nemainīgs visu vietnes darbības laiku. Pārdēvējiet, izmantojot īsvārdu un resursdatorus augstāk.",
+    "siteIdWhereToChange": "Vietnes ID <code>{{id}}</code>. Mainīt: Bīstami → Vietnes ID.",
     "pluginsThisSiteRuns": "Spraudņi, ko izmanto šī vietne",
     "countOf": "{{count}} no {{total}}",
     "membersCount": "Dalībnieki ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Reģistrācija",
     "signupWorkspaceText": "Ikviens, kas reģistrējas šajā vietnē, saņem arī savu darbvietu no šīs veidnes adresē <nosaukums>.<domēns> un kļūst par tās administratoru. Atstājiet abus tukšus, un reģistrācija izveido tikai kontu.",
     "signupWorkspaceNone": "Bez darbvietas — reģistrācija izveido tikai kontu",
-    "signupWorkspaceDomain": "Darbvietu domēns, piem. example.com"
+    "signupWorkspaceDomain": "Darbvietu domēns, piem. example.com",
+    "siteId": "Vietnes ID",
+    "siteIdExplained": "Šīs vietnes ID ir <strong>{{id}}</strong>. Katra vietnes rinda un mape ir saglabāta zem tā. Maiņa tās visas pārvieto uzreiz; vispirms tiek ierakstīts eksports sadaļā Rezerves kopijas → Vietnes, un visi pierakstījušies pierakstās no jauna.",
+    "changeId": "Mainīt ID…",
+    "newIdFor": "Jauns ID vietnei {{slug}}",
+    "newIdRules": "Burti, cipari, defises vai pasvītras.",
+    "changeIdFromTo": "Mainīt {{from}} uz {{to}}",
+    "exportAndChangeId": "Eksportēt un mainīt ID",
+    "idChanged": "ID mainīts",
+    "idChangedMessage": "{{from}} tagad ir {{to}}. Eksports: {{archive}}.",
+    "idNotChanged": "ID nav mainīts"
   },
   "themes": {
     "installed": "Instalētie",

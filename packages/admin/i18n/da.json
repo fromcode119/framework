@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Vælges her og gættes aldrig ud fra navnet. En vært med navnet <code>api.example.com</code> viser administrationskonsollen som enhver anden, medmindre du angiver andet.",
     "hostRolesHintSite": "Vælges her og gættes aldrig ud fra navnet. En vært med navnet <code>api.example.com</code> viser butikken som enhver anden, medmindre du angiver andet.",
     "workspaceNeverListed": "Et arbejdsområde er en konsol, så det vises aldrig offentligt. Søgeindeksering af dets domæne følger",
-    "siteIdFixed": "Site-id <code>{{id}}</code> — fast i hele sitets levetid. Omdøb med slug og værter ovenfor.",
+    "siteIdWhereToChange": "Websted-ID <code>{{id}}</code>. Skift under Fare → Websted-ID.",
     "pluginsThisSiteRuns": "Plugins, som dette site kører",
     "countOf": "{{count}} af {{total}}",
     "membersCount": "Medlemmer ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Tilmelding",
     "signupWorkspaceText": "Alle, der tilmelder sig på dette websted, får også deres eget arbejdsområde fra denne skabelon på <navn>.<domæne> og bliver dets administrator. Lad begge stå tomme, så opretter tilmeldingen kun en konto.",
     "signupWorkspaceNone": "Intet arbejdsområde — tilmeldingen opretter kun en konto",
-    "signupWorkspaceDomain": "Domæne til arbejdsområderne, f.eks. example.com"
+    "signupWorkspaceDomain": "Domæne til arbejdsområderne, f.eks. example.com",
+    "siteId": "Websted-ID",
+    "siteIdExplained": "Dette websteds ID er <strong>{{id}}</strong>. Hver række og hver mappe på webstedet ligger under det. En ændring flytter dem alle på én gang; først skrives en eksport til Sikkerhedskopier → Websteder, og alle, der er logget ind, logger ind igen.",
+    "changeId": "Skift ID…",
+    "newIdFor": "Nyt ID til {{slug}}",
+    "newIdRules": "Bogstaver, tal, bindestreger eller understregninger.",
+    "changeIdFromTo": "Skift {{from}} til {{to}}",
+    "exportAndChangeId": "Eksportér og skift ID",
+    "idChanged": "ID ændret",
+    "idChangedMessage": "{{from}} er nu {{to}}. Eksport: {{archive}}.",
+    "idNotChanged": "ID ikke ændret"
   },
   "themes": {
     "installed": "Installeret",

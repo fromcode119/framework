@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Valitaan täällä, ei koskaan päätellä nimestä. Isäntä nimeltä <code>api.example.com</code> tarjoaa hallintakonsolin kuten mikä tahansa muu, ellet toisin määritä.",
     "hostRolesHintSite": "Valitaan täällä, ei koskaan päätellä nimestä. Isäntä nimeltä <code>api.example.com</code> tarjoaa verkkokaupan kuten mikä tahansa muu, ellet toisin määritä.",
     "workspaceNeverListed": "Työtila on konsoli, joten sitä ei koskaan listata julkisesti. Sen verkkotunnuksen hakukoneindeksointi noudattaa asetusta",
-    "siteIdFixed": "Sivuston id <code>{{id}}</code> — pysyy samana koko sivuston elinkaaren. Nimeä uudelleen yllä olevilla slugilla ja isännillä.",
+    "siteIdWhereToChange": "Sivuston tunnus <code>{{id}}</code>. Vaihda kohdassa Vaara → Sivuston tunnus.",
     "pluginsThisSiteRuns": "Tämän sivuston lisäosat",
     "countOf": "{{count}}/{{total}}",
     "membersCount": "Jäsenet ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Rekisteröityminen",
     "signupWorkspaceText": "Jokainen tälle sivustolle rekisteröityvä saa myös oman työtilan tästä mallista osoitteeseen <nimi>.<verkkotunnus> ja tulee sen ylläpitäjäksi. Jätä molemmat tyhjiksi, niin rekisteröityminen luo vain tilin.",
     "signupWorkspaceNone": "Ei työtilaa — rekisteröityminen luo vain tilin",
-    "signupWorkspaceDomain": "Työtilojen verkkotunnus, esim. example.com"
+    "signupWorkspaceDomain": "Työtilojen verkkotunnus, esim. example.com",
+    "siteId": "Sivuston tunnus",
+    "siteIdExplained": "Tämän sivuston tunnus on <strong>{{id}}</strong>. Sivuston jokainen rivi ja kansio on tallennettu sen alle. Vaihto siirtää ne kaikki kerralla; ensin kirjoitetaan vienti kohtaan Varmuuskopiot → Sivustot, ja kaikki kirjautuneet kirjautuvat uudelleen.",
+    "changeId": "Vaihda tunnus…",
+    "newIdFor": "Uusi tunnus sivustolle {{slug}}",
+    "newIdRules": "Kirjaimia, numeroita, yhdysviivoja tai alaviivoja.",
+    "changeIdFromTo": "Vaihda {{from}} tunnukseksi {{to}}",
+    "exportAndChangeId": "Vie ja vaihda tunnus",
+    "idChanged": "Tunnus vaihdettu",
+    "idChangedMessage": "{{from}} on nyt {{to}}. Vienti: {{archive}}.",
+    "idNotChanged": "Tunnusta ei vaihdettu"
   },
   "themes": {
     "installed": "Asennetut",

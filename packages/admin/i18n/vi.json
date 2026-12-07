@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Được chọn tại đây, không bao giờ đoán từ tên. Host tên <code>api.example.com</code> vẫn phục vụ bảng điều khiển quản trị như mọi host khác, trừ khi bạn chỉ định khác.",
     "hostRolesHintSite": "Được chọn tại đây, không bao giờ đoán từ tên. Host tên <code>api.example.com</code> vẫn phục vụ cửa hàng như mọi host khác, trừ khi bạn chỉ định khác.",
     "workspaceNeverListed": "Không gian làm việc là một bảng điều khiển nên không bao giờ được liệt kê công khai. Việc lập chỉ mục tìm kiếm cho tên miền của nó tuân theo",
-    "siteIdFixed": "Id site <code>{{id}}</code> — cố định suốt vòng đời của site. Đổi tên bằng slug và host ở trên.",
+    "siteIdWhereToChange": "ID trang <code>{{id}}</code>. Đổi tại Nguy hiểm → ID trang.",
     "pluginsThisSiteRuns": "Plugin mà site này chạy",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "Thành viên ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Đăng ký",
     "signupWorkspaceText": "Ai đăng ký trên trang này cũng nhận được không gian làm việc riêng từ mẫu này tại <tên>.<tên-miền> và trở thành quản trị viên của nó. Để trống cả hai thì đăng ký chỉ tạo tài khoản.",
     "signupWorkspaceNone": "Không có không gian — đăng ký chỉ tạo tài khoản",
-    "signupWorkspaceDomain": "Tên miền cho các không gian, vd. example.com"
+    "signupWorkspaceDomain": "Tên miền cho các không gian, vd. example.com",
+    "siteId": "ID trang",
+    "siteIdExplained": "ID của trang này là <strong>{{id}}</strong>. Mọi dòng và mọi thư mục của trang đều được lưu theo ID này. Đổi ID sẽ chuyển tất cả cùng lúc; trước đó một bản xuất được ghi vào Sao lưu → Trang, và mọi người đang đăng nhập sẽ đăng nhập lại.",
+    "changeId": "Đổi ID…",
+    "newIdFor": "ID mới cho {{slug}}",
+    "newIdRules": "Chữ cái, chữ số, gạch ngang hoặc gạch dưới.",
+    "changeIdFromTo": "Đổi {{from}} thành {{to}}",
+    "exportAndChangeId": "Xuất và đổi ID",
+    "idChanged": "Đã đổi ID",
+    "idChangedMessage": "{{from}} giờ là {{to}}. Bản xuất: {{archive}}.",
+    "idNotChanged": "Chưa đổi ID"
   },
   "themes": {
     "installed": "Đã cài đặt",

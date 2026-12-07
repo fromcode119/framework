@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Bira se ovdje, nikad se ne pogađa iz naziva. Host <code>api.example.com</code> poslužuje administratorsku konzolu kao i svaki drugi, osim ako ne odredite drukčije.",
     "hostRolesHintSite": "Bira se ovdje, nikad se ne pogađa iz naziva. Host <code>api.example.com</code> poslužuje trgovinu kao i svaki drugi, osim ako ne odredite drukčije.",
     "workspaceNeverListed": "Radni prostor je konzola, pa se nikad ne prikazuje javno. Indeksiranje njegove domene u tražilicama slijedi",
-    "siteIdFixed": "ID stranice <code>{{id}}</code> — nepromjenjiv tijekom cijelog postojanja stranice. Preimenujte je putem sluga i hostova iznad.",
+    "siteIdWhereToChange": "ID web-mjesta <code>{{id}}</code>. Promjena: Opasnost → ID web-mjesta.",
     "pluginsThisSiteRuns": "Dodaci koje ova stranica pokreće",
     "countOf": "{{count}} od {{total}}",
     "membersCount": "Članovi ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registracija",
     "signupWorkspaceText": "Svatko tko se registrira na ovoj stranici dobiva i vlastiti radni prostor iz ovog predloška na adresi <naziv>.<domena> i postaje njegov administrator. Ostavite oba polja prazna i registracija stvara samo račun.",
     "signupWorkspaceNone": "Bez prostora — registracija stvara samo račun",
-    "signupWorkspaceDomain": "Domena prostora, npr. example.com"
+    "signupWorkspaceDomain": "Domena prostora, npr. example.com",
+    "siteId": "ID web-mjesta",
+    "siteIdExplained": "ID ovog web-mjesta je <strong>{{id}}</strong>. Svaki redak i svaka mapa mjesta spremljeni su pod njim. Promjena ih sve premješta odjednom; najprije se zapisuje izvoz u Sigurnosne kopije → Web-mjesta, a svi prijavljeni ponovno se prijavljuju.",
+    "changeId": "Promijeni ID…",
+    "newIdFor": "Novi ID za {{slug}}",
+    "newIdRules": "Slova, znamenke, crtice ili podvlake.",
+    "changeIdFromTo": "Promijeni {{from}} u {{to}}",
+    "exportAndChangeId": "Izvezi i promijeni ID",
+    "idChanged": "ID promijenjen",
+    "idChangedMessage": "{{from}} je sada {{to}}. Izvoz: {{archive}}.",
+    "idNotChanged": "ID nije promijenjen"
   },
   "themes": {
     "installed": "Instalirano",

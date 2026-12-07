@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "在此处选择，绝不根据名称推测。名为 <code>api.example.com</code> 的主机与其他主机一样提供管理控制台，除非您另行指定。",
     "hostRolesHintSite": "在此处选择，绝不根据名称推测。名为 <code>api.example.com</code> 的主机与其他主机一样提供店面，除非您另行指定。",
     "workspaceNeverListed": "工作区是控制台，因此绝不会公开列出。其域名的搜索索引遵循",
-    "siteIdFixed": "站点 ID <code>{{id}}</code> — 在站点整个生命周期内固定不变。如需重命名，请修改上方的标识和主机。",
+    "siteIdWhereToChange": "站点 ID <code>{{id}}</code>。更改请前往 危险 → 站点 ID。",
     "pluginsThisSiteRuns": "此站点运行的插件",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "成员（{{count}}）",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "注册",
     "signupWorkspaceText": "在本站注册的每个人还会从此模板获得自己的工作区，地址为 <名称>.<域名>，并成为其管理员。两项都留空，则注册只创建账户。",
     "signupWorkspaceNone": "无工作区 — 注册只创建账户",
-    "signupWorkspaceDomain": "工作区的域名，例如 example.com"
+    "signupWorkspaceDomain": "工作区的域名，例如 example.com",
+    "siteId": "站点 ID",
+    "siteIdExplained": "此站点的 ID 是 <strong>{{id}}</strong>。站点的每一行数据和每个文件夹都以它归档。更改会一次性移动全部内容；会先在 备份 → 站点 中写入一份导出，所有已登录的人需要重新登录。",
+    "changeId": "更改 ID…",
+    "newIdFor": "{{slug}} 的新 ID",
+    "newIdRules": "字母、数字、短横线或下划线。",
+    "changeIdFromTo": "将 {{from}} 改为 {{to}}",
+    "exportAndChangeId": "导出并更改 ID",
+    "idChanged": "ID 已更改",
+    "idChangedMessage": "{{from}} 现在是 {{to}}。导出：{{archive}}。",
+    "idNotChanged": "ID 未更改"
   },
   "themes": {
     "installed": "已安装",

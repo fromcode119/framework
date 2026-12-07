@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Izbere se tukaj, nikoli se ne ugiba iz imena. Gostitelj z imenom <code>api.example.com</code> streže skrbniško konzolo kot vsak drug, razen če določite drugače.",
     "hostRolesHintSite": "Izbere se tukaj, nikoli se ne ugiba iz imena. Gostitelj z imenom <code>api.example.com</code> streže spletno trgovino kot vsak drug, razen če določite drugače.",
     "workspaceNeverListed": "Delovni prostor je konzola, zato nikoli ni javno naveden. Indeksiranje njegove domene v iskalnikih sledi",
-    "siteIdFixed": "Id spletnega mesta <code>{{id}}</code> — nespremenljiv ves čas obstoja spletnega mesta. Preimenujete ga s kratkim imenom in gostitelji zgoraj.",
+    "siteIdWhereToChange": "ID spletnega mesta <code>{{id}}</code>. Sprememba: Nevarno → ID spletnega mesta.",
     "pluginsThisSiteRuns": "Vtičniki tega spletnega mesta",
     "countOf": "{{count}} od {{total}}",
     "membersCount": "Člani ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registracija",
     "signupWorkspaceText": "Vsak, ki se registrira na tem spletnem mestu, dobi tudi svoj delovni prostor iz te predloge na naslovu <ime>.<domena> in postane njegov skrbnik. Pustite obe polji prazni in registracija ustvari samo račun.",
     "signupWorkspaceNone": "Brez prostora — registracija ustvari samo račun",
-    "signupWorkspaceDomain": "Domena prostorov, npr. example.com"
+    "signupWorkspaceDomain": "Domena prostorov, npr. example.com",
+    "siteId": "ID spletnega mesta",
+    "siteIdExplained": "ID tega spletnega mesta je <strong>{{id}}</strong>. Vsaka vrstica in vsaka mapa mesta sta shranjeni pod njim. Sprememba jih premakne vse hkrati; najprej se zapiše izvoz v Varnostne kopije → Spletna mesta, vsi prijavljeni pa se znova prijavijo.",
+    "changeId": "Spremeni ID…",
+    "newIdFor": "Nov ID za {{slug}}",
+    "newIdRules": "Črke, števke, vezaji ali podčrtaji.",
+    "changeIdFromTo": "Spremeni {{from}} v {{to}}",
+    "exportAndChangeId": "Izvozi in spremeni ID",
+    "idChanged": "ID spremenjen",
+    "idChangedMessage": "{{from}} je zdaj {{to}}. Izvoz: {{archive}}.",
+    "idNotChanged": "ID ni spremenjen"
   },
   "themes": {
     "installed": "Nameščeno",

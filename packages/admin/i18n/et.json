@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Valitakse siin, nime järgi ei arvata kunagi. Host nimega <code>api.example.com</code> teenindab administraatori konsooli nagu iga teine, kui te ei määra teisiti.",
     "hostRolesHintSite": "Valitakse siin, nime järgi ei arvata kunagi. Host nimega <code>api.example.com</code> teenindab poodi nagu iga teine, kui te ei määra teisiti.",
     "workspaceNeverListed": "Tööruum on konsool, seega seda ei kuvata kunagi avalikult. Selle domeeni otsinguindekseerimine järgib",
-    "siteIdFixed": "Saidi id <code>{{id}}</code> — jääb samaks kogu saidi eluea. Ümbernimetamiseks kasutage ülal olevat lühinime ja hoste.",
+    "siteIdWhereToChange": "Saidi ID <code>{{id}}</code>. Muuda: Oht → Saidi ID.",
     "pluginsThisSiteRuns": "Selle saidi pistikprogrammid",
     "countOf": "{{count}} / {{total}}",
     "membersCount": "Liikmed ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registreerumine",
     "signupWorkspaceText": "Igaüks, kes sellel saidil registreerub, saab ka oma tööruumi sellest mallist aadressil <nimi>.<domeen> ja temast saab selle administraator. Jätke mõlemad tühjaks ja registreerumine loob ainult konto.",
     "signupWorkspaceNone": "Tööruumita — registreerumine loob ainult konto",
-    "signupWorkspaceDomain": "Tööruumide domeen, nt example.com"
+    "signupWorkspaceDomain": "Tööruumide domeen, nt example.com",
+    "siteId": "Saidi ID",
+    "siteIdExplained": "Selle saidi ID on <strong>{{id}}</strong>. Saidi iga rida ja iga kaust on selle all. Muutmine liigutab need kõik korraga; esmalt kirjutatakse eksport kausta Varukoopiad → Saidid ja kõik sisselogitud logivad uuesti sisse.",
+    "changeId": "Muuda ID-d…",
+    "newIdFor": "Uus ID saidile {{slug}}",
+    "newIdRules": "Tähed, numbrid, sidekriipsud või alakriipsud.",
+    "changeIdFromTo": "Muuda {{from}} → {{to}}",
+    "exportAndChangeId": "Ekspordi ja muuda ID",
+    "idChanged": "ID muudetud",
+    "idChangedMessage": "{{from}} on nüüd {{to}}. Eksport: {{archive}}.",
+    "idNotChanged": "ID-d ei muudetud"
   },
   "themes": {
     "installed": "Paigaldatud",

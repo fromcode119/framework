@@ -347,6 +347,7 @@ export { StandaloneImportExecutor } from '@core/tenant/provisioning/standalone-i
 export { TenantImportExecutor } from '@core/tenant/provisioning/tenant-import-executor';
 export { TenantImportResult } from '@core/tenant/provisioning/tenant-import-result';
 export { TenantEraser } from '@core/tenant/provisioning/tenant-eraser';
+export { TenantIdRenamer } from '@core/tenant/provisioning/tenant-id-renamer';
 export { TenantAdoptionService } from '@core/tenant/provisioning/tenant-adoption-service';
 export { TenantColumnPreparer } from '@core/tenant/provisioning/tenant-column-preparer';
 export { PluginHostRegistry } from '@core/plugin/host/plugin-host-registry';

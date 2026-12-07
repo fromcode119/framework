@@ -4096,7 +4096,7 @@
     "hostRolesHintWorkspace": "Escolhido aqui, nunca deduzido pelo nome. Um host chamado <code>api.example.com</code> serve o console de administração como qualquer outro, a menos que indique o contrário.",
     "hostRolesHintSite": "Escolhido aqui, nunca deduzido pelo nome. Um host chamado <code>api.example.com</code> serve a loja como qualquer outro, a menos que indique o contrário.",
     "workspaceNeverListed": "Um workspace é um console, por isso nunca é listado publicamente. A indexação de pesquisa do seu domínio segue",
-    "siteIdFixed": "Id do site <code>{{id}}</code> — fixo durante toda a vida do site. Para renomear, use o slug e os hosts acima.",
+    "siteIdWhereToChange": "ID do site <code>{{id}}</code>. Para o alterar: Perigo → ID do site.",
     "pluginsThisSiteRuns": "Plugins executados por este site",
     "countOf": "{{count}} de {{total}}",
     "membersCount": "Membros ({{count}})",
@@ -4280,7 +4280,17 @@
     "signupWorkspace": "Registo",
     "signupWorkspaceText": "Quem se registar neste site recebe também o seu próprio espaço de trabalho a partir deste modelo, em <nome>.<domínio>, e passa a administrá-lo. Deixe ambos vazios e o registo cria apenas uma conta.",
     "signupWorkspaceNone": "Sem espaço — o registo cria apenas uma conta",
-    "signupWorkspaceDomain": "Domínio dos espaços, ex. example.com"
+    "signupWorkspaceDomain": "Domínio dos espaços, ex. example.com",
+    "siteId": "ID do site",
+    "siteIdExplained": "O ID deste site é <strong>{{id}}</strong>. Cada linha e cada pasta do site ficam guardadas com ele. Alterá-lo move tudo de uma vez; antes é gravada uma exportação em Cópias de segurança → Sites e quem tem sessão iniciada entra novamente.",
+    "changeId": "Alterar ID…",
+    "newIdFor": "Novo ID para {{slug}}",
+    "newIdRules": "Letras, algarismos, hífenes ou sublinhados.",
+    "changeIdFromTo": "Alterar {{from}} para {{to}}",
+    "exportAndChangeId": "Exportar e alterar ID",
+    "idChanged": "ID alterado",
+    "idChangedMessage": "{{from}} passou a {{to}}. Exportação: {{archive}}.",
+    "idNotChanged": "ID não alterado"
   },
   "themes": {
     "installed": "Instalados",
