@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.733] - 2026-12-07
+
+### Fixed
+
+- **frontend**: native renderer passes props through compiled object rest and formats numbers for a locale ([#1846](https://github.com/fromcode119/framework/pull/1846))
+- **auth**: sign-in provider buttons in the first paint ([#1845](https://github.com/fromcode119/framework/pull/1845))
+
 ## [0.2.732] - 2026-12-07
 
 ### Fixed
