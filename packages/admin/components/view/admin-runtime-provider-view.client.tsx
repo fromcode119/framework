@@ -3,6 +3,8 @@ import { Reactor, prop, watch } from '@fromcode119/react-class-components';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
 import { AdminFieldComponentBootstrapService } from '@/app/services/admin-field-component-bootstrap-service';
 import { IAdminRuntimeValue } from '@/components/interfaces/admin-runtime-value.interface';
+import { AdminAppearanceRegistry } from '@/lib/appearance/admin-appearance-registry';
+import { AppearanceColorScheme } from '@/lib/appearance/appearance-color-scheme';
 
 /**
  * Hook-free class body of {@link AdminRuntimeProvider}. The thin functional shim reads every
@@ -34,6 +36,13 @@ export class AdminRuntimeProviderView extends Reactor {
 
   componentDidMount(): void {
     AdminFieldComponentBootstrapService.register(this.registerFieldComponent);
+    this.onAppearanceChanged();
+  }
+
+  /** The active appearance's own colour scheme, when it declares one, holds for the whole admin. */
+  @watch('activeAppearanceId')
+  protected onAppearanceChanged(): void {
+    AppearanceColorScheme.force(AdminAppearanceRegistry.shared.get(this.activeAppearanceId)?.colorScheme);
   }
 
   @watch('plugins')
