@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "먼저 플랫폼을 업데이트하세요",
-      "updatesWaitForCore": "플러그인 업데이트 {{count}}개에 플랫폼 {{required}} 이상이 필요하지만 이 설치는 {{running}}입니다: {{plugins}}. 설정 → 업데이트에서 플랫폼을 업데이트한 다음 모두 업데이트를 다시 클릭하세요.",
+      "updatesWaitForCore": "이 플러그인 업데이트에는 플랫폼 {{required}} 이상이 필요하지만 이 설치는 {{running}}입니다: {{plugins}}. 설정 → 업데이트에서 플랫폼을 업데이트한 다음 모두 업데이트를 다시 클릭하세요.",
       "someUpdatesInstalled": "업데이트 {{count}}개를 설치했고 API가 다시 실행 중입니다.",
       "someUpdatesFailed": "업데이트 {{count}}개 실패"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "\"{{pluginSlug}}\"의 플러그인 레지스트리를 새로 고치는 중...",
       "activating": "\"{{pluginSlug}}\"을(를) 활성화하는 중...",
       "ready": "플러그인 \"{{pluginSlug}}\"이(가) 준비되었습니다.",
-      "updatesHeldForCore": "업데이트 {{count}}개에 플랫폼 {{required}} 이상이 필요합니다. 이 설치는 {{running}}입니다."
+      "updatesHeldForCore": "플러그인 업데이트가 플랫폼 {{required}} 이상을 기다리고 있습니다. 이 설치는 {{running}}입니다."
     },
     "versions": {
       "menu": "Versions…",

@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Najpierw zaktualizuj platformę",
-      "updatesWaitForCore": "{{count}} aktualizacji wtyczek wymaga platformy {{required}} lub nowszej, a ta instalacja działa na {{running}}: {{plugins}}. Zaktualizuj platformę w Ustawienia → Aktualizacje, a potem ponownie kliknij Aktualizuj wszystko.",
+      "updatesWaitForCore": "Te aktualizacje wtyczek wymagają platformy {{required}} lub nowszej, a ta instalacja działa na {{running}}: {{plugins}}. Zaktualizuj platformę w Ustawienia → Aktualizacje, a potem ponownie kliknij Aktualizuj wszystko.",
       "someUpdatesInstalled": "Zainstalowano aktualizacje: {{count}}, API znów działa.",
       "someUpdatesFailed": "Nieudane aktualizacje: {{count}}"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Odświeżanie rejestru wtyczek dla „{{pluginSlug}}”...",
       "activating": "Aktywowanie „{{pluginSlug}}”...",
       "ready": "Wtyczka „{{pluginSlug}}” jest gotowa.",
-      "updatesHeldForCore": "{{count}} aktualizacji wymaga platformy {{required}} lub nowszej; ta instalacja działa na {{running}}."
+      "updatesHeldForCore": "Aktualizacje wtyczek czekają na platformę {{required}} lub nowszą; ta instalacja działa na {{running}}."
     },
     "versions": {
       "menu": "Versions…",

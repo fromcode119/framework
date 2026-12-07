@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Update the platform first",
-      "updatesWaitForCore": "{{count}} plugin updates need platform {{required}} or newer, and this installation runs {{running}}: {{plugins}}. Update the platform in Settings → Updates, then click Update all again.",
+      "updatesWaitForCore": "These plugin updates need platform {{required}} or newer, and this installation runs {{running}}: {{plugins}}. Update the platform in Settings → Updates, then click Update all again.",
       "someUpdatesInstalled": "{{count}} update(s) installed and the API is back up.",
       "someUpdatesFailed": "{{count}} update(s) failed"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Refreshing plugin registry for \"{{pluginSlug}}\"...",
       "activating": "Activating \"{{pluginSlug}}\"...",
       "ready": "Plugin \"{{pluginSlug}}\" is ready.",
-      "updatesHeldForCore": "{{count}} update(s) need platform {{required}} or newer; this installation runs {{running}}."
+      "updatesHeldForCore": "Plugin updates wait for platform {{required}} or newer; this installation runs {{running}}."
     },
     "versions": {
       "menu": "Versions…",

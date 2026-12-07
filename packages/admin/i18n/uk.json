@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Спершу оновіть платформу",
-      "updatesWaitForCore": "{{count}} оновлень плагінів потребують платформи {{required}} або новішої, а ця інсталяція працює на {{running}}: {{plugins}}. Оновіть платформу в Налаштування → Оновлення, потім знову натисніть «Оновити все».",
+      "updatesWaitForCore": "Ці оновлення плагінів потребують платформи {{required}} або новішої, а ця інсталяція працює на {{running}}: {{plugins}}. Оновіть платформу в Налаштування → Оновлення, потім знову натисніть «Оновити все».",
       "someUpdatesInstalled": "Встановлено оновлень: {{count}}, API знову працює.",
       "someUpdatesFailed": "Не вдалося оновлень: {{count}}"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Оновлення реєстру плагінів для «{{pluginSlug}}»...",
       "activating": "Активація «{{pluginSlug}}»...",
       "ready": "Плагін «{{pluginSlug}}» готовий.",
-      "updatesHeldForCore": "{{count}} оновлень потребують платформи {{required}} або новішої; ця інсталяція працює на {{running}}."
+      "updatesHeldForCore": "Оновлення плагінів чекають на платформу {{required}} або новішу; ця інсталяція працює на {{running}}."
     },
     "versions": {
       "menu": "Versions…",

@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "请先更新平台",
-      "updatesWaitForCore": "{{count}} 个插件更新需要平台 {{required}} 或更高版本，而此安装运行的是 {{running}}：{{plugins}}。请在 设置 → 更新 中更新平台，然后再次点击“全部更新”。",
+      "updatesWaitForCore": "这些插件更新需要平台 {{required}} 或更高版本，而此安装运行的是 {{running}}：{{plugins}}。请在 设置 → 更新 中更新平台，然后再次点击“全部更新”。",
       "someUpdatesInstalled": "已安装 {{count}} 个更新，API 已恢复运行。",
       "someUpdatesFailed": "{{count}} 个更新失败"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "正在为“{{pluginSlug}}”刷新插件注册表...",
       "activating": "正在启用“{{pluginSlug}}”...",
       "ready": "插件“{{pluginSlug}}”已就绪。",
-      "updatesHeldForCore": "{{count}} 个更新需要平台 {{required}} 或更高版本；此安装运行的是 {{running}}。"
+      "updatesHeldForCore": "插件更新正在等待平台 {{required}} 或更高版本；此安装运行的是 {{running}}。"
     },
     "versions": {
       "menu": "Versions…",

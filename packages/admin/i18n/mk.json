@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Прво ажурирајте ја платформата",
-      "updatesWaitForCore": "{{count}} ажурирања на приклучоци бараат платформа {{required}} или понова, а оваа инсталација работи на {{running}}: {{plugins}}. Ажурирајте ја платформата во Поставки → Ажурирања, па повторно кликнете Ажурирај сè.",
+      "updatesWaitForCore": "Овие ажурирања на приклучоци бараат платформа {{required}} или понова, а оваа инсталација работи на {{running}}: {{plugins}}. Ажурирајте ја платформата во Поставки → Ажурирања, па повторно кликнете Ажурирај сè.",
       "someUpdatesInstalled": "Инсталирани се {{count}} ажурирања и API повторно работи.",
       "someUpdatesFailed": "{{count}} ажурирања не успеаја"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Се освежува регистарот на приклучоци за „{{pluginSlug}}“...",
       "activating": "Се активира „{{pluginSlug}}“...",
       "ready": "Приклучокот „{{pluginSlug}}“ е подготвен.",
-      "updatesHeldForCore": "{{count}} ажурирања бараат платформа {{required}} или понова; оваа инсталација работи на {{running}}."
+      "updatesHeldForCore": "Ажурирањата на приклучоците чекаат платформа {{required}} или понова; оваа инсталација работи на {{running}}."
     },
     "versions": {
       "menu": "Versions…",

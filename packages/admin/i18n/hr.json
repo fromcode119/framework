@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Najprije ažurirajte platformu",
-      "updatesWaitForCore": "{{count}} ažuriranja dodataka traži platformu {{required}} ili noviju, a ova instalacija radi na {{running}}: {{plugins}}. Ažurirajte platformu u Postavke → Ažuriranja, zatim ponovno kliknite Ažuriraj sve.",
+      "updatesWaitForCore": "Ova ažuriranja dodataka traže platformu {{required}} ili noviju, a ova instalacija radi na {{running}}: {{plugins}}. Ažurirajte platformu u Postavke → Ažuriranja, zatim ponovno kliknite Ažuriraj sve.",
       "someUpdatesInstalled": "Instalirano je {{count}} ažuriranja i API ponovno radi.",
       "someUpdatesFailed": "{{count}} ažuriranja nije uspjelo"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Osvježavanje registra dodataka za \"{{pluginSlug}}\"...",
       "activating": "Aktiviranje \"{{pluginSlug}}\"...",
       "ready": "Dodatak \"{{pluginSlug}}\" je spreman.",
-      "updatesHeldForCore": "{{count}} ažuriranja traži platformu {{required}} ili noviju; ova instalacija radi na {{running}}."
+      "updatesHeldForCore": "Ažuriranja dodataka čekaju platformu {{required}} ili noviju; ova instalacija radi na {{running}}."
     },
     "versions": {
       "menu": "Versions…",

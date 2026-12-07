@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Oppdater plattformen først",
-      "updatesWaitForCore": "{{count}} programtilleggsoppdateringer krever plattform {{required}} eller nyere, og denne installasjonen kjører {{running}}: {{plugins}}. Oppdater plattformen under Innstillinger → Oppdateringer, og klikk deretter Oppdater alle igjen.",
+      "updatesWaitForCore": "Disse programtilleggsoppdateringene krever plattform {{required}} eller nyere, og denne installasjonen kjører {{running}}: {{plugins}}. Oppdater plattformen under Innstillinger → Oppdateringer, og klikk deretter Oppdater alle igjen.",
       "someUpdatesInstalled": "{{count}} oppdatering(er) installert, og API-et kjører igjen.",
       "someUpdatesFailed": "{{count}} oppdatering(er) mislyktes"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Oppdaterer utvidelsesregisteret for «{{pluginSlug}}»...",
       "activating": "Aktiverer «{{pluginSlug}}»...",
       "ready": "Utvidelsen «{{pluginSlug}}» er klar.",
-      "updatesHeldForCore": "{{count}} oppdatering(er) krever plattform {{required}} eller nyere; denne installasjonen kjører {{running}}."
+      "updatesHeldForCore": "Programtilleggsoppdateringer venter på plattform {{required}} eller nyere; denne installasjonen kjører {{running}}."
     },
     "versions": {
       "menu": "Versions…",

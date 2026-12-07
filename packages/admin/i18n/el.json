@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Ενημερώστε πρώτα την πλατφόρμα",
-      "updatesWaitForCore": "{{count}} ενημερώσεις πρόσθετων απαιτούν πλατφόρμα {{required}} ή νεότερη, ενώ αυτή η εγκατάσταση τρέχει την {{running}}: {{plugins}}. Ενημερώστε την πλατφόρμα από Ρυθμίσεις → Ενημερώσεις και πατήστε ξανά Ενημέρωση όλων.",
+      "updatesWaitForCore": "Αυτές οι ενημερώσεις πρόσθετων απαιτούν πλατφόρμα {{required}} ή νεότερη, ενώ αυτή η εγκατάσταση τρέχει την {{running}}: {{plugins}}. Ενημερώστε την πλατφόρμα από Ρυθμίσεις → Ενημερώσεις και πατήστε ξανά Ενημέρωση όλων.",
       "someUpdatesInstalled": "Εγκαταστάθηκαν {{count}} ενημερώσεις και το API λειτουργεί ξανά.",
       "someUpdatesFailed": "Απέτυχαν {{count}} ενημερώσεις"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Ανανέωση του μητρώου προσθέτων για το \"{{pluginSlug}}\"...",
       "activating": "Ενεργοποίηση του \"{{pluginSlug}}\"...",
       "ready": "Το πρόσθετο \"{{pluginSlug}}\" είναι έτοιμο.",
-      "updatesHeldForCore": "{{count}} ενημερώσεις απαιτούν πλατφόρμα {{required}} ή νεότερη· αυτή η εγκατάσταση τρέχει την {{running}}."
+      "updatesHeldForCore": "Οι ενημερώσεις πρόσθετων περιμένουν πλατφόρμα {{required}} ή νεότερη· αυτή η εγκατάσταση τρέχει την {{running}}."
     },
     "versions": {
       "menu": "Versions…",

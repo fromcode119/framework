@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Najprv aktualizujte platformu",
-      "updatesWaitForCore": "{{count}} aktualizácií doplnkov vyžaduje platformu {{required}} alebo novšiu a táto inštalácia beží na {{running}}: {{plugins}}. Aktualizujte platformu v Nastavenia → Aktualizácie a potom znova kliknite na Aktualizovať všetko.",
+      "updatesWaitForCore": "Tieto aktualizácie doplnkov vyžadujú platformu {{required}} alebo novšiu a táto inštalácia beží na {{running}}: {{plugins}}. Aktualizujte platformu v Nastavenia → Aktualizácie a potom znova kliknite na Aktualizovať všetko.",
       "someUpdatesInstalled": "Nainštalovaných {{count}} aktualizácií a API opäť beží.",
       "someUpdatesFailed": "{{count}} aktualizácií zlyhalo"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Obnovuje sa register pluginov pre „{{pluginSlug}}“...",
       "activating": "Aktivuje sa „{{pluginSlug}}“...",
       "ready": "Plugin „{{pluginSlug}}“ je pripravený.",
-      "updatesHeldForCore": "{{count}} aktualizácií vyžaduje platformu {{required}} alebo novšiu; táto inštalácia beží na {{running}}."
+      "updatesHeldForCore": "Aktualizácie doplnkov čakajú na platformu {{required}} alebo novšiu; táto inštalácia beží na {{running}}."
     },
     "versions": {
       "menu": "Versions…",

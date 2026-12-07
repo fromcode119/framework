@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Vispirms atjauniniet platformu",
-      "updatesWaitForCore": "{{count}} spraudņu atjauninājumiem vajag platformu {{required}} vai jaunāku, bet šī instalācija darbojas ar {{running}}: {{plugins}}. Atjauniniet platformu sadaļā Iestatījumi → Atjauninājumi un pēc tam vēlreiz noklikšķiniet uz Atjaunināt visu.",
+      "updatesWaitForCore": "Šiem spraudņu atjauninājumiem vajag platformu {{required}} vai jaunāku, bet šī instalācija darbojas ar {{running}}: {{plugins}}. Atjauniniet platformu sadaļā Iestatījumi → Atjauninājumi un pēc tam vēlreiz noklikšķiniet uz Atjaunināt visu.",
       "someUpdatesInstalled": "Instalēti {{count}} atjauninājumi, un API atkal darbojas.",
       "someUpdatesFailed": "Neizdevās {{count}} atjauninājumi"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Atsvaidzina spraudņu reģistru spraudnim \"{{pluginSlug}}\"...",
       "activating": "Aktivizē \"{{pluginSlug}}\"...",
       "ready": "Spraudnis \"{{pluginSlug}}\" ir gatavs.",
-      "updatesHeldForCore": "{{count}} atjauninājumiem vajag platformu {{required}} vai jaunāku; šī instalācija darbojas ar {{running}}."
+      "updatesHeldForCore": "Spraudņu atjauninājumi gaida platformu {{required}} vai jaunāku; šī instalācija darbojas ar {{running}}."
     },
     "versions": {
       "menu": "Versions…",

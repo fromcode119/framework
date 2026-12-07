@@ -113,7 +113,9 @@ export class PluginInstallOperationService {
     // The execute fn SCHEDULES the process restart and returns — the restart is still ~2.5s away
     // when this runs. The phase is the only signal clients key restart-recovery on; overwriting it
     // made a batch update look fully done while the api was about to go down for a minute.
-    if (operation.phase !== 'restart-required') {
+    // 'held-for-core' is a batch that installed nothing because every update waits for the core; the
+    // console must not read it as a finished batch and report "0 updates installed".
+    if (operation.phase !== 'restart-required' && operation.phase !== 'held-for-core') {
       operation.phase = 'completed';
     }
     if (!operation.message) {

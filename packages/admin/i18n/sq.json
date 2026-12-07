@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Përditësoni fillimisht platformën",
-      "updatesWaitForCore": "{{count}} përditësime shtojcash kërkojnë platformën {{required}} ose më të re, ndërsa ky instalim punon me {{running}}: {{plugins}}. Përditësoni platformën te Cilësimet → Përditësimet, pastaj klikoni sërish Përditëso të gjitha.",
+      "updatesWaitForCore": "Këto përditësime shtojcash kërkojnë platformën {{required}} ose më të re, ndërsa ky instalim punon me {{running}}: {{plugins}}. Përditësoni platformën te Cilësimet → Përditësimet, pastaj klikoni sërish Përditëso të gjitha.",
       "someUpdatesInstalled": "U instaluan {{count}} përditësime dhe API punon sërish.",
       "someUpdatesFailed": "{{count}} përditësime dështuan"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Po rifreskohet regjistri i shtojcave për \"{{pluginSlug}}\"...",
       "activating": "Po aktivizohet \"{{pluginSlug}}\"...",
       "ready": "Shtojca \"{{pluginSlug}}\" është gati.",
-      "updatesHeldForCore": "{{count}} përditësime kërkojnë platformën {{required}} ose më të re; ky instalim punon me {{running}}."
+      "updatesHeldForCore": "Përditësimet e shtojcave presin platformën {{required}} ose më të re; ky instalim punon me {{running}}."
     },
     "versions": {
       "menu": "Versions…",

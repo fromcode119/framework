@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "L-ewwel aġġorna l-pjattaforma",
-      "updatesWaitForCore": "{{count}} aġġornament ta' plugins jeħtieġu l-pjattaforma {{required}} jew aktar ġdida, u din l-installazzjoni qed tħaddem {{running}}: {{plugins}}. Aġġorna l-pjattaforma f'Settings → Aġġornamenti, imbagħad erġa' kklikkja Aġġorna kollox.",
+      "updatesWaitForCore": "Dawn l-aġġornamenti tal-plugins jeħtieġu l-pjattaforma {{required}} jew aktar ġdida, u din l-installazzjoni qed tħaddem {{running}}: {{plugins}}. Aġġorna l-pjattaforma f'Settings → Aġġornamenti, imbagħad erġa' kklikkja Aġġorna kollox.",
       "someUpdatesInstalled": "Ġew installati {{count}} aġġornament u l-API reġgħet qed taħdem.",
       "someUpdatesFailed": "{{count}} aġġornament ma rnexxewx"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Qed jiġi aġġornat ir-reġistru tal-plugins għal \"{{pluginSlug}}\"...",
       "activating": "Qed jiġi attivat \"{{pluginSlug}}\"...",
       "ready": "Il-plugin \"{{pluginSlug}}\" lest.",
-      "updatesHeldForCore": "{{count}} aġġornament jeħtieġu l-pjattaforma {{required}} jew aktar ġdida; din l-installazzjoni qed tħaddem {{running}}."
+      "updatesHeldForCore": "L-aġġornamenti tal-plugins qed jistennew il-pjattaforma {{required}} jew aktar ġdida; din l-installazzjoni qed tħaddem {{running}}."
     },
     "versions": {
       "menu": "Versions…",

@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "עדכנו קודם את הפלטפורמה",
-      "updatesWaitForCore": "{{count}} עדכוני תוספים דורשים פלטפורמה {{required}} ומעלה, וההתקנה הזו מריצה {{running}}: {{plugins}}. עדכנו את הפלטפורמה בהגדרות ← עדכונים, ואז לחצו שוב על עדכון הכול.",
+      "updatesWaitForCore": "עדכוני התוספים האלה דורשים פלטפורמה {{required}} ומעלה, וההתקנה הזו מריצה {{running}}: {{plugins}}. עדכנו את הפלטפורמה בהגדרות ← עדכונים, ואז לחצו שוב על עדכון הכול.",
       "someUpdatesInstalled": "הותקנו {{count}} עדכונים וה-API פועל שוב.",
       "someUpdatesFailed": "{{count}} עדכונים נכשלו"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "מרענן את רישום התוספים עבור \"{{pluginSlug}}\"...",
       "activating": "מפעיל את \"{{pluginSlug}}\"...",
       "ready": "התוסף \"{{pluginSlug}}\" מוכן.",
-      "updatesHeldForCore": "{{count}} עדכונים דורשים פלטפורמה {{required}} ומעלה; ההתקנה הזו מריצה {{running}}."
+      "updatesHeldForCore": "עדכוני תוספים ממתינים לפלטפורמה {{required}} ומעלה; ההתקנה הזו מריצה {{running}}."
     },
     "versions": {
       "menu": "Versions…",

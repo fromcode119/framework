@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Uppdatera plattformen först",
-      "updatesWaitForCore": "{{count}} tilläggsuppdateringar kräver plattform {{required}} eller senare, och den här installationen kör {{running}}: {{plugins}}. Uppdatera plattformen under Inställningar → Uppdateringar och klicka sedan på Uppdatera alla igen.",
+      "updatesWaitForCore": "De här tilläggsuppdateringarna kräver plattform {{required}} eller senare, och den här installationen kör {{running}}: {{plugins}}. Uppdatera plattformen under Inställningar → Uppdateringar och klicka sedan på Uppdatera alla igen.",
       "someUpdatesInstalled": "{{count}} uppdatering(ar) installerade och API:t är igång igen.",
       "someUpdatesFailed": "{{count}} uppdatering(ar) misslyckades"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Uppdaterar tilläggsregistret för \"{{pluginSlug}}\"...",
       "activating": "Aktiverar \"{{pluginSlug}}\"...",
       "ready": "Tillägget \"{{pluginSlug}}\" är klart.",
-      "updatesHeldForCore": "{{count}} uppdatering(ar) kräver plattform {{required}} eller senare; den här installationen kör {{running}}."
+      "updatesHeldForCore": "Tilläggsuppdateringar väntar på plattform {{required}} eller senare; den här installationen kör {{running}}."
     },
     "versions": {
       "menu": "Versions…",

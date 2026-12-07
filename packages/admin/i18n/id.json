@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Perbarui platform terlebih dahulu",
-      "updatesWaitForCore": "{{count}} pembaruan plugin memerlukan platform {{required}} atau lebih baru, sedangkan instalasi ini menjalankan {{running}}: {{plugins}}. Perbarui platform di Pengaturan → Pembaruan, lalu klik Perbarui semua lagi.",
+      "updatesWaitForCore": "Pembaruan plugin ini memerlukan platform {{required}} atau lebih baru, sedangkan instalasi ini menjalankan {{running}}: {{plugins}}. Perbarui platform di Pengaturan → Pembaruan, lalu klik Perbarui semua lagi.",
       "someUpdatesInstalled": "{{count}} pembaruan terpasang dan API berjalan kembali.",
       "someUpdatesFailed": "{{count}} pembaruan gagal"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Menyegarkan registri plugin untuk \"{{pluginSlug}}\"...",
       "activating": "Mengaktifkan \"{{pluginSlug}}\"...",
       "ready": "Plugin \"{{pluginSlug}}\" siap digunakan.",
-      "updatesHeldForCore": "{{count}} pembaruan memerlukan platform {{required}} atau lebih baru; instalasi ini menjalankan {{running}}."
+      "updatesHeldForCore": "Pembaruan plugin menunggu platform {{required}} atau lebih baru; instalasi ini menjalankan {{running}}."
     },
     "versions": {
       "menu": "Versions…",

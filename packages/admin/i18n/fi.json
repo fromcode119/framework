@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Päivitä ensin alusta",
-      "updatesWaitForCore": "{{count}} lisäosapäivitystä vaatii alustan {{required}} tai uudemman, ja tämä asennus käyttää versiota {{running}}: {{plugins}}. Päivitä alusta kohdassa Asetukset → Päivitykset ja napsauta sitten uudelleen Päivitä kaikki.",
+      "updatesWaitForCore": "Nämä lisäosapäivitykset vaativat alustan {{required}} tai uudemman, ja tämä asennus käyttää versiota {{running}}: {{plugins}}. Päivitä alusta kohdassa Asetukset → Päivitykset ja napsauta sitten uudelleen Päivitä kaikki.",
       "someUpdatesInstalled": "{{count}} päivitystä asennettu ja API toimii taas.",
       "someUpdatesFailed": "{{count}} päivitystä epäonnistui"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Päivitetään lisäosarekisteriä lisäosalle \"{{pluginSlug}}\"...",
       "activating": "Otetaan käyttöön \"{{pluginSlug}}\"...",
       "ready": "Lisäosa \"{{pluginSlug}}\" on valmis.",
-      "updatesHeldForCore": "{{count}} päivitystä vaatii alustan {{required}} tai uudemman; tämä asennus käyttää versiota {{running}}."
+      "updatesHeldForCore": "Lisäosapäivitykset odottavat alustaa {{required}} tai uudempaa; tämä asennus käyttää versiota {{running}}."
     },
     "versions": {
       "menu": "Versions…",

@@ -1596,7 +1596,7 @@
       "updatesWaitingMany": "{{count}} new plugin versions wait for your approval of what they ask for. The current versions keep running until you approve them.",
       "reviewWaitingUpdates": "Review",
       "updateTheCoreFirst": "Nuashonraigh an t-ardán ar dtús",
-      "updatesWaitForCore": "Teastaíonn ardán {{required}} nó níos nuaí ó {{count}} nuashonrú breiseán, agus tá {{running}} ar an suiteáil seo: {{plugins}}. Nuashonraigh an t-ardán i Socruithe → Nuashonruithe, ansin cliceáil Nuashonraigh gach rud arís.",
+      "updatesWaitForCore": "Teastaíonn ardán {{required}} nó níos nuaí ó na nuashonruithe breiseán seo, agus tá {{running}} ar an suiteáil seo: {{plugins}}. Nuashonraigh an t-ardán i Socruithe → Nuashonruithe, ansin cliceáil Nuashonraigh gach rud arís.",
       "someUpdatesInstalled": "Suiteáladh {{count}} nuashonrú agus tá an API ag obair arís.",
       "someUpdatesFailed": "Theip ar {{count}} nuashonrú"
     },
@@ -1817,7 +1817,7 @@
       "refreshingRegistry": "Clárlann na mbreiseán á hathnuachan do \"{{pluginSlug}}\"...",
       "activating": "\"{{pluginSlug}}\" á ghníomhachtú...",
       "ready": "Tá an breiseán \"{{pluginSlug}}\" réidh.",
-      "updatesHeldForCore": "Teastaíonn ardán {{required}} nó níos nuaí ó {{count}} nuashonrú; tá {{running}} ar an suiteáil seo."
+      "updatesHeldForCore": "Tá nuashonruithe breiseán ag fanacht ar ardán {{required}} nó níos nuaí; tá {{running}} ar an suiteáil seo."
     },
     "versions": {
       "menu": "Versions…",
