@@ -105,16 +105,6 @@ export class DynamicPageResolver {
     return FrontendLocaleService.resolveLocale(searchParams, pathLocale, strategy);
   }
 
-  static async resolveDoc(
-    slug: string,
-    searchParams: Record<string, string | string[] | undefined> | undefined,
-    localeOverride: string | undefined,
-    strategy: LocaleUrlStrategy,
-  ): Promise<any | null> {
-    const result = await DynamicPageResolver.resolveDocResult(slug, searchParams, localeOverride, strategy);
-    return result?.doc || null;
-  }
-
   static async resolveDocResult(
     slug: string,
     searchParams: Record<string, string | string[] | undefined> | undefined,
@@ -213,22 +203,6 @@ export class DynamicPageResolver {
     if (!base || !cleanSlug.startsWith(`${base}/`)) return null;
     const account = await DynamicPageResolver.resolveDocResult(base, searchParams, localeOverride, strategy);
     return account?.doc ? { ...account, canonicalPath: '' } : account;
-  }
-
-  static async resolveBySlug(
-    slug: string,
-    locale: string,
-    fallbackLocale: string,
-    searchParams?: Record<string, string | string[] | undefined>,
-  ): Promise<any | null> {
-    const query = new URLSearchParams();
-    query.set('slug', slug);
-    if (locale) query.set('locale', locale);
-    if (fallbackLocale) query.set('fallback_locale', fallbackLocale);
-    if (QueryParamUtils.isPreviewMode(searchParams)) query.set('preview', '1');
-
-    const result = await DynamicPageResolver.resolveFetchCache(query.toString());
-    return ResolvedContentShape.normalize((result?.doc as Record<string, unknown> | null) || null);
   }
 
   static async resolveBySlugResult(
