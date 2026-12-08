@@ -40,11 +40,9 @@ export class ApiBootstrapService {
     // restart never invalidates the sessions or the stored credentials of the previous one.
     const secrets = BootstrapSecretsService.ensure();
     if (secrets.generated.length) {
-      this.logger.info(
-        `Generated ${secrets.generated.join(', ')} into ${secrets.file}. `
-        + 'Keep that file: it signs sessions and decrypts stored credentials.',
-      );
+      this.logger.info(`Generated ${secrets.generated.join(', ')} into ${secrets.file}. Keep that file: it signs sessions and decrypts stored credentials.`);
     }
+    for (const warning of secrets.warnings) this.logger.warn(warning);
 
     ApiBootstrapService.assertProductionSecret('JWT_SECRET', process.env.JWT_SECRET);
     if (process.env.NODE_ENV === 'production') {

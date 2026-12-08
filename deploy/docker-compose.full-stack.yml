@@ -245,8 +245,8 @@ services:
       - INTEGRATION_SECRET_MASK=${INTEGRATION_SECRET_MASK:-__FROMCODE_SAVED_SECRET__}
       # Shared secret the api presents when it calls the admin or frontend directly (Settings ->
       # Infrastructure restart buttons). Server-to-server only, never a browser credential. Set it in
-      # the deployment environment; the SAME value reaches all three services from there. Unset means those
-      # endpoints reject every call, and the admin shows those buttons as unavailable.
+      # the deployment environment; the SAME value reaches all three services from there. Unset, the api
+      # generates one and shares it, alone, in data/internal, which the admin and frontend mount read-only.
       - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET:-}
       # Where the api reaches the other two apps from inside this stack. Compose service names, the
       # same mechanism `INTERNAL_API_URL=http://api:3000` already relies on for admin -> api below, so
@@ -465,8 +465,8 @@ services:
       - INTERNAL_API_URL=${INTERNAL_API_URL:-http://api:3000}
       # Shared secret the api presents when it calls the admin or frontend directly (Settings ->
       # Infrastructure restart buttons). Server-to-server only, never a browser credential. Set it in
-      # the deployment environment; the SAME value reaches all three services from there. Unset means those
-      # endpoints reject every call, and the admin shows those buttons as unavailable.
+      # the deployment environment; the SAME value reaches all three services from there. Unset, the api
+      # generates one and shares it, alone, in data/internal, which the admin and frontend mount read-only.
       - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET:-}
       # The admin renders appearance bundles, so it reads the same root the api installs them into.
       - APPEARANCE_DIR=/app/appearance
@@ -476,6 +476,11 @@ services:
       - api
     volumes:
       - ../appearance:/app/appearance
+      # Read-only, and ONLY `data/internal`: the one file in it is the internal service secret the api
+      # generated when INTERNAL_SERVICE_SECRET is unset. Never the whole `data/` — it holds the database
+      # connection file and every other secret. Without this the admin held no secret and refused every
+      # internal call the api made to it (the restart button) with a 403.
+      - ../data/internal:/app/data/internal:ro
     networks:
       - framework
       - proxy
@@ -517,8 +522,8 @@ services:
       - INTERNAL_API_URL=${INTERNAL_API_URL:-http://api:3000}
       # Shared secret the api presents when it calls the admin or frontend directly (Settings ->
       # Infrastructure restart buttons). Server-to-server only, never a browser credential. Set it in
-      # the deployment environment; the SAME value reaches all three services from there. Unset means those
-      # endpoints reject every call, and the admin shows those buttons as unavailable.
+      # the deployment environment; the SAME value reaches all three services from there. Unset, the api
+      # generates one and shares it, alone, in data/internal, which the admin and frontend mount read-only.
       - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET:-}
       # The frontend SERVER-RENDERS the active theme and the plugins' storefront surfaces, so it reads
       # the same two extension roots the api installs into — the same paths, under the same two names.
@@ -542,6 +547,11 @@ services:
       # Read-only: the api owns installing and updating extensions; this app only renders from them.
       - ../themes:/app/themes:ro
       - ../plugins:/app/plugins:ro
+      # Read-only, and ONLY `data/internal`: the one file in it is the internal service secret the api
+      # generated when INTERNAL_SERVICE_SECRET is unset. Never the whole `data/` — it holds the database
+      # connection file and every other secret. Without this the storefront held no secret and refused
+      # every internal call the api made to it (server-rendering report, restart button) with a 403.
+      - ../data/internal:/app/data/internal:ro
     networks:
       - framework
       - proxy

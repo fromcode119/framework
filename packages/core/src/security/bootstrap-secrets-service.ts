@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { ProjectPaths } from '@core/config/paths';
+import { InternalServiceSecretFile } from '@core/security/internal-service-secret-file';
 
 /**
  * The secrets a deployment needs before it can start, generated once if nobody supplied them.
@@ -30,6 +31,7 @@ export class BootstrapSecretsService {
 
   private static readonly KEYS = ['JWT_SECRET', 'INTEGRATION_SECRET_KEY', 'INTERNAL_SERVICE_SECRET'] as const;
   private static readonly FILE_NAME = 'secrets.json';
+  private static readonly INTERNAL_KEY = 'INTERNAL_SERVICE_SECRET';
   /** 64 hex characters — comfortably past the 32-character minimum production already enforces. */
   private static readonly BYTES = 32;
 
@@ -42,10 +44,12 @@ export class BootstrapSecretsService {
    * `directory` defaults to the deployment's data directory and exists so a caller — a test — can
    * point it somewhere else without an environment variable being invented for the purpose.
    */
-  static ensure(directory: string = ProjectPaths.getDataDir()): { generated: string[]; file: string } {
+  static ensure(directory: string = ProjectPaths.getDataDir()): { generated: string[]; file: string; warnings: string[] } {
     const file = path.join(directory, BootstrapSecretsService.FILE_NAME);
     const stored = BootstrapSecretsService.read(file);
     const generated: string[] = [];
+    // Read before the loop below puts a stored or generated value into the environment.
+    const internalFromEnvironment = BootstrapSecretsService.suppliedByEnvironment(BootstrapSecretsService.INTERNAL_KEY);
 
     for (const key of BootstrapSecretsService.KEYS) {
       if (BootstrapSecretsService.suppliedByEnvironment(key)) continue;
@@ -63,7 +67,23 @@ export class BootstrapSecretsService {
     }
 
     if (generated.length) BootstrapSecretsService.write(file, stored);
-    return { generated, file };
+    const warnings = internalFromEnvironment ? [] : BootstrapSecretsService.shareInternalSecret(directory);
+    return { generated, file, warnings };
+  }
+
+  /**
+   * Put a GENERATED internal secret where the admin and storefront can read it — on its own, never
+   * `secrets.json` (see {@link InternalServiceSecretFile}). An environment value is left alone: the
+   * deployment already hands it to every service. A failure does not stop the api; it is returned so
+   * the boot log says why those two apps will report the secret as unavailable.
+   */
+  private static shareInternalSecret(directory: string): string[] {
+    try {
+      InternalServiceSecretFile.write(directory, String(process.env[BootstrapSecretsService.INTERNAL_KEY] || '').trim());
+      return [];
+    } catch (error) {
+      return [`Could not write ${InternalServiceSecretFile.pathIn(directory)}: ${(error as Error)?.message || error}. The admin and frontend cannot verify the api's internal calls until it exists.`];
+    }
   }
 
   /**
