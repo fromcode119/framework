@@ -9,6 +9,8 @@ import { DataTable } from '@/components/ui/view/data-table.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { AdminServices } from '@/lib/admin-services';
+import { DateService } from '@/lib/services/date-service';
 
 /**
  * Apps a person let in through the consent page, one row per app per person per site: the name the
@@ -31,6 +33,10 @@ export class McpConnectedAppsTable extends AdminComponent {
     );
   }
 
+  private get dates(): DateService {
+    return AdminServices.getInstance().date;
+  }
+
   private get columns(): any[] {
     return [
       { header: AdminI18n.t('settings.integrations.connectedApp'), id: 'app', accessor: (app: IMcpToken) => this.appCell(app) },
@@ -39,8 +45,8 @@ export class McpConnectedAppsTable extends AdminComponent {
         header: AdminI18n.t('settings.integrations.connectedAppAccess'), id: 'scopes', className: 'fc-dt-fill fc-dt-wrap',
         accessor: (app: IMcpToken) => <span className="fc-chip-row fc-chip-row--cell">{app.scopes.map((scope) => <Badge key={scope} variant={BadgeVariant.GRAY}>{scope}</Badge>)}</span>,
       },
-      { header: AdminI18n.t('settings.integrations.connectedAppApproved'), id: 'created', accessor: (app: IMcpToken) => app.createdAt || '—' },
-      { header: AdminI18n.t('settings.integrations.lastUsed'), id: 'lastUsed', accessor: (app: IMcpToken) => app.lastUsedAt || AdminI18n.t('settings.integrations.never') },
+      { header: AdminI18n.t('settings.integrations.connectedAppApproved'), id: 'created', accessor: (app: IMcpToken) => this.dates.formatDateTime(app.createdAt) || '—' },
+      { header: AdminI18n.t('settings.integrations.lastUsed'), id: 'lastUsed', accessor: (app: IMcpToken) => this.dates.formatDateTime(app.lastUsedAt) || AdminI18n.t('settings.integrations.never') },
     ];
   }
 

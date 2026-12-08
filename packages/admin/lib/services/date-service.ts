@@ -52,6 +52,15 @@ export class DateService extends BaseService {
   }
 
   /**
+   * A moment as the console's language writes it, short date and time ('08.12.26 г., 18:15'), or '' when
+   * there is none — the form the settings tables use for when something happened.
+   */
+  formatDateTime(value: unknown): string {
+    const date = this.parseDate(value);
+    return date ? date.toLocaleString(AdminI18n.locale, { dateStyle: 'short', timeStyle: 'short' }) : '';
+  }
+
+  /**
    * Returns true if the given date is in the past.
    */
   isExpired(value: unknown): boolean {
