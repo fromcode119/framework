@@ -38,6 +38,7 @@ describe('ThemeWorldBuilder — a world holds only the site\'s plugins', () => {
     vi.spyOn(ThemeServerRegistry, 'install').mockImplementation(() => undefined);
     vi.spyOn(ThemeServerRegistry, 'beginGeneration').mockReturnValue({
       payloadFor: () => ({}),
+      enter: () => undefined,
       warmOverrides: async () => undefined,
     } as never);
     vi.spyOn(ThemeServerRegistry, 'publishGeneration').mockImplementation(() => undefined);

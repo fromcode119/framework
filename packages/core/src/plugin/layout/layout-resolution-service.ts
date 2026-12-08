@@ -10,6 +10,7 @@ import { IRegisteredThemeLayoutReplacementDefinition } from '@core/layout/interf
 import { IResolvedLayout } from '@core/layout/interfaces/resolved-layout.interface';
 import { ThemeLayoutOverrideRegistryService } from '@core/theme/theme-layout-override-registry-service';
 import { PluginLayoutRegistryService } from '@core/plugin/layout/plugin-layout-registry-service';
+import { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 
 export class LayoutResolutionService {
   constructor(
@@ -28,6 +29,7 @@ export class LayoutResolutionService {
   ): IResolvedLayout {
     const normalizedTargetKind = this.normalizeTargetKind(targetKind);
     const normalizedTargetKey = this.normalizeRequiredString(targetKey, 'targetKey');
+    RenderRegistrationTrace.needed(RenderRegistrationTrace.DESIGN, RenderRegistrationTrace.designKey(normalizedTargetKind.value, normalizedTargetKey));
     const pluginEntry = this.getPluginEntry(normalizedTargetKind, normalizedTargetKey);
     const themeDisables = this.getThemeDisables(normalizedTargetKind, normalizedTargetKey, activeThemeSlug);
     const themeReplacements = this.getThemeReplacements(normalizedTargetKind, normalizedTargetKey, activeThemeSlug);

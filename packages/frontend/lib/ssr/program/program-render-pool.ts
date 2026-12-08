@@ -6,6 +6,8 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
 import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
+import { ThemeRenderProbe } from '@/lib/ssr/host/theme-render-probe';
+import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 
 /**
  * The resident native program hosts, one per generation, least-recently-used above the operator's cap:
@@ -67,7 +69,13 @@ export class ProgramRenderPool {
   }
 
   private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }): Promise<ProgramRenderHost | null> {
-    const program = await ProgramTranslation.programFor(args.generation, args.frontendDir, ThemeWorldBuilder.pluginsWithServerBundle());
+    const { generation, settings, frontendDir } = args;
+    // What each plugin provides, written into the program so it loads a plugin when a page needs it. Asked for
+    // only when the program is translated; the native world bakes no URL, so the api base is not needed.
+    const provisions = () => ThemeRenderProbe.provisionsFor(generation, settings, frontendDir, {
+      config: args.request.config, publicApiBaseUrl: '', themesDir: ThemeSsrRuntime.themesDir(), pluginsDir: ThemeSsrRuntime.pluginsDir(), frontendDir,
+    });
+    const program = await ProgramTranslation.programFor(generation, frontendDir, ThemeWorldBuilder.pluginsWithServerBundle(), provisions);
     if (!program) return null;
     if (args.refuseProblems && ProgramTranslation.problemsOf(args.generation)?.length) return null;
     const host = new ProgramRenderHost(args.generation, args.settings, args.frontendDir);

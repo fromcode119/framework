@@ -6,6 +6,7 @@ import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
+import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
 import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world-imports.interface';
 
@@ -19,13 +20,15 @@ import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world
  */
 export class ProgramWorld {
   private static runtime: ThemeSsrRuntime | null = null;
+  private static plugins: ThemeWorldPlugins | null = null;
   private static signature = '';
   private static themeSlug = '';
 
   static async render(request: IThemeRenderRequest, imports: IProgramWorldImports): Promise<unknown> {
     if (!ProgramWorld.runtime) await ProgramWorld.boot(request.config, imports);
-    const markup = ThemeWorldRenderer.render({
+    const markup = await ThemeWorldRenderer.renderOnDemand({
       runtime: ProgramWorld.runtime!,
+      plugins: ProgramWorld.plugins!,
       signature: ProgramWorld.signature,
       themeSlug: ProgramWorld.themeSlug,
       ...request,
@@ -40,11 +43,19 @@ export class ProgramWorld {
     const state = ThemeServerRegistry.beginGeneration();
     await imports.theme();
     if (!state.payloadFor(themeSlug)) throw new Error(`theme ${themeSlug} registered no layouts`);
-    // One after another, in the order the generation lists them, so registration order is the same each time.
-    for (const [slug, plugin] of Object.entries(imports.plugins)) {
-      if (pluginSlugs.has(slug)) await plugin.load();
-    }
-    await state.warmOverrides((component: unknown) => runtime.wrapOverride(component));
+    // One after another, in the order the generation lists them, so each registration is placed by its plugin's
+    // rank; the plugins a page needs later load then, into the same places (`ThemeWorldPlugins`).
+    const wrap = (component: unknown) => runtime.wrapOverride(component);
+    const plugins = new ThemeWorldPlugins(
+      signature,
+      Object.keys(imports.plugins).filter((slug) => pluginSlugs.has(slug)),
+      imports.provisions ?? null,
+      (slug) => imports.plugins[slug].load(),
+      wrap,
+    );
+    await plugins.boot(state);
+    await state.warmOverrides(wrap);
+    ProgramWorld.plugins = plugins;
     ThemeServerRegistry.publishGeneration(signature, state);
     ProgramWorld.runtime = runtime;
     ProgramWorld.signature = signature;

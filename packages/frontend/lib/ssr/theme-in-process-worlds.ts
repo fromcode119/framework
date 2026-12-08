@@ -1,7 +1,7 @@
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
+import { IThemeWorld } from '@/lib/ssr/interfaces/theme-world.interface';
 
 /**
  * Worlds built INSIDE the storefront process — the fallback when no theme render host can be started
@@ -14,7 +14,7 @@ import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
  * share one entry, so residency is bounded by distinct signatures.
  */
 export class ThemeInProcessWorlds {
-  private static generations = new Map<string, Promise<ThemeSsrRuntime | null>>();
+  private static generations = new Map<string, Promise<IThemeWorld | null>>();
 
   /** Signatures in least-recently-used order (front = oldest), for eviction above the cap. */
   private static recency: string[] = [];
@@ -27,7 +27,11 @@ export class ThemeInProcessWorlds {
    */
   private static buildQueue: Promise<unknown> = Promise.resolve();
 
-  static boot(generation: ThemeSsrGeneration, cap: number, publicApiBaseUrl: string): Promise<ThemeSsrRuntime | null> {
+  /**
+   * Built with every plugin of the site loaded: there is no render host to find out what each plugin
+   * provides (`ThemeWorldBuilder.probe`) without loading it into this process for good.
+   */
+  static boot(generation: ThemeSsrGeneration, cap: number, publicApiBaseUrl: string): Promise<IThemeWorld | null> {
     const key = generation.signature;
     ThemeInProcessWorlds.touch(key);
     const existing = ThemeInProcessWorlds.generations.get(key);
@@ -36,10 +40,10 @@ export class ThemeInProcessWorlds {
     // Registered synchronously, before the first await, so concurrent requests for the same signature
     // share one build — and queued behind any build in progress, because the staging state is single.
     const build = ThemeInProcessWorlds.buildQueue.then(async () => {
-      const runtime = await ThemeWorldBuilder.build(generation, publicApiBaseUrl);
+      const world = await ThemeWorldBuilder.build(generation, publicApiBaseUrl);
       // Forget a failed build so the next request for this signature retries rather than caching null.
-      if (!runtime) ThemeInProcessWorlds.generations.delete(key);
-      return runtime;
+      if (!world) ThemeInProcessWorlds.generations.delete(key);
+      return world;
     });
     ThemeInProcessWorlds.buildQueue = build.catch(() => undefined);
     ThemeInProcessWorlds.generations.set(key, build);

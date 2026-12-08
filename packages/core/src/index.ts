@@ -114,6 +114,7 @@ export { RuntimeImportMapReadiness } from '@core/runtime-import-map-readiness';
 export { RouteConstants } from '@core/constants/route.constants';
 export { AccountRouteUtils } from '@core/utils/account-route-utils';
 export { RenderLocationUtils } from '@core/utils/render-location-utils';
+export { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 export { PagePrefetch } from '@core/page-prefetch';
 export { PublicListing } from '@core/public-listing/public-listing';
 export { PublicRouteConstants } from '@core/constants/public-route.constants';

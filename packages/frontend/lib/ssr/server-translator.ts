@@ -25,6 +25,11 @@ export class ServerTranslator {
     registeredByLocale: Record<string, Record<string, unknown>>,
     locale: string,
     themeByLocale: Record<string, Record<string, unknown>> = {},
+    /**
+     * Told every key path the render reads, objects included (`''` when the whole dictionary is
+     * enumerated), so a world that has not loaded every plugin can load the one whose copy was asked for.
+     */
+    private readonly onRead: ((path: string) => void) | null = null,
   ) {
     this.dictionary = FrontendI18nService.resolveEffective(
       serverTranslations,
@@ -47,6 +52,7 @@ export class ServerTranslator {
 
   @bound translate(key: string, params: Record<string, unknown> = {}, defaultValue?: string): string {
     this.read.add(String(key || ''));
+    this.onRead?.(String(key || ''));
     return FrontendI18nService.translate(this.dictionary, key, params, defaultValue);
   }
 
@@ -63,6 +69,7 @@ export class ServerTranslator {
       get(target, property, receiver) {
         const value = Reflect.get(target, property, receiver);
         if (typeof property !== 'string') return value;
+        translator.onRead?.(child(property));
         if (value && typeof value === 'object' && !Array.isArray(value)) {
           if (!nested.has(property)) nested.set(property, translator.track(value as Record<string, unknown>, child(property)));
           return nested.get(property);
@@ -71,6 +78,7 @@ export class ServerTranslator {
         return value;
       },
       ownKeys(target) {
+        translator.onRead?.(path);
         if (path) read.add(path);
         else Object.keys(target).forEach((key) => read.add(key));
         return Reflect.ownKeys(target);

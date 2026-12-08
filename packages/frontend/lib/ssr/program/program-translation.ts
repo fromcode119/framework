@@ -7,6 +7,7 @@ import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ProgramProblems } from '@/lib/ssr/program/program-problems';
 import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
+import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
 
 /**
  * Translates one generation's theme and plugin server bundles into the program the native renderer runs.
@@ -32,14 +33,19 @@ export class ProgramTranslation {
   }
 
   /** The program file of the generation, translated now unless an earlier translation left it. Null when it failed. */
-  static programFor(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[]): Promise<string | null> {
+  static programFor(
+    generation: ThemeSsrGeneration,
+    frontendDir: string,
+    pluginsWithBundles: string[],
+    provisions: () => Promise<IPluginProvisions | null> = () => Promise.resolve(null),
+  ): Promise<string | null> {
     const root = ProgramTranslation.ownedRoot();
     if (!root) return Promise.resolve(null);
     const dir = path.join(root, generation.token);
     const program = path.join(dir, 'program.json');
     // A program kept from before its problems were written beside it is translated again, so it has a list.
     if (existsSync(program) && ProgramProblems.read(dir)) return Promise.resolve(program);
-    const run = ProgramTranslation.queue.then(() => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir));
+    const run = ProgramTranslation.queue.then(async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
     ProgramTranslation.queue = run.catch(() => null);
     return run;
   }
@@ -53,7 +59,11 @@ export class ProgramTranslation {
     return root ? ProgramProblems.read(path.join(root, generation.token)) : null;
   }
 
-  private static async translate(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[], dir: string): Promise<string | null> {
+  /**
+   * `provisions` (what each plugin provides) is written into the program, which then loads a plugin when a page
+   * needs it; without it the program loads every plugin with its world.
+   */
+  private static async translate(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[], dir: string, provisions: IPluginProvisions | null): Promise<string | null> {
     // Written beside the final place and moved there whole, so a half-written program is never loaded.
     const work = `${dir}.${process.pid}.work`;
     rmSync(work, { recursive: true, force: true });
@@ -65,6 +75,7 @@ export class ProgramTranslation {
       '  plugins: {',
       ...plugins.map((slug) => `    ${JSON.stringify(slug)}: { load: () => import(${JSON.stringify(ThemeSsrBundles.pluginEntry(slug))}) },`),
       '  },',
+      `  provisions: ${JSON.stringify(provisions)},`,
     ];
     writeFileSync(path.join(work, 'entry.ts'), [
       `import { ProgramWorld } from '${ProgramTranslation.WORLD}';`,

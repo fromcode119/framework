@@ -11,6 +11,7 @@ import { IThemeRenderWireRequest } from '@/lib/ssr/host/interfaces/theme-render-
 import { PayloadFingerprint } from '@/lib/payload-fingerprint';
 import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
+import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
 
 /**
  * One server-render world in its own process (T5b).
@@ -59,13 +60,42 @@ export class ThemeRenderHost {
     const label = `render-host:${this.generation.themeSlug}`;
     const uid = ThemeRenderIdentities.uidFor(this.generation.signature);
     const identity = { uid, gid: uid };
-    const guest = await launcher.launch({
-      id: `theme-${this.generation.token}`,
+    await this.launch(`theme-${this.generation.token}`, uid, label);
+    const result = await this.channel!.request<{ ready: boolean }>('boot', boot, ThemeRenderHost.BOOT_TIMEOUT_MS);
+    if (!result?.ready) {
+      this.stop();
+      return false;
+    }
+    this.alive = true;
+    const who = launcher.isolatesIdentity ? `, uid ${identity.uid}` : '';
+    console.info(`[${label}] process ${this.guest?.pid} serves ${this.generation.signature} (heap ${this.settings.memoryMb} MB, deadline ${this.settings.timeoutMs} ms${who})`);
+    return true;
+  }
+
+  /**
+   * What each of the generation's plugins provides (`ThemeWorldBuilder.probe`), from a process started for
+   * this alone — as its own user, like any render host, since it runs every plugin's bundle — and stopped
+   * once it answers, so the bundles it loaded are resident nowhere. Null when it could not answer.
+   */
+  async probe(boot: IThemeRenderBoot): Promise<IPluginProvisions | null> {
+    const identity = `probe:${this.generation.signature}`;
+    try {
+      await this.launch(`probe-${this.generation.token}`, ThemeRenderIdentities.uidFor(identity), `render-probe:${this.generation.themeSlug}`);
+      return await this.channel!.request<IPluginProvisions | null>('probe', boot, ThemeRenderHost.BOOT_TIMEOUT_MS);
+    } finally {
+      this.stop();
+      ThemeRenderIdentities.release(identity);
+    }
+  }
+
+  private async launch(id: string, uid: number, label: string): Promise<void> {
+    const guest = await GuestProcessLaunchers.current().launch({
+      id,
       entryPath: path.join(this.frontendDir, ThemeRenderHost.GUEST_MAIN),
       args: [],
       cwd: this.frontendDir,
       execArgv: [...ThemeRenderHost.LEAN_ARGS, `--max-old-space-size=${this.settings.memoryMb}`],
-      identity,
+      identity: { uid, gid: uid },
       writableDirs: [],
     });
     this.guest = guest;
@@ -77,16 +107,6 @@ export class ThemeRenderHost {
       this.channel?.close(new Error(`render host exited (${signal ?? code})`));
       console.warn(`[${label}] process ${guest.pid} exited (${signal ?? code}); the next request starts a new one.`);
     });
-
-    const result = await this.channel.request<{ ready: boolean }>('boot', boot, ThemeRenderHost.BOOT_TIMEOUT_MS);
-    if (!result?.ready) {
-      this.stop();
-      return false;
-    }
-    this.alive = true;
-    const who = launcher.isolatesIdentity ? `, uid ${identity.uid}` : '';
-    console.info(`[${label}] process ${guest.pid} serves ${this.generation.signature} (heap ${this.settings.memoryMb} MB, deadline ${this.settings.timeoutMs} ms${who})`);
-    return true;
   }
 
   /** One page. A render that misses the deadline kills the process: a hung theme must not hold a request open. */

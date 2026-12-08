@@ -1,5 +1,6 @@
 import { ThemeRenderHost } from '@/lib/ssr/host/theme-render-host';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
+import { ThemeRenderProbe } from '@/lib/ssr/host/theme-render-probe';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
@@ -114,7 +115,8 @@ export class ThemeRenderHostPool {
   private static async start(generation: ThemeSsrGeneration, settings: ThemeRenderSettings, frontendDir: string, boot: IThemeRenderBoot): Promise<ThemeRenderHost | null> {
     const host = new ThemeRenderHost(generation, settings, frontendDir);
     try {
-      if (await host.start(boot)) return host;
+      const provisions = await ThemeRenderProbe.provisionsFor(generation, settings, frontendDir, boot);
+      if (await host.start({ ...boot, provisions })) return host;
     } catch (error) {
       console.warn(`[frontend] render host for ${generation.signature} could not start: ${error instanceof Error ? error.message : String(error)}`);
       host.stop();

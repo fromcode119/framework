@@ -14,13 +14,35 @@ export class ServerSlotEntry {
 
   readonly priority: number;
 
+  /**
+   * Where the registration sits in the generation's load order: the bundle's rank (the theme 0, each plugin
+   * its place in the generation's plugin order) and the registration's sequence within the process. Ties
+   * in priority are broken by these, never by WHEN the bundle happened to load, so a plugin loaded on demand
+   * lands exactly where loading every plugin up front put it. See `ThemeServerRegistryState.enter`.
+   */
+  readonly rank: number;
+
+  readonly sequence: number;
+
   private readonly loader: unknown;
 
-  constructor(component: unknown, pluginSlug?: string, priority?: number, loader?: unknown) {
+  constructor(component: unknown, pluginSlug?: string, priority?: number, loader?: unknown, rank = 0, sequence = 0) {
     this.component = component;
     this.pluginSlug = String(pluginSlug || 'unknown');
     this.priority = Number(priority) || 0;
     this.loader = loader;
+    this.rank = rank;
+    this.sequence = sequence;
+  }
+
+  /** This registration placed at `rank` / `sequence` in its generation. */
+  placed(rank: number, sequence: number): ServerSlotEntry {
+    return new ServerSlotEntry(this.component, this.pluginSlug, this.priority, this.loader, rank, sequence);
+  }
+
+  /** Whether this registration comes before `other` among equal priorities. */
+  precedes(other: ServerSlotEntry): boolean {
+    return this.rank !== other.rank ? this.rank < other.rank : this.sequence < other.sequence;
   }
 
   /**
@@ -52,7 +74,7 @@ export class ServerSlotEntry {
       const loaded = await (this.loader as () => Promise<{ default?: unknown }>)();
       const component = loaded?.default;
       if (!component) return this;
-      return new ServerSlotEntry(wrap(component), this.pluginSlug, this.priority);
+      return new ServerSlotEntry(wrap(component), this.pluginSlug, this.priority, undefined, this.rank, this.sequence);
     } catch {
       return this;
     }
