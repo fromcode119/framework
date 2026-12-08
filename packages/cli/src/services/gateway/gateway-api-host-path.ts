@@ -15,7 +15,10 @@ import { ApiPathUtils, ApiVersionUtils, ExtensionShortPaths, GatewayTarget, Requ
  *
  * An api host the operator bound to ONE extension (Sites -> site -> "What each host serves") answers
  * that extension at its root: `api.product.com/tasks/1` reaches the api as `/api/plugins/<slug>/tasks/1`.
- * The paths that already name the api still pass unchanged, so `api.product.com/api/...` keeps working.
+ * The paths that already name the api still pass unchanged, so `api.product.com/api/...` keeps working,
+ * and so does every OTHER extension's address under `/plugins/<slug>/` (`api.product.com/plugins/y/webhooks/z`
+ * is the api's `/api/plugins/y/webhooks/z`, exactly as on an unbound api host): binding one extension to the
+ * root must not take the api host away from the rest, such as a payment provider's notifications.
  *
  * On ANY routed host, a short address an extension claims (`/r/<code>`, see ExtensionShortPaths) becomes
  * that extension's own api path, which every host hands to the api — with the Host unchanged, so the api
@@ -29,8 +32,13 @@ export class GatewayApiHostPath {
     const route = map.resolve(host);
     if (route?.target.value !== GatewayTarget.API.value) return url;
     if (RequestSurfaceUtils.isApiPathOnAppHost(url)) return url;
-    if (route.rootPlugin) return GatewayApiHostPath.boundUpstream(route.rootPlugin, url);
+    if (route.rootPlugin && !GatewayApiHostPath.namesAnExtension(url)) return GatewayApiHostPath.boundUpstream(route.rootPlugin, url);
     return `${ApiVersionUtils.API_BASE_PATH}${url.startsWith('/') ? url : `/${url}`}`;
+  }
+
+  /** Whether `url` addresses an extension by slug (`/plugins/<slug>/...`), as on an unbound api host. */
+  private static namesAnExtension(url: string): boolean {
+    return /^\/plugins\/[^/?#]+(?:[/?#]|$)/.test(url);
   }
 
   /** The bound extension's own api path for `url`, with the query string carried over untouched. */

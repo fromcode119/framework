@@ -31,6 +31,13 @@ describe('an api host bound to one extension', () => {
     expect(upstream(map, 'api.acme.test', '/api/plugins/y/hook?a=b')).toBe('/api/plugins/y/hook?a=b');
   });
 
+  it('keeps every extension reachable by slug, as on an unbound api host', () => {
+    expect(upstream(map, 'api.acme.test', '/plugins/y/webhooks/paddle')).toBe('/api/plugins/y/webhooks/paddle');
+    expect(upstream(map, 'api.acme.test', '/plugins/x/tasks?x=1')).toBe('/api/plugins/x/tasks?x=1');
+    expect(upstream(map, 'api.acme.test', '/plugins/y')).toBe('/api/plugins/y');
+    expect(upstream(map, 'api.acme.test', '/pluginsfoo/1')).toBe('/api/plugins/x/pluginsfoo/1');
+  });
+
   it('leaves an unbound api host serving the api at its root', () => {
     expect(upstream(map, 'plain.acme.test', '/plugins/x/tasks?x=1')).toBe('/api/plugins/x/tasks?x=1');
   });
