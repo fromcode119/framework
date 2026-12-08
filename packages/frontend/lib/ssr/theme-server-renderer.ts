@@ -116,7 +116,7 @@ export class ThemeServerRenderer {
     ProgramNativeReport.page(siteId, renderer, available, generation);
     const isNative = renderer === SystemConstants.SSR_RENDERER_NATIVE;
     const native = renderer !== SystemConstants.SSR_RENDERER_NODE && available
-      ? () => ProgramRenderPool.render({ generation, settings, frontendDir, request, refuseProblems: isNative })
+      ? () => ProgramRenderPool.render({ generation, settings, frontendDir, request, siteId, refuseProblems: isNative })
       : null;
     // A program with parts lyite.js cannot run never serves a page: Node does, and the console says why.
     if (native && isNative && !ProgramTranslation.problemsOf(generation)?.length) {

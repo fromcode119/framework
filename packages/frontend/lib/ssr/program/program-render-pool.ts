@@ -21,14 +21,17 @@ export class ProgramRenderPool {
   private static readonly failedAt = new Map<string, number>();
   private static readonly RETRY_AFTER_MS = 60_000;
   private static recency: string[] = [];
+  /** Each site's current generation, so the one it leaves can be stopped. */
+  private static readonly siteKeys = new Map<string, string>();
 
   /**
    * The page as the native renderer draws it, or null when it cannot yet (or failed). With `refuseProblems`
    * (native mode) a program lyite.js cannot wholly run is translated, so its problems are known, but never started.
    */
-  static async render(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }): Promise<ThemeSsrMarkup | null> {
+  static async render(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; siteId: string; refuseProblems?: boolean }): Promise<ThemeSsrMarkup | null> {
     const key = args.generation.token;
     ProgramRenderPool.touch(key);
+    ProgramRenderPool.moveSite(args.siteId, key);
     ProgramRenderPool.evictAbove(args.settings.generationCap, key);
     const host = ProgramRenderPool.ready.get(key);
     if (!host?.isAlive) {
@@ -94,19 +97,35 @@ export class ProgramRenderPool {
     ProgramRenderPool.recency = [...ProgramRenderPool.recency.filter((entry) => entry !== key), key];
   }
 
+  /**
+   * Records the site's current generation; the one it left is stopped once no site renders with it. Without
+   * this, a plugin update left the old program's process resident beside the new one until the cap pushed it
+   * out — a second copy of the largest site's world.
+   */
+  private static moveSite(siteId: string, key: string): void {
+    const previous = ProgramRenderPool.siteKeys.get(siteId);
+    ProgramRenderPool.siteKeys.set(siteId, key);
+    if (!previous || previous === key || [...ProgramRenderPool.siteKeys.values()].includes(previous)) return;
+    ProgramRenderPool.drop(previous);
+  }
+
   private static evictAbove(cap: number, keep: string): void {
     while (ProgramRenderPool.recency.length > cap) {
       const victim = ProgramRenderPool.recency.find((entry) => entry !== keep);
       if (!victim) return;
-      ProgramRenderPool.recency = ProgramRenderPool.recency.filter((entry) => entry !== victim);
-      const pending = ProgramRenderPool.hosts.get(victim);
-      ProgramRenderPool.hosts.delete(victim);
-      ProgramRenderPool.ready.delete(victim);
-      void pending?.then((host) => {
-        if (!host) return;
-        host.stop();
-        ProgramRenderPool.releaseAfter(host.generation, host);
-      });
+      ProgramRenderPool.drop(victim);
     }
+  }
+
+  private static drop(key: string): void {
+    ProgramRenderPool.recency = ProgramRenderPool.recency.filter((entry) => entry !== key);
+    const pending = ProgramRenderPool.hosts.get(key);
+    ProgramRenderPool.hosts.delete(key);
+    ProgramRenderPool.ready.delete(key);
+    void pending?.then((host) => {
+      if (!host) return;
+      host.stop();
+      ProgramRenderPool.releaseAfter(host.generation, host);
+    });
   }
 }
