@@ -16,7 +16,7 @@ export class FrontendTranslationsCache {
   private static readonly translationsCache = SiteRevisionMemo.memo(async (locale: string): Promise<Record<string, unknown>> => {
     const payload = await ServerApiUtils.serverFetchJson(ServerApiPaths.buildSystemI18nPath(locale));
     return payload && typeof payload === 'object' ? payload as Record<string, unknown> : {};
-  });
+  }, undefined, 'translations');
 
   static async read(locale: string): Promise<Record<string, unknown>> {
     return FrontendTranslationsCache.translationsCache(String(locale || '').trim().toLowerCase() || 'en');

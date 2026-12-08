@@ -1,3 +1,4 @@
+import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { NextResponse } from 'next/server';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
@@ -247,7 +248,7 @@ export class StorefrontDocumentRenderer {
     const served = protectContacts ? DocumentContactProtection.protect(html) : html;
     const encoded = timing.measureSync('compress', () => DocumentCompression.encode(`<!DOCTYPE html>${served}`, args.acceptEncoding));
     const headers = new Headers(DocumentCompression.headers(encoded.encoding));
-    headers.set('Server-Timing', timing.header());
+    headers.set('Server-Timing', timing.header(SiteRevisionMemo.timingEntries()));
     return new NextResponse(encoded.body as unknown as BodyInit, { status: args.status || 200, headers });
   }
 }

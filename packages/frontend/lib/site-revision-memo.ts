@@ -27,11 +27,20 @@ export class SiteRevisionMemo {
    * Bounded per memoised function AND per site, then in total. One shared list of 256 let a crawl of one
    * site's product pages — or of any other site on the platform — push out every other site's dictionary,
    * menus and head data, so a page visited a minute earlier fetched them all again (80–140 ms more).
+   *
+   * WHO PAYS WHEN THE TOTAL IS FULL: the site holding the largest share of it, never the one that was
+   * merely visited least recently. Evicting the least recently used PARTITION first let a busy site's
+   * traffic push out a quiet site's entire memo, one function after another, so the quiet site's next
+   * visitor fetched its menus, head data and dictionary all over again.
    */
   private static readonly MAX_PER_PARTITION = 256;
   private static readonly MAX_ENTRIES = 1024;
-  /** Partitions are keyed by the request's origin, which a client chooses: their number is bounded too. */
-  private static readonly MAX_PARTITIONS = 128;
+  /**
+   * Origins are chosen by the client, so their number is bounded too. It counts ORIGINS, not partitions:
+   * a partition is one memoised function at one origin, so counting them held only 128 / 5 = 25 origins
+   * and a platform of ~18 sites with an alias or a second scheme each overflowed it.
+   */
+  private static readonly MAX_ORIGINS = 128;
   /** Partition (function + site) → its entries, both in least-recently-used-first order. */
   private static readonly partitions = new Map<string, Map<string, Promise<unknown>>>();
   /**
@@ -44,6 +53,8 @@ export class SiteRevisionMemo {
   private static bytes = 0;
   private static size = 0;
   private static nextFunctionId = 0;
+  /** Entries pushed out by a bound (not those retired by a new revision), since this process started. */
+  private static evicted = 0;
   /**
    * The revision each origin was last served at. An answer keyed by an older revision can never be read
    * again, yet it stayed resident until the count bound pushed it out: a site that writes often (and one
@@ -59,14 +70,17 @@ export class SiteRevisionMemo {
   static memo<A extends (string | number | boolean)[], R>(
     fn: (...args: A) => Promise<R>,
     keep: (value: R) => boolean = () => true,
+    /** Names this memo in the response's Server-Timing (`memo-hit-<label>` …); a fixed word, never a value. */
+    label = '',
   ): (...args: A) => Promise<R> {
     const id = `f${++SiteRevisionMemo.nextFunctionId}`;
     const perRequest = RequestScope.memo(fn);
+    const note = (outcome: string): void => { if (label) RequestScope.note(`memo-${outcome}-${label}`); };
     return async (...args: A): Promise<R> => {
       const shareKey = RequestScope.shareKey();
-      if (!shareKey) return perRequest(...args);
+      if (!shareKey) { note('private'); return perRequest(...args); }
       const revision = await SiteRevisionMemo.revisionKey();
-      if (!revision) return perRequest(...args);
+      if (!revision) { note('private'); return perRequest(...args); }
       SiteRevisionMemo.retireSuperseded(shareKey, revision);
       const key = [revision, ...args.map((arg) => `${typeof arg}:${String(arg)}`)].join('\u0000');
       const partitionKey = `${id}\u0000${shareKey}`;
@@ -75,8 +89,10 @@ export class SiteRevisionMemo {
       if (kept) {
         partition.delete(key);
         partition.set(key, kept);
+        note('hit');
         return kept;
       }
+      note('miss');
       const pending = perRequest(...args);
       partition.set(key, pending);
       SiteRevisionMemo.size++;
@@ -101,7 +117,7 @@ export class SiteRevisionMemo {
     const previous = SiteRevisionMemo.revisions.get(shareKey);
     SiteRevisionMemo.revisions.delete(shareKey);
     SiteRevisionMemo.revisions.set(shareKey, revision);
-    while (SiteRevisionMemo.revisions.size > SiteRevisionMemo.MAX_PARTITIONS) {
+    while (SiteRevisionMemo.revisions.size > SiteRevisionMemo.MAX_ORIGINS) {
       SiteRevisionMemo.revisions.delete(SiteRevisionMemo.revisions.keys().next().value as string);
     }
     if (previous === undefined || previous === revision) return;
@@ -111,17 +127,13 @@ export class SiteRevisionMemo {
     }
   }
 
-  /** Counts an answer's weight once it is in, then trims to the budget — oldest partition first. */
+  /** Counts an answer's weight once it is in, then trims to the budget. */
   private static weigh(pending: Promise<unknown>, value: unknown): void {
     let weight = 0;
     try { weight = JSON.stringify(value)?.length ?? 0; } catch { weight = 0; }
     SiteRevisionMemo.weights.set(pending, weight);
     SiteRevisionMemo.bytes += weight;
-    for (const [partitionKey, oldest] of SiteRevisionMemo.partitions) {
-      if (SiteRevisionMemo.bytes <= SiteRevisionMemo.MAX_BYTES) break;
-      while (oldest.size && SiteRevisionMemo.bytes > SiteRevisionMemo.MAX_BYTES) SiteRevisionMemo.dropOldest(oldest);
-      if (!oldest.size) SiteRevisionMemo.partitions.delete(partitionKey);
-    }
+    SiteRevisionMemo.trimToBudget();
   }
 
   private static unweigh(pending: Promise<unknown> | undefined): void {
@@ -147,17 +159,62 @@ export class SiteRevisionMemo {
     return partition;
   }
 
-  /** Oldest first: inside the partition past its own bound, then from the least recently used partition. */
+  /** Inside the partition past its own bound, then past the origin bound, then past the total. */
   private static evict(partition: Map<string, Promise<unknown>>): void {
     while (partition.size > SiteRevisionMemo.MAX_PER_PARTITION) SiteRevisionMemo.dropOldest(partition);
-    while (SiteRevisionMemo.partitions.size > SiteRevisionMemo.MAX_PARTITIONS) {
-      const [partitionKey, oldest] = SiteRevisionMemo.partitions.entries().next().value as [string, Map<string, Promise<unknown>>];
-      SiteRevisionMemo.discard(partitionKey, oldest);
+    SiteRevisionMemo.trimOrigins();
+    SiteRevisionMemo.trimToBudget();
+  }
+
+  /** The origin a partition key belongs to. */
+  private static originOf(partitionKey: string): string {
+    return partitionKey.slice(partitionKey.indexOf('\u0000') + 1);
+  }
+
+  /** Past the origin bound, the least recently used ORIGIN goes, with all of its partitions. */
+  private static trimOrigins(): void {
+    // A partition is at most one per function and origin, so fewer partitions than origins cannot overflow.
+    if (SiteRevisionMemo.partitions.size <= SiteRevisionMemo.MAX_ORIGINS) return;
+    const order: string[] = [];
+    for (const partitionKey of SiteRevisionMemo.partitions.keys()) {
+      const origin = SiteRevisionMemo.originOf(partitionKey);
+      if (!order.includes(origin)) order.push(origin);
     }
-    for (const [partitionKey, oldest] of SiteRevisionMemo.partitions) {
-      if (SiteRevisionMemo.size <= SiteRevisionMemo.MAX_ENTRIES) break;
-      while (oldest.size && SiteRevisionMemo.size > SiteRevisionMemo.MAX_ENTRIES) SiteRevisionMemo.dropOldest(oldest);
-      if (!oldest.size) SiteRevisionMemo.partitions.delete(partitionKey);
+    while (order.length > SiteRevisionMemo.MAX_ORIGINS) {
+      const origin = order.shift() as string;
+      for (const [partitionKey, partition] of [...SiteRevisionMemo.partitions]) {
+        if (SiteRevisionMemo.originOf(partitionKey) !== origin) continue;
+        SiteRevisionMemo.evicted += partition.size;
+        SiteRevisionMemo.discard(partitionKey, partition);
+      }
+    }
+  }
+
+  /**
+   * Past the total count or weight, the site holding the largest share of it gives up its oldest entry —
+   * from its own least recently used partition — until the total fits. A site that is small stays whole
+   * however quiet it is, so a crawl of one site (or a language list of another) can only push out itself.
+   */
+  private static trimToBudget(): void {
+    while (SiteRevisionMemo.size > SiteRevisionMemo.MAX_ENTRIES || SiteRevisionMemo.bytes > SiteRevisionMemo.MAX_BYTES) {
+      const shares = new Map<string, { entries: number; bytes: number; oldest: string }>();
+      for (const [partitionKey, partition] of SiteRevisionMemo.partitions) {
+        const origin = SiteRevisionMemo.originOf(partitionKey);
+        const share = shares.get(origin) ?? { entries: 0, bytes: 0, oldest: partitionKey };
+        share.entries += partition.size;
+        for (const pending of partition.values()) share.bytes += SiteRevisionMemo.weights.get(pending) ?? 0;
+        shares.set(origin, share);
+      }
+      let victim: string | undefined;
+      let largest = -1;
+      for (const share of shares.values()) {
+        const weight = Math.max(share.entries / SiteRevisionMemo.MAX_ENTRIES, share.bytes / SiteRevisionMemo.MAX_BYTES);
+        if (weight > largest) { largest = weight; victim = share.oldest; }
+      }
+      const partition = victim === undefined ? undefined : SiteRevisionMemo.partitions.get(victim);
+      if (!partition || !victim) return;
+      SiteRevisionMemo.dropOldest(partition);
+      if (!partition.size && SiteRevisionMemo.partitions.get(victim) === partition) SiteRevisionMemo.partitions.delete(victim);
     }
   }
 
@@ -166,6 +223,7 @@ export class SiteRevisionMemo {
     SiteRevisionMemo.unweigh(partition.get(oldest));
     partition.delete(oldest);
     SiteRevisionMemo.size--;
+    SiteRevisionMemo.evicted++;
   }
 
   /** `contentRevision` + a fingerprint of this request's `/system/frontend` payload; '' when it carries none. */
@@ -176,8 +234,18 @@ export class SiteRevisionMemo {
     return `${revision}|${PayloadFingerprint.of(config)}`;
   }
 
+  /**
+   * What this request's memo reads were (`memo-hit-prefetch`, `memo-miss-translations`, `memo-private-resolve`
+   * …) and how many entries this process has pushed out by a bound (`memo-evicted`, the count in `desc`),
+   * as `Server-Timing` entries. Fixed words and a count: nothing of the visitor, the path or the content.
+   */
+  static timingEntries(): string[] {
+    return [...RequestScope.notes(), `memo-evicted;desc="${SiteRevisionMemo.evicted}"`];
+  }
+
   /** Test seam. */
   static reset(): void {
+    SiteRevisionMemo.evicted = 0;
     SiteRevisionMemo.partitions.clear();
     SiteRevisionMemo.revisions.clear();
     SiteRevisionMemo.size = 0;

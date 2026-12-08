@@ -5,7 +5,8 @@
 import { SiteIcon } from '@fromcode119/core';
 
 export interface IFrontendMetadataParts {
-  adminMetadata: any;
+  /** The admin navigation, in the site's admin default language. */
+  menu: any[];
   publicSettings: Record<string, unknown>;
   pluginPublicSettings: Record<string, Record<string, any>>;
   ssrGenerationCap: number;

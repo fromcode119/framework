@@ -45,7 +45,17 @@ export class DynamicPageResolver {
     if (!response) return undefined;
     if (!response.ok) return response.status === 404 ? null : undefined;
     return await response.json() as Record<string, any>;
-  }, (result) => result !== undefined);
+  }, (result) => result !== undefined, 'resolve');
+
+  /**
+   * The `/system/resolve` answer for one query string, from the same memo the page resolution reads:
+   * shared across anonymous requests while the site's content revision holds, per request otherwise.
+   * Anything else that resolves a slug (the home page, a canonical-path check) asks here instead of
+   * fetching on its own, so a path is resolved once per revision, not once per request.
+   */
+  static resolveQuery(queryString: string): Promise<Record<string, any> | null | undefined> {
+    return DynamicPageResolver.resolveFetchCache(queryString);
+  }
 
   static async readSettingValue(key: string): Promise<string> {
     return FrontendPublicSettings.readSettingValue(key);
@@ -93,16 +103,6 @@ export class DynamicPageResolver {
     strategy: LocaleUrlStrategy,
   ): Promise<string> {
     return FrontendLocaleService.resolveLocale(searchParams, pathLocale, strategy);
-  }
-
-  static async resolveDoc(
-    slug: string,
-    searchParams: Record<string, string | string[] | undefined> | undefined,
-    localeOverride: string | undefined,
-    strategy: LocaleUrlStrategy,
-  ): Promise<any | null> {
-    const result = await DynamicPageResolver.resolveDocResult(slug, searchParams, localeOverride, strategy);
-    return result?.doc || null;
   }
 
   static async resolveDocResult(
@@ -203,22 +203,6 @@ export class DynamicPageResolver {
     if (!base || !cleanSlug.startsWith(`${base}/`)) return null;
     const account = await DynamicPageResolver.resolveDocResult(base, searchParams, localeOverride, strategy);
     return account?.doc ? { ...account, canonicalPath: '' } : account;
-  }
-
-  static async resolveBySlug(
-    slug: string,
-    locale: string,
-    fallbackLocale: string,
-    searchParams?: Record<string, string | string[] | undefined>,
-  ): Promise<any | null> {
-    const query = new URLSearchParams();
-    query.set('slug', slug);
-    if (locale) query.set('locale', locale);
-    if (fallbackLocale) query.set('fallback_locale', fallbackLocale);
-    if (QueryParamUtils.isPreviewMode(searchParams)) query.set('preview', '1');
-
-    const result = await DynamicPageResolver.resolveFetchCache(query.toString());
-    return ResolvedContentShape.normalize((result?.doc as Record<string, unknown> | null) || null);
   }
 
   static async resolveBySlugResult(

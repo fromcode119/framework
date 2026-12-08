@@ -24,5 +24,5 @@ export class MissedResolutionFetch {
     const response = (await ServerApiUtils.serverFetchResponseOutcome(path, { headers: visitorHeaders })).valueOrThrow(path);
     if (!response || !response.ok) return null;
     return await response.json() as Record<string, any>;
-  }, (result) => Boolean(result?.doc));
+  }, (result) => Boolean(result?.doc), 'resolve-missed');
 }

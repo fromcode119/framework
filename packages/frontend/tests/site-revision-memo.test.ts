@@ -113,6 +113,11 @@ describe('SiteRevisionMemo', () => {
     for (let i = 0; i < 500; i++) await RequestScope.run(async () => { await page('x'); }, { shareKey: `https://forged-${i}` });
     expect((SiteRevisionMemo as any).partitions.size).toBeLessThanOrEqual(128);
     expect((SiteRevisionMemo as any).size).toBeLessThanOrEqual(128);
+    // The bound is on origins: eighteen sites with several memoised functions each are all kept.
+    SiteRevisionMemo.reset();
+    const other = SiteRevisionMemo.memo(async (slug: string) => `o${slug}`);
+    for (let i = 0; i < 40; i++) await RequestScope.run(async () => { await page('x'); await other('x'); }, { shareKey: `https://site-${i}` });
+    expect((SiteRevisionMemo as any).partitions.size).toBe(80);
   });
 
   it('counts an evicted origin once, even when its pending answer is later refused', async () => {
@@ -125,5 +130,41 @@ describe('SiteRevisionMemo', () => {
     refuse();
     await new Promise((r) => setTimeout(r, 0));
     expect((SiteRevisionMemo as any).size).toBe((SiteRevisionMemo as any).partitions.size);
+  });
+
+  it('lets a busy site push out only itself when the total is full, never a quiet one', async () => {
+    let quietCalls = 0;
+    const quiet = SiteRevisionMemo.memo(async (slug: string) => { quietCalls += 1; return slug; });
+    const functions = Array.from({ length: 6 }, () => SiteRevisionMemo.memo(async (slug: string) => slug));
+    await RequestScope.run(async () => { await quiet('menu'); await quiet('head'); }, { shareKey: 'https://quiet' });
+    // A crawl of far more distinct reads than the total holds, across six functions of one busy site.
+    await RequestScope.run(async () => {
+      for (const read of functions) for (let i = 0; i < 250; i++) await read(`p${i}`);
+    }, { shareKey: 'https://busy' });
+    expect((SiteRevisionMemo as any).size).toBeLessThanOrEqual(1024);
+    quietCalls = 0;
+    await RequestScope.run(async () => { await quiet('menu'); await quiet('head'); }, { shareKey: 'https://quiet' });
+    expect(quietCalls).toBe(0);
+  });
+
+  it('weighs a site by its bytes too: a heavy site gives up its own dictionaries first', async () => {
+    let quietCalls = 0;
+    const quiet = SiteRevisionMemo.memo(async () => { quietCalls += 1; return 'small'; });
+    const dictionary = SiteRevisionMemo.memo(async (locale: string) => ({ locale, words: 'x'.repeat(1024 * 1024) }));
+    await RequestScope.run(async () => { await quiet(); }, { shareKey: 'https://quiet' });
+    await RequestScope.run(async () => { for (let i = 0; i < 30; i++) await dictionary(`l${i}`); }, { shareKey: 'https://heavy' });
+    quietCalls = 0;
+    await RequestScope.run(async () => { await quiet(); }, { shareKey: 'https://quiet' });
+    expect(quietCalls).toBe(0);
+  });
+
+  it('says in Server-Timing what each read was, and how many entries a bound has pushed out — words and a count only', async () => {
+    const labelled = SiteRevisionMemo.memo(async (slug: string) => slug, undefined, 'page');
+    const names = async () => RequestScope.run(async () => { await labelled('a'); return SiteRevisionMemo.timingEntries(); }, { shareKey: 'https://a' });
+    expect(await names()).toEqual(['memo-miss-page', 'memo-evicted;desc="0"']);
+    expect(await names()).toEqual(['memo-hit-page', 'memo-evicted;desc="0"']);
+    expect(await RequestScope.run(async () => { await labelled('a'); return SiteRevisionMemo.timingEntries(); })).toEqual(['memo-private-page', 'memo-evicted;desc="0"']);
+    for (let i = 0; i < 300; i++) await RequestScope.run(async () => { await labelled(`p${i}`); }, { shareKey: 'https://a' });
+    expect(SiteRevisionMemo.timingEntries().pop()).toBe('memo-evicted;desc="45"');
   });
 });
