@@ -131,9 +131,9 @@ export class SystemMetadataController {
       (metadata as any)?.activeTheme ? [(metadata as any).activeTheme.slug, (metadata as any).activeTheme.version, (metadata as any).activeTheme.assetVersion] : null,
       plugins.map((plugin: any) => `${plugin.slug}@${plugin.version}`),
     ]);
-    const parts = await this.frontendParts.get(signature, () => this.computeFrontendParts(steps));
+    const parts = await this.frontendParts.get(signature, () => this.computeFrontendParts(steps, (metadata as any)?.menu));
     steps.mark('parts');
-    const { adminMetadata, publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon } = parts;
+    const { publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu } = parts;
 
     // WHICH SITE this is and whether it is open yet. The storefront cannot ask the tenant table — it
     // has no tenant knowledge, it forwards a host and the api resolves — so the one payload it
@@ -146,12 +146,6 @@ export class SystemMetadataController {
     const circle = site ? await new CircleSignInDirectory(this.runtime.db, new TenantRegistryService(this.runtime.db, TenantResolverService.shared(this.runtime.db))).forSite(site.id) : null;
     steps.mark('site');
     const preview = site && !site.isReadable ? await new SiteVisibilityGate(this.runtime.db).canPreview(site, req) : false;
-    const menu = (await AdminSchemaLocalization.forSite(this.runtime.manager)).menu(
-      Array.isArray(adminMetadata?.menu)
-        ? adminMetadata.menu
-        : (Array.isArray((metadata as any)?.menu) ? (metadata as any).menu : []),
-      (slug) => String((adminMetadata?.plugins || []).find((plugin: any) => plugin?.slug === slug)?.admin?.label || ''),
-    );
     steps.mark('menu');
 
     // A private site's answer is not cacheable at the edge: it changes the moment somebody presses
@@ -223,7 +217,7 @@ export class SystemMetadataController {
     res.json(payload);
   }
   /** The site's parts of `/system/frontend`; `steps` records where a fresh computation spends its time. */
-  private async computeFrontendParts(steps: StepTimer): Promise<IFrontendMetadataParts> {
+  private async computeFrontendParts(steps: StepTimer, declaredMenu: unknown): Promise<IFrontendMetadataParts> {
     const adminMetadata = await this.runtime.manager.getAdminMetadata() as any;
     steps.mark('adminMetadata');
     const publicSettings = await this.runtime.publicFrontendSettings.getSettings(this.runtime.db);
@@ -253,6 +247,14 @@ export class SystemMetadataController {
       ? { slug: themeSlug, uiDirectory: path.resolve(this.runtime.themeManager.getThemeDirectory(themeSlug), 'ui') }
       : null);
     steps.mark('siteIcon');
-    return { adminMetadata, publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon };
+    // The admin's navigation in the console's language: derived from the admin metadata, the plugins' own
+    // dictionaries and the site's "Admin default locale", so it is the site's, and kept with its other parts
+    // rather than rebuilt (and its locale setting re-read) for every storefront page.
+    const menu = (await AdminSchemaLocalization.forSite(this.runtime.manager)).menu(
+      Array.isArray(adminMetadata?.menu) ? adminMetadata.menu : (Array.isArray(declaredMenu) ? declaredMenu : []),
+      (slug) => String((adminMetadata?.plugins || []).find((plugin: any) => plugin?.slug === slug)?.admin?.label || ''),
+    );
+    steps.mark('menu');
+    return { publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu };
   }
 }
