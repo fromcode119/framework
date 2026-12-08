@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -6,6 +6,7 @@ import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ProgramProblems } from '@/lib/ssr/program/program-problems';
 import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
+import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 
 /**
  * Translates one generation's theme and plugin server bundles into the program the native renderer runs.
@@ -23,6 +24,7 @@ export class ProgramTranslation {
   static readonly WORLD = '@/lib/ssr/program/program-world';
   private static readonly HEAP_MB = 768;
   private static readonly TIMEOUT_MS = 120_000;
+  private static readonly INDEX_TIMEOUT_MS = 30_000;
   private static queue: Promise<unknown> = Promise.resolve();
 
   static available(frontendDir: string): boolean {
@@ -96,7 +98,23 @@ export class ProgramTranslation {
     rmSync(dir, { recursive: true, force: true });
     renameSync(work, dir);
     console.info(`[frontend] native program for ${generation.signature} translated in ${Date.now() - started} ms`);
-    return path.join(dir, 'program.json');
+    const program = path.join(dir, 'program.json');
+    await ProgramTranslation.writeIndex(frontendDir, program);
+    return program;
+  }
+
+  /**
+   * The index of where each declaration sits, written beside the program, so the process that serves it maps the
+   * index instead of building it in its own memory. Without it the program still runs: the index is then made in
+   * memory, so a failure here is reported and nothing more.
+   */
+  private static writeIndex(frontendDir: string, program: string): Promise<void> {
+    return new Promise((resolve) => {
+      execFile(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['image', program], { timeout: ProgramTranslation.INDEX_TIMEOUT_MS }, (error, _stdout, stderr) => {
+        if (error) console.warn(`[frontend] native program index not written for ${program}: ${(stderr || error.message).trim().slice(0, 300)}`);
+        resolve();
+      });
+    });
   }
 
   /**
