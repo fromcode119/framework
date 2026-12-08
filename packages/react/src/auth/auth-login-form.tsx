@@ -88,8 +88,10 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
 
   render(): ReactNode {
     const { email, password, loading, error } = this.state;
+    // A visitor who is already signed in lands here too, and only the runtime can tell: waiting for an
+    // interaction would show them this form for seconds before "you're signed in" replaces it.
     return (
-      <div className="fc-auth__card">
+      <div className="fc-auth__card" {...this.bootNowAttributes}>
         <h1 className="fc-auth__title">{this.tr('auth.login.title', 'Sign in')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.login.subtitle', 'Welcome back. Enter your details to continue.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>

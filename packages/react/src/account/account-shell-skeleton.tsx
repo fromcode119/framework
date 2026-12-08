@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { PureReactor } from '@fromcode119/react-class-components';
+import { RuntimeBootHintConstants } from '@fromcode119/core/client';
 import { AccountClass } from '@react/account/account-class';
 
 /**
@@ -14,6 +15,9 @@ import { AccountClass } from '@react/account/account-class';
  * same sizes, with placeholder blocks instead of content. It is the `React.lazy` fallback, so it covers
  * the server render AND the window before the chunk arrives, and the layout does not move when the real
  * shell replaces it.
+ *
+ * It carries the boot hint: nothing here can turn into the real page until the runtime runs, so the
+ * storefront must not hold the runtime back for an interaction or an idle second.
  */
 export class AccountShellSkeleton extends PureReactor {
   /** Enough rows to fill a typical viewport without inventing a specific section's shape. */
@@ -27,7 +31,7 @@ export class AccountShellSkeleton extends PureReactor {
 
   render(): ReactNode {
     return (
-      <div className={AccountClass.ROOT} aria-busy="true" aria-live="polite">
+      <div className={AccountClass.ROOT} aria-busy="true" aria-live="polite" {...{ [RuntimeBootHintConstants.ATTRIBUTE]: '' }}>
         <div className={AccountClass.of('body')}>
           <nav className={AccountClass.of('nav')} aria-hidden="true">
             {AccountShellSkeleton.rows(AccountShellSkeleton.NAV_ROWS, AccountClass.of('skeleton-navlink'))}
