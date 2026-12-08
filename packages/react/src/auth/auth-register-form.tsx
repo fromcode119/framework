@@ -129,8 +129,9 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
     if (this.state.verificationPending) return this.renderVerificationPending();
     const { workspaceName, firstName, lastName, email, password, confirmPassword, loading, error } = this.state;
     const createsWorkspace = this.createsWorkspace;
+    // Same as the sign-in form: a signed-in visitor must not see this before "you're signed in".
     return (
-      <div className="fc-auth__card">
+      <div className="fc-auth__card" {...this.bootNowAttributes}>
         <h1 className="fc-auth__title">{this.tr('auth.register.title', 'Create your account')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.register.subtitle', 'It only takes a moment to get started.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>

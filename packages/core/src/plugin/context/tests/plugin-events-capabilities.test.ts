@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PluginEventsCapabilities } from '@core/plugin/context/plugin-events-capabilities';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { RequestContextUtils } from '@core/context/request-context';
+import { CapabilityProviderRegistry } from '@core/plugin/capabilities/capability-provider-registry';
 
 /**
  * A site is offered only the capabilities of plugins it runs. The registry is process-wide, so a
@@ -30,5 +31,18 @@ describe('PluginEventsCapabilities.forCurrentSite', () => {
 
     expect(PluginEventsCapabilities.forCurrentSite(providers)).toHaveLength(3);
     expect(enabled).not.toHaveBeenCalled();
+  });
+});
+
+describe('PluginEventsCapabilities.build — provide', () => {
+  it('keeps the unit a provider declares, so a consumer can say "7 days" instead of a bare 7', () => {
+    const plugin = { manifest: { slug: 'sample-unit-provider', namespace: 'org.sample' } } as any;
+    const security = { hasCapability: () => true, handleViolation: () => undefined };
+    const { capabilities } = PluginEventsCapabilities.build(plugin, {} as any, security, { warn: () => undefined } as any, () => undefined, () => undefined);
+    capabilities.provide('sample.unit-limit', { id: 'historyDays', label: 'History kept', unit: 'days' });
+    capabilities.provide('sample.unit-limit', { id: 'seats', label: 'Seats' });
+    const provided = CapabilityProviderRegistry.providersOf('sample.unit-limit');
+    expect(provided.find((p) => p.id === 'historyDays')).toMatchObject({ slug: 'sample-unit-provider', label: 'History kept', unit: 'days' });
+    expect(provided.find((p) => p.id === 'seats')).not.toHaveProperty('unit');
   });
 });

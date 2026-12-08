@@ -10,7 +10,7 @@ import { ICapabilityProvider } from '@core/plugin/capabilities/interfaces/capabi
  *    registry, so it can only be answered asynchronously, by the api.
  */
 export interface IPluginContextCapabilities {
-  provide(capability: string, meta?: { id?: string; label?: string; priority?: number }): void;
+  provide(capability: string, meta?: { id?: string; label?: string; unit?: string; priority?: number }): void;
   all(capability: string): ICapabilityProvider[];
   one(capability: string): ICapabilityProvider | null;
   list(capability: string): Promise<ICapabilityProvider[]>;
