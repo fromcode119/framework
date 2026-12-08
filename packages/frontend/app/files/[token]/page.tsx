@@ -3,7 +3,7 @@ import { connection } from 'next/server';
 // (sandbox-manager's `import x = require()`) into the Next build.
 import { FileSharePageSlug } from '@fromcode119/core/client';
 import { FileSharePanel } from '@fromcode119/react/files/file-share-panel.client';
-import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';
+import { ResolvedContentPage } from '@/app/resolved-content-page';
 import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 import { QueryParamUtils } from '@/lib/query-param-utils';
@@ -43,6 +43,7 @@ export class FileSharePageRoute {
   }
 
   static async render({
+    params,
     searchParams,
   }: {
     params?: Record<string, string> | Promise<Record<string, string>>;
@@ -56,14 +57,14 @@ export class FileSharePageRoute {
       const resolvedSearchParams = await QueryParamUtils.resolveSearchParams(searchParams);
       const routingConfig = await DynamicPageResolver.getLocaleRoutingConfig();
       const locale = await DynamicPageResolver.resolveLocale(resolvedSearchParams, '', routingConfig.strategy);
-      const content = await DynamicPageResolver.resolveDocWithPermalinkFallback(
+      const resolution = await DynamicPageResolver.resolveDocWithPermalinkFallbackResult(
         FileSharePageRoute.PAGE_SLUG,
         resolvedSearchParams,
         locale,
         routingConfig.strategy,
       );
-      if (content) {
-        return <DynamicContentClient content={content} />;
+      if (resolution?.doc) {
+        return await ResolvedContentPage.render({ content: resolution.doc, strategy: routingConfig.strategy, resolutionType: resolution.type, requestPath: `/${FileSharePageSlug.PATH}/${encodeURIComponent(String((await params)?.token || ''))}`, resolutionPlugin: resolution.plugin });
       }
     } catch {
       // fall through to the framework default
