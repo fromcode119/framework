@@ -164,7 +164,7 @@ export class ResolvedContentMetadata {
     return data && typeof data === 'object' && typeof (data as { title?: unknown }).title === 'string'
       ? (data as IHeadData)
       : null;
-  });
+  }, undefined, 'headData');
 
   /** Two short waits cover a plugin process swap (~1 s); an api that is really down still fails fast. */
   private static readonly PLUGIN_SWAP_RETRY_DELAYS_MS = [400, 1200];

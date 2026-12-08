@@ -33,6 +33,23 @@ export class RequestScope {
     return RequestScope.storage.run(store, work);
   }
 
+  private static readonly NOTES = Symbol('notes');
+
+  /** Records a fixed word about this request (a memo hit, say); repeated words count once. Nothing outside a scope. */
+  static note(name: string): void {
+    const store = RequestScope.storage.getStore();
+    if (!store) return;
+    const notes = (store.get(RequestScope.NOTES) ?? new Map([['names', new Set<string>()]])) as Map<string, Set<string>>;
+    notes.get('names')?.add(name);
+    store.set(RequestScope.NOTES, notes as unknown as Map<string, unknown>);
+  }
+
+  /** The words recorded so far in this request, in the order they came. */
+  static notes(): string[] {
+    const notes = RequestScope.storage.getStore()?.get(RequestScope.NOTES) as unknown as Map<string, Set<string>> | undefined;
+    return [...(notes?.get('names') ?? [])];
+  }
+
   /** The anonymous request's share key; '' for a personal request or outside a scope. */
   static shareKey(): string {
     return String(RequestScope.storage.getStore()?.get(RequestScope.ANONYMOUS)?.get('key') ?? '');

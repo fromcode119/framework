@@ -45,7 +45,7 @@ export class DynamicPageResolver {
     if (!response) return undefined;
     if (!response.ok) return response.status === 404 ? null : undefined;
     return await response.json() as Record<string, any>;
-  }, (result) => result !== undefined);
+  }, (result) => result !== undefined, 'resolve');
 
   /**
    * The `/system/resolve` answer for one query string, from the same memo the page resolution reads:

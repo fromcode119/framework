@@ -25,7 +25,7 @@ export class ThemePrefetchRequestCache {
       return {};
     }
     return ThemeDataPrefetcher.prefetch(theme, locale);
-  });
+  }, undefined, 'themePrefetch');
 
   /** `locale`: the document's language — each language keeps its own copy. */
   static read(locale = ''): Promise<Record<string, unknown>> {

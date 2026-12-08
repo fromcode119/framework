@@ -29,8 +29,10 @@ export class DocumentRenderTiming {
     }
   }
 
-  header(): string {
+  /** `extra`: entries that carry a name and no duration. */
+  header(extra: string[] = []): string {
     const parts = this.steps.map((step) => `${step.name};dur=${step.ms.toFixed(1)}`);
+    parts.push(...extra);
     parts.push(`total;dur=${(performance.now() - this.started).toFixed(1)}`);
     return parts.join(', ');
   }
