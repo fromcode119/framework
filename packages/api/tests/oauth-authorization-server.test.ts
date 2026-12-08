@@ -39,8 +39,8 @@ const signer = {
 };
 
 const scopes = new OAuthScopeCatalog({
-  toolNames: () => ['finance.invoices.list', 'finance.invoices.get', 'content.pages.list'],
-  extensionName: (slug) => (slug === 'finance' ? 'Finance' : ''),
+  toolNames: () => ['ledger.invoices.list', 'ledger.invoices.get', 'content.pages.list'],
+  extensionName: (slug) => (slug === 'ledger' ? 'Ledger' : ''),
 });
 const ISSUER = 'https://portal.example.com';
 const verifier = 'v'.repeat(43) + 'abcdef';
@@ -49,10 +49,10 @@ const challenge = createHash('sha256').update(verifier).digest('base64url');
 const registered = async () => new OAuthClientRegistry(signer).register({ client_name: 'Books', redirect_uris: ['http://127.0.0.1/callback'] });
 const params = (clientId: string, extra: Record<string, string> = {}) => ({
   response_type: 'code', client_id: clientId, redirect_uri: 'http://127.0.0.1:53111/callback',
-  code_challenge: challenge, code_challenge_method: 'S256', scope: 'finance.*', state: 's1', ...extra,
+  code_challenge: challenge, code_challenge_method: 'S256', scope: 'ledger.*', state: 's1', ...extra,
 });
 const codeFor = (clientId: string, overrides: Partial<Record<string, unknown>> = {}) => new OAuthAuthorizationCode(
-  7, 'acme', clientId, 'Books', 'ref1234567890abc', 'http://127.0.0.1:53111/callback', challenge, ['finance.*'], '',
+  7, 'acme', clientId, 'Books', 'ref1234567890abc', 'http://127.0.0.1:53111/callback', challenge, ['ledger.*'], '',
   Number(overrides.expiresAt ?? Date.now() + 60_000),
 );
 
@@ -110,7 +110,7 @@ describe('OAuthAuthorizationRequest', () => {
   it('accepts a well-formed request', async () => {
     const { clientId } = await registered();
     const request = await parse(params(clientId));
-    expect(request.scopes).toEqual(['finance.*']);
+    expect(request.scopes).toEqual(['ledger.*']);
     expect(request.redirectUri).toBe('http://127.0.0.1:53111/callback');
   });
 
@@ -124,7 +124,7 @@ describe('OAuthAuthorizationRequest', () => {
   it('refuses no scope, an unknown scope, and a resource on another origin', async () => {
     const { clientId } = await registered();
     await expect(parse(params(clientId, { scope: '' }))).rejects.toMatchObject({ code: expect.objectContaining({ value: 'invalid_scope' }) });
-    await expect(parse(params(clientId, { scope: 'finance.* billing.*' }))).rejects.toMatchObject({ code: expect.objectContaining({ value: 'invalid_scope' }) });
+    await expect(parse(params(clientId, { scope: 'ledger.* billing.*' }))).rejects.toMatchObject({ code: expect.objectContaining({ value: 'invalid_scope' }) });
     await expect(parse(params(clientId, { resource: 'https://other.example.com/api/mcp' }))).rejects.toMatchObject({ code: expect.objectContaining({ value: 'invalid_target' }) });
     expect((await parse(params(clientId, { resource: `${ISSUER}/api/mcp` }))).resource).toBe(`${ISSUER}/api/mcp`);
   });
@@ -145,9 +145,9 @@ describe('OAuthTokenExchange', () => {
     const { db, codes, exchange } = setup();
     const code = await codes.issue(codeFor('client-a'));
     const answer = await exchange.exchange(body(code, 'client-a'));
-    expect(answer).toMatchObject({ token_type: 'Bearer', scope: 'finance.*' });
+    expect(answer).toMatchObject({ token_type: 'Bearer', scope: 'ledger.*' });
     const record = await new McpTokenLookupService(new McpTokenStore(db), async () => []).find(answer.access_token);
-    expect(record).toMatchObject({ userId: 7, tenantId: 'acme', scopes: ['finance.*'] });
+    expect(record).toMatchObject({ userId: 7, tenantId: 'acme', scopes: ['ledger.*'] });
     expect(record?.client?.name).toBe('Books');
   });
 

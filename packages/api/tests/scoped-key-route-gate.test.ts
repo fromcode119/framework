@@ -4,22 +4,22 @@ import { ScopedKeyRouteGate } from '@api/server/scoped-key-route-gate';
 /** An app's key reaches only the extensions the person approved — the consent page's promise. */
 describe('ScopedKeyRouteGate', () => {
   const collections: Record<string, { pluginSlug: string }> = {
-    fcp_finance_invoices: { pluginSlug: 'finance' },
+    fcp_ledger_invoices: { pluginSlug: 'ledger' },
     fcp_shop_orders: { pluginSlug: 'shop' },
     users: { pluginSlug: 'system' },
   };
   const manager = {
     getCollection: (slug: string) => collections[slug] ?? null,
     getCollections: () => Object.entries(collections).map(([slug, c]) => ({ slug, ...c })),
-    getPlugins: () => [{ manifest: { slug: 'finance' } }, { manifest: { slug: 'shop' } }],
+    getPlugins: () => [{ manifest: { slug: 'ledger' } }, { manifest: { slug: 'shop' } }],
   };
   const gate = new ScopedKeyRouteGate(manager as never);
-  const scopes = ['finance.*'];
+  const scopes = ['ledger.*'];
 
   it('lets through the approved extension\'s routes and collections, and the tool surface', () => {
-    expect(gate.allows('/api/plugins/finance/invoices/12/pdf', scopes)).toBe(true);
-    expect(gate.allows('/api/collections/fcp_finance_invoices', scopes)).toBe(true);
-    expect(gate.allows('/api/finance/invoices', scopes)).toBe(true);
+    expect(gate.allows('/api/plugins/ledger/invoices/12/pdf', scopes)).toBe(true);
+    expect(gate.allows('/api/collections/fcp_ledger_invoices', scopes)).toBe(true);
+    expect(gate.allows('/api/ledger/invoices', scopes)).toBe(true);
     expect(gate.allows('/api/mcp/tools', scopes)).toBe(true);
   });
 
@@ -33,14 +33,14 @@ describe('ScopedKeyRouteGate', () => {
   });
 
   it('refuses the platform\'s management routes for the approved extension', () => {
-    for (const path of ['/api/plugins/finance', '/api/plugins/finance/toggle', '/api/plugins/finance/config', '/api/plugins/finance/settings', '/api/plugins/finance/settings/reset', '/api/plugins/finance/logs']) {
+    for (const path of ['/api/plugins/ledger', '/api/plugins/ledger/toggle', '/api/plugins/ledger/config', '/api/plugins/ledger/settings', '/api/plugins/ledger/settings/reset', '/api/plugins/ledger/logs']) {
       expect(gate.allows(path, scopes)).toBe(false);
     }
   });
 
   it('is not walked past by a change of case', () => {
-    expect(gate.allows('/api/plugins/finance/TOGGLE', scopes)).toBe(false);
-    expect(gate.allows('/api/plugins/Finance/Settings/Reset', scopes)).toBe(false);
+    expect(gate.allows('/api/plugins/ledger/TOGGLE', scopes)).toBe(false);
+    expect(gate.allows('/api/plugins/Ledger/Settings/Reset', scopes)).toBe(false);
     expect(gate.allows('/API/system/admin/users', scopes)).toBe(false);
     expect(gate.allows('/api/Collections/USERS', scopes)).toBe(false);
   });
@@ -53,13 +53,13 @@ describe('ScopedKeyRouteGate', () => {
   });
 
   it('opens no route for a scope that names one tool', () => {
-    expect(gate.allows('/api/plugins/finance/invoices', ['finance.invoices.list'])).toBe(false);
+    expect(gate.allows('/api/plugins/ledger/invoices', ['ledger.invoices.list'])).toBe(false);
   });
 
   it('leaves a request without app scopes alone', () => {
     const calls: string[] = [];
     gate.middleware()({ user: { isApiKey: true }, path: '/api/auth/me' }, {}, () => calls.push('next'));
-    gate.middleware()({ user: { isApiKey: false, appScopes: ['finance.*'] }, path: '/api/auth/me' }, {}, () => calls.push('next'));
+    gate.middleware()({ user: { isApiKey: false, appScopes: ['ledger.*'] }, path: '/api/auth/me' }, {}, () => calls.push('next'));
     expect(calls).toEqual(['next', 'next']);
   });
 });
