@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Ühendatud rakendused",
+      "connectedAppsSubtitle": "Rakendused, mille keegi on nõusolekulehel lubanud. Lahtiühendamine lõpetab nende juurdepääsu kohe.",
+      "connectedApp": "Rakendus",
+      "connectedAppUnverified": "kontrollimata",
+      "connectedAppAccess": "Juurdepääs",
+      "connectedAppApproved": "Lubatud",
+      "noConnectedApps": "Ühendatud rakendusi pole.",
+      "disconnect": "Ühenda lahti",
+      "disconnectThisApp": "Kas ühendada see rakendus lahti?",
+      "disconnectAppDescription": "„{{app}}” kaotab juurdepääsu kohe. Tagasi pääsemiseks peab see uuesti küsima."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Lokaliseerimisseadete päring nurjus.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Kohe, kui nad saidi avavad",
     "recognitionOnSignIn": "Kui nad avavad sisselogimislehe",
     "signInNeedsTwo": "Ühine sisselogimine algab, kui ringis on kaks avaldatud saiti."
+  },
+  "oauth": {
+    "title": "{{app}} soovib juurdepääsu saidile {{site}}",
+    "signedInAs": "Sisse logitud kui {{account}}",
+    "thisSite": "see sait",
+    "unverified": "„{{app}}” on nimi, mille rakendus on endale ise andnud; seda pole kontrollitud. Luba ainult siis, kui alustasid seda ise rakendusest.",
+    "willBeAbleTo": "See saab kasutada:",
+    "scopeExtension": "{{extension}} – kõike, mida see pakub",
+    "scopeArea": "{{area}} – kõike selles",
+    "scopeTool": "Üks toiming: {{tool}}",
+    "returnsTo": "Sind suunatakse tagasi aadressile {{host}}.",
+    "allow": "Luba",
+    "deny": "Keela",
+    "allowed": "{{app}} on ühendatud. Võid naasta rakendusse.",
+    "denied": "Juurdepääs keelati. Võid naasta rakendusse.",
+    "failed": "Päringut ei õnnestunud lugeda.",
+    "cannotTitle": "Seda päringut ei saa kasutada",
+    "help": {
+      "title": "Mida lubamine tähendab",
+      "item1": "Rakendus saab võtme ainult sellele saidile, piiratuna siin loetletuga.",
+      "item2": "See tegutseb sinu õigustega ega näe kunagi sinu parooli ega seanssi.",
+      "item3": "Saad selle igal ajal lahti ühendada jaotises {{place}}."
+    }
   }
 }

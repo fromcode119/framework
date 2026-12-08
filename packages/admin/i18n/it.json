@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "App collegate",
+      "connectedAppsSubtitle": "App che qualcuno ha consentito nella pagina di consenso. Scollegare ne termina subito l’accesso.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "non verificata",
+      "connectedAppAccess": "Accesso",
+      "connectedAppApproved": "Consentita",
+      "noConnectedApps": "Nessuna app collegata.",
+      "disconnect": "Scollega",
+      "disconnectThisApp": "Scollegare questa app?",
+      "disconnectAppDescription": "«{{app}}» perde subito l’accesso. Dovrà chiederlo di nuovo per rientrare."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "La richiesta delle impostazioni di localizzazione non è riuscita.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Appena aprono un sito",
     "recognitionOnSignIn": "Quando aprono la pagina di accesso",
     "signInNeedsTwo": "L’accesso condiviso parte con due siti pubblicati nel cerchio."
+  },
+  "oauth": {
+    "title": "{{app}} chiede l’accesso a {{site}}",
+    "signedInAs": "Accesso eseguito come {{account}}",
+    "thisSite": "questo sito",
+    "unverified": "«{{app}}» è il nome che l’app si dà da sola; non è stato verificato. Consenti solo se hai avviato tu questa operazione dall’app.",
+    "willBeAbleTo": "Potrà usare:",
+    "scopeExtension": "{{extension}}: tutto ciò che offre",
+    "scopeArea": "{{area}}: tutto ciò che contiene",
+    "scopeTool": "Un’azione: {{tool}}",
+    "returnsTo": "Verrai riportato a {{host}}.",
+    "allow": "Consenti",
+    "deny": "Nega",
+    "allowed": "{{app}} è collegata. Puoi tornare all’app.",
+    "denied": "Accesso negato. Puoi tornare all’app.",
+    "failed": "Impossibile leggere questa richiesta.",
+    "cannotTitle": "Questa richiesta non può essere usata",
+    "help": {
+      "title": "Cosa significa consentire",
+      "item1": "L’app riceve una chiave solo per questo sito, limitata a quanto elencato qui.",
+      "item2": "Agisce con i tuoi permessi e non vede mai la tua password né la tua sessione.",
+      "item3": "Puoi scollegarla in qualsiasi momento in {{place}}."
+    }
   }
 }

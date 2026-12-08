@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aplikasi bersambung",
+      "connectedAppsSubtitle": "Aplikasi yang dibenarkan oleh seseorang di halaman persetujuan. Memutuskan sambungan menamatkan akses serta-merta.",
+      "connectedApp": "Aplikasi",
+      "connectedAppUnverified": "belum disahkan",
+      "connectedAppAccess": "Akses",
+      "connectedAppApproved": "Dibenarkan",
+      "noConnectedApps": "Tiada aplikasi bersambung.",
+      "disconnect": "Putuskan",
+      "disconnectThisApp": "Putuskan aplikasi ini?",
+      "disconnectAppDescription": "“{{app}}” hilang akses serta-merta. Ia perlu meminta semula untuk masuk."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Permintaan tetapan penyetempatan gagal.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Sebaik sahaja mereka membuka tapak",
     "recognitionOnSignIn": "Apabila mereka membuka halaman log masuk",
     "signInNeedsTwo": "Log masuk bersama bermula dengan dua tapak yang diterbitkan dalam bulatan."
+  },
+  "oauth": {
+    "title": "{{app}} meminta akses kepada {{site}}",
+    "signedInAs": "Log masuk sebagai {{account}}",
+    "thisSite": "laman ini",
+    "unverified": "“{{app}}” ialah nama yang diberikan oleh aplikasi kepada dirinya; nama ini belum disahkan. Benarkan hanya jika anda memulakannya daripada aplikasi.",
+    "willBeAbleTo": "Ia akan dapat menggunakan:",
+    "scopeExtension": "{{extension}} — semua yang ditawarkannya",
+    "scopeArea": "{{area}} — semua kandungannya",
+    "scopeTool": "Satu tindakan: {{tool}}",
+    "returnsTo": "Anda akan dihantar kembali ke {{host}}.",
+    "allow": "Benarkan",
+    "deny": "Tolak",
+    "allowed": "{{app}} telah disambungkan. Anda boleh kembali ke aplikasi.",
+    "denied": "Akses ditolak. Anda boleh kembali ke aplikasi.",
+    "failed": "Permintaan ini tidak dapat dibaca.",
+    "cannotTitle": "Permintaan ini tidak boleh digunakan",
+    "help": {
+      "title": "Maksud membenarkan",
+      "item1": "Aplikasi menerima kunci untuk laman ini sahaja, terhad kepada yang disenaraikan di sini.",
+      "item2": "Ia bertindak dengan kebenaran anda dan tidak pernah melihat kata laluan atau sesi anda.",
+      "item3": "Anda boleh memutuskannya bila-bila masa di {{place}}."
+    }
   }
 }

@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Povezane aplikacije",
+      "connectedAppsSubtitle": "Aplikacije koje je netko dopustio na stranici za privolu. Odspajanje odmah prekida njihov pristup.",
+      "connectedApp": "Aplikacija",
+      "connectedAppUnverified": "neprovjerena",
+      "connectedAppAccess": "Pristup",
+      "connectedAppApproved": "Dopušteno",
+      "noConnectedApps": "Nema povezanih aplikacija.",
+      "disconnect": "Odspoji",
+      "disconnectThisApp": "Odspojiti ovu aplikaciju?",
+      "disconnectAppDescription": "„{{app}}” odmah gubi pristup. Za povratak mora ponovno zatražiti."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Zahtjev za postavke lokalizacije nije uspio.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Čim otvore web-lokaciju",
     "recognitionOnSignIn": "Kad otvore stranicu za prijavu",
     "signInNeedsTwo": "Zajednička prijava počinje s dvije objavljene web-lokacije u krugu."
+  },
+  "oauth": {
+    "title": "{{app}} traži pristup za {{site}}",
+    "signedInAs": "Prijavljeni ste kao {{account}}",
+    "thisSite": "ovo web-mjesto",
+    "unverified": "„{{app}}” je naziv koji si aplikacija daje sama; nije provjeren. Dopustite samo ako ste ovo pokrenuli iz aplikacije.",
+    "willBeAbleTo": "Moći će koristiti:",
+    "scopeExtension": "{{extension}} – sve što nudi",
+    "scopeArea": "{{area}} – sve u tom području",
+    "scopeTool": "Jedna radnja: {{tool}}",
+    "returnsTo": "Bit ćete vraćeni na {{host}}.",
+    "allow": "Dopusti",
+    "deny": "Odbij",
+    "allowed": "{{app}} je povezana. Možete se vratiti u aplikaciju.",
+    "denied": "Pristup je odbijen. Možete se vratiti u aplikaciju.",
+    "failed": "Zahtjev nije moguće pročitati.",
+    "cannotTitle": "Ovaj se zahtjev ne može upotrijebiti",
+    "help": {
+      "title": "Što znači dopustiti",
+      "item1": "Aplikacija dobiva ključ samo za ovo web-mjesto, ograničen na ono što je ovdje navedeno.",
+      "item2": "Djeluje s vašim ovlastima i nikad ne vidi vašu lozinku ni sesiju.",
+      "item3": "Možete je odspojiti bilo kada u {{place}}."
+    }
   }
 }

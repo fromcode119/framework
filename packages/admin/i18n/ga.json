@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aipeanna ceangailte",
+      "connectedAppsSubtitle": "Aipeanna a cheadaigh duine éigin ar an leathanach toilithe. Cuireann dícheangal deireadh lena rochtain láithreach.",
+      "connectedApp": "Aip",
+      "connectedAppUnverified": "gan fíorú",
+      "connectedAppAccess": "Rochtain",
+      "connectedAppApproved": "Ceadaithe",
+      "noConnectedApps": "Níl aon aip ceangailte.",
+      "disconnect": "Dícheangail",
+      "disconnectThisApp": "An aip seo a dhícheangal?",
+      "disconnectAppDescription": "Cailleann “{{app}}” rochtain láithreach. Caithfidh sí iarraidh arís chun filleadh."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Theip ar an iarratas ar shocruithe logánaithe.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Chomh luath agus a osclaíonn siad suíomh",
     "recognitionOnSignIn": "Nuair a osclaíonn siad an leathanach sínithe isteach",
     "signInNeedsTwo": "Tosaíonn an síniú isteach comhroinnte nuair atá dhá shuíomh foilsithe sa chiorcal."
+  },
+  "oauth": {
+    "title": "Tá {{app}} ag iarraidh rochtain ar {{site}}",
+    "signedInAs": "Sínithe isteach mar {{account}}",
+    "thisSite": "an suíomh seo",
+    "unverified": "Is é “{{app}}” an t-ainm a thugann an aip uirthi féin; níor fíoraíodh é. Ceadaigh é ach amháin má thosaigh tú é seo ón aip.",
+    "willBeAbleTo": "Beidh sí in ann na nithe seo a úsáid:",
+    "scopeExtension": "{{extension}} — gach rud a thairgeann sé",
+    "scopeArea": "{{area}} — gach rud ann",
+    "scopeTool": "Gníomh amháin: {{tool}}",
+    "returnsTo": "Cuirfear ar ais chuig {{host}} thú.",
+    "allow": "Ceadaigh",
+    "deny": "Diúltaigh",
+    "allowed": "Tá {{app}} ceangailte. Is féidir leat filleadh ar an aip.",
+    "denied": "Diúltaíodh don rochtain. Is féidir leat filleadh ar an aip.",
+    "failed": "Níorbh fhéidir an t-iarratas seo a léamh.",
+    "cannotTitle": "Ní féidir an t-iarratas seo a úsáid",
+    "help": {
+      "title": "Cad is brí le ceadú",
+      "item1": "Faigheann an aip eochair don suíomh seo amháin, teoranta don mhéid atá liostaithe anseo.",
+      "item2": "Gníomhaíonn sí le do cheadanna agus ní fheiceann sí do phasfhocal ná do sheisiún riamh.",
+      "item3": "Is féidir leat í a dhícheangal am ar bith in {{place}}."
+    }
   }
 }

@@ -32,6 +32,19 @@ describe('ScopedKeyRouteGate', () => {
     expect(gate.allows('/api/graphql', scopes)).toBe(false);
   });
 
+  it('refuses the platform\'s management routes for the approved extension', () => {
+    for (const path of ['/api/plugins/finance', '/api/plugins/finance/toggle', '/api/plugins/finance/config', '/api/plugins/finance/settings', '/api/plugins/finance/settings/reset', '/api/plugins/finance/logs']) {
+      expect(gate.allows(path, scopes)).toBe(false);
+    }
+  });
+
+  it('matches the tool surface at its exact mount only', () => {
+    expect(gate.allows('/api/system/admin/users/mcp/x', scopes)).toBe(false);
+    expect(gate.allows('/api/plugins/shop/mcp/x', scopes)).toBe(false);
+    expect(gate.allows('/api/mcp', scopes)).toBe(true);
+    expect(gate.allows('/mcp/tools', scopes)).toBe(false);
+  });
+
   it('opens no route for a scope that names one tool', () => {
     expect(gate.allows('/api/plugins/finance/invoices', ['finance.invoices.list'])).toBe(false);
   });

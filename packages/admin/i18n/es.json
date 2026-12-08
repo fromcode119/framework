@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aplicaciones conectadas",
+      "connectedAppsSubtitle": "Aplicaciones que alguien permitió en la página de consentimiento. Desconectar termina su acceso al instante.",
+      "connectedApp": "Aplicación",
+      "connectedAppUnverified": "sin verificar",
+      "connectedAppAccess": "Acceso",
+      "connectedAppApproved": "Permitida",
+      "noConnectedApps": "No hay aplicaciones conectadas.",
+      "disconnect": "Desconectar",
+      "disconnectThisApp": "¿Desconectar esta aplicación?",
+      "disconnectAppDescription": "«{{app}}» pierde el acceso de inmediato. Tendrá que volver a pedirlo para entrar."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Ha fallado la solicitud de los ajustes de localización.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "En cuanto abren un sitio",
     "recognitionOnSignIn": "Cuando abren la página de inicio de sesión",
     "signInNeedsTwo": "El inicio de sesión compartido empieza con dos sitios publicados en el círculo."
+  },
+  "oauth": {
+    "title": "{{app}} quiere acceder a {{site}}",
+    "signedInAs": "Sesión iniciada como {{account}}",
+    "thisSite": "este sitio",
+    "unverified": "«{{app}}» es el nombre que la aplicación se da a sí misma; no ha sido verificado. Permite solo si iniciaste esto desde la aplicación.",
+    "willBeAbleTo": "Podrá usar:",
+    "scopeExtension": "{{extension}}: todo lo que ofrece",
+    "scopeArea": "{{area}}: todo su contenido",
+    "scopeTool": "Una acción: {{tool}}",
+    "returnsTo": "Volverás a {{host}}.",
+    "allow": "Permitir",
+    "deny": "Denegar",
+    "allowed": "{{app}} está conectada. Puedes volver a la aplicación.",
+    "denied": "Se denegó el acceso. Puedes volver a la aplicación.",
+    "failed": "No se pudo leer esta solicitud.",
+    "cannotTitle": "Esta solicitud no se puede usar",
+    "help": {
+      "title": "Qué significa permitir",
+      "item1": "La aplicación recibe una clave solo para este sitio, limitada a lo que se indica aquí.",
+      "item2": "Actúa con tus permisos y nunca ve tu contraseña ni tu sesión.",
+      "item3": "Puedes desconectarla en cualquier momento en {{place}}."
+    }
   }
 }

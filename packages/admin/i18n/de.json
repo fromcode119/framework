@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Verbundene Apps",
+      "connectedAppsSubtitle": "Apps, die jemand auf der Zustimmungsseite erlaubt hat. Trennen beendet ihren Zugriff sofort.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "nicht geprüft",
+      "connectedAppAccess": "Zugriff",
+      "connectedAppApproved": "Erlaubt",
+      "noConnectedApps": "Keine App verbunden.",
+      "disconnect": "Trennen",
+      "disconnectThisApp": "Diese App trennen?",
+      "disconnectAppDescription": "„{{app}}“ verliert sofort den Zugriff. Sie muss erneut fragen, um wieder hineinzukommen."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Die Anfrage der Lokalisierungseinstellungen ist fehlgeschlagen.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Sobald sie eine Website öffnen",
     "recognitionOnSignIn": "Wenn sie die Anmeldeseite öffnen",
     "signInNeedsTwo": "Die gemeinsame Anmeldung beginnt ab zwei veröffentlichten Websites im Kreis."
+  },
+  "oauth": {
+    "title": "{{app}} möchte auf {{site}} zugreifen",
+    "signedInAs": "Angemeldet als {{account}}",
+    "thisSite": "diese Website",
+    "unverified": "„{{app}}“ ist der Name, den sich die App selbst gibt; er wurde nicht geprüft. Erlauben Sie nur, wenn Sie dies in der App begonnen haben.",
+    "willBeAbleTo": "Sie kann Folgendes nutzen:",
+    "scopeExtension": "{{extension}} – alles, was es bietet",
+    "scopeArea": "{{area}} – alles darin",
+    "scopeTool": "Eine Aktion: {{tool}}",
+    "returnsTo": "Sie werden zu {{host}} zurückgeleitet.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "allowed": "{{app}} ist verbunden. Sie können zur App zurückkehren.",
+    "denied": "Der Zugriff wurde abgelehnt. Sie können zur App zurückkehren.",
+    "failed": "Diese Anfrage konnte nicht gelesen werden.",
+    "cannotTitle": "Diese Anfrage kann nicht verwendet werden",
+    "help": {
+      "title": "Was Erlauben bedeutet",
+      "item1": "Die App erhält einen Schlüssel nur für diese Website, beschränkt auf das hier Aufgeführte.",
+      "item2": "Sie handelt mit Ihren Berechtigungen und sieht nie Ihr Passwort oder Ihre Sitzung.",
+      "item3": "Sie können sie jederzeit unter {{place}} trennen."
+    }
   }
 }

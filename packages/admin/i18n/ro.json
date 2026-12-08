@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aplicații conectate",
+      "connectedAppsSubtitle": "Aplicații pe care cineva le-a permis pe pagina de consimțământ. Deconectarea le încheie imediat accesul.",
+      "connectedApp": "Aplicație",
+      "connectedAppUnverified": "neverificată",
+      "connectedAppAccess": "Acces",
+      "connectedAppApproved": "Permisă",
+      "noConnectedApps": "Nicio aplicație conectată.",
+      "disconnect": "Deconectează",
+      "disconnectThisApp": "Deconectați această aplicație?",
+      "disconnectAppDescription": "„{{app}}” pierde accesul imediat. Trebuie să ceară din nou pentru a reveni."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Solicitarea setărilor de localizare a eșuat.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Imediat ce deschid un site",
     "recognitionOnSignIn": "Când deschid pagina de autentificare",
     "signInNeedsTwo": "Autentificarea comună începe cu două site-uri publicate în cerc."
+  },
+  "oauth": {
+    "title": "{{app}} cere acces la {{site}}",
+    "signedInAs": "Conectat ca {{account}}",
+    "thisSite": "acest site",
+    "unverified": "„{{app}}” este numele pe care aplicația și-l dă singură; nu a fost verificat. Permiteți doar dacă ați pornit acest lucru din aplicație.",
+    "willBeAbleTo": "Va putea folosi:",
+    "scopeExtension": "{{extension}} — tot ce oferă",
+    "scopeArea": "{{area}} — tot ce conține",
+    "scopeTool": "O acțiune: {{tool}}",
+    "returnsTo": "Veți fi trimis înapoi la {{host}}.",
+    "allow": "Permite",
+    "deny": "Refuză",
+    "allowed": "{{app}} este conectată. Vă puteți întoarce în aplicație.",
+    "denied": "Accesul a fost refuzat. Vă puteți întoarce în aplicație.",
+    "failed": "Această cerere nu a putut fi citită.",
+    "cannotTitle": "Această cerere nu poate fi folosită",
+    "help": {
+      "title": "Ce înseamnă să permiteți",
+      "item1": "Aplicația primește o cheie doar pentru acest site, limitată la ce este enumerat aici.",
+      "item2": "Acționează cu permisiunile dvs. și nu vede niciodată parola sau sesiunea dvs.",
+      "item3": "O puteți deconecta oricând din {{place}}."
+    }
   }
 }

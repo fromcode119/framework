@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Pripojené aplikácie",
+      "connectedAppsSubtitle": "Aplikácie, ktoré niekto povolil na stránke súhlasu. Odpojenie ich prístup okamžite ukončí.",
+      "connectedApp": "Aplikácia",
+      "connectedAppUnverified": "neoverená",
+      "connectedAppAccess": "Prístup",
+      "connectedAppApproved": "Povolené",
+      "noConnectedApps": "Žiadna pripojená aplikácia.",
+      "disconnect": "Odpojiť",
+      "disconnectThisApp": "Odpojiť túto aplikáciu?",
+      "disconnectAppDescription": "„{{app}}“ okamžite stráca prístup. Na návrat musí požiadať znova."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Požiadavka na nastavenia lokalizácie zlyhala.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Hneď po otvorení webu",
     "recognitionOnSignIn": "Po otvorení prihlasovacej stránky",
     "signInNeedsTwo": "Spoločné prihlásenie sa začne pri dvoch zverejnených weboch v kruhu."
+  },
+  "oauth": {
+    "title": "{{app}} žiada o prístup k {{site}}",
+    "signedInAs": "Prihlásený ako {{account}}",
+    "thisSite": "tento web",
+    "unverified": "„{{app}}“ je názov, ktorý si aplikácia dáva sama; nebol overený. Povoľte len vtedy, ak ste to začali z aplikácie.",
+    "willBeAbleTo": "Bude môcť používať:",
+    "scopeExtension": "{{extension}} – všetko, čo ponúka",
+    "scopeArea": "{{area}} – všetko v tejto oblasti",
+    "scopeTool": "Jedna akcia: {{tool}}",
+    "returnsTo": "Budete presmerovaní späť na {{host}}.",
+    "allow": "Povoliť",
+    "deny": "Zamietnuť",
+    "allowed": "{{app}} je pripojená. Môžete sa vrátiť do aplikácie.",
+    "denied": "Prístup bol zamietnutý. Môžete sa vrátiť do aplikácie.",
+    "failed": "Túto požiadavku sa nepodarilo prečítať.",
+    "cannotTitle": "Túto požiadavku nemožno použiť",
+    "help": {
+      "title": "Čo znamená povoliť",
+      "item1": "Aplikácia dostane kľúč len pre tento web, obmedzený na to, čo je tu uvedené.",
+      "item2": "Koná s vašimi oprávneniami a nikdy nevidí vaše heslo ani reláciu.",
+      "item3": "Kedykoľvek ju môžete odpojiť v {{place}}."
+    }
   }
 }

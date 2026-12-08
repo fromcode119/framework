@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Verbonden apps",
+      "connectedAppsSubtitle": "Apps die iemand op de toestemmingspagina heeft toegestaan. Verbreken beëindigt hun toegang direct.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "niet gecontroleerd",
+      "connectedAppAccess": "Toegang",
+      "connectedAppApproved": "Toegestaan",
+      "noConnectedApps": "Geen apps verbonden.",
+      "disconnect": "Verbreken",
+      "disconnectThisApp": "Deze app verbreken?",
+      "disconnectAppDescription": "‘{{app}}’ verliest direct de toegang. De app moet opnieuw vragen om terug te komen."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Het ophalen van de lokalisatie-instellingen is mislukt.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Zodra ze een site openen",
     "recognitionOnSignIn": "Wanneer ze de aanmeldpagina openen",
     "signInNeedsTwo": "De gedeelde aanmelding start bij twee gepubliceerde sites in de kring."
+  },
+  "oauth": {
+    "title": "{{app}} wil toegang tot {{site}}",
+    "signedInAs": "Aangemeld als {{account}}",
+    "thisSite": "deze site",
+    "unverified": "‘{{app}}’ is de naam die de app zichzelf geeft; die is niet gecontroleerd. Sta alleen toe als je dit vanuit de app bent begonnen.",
+    "willBeAbleTo": "Mag het volgende gebruiken:",
+    "scopeExtension": "{{extension}} — alles wat het biedt",
+    "scopeArea": "{{area}} — alles daarin",
+    "scopeTool": "Eén actie: {{tool}}",
+    "returnsTo": "Je wordt teruggestuurd naar {{host}}.",
+    "allow": "Toestaan",
+    "deny": "Weigeren",
+    "allowed": "{{app}} is verbonden. Je kunt terug naar de app.",
+    "denied": "Toegang geweigerd. Je kunt terug naar de app.",
+    "failed": "Dit verzoek kon niet worden gelezen.",
+    "cannotTitle": "Dit verzoek kan niet worden gebruikt",
+    "help": {
+      "title": "Wat toestaan betekent",
+      "item1": "De app krijgt een sleutel voor alleen deze site, beperkt tot wat hier staat.",
+      "item2": "Ze handelt met jouw rechten en ziet nooit je wachtwoord of je sessie.",
+      "item3": "Je kunt de verbinding altijd verbreken via {{place}}."
+    }
   }
 }

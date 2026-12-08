@@ -2,6 +2,7 @@ import { ReactElement, ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { BrowserStateClient, CookieConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
+import { AdminReturnPath } from '@/lib/admin-return-path';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AuthUtils } from '@/lib/auth-utils';
 import { IAuthContextType } from '@/components/interfaces/auth-context-type.interface';
@@ -137,7 +138,7 @@ export class AuthProviderView extends Reactor {
   }
 
   @bound
-  private login(token: string | undefined, userData: IUser): void {
+  private login(token: string | undefined, userData: IUser, returnTo?: string): void {
     // Note: We no longer set the auth token cookie manually on the client.
     // The backend now provides a secure HttpOnly cookie on the correct domain scope.
     // Setting it here again would cause duplicate cookies on different domain levels
@@ -153,7 +154,7 @@ export class AuthProviderView extends Reactor {
     });
     this.user = userData;
     this.sessionRejected = false;
-    this.router.push(AdminConstants.ROUTES.ROOT);
+    this.router.push(AdminReturnPath.safe(returnTo) || AdminConstants.ROUTES.ROOT);
   }
 
   @bound

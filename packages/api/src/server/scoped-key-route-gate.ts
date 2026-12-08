@@ -1,4 +1,4 @@
-import { ApiVersionUtils, CoreServices, PluginManager, RequestSurfaceUtils } from '@fromcode119/core';
+import { ApiVersionUtils, CoreServices, PluginManager, RouteConstants } from '@fromcode119/core';
 import { McpRouteUtils } from '@api/utils/mcp-route-utils';
 
 /**
@@ -6,11 +6,13 @@ import { McpRouteUtils } from '@api/utils/mcp-route-utils';
  *
  * A key made by hand narrows only the TOOL surface (`McpTokenScopeMatcher`) and otherwise acts as its
  * owner everywhere — that is what the scope picker in Settings says. The consent page says more: "this
- * app may use <extension>", nothing else. So for an app key (`user.appScopes` set) every api request
- * must fall inside one of those scopes, and anything else is refused here, before any route runs:
+ * app may use <extension>", nothing else. So for an app key (`user.appScopes` set) every request must
+ * fall inside one of those scopes, and anything else is refused here, before any route runs:
  *
- * - the tool surface itself (the tool matcher narrows each call);
- * - an extension's own routes, `/plugins/<slug>/…`, when `<slug>.*` was approved;
+ * - the tool surface itself, at its exact mount (the tool matcher narrows each call);
+ * - an extension's OWN routes, `/plugins/<slug>/…`, when `<slug>.*` was approved — never the
+ *   platform's management routes for that extension (toggle, config, settings, delete, …), which are
+ *   derived from the route constants so a new one is refused the day it is added;
  * - an extension's collections — `/collections/<collection>` or `/<slug>/<collection>` — when the
  *   collection belongs to an extension whose `<slug>.*` was approved.
  *
@@ -18,6 +20,13 @@ import { McpRouteUtils } from '@api/utils/mcp-route-utils';
  * naming one tool opens that tool and no route: a route is not a tool.
  */
 export class ScopedKeyRouteGate {
+  /** First segment after `/:slug` of every platform route about an extension (`/:slug/toggle` → `toggle`). */
+  private static readonly MANAGEMENT = new Set(Object.values(RouteConstants.SEGMENTS as Record<string, unknown>)
+    .map((segment) => String(segment))
+    .filter((segment) => segment.startsWith('/:slug/'))
+    .map((segment) => segment.split('/')[2])
+    .filter((segment) => segment && !segment.startsWith(':') && segment !== 'ui'));
+
   constructor(private readonly manager: PluginManager) {}
 
   middleware() {
@@ -29,12 +38,14 @@ export class ScopedKeyRouteGate {
   }
 
   allows(pathname: string, scopes: string[]): boolean {
-    if (McpRouteUtils.isMcpPath(pathname)) return true;
-    if (!RequestSurfaceUtils.isApiPath(pathname) && !pathname.startsWith(`${ApiVersionUtils.API_BASE_PATH}/`)) return false;
-    const segments = ScopedKeyRouteGate.unversioned(pathname).split('/').filter(Boolean);
-    const [first, second] = segments;
+    const base = ApiVersionUtils.API_BASE_PATH;
+    if (McpRouteUtils.isMount(pathname)) return true;
+    if (!pathname.startsWith(`${base}/`)) return false;
+    const path = pathname.slice(base.length).replace(/^\/v\d+(?=\/)/, '');
+
+    const [first, second, third] = path.split('/').filter(Boolean);
     const granted = (slug: string | null | undefined) => Boolean(slug) && scopes.includes(`${slug}.*`);
-    if (first === 'plugins') return granted(second);
+    if (first === 'plugins') return granted(second) && Boolean(third) && !ScopedKeyRouteGate.MANAGEMENT.has(third);
     if (first === 'collections') return Boolean(second) && granted(this.ownerOf(second));
     // `/<extension>/<collection>`: the collection router refuses a collection that is not that extension's.
     return Boolean(second) && granted(first) && this.manager.getPlugins().some((plugin) => plugin.manifest.slug === first);
@@ -44,12 +55,5 @@ export class ScopedKeyRouteGate {
     const entry = this.manager.getCollection(collection)
       ?? this.manager.getCollection(CoreServices.getInstance().collectionIdentity.resolveRegisteredSlug(collection, this.manager.getCollections()) || '');
     return entry?.pluginSlug && entry.pluginSlug !== 'system' ? entry.pluginSlug : null;
-  }
-
-  /** The path below the api base and any version segment: `/api/v1/plugins/x` → `/plugins/x`. */
-  private static unversioned(pathname: string): string {
-    const base = ApiVersionUtils.API_BASE_PATH;
-    const rest = pathname.startsWith(`${base}/`) ? pathname.slice(base.length) : pathname;
-    return rest.replace(/^\/v\d+(?=\/)/, '');
   }
 }

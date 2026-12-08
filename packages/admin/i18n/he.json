@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "אפליקציות מחוברות",
+      "connectedAppsSubtitle": "אפליקציות שמישהו אישר בדף ההסכמה. ניתוק מפסיק את הגישה שלהן מיד.",
+      "connectedApp": "אפליקציה",
+      "connectedAppUnverified": "לא מאומתת",
+      "connectedAppAccess": "גישה",
+      "connectedAppApproved": "אושרה",
+      "noConnectedApps": "אין אפליקציות מחוברות.",
+      "disconnect": "ניתוק",
+      "disconnectThisApp": "לנתק את האפליקציה הזו?",
+      "disconnectAppDescription": "“{{app}}” מאבדת את הגישה מיד. כדי לחזור היא תצטרך לבקש שוב."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "הבקשה להגדרות הלוקליזציה נכשלה.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "מיד עם פתיחת אתר",
     "recognitionOnSignIn": "בעת פתיחת דף הכניסה",
     "signInNeedsTwo": "הכניסה המשותפת פועלת כשיש במעגל שני אתרים שפורסמו."
+  },
+  "oauth": {
+    "title": "{{app}} מבקש גישה אל {{site}}",
+    "signedInAs": "מחובר בתור {{account}}",
+    "thisSite": "האתר הזה",
+    "unverified": "“{{app}}” הוא השם שהאפליקציה נתנה לעצמה; הוא לא אומת. אשרו רק אם התחלתם זאת מתוך האפליקציה.",
+    "willBeAbleTo": "היא תוכל להשתמש ב:",
+    "scopeExtension": "{{extension}} — כל מה שהוא מציע",
+    "scopeArea": "{{area}} — כל מה שבו",
+    "scopeTool": "פעולה אחת: {{tool}}",
+    "returnsTo": "תוחזרו אל {{host}}.",
+    "allow": "אישור",
+    "deny": "דחייה",
+    "allowed": "{{app}} מחוברת. אפשר לחזור לאפליקציה.",
+    "denied": "הגישה נדחתה. אפשר לחזור לאפליקציה.",
+    "failed": "לא ניתן היה לקרוא את הבקשה.",
+    "cannotTitle": "לא ניתן להשתמש בבקשה הזו",
+    "help": {
+      "title": "מה המשמעות של אישור",
+      "item1": "האפליקציה מקבלת מפתח לאתר הזה בלבד, מוגבל למה שמופיע כאן.",
+      "item2": "היא פועלת בהרשאות שלכם ולעולם לא רואה את הסיסמה או ההתחברות שלכם.",
+      "item3": "אפשר לנתק אותה בכל עת ב{{place}}."
+    }
   }
 }

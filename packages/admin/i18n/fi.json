@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Yhdistetyt sovellukset",
+      "connectedAppsSubtitle": "Sovellukset, jotka joku on sallinut suostumussivulla. Yhteyden katkaisu lopettaa niiden pääsyn heti.",
+      "connectedApp": "Sovellus",
+      "connectedAppUnverified": "vahvistamaton",
+      "connectedAppAccess": "Pääsy",
+      "connectedAppApproved": "Sallittu",
+      "noConnectedApps": "Ei yhdistettyjä sovelluksia.",
+      "disconnect": "Katkaise yhteys",
+      "disconnectThisApp": "Katkaistaanko tämän sovelluksen yhteys?",
+      "disconnectAppDescription": "”{{app}}” menettää pääsyn heti. Sen on pyydettävä uudelleen päästäkseen takaisin."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Lokalisointiasetusten pyyntö epäonnistui.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Heti kun he avaavat sivuston",
     "recognitionOnSignIn": "Kun he avaavat kirjautumissivun",
     "signInNeedsTwo": "Yhteinen kirjautuminen alkaa, kun piirissä on kaksi julkaistua sivustoa."
+  },
+  "oauth": {
+    "title": "{{app}} pyytää pääsyä sivustoon {{site}}",
+    "signedInAs": "Kirjautunut käyttäjänä {{account}}",
+    "thisSite": "tämä sivusto",
+    "unverified": "”{{app}}” on nimi, jonka sovellus on antanut itselleen; sitä ei ole vahvistettu. Salli vain, jos aloitit tämän itse sovelluksesta.",
+    "willBeAbleTo": "Se voi käyttää:",
+    "scopeExtension": "{{extension}} – kaikki, mitä se tarjoaa",
+    "scopeArea": "{{area}} – kaikki sen sisältö",
+    "scopeTool": "Yksi toiminto: {{tool}}",
+    "returnsTo": "Sinut ohjataan takaisin osoitteeseen {{host}}.",
+    "allow": "Salli",
+    "deny": "Estä",
+    "allowed": "{{app}} on yhdistetty. Voit palata sovellukseen.",
+    "denied": "Pääsy estettiin. Voit palata sovellukseen.",
+    "failed": "Pyyntöä ei voitu lukea.",
+    "cannotTitle": "Tätä pyyntöä ei voi käyttää",
+    "help": {
+      "title": "Mitä salliminen tarkoittaa",
+      "item1": "Sovellus saa avaimen vain tähän sivustoon, rajattuna tässä lueteltuun.",
+      "item2": "Se toimii sinun oikeuksillasi eikä koskaan näe salasanaasi tai istuntoasi.",
+      "item3": "Voit katkaista yhteyden milloin tahansa kohdassa {{place}}."
+    }
   }
 }

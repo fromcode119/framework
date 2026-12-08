@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "التطبيقات المتصلة",
+      "connectedAppsSubtitle": "تطبيقات سمح لها شخص ما في صفحة الموافقة. يؤدي الفصل إلى إنهاء وصولها فورًا.",
+      "connectedApp": "التطبيق",
+      "connectedAppUnverified": "غير موثّق",
+      "connectedAppAccess": "الوصول",
+      "connectedAppApproved": "تم السماح",
+      "noConnectedApps": "لا توجد تطبيقات متصلة.",
+      "disconnect": "فصل",
+      "disconnectThisApp": "هل تريد فصل هذا التطبيق؟",
+      "disconnectAppDescription": "يفقد «{{app}}» الوصول فورًا. عليه أن يطلب مرة أخرى للعودة."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "فشل طلب إعدادات الترجمة والتوطين.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "فور فتح أحد المواقع",
     "recognitionOnSignIn": "عند فتح صفحة تسجيل الدخول",
     "signInNeedsTwo": "يبدأ تسجيل الدخول الموحّد عند وجود موقعين منشورين في الدائرة."
+  },
+  "oauth": {
+    "title": "يطلب {{app}} الوصول إلى {{site}}",
+    "signedInAs": "تم تسجيل الدخول باسم {{account}}",
+    "thisSite": "هذا الموقع",
+    "unverified": "«{{app}}» هو الاسم الذي يطلقه التطبيق على نفسه ولم يتم التحقق منه. اسمح فقط إذا بدأت هذا من التطبيق.",
+    "willBeAbleTo": "سيتمكن من استخدام:",
+    "scopeExtension": "{{extension}} — كل ما يقدمه",
+    "scopeArea": "{{area}} — كل ما فيه",
+    "scopeTool": "إجراء واحد: {{tool}}",
+    "returnsTo": "ستتم إعادتك إلى {{host}}.",
+    "allow": "السماح",
+    "deny": "الرفض",
+    "allowed": "تم ربط {{app}}. يمكنك العودة إلى التطبيق.",
+    "denied": "تم رفض الوصول. يمكنك العودة إلى التطبيق.",
+    "failed": "تعذّرت قراءة هذا الطلب.",
+    "cannotTitle": "لا يمكن استخدام هذا الطلب",
+    "help": {
+      "title": "ماذا يعني السماح",
+      "item1": "يحصل التطبيق على مفتاح لهذا الموقع فقط، مقيّد بما هو مذكور هنا.",
+      "item2": "يعمل بصلاحياتك ولا يرى كلمة مرورك أو جلستك أبدًا.",
+      "item3": "يمكنك فصله في أي وقت من {{place}}."
+    }
   }
 }

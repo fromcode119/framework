@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aplikacione të lidhura",
+      "connectedAppsSubtitle": "Aplikacione që dikush i ka lejuar në faqen e pëlqimit. Shkëputja ua ndërpret qasjen menjëherë.",
+      "connectedApp": "Aplikacioni",
+      "connectedAppUnverified": "i paverifikuar",
+      "connectedAppAccess": "Qasja",
+      "connectedAppApproved": "Lejuar",
+      "noConnectedApps": "Asnjë aplikacion i lidhur.",
+      "disconnect": "Shkëput",
+      "disconnectThisApp": "Të shkëputet ky aplikacion?",
+      "disconnectAppDescription": "“{{app}}” e humb qasjen menjëherë. Duhet të kërkojë sërish që të rikthehet."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Kërkesa për cilësimet e lokalizimit dështoi.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Sapo hapin një sajt",
     "recognitionOnSignIn": "Kur hapin faqen e hyrjes",
     "signInNeedsTwo": "Hyrja e përbashkët nis me dy sajte të publikuara në rreth."
+  },
+  "oauth": {
+    "title": "{{app}} kërkon qasje në {{site}}",
+    "signedInAs": "I identifikuar si {{account}}",
+    "thisSite": "ky sajt",
+    "unverified": "“{{app}}” është emri që aplikacioni i jep vetes; nuk është verifikuar. Lejojeni vetëm nëse e nisët këtë nga aplikacioni.",
+    "willBeAbleTo": "Do të mund të përdorë:",
+    "scopeExtension": "{{extension}} — gjithçka që ofron",
+    "scopeArea": "{{area}} — gjithçka brenda tij",
+    "scopeTool": "Një veprim: {{tool}}",
+    "returnsTo": "Do të ktheheni te {{host}}.",
+    "allow": "Lejo",
+    "deny": "Refuzo",
+    "allowed": "{{app}} u lidh. Mund të ktheheni te aplikacioni.",
+    "denied": "Qasja u refuzua. Mund të ktheheni te aplikacioni.",
+    "failed": "Kjo kërkesë nuk mund të lexohej.",
+    "cannotTitle": "Kjo kërkesë nuk mund të përdoret",
+    "help": {
+      "title": "Çfarë do të thotë lejimi",
+      "item1": "Aplikacioni merr një çelës vetëm për këtë sajt, të kufizuar te ajo që renditet këtu.",
+      "item2": "Vepron me lejet tuaja dhe nuk e sheh kurrë fjalëkalimin apo seancën tuaj.",
+      "item3": "Mund ta shkëputni në çdo kohë te {{place}}."
+    }
   }
 }

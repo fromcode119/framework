@@ -1,3 +1,4 @@
+import { ApiVersionUtils } from '@fromcode119/core';
 import { McpWirePaths } from '@fromcode119/mcp';
 
 /**
@@ -19,6 +20,19 @@ export class McpRouteUtils {
   static isSitesPath(pathname: string): boolean {
     const path = String(pathname || '').replace(/\/+$/, '');
     return path === McpWirePaths.SITES || path.endsWith(McpWirePaths.SITES);
+  }
+
+  /**
+   * The tool surface at its REAL mount only — `/api[/vN]/mcp` and below — for decisions that grant
+   * something (an app key's reach, reading a bearer as a key). `isMcpPath` matches `/mcp/` anywhere in
+   * a path, which is right for its CSRF exemption and wrong for anything that widens access.
+   */
+  static isMount(pathname: string): boolean {
+    const base = ApiVersionUtils.API_BASE_PATH;
+    const raw = String(pathname || '');
+    if (!raw.startsWith(`${base}/`)) return false;
+    const path = raw.slice(base.length).replace(/^\/v\d+(?=\/)/, '');
+    return path === McpRouteUtils.BASE_PATH || path.startsWith(`${McpRouteUtils.BASE_PATH}/`);
   }
 
   static isMcpPath(pathname: string): boolean {

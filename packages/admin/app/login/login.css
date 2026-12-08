@@ -182,6 +182,28 @@
 .fc-login__foot { margin: 24px 0 0; color: var(--fc-login-muted); font-size: 13.5px; line-height: 1.5; }
 .fc-login__links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 20px; }
 
+/* An outside app asking for access (the OAuth consent page) */
+.fc-login__grant { display: grid; gap: 12px; margin-bottom: 8px; }
+.fc-login__grant-note {
+  display: flex; gap: 8px; align-items: flex-start; margin: 0;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--fc-login-line); background: var(--fc-login-input);
+  color: var(--fc-login-muted); font-size: 13.5px; line-height: 1.45;
+}
+.fc-login__grant-note svg { flex-shrink: 0; margin-top: 2px; }
+.fc-login__grant-label { margin: 4px 0 0; font-size: 13.5px; font-weight: 600; }
+.fc-login__scopes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fc-login__scope { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 14px; line-height: 1.4; }
+.fc-login__scope svg { flex-shrink: 0; color: var(--fc-login-ok); }
+.fc-login__scope-code { color: var(--fc-login-muted); font-size: 12px; }
+.fc-login__grant-return { margin: 0; color: var(--fc-login-muted); font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.fc-login__secondary {
+  margin-top: 10px; width: 100%; height: 48px;
+  border: 1px solid var(--fc-login-input-line); border-radius: 12px; background: transparent;
+  color: var(--fc-login-fg); font-family: inherit; font-weight: 600; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.fc-login__secondary:hover { background: var(--fc-login-input); }
+.fc-login__secondary:disabled { opacity: 0.7; cursor: progress; }
+
 /* Six-digit code */
 .fc-login__otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
 

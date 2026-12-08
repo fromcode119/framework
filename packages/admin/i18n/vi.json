@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Ứng dụng đã kết nối",
+      "connectedAppsSubtitle": "Các ứng dụng mà ai đó đã cho phép trên trang đồng ý. Ngắt kết nối sẽ chấm dứt quyền truy cập ngay lập tức.",
+      "connectedApp": "Ứng dụng",
+      "connectedAppUnverified": "chưa xác minh",
+      "connectedAppAccess": "Quyền truy cập",
+      "connectedAppApproved": "Đã cho phép",
+      "noConnectedApps": "Chưa có ứng dụng nào được kết nối.",
+      "disconnect": "Ngắt kết nối",
+      "disconnectThisApp": "Ngắt kết nối ứng dụng này?",
+      "disconnectAppDescription": "“{{app}}” mất quyền truy cập ngay lập tức. Ứng dụng phải yêu cầu lại để quay lại."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Yêu cầu cài đặt bản địa hóa không thành công.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Ngay khi họ mở trang web",
     "recognitionOnSignIn": "Khi họ mở trang đăng nhập",
     "signInNeedsTwo": "Đăng nhập chung bắt đầu khi vòng có hai trang web đã xuất bản."
+  },
+  "oauth": {
+    "title": "{{app}} muốn truy cập {{site}}",
+    "signedInAs": "Đã đăng nhập với tên {{account}}",
+    "thisSite": "trang này",
+    "unverified": "“{{app}}” là tên ứng dụng tự đặt cho mình; tên này chưa được xác minh. Chỉ cho phép nếu bạn bắt đầu việc này từ ứng dụng.",
+    "willBeAbleTo": "Ứng dụng sẽ có thể dùng:",
+    "scopeExtension": "{{extension}} — mọi thứ nó cung cấp",
+    "scopeArea": "{{area}} — mọi thứ trong đó",
+    "scopeTool": "Một thao tác: {{tool}}",
+    "returnsTo": "Bạn sẽ được đưa trở lại {{host}}.",
+    "allow": "Cho phép",
+    "deny": "Từ chối",
+    "allowed": "{{app}} đã được kết nối. Bạn có thể quay lại ứng dụng.",
+    "denied": "Quyền truy cập đã bị từ chối. Bạn có thể quay lại ứng dụng.",
+    "failed": "Không thể đọc yêu cầu này.",
+    "cannotTitle": "Không thể dùng yêu cầu này",
+    "help": {
+      "title": "Cho phép nghĩa là gì",
+      "item1": "Ứng dụng nhận một khóa chỉ cho trang này, giới hạn trong những gì được liệt kê ở đây.",
+      "item2": "Ứng dụng hoạt động với quyền của bạn và không bao giờ thấy mật khẩu hay phiên đăng nhập của bạn.",
+      "item3": "Bạn có thể ngắt kết nối bất kỳ lúc nào trong {{place}}."
+    }
   }
 }

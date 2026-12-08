@@ -17,6 +17,7 @@ import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
 import { AdminPageRegistry } from '@/lib/appearance/admin-page-registry';
 import { HostInfoClient } from '@/lib/tenants/host-info-client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { AdminReturnPath } from '@/lib/admin-return-path';
 
 export class LoginPage extends AdminComponent {
   @prop declare searchParams?: Promise<Record<string, string | string[]>>;
@@ -35,6 +36,8 @@ export class LoginPage extends AdminComponent {
   @state workspace: { slug: string; name: string; appearance: string } | null = null;
   /** Settings → General → Platform name; '' until the host answers, or when the operator cleared it. */
   @state platformName = '';
+  /** The page that sent the person here and wants them back after sign-in (`?next=`); '' for the start page. */
+  private returnTo = '';
 
   private mounted = false;
 
@@ -44,6 +47,7 @@ export class LoginPage extends AdminComponent {
     void HostInfoClient.platformName().then((name) => { if (this.mounted) this.platformName = name; });
     const searchParams = this.searchParams ? await this.searchParams : undefined;
     if (!this.mounted) return;
+    this.returnTo = AdminReturnPath.safe(searchParams?.[AdminReturnPath.PARAM]);
 
     if (searchParams?.reason === 'session_expired') {
       // SELF-HEALING: Purge conflicting auth cookies only after an explicit
@@ -162,7 +166,7 @@ export class LoginPage extends AdminComponent {
       this.requiresTwoFactor = false;
       this.totpToken = '';
       this.recoveryCode = '';
-      this.auth.login(data.token, data.user);
+      this.auth.login(data.token, data.user, this.returnTo);
     } catch (err: any) {
       this.error = err.message || AdminI18n.t('login.failed');
     } finally {

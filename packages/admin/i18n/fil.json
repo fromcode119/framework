@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Mga nakakonektang app",
+      "connectedAppsSubtitle": "Mga app na pinayagan ng isang tao sa pahina ng pahintulot. Agad na tinatapos ng pagdiskonekta ang kanilang access.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "hindi na-verify",
+      "connectedAppAccess": "Access",
+      "connectedAppApproved": "Pinayagan",
+      "noConnectedApps": "Walang nakakonektang app.",
+      "disconnect": "Idiskonekta",
+      "disconnectThisApp": "Idiskonekta ang app na ito?",
+      "disconnectAppDescription": "Agad na mawawalan ng access ang “{{app}}”. Kailangan nitong humingi ulit para makabalik."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Pumalya ang request para sa mga setting ng localization.",
@@ -5336,5 +5346,28 @@
     "recognitionImmediate": "Pagbukas pa lang ng site",
     "recognitionOnSignIn": "Pagbukas ng pahina ng pag-sign in",
     "signInNeedsTwo": "Magsisimula ang iisang pag-sign in kapag may dalawang naka-publish na site sa bilog."
+  },
+  "oauth": {
+    "title": "Humihingi ng access ang {{app}} sa {{site}}",
+    "signedInAs": "Naka-sign in bilang {{account}}",
+    "thisSite": "ang site na ito",
+    "unverified": "Ang “{{app}}” ay ang pangalang ibinigay ng app sa sarili nito; hindi ito na-verify. Payagan lang kung ikaw ang nagsimula nito mula sa app.",
+    "willBeAbleTo": "Magagamit nito ang:",
+    "scopeExtension": "{{extension}} — lahat ng iniaalok nito",
+    "scopeArea": "{{area}} — lahat ng nasa loob nito",
+    "scopeTool": "Isang aksyon: {{tool}}",
+    "returnsTo": "Ibabalik ka sa {{host}}.",
+    "allow": "Payagan",
+    "deny": "Tanggihan",
+    "allowed": "Nakakonekta na ang {{app}}. Maaari ka nang bumalik sa app.",
+    "denied": "Tinanggihan ang access. Maaari ka nang bumalik sa app.",
+    "failed": "Hindi mabasa ang request na ito.",
+    "cannotTitle": "Hindi magagamit ang request na ito",
+    "help": {
+      "title": "Ano ang ibig sabihin ng pagpayag",
+      "item1": "Makakakuha ang app ng susi para lang sa site na ito, limitado sa nakalista rito.",
+      "item2": "Kumikilos ito gamit ang iyong mga pahintulot at hindi kailanman nakikita ang iyong password o session.",
+      "item3": "Maaari mo itong idiskonekta anumang oras sa {{place}}."
+    }
   }
 }
