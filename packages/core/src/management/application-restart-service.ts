@@ -93,7 +93,9 @@ export class ApplicationRestartService {
         signal: controller.signal,
       });
       if (!response.ok) {
-        return ApplicationRestartOutcome.refused(app, `The ${app} app answered ${response.status} at ${url}.`);
+        // The receiver states its own reason (a 503 names the secret it does not hold); pass it on.
+        const stated = String((await response.json().catch(() => null) as { reason?: unknown } | null)?.reason || '');
+        return ApplicationRestartOutcome.refused(app, `The ${app} app answered ${response.status} at ${url}.${stated ? ` ${stated}` : ''}`);
       }
       const payload = await response.json().catch(() => null) as
         { app?: string; restarting?: boolean; exitInMs?: number; reason?: string } | null;

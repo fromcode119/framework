@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ApplicationUrlUtils, InternalServiceAuth } from '@fromcode119/core/client';
+import { ApplicationUrlUtils } from '@fromcode119/core/client';
+import { InternalServiceGate } from '@fromcode119/core/security/internal-service-gate';
 import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { FrontendRuntimeAssetManifest } from '@/lib/document/frontend-runtime-asset-manifest';
@@ -25,9 +26,8 @@ import { FrontendRuntimeAssetManifest } from '@/lib/document/frontend-runtime-as
  */
 export class InternalSsrStatusRoute {
   static async GET(request: Request): Promise<Response> {
-    if (!InternalServiceAuth.authorize(request.headers.get(InternalServiceAuth.HEADER))) {
-      return Response.json({ app: ApplicationUrlUtils.FRONTEND_APP, reason: 'Not authorized.' }, { status: 403 });
-    }
+    const refusal = InternalServiceGate.refusal(request, ApplicationUrlUtils.FRONTEND_APP);
+    if (refusal) return refusal;
 
     const themesDir = ThemeSsrRuntime.themesDir();
     const pluginsDir = ThemeSsrRuntime.pluginsDir();

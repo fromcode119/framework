@@ -51,7 +51,9 @@ export class FrontendSsrStatusService {
         const hint = response.status === 404
           ? ` The ${app} app is running a build that predates this endpoint — rebuild its image to diagnose it remotely.`
           : '';
-        return { app, error: `The ${app} app answered ${response.status} at ${url}.${hint}` };
+        // The receiver states its own reason (a 503 names the secret it does not hold); pass it on.
+        const stated = String((await response.json().catch(() => null) as { reason?: unknown } | null)?.reason || '');
+        return { app, error: `The ${app} app answered ${response.status} at ${url}.${stated ? ` ${stated}` : ''}${hint}` };
       }
       const payload = await response.json().catch(() => null) as Record<string, unknown> | null;
       if (payload?.app !== app) {

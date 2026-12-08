@@ -164,6 +164,9 @@ services:
       - NEXT_PUBLIC_ADMIN_AI_ENABLED=${NEXT_PUBLIC_ADMIN_AI_ENABLED:-false}
     volumes:
       - ../../appearance:/app/appearance
+      # The shared internal secret's directory as THIS checkout keeps it (the topology's `../data` is the
+      # deploy directory's, beside this checkout, which the api never writes to). Read-only, and only it.
+      - ./data/internal:/app/data/internal:ro
     labels:
       # T6: reached through the platform gateway only.
       - "traefik.enable=false"
@@ -179,6 +182,9 @@ services:
     volumes:
       - ../../themes:/app/themes:ro
       - ../../plugins:/app/plugins:ro
+      # The shared internal secret's directory as THIS checkout keeps it (the topology's `../data` is the
+      # deploy directory's, beside this checkout, which the api never writes to). Read-only, and only it.
+      - ./data/internal:/app/data/internal:ro
 
     labels:
       # T6: reached through the platform gateway only.
