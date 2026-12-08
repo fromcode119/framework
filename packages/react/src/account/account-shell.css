@@ -200,7 +200,8 @@
 .fc-acct-skeleton-title,
 .fc-acct-skeleton-navlink,
 .fc-acct-skeleton-line {
-  background: linear-gradient(90deg, #eef2f7 25%, #f6f8fb 37%, #eef2f7 63%);
+  /* From the palette tokens, so a dark theme gets dark placeholders instead of light-grey bars. */
+  background: linear-gradient(90deg, var(--fc-acct-bg-soft) 25%, color-mix(in srgb, var(--fc-acct-bg-soft) 50%, var(--fc-acct-bg)) 37%, var(--fc-acct-bg-soft) 63%);
   background-size: 400% 100%;
   animation: fc-acct-shimmer 1.4s ease infinite;
 }
