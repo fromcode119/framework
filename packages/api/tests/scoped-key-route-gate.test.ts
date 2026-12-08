@@ -38,6 +38,13 @@ describe('ScopedKeyRouteGate', () => {
     }
   });
 
+  it('is not walked past by a change of case', () => {
+    expect(gate.allows('/api/plugins/finance/TOGGLE', scopes)).toBe(false);
+    expect(gate.allows('/api/plugins/Finance/Settings/Reset', scopes)).toBe(false);
+    expect(gate.allows('/API/system/admin/users', scopes)).toBe(false);
+    expect(gate.allows('/api/Collections/USERS', scopes)).toBe(false);
+  });
+
   it('matches the tool surface at its exact mount only', () => {
     expect(gate.allows('/api/system/admin/users/mcp/x', scopes)).toBe(false);
     expect(gate.allows('/api/plugins/shop/mcp/x', scopes)).toBe(false);

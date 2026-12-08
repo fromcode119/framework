@@ -37,8 +37,11 @@ export class ScopedKeyRouteGate {
     };
   }
 
-  allows(pathname: string, scopes: string[]): boolean {
-    const base = ApiVersionUtils.API_BASE_PATH;
+  allows(rawPath: string, scopes: string[]): boolean {
+    // Express matches routes without regard to case (`/plugins/x/TOGGLE` reaches `/:slug/toggle`), so
+    // the gate must not regard it either, or a case change would walk past the refusals below.
+    const pathname = rawPath.toLowerCase();
+    const base = ApiVersionUtils.API_BASE_PATH.toLowerCase();
     if (McpRouteUtils.isMount(pathname)) return true;
     if (!pathname.startsWith(`${base}/`)) return false;
     const path = pathname.slice(base.length).replace(/^\/v\d+(?=\/)/, '');
