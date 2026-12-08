@@ -52,6 +52,15 @@ describe('ScopedKeyRouteGate', () => {
     expect(gate.allows('/mcp/tools', scopes)).toBe(false);
   });
 
+  it('opens only the key routes under the MCP prefix, never the token management beside them', () => {
+    for (const path of ['/api/mcp', '/api/mcp/tools', '/api/mcp/tools/call', '/api/mcp/sites', '/api/v1/mcp/tools']) {
+      expect(gate.allows(path, scopes)).toBe(true);
+    }
+    for (const path of ['/api/mcp/tokens', '/api/mcp/tokens/abc', '/api/MCP/Tokens', '/api/mcp/scopes', '/api/mcp/anything']) {
+      expect(gate.allows(path, scopes)).toBe(false);
+    }
+  });
+
   it('opens no route for a scope that names one tool', () => {
     expect(gate.allows('/api/plugins/ledger/invoices', ['ledger.invoices.list'])).toBe(false);
   });

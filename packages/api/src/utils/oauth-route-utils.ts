@@ -1,4 +1,4 @@
-import { OAuthPathConstants } from '@fromcode119/core';
+import { ApiVersionUtils, OAuthPathConstants } from '@fromcode119/core';
 
 /**
  * The OAuth endpoints an APP calls by itself: registration and the code exchange. They read no cookie
@@ -8,7 +8,10 @@ import { OAuthPathConstants } from '@fromcode119/core';
  */
 export class OAuthRouteUtils {
   static isAppCalledPath(pathname: string): boolean {
-    const path = String(pathname || '').replace(/\/+$/, '');
-    return [OAuthPathConstants.API.TOKEN, OAuthPathConstants.API.REGISTER].some((tail) => path.endsWith(tail));
+    const base = ApiVersionUtils.API_BASE_PATH;
+    const raw = String(pathname || '').replace(/\/+$/, '');
+    if (!raw.startsWith(`${base}/`)) return false;
+    const path = raw.slice(base.length).replace(/^\/v\d+(?=\/)/, '');
+    return path === OAuthPathConstants.API.TOKEN || path === OAuthPathConstants.API.REGISTER;
   }
 }

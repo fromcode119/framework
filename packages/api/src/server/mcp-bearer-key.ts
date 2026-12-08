@@ -15,7 +15,7 @@ export class McpBearerKey {
   static middleware() {
     return (req: any, _res: any, next: any) => {
       const match = McpBearerKey.KEY.exec(String(req?.headers?.authorization || '').trim());
-      if (match && !ApiKeyTenantResolver.hasKey(req) && McpRouteUtils.isMount(String(req.path || ''))) {
+      if (match && !ApiKeyTenantResolver.hasKey(req) && McpRouteUtils.isTokenRoute(String(req.path || ''))) {
         req.headers[ApiKeyTenantResolver.KEY_HEADER] = match[1];
         delete req.headers.authorization;
       }

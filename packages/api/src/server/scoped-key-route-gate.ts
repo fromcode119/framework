@@ -42,7 +42,7 @@ export class ScopedKeyRouteGate {
     // the gate must not regard it either, or a case change would walk past the refusals below.
     const pathname = rawPath.toLowerCase();
     const base = ApiVersionUtils.API_BASE_PATH.toLowerCase();
-    if (McpRouteUtils.isMount(pathname)) return true;
+    if (McpRouteUtils.isTokenRoute(pathname)) return true;
     if (!pathname.startsWith(`${base}/`)) return false;
     const path = pathname.slice(base.length).replace(/^\/v\d+(?=\/)/, '');
 
