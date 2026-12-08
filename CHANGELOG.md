@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.752] - 2026-12-08
+
+_No user-facing changes._
+
 ## [0.2.751] - 2026-12-08
 
 _No user-facing changes._
@@ -18,6 +22,10 @@ _No user-facing changes._
 
 ## [0.2.749] - 2026-12-08
 
+_No user-facing changes._
+
+## [0.2.748] - 2026-12-08
+
 ### Added
 
 - **frontend**: native rendering refuses a program it cannot wholly run, and the console says why ([#1880](https://github.com/fromcode119/framework/pull/1880))
@@ -25,6 +33,11 @@ _No user-facing changes._
 ### Fixed
 
 - **security**: admin and frontend read the generated internal service secret ([#1879](https://github.com/fromcode119/framework/pull/1879))
+
+## [0.2.747] - 2026-12-08
+
+### Fixed
+
 - **gateway**: keep /plugins/<slug> reachable on an api host bound to one extension ([#1877](https://github.com/fromcode119/framework/pull/1877))
 - **account**: loading placeholders take the account palette ([#1876](https://github.com/fromcode119/framework/pull/1876))
 
