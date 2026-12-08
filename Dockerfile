@@ -135,13 +135,14 @@ ENV MALLOC_ARENA_MAX=2
 # templates on a site that renders with Node never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
-ARG TEMPLATE_RENDERER_REF=d8033fe1b3da11ebaea2688cb7fc92e8e3ce2b72
+ARG TEMPLATE_RENDERER_REF=344852e3c9a485217c2f70e135d297b6d83cf36f
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
     git fetch -q --depth 1 origin "$TEMPLATE_RENDERER_REF" && git checkout -q FETCH_HEAD && \
     cargo build --release --locked && \
     install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer && \
+    install -D -m 0644 data/lyite-icu.dat /out/lyite-icu.dat && \
     mkdir -p /out/lyite-compile && cp -R compiler/src compiler/package.json /out/lyite-compile/
 
 FROM base AS builder
@@ -231,6 +232,8 @@ RUN npm run build:frontend-host > /tmp/build-frontend-host.log 2>&1; ec=$?; \
 
 # Step 7b: The template renderer next to the render host, where the storefront looks for it.
 COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host/template-renderer
+# Its ICU data (collation, segmentation, units): read from beside the binary, mapped once for every site.
+COPY --from=template-renderer /out/lyite-icu.dat packages/frontend/dist-host/lyite-icu.dat
 
 # Step 7c: The translator and the prelude: the framework's half of every site's translated program
 # (`ProgramWorld` and the SDK), translated once here, so a site's own program translates only its theme and
