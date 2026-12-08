@@ -64,7 +64,10 @@ export class McpRouter {
       res.json({ tools: names.sort(), groups });
     });
 
-    const tokens = new McpTokenController(new McpTokenService(new McpTokenStore(context.db)), context.memberships);
+    const tokens = new McpTokenController(new McpTokenService(new McpTokenStore(context.db)), context.memberships, async (ids) => {
+      const rows = await Promise.all(ids.map((id) => context.db.findOne('users', { id }).catch(() => null)));
+      return new Map(rows.filter(Boolean).map((row: any) => [Number(row.id), String(row.email || '')]));
+    });
     // Keys are managed by a person in the console, never by a key.
     const adminOnly = [context.auth.guard(['admin']), SessionOnlyRoute.guard];
     router.get(`${McpRouteUtils.BASE_PATH}/tokens`, adminOnly, (req, res) => tokens.listTokens(req, res));

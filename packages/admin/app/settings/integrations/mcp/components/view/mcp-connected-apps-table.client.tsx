@@ -26,9 +26,12 @@ export class McpConnectedAppsTable extends AdminComponent {
 
   private appCell(app: IMcpToken): ReactNode {
     return (
-      <span className="fc-dt-inline">
-        <span className="fc-dt-strong">{app.client?.name || app.label}</span>
-        <span className="fc-dt-quiet">{AdminI18n.t('settings.integrations.connectedAppUnverified')}</span>
+      <span className="fc-dt-lines">
+        <span className="fc-dt-inline">
+          <span className="fc-dt-strong">{app.client?.name || app.label}</span>
+          <span className="fc-dt-quiet">{AdminI18n.t('settings.integrations.connectedAppUnverified')}</span>
+        </span>
+        {app.account ? <span className="fc-dt-quiet">{app.account}</span> : null}
       </span>
     );
   }

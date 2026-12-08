@@ -5367,10 +5367,12 @@
       "title": "Hvad det betyder at tillade",
       "item1": "Appen får en nøgle kun til dette websted, begrænset til det, der står her.",
       "item2": "Den handler med dine rettigheder og ser aldrig din adgangskode eller din session.",
-      "item3": "Du kan til enhver tid afbryde den under {{place}}."
+      "item3": "Du kan til enhver tid afbryde den under {{place}}.",
+      "item3Own": "Du kan til enhver tid afbryde den fra din konto på dette websted under Login og sikkerhed."
     },
-    "adminOnlyTitle": "Kun en administrator kan forbinde apps",
-    "adminOnlyBody": "{{account}} administrerer ikke dette websted og kan derfor ikke give en app adgang til det.",
-    "otherAccount": "Log ind med en anden konto"
+    "otherAccount": "Log ind med en anden konto",
+    "scopePart": "{{area}} — {{usable}} af {{total}} handlinger, dem din konto må bruge",
+    "scopeNotYours": "{{area}} — ikke tilgængelig for din konto",
+    "nothingYours": "{{account}} kan ikke bruge noget af det, appen beder om, så der er intet at tillade."
   }
 }

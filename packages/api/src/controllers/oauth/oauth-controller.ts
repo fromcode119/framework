@@ -10,12 +10,15 @@ import { OAuthRedirectUri } from '@api/controllers/oauth/oauth-redirect-uri';
 import { OAuthScopeCatalog } from '@api/controllers/oauth/oauth-scope-catalog';
 import { OAuthTokenExchange } from '@api/controllers/oauth/oauth-token-exchange';
 import { OAuthErrorCode } from '@api/controllers/oauth/enums/oauth-error-code.enum';
+import { IOAuthScopeReach } from '@api/controllers/oauth/interfaces/oauth-scope-reach.interface';
+import { IMcpPermissionChecker } from '@api/controllers/mcp/interfaces/mcp-permission-checker.interface';
 
 /**
  * The authorization server's four calls.
  *
- * `describe` and `decide` are the consent page's: they need the person's admin SESSION, and `decide`
- * is a cookie-authenticated POST, so it stays under CSRF protection. `register` and `token` are the
+ * `describe` and `decide` are the consent page's: they need a signed-in person's SESSION (any account —
+ * the key reaches only what that account may use), and `decide` is a cookie-authenticated POST, so it
+ * stays under CSRF protection. `register` and `token` are the
  * app's own: no cookie, no session — the client id's seal and the PKCE verifier are what they check.
  * The app never sees the session; it gets one site key, for what the person approved, on the site
  * they approved it on.
@@ -28,6 +31,7 @@ export class OAuthController {
     private readonly exchange: OAuthTokenExchange,
     private readonly memberships: { isPlatformAdminAccount(userId: string): Promise<boolean> },
     private readonly tenants: { get(id: string): Promise<{ primaryHost: string; slug: string } | null> },
+    private readonly permissions: IMcpPermissionChecker,
   ) {}
 
   async register(req: any, res: any): Promise<void> {
@@ -54,7 +58,7 @@ export class OAuthController {
         client: { name: request.client.name, verified: false, returnHost: new URL(request.redirectUri).host },
         site,
         account: CoercionUtils.toString(req?.user?.email),
-        scopes: request.scopes.map((scope) => this.scopes.describe(scope)),
+        scopes: await this.reach(req, request.scopes),
       });
     });
   }
@@ -73,9 +77,14 @@ export class OAuthController {
       if (TenantMode.isEnabled() && !site) {
         throw new OAuthError(OAuthErrorCode.INVALID_REQUEST, 'No site is selected. Open this page from the site\'s own address.', 409);
       }
+      // Only what this account may use goes into the key; nothing usable means nothing to allow.
+      const granted = (await this.reach(req, request.scopes)).filter((scope) => scope.usable > 0).map((scope) => scope.scope);
+      if (!granted.length) {
+        throw new OAuthError(OAuthErrorCode.ACCESS_DENIED, 'Your account cannot use anything this app asks for.', 403);
+      }
       const code = await this.codes.issue(new OAuthAuthorizationCode(
         Number(req.user.id), site?.id ?? null, request.clientId, request.client.name, request.client.ref,
-        request.redirectUri, request.codeChallenge, request.scopes, request.resource, Date.now() + OAuthCodeStore.TTL_MS,
+        request.redirectUri, request.codeChallenge, granted, request.resource, Date.now() + OAuthCodeStore.TTL_MS,
       ));
       res.json({ redirectTo: OAuthRedirectUri.withParams(request.redirectUri, { code, state: request.state, iss: issuer }) });
     });
@@ -87,6 +96,11 @@ export class OAuthController {
     await this.answer(res, async () => {
       res.json(await this.exchange.exchange(req?.body ?? {}));
     });
+  }
+
+  private reach(req: any, scopes: string[]): Promise<IOAuthScopeReach[]> {
+    const userId = Number(req?.user?.id || 0);
+    return this.scopes.reach(scopes, req, (permission) => this.permissions.hasPermission(userId, permission));
   }
 
   private request(req: any, params: Record<string, unknown>): Promise<OAuthAuthorizationRequest> {

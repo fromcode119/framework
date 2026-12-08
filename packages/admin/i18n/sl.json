@@ -5367,10 +5367,12 @@
       "title": "Kaj pomeni dovoliti",
       "item1": "Aplikacija dobi ključ samo za to spletno mesto, omejen na tukaj navedeno.",
       "item2": "Deluje z vašimi pravicami in nikoli ne vidi vašega gesla ali seje.",
-      "item3": "Kadar koli jo lahko odklopite v {{place}}."
+      "item3": "Kadar koli jo lahko odklopite v {{place}}.",
+      "item3Own": "Kadar koli jo lahko odklopite v svojem računu na tem spletnem mestu, pod Prijava in varnost."
     },
-    "adminOnlyTitle": "Aplikacije lahko poveže samo skrbnik",
-    "adminOnlyBody": "{{account}} ne upravlja tega spletnega mesta, zato aplikaciji ne more dati dostopa.",
-    "otherAccount": "Prijava z drugim računom"
+    "otherAccount": "Prijava z drugim računom",
+    "scopePart": "{{area}} — {{usable}} od {{total}} dejanj, tista, ki jih vaš račun sme uporabljati",
+    "scopeNotYours": "{{area}} — ni na voljo za vaš račun",
+    "nothingYours": "{{account}} ne more uporabljati ničesar, kar aplikacija zahteva, zato ni ničesar za dovoliti."
   }
 }

@@ -5367,10 +5367,12 @@
       "title": "Çfarë do të thotë lejimi",
       "item1": "Aplikacioni merr një çelës vetëm për këtë sajt, të kufizuar te ajo që renditet këtu.",
       "item2": "Vepron me lejet tuaja dhe nuk e sheh kurrë fjalëkalimin apo seancën tuaj.",
-      "item3": "Mund ta shkëputni në çdo kohë te {{place}}."
+      "item3": "Mund ta shkëputni në çdo kohë te {{place}}.",
+      "item3Own": "Mund ta shkëputni në çdo kohë nga llogaria juaj në këtë faqe, te Hyrja dhe siguria."
     },
-    "adminOnlyTitle": "Vetëm një administrator mund të lidhë aplikacione",
-    "adminOnlyBody": "{{account}} nuk e administron këtë faqe, prandaj nuk mund t’i japë qasje një aplikacioni.",
-    "otherAccount": "Hyr me një llogari tjetër"
+    "otherAccount": "Hyr me një llogari tjetër",
+    "scopePart": "{{area}} — {{usable}} nga {{total}} veprime, ato që llogaria juaj mund të përdorë",
+    "scopeNotYours": "{{area}} — nuk është e disponueshme për llogarinë tuaj",
+    "nothingYours": "{{account}} nuk mund të përdorë asgjë nga ato që kërkon ky aplikacion, ndaj s’ka asgjë për të lejuar."
   }
 }

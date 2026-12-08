@@ -5367,10 +5367,12 @@
       "title": "Xi tfisser li tippermetti",
       "item1": "L-app tieħu ċavetta għal dan is-sit biss, limitata għal dak elenkat hawn.",
       "item2": "Taġixxi bil-permessi tiegħek u qatt ma tara l-password jew is-sessjoni tiegħek.",
-      "item3": "Tista’ tiskonnettjaha f’kull ħin f’{{place}}."
+      "item3": "Tista’ tiskonnettjaha f’kull ħin f’{{place}}.",
+      "item3Own": "Tista’ tiskonnettjaha f’kull ħin mill-kont tiegħek fuq dan is-sit, taħt Dħul u sigurtà."
     },
-    "adminOnlyTitle": "Amministratur biss jista’ jgħaqqad applikazzjonijiet",
-    "adminOnlyBody": "{{account}} ma jamministrax dan is-sit, għalhekk ma jistax jagħti aċċess lil applikazzjoni.",
-    "otherAccount": "Idħol b’kont ieħor"
+    "otherAccount": "Idħol b’kont ieħor",
+    "scopePart": "{{area}} — {{usable}} minn {{total}} azzjonijiet, dawk li jista’ juża l-kont tiegħek",
+    "scopeNotYours": "{{area}} — mhux disponibbli għall-kont tiegħek",
+    "nothingYours": "{{account}} ma jista’ juża xejn minn dak li titlob din l-applikazzjoni, għalhekk m’hemm xejn x’tippermetti."
   }
 }

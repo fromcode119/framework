@@ -5367,10 +5367,12 @@
       "title": "Što znači dopustiti",
       "item1": "Aplikacija dobiva ključ samo za ovo web-mjesto, ograničen na ono što je ovdje navedeno.",
       "item2": "Djeluje s vašim ovlastima i nikad ne vidi vašu lozinku ni sesiju.",
-      "item3": "Možete je odspojiti bilo kada u {{place}}."
+      "item3": "Možete je odspojiti bilo kada u {{place}}.",
+      "item3Own": "Možete je odspojiti bilo kada u svom računu na ovoj stranici, pod Prijava i sigurnost."
     },
-    "adminOnlyTitle": "Aplikacije može povezati samo administrator",
-    "adminOnlyBody": "{{account}} ne upravlja ovom stranicom pa aplikaciji ne može dati pristup.",
-    "otherAccount": "Prijavi se drugim računom"
+    "otherAccount": "Prijavi se drugim računom",
+    "scopePart": "{{area}} — {{usable}} od {{total}} radnji, one koje vaš račun smije koristiti",
+    "scopeNotYours": "{{area}} — nije dostupno vašem računu",
+    "nothingYours": "{{account}} ne može koristiti ništa što aplikacija traži, pa nema što dopustiti."
   }
 }

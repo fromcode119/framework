@@ -5367,10 +5367,12 @@
       "title": "Co znamená povolit",
       "item1": "Aplikace dostane klíč jen pro tento web, omezený na to, co je zde uvedeno.",
       "item2": "Jedná s vašimi oprávněními a nikdy nevidí vaše heslo ani relaci.",
-      "item3": "Kdykoli ji můžete odpojit v {{place}}."
+      "item3": "Kdykoli ji můžete odpojit v {{place}}.",
+      "item3Own": "Kdykoli ho můžete odpojit ve svém účtu na tomto webu, v části Přihlášení a zabezpečení."
     },
-    "adminOnlyTitle": "Aplikace může připojit pouze správce",
-    "adminOnlyBody": "{{account}} tento web nespravuje, a proto mu nemůže aplikaci zpřístupnit.",
-    "otherAccount": "Přihlásit se jiným účtem"
+    "otherAccount": "Přihlásit se jiným účtem",
+    "scopePart": "{{area}} — {{usable}} z {{total}} akcí, ty, které smí váš účet používat",
+    "scopeNotYours": "{{area}} — pro váš účet není k dispozici",
+    "nothingYours": "{{account}} nemůže používat nic z toho, co aplikace žádá, takže není co povolit."
   }
 }

@@ -5367,10 +5367,12 @@
       "title": "Hva det betyr å tillate",
       "item1": "Appen får en nøkkel bare for dette nettstedet, begrenset til det som står her.",
       "item2": "Den handler med dine rettigheter og ser aldri passordet eller økten din.",
-      "item3": "Du kan koble den fra når som helst under {{place}}."
+      "item3": "Du kan koble den fra når som helst under {{place}}.",
+      "item3Own": "Du kan koble den fra når som helst i kontoen din på dette nettstedet, under Pålogging og sikkerhet."
     },
-    "adminOnlyTitle": "Bare en administrator kan koble til apper",
-    "adminOnlyBody": "{{account}} administrerer ikke dette nettstedet og kan derfor ikke gi en app tilgang til det.",
-    "otherAccount": "Logg inn med en annen konto"
+    "otherAccount": "Logg inn med en annen konto",
+    "scopePart": "{{area}} — {{usable}} av {{total}} handlinger, de kontoen din kan bruke",
+    "scopeNotYours": "{{area}} — ikke tilgjengelig for kontoen din",
+    "nothingYours": "{{account}} kan ikke bruke noe av det appen ber om, så det er ingenting å tillate."
   }
 }

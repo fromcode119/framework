@@ -5367,10 +5367,12 @@
       "title": "允許代表什麼",
       "item1": "該應用程式只會取得此網站的金鑰，且僅限於此處列出的內容。",
       "item2": "它以你的權限運作，永遠看不到你的密碼或工作階段。",
-      "item3": "你可以隨時在 {{place}} 中斷開它。"
+      "item3": "你可以隨時在 {{place}} 中斷開它。",
+      "item3Own": "您可以隨時在本網站的帳號中，於「登入與安全」下中斷連線。"
     },
-    "adminOnlyTitle": "只有管理員可以連接應用程式",
-    "adminOnlyBody": "{{account}} 不是此網站的管理員，因此無法授予應用程式存取權限。",
-    "otherAccount": "使用其他帳號登入"
+    "otherAccount": "使用其他帳號登入",
+    "scopePart": "{{area}} — {{total}} 項操作中的 {{usable}} 項，即您的帳號可用的部分",
+    "scopeNotYours": "{{area}} — 您的帳號無法使用",
+    "nothingYours": "{{account}} 無法使用此應用程式請求的任何內容，因此沒有可允許的內容。"
   }
 }

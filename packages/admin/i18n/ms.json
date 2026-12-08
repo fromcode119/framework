@@ -5367,10 +5367,12 @@
       "title": "Maksud membenarkan",
       "item1": "Aplikasi menerima kunci untuk laman ini sahaja, terhad kepada yang disenaraikan di sini.",
       "item2": "Ia bertindak dengan kebenaran anda dan tidak pernah melihat kata laluan atau sesi anda.",
-      "item3": "Anda boleh memutuskannya bila-bila masa di {{place}}."
+      "item3": "Anda boleh memutuskannya bila-bila masa di {{place}}.",
+      "item3Own": "Anda boleh memutuskannya pada bila-bila masa dalam akaun anda di laman ini, di bawah Log masuk & keselamatan."
     },
-    "adminOnlyTitle": "Hanya pentadbir boleh menyambungkan aplikasi",
-    "adminOnlyBody": "{{account}} tidak mentadbir laman ini, jadi tidak boleh memberi aplikasi akses kepadanya.",
-    "otherAccount": "Log masuk dengan akaun lain"
+    "otherAccount": "Log masuk dengan akaun lain",
+    "scopePart": "{{area}} — {{usable}} daripada {{total}} tindakan, yang boleh digunakan oleh akaun anda",
+    "scopeNotYours": "{{area}} — tidak tersedia untuk akaun anda",
+    "nothingYours": "{{account}} tidak boleh menggunakan apa-apa yang diminta aplikasi ini, jadi tiada apa untuk dibenarkan."
   }
 }

@@ -19,11 +19,15 @@ export class McpTokenController {
   constructor(
     private readonly tokens: McpTokenService,
     private readonly memberships: { isPlatformAdminAccount(userId: string): Promise<boolean> },
+    /** The email of each account id — so the list says WHO allowed each connected app. */
+    private readonly accounts: (ids: number[]) => Promise<Map<number, string>> = async () => new Map(),
   ) {}
 
   async listTokens(req: any, res: any): Promise<void> {
     const view = await McpTokenView.for(req, this.memberships);
-    res.json({ tokens: await this.tokens.list(view), site: view.tenantId, platformAdmin: view.platformAdmin, multiTenant: TenantMode.isEnabled() });
+    const tokens = await this.tokens.list(view);
+    const emails = await this.accounts([...new Set(tokens.map((token) => token.userId).filter((id): id is number => Boolean(id)))]);
+    res.json({ tokens: tokens.map((token) => ({ ...token, account: token.userId ? emails.get(token.userId) ?? null : null })), site: view.tenantId, platformAdmin: view.platformAdmin, multiTenant: TenantMode.isEnabled() });
   }
 
   async createToken(req: any, res: any): Promise<void> {

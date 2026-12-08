@@ -5367,10 +5367,12 @@
       "title": "Mit jelent az engedélyezés",
       "item1": "Az alkalmazás csak ehhez a webhelyhez kap kulcsot, az itt felsoroltakra korlátozva.",
       "item2": "Az Ön jogosultságaival jár el, és soha nem látja a jelszavát vagy a munkamenetét.",
-      "item3": "Bármikor leválaszthatja itt: {{place}}."
+      "item3": "Bármikor leválaszthatja itt: {{place}}.",
+      "item3Own": "Bármikor leválaszthatja a fiókjában ezen az oldalon, a Bejelentkezés és biztonság részben."
     },
-    "adminOnlyTitle": "Alkalmazást csak adminisztrátor csatlakoztathat",
-    "adminOnlyBody": "{{account}} nem kezeli ezt az oldalt, ezért nem adhat hozzáférést egy alkalmazásnak.",
-    "otherAccount": "Bejelentkezés másik fiókkal"
+    "otherAccount": "Bejelentkezés másik fiókkal",
+    "scopePart": "{{area}} — {{total}} műveletből {{usable}}, amelyeket a fiókja használhat",
+    "scopeNotYours": "{{area}} — a fiókja számára nem elérhető",
+    "nothingYours": "{{account}} semmit sem használhat abból, amit az alkalmazás kér, így nincs mit engedélyezni."
   }
 }

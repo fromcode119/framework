@@ -5367,10 +5367,12 @@
       "title": "İzin vermek ne demek",
       "item1": "Uygulama yalnızca bu site için, burada listelenenlerle sınırlı bir anahtar alır.",
       "item2": "Sizin yetkilerinizle çalışır ve parolanızı ya da oturumunuzu asla görmez.",
-      "item3": "Bağlantısını istediğiniz zaman {{place}} bölümünden kesebilirsiniz."
+      "item3": "Bağlantısını istediğiniz zaman {{place}} bölümünden kesebilirsiniz.",
+      "item3Own": "Bağlantıyı istediğiniz zaman bu sitedeki hesabınızda, Oturum açma ve güvenlik bölümünden kesebilirsiniz."
     },
-    "adminOnlyTitle": "Uygulamaları yalnızca bir yönetici bağlayabilir",
-    "adminOnlyBody": "{{account}} bu siteyi yönetmiyor, bu yüzden bir uygulamaya erişim veremez.",
-    "otherAccount": "Başka bir hesapla giriş yap"
+    "otherAccount": "Başka bir hesapla giriş yap",
+    "scopePart": "{{area}} — {{total}} işlemden {{usable}} tanesi, hesabınızın kullanabildikleri",
+    "scopeNotYours": "{{area}} — hesabınız için kullanılamaz",
+    "nothingYours": "{{account}} bu uygulamanın istediği hiçbir şeyi kullanamaz, bu yüzden izin verilecek bir şey yok."
   }
 }

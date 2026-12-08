@@ -22,6 +22,8 @@ export class OAuthPathConstants {
     TOKEN: '/oauth/token',
     /** RFC 7591 dynamic client registration. Called by the app itself, with no cookie. */
     REGISTER: '/oauth/register',
+    /** The signed-in person's OWN connected apps: GET lists them, DELETE `/:tokenId` disconnects one. */
+    CONNECTIONS: '/oauth/connections',
   } as const;
 
   /** The well-known documents the gateway must hand to the api on an app host. */

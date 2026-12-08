@@ -5367,10 +5367,12 @@
       "title": "Ano ang ibig sabihin ng pagpayag",
       "item1": "Makakakuha ang app ng susi para lang sa site na ito, limitado sa nakalista rito.",
       "item2": "Kumikilos ito gamit ang iyong mga pahintulot at hindi kailanman nakikita ang iyong password o session.",
-      "item3": "Maaari mo itong idiskonekta anumang oras sa {{place}}."
+      "item3": "Maaari mo itong idiskonekta anumang oras sa {{place}}.",
+      "item3Own": "Maaari mo itong idiskonekta anumang oras sa iyong account sa site na ito, sa ilalim ng Pag-sign in at seguridad."
     },
-    "adminOnlyTitle": "Administrator lang ang makakapagkonekta ng mga app",
-    "adminOnlyBody": "Hindi pinamamahalaan ng {{account}} ang site na ito, kaya hindi ito makapagbibigay ng access sa isang app.",
-    "otherAccount": "Mag-sign in gamit ang ibang account"
+    "otherAccount": "Mag-sign in gamit ang ibang account",
+    "scopePart": "{{area}} — {{usable}} sa {{total}} aksyon, ang mga magagamit ng iyong account",
+    "scopeNotYours": "{{area}} — hindi available sa iyong account",
+    "nothingYours": "Walang magagamit ang {{account}} sa hinihingi ng app na ito, kaya walang dapat payagan."
   }
 }

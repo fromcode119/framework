@@ -54,6 +54,20 @@ export class McpTokenService {
     return matches.length;
   }
 
+  /** The apps THIS person connected on this site — what their own account page lists. Never anyone else's. */
+  async connectionsOf(userId: number, tenantId: string | null): Promise<IMcpTokenSummary[]> {
+    return (await this.store.readPlatformIndex())
+      .filter((entry) => McpTokenService.isConnectionOf(entry, userId, tenantId))
+      .map((entry) => McpTokenService.summary(entry, McpTokenService.tenantOf(entry), false));
+  }
+
+  /** Disconnects one of the person's own apps; `false` when the key is not theirs, not an app's, or gone. */
+  async revokeConnection(tokenId: string, userId: number, tenantId: string | null): Promise<boolean> {
+    const entry = (await this.store.readPlatformIndex()).find((e) => String(e.tokenId) === CoercionUtils.toString(tokenId));
+    if (!entry || !McpTokenService.isConnectionOf(entry, userId, tenantId)) return false;
+    return this.revoke(String(entry.tokenId), new McpTokenView(null, true));
+  }
+
   /** The tokens `view` may see: platform-partition tokens it is allowed to, plus its site's legacy tokens. */
   async list(view: McpTokenView): Promise<IMcpTokenSummary[]> {
     const platform = (await this.store.readPlatformIndex())
@@ -89,6 +103,11 @@ export class McpTokenService {
     return true;
   }
 
+  private static isConnectionOf(entry: any, userId: number, tenantId: string | null): boolean {
+    return Boolean(McpTokenClient.from(entry?.client)) && userId > 0 && Number(entry?.userId || 0) === userId
+      && McpTokenService.tenantOf(entry) === tenantId;
+  }
+
   private static tenantOf(entry: any): string | null {
     const tenant = CoercionUtils.toString(entry?.tenantId);
     return tenant || null;
@@ -105,6 +124,7 @@ export class McpTokenService {
       site,
       legacy,
       client: McpTokenClient.from(entry?.client)?.toJSON() ?? null,
+      userId: Number(entry?.userId || 0) || null,
     };
   }
 }

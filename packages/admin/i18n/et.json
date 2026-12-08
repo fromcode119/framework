@@ -5367,10 +5367,12 @@
       "title": "Mida lubamine tähendab",
       "item1": "Rakendus saab võtme ainult sellele saidile, piiratuna siin loetletuga.",
       "item2": "See tegutseb sinu õigustega ega näe kunagi sinu parooli ega seanssi.",
-      "item3": "Saad selle igal ajal lahti ühendada jaotises {{place}}."
+      "item3": "Saad selle igal ajal lahti ühendada jaotises {{place}}.",
+      "item3Own": "Saate selle igal ajal lahti ühendada oma kontol sellel saidil, jaotises Sisselogimine ja turvalisus."
     },
-    "adminOnlyTitle": "Rakendusi saab ühendada ainult administraator",
-    "adminOnlyBody": "{{account}} ei halda seda saiti ega saa seetõttu rakendusele sellele juurdepääsu anda.",
-    "otherAccount": "Logi sisse teise kontoga"
+    "otherAccount": "Logi sisse teise kontoga",
+    "scopePart": "{{area}} — {{usable}} toimingut {{total}}-st, need, mida teie konto tohib kasutada",
+    "scopeNotYours": "{{area}} — teie kontole pole saadaval",
+    "nothingYours": "{{account}} ei saa kasutada midagi, mida see rakendus küsib, seega pole midagi lubada."
   }
 }

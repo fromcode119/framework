@@ -4,5 +4,6 @@ export interface IOAuthConsent {
   /** The site the key would be bound to; `null` when the session is in no site. */
   site: { id: string; host: string } | null;
   account: string;
-  scopes: Array<{ scope: string; extension: string; whole: boolean }>;
+  /** Each area the app asks for, and how many of its actions THIS account may use (`usable` of `total`). */
+  scopes: Array<{ scope: string; extension: string; whole: boolean; usable: number; total: number }>;
 }

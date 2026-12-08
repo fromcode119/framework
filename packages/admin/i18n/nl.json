@@ -5367,10 +5367,12 @@
       "title": "Wat toestaan betekent",
       "item1": "De app krijgt een sleutel voor alleen deze site, beperkt tot wat hier staat.",
       "item2": "Ze handelt met jouw rechten en ziet nooit je wachtwoord of je sessie.",
-      "item3": "Je kunt de verbinding altijd verbreken via {{place}}."
+      "item3": "Je kunt de verbinding altijd verbreken via {{place}}.",
+      "item3Own": "U kunt de koppeling altijd verbreken in uw account op deze site, onder Inloggen en beveiliging."
     },
-    "adminOnlyTitle": "Alleen een beheerder kan apps koppelen",
-    "adminOnlyBody": "{{account}} beheert deze site niet en kan een app er dus geen toegang toe geven.",
-    "otherAccount": "Inloggen met een ander account"
+    "otherAccount": "Inloggen met een ander account",
+    "scopePart": "{{area}} — {{usable}} van {{total}} acties, die uw account mag gebruiken",
+    "scopeNotYours": "{{area}} — niet beschikbaar voor uw account",
+    "nothingYours": "{{account}} kan niets gebruiken van wat deze app vraagt, dus er is niets toe te staan."
   }
 }

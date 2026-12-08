@@ -32,8 +32,6 @@ export class OAuthAuthorizePage extends AdminComponent {
   @state isLoading = true;
   @state isDeciding = false;
   @state finished = '';
-  /** Signed in, but not an administrator of this site: only an administrator may connect an app. */
-  @state notAdmin = false;
 
   private mounted = false;
 
@@ -45,10 +43,6 @@ export class OAuthAuthorizePage extends AdminComponent {
     } catch (err: any) {
       if (err?.status === 401) {
         this.router.replace(`${AdminConstants.ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
-        return;
-      }
-      if (err?.status === 403 && this.mounted) {
-        this.notAdmin = true;
         return;
       }
       if (this.mounted) this.error = OAuthAuthorizePage.reason(err);
@@ -89,17 +83,16 @@ export class OAuthAuthorizePage extends AdminComponent {
   }
 
   private get help(): ILoginHelp {
+    // An administrator disconnects apps in the console; everyone else in their own account on the site.
+    const admin = Boolean(this.auth.user?.roles?.includes('admin'));
     const place = [AdminI18n.t('nav.items.settings'), AdminI18n.t('settings.integrations.integrations'), 'MCP'].join(' → ');
     return {
       title: AdminI18n.t('oauth.help.title'),
-      items: [AdminI18n.t('oauth.help.item1'), AdminI18n.t('oauth.help.item2'), AdminI18n.t('oauth.help.item3', { place })],
+      items: [AdminI18n.t('oauth.help.item1'), AdminI18n.t('oauth.help.item2'), admin ? AdminI18n.t('oauth.help.item3', { place }) : AdminI18n.t('oauth.help.item3Own')],
     };
   }
 
   private get heading(): { title: string; subtitle: string } {
-    if (this.notAdmin) {
-      return { title: AdminI18n.t('oauth.adminOnlyTitle'), subtitle: AdminI18n.t('oauth.adminOnlyBody', { account: this.auth.user?.email || '' }) };
-    }
     const consent = this.consent;
     if (!consent) return { title: AdminI18n.t('oauth.cannotTitle'), subtitle: '' };
     const site = consent.site?.host || AdminI18n.t('oauth.thisSite');
@@ -109,7 +102,7 @@ export class OAuthAuthorizePage extends AdminComponent {
     };
   }
 
-  /** Signs this account out and comes back to the same request, so an administrator can approve it. */
+  /** Signs this account out and comes back to the same request, for an account that may use more. */
   private async switchAccount(): Promise<void> {
     const back = `${window.location.pathname}${window.location.search}`;
     await this.auth.logout();
@@ -118,20 +111,22 @@ export class OAuthAuthorizePage extends AdminComponent {
 
   private renderBody(): ReactElement {
     if (this.consent) return this.renderDecision(this.consent);
-    if (this.notAdmin) {
-      return <button type="button" className="fc-login__secondary" onClick={() => this.switchAccount()}>{AdminI18n.t('oauth.otherAccount')}</button>;
-    }
     return <LoginNotice message={this.error} tone={LoginNoticeTone.ERROR} />;
   }
 
   private renderDecision(consent: IOAuthConsent): ReactElement {
     if (this.finished) return <LoginNotice message={this.finished} tone={LoginNoticeTone.OK} />;
+    // Nothing the app asks for is open to this account: there is nothing to allow, only to refuse or
+    // to come back with an account that may use more.
+    const usable = consent.scopes.some((scope) => scope.usable > 0);
     return (
       <form onSubmit={(event) => this.allow(event)} className="fc-login__form" noValidate>
         <LoginNotice message={this.error} tone={LoginNoticeTone.ERROR} />
+        {usable ? null : <p className="fc-login__grant-note"><FrameworkIcons.Info size={15} aria-hidden="true" /><span>{AdminI18n.t('oauth.nothingYours', { account: consent.account })}</span></p>}
         <OAuthConsentDetails consent={consent} />
-        <LoginSubmit label={AdminI18n.t('oauth.allow')} isLoading={this.isDeciding} />
+        {usable ? <LoginSubmit label={AdminI18n.t('oauth.allow')} isLoading={this.isDeciding} /> : null}
         <button type="button" className="fc-login__secondary" disabled={this.isDeciding} onClick={() => this.decide(false)}>{AdminI18n.t('oauth.deny')}</button>
+        {usable ? null : <button type="button" className="fc-login__secondary" onClick={() => this.switchAccount()}>{AdminI18n.t('oauth.otherAccount')}</button>}
       </form>
     );
   }

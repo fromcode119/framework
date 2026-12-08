@@ -5367,10 +5367,12 @@
       "title": "Was Erlauben bedeutet",
       "item1": "Die App erhält einen Schlüssel nur für diese Website, beschränkt auf das hier Aufgeführte.",
       "item2": "Sie handelt mit Ihren Berechtigungen und sieht nie Ihr Passwort oder Ihre Sitzung.",
-      "item3": "Sie können sie jederzeit unter {{place}} trennen."
+      "item3": "Sie können sie jederzeit unter {{place}} trennen.",
+      "item3Own": "Sie können sie jederzeit in Ihrem Konto auf dieser Website unter „Anmeldung & Sicherheit“ trennen."
     },
-    "adminOnlyTitle": "Nur ein Administrator kann Apps verbinden",
-    "adminOnlyBody": "{{account}} verwaltet diese Website nicht und kann einer App daher keinen Zugriff darauf geben.",
-    "otherAccount": "Mit einem anderen Konto anmelden"
+    "otherAccount": "Mit einem anderen Konto anmelden",
+    "scopePart": "{{area}} — {{usable}} von {{total}} Aktionen, die Ihr Konto nutzen darf",
+    "scopeNotYours": "{{area}} — für Ihr Konto nicht verfügbar",
+    "nothingYours": "{{account}} kann nichts von dem nutzen, was diese App anfordert, daher gibt es nichts zu erlauben."
   }
 }

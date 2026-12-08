@@ -5367,10 +5367,12 @@
       "title": "Cho phép nghĩa là gì",
       "item1": "Ứng dụng nhận một khóa chỉ cho trang này, giới hạn trong những gì được liệt kê ở đây.",
       "item2": "Ứng dụng hoạt động với quyền của bạn và không bao giờ thấy mật khẩu hay phiên đăng nhập của bạn.",
-      "item3": "Bạn có thể ngắt kết nối bất kỳ lúc nào trong {{place}}."
+      "item3": "Bạn có thể ngắt kết nối bất kỳ lúc nào trong {{place}}.",
+      "item3Own": "Bạn có thể ngắt kết nối bất kỳ lúc nào trong tài khoản của mình trên trang này, tại Đăng nhập và bảo mật."
     },
-    "adminOnlyTitle": "Chỉ quản trị viên mới có thể kết nối ứng dụng",
-    "adminOnlyBody": "{{account}} không quản trị trang này nên không thể cấp quyền truy cập cho ứng dụng.",
-    "otherAccount": "Đăng nhập bằng tài khoản khác"
+    "otherAccount": "Đăng nhập bằng tài khoản khác",
+    "scopePart": "{{area}} — {{usable}}/{{total}} thao tác, những thao tác tài khoản của bạn được dùng",
+    "scopeNotYours": "{{area}} — không khả dụng cho tài khoản của bạn",
+    "nothingYours": "{{account}} không thể dùng bất kỳ thứ gì ứng dụng này yêu cầu, nên không có gì để cho phép."
   }
 }

@@ -5367,10 +5367,12 @@
       "title": "Qué significa permitir",
       "item1": "La aplicación recibe una clave solo para este sitio, limitada a lo que se indica aquí.",
       "item2": "Actúa con tus permisos y nunca ve tu contraseña ni tu sesión.",
-      "item3": "Puedes desconectarla en cualquier momento en {{place}}."
+      "item3": "Puedes desconectarla en cualquier momento en {{place}}.",
+      "item3Own": "Puedes desconectarla cuando quieras desde tu cuenta en este sitio, en Inicio de sesión y seguridad."
     },
-    "adminOnlyTitle": "Solo un administrador puede conectar aplicaciones",
-    "adminOnlyBody": "{{account}} no administra este sitio, así que no puede dar acceso a una aplicación.",
-    "otherAccount": "Iniciar sesión con otra cuenta"
+    "otherAccount": "Iniciar sesión con otra cuenta",
+    "scopePart": "{{area}} — {{usable}} de {{total}} acciones, las que tu cuenta puede usar",
+    "scopeNotYours": "{{area}} — no disponible para tu cuenta",
+    "nothingYours": "{{account}} no puede usar nada de lo que pide esta aplicación, así que no hay nada que permitir."
   }
 }

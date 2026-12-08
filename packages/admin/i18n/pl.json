@@ -5367,10 +5367,12 @@
       "title": "Co oznacza zezwolenie",
       "item1": "Aplikacja dostaje klucz tylko do tej witryny, ograniczony do tego, co tu wymieniono.",
       "item2": "Działa z Twoimi uprawnieniami i nigdy nie widzi Twojego hasła ani sesji.",
-      "item3": "Możesz ją odłączyć w dowolnej chwili w {{place}}."
+      "item3": "Możesz ją odłączyć w dowolnej chwili w {{place}}.",
+      "item3Own": "Możesz ją odłączyć w każdej chwili na swoim koncie w tej witrynie, w sekcji Logowanie i bezpieczeństwo."
     },
-    "adminOnlyTitle": "Aplikacje może łączyć tylko administrator",
-    "adminOnlyBody": "{{account}} nie administruje tą witryną, więc nie może dać aplikacji do niej dostępu.",
-    "otherAccount": "Zaloguj się innym kontem"
+    "otherAccount": "Zaloguj się innym kontem",
+    "scopePart": "{{area}} — {{usable}} z {{total}} działań, tych, których może używać Twoje konto",
+    "scopeNotYours": "{{area}} — niedostępne dla Twojego konta",
+    "nothingYours": "{{account}} nie może używać niczego, o co prosi ta aplikacja, więc nie ma czego zezwolić."
   }
 }

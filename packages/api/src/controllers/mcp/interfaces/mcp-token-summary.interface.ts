@@ -11,4 +11,7 @@ export interface IMcpTokenSummary {
   legacy: boolean;
   /** The outside app that obtained this key through the consent page; `null` for a key made by hand. */
   client: { name: string; ref: string } | null;
+  /** The account that made the key or allowed the app; its email is `account` where the list resolves it. */
+  userId: number | null;
+  account?: string | null;
 }

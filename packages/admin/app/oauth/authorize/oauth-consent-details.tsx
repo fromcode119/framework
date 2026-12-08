@@ -8,7 +8,8 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * The facts a person approves: that the app's name is only what it calls itself, which site, which
  * areas — each named by the extension it opens, with the raw scope beside it — and where the browser
- * goes back to. Nothing here is decoration; every line is something the person is agreeing to.
+ * goes back to. Every account connects with its OWN rights, so each area says how much of it this
+ * account opens, and an area it cannot use is marked as such: the key will not carry it.
  */
 export class OAuthConsentDetails extends PureReactor {
   declare props: Pick<OAuthConsentDetails, 'consent'>;
@@ -16,6 +17,8 @@ export class OAuthConsentDetails extends PureReactor {
   @prop declare consent: IOAuthConsent;
 
   private scopeLabel(scope: IOAuthConsent['scopes'][number]): string {
+    if (!scope.usable) return AdminI18n.t('oauth.scopeNotYours', { area: scope.extension || scope.scope });
+    if (scope.usable < scope.total) return AdminI18n.t('oauth.scopePart', { area: scope.extension || scope.scope, usable: scope.usable, total: scope.total });
     if (scope.whole && scope.extension) return AdminI18n.t('oauth.scopeExtension', { extension: scope.extension });
     if (scope.whole) return AdminI18n.t('oauth.scopeArea', { area: scope.scope.slice(0, -2) });
     return AdminI18n.t('oauth.scopeTool', { tool: scope.scope });
@@ -34,8 +37,8 @@ export class OAuthConsentDetails extends PureReactor {
         <p className="fc-login__grant-label">{AdminI18n.t('oauth.willBeAbleTo')}</p>
         <ul className="fc-login__scopes">
           {scopes.map((scope) => (
-            <li key={scope.scope} className="fc-login__scope">
-              <FrameworkIcons.Check size={15} aria-hidden="true" />
+            <li key={scope.scope} className={scope.usable ? 'fc-login__scope' : 'fc-login__scope fc-login__scope--none'}>
+              {scope.usable ? <FrameworkIcons.Check size={15} aria-hidden="true" /> : <FrameworkIcons.X size={15} aria-hidden="true" />}
               <span>{this.scopeLabel(scope)}</span>
               <code className="fc-login__scope-code">{scope.scope}</code>
             </li>

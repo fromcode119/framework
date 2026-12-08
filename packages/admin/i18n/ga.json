@@ -5367,10 +5367,12 @@
       "title": "Cad is brí le ceadú",
       "item1": "Faigheann an aip eochair don suíomh seo amháin, teoranta don mhéid atá liostaithe anseo.",
       "item2": "Gníomhaíonn sí le do cheadanna agus ní fheiceann sí do phasfhocal ná do sheisiún riamh.",
-      "item3": "Is féidir leat í a dhícheangal am ar bith in {{place}}."
+      "item3": "Is féidir leat í a dhícheangal am ar bith in {{place}}.",
+      "item3Own": "Is féidir leat é a dhínascadh am ar bith i do chuntas ar an suíomh seo, faoi Shíniú isteach agus slándáil."
     },
-    "adminOnlyTitle": "Ní féidir ach le riarthóir aipeanna a nascadh",
-    "adminOnlyBody": "Ní riarann {{account}} an suíomh seo, mar sin ní féidir leis rochtain a thabhairt d’aip air.",
-    "otherAccount": "Sínigh isteach le cuntas eile"
+    "otherAccount": "Sínigh isteach le cuntas eile",
+    "scopePart": "{{area}} — {{usable}} as {{total}} gníomh, na cinn is féidir le do chuntas a úsáid",
+    "scopeNotYours": "{{area}} — níl sé ar fáil do do chuntas",
+    "nothingYours": "Ní féidir le {{account}} aon rud a iarrann an aip seo a úsáid, mar sin níl aon rud le ceadú."
   }
 }

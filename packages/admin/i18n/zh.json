@@ -5367,10 +5367,12 @@
       "title": "允许意味着什么",
       "item1": "该应用只获得此站点的密钥，且仅限于此处列出的内容。",
       "item2": "它以你的权限操作，永远看不到你的密码或会话。",
-      "item3": "你可以随时在 {{place}} 中断开它。"
+      "item3": "你可以随时在 {{place}} 中断开它。",
+      "item3Own": "您可以随时在本网站的账号中，于“登录与安全”下断开连接。"
     },
-    "adminOnlyTitle": "只有管理员可以连接应用",
-    "adminOnlyBody": "{{account}} 不是此网站的管理员，因此无法授予应用访问权限。",
-    "otherAccount": "使用其他账号登录"
+    "otherAccount": "使用其他账号登录",
+    "scopePart": "{{area}} — {{total}} 项操作中的 {{usable}} 项，即您的账号可用的部分",
+    "scopeNotYours": "{{area}} — 您的账号无法使用",
+    "nothingYours": "{{account}} 无法使用此应用请求的任何内容，因此没有可允许的内容。"
   }
 }

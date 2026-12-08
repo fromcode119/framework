@@ -5367,10 +5367,12 @@
       "title": "Ką reiškia leisti",
       "item1": "Programa gauna raktą tik šiai svetainei, apribotą tuo, kas čia išvardyta.",
       "item2": "Ji veikia jūsų teisėmis ir niekada nemato jūsų slaptažodžio ar seanso.",
-      "item3": "Ją bet kada galite atjungti skiltyje {{place}}."
+      "item3": "Ją bet kada galite atjungti skiltyje {{place}}.",
+      "item3Own": "Bet kada galite ją atjungti savo paskyroje šioje svetainėje, skiltyje Prisijungimas ir sauga."
     },
-    "adminOnlyTitle": "Programas prijungti gali tik administratorius",
-    "adminOnlyBody": "{{account}} neadministruoja šios svetainės, todėl negali suteikti programai prieigos.",
-    "otherAccount": "Prisijungti kita paskyra"
+    "otherAccount": "Prisijungti kita paskyra",
+    "scopePart": "{{area}} — {{usable}} iš {{total}} veiksmų, kuriuos gali naudoti jūsų paskyra",
+    "scopeNotYours": "{{area}} — jūsų paskyrai nepasiekiama",
+    "nothingYours": "{{account}} negali naudoti nieko, ko prašo ši programa, todėl nėra ką leisti."
   }
 }

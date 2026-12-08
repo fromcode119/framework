@@ -40,6 +40,7 @@ const signer = {
 
 const scopes = new OAuthScopeCatalog({
   toolNames: () => ['ledger.invoices.list', 'ledger.invoices.get', 'content.pages.list'],
+  tools: () => [],
   extensionName: (slug) => (slug === 'ledger' ? 'Ledger' : ''),
 });
 const ISSUER = 'https://portal.example.com';

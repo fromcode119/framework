@@ -5367,10 +5367,12 @@
       "title": "Arti mengizinkan",
       "item1": "Aplikasi mendapat kunci hanya untuk situs ini, terbatas pada yang tercantum di sini.",
       "item2": "Aplikasi bertindak dengan izin Anda dan tidak pernah melihat kata sandi atau sesi Anda.",
-      "item3": "Anda dapat memutuskannya kapan saja di {{place}}."
+      "item3": "Anda dapat memutuskannya kapan saja di {{place}}.",
+      "item3Own": "Anda dapat memutuskannya kapan saja di akun Anda di situs ini, pada Masuk & keamanan."
     },
-    "adminOnlyTitle": "Hanya administrator yang dapat menghubungkan aplikasi",
-    "adminOnlyBody": "{{account}} tidak mengelola situs ini, jadi tidak dapat memberi aplikasi akses ke situs ini.",
-    "otherAccount": "Masuk dengan akun lain"
+    "otherAccount": "Masuk dengan akun lain",
+    "scopePart": "{{area}} — {{usable}} dari {{total}} tindakan, yang boleh digunakan akun Anda",
+    "scopeNotYours": "{{area}} — tidak tersedia untuk akun Anda",
+    "nothingYours": "{{account}} tidak dapat menggunakan apa pun yang diminta aplikasi ini, jadi tidak ada yang perlu diizinkan."
   }
 }

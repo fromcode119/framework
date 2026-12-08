@@ -5367,10 +5367,12 @@
       "title": "Cosa significa consentire",
       "item1": "L’app riceve una chiave solo per questo sito, limitata a quanto elencato qui.",
       "item2": "Agisce con i tuoi permessi e non vede mai la tua password né la tua sessione.",
-      "item3": "Puoi scollegarla in qualsiasi momento in {{place}}."
+      "item3": "Puoi scollegarla in qualsiasi momento in {{place}}.",
+      "item3Own": "Puoi scollegarla in qualsiasi momento dal tuo account su questo sito, in Accesso e sicurezza."
     },
-    "adminOnlyTitle": "Solo un amministratore può collegare le app",
-    "adminOnlyBody": "{{account}} non amministra questo sito, quindi non può dare accesso a un’app.",
-    "otherAccount": "Accedi con un altro account"
+    "otherAccount": "Accedi con un altro account",
+    "scopePart": "{{area}} — {{usable}} azioni su {{total}}, quelle che il tuo account può usare",
+    "scopeNotYours": "{{area}} — non disponibile per il tuo account",
+    "nothingYours": "{{account}} non può usare nulla di ciò che chiede questa app, quindi non c’è niente da consentire."
   }
 }

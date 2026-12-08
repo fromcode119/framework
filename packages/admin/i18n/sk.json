@@ -5367,10 +5367,12 @@
       "title": "Čo znamená povoliť",
       "item1": "Aplikácia dostane kľúč len pre tento web, obmedzený na to, čo je tu uvedené.",
       "item2": "Koná s vašimi oprávneniami a nikdy nevidí vaše heslo ani reláciu.",
-      "item3": "Kedykoľvek ju môžete odpojiť v {{place}}."
+      "item3": "Kedykoľvek ju môžete odpojiť v {{place}}.",
+      "item3Own": "Kedykoľvek ju môžete odpojiť vo svojom účte na tejto stránke, v časti Prihlásenie a zabezpečenie."
     },
-    "adminOnlyTitle": "Aplikácie môže pripojiť iba správca",
-    "adminOnlyBody": "{{account}} túto stránku nespravuje, a preto k nej nemôže aplikácii dať prístup.",
-    "otherAccount": "Prihlásiť sa iným účtom"
+    "otherAccount": "Prihlásiť sa iným účtom",
+    "scopePart": "{{area}} — {{usable}} z {{total}} akcií, tie, ktoré smie váš účet používať",
+    "scopeNotYours": "{{area}} — pre váš účet nie je k dispozícii",
+    "nothingYours": "{{account}} nemôže používať nič z toho, čo aplikácia žiada, takže nie je čo povoliť."
   }
 }

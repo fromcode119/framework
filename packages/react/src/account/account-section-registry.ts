@@ -4,6 +4,7 @@ import { AccountOverviewPanel } from '@react/account/overview-panel';
 import { AccountProfilePanel } from '@react/account/profile-panel';
 import { AccountSecurityPanel } from '@react/account/security-panel';
 import { AccountSessionsPanel } from '@react/account/sessions-panel';
+import { AccountConnectedAppsPanel } from '@react/account/connected-apps-panel';
 import { AccountTwoFactorPanel } from '@react/account/two-factor-panel';
 import { AccountEmailPreferencesPanel } from '@react/account/email-preferences-panel';
 import { AccountFilesPanel } from '@react/account/files-panel';
@@ -39,6 +40,7 @@ export class AccountSectionRegistry {
     // Appending is safe: sections sort by priority then key, never by position in this array.
     { component: AccountFilesPanel, pluginSlug: 'framework' },
     { component: AccountPushNotificationsPanel, pluginSlug: 'framework' },
+    { component: AccountConnectedAppsPanel, pluginSlug: 'framework' },
   ] as unknown as ISlotComponent[];
 
   /** Framework panels + everything registered in the `account.panels` slot. The complete account. */

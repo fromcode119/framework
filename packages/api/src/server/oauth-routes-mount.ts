@@ -1,6 +1,7 @@
 import express from 'express';
 import { PluginManager, TenantMembershipService, TenantRegistryService, TenantResolverService } from '@fromcode119/core';
 import { McpToolRegistry } from '@fromcode119/mcp';
+import { UserPermissionChecker } from '@fromcode119/auth';
 import { OAuthRouter } from '@api/routes/oauth-routes';
 import { IOAuthRoutesContext } from '@api/routes/interfaces/oauth-routes-context.interface';
 import { IOAuthGrantSigner } from '@api/controllers/oauth/interfaces/oauth-grant-signer.interface';
@@ -21,6 +22,7 @@ export class OAuthRoutesMount {
       extensionName: (slug: string) => manager.getPlugins().find((plugin) => plugin.manifest.slug === slug)?.manifest.name || '',
       tenants: new TenantRegistryService(db, TenantResolverService.shared(db)),
       memberships: new TenantMembershipService(db),
+      permissions: new UserPermissionChecker(db),
     };
   }
 
