@@ -1,6 +1,6 @@
 import { connection } from 'next/server';
 import { TokenEmailPreferencesPanelImplementation } from '@fromcode119/react/account/token-email-preferences-panel-implementation.client';
-import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';
+import { ResolvedContentPage } from '@/app/resolved-content-page';
 import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 import { QueryParamUtils } from '@/lib/query-param-utils';
@@ -60,14 +60,14 @@ export class UnsubscribePageRoute {
       const resolvedSearchParams = await QueryParamUtils.resolveSearchParams(searchParams);
       const routingConfig = await DynamicPageResolver.getLocaleRoutingConfig();
       const locale = await DynamicPageResolver.resolveLocale(resolvedSearchParams, '', routingConfig.strategy);
-      const content = await DynamicPageResolver.resolveDocWithPermalinkFallback(
+      const resolution = await DynamicPageResolver.resolveDocWithPermalinkFallbackResult(
         UnsubscribePageRoute.PAGE_SLUG,
         resolvedSearchParams,
         locale,
         routingConfig.strategy,
       );
-      if (content) {
-        return <DynamicContentClient content={content} />;
+      if (resolution?.doc) {
+        return await ResolvedContentPage.render({ content: resolution.doc, strategy: routingConfig.strategy, resolutionType: resolution.type, requestPath: `/${UnsubscribePageRoute.PAGE_SLUG}`, resolutionPlugin: resolution.plugin });
       }
     } catch {
       // fall through to the framework default

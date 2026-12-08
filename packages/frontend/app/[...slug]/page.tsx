@@ -1,56 +1,18 @@
 import { connection } from 'next/server';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
 import { LocalizationUtils } from '@fromcode119/core/client';
+import { ResolvedContentPage } from '@/app/resolved-content-page';
 import { notFound, redirect, permanentRedirect } from 'next/navigation';
-import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';
-import { PageDocPrefetchView } from '@/components/page-doc-prefetch';
-import { ThemeSsrHeadView } from '@/components/theme-ssr-head';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 import { RouteSegmentUtils } from '@/lib/route-segment-utils';
 import { QueryParamUtils } from '@/lib/query-param-utils';
 import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { HomePageResolver } from '@/app/home-page-resolver';
 import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
-import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 import { AccountRouteGuard } from '@/lib/account-route-guard';
 import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 
 export class DynamicContentPageRoute {
-  /**
-   * One resolved document → the page tree. Shared by the home-target and slug branches so both get
-   * the server-rendered theme chrome; without it the two would drift.
-   */
-  private static async renderResolvedContent(content: unknown, strategy: LocaleUrlStrategy, resolutionType: string | undefined, url: string, resolutionPlugin = '') {
-    const locale = await FrontendLocaleService.resolveDocumentLocale(strategy);
-    // Same head-data query generateMetadata built, so the per-request cache serves both from one fetch.
-    const schema = await ResolvedContentMetadata.buildStructuredData((content as Record<string, unknown> | null) || null, resolutionType, url);
-    // `StorefrontPageKind.CONTENT` mirrors DynamicContentClient's own content wrapper, so the box the
-    // server paints is the box the client fills in — and the box the runtime's client twin hydrates.
-    const ssrMarkup = await ThemeServerRenderer.render({
-      content,
-      locale,
-      contentClassName: StorefrontPageKind.CONTENT.contentClassName,
-      contentStyle: StorefrontPageKind.CONTENT.contentStyle,
-      requestPath: url,
-      resolutionPlugin,
-      resolutionType,
-    });
-    return (
-      <>
-        {/* Emotion styles + LCP image preload, hoisted into <head> by React. */}
-        {ssrMarkup ? <ThemeSsrHeadView.render markup={ssrMarkup} /> : null}
-        {/* JSON-LD structured data — body-rendered; Next's Metadata API cannot carry it. */}
-        <StructuredDataScriptsView.render schema={schema} />
-        {/* Page-scoped data prefetch (theme.json `fromPage` entries) — body script, pre-theme-boot. */}
-        <PageDocPrefetchView.render content={content} plugin={resolutionPlugin} type={resolutionType || ''} />
-        <DynamicContentClient content={content} ssrHtml={ssrMarkup?.bodyHtml || ''} ssrRendersContentSlot={Boolean(ssrMarkup?.rendersContentSlot)} />
-      </>
-    );
-  }
-
   static async generateMetadata({ params, searchParams }: {
     params: ({ slug?: string[] } | Promise<{ slug?: string[] }>);
     searchParams?: (Record<string, string | string[] | undefined> | Promise<Record<string, string | string[] | undefined>>);
@@ -131,7 +93,7 @@ export class DynamicContentPageRoute {
     if (!slug) {
       const { content, resolution } = await DynamicPageResolver.resolveHomeTarget(locale, fallbackLocale, resolvedSearchParams);
       if (!content) notFound();
-      return DynamicContentPageRoute.renderResolvedContent(content, routingConfig.strategy, resolution?.type, '/', resolution?.plugin || '');
+      return ResolvedContentPage.render({ content, strategy: routingConfig.strategy, resolutionType: resolution?.type, requestPath: '/', resolutionPlugin: resolution?.plugin || '' });
     }
     const resolution = await DynamicPageResolver.resolveDocWithPermalinkFallbackResult(slug, resolvedSearchParams, locale, routingConfig.strategy, true);
     if (resolution?.doc) {
@@ -147,7 +109,7 @@ export class DynamicContentPageRoute {
         searchParams: resolvedSearchParams,
       });
       if (canonicalTarget) permanentRedirect(canonicalTarget);
-      return DynamicContentPageRoute.renderResolvedContent(resolution.doc, routingConfig.strategy, resolution.type, `/${slug}`, resolution.plugin);
+      return ResolvedContentPage.render({ content: resolution.doc, strategy: routingConfig.strategy, resolutionType: resolution.type, requestPath: `/${slug}`, resolutionPlugin: resolution.plugin });
     }
     // Nothing resolved at this path — honour a configured SEO redirect (retired URL) before 404ing.
     const redirectRule = await DynamicPageResolver.redirectAfterMiss(slug, resolution);
