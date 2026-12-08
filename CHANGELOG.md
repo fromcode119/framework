@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.745] - 2026-12-08
+
+_No user-facing changes._
+
 ## [0.2.744] - 2026-12-07
 
 ### Fixed
