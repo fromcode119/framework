@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node гради сваку страницу, као до сада. „Поређење“ задржава Node и проверава изворни рендерер у односу на њега, у логу продавнице. „Изворни“ даје страницу изворног рендерера, а Node-ову кад он не може.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, поређен са изворним (lyite.js)",
-      "serverRendererNative": "Изворни (lyite.js), са Node-ом као резервом"
+      "serverRendererNative": "Изворни (lyite.js), са Node-ом као резервом",
+      "nativeStatus": "Нативни рендерер",
+      "nativeStatusDescription": "Шта је излог пронашао кад је пробао lyite.js на страницама овог сајта, од последњег покретања.",
+      "nativeStatusLoading": "Питам излог…",
+      "nativeStatusUnavailable": "Излог није могао да се пита: {{reason}}",
+      "nativeStatusNoPages": "Излог није исцртао ниједну страницу овог сајта од покретања ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js се не проба док је рендерер Node. Изаберите „Node, поређен са изворним (lyite.js)“ да прво проверите странице сајта.",
+      "nativeStatusNotShipped": "Ова инсталација нема нативни рендерер, па Node црта сваку страницу.",
+      "nativeStatusTranslationFailed": "Нативни програм за овај сајт није могао да се направи, па Node црта сваку страницу: {{reason}}",
+      "nativeStatusPreparing": "Нативни програм за овај сајт се припрема. Док не буде спреман, Node црта странице.",
+      "nativeStatusRefused": "Нативни се не користи за овај сајт: lyite.js још не може да изврши {{count}} део(ва) теме и додатака, па Node црта сваку страницу.",
+      "nativeStatusMore": "…и још {{count}}",
+      "nativeStatusServing": "lyite.js извршава тему и додатке овог сајта. Нативно исцртаних страница: {{native}}; од Node-а: {{node}}.",
+      "nativeStatusCanRun": "lyite.js извршава све што користе тема и додаци овог сајта.",
+      "nativeStatusChecks": "Упоређено са Node-ом од {{since}}: {{identical}} истих, {{different}} различитих, {{notRendered}} неисцртаних нативно.",
+      "nativeStatusLastDifferent": "Последња различита страница: {{path}}, у {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Изглед",

@@ -4,6 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { ProgramProblems } from '@/lib/ssr/program/program-problems';
+import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
 
 /**
  * Translates one generation's theme and plugin server bundles into the program the native renderer runs.
@@ -33,10 +35,20 @@ export class ProgramTranslation {
     if (!root) return Promise.resolve(null);
     const dir = path.join(root, generation.token);
     const program = path.join(dir, 'program.json');
-    if (existsSync(program)) return Promise.resolve(program);
+    // A program kept from before its problems were written beside it is translated again, so it has a list.
+    if (existsSync(program) && ProgramProblems.read(dir)) return Promise.resolve(program);
     const run = ProgramTranslation.queue.then(() => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir));
     ProgramTranslation.queue = run.catch(() => null);
     return run;
+  }
+
+  /**
+   * What the translator could not translate in this generation's program: empty when it translated all of
+   * it, null while it has not been translated (or its translation failed).
+   */
+  static problemsOf(generation: ThemeSsrGeneration): string[] | null {
+    const root = ProgramTranslation.ownedRoot();
+    return root ? ProgramProblems.read(path.join(root, generation.token)) : null;
   }
 
   private static async translate(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[], dir: string): Promise<string | null> {
@@ -76,7 +88,7 @@ export class ProgramTranslation {
       out: 'program.json',
     }));
     const started = Date.now();
-    const ok = await ProgramTranslation.run(frontendDir, work, generation.signature);
+    const ok = await ProgramTranslation.run(frontendDir, work, generation);
     if (!ok) {
       rmSync(work, { recursive: true, force: true });
       return null;
@@ -88,27 +100,44 @@ export class ProgramTranslation {
   }
 
   /**
-   * The translator, as its own process: what it parses is gone when it exits. Code it cannot translate (an
-   * editor panel the server never draws) is written as code that fails the render if reached, so a page that
-   * reaches it renders in the Node world instead.
+   * The translator, as its own process: what it parses is gone when it exits. Code it cannot translate is
+   * written as code that fails the render if reached, and listed (`ProgramProblems`): a program with a list
+   * is still compared with Node's pages, but never served in their place.
    */
-  private static run(frontendDir: string, work: string, signature: string): Promise<boolean> {
+  private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration): Promise<boolean> {
+    const signature = generation.signature;
     return new Promise((resolve) => {
       const child = spawn(process.execPath, [`--max-old-space-size=${ProgramTranslation.HEAP_MB}`, path.join(frontendDir, ProgramTranslation.COMPILER), 'build', path.join(work, 'build.json'), '--allow-problems'], {
         cwd: work,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
       const output: string[] = [];
-      child.stdout.on('data', (chunk: Buffer) => output.push(chunk.toString('utf8')));
+      const printed: string[] = [];
+      child.stdout.on('data', (chunk: Buffer) => {
+        const text = chunk.toString('utf8');
+        output.push(text);
+        printed.push(text);
+      });
       child.stderr.on('data', (chunk: Buffer) => output.push(chunk.toString('utf8')));
       const timer = setTimeout(() => child.kill('SIGKILL'), ProgramTranslation.TIMEOUT_MS);
-      child.on('error', () => resolve(false));
+      child.on('error', (error) => {
+        ProgramNativeReport.translationFailed(generation.token, error.message);
+        resolve(false);
+      });
       child.on('close', (code) => {
         clearTimeout(timer);
         const text = output.join('').trim();
-        if (code !== 0) console.warn(`[frontend] native program for ${signature} not translated (exit ${code}): ${text.slice(-2000)}`);
-        else if (/could not be translated/.test(text)) console.info(`[frontend] native program for ${signature}: ${text.split('\n').slice(1, 6).join(' | ')}`);
-        resolve(code === 0 && existsSync(path.join(work, 'program.json')));
+        const translated = code === 0 && existsSync(path.join(work, 'program.json'));
+        if (!translated) {
+          console.warn(`[frontend] native program for ${signature} not translated (exit ${code}): ${text.slice(-2000)}`);
+          ProgramNativeReport.translationFailed(generation.token, ProgramTranslation.lastLine(text) || `exit ${code}`);
+          resolve(false);
+          return;
+        }
+        const problems = ProgramProblems.parse(printed.join(''));
+        ProgramProblems.write(work, problems);
+        if (problems.length) console.info(`[frontend] native program for ${signature}: ${problems.length} part(s) lyite.js cannot run, so native does not serve it: ${problems.slice(0, 5).join(' | ')}`);
+        resolve(true);
       });
     });
   }
@@ -126,6 +155,11 @@ export class ProgramTranslation {
     const owned = stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === (process.getuid?.() ?? stat.uid) && (stat.mode & 0o022) === 0;
     if (!owned) console.warn(`[frontend] native programs not used: ${root} is not this process's own directory`);
     return owned ? root : null;
+  }
+
+  /** The translator's last words, which say why it stopped. */
+  private static lastLine(text: string): string {
+    return text.split('\n').map((line) => line.trim()).filter(Boolean).pop()?.slice(0, 300) ?? '';
   }
 
   /** The deepest directory holding every one of these directories: the root module ids are written relative to. */

@@ -30,6 +30,7 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
   protected declare notificationPreferencesController: any;
   protected declare storefrontNoticeController: any;
   protected declare usageReportController: any;
+  protected declare nativeRendererController: any;
   protected declare upload: multer.Multer;
   protected declare chunkUpload: multer.Multer;
 
@@ -59,6 +60,11 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
       (req: any, res: any) => this.usageReportController.show(req, res));
     this.post(RouteConstants.SEGMENTS.ADMIN_USAGE_REPORT_SEND, this.auth.requirePermission('system:manage'), platform,
       (req: any, res: any) => this.usageReportController.send(req, res));
+
+    // Settings → General → Server rendering: whether the native renderer serves THIS site, and why not.
+    // Site-level like the setting beside it (no platform guard): the api names the operator's own site.
+    this.get(RouteConstants.SEGMENTS.ADMIN_NATIVE_RENDERER, this.auth.requirePermission('system:manage'),
+      (req: any, res: any) => this.nativeRendererController.show(req, res));
 
     // URL redirect rules (framework-owned store — Settings → Redirects)
     this.get(RouteConstants.SEGMENTS.ADMIN_REDIRECTS, this.auth.requirePermission('system:manage'),

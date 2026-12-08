@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Το Node δημιουργεί κάθε σελίδα, όπως πριν. Η Σύγκριση κρατά το Node και ελέγχει την εγγενή μηχανή απέναντί του, στο αρχείο καταγραφής του καταστήματος. Η Εγγενής σερβίρει τη σελίδα της εγγενούς μηχανής, και του Node όποτε εκείνη δεν μπορεί.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, σε σύγκριση με την εγγενή (lyite.js)",
-      "serverRendererNative": "Εγγενής (lyite.js), με εφεδρεία το Node"
+      "serverRendererNative": "Εγγενής (lyite.js), με εφεδρεία το Node",
+      "nativeStatus": "Εγγενής αποδότης",
+      "nativeStatusDescription": "Τι βρήκε η βιτρίνα όταν δοκίμασε το lyite.js στις σελίδες αυτού του ιστότοπου, από την τελευταία εκκίνησή της.",
+      "nativeStatusLoading": "Ερώτηση στη βιτρίνα…",
+      "nativeStatusUnavailable": "Δεν ήταν δυνατή η ερώτηση στη βιτρίνα: {{reason}}",
+      "nativeStatusNoPages": "Η βιτρίνα δεν έχει σχεδιάσει καμία σελίδα αυτού του ιστότοπου από την εκκίνησή της ({{when}}).",
+      "nativeStatusNodeOnly": "Το lyite.js δεν δοκιμάζεται όσο ο αποδότης είναι Node. Επιλέξτε «Node, σε σύγκριση με την εγγενή (lyite.js)» για να ελέγξετε πρώτα τις σελίδες.",
+      "nativeStatusNotShipped": "Αυτή η εγκατάσταση δεν έχει εγγενή αποδότη, οπότε το Node σχεδιάζει κάθε σελίδα.",
+      "nativeStatusTranslationFailed": "Το εγγενές πρόγραμμα αυτού του ιστότοπου δεν δημιουργήθηκε, οπότε το Node σχεδιάζει κάθε σελίδα: {{reason}}",
+      "nativeStatusPreparing": "Το εγγενές πρόγραμμα αυτού του ιστότοπου ετοιμάζεται. Μέχρι να είναι έτοιμο, το Node σχεδιάζει τις σελίδες.",
+      "nativeStatusRefused": "Ο εγγενής δεν χρησιμοποιείται σε αυτόν τον ιστότοπο: το lyite.js δεν μπορεί ακόμη να εκτελέσει {{count}} τμήμα(τα) του θέματος και των πρόσθετων, οπότε το Node σχεδιάζει κάθε σελίδα.",
+      "nativeStatusMore": "…και {{count}} ακόμη",
+      "nativeStatusServing": "Το lyite.js εκτελεί το θέμα και τα πρόσθετα του ιστότοπου. Σελίδες εγγενώς: {{native}}· από Node: {{node}}.",
+      "nativeStatusCanRun": "Το lyite.js εκτελεί όλα όσα χρησιμοποιούν το θέμα και τα πρόσθετα του ιστότοπου.",
+      "nativeStatusChecks": "Σε σύγκριση με το Node από {{since}}: {{identical}} ίδιες, {{different}} διαφορετικές, {{notRendered}} δεν σχεδιάστηκαν εγγενώς.",
+      "nativeStatusLastDifferent": "Τελευταία διαφορετική σελίδα: {{path}}, στο {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Εμφάνιση",

@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node dựng mọi trang như trước. So sánh giữ Node và kiểm tra trình kết xuất gốc so với nó, trong nhật ký cửa hàng. Gốc phục vụ trang của trình kết xuất gốc, và trang của Node bất cứ khi nào nó không thể.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, so sánh với gốc (lyite.js)",
-      "serverRendererNative": "Gốc (lyite.js), có Node dự phòng"
+      "serverRendererNative": "Gốc (lyite.js), có Node dự phòng",
+      "nativeStatus": "Trình kết xuất gốc",
+      "nativeStatusDescription": "Những gì cửa hàng tìm thấy khi thử lyite.js trên các trang của trang web này, kể từ lần khởi động gần nhất.",
+      "nativeStatusLoading": "Đang hỏi cửa hàng…",
+      "nativeStatusUnavailable": "Không thể hỏi cửa hàng: {{reason}}",
+      "nativeStatusNoPages": "Cửa hàng chưa vẽ trang nào của trang web này kể từ khi khởi động ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js không được thử khi trình kết xuất là Node. Chọn “Node, so sánh với gốc (lyite.js)” để kiểm tra các trang của trang web trước.",
+      "nativeStatusNotShipped": "Bản cài đặt này không có trình kết xuất gốc, nên Node vẽ mọi trang.",
+      "nativeStatusTranslationFailed": "Không thể tạo chương trình gốc cho trang web này, nên Node vẽ mọi trang: {{reason}}",
+      "nativeStatusPreparing": "Chương trình gốc cho trang web này đang được chuẩn bị. Cho đến khi sẵn sàng, Node vẽ các trang.",
+      "nativeStatusRefused": "Không dùng bản gốc cho trang web này: lyite.js chưa chạy được {{count}} phần của giao diện và plugin, nên Node vẽ mọi trang.",
+      "nativeStatusMore": "…và {{count}} mục khác",
+      "nativeStatusServing": "lyite.js chạy giao diện và plugin của trang web này. Trang vẽ bằng bản gốc: {{native}}; bằng Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js chạy mọi thứ mà giao diện và plugin của trang web này dùng.",
+      "nativeStatusChecks": "So với Node từ {{since}}: {{identical}} giống nhau, {{different}} khác nhau, {{notRendered}} không vẽ bằng bản gốc.",
+      "nativeStatusLastDifferent": "Trang khác nhau gần nhất: {{path}}, tại {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Giao diện quản trị",

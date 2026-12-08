@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node ја гради секоја страница, како досега. „Споредба“ го задржува Node и го проверува изворниот рендерер во однос на него, во логот на продавницата. „Изворен“ ја дава страницата на изворниот рендерер, а онаа на Node кога тој не може.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, споредуван со изворниот (lyite.js)",
-      "serverRendererNative": "Изворен (lyite.js), со Node како резерва"
+      "serverRendererNative": "Изворен (lyite.js), со Node како резерва",
+      "nativeStatus": "Мајчин рендер",
+      "nativeStatusDescription": "Што најде излогот кога го проба lyite.js на страниците на овој сајт, од последното стартување.",
+      "nativeStatusLoading": "Го прашувам излогот…",
+      "nativeStatusUnavailable": "Излогот не можеше да се праша: {{reason}}",
+      "nativeStatusNoPages": "Излогот не исцрта ниту една страница од овој сајт откако е стартуван ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js не се проба додека рендерот е Node. Изберете „Node, споредуван со изворниот (lyite.js)“ за прво да ги проверите страниците на сајтот.",
+      "nativeStatusNotShipped": "Оваа инсталација нема мајчин рендер, па Node ја црта секоја страница.",
+      "nativeStatusTranslationFailed": "Мајчината програма за овој сајт не можеше да се направи, па Node ја црта секоја страница: {{reason}}",
+      "nativeStatusPreparing": "Мајчината програма за овој сајт се подготвува. Додека не е готова, Node ги црта страниците.",
+      "nativeStatusRefused": "Мајчиниот рендер не се користи за овој сајт: lyite.js сè уште не може да изврши {{count}} дел(ови) од темата и приклучоците, па Node ја црта секоја страница.",
+      "nativeStatusMore": "…и уште {{count}}",
+      "nativeStatusServing": "lyite.js ги извршува темата и приклучоците на сајтот. Страници од мајчиниот рендер: {{native}}; од Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js извршува сè што користат темата и приклучоците на сајтот.",
+      "nativeStatusChecks": "Споредено со Node од {{since}}: {{identical}} исти, {{different}} различни, {{notRendered}} неисцртани од мајчиниот рендер.",
+      "nativeStatusLastDifferent": "Последна различна страница: {{path}}, во {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Изглед",

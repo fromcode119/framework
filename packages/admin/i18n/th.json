@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node สร้างทุกหน้าเหมือนเดิม เปรียบเทียบยังใช้ Node และตรวจตัวเรนเดอร์เนทีฟเทียบกับมันในบันทึกของหน้าร้าน เนทีฟให้หน้าจากตัวเรนเดอร์เนทีฟ และของ Node เมื่อทำไม่ได้",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node เปรียบเทียบกับเนทีฟ (lyite.js)",
-      "serverRendererNative": "เนทีฟ (lyite.js) โดยมี Node สำรอง"
+      "serverRendererNative": "เนทีฟ (lyite.js) โดยมี Node สำรอง",
+      "nativeStatus": "ตัวเรนเดอร์เนทีฟ",
+      "nativeStatusDescription": "สิ่งที่หน้าร้านพบเมื่อลองใช้ lyite.js กับหน้าของเว็บไซต์นี้ นับตั้งแต่เริ่มทำงานครั้งล่าสุด",
+      "nativeStatusLoading": "กำลังถามหน้าร้าน…",
+      "nativeStatusUnavailable": "ไม่สามารถถามหน้าร้านได้: {{reason}}",
+      "nativeStatusNoPages": "หน้าร้านยังไม่ได้วาดหน้าใดของเว็บไซต์นี้นับตั้งแต่เริ่มทำงาน ({{when}})",
+      "nativeStatusNodeOnly": "จะไม่ลองใช้ lyite.js ขณะที่ตัวเรนเดอร์เป็น Node เลือก “Node เปรียบเทียบกับเนทีฟ (lyite.js)” เพื่อตรวจสอบหน้าของเว็บไซต์ก่อน",
+      "nativeStatusNotShipped": "การติดตั้งนี้ไม่มีตัวเรนเดอร์เนทีฟ Node จึงวาดทุกหน้า",
+      "nativeStatusTranslationFailed": "ไม่สามารถสร้างโปรแกรมเนทีฟของเว็บไซต์นี้ได้ Node จึงวาดทุกหน้า: {{reason}}",
+      "nativeStatusPreparing": "กำลังเตรียมโปรแกรมเนทีฟของเว็บไซต์นี้ จนกว่าจะพร้อม Node จะวาดหน้าต่างๆ",
+      "nativeStatusRefused": "ไม่ได้ใช้เนทีฟกับเว็บไซต์นี้: lyite.js ยังรัน {{count}} ส่วนของธีมและปลั๊กอินไม่ได้ Node จึงวาดทุกหน้า",
+      "nativeStatusMore": "…และอีก {{count}}",
+      "nativeStatusServing": "lyite.js รันธีมและปลั๊กอินของเว็บไซต์นี้ หน้าที่วาดแบบเนทีฟ: {{native}}; โดย Node: {{node}}",
+      "nativeStatusCanRun": "lyite.js รันทุกอย่างที่ธีมและปลั๊กอินของเว็บไซต์นี้ใช้",
+      "nativeStatusChecks": "เทียบกับ Node ตั้งแต่ {{since}}: เหมือนกัน {{identical}}, ต่างกัน {{different}}, ไม่ได้วาดแบบเนทีฟ {{notRendered}}",
+      "nativeStatusLastDifferent": "หน้าที่ต่างกันล่าสุด: {{path}} ใน {{where}} ({{when}})"
     },
     "appearance": {
       "appearance": "รูปลักษณ์",

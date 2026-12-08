@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node gradi svaku stranicu, kao i dosad. Usporedba zadržava Node i provjerava izvorni renderer prema njemu, u zapisniku trgovine. Izvorni poslužuje stranicu izvornog renderera, a Nodeovu kad on ne može.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, uspoređen s izvornim (lyite.js)",
-      "serverRendererNative": "Izvorni (lyite.js), s Nodeom kao rezervom"
+      "serverRendererNative": "Izvorni (lyite.js), s Nodeom kao rezervom",
+      "nativeStatus": "Nativni renderer",
+      "nativeStatusDescription": "Što je izlog pronašao kad je isprobao lyite.js na stranicama ove web-lokacije, od zadnjeg pokretanja.",
+      "nativeStatusLoading": "Pitam izlog…",
+      "nativeStatusUnavailable": "Izlog nije moguće upitati: {{reason}}",
+      "nativeStatusNoPages": "Izlog nije iscrtao nijednu stranicu ove web-lokacije od pokretanja ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js se ne isprobava dok je renderer Node. Odaberite „Node, uspoređen s izvornim (lyite.js)” da najprije provjerite stranice.",
+      "nativeStatusNotShipped": "Ova instalacija nema nativni renderer, pa Node crta svaku stranicu.",
+      "nativeStatusTranslationFailed": "Nativni program za ovu web-lokaciju nije moguće izraditi, pa Node crta svaku stranicu: {{reason}}",
+      "nativeStatusPreparing": "Nativni program za ovu web-lokaciju se priprema. Dok ne bude spreman, Node crta stranice.",
+      "nativeStatusRefused": "Nativni se ne koristi za ovu web-lokaciju: lyite.js još ne može izvršiti {{count}} dio(va) teme i dodataka, pa Node crta svaku stranicu.",
+      "nativeStatusMore": "…i još {{count}}",
+      "nativeStatusServing": "lyite.js izvršava temu i dodatke ove web-lokacije. Nativno iscrtanih stranica: {{native}}; Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js izvršava sve što koriste tema i dodaci ove web-lokacije.",
+      "nativeStatusChecks": "Uspoređeno s Nodeom od {{since}}: {{identical}} istih, {{different}} različitih, {{notRendered}} nije iscrtano nativno.",
+      "nativeStatusLastDifferent": "Zadnja različita stranica: {{path}}, u {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Izgled",

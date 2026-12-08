@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node genera ogni pagina, come prima. Confronto mantiene Node e verifica il motore nativo rispetto a esso, nel log del negozio. Nativo serve la pagina del motore nativo, e quella di Node quando non può.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, confrontato con il nativo (lyite.js)",
-      "serverRendererNative": "Nativo (lyite.js), con Node di riserva"
+      "serverRendererNative": "Nativo (lyite.js), con Node di riserva",
+      "nativeStatus": "Renderer nativo",
+      "nativeStatusDescription": "Cosa ha trovato la vetrina provando lyite.js sulle pagine di questo sito, dall'ultimo avvio.",
+      "nativeStatusLoading": "Interrogo la vetrina…",
+      "nativeStatusUnavailable": "Impossibile interrogare la vetrina: {{reason}}",
+      "nativeStatusNoPages": "La vetrina non ha disegnato nessuna pagina di questo sito dall'avvio ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js non viene provato finché il renderer è Node. Scegli «Node, confrontato con il nativo (lyite.js)» per controllare prima le pagine di questo sito.",
+      "nativeStatusNotShipped": "Questa installazione non ha un renderer nativo, quindi Node disegna ogni pagina.",
+      "nativeStatusTranslationFailed": "Il programma nativo di questo sito non è stato creato, quindi Node disegna ogni pagina: {{reason}}",
+      "nativeStatusPreparing": "Il programma nativo di questo sito è in preparazione. Finché non è pronto, Node disegna le pagine.",
+      "nativeStatusRefused": "Il nativo non è usato per questo sito: lyite.js non riesce ancora a eseguire {{count}} parte/i del tema e dei plugin, quindi Node disegna ogni pagina.",
+      "nativeStatusMore": "…e altre {{count}}",
+      "nativeStatusServing": "lyite.js esegue il tema e i plugin di questo sito. Pagine disegnate in nativo: {{native}}; da Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js esegue tutto ciò che usano il tema e i plugin di questo sito.",
+      "nativeStatusChecks": "Confrontato con Node dal {{since}}: {{identical}} identiche, {{different}} diverse, {{notRendered}} non disegnate in nativo.",
+      "nativeStatusLastDifferent": "Ultima pagina diversa: {{path}}, in {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Aspetto",

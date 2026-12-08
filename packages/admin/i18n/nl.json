@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node bouwt elke pagina op, zoals voorheen. Vergelijken houdt Node en controleert de native renderer ertegen, in het log van de winkel. Native levert de pagina van de native renderer, en die van Node wanneer hij dat niet kan.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, vergeleken met native (lyite.js)",
-      "serverRendererNative": "Native (lyite.js), met Node als terugval"
+      "serverRendererNative": "Native (lyite.js), met Node als terugval",
+      "nativeStatus": "Native renderer",
+      "nativeStatusDescription": "Wat de webwinkel vond toen hij lyite.js probeerde op de pagina's van deze site, sinds zijn laatste start.",
+      "nativeStatusLoading": "De webwinkel wordt gevraagd…",
+      "nativeStatusUnavailable": "De webwinkel kon niet worden gevraagd: {{reason}}",
+      "nativeStatusNoPages": "De webwinkel heeft sinds zijn start ({{when}}) geen pagina van deze site getekend.",
+      "nativeStatusNodeOnly": "lyite.js wordt niet geprobeerd zolang de renderer Node is. Kies ‘Node, vergeleken met native (lyite.js)’ om eerst de pagina's van deze site te controleren.",
+      "nativeStatusNotShipped": "Deze installatie heeft geen native renderer, dus Node tekent elke pagina.",
+      "nativeStatusTranslationFailed": "Het native programma voor deze site kon niet worden gemaakt, dus Node tekent elke pagina: {{reason}}",
+      "nativeStatusPreparing": "Het native programma voor deze site wordt voorbereid. Tot het klaar is, tekent Node de pagina's.",
+      "nativeStatusRefused": "Native wordt niet gebruikt voor deze site: lyite.js kan {{count}} deel/delen van het thema en de plugins nog niet uitvoeren, dus Node tekent elke pagina.",
+      "nativeStatusMore": "…en nog {{count}}",
+      "nativeStatusServing": "lyite.js voert het thema en de plugins van deze site uit. Native getekende pagina's: {{native}}; door Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js voert alles uit wat het thema en de plugins van deze site gebruiken.",
+      "nativeStatusChecks": "Vergeleken met Node sinds {{since}}: {{identical}} identiek, {{different}} verschillend, {{notRendered}} niet native getekend.",
+      "nativeStatusLastDifferent": "Laatste afwijkende pagina: {{path}}, in {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Weergave",

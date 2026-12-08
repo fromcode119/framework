@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node가 이전처럼 모든 페이지를 만듭니다. 비교는 Node를 유지하고 상점 로그에서 네이티브 렌더러를 Node와 대조합니다. 네이티브는 네이티브 렌더러의 페이지를 제공하고, 그럴 수 없을 때는 Node의 페이지를 제공합니다.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, 네이티브와 비교 (lyite.js)",
-      "serverRendererNative": "네이티브 (lyite.js), Node로 대체"
+      "serverRendererNative": "네이티브 (lyite.js), Node로 대체",
+      "nativeStatus": "네이티브 렌더러",
+      "nativeStatusDescription": "마지막으로 시작된 이후 스토어프런트가 이 사이트의 페이지에서 lyite.js를 시도한 결과입니다.",
+      "nativeStatusLoading": "스토어프런트에 묻는 중…",
+      "nativeStatusUnavailable": "스토어프런트에 물을 수 없습니다: {{reason}}",
+      "nativeStatusNoPages": "스토어프런트가 시작된 이후({{when}}) 이 사이트의 페이지를 그리지 않았습니다.",
+      "nativeStatusNodeOnly": "렌더러가 Node인 동안에는 lyite.js를 시도하지 않습니다. 먼저 사이트 페이지를 확인하려면 “Node, 네이티브와 비교 (lyite.js)”을(를) 선택하세요.",
+      "nativeStatusNotShipped": "이 설치에는 네이티브 렌더러가 없으므로 모든 페이지를 Node가 그립니다.",
+      "nativeStatusTranslationFailed": "이 사이트의 네이티브 프로그램을 만들 수 없어 모든 페이지를 Node가 그립니다: {{reason}}",
+      "nativeStatusPreparing": "이 사이트의 네이티브 프로그램을 준비하고 있습니다. 준비될 때까지 Node가 페이지를 그립니다.",
+      "nativeStatusRefused": "이 사이트에는 네이티브를 사용하지 않습니다: lyite.js가 테마와 플러그인의 {{count}}개 부분을 아직 실행할 수 없어 모든 페이지를 Node가 그립니다.",
+      "nativeStatusMore": "…외 {{count}}개",
+      "nativeStatusServing": "lyite.js가 이 사이트의 테마와 플러그인을 실행합니다. 네이티브로 그린 페이지: {{native}}; Node로 그린 페이지: {{node}}.",
+      "nativeStatusCanRun": "lyite.js가 이 사이트의 테마와 플러그인이 사용하는 모든 것을 실행합니다.",
+      "nativeStatusChecks": "{{since}} 이후 Node와 비교: 동일 {{identical}}, 다름 {{different}}, 네이티브로 그리지 못함 {{notRendered}}.",
+      "nativeStatusLastDifferent": "마지막으로 달랐던 페이지: {{path}}, {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "모양",

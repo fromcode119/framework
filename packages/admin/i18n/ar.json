@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "يبني Node كل صفحة كما من قبل. تُبقي «المقارنة» على Node وتفحص أداة العرض الأصلية مقابلها في سجل المتجر. تقدّم «الأصلية» صفحة أداة العرض الأصلية، وصفحة Node كلما تعذّر عليها ذلك.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node، مع المقارنة بالأصلية (lyite.js)",
-      "serverRendererNative": "الأصلية (lyite.js)، مع Node احتياطيًا"
+      "serverRendererNative": "الأصلية (lyite.js)، مع Node احتياطيًا",
+      "nativeStatus": "العارض الأصلي",
+      "nativeStatusDescription": "ما وجدته واجهة المتجر عندما جرّبت lyite.js على صفحات هذا الموقع منذ آخر تشغيل لها.",
+      "nativeStatusLoading": "جارٍ سؤال واجهة المتجر…",
+      "nativeStatusUnavailable": "تعذّر سؤال واجهة المتجر: {{reason}}",
+      "nativeStatusNoPages": "لم ترسم واجهة المتجر أي صفحة من هذا الموقع منذ تشغيلها ({{when}}).",
+      "nativeStatusNodeOnly": "لا تتم تجربة lyite.js ما دام العارض هو Node. اختر «Node، مع المقارنة بالأصلية (lyite.js)» للتحقق من صفحات الموقع أولًا.",
+      "nativeStatusNotShipped": "لا يحتوي هذا التثبيت على عارض أصلي، لذا يرسم Node كل صفحة.",
+      "nativeStatusTranslationFailed": "تعذّر إنشاء البرنامج الأصلي لهذا الموقع، لذا يرسم Node كل صفحة: {{reason}}",
+      "nativeStatusPreparing": "يجري تجهيز البرنامج الأصلي لهذا الموقع. حتى يجهز، يرسم Node الصفحات.",
+      "nativeStatusRefused": "لا يُستخدم الأصلي لهذا الموقع: لا يستطيع lyite.js بعدُ تشغيل {{count}} جزء/أجزاء من قالبه وإضافاته، لذا يرسم Node كل صفحة.",
+      "nativeStatusMore": "…و{{count}} أخرى",
+      "nativeStatusServing": "يشغّل lyite.js قالب هذا الموقع وإضافاته. صفحات مرسومة أصليًا: {{native}}؛ بواسطة Node: {{node}}.",
+      "nativeStatusCanRun": "يشغّل lyite.js كل ما يستخدمه قالب هذا الموقع وإضافاته.",
+      "nativeStatusChecks": "مقارنةً بـ Node منذ {{since}}: {{identical}} متطابقة، {{different}} مختلفة، {{notRendered}} لم تُرسم أصليًا.",
+      "nativeStatusLastDifferent": "آخر صفحة مختلفة: {{path}}، في {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "المظهر",

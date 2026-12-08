@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node jibni kull paġna, bħal qabel. Qabbel iżomm Node u jiċċekkja r-renderer nattiv kontrih, fil-log tal-ħanut. Nattiv iservi l-paġna tar-renderer nattiv, u dik ta' Node kull meta ma jistax.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, imqabbel man-nattiv (lyite.js)",
-      "serverRendererNative": "Nattiv (lyite.js), b'Node bħala riżerva"
+      "serverRendererNative": "Nattiv (lyite.js), b'Node bħala riżerva",
+      "nativeStatus": "Renderer nattiv",
+      "nativeStatusDescription": "Dak li sabet il-vetrina meta pprovat lyite.js fuq il-paġni ta' dan is-sit, mill-aħħar darba li bdiet.",
+      "nativeStatusLoading": "Qed nistaqsi lill-vetrina…",
+      "nativeStatusUnavailable": "Ma setgħetx tiġi mistoqsija l-vetrina: {{reason}}",
+      "nativeStatusNoPages": "Il-vetrina ma pinġiet l-ebda paġna ta' dan is-sit minn meta bdiet ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js ma jiġix ippruvat sakemm ir-renderer ikun Node. Agħżel “Node, imqabbel man-nattiv (lyite.js)” biex l-ewwel tiċċekkja l-paġni tas-sit.",
+      "nativeStatusNotShipped": "Din l-installazzjoni m'għandhiex renderer nattiv, għalhekk Node jpinġi kull paġna.",
+      "nativeStatusTranslationFailed": "Il-programm nattiv għal dan is-sit ma setax isir, għalhekk Node jpinġi kull paġna: {{reason}}",
+      "nativeStatusPreparing": "Il-programm nattiv għal dan is-sit qed jitħejja. Sakemm ikun lest, Node jpinġi l-paġni.",
+      "nativeStatusRefused": "In-nattiv ma jintużax għal dan is-sit: lyite.js għadu ma jistax iħaddem {{count}} parti/jiet mit-tema u l-plugins tiegħu, għalhekk Node jpinġi kull paġna.",
+      "nativeStatusMore": "…u {{count}} oħra",
+      "nativeStatusServing": "lyite.js iħaddem it-tema u l-plugins ta' dan is-sit. Paġni nattivi: {{native}}; minn Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js iħaddem kull ma jużaw it-tema u l-plugins ta' dan is-sit.",
+      "nativeStatusChecks": "Imqabbel ma' Node minn {{since}}: {{identical}} identiċi, {{different}} differenti, {{notRendered}} mhux miġbuda b'mod nattiv.",
+      "nativeStatusLastDifferent": "L-aħħar paġna differenti: {{path}}, f'{{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Dehra",

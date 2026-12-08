@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node buduje każdą stronę, jak dotąd. Porównanie zostawia Node i sprawdza względem niego natywny renderer, w logu sklepu. Natywny podaje stronę natywnego renderera, a stronę z Node zawsze, gdy ten nie może.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, porównywany z natywnym (lyite.js)",
-      "serverRendererNative": "Natywny (lyite.js), z Node w zapasie"
+      "serverRendererNative": "Natywny (lyite.js), z Node w zapasie",
+      "nativeStatus": "Renderer natywny",
+      "nativeStatusDescription": "Co witryna sklepu ustaliła, próbując lyite.js na stronach tej witryny, od ostatniego uruchomienia.",
+      "nativeStatusLoading": "Pytam witrynę sklepu…",
+      "nativeStatusUnavailable": "Nie udało się zapytać witryny sklepu: {{reason}}",
+      "nativeStatusNoPages": "Witryna sklepu nie narysowała żadnej strony tej witryny od uruchomienia ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js nie jest próbowany, dopóki rendererem jest Node. Wybierz „Node, porównywany z natywnym (lyite.js)”, aby najpierw sprawdzić strony.",
+      "nativeStatusNotShipped": "Ta instalacja nie ma renderera natywnego, więc każdą stronę rysuje Node.",
+      "nativeStatusTranslationFailed": "Nie udało się utworzyć programu natywnego dla tej witryny, więc każdą stronę rysuje Node: {{reason}}",
+      "nativeStatusPreparing": "Program natywny dla tej witryny jest przygotowywany. Do tego czasu strony rysuje Node.",
+      "nativeStatusRefused": "Natywny nie jest używany dla tej witryny: lyite.js nie potrafi jeszcze uruchomić {{count}} części jej motywu i wtyczek, więc każdą stronę rysuje Node.",
+      "nativeStatusMore": "…i jeszcze {{count}}",
+      "nativeStatusServing": "lyite.js uruchamia motyw i wtyczki tej witryny. Stron natywnie: {{native}}; przez Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js uruchamia wszystko, czego używają motyw i wtyczki tej witryny.",
+      "nativeStatusChecks": "Porównano z Node od {{since}}: {{identical}} identycznych, {{different}} różnych, {{notRendered}} nienarysowanych natywnie.",
+      "nativeStatusLastDifferent": "Ostatnia różna strona: {{path}}, w {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Wygląd",

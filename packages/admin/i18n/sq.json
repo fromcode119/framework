@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node ndërton çdo faqe, si më parë. Krahasimi e mban Node-in dhe kontrollon paraqitësin vendas kundrejt tij, në regjistrin e dyqanit. Vendas shërben faqen e paraqitësit vendas, dhe atë të Node-it sa herë që ai nuk mundet.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, krahasuar me vendasin (lyite.js)",
-      "serverRendererNative": "Vendas (lyite.js), me Node si rezervë"
+      "serverRendererNative": "Vendas (lyite.js), me Node si rezervë",
+      "nativeStatus": "Paraqitësi vendas",
+      "nativeStatusDescription": "Çfarë gjeti vitrina kur provoi lyite.js në faqet e këtij sajti, që nga nisja e fundit.",
+      "nativeStatusLoading": "Po pyes vitrinën…",
+      "nativeStatusUnavailable": "Vitrina nuk mund të pyetej: {{reason}}",
+      "nativeStatusNoPages": "Vitrina nuk ka vizatuar asnjë faqe të këtij sajti që kur nisi ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js nuk provohet ndërsa paraqitësi është Node. Zgjidhni “Node, krahasuar me vendasin (lyite.js)” për të kontrolluar së pari faqet e sajtit.",
+      "nativeStatusNotShipped": "Ky instalim nuk ka paraqitës vendas, ndaj Node vizaton çdo faqe.",
+      "nativeStatusTranslationFailed": "Programi vendas për këtë sajt nuk mund të krijohej, ndaj Node vizaton çdo faqe: {{reason}}",
+      "nativeStatusPreparing": "Programi vendas për këtë sajt po përgatitet. Derisa të jetë gati, Node vizaton faqet.",
+      "nativeStatusRefused": "Vendasi nuk përdoret për këtë sajt: lyite.js ende nuk mund të ekzekutojë {{count}} pjesë të temës dhe shtojcave të tij, ndaj Node vizaton çdo faqe.",
+      "nativeStatusMore": "…dhe {{count}} të tjera",
+      "nativeStatusServing": "lyite.js ekzekuton temën dhe shtojcat e këtij sajti. Faqe të vizatuara në mënyrë vendase: {{native}}; nga Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js ekzekuton gjithçka që përdorin tema dhe shtojcat e këtij sajti.",
+      "nativeStatusChecks": "Krahasuar me Node që nga {{since}}: {{identical}} identike, {{different}} të ndryshme, {{notRendered}} të pavizatuara në mënyrë vendase.",
+      "nativeStatusLastDifferent": "Faqja e fundit e ndryshme: {{path}}, në {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Pamja",

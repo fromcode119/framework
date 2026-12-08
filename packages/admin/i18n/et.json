@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node koostab iga lehe nagu varem. Võrdlus jätab Node'i ja kontrollib natiivset renderdajat selle vastu poe logis. Natiivne serveerib natiivse renderdaja lehe ja Node'i oma alati, kui see ei suuda.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, võrreldud natiivsega (lyite.js)",
-      "serverRendererNative": "Natiivne (lyite.js), Node varuks"
+      "serverRendererNative": "Natiivne (lyite.js), Node varuks",
+      "nativeStatus": "Natiivne renderdaja",
+      "nativeStatusDescription": "Mida poeesileht leidis, kui proovis lyite.js-i selle saidi lehtedel, alates viimasest käivitusest.",
+      "nativeStatusLoading": "Küsin poeesilehelt…",
+      "nativeStatusUnavailable": "Poeesilehelt ei saanud küsida: {{reason}}",
+      "nativeStatusNoPages": "Poeesileht pole käivitusest ({{when}}) saadik ühtki selle saidi lehte joonistanud.",
+      "nativeStatusNodeOnly": "lyite.js-i ei proovita, kuni renderdaja on Node. Valige „Node, võrreldud natiivsega (lyite.js)“, et esmalt saidi lehti kontrollida.",
+      "nativeStatusNotShipped": "Sellel paigaldusel pole natiivset renderdajat, seega joonistab iga lehe Node.",
+      "nativeStatusTranslationFailed": "Selle saidi natiivset programmi ei õnnestunud teha, seega joonistab iga lehe Node: {{reason}}",
+      "nativeStatusPreparing": "Selle saidi natiivset programmi valmistatakse ette. Kuni see valmib, joonistab lehti Node.",
+      "nativeStatusRefused": "Natiivset ei kasutata sellel saidil: lyite.js ei suuda veel käivitada {{count}} osa selle teemast ja pistikprogrammidest, seega joonistab iga lehe Node.",
+      "nativeStatusMore": "…ja veel {{count}}",
+      "nativeStatusServing": "lyite.js käivitab saidi teema ja pistikprogrammid. Natiivselt joonistatud lehti: {{native}}; Node'i poolt: {{node}}.",
+      "nativeStatusCanRun": "lyite.js käivitab kõik, mida saidi teema ja pistikprogrammid kasutavad.",
+      "nativeStatusChecks": "Võrreldud Node'iga alates {{since}}: {{identical}} identset, {{different}} erinevat, {{notRendered}} natiivselt joonistamata.",
+      "nativeStatusLastDifferent": "Viimane erinev leht: {{path}}, kohas {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Välimus",

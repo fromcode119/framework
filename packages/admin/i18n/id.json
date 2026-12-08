@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node membuat setiap halaman, seperti sebelumnya. Bandingkan tetap memakai Node dan memeriksa perender bawaan terhadapnya, di log toko. Bawaan menyajikan halaman perender bawaan, dan halaman Node setiap kali tidak bisa.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, dibandingkan dengan bawaan (lyite.js)",
-      "serverRendererNative": "Bawaan (lyite.js), dengan Node sebagai cadangan"
+      "serverRendererNative": "Bawaan (lyite.js), dengan Node sebagai cadangan",
+      "nativeStatus": "Perender native",
+      "nativeStatusDescription": "Apa yang ditemukan etalase saat mencoba lyite.js pada halaman situs ini, sejak terakhir dijalankan.",
+      "nativeStatusLoading": "Menanyakan etalase…",
+      "nativeStatusUnavailable": "Etalase tidak dapat ditanya: {{reason}}",
+      "nativeStatusNoPages": "Etalase belum menggambar halaman situs ini sejak dijalankan ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js tidak dicoba selama perender adalah Node. Pilih “Node, dibandingkan dengan bawaan (lyite.js)” untuk memeriksa halaman situs terlebih dahulu.",
+      "nativeStatusNotShipped": "Instalasi ini tidak memiliki perender native, jadi Node menggambar setiap halaman.",
+      "nativeStatusTranslationFailed": "Program native untuk situs ini tidak dapat dibuat, jadi Node menggambar setiap halaman: {{reason}}",
+      "nativeStatusPreparing": "Program native untuk situs ini sedang disiapkan. Sampai siap, Node menggambar halaman.",
+      "nativeStatusRefused": "Native tidak digunakan untuk situs ini: lyite.js belum dapat menjalankan {{count}} bagian tema dan pluginnya, jadi Node menggambar setiap halaman.",
+      "nativeStatusMore": "…dan {{count}} lainnya",
+      "nativeStatusServing": "lyite.js menjalankan tema dan plugin situs ini. Halaman native: {{native}}; oleh Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js menjalankan semua yang digunakan tema dan plugin situs ini.",
+      "nativeStatusChecks": "Dibandingkan dengan Node sejak {{since}}: {{identical}} identik, {{different}} berbeda, {{notRendered}} tidak digambar native.",
+      "nativeStatusLastDifferent": "Halaman berbeda terakhir: {{path}}, di {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Tampilan",

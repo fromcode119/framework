@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node собирает каждую страницу, как и раньше. «Сравнение» оставляет Node и сверяет с ним нативный рендерер в журнале витрины. «Нативный» отдаёт страницу нативного рендерера, а страницу Node — когда он не может.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, со сравнением с нативным (lyite.js)",
-      "serverRendererNative": "Нативный (lyite.js), с Node в запасе"
+      "serverRendererNative": "Нативный (lyite.js), с Node в запасе",
+      "nativeStatus": "Нативный рендер",
+      "nativeStatusDescription": "Что витрина обнаружила, пробуя lyite.js на страницах этого сайта, с момента последнего запуска.",
+      "nativeStatusLoading": "Запрашиваю витрину…",
+      "nativeStatusUnavailable": "Не удалось запросить витрину: {{reason}}",
+      "nativeStatusNoPages": "Витрина не отрисовала ни одной страницы этого сайта с момента запуска ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js не пробуется, пока рендер — Node. Выберите «Node, со сравнением с нативным (lyite.js)», чтобы сначала проверить страницы сайта.",
+      "nativeStatusNotShipped": "В этой установке нет нативного рендера, поэтому каждую страницу рисует Node.",
+      "nativeStatusTranslationFailed": "Нативную программу для этого сайта не удалось создать, поэтому каждую страницу рисует Node: {{reason}}",
+      "nativeStatusPreparing": "Нативная программа для этого сайта готовится. Пока она не готова, страницы рисует Node.",
+      "nativeStatusRefused": "Нативный рендер не используется для этого сайта: lyite.js пока не может выполнить {{count}} част(ь/и) его темы и плагинов, поэтому каждую страницу рисует Node.",
+      "nativeStatusMore": "…и ещё {{count}}",
+      "nativeStatusServing": "lyite.js выполняет тему и плагины этого сайта. Страниц нативно: {{native}}; через Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js выполняет всё, что используют тема и плагины этого сайта.",
+      "nativeStatusChecks": "Сравнение с Node с {{since}}: {{identical}} одинаковых, {{different}} различных, {{notRendered}} не отрисовано нативно.",
+      "nativeStatusLastDifferent": "Последняя отличающаяся страница: {{path}}, в {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Оформление",

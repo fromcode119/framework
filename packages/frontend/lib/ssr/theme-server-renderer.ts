@@ -21,6 +21,8 @@ import { ProgramRenderCheck } from '@/lib/ssr/program/program-render-check';
 import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
 import { ProgramRenderMode } from '@/lib/ssr/program/program-render-mode';
 import { ProgramRenderPool } from '@/lib/ssr/program/program-render-pool';
+import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
+import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 import { SystemConstants } from '@fromcode119/core/client';
 
 /**
@@ -110,18 +112,24 @@ export class ThemeServerRenderer {
     // The site's `ssr_renderer`: NATIVE serves the native renderer's page when it has one, COMPARE serves the
     // Node world's and checks the native one against it. Either way the Node world below is the fallback.
     const renderer = ProgramRenderMode.of(config);
-    const native = renderer !== SystemConstants.SSR_RENDERER_NODE && ProgramRenderHost.available(frontendDir)
-      ? () => ProgramRenderPool.render({ generation, settings, frontendDir, request })
+    const available = ProgramRenderHost.available(frontendDir);
+    ProgramNativeReport.page(siteId, renderer, available, generation);
+    const isNative = renderer === SystemConstants.SSR_RENDERER_NATIVE;
+    const native = renderer !== SystemConstants.SSR_RENDERER_NODE && available
+      ? () => ProgramRenderPool.render({ generation, settings, frontendDir, request, refuseProblems: isNative })
       : null;
-    if (native && renderer === SystemConstants.SSR_RENDERER_NATIVE) {
+    // A program with parts lyite.js cannot run never serves a page: Node does, and the console says why.
+    if (native && isNative && !ProgramTranslation.problemsOf(generation)?.length) {
       const markup = await timing.measure('themeNative', native());
       if (markup) {
         ThemeRenderHostPool.leave(siteId, generation.signature);
+        ProgramNativeReport.served(siteId, true);
         return markup;
       }
     }
     const markup = await ThemeServerRenderer.renderInNode({ generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing });
-    if (native && markup && renderer === SystemConstants.SSR_RENDERER_COMPARE) ProgramRenderCheck.compare(markup, native(), requestPath);
+    if (isNative && markup) ProgramNativeReport.served(siteId, false);
+    if (native && markup && renderer === SystemConstants.SSR_RENDERER_COMPARE) ProgramRenderCheck.compare(markup, native(), requestPath, siteId);
     return markup;
   }
 

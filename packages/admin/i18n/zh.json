@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node 照旧生成每个页面。“对比”保留 Node,并在店面日志中将原生渲染器与其对照。“原生”提供原生渲染器生成的页面,无法生成时改用 Node 的页面。",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node,与原生对比 (lyite.js)",
-      "serverRendererNative": "原生 (lyite.js),以 Node 兜底"
+      "serverRendererNative": "原生 (lyite.js),以 Node 兜底",
+      "nativeStatus": "原生渲染器",
+      "nativeStatusDescription": "店面自上次启动以来在本站页面上试用 lyite.js 的结果。",
+      "nativeStatusLoading": "正在询问店面…",
+      "nativeStatusUnavailable": "无法询问店面：{{reason}}",
+      "nativeStatusNoPages": "店面自启动（{{when}}）以来尚未绘制本站的任何页面。",
+      "nativeStatusNodeOnly": "渲染器为 Node 时不会试用 lyite.js。请选择“Node,与原生对比 (lyite.js)”，先检查本站页面。",
+      "nativeStatusNotShipped": "此部署没有原生渲染器，因此每个页面都由 Node 绘制。",
+      "nativeStatusTranslationFailed": "无法生成本站的原生程序，因此每个页面都由 Node 绘制：{{reason}}",
+      "nativeStatusPreparing": "本站的原生程序正在准备中。准备好之前，页面由 Node 绘制。",
+      "nativeStatusRefused": "本站未使用原生渲染：lyite.js 还无法运行其主题和插件中的 {{count}} 处，因此每个页面都由 Node 绘制。",
+      "nativeStatusMore": "…还有 {{count}} 处",
+      "nativeStatusServing": "lyite.js 可运行本站的主题和插件。原生绘制的页面：{{native}}；由 Node 绘制：{{node}}。",
+      "nativeStatusCanRun": "lyite.js 可运行本站主题和插件用到的全部内容。",
+      "nativeStatusChecks": "自 {{since}} 起与 Node 对比：{{identical}} 个相同，{{different}} 个不同，{{notRendered}} 个未原生绘制。",
+      "nativeStatusLastDifferent": "最近一个不同的页面：{{path}}，位于 {{where}}（{{when}}）。"
     },
     "appearance": {
       "appearance": "外观",

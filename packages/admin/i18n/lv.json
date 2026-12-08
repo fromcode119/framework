@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node veido katru lapu, kā līdz šim. Salīdzināt patur Node un pārbauda pret to vietējo renderētāju veikala žurnālā. Vietējais pasniedz vietējā renderētāja lapu un Node lapu, kad tas to nevar.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, salīdzināts ar vietējo (lyite.js)",
-      "serverRendererNative": "Vietējais (lyite.js), ar Node rezervē"
+      "serverRendererNative": "Vietējais (lyite.js), ar Node rezervē",
+      "nativeStatus": "Natīvais renderētājs",
+      "nativeStatusDescription": "Ko veikala skatlogs atrada, izmēģinot lyite.js šīs vietnes lapās, kopš pēdējās palaišanas.",
+      "nativeStatusLoading": "Jautāju veikala skatlogam…",
+      "nativeStatusUnavailable": "Veikala skatlogam neizdevās pajautāt: {{reason}}",
+      "nativeStatusNoPages": "Veikala skatlogs kopš palaišanas ({{when}}) nav uzzīmējis nevienu šīs vietnes lapu.",
+      "nativeStatusNodeOnly": "lyite.js netiek izmēģināts, kamēr renderētājs ir Node. Izvēlieties “Node, salīdzināts ar vietējo (lyite.js)”, lai vispirms pārbaudītu vietnes lapas.",
+      "nativeStatusNotShipped": "Šai instalācijai nav natīvā renderētāja, tāpēc katru lapu zīmē Node.",
+      "nativeStatusTranslationFailed": "Šīs vietnes natīvo programmu neizdevās izveidot, tāpēc katru lapu zīmē Node: {{reason}}",
+      "nativeStatusPreparing": "Šīs vietnes natīvā programma tiek sagatavota. Kamēr tā nav gatava, lapas zīmē Node.",
+      "nativeStatusRefused": "Natīvais šai vietnei netiek izmantots: lyite.js vēl nevar izpildīt {{count}} tās motīva un spraudņu daļu(as), tāpēc katru lapu zīmē Node.",
+      "nativeStatusMore": "…un vēl {{count}}",
+      "nativeStatusServing": "lyite.js izpilda šīs vietnes motīvu un spraudņus. Natīvi zīmētas lapas: {{native}}; ar Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js izpilda visu, ko izmanto šīs vietnes motīvs un spraudņi.",
+      "nativeStatusChecks": "Salīdzināts ar Node kopš {{since}}: {{identical}} vienādas, {{different}} atšķirīgas, {{notRendered}} nav zīmētas natīvi.",
+      "nativeStatusLastDifferent": "Pēdējā atšķirīgā lapa: {{path}}, vietā {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Izskats",

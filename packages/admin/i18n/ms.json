@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node membina setiap halaman, seperti sebelum ini. Banding mengekalkan Node dan menyemak pemapar asli terhadapnya, dalam log kedai. Asli menyajikan halaman pemapar asli, dan halaman Node setiap kali ia tidak dapat.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, dibandingkan dengan asli (lyite.js)",
-      "serverRendererNative": "Asli (lyite.js), dengan Node sebagai sandaran"
+      "serverRendererNative": "Asli (lyite.js), dengan Node sebagai sandaran",
+      "nativeStatus": "Pemapar asli",
+      "nativeStatusDescription": "Apa yang ditemui etalase apabila mencuba lyite.js pada halaman tapak ini, sejak kali terakhir dimulakan.",
+      "nativeStatusLoading": "Bertanya kepada etalase…",
+      "nativeStatusUnavailable": "Etalase tidak dapat ditanya: {{reason}}",
+      "nativeStatusNoPages": "Etalase belum melukis sebarang halaman tapak ini sejak dimulakan ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js tidak dicuba selagi pemapar ialah Node. Pilih “Node, dibandingkan dengan asli (lyite.js)” untuk menyemak halaman tapak terlebih dahulu.",
+      "nativeStatusNotShipped": "Pemasangan ini tiada pemapar asli, jadi Node melukis setiap halaman.",
+      "nativeStatusTranslationFailed": "Program asli untuk tapak ini tidak dapat dibuat, jadi Node melukis setiap halaman: {{reason}}",
+      "nativeStatusPreparing": "Program asli untuk tapak ini sedang disediakan. Sehingga siap, Node melukis halaman.",
+      "nativeStatusRefused": "Asli tidak digunakan untuk tapak ini: lyite.js belum dapat menjalankan {{count}} bahagian tema dan pemalamnya, jadi Node melukis setiap halaman.",
+      "nativeStatusMore": "…dan {{count}} lagi",
+      "nativeStatusServing": "lyite.js menjalankan tema dan pemalam tapak ini. Halaman asli: {{native}}; oleh Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js menjalankan semua yang digunakan oleh tema dan pemalam tapak ini.",
+      "nativeStatusChecks": "Dibandingkan dengan Node sejak {{since}}: {{identical}} sama, {{different}} berbeza, {{notRendered}} tidak dilukis secara asli.",
+      "nativeStatusLastDifferent": "Halaman berbeza terakhir: {{path}}, di {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Penampilan",

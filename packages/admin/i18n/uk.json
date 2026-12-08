@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node збирає кожну сторінку, як і раніше. «Порівняння» залишає Node і звіряє з ним нативний рендерер у журналі вітрини. «Нативний» віддає сторінку нативного рендерера, а сторінку Node — коли він не може.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, з порівнянням із нативним (lyite.js)",
-      "serverRendererNative": "Нативний (lyite.js), з Node у запасі"
+      "serverRendererNative": "Нативний (lyite.js), з Node у запасі",
+      "nativeStatus": "Нативний рендер",
+      "nativeStatusDescription": "Що вітрина виявила, пробуючи lyite.js на сторінках цього сайту, від останнього запуску.",
+      "nativeStatusLoading": "Запитую вітрину…",
+      "nativeStatusUnavailable": "Не вдалося запитати вітрину: {{reason}}",
+      "nativeStatusNoPages": "Вітрина не відмалювала жодної сторінки цього сайту від запуску ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js не пробується, поки рендер — Node. Виберіть «Node, з порівнянням із нативним (lyite.js)», щоб спершу перевірити сторінки сайту.",
+      "nativeStatusNotShipped": "У цьому встановленні немає нативного рендера, тому кожну сторінку малює Node.",
+      "nativeStatusTranslationFailed": "Нативну програму для цього сайту не вдалося створити, тому кожну сторінку малює Node: {{reason}}",
+      "nativeStatusPreparing": "Нативна програма для цього сайту готується. Доки вона не готова, сторінки малює Node.",
+      "nativeStatusRefused": "Нативний рендер не використовується для цього сайту: lyite.js поки не може виконати {{count}} частин(у/и) його теми та плагінів, тому кожну сторінку малює Node.",
+      "nativeStatusMore": "…і ще {{count}}",
+      "nativeStatusServing": "lyite.js виконує тему та плагіни цього сайту. Сторінок нативно: {{native}}; через Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js виконує все, що використовують тема та плагіни цього сайту.",
+      "nativeStatusChecks": "Порівняно з Node від {{since}}: {{identical}} однакових, {{different}} різних, {{notRendered}} не відмальовано нативно.",
+      "nativeStatusLastDifferent": "Остання відмінна сторінка: {{path}}, у {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Оформлення",

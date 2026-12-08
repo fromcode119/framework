@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node 照舊產生每個頁面。「比對」保留 Node,並在商店前台的日誌中將原生算繪器與其比對。「原生」提供原生算繪器產生的頁面,無法產生時改用 Node 的頁面。",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node,與原生比對 (lyite.js)",
-      "serverRendererNative": "原生 (lyite.js),以 Node 備援"
+      "serverRendererNative": "原生 (lyite.js),以 Node 備援",
+      "nativeStatus": "原生轉譯器",
+      "nativeStatusDescription": "店面自上次啟動以來在本站頁面上試用 lyite.js 的結果。",
+      "nativeStatusLoading": "正在詢問店面…",
+      "nativeStatusUnavailable": "無法詢問店面：{{reason}}",
+      "nativeStatusNoPages": "店面自啟動（{{when}}）以來尚未繪製本站的任何頁面。",
+      "nativeStatusNodeOnly": "轉譯器為 Node 時不會試用 lyite.js。請選擇「Node,與原生比對 (lyite.js)」，先檢查本站頁面。",
+      "nativeStatusNotShipped": "此部署沒有原生轉譯器，因此每個頁面都由 Node 繪製。",
+      "nativeStatusTranslationFailed": "無法產生本站的原生程式，因此每個頁面都由 Node 繪製：{{reason}}",
+      "nativeStatusPreparing": "本站的原生程式正在準備中。準備好之前，頁面由 Node 繪製。",
+      "nativeStatusRefused": "本站未使用原生轉譯：lyite.js 還無法執行其主題和外掛中的 {{count}} 處，因此每個頁面都由 Node 繪製。",
+      "nativeStatusMore": "…還有 {{count}} 處",
+      "nativeStatusServing": "lyite.js 可執行本站的主題和外掛。原生繪製的頁面：{{native}}；由 Node 繪製：{{node}}。",
+      "nativeStatusCanRun": "lyite.js 可執行本站主題和外掛用到的全部內容。",
+      "nativeStatusChecks": "自 {{since}} 起與 Node 比較：{{identical}} 個相同，{{different}} 個不同，{{notRendered}} 個未原生繪製。",
+      "nativeStatusLastDifferent": "最近一個不同的頁面：{{path}}，位於 {{where}}（{{when}}）。"
     },
     "appearance": {
       "appearance": "外觀",

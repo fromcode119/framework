@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node draws every page, as before. Compare keeps Node and checks the native renderer against it, in the storefront's log. Native serves the native renderer's page, and Node's whenever it cannot.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, compared with native (lyite.js)",
-      "serverRendererNative": "Native (lyite.js), with Node as fallback"
+      "serverRendererNative": "Native (lyite.js), with Node as fallback",
+      "nativeStatus": "Native renderer",
+      "nativeStatusDescription": "What the storefront found when it tried lyite.js on this site's pages, since it last started.",
+      "nativeStatusLoading": "Asking the storefront…",
+      "nativeStatusUnavailable": "The storefront could not be asked: {{reason}}",
+      "nativeStatusNoPages": "The storefront has drawn no page of this site since it started ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js is not tried while the renderer is Node. Choose “Node, compared with native (lyite.js)” to check this site's pages first.",
+      "nativeStatusNotShipped": "This deployment has no native renderer, so Node draws every page.",
+      "nativeStatusTranslationFailed": "The native program for this site could not be made, so Node draws every page: {{reason}}",
+      "nativeStatusPreparing": "The native program for this site is being prepared. Until it is ready, Node draws the pages.",
+      "nativeStatusRefused": "Native is not used for this site: lyite.js cannot yet run {{count}} part(s) of its theme and plugins, so Node draws every page.",
+      "nativeStatusMore": "…and {{count}} more",
+      "nativeStatusServing": "lyite.js runs this site's theme and plugins. Pages drawn natively: {{native}}; by Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js runs everything this site's theme and plugins use.",
+      "nativeStatusChecks": "Compared with Node since {{since}}: {{identical}} identical, {{different}} different, {{notRendered}} not drawn natively.",
+      "nativeStatusLastDifferent": "Last different page: {{path}}, in {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Appearance",

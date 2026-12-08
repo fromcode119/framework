@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node zostaví každú stránku ako doteraz. Porovnanie ponechá Node a kontroluje proti nemu natívny vykresľovač v logu obchodu. Natívny poskytne stránku natívneho vykresľovača a stránku z Node vždy, keď to nedokáže.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, porovnaný s natívnym (lyite.js)",
-      "serverRendererNative": "Natívny (lyite.js), s Node ako zálohou"
+      "serverRendererNative": "Natívny (lyite.js), s Node ako zálohou",
+      "nativeStatus": "Natívny renderer",
+      "nativeStatusDescription": "Čo výklad zistil, keď skúsil lyite.js na stránkach tohto webu, od posledného spustenia.",
+      "nativeStatusLoading": "Pýtam sa výkladu…",
+      "nativeStatusUnavailable": "Výklad sa nepodarilo opýtať: {{reason}}",
+      "nativeStatusNoPages": "Výklad od spustenia ({{when}}) nevykreslil žiadnu stránku tohto webu.",
+      "nativeStatusNodeOnly": "lyite.js sa neskúša, kým je rendererom Node. Zvoľte „Node, porovnaný s natívnym (lyite.js)“ a najprv overte stránky webu.",
+      "nativeStatusNotShipped": "Táto inštalácia nemá natívny renderer, takže každú stránku kreslí Node.",
+      "nativeStatusTranslationFailed": "Natívny program pre tento web sa nepodarilo vytvoriť, takže každú stránku kreslí Node: {{reason}}",
+      "nativeStatusPreparing": "Natívny program pre tento web sa pripravuje. Kým nebude hotový, stránky kreslí Node.",
+      "nativeStatusRefused": "Natívny sa pre tento web nepoužíva: lyite.js zatiaľ nevie spustiť {{count}} časť(í) jeho témy a pluginov, takže každú stránku kreslí Node.",
+      "nativeStatusMore": "…a ďalších {{count}}",
+      "nativeStatusServing": "lyite.js spúšťa tému a pluginy tohto webu. Stránok natívne: {{native}}; cez Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js spúšťa všetko, čo téma a pluginy tohto webu používajú.",
+      "nativeStatusChecks": "Porovnané s Node od {{since}}: {{identical}} zhodných, {{different}} odlišných, {{notRendered}} nevykreslených natívne.",
+      "nativeStatusLastDifferent": "Posledná odlišná stránka: {{path}}, v {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Vzhľad",
