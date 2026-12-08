@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.753] - 2026-12-08
+
+### Fixed
+
+- **react**: account and sign-in pages start the runtime at once ([#1889](https://github.com/fromcode119/framework/pull/1889))
+
 ## [0.2.752] - 2026-12-08
 
 _No user-facing changes._
