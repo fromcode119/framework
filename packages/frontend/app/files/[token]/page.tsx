@@ -43,7 +43,6 @@ export class FileSharePageRoute {
   }
 
   static async render({
-    params,
     searchParams,
   }: {
     params?: Record<string, string> | Promise<Record<string, string>>;
@@ -63,8 +62,10 @@ export class FileSharePageRoute {
         locale,
         routingConfig.strategy,
       );
+      // The share token is a credential: the path given to the server render (logged, cached, reported)
+      // stops at the route, and the panel reads the token from the browser's own URL.
       if (resolution?.doc) {
-        return await ResolvedContentPage.render({ content: resolution.doc, strategy: routingConfig.strategy, resolutionType: resolution.type, requestPath: `/${FileSharePageSlug.PATH}/${encodeURIComponent(String((await params)?.token || ''))}`, resolutionPlugin: resolution.plugin });
+        return await ResolvedContentPage.render({ content: resolution.doc, strategy: routingConfig.strategy, resolutionType: resolution.type, requestPath: `/${FileSharePageSlug.PATH}`, resolutionPlugin: resolution.plugin });
       }
     } catch {
       // fall through to the framework default
