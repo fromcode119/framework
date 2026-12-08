@@ -2,6 +2,7 @@ import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-se
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerPluginApiSubscription } from '@/lib/ssr/server-plugin-api-subscription';
 import { ServerTranslator } from '@/lib/ssr/server-translator';
+import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
 
 /**
  * The plugin-context value a theme is pre-rendered against — the server twin of what
@@ -21,6 +22,12 @@ import { ServerTranslator } from '@/lib/ssr/server-translator';
  * client-only rendering.
  */
 export class ServerPluginContext {
+  /** The kinds a render reports to its demand — the names `ThemeWorldPlugins` indexes them by. */
+  static readonly SLOT = 'slot';
+  static readonly OVERRIDE = 'override';
+  static readonly API = 'api';
+  static readonly TRANSLATION = 'translation';
+
   static build(args: {
     /** The generation this render is for — every registry read below is scoped to it. */
     signature: string;
@@ -30,8 +37,14 @@ export class ServerPluginContext {
     /** The framework's own packs (`FrameworkTranslations.packs()`) — the base of the plugin layer. */
     frameworkTranslations: Record<string, Record<string, unknown>>;
     locale: string;
+    /**
+     * Told what the render looks up, when the world has not loaded every plugin yet: each slot, override,
+     * plugin API and translation read. Null when every plugin is loaded — nothing can be missing then.
+     */
+    demand?: IPluginDemand | null;
   }): Record<string, unknown> {
     const { signature, themeSlug, config, serverTranslations, frameworkTranslations, locale } = args;
+    const demand = args.demand ?? null;
     const noop = () => undefined;
     // Two layers, folded separately — the same reduction the browser provider performs, so a theme's
     // copy overrides a plugin default identically on both sides. One shared bucket here would resolve
@@ -49,12 +62,13 @@ export class ServerPluginContext {
     for (const payload of ThemeServerRegistry.themeTranslationPayloads(signature)) {
       themeRegistered = FrontendI18nService.foldRegistration(themeRegistered, payload, only);
     }
-    const translator = new ServerTranslator(serverTranslations, registered, locale, themeRegistered);
+    const translator = new ServerTranslator(serverTranslations, registered, locale, themeRegistered,
+      demand ? (path: string) => demand.need(ServerPluginContext.TRANSLATION, path) : null);
     const pluginApiSubscription = new ServerPluginApiSubscription();
 
     return {
-      slots: ThemeServerRegistry.slotMap(signature),
-      overrides: ThemeServerRegistry.overrideMap(signature),
+      slots: ServerPluginContext.reported(ThemeServerRegistry.slotMap(signature), demand, ServerPluginContext.SLOT),
+      overrides: ServerPluginContext.reported(ThemeServerRegistry.overrideMap(signature), demand, ServerPluginContext.OVERRIDE),
       fieldComponents: {},
       collections: [],
       pluginState: {},
@@ -83,8 +97,14 @@ export class ServerPluginContext {
       pluginApiSubscription,
       // Backed by what the plugin bundles actually registered during import. Anything a theme resolves
       // through `usePluginsNamespace` — the content image optimizer above all — depends on these two.
-      getPluginApi: (namespace: string, slug: string) => ThemeServerRegistry.pluginApi(signature, namespace, slug),
-      hasPluginApi: (namespace: string, slug: string) => ThemeServerRegistry.hasPluginApi(signature, namespace, slug),
+      getPluginApi: (namespace: string, slug: string) => {
+        demand?.need(ServerPluginContext.API, `${namespace}:${slug}`);
+        return ThemeServerRegistry.pluginApi(signature, namespace, slug);
+      },
+      hasPluginApi: (namespace: string, slug: string) => {
+        demand?.need(ServerPluginContext.API, `${namespace}:${slug}`);
+        return ThemeServerRegistry.hasPluginApi(signature, namespace, slug);
+      },
       registerPluginApi: noop,
       setPluginState: noop,
       registerContentTransformer: noop,
@@ -104,5 +124,23 @@ export class ServerPluginContext {
       resolveContent: async () => null,
       api: null,
     };
+  }
+
+  /**
+   * `map` as the render reads it, telling `demand` each name looked up and when the whole map is
+   * enumerated. The map itself, untouched, when there is no demand to tell.
+   */
+  private static reported<T extends Record<string, unknown>>(map: T, demand: IPluginDemand | null, kind: string): T {
+    if (!demand) return map;
+    return new Proxy(map, {
+      get(target, property, receiver) {
+        if (typeof property === 'string') demand.need(kind, property);
+        return Reflect.get(target, property, receiver);
+      },
+      ownKeys(target) {
+        demand.needEvery(kind);
+        return Reflect.ownKeys(target);
+      },
+    });
   }
 }

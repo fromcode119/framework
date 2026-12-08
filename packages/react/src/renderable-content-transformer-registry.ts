@@ -1,3 +1,4 @@
+import { RenderRegistrationTrace } from '@fromcode119/core/client';
 import { IRenderableContentTransformer } from '@react/interfaces/renderable-content-transformer.interface';
 import { IRenderableContentTransformerMetadata } from '@react/interfaces/renderable-content-transformer-metadata.interface';
 
@@ -13,6 +14,7 @@ export class RenderableContentTransformerRegistry {
     if (!normalizedName) {
       throw new Error('Renderable content transformer name is required.');
     }
+    RenderRegistrationTrace.provided(RenderRegistrationTrace.GLOBAL, 'content-transformer');
 
     RenderableContentTransformerRegistry.transformers.set(normalizedName, {
       name: normalizedName,

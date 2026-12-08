@@ -1,5 +1,6 @@
 import { ApiPathUtils } from '@core/api';
 import { PublicAssetUrlUtils } from '@core/utils/public-asset-url-utils';
+import { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 
 /**
  * Resizing URLs for images the platform serves, when something has registered an optimizer.
@@ -16,6 +17,7 @@ export class OptimizedImageUrlUtils {
   private static imageOptimizer: ((uploadPath: string, width: number, quality: number) => string) | null = null;
 
   static registerImageOptimizer(builder: (uploadPath: string, width: number, quality: number) => string): void {
+    RenderRegistrationTrace.provided(RenderRegistrationTrace.GLOBAL, 'image-optimizer');
     OptimizedImageUrlUtils.imageOptimizer = builder;
   }
 

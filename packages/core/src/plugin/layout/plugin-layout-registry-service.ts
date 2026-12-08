@@ -2,6 +2,7 @@ import { LayoutTargetKind } from '@core/layout/enums/layout-target-kind.enum';
 import { IPluginLayoutDefinition } from '@core/layout/interfaces/plugin-layout-definition.interface';
 import { IPluginLayoutRegistration } from '@core/layout/interfaces/plugin-layout-registration.interface';
 import { IRegisteredPluginLayoutDefinition } from '@core/layout/interfaces/registered-plugin-layout-definition.interface';
+import { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 
 export class PluginLayoutRegistryService {
   private readonly entries = new Map<string, IRegisteredPluginLayoutDefinition>();
@@ -16,6 +17,7 @@ export class PluginLayoutRegistryService {
 
     for (const entry of normalizedEntries) {
       this.entries.set(entry.canonicalKey, entry);
+      RenderRegistrationTrace.provided(RenderRegistrationTrace.DESIGN, RenderRegistrationTrace.designKey(entry.targetKind.value, entry.targetKey));
     }
 
     return normalizedEntries.map((entry) => ({ ...entry }));

@@ -492,6 +492,7 @@ export * from '@core/public-listing/enums/public-listing-surface.enum';
 export * from '@core/push/enums/push-surface.enum';
 export * from '@core/realtime/interfaces/message.interface';
 export * from '@core/realtime/interfaces/realtime-socket-binding.interface';
+export * from '@core/render/interfaces/render-registration-observer.interface';
 export * from '@core/security/edge/identity/interfaces/edge-certificate-spec.interface';
 export * from '@core/security/edge/identity/interfaces/edge-issued.interface';
 export * from '@core/security/edge/identity/interfaces/edge-record.interface';

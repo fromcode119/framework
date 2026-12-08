@@ -123,6 +123,30 @@ export class ThemeServerRegistry {
     if (ThemeServerRegistry.staging === state) ThemeServerRegistry.staging = null;
   }
 
+  /**
+   * Load more bundles into a PUBLISHED generation — the plugins a world loads only when a page needs them.
+   *
+   * They register into a delta of their own (the staging state while `load` runs), which is warmed and then
+   * taken into the published state in one synchronous step, so a render running between two awaits of the
+   * load sees the generation before it or after it, never half of it. A signature evicted meanwhile takes
+   * nothing. Callers serialize these with every other build: the staging state is one per process.
+   */
+  static async extendGeneration(
+    signature: string,
+    load: (delta: ThemeServerRegistryState) => Promise<void>,
+    wrap: (component: unknown) => unknown,
+  ): Promise<void> {
+    const delta = new ThemeServerRegistryState();
+    ThemeServerRegistry.staging = delta;
+    try {
+      await load(delta);
+    } finally {
+      if (ThemeServerRegistry.staging === delta) ThemeServerRegistry.staging = null;
+    }
+    await delta.warmOverrides(wrap);
+    ThemeServerRegistry.published.get(signature)?.absorb(delta);
+  }
+
   /** Drop a published generation (the renderer evicts least-recently-used ones above its cap). */
   static evict(signature: string): void {
     ThemeServerRegistry.published.delete(signature);

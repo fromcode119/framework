@@ -16,6 +16,8 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
+import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
 
 /**
  * Renders one page against a BUILT world: the theme's layout around the page's block flow, with every
@@ -25,7 +27,32 @@ import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-requ
  * page from the request, so it runs identically inside a theme render host and inside the storefront.
  */
 export class ThemeWorldRenderer {
-  static render(args: { runtime: ThemeSsrRuntime; signature: string; themeSlug: string } & IThemeRenderRequest): ThemeSsrMarkup | null {
+  /**
+   * Render the page in a world that loads its plugins on demand (`ThemeWorldPlugins`): render, load the
+   * plugins the render looked up and the world does not hold, render again — until a render asks for
+   * nothing new. Each round loads at least one plugin, so it ends within the generation's plugin count.
+   * The page is the last render's, which is the page a world holding every plugin renders.
+   */
+  static async renderOnDemand(args: { runtime: ThemeSsrRuntime; signature: string; themeSlug: string; plugins: ThemeWorldPlugins } & IThemeRenderRequest): Promise<ThemeSsrMarkup | null> {
+    const { plugins, ...request } = args;
+    const trace = args.runtime.frameworkCore.RenderRegistrationTrace;
+    for (;;) {
+      const demand = plugins.pending ? plugins : null;
+      // Default page designs are registered into core, not through the bridge: core says when one is looked up.
+      const previous = demand ? trace.observe({ provided: () => undefined, needed: (kind: string, key: string) => plugins.need(kind, key) }) : null;
+      let markup: ThemeSsrMarkup | null;
+      try {
+        markup = ThemeWorldRenderer.render({ ...request, demand });
+      } finally {
+        if (demand) trace.observe(previous);
+      }
+      const wanted = plugins.takeWanted();
+      if (!wanted.length) return markup;
+      await plugins.load(wanted);
+    }
+  }
+
+  static render(args: { runtime: ThemeSsrRuntime; signature: string; themeSlug: string; demand?: IPluginDemand | null } & IThemeRenderRequest): ThemeSsrMarkup | null {
     const { runtime, signature, themeSlug, config, serverTranslations, prefetched, content, locale, contentClassName, contentStyle, notFoundPath, requestPath, requestOrigin, requestSearch } = args;
     const layouts = ThemeServerRegistry.layoutsFor(signature, themeSlug);
     // The theme DECLARES its default layout (theme.json `defaultLayout`); the framework does not guess a
@@ -43,6 +70,7 @@ export class ThemeWorldRenderer {
       serverTranslations,
       frameworkTranslations: runtime.frameworkTranslationPacks(),
       locale,
+      demand: args.demand,
     });
     const body = ThemeSsrContentTree.build({
       runtime, content, className: contentClassName, style: contentStyle, notFoundPath, locale,

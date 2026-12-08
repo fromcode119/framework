@@ -1,5 +1,6 @@
 import { UrlUtils } from '@core/utils/url-utils';
 import { LegacyInternalApiUrl } from '@core/legacy-internal-api-url';
+import { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 
 /**
  * Internal resolution helpers for {@link ApplicationUrlUtils}. Not part of the
@@ -17,6 +18,7 @@ export class ApplicationUrlResolver {
 
   /** Pass `null` to unregister — every public app URL then resolves to `''` (relative). */
   static registerAppUrlSettingsReader(reader: ((app: string) => string | null) | null): void {
+    RenderRegistrationTrace.provided(RenderRegistrationTrace.GLOBAL, 'app-url-settings-reader');
     ApplicationUrlResolver.appUrlSettingsReader = reader;
     ApplicationUrlResolver.basePaths.clear();
   }

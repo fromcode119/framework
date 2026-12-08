@@ -1,4 +1,5 @@
 import { StringUtils } from '@core/utils/string-utils';
+import { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 
 /**
  * The query parameters that mark a page load as an EDITOR SESSION — a request on which something other
@@ -30,6 +31,7 @@ export class EditorSessionParams {
    * owner and says so once. Returns `true` so it can sit in a static field initialiser.
    */
   static register(ownerSlug: string, names: readonly string[]): boolean {
+    RenderRegistrationTrace.provided(RenderRegistrationTrace.GLOBAL, 'editor-session-params');
     const owner = String(ownerSlug || '').trim();
     for (const name of StringUtils.normalizeSlugList(names)) {
       if (!name || name === EditorSessionParams.PREVIEW) continue;

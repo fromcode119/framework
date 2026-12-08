@@ -5,11 +5,17 @@ import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
+import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
+import { ThemeServerRegistryState } from '@/lib/ssr/theme-server-registry-state';
+import { IPluginProvision } from '@/lib/ssr/interfaces/plugin-provision.interface';
+import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
+import { IThemeWorld } from '@/lib/ssr/interfaces/theme-world.interface';
 
 /**
  * Builds one server-render WORLD: loads the runtime module world, installs the capturing bridge,
- * imports the theme's and every plugin's storefront server bundle, resolves the lazily-registered
- * block renderers, and publishes the result under the generation's signature.
+ * imports the theme's storefront server bundle and the plugins' — every one of them, or, given an index
+ * of what each provides, only those every page needs, the rest when a page asks (`ThemeWorldPlugins`) —
+ * resolves the lazily-registered block renderers, and publishes the result under the generation's signature.
  *
  * Runs in whichever process owns the world — a theme render host (one world per process, T5b) or,
  * without one, the storefront process itself. Same code either way, so a page renders the same
@@ -33,8 +39,14 @@ export class ThemeWorldBuilder {
    */
   private static boots = 0;
 
-  /** Returns null when the theme itself could not be loaded — without layouts there is nothing to render into. */
-  static async build(generation: ThemeSsrGeneration, publicApiBaseUrl: string): Promise<ThemeSsrRuntime | null> {
+  /**
+   * Returns null when the theme itself could not be loaded — without layouts there is nothing to render into.
+   *
+   * With `provisions` (what each plugin's bundle provides, see {@link probe}) the world loads only the
+   * plugins every page needs and the rest when a page asks for them (`ThemeWorldPlugins`); without, every
+   * plugin of the site, here.
+   */
+  static async build(generation: ThemeSsrGeneration, publicApiBaseUrl: string, provisions: IPluginProvisions | null = null): Promise<IThemeWorld | null> {
     ThemeWorldBuilder.boots += 1;
     // Unique to this boot, so no bundle can be answered from Node's module cache. See `boots`.
     const cacheBuster = `${generation.token}-${ThemeWorldBuilder.boots}`;
@@ -72,13 +84,72 @@ export class ThemeWorldBuilder {
     // site does not run register its overrides here. The server then rendered that plugin's component
     // (a contact form on a site without the forms plugin), the browser rendered the theme's fallback,
     // and hydration failed with React #418 — leaving the page on the fallback forever.
-    const pluginEntries = ThemeWorldBuilder.pluginEntries()
-      .filter((entry) => generation.pluginSlugs.has(ThemeWorldBuilder.slugOf(entry)));
-    await Promise.all(pluginEntries.map((entry) => ThemeWorldBuilder.importBundle(entry, cacheBuster)));
+    //
+    // One after another, in the order the directory lists them, so each registration is placed by its
+    // plugin's rank and a plugin loaded later, on demand, lands where loading them all would have put it.
+    const plugins = new ThemeWorldPlugins(
+      generation.signature,
+      ThemeWorldBuilder.sitePlugins(generation),
+      provisions,
+      (slug) => ThemeWorldBuilder.importBundle(ThemeSsrBundles.pluginEntry(slug), cacheBuster),
+      (component) => runtime.wrapOverride(component),
+    );
+    await plugins.boot(state);
     await state.warmOverrides((component) => runtime.wrapOverride(component));
     ThemeServerRegistry.publishGeneration(generation.signature, state);
-    console.info(`[frontend] SSR bundles loaded for ${generation.signature} (${ThemeServerRegistry.publishedSignatures().length} resident in pid ${process.pid})`);
-    return runtime;
+    console.info(`[frontend] SSR bundles loaded for ${generation.signature}: ${plugins.loadedSlugs().length} plugin(s) now, the rest when a page needs them (${ThemeServerRegistry.publishedSignatures().length} resident in pid ${process.pid})`);
+    return { runtime, plugins };
+  }
+
+  /**
+   * What each of the site's plugins provides: every bundle loaded once, each into a registry state of its
+   * own, in a process that ends after answering (a render host started for this alone), so none of them
+   * stays resident anywhere. Null when the theme cannot be loaded.
+   */
+  static async probe(generation: ThemeSsrGeneration, publicApiBaseUrl: string): Promise<IPluginProvisions | null> {
+    const runtime = await ThemeSsrRuntime.load();
+    ThemeServerRegistry.install(runtime.contextBridge, new ServerApiBridge(publicApiBaseUrl));
+    const theme = ThemeServerRegistry.beginGeneration();
+    const themeSlug = generation.themeSlug;
+    if (!(await ThemeWorldBuilder.importBundle(ThemeSsrBundles.themeEntry(themeSlug), generation.token)) || !theme.payloadFor(themeSlug)) {
+      ThemeServerRegistry.discardGeneration(theme);
+      return null;
+    }
+    const trace = runtime.frameworkCore.RenderRegistrationTrace;
+    const provisions: IPluginProvisions = { plugins: {} };
+    for (const slug of ThemeWorldBuilder.sitePlugins(generation)) {
+      const state = ThemeServerRegistry.beginGeneration();
+      const designs: string[] = [];
+      let everyPage = false;
+      const previous = trace.observe({
+        provided: (kind: string, key: string) => {
+          if (kind === trace.DESIGN) designs.push(key);
+          else everyPage = true;
+        },
+        needed: () => undefined,
+      });
+      let loaded = false;
+      try {
+        loaded = await ThemeWorldBuilder.importBundle(ThemeSsrBundles.pluginEntry(slug), generation.token);
+      } finally {
+        trace.observe(previous);
+        ThemeServerRegistry.discardGeneration(state);
+      }
+      provisions.plugins[slug] = ThemeWorldBuilder.provisionOf(state, designs, everyPage || !loaded);
+    }
+    return provisions;
+  }
+
+  private static provisionOf(state: ThemeServerRegistryState, designs: string[], boot: boolean): IPluginProvision {
+    const { slots, overrides, apis, translations, everyPage } = state.provisions();
+    return { boot: boot || everyPage, slots, overrides, apis, translations, designs };
+  }
+
+  /** The site's plugins that ship a server bundle, in the order the directory lists them. */
+  private static sitePlugins(generation: ThemeSsrGeneration): string[] {
+    return ThemeWorldBuilder.pluginEntries()
+      .map((entry) => ThemeWorldBuilder.slugOf(entry))
+      .filter((slug) => generation.pluginSlugs.has(slug));
   }
 
   /** Slugs of the plugins that ship a server bundle here — the ones whose registrations the server render sees in full. */

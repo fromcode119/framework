@@ -170,9 +170,9 @@ export class ThemeServerRenderer {
       ThemeServerRenderer.inProcessWarned = true;
       console.warn(`[frontend] theme render hosts are not available (${ThemeRenderHost.GUEST_MAIN} not built): worlds render INSIDE the storefront process, so a theme fault can take the storefront down.`);
     }
-    const runtime = await ThemeInProcessWorlds.boot(generation, settings.generationCap, publicApiBaseUrl);
-    if (!runtime) return null;
-    return ThemeWorldRenderer.render({ runtime, signature: generation.signature, themeSlug: generation.themeSlug, ...request });
+    const world = await ThemeInProcessWorlds.boot(generation, settings.generationCap, publicApiBaseUrl);
+    if (!world) return null;
+    return ThemeWorldRenderer.renderOnDemand({ ...world, signature: generation.signature, themeSlug: generation.themeSlug, ...request });
   }
 
   /** Slugs of the plugins that ship a server bundle here — the ones whose registrations the server render sees in full. */

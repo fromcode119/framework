@@ -1,3 +1,4 @@
+import { RenderRegistrationTrace } from '@fromcode119/core/client';
 import { EnvUtils } from '@fromcode119/core/utils/env-utils';
 /**
  * Copy for the framework's OWN surfaces, resolved without a theme, a plugin or the context provider.
@@ -19,6 +20,7 @@ export class FrameworkTranslations {
 
   /** Merge a locale pack, e.g. `register('bg', BG)`. Later registrations win on conflicting keys. */
   static register(locale: string, pack: Record<string, unknown>): void {
+    RenderRegistrationTrace.provided(RenderRegistrationTrace.GLOBAL, 'framework-translations');
     const key = FrameworkTranslations.normalizeLocale(locale);
     const existing = FrameworkTranslations.registry.get(key) || {};
     FrameworkTranslations.registry.set(key, FrameworkTranslations.merge(existing, pack));
