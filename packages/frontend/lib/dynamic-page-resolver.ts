@@ -47,6 +47,16 @@ export class DynamicPageResolver {
     return await response.json() as Record<string, any>;
   }, (result) => result !== undefined);
 
+  /**
+   * The `/system/resolve` answer for one query string, from the same memo the page resolution reads:
+   * shared across anonymous requests while the site's content revision holds, per request otherwise.
+   * Anything else that resolves a slug (the home page, a canonical-path check) asks here instead of
+   * fetching on its own, so a path is resolved once per revision, not once per request.
+   */
+  static resolveQuery(queryString: string): Promise<Record<string, any> | null | undefined> {
+    return DynamicPageResolver.resolveFetchCache(queryString);
+  }
+
   static async readSettingValue(key: string): Promise<string> {
     return FrontendPublicSettings.readSettingValue(key);
   }

@@ -1,5 +1,6 @@
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { FrontendPublicSettings } from '@/lib/frontend-public-settings';
@@ -61,8 +62,10 @@ export class HomePageResolver {
     }
 
     // Strict: an unreachable API must not be rendered as "the home page does not exist".
-    const path = ServerApiPaths.buildSystemResolvePath(query);
-    const result = (await ServerApiUtils.serverFetchJsonOutcome(path)).valueOrThrow(path) as Record<string, unknown>;
+    // The memo the page resolution uses: a home page is the most visited path of a site, and fetching it
+    // on every request put a whole api round trip in front of every render of `/` (and of every page whose
+    // canonical-path check asks what `/` serves). An unreachable api still throws.
+    const result = (await DynamicPageResolver.resolveQuery(query.toString()) ?? null) as Record<string, unknown> | null;
     return {
       type: String(result?.type || '').trim(),
       plugin: String(result?.plugin || '').trim(),
