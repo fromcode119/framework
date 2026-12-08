@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'crypto';
 import { McpTokenClient } from '@api/controllers/mcp/mcp-token-client';
 import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { OAuthScopeCatalog } from '@api/controllers/oauth/oauth-scope-catalog';
+import { OAuthClientRegistry } from '@api/controllers/oauth/oauth-client-registry';
+import { OAuthController } from '@api/controllers/oauth/oauth-controller';
 
 /** Every person connects an app with THEIR rights: an administrator opens more than a customer. */
 describe('OAuthScopeCatalog.reach', () => {
@@ -73,5 +76,33 @@ describe('McpTokenService connections of one person', () => {
     expect(await tokens.revokeConnection(mine.tokenId, 7, 'acme')).toBe(true);
     expect(await tokens.connectionsOf(7, 'acme')).toEqual([]);
     expect(await tokens.connectionsOf(8, 'acme')).toHaveLength(1);
+  });
+});
+
+describe('OAuthController consent goes by the roles in effect on this site', () => {
+  const signer = {
+    async generateGrantToken(claims: { userId: string | number; purpose: string; scope: string }) { return `${claims.userId}|${claims.purpose}|${claims.scope}`; },
+    async verifyGrantToken(token: string, expected: { userId: string | number; purpose: string; scope: string }) { return token === `${expected.userId}|${expected.purpose}|${expected.scope}`; },
+  };
+  const catalog = new OAuthScopeCatalog({
+    toolNames: () => ['ledger.invoices.list'],
+    tools: () => [{ name: 'ledger.invoices.list', permission: 'ledger:read' }],
+    extensionName: () => 'Ledger',
+  });
+  // The account is an administrator GLOBALLY; on this site its roles in effect are only `customer`.
+  const permissions = { hasPermissionForRoles: vi.fn(async (roles: string[]) => roles.includes('admin')) };
+
+  it('offers nothing when the site roles carry no permission, whatever the global roles say', async () => {
+    const registry = new OAuthClientRegistry(signer);
+    const { clientId } = await registry.register({ client_name: 'Books', redirect_uris: ['http://127.0.0.1/callback'] });
+    const verifier = 'v'.repeat(50);
+    const challenge = createHash('sha256').update(verifier).digest('base64url');
+    const controller = new OAuthController(registry, catalog, {} as never, {} as never, { isPlatformAdminAccount: async () => true }, { get: async () => null }, permissions);
+    const query = { response_type: 'code', client_id: clientId, redirect_uri: 'http://127.0.0.1:5000/callback', code_challenge: challenge, code_challenge_method: 'S256', scope: 'ledger.*', state: 's' };
+    const res: any = { json: vi.fn(), status: vi.fn() };
+    res.status.mockReturnValue(res);
+    await controller.describe({ query, user: { id: 9, email: 'x@y', roles: ['customer'], globalRoles: ['admin'] }, headers: { host: 'portal.example.com' }, protocol: 'https' }, res);
+    expect(res.json.mock.calls[0][0].scopes[0]).toMatchObject({ scope: 'ledger.*', usable: 0, total: 1 });
+    expect(permissions.hasPermissionForRoles).toHaveBeenCalledWith(['customer'], 'ledger:read');
   });
 });

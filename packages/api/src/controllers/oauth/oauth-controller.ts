@@ -99,8 +99,9 @@ export class OAuthController {
   }
 
   private reach(req: any, scopes: string[]): Promise<IOAuthScopeReach[]> {
-    const userId = Number(req?.user?.id || 0);
-    return this.scopes.reach(scopes, req, (permission) => this.permissions.hasPermission(userId, permission));
+    // The person's roles on THIS site, as the tool calls will check them — not their global roles.
+    const roles: string[] = Array.isArray(req?.user?.roles) ? req.user.roles : [];
+    return this.scopes.reach(scopes, req, (permission) => this.permissions.hasPermissionForRoles(roles, permission));
   }
 
   private request(req: any, params: Record<string, unknown>): Promise<OAuthAuthorizationRequest> {
