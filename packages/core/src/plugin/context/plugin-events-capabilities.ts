@@ -89,7 +89,7 @@ export class PluginEventsCapabilities {
     // stamped here, so it cannot register as another); `all`/`one` return the providers, which the
     // consumer calls through `context.plugins` — the end of `plugins.optional('org.fromcode:finance')`.
     const capabilities = {
-      provide: (capability: string, meta: { id?: string; label?: string; priority?: number } = {}) => {
+      provide: (capability: string, meta: { id?: string; label?: string; unit?: string; priority?: number } = {}) => {
         if (!security.hasCapability('plugins:interact')) security.handleViolation('plugins:interact');
         // A site-owned plugin must not register in the process-global registry: its provider would
         // be visible to, and callable by, every other site. Only platform plugins provide globally.
@@ -98,7 +98,7 @@ export class PluginEventsCapabilities {
         if (PluginOwners.ownerOf(slug)) return;
         CapabilityProviderRegistry.provide({
           capability, slug, namespace: plugin.manifest.namespace,
-          id: meta.id, label: meta.label, priority: meta.priority,
+          id: meta.id, label: meta.label, ...(meta.unit ? { unit: meta.unit } : {}), priority: meta.priority,
         });
       },
       all: (capability: string) => PluginEventsCapabilities.forCurrentSite(CapabilityProviderRegistry.providersOf(capability)),

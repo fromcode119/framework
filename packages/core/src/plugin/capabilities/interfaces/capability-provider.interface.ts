@@ -10,6 +10,8 @@ export interface ICapabilityProvider {
   id?: string;
   /** A human label for the console and for a chooser. */
   label?: string;
+  /** The word an amount this provider describes is counted in ("days"), when it is not a plain count. */
+  unit?: string;
   /**
    * A weak ordering HINT (clamped to 0–100), not a decision: it may order a list, but it must never be
    * trusted to pick the active provider of a sensitive capability — a plugin could set a high priority to
