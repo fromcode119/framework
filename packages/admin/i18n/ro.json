@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node construiește fiecare pagină, ca până acum. Comparare păstrează Node și verifică motorul nativ față de el, în jurnalul magazinului. Nativ servește pagina motorului nativ și pe cea a lui Node ori de câte ori acesta nu poate.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, comparat cu nativul (lyite.js)",
-      "serverRendererNative": "Nativ (lyite.js), cu Node ca rezervă"
+      "serverRendererNative": "Nativ (lyite.js), cu Node ca rezervă",
+      "nativeStatus": "Randare nativă",
+      "nativeStatusDescription": "Ce a găsit vitrina când a încercat lyite.js pe paginile acestui site, de la ultima pornire.",
+      "nativeStatusLoading": "Întreb vitrina…",
+      "nativeStatusUnavailable": "Vitrina nu a putut fi întrebată: {{reason}}",
+      "nativeStatusNoPages": "Vitrina nu a desenat nicio pagină a acestui site de la pornire ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js nu este încercat cât timp randarea este Node. Alegeți „Node, comparat cu nativul (lyite.js)” pentru a verifica întâi paginile site-ului.",
+      "nativeStatusNotShipped": "Această instalare nu are randare nativă, așa că Node desenează fiecare pagină.",
+      "nativeStatusTranslationFailed": "Programul nativ pentru acest site nu a putut fi creat, așa că Node desenează fiecare pagină: {{reason}}",
+      "nativeStatusPreparing": "Programul nativ pentru acest site se pregătește. Până este gata, Node desenează paginile.",
+      "nativeStatusRefused": "Nativul nu este folosit pentru acest site: lyite.js nu poate încă rula {{count}} parte(părți) din tema și pluginurile sale, așa că Node desenează fiecare pagină.",
+      "nativeStatusMore": "…și încă {{count}}",
+      "nativeStatusServing": "lyite.js rulează tema și pluginurile acestui site. Pagini desenate nativ: {{native}}; de Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js rulează tot ce folosesc tema și pluginurile acestui site.",
+      "nativeStatusChecks": "Comparat cu Node din {{since}}: {{identical}} identice, {{different}} diferite, {{notRendered}} nedesenate nativ.",
+      "nativeStatusLastDifferent": "Ultima pagină diferită: {{path}}, în {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Aspect",

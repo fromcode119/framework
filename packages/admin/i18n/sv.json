@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node bygger varje sida, som tidigare. Jämför behåller Node och kontrollerar den inbyggda renderaren mot den, i butikens logg. Inbyggd levererar den inbyggda renderarens sida, och Nodes när den inte kan.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, jämförd med inbyggd (lyite.js)",
-      "serverRendererNative": "Inbyggd (lyite.js), med Node som reserv"
+      "serverRendererNative": "Inbyggd (lyite.js), med Node som reserv",
+      "nativeStatus": "Native renderare",
+      "nativeStatusDescription": "Vad butiksfronten hittade när den provade lyite.js på webbplatsens sidor, sedan den senast startade.",
+      "nativeStatusLoading": "Frågar butiksfronten…",
+      "nativeStatusUnavailable": "Butiksfronten kunde inte tillfrågas: {{reason}}",
+      "nativeStatusNoPages": "Butiksfronten har inte ritat någon sida av webbplatsen sedan den startade ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js provas inte medan renderaren är Node. Välj ”Node, jämförd med inbyggd (lyite.js)” för att först kontrollera webbplatsens sidor.",
+      "nativeStatusNotShipped": "Den här installationen har ingen native renderare, så Node ritar varje sida.",
+      "nativeStatusTranslationFailed": "Det native programmet för webbplatsen kunde inte skapas, så Node ritar varje sida: {{reason}}",
+      "nativeStatusPreparing": "Det native programmet för webbplatsen förbereds. Tills det är klart ritar Node sidorna.",
+      "nativeStatusRefused": "Native används inte för webbplatsen: lyite.js kan ännu inte köra {{count}} del(ar) av dess tema och tillägg, så Node ritar varje sida.",
+      "nativeStatusMore": "…och {{count}} till",
+      "nativeStatusServing": "lyite.js kör webbplatsens tema och tillägg. Sidor ritade native: {{native}}; av Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js kör allt som webbplatsens tema och tillägg använder.",
+      "nativeStatusChecks": "Jämfört med Node sedan {{since}}: {{identical}} identiska, {{different}} olika, {{notRendered}} inte ritade native.",
+      "nativeStatusLastDifferent": "Senaste avvikande sida: {{path}}, i {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Utseende",

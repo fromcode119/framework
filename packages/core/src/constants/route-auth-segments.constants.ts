@@ -112,6 +112,7 @@ export class RouteAuthSegments {
   ADMIN_TELEMETRY_EMAIL_TEST: '/admin/telemetry/email-test',
   ADMIN_USAGE_REPORT: '/admin/usage-report',
   ADMIN_USAGE_REPORT_SEND: '/admin/usage-report/send',
+  ADMIN_NATIVE_RENDERER: '/admin/native-renderer',
   ADMIN_ACTIVITY: '/admin/activity',
   ADMIN_LOGS: '/admin/logs',
   ADMIN_AUDIT: '/admin/audit',

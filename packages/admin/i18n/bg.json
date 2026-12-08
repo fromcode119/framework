@@ -2038,7 +2038,22 @@
       "serverRendererDescription": "Node изгражда всяка страница, както досега. „Сравнение“ оставя Node и проверява родния рендер спрямо него в лога на витрината. „Роден“ дава страницата на родния рендер, а на Node — когато той не може.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, сравнен с родния (lyite.js)",
-      "serverRendererNative": "Роден (lyite.js), с Node при нужда"
+      "serverRendererNative": "Роден (lyite.js), с Node при нужда",
+      "nativeStatus": "Роден рендер",
+      "nativeStatusDescription": "Какво намери витрината, когато пробва lyite.js на страниците на този сайт, откакто е стартирана последно.",
+      "nativeStatusLoading": "Питам витрината…",
+      "nativeStatusUnavailable": "Витрината не можа да бъде попитана: {{reason}}",
+      "nativeStatusNoPages": "Витрината не е изградила страница на този сайт, откакто е стартирана ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js не се пробва, докато рендерът е Node. Изберете „Node, сравнен с родния (lyite.js)“, за да проверите първо страниците на сайта.",
+      "nativeStatusNotShipped": "Тази инсталация няма роден рендер, затова Node изгражда всяка страница.",
+      "nativeStatusTranslationFailed": "Родната програма за този сайт не можа да бъде направена, затова Node изгражда всяка страница: {{reason}}",
+      "nativeStatusPreparing": "Родната програма за този сайт се подготвя. Докато стане готова, Node изгражда страниците.",
+      "nativeStatusRefused": "Родният рендер не се ползва за този сайт: lyite.js още не може да изпълни {{count}} част(и) от темата и плъгините му, затова Node изгражда всяка страница.",
+      "nativeStatusMore": "…и още {{count}}",
+      "nativeStatusServing": "lyite.js изпълнява темата и плъгините на сайта. Страници от родния рендер: {{native}}; от Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js изпълнява всичко, което темата и плъгините на сайта ползват.",
+      "nativeStatusChecks": "Сравнено с Node от {{since}}: {{identical}} еднакви, {{different}} различни, {{notRendered}} неизградени от родния рендер.",
+      "nativeStatusLastDifferent": "Последна различна страница: {{path}}, в {{where}} ({{when}})."
     },
     "infrastructure": {
       "siteUploadLimitsUnavailable": "Ограниченията за качване на сайтове не са налични",

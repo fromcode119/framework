@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node rakentaa jokaisen sivun kuten ennenkin. Vertailu pitää Noden ja tarkistaa natiivin renderöijän sitä vasten kaupan lokissa. Natiivi tarjoaa natiivin renderöijän sivun ja Noden sivun aina, kun se ei pysty.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, verrattuna natiiviin (lyite.js)",
-      "serverRendererNative": "Natiivi (lyite.js), Node varalla"
+      "serverRendererNative": "Natiivi (lyite.js), Node varalla",
+      "nativeStatus": "Natiivi renderöijä",
+      "nativeStatusDescription": "Mitä kauppanäkymä havaitsi kokeillessaan lyite.js:ää tämän sivuston sivuilla viimeisimmän käynnistyksen jälkeen.",
+      "nativeStatusLoading": "Kysytään kauppanäkymältä…",
+      "nativeStatusUnavailable": "Kauppanäkymältä ei voitu kysyä: {{reason}}",
+      "nativeStatusNoPages": "Kauppanäkymä ei ole piirtänyt yhtään tämän sivuston sivua käynnistyksensä ({{when}}) jälkeen.",
+      "nativeStatusNodeOnly": "lyite.js:ää ei kokeilla, kun renderöijä on Node. Valitse ”Node, verrattuna natiiviin (lyite.js)” tarkistaaksesi ensin sivuston sivut.",
+      "nativeStatusNotShipped": "Tässä asennuksessa ei ole natiivia renderöijää, joten Node piirtää jokaisen sivun.",
+      "nativeStatusTranslationFailed": "Sivuston natiivia ohjelmaa ei voitu tehdä, joten Node piirtää jokaisen sivun: {{reason}}",
+      "nativeStatusPreparing": "Sivuston natiivia ohjelmaa valmistellaan. Kunnes se on valmis, Node piirtää sivut.",
+      "nativeStatusRefused": "Natiivia ei käytetä tällä sivustolla: lyite.js ei vielä osaa ajaa {{count}} osaa sen teemasta ja lisäosista, joten Node piirtää jokaisen sivun.",
+      "nativeStatusMore": "…ja {{count}} muuta",
+      "nativeStatusServing": "lyite.js ajaa sivuston teeman ja lisäosat. Natiivisti piirrettyjä sivuja: {{native}}; Noden piirtämiä: {{node}}.",
+      "nativeStatusCanRun": "lyite.js ajaa kaiken, mitä sivuston teema ja lisäosat käyttävät.",
+      "nativeStatusChecks": "Verrattu Nodeen {{since}} alkaen: {{identical}} samanlaista, {{different}} erilaista, {{notRendered}} ei piirretty natiivisti.",
+      "nativeStatusLastDifferent": "Viimeisin erilainen sivu: {{path}}, kohdassa {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Ulkoasu",

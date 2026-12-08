@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Binubuo ng Node ang bawat page, gaya ng dati. Pinapanatili ng Ihambing ang Node at sinusuri laban dito ang native renderer, sa log ng storefront. Ibinibigay ng Native ang page ng native renderer, at ang sa Node tuwing hindi nito kaya.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, inihahambing sa native (lyite.js)",
-      "serverRendererNative": "Native (lyite.js), may Node bilang reserba"
+      "serverRendererNative": "Native (lyite.js), may Node bilang reserba",
+      "nativeStatus": "Native na renderer",
+      "nativeStatusDescription": "Ang nakita ng storefront nang subukan nito ang lyite.js sa mga pahina ng site na ito, mula nang huling magsimula.",
+      "nativeStatusLoading": "Tinatanong ang storefront…",
+      "nativeStatusUnavailable": "Hindi matanong ang storefront: {{reason}}",
+      "nativeStatusNoPages": "Walang pahina ng site na ito ang naiguhit ng storefront mula nang magsimula ito ({{when}}).",
+      "nativeStatusNodeOnly": "Hindi sinusubukan ang lyite.js habang Node ang renderer. Piliin ang “Node, inihahambing sa native (lyite.js)” para suriin muna ang mga pahina ng site.",
+      "nativeStatusNotShipped": "Walang native na renderer ang installation na ito, kaya Node ang gumuguhit ng bawat pahina.",
+      "nativeStatusTranslationFailed": "Hindi magawa ang native na programa para sa site na ito, kaya Node ang gumuguhit ng bawat pahina: {{reason}}",
+      "nativeStatusPreparing": "Inihahanda ang native na programa para sa site na ito. Hanggang handa ito, Node ang gumuguhit ng mga pahina.",
+      "nativeStatusRefused": "Hindi ginagamit ang native sa site na ito: hindi pa kayang patakbuhin ng lyite.js ang {{count}} bahagi ng tema at mga plugin nito, kaya Node ang gumuguhit ng bawat pahina.",
+      "nativeStatusMore": "…at {{count}} pa",
+      "nativeStatusServing": "Pinapatakbo ng lyite.js ang tema at mga plugin ng site na ito. Mga pahinang native: {{native}}; sa Node: {{node}}.",
+      "nativeStatusCanRun": "Pinapatakbo ng lyite.js ang lahat ng ginagamit ng tema at mga plugin ng site na ito.",
+      "nativeStatusChecks": "Inihambing sa Node mula {{since}}: {{identical}} magkapareho, {{different}} magkaiba, {{notRendered}} hindi naiguhit nang native.",
+      "nativeStatusLastDifferent": "Huling magkaibang pahina: {{path}}, sa {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Hitsura",

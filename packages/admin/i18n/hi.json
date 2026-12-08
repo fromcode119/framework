@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node हर पेज पहले की तरह बनाता है। तुलना Node को रखती है और स्टोरफ़्रंट के लॉग में नेटिव रेंडरर को उससे जाँचती है। नेटिव, नेटिव रेंडरर का पेज देता है, और जब वह न कर सके तब Node का।",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, नेटिव से तुलना के साथ (lyite.js)",
-      "serverRendererNative": "नेटिव (lyite.js), Node बैकअप के साथ"
+      "serverRendererNative": "नेटिव (lyite.js), Node बैकअप के साथ",
+      "nativeStatus": "नेटिव रेंडरर",
+      "nativeStatusDescription": "स्टोरफ्रंट ने पिछली बार शुरू होने के बाद से इस साइट के पेजों पर lyite.js आज़माकर क्या पाया।",
+      "nativeStatusLoading": "स्टोरफ्रंट से पूछा जा रहा है…",
+      "nativeStatusUnavailable": "स्टोरफ्रंट से पूछा नहीं जा सका: {{reason}}",
+      "nativeStatusNoPages": "स्टोरफ्रंट ने शुरू होने ({{when}}) के बाद से इस साइट का कोई पेज नहीं बनाया।",
+      "nativeStatusNodeOnly": "जब तक रेंडरर Node है, lyite.js आज़माया नहीं जाता। पहले साइट के पेज जाँचने के लिए “Node, नेटिव से तुलना के साथ (lyite.js)” चुनें।",
+      "nativeStatusNotShipped": "इस इंस्टॉलेशन में नेटिव रेंडरर नहीं है, इसलिए हर पेज Node बनाता है।",
+      "nativeStatusTranslationFailed": "इस साइट का नेटिव प्रोग्राम नहीं बन सका, इसलिए हर पेज Node बनाता है: {{reason}}",
+      "nativeStatusPreparing": "इस साइट का नेटिव प्रोग्राम तैयार हो रहा है। तैयार होने तक पेज Node बनाता है।",
+      "nativeStatusRefused": "इस साइट पर नेटिव का उपयोग नहीं होता: lyite.js अभी इसकी थीम और प्लगइन के {{count}} हिस्से नहीं चला सकता, इसलिए हर पेज Node बनाता है।",
+      "nativeStatusMore": "…और {{count}}",
+      "nativeStatusServing": "lyite.js इस साइट की थीम और प्लगइन चलाता है। नेटिव से बने पेज: {{native}}; Node से: {{node}}।",
+      "nativeStatusCanRun": "lyite.js वह सब चलाता है जो इस साइट की थीम और प्लगइन उपयोग करते हैं।",
+      "nativeStatusChecks": "{{since}} से Node के साथ तुलना: {{identical}} समान, {{different}} अलग, {{notRendered}} नेटिव से नहीं बने।",
+      "nativeStatusLastDifferent": "आख़िरी अलग पेज: {{path}}, {{where}} में ({{when}})।"
     },
     "appearance": {
       "appearance": "रूप-रंग",

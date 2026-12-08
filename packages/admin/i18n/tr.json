@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node her sayfayı eskisi gibi oluşturur. Karşılaştır Node'u korur ve yerel işleyiciyi mağazanın günlüğünde ona göre denetler. Yerel, yerel işleyicinin sayfasını sunar; yapamadığı her durumda Node'unkini.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, yerel ile karşılaştırmalı (lyite.js)",
-      "serverRendererNative": "Yerel (lyite.js), yedekte Node ile"
+      "serverRendererNative": "Yerel (lyite.js), yedekte Node ile",
+      "nativeStatus": "Yerel işleyici",
+      "nativeStatusDescription": "Vitrinin, son başlatılmasından bu yana bu sitenin sayfalarında lyite.js'yi denediğinde bulduğu.",
+      "nativeStatusLoading": "Vitrine soruluyor…",
+      "nativeStatusUnavailable": "Vitrine sorulamadı: {{reason}}",
+      "nativeStatusNoPages": "Vitrin, başlatıldığından ({{when}}) bu yana bu sitenin hiçbir sayfasını çizmedi.",
+      "nativeStatusNodeOnly": "İşleyici Node olduğu sürece lyite.js denenmez. Önce sitenin sayfalarını denetlemek için “Node, yerel ile karşılaştırmalı (lyite.js)” seçeneğini seçin.",
+      "nativeStatusNotShipped": "Bu kurulumda yerel işleyici yok, bu yüzden her sayfayı Node çizer.",
+      "nativeStatusTranslationFailed": "Bu sitenin yerel programı oluşturulamadı, bu yüzden her sayfayı Node çizer: {{reason}}",
+      "nativeStatusPreparing": "Bu sitenin yerel programı hazırlanıyor. Hazır olana kadar sayfaları Node çizer.",
+      "nativeStatusRefused": "Bu sitede yerel kullanılmıyor: lyite.js temasının ve eklentilerinin {{count}} parçasını henüz çalıştıramıyor, bu yüzden her sayfayı Node çizer.",
+      "nativeStatusMore": "…ve {{count}} tane daha",
+      "nativeStatusServing": "lyite.js bu sitenin temasını ve eklentilerini çalıştırıyor. Yerel çizilen sayfalar: {{native}}; Node ile: {{node}}.",
+      "nativeStatusCanRun": "lyite.js bu sitenin teması ve eklentilerinin kullandığı her şeyi çalıştırıyor.",
+      "nativeStatusChecks": "{{since}} tarihinden beri Node ile karşılaştırıldı: {{identical}} aynı, {{different}} farklı, {{notRendered}} yerel çizilmedi.",
+      "nativeStatusLastDifferent": "Son farklı sayfa: {{path}}, {{where}} içinde ({{when}})."
     },
     "appearance": {
       "appearance": "Görünüm",

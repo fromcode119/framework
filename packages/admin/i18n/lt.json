@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node sukuria kiekvieną puslapį, kaip iki šiol. Palyginimas palieka Node ir parduotuvės žurnale tikrina pagal jį vietinį variklį. Vietinis pateikia vietinio variklio puslapį, o Node puslapį tada, kai jis negali.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, lyginamas su vietiniu (lyite.js)",
-      "serverRendererNative": "Vietinis (lyite.js), su Node atsargai"
+      "serverRendererNative": "Vietinis (lyite.js), su Node atsargai",
+      "nativeStatus": "Vietinis atvaizdavimas",
+      "nativeStatusDescription": "Ką parduotuvės langas rado, išbandęs lyite.js šios svetainės puslapiuose, nuo paskutinio paleidimo.",
+      "nativeStatusLoading": "Klausiama parduotuvės lango…",
+      "nativeStatusUnavailable": "Nepavyko paklausti parduotuvės lango: {{reason}}",
+      "nativeStatusNoPages": "Parduotuvės langas nuo paleidimo ({{when}}) nenupiešė nė vieno šios svetainės puslapio.",
+      "nativeStatusNodeOnly": "lyite.js nebandomas, kol atvaizdavimas yra Node. Pasirinkite „Node, lyginamas su vietiniu (lyite.js)“, kad pirmiausia patikrintumėte svetainės puslapius.",
+      "nativeStatusNotShipped": "Šis diegimas neturi vietinio atvaizdavimo, todėl kiekvieną puslapį piešia Node.",
+      "nativeStatusTranslationFailed": "Šios svetainės vietinės programos nepavyko sukurti, todėl kiekvieną puslapį piešia Node: {{reason}}",
+      "nativeStatusPreparing": "Šios svetainės vietinė programa ruošiama. Kol ji neparuošta, puslapius piešia Node.",
+      "nativeStatusRefused": "Vietinis šiai svetainei nenaudojamas: lyite.js dar negali vykdyti {{count}} jos temos ir įskiepių dalies(-ių), todėl kiekvieną puslapį piešia Node.",
+      "nativeStatusMore": "…ir dar {{count}}",
+      "nativeStatusServing": "lyite.js vykdo šios svetainės temą ir įskiepius. Vietiškai nupieštų puslapių: {{native}}; Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js vykdo viską, ką naudoja šios svetainės tema ir įskiepiai.",
+      "nativeStatusChecks": "Palyginta su Node nuo {{since}}: {{identical}} vienodi, {{different}} skirtingi, {{notRendered}} nenupiešti vietiškai.",
+      "nativeStatusLastDifferent": "Paskutinis skirtingas puslapis: {{path}}, vietoje {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Išvaizda",

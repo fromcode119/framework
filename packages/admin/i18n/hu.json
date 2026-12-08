@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "A Node készít el minden oldalt, mint eddig. Az Összevetés megtartja a Node-ot, és a bolt naplójában összeveti vele a natív megjelenítőt. A Natív a natív megjelenítő oldalát adja, és a Node-ét, amikor az nem tudja.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, a natívval összevetve (lyite.js)",
-      "serverRendererNative": "Natív (lyite.js), Node tartalékkal"
+      "serverRendererNative": "Natív (lyite.js), Node tartalékkal",
+      "nativeStatus": "Natív megjelenítő",
+      "nativeStatusDescription": "Mit talált a kirakat, amikor kipróbálta a lyite.js-t a webhely oldalain, a legutóbbi indulása óta.",
+      "nativeStatusLoading": "A kirakat megkérdezése…",
+      "nativeStatusUnavailable": "A kirakatot nem sikerült megkérdezni: {{reason}}",
+      "nativeStatusNoPages": "A kirakat az indulása óta ({{when}}) nem rajzolta meg a webhely egyetlen oldalát sem.",
+      "nativeStatusNodeOnly": "A lyite.js nincs kipróbálva, amíg a megjelenítő Node. Válassza a(z) „Node, a natívval összevetve (lyite.js)” lehetőséget, hogy előbb ellenőrizze az oldalakat.",
+      "nativeStatusNotShipped": "Ebben a telepítésben nincs natív megjelenítő, ezért minden oldalt a Node rajzol.",
+      "nativeStatusTranslationFailed": "A webhely natív programját nem sikerült elkészíteni, ezért minden oldalt a Node rajzol: {{reason}}",
+      "nativeStatusPreparing": "A webhely natív programja készül. Amíg el nem készül, az oldalakat a Node rajzolja.",
+      "nativeStatusRefused": "A natív nincs használatban ezen a webhelyen: a lyite.js még nem tud futtatni {{count}} részt a témából és a bővítményekből, ezért minden oldalt a Node rajzol.",
+      "nativeStatusMore": "…és még {{count}}",
+      "nativeStatusServing": "A lyite.js futtatja a webhely témáját és bővítményeit. Natívan rajzolt oldalak: {{native}}; Node által: {{node}}.",
+      "nativeStatusCanRun": "A lyite.js mindent futtat, amit a webhely témája és bővítményei használnak.",
+      "nativeStatusChecks": "Node-dal összevetve {{since}} óta: {{identical}} azonos, {{different}} eltérő, {{notRendered}} natívan nem rajzolt.",
+      "nativeStatusLastDifferent": "Legutóbbi eltérő oldal: {{path}}, itt: {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Megjelenés",

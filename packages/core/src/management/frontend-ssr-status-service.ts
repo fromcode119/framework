@@ -18,6 +18,20 @@ export class FrontendSsrStatusService {
 
   /** The report, or `{ error }` explaining why the frontend could not be asked. */
   static async read(): Promise<Record<string, unknown>> {
+    return FrontendSsrStatusService.ask(SystemConstants.INTERNAL_APP_PATH.SSR_STATUS);
+  }
+
+  /**
+   * What the frontend found when it ran one site's pages with the native renderer: whether the site's
+   * program has parts it cannot run, and how its pages compared with Node's. Kept in the frontend's memory,
+   * so it covers the time since that process started, which the report states. `siteId` is the site the
+   * caller is standing in, never one taken from a request: the answer is about that site alone.
+   */
+  static async readNative(siteId: string): Promise<Record<string, unknown>> {
+    return FrontendSsrStatusService.ask(`${SystemConstants.INTERNAL_APP_PATH.NATIVE_STATUS}?site=${encodeURIComponent(siteId)}`);
+  }
+
+  private static async ask(appPath: string): Promise<Record<string, unknown>> {
     const app = ApplicationUrlUtils.FRONTEND_APP;
 
     if (!InternalServiceAuth.isConfigured()) {
@@ -36,7 +50,7 @@ export class FrontendSsrStatusService {
     }
 
     const basePath = ApplicationUrlUtils.readAppBasePathFromEnvironment(app);
-    const url = ApplicationUrlUtils.joinApiPath(baseUrl, `${basePath}${SystemConstants.INTERNAL_APP_PATH.SSR_STATUS}`);
+    const url = ApplicationUrlUtils.joinApiPath(baseUrl, `${basePath}${appPath}`);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), FrontendSsrStatusService.REQUEST_TIMEOUT_MS);
     try {

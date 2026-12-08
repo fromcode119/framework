@@ -22,8 +22,11 @@ export class ProgramRenderPool {
   private static readonly RETRY_AFTER_MS = 60_000;
   private static recency: string[] = [];
 
-  /** The page as the native renderer draws it, or null when it cannot yet (or failed). */
-  static async render(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest }): Promise<ThemeSsrMarkup | null> {
+  /**
+   * The page as the native renderer draws it, or null when it cannot yet (or failed). With `refuseProblems`
+   * (native mode) a program lyite.js cannot wholly run is translated, so its problems are known, but never started.
+   */
+  static async render(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }): Promise<ThemeSsrMarkup | null> {
     const key = args.generation.token;
     ProgramRenderPool.touch(key);
     ProgramRenderPool.evictAbove(args.settings.generationCap, key);
@@ -36,7 +39,7 @@ export class ProgramRenderPool {
     return parts ? ThemeSsrMarkup.fromParts(parts) : null;
   }
 
-  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest }, dead: ProgramRenderHost | null): void {
+  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }, dead: ProgramRenderHost | null): void {
     if (dead) {
       ProgramRenderPool.ready.delete(key);
       ProgramRenderPool.hosts.delete(key);
@@ -60,9 +63,10 @@ export class ProgramRenderPool {
     ProgramRenderPool.hosts.set(key, pending);
   }
 
-  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest }): Promise<ProgramRenderHost | null> {
+  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }): Promise<ProgramRenderHost | null> {
     const program = await ProgramTranslation.programFor(args.generation, args.frontendDir, ThemeWorldBuilder.pluginsWithServerBundle());
     if (!program) return null;
+    if (args.refuseProblems && ProgramTranslation.problemsOf(args.generation)?.length) return null;
     const host = new ProgramRenderHost(args.generation, args.settings, args.frontendDir);
     try {
       if (await host.start(program)) {

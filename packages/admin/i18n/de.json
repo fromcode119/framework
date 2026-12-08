@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node erstellt jede Seite wie bisher. Vergleich behält Node bei und prüft den nativen Renderer dagegen, im Log des Shops. Nativ liefert die Seite des nativen Renderers und die von Node, wann immer er es nicht kann.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, mit nativ verglichen (lyite.js)",
-      "serverRendererNative": "Nativ (lyite.js), mit Node als Ausweichlösung"
+      "serverRendererNative": "Nativ (lyite.js), mit Node als Ausweichlösung",
+      "nativeStatus": "Nativer Renderer",
+      "nativeStatusDescription": "Was die Storefront fand, als sie lyite.js auf den Seiten dieser Website ausprobierte, seit ihrem letzten Start.",
+      "nativeStatusLoading": "Storefront wird gefragt…",
+      "nativeStatusUnavailable": "Die Storefront konnte nicht gefragt werden: {{reason}}",
+      "nativeStatusNoPages": "Die Storefront hat seit ihrem Start ({{when}}) keine Seite dieser Website gezeichnet.",
+      "nativeStatusNodeOnly": "lyite.js wird nicht ausprobiert, solange der Renderer Node ist. Wählen Sie „Node, mit nativ verglichen (lyite.js)“, um die Seiten dieser Website zuerst zu prüfen.",
+      "nativeStatusNotShipped": "Diese Installation hat keinen nativen Renderer, daher zeichnet Node jede Seite.",
+      "nativeStatusTranslationFailed": "Das native Programm für diese Website konnte nicht erstellt werden, daher zeichnet Node jede Seite: {{reason}}",
+      "nativeStatusPreparing": "Das native Programm für diese Website wird vorbereitet. Bis es bereit ist, zeichnet Node die Seiten.",
+      "nativeStatusRefused": "Nativ wird für diese Website nicht verwendet: lyite.js kann {{count}} Teil(e) ihres Themes und ihrer Plugins noch nicht ausführen, daher zeichnet Node jede Seite.",
+      "nativeStatusMore": "…und {{count}} weitere",
+      "nativeStatusServing": "lyite.js führt das Theme und die Plugins dieser Website aus. Nativ gezeichnete Seiten: {{native}}; von Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js führt alles aus, was Theme und Plugins dieser Website verwenden.",
+      "nativeStatusChecks": "Mit Node verglichen seit {{since}}: {{identical}} identisch, {{different}} unterschiedlich, {{notRendered}} nicht nativ gezeichnet.",
+      "nativeStatusLastDifferent": "Letzte abweichende Seite: {{path}}, in {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Erscheinungsbild",

@@ -17,6 +17,7 @@ import { SystemStorefrontNoticeController } from '@api/controllers/system/system
 import { SystemRedirectsController } from '@api/controllers/system/system-redirects-controller';
 import { AuditTableCatalogController } from '@api/controllers/system/audit-table-catalog-controller';
 import { SystemUsageReportController } from '@api/controllers/system/system-usage-report-controller';
+import { SystemNativeRendererController } from '@api/controllers/system/system-native-renderer-controller';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
 import { SystemBackupService } from '@api/services/system-backup-service';
 import { SystemPlatformRoutes } from '@api/routes/system-platform-routes';
@@ -72,6 +73,7 @@ export class SystemRouter extends SystemPlatformRoutes {
     this.redirectsController = new SystemRedirectsController(new SystemRedirectService((manager as any).db));
     this.auditTableCatalogController = new AuditTableCatalogController(manager);
     this.usageReportController = new SystemUsageReportController(manager);
+    this.nativeRendererController = new SystemNativeRendererController();
   }
 
   protected registerRoutes(): void {

@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node がこれまでどおりすべてのページを作ります。比較では Node のまま、ストアのログでネイティブレンダラーを Node と照合します。ネイティブではネイティブレンダラーのページを返し、できないときは Node のページを返します。",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node(ネイティブと比較) (lyite.js)",
-      "serverRendererNative": "ネイティブ (lyite.js)(Node で代替)"
+      "serverRendererNative": "ネイティブ (lyite.js)(Node で代替)",
+      "nativeStatus": "ネイティブレンダラー",
+      "nativeStatusDescription": "前回の起動以降、ストアフロントがこのサイトのページで lyite.js を試した結果。",
+      "nativeStatusLoading": "ストアフロントに問い合わせ中…",
+      "nativeStatusUnavailable": "ストアフロントに問い合わせできませんでした: {{reason}}",
+      "nativeStatusNoPages": "ストアフロントは起動 ({{when}}) 以降、このサイトのページを描画していません。",
+      "nativeStatusNodeOnly": "レンダラーが Node の間は lyite.js を試しません。まずサイトのページを確認するには「Node(ネイティブと比較) (lyite.js)」を選択してください。",
+      "nativeStatusNotShipped": "この環境にはネイティブレンダラーがないため、すべてのページを Node が描画します。",
+      "nativeStatusTranslationFailed": "このサイトのネイティブプログラムを作成できなかったため、すべてのページを Node が描画します: {{reason}}",
+      "nativeStatusPreparing": "このサイトのネイティブプログラムを準備中です。準備ができるまで Node がページを描画します。",
+      "nativeStatusRefused": "このサイトではネイティブを使用していません: lyite.js はテーマとプラグインの {{count}} 箇所をまだ実行できないため、すべてのページを Node が描画します。",
+      "nativeStatusMore": "…ほか {{count}} 件",
+      "nativeStatusServing": "lyite.js はこのサイトのテーマとプラグインを実行できます。ネイティブで描画: {{native}} ページ、Node で描画: {{node}} ページ。",
+      "nativeStatusCanRun": "lyite.js はこのサイトのテーマとプラグインが使うものをすべて実行できます。",
+      "nativeStatusChecks": "{{since}} 以降の Node との比較: 一致 {{identical}}、相違 {{different}}、ネイティブ未描画 {{notRendered}}。",
+      "nativeStatusLastDifferent": "最後に相違があったページ: {{path}}、{{where}} ({{when}})。"
     },
     "appearance": {
       "appearance": "外観",

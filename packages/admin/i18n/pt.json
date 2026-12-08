@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "O Node gera cada página, como antes. Comparar mantém o Node e verifica o motor nativo em relação a ele, no registo da loja. Nativo serve a página do motor nativo, e a do Node sempre que este não consegue.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, comparado com o nativo (lyite.js)",
-      "serverRendererNative": "Nativo (lyite.js), com Node como alternativa"
+      "serverRendererNative": "Nativo (lyite.js), com Node como alternativa",
+      "nativeStatus": "Renderizador nativo",
+      "nativeStatusDescription": "O que a loja encontrou ao experimentar o lyite.js nas páginas deste site, desde o último arranque.",
+      "nativeStatusLoading": "A perguntar à loja…",
+      "nativeStatusUnavailable": "Não foi possível perguntar à loja: {{reason}}",
+      "nativeStatusNoPages": "A loja não desenhou nenhuma página deste site desde que arrancou ({{when}}).",
+      "nativeStatusNodeOnly": "O lyite.js não é experimentado enquanto o renderizador for Node. Escolha “Node, comparado com o nativo (lyite.js)” para verificar primeiro as páginas deste site.",
+      "nativeStatusNotShipped": "Esta instalação não tem renderizador nativo, por isso o Node desenha cada página.",
+      "nativeStatusTranslationFailed": "Não foi possível criar o programa nativo deste site, por isso o Node desenha cada página: {{reason}}",
+      "nativeStatusPreparing": "O programa nativo deste site está a ser preparado. Até estar pronto, o Node desenha as páginas.",
+      "nativeStatusRefused": "O nativo não é usado neste site: o lyite.js ainda não consegue executar {{count}} parte(s) do tema e dos plugins, por isso o Node desenha cada página.",
+      "nativeStatusMore": "…e mais {{count}}",
+      "nativeStatusServing": "O lyite.js executa o tema e os plugins deste site. Páginas desenhadas em nativo: {{native}}; pelo Node: {{node}}.",
+      "nativeStatusCanRun": "O lyite.js executa tudo o que o tema e os plugins deste site usam.",
+      "nativeStatusChecks": "Comparado com o Node desde {{since}}: {{identical}} idênticas, {{different}} diferentes, {{notRendered}} não desenhadas em nativo.",
+      "nativeStatusLastDifferent": "Última página diferente: {{path}}, em {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Aparência",

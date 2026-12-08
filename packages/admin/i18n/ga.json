@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Tógann Node gach leathanach, mar a rinne roimhe. Coinníonn Comparáid Node agus seiceálann sí an rindreálaí dúchasach ina choinne, i loga an tsiopa. Freastalaíonn Dúchasach leathanach an rindreálaí dhúchasaigh, agus leathanach Node aon uair nach féidir leis.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, i gcomparáid leis an dúchasach (lyite.js)",
-      "serverRendererNative": "Dúchasach (lyite.js), le Node mar chúltaca"
+      "serverRendererNative": "Dúchasach (lyite.js), le Node mar chúltaca",
+      "nativeStatus": "Rindreálaí dúchasach",
+      "nativeStatusDescription": "An méid a fuair an aghaidh siopa nuair a thriail sé lyite.js ar leathanaigh an tsuímh seo, ó thosaigh sé go deireanach.",
+      "nativeStatusLoading": "Ag fiafraí den aghaidh siopa…",
+      "nativeStatusUnavailable": "Níorbh fhéidir an aghaidh siopa a fhiafraí: {{reason}}",
+      "nativeStatusNoPages": "Níor tharraing an aghaidh siopa aon leathanach den suíomh seo ó thosaigh sé ({{when}}).",
+      "nativeStatusNodeOnly": "Ní thriailtear lyite.js fad is Node an rindreálaí. Roghnaigh “Node, i gcomparáid leis an dúchasach (lyite.js)” chun leathanaigh an tsuímh a sheiceáil ar dtús.",
+      "nativeStatusNotShipped": "Níl rindreálaí dúchasach ag an suiteáil seo, mar sin tarraingíonn Node gach leathanach.",
+      "nativeStatusTranslationFailed": "Níorbh fhéidir an clár dúchasach don suíomh seo a dhéanamh, mar sin tarraingíonn Node gach leathanach: {{reason}}",
+      "nativeStatusPreparing": "Tá an clár dúchasach don suíomh seo á ullmhú. Go dtí go mbeidh sé réidh, tarraingíonn Node na leathanaigh.",
+      "nativeStatusRefused": "Ní úsáidtear an dúchasach don suíomh seo: ní féidir le lyite.js {{count}} cuid dá théama agus dá bhreiseáin a rith fós, mar sin tarraingíonn Node gach leathanach.",
+      "nativeStatusMore": "…agus {{count}} eile",
+      "nativeStatusServing": "Ritheann lyite.js téama agus breiseáin an tsuímh seo. Leathanaigh dhúchasacha: {{native}}; ó Node: {{node}}.",
+      "nativeStatusCanRun": "Ritheann lyite.js gach rud a úsáideann téama agus breiseáin an tsuímh seo.",
+      "nativeStatusChecks": "I gcomparáid le Node ó {{since}}: {{identical}} comhionann, {{different}} difriúil, {{notRendered}} nár tarraingíodh go dúchasach.",
+      "nativeStatusLastDifferent": "An leathanach difriúil is déanaí: {{path}}, in {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Cuma",

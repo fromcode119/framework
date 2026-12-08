@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node bygger hver side, som før. Sammenlign beholder Node og kontrollerer den innebygde gjengiveren mot den, i butikkens logg. Innebygd leverer den innebygde gjengiverens side, og Nodes når den ikke kan.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, sammenlignet med innebygd (lyite.js)",
-      "serverRendererNative": "Innebygd (lyite.js), med Node som reserve"
+      "serverRendererNative": "Innebygd (lyite.js), med Node som reserve",
+      "nativeStatus": "Native renderer",
+      "nativeStatusDescription": "Hva butikkfronten fant da den prøvde lyite.js på sidene til dette nettstedet, siden den sist startet.",
+      "nativeStatusLoading": "Spør butikkfronten…",
+      "nativeStatusUnavailable": "Butikkfronten kunne ikke spørres: {{reason}}",
+      "nativeStatusNoPages": "Butikkfronten har ikke tegnet noen side av dette nettstedet siden den startet ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js prøves ikke mens rendereren er Node. Velg «Node, sammenlignet med innebygd (lyite.js)» for å sjekke nettstedets sider først.",
+      "nativeStatusNotShipped": "Denne installasjonen har ingen native renderer, så Node tegner hver side.",
+      "nativeStatusTranslationFailed": "Det native programmet for dette nettstedet kunne ikke lages, så Node tegner hver side: {{reason}}",
+      "nativeStatusPreparing": "Det native programmet for dette nettstedet forberedes. Til det er klart, tegner Node sidene.",
+      "nativeStatusRefused": "Native brukes ikke for dette nettstedet: lyite.js kan ennå ikke kjøre {{count}} del(er) av temaet og utvidelsene, så Node tegner hver side.",
+      "nativeStatusMore": "…og {{count}} til",
+      "nativeStatusServing": "lyite.js kjører nettstedets tema og utvidelser. Sider tegnet native: {{native}}; av Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js kjører alt nettstedets tema og utvidelser bruker.",
+      "nativeStatusChecks": "Sammenlignet med Node siden {{since}}: {{identical}} like, {{different}} ulike, {{notRendered}} ikke tegnet native.",
+      "nativeStatusLastDifferent": "Siste ulike side: {{path}}, i {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Utseende",

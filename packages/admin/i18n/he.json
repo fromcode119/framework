@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node בונה כל דף, כמו קודם. ״השוואה״ משאירה את Node ובודקת מולו את המנוע המקורי, ביומן החנות. ״מקורי״ מגיש את הדף של המנוע המקורי, ואת זה של Node בכל פעם שהוא לא יכול.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, בהשוואה למקורי (lyite.js)",
-      "serverRendererNative": "מקורי (lyite.js), עם Node כגיבוי"
+      "serverRendererNative": "מקורי (lyite.js), עם Node כגיבוי",
+      "nativeStatus": "מעבד מקורי",
+      "nativeStatusDescription": "מה חזית החנות מצאה כשניסתה את lyite.js בדפי האתר הזה, מאז שהופעלה לאחרונה.",
+      "nativeStatusLoading": "שואל את חזית החנות…",
+      "nativeStatusUnavailable": "לא ניתן היה לשאול את חזית החנות: {{reason}}",
+      "nativeStatusNoPages": "חזית החנות לא ציירה אף דף של האתר הזה מאז שהופעלה ({{when}}).",
+      "nativeStatusNodeOnly": "lyite.js לא נוסה כל עוד המעבד הוא Node. בחרו „Node, בהשוואה למקורי (lyite.js)” כדי לבדוק קודם את דפי האתר.",
+      "nativeStatusNotShipped": "בהתקנה הזו אין מעבד מקורי, ולכן Node מצייר כל דף.",
+      "nativeStatusTranslationFailed": "לא ניתן היה ליצור את התוכנית המקורית לאתר הזה, ולכן Node מצייר כל דף: {{reason}}",
+      "nativeStatusPreparing": "התוכנית המקורית לאתר הזה בהכנה. עד שתהיה מוכנה, Node מצייר את הדפים.",
+      "nativeStatusRefused": "המקורי אינו בשימוש באתר הזה: lyite.js עדיין לא יכול להריץ {{count}} חלק(ים) מערכת העיצוב והתוספים שלו, ולכן Node מצייר כל דף.",
+      "nativeStatusMore": "…ועוד {{count}}",
+      "nativeStatusServing": "lyite.js מריץ את ערכת העיצוב והתוספים של האתר. דפים שצוירו במקורי: {{native}}; ב-Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js מריץ את כל מה שערכת העיצוב והתוספים של האתר משתמשים בו.",
+      "nativeStatusChecks": "בהשוואה ל-Node מאז {{since}}: {{identical}} זהים, {{different}} שונים, {{notRendered}} לא צוירו במקורי.",
+      "nativeStatusLastDifferent": "הדף השונה האחרון: {{path}}, ב-{{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "מראה",

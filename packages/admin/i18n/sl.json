@@ -2001,7 +2001,22 @@
       "serverRendererDescription": "Node zgradi vsako stran, kot doslej. Primerjava obdrži Node in preverja izvorni upodabljalnik glede nanj, v dnevniku trgovine. Izvorni postreže stran izvornega upodabljalnika, Nodovo pa, kadar ta ne more.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, primerjan z izvornim (lyite.js)",
-      "serverRendererNative": "Izvorni (lyite.js), z Node kot rezervo"
+      "serverRendererNative": "Izvorni (lyite.js), z Node kot rezervo",
+      "nativeStatus": "Domorodni upodabljalnik",
+      "nativeStatusDescription": "Kaj je izložba ugotovila, ko je preizkusila lyite.js na straneh tega spletnega mesta, od zadnjega zagona.",
+      "nativeStatusLoading": "Sprašujem izložbo…",
+      "nativeStatusUnavailable": "Izložbe ni bilo mogoče vprašati: {{reason}}",
+      "nativeStatusNoPages": "Izložba od zagona ({{when}}) ni izrisala nobene strani tega mesta.",
+      "nativeStatusNodeOnly": "lyite.js se ne preizkuša, dokler je upodabljalnik Node. Izberite »Node, primerjan z izvornim (lyite.js)«, da najprej preverite strani mesta.",
+      "nativeStatusNotShipped": "Ta namestitev nima domorodnega upodabljalnika, zato Node izriše vsako stran.",
+      "nativeStatusTranslationFailed": "Domorodnega programa za to mesto ni bilo mogoče izdelati, zato Node izriše vsako stran: {{reason}}",
+      "nativeStatusPreparing": "Domorodni program za to mesto se pripravlja. Dokler ni pripravljen, strani izriše Node.",
+      "nativeStatusRefused": "Domorodni se za to mesto ne uporablja: lyite.js še ne more izvesti {{count}} del(ov) teme in vtičnikov, zato Node izriše vsako stran.",
+      "nativeStatusMore": "…in še {{count}}",
+      "nativeStatusServing": "lyite.js izvaja temo in vtičnike tega mesta. Domorodno izrisanih strani: {{native}}; z Node: {{node}}.",
+      "nativeStatusCanRun": "lyite.js izvaja vse, kar uporabljata tema in vtičniki tega mesta.",
+      "nativeStatusChecks": "Primerjano z Node od {{since}}: {{identical}} enakih, {{different}} različnih, {{notRendered}} ni izrisanih domorodno.",
+      "nativeStatusLastDifferent": "Zadnja različna stran: {{path}}, v {{where}} ({{when}})."
     },
     "appearance": {
       "appearance": "Videz",
