@@ -49,6 +49,7 @@ export { CookieConstants } from '@core/constants/cookie.constants';
 export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
 export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
 export { AppPathConstants } from '@core/constants/app-path.constants';
+export { OAuthPathConstants } from '@core/constants/oauth-path.constants';
 export { RuntimeConstants } from '@core/constants/runtime.constants';
 export { RuntimeAssetConstants } from '@core/constants/runtime-asset.constants';
 export { RuntimeBootHintConstants } from '@core/constants/runtime-boot-hint.constants';

@@ -101,6 +101,7 @@ export { CookieConstants } from '@core/constants/cookie.constants';
 export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
 export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
 export { AppPathConstants } from '@core/constants/app-path.constants';
+export { OAuthPathConstants } from '@core/constants/oauth-path.constants';
 export { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
 export { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-utils';
 export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';

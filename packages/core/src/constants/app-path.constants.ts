@@ -1,4 +1,5 @@
 import { RouteConstants } from '@core/constants/route.constants';
+import { OAuthPathConstants } from '@core/constants/oauth-path.constants';
 
 export class AppPathConstants {
   /** File names an appearance's built `dist/` exposes under its `/ui/` asset route. */
@@ -16,11 +17,19 @@ export class AppPathConstants {
     RESET_PASSWORD: '/reset-password',
     VERIFY_EMAIL: '/verify-email',
     VERIFY_EMAIL_CHANGE: '/verify-email-change',
+    /** An outside app asking for access to this site — see `OAuthPathConstants`. */
+    OAUTH_AUTHORIZE: OAuthPathConstants.AUTHORIZE_PAGE,
+    /**
+     * Pages drawn WITHOUT the console around them. The consent page is one: it asks the api itself
+     * whether the person is signed in and sends them to sign-in with a way back, because the console's
+     * own redirect to the sign-in page would drop the app's request.
+     */
     PUBLIC: [
       '/login',
       '/setup',
       '/forgot-password',
       '/reset-password',
+      OAuthPathConstants.AUTHORIZE_PAGE,
     ] as const,
   } as const;
 

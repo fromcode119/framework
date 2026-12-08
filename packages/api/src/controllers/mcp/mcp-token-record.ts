@@ -1,4 +1,5 @@
 import { CoercionUtils } from '@fromcode119/core';
+import { McpTokenClient } from '@api/controllers/mcp/mcp-token-client';
 
 /**
  * One MCP token as the api reasons about it: who owns it, what it may reach, and WHICH SITE it acts on.
@@ -20,6 +21,8 @@ export class McpTokenRecord {
     readonly expiresAt: string | null,
     readonly tenantId: string | null,
     readonly legacy: boolean,
+    /** The app that obtained the key through the consent page; its scopes then bind the whole api. */
+    readonly client: McpTokenClient | null = null,
   ) {}
 
   /** `null` when the row is not a token row we can trust: no user, no token id, unparsable. */
@@ -42,6 +45,7 @@ export class McpTokenRecord {
       payload?.expiresAt ? CoercionUtils.toString(payload.expiresAt) : null,
       legacy ? partitionTenantId : (stored || null),
       legacy,
+      McpTokenClient.from(payload?.client),
     );
   }
 

@@ -31,6 +31,8 @@ import { ServerUploadsConfigService } from '@api/server/server-uploads-config-se
 import { ScimRouter } from '@api/routes/scim-router';
 import { UserPermissionChecker } from '@fromcode119/auth';
 import { MediaRouter } from '@api/routes/media-router';
+import { OAuthRoutesMount } from '@api/server/oauth-routes-mount';
+import { ScopedKeyRouteGate } from '@api/server/scoped-key-route-gate';
 import { McpRouter } from '@api/routes/mcp-routes';
 import { HostPermitRouter } from '@api/routes/host-permit-router';
 import { RoutingRouter } from '@api/routes/routing-router';
@@ -103,13 +105,13 @@ export class ServerRoutesSetup {
     });
 
     const healthHandler = async (req: any, res: any) => res.json({ status: 'ok', version: CoreVersionResolver.resolve(), maintenance: await this.getMaintenanceStatus(), bypass: !!(req.user?.roles?.includes('admin')) });
-    this.app.get(ApiConfig.getInstance().probeRoutes.HEALTH, healthHandler);
-    this.app.get(ApiConfig.getInstance().probeRoutes.READY, healthHandler);
+    this.app.get(ApiConfig.getInstance().probeRoutes.HEALTH, healthHandler); this.app.get(ApiConfig.getInstance().probeRoutes.READY, healthHandler);
     this.app.get(`${ApiVersionUtils.API_BASE_PATH}${ApiConfig.getInstance().probeRoutes.HEALTH}`, healthHandler);
     this.app.get(`${ApiVersionUtils.API_BASE_PATH}${ApiConfig.getInstance().probeRoutes.READY}`, healthHandler);
     this.app.get(ApiConfig.getInstance().routes.system.HEALTH, healthHandler);
 
     const vPrefix = ApiConfig.getInstance().prefixes.API;
+    this.app.use(new ScopedKeyRouteGate(this.manager).middleware()); // an app's key reaches only what it was approved for
     this.app.all(`${vPrefix}/graphql`, (req, res, next) => { createHandler({ schema: this.graphQLService.generateSchema(), context: { req } })(req, res, next); });
 
     // Live OpenAPI spec (self-generates from the running collection schemas) and its public Redoc
@@ -199,23 +201,22 @@ export class ServerRoutesSetup {
     vApi.use(FILES, new FilesRouter(this.manager, this.auth, this.mediaManager, this.settingsCache).router);
     vApi.use(VERSIONS, new VersioningRouter(this.manager, this.auth, this.restController).router);
 
-    // The generic MCP surface. Token-authenticated only (see `AuthManager.requireApiToken`), reading
-    // the ONE shared registry so the stdio transport, the hosted transport and the in-process Admin
-    // Assistant can never disagree about which tools exist.
+    // The generic MCP surface. Token-authenticated only (see `AuthManager.requireApiToken`), reading the ONE shared
+    // registry so the stdio transport, the hosted transport and the in-process Admin Assistant never disagree.
+    const mcpRegistry = McpFrameworkToolsRegistrar.ensure({ db: (this.manager as any).db, people: new PeopleManagementService((this.manager as any).db, new UserManagementService((this.manager as any).db, this.auth, this.manager)), mediaManager: this.mediaManager, settingsCache: this.settingsCache, hooks: this.manager.hooks, logger: this.logger });
     vApi.use(McpRouter.create({
-      registry: McpFrameworkToolsRegistrar.ensure({ db: (this.manager as any).db, people: new PeopleManagementService((this.manager as any).db, new UserManagementService((this.manager as any).db, this.auth, this.manager)), mediaManager: this.mediaManager, settingsCache: this.settingsCache, hooks: this.manager.hooks, logger: this.logger }),
+      registry: mcpRegistry,
       // The platform's OWN checker, not a hand-rolled match. An earlier version compared
       // `getUserPermissions().includes(permission)`, which cannot understand the wildcard grants the
       // roles table actually stores — the admin role holds `*`, so a full admin was refused every
       // tool. Unit tests injected a stub checker and never saw it; the first real request did.
       permissions: new UserPermissionChecker((this.manager as any).db),
-      audit: new McpAuditRecorder(this.logger, this.manager.audit),
-      db: (this.manager as any).db,
-      auth: this.auth,
-      settingsCache: this.settingsCache,
-      tenants: new TenantRegistryService((this.manager as any).db, TenantResolverService.shared((this.manager as any).db)),
-      memberships: new TenantMembershipService((this.manager as any).db),
+      audit: new McpAuditRecorder(this.logger, this.manager.audit), db: (this.manager as any).db,
+      auth: this.auth, settingsCache: this.settingsCache,
+      tenants: new TenantRegistryService((this.manager as any).db, TenantResolverService.shared((this.manager as any).db)), memberships: new TenantMembershipService((this.manager as any).db),
     }));
+    // The platform as an OAuth 2.1 authorization server on the MCP scopes; its discovery documents go at the host ROOT.
+    new OAuthRoutesMount(this.manager, this.auth, mcpRegistry).mount(vApi, this.app);
 
     // The first-run wizard polls this across the restart that commits its database choice. It has to
     // exist on THIS server too, or the poll never sees the platform come back — see SetupStatusRouter.

@@ -10,6 +10,7 @@ import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { McpSitesController } from '@api/controllers/mcp/mcp-sites-controller';
 import { McpRouteUtils } from '@api/utils/mcp-route-utils';
+import { OAuthIssuer } from '@api/controllers/oauth/oauth-issuer';
 import { IMcpRoutesContext } from '@api/routes/interfaces/mcp-routes-context.interface';
 
 /**
@@ -34,6 +35,12 @@ export class McpRouter {
     const service = new McpToolCallService(context.registry, context.permissions, context.audit);
     const controller = new McpController(service);
 
+    // RFC 9728 §5.1: a refusal for want of a key tells the client where to learn how to get one, which
+    // is how an MCP client finds this site's authorization server without being configured for it.
+    router.use(McpRouteUtils.BASE_PATH, (req: any, res, next) => {
+      if (!req.user) res.setHeader('WWW-Authenticate', `Bearer resource_metadata="${OAuthIssuer.of(req).protectedResourceMetadata}"`);
+      next();
+    });
     router.get(`${McpRouteUtils.BASE_PATH}/tools`, context.auth.requireApiToken(), (req, res) => controller.listTools(req, res));
     router.post(`${McpRouteUtils.BASE_PATH}/tools/call`, context.auth.requireApiToken(), (req, res) => controller.callTool(req, res));
 
