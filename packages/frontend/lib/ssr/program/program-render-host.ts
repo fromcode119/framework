@@ -10,13 +10,15 @@ import { NativeRenderSocket } from '@/lib/ssr/native-render-socket';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
+import { ProgramKeptArguments } from '@/lib/ssr/program/program-kept-arguments';
 
 /**
  * One generation's translated program served by the native renderer (the same program the template host
  * runs), as a guest of its own user, with no JavaScript runtime in the process.
  *
  * It answers on a socket in its own directory, which only this process can reach. Every render sends the
- * whole request; the program keeps its world between renders, as a Node render host does.
+ * request without its large, rarely changing parts, which the renderer keeps by name (`ProgramKeptArguments`);
+ * the program keeps its world between renders, as a Node render host does.
  */
 export class ProgramRenderHost {
   private static readonly SOCKET = 'render.sock';
@@ -26,6 +28,7 @@ export class ProgramRenderHost {
 
   private guest: IGuestProcessHandle | null = null;
   private socket = '';
+  private kept: ProgramKeptArguments | null = null;
   private alive = false;
   private launched = false;
   private markExited: () => void = () => {};
@@ -68,6 +71,7 @@ export class ProgramRenderHost {
     this.guest = guest;
     this.launched = true;
     this.socket = path.join(guest.socketDir, ProgramRenderHost.SOCKET);
+    this.kept = new ProgramKeptArguments(this.socket, this.settings.timeoutMs);
     guest.onOutput((stream, line) => (stream === GuestOutputStream.STDERR ? console.warn(`[${label}] ${line}`) : console.info(`[${label}] ${line}`)));
     let gone = false;
     guest.onExit((code, signal) => {
@@ -93,10 +97,9 @@ export class ProgramRenderHost {
 
   /** One page as the program renders it, or null when it could not: the page then renders in the Node world. */
   async render(request: IThemeRenderRequest): Promise<IThemeSsrMarkupParts | null> {
-    if (!this.alive) return null;
-    const body = JSON.stringify({ args: [request], now: Date.now() });
+    if (!this.alive || !this.kept) return null;
     try {
-      const answer = await NativeRenderSocket.request(this.socket, 'POST', `/logic/${ProgramRenderHost.ENTRY}`, body, this.settings.timeoutMs);
+      const answer = await this.kept.render(`/logic/${ProgramRenderHost.ENTRY}`, request, Date.now());
       if (answer.status !== 200) {
         console.warn(`[program-host:${this.generation.themeSlug}] render failed (${answer.status}): ${answer.body.slice(0, 300)}`);
         return null;
