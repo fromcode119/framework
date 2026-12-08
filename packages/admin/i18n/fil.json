@@ -5368,6 +5368,9 @@
       "item1": "Makakakuha ang app ng susi para lang sa site na ito, limitado sa nakalista rito.",
       "item2": "Kumikilos ito gamit ang iyong mga pahintulot at hindi kailanman nakikita ang iyong password o session.",
       "item3": "Maaari mo itong idiskonekta anumang oras sa {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Administrator lang ang makakapagkonekta ng mga app",
+    "adminOnlyBody": "Hindi pinamamahalaan ng {{account}} ang site na ito, kaya hindi ito makapagbibigay ng access sa isang app.",
+    "otherAccount": "Mag-sign in gamit ang ibang account"
   }
 }

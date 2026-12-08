@@ -5368,6 +5368,9 @@
       "item1": "Appen får en nyckel endast för den här webbplatsen, begränsad till det som listas här.",
       "item2": "Den agerar med dina behörigheter och ser aldrig ditt lösenord eller din session.",
       "item3": "Du kan koppla från den när som helst under {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Bara en administratör kan ansluta appar",
+    "adminOnlyBody": "{{account}} administrerar inte den här webbplatsen och kan därför inte ge en app åtkomst till den.",
+    "otherAccount": "Logga in med ett annat konto"
   }
 }

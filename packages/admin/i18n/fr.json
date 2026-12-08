@@ -5368,6 +5368,9 @@
       "item1": "L’application reçoit une clé pour ce site uniquement, limitée à ce qui est listé ici.",
       "item2": "Elle agit avec vos droits et ne voit jamais votre mot de passe ni votre session.",
       "item3": "Vous pouvez la déconnecter à tout moment dans {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Seul un administrateur peut connecter des applications",
+    "adminOnlyBody": "{{account}} n’administre pas ce site et ne peut donc pas y donner accès à une application.",
+    "otherAccount": "Se connecter avec un autre compte"
   }
 }

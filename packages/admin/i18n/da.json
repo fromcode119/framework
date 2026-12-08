@@ -5368,6 +5368,9 @@
       "item1": "Appen får en nøgle kun til dette websted, begrænset til det, der står her.",
       "item2": "Den handler med dine rettigheder og ser aldrig din adgangskode eller din session.",
       "item3": "Du kan til enhver tid afbryde den under {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Kun en administrator kan forbinde apps",
+    "adminOnlyBody": "{{account}} administrerer ikke dette websted og kan derfor ikke give en app adgang til det.",
+    "otherAccount": "Log ind med en anden konto"
   }
 }

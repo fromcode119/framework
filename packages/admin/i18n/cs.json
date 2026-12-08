@@ -5368,6 +5368,9 @@
       "item1": "Aplikace dostane klíč jen pro tento web, omezený na to, co je zde uvedeno.",
       "item2": "Jedná s vašimi oprávněními a nikdy nevidí vaše heslo ani relaci.",
       "item3": "Kdykoli ji můžete odpojit v {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Aplikace může připojit pouze správce",
+    "adminOnlyBody": "{{account}} tento web nespravuje, a proto mu nemůže aplikaci zpřístupnit.",
+    "otherAccount": "Přihlásit se jiným účtem"
   }
 }

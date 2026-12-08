@@ -5368,6 +5368,9 @@
       "item1": "Aplikacija dobiva ključ samo za ovo web-mjesto, ograničen na ono što je ovdje navedeno.",
       "item2": "Djeluje s vašim ovlastima i nikad ne vidi vašu lozinku ni sesiju.",
       "item3": "Možete je odspojiti bilo kada u {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Aplikacije može povezati samo administrator",
+    "adminOnlyBody": "{{account}} ne upravlja ovom stranicom pa aplikaciji ne može dati pristup.",
+    "otherAccount": "Prijavi se drugim računom"
   }
 }

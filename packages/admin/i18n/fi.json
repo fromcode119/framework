@@ -5368,6 +5368,9 @@
       "item1": "Sovellus saa avaimen vain tähän sivustoon, rajattuna tässä lueteltuun.",
       "item2": "Se toimii sinun oikeuksillasi eikä koskaan näe salasanaasi tai istuntoasi.",
       "item3": "Voit katkaista yhteyden milloin tahansa kohdassa {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Vain ylläpitäjä voi yhdistää sovelluksia",
+    "adminOnlyBody": "{{account}} ei ylläpidä tätä sivustoa, joten se ei voi antaa sovellukselle pääsyä siihen.",
+    "otherAccount": "Kirjaudu toisella tilillä"
   }
 }

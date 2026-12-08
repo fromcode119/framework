@@ -5368,6 +5368,9 @@
       "item1": "Az alkalmazás csak ehhez a webhelyhez kap kulcsot, az itt felsoroltakra korlátozva.",
       "item2": "Az Ön jogosultságaival jár el, és soha nem látja a jelszavát vagy a munkamenetét.",
       "item3": "Bármikor leválaszthatja itt: {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Alkalmazást csak adminisztrátor csatlakoztathat",
+    "adminOnlyBody": "{{account}} nem kezeli ezt az oldalt, ezért nem adhat hozzáférést egy alkalmazásnak.",
+    "otherAccount": "Bejelentkezés másik fiókkal"
   }
 }

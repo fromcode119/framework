@@ -5368,6 +5368,9 @@
       "item1": "Aplicația primește o cheie doar pentru acest site, limitată la ce este enumerat aici.",
       "item2": "Acționează cu permisiunile dvs. și nu vede niciodată parola sau sesiunea dvs.",
       "item3": "O puteți deconecta oricând din {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Doar un administrator poate conecta aplicații",
+    "adminOnlyBody": "{{account}} nu administrează acest site, deci nu poate da acces unei aplicații.",
+    "otherAccount": "Conectează-te cu alt cont"
   }
 }

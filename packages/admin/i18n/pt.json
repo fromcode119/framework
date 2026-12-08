@@ -5368,6 +5368,9 @@
       "item1": "A aplicação recebe uma chave apenas para este site, limitada ao que está listado aqui.",
       "item2": "Atua com as suas permissões e nunca vê a sua palavra-passe nem a sua sessão.",
       "item3": "Pode desligá-la a qualquer momento em {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Só um administrador pode ligar aplicações",
+    "adminOnlyBody": "{{account}} não administra este site, por isso não pode dar acesso a uma aplicação.",
+    "otherAccount": "Entrar com outra conta"
   }
 }

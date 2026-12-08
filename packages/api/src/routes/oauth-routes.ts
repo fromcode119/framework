@@ -8,6 +8,7 @@ import { OAuthController } from '@api/controllers/oauth/oauth-controller';
 import { OAuthMetadataController } from '@api/controllers/oauth/oauth-metadata-controller';
 import { OAuthScopeCatalog } from '@api/controllers/oauth/oauth-scope-catalog';
 import { OAuthTokenExchange } from '@api/controllers/oauth/oauth-token-exchange';
+import { SessionOnlyRoute } from '@api/utils/session-only-route';
 import { IOAuthRoutesContext } from '@api/routes/interfaces/oauth-routes-context.interface';
 
 /**
@@ -32,7 +33,8 @@ export class OAuthRouter {
       new OAuthTokenExchange(codes, new McpTokenService(new McpTokenStore(context.db))),
       context.memberships, context.tenants,
     );
-    const adminOnly = context.auth.guard(['admin']);
+    // The consent is a PERSON's decision: a key that could press Allow would grant itself a wider key.
+    const adminOnly = [SessionOnlyRoute.guard, context.auth.guard(['admin'])];
     const { AUTHORIZE, TOKEN, REGISTER } = OAuthPathConstants.API;
 
     router.get(AUTHORIZE, adminOnly, OAuthRouter.limit('authorize', OAuthRouter.AUTHORIZE_PER_MINUTE), (req, res) => controller.describe(req, res));

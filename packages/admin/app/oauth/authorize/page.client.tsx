@@ -32,6 +32,8 @@ export class OAuthAuthorizePage extends AdminComponent {
   @state isLoading = true;
   @state isDeciding = false;
   @state finished = '';
+  /** Signed in, but not an administrator of this site: only an administrator may connect an app. */
+  @state notAdmin = false;
 
   private mounted = false;
 
@@ -43,6 +45,10 @@ export class OAuthAuthorizePage extends AdminComponent {
     } catch (err: any) {
       if (err?.status === 401) {
         this.router.replace(`${AdminConstants.ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
+        return;
+      }
+      if (err?.status === 403 && this.mounted) {
+        this.notAdmin = true;
         return;
       }
       if (this.mounted) this.error = OAuthAuthorizePage.reason(err);
@@ -91,6 +97,9 @@ export class OAuthAuthorizePage extends AdminComponent {
   }
 
   private get heading(): { title: string; subtitle: string } {
+    if (this.notAdmin) {
+      return { title: AdminI18n.t('oauth.adminOnlyTitle'), subtitle: AdminI18n.t('oauth.adminOnlyBody', { account: this.auth.user?.email || '' }) };
+    }
     const consent = this.consent;
     if (!consent) return { title: AdminI18n.t('oauth.cannotTitle'), subtitle: '' };
     const site = consent.site?.host || AdminI18n.t('oauth.thisSite');
@@ -98,6 +107,21 @@ export class OAuthAuthorizePage extends AdminComponent {
       title: AdminI18n.t('oauth.title', { app: consent.client.name, site }),
       subtitle: AdminI18n.t('oauth.signedInAs', { account: consent.account }),
     };
+  }
+
+  /** Signs this account out and comes back to the same request, so an administrator can approve it. */
+  private async switchAccount(): Promise<void> {
+    const back = `${window.location.pathname}${window.location.search}`;
+    await this.auth.logout();
+    this.router.replace(`${AdminConstants.ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(back)}`);
+  }
+
+  private renderBody(): ReactElement {
+    if (this.consent) return this.renderDecision(this.consent);
+    if (this.notAdmin) {
+      return <button type="button" className="fc-login__secondary" onClick={() => this.switchAccount()}>{AdminI18n.t('oauth.otherAccount')}</button>;
+    }
+    return <LoginNotice message={this.error} tone={LoginNoticeTone.ERROR} />;
   }
 
   private renderDecision(consent: IOAuthConsent): ReactElement {
@@ -124,7 +148,7 @@ export class OAuthAuthorizePage extends AdminComponent {
     return (
       <LoginShell help={this.help}>
         <LoginPageHeader title={heading.title} subtitle={heading.subtitle} />
-        {this.consent ? this.renderDecision(this.consent) : <LoginNotice message={this.error} tone={LoginNoticeTone.ERROR} />}
+        {this.renderBody()}
       </LoginShell>
     );
   }

@@ -5368,6 +5368,9 @@
       "item1": "De app krijgt een sleutel voor alleen deze site, beperkt tot wat hier staat.",
       "item2": "Ze handelt met jouw rechten en ziet nooit je wachtwoord of je sessie.",
       "item3": "Je kunt de verbinding altijd verbreken via {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Alleen een beheerder kan apps koppelen",
+    "adminOnlyBody": "{{account}} beheert deze site niet en kan een app er dus geen toegang toe geven.",
+    "otherAccount": "Inloggen met een ander account"
   }
 }

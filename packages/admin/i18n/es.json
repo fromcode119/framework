@@ -5368,6 +5368,9 @@
       "item1": "La aplicación recibe una clave solo para este sitio, limitada a lo que se indica aquí.",
       "item2": "Actúa con tus permisos y nunca ve tu contraseña ni tu sesión.",
       "item3": "Puedes desconectarla en cualquier momento en {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Solo un administrador puede conectar aplicaciones",
+    "adminOnlyBody": "{{account}} no administra este sitio, así que no puede dar acceso a una aplicación.",
+    "otherAccount": "Iniciar sesión con otra cuenta"
   }
 }

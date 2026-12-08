@@ -5368,6 +5368,9 @@
       "item1": "Ứng dụng nhận một khóa chỉ cho trang này, giới hạn trong những gì được liệt kê ở đây.",
       "item2": "Ứng dụng hoạt động với quyền của bạn và không bao giờ thấy mật khẩu hay phiên đăng nhập của bạn.",
       "item3": "Bạn có thể ngắt kết nối bất kỳ lúc nào trong {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Chỉ quản trị viên mới có thể kết nối ứng dụng",
+    "adminOnlyBody": "{{account}} không quản trị trang này nên không thể cấp quyền truy cập cho ứng dụng.",
+    "otherAccount": "Đăng nhập bằng tài khoản khác"
   }
 }

@@ -5368,6 +5368,9 @@
       "item1": "Faigheann an aip eochair don suíomh seo amháin, teoranta don mhéid atá liostaithe anseo.",
       "item2": "Gníomhaíonn sí le do cheadanna agus ní fheiceann sí do phasfhocal ná do sheisiún riamh.",
       "item3": "Is féidir leat í a dhícheangal am ar bith in {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Ní féidir ach le riarthóir aipeanna a nascadh",
+    "adminOnlyBody": "Ní riarann {{account}} an suíomh seo, mar sin ní féidir leis rochtain a thabhairt d’aip air.",
+    "otherAccount": "Sínigh isteach le cuntas eile"
   }
 }

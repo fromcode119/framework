@@ -5368,6 +5368,9 @@
       "item1": "Programa gauna raktą tik šiai svetainei, apribotą tuo, kas čia išvardyta.",
       "item2": "Ji veikia jūsų teisėmis ir niekada nemato jūsų slaptažodžio ar seanso.",
       "item3": "Ją bet kada galite atjungti skiltyje {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Programas prijungti gali tik administratorius",
+    "adminOnlyBody": "{{account}} neadministruoja šios svetainės, todėl negali suteikti programai prieigos.",
+    "otherAccount": "Prisijungti kita paskyra"
   }
 }

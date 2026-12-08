@@ -5368,6 +5368,9 @@
       "item1": "Die App erhält einen Schlüssel nur für diese Website, beschränkt auf das hier Aufgeführte.",
       "item2": "Sie handelt mit Ihren Berechtigungen und sieht nie Ihr Passwort oder Ihre Sitzung.",
       "item3": "Sie können sie jederzeit unter {{place}} trennen."
-    }
+    },
+    "adminOnlyTitle": "Nur ein Administrator kann Apps verbinden",
+    "adminOnlyBody": "{{account}} verwaltet diese Website nicht und kann einer App daher keinen Zugriff darauf geben.",
+    "otherAccount": "Mit einem anderen Konto anmelden"
   }
 }

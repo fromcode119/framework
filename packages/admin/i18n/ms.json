@@ -5368,6 +5368,9 @@
       "item1": "Aplikasi menerima kunci untuk laman ini sahaja, terhad kepada yang disenaraikan di sini.",
       "item2": "Ia bertindak dengan kebenaran anda dan tidak pernah melihat kata laluan atau sesi anda.",
       "item3": "Anda boleh memutuskannya bila-bila masa di {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Hanya pentadbir boleh menyambungkan aplikasi",
+    "adminOnlyBody": "{{account}} tidak mentadbir laman ini, jadi tidak boleh memberi aplikasi akses kepadanya.",
+    "otherAccount": "Log masuk dengan akaun lain"
   }
 }

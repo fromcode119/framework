@@ -5368,6 +5368,9 @@
       "item1": "Aplikacja dostaje klucz tylko do tej witryny, ograniczony do tego, co tu wymieniono.",
       "item2": "Działa z Twoimi uprawnieniami i nigdy nie widzi Twojego hasła ani sesji.",
       "item3": "Możesz ją odłączyć w dowolnej chwili w {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Aplikacje może łączyć tylko administrator",
+    "adminOnlyBody": "{{account}} nie administruje tą witryną, więc nie może dać aplikacji do niej dostępu.",
+    "otherAccount": "Zaloguj się innym kontem"
   }
 }

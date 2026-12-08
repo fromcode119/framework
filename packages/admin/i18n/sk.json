@@ -5368,6 +5368,9 @@
       "item1": "Aplikácia dostane kľúč len pre tento web, obmedzený na to, čo je tu uvedené.",
       "item2": "Koná s vašimi oprávneniami a nikdy nevidí vaše heslo ani reláciu.",
       "item3": "Kedykoľvek ju môžete odpojiť v {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Aplikácie môže pripojiť iba správca",
+    "adminOnlyBody": "{{account}} túto stránku nespravuje, a preto k nej nemôže aplikácii dať prístup.",
+    "otherAccount": "Prihlásiť sa iným účtom"
   }
 }

@@ -5368,6 +5368,9 @@
       "item1": "Aplikasi mendapat kunci hanya untuk situs ini, terbatas pada yang tercantum di sini.",
       "item2": "Aplikasi bertindak dengan izin Anda dan tidak pernah melihat kata sandi atau sesi Anda.",
       "item3": "Anda dapat memutuskannya kapan saja di {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Hanya administrator yang dapat menghubungkan aplikasi",
+    "adminOnlyBody": "{{account}} tidak mengelola situs ini, jadi tidak dapat memberi aplikasi akses ke situs ini.",
+    "otherAccount": "Masuk dengan akun lain"
   }
 }

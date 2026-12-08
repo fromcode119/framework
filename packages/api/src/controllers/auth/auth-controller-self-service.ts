@@ -113,13 +113,13 @@ export class AuthControllerSelfService extends AuthControllerSecurity {
         // shadowed, so the flags have to live HERE or nothing reads them.
         platformAdmin: TenantMode.isEnabled()
           ? await new TenantMembershipService(this.db).isPlatformAdminAccount(String(userId))
-          : true,
+          : scoped.roles.includes('admin'),
         // Mirrors the login payload: the admin's door admits a site administrator whose global role is
         // not `admin`. Absent here and present at login would let them in once and lock them out on the
         // next refresh.
         siteAdmin: TenantMode.isEnabled()
           ? await new TenantMembershipService(this.db).administersAnyTenant(String(userId))
-          : true,
+          : scoped.roles.includes('admin'),
         multiTenant: TenantMode.isEnabled(),
       }),
       profile,

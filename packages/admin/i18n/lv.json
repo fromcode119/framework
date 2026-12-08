@@ -5368,6 +5368,9 @@
       "item1": "Lietotne saņem atslēgu tikai šai vietnei, ierobežotu ar šeit uzskaitīto.",
       "item2": "Tā darbojas ar jūsu atļaujām un nekad neredz jūsu paroli vai sesiju.",
       "item3": "Jebkurā laikā to varat atvienot sadaļā {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Lietotnes var pievienot tikai administrators",
+    "adminOnlyBody": "{{account}} nepārvalda šo vietni, tāpēc nevar dot lietotnei piekļuvi tai.",
+    "otherAccount": "Pierakstīties ar citu kontu"
   }
 }

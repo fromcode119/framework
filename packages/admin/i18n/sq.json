@@ -5368,6 +5368,9 @@
       "item1": "Aplikacioni merr një çelës vetëm për këtë sajt, të kufizuar te ajo që renditet këtu.",
       "item2": "Vepron me lejet tuaja dhe nuk e sheh kurrë fjalëkalimin apo seancën tuaj.",
       "item3": "Mund ta shkëputni në çdo kohë te {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Vetëm një administrator mund të lidhë aplikacione",
+    "adminOnlyBody": "{{account}} nuk e administron këtë faqe, prandaj nuk mund t’i japë qasje një aplikacioni.",
+    "otherAccount": "Hyr me një llogari tjetër"
   }
 }

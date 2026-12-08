@@ -10,6 +10,7 @@ import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { McpSitesController } from '@api/controllers/mcp/mcp-sites-controller';
 import { McpRouteUtils } from '@api/utils/mcp-route-utils';
+import { SessionOnlyRoute } from '@api/utils/session-only-route';
 import { OAuthIssuer } from '@api/controllers/oauth/oauth-issuer';
 import { IMcpRoutesContext } from '@api/routes/interfaces/mcp-routes-context.interface';
 
@@ -64,11 +65,8 @@ export class McpRouter {
     });
 
     const tokens = new McpTokenController(new McpTokenService(new McpTokenStore(context.db)), context.memberships);
-    // Keys are managed by a person in the console, never by a key: a key that could reach these routes
-    // could mint one wider than itself, or revoke the ones it should answer to.
-    const sessionOnly = (req: any, res: any, next: any) => (req.user?.isApiKey
-      ? res.status(403).json({ error: 'Tokens are managed from the console.' }) : next());
-    const adminOnly = [context.auth.guard(['admin']), sessionOnly];
+    // Keys are managed by a person in the console, never by a key.
+    const adminOnly = [context.auth.guard(['admin']), SessionOnlyRoute.guard];
     router.get(`${McpRouteUtils.BASE_PATH}/tokens`, adminOnly, (req, res) => tokens.listTokens(req, res));
     router.post(`${McpRouteUtils.BASE_PATH}/tokens`, adminOnly, (req, res) => tokens.createToken(req, res));
     router.delete(`${McpRouteUtils.BASE_PATH}/tokens/:tokenId`, adminOnly, (req, res) => tokens.revokeToken(req, res));

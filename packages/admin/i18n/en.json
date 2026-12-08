@@ -5368,6 +5368,9 @@
       "item1": "The app gets a key for this site only, limited to what is listed here.",
       "item2": "It acts with your permissions and never sees your password or your session.",
       "item3": "You can disconnect it at any time in {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Only an administrator can connect apps",
+    "adminOnlyBody": "{{account}} does not administer this site, so it cannot give an app access to it.",
+    "otherAccount": "Sign in with another account"
   }
 }

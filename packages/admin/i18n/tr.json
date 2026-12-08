@@ -5368,6 +5368,9 @@
       "item1": "Uygulama yalnızca bu site için, burada listelenenlerle sınırlı bir anahtar alır.",
       "item2": "Sizin yetkilerinizle çalışır ve parolanızı ya da oturumunuzu asla görmez.",
       "item3": "Bağlantısını istediğiniz zaman {{place}} bölümünden kesebilirsiniz."
-    }
+    },
+    "adminOnlyTitle": "Uygulamaları yalnızca bir yönetici bağlayabilir",
+    "adminOnlyBody": "{{account}} bu siteyi yönetmiyor, bu yüzden bir uygulamaya erişim veremez.",
+    "otherAccount": "Başka bir hesapla giriş yap"
   }
 }

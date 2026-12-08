@@ -5368,6 +5368,9 @@
       "item1": "Rakendus saab võtme ainult sellele saidile, piiratuna siin loetletuga.",
       "item2": "See tegutseb sinu õigustega ega näe kunagi sinu parooli ega seanssi.",
       "item3": "Saad selle igal ajal lahti ühendada jaotises {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Rakendusi saab ühendada ainult administraator",
+    "adminOnlyBody": "{{account}} ei halda seda saiti ega saa seetõttu rakendusele sellele juurdepääsu anda.",
+    "otherAccount": "Logi sisse teise kontoga"
   }
 }

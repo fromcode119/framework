@@ -68,13 +68,15 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     const jti = randomUUID();
     // Both flags ride on the user so the admin knows, before any page renders, whether this account
     // may act on the PLATFORM (install code, delete a plugin, switch the theme) or only on its site.
-    // On a single-tenant deployment every admin is the platform, exactly as before tenancy existed.
+    // On a single-tenant deployment every ADMIN is the platform, exactly as before tenancy existed — an
+    // admin, not every account: a customer marked so was let through the console's door.
     const multiTenant = TenantMode.isEnabled();
     const memberships = new TenantMembershipService(this.db);
-    const platformAdmin = multiTenant ? await memberships.isPlatformAdminAccount(String(user.id)) : true;
+    const singleSiteAdmin = roles.includes('admin');
+    const platformAdmin = multiTenant ? await memberships.isPlatformAdminAccount(String(user.id)) : singleSiteAdmin;
     // Whether this account administers ANY site — what the admin's own door checks. Without it a site
     // administrator whose global role is `customer` is turned away before it can pick a site.
-    const siteAdmin = multiTenant ? await memberships.administersAnyTenant(String(user.id)) : true;
+    const siteAdmin = multiTenant ? await memberships.administersAnyTenant(String(user.id)) : singleSiteAdmin;
     const userResponse = {
       id: String(user.id),
       email: this.normalizeEmail(user.email),

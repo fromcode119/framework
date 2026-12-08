@@ -5368,6 +5368,9 @@
       "item1": "Aplikacija dobi ključ samo za to spletno mesto, omejen na tukaj navedeno.",
       "item2": "Deluje z vašimi pravicami in nikoli ne vidi vašega gesla ali seje.",
       "item3": "Kadar koli jo lahko odklopite v {{place}}."
-    }
+    },
+    "adminOnlyTitle": "Aplikacije lahko poveže samo skrbnik",
+    "adminOnlyBody": "{{account}} ne upravlja tega spletnega mesta, zato aplikaciji ne more dati dostopa.",
+    "otherAccount": "Prijava z drugim računom"
   }
 }

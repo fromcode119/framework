@@ -5368,6 +5368,9 @@
       "item1": "L-app tieħu ċavetta għal dan is-sit biss, limitata għal dak elenkat hawn.",
       "item2": "Taġixxi bil-permessi tiegħek u qatt ma tara l-password jew is-sessjoni tiegħek.",
       "item3": "Tista’ tiskonnettjaha f’kull ħin f’{{place}}."
-    }
+    },
+    "adminOnlyTitle": "Amministratur biss jista’ jgħaqqad applikazzjonijiet",
+    "adminOnlyBody": "{{account}} ma jamministrax dan is-sit, għalhekk ma jistax jagħti aċċess lil applikazzjoni.",
+    "otherAccount": "Idħol b’kont ieħor"
   }
 }
