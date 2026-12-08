@@ -88,7 +88,10 @@ export class CSRFMiddleware extends BaseMiddleware {
     // 4b. Skip for the MCP surface. Those routes accept API tokens ONLY (`requireApiToken` rejects
     // session cookies), so there is no cookie-borne authority for a cross-site post to ride on. Left
     // in, a machine client that forgot its key was told "Invalid CSRF token" instead of 401.
-    if (McpRouteUtils.isMcpPath(req.path)) {
+    // `isMount` as well: the hosted transport is the bare `/api/mcp`, which `isMcpPath` (looking for
+    // `/mcp/`) missed — a key-less client was told "Invalid CSRF token" instead of the 401 whose
+    // `WWW-Authenticate` points it at this site's sign-in.
+    if (McpRouteUtils.isMcpPath(req.path) || McpRouteUtils.isMount(req.path)) {
         return next();
     }
 
