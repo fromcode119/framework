@@ -1,4 +1,5 @@
-import { ApplicationUrlUtils, InternalServiceAuth } from '@fromcode119/core/client';
+import { ApplicationUrlUtils } from '@fromcode119/core/client';
+import { InternalServiceGate } from '@fromcode119/core/security/internal-service-gate';
 import { ProgramNativeStatus } from '@/lib/ssr/program/program-native-status';
 
 /**
@@ -12,9 +13,8 @@ import { ProgramNativeStatus } from '@/lib/ssr/program/program-native-status';
  */
 export class InternalNativeStatusRoute {
   static async GET(request: Request): Promise<Response> {
-    if (!InternalServiceAuth.authorize(request.headers.get(InternalServiceAuth.HEADER))) {
-      return Response.json({ app: ApplicationUrlUtils.FRONTEND_APP, reason: 'Not authorized.' }, { status: 403 });
-    }
+    const refusal = InternalServiceGate.refusal(request, ApplicationUrlUtils.FRONTEND_APP);
+    if (refusal) return refusal;
     const siteId = new URL(request.url).searchParams.get('site') ?? '';
     return Response.json({
       app: ApplicationUrlUtils.FRONTEND_APP,
