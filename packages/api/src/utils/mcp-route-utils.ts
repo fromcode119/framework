@@ -1,3 +1,4 @@
+import { ApiVersionUtils } from '@fromcode119/core';
 import { McpWirePaths } from '@fromcode119/mcp';
 
 /**
@@ -9,23 +10,24 @@ import { McpWirePaths } from '@fromcode119/mcp';
 export class McpRouteUtils {
   static readonly BASE_PATH = McpWirePaths.BASE;
 
-  /**
-   * MCP routes are token-only and stateless: `AuthManager.requireApiToken()` rejects session cookies,
-   * so there is no cookie-borne authority for a cross-site form post to ride on — the condition CSRF
-   * protection exists to defend. Without this exemption a caller that simply forgot its key gets
-   * "Invalid CSRF token" instead of a 401, sending a machine client after the wrong problem.
-   */
   /** `GET /mcp/sites` — the one token route an all-sites token may call before naming a site. */
   static isSitesPath(pathname: string): boolean {
     const path = String(pathname || '').replace(/\/+$/, '');
     return path === McpWirePaths.SITES || path.endsWith(McpWirePaths.SITES);
   }
 
-  static isMcpPath(pathname: string): boolean {
-    const path = String(pathname || '');
-    if (!path) return false;
-    return path === McpRouteUtils.BASE_PATH
-      || path.startsWith(`${McpRouteUtils.BASE_PATH}/`)
-      || path.includes(`${McpRouteUtils.BASE_PATH}/`);
+  /**
+   * The routes that accept an API key and nothing else — the hosted transport, tool listing, tool calls
+   * and the site list — at their REAL mount, `/api[/vN]`, and no other path. Decisions that grant
+   * something hang on this exact list: an app key's reach, reading a bearer as a key, the CSRF
+   * exemption. The token-management routes under the same `/mcp` prefix are session-only admin routes
+   * and are deliberately NOT here: a key must not mint keys, and a browser post to them needs CSRF.
+   */
+  static isTokenRoute(pathname: string): boolean {
+    const base = ApiVersionUtils.API_BASE_PATH;
+    const raw = String(pathname || '').replace(/\/+$/, '');
+    if (!raw.startsWith(`${base}/`)) return false;
+    const path = raw.slice(base.length).replace(/^\/v\d+(?=\/)/, '');
+    return [McpWirePaths.BASE, McpWirePaths.TOOLS, McpWirePaths.TOOLS_CALL, McpWirePaths.SITES].includes(path);
   }
 }

@@ -14,6 +14,7 @@ import { Loader } from '@/components/ui/view/loader.client';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { McpTokenCreateForm } from '@/app/settings/integrations/mcp/components/view/mcp-token-create-form.client';
 import { McpTokensTable } from '@/app/settings/integrations/mcp/components/view/mcp-tokens-table.client';
+import { McpConnectedAppsTable } from '@/app/settings/integrations/mcp/components/view/mcp-connected-apps-table.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
@@ -126,10 +127,27 @@ export class McpTokensPanel extends AdminComponent {
 
   private renderTokens(): ReactNode {
     return (
-      <ListShell title={AdminI18n.t('settings.integrations.existingTokens')} count={this.tokens.length}
+      <ListShell title={AdminI18n.t('settings.integrations.existingTokens')} count={this.handMade.length}
         subtitle={this.multiTenant && !this.platformAdmin ? AdminI18n.t('settings.integrations.tokensForThisSiteRevoking') : AdminI18n.t('settings.integrations.everyTokenIssuedForThis')}
         actions={<Button variant={ButtonVariant.PRIMARY} icon={<FrameworkIcons.Plus size={15} />} onClick={() => { this.creating = true; }}>{AdminI18n.t('settings.integrations.createToken')}</Button>}>
-        <McpTokensTable tokens={this.tokens} multiTenant={this.multiTenant} onRevoke={(token: IMcpToken) => { this.revokeCandidate = token; }} />
+        <McpTokensTable tokens={this.handMade} multiTenant={this.multiTenant} onRevoke={(token: IMcpToken) => { this.revokeCandidate = token; }} />
+      </ListShell>
+    );
+  }
+
+  /** Keys made here by hand; an app's key is listed under Connected apps instead, never twice. */
+  private get handMade(): IMcpToken[] {
+    return this.tokens.filter((token) => !token.client);
+  }
+
+  private get connectedApps(): IMcpToken[] {
+    return this.tokens.filter((token) => token.client);
+  }
+
+  private renderConnectedApps(): ReactNode {
+    return (
+      <ListShell title={AdminI18n.t('settings.integrations.connectedApps')} count={this.connectedApps.length} subtitle={AdminI18n.t('settings.integrations.connectedAppsSubtitle')}>
+        <McpConnectedAppsTable apps={this.connectedApps} multiTenant={this.multiTenant} onDisconnect={(app: IMcpToken) => { this.revokeCandidate = app; }} />
       </ListShell>
     );
   }
@@ -151,14 +169,17 @@ export class McpTokensPanel extends AdminComponent {
           onCreated={(rawKey: string) => this.created(rawKey)}
         />
         {this.renderTokens()}
+        {this.renderConnectedApps()}
 
         <ConfirmDialog
           isOpen={!!this.revokeCandidate}
           onClose={() => { this.revokeCandidate = null; }}
           onConfirm={() => this.revokeToken()}
-          title={AdminI18n.t('settings.integrations.revokeThisToken')}
-          description={AdminI18n.t('settings.integrations.stopsWorkingImmediatelyAndAny', { label: this.revokeCandidate?.label || '' })}
-          confirmLabel={AdminI18n.t('settings.integrations.revoke')}
+          title={AdminI18n.t(this.revokeCandidate?.client ? 'settings.integrations.disconnectThisApp' : 'settings.integrations.revokeThisToken')}
+          description={this.revokeCandidate?.client
+            ? AdminI18n.t('settings.integrations.disconnectAppDescription', { app: this.revokeCandidate.client.name })
+            : AdminI18n.t('settings.integrations.stopsWorkingImmediatelyAndAny', { label: this.revokeCandidate?.label || '' })}
+          confirmLabel={AdminI18n.t(this.revokeCandidate?.client ? 'settings.integrations.disconnect' : 'settings.integrations.revoke')}
           variant={ButtonVariant.DANGER}
         />
       </>

@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Tilkoblede apper",
+      "connectedAppsSubtitle": "Apper noen har tillatt på samtykkesiden. Frakobling avslutter tilgangen deres umiddelbart.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "ikke bekreftet",
+      "connectedAppAccess": "Tilgang",
+      "connectedAppApproved": "Tillatt",
+      "noConnectedApps": "Ingen tilkoblede apper.",
+      "disconnect": "Koble fra",
+      "disconnectThisApp": "Koble fra denne appen?",
+      "disconnectAppDescription": "«{{app}}» mister tilgangen umiddelbart. Den må spørre på nytt for å komme tilbake."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Forespørselen om lokaliseringsinnstillinger mislyktes.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Så snart de åpner et nettsted",
     "recognitionOnSignIn": "Når de åpner påloggingssiden",
     "signInNeedsTwo": "Felles pålogging starter når to publiserte nettsteder er i kretsen."
+  },
+  "oauth": {
+    "title": "{{app}} ber om tilgang til {{site}}",
+    "signedInAs": "Logget inn som {{account}}",
+    "thisSite": "dette nettstedet",
+    "unverified": "«{{app}}» er navnet appen har gitt seg selv; det er ikke bekreftet. Tillat bare hvis du selv startet dette fra appen.",
+    "willBeAbleTo": "Den vil kunne bruke:",
+    "scopeExtension": "{{extension}} – alt den tilbyr",
+    "scopeArea": "{{area}} – alt i området",
+    "scopeTool": "Én handling: {{tool}}",
+    "returnsTo": "Du sendes tilbake til {{host}}.",
+    "allow": "Tillat",
+    "deny": "Avslå",
+    "allowed": "{{app}} er tilkoblet. Du kan gå tilbake til appen.",
+    "denied": "Tilgang ble avslått. Du kan gå tilbake til appen.",
+    "failed": "Forespørselen kunne ikke leses.",
+    "cannotTitle": "Denne forespørselen kan ikke brukes",
+    "help": {
+      "title": "Hva det betyr å tillate",
+      "item1": "Appen får en nøkkel bare for dette nettstedet, begrenset til det som står her.",
+      "item2": "Den handler med dine rettigheter og ser aldri passordet eller økten din.",
+      "item3": "Du kan koble den fra når som helst under {{place}}.",
+      "item3Own": "Du kan koble den fra når som helst i kontoen din på dette nettstedet, under Pålogging og sikkerhet."
+    },
+    "otherAccount": "Logg inn med en annen konto",
+    "scopePart": "{{area}} — {{usable}} av {{total}} handlinger, de kontoen din kan bruke",
+    "scopeNotYours": "{{area}} — ikke tilgjengelig for kontoen din",
+    "nothingYours": "{{account}} kan ikke bruke noe av det appen ber om, så det er ingenting å tillate."
   }
 }

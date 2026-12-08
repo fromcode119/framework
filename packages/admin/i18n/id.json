@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aplikasi terhubung",
+      "connectedAppsSubtitle": "Aplikasi yang diizinkan seseorang di halaman persetujuan. Memutuskan sambungan langsung menghentikan aksesnya.",
+      "connectedApp": "Aplikasi",
+      "connectedAppUnverified": "belum diverifikasi",
+      "connectedAppAccess": "Akses",
+      "connectedAppApproved": "Diizinkan",
+      "noConnectedApps": "Tidak ada aplikasi yang terhubung.",
+      "disconnect": "Putuskan",
+      "disconnectThisApp": "Putuskan aplikasi ini?",
+      "disconnectAppDescription": "“{{app}}” langsung kehilangan akses. Aplikasi harus meminta lagi untuk masuk kembali."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Permintaan pengaturan lokalisasi gagal.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Begitu mereka membuka situs",
     "recognitionOnSignIn": "Saat mereka membuka halaman masuk",
     "signInNeedsTwo": "Masuk bersama berlaku mulai dua situs yang terbit dalam lingkaran."
+  },
+  "oauth": {
+    "title": "{{app}} meminta akses ke {{site}}",
+    "signedInAs": "Masuk sebagai {{account}}",
+    "thisSite": "situs ini",
+    "unverified": "“{{app}}” adalah nama yang diberikan aplikasi untuk dirinya sendiri; nama ini belum diverifikasi. Izinkan hanya jika Anda memulainya dari aplikasi.",
+    "willBeAbleTo": "Aplikasi akan dapat menggunakan:",
+    "scopeExtension": "{{extension}} — semua yang ditawarkannya",
+    "scopeArea": "{{area}} — semua isinya",
+    "scopeTool": "Satu tindakan: {{tool}}",
+    "returnsTo": "Anda akan dikembalikan ke {{host}}.",
+    "allow": "Izinkan",
+    "deny": "Tolak",
+    "allowed": "{{app}} terhubung. Anda dapat kembali ke aplikasi.",
+    "denied": "Akses ditolak. Anda dapat kembali ke aplikasi.",
+    "failed": "Permintaan ini tidak dapat dibaca.",
+    "cannotTitle": "Permintaan ini tidak dapat digunakan",
+    "help": {
+      "title": "Arti mengizinkan",
+      "item1": "Aplikasi mendapat kunci hanya untuk situs ini, terbatas pada yang tercantum di sini.",
+      "item2": "Aplikasi bertindak dengan izin Anda dan tidak pernah melihat kata sandi atau sesi Anda.",
+      "item3": "Anda dapat memutuskannya kapan saja di {{place}}.",
+      "item3Own": "Anda dapat memutuskannya kapan saja di akun Anda di situs ini, pada Masuk & keamanan."
+    },
+    "otherAccount": "Masuk dengan akun lain",
+    "scopePart": "{{area}} — {{usable}} dari {{total}} tindakan, yang boleh digunakan akun Anda",
+    "scopeNotYours": "{{area}} — tidak tersedia untuk akun Anda",
+    "nothingYours": "{{account}} tidak dapat menggunakan apa pun yang diminta aplikasi ini, jadi tidak ada yang perlu diizinkan."
   }
 }

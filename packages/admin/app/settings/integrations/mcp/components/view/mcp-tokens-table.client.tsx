@@ -9,6 +9,8 @@ import { DataTable } from '@/components/ui/view/data-table.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { IMcpToken } from '@/app/settings/integrations/mcp/interfaces/mcp-token.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { AdminServices } from '@/lib/admin-services';
+import { DateService } from '@/lib/services/date-service';
 
 /**
  * The issued tokens, one row each. The SITE column is what tells an operator which site a key can
@@ -37,13 +39,17 @@ export class McpTokensTable extends AdminComponent {
     return <span className="fc-chip-row fc-chip-row--cell">{token.scopes.map((scope) => <Badge key={scope} variant={BadgeVariant.GRAY}>{scope}</Badge>)}</span>;
   }
 
+  private get dates(): DateService {
+    return AdminServices.getInstance().date;
+  }
+
   private get columns(): any[] {
     return [
       { header: AdminI18n.t('settings.integrations.label'), id: 'label', accessor: (token: IMcpToken) => <span className="fc-dt-strong">{token.label}</span> },
       ...(this.multiTenant ? [{ header: AdminI18n.t('settings.integrations.site'), id: 'site', accessor: (token: IMcpToken) => this.siteCell(token) }] : []),
       { header: AdminI18n.t('settings.integrations.scopes'), id: 'scopes', className: 'fc-dt-fill fc-dt-wrap', accessor: (token: IMcpToken) => this.scopesCell(token) },
-      { header: AdminI18n.t('settings.integrations.created'), id: 'created', accessor: (token: IMcpToken) => token.createdAt || '—' },
-      { header: AdminI18n.t('settings.integrations.lastUsed'), id: 'lastUsed', accessor: (token: IMcpToken) => token.lastUsedAt || AdminI18n.t('settings.integrations.never') },
+      { header: AdminI18n.t('settings.integrations.created'), id: 'created', accessor: (token: IMcpToken) => this.dates.formatDateTime(token.createdAt) || '—' },
+      { header: AdminI18n.t('settings.integrations.lastUsed'), id: 'lastUsed', accessor: (token: IMcpToken) => this.dates.formatDateTime(token.lastUsedAt) || AdminI18n.t('settings.integrations.never') },
     ];
   }
 

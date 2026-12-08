@@ -9,4 +9,8 @@ export interface IMcpToken {
   site: string | null;
   /** Issued before tokens recorded a site; bound to the site whose admin issued it. */
   legacy: boolean;
+  /** The outside app that got this key through the consent page; `null` for a key made by hand. */
+  client: { name: string; ref: string } | null;
+  /** Who made the key or allowed the app; resolved by the token list. */
+  account?: string | null;
 }

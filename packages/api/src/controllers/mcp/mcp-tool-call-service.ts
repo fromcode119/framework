@@ -43,7 +43,8 @@ export class McpToolCallService {
       return { ok: false, code: 403, error: `This token is not scoped for "${name}".` };
     }
 
-    const allowed = await this.permissions.hasPermission(Number(user?.id || 0), tool.permission);
+    // The key owner's roles on THIS site (applied by the auth gate), not their global ones.
+    const allowed = await this.permissions.hasPermissionForRoles(Array.isArray(user?.roles) ? user.roles : [], tool.permission);
     if (!allowed) {
       return { ok: false, code: 403, error: `Permission "${tool.permission}" is required for "${name}".` };
     }

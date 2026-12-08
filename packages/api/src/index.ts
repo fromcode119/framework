@@ -15,6 +15,7 @@ import { CacheFactory, CacheManager } from '@fromcode119/cache';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 import { ApiConfig } from '@api/config/api-config';
 import { CoreCollections } from '@api/collections/core';
+import { McpBearerKey } from '@api/server/mcp-bearer-key';
 import { CSRFMiddleware } from '@api/middlewares/csrf-middleware';
 import { XSSMiddleware } from '@api/middlewares/xss-middleware';
 import { ErrorResponseMiddleware } from '@api/middlewares/error-response-middleware';
@@ -173,9 +174,8 @@ export class APIServer {
     const formBodyLimit = process.env.API_FORM_BODY_LIMIT || jsonBodyLimit;
     this.app.use(express.json({ limit: jsonBodyLimit, verify: WebhookRouteUtils.keepRawBody }), WebhookRouteUtils.reportBodyParser());
     this.app.use(express.urlencoded({ extended: true, limit: formBodyLimit, verify: WebhookRouteUtils.keepRawBody }));
-    this.app.use(new XSSMiddleware().middleware());
-    this.app.use(cookieParser());
-    this.app.use(new CSRFMiddleware().middleware());
+    this.app.use(new XSSMiddleware().middleware(), cookieParser());
+    this.app.use(new CSRFMiddleware().middleware(), McpBearerKey.middleware()); // the bearer move runs before the site is resolved
 
     const apiConfig = ApiConfig.getInstance();
     // The limiter's buckets, budgets, window and bypass list all live in RateLimitMiddleware, which

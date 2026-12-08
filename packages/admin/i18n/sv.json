@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Anslutna appar",
+      "connectedAppsSubtitle": "Appar som någon har tillåtit på samtyckessidan. Frånkoppling avslutar deras åtkomst direkt.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "ej verifierad",
+      "connectedAppAccess": "Åtkomst",
+      "connectedAppApproved": "Tillåten",
+      "noConnectedApps": "Inga anslutna appar.",
+      "disconnect": "Koppla från",
+      "disconnectThisApp": "Koppla från den här appen?",
+      "disconnectAppDescription": "”{{app}}” förlorar åtkomsten direkt. Den måste fråga igen för att komma tillbaka."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Begäran om lokaliseringsinställningar misslyckades.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Så snart de öppnar en webbplats",
     "recognitionOnSignIn": "När de öppnar inloggningssidan",
     "signInNeedsTwo": "Gemensam inloggning startar med två publicerade webbplatser i kretsen."
+  },
+  "oauth": {
+    "title": "{{app}} begär åtkomst till {{site}}",
+    "signedInAs": "Inloggad som {{account}}",
+    "thisSite": "den här webbplatsen",
+    "unverified": "”{{app}}” är namnet som appen har gett sig själv; det är inte verifierat. Tillåt bara om du själv startade detta från appen.",
+    "willBeAbleTo": "Den kommer att kunna använda:",
+    "scopeExtension": "{{extension}} – allt den erbjuder",
+    "scopeArea": "{{area}} – allt i området",
+    "scopeTool": "En åtgärd: {{tool}}",
+    "returnsTo": "Du skickas tillbaka till {{host}}.",
+    "allow": "Tillåt",
+    "deny": "Neka",
+    "allowed": "{{app}} är ansluten. Du kan gå tillbaka till appen.",
+    "denied": "Åtkomsten nekades. Du kan gå tillbaka till appen.",
+    "failed": "Begäran kunde inte läsas.",
+    "cannotTitle": "Den här begäran kan inte användas",
+    "help": {
+      "title": "Vad det innebär att tillåta",
+      "item1": "Appen får en nyckel endast för den här webbplatsen, begränsad till det som listas här.",
+      "item2": "Den agerar med dina behörigheter och ser aldrig ditt lösenord eller din session.",
+      "item3": "Du kan koppla från den när som helst under {{place}}.",
+      "item3Own": "Du kan koppla från den när som helst i ditt konto på den här webbplatsen, under Inloggning och säkerhet."
+    },
+    "otherAccount": "Logga in med ett annat konto",
+    "scopePart": "{{area}} — {{usable}} av {{total}} åtgärder, de som ditt konto får använda",
+    "scopeNotYours": "{{area}} — inte tillgängligt för ditt konto",
+    "nothingYours": "{{account}} kan inte använda något av det appen begär, så det finns inget att tillåta."
   }
 }

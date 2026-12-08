@@ -6,6 +6,7 @@ import { CollectionScopeClient } from '@core/clients/collection-scope-client';
 import { SettingsScopeClient } from '@core/clients/settings-scope-client';
 import { SystemAuthClient } from '@core/clients/system-auth-client';
 import { SystemAuthSession } from '@core/clients/system-auth-session';
+import { OAuthPathConstants } from '@core/constants/oauth-path.constants';
 
 export class SdkClient {
   constructor(
@@ -58,6 +59,11 @@ export class SdkClient {
 
   getCollection(slug: string): CollectionScopeClient {
     return new CollectionScopeClient(this.requester, slug);
+  }
+
+  /** The signed-in person's own connected apps — the apps they allowed through the consent page. */
+  getConnectedApps(): ApiScopeClient {
+    return new ApiScopeClient(this.requester, ApiPathUtils.versioned(OAuthPathConstants.API.CONNECTIONS));
   }
 
   getSettings(): SettingsScopeClient {

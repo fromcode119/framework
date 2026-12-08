@@ -104,6 +104,9 @@ export class ServerAuthSetup {
           // Carried through so the MCP surface can narrow this token to a subset of tools. `undefined`
           // when the token predates scopes, which the matcher reads as "not narrowed".
           mcpScopes: record.scopes,
+          // A key an outside app got through the consent page is held to its scopes on the WHOLE api,
+          // as that page promised (`ScopedKeyRouteGate`); a key made by hand is not.
+          appScopes: record.client ? (record.scopes ?? []) : undefined,
         };
       } catch (error) {
         this.logger.error(`API key validation failed: ${error}`);

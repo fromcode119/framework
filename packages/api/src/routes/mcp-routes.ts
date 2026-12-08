@@ -10,6 +10,8 @@ import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { McpSitesController } from '@api/controllers/mcp/mcp-sites-controller';
 import { McpRouteUtils } from '@api/utils/mcp-route-utils';
+import { SessionOnlyRoute } from '@api/utils/session-only-route';
+import { OAuthIssuer } from '@api/controllers/oauth/oauth-issuer';
 import { IMcpRoutesContext } from '@api/routes/interfaces/mcp-routes-context.interface';
 
 /**
@@ -34,6 +36,12 @@ export class McpRouter {
     const service = new McpToolCallService(context.registry, context.permissions, context.audit);
     const controller = new McpController(service);
 
+    // RFC 9728 §5.1: a refusal for want of a key tells the client where to learn how to get one, which
+    // is how an MCP client finds this site's authorization server without being configured for it.
+    router.use(McpRouteUtils.BASE_PATH, (req: any, res, next) => {
+      if (!req.user) res.setHeader('WWW-Authenticate', `Bearer resource_metadata="${OAuthIssuer.of(req).protectedResourceMetadata}"`);
+      next();
+    });
     router.get(`${McpRouteUtils.BASE_PATH}/tools`, context.auth.requireApiToken(), (req, res) => controller.listTools(req, res));
     router.post(`${McpRouteUtils.BASE_PATH}/tools/call`, context.auth.requireApiToken(), (req, res) => controller.callTool(req, res));
 
@@ -56,8 +64,12 @@ export class McpRouter {
       res.json({ tools: names.sort(), groups });
     });
 
-    const tokens = new McpTokenController(new McpTokenService(new McpTokenStore(context.db)), context.memberships);
-    const adminOnly = context.auth.guard(['admin']);
+    const tokens = new McpTokenController(new McpTokenService(new McpTokenStore(context.db)), context.memberships, async (ids) => {
+      const rows = await Promise.all(ids.map((id) => context.db.findOne('users', { id }).catch(() => null)));
+      return new Map(rows.filter(Boolean).map((row: any) => [Number(row.id), String(row.email || '')]));
+    });
+    // Keys are managed by a person in the console, never by a key.
+    const adminOnly = [context.auth.guard(['admin']), SessionOnlyRoute.guard];
     router.get(`${McpRouteUtils.BASE_PATH}/tokens`, adminOnly, (req, res) => tokens.listTokens(req, res));
     router.post(`${McpRouteUtils.BASE_PATH}/tokens`, adminOnly, (req, res) => tokens.createToken(req, res));
     router.delete(`${McpRouteUtils.BASE_PATH}/tokens/:tokenId`, adminOnly, (req, res) => tokens.revokeToken(req, res));

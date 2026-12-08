@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Prijungtos programos",
+      "connectedAppsSubtitle": "Programos, kurioms kas nors leido sutikimo puslapyje. Atjungus jų prieiga baigiasi iškart.",
+      "connectedApp": "Programa",
+      "connectedAppUnverified": "nepatikrinta",
+      "connectedAppAccess": "Prieiga",
+      "connectedAppApproved": "Leista",
+      "noConnectedApps": "Prijungtų programų nėra.",
+      "disconnect": "Atjungti",
+      "disconnectThisApp": "Atjungti šią programą?",
+      "disconnectAppDescription": "„{{app}}“ iškart netenka prieigos. Norėdama grįžti, ji turės paprašyti iš naujo."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Lokalizacijos nustatymų užklausa nepavyko.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Vos atidarius svetainę",
     "recognitionOnSignIn": "Atidarius prisijungimo puslapį",
     "signInNeedsTwo": "Bendras prisijungimas veikia, kai rate yra dvi paskelbtos svetainės."
+  },
+  "oauth": {
+    "title": "{{app}} prašo prieigos prie {{site}}",
+    "signedInAs": "Prisijungta kaip {{account}}",
+    "thisSite": "ši svetainė",
+    "unverified": "„{{app}}“ – pavadinimas, kurį programa sau suteikė pati; jis nepatikrintas. Leiskite tik tada, jei tai pradėjote programoje.",
+    "willBeAbleTo": "Galės naudoti:",
+    "scopeExtension": "{{extension}} – viską, ką siūlo",
+    "scopeArea": "{{area}} – viską, kas joje yra",
+    "scopeTool": "Vienas veiksmas: {{tool}}",
+    "returnsTo": "Būsite grąžinti į {{host}}.",
+    "allow": "Leisti",
+    "deny": "Atmesti",
+    "allowed": "{{app}} prijungta. Galite grįžti į programą.",
+    "denied": "Prieiga atmesta. Galite grįžti į programą.",
+    "failed": "Užklausos nepavyko perskaityti.",
+    "cannotTitle": "Šios užklausos negalima naudoti",
+    "help": {
+      "title": "Ką reiškia leisti",
+      "item1": "Programa gauna raktą tik šiai svetainei, apribotą tuo, kas čia išvardyta.",
+      "item2": "Ji veikia jūsų teisėmis ir niekada nemato jūsų slaptažodžio ar seanso.",
+      "item3": "Ją bet kada galite atjungti skiltyje {{place}}.",
+      "item3Own": "Bet kada galite ją atjungti savo paskyroje šioje svetainėje, skiltyje Prisijungimas ir sauga."
+    },
+    "otherAccount": "Prisijungti kita paskyra",
+    "scopePart": "{{area}} — {{usable}} iš {{total}} veiksmų, kuriuos gali naudoti jūsų paskyra",
+    "scopeNotYours": "{{area}} — jūsų paskyrai nepasiekiama",
+    "nothingYours": "{{account}} negali naudoti nieko, ko prašo ši programa, todėl nėra ką leisti."
   }
 }

@@ -24,7 +24,7 @@ const res = () => {
   return r;
 };
 
-const permissive = { hasPermission: async (_u: number, _p: string) => true };
+const permissive = { hasPermissionForRoles: async (_r: string[], _p: string) => true };
 
 describe('McpController.listTools', () => {
   it('hides a tool the token is not scoped for', async () => {
@@ -67,7 +67,7 @@ describe('McpController.callTool', () => {
   });
 
   it('403s when the role fails the tool permission even if the scope matches', async () => {
-    const denying = { hasPermission: async (_u: number, _p: string) => false };
+    const denying = { hasPermissionForRoles: async (_r: string[], _p: string) => false };
     const c = new McpController(new McpToolCallService(buildRegistry(), denying, { record: vi.fn() }));
     const r = res();
     await c.callTool({ user: { id: '1', roles: ['viewer'], mcpScopes: ['content.*'] }, body: { tool: 'content.list', input: { collection: 'pages' } } } as any, r);

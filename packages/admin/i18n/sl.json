@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Povezane aplikacije",
+      "connectedAppsSubtitle": "Aplikacije, ki jih je nekdo dovolil na strani za soglasje. Odklop takoj konča njihov dostop.",
+      "connectedApp": "Aplikacija",
+      "connectedAppUnverified": "nepreverjena",
+      "connectedAppAccess": "Dostop",
+      "connectedAppApproved": "Dovoljeno",
+      "noConnectedApps": "Ni povezanih aplikacij.",
+      "disconnect": "Odklopi",
+      "disconnectThisApp": "Odklopim to aplikacijo?",
+      "disconnectAppDescription": "»{{app}}« takoj izgubi dostop. Za vrnitev mora znova zaprositi."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Zahteva za nastavitve lokalizacije ni uspela.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Takoj ko odprejo spletno mesto",
     "recognitionOnSignIn": "Ko odprejo prijavno stran",
     "signInNeedsTwo": "Skupna prijava začne delovati z dvema objavljenima mestoma v krogu."
+  },
+  "oauth": {
+    "title": "{{app}} želi dostop do {{site}}",
+    "signedInAs": "Prijavljeni kot {{account}}",
+    "thisSite": "to spletno mesto",
+    "unverified": "»{{app}}« je ime, ki si ga aplikacija daje sama; ni bilo preverjeno. Dovolite le, če ste to začeli v aplikaciji.",
+    "willBeAbleTo": "Lahko bo uporabljala:",
+    "scopeExtension": "{{extension}} – vse, kar ponuja",
+    "scopeArea": "{{area}} – vse v tem področju",
+    "scopeTool": "Eno dejanje: {{tool}}",
+    "returnsTo": "Vrnjeni boste na {{host}}.",
+    "allow": "Dovoli",
+    "deny": "Zavrni",
+    "allowed": "{{app}} je povezana. Lahko se vrnete v aplikacijo.",
+    "denied": "Dostop je bil zavrnjen. Lahko se vrnete v aplikacijo.",
+    "failed": "Te zahteve ni bilo mogoče prebrati.",
+    "cannotTitle": "Te zahteve ni mogoče uporabiti",
+    "help": {
+      "title": "Kaj pomeni dovoliti",
+      "item1": "Aplikacija dobi ključ samo za to spletno mesto, omejen na tukaj navedeno.",
+      "item2": "Deluje z vašimi pravicami in nikoli ne vidi vašega gesla ali seje.",
+      "item3": "Kadar koli jo lahko odklopite v {{place}}.",
+      "item3Own": "Kadar koli jo lahko odklopite v svojem računu na tem spletnem mestu, pod Prijava in varnost."
+    },
+    "otherAccount": "Prijava z drugim računom",
+    "scopePart": "{{area}} — {{usable}} od {{total}} dejanj, tista, ki jih vaš račun sme uporabljati",
+    "scopeNotYours": "{{area}} — ni na voljo za vaš račun",
+    "nothingYours": "{{account}} ne more uporabljati ničesar, kar aplikacija zahteva, zato ni ničesar za dovoliti."
   }
 }

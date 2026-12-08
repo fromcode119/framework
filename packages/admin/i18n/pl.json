@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Połączone aplikacje",
+      "connectedAppsSubtitle": "Aplikacje, na które ktoś zezwolił na stronie zgody. Odłączenie natychmiast kończy ich dostęp.",
+      "connectedApp": "Aplikacja",
+      "connectedAppUnverified": "niezweryfikowana",
+      "connectedAppAccess": "Dostęp",
+      "connectedAppApproved": "Zezwolono",
+      "noConnectedApps": "Brak połączonych aplikacji.",
+      "disconnect": "Odłącz",
+      "disconnectThisApp": "Odłączyć tę aplikację?",
+      "disconnectAppDescription": "„{{app}}” natychmiast traci dostęp. Musi poprosić ponownie, aby wrócić."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Żądanie ustawień lokalizacji nie powiodło się.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Od razu po otwarciu witryny",
     "recognitionOnSignIn": "Po otwarciu strony logowania",
     "signInNeedsTwo": "Wspólne logowanie działa od dwóch opublikowanych witryn w kręgu."
+  },
+  "oauth": {
+    "title": "{{app}} prosi o dostęp do {{site}}",
+    "signedInAs": "Zalogowano jako {{account}}",
+    "thisSite": "ta witryna",
+    "unverified": "„{{app}}” to nazwa, którą aplikacja nadaje sobie sama; nie została zweryfikowana. Zezwól tylko, jeśli rozpocząłeś to w aplikacji.",
+    "willBeAbleTo": "Będzie mogła używać:",
+    "scopeExtension": "{{extension}} — wszystko, co oferuje",
+    "scopeArea": "{{area}} — wszystko w tym obszarze",
+    "scopeTool": "Jedna czynność: {{tool}}",
+    "returnsTo": "Wrócisz do {{host}}.",
+    "allow": "Zezwól",
+    "deny": "Odmów",
+    "allowed": "{{app}} jest połączona. Możesz wrócić do aplikacji.",
+    "denied": "Odmówiono dostępu. Możesz wrócić do aplikacji.",
+    "failed": "Nie udało się odczytać tego żądania.",
+    "cannotTitle": "Tego żądania nie można użyć",
+    "help": {
+      "title": "Co oznacza zezwolenie",
+      "item1": "Aplikacja dostaje klucz tylko do tej witryny, ograniczony do tego, co tu wymieniono.",
+      "item2": "Działa z Twoimi uprawnieniami i nigdy nie widzi Twojego hasła ani sesji.",
+      "item3": "Możesz ją odłączyć w dowolnej chwili w {{place}}.",
+      "item3Own": "Możesz ją odłączyć w każdej chwili na swoim koncie w tej witrynie, w sekcji Logowanie i bezpieczeństwo."
+    },
+    "otherAccount": "Zaloguj się innym kontem",
+    "scopePart": "{{area}} — {{usable}} z {{total}} działań, tych, których może używać Twoje konto",
+    "scopeNotYours": "{{area}} — niedostępne dla Twojego konta",
+    "nothingYours": "{{account}} nie może używać niczego, o co prosi ta aplikacja, więc nie ma czego zezwolić."
   }
 }

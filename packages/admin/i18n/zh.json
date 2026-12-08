@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "已连接的应用",
+      "connectedAppsSubtitle": "有人在授权页面上允许的应用。断开连接会立即终止其访问。",
+      "connectedApp": "应用",
+      "connectedAppUnverified": "未验证",
+      "connectedAppAccess": "访问权限",
+      "connectedAppApproved": "允许时间",
+      "noConnectedApps": "没有已连接的应用。",
+      "disconnect": "断开连接",
+      "disconnectThisApp": "断开此应用？",
+      "disconnectAppDescription": "“{{app}}”将立即失去访问权限。它必须重新请求才能再次进入。"
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "本地化设置请求失败。",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "打开站点时立即识别",
     "recognitionOnSignIn": "打开登录页面时识别",
     "signInNeedsTwo": "圈子内有两个已发布站点后，统一登录才会生效。"
+  },
+  "oauth": {
+    "title": "{{app}} 请求访问 {{site}}",
+    "signedInAs": "已以 {{account}} 身份登录",
+    "thisSite": "此站点",
+    "unverified": "“{{app}}”是该应用自己起的名字，尚未经过验证。仅当你是从该应用发起此操作时才允许。",
+    "willBeAbleTo": "它将可以使用：",
+    "scopeExtension": "{{extension}} — 其提供的全部内容",
+    "scopeArea": "{{area}} — 其中的全部内容",
+    "scopeTool": "一项操作：{{tool}}",
+    "returnsTo": "你将被送回 {{host}}。",
+    "allow": "允许",
+    "deny": "拒绝",
+    "allowed": "{{app}} 已连接。你可以返回该应用。",
+    "denied": "已拒绝访问。你可以返回该应用。",
+    "failed": "无法读取此请求。",
+    "cannotTitle": "此请求无法使用",
+    "help": {
+      "title": "允许意味着什么",
+      "item1": "该应用只获得此站点的密钥，且仅限于此处列出的内容。",
+      "item2": "它以你的权限操作，永远看不到你的密码或会话。",
+      "item3": "你可以随时在 {{place}} 中断开它。",
+      "item3Own": "您可以随时在本网站的账号中，于“登录与安全”下断开连接。"
+    },
+    "otherAccount": "使用其他账号登录",
+    "scopePart": "{{area}} — {{total}} 项操作中的 {{usable}} 项，即您的账号可用的部分",
+    "scopeNotYours": "{{area}} — 您的账号无法使用",
+    "nothingYours": "{{account}} 无法使用此应用请求的任何内容，因此没有可允许的内容。"
   }
 }

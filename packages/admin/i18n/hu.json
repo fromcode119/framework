@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Csatlakoztatott alkalmazások",
+      "connectedAppsSubtitle": "Alkalmazások, amelyeket valaki engedélyezett a hozzájárulási oldalon. A leválasztás azonnal megszünteti a hozzáférésüket.",
+      "connectedApp": "Alkalmazás",
+      "connectedAppUnverified": "nem ellenőrzött",
+      "connectedAppAccess": "Hozzáférés",
+      "connectedAppApproved": "Engedélyezve",
+      "noConnectedApps": "Nincs csatlakoztatott alkalmazás.",
+      "disconnect": "Leválasztás",
+      "disconnectThisApp": "Leválasztja ezt az alkalmazást?",
+      "disconnectAppDescription": "„{{app}}” azonnal elveszíti a hozzáférést. Újra kérnie kell, hogy visszajusson."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "A honosítási beállítások lekérése sikertelen.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Amint megnyitnak egy webhelyet",
     "recognitionOnSignIn": "Amikor megnyitják a bejelentkezési oldalt",
     "signInNeedsTwo": "A közös bejelentkezés a körben lévő két közzétett webhellyel indul."
+  },
+  "oauth": {
+    "title": "{{app}} hozzáférést kér ehhez: {{site}}",
+    "signedInAs": "Bejelentkezve mint {{account}}",
+    "thisSite": "ez a webhely",
+    "unverified": "„{{app}}” az a név, amelyet az alkalmazás magának ad; nincs ellenőrizve. Csak akkor engedélyezze, ha ezt Ön indította az alkalmazásból.",
+    "willBeAbleTo": "Ezeket használhatja:",
+    "scopeExtension": "{{extension}} – minden, amit kínál",
+    "scopeArea": "{{area}} – minden, ami benne van",
+    "scopeTool": "Egy művelet: {{tool}}",
+    "returnsTo": "Visszairányítjuk ide: {{host}}.",
+    "allow": "Engedélyezés",
+    "deny": "Elutasítás",
+    "allowed": "{{app}} csatlakoztatva. Visszatérhet az alkalmazásba.",
+    "denied": "A hozzáférés elutasítva. Visszatérhet az alkalmazásba.",
+    "failed": "A kérés nem olvasható.",
+    "cannotTitle": "Ez a kérés nem használható",
+    "help": {
+      "title": "Mit jelent az engedélyezés",
+      "item1": "Az alkalmazás csak ehhez a webhelyhez kap kulcsot, az itt felsoroltakra korlátozva.",
+      "item2": "Az Ön jogosultságaival jár el, és soha nem látja a jelszavát vagy a munkamenetét.",
+      "item3": "Bármikor leválaszthatja itt: {{place}}.",
+      "item3Own": "Bármikor leválaszthatja a fiókjában ezen az oldalon, a Bejelentkezés és biztonság részben."
+    },
+    "otherAccount": "Bejelentkezés másik fiókkal",
+    "scopePart": "{{area}} — {{total}} műveletből {{usable}}, amelyeket a fiókja használhat",
+    "scopeNotYours": "{{area}} — a fiókja számára nem elérhető",
+    "nothingYours": "{{account}} semmit sem használhat abból, amit az alkalmazás kér, így nincs mit engedélyezni."
   }
 }

@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Applications connectées",
+      "connectedAppsSubtitle": "Applications autorisées par quelqu’un sur la page de consentement. La déconnexion met fin à leur accès immédiatement.",
+      "connectedApp": "Application",
+      "connectedAppUnverified": "non vérifiée",
+      "connectedAppAccess": "Accès",
+      "connectedAppApproved": "Autorisée le",
+      "noConnectedApps": "Aucune application connectée.",
+      "disconnect": "Déconnecter",
+      "disconnectThisApp": "Déconnecter cette application ?",
+      "disconnectAppDescription": "« {{app}} » perd l’accès immédiatement. Elle devra redemander pour revenir."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "La requête des paramètres de localisation a échoué.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Dès qu’ils ouvrent un site",
     "recognitionOnSignIn": "Quand ils ouvrent la page de connexion",
     "signInNeedsTwo": "La connexion commune démarre avec deux sites publiés dans le cercle."
+  },
+  "oauth": {
+    "title": "{{app}} demande l’accès à {{site}}",
+    "signedInAs": "Connecté en tant que {{account}}",
+    "thisSite": "ce site",
+    "unverified": "« {{app}} » est le nom que l’application se donne ; il n’a pas été vérifié. N’autorisez que si vous avez lancé ceci depuis l’application.",
+    "willBeAbleTo": "Elle pourra utiliser :",
+    "scopeExtension": "{{extension}} — tout ce qu’elle propose",
+    "scopeArea": "{{area}} — tout son contenu",
+    "scopeTool": "Une action : {{tool}}",
+    "returnsTo": "Vous serez renvoyé vers {{host}}.",
+    "allow": "Autoriser",
+    "deny": "Refuser",
+    "allowed": "{{app}} est connectée. Vous pouvez revenir à l’application.",
+    "denied": "L’accès a été refusé. Vous pouvez revenir à l’application.",
+    "failed": "Cette demande n’a pas pu être lue.",
+    "cannotTitle": "Cette demande ne peut pas être utilisée",
+    "help": {
+      "title": "Ce qu’autoriser signifie",
+      "item1": "L’application reçoit une clé pour ce site uniquement, limitée à ce qui est listé ici.",
+      "item2": "Elle agit avec vos droits et ne voit jamais votre mot de passe ni votre session.",
+      "item3": "Vous pouvez la déconnecter à tout moment dans {{place}}.",
+      "item3Own": "Vous pouvez la déconnecter à tout moment depuis votre compte sur ce site, dans Connexion et sécurité."
+    },
+    "otherAccount": "Se connecter avec un autre compte",
+    "scopePart": "{{area}} — {{usable}} actions sur {{total}}, celles que votre compte peut utiliser",
+    "scopeNotYours": "{{area}} — non disponible pour votre compte",
+    "nothingYours": "{{account}} ne peut rien utiliser de ce que demande cette application : il n’y a donc rien à autoriser."
   }
 }

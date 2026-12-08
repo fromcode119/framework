@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Aplicações ligadas",
+      "connectedAppsSubtitle": "Aplicações que alguém permitiu na página de consentimento. Desligar termina o acesso de imediato.",
+      "connectedApp": "Aplicação",
+      "connectedAppUnverified": "não verificada",
+      "connectedAppAccess": "Acesso",
+      "connectedAppApproved": "Permitida",
+      "noConnectedApps": "Nenhuma aplicação ligada.",
+      "disconnect": "Desligar",
+      "disconnectThisApp": "Desligar esta aplicação?",
+      "disconnectAppDescription": "“{{app}}” perde o acesso de imediato. Terá de pedir novamente para voltar a entrar."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "O pedido das definições de localização falhou.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Assim que abrem um site",
     "recognitionOnSignIn": "Quando abrem a página de início de sessão",
     "signInNeedsTwo": "O início de sessão partilhado começa com dois sites publicados no círculo."
+  },
+  "oauth": {
+    "title": "{{app}} quer acesso a {{site}}",
+    "signedInAs": "Sessão iniciada como {{account}}",
+    "thisSite": "este site",
+    "unverified": "“{{app}}” é o nome que a aplicação dá a si própria; não foi verificado. Permita apenas se iniciou isto a partir da aplicação.",
+    "willBeAbleTo": "Poderá usar:",
+    "scopeExtension": "{{extension}} — tudo o que oferece",
+    "scopeArea": "{{area}} — tudo o que contém",
+    "scopeTool": "Uma ação: {{tool}}",
+    "returnsTo": "Será enviado de volta para {{host}}.",
+    "allow": "Permitir",
+    "deny": "Recusar",
+    "allowed": "{{app}} está ligada. Pode voltar à aplicação.",
+    "denied": "O acesso foi recusado. Pode voltar à aplicação.",
+    "failed": "Não foi possível ler este pedido.",
+    "cannotTitle": "Este pedido não pode ser usado",
+    "help": {
+      "title": "O que significa permitir",
+      "item1": "A aplicação recebe uma chave apenas para este site, limitada ao que está listado aqui.",
+      "item2": "Atua com as suas permissões e nunca vê a sua palavra-passe nem a sua sessão.",
+      "item3": "Pode desligá-la a qualquer momento em {{place}}.",
+      "item3Own": "Pode desligá-la a qualquer momento na sua conta neste site, em Início de sessão e segurança."
+    },
+    "otherAccount": "Entrar com outra conta",
+    "scopePart": "{{area}} — {{usable}} de {{total}} ações, as que a sua conta pode usar",
+    "scopeNotYours": "{{area}} — indisponível para a sua conta",
+    "nothingYours": "{{account}} não pode usar nada do que esta aplicação pede, por isso não há nada a permitir."
   }
 }

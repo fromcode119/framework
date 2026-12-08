@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Savienotās lietotnes",
+      "connectedAppsSubtitle": "Lietotnes, kurām kāds atļāvis piekļuvi piekrišanas lapā. Atvienošana uzreiz izbeidz to piekļuvi.",
+      "connectedApp": "Lietotne",
+      "connectedAppUnverified": "nepārbaudīta",
+      "connectedAppAccess": "Piekļuve",
+      "connectedAppApproved": "Atļauta",
+      "noConnectedApps": "Nav savienotu lietotņu.",
+      "disconnect": "Atvienot",
+      "disconnectThisApp": "Vai atvienot šo lietotni?",
+      "disconnectAppDescription": "“{{app}}” uzreiz zaudē piekļuvi. Lai atgrieztos, tai jāpieprasa vēlreiz."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Lokalizācijas iestatījumu pieprasījums neizdevās.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Tiklīdz viņi atver vietni",
     "recognitionOnSignIn": "Kad viņi atver pierakstīšanās lapu",
     "signInNeedsTwo": "Kopīgā pierakstīšanās sākas, kad aplī ir divas publicētas vietnes."
+  },
+  "oauth": {
+    "title": "{{app}} pieprasa piekļuvi vietnei {{site}}",
+    "signedInAs": "Pieteicies kā {{account}}",
+    "thisSite": "šī vietne",
+    "unverified": "“{{app}}” ir nosaukums, ko lietotne devusi sev pati; tas nav pārbaudīts. Atļaujiet tikai tad, ja to sākāt lietotnē.",
+    "willBeAbleTo": "Tā varēs izmantot:",
+    "scopeExtension": "{{extension}} – visu, ko tas piedāvā",
+    "scopeArea": "{{area}} – visu tajā",
+    "scopeTool": "Viena darbība: {{tool}}",
+    "returnsTo": "Jūs tiksiet novirzīts atpakaļ uz {{host}}.",
+    "allow": "Atļaut",
+    "deny": "Noraidīt",
+    "allowed": "{{app}} ir savienota. Varat atgriezties lietotnē.",
+    "denied": "Piekļuve noraidīta. Varat atgriezties lietotnē.",
+    "failed": "Pieprasījumu neizdevās nolasīt.",
+    "cannotTitle": "Šo pieprasījumu nevar izmantot",
+    "help": {
+      "title": "Ko nozīmē atļaut",
+      "item1": "Lietotne saņem atslēgu tikai šai vietnei, ierobežotu ar šeit uzskaitīto.",
+      "item2": "Tā darbojas ar jūsu atļaujām un nekad neredz jūsu paroli vai sesiju.",
+      "item3": "Jebkurā laikā to varat atvienot sadaļā {{place}}.",
+      "item3Own": "To jebkurā laikā varat atvienot savā kontā šajā vietnē, sadaļā Pierakstīšanās un drošība."
+    },
+    "otherAccount": "Pierakstīties ar citu kontu",
+    "scopePart": "{{area}} — {{usable}} no {{total}} darbībām, ko drīkst izmantot jūsu konts",
+    "scopeNotYours": "{{area}} — jūsu kontam nav pieejams",
+    "nothingYours": "{{account}} nevar izmantot neko no tā, ko prasa šī lietotne, tāpēc nav ko atļaut."
   }
 }

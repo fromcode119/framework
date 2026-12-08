@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Connected apps",
+      "connectedAppsSubtitle": "Apps someone allowed on the consent page. Disconnecting ends their access at once.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "unverified",
+      "connectedAppAccess": "Access",
+      "connectedAppApproved": "Allowed",
+      "noConnectedApps": "No app is connected.",
+      "disconnect": "Disconnect",
+      "disconnectThisApp": "Disconnect this app?",
+      "disconnectAppDescription": "“{{app}}” loses access immediately. It must ask again to get back in."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "The localization settings request failed.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "As soon as they open a site",
     "recognitionOnSignIn": "When they open the sign-in page",
     "signInNeedsTwo": "Shared sign-in starts with two published sites in the circle."
+  },
+  "oauth": {
+    "title": "{{app}} wants access to {{site}}",
+    "signedInAs": "Signed in as {{account}}",
+    "thisSite": "this site",
+    "unverified": "“{{app}}” is the name the app gives itself; it has not been verified. Allow only if you started this from the app.",
+    "willBeAbleTo": "It will be able to use:",
+    "scopeExtension": "{{extension}} — everything it offers",
+    "scopeArea": "{{area}} — everything in it",
+    "scopeTool": "One action: {{tool}}",
+    "returnsTo": "You will be sent back to {{host}}.",
+    "allow": "Allow",
+    "deny": "Deny",
+    "allowed": "{{app}} is connected. You can return to the app.",
+    "denied": "Access was refused. You can return to the app.",
+    "failed": "This request could not be read.",
+    "cannotTitle": "This request cannot be used",
+    "help": {
+      "title": "What allowing means",
+      "item1": "The app gets a key for this site only, limited to what is listed here.",
+      "item2": "It acts with your permissions and never sees your password or your session.",
+      "item3": "You can disconnect it at any time in {{place}}.",
+      "item3Own": "You can disconnect it at any time in your account on this site, under Sign-in & security."
+    },
+    "otherAccount": "Sign in with another account",
+    "scopePart": "{{area}} — {{usable}} of {{total}} actions, the ones your account may use",
+    "scopeNotYours": "{{area}} — not available to your account",
+    "nothingYours": "{{account}} cannot use anything this app asks for, so there is nothing to allow."
   }
 }

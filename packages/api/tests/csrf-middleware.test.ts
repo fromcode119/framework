@@ -82,3 +82,45 @@ describe('CSRFMiddleware', () => {
     });
   });
 });
+
+describe('CSRFMiddleware and the OAuth / MCP surfaces', () => {
+  const post = async (path: string, headers: Record<string, string> = {}) => {
+    const req: any = { method: 'POST', path, headers, cookies: {}, get(name: string) { return this.headers[name.toLowerCase()]; } };
+    const res: any = { cookie: vi.fn(), status: vi.fn(), json: vi.fn() };
+    res.status.mockReturnValue(res);
+    const next = vi.fn();
+    await new CSRFMiddleware().handle(req, res, next);
+    return { next, res };
+  };
+
+  it('lets a key-less client reach the bare hosted MCP transport, so it gets the 401 that points to sign-in', async () => {
+    expect((await post('/api/mcp')).next).toHaveBeenCalledOnce();
+  });
+
+  it('lets an app call the token and registration endpoints, which read no cookie', async () => {
+    expect((await post('/api/oauth/token')).next).toHaveBeenCalledOnce();
+    expect((await post('/api/oauth/register')).next).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the token management beside the MCP key routes under CSRF: it acts on the admin\'s session', async () => {
+    for (const path of ['/api/mcp/tokens', '/api/mcp/tokens/abc', '/api/plugins/shop/mcp/tokens']) {
+      const { next, res } = await post(path, { cookie: `${CookieConstants.AUTH_TOKEN}=session-jwt` });
+      expect(next).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(403);
+    }
+  });
+
+  it('exempts the OAuth app endpoints at their real address only, not a path that merely ends like one', async () => {
+    for (const path of ['/api/plugins/shop/oauth/token', '/api/x/oauth/register', '/oauth/token']) {
+      const { next } = await post(path, { cookie: `${CookieConstants.AUTH_TOKEN}=session-jwt` });
+      expect(next).not.toHaveBeenCalled();
+    }
+    expect((await post('/api/v1/oauth/token')).next).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the consent decision under CSRF: it acts on the signed-in session', async () => {
+    const { next, res } = await post('/api/oauth/authorize', { cookie: `${CookieConstants.AUTH_TOKEN}=session-jwt` });
+    expect(next).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(403);
+  });
+});

@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Forbundne apps",
+      "connectedAppsSubtitle": "Apps, som nogen har tilladt på samtykkesiden. Afbrydelse stopper deres adgang med det samme.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "ikke bekræftet",
+      "connectedAppAccess": "Adgang",
+      "connectedAppApproved": "Tilladt",
+      "noConnectedApps": "Ingen forbundne apps.",
+      "disconnect": "Afbryd",
+      "disconnectThisApp": "Afbryd denne app?",
+      "disconnectAppDescription": "“{{app}}” mister adgangen med det samme. Den skal spørge igen for at komme tilbage."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Anmodningen om lokaliseringsindstillinger mislykkedes.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Så snart de åbner et websted",
     "recognitionOnSignIn": "Når de åbner loginsiden",
     "signInNeedsTwo": "Fælles login starter, når to udgivne websteder er i kredsen."
+  },
+  "oauth": {
+    "title": "{{app}} beder om adgang til {{site}}",
+    "signedInAs": "Logget ind som {{account}}",
+    "thisSite": "dette websted",
+    "unverified": "“{{app}}” er det navn, appen selv har givet sig; det er ikke bekræftet. Tillad kun, hvis du selv startede dette fra appen.",
+    "willBeAbleTo": "Den vil kunne bruge:",
+    "scopeExtension": "{{extension}} – alt, hvad den tilbyder",
+    "scopeArea": "{{area}} – alt i dette område",
+    "scopeTool": "Én handling: {{tool}}",
+    "returnsTo": "Du sendes tilbage til {{host}}.",
+    "allow": "Tillad",
+    "deny": "Afvis",
+    "allowed": "{{app}} er forbundet. Du kan vende tilbage til appen.",
+    "denied": "Adgang blev afvist. Du kan vende tilbage til appen.",
+    "failed": "Anmodningen kunne ikke læses.",
+    "cannotTitle": "Denne anmodning kan ikke bruges",
+    "help": {
+      "title": "Hvad det betyder at tillade",
+      "item1": "Appen får en nøgle kun til dette websted, begrænset til det, der står her.",
+      "item2": "Den handler med dine rettigheder og ser aldrig din adgangskode eller din session.",
+      "item3": "Du kan til enhver tid afbryde den under {{place}}.",
+      "item3Own": "Du kan til enhver tid afbryde den fra din konto på dette websted under Login og sikkerhed."
+    },
+    "otherAccount": "Log ind med en anden konto",
+    "scopePart": "{{area}} — {{usable}} af {{total}} handlinger, dem din konto må bruge",
+    "scopeNotYours": "{{area}} — ikke tilgængelig for din konto",
+    "nothingYours": "{{account}} kan ikke bruge noget af det, appen beder om, så der er intet at tillade."
   }
 }

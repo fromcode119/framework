@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "已連線的應用程式",
+      "connectedAppsSubtitle": "有人在同意頁面上允許的應用程式。中斷連線會立即終止其存取。",
+      "connectedApp": "應用程式",
+      "connectedAppUnverified": "未驗證",
+      "connectedAppAccess": "存取權",
+      "connectedAppApproved": "允許時間",
+      "noConnectedApps": "沒有已連線的應用程式。",
+      "disconnect": "中斷連線",
+      "disconnectThisApp": "要中斷此應用程式的連線嗎？",
+      "disconnectAppDescription": "「{{app}}」會立即失去存取權。它必須重新要求才能再次進入。"
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "在地化設定請求失敗。",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "一開啟網站時",
     "recognitionOnSignIn": "開啟登入頁面時",
     "signInNeedsTwo": "圈子內有兩個已發布的網站時，共用登入才會啟用。"
+  },
+  "oauth": {
+    "title": "{{app}} 要求存取 {{site}}",
+    "signedInAs": "已以 {{account}} 身分登入",
+    "thisSite": "此網站",
+    "unverified": "「{{app}}」是該應用程式自己取的名稱，尚未經過驗證。只有在你是從該應用程式發起此操作時才允許。",
+    "willBeAbleTo": "它將能夠使用：",
+    "scopeExtension": "{{extension}} — 其提供的所有內容",
+    "scopeArea": "{{area}} — 其中的所有內容",
+    "scopeTool": "一項操作：{{tool}}",
+    "returnsTo": "你將被送回 {{host}}。",
+    "allow": "允許",
+    "deny": "拒絕",
+    "allowed": "{{app}} 已連線。你可以返回該應用程式。",
+    "denied": "已拒絕存取。你可以返回該應用程式。",
+    "failed": "無法讀取此要求。",
+    "cannotTitle": "此要求無法使用",
+    "help": {
+      "title": "允許代表什麼",
+      "item1": "該應用程式只會取得此網站的金鑰，且僅限於此處列出的內容。",
+      "item2": "它以你的權限運作，永遠看不到你的密碼或工作階段。",
+      "item3": "你可以隨時在 {{place}} 中斷開它。",
+      "item3Own": "您可以隨時在本網站的帳號中，於「登入與安全」下中斷連線。"
+    },
+    "otherAccount": "使用其他帳號登入",
+    "scopePart": "{{area}} — {{total}} 項操作中的 {{usable}} 項，即您的帳號可用的部分",
+    "scopeNotYours": "{{area}} — 您的帳號無法使用",
+    "nothingYours": "{{account}} 無法使用此應用程式請求的任何內容，因此沒有可允許的內容。"
   }
 }

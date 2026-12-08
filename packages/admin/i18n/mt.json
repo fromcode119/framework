@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Apps konnessi",
+      "connectedAppsSubtitle": "Apps li xi ħadd ippermetta fil-paġna tal-kunsens. L-iskonnettjar itemm l-aċċess tagħhom minnufih.",
+      "connectedApp": "App",
+      "connectedAppUnverified": "mhux ivverifikata",
+      "connectedAppAccess": "Aċċess",
+      "connectedAppApproved": "Permessa",
+      "noConnectedApps": "L-ebda app konnessa.",
+      "disconnect": "Skonnettja",
+      "disconnectThisApp": "Tiskonnettja din l-app?",
+      "disconnectAppDescription": "“{{app}}” titlef l-aċċess minnufih. Trid terġa’ titlob biex tidħol lura."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "It-talba għall-issettjar tal-lokalizzazzjoni falliet.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Malli jiftħu sit",
     "recognitionOnSignIn": "Meta jiftħu l-paġna tad-dħul",
     "signInNeedsTwo": "Id-dħul komuni jibda b’żewġ siti ppubblikati fiċ-ċirku."
+  },
+  "oauth": {
+    "title": "{{app}} trid aċċess għal {{site}}",
+    "signedInAs": "Dħalt bħala {{account}}",
+    "thisSite": "dan is-sit",
+    "unverified": "“{{app}}” huwa l-isem li l-app tagħti lilha nfisha; ma ġiex ivverifikat. Ippermetti biss jekk bdejt dan mill-app.",
+    "willBeAbleTo": "Se tkun tista’ tuża:",
+    "scopeExtension": "{{extension}} — dak kollu li joffri",
+    "scopeArea": "{{area}} — dak kollu li fih",
+    "scopeTool": "Azzjoni waħda: {{tool}}",
+    "returnsTo": "Se terġa’ tintbagħat lura lejn {{host}}.",
+    "allow": "Ippermetti",
+    "deny": "Iċħad",
+    "allowed": "{{app}} hija konnessa. Tista’ terġa’ lura għall-app.",
+    "denied": "L-aċċess ġie miċħud. Tista’ terġa’ lura għall-app.",
+    "failed": "Din it-talba ma setgħetx tinqara.",
+    "cannotTitle": "Din it-talba ma tistax tintuża",
+    "help": {
+      "title": "Xi tfisser li tippermetti",
+      "item1": "L-app tieħu ċavetta għal dan is-sit biss, limitata għal dak elenkat hawn.",
+      "item2": "Taġixxi bil-permessi tiegħek u qatt ma tara l-password jew is-sessjoni tiegħek.",
+      "item3": "Tista’ tiskonnettjaha f’kull ħin f’{{place}}.",
+      "item3Own": "Tista’ tiskonnettjaha f’kull ħin mill-kont tiegħek fuq dan is-sit, taħt Dħul u sigurtà."
+    },
+    "otherAccount": "Idħol b’kont ieħor",
+    "scopePart": "{{area}} — {{usable}} minn {{total}} azzjonijiet, dawk li jista’ juża l-kont tiegħek",
+    "scopeNotYours": "{{area}} — mhux disponibbli għall-kont tiegħek",
+    "nothingYours": "{{account}} ma jista’ juża xejn minn dak li titlob din l-applikazzjoni, għalhekk m’hemm xejn x’tippermetti."
   }
 }

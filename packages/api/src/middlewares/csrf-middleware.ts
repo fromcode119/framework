@@ -5,6 +5,7 @@ import { RequestCookieService } from '@api/services/request/request-cookie-servi
 import { ApiUrlUtils } from '@api/utils/url';
 import { InternalRouteUtils } from '@api/utils/internal-route-utils';
 import { McpRouteUtils } from '@api/utils/mcp-route-utils';
+import { OAuthRouteUtils } from '@api/utils/oauth-route-utils';
 import { WebhookRouteUtils } from '@api/utils/webhook-route-utils';
 import { SsoCallbackRouteUtils } from '@api/utils/sso-callback-route-utils';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';
@@ -84,10 +85,18 @@ export class CSRFMiddleware extends BaseMiddleware {
         return next();
     }
 
-    // 4b. Skip for the MCP surface. Those routes accept API tokens ONLY (`requireApiToken` rejects
-    // session cookies), so there is no cookie-borne authority for a cross-site post to ride on. Left
-    // in, a machine client that forgot its key was told "Invalid CSRF token" instead of 401.
-    if (McpRouteUtils.isMcpPath(req.path)) {
+    // 4b. Skip for the MCP routes that accept an API key and nothing else (`requireApiToken` rejects
+    // session cookies), so there is no cookie-borne authority for a cross-site post to ride on. Left in,
+    // a client that forgot its key was told "Invalid CSRF token" instead of the 401 whose
+    // `WWW-Authenticate` points it at this site's sign-in. ONLY those routes: the token-management routes
+    // under the same prefix act on the admin's session and keep their CSRF check.
+    if (McpRouteUtils.isTokenRoute(req.path)) {
+        return next();
+    }
+
+    // 4b'. Skip for the two OAuth endpoints an app calls by itself (registration, code exchange): they
+    // read no cookie, so nothing rides on one. The consent POST is NOT exempt — see OAuthRouteUtils.
+    if (OAuthRouteUtils.isAppCalledPath(req.path)) {
         return next();
     }
 

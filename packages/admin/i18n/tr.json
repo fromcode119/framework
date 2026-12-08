@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Bağlı uygulamalar",
+      "connectedAppsSubtitle": "Birinin onay sayfasında izin verdiği uygulamalar. Bağlantıyı kesmek erişimlerini hemen sonlandırır.",
+      "connectedApp": "Uygulama",
+      "connectedAppUnverified": "doğrulanmamış",
+      "connectedAppAccess": "Erişim",
+      "connectedAppApproved": "İzin verildi",
+      "noConnectedApps": "Bağlı uygulama yok.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnectThisApp": "Bu uygulamanın bağlantısı kesilsin mi?",
+      "disconnectAppDescription": "“{{app}}” erişimini hemen kaybeder. Geri dönmek için yeniden istemesi gerekir."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Yerelleştirme ayarları isteği başarısız oldu.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Bir siteyi açar açmaz",
     "recognitionOnSignIn": "Oturum açma sayfasını açtıklarında",
     "signInNeedsTwo": "Ortak oturum açma, çemberde yayımlanmış iki site olduğunda başlar."
+  },
+  "oauth": {
+    "title": "{{app}}, {{site}} için erişim istiyor",
+    "signedInAs": "{{account}} olarak oturum açıldı",
+    "thisSite": "bu site",
+    "unverified": "“{{app}}”, uygulamanın kendine verdiği addır; doğrulanmamıştır. Yalnızca bunu uygulamadan siz başlattıysanız izin verin.",
+    "willBeAbleTo": "Şunları kullanabilecek:",
+    "scopeExtension": "{{extension}} — sunduğu her şey",
+    "scopeArea": "{{area}} — içindeki her şey",
+    "scopeTool": "Tek bir işlem: {{tool}}",
+    "returnsTo": "{{host}} adresine geri gönderileceksiniz.",
+    "allow": "İzin ver",
+    "deny": "Reddet",
+    "allowed": "{{app}} bağlandı. Uygulamaya dönebilirsiniz.",
+    "denied": "Erişim reddedildi. Uygulamaya dönebilirsiniz.",
+    "failed": "Bu istek okunamadı.",
+    "cannotTitle": "Bu istek kullanılamaz",
+    "help": {
+      "title": "İzin vermek ne demek",
+      "item1": "Uygulama yalnızca bu site için, burada listelenenlerle sınırlı bir anahtar alır.",
+      "item2": "Sizin yetkilerinizle çalışır ve parolanızı ya da oturumunuzu asla görmez.",
+      "item3": "Bağlantısını istediğiniz zaman {{place}} bölümünden kesebilirsiniz.",
+      "item3Own": "Bağlantıyı istediğiniz zaman bu sitedeki hesabınızda, Oturum açma ve güvenlik bölümünden kesebilirsiniz."
+    },
+    "otherAccount": "Başka bir hesapla giriş yap",
+    "scopePart": "{{area}} — {{total}} işlemden {{usable}} tanesi, hesabınızın kullanabildikleri",
+    "scopeNotYours": "{{area}} — hesabınız için kullanılamaz",
+    "nothingYours": "{{account}} bu uygulamanın istediği hiçbir şeyi kullanamaz, bu yüzden izin verilecek bir şey yok."
   }
 }

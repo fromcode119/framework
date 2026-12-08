@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from 'crypto';
 import { CoercionUtils, TenantMode } from '@fromcode119/core';
 import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { McpTokenView } from '@api/controllers/mcp/mcp-token-view';
+import { McpTokenClient } from '@api/controllers/mcp/mcp-token-client';
 import { IMcpTokenSummary } from '@api/controllers/mcp/interfaces/mcp-token-summary.interface';
 
 /**
@@ -19,21 +20,52 @@ import { IMcpTokenSummary } from '@api/controllers/mcp/interfaces/mcp-token-summ
 export class McpTokenService {
   constructor(private readonly store: McpTokenStore) {}
 
-  async issue(userId: number, label: string, scopes: string[], expiresAt: string | null, tenantId: string | null): Promise<{ rawKey: string; tokenId: string }> {
+  /**
+   * `client` marks a key an outside app obtained through the consent page (`OAuthController`) rather
+   * than one an admin made by hand: it is listed under Connected apps, and its scopes bind the WHOLE
+   * api, not only the tool surface (`ScopedKeyRouteGate`) — the consent page promised that.
+   */
+  async issue(userId: number, label: string, scopes: string[], expiresAt: string | null, tenantId: string | null, client: McpTokenClient | null = null): Promise<{ rawKey: string; tokenId: string }> {
     const rawKey = randomBytes(32).toString('hex');
     const tokenId = randomUUID();
     const hash = McpTokenStore.hash(rawKey);
     const createdAt = new Date().toISOString();
     const cleanScopes = scopes.map((s) => CoercionUtils.toString(s)).filter(Boolean);
     const cleanLabel = CoercionUtils.toString(label);
+    const clientField = client ? { client: client.toJSON() } : {};
 
-    await this.store.writePlatformRow(hash, { userId, tokenId, label: cleanLabel, scopes: cleanScopes, createdAt, expiresAt, tenantId });
+    await this.store.writePlatformRow(hash, { userId, tokenId, label: cleanLabel, scopes: cleanScopes, createdAt, expiresAt, tenantId, ...clientField });
 
     const index = await this.store.readPlatformIndex();
-    index.push({ tokenId, label: cleanLabel, scopes: cleanScopes, createdAt, expiresAt, lastUsedAt: null, keyHash: hash, tenantId });
+    index.push({ tokenId, label: cleanLabel, scopes: cleanScopes, createdAt, expiresAt, lastUsedAt: null, keyHash: hash, tenantId, userId, ...clientField });
     await this.store.writePlatformIndex(index);
 
     return { rawKey, tokenId };
+  }
+
+  /**
+   * Revokes the keys the same app already holds from the same person on the same site, so approving
+   * an app again REPLACES its access instead of leaving the old key alive beside the new one.
+   */
+  async revokeClientKeys(clientRef: string, userId: number, tenantId: string | null): Promise<number> {
+    const matches = (await this.store.readPlatformIndex()).filter((entry) => McpTokenClient.from(entry?.client)?.ref === clientRef
+      && Number(entry?.userId || 0) === userId && McpTokenService.tenantOf(entry) === tenantId);
+    for (const entry of matches) await this.revoke(String(entry.tokenId), new McpTokenView(null, true));
+    return matches.length;
+  }
+
+  /** The apps THIS person connected on this site — what their own account page lists. Never anyone else's. */
+  async connectionsOf(userId: number, tenantId: string | null): Promise<IMcpTokenSummary[]> {
+    return (await this.store.readPlatformIndex())
+      .filter((entry) => McpTokenService.isConnectionOf(entry, userId, tenantId))
+      .map((entry) => McpTokenService.summary(entry, McpTokenService.tenantOf(entry), false));
+  }
+
+  /** Disconnects one of the person's own apps; `false` when the key is not theirs, not an app's, or gone. */
+  async revokeConnection(tokenId: string, userId: number, tenantId: string | null): Promise<boolean> {
+    const entry = (await this.store.readPlatformIndex()).find((e) => String(e.tokenId) === CoercionUtils.toString(tokenId));
+    if (!entry || !McpTokenService.isConnectionOf(entry, userId, tenantId)) return false;
+    return this.revoke(String(entry.tokenId), new McpTokenView(null, true));
   }
 
   /** The tokens `view` may see: platform-partition tokens it is allowed to, plus its site's legacy tokens. */
@@ -71,6 +103,11 @@ export class McpTokenService {
     return true;
   }
 
+  private static isConnectionOf(entry: any, userId: number, tenantId: string | null): boolean {
+    return Boolean(McpTokenClient.from(entry?.client)) && userId > 0 && Number(entry?.userId || 0) === userId
+      && McpTokenService.tenantOf(entry) === tenantId;
+  }
+
   private static tenantOf(entry: any): string | null {
     const tenant = CoercionUtils.toString(entry?.tenantId);
     return tenant || null;
@@ -86,6 +123,8 @@ export class McpTokenService {
       lastUsedAt: entry.lastUsedAt ? String(entry.lastUsedAt) : null,
       site,
       legacy,
+      client: McpTokenClient.from(entry?.client)?.toJSON() ?? null,
+      userId: Number(entry?.userId || 0) || null,
     };
   }
 }

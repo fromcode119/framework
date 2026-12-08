@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "Připojené aplikace",
+      "connectedAppsSubtitle": "Aplikace, které někdo povolil na stránce souhlasu. Odpojení jejich přístup okamžitě ukončí.",
+      "connectedApp": "Aplikace",
+      "connectedAppUnverified": "neověřená",
+      "connectedAppAccess": "Přístup",
+      "connectedAppApproved": "Povoleno",
+      "noConnectedApps": "Žádná připojená aplikace.",
+      "disconnect": "Odpojit",
+      "disconnectThisApp": "Odpojit tuto aplikaci?",
+      "disconnectAppDescription": "„{{app}}“ okamžitě ztrácí přístup. Pro návrat musí požádat znovu."
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "Požadavek na nastavení lokalizace selhal.",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "Hned po otevření webu",
     "recognitionOnSignIn": "Po otevření přihlašovací stránky",
     "signInNeedsTwo": "Společné přihlášení začne fungovat se dvěma zveřejněnými weby v kruhu."
+  },
+  "oauth": {
+    "title": "{{app}} žádá o přístup k {{site}}",
+    "signedInAs": "Přihlášeno jako {{account}}",
+    "thisSite": "tento web",
+    "unverified": "„{{app}}“ je název, který si aplikace dává sama; nebyl ověřen. Povolte jen tehdy, pokud jste to zahájili z aplikace.",
+    "willBeAbleTo": "Bude moci používat:",
+    "scopeExtension": "{{extension}} – vše, co nabízí",
+    "scopeArea": "{{area}} – vše v této oblasti",
+    "scopeTool": "Jedna akce: {{tool}}",
+    "returnsTo": "Budete přesměrováni zpět na {{host}}.",
+    "allow": "Povolit",
+    "deny": "Zamítnout",
+    "allowed": "{{app}} je připojena. Můžete se vrátit do aplikace.",
+    "denied": "Přístup byl zamítnut. Můžete se vrátit do aplikace.",
+    "failed": "Tento požadavek nelze přečíst.",
+    "cannotTitle": "Tento požadavek nelze použít",
+    "help": {
+      "title": "Co znamená povolit",
+      "item1": "Aplikace dostane klíč jen pro tento web, omezený na to, co je zde uvedeno.",
+      "item2": "Jedná s vašimi oprávněními a nikdy nevidí vaše heslo ani relaci.",
+      "item3": "Kdykoli ji můžete odpojit v {{place}}.",
+      "item3Own": "Kdykoli ho můžete odpojit ve svém účtu na tomto webu, v části Přihlášení a zabezpečení."
+    },
+    "otherAccount": "Přihlásit se jiným účtem",
+    "scopePart": "{{area}} — {{usable}} z {{total}} akcí, ty, které smí váš účet používat",
+    "scopeNotYours": "{{area}} — pro váš účet není k dispozici",
+    "nothingYours": "{{account}} nemůže používat nic z toho, co aplikace žádá, takže není co povolit."
   }
 }

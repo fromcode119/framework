@@ -13,7 +13,8 @@
       "affiliate": "Partner",
       "emailPreferences": "Email preferences",
       "files": "Files",
-      "notifications": "Notifications & email"
+      "notifications": "Notifications & email",
+      "connectedApps": "Connected apps"
     },
     "shell": {
       "title": "My account",
@@ -144,7 +145,8 @@
       "two-factor": "Extra protection when signing in",
       "emailPreferences": "Choose which emails you receive",
       "files": "Everything available for you to download",
-      "notifications": "Messages on this device when something needs you"
+      "notifications": "Messages on this device when something needs you",
+      "connectedApps": "Apps you allowed to use your account"
     },
     "emailPreferences": {
       "loading": "Loading…",
@@ -191,6 +193,18 @@
     "group": {
       "profile": "Profile",
       "documents": "Documents"
+    },
+    "connectedApps": {
+      "loading": "Loading connected apps…",
+      "none": "You have not connected any apps.",
+      "note": "Each app can use only what your own account may use here.",
+      "access": "Access",
+      "connected": "Connected",
+      "lastUsed": "Last used",
+      "never": "never",
+      "disconnect": "Disconnect",
+      "disconnecting": "Disconnecting…",
+      "failed": "The app could not be disconnected."
     }
   }
 }

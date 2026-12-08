@@ -10,6 +10,7 @@ import { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-ut
 import { RouteConstants } from '@core/constants/route.constants';
 import { SystemApiPaths } from '@core/constants/system-api-paths.constants';
 import { StorageConstants } from '@core/constants/storage.constants';
+import { OAuthPathConstants } from '@core/constants/oauth-path.constants';
 
 export class RequestSurfaceUtils {
   /** One spelling, declared with the client constants so the browser sends exactly what this reads. */
@@ -138,7 +139,7 @@ export class RequestSurfaceUtils {
       return false;
     }
 
-    if (RequestSurfaceHelper.hasPathPrefix(normalizedPath, ApiVersionUtils.API_BASE_PATH)) {
+    if (RequestSurfaceHelper.hasPathPrefix(normalizedPath, ApiVersionUtils.API_BASE_PATH) || OAuthPathConstants.isMetadataPath(normalizedPath)) {
       return true;
     }
 
@@ -187,7 +188,10 @@ export class RequestSurfaceUtils {
     }
     return RequestSurfaceHelper.hasPathPrefix(normalizedPath, ApiVersionUtils.API_BASE_PATH)
       || RequestSurfaceHelper.hasPathPrefix(normalizedPath, StorageConstants.ALL.DEFAULT_PUBLIC_URL)
-      || RequestSurfaceUtils.isExtensionAssetPath(normalizedPath);
+      || RequestSurfaceUtils.isExtensionAssetPath(normalizedPath)
+      // The OAuth discovery documents are asked for at the ROOT of whatever host a client was given
+      // (RFC 8414 / RFC 9728), and only the api can answer them.
+      || OAuthPathConstants.isMetadataPath(normalizedPath);
   }
 
   static isFrontendPath(value: unknown): boolean {

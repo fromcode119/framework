@@ -2835,7 +2835,17 @@
             }
           }
         }
-      }
+      },
+      "connectedApps": "接続済みのアプリ",
+      "connectedAppsSubtitle": "同意ページで誰かが許可したアプリです。接続を解除するとすぐにアクセスできなくなります。",
+      "connectedApp": "アプリ",
+      "connectedAppUnverified": "未確認",
+      "connectedAppAccess": "アクセス",
+      "connectedAppApproved": "許可日時",
+      "noConnectedApps": "接続されたアプリはありません。",
+      "disconnect": "接続を解除",
+      "disconnectThisApp": "このアプリの接続を解除しますか?",
+      "disconnectAppDescription": "「{{app}}」はすぐにアクセスできなくなります。再び使うには改めて許可を求める必要があります。"
     },
     "localization": {
       "theLocalizationSettingsRequestFailed": "ローカライズ設定の取得に失敗しました。",
@@ -5336,5 +5346,33 @@
     "recognitionImmediate": "サイトを開いた時点",
     "recognitionOnSignIn": "サインインページを開いたとき",
     "signInNeedsTwo": "共通サインインは、サークル内に公開サイトが2つあると有効になります。"
+  },
+  "oauth": {
+    "title": "{{app}} が {{site}} へのアクセスを求めています",
+    "signedInAs": "{{account}} としてサインイン中",
+    "thisSite": "このサイト",
+    "unverified": "「{{app}}」はアプリが自分で名乗っている名前で、確認されていません。このアプリから自分で始めた場合にのみ許可してください。",
+    "willBeAbleTo": "次を利用できるようになります:",
+    "scopeExtension": "{{extension}} — 提供されるすべて",
+    "scopeArea": "{{area}} — その中のすべて",
+    "scopeTool": "1つの操作: {{tool}}",
+    "returnsTo": "{{host}} に戻ります。",
+    "allow": "許可",
+    "deny": "拒否",
+    "allowed": "{{app}} が接続されました。アプリに戻ってください。",
+    "denied": "アクセスを拒否しました。アプリに戻ってください。",
+    "failed": "このリクエストを読み取れませんでした。",
+    "cannotTitle": "このリクエストは使用できません",
+    "help": {
+      "title": "許可するとどうなるか",
+      "item1": "アプリはこのサイト専用のキーを受け取り、ここに記載された範囲に限られます。",
+      "item2": "あなたの権限で動作し、パスワードやセッションを見ることはありません。",
+      "item3": "{{place}} でいつでも接続を解除できます。",
+      "item3Own": "このサイトのアカウントの「サインインとセキュリティ」から、いつでも接続を解除できます。"
+    },
+    "otherAccount": "別のアカウントでサインイン",
+    "scopePart": "{{area}} — {{total}} 件中 {{usable}} 件の操作（このアカウントが使えるもの）",
+    "scopeNotYours": "{{area}} — このアカウントでは利用できません",
+    "nothingYours": "{{account}} はこのアプリが求めるものを何も使えないため、許可できるものはありません。"
   }
 }

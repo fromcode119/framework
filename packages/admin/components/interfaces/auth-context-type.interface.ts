@@ -16,7 +16,8 @@ export interface IAuthContextType {
    * be refused by.
    */
   sessionRejected: boolean;
-  login: (token: string | undefined, userData: IUser) => void;
+  /** `returnTo`: a path on this console to open instead of the start page (see `AdminReturnPath`). */
+  login: (token: string | undefined, userData: IUser, returnTo?: string) => void;
   logout: () => Promise<void>;
   /**
    * Re-read the client login signal and drop the identity if it is gone.
