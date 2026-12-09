@@ -1,8 +1,10 @@
-import { DirectNotFoundSignal, DirectRedirectSignal } from '@/direct/direct-signals';
+import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
+import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
 import { DirectRequestContext } from '@/direct/direct-request-context';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
-import { NextRequest, NextResponse } from '@/direct/shims/next-server';
-import { FrontendProxyRoute } from '../proxy-route';
+import { NextRequest } from '@/direct/shims/next-request';
+import { NextResponse } from '@/direct/shims/next-response';
+import { FrontendProxyRoute } from '@/proxy-route';
 import { StorefrontHeaderRules } from '../../../config/storefront-header-rules';
 import { FrontendApiProxyRoute } from '@/app/api/[...path]/route';
 import { StorefrontDocumentRoute } from '@/app/fc-document/[[...path]]/route';

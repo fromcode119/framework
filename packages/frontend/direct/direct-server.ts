@@ -3,7 +3,7 @@ import { Readable } from 'node:stream';
 import { DirectCompression } from '@/direct/direct-compression';
 import { DirectRouter } from '@/direct/direct-router';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
-import { NextRequest } from '@/direct/shims/next-server';
+import { NextRequest } from '@/direct/shims/next-request';
 import { IDirectListenOptions } from '@/direct/interfaces/direct-listen-options.interface';
 
 /**
