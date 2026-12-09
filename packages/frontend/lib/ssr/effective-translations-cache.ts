@@ -1,15 +1,5 @@
 import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
-
-type ByLocale = Record<string, Record<string, unknown>>;
-
-interface IEffectiveEntry {
-  framework: ByLocale;
-  payloads: readonly unknown[];
-  themePayloads: readonly unknown[];
-  registered: ByLocale;
-  themeRegistered: ByLocale;
-  dictionary: Record<string, unknown>;
-}
+import { IEffectiveTranslationsEntry } from '@/lib/ssr/interfaces/effective-translations-entry.interface';
 
 /**
  * The dictionary a server render reads, merged once per change instead of once per render.
@@ -31,16 +21,16 @@ export class EffectiveTranslationsCache {
   /** Generations and locales kept per server dictionary; the oldest goes first. */
   private static readonly MAX_PER_SOURCE = 16;
 
-  private static readonly entries = new WeakMap<object, Map<string, IEffectiveEntry>>();
+  private static readonly entries = new WeakMap<object, Map<string, IEffectiveTranslationsEntry>>();
 
   static resolve(args: {
     signature: string;
     locale: string;
     serverTranslations: Record<string, unknown>;
-    frameworkTranslations: ByLocale;
+    frameworkTranslations: Record<string, Record<string, unknown>>;
     payloads: readonly Record<string, unknown>[];
     themePayloads: readonly Record<string, unknown>[];
-  }): { registered: ByLocale; themeRegistered: ByLocale; dictionary: Record<string, unknown> } {
+  }): { registered: Record<string, Record<string, unknown>>; themeRegistered: Record<string, Record<string, unknown>>; dictionary: Record<string, unknown> } {
     const { signature, locale, serverTranslations, frameworkTranslations, payloads, themePayloads } = args;
     const key = `${signature}\u0000${FrontendI18nService.normalizeLocale(locale)}`;
     const perSource = EffectiveTranslationsCache.sourceEntries(serverTranslations);
@@ -56,13 +46,13 @@ export class EffectiveTranslationsCache {
 
     // Only this render's language: a bundle built with every language lazily then parses just the one it is asked for.
     const only = FrontendI18nService.localesFor(locale);
-    let registered: ByLocale = FrontendI18nService.foldRegistration({}, frameworkTranslations, only);
+    let registered: Record<string, Record<string, unknown>> = FrontendI18nService.foldRegistration({}, frameworkTranslations, only);
     for (const payload of payloads) registered = FrontendI18nService.foldRegistration(registered, payload, only);
-    let themeRegistered: ByLocale = {};
+    let themeRegistered: Record<string, Record<string, unknown>> = {};
     for (const payload of themePayloads) themeRegistered = FrontendI18nService.foldRegistration(themeRegistered, payload, only);
     const dictionary = FrontendI18nService.resolveEffective(serverTranslations, registered, locale, themeRegistered);
 
-    const entry: IEffectiveEntry = {
+    const entry: IEffectiveTranslationsEntry = {
       framework: frameworkTranslations,
       payloads: [...payloads],
       themePayloads: [...themePayloads],
@@ -79,7 +69,7 @@ export class EffectiveTranslationsCache {
   }
 
   /** The entries kept for one server dictionary — none for a value a `WeakMap` cannot key. */
-  private static sourceEntries(source: unknown): Map<string, IEffectiveEntry> | null {
+  private static sourceEntries(source: unknown): Map<string, IEffectiveTranslationsEntry> | null {
     if (!source || typeof source !== 'object') return null;
     let found = EffectiveTranslationsCache.entries.get(source);
     if (!found) {
@@ -94,7 +84,7 @@ export class EffectiveTranslationsCache {
   }
 
   /** Two `{ locale: pack }` maps hold the very same packs. */
-  private static sameValues(a: ByLocale, b: ByLocale): boolean {
+  private static sameValues(a: Record<string, Record<string, unknown>>, b: Record<string, Record<string, unknown>>): boolean {
     const keys = Object.keys(a);
     return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
   }
