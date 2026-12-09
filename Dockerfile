@@ -135,15 +135,14 @@ ENV MALLOC_ARENA_MAX=2
 # templates on a site that renders with Node never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
-ARG TEMPLATE_RENDERER_REF=ef19223d514c03abd302eed47d13b286ad8ba467
+ARG TEMPLATE_RENDERER_REF=39f0bd47ba3ad413f13b62e76429df066f225130
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
     git fetch -q --depth 1 origin "$TEMPLATE_RENDERER_REF" && git checkout -q FETCH_HEAD && \
     cargo build --release --locked && \
     install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer && \
-    install -D -m 0644 data/lyite-icu.dat /out/lyite-icu.dat && \
-    mkdir -p /out/lyite-compile && cp -R compiler/src compiler/package.json /out/lyite-compile/
+    install -D -m 0644 data/lyite-icu.dat /out/lyite-icu.dat
 
 FROM base AS builder
 ARG NEXT_PUBLIC_ADMIN_APPEARANCE=
@@ -235,10 +234,9 @@ COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host
 # Its ICU data (collation, segmentation, units): read from beside the binary, mapped once for every site.
 COPY --from=template-renderer /out/lyite-icu.dat packages/frontend/dist-host/lyite-icu.dat
 
-# Step 7c: The translator and the prelude: the framework's half of every site's translated program
-# (`ProgramWorld` and the SDK), translated once here, so a site's own program translates only its theme and
-# plugin bundles when they change — under a second, in a few hundred MB.
-COPY --from=template-renderer /out/lyite-compile packages/frontend/dist-host/lyite-compile
+# Step 7c: The prelude: the framework's half of every site's translated program (`ProgramWorld` and the SDK),
+# translated once here by the renderer binary itself, so a site's own program translates only its theme and
+# plugin bundles when they change.
 RUN npm run build:frontend-lyite > /tmp/build-frontend-lyite.log 2>&1; ec=$?; \
     tail -40 /tmp/build-frontend-lyite.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-lyite FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
