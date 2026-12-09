@@ -40,6 +40,7 @@ export class PrivilegedSpawner {
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
     private readonly guests: SpawnerGuests<PrivilegedSpawner> = new SpawnerGuests<PrivilegedSpawner>(0, (uid) => PrivilegedSpawner.killUser(uid)),
   ) {
+    PrivilegedSpawner.restrictSharedDirs();
     this.channel = new PluginChannel(port);
     this.channel.serve((type, payload) => this.handle(type, payload));
     this.channel.onNotify((type, payload) => { if (type === String(SpawnerMessage.KILL.value)) this.kill(String(payload?.id ?? ''), payload?.signal); });
@@ -72,6 +73,8 @@ export class PrivilegedSpawner {
     PrivilegedSpawner.own(base, 0, 0, 0o711, warnings);
     PrivilegedSpawner.own(hostDir, args.appUid, args.identity.gid, 0o710, warnings);
     PrivilegedSpawner.own(guestDir, args.identity.uid, args.appGid, 0o710, warnings);
+    // The guest's own temp directory (TMPDIR): inside the guest dir, so it is measured with the rest of what it owns.
+    PrivilegedSpawner.own(path.join(guestDir, 'tmp'), args.identity.uid, args.identity.gid, 0o700, warnings);
     for (const dir of args.writableDirs) PrivilegedSpawner.own(dir, args.identity.uid, args.identity.gid, 0o700, warnings);
     return { hostDir, guestDir, warnings };
   }
@@ -152,7 +155,7 @@ export class PrivilegedSpawner {
     const child = spawn(launch.command, launch.args, {
       cwd: args.cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
-      env: GuestEnvironment.build(),
+      env: GuestEnvironment.build(process.env, path.join(this.runtimeDir, id, 'guest', 'tmp')),
       uid: args.identity.uid,
       gid: args.identity.gid,
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -192,6 +195,21 @@ export class PrivilegedSpawner {
     });
     child.on('error', (error) => tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `spawn error: ${error.message}` }));
     return { pid: child.pid };
+  }
+
+  /**
+   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become 1733: a guest can still
+   * create a file there by name, but cannot list what other tenants keep. Guests are pointed at a temp dir of
+   * their own (`TMPDIR`) and only that is measured. Done once, as root, on the descriptor so a link is never followed.
+   */
+  static restrictSharedDirs(dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
+    if (process.getuid?.() !== 0) return;
+    for (const dir of dirs) {
+      try {
+        const fd = fs.openSync(dir, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW);
+        try { fs.fchmodSync(fd, 0o1733); } finally { fs.closeSync(fd); }
+      } catch { /* not there in this container, or not ours to change */ }
+    }
   }
 
   /** Only an api that holds a process may stop it. */

@@ -45,4 +45,18 @@ describe('PrivilegedSpawner directories', () => {
     expect(fs.statSync(path.join(base, 'a', 'b')).mode & 0o7777).toBe(0o700);
     expect(warnings).toEqual([]);
   });
+
+  it('makes the shared places 1733 and leaves a missing or linked one alone', () => {
+    if (process.getuid?.() !== 0) return;
+    const base = temp();
+    const shared = path.join(base, 'shared');
+    fs.mkdirSync(shared, { mode: 0o777 });
+    fs.chmodSync(shared, 0o1777);
+    const victim = path.join(base, 'victim');
+    fs.mkdirSync(victim, { mode: 0o755 });
+    fs.symlinkSync(victim, path.join(base, 'link'));
+    PrivilegedSpawner.restrictSharedDirs([shared, path.join(base, 'absent'), path.join(base, 'link')]);
+    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1733);
+    expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
+  });
 });

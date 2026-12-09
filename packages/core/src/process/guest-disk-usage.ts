@@ -16,15 +16,15 @@ export class GuestDiskUsage {
   private static readonly MAX_VISITS = 1_000_000;
 
   /**
-   * Counts every file AND directory the user owns, in its own directories and the shared places. Only the user's
-   * OWN entries count toward the bound: other tenants' entries in the shared places can never use it up, so a
-   * guest is not stopped for what others keep and cannot hide its files behind them. `exhausted` (a breach) means
-   * the user owns more than `maxVisits` entries.
+   * Counts every file AND directory the user owns in `dirs` — its own directories and its own TMPDIR, nothing
+   * shared. Every entry there is the guest's own, so both bounds are breaches: more than `maxVisits` entries
+   * walked means `exhausted`, and the watchdog also stops it past MAX_FILES owned files.
    */
   static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS): { bytes: number; files: number; exhausted: boolean } {
     let bytes = 0;
     let files = 0;
-    const pending = [...new Set([...dirs, ...GuestDiskUsage.SHARED_DIRS])];
+    let visits = 0;
+    const pending = [...new Set(dirs)];
     while (pending.length) {
       const dir = pending.pop() as string;
       let names: string[];
@@ -34,6 +34,8 @@ export class GuestDiskUsage {
         continue;
       }
       for (const name of names) {
+        visits += 1;
+        if (visits > maxVisits || files > GuestDiskUsage.MAX_FILES) return { bytes, files, exhausted: true };
         const entry = path.join(dir, name);
         let stat: fs.Stats;
         try {
@@ -44,7 +46,6 @@ export class GuestDiskUsage {
         if (stat.isSymbolicLink()) continue;
         if (stat.uid === uid) {
           files += 1;
-          if (files > maxVisits) return { bytes, files, exhausted: true };
           if (!stat.isDirectory()) bytes += stat.size;
         }
         if (stat.isDirectory()) pending.push(entry);

@@ -36,12 +36,6 @@ describe('GuestDiskUsage', () => {
     expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false });
   });
 
-  it('counts what it left in the shared places too', () => {
-    const shared = temp();
-    fs.writeFileSync(path.join(shared, 'left-behind.tmp'), Buffer.alloc(700));
-    vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
-    expect(GuestDiskUsage.measure(uid, [])).toEqual({ bytes: 700, files: 1, exhausted: false });
-  });
 });
 
 describe('GuestDiskUsage.removeShared', () => {
@@ -76,18 +70,18 @@ describe('GuestDiskUsage walk bounds', () => {
     expect(GuestDiskUsage.measure(uid, [dir]).files).toBeGreaterThanOrEqual(40);
   });
 
-  it('does not let other tenants entries use up the bound', () => {
-    const shared = temp();
-    for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(shared, `other${n}`), 'x');
-    vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
-    expect(GuestDiskUsage.measure(uid + 5000, [], 10).exhausted).toBe(false);
-  });
-
-  it('does not let a guest hide its files in a shared dir behind other entries', () => {
+  it('never walks the shared places: what others keep there cannot stall it or be blamed on the guest', () => {
     const shared = temp();
     for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(shared, `mine${n}`), 'x');
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
-    expect(GuestDiskUsage.measure(uid, [], 10).exhausted).toBe(true);
+    expect(GuestDiskUsage.measure(uid, [], 10)).toEqual({ bytes: 0, files: 0, exhausted: false });
+  });
+
+  it('counts the guest temp dir it is given, and past the bound that is a breach', () => {
+    const tmp = temp();
+    for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(tmp, `t${n}`), 'x');
+    expect(GuestDiskUsage.measure(uid, [tmp], 10).exhausted).toBe(true);
+    expect(GuestDiskUsage.measure(uid, [tmp]).files).toBe(30);
   });
 
   it('says so when the walk stopped at its bound instead of passing what it did not see', () => {
