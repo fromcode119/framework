@@ -44,6 +44,7 @@ export class StackCommandService {
       .option('--no-pull', 'Run only on images already on this machine')
       .option('--port <port>', 'Port on 127.0.0.1', (value) => parseInt(value, 10))
       .option('--from <template>', 'Start from a captured template instead of the setup wizard')
+      .option('--built-storefront', 'Run the storefront as production does (built, under the privileged spawner) instead of the dev server', false)
       .action(async (name: string, options: Record<string, unknown>) => {
         const service = new StackService();
         let request: IStackRequest | null = null;
@@ -61,6 +62,7 @@ export class StackCommandService {
             ...runtime,
             plugins: (options.plugin as string[]).map((plugin) => path.resolve(plugin)),
             themes: (options.theme as string[]).map((theme) => path.resolve(theme)),
+            builtStorefront: options.builtStorefront === true,
             port: new StackStore().claimPort(name, options.port as number | undefined),
           };
           const plan = new StackPlan(request);

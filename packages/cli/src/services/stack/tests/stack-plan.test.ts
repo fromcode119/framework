@@ -7,7 +7,7 @@ import { StackTemplateRestore } from '@cli/services/stack/stack-template-restore
 
 describe('StackPlan', () => {
   let framework: string;
-  let request: { name: string; framework: string; plugins: string[]; themes?: string[]; version: string; port: number };
+  let request: { name: string; framework: string; plugins: string[]; themes?: string[]; builtStorefront?: boolean; version: string; port: number };
 
   /**
    * A checkout that declares its own layout, because the plan reads it rather than assuming it:
@@ -26,6 +26,17 @@ describe('StackPlan', () => {
 
   afterEach(() => {
     fs.rmSync(framework, { recursive: true, force: true });
+  });
+
+  it('runs the storefront as production does when asked: no dev command, so the image\'s launcher holds the spawner', () => {
+    fs.mkdirSync(path.join(framework, 'app'));
+    fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', '    environment:', '      - NODE_ENV=development', '    volumes:', '      - ./app:/srv/app', ''].join('\n'));
+    expect(new StackPlan(request).overlay()).toContain('command: ["npm","run","dev"]');
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    const overlay = new StackPlan({ ...request, builtStorefront: true }).overlay();
+    expect(overlay).toMatch(/frontend:[\s\S]*modules\/core\/dist:\/srv\/modules\/core\/dist/);
+    expect(overlay).not.toContain('"npm","run","dev"');
+    expect(overlay).not.toContain('NODE_ENV=development');
   });
 
   it('reads the workspace folder and container root from the checkout, never a built-in path', () => {
