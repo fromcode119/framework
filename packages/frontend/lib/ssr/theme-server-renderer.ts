@@ -127,7 +127,7 @@ export class ThemeServerRenderer {
         return markup;
       }
     }
-    const markup = await ThemeServerRenderer.renderInNode({ generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing });
+    const markup = await ThemeServerRenderer.renderInNode({ generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing, fallbackOnly: isNative });
     if (isNative && markup) ProgramNativeReport.served(siteId, false);
     if (native && markup && renderer === SystemConstants.SSR_RENDERER_COMPARE) ProgramRenderCheck.compare(markup, native(), requestPath, siteId);
     return markup;
@@ -143,8 +143,10 @@ export class ThemeServerRenderer {
     request: IThemeRenderRequest;
     siteId: string;
     timing: DocumentRenderTiming;
+    /** The site renders natively: this Node world only answers what the native renderer could not. */
+    fallbackOnly: boolean;
   }): Promise<ThemeSsrMarkup | null> {
-    const { generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing } = args;
+    const { generation, settings, frontendDir, config, publicApiBaseUrl, request, siteId, timing, fallbackOnly } = args;
     // A theme that ships templates renders through the template renderer: no JavaScript runtime in that
     // process. A page whose templates are not all there yet, or a renderer failure, falls through to the
     // Node world below, exactly as before.
@@ -163,6 +165,7 @@ export class ThemeServerRenderer {
         boot: { config, publicApiBaseUrl, themesDir: ThemeSsrRuntime.themesDir(), pluginsDir: ThemeSsrRuntime.pluginsDir(), frontendDir },
         request,
         siteId,
+        retireWhenIdle: fallbackOnly,
       }));
     }
 
