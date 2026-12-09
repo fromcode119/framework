@@ -68,7 +68,7 @@ export class AppLauncherMain {
    * Next, built by `build:frontend-direct`), or `front` (the native front takes the visitors and passes what it
    * does not answer itself to the direct server on the private port).
    */
-  private static frontendServer(): 'next' | 'direct' | 'front' {
+  private static frontendServer(): string {
     const value = String(process.env.FRONTEND_SERVER || '').trim().toLowerCase();
     return value === 'direct' || value === 'front' ? value : 'next';
   }
