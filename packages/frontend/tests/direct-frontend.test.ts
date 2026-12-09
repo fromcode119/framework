@@ -36,14 +36,26 @@ describe('the storefront without Next', () => {
     expect(DirectPlanRequest.answered(asking_key, true)).toBe(false);
   });
 
-  it('sends a path with a trailing slash to the same path without it, as Next does, keeping the query', () => {
-    const answer = DirectTrailingSlash.redirect(new NextRequest('http://shop.test/shop/test-mug-1//?a=1&b=%20'));
+  it('sends a path with a trailing slash to the one without it, as Next answered for each of these request lines', () => {
+    const to = (line: string): string | null => DirectTrailingSlash.redirect(new NextRequest(`http://shop.test${line}`))?.headers.get('location') ?? null;
+    expect(to('//evil.example/')).toBe('/evil.example');
+    expect(to('/\\evil.example/')).toBe('/evil.example');
+    expect(to('/%2F%2Fevil.example/')).toBe('/%2F%2Fevil.example');
+    expect(to('///a//')).toBe('/a');
+    expect(to('//evil.example//?x=1')).toBe('/evil.example?x=1');
+    expect(to('/a//b/')).toBe('/a/b');
+    expect(to('/a/%2E%2e/b/')).toBe('/b');
+    expect(to('/x/?a=1&b=2&a=3')).toBe('/x?a=1&a=3&b=2');
+    expect(to('/x/?x=a+b&flag&a[]=1')).toBe('/x?x=a%20b&flag=&a%5B%5D=1');
+    expect(to('/x/?a=%E0%A4%A')).toBe('/x?a=%EF%BF%BD%25A');
+    expect(to('/x/?')).toBe('/x');
+    expect(to('/')).toBeNull();
+    expect(to('//')).toBeNull();
+    expect(to('/shop?a=/')).toBeNull();
+    const answer = DirectTrailingSlash.redirect(new NextRequest('http://shop.test/shop/test-mug-1/?a=1'));
     expect(answer?.status).toBe(308);
-    expect(answer?.headers.get('location')).toBe('/shop/test-mug-1?a=1&b=%20');
-    expect(answer?.headers.get('refresh')).toBe('0;url=/shop/test-mug-1?a=1&b=%20');
+    expect(answer?.headers.get('refresh')).toBe('0;url=/shop/test-mug-1?a=1');
     expect(answer?.headers.get('content-type')).toBeNull();
-    expect(DirectTrailingSlash.redirect(new NextRequest('http://shop.test/'))).toBeNull();
-    expect(DirectTrailingSlash.redirect(new NextRequest('http://shop.test/shop?a=/'))).toBeNull();
   });
 
   it('writes a redirect to its own site as a path and leaves one to another site alone', () => {
