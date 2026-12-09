@@ -1,6 +1,7 @@
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
 import { preconnect, preload } from 'react-dom';
 import { ThemeHeadModel } from '@/lib/document/theme-head-model';
+import { ThemeHeadLoader } from '@/lib/document/theme-head-loader';
 
 /**
  * Server Component: injects active theme CSS and head link hints into <head> of the App Router
@@ -15,7 +16,7 @@ import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 export class ThemeAssetsView {
   static async render() {
     try {
-      const model = await ThemeHeadModel.load();
+      const model = await ThemeHeadLoader.load();
       if (!model) return null;
 
       // Preconnect to the API origin early — reduces DNS+TCP overhead for every asset and endpoint.
@@ -46,7 +47,7 @@ export class ThemeAssetsView {
           {model.cssVariables ? <style id="fc-theme-variables" dangerouslySetInnerHTML={{ __html: model.cssVariables }} /> : null}
           {model.inlinedCss ? <style data-theme={model.slug} dangerouslySetInnerHTML={{ __html: model.inlinedCss }} /> : null}
           {/* The theme's boot script, inlined so it runs at FIRST PAINT rather than behind the bundle
-            chain — see `ThemeHeadModel.loadBootScript`. */}
+            chain — see `ThemeHeadLoader.loadBootScript`. */}
           {model.inlinedBootScript ? <script dangerouslySetInnerHTML={{ __html: model.inlinedBootScript }} /> : null}
           <PagePrefetchScriptView.render payload={model.prefetchData} />
           {model.versionedEntryUrl ? <meta name="fromcode:theme-entry" content={model.versionedEntryUrl} /> : null}

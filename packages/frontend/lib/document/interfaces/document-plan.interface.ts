@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { IDocumentInlineScripts } from '@/lib/document/interfaces/document-inline-scripts.interface';
 import { IInjectionDescriptor } from '@/lib/interfaces/injection-descriptor.interface';
 
 /**
@@ -32,5 +33,7 @@ export interface IDocumentPlan {
   nonProduction: boolean;
   runtimeScriptPath: string;
   layoutInlineCss: string;
+  inlineScripts: IDocumentInlineScripts;
+  bannerCss: string;
   protectContacts: boolean;
 }

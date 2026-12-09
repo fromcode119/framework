@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
 
 /**
  * Where the site's status bars live, and the one place their stylesheet is written.
@@ -23,14 +22,15 @@ import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-
  * page with none. Evaluated first, a hidden bar is simply null here and filters out.
  */
 export class SiteBannersView {
-  static render({ bars }: { bars: readonly ReactNode[] }): ReactNode {
+  /** `css` is the stylesheet's text, read by the caller: this view reads nothing from disk. */
+  static render({ bars, css }: { bars: readonly ReactNode[]; css: string }): ReactNode {
     const shown = bars.filter(Boolean);
     // Nothing to say, nothing written — not even the stylesheet, which carries the `padding-bottom`
     // that reserves a bar's height and would otherwise shorten every bar-less page.
     if (shown.length === 0) return null;
     return (
       <>
-        <style dangerouslySetInnerHTML={{ __html: SitePreviewBannerStylesheet.css() }} />
+        <style dangerouslySetInnerHTML={{ __html: css }} />
         <div className="fc-site-banners">{shown}</div>
       </>
     );

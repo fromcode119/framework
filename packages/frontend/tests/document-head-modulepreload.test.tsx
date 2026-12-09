@@ -17,7 +17,7 @@ describe('DocumentHeadView', () => {
       warmupUrls: ['https://api.example.test/themes/demo/ui/bundle.js?v=1', 'https://api.example.test/themes/demo/ui/chunk-a.js'],
     } as unknown as ThemeHeadModel;
     const html = renderToStaticMarkup(DocumentHeadView.render({
-      page: {}, site: {}, theme, markup: null, injections: [], runtimeScriptPath: '/fc-runtime/r.js', layoutInlineCss: '',
+      page: {}, site: {}, theme, markup: null, injections: [], runtimeScriptPath: '/fc-runtime/r.js', layoutInlineCss: '', inlineScripts: { colorScheme: '', earlyInteraction: '', runtimeBoot: '' },
     }) as any);
     expect(html).toContain('fromcode:theme-entry');
     expect(html).not.toContain('modulepreload');
