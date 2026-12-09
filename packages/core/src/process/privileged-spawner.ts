@@ -38,7 +38,7 @@ export class PrivilegedSpawner {
     private readonly runtimeDir: string,
     private readonly exitWithApp = true,
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
-    private readonly guests: SpawnerGuests<PrivilegedSpawner> = new SpawnerGuests<PrivilegedSpawner>(0),
+    private readonly guests: SpawnerGuests<PrivilegedSpawner> = new SpawnerGuests<PrivilegedSpawner>(0, (uid) => PrivilegedSpawner.killUser(uid)),
   ) {
     this.channel = new PluginChannel(port);
     this.channel.serve((type, payload) => this.handle(type, payload));
