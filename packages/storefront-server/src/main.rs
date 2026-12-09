@@ -23,6 +23,8 @@ mod reaper;
 #[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod service;
+#[allow(dead_code)]
+mod build;
 mod static_files;
 
 use bytes::Bytes;

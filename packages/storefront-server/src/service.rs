@@ -34,6 +34,61 @@ impl SpawnOrder {
     }
 }
 
+/// The first and last user a guest may run as: the guest range the image declares (the egress rule covers the same range).
+pub const GUEST_UID_MIN: u32 = 20000;
+pub const GUEST_UID_MAX: u32 = 21999;
+
+/// What the spawner accepts from the server that gives it orders. The spawner is root and the server is not, so
+/// an order that names a user, a directory to own or a directory to start in is a request from a less privileged
+/// process: each is checked against what the spawner was configured with, never against what the order says.
+#[derive(Clone, Debug)]
+pub struct Trust {
+    /// Directories a guest may be given are strictly below one of these.
+    pub data_roots: Vec<PathBuf>,
+    /// A program may start in one of these or below one.
+    pub cwd_roots: Vec<PathBuf>,
+}
+
+impl Trust {
+    /// A guest's user is in the guest range, its group is its own, and neither is the app's.
+    pub fn identity(uid: u32, gid: u32, app_uid: u32, app_gid: u32) -> Result<(), String> {
+        for (label, value) in [("uid", uid), ("gid", gid)] {
+            if !(GUEST_UID_MIN..=GUEST_UID_MAX).contains(&value) {
+                return Err(format!("refusing guest {label} {value}: outside the guest range {GUEST_UID_MIN}-{GUEST_UID_MAX}"));
+            }
+        }
+        if uid != gid {
+            return Err(format!("refusing guest {uid}:{gid}: a guest's group is its own user's number"));
+        }
+        if uid == app_uid || gid == app_gid {
+            return Err("refusing a guest that would run as the app".into());
+        }
+        Ok(())
+    }
+
+    pub fn writable_dir<'a>(&self, dir: &'a Path) -> Result<&'a Path, String> {
+        Trust::below(dir, &self.data_roots, false, "a writable directory")
+    }
+
+    pub fn cwd<'a>(&self, dir: &'a Path) -> Result<&'a Path, String> {
+        Trust::below(dir, &self.cwd_roots, true, "a working directory")
+    }
+
+    /// Absolute, spelled plainly (no `..`, `.`, empty or doubled components, no NUL), and inside a root.
+    fn below<'a>(dir: &'a Path, roots: &[PathBuf], root_itself: bool, what: &str) -> Result<&'a Path, String> {
+        use std::path::Component;
+        let text = dir.to_str().ok_or_else(|| format!("refusing {what}: not text"))?;
+        if !dir.is_absolute() || text.contains('\0') || text.contains("//") || (text.len() > 1 && text.ends_with('/')) {
+            return Err(format!("refusing {what} {text:?}: not an absolute path spelled plainly"));
+        }
+        if text.split('/').any(|part| part == "." || part == "..") || dir.components().any(|c| matches!(c, Component::ParentDir | Component::CurDir)) {
+            return Err(format!("refusing {what} {text}: it is not spelled plainly (no \"..\" or \".\")"));
+        }
+        let inside = roots.iter().any(|root| (root_itself && dir == root.as_path()) || (dir.starts_with(root) && dir != root.as_path()));
+        if inside { Ok(dir) } else { Err(format!("refusing {what} {text}: outside what this spawner is configured to touch")) }
+    }
+}
+
 /// The server's end: asks, never acts.
 pub struct Client {
     stream: Mutex<(UnixStream, BufReader<UnixStream>)>,
@@ -67,7 +122,7 @@ impl Client {
 }
 
 /// Serves orders until the channel closes, then stops every guest. Runs as root, in the spawner.
-pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32) {
+pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust) {
     let guests = Guests::default();
     let mut writer = match stream.try_clone() {
         Ok(writer) => writer,
@@ -76,7 +131,7 @@ pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32)
     for line in BufReader::new(stream).lines() {
         let Ok(line) = line else { break };
         let reply = match serde_json::from_str::<Value>(&line) {
-            Ok(order) => handle(&guests, runtime_dir, app_uid, app_gid, &order).map(|mut ok| { ok["ok"] = json!(true); ok }).unwrap_or_else(|error| json!({"ok": false, "error": error})),
+            Ok(order) => handle(&guests, runtime_dir, app_uid, app_gid, trust, &order).map(|mut ok| { ok["ok"] = json!(true); ok }).unwrap_or_else(|error| json!({"ok": false, "error": error})),
             Err(error) => json!({"ok": false, "error": format!("bad order: {error}")}),
         };
         if writeln!(writer, "{reply}").is_err() {
@@ -87,7 +142,7 @@ pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32)
     guests.kill_all();
 }
 
-fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, order: &Value) -> Result<Value, String> {
+fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust, order: &Value) -> Result<Value, String> {
     let text = |key: &str| order[key].as_str().map(str::to_string);
     let number = |key: &str| order[key].as_u64().unwrap_or(0);
     match order["op"].as_str() {
@@ -98,6 +153,11 @@ fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, order
             let args: Vec<String> = order["args"].as_array().map(|a| a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect()).unwrap_or_default();
             let (uid, gid) = (number("uid") as u32, number("gid") as u32);
             let writable: Vec<PathBuf> = order["writable"].as_array().map(|a| a.iter().filter_map(|v| v.as_str().map(PathBuf::from)).collect()).unwrap_or_default();
+            // Nothing the order names is trusted: the user, every directory and the working directory are checked first.
+            Trust::identity(uid, gid, app_uid, app_gid)?;
+            let cwd = text("cwd");
+            if let Some(dir) = cwd.as_deref() { trust.cwd(Path::new(dir))?; }
+            for dir in &writable { trust.writable_dir(dir)?; }
             // Directories first (links refused), then the guest: the program only ever starts into directories made here.
             let shared = crate::watchdog::SHARED_DIRS;
             spawner::restrict_shared_dirs(&shared, app_gid)?;
@@ -105,7 +165,6 @@ fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, order
             let prepared = spawner::prepare(runtime_dir, &id, uid, gid, app_uid, app_gid, &writable_refs)?;
             let tmp = prepared.guest_dir.join("tmp");
             let args_refs: Vec<&str> = args.iter().map(String::as_str).collect();
-            let cwd = text("cwd");
             let spec = GuestSpec { id: &id, executable: &executable, args: &args_refs, uid, gid, max_tasks: number("max_tasks"), cwd: cwd.as_deref(), tmp_dir: tmp.to_str().ok_or("tmp path is not text")?, app_gid };
             let pid = guests.start(&spec, &|key| std::env::var(key).ok())?;
             let limits = Limits { cpu_percent: order["cpu_percent"].as_f64().unwrap_or(0.0), memory_mb: order["memory_mb"].as_f64().unwrap_or(0.0), disk_mb: order["disk_mb"].as_f64().unwrap_or(0.0), max_inodes: number("max_inodes") };
@@ -140,7 +199,10 @@ pub fn drop_privileges(uid: u32, gid: u32) -> Result<(), String> {
 
 /// Forks the spawner, THEN drops root in this process. Call before any thread exists (before the async runtime).
 /// Returns the client; the spawner child never returns.
-pub fn fork_spawner(runtime_dir: &Path, app_uid: u32, app_gid: u32) -> Result<Client, String> {
+pub fn fork_spawner(runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust) -> Result<Client, String> {
+    if app_uid == 0 || app_gid == 0 || (GUEST_UID_MIN..=GUEST_UID_MAX).contains(&app_uid) || (GUEST_UID_MIN..=GUEST_UID_MAX).contains(&app_gid) {
+        return Err(format!("spawner: refusing app ids {app_uid}:{app_gid}: root and the guest range are not the app"));
+    }
     if unsafe { libc::geteuid() } != 0 {
         return Err("spawner: not root, so it cannot start guests as another user".into());
     }
@@ -154,7 +216,7 @@ pub fn fork_spawner(runtime_dir: &Path, app_uid: u32, app_gid: u32) -> Result<Cl
                 // Nothing of the server's environment: no secrets, nothing a guest could inherit by mistake.
                 libc::clearenv();
             }
-            serve(spawner_end, runtime_dir, app_uid, app_gid);
+            serve(spawner_end, runtime_dir, app_uid, app_gid, trust);
             std::process::exit(0);
         }
         _child => {
@@ -178,6 +240,10 @@ mod tests {
         Path::new(&format!("/proc/{pid}")).exists() && !std::fs::read_to_string(format!("/proc/{pid}/stat")).map(|s| s.contains(") Z")).unwrap_or(true)
     }
 
+    fn trust_for(data: &str) -> Trust {
+        Trust { data_roots: vec![PathBuf::from(data)], cwd_roots: vec![PathBuf::from("/")] }
+    }
+
     fn order(id: &str, uid: u32, script: &str) -> SpawnOrder {
         SpawnOrder { id: id.into(), executable: "/bin/sh".into(), args: vec!["-c".into(), script.into()], uid, gid: uid, max_tasks: 0, cwd: Some("/".into()), writable: vec![], limits: Limits::default() }
     }
@@ -188,7 +254,7 @@ mod tests {
         let runtime = tempfile::Builder::new().tempdir_in("/run").unwrap();
         let (server, spawner_end) = UnixStream::pair().unwrap();
         let runtime_path = runtime.path().to_path_buf();
-        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000));
+        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000, &trust_for("/")));
         let client = Client::new(server).unwrap();
         let pid = client.spawn(&order("svc.1", 20601, "exec sleep 60")).unwrap();
         std::thread::sleep(Duration::from_millis(200));
@@ -207,10 +273,16 @@ mod tests {
         // Bad orders are refused, not obeyed.
         let (s2, e2) = UnixStream::pair().unwrap();
         let rp = runtime.path().to_path_buf();
-        let t = std::thread::spawn(move || serve(e2, &rp, 1000, 1000));
+        let t = std::thread::spawn(move || serve(e2, &rp, 1000, 1000, &trust_for("/")));
         let c2 = Client::new(s2).unwrap();
         assert!(c2.spawn(&order("../escape", 20603, "true")).is_err());
         assert!(c2.spawn(&order("svc.3", 0, "true")).is_err(), "a guest that would be root is refused");
+        for uid in [1000u32, 19999, 22000] {
+            assert!(c2.spawn(&order("svc.4", uid, "true")).is_err(), "uid {uid} is outside the guest range");
+        }
+        let mut split = order("svc.5", 20604, "true");
+        split.gid = 20605;
+        assert!(c2.spawn(&split).is_err(), "a guest's group is its own");
         drop(c2);
         t.join().unwrap();
     }
@@ -257,5 +329,43 @@ mod tests {
         helper.wait().unwrap();
         std::thread::sleep(Duration::from_millis(300));
         assert!(!alive(pid), "the guest died with its parent: {:?}", std::fs::read_to_string(format!("/proc/{pid}/stat")));
+    }
+
+    #[test]
+    fn what_an_order_names_is_checked_against_what_the_spawner_is_configured_with() {
+        let trust = Trust { data_roots: vec![PathBuf::from("/app/data/plugins")], cwd_roots: vec![PathBuf::from("/app")] };
+        assert!(trust.writable_dir(Path::new("/app/data/plugins/cms")).is_ok());
+        for bad in ["/etc", "/app/data/plugins", "/app/data/plugins/../../etc", "/app/data/plugins/./x", "/app/data/plugins//x", "/app/data/plugins/x/", "/app/data/plugins-evil/x", "relative/x"] {
+            assert!(trust.writable_dir(Path::new(bad)).is_err(), "{bad}");
+        }
+        assert!(trust.cwd(Path::new("/app")).is_ok(), "the root itself is a working directory");
+        assert!(trust.cwd(Path::new("/app/packages/frontend")).is_ok());
+        for bad in ["/etc", "/app/../etc", "/application"] {
+            assert!(trust.cwd(Path::new(bad)).is_err(), "{bad}");
+        }
+        assert!(Trust::identity(20001, 20001, 1000, 1000).is_ok());
+        assert!(Trust::identity(20001, 20001, 20001, 1000).is_err(), "never the app's own");
+    }
+
+    #[test]
+    fn the_service_refuses_directories_and_a_start_directory_outside_its_roots() {
+        if !root() { return; }
+        let runtime = tempfile::Builder::new().tempdir_in("/run").unwrap();
+        let victim = tempfile::Builder::new().tempdir_in("/run").unwrap();
+        let (server, spawner_end) = UnixStream::pair().unwrap();
+        let runtime_path = runtime.path().to_path_buf();
+        let trust = Trust { data_roots: vec![runtime.path().join("data")], cwd_roots: vec![PathBuf::from("/run/allowed")] };
+        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000, &trust));
+        let client = Client::new(server).unwrap();
+        let mut o = order("trust.1", 20630, "true");
+        o.writable = vec![victim.path().to_path_buf()];
+        assert!(client.spawn(&o).is_err(), "a directory outside the data root is not chowned");
+        o.writable = vec![];
+        o.cwd = Some("/".into());
+        assert!(client.spawn(&o).is_err(), "a start directory outside the roots is refused");
+        use std::os::unix::fs::MetadataExt;
+        assert_eq!(std::fs::metadata(victim.path()).unwrap().uid(), 0, "nothing was given to the guest");
+        drop(client);
+        service.join().unwrap();
     }
 }
