@@ -163,11 +163,16 @@ export class TenantRouteMap {
 
   /** One host for each site the frontend serves — what a new frontend renders once before it takes visitors. */
   siteHosts(): string[] {
+    return this.siteTargets().map((site) => site.host);
+  }
+
+  /** Each site's id with the host its storefront answers at (the same host {@link siteHosts} names for it). */
+  siteTargets(): Array<{ tenantId: string; host: string }> {
     const bySite = new Map<string, string>();
     for (const route of this.byHost.values()) {
       if (route.tenantId && route.target === GatewayTarget.FRONTEND && !route.redirectHost && !bySite.has(route.tenantId)) bySite.set(route.tenantId, route.host);
     }
-    return [...bySite.values()];
+    return [...bySite].map(([tenantId, host]) => ({ tenantId, host }));
   }
 
   toJSON(): Record<string, unknown> {

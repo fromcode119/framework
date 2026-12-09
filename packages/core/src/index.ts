@@ -74,7 +74,6 @@ export { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-
 export { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
 export { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';
 export { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
-
 // Capability Registry
 export { CapabilityRegistry } from '@core/capabilities';
 
@@ -237,6 +236,7 @@ export { EdgeIdentity } from '@core/security/edge/identity/edge-identity';
 export { EdgeControlEndpoint } from '@core/security/edge/identity/edge-control-endpoint';
 export { EdgeControlPaths } from '@core/security/edge/identity/edge-control-paths';
 export { EdgeProtectionReader } from '@core/security/edge/edge-protection-reader';
+export { TenantRendererReader } from '@core/tenant/tenant-renderer-reader';
 export { EdgeSiteRules } from '@core/security/edge/edge-site-rules';
 export { HostPermission } from '@core/tenant/host-permission';
 export { CertificateBundle } from '@core/certificates/certificate-bundle';
