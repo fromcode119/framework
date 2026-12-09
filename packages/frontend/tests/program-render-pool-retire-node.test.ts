@@ -40,8 +40,8 @@ describe('ProgramRenderPool and the Node world it replaces', () => {
 
   it("retires a native site's Node render host as soon as its program is ready, without another page", async () => {
     const g = generation('3.0.0');
-    // The first page goes to the Node world while the program starts beside it; no page follows.
-    expect(await ProgramRenderPool.render({ generation: g, settings, frontendDir: '/frontend', request, siteId: 'native-site', refuseProblems: true })).toBeNull();
+    // The first page waits for the program and is drawn by it; a Node world that was started anyway goes.
+    expect(await ProgramRenderPool.render({ generation: g, settings, frontendDir: '/frontend', request, siteId: 'native-site', refuseProblems: true })).not.toBeNull();
     await vi.waitFor(() => expect(left).toContainEqual(['native-site', g.signature]));
   });
 

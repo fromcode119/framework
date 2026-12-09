@@ -156,17 +156,27 @@ export class ThemeRenderHostPool {
    * pages it served while that renderer was not ready, so it is retired once no other site renders with it.
    */
   static leave(siteId: string, signature: string): void {
+    void ThemeRenderHostPool.retireSite(siteId, signature, `site ${siteId || ThemeRenderHostPool.STANDALONE_SITE} is served by the native renderer`);
+  }
+
+  /**
+   * Retires the site's host for `signature` unless another site renders with it. True when a host was retired.
+   * The native program of a site is translated in the memory such a host holds, so it goes before a second try.
+   */
+  static async retireSite(siteId: string, signature: string, why: string): Promise<boolean> {
     const site = siteId || ThemeRenderHostPool.STANDALONE_SITE;
-    if (ThemeRenderHostPool.siteSignatures.get(site) !== signature) return;
+    if (ThemeRenderHostPool.siteSignatures.get(site) !== signature) return false;
     ThemeRenderHostPool.siteSignatures.delete(site);
     ThemeRenderHostPool.wanted.delete(site);
-    if ([...ThemeRenderHostPool.siteSignatures.values()].includes(signature)) return;
+    if ([...ThemeRenderHostPool.siteSignatures.values()].includes(signature)) return false;
     ThemeRenderHostPool.recency = ThemeRenderHostPool.recency.filter((entry) => entry !== signature);
     const pending = ThemeRenderHostPool.hosts.get(signature);
     ThemeRenderHostPool.hosts.delete(signature);
-    void pending?.then((host) => host?.retire());
     ThemeRenderIdentities.release(signature);
-    console.info(`[frontend] SSR render host retired, site ${site} is served by the native renderer: ${signature}`);
+    console.info(`[frontend] SSR render host retired, ${why}: ${signature}`);
+    const host = await pending;
+    host?.retire();
+    return Boolean(host);
   }
 
   private static touch(signature: string): void {
