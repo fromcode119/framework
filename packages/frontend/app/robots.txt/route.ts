@@ -1,6 +1,8 @@
+import { PublicRouteProxy } from '@fromcode119/document-plan';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { connection } from 'next/server';
-import { PublicRouteProxy } from '@/lib/public-route-proxy';
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
 
 /** Serves /robots.txt from the manifest-declared public-route registry. */
 export class RobotsRoute {

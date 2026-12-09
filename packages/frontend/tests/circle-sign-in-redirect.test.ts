@@ -1,7 +1,8 @@
+import { CircleSignInRedirect } from '@fromcode119/document-plan';
 import { describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+import { NextProxyRequest } from '@/lib/document/next-proxy-request';
 import { CircleSignInConstants, CookieConstants } from '@fromcode119/core/client';
-import { CircleSignInRedirect } from '@/lib/document/circle-sign-in-redirect';
 
 const PAGE = { 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document', 'user-agent': 'Mozilla/5.0' };
 
@@ -12,7 +13,7 @@ const token = (tenantId: string): string => `h.${Buffer.from(JSON.stringify({ te
 const target = (path: string, cookies: Record<string, string> = {}, recognition = 'immediate', headers: Record<string, string> = PAGE) => {
   const cookie = Object.entries(cookies).map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join('; ');
   // No api to ask here, so a session is taken as still accepted.
-  return CircleSignInRedirect.target(new NextRequest(`https://shop.test${path}`, { headers: { ...headers, ...(cookie ? { cookie } : {}) } }), verdict(recognition), 'shop.test', '');
+  return CircleSignInRedirect.target(new NextProxyRequest(new NextRequest(`https://shop.test${path}`, { headers: { ...headers, ...(cookie ? { cookie } : {}) } })), verdict(recognition), 'shop.test', '');
 };
 
 describe('CircleSignInRedirect', () => {
@@ -54,7 +55,7 @@ describe('CircleSignInRedirect', () => {
   it('goes back to the circle when this site\'s session has ended meanwhile', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 401 })));
     const request = new NextRequest('https://shop.test/cart', { headers: { ...PAGE, cookie: `${CookieConstants.CLIENT_AUTH_TOKEN}=${token('7')}; ${CircleSignInConstants.LINKED_COOKIE}=1` } });
-    expect(await CircleSignInRedirect.target(request, verdict('on_sign_in'), 'shop.test', 'http://api')).not.toBeNull();
+    expect(await CircleSignInRedirect.target(new NextProxyRequest(request), verdict('on_sign_in'), 'shop.test', 'http://api')).not.toBeNull();
     vi.unstubAllGlobals();
   });
 
@@ -64,6 +65,6 @@ describe('CircleSignInRedirect', () => {
 
   it('does nothing on a site that shares no sign-in', async () => {
     const request = new NextRequest('https://shop.test/cart', { headers: PAGE });
-    expect(await CircleSignInRedirect.target(request, { readable: true, contentSecurityPolicy: null, circle: null }, 'shop.test', '')).toBeNull();
+    expect(await CircleSignInRedirect.target(new NextProxyRequest(request), { readable: true, contentSecurityPolicy: null, circle: null }, 'shop.test', '')).toBeNull();
   });
 });

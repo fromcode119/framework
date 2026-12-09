@@ -1,5 +1,6 @@
 import { CircleSignInConstants, CookieConstants } from '@fromcode119/core/client';
-import { ResponseDrain, ServerApiConfig } from '@fromcode119/document-plan';
+import { ResponseDrain } from '../server-api/response-drain';
+import { ServerApiConfig } from '../server-api/server-api-config';
 
 /**
  * Whether a signed-in visitor's session on a circle site is still accepted. A sign-out on another

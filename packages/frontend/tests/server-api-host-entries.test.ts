@@ -34,7 +34,7 @@ class EntryGraph {
         if (next) pending.push(next);
       }
     }
-    return { seam: seen.has(SEAM), documentLogic: [...seen].some((file) => file.startsWith(join(DOCUMENT_PLAN, 'resolution'))) };
+    return { seam: seen.has(SEAM), documentLogic: [...seen].some((file) => ['resolution', 'proxy'].some((dir) => file.startsWith(join(DOCUMENT_PLAN, dir)))) };
   }
 
   private static resolve(from: string, specifier: string): string | null {
