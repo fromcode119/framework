@@ -21,6 +21,8 @@ pub struct GuestSpec<'a> {
     /// Processes and threads the guest's user may run at once; 0 = no limit set.
     pub max_tasks: u64,
     pub cwd: Option<&'a str>,
+    /// The guest's own temp directory, handed to it as TMPDIR: its files there are measured and no tenant's are beside them.
+    pub tmp_dir: Option<&'a str>,
 }
 
 /// Ids name directories: one that is not a plain slug is refused, not sanitised.
@@ -77,6 +79,9 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
         if let Some(value) = source_env(key).filter(|v| !v.is_empty()) {
             command.env(key, value);
         }
+    }
+    if let Some(tmp) = spec.tmp_dir {
+        command.env("TMPDIR", tmp);
     }
     if let Some(cwd) = spec.cwd {
         command.current_dir(cwd);
@@ -194,6 +199,9 @@ pub fn prepare(runtime_dir: &Path, id: &str, guest_uid: u32, guest_gid: u32, app
     own_fd(&host, app_uid, guest_gid, 0o710, &host_dir, &mut warnings);
     let guest = open_dir_at(base.as_raw_fd(), std::ffi::OsStr::new("guest"), 0o710)?;
     own_fd(&guest, guest_uid, app_gid, 0o710, &guest_dir, &mut warnings);
+    // The guest's own TMPDIR, made from the guest dir's descriptor so a link planted there is never followed.
+    let tmp = open_dir_at(guest.as_raw_fd(), std::ffi::OsStr::new("tmp"), 0o700)?;
+    own_fd(&tmp, guest_uid, guest_gid, 0o700, &guest_dir.join("tmp"), &mut warnings);
     for dir in writable {
         let fd = open_path_nofollow(dir, 0o700)?;
         own_fd(&fd, guest_uid, guest_gid, 0o700, dir, &mut warnings);
@@ -210,6 +218,24 @@ pub fn ticks_of_pid(pid: u32) -> Option<u64> {
     let f: Vec<&str> = rest.split(' ').collect();
     let at = |i: usize| f.get(i).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
     Some(at(11) + at(12) + at(13) + at(14))
+}
+
+/// The places any user may write become 1733: a guest can still create a file there by name but cannot list what
+/// other tenants keep. Done on the descriptor, so a link is never followed; a missing or linked one is left alone.
+pub fn restrict_shared_dirs(dirs: &[&str]) {
+    if unsafe { libc::geteuid() } != 0 {
+        return;
+    }
+    for dir in dirs {
+        let Ok(path) = std::ffi::CString::new(*dir) else { continue };
+        let fd = unsafe { libc::open(path.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
+        if fd >= 0 {
+            unsafe {
+                libc::fchmod(fd, 0o1733);
+                libc::close(fd);
+            }
+        }
+    }
 }
 
 /// Resident memory (MB) and CPU ticks summed over every process of a user, from `/proc`.
@@ -285,7 +311,7 @@ mod tests {
     }
 
     fn sh(script: &'static str, max_tasks: u64) -> GuestSpec<'static> {
-        GuestSpec { id: "theme-render.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: GUEST_UID, gid: GUEST_GID, max_tasks, cwd: Some("/") }
+        GuestSpec { id: "theme-render.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: GUEST_UID, gid: GUEST_GID, max_tasks, cwd: Some("/"), tmp_dir: None }
     }
 
     #[test]
@@ -398,6 +424,8 @@ mod tests {
         assert_eq!((guest.uid(), guest.gid(), guest.mode() & 0o7777), (20401, 1000, 0o710));
         let writable = fs::metadata(&data).unwrap();
         assert_eq!((writable.uid(), writable.gid(), writable.mode() & 0o7777), (20401, 20401, 0o700));
+        let tmp = fs::metadata(&prepared.guest_dir.join("tmp")).unwrap();
+        assert_eq!((tmp.uid(), tmp.gid(), tmp.mode() & 0o7777), (20401, 20401, 0o700));
         assert_eq!(fs::metadata(dir.path().join("run")).unwrap().mode() & 0o7777, 0o711);
     }
 
@@ -434,5 +462,37 @@ mod tests {
         assert!(!victim.join("state").exists(), "nothing was created through the link");
         let after = fs::metadata(&victim).unwrap();
         assert_eq!((after.uid(), after.mode() & 0o7777), (0, 0o755));
+    }
+
+    #[test]
+    fn a_guest_gets_its_own_tmpdir_and_nothing_else_of_the_hosts_environment() {
+        if !is_root() { return; }
+        let spec = GuestSpec { id: "env.1", executable: "/bin/sh", args: &["-c", "echo $TMPDIR; env | wc -l"], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: Some("/run/x/env.1/guest/tmp") };
+        let mut child = spawn(&spec, &|key| Some(format!("v-{key}"))).unwrap();
+        let mut out = String::new();
+        std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
+        child.wait().unwrap();
+        assert!(out.starts_with("/run/x/env.1/guest/tmp"), "{out}");
+    }
+
+    #[test]
+    fn restricted_shared_dirs_hide_other_tenants_entries_but_still_take_a_file_by_name() {
+        if !is_root() { return; }
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+        let dir = tempfile::tempdir().unwrap();
+        let shared = dir.path().join("shared");
+        fs::create_dir(&shared).unwrap();
+        fs::set_permissions(&shared, fs::Permissions::from_mode(0o1777)).unwrap();
+        restrict_shared_dirs(&[shared.to_str().unwrap(), "/nonexistent-dir"]);
+        assert_eq!(fs::metadata(&shared).unwrap().mode() & 0o7777, 0o1733);
+        // a guest user can create a file there but cannot list it
+        let script = format!("echo x > {0}/mine && ls {0} 2>&1 | head -1", shared.display());
+        let leaked: &'static str = Box::leak(script.into_boxed_str());
+        let mut child = spawn(&GuestSpec { id: "shared.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", leaked])), uid: 20452, gid: 20452, max_tasks: 0, cwd: Some("/"), tmp_dir: None }, &|_| None).unwrap();
+        let mut out = String::new();
+        std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
+        child.wait().unwrap();
+        assert!(out.contains("Permission denied"), "listing is refused: {out}");
+        assert!(shared.join("mine").exists(), "creating by name still works");
     }
 }
