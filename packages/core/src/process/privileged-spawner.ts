@@ -38,7 +38,7 @@ export class PrivilegedSpawner {
     private readonly runtimeDir: string,
     private readonly exitWithApp = true,
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
-    private readonly guests: SpawnerGuests<PrivilegedSpawner> = new SpawnerGuests<PrivilegedSpawner>(0, (uid) => PrivilegedSpawner.killUser(uid)),
+    private readonly guests: SpawnerGuests<PrivilegedSpawner> = PrivilegedSpawner.newGuests(0),
   ) {
     PrivilegedSpawner.restrictSharedDirs();
     this.channel = new PluginChannel(port);
@@ -230,8 +230,13 @@ export class PrivilegedSpawner {
     if (this.exitWithApp) process.exit(0);
   }
 
+  /** A guest registry that stops a guest's whole user with it. Every registry that holds guests is made here. */
+  static newGuests(graceMs?: number): SpawnerGuests<PrivilegedSpawner> {
+    return new SpawnerGuests<PrivilegedSpawner>(graceMs, (uid) => PrivilegedSpawner.killUser(uid));
+  }
+
   /** Every process running as a guest's own user. Never the app's or root: a guest uid is only ever a guest. */
-  private static killUser(uid: number): void {
+  static killUser(uid: number): void {
     if (!(uid > 0) || uid === process.getuid?.()) return;
     for (const pid of GuestResourceWatchdog.pidsOf(uid)) {
       try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
