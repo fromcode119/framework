@@ -6,6 +6,7 @@ import { StackStore } from '@cli/services/stack/stack-store';
 import { StackPlan } from '@cli/services/stack/stack-plan';
 import { StackRuntime } from '@cli/services/stack/stack-runtime';
 import { StackPluginBuild } from '@cli/services/stack/stack-plugin-build';
+import { StackNativeFront } from '@cli/services/stack/stack-native-front';
 import { StackThemeBuild } from '@cli/services/stack/stack-theme-build';
 import { StackCapacity } from '@cli/services/stack/stack-capacity';
 import { StackSourceApps } from '@cli/services/stack/stack-source-apps';
@@ -75,6 +76,7 @@ export class StackCommandService {
           StackCommandService.reportDependencies(plan);
           await StackPluginBuild.all(plan.changedPlugins());
           await StackThemeBuild.all(request.themes);
+          if (request.frontendServer === 'front') StackNativeFront.prepare(request.framework, `ghcr.io/fromcode119/framework-frontend:${request.version}`);
           await service.up(request, options.from ? String(options.from) : undefined);
 
           console.log(chalk.green(`\nStack "${name}" is up.`));

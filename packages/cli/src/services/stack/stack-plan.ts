@@ -144,7 +144,7 @@ export class StackPlan {
     return [...this.packages.mounts(), ...this.extensionMounts()];
   }
   /** A Next app serves its build, so these are what a worktree has to supply for one. */
-  private static readonly APP_OUTPUTS = ['.next', 'public', 'dist-direct'];
+  private static readonly APP_OUTPUTS = ['.next', 'public', 'dist-direct', path.join('dist-host', 'lyite-prelude')];
 
   /** The extension kind a `--plugin` belongs to, as the topology names its mount. */
   private static readonly PLUGIN_KIND = 'plugins';
