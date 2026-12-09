@@ -181,6 +181,8 @@ export class RouteAuthSegments {
   TENANTS_ID_MEMBERS_LIST: '/:id/members',
   INTERNAL: '/internal',
   INTERNAL_ROUTING: '/internal/routing',
+  /** Which renderer draws each site's pages on the server; read by the storefront's warm-up. Secret-only, like the routing map. */
+  INTERNAL_SITE_RENDERERS: '/internal/site-renderers',
   /** The updater service asks what to install, and reports how it went. Secret-only, like the routing map. */
   INTERNAL_UPDATER_PLAN: '/internal/updater/plan',
   INTERNAL_UPDATER_STATUS: '/internal/updater/status',

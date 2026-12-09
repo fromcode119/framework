@@ -1,6 +1,7 @@
 import { createRequire } from 'module';
 import path from 'path';
 import { SystemConstants } from '@core/constants/system.constants';
+import { InternalServiceSecret } from '@core/security/internal-service-secret';
 import { PrivilegeDrop } from '@core/process/privilege-drop';
 import { ProcessEntry } from '@core/process/process-entry';
 import { FrontendWarmup } from '@core/process/frontend-warmup';
@@ -32,6 +33,8 @@ export class AppLauncherMain {
     const port = Number(AppLauncherMain.flag(argv, '--port') || process.env.PORT || 3000);
     const hostname = AppLauncherMain.flag(argv, '--hostname') || '0.0.0.0';
 
+    // The shared secret, read while this process can still read whatever the api left (the file may be owner-only).
+    if (app === 'frontend') InternalServiceSecret.resolve();
     await PrivilegeDrop.perform({ runAs: SystemConstants.PROCESS_ISOLATION.RUN_AS_USER, withSpawner: app === 'frontend' });
 
     // Next's own `start` command, resolved from the APP's directory so it is the app's Next version.
