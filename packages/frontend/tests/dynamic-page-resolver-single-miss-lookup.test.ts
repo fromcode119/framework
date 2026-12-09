@@ -1,9 +1,9 @@
 import { headers } from 'next/headers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
-import { ServerFetchOutcome } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { ServerFetchOutcome, DynamicPageResolver, ServerApi } from '@fromcode119/document-plan';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),
@@ -21,7 +21,7 @@ describe('a storefront miss asks the API once', () => {
 
   it('reports the miss and reads the redirect from the one lookup', async () => {
     vi.mocked(headers).mockResolvedValue(new Headers({ 'user-agent': 'Visitor' }) as never);
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome')
+    const fetch = vi.spyOn(ServerApi, 'serverFetchResponseOutcome')
       .mockResolvedValue(ServerFetchOutcome.resolved<Response>(new Response('{}', { status: 404 })));
 
     const resolution = await DynamicPageResolver.resolveDocWithPermalinkFallbackResult('no-such-page', {}, 'bg', LocaleUrlStrategy.QUERY, true);
@@ -33,7 +33,7 @@ describe('a storefront miss asks the API once', () => {
 
   it('returns the redirect rule the lookup matched', async () => {
     vi.mocked(headers).mockResolvedValue(new Headers() as never);
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(
+    const fetch = vi.spyOn(ServerApi, 'serverFetchResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(
       new Response(JSON.stringify({ type: 'redirect', redirect: { target: '/new', permanent: true } }), { status: 200 }),
     ));
 

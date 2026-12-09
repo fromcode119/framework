@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // time, so tests call the statics directly.
 import { FrontendApiProxyRoute } from '@/app/api/[...path]/route';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { ServerApi } from '@fromcode119/document-plan';
 
 describe('ApiRouteProxy route', () => {
   afterEach(() => {
@@ -11,7 +12,7 @@ describe('ApiRouteProxy route', () => {
   });
 
   it('proxies GET requests to the internal API with path and query intact', async () => {
-    vi.spyOn(ServerApiUtils, 'serverFetchInternalResponse').mockResolvedValue(
+    vi.spyOn(ServerApi, 'serverFetchInternalResponse').mockResolvedValue(
       new Response('image-bytes', {
         status: 200,
         headers: {
@@ -33,7 +34,7 @@ describe('ApiRouteProxy route', () => {
   });
 
   it('proxies HEAD requests to the internal API', async () => {
-    vi.spyOn(ServerApiUtils, 'serverFetchInternalResponse').mockResolvedValue(
+    vi.spyOn(ServerApi, 'serverFetchInternalResponse').mockResolvedValue(
       new Response(null, {
         status: 200,
         headers: {

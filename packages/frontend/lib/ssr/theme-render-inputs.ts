@@ -1,4 +1,4 @@
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
+import { FrontendConfigCache } from '@fromcode119/document-plan';
 import { FrontendTranslationsCache } from '@/lib/frontend-translations-cache';
 import { ThemePrefetchRequestCache } from '@/lib/theme/theme-prefetch-request-cache';
 import { PageDocPrefetchRequestCache } from '@/lib/theme/page-doc-prefetch-request-cache';

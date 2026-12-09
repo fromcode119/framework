@@ -1,7 +1,6 @@
-import { RequestScope } from '@/lib/request-scope';
+import { RequestScope, FrontendConfigCache } from '@fromcode119/document-plan';
 import { RuntimeConstants } from '@fromcode119/core/client';
 
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { PageDocPrefetcher } from '@/lib/theme/page-doc-prefetcher';
 
 /**

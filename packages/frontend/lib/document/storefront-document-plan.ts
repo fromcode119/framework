@@ -14,11 +14,10 @@ import { FrontendRuntimeAssetManifest } from '@/lib/document/frontend-runtime-as
 import { IDocumentPlan } from '@/lib/document/interfaces/document-plan.interface';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { ThemeHeadLoader } from '@/lib/document/theme-head-loader';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { FrontendTranslationsCache } from '@/lib/frontend-translations-cache';
 import { PluginInjectionRenderer } from '@/lib/plugin-injection-renderer';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
-import { ServerApiPaths } from '@fromcode119/document-plan';
+import { ServerApiPaths, FrontendConfigCache } from '@fromcode119/document-plan';
 import { PageDocPrefetchRequestCache } from '@/lib/theme/page-doc-prefetch-request-cache';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';

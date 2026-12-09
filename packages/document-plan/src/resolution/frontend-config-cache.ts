@@ -1,6 +1,7 @@
-import { RequestScope } from '@/lib/request-scope';
-import { ServerApiPaths, ServerFetchOutcome } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { RequestScope } from '../request-scope';
+import { ServerApiPaths } from '../server-api/server-api-paths';
+import { ServerFetchOutcome } from '../server-api/server-fetch-outcome';
+import { ServerApi } from '../server-api/server-api';
 
 
 /**
@@ -17,13 +18,13 @@ import { ServerApiUtils } from '@/lib/server-api/server-api';
  */
 export class FrontendConfigCache {
   private static readonly configCache = RequestScope.memo(async (): Promise<ServerFetchOutcome<Record<string, unknown>>> => {
-    const internalOutcome = await ServerApiUtils.serverFetchInternalResponseOutcome(ServerApiPaths.buildSystemFrontendPath());
+    const internalOutcome = await ServerApi.serverFetchInternalResponseOutcome(ServerApiPaths.buildSystemFrontendPath());
     const internalResponse = internalOutcome.value;
     if (internalResponse?.ok) {
       return ServerFetchOutcome.resolved(await internalResponse.json() as Record<string, unknown>);
     }
 
-    const publicOutcome = await ServerApiUtils.serverFetchJsonOutcome(ServerApiPaths.buildSystemFrontendPath());
+    const publicOutcome = await ServerApi.serverFetchJsonOutcome(ServerApiPaths.buildSystemFrontendPath());
     // Only claim "unreachable" when BOTH paths failed to reach the API. If either answered,
     // an empty config is a real answer.
     if (publicOutcome.isUnreachable && internalOutcome.isUnreachable) {

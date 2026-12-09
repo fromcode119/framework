@@ -1,6 +1,5 @@
+import { DynamicPageResolver, FrontendLocaleService } from '@fromcode119/document-plan';
 import { DefaultLocaleOnlyPaths, LocaleUrlStrategy } from '@fromcode119/core/client';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 
 /**
  * The `hreflang` alternates of one page: the same path in every locale the site enables (admin

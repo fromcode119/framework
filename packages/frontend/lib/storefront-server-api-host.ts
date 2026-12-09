@@ -1,4 +1,5 @@
-import { HttpApiTransport, ServerApiHost } from '@fromcode119/document-plan';
+import { cache } from 'react';
+import { HttpApiTransport, RequestScope, ServerApiHost } from '@fromcode119/document-plan';
 import { NextRequestContext } from '@/lib/next-request-context';
 
 /**
@@ -7,9 +8,12 @@ import { NextRequestContext } from '@/lib/next-request-context';
  * `DYNAMIC_SERVER_USAGE` during a static prerender and the `NEXT_*` digests of `redirect()` /
  * `notFound()` — which are not transport failures and must reach Next untouched. Swallowing the bailout
  * is what let build-time prerenders capture an empty config, and wrapping it fails the build outright.
+ *
+ * Outside a request scope (a server component render), the request memo keeps the one React `cache()` gives it.
  */
 export class StorefrontServerApiHost {
   static configure(): void {
+    RequestScope.configureOutsideScope(cache);
     ServerApiHost.configure({
       transport: new HttpApiTransport(),
       context: new NextRequestContext(),

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ServerApiPaths, ServerFetchOutcome } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { ServerApiPaths, ServerFetchOutcome, ServerApi } from '@fromcode119/document-plan';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 // The component file exports only the class; render its static.
@@ -23,8 +24,8 @@ describe('ThemeAssets', () => {
   });
 
   it('uses the absolute theme entry origin for relative headLinks when api env is unavailable', async () => {
-    vi.spyOn(ServerApiUtils, 'serverFetchInternalResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(null));
-    vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({
+    vi.spyOn(ServerApi, 'serverFetchInternalResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(null));
+    vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({
       activeTheme: {
         slug: 'example-theme',
         ui: {

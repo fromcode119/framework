@@ -1,6 +1,6 @@
+import { DynamicPageResolver } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 
 /**
  * An account section opened directly — a bookmark, a refresh, a link in an email — is the account

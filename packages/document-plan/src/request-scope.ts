@@ -11,9 +11,9 @@ import { IRequestContext } from './interfaces/request-context.interface';
  * all of them: about a second, on every path, 404s included.
  *
  * `run` opens the scope for one request (and may bind the request reader the server api calls use); `memo` dedupes by argument inside it (primitives by value,
- * objects by identity — the same rule as `cache()`). Outside a scope it calls `outsideScope` when the
- * host gives one (a server component render keeps the memo its framework already had) and the function
- * itself otherwise. Nothing outlives the request.
+ * objects by identity — the same rule as `cache()`). Outside a scope it uses the memo the host configured
+ * (`configureOutsideScope`: a server component render keeps the memo its framework already had) and calls
+ * the function itself otherwise. Nothing outlives the request.
  */
 export class RequestScope {
   private static readonly storage = new AsyncLocalStorage<Map<unknown, Map<string, unknown>>>();
@@ -63,10 +63,25 @@ export class RequestScope {
     return String(RequestScope.storage.getStore()?.get(RequestScope.ANONYMOUS)?.get('key') ?? '');
   }
 
-  static memo<A extends unknown[], R>(fn: (...args: A) => R, outsideScope: (...args: A) => R = fn): (...args: A) => R {
+  private static outsideScopeMemo: (<A extends unknown[], R>(fn: (...args: A) => R) => (...args: A) => R) | null = null;
+
+  /**
+   * The memo a host's own renders keep outside a scope (a server component render has its framework's
+   * per-render memo). Set once by the host; until then, and in a host without one, outside a scope the
+   * function simply runs.
+   */
+  static configureOutsideScope(memo: <A extends unknown[], R>(fn: (...args: A) => R) => (...args: A) => R): void {
+    RequestScope.outsideScopeMemo = memo;
+  }
+
+  static memo<A extends unknown[], R>(fn: (...args: A) => R): (...args: A) => R {
+    let outsideScope: ((...args: A) => R) | null = null;
     return (...args: A): R => {
       const store = RequestScope.storage.getStore();
-      if (!store) return outsideScope(...args);
+      if (!store) {
+        outsideScope ??= RequestScope.outsideScopeMemo ? RequestScope.outsideScopeMemo(fn) : null;
+        return (outsideScope ?? fn)(...args);
+      }
       let entries = store.get(fn);
       if (!entries) {
         entries = new Map();

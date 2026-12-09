@@ -1,4 +1,4 @@
-import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
+import { IResolvedDocResult } from './resolved-doc-result.interface';
 
 /** The home route's resolved render target: page content, an optional forced layout, and the source doc. */
 export interface IHomeTargetResolution {

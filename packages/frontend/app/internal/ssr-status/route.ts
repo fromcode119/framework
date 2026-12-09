@@ -1,8 +1,10 @@
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
+import { FrontendConfigCache } from '@fromcode119/document-plan';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
 import { InternalServiceGate } from '@fromcode119/core/security/internal-service-gate';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { FrontendRuntimeAssetManifest } from '@/lib/document/frontend-runtime-asset-manifest';
 

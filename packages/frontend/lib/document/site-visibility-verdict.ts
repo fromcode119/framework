@@ -1,4 +1,4 @@
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
+import { FrontendConfigCache } from '@fromcode119/document-plan';
 
 /**
  * Whether THIS site may be indexed, read off the payload the storefront already fetches per render.

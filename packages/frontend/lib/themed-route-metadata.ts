@@ -1,6 +1,5 @@
+import { DynamicPageResolver, QueryParamUtils } from '@fromcode119/document-plan';
 import { Metadata } from 'next';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { QueryParamUtils } from '@/lib/query-param-utils';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 
 /**

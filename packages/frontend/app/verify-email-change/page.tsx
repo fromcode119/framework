@@ -1,8 +1,8 @@
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
+import { FrontendAuthUtils, DynamicPageResolver, FrontendLocaleService } from '@fromcode119/document-plan';
 import { connection } from 'next/server';
 import { VerifyEmailChangePage as VerifyEmailChangeClient } from '@/app/verify-email-change/components/view/verify-email-change-client.client';
-import { FrontendAuthUtils } from '@/lib/frontend-auth-settings';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 
 export class VerifyEmailChangePageRoute {
   static async render() {

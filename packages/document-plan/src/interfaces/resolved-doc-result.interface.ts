@@ -1,4 +1,4 @@
-import { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
+import { IStorefrontRedirectRule } from './storefront-redirect-rule.interface';
 
 /** A resolved frontend document (content page or plugin doc) from the dynamic page resolver. */
 export interface IResolvedDocResult {

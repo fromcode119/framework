@@ -1,5 +1,5 @@
+import { PayloadFingerprint } from '@fromcode119/document-plan';
 import { CookieConstants } from '@fromcode119/core/client';
-import { PayloadFingerprint } from '@/lib/payload-fingerprint';
 import { IStoredDocument } from '@/lib/interfaces/stored-document.interface';
 
 /**

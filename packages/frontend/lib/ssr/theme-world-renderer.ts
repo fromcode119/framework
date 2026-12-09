@@ -6,9 +6,8 @@
 // dragged them in. Importing the one module directly is also what the codebase's own rule asks for —
 // consumers import from the actual source file, never through a re-export barrel.
 import { PluginNavigation } from '@fromcode119/react/plugin-navigation';
-import { PagePrefetch, RenderLocationUtils } from '@fromcode119/core/client';
+import { PagePrefetch, RenderLocationUtils, ResolvedContentShape } from '@fromcode119/core/client';
 import { IRenderLocation } from '@fromcode119/core/client';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { ServerPluginContext } from '@/lib/ssr/server-plugin-context';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeSsrContentTree } from '@/lib/ssr/theme-ssr-content-tree';

@@ -1,3 +1,4 @@
+import { ResolvedContentShape } from '@fromcode119/core/client';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react/slot';
 import { PluginContextRegistry } from '@fromcode119/react/plugin-context';
@@ -5,7 +6,6 @@ import { IPluginContextValue } from '@fromcode119/react';
 import { PluginMountErrorBoundary } from '@fromcode119/react';
 import { ContentRenderingUtils } from '@/lib/content-rendering-utils';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { DefaultPageDesignRenderer } from '@/app/components/view/default-page-design-renderer.client';
 import { StarterHero } from '@/app/components/view/starter-hero.client';
 import { PassthroughLayout } from '@/components/view/passthrough-layout.client';

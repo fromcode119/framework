@@ -1,8 +1,7 @@
 import { ThemeAssetTextCache } from '@/lib/document/theme-asset-text-cache';
 import { ApiPathUtils, PublicAssetUrlUtils, ThemePackageLayout } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@fromcode119/document-plan';
+import { ServerApiPaths, FrontendConfigCache } from '@fromcode119/document-plan';
 import { FrontendAssetVersionUrlService } from '@/lib/frontend-asset-version-url-service';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { ThemeCssUrlRewriter } from '@/lib/theme/theme-css-url-rewriter';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { ThemePrefetchRequestCache } from '@/lib/theme/theme-prefetch-request-cache';

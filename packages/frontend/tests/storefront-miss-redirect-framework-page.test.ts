@@ -1,6 +1,5 @@
+import { StorefrontMissRedirect, MissedResolutionFetch } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { StorefrontMissRedirect } from '@/lib/storefront-miss-redirect';
-import { MissedResolutionFetch } from '@/lib/missed-resolution-fetch';
 
 /**
  * A path the framework answers itself (sign-in, registration) is no miss. Its redirect check must not
