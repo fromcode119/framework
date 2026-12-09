@@ -82,8 +82,8 @@ export class DirectRouter {
       const context = { params: Promise.resolve({ path: path.length ? path : undefined }) };
       // The native front asks for the plan as data (`x-fc-document-plan: 1`) over the internal socket, instead of the finished document: same proxy rules, same resolution.
       const asked = DirectPlanRequest.kind(request.headers, this.answersPlans);
-      if (asked === 'plan') return StorefrontDocumentRoute.PLAN(request as unknown as Parameters<typeof StorefrontDocumentRoute.PLAN>[0], context);
-      if (asked === 'key') return StorefrontDocumentRoute.CACHE_KEY(request as unknown as Parameters<typeof StorefrontDocumentRoute.CACHE_KEY>[0], context);
+      if (asked === DirectPlanRequest.PLAN) return StorefrontDocumentRoute.PLAN(request as unknown as Parameters<typeof StorefrontDocumentRoute.PLAN>[0], context);
+      if (asked === DirectPlanRequest.KEY) return StorefrontDocumentRoute.CACHE_KEY(request as unknown as Parameters<typeof StorefrontDocumentRoute.CACHE_KEY>[0], context);
       return StorefrontDocumentRoute.GET(request as unknown as Parameters<typeof StorefrontDocumentRoute.GET>[0], context);
     }
     if (read && DirectRouter.MACHINE_FILE.test(target)) {

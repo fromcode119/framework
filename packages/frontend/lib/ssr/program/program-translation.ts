@@ -145,13 +145,7 @@ export class ProgramTranslation {
       '',
     ].join('\n'));
     // The document around the page, in the same program: the page's markup parts go in with the plan, the HTML comes out.
-    writeFileSync(path.join(work, 'document.ts'), [
-      `import { ProgramDocument } from '${ProgramTranslation.DOCUMENT}';`,
-      'export function document(request: any): string {',
-      '  return ProgramDocument.render(request);',
-      '}',
-      '',
-    ].join('\n'));
+    writeFileSync(path.join(work, 'document.ts'), `import { ProgramDocument } from '${ProgramTranslation.DOCUMENT}';\nexport function document(request: any): string {\n  return ProgramDocument.render(request);\n}\n`);
     // Only the bundles are opened: what the prelude exposes is never resolved, and no type library is read.
     writeFileSync(path.join(work, 'tsconfig.json'), JSON.stringify({
       compilerOptions: {
