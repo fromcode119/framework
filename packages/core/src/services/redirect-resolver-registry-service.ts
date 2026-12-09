@@ -37,6 +37,8 @@ export class RedirectResolverRegistryService {
     for (const resolver of this.resolvers.values()) {
       try {
         const result = await resolver(path);
+        // A resolver may say a path is gone for good (no target); that answer is a match too, and it travels.
+        if (result && result.gone === true) return { target: '', permanent: true, gone: true };
         if (result && result.target) {
           return { target: String(result.target), permanent: Boolean(result.permanent) };
         }

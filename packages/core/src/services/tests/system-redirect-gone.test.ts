@@ -40,3 +40,19 @@ describe('a 410 rule — the page is gone for good', () => {
     expect(rows.get('/p/ring')).toEqual(expect.objectContaining({ type: '410', to_path: '' }));
   });
 });
+
+describe('the redirect resolver registry and a gone answer', () => {
+  it('returns a resolver\'s gone answer instead of dropping it for having no target', async () => {
+    const { RedirectResolverRegistryService } = await import('@core/services/redirect-resolver-registry-service');
+    const registry = new RedirectResolverRegistryService();
+    registry.register('rules', async () => ({ target: '', permanent: true, gone: true }));
+    await expect(registry.resolve('/removed')).resolves.toEqual({ target: '', permanent: true, gone: true });
+  });
+
+  it('still ignores an answer with neither a target nor gone', async () => {
+    const { RedirectResolverRegistryService } = await import('@core/services/redirect-resolver-registry-service');
+    const registry = new RedirectResolverRegistryService();
+    registry.register('rules', async () => ({ target: '', permanent: true }));
+    await expect(registry.resolve('/x')).resolves.toBeNull();
+  });
+});
