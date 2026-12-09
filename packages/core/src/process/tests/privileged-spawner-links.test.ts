@@ -77,4 +77,27 @@ describe('PrivilegedSpawner directories', () => {
     expect(app.status).toBe(0);
     expect(fs.existsSync(path.join(shared, 'fromcode-native-1000'))).toBe(true);
   });
+
+  it('says it could not close a shared dir when the owner or mode is not what was meant, and keeps it in the walk', () => {
+    const base = temp();
+    const shared = path.join(base, 'shared');
+    fs.mkdirSync(shared);
+    // Not root: the chown to root fails, the end state is read back and found wrong.
+    const closed = process.getuid?.() === 0
+      ? (fs.chmodSync(shared, 0o1777), PrivilegedSpawner.restrictSharedDirs(1000, [shared]))
+      : PrivilegedSpawner.restrictSharedDirs(gid, [shared]);
+    if (process.getuid?.() !== 0) {
+      expect(closed).toBe(false);
+      expect(PrivilegedSpawner.openSharedDirs().length).toBeGreaterThan(0);
+    } else {
+      expect(closed).toBe(true);
+      expect(PrivilegedSpawner.openSharedDirs()).toEqual([]);
+    }
+  });
+
+  it('refuses an app group that is not a non-negative integer', () => {
+    expect(() => PrivilegedSpawner.restrictSharedDirs(-1, [])).toThrow(/not a group id/);
+    expect(() => PrivilegedSpawner.restrictSharedDirs(Number.NaN, [])).toThrow(/not a group id/);
+    expect(() => PrivilegedSpawner.restrictSharedDirs(1.5, [])).toThrow(/not a group id/);
+  });
 });

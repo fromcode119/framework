@@ -51,7 +51,7 @@ describe('GuestResourceWatchdog', () => {
     g.advance(5_000);
     expect(measure).not.toHaveBeenCalled();
     g.advance(5_000);
-    expect(measure).toHaveBeenCalledWith(20024, ['/app/data/plugins/x']);
+    expect(measure).toHaveBeenCalledWith(20024, ['/app/data/plugins/x'], []);
     expect(onBreach).toHaveBeenCalledWith('stored 150 MB on disk; the limit for this plugin is 100 MB');
   });
 

@@ -4,4 +4,6 @@ export interface IGuestResourceTarget {
   uid?: number | null;
   /** Its own writable directories, measured for disk with the places any user may write. */
   dirs?: string[];
+  /** Shared places still open to guests (restricting them failed): only the entries the user owns are counted there. */
+  sharedDirs?: string[];
 }
