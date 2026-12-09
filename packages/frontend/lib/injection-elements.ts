@@ -1,5 +1,5 @@
+import { IInjectionDescriptor } from '@fromcode119/document-plan';
 import React, { ReactElement } from 'react';
-import { IInjectionDescriptor } from '@/lib/interfaces/injection-descriptor.interface';
 
 /** The one place a plugin's injection descriptor becomes a React element. It reads nothing from the api. */
 export class InjectionElements {

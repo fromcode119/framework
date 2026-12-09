@@ -1,8 +1,8 @@
+import { ProgramTranslation } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 
 /** Translations run one at a time, the largest waiting program first. */
 describe('ProgramTranslation order', () => {

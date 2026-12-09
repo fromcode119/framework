@@ -1,6 +1,6 @@
+import { ThemeSsrRuntime } from '@fromcode119/document-plan';
 import { ContentRenderingUtils } from '@/lib/content-rendering-utils';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 
 /**
  * The page BODY a theme layout is rendered around, built with the runtime React.

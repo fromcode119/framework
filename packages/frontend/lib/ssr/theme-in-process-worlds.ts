@@ -1,5 +1,5 @@
+import { ThemeSsrGeneration } from '@fromcode119/document-plan';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { IThemeWorld } from '@/lib/ssr/interfaces/theme-world.interface';
 

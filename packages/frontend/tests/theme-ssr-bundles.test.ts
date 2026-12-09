@@ -1,8 +1,8 @@
+import { ThemeSsrBundles } from '@fromcode119/document-plan';
 import { afterAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
 
 describe('ThemeSsrBundles.stamp', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ssr-bundle-'));

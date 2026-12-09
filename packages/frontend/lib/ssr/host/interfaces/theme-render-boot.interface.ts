@@ -1,4 +1,4 @@
-import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
+import { IPluginProvisions } from '@fromcode119/document-plan';
 
 /**
  * What a theme render host process is told once, when it starts: which world to build and where the

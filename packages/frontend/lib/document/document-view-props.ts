@@ -1,5 +1,4 @@
-import { IDocumentPlan } from '@/lib/document/interfaces/document-plan.interface';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
+import { IDocumentPlan, ThemeHeadModel } from '@fromcode119/document-plan';
 import { InjectionElements } from '@/lib/injection-elements';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 

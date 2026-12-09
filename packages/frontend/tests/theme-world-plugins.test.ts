@@ -1,8 +1,8 @@
+import { IPluginProvisions } from '@fromcode119/document-plan';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ContextBridge } from '@fromcode119/react/context-bridge';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
-import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
 
 /**
  * A world loads a plugin's server bundle only when a page looks up something it provides. The page must

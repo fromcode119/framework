@@ -1,9 +1,10 @@
+import { ThemeRenderSettings, IThemeRenderRequest, ThemeSsrGeneration } from '@fromcode119/document-plan';
 import { describe, expect, it, vi } from 'vitest';
 
 const events: string[] = [];
 const state = vi.hoisted(() => ({ translations: [] as Array<string | null>, outOfMemory: false, retired: [] as string[], hostRetired: true }));
 
-vi.mock('@/lib/ssr/program/program-translation', () => ({
+vi.mock('../../document-plan/src/plan/ssr/program/program-translation', () => ({
   ProgramTranslation: {
     programFor: vi.fn(async () => {
       events.push('translate');
@@ -42,9 +43,6 @@ vi.mock('@/lib/ssr/program/program-render-host', () => ({
   },
 }));
 
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ProgramRenderPool } from '@/lib/ssr/program/program-render-pool';
 
 describe('ProgramRenderPool for a native site', () => {

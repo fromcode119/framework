@@ -1,5 +1,5 @@
+import { ThemeSsrGeneration } from '@fromcode119/document-plan';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 
 /**

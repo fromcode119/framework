@@ -1,6 +1,5 @@
+import { ThemeSsrGeneration, ProgramNativeReport } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
 
 /** The counts the console shows beside the Renderer setting: per site, and for the program it runs now. */
 describe('ProgramNativeReport', () => {

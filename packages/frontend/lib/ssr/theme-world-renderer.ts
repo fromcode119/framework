@@ -5,6 +5,7 @@
 // It only works in a Client Component..."). Nothing here ever wanted the shells; the barrel simply
 // dragged them in. Importing the one module directly is also what the codebase's own rule asks for —
 // consumers import from the actual source file, never through a re-export barrel.
+import { ThemeSsrRuntime, IThemeRenderRequest } from '@fromcode119/document-plan';
 import { PluginNavigation } from '@fromcode119/react/plugin-navigation';
 import { PagePrefetch, RenderLocationUtils, ResolvedContentShape } from '@fromcode119/core/client';
 import { IRenderLocation } from '@fromcode119/core/client';
@@ -12,9 +13,7 @@ import { ServerPluginContext } from '@/lib/ssr/server-plugin-context';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeSsrContentTree } from '@/lib/ssr/theme-ssr-content-tree';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
 

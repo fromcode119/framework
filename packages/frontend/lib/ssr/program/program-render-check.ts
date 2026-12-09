@@ -1,5 +1,5 @@
+import { ProgramNativeReport } from '@fromcode119/document-plan';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
-import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
 
 /**
  * The COMPARE mode of `ssr_renderer`: the visitor gets the Node world's page, and the native renderer's page

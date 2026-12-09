@@ -1,5 +1,5 @@
+import { ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { PagePrefetch } from '@fromcode119/core/client';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 
 /**
  * Server Component: one prefetch payload as inert JSON — `<script type="application/json"

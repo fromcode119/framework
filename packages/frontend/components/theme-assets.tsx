@@ -1,7 +1,6 @@
+import { ThemeHeadModel, ThemeHeadLoader } from '@fromcode119/document-plan';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
 import { preconnect, preload } from 'react-dom';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
-import { ThemeHeadLoader } from '@/lib/document/theme-head-loader';
 
 /**
  * Server Component: injects active theme CSS and head link hints into <head> of the App Router

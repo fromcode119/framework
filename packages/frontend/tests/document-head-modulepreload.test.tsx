@@ -1,7 +1,7 @@
+import { ThemeHeadModel } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { DocumentHeadView } from '@/lib/document/document-head-view';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 
 /**
  * The islands document boots its runtime on the visitor's first intent, so a parse-time `modulepreload`

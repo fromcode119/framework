@@ -1,8 +1,8 @@
+import { ProgramProblems } from '@fromcode119/document-plan';
 import { mkdtempSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ProgramProblems } from '@/lib/ssr/program/program-problems';
 
 /**
  * A native program is served only when its translator listed nothing it cannot run, so reading that list

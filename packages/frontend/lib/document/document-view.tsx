@@ -1,11 +1,9 @@
+import { IDocumentInlineScripts, ThemeHeadModel, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
 import { Metadata } from 'next';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { ReactElement, ReactNode } from 'react';
-import { IDocumentInlineScripts } from '@/lib/document/interfaces/document-inline-scripts.interface';
 import { DocumentHeadView } from '@/lib/document/document-head-view';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';

@@ -1,5 +1,5 @@
+import { ThemeSsrModuleUrl } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { ThemeSsrModuleUrl } from '@/lib/ssr/theme-ssr-module-url';
 
 /**
  * A chunk importing its entry back must reach the SAME module the cache-busted entry started — a second

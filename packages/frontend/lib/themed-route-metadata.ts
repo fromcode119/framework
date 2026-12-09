@@ -1,6 +1,6 @@
-import { DynamicPageResolver, QueryParamUtils } from '@fromcode119/document-plan';
+import { DynamicPageResolver, QueryParamUtils, ResolvedContentMetadata } from '@fromcode119/document-plan';
 import { Metadata } from 'next';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
+import { NextDocumentMetadata } from '@/lib/next-document-metadata';
 
 /**
  * The head of a native route that renders a theme's content page — `/unsubscribe`, `/register`,
@@ -30,7 +30,7 @@ export class ThemedRouteMetadata {
         routingConfig.strategy,
       );
       if (!resolution?.doc) return {};
-      return ResolvedContentMetadata.buildEnriched(resolution.doc as Record<string, unknown>, resolution.type, `/${slug}`);
+      return NextDocumentMetadata.of(await ResolvedContentMetadata.buildEnriched(resolution.doc as Record<string, unknown>, resolution.type, `/${slug}`));
     } catch {
       return {};
     }

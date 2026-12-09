@@ -1,4 +1,5 @@
-import { FrontendLocaleService, DynamicPageResolver } from '@fromcode119/document-plan';
+import '@/lib/server-api/server-api';
+import { FrontendLocaleService, DynamicPageResolver, PluginInjectionRenderer, ResolvedContentMetadata, SiteVisibilityVerdict } from '@fromcode119/document-plan';
 import "@/app/globals.css";
 import "@/app/auth.css";
 // The framework-owned AccountShell stylesheet. Imported HERE rather than inside `account-shell.tsx`:
@@ -11,29 +12,28 @@ import "@fromcode119/react/widgets/plugin-widget-frame.css";
 // The one-time storefront notice (StorefrontNoticeBar) — same reason as the ones above.
 import "@fromcode119/react/storefront-notice/storefront-notice-bar.css";
 import { Metadata } from 'next';
+import { InjectionElements } from '@/lib/injection-elements';
+import { NextDocumentMetadata } from '@/lib/next-document-metadata';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { StorefrontRuntimeGate } from "@/app/components/view/storefront-runtime-gate.client";
 import { ThemeAssetsView } from '@/components/theme-assets';
-import { PluginInjectionRenderer } from '@/lib/plugin-injection-renderer';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { ColorSchemeBootScript } from '@/lib/color-scheme-boot-script';
 import { SitePreviewBannerView } from '@/lib/document/site-preview-banner-view';
 import { SiteEnvironmentBannerView } from '@/lib/document/site-environment-banner-view';
 import { SiteBannersView } from '@/lib/document/site-banners-view';
 import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
-import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 
 export class FrontendRootLayoutRoute {
   static async generateMetadata(): Promise<Metadata> {
-    return ResolvedContentMetadata.buildSiteMetadata();
+    return NextDocumentMetadata.of(await ResolvedContentMetadata.buildSiteMetadata());
   }
 
   static async render({ children }: Readonly<{ children: React.ReactNode }>) {
 
     const routingConfig = await DynamicPageResolver.getLocaleRoutingConfig();
     const [headElements, bodyStartElements, documentLocale, preview, nonProduction] = await Promise.all([
-      PluginInjectionRenderer.loadHeadElements(),
-      PluginInjectionRenderer.loadBodyStartElements(),
+      PluginInjectionRenderer.loadHeadDescriptors().then(InjectionElements.elementsOf),
+      PluginInjectionRenderer.loadBodyStartDescriptors().then(InjectionElements.elementsOf),
       FrontendLocaleService.resolveDocumentLocale(routingConfig.strategy),
       // The same banner the islands document renders, on the path that does not go through it. Both
       // documents are reachable depending on the rollout flag, and a preview must say so on either.
