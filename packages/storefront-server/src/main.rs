@@ -20,6 +20,9 @@ mod guests;
 #[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod reaper;
+#[cfg(target_os = "linux")]
+#[allow(dead_code)]
+mod service;
 mod static_files;
 
 use bytes::Bytes;

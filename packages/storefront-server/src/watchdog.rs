@@ -10,6 +10,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+/// How often a guest is sampled.
+pub const SAMPLE_MS: u64 = 5_000;
 /// Samples a CPU average spans (6 x the sampling interval).
 pub const WINDOW_SAMPLES: usize = 6;
 /// `USER_HZ`: the unit of `/proc/<pid>/stat` CPU times.

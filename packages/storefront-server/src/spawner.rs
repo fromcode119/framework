@@ -100,11 +100,17 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
             if libc::setgroups(0, std::ptr::null()) != 0 || libc::setgid(gid) != 0 || libc::setuid(uid) != 0 {
                 return Err(io::Error::last_os_error());
             }
-            // Nothing the spawner holds open (sockets, files) is inherited: only stdin/out/err survive.
-            if libc::syscall(libc::SYS_close_range, 3u32, u32::MAX, 0u32) != 0 {
+            // Nothing the spawner holds open (sockets, files) is inherited: only stdin/out/err survive. The descriptors
+            // are marked close-on-exec rather than closed: std reports a failed exec to the parent through one of
+            // them, and closing it here makes the parent believe the guest started before it did.
+            const CLOSE_RANGE_CLOEXEC: u32 = 4;
+            if libc::syscall(libc::SYS_close_range, 3u32, u32::MAX, CLOSE_RANGE_CLOEXEC) != 0 {
                 let limit = libc::sysconf(libc::_SC_OPEN_MAX).clamp(64, 65536) as i32;
                 for fd in 3..limit {
-                    libc::close(fd);
+                    let flags = libc::fcntl(fd, libc::F_GETFD);
+                    if flags >= 0 {
+                        libc::fcntl(fd, libc::F_SETFD, flags | libc::FD_CLOEXEC);
+                    }
                 }
             }
             // The guest dies with the process that started it (set after the user change, which would clear it).
@@ -555,5 +561,18 @@ mod tests {
         let meta = fs::metadata(&shared).unwrap();
         assert_eq!((meta.uid(), meta.gid(), meta.mode() & 0o7777), (0, 1000, 0o1770));
         assert!(restrict_shared_dirs(&[], u32::MAX).is_err(), "-1 is not a group id");
+    }
+
+    #[test]
+    fn a_program_that_cannot_be_executed_is_reported_by_spawn_not_after_it() {
+        if !is_root() { return; }
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::Builder::new().tempdir_in("/run").unwrap();
+        fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o755)).unwrap();
+        let program = dir.path().join("not-executable");
+        fs::write(&program, "#!/bin/sh\n").unwrap();
+        fs::set_permissions(&program, fs::Permissions::from_mode(0o644)).unwrap();
+        let refused = spawn(&GuestSpec { id: "noexec.1", executable: program.to_str().unwrap(), args: &[], uid: 20470, gid: 20470, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/x/tmp", app_gid: 1000 }, &|_| None);
+        assert!(refused.is_err(), "the failed exec reaches the caller: {:?}", refused.map(|c| c.id()));
     }
 }
