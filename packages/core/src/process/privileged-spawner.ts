@@ -142,8 +142,8 @@ export class PrivilegedSpawner {
     // now — its exit notification carries ITS pid, so the host will not mistake it for the new one.
     const previous = this.guests.child(id);
     if (previous) {
+      this.guests.stop(id);
       this.guests.removeIf(id, previous);
-      previous.kill('SIGKILL');
     }
     // A native program runs as itself; a Node guest runs as this node with its script and the socket to call back on.
     const launch = 'executable' in args
@@ -158,7 +158,7 @@ export class PrivilegedSpawner {
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     if (!child.pid) throw new Error(`spawner: could not start guest "${id}"`);
-    this.guests.add(id, child, this, args.label ?? null);
+    this.guests.add(id, child, this, args.label ?? null, args.identity.uid);
     // To every api that holds it now — the one that started it, and any that took it over since.
     const tell = (type: string, payload: Record<string, unknown>) => { for (const holder of this.guests.holders(id)) holder.channel.notify(type, payload); };
     const out = new LineSplitter((line) => tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDOUT.value), line }));
@@ -197,7 +197,9 @@ export class PrivilegedSpawner {
   /** Only an api that holds a process may stop it. */
   private kill(id: string, signal: NodeJS.Signals = 'SIGKILL'): void {
     const safe = PrivilegedSpawner.safeId(id);
-    if (this.guests.isHeldBy(safe, this)) this.guests.child(safe)?.kill(signal);
+    if (!this.guests.isHeldBy(safe, this)) return;
+    if (signal === 'SIGKILL') this.guests.stop(safe);
+    else this.guests.child(safe)?.kill(signal);
   }
 
   /**

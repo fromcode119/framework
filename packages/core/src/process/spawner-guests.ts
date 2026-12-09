@@ -15,16 +15,28 @@ import { ISpawnerGuestListing } from '@core/process/interfaces/spawner-guest-lis
 export class SpawnerGuests<THolder> {
   static readonly ORPHAN_GRACE_MS = 120_000;
 
-  private readonly entries = new Map<string, { child: ChildProcess; label: ISpawnerGuestLabel | null; holders: Set<THolder>; orphaned: NodeJS.Timeout | null }>();
+  private readonly entries = new Map<string, { child: ChildProcess; uid: number | null; label: ISpawnerGuestLabel | null; holders: Set<THolder>; orphaned: NodeJS.Timeout | null }>();
 
-  constructor(private readonly graceMs: number = SpawnerGuests.ORPHAN_GRACE_MS) {}
+  /** `killUser` stops every process of a guest's user: a guest's own children are not stopped by killing the guest. */
+  constructor(private readonly graceMs: number = SpawnerGuests.ORPHAN_GRACE_MS, private readonly killUser: (uid: number) => void = () => undefined) {}
 
-  add(id: string, child: ChildProcess, holder: THolder, label: ISpawnerGuestLabel | null): void {
-    this.entries.set(id, { child, label, holders: new Set([holder]), orphaned: null });
+  add(id: string, child: ChildProcess, holder: THolder, label: ISpawnerGuestLabel | null, uid: number | null = null): void {
+    this.entries.set(id, { child, uid, label, holders: new Set([holder]), orphaned: null });
   }
 
   child(id: string): ChildProcess | null {
     return this.entries.get(id)?.child ?? null;
+  }
+
+  /** Stops the guest and everything running as its user. */
+  stop(id: string): void {
+    const entry = this.entries.get(id);
+    if (entry) this.stopEntry(entry);
+  }
+
+  private stopEntry(entry: { child: ChildProcess; uid: number | null }): void {
+    entry.child.kill('SIGKILL');
+    if (entry.uid !== null) this.killUser(entry.uid);
   }
 
   /** Who is told about this process's output and exit. */
@@ -58,8 +70,8 @@ export class SpawnerGuests<THolder> {
   release(holder: THolder): void {
     for (const entry of this.entries.values()) {
       if (!entry.holders.delete(holder) || entry.holders.size > 0) continue;
-      if (this.graceMs <= 0) { entry.child.kill('SIGKILL'); continue; }
-      entry.orphaned = setTimeout(() => { if (entry.holders.size === 0) entry.child.kill('SIGKILL'); }, this.graceMs);
+      if (this.graceMs <= 0) { this.stopEntry(entry); continue; }
+      entry.orphaned = setTimeout(() => { if (entry.holders.size === 0) this.stopEntry(entry); }, this.graceMs);
       entry.orphaned.unref();
     }
   }

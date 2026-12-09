@@ -17,14 +17,14 @@ describe('GuestDiskUsage', () => {
     fs.mkdirSync(path.join(dir, 'deep', 'er'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'deep', 'er', 'b.bin'), Buffer.alloc(2500));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 3500, files: 4, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 3500, files: 4, exhausted: false, incomplete: false });
   });
 
   it('does not count what another user owns', () => {
     const dir = temp();
     fs.writeFileSync(path.join(dir, 'a.bin'), Buffer.alloc(1000));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid + 1, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false });
+    expect(GuestDiskUsage.measure(uid + 1, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false, incomplete: false });
   });
 
   it('does not follow a symlink out of its folder', () => {
@@ -33,14 +33,14 @@ describe('GuestDiskUsage', () => {
     const dir = temp();
     fs.symlinkSync(outside, path.join(dir, 'link'));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false, incomplete: false });
   });
 
   it('counts what it left in the shared places too', () => {
     const shared = temp();
     fs.writeFileSync(path.join(shared, 'left-behind.tmp'), Buffer.alloc(700));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
-    expect(GuestDiskUsage.measure(uid, [])).toEqual({ bytes: 700, files: 1, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [])).toEqual({ bytes: 700, files: 1, exhausted: false, incomplete: false });
   });
 });
 
@@ -74,6 +74,16 @@ describe('GuestDiskUsage walk bounds', () => {
     for (let n = 0; n < 40; n += 1) fs.mkdirSync(path.join(dir, `d${n}`));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
     expect(GuestDiskUsage.measure(uid, [dir]).files).toBeGreaterThanOrEqual(40);
+  });
+
+  it('does not blame the guest when the shared places are too full of other entries to walk', () => {
+    const shared = temp();
+    for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(shared, `other${n}`), 'x');
+    const own = temp();
+    vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
+    const usage = GuestDiskUsage.measure(uid + 5000, [own], 10);
+    expect(usage.exhausted).toBe(false);
+    expect(usage.incomplete).toBe(true);
   });
 
   it('says so when the walk stopped at its bound instead of passing what it did not see', () => {

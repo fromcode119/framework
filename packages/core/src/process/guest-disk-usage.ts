@@ -15,13 +15,23 @@ export class GuestDiskUsage {
   /** Entries visited per measurement, whoever owns them — bounds the walk itself. */
   private static readonly MAX_VISITS = 1_000_000;
 
-  /** Counts every file AND directory the user owns. `exhausted` means the walk hit its bound and did not see everything. */
-  static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS): { bytes: number; files: number; exhausted: boolean } {
+  /**
+   * Counts every file AND directory the user owns. Its own directories are walked to the end or the walk is
+   * `exhausted` (a breach: the guest made more than can be looked through). The places anyone may write are
+   * walked with a bound of their own, because other sites' entries fill them: running out there is `incomplete`,
+   * which is a warning and never a reason to stop this guest.
+   */
+  static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS): { bytes: number; files: number; exhausted: boolean; incomplete: boolean } {
+    const own = GuestDiskUsage.walk(uid, dirs, maxVisits);
+    const shared = GuestDiskUsage.walk(uid, GuestDiskUsage.SHARED_DIRS.filter((dir) => !dirs.includes(dir)), maxVisits);
+    return { bytes: own.bytes + shared.bytes, files: own.files + shared.files, exhausted: own.exhausted, incomplete: shared.exhausted };
+  }
+
+  private static walk(uid: number, roots: string[], maxVisits: number): { bytes: number; files: number; exhausted: boolean } {
     let bytes = 0;
     let files = 0;
     let visits = 0;
-    let exhausted = false;
-    const pending = [...new Set([...dirs, ...GuestDiskUsage.SHARED_DIRS])];
+    const pending = [...new Set(roots)];
     while (pending.length && files <= GuestDiskUsage.MAX_FILES) {
       const dir = pending.pop() as string;
       let names: string[];
@@ -48,7 +58,7 @@ export class GuestDiskUsage {
         if (stat.isDirectory()) pending.push(entry);
       }
     }
-    return { bytes, files, exhausted };
+    return { bytes, files, exhausted: false };
   }
 
   /**
