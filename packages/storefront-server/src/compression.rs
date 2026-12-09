@@ -29,6 +29,15 @@ impl Encoding {
         }
     }
 
+    /// What to send the backend as `Accept-Encoding` so its idea of the encoding is this one, whatever the visitor sent.
+    pub fn canonical(self) -> &'static str {
+        match self {
+            Encoding::Brotli => "br",
+            Encoding::Gzip => "gzip",
+            Encoding::Identity => "identity",
+        }
+    }
+
     pub fn header_value(self) -> Option<&'static str> {
         match self {
             Encoding::Brotli => Some("br"),

@@ -4,6 +4,7 @@
 //! backend's own. Only the compressed body and its status are kept: the headers an answer leaves with are the site's
 //! current ones, fetched with the key, so a cached page never keeps headers the site has since changed.
 
+use crate::compression::Encoding;
 use bytes::Bytes;
 use hyper::StatusCode;
 use std::collections::{HashMap, VecDeque};
@@ -14,6 +15,8 @@ const MAX_BYTES: usize = 12 * 1024 * 1024;
 #[derive(Clone)]
 pub struct Stored {
     pub status: StatusCode,
+    /// How `body` is encoded; it is served only to a request that negotiated exactly this, and says so itself.
+    pub encoding: Encoding,
     pub body: Bytes,
 }
 
@@ -31,9 +34,9 @@ pub struct DocumentCache {
 }
 
 impl DocumentCache {
-    pub fn get(&self, key: &str) -> Option<Stored> {
+    pub fn get(&self, key: &str, encoding: Encoding) -> Option<Stored> {
         let mut inner = self.inner.lock().unwrap();
-        let stored = inner.entries.get(key)?.clone();
+        let stored = inner.entries.get(key).filter(|stored| stored.encoding == encoding)?.clone();
         inner.order.retain(|k| k != key);
         inner.order.push_back(key.to_string());
         Some(stored)
@@ -66,25 +69,40 @@ mod tests {
     use super::*;
 
     fn doc(status: StatusCode, size: usize) -> Stored {
-        Stored { status, body: Bytes::from(vec![b'x'; size]) }
+        Stored { status, encoding: Encoding::Identity, body: Bytes::from(vec![b'x'; size]) }
     }
 
     #[test]
     fn keeps_only_plain_documents_and_drops_the_least_recently_used_past_the_bound() {
         let cache = DocumentCache::default();
         cache.put("redirect", doc(StatusCode::FOUND, 10));
-        assert!(cache.get("redirect").is_none(), "a redirect is rendered every time");
+        assert!(cache.get("redirect", Encoding::Identity).is_none(), "a redirect is rendered every time");
         cache.put("huge", doc(StatusCode::OK, MAX_BYTES / 8 + 1));
-        assert!(cache.get("huge").is_none(), "one document may not take more than an eighth of the bound");
+        assert!(cache.get("huge", Encoding::Identity).is_none(), "one document may not take more than an eighth of the bound");
         let size = MAX_BYTES / 8;
         for i in 0..8 {
             cache.put(&format!("k{i}"), doc(StatusCode::OK, size));
         }
-        assert!(cache.get("k0").is_some(), "exactly full: nothing out yet");
+        assert!(cache.get("k0", Encoding::Identity).is_some(), "exactly full: nothing out yet");
         cache.put("k8", doc(StatusCode::NOT_FOUND, size));
-        assert!(cache.get("k1").is_none(), "k0 was read last, so k1 is the oldest and goes");
-        assert!(cache.get("k0").is_some() && cache.get("k8").is_some());
+        assert!(cache.get("k1", Encoding::Identity).is_none(), "k0 was read last, so k1 is the oldest and goes");
+        assert!(cache.get("k0", Encoding::Identity).is_some() && cache.get("k8", Encoding::Identity).is_some());
         cache.put("k0", doc(StatusCode::OK, 5));
-        assert_eq!(cache.get("k0").unwrap().body.len(), 5, "a key written again is replaced");
+        assert_eq!(cache.get("k0", Encoding::Identity).unwrap().body.len(), 5, "a key written again is replaced");
+    }
+
+    #[test]
+    fn an_entry_is_served_only_to_the_encoding_it_was_stored_in() {
+        let cache = DocumentCache::default();
+        let mut stored = doc(StatusCode::OK, 10);
+        stored.encoding = Encoding::Brotli;
+        cache.put("same-key", stored);
+        assert!(cache.get("same-key", Encoding::Gzip).is_none(), "a brotli body is never handed to a gzip request");
+        assert!(cache.get("same-key", Encoding::Identity).is_none(), "nor to one that takes no encoding");
+        assert_eq!(cache.get("same-key", Encoding::Brotli).unwrap().encoding, Encoding::Brotli);
+        let mut plain = doc(StatusCode::OK, 10);
+        plain.encoding = Encoding::Identity;
+        cache.put("plain-key", plain);
+        assert!(cache.get("plain-key", Encoding::Brotli).is_none(), "an identity body is never handed to a brotli request");
     }
 }

@@ -8,6 +8,7 @@
 //! The backend answers a plan with 200 and `x-fc-document-plan: 1`. Anything else is the answer the visitor is
 //! to get as it stands: a redirect, a 404, the holding page, an error.
 
+use crate::compression::Encoding;
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full};
 use hyper::header::{HeaderMap, HeaderName, HOST};
@@ -62,7 +63,7 @@ impl Render {
 }
 
 /// The request headers that decide which site and which visitor a plan is for. Nothing else is forwarded.
-const FORWARDED: [&str; 6] = ["host", "x-forwarded-host", "x-forwarded-proto", "cookie", "accept-encoding", "accept-language"];
+const FORWARDED: [&str; 5] = ["host", "x-forwarded-host", "x-forwarded-proto", "cookie", "accept-language"];
 
 #[derive(Debug)]
 pub enum Planned {
@@ -83,8 +84,8 @@ impl PlanClient {
 
     /// `visitor_path` is the path and query the visitor asked for. The backend runs its own proxy rules on it (a redirect
     /// or an answer of its own comes back as `Planned::Answer`) and plans only what resolves to a document.
-    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap) -> Result<Planned, String> {
-        let (head, body) = self.ask("1", visitor_path, visitor).await?;
+    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, encoding: Encoding) -> Result<Planned, String> {
+        let (head, body) = self.ask("1", visitor_path, visitor, encoding).await?;
         let is_plan = head.status == StatusCode::OK && head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) == Some("1");
         if !is_plan {
             return Ok(Planned::Answer { status: head.status, headers: head.headers, body });
@@ -103,8 +104,8 @@ impl PlanClient {
     /// The key the backend would cache this visitor's document under (None: it may not be served from a cache) and the
     /// site's security headers, which every answer, cached or not, leaves with. Cheap: nothing is resolved or rendered.
     /// `Ok(None)` when the backend answered something else, which the visitor is then to get from the backend itself.
-    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap) -> Result<Option<(Option<String>, HeaderMap)>, String> {
-        let (head, body) = self.ask("key", visitor_path, visitor).await?;
+    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, encoding: Encoding) -> Result<Option<(Option<String>, HeaderMap)>, String> {
+        let (head, body) = self.ask("key", visitor_path, visitor, encoding).await?;
         if head.status != StatusCode::OK || head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) != Some("key") {
             return Ok(None);
         }
@@ -117,9 +118,11 @@ impl PlanClient {
         Ok(Some((key, head.headers)))
     }
 
-    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap) -> Result<(hyper::http::response::Parts, Bytes), String> {
+    /// The visitor's `Accept-Encoding` is never forwarded: the encoding is negotiated once, here, and the backend is told
+    /// that one, so the key it gives and the body this side stores agree whatever bytes the header held.
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, encoding: Encoding) -> Result<(hyper::http::response::Parts, Bytes), String> {
         let uri = visitor_path.to_string();
-        let mut request = Request::builder().method("GET").uri(uri).header("x-fc-document-plan", kind);
+        let mut request = Request::builder().method("GET").uri(uri).header("x-fc-document-plan", kind).header("accept-encoding", encoding.canonical());
         for name in FORWARDED {
             let name = HeaderName::from_static(name);
             if let Some(value) = visitor.get(&name) {
@@ -205,7 +208,7 @@ mod tests {
     async fn a_plan_comes_back_as_data_with_the_headers_the_backend_put_on_it() {
         let (address, seen) = backend().await;
         let client = PlanClient::new(&address);
-        match client.fetch("/", &visitor()).await.unwrap() {
+        match client.fetch("/", &visitor(), Encoding::Identity).await.unwrap() {
             Planned::Document { plan, render, headers } => {
                 assert_eq!(plan["locale"], "en");
                 let render = render.expect("the site has a theme");
@@ -223,29 +226,36 @@ mod tests {
         assert_eq!(headers.get("host").unwrap(), "shop.example", "the backend tells the site by the host the visitor used");
         assert_eq!(headers.get("cookie").unwrap(), "a=b");
         assert!(headers.get("user-agent").is_none(), "only what decides the site and the visitor is forwarded");
-        client.fetch("/about?x=1", &visitor()).await.unwrap();
+        client.fetch("/about?x=1", &visitor(), Encoding::Identity).await.unwrap();
         assert_eq!(seen.lock().unwrap()[1].0, "/about?x=1");
+        // The visitor's own Accept-Encoding, odd or not even text, never reaches the backend: it is told the negotiated one.
+        let mut odd = visitor();
+        odd.insert("accept-encoding", hyper::header::HeaderValue::from_bytes(&[0xff, b'b', b'r']).unwrap());
+        client.fetch("/", &odd, Encoding::Gzip).await.unwrap();
+        assert_eq!(seen.lock().unwrap()[2].1.get("accept-encoding").unwrap(), "gzip");
+        client.cache_key("/", &odd, Encoding::Identity).await.ok();
+        assert_eq!(seen.lock().unwrap()[3].1.get("accept-encoding").unwrap(), "identity");
     }
 
     #[tokio::test]
     async fn a_redirect_a_holding_page_and_a_gone_page_are_what_the_backend_said() {
         let (address, _) = backend().await;
         let client = PlanClient::new(&address);
-        match client.fetch("/old", &visitor()).await.unwrap() {
+        match client.fetch("/old", &visitor(), Encoding::Identity).await.unwrap() {
             Planned::Answer { status, headers, .. } => {
                 assert_eq!(status, StatusCode::MOVED_PERMANENTLY);
                 assert_eq!(headers.get("location").unwrap(), "/new");
             }
             other => panic!("{other:?}"),
         }
-        match client.fetch("/anything-else", &visitor()).await.unwrap() {
+        match client.fetch("/anything-else", &visitor(), Encoding::Identity).await.unwrap() {
             Planned::Answer { status, body, .. } => {
                 assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
                 assert_eq!(&body[..], b"holding");
             }
             other => panic!("{other:?}"),
         }
-        match client.fetch("/gone", &visitor()).await.unwrap() {
+        match client.fetch("/gone", &visitor(), Encoding::Identity).await.unwrap() {
             Planned::Document { plan, render, .. } => { assert_eq!(document_status(&plan), StatusCode::GONE); assert!(render.is_none(), "no theme, nothing to render"); }
             other => panic!("{other:?}"),
         }
@@ -255,12 +265,12 @@ mod tests {
     async fn an_answer_that_is_not_a_plan_is_an_error_not_a_guess() {
         let (address, _) = backend().await;
         let client = PlanClient::new(&address);
-        assert!(client.fetch("/broken", &visitor()).await.unwrap_err().contains("no plan"));
-        assert!(client.fetch("/norender", &visitor()).await.unwrap_err().contains("no render"));
-        assert!(client.fetch("/evil", &visitor()).await.unwrap_err().contains("not a token"), "a generation is never a path");
+        assert!(client.fetch("/broken", &visitor(), Encoding::Identity).await.unwrap_err().contains("no plan"));
+        assert!(client.fetch("/norender", &visitor(), Encoding::Identity).await.unwrap_err().contains("no render"));
+        assert!(client.fetch("/evil", &visitor(), Encoding::Identity).await.unwrap_err().contains("not a token"), "a generation is never a path");
         let mut no_host = HeaderMap::new();
         no_host.insert("cookie", "a=b".parse().unwrap());
-        assert!(client.fetch("/", &no_host).await.unwrap_err().contains("no host"));
-        assert!(PlanClient::new(Path::new("/nonexistent/plan.sock")).fetch("/", &visitor()).await.unwrap_err().contains("unreachable"));
+        assert!(client.fetch("/", &no_host, Encoding::Identity).await.unwrap_err().contains("no host"));
+        assert!(PlanClient::new(Path::new("/nonexistent/plan.sock")).fetch("/", &visitor(), Encoding::Identity).await.unwrap_err().contains("unreachable"));
     }
 }

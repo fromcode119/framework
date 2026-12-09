@@ -51,11 +51,12 @@ pub struct Native {
 
 impl Native {
     pub async fn page(&self, path_and_query: &str, visitor: &HeaderMap) -> Option<Response<Body>> {
+        // Negotiated once, here. A header that is not text is no header: identity.
         let accept = visitor.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
         let encoding = Encoding::negotiate(accept);
         // What the backend says about this request first, which is cheap: whether a cache may serve it and the site's
         // security headers. Anything else it answers is the backend's to give.
-        let (key, site_headers) = match self.plan.cache_key(path_and_query, visitor).await {
+        let (key, site_headers) = match self.plan.cache_key(path_and_query, visitor, encoding).await {
             Ok(Some(keyed)) => keyed,
             Ok(None) => return None,
             Err(error) => {
@@ -63,10 +64,10 @@ impl Native {
                 return None;
             }
         };
-        if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key)) {
-            return answer(stored.status, stored.body, encoding, &site_headers, "hit");
+        if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
+            return answer(stored.status, stored.body, stored.encoding, &site_headers, "hit");
         }
-        let planned = match self.plan.fetch(path_and_query, visitor).await {
+        let planned = match self.plan.fetch(path_and_query, visitor, encoding).await {
             Ok(planned) => planned,
             Err(error) => {
                 eprintln!("[storefront-server] native page skipped: {error}");
@@ -104,7 +105,7 @@ impl Native {
         // Kept only for what the backend's own cache would keep: a key, and no cookie set on the way.
         let cacheable = key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
-            self.cache.put(key, Stored { status, body: body.clone() });
+            self.cache.put(key, Stored { status, encoding, body: body.clone() });
         }
         answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" })
     }
