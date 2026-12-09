@@ -6,10 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.764] - 2026-12-09
+## [0.2.765] - 2026-12-09
+
+### Added
+
+- **admin**: a field that keeps its own record saves with the edit sheet ([#1921](https://github.com/fromcode119/framework/pull/1921))
+- **frontend**: a site with no ssr_renderer value is drawn by the native renderer ([#1917](https://github.com/fromcode119/framework/pull/1917))
 
 ### Fixed
 
+- **core**: a stored ssr_renderer of node becomes native, once ([#1919](https://github.com/fromcode119/framework/pull/1919))
 - **frontend**: retire a native site's Node render host when its program is ready ([#1915](https://github.com/fromcode119/framework/pull/1915))
 - **frontend**: do not retry a translation that ran out of memory until more is offered ([#1914](https://github.com/fromcode119/framework/pull/1914))
 
