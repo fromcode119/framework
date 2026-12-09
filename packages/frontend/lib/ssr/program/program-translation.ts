@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { ProgramTranslationBudget } from '@/lib/ssr/program/program-translation-budget';
 import { ProgramProblems } from '@/lib/ssr/program/program-problems';
 import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
 import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
@@ -23,13 +24,6 @@ export class ProgramTranslation {
   static readonly PRELUDE = path.join('dist-host', 'lyite-prelude', 'prelude.json');
   /** The module the prelude exposes for a generation's program to call. */
   static readonly WORLD = '@/lib/ssr/program/program-world';
-  /**
-   * What the translator may allocate before it stops itself. The frontend's container holds 512 MiB for every site
-   * and the Node world; the largest site measured peaks at 312 MiB resident. A translation that passes this ends
-   * alone, with a message and its own exit code, and the generation renders in Node: a kill by the system at the
-   * container's limit would take every site down with it.
-   */
-  private static readonly MAX_MEMORY_MB = 384;
   private static readonly TIMEOUT_MS = 120_000;
   private static readonly INDEX_TIMEOUT_MS = 30_000;
   private static queue: Promise<unknown> = Promise.resolve();
@@ -106,8 +100,16 @@ export class ProgramTranslation {
       link: path.join(frontendDir, ProgramTranslation.PRELUDE),
       out: 'program.json',
     }));
+    // Translations run one at a time (the queue in `programFor`), each with what the container has free now.
+    const limitMb = ProgramTranslationBudget.limitMb();
+    if (limitMb === null) {
+      console.warn(`[frontend] native program for ${generation.signature} not translated: too little memory is free for the translator`);
+      ProgramNativeReport.translationFailed(generation.token, 'too little memory free to translate');
+      rmSync(work, { recursive: true, force: true });
+      return null;
+    }
     const started = Date.now();
-    const ok = await ProgramTranslation.run(frontendDir, work, generation);
+    const ok = await ProgramTranslation.run(frontendDir, work, generation, limitMb);
     if (!ok) {
       rmSync(work, { recursive: true, force: true });
       return null;
@@ -139,10 +141,10 @@ export class ProgramTranslation {
    * written as code that fails the render if reached, and listed (`ProgramProblems`): a program with a list
    * is still compared with Node's pages, but never served in their place.
    */
-  private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration): Promise<boolean> {
+  private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration, limitMb: number): Promise<boolean> {
     const signature = generation.signature;
     return new Promise((resolve) => {
-      const child = spawn(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['build', path.join(work, 'build.json'), '--allow-problems', '--max-memory', String(ProgramTranslation.MAX_MEMORY_MB)], {
+      const child = spawn(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['build', path.join(work, 'build.json'), '--allow-problems', '--max-memory', String(limitMb)], {
         cwd: work,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
