@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.772] - 2026-12-09
+
+### Added
+
+- **frontend**: native storefront front, stage A of the no-Node storefront (FRONTEND_SERVER=front) ([#1923](https://github.com/fromcode119/framework/pull/1923))
+- **cli**: --frontend-server front builds the native front and the prelude it mounts ([#1939](https://github.com/fromcode119/framework/pull/1939))
+
+### Fixed
+
+- **api**: a redirect rule that says a path is gone reaches the storefront, so it answers 410 ([#1942](https://github.com/fromcode119/framework/pull/1942))
+
 ## [0.2.771] - 2026-12-09
 
 ### Added
