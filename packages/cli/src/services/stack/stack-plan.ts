@@ -157,7 +157,9 @@ export class StackPlan {
    * otherwise only its built output over the image's own build.
    */
   private appSection(app: string): string[] {
-    const source = StackSourceApps.of(this.request.framework).app(app);
+    // The storefront as production runs it keeps the image's own command: the launcher that holds the spawner.
+    const built = app === 'frontend' && this.request.builtStorefront === true;
+    const source = built ? null : StackSourceApps.of(this.request.framework).app(app);
     const mounts = source ? [...source.volumes, ...this.extensionMounts()] : this.appMounts(app);
     if (!mounts.length) return [];
 
