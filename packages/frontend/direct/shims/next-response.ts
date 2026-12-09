@@ -1,18 +1,3 @@
-import { DirectCookieJar } from '@/direct/direct-cookie-jar';
-import { DirectNextUrl } from '@/direct/direct-next-url';
-
-/** A request as Next's middleware and route handlers see it: the web Request plus `nextUrl` and `cookies`. */
-export class NextRequest extends Request {
-  readonly nextUrl: DirectNextUrl;
-  readonly cookies: DirectCookieJar;
-
-  constructor(input: string | URL | Request, init?: RequestInit) {
-    super(input as RequestInfo, init);
-    this.nextUrl = new DirectNextUrl(typeof input === 'string' || input instanceof URL ? String(input) : input.url);
-    this.cookies = new DirectCookieJar(this.headers.get('cookie') || '');
-  }
-}
-
 /**
  * The response a proxy returns. `next()` and `rewrite()` are instructions to the router rather than
  * answers; whatever headers they carry are added to the answer that follows.
@@ -42,6 +27,3 @@ export class NextResponse extends Response {
     return new NextResponse(null, { ...options, status: options.status ?? 307, headers });
   }
 }
-
-/** Next's `connection()` marks a page dynamic. Every request here is served fresh, so there is nothing to mark. */
-export const connection = (): Promise<void> => Promise.resolve();

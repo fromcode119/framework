@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -6,11 +6,17 @@ import { describe, expect, it } from 'vitest';
 import { DirectCompression } from '@/direct/direct-compression';
 import { DirectCookieJar } from '@/direct/direct-cookie-jar';
 import { DirectRequestContext } from '@/direct/direct-request-context';
-import { DirectNotFoundSignal, DirectRedirectSignal } from '@/direct/direct-signals';
+import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
+import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
-import { cookies, headers } from '@/direct/shims/next-headers';
-import { notFound, permanentRedirect, redirect } from '@/direct/shims/next-navigation';
-import { NextRequest, NextResponse } from '@/direct/shims/next-server';
+import { DirectHeadersFunctions } from '@/direct/shims/direct-headers-functions';
+import { DirectNavigationFunctions } from '@/direct/shims/direct-navigation-functions';
+import { NextRequest } from '@/direct/shims/next-request';
+import { NextResponse } from '@/direct/shims/next-response';
+
+const { cookies, headers } = DirectHeadersFunctions;
+const { notFound, permanentRedirect, redirect } = DirectNavigationFunctions;
+import { ExportGlueGenerator } from '../../next-build-codegen/src/export-glue-generator';
 import { StorefrontHeaderRules } from '../../../config/storefront-header-rules';
 
 describe('the storefront without Next', () => {
@@ -92,5 +98,21 @@ describe('the storefront without Next', () => {
     expect(DirectCompression.apply(big, encoded, 'gzip', 'GET')).toBe(big);
     expect(DirectCompression.apply(big, new Headers({ 'content-type': 'image/png' }), 'gzip', 'GET')).toBe(big);
     expect(DirectCompression.apply(big, new Headers({ 'content-type': 'text/html' }), 'identity', 'GET')).toBe(big);
+  });
+
+  it('writes the named exports an alias is read by, from classes', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'direct-glue-'));
+    const out = path.join(dir, 'generated', 'next-headers.ts');
+    ExportGlueGenerator.write(out, [
+      path.join(dir, 'shims', 'a.ts') + '#Funcs.cookies=cookies',
+      path.join(dir, 'shims', 'a.ts') + '#Funcs.headers=headers',
+      path.join(dir, 'shims', 'req.ts') + '#Req',
+    ]);
+    const text = readFileSync(out, 'utf8');
+    expect(text).toContain("import { Funcs } from '../shims/a';");
+    expect(text).toContain('export const cookies = Funcs.cookies;');
+    expect(text).toContain('export const headers = Funcs.headers;');
+    expect(text).toContain('export { Req };');
+    expect(() => ExportGlueGenerator.write(out, ['no-hash'])).toThrow(/is not/);
   });
 });
