@@ -198,8 +198,8 @@ export class PrivilegedSpawner {
   }
 
   /**
-   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become 1733: a guest can still
-   * create a file there by name, but cannot list what other tenants keep. Guests are pointed at a temp dir of
+   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become 1711: a guest can neither
+   * create a file there nor list what other tenants keep. Guests are pointed at a temp dir of
    * their own (`TMPDIR`) and only that is measured. Done once, as root, on the descriptor so a link is never followed.
    */
   static restrictSharedDirs(dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
@@ -207,7 +207,7 @@ export class PrivilegedSpawner {
     for (const dir of dirs) {
       try {
         const fd = fs.openSync(dir, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW);
-        try { fs.fchmodSync(fd, 0o1733); } finally { fs.closeSync(fd); }
+        try { fs.fchmodSync(fd, 0o1711); } finally { fs.closeSync(fd); }
       } catch { /* not there in this container, or not ours to change */ }
     }
   }

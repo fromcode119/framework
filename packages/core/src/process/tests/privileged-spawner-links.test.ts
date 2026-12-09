@@ -1,6 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { spawnSync } from 'child_process';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PrivilegedSpawner } from '@core/process/privileged-spawner';
 
@@ -46,7 +47,7 @@ describe('PrivilegedSpawner directories', () => {
     expect(warnings).toEqual([]);
   });
 
-  it('makes the shared places 1733 and leaves a missing or linked one alone', () => {
+  it('makes the shared places 1711 (no write, no listing for a guest) and leaves a missing or linked one alone', () => {
     if (process.getuid?.() !== 0) return;
     const base = temp();
     const shared = path.join(base, 'shared');
@@ -56,7 +57,19 @@ describe('PrivilegedSpawner directories', () => {
     fs.mkdirSync(victim, { mode: 0o755 });
     fs.symlinkSync(victim, path.join(base, 'link'));
     PrivilegedSpawner.restrictSharedDirs([shared, path.join(base, 'absent'), path.join(base, 'link')]);
-    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1733);
+    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1711);
     expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
+  });
+
+  it.skipIf(process.getuid?.() !== 0)('a guest user cannot create a file in a shared dir after it is restricted', () => {
+    const base = temp();
+    fs.chmodSync(base, 0o755);
+    const shared = path.join(base, 'shared');
+    fs.mkdirSync(shared);
+    fs.chmodSync(shared, 0o1777);
+    PrivilegedSpawner.restrictSharedDirs([shared]);
+    const attempt = spawnSync('/bin/sh', ['-c', `echo x > ${shared}/guest-file`], { uid: 20511, gid: 20511 });
+    expect(attempt.status).not.toBe(0);
+    expect(fs.existsSync(path.join(shared, 'guest-file'))).toBe(false);
   });
 });
