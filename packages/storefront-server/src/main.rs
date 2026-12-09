@@ -26,6 +26,8 @@ mod service;
 #[allow(dead_code)]
 mod build;
 mod static_files;
+#[cfg(target_os = "linux")]
+mod spawner_config;
 
 use bytes::Bytes;
 use http_body_util::{combinators::BoxBody, BodyExt, Full};
@@ -87,8 +89,32 @@ pub fn failure(status: StatusCode) -> Response<Body> {
         .unwrap()
 }
 
-#[tokio::main(flavor = "current_thread")]
-async fn main() {
+/// The spawner is forked BEFORE the runtime exists: a fork of a process with threads leaves only the calling thread
+/// in the child, and the child must not inherit a half-built async runtime. The server then drops root inside
+/// `fork_spawner`, so everything after this line runs as the app.
+#[cfg(target_os = "linux")]
+fn start_spawner() -> Option<Arc<service::Client>> {
+    let config = match spawner_config::read(&|key| std::env::var(key).ok()) {
+        Ok(Some(config)) => config,
+        Ok(None) => return None,
+        Err(error) => exit(&format!("spawner: {error}")),
+    };
+    let trust = config.trust.into_trust();
+    let client = service::fork_spawner(&config.runtime_dir, config.app_uid, config.app_gid, &trust).unwrap_or_else(|e| exit(&format!("spawner: {e}")));
+    // Orphans of guests (a grandchild whose parent died) reparent to the server, which reaps them and keeps their CPU.
+    if let Err(error) = reaper::adopt_orphans(std::time::Duration::from_millis(500)) {
+        exit(&error);
+    }
+    Some(Arc::new(client))
+}
+
+fn main() {
+    #[cfg(target_os = "linux")]
+    let _spawner = start_spawner();
+    tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap_or_else(|e| exit(&format!("cannot start the runtime: {e}"))).block_on(serve());
+}
+
+async fn serve() {
     let args: Vec<String> = std::env::args().collect();
     let listen = argument(&args, "--listen").unwrap_or_else(|| exit("--listen <host:port> is required"));
     let upstream = argument(&args, "--upstream").unwrap_or_else(|| exit("--upstream <host:port> is required"));
