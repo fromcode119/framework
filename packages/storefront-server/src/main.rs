@@ -96,7 +96,7 @@ pub fn failure(status: StatusCode) -> Response<Body> {
 /// `fork_spawner`, so everything after this line runs as the app.
 #[cfg(target_os = "linux")]
 fn start_spawner() -> Option<Arc<service::Client>> {
-    let config = match spawner_config::read(&|key| std::env::var(key).ok()) {
+    let config = match spawner_config::read(&|key| std::env::var(key).ok(), &spawner_config::lookup_user) {
         Ok(Some(config)) => config,
         Ok(None) => return None,
         Err(error) => exit(&format!("spawner: {error}")),

@@ -232,7 +232,7 @@ pub fn ticks_of_pid(pid: u32) -> Option<u64> {
     Some(at(11) + at(12) + at(13) + at(14))
 }
 
-/// The places any user may write become root:<app group> 1770: the app keeps writing there, a guest (its own gid, no
+/// The places any user may write become root:<app group> 1771: the app keeps writing there, a guest (its own gid, no
 /// supplementary groups) can neither create a file nor list what others keep. Done on the descriptor, so a link is
 /// never followed. chown and chmod run separately and the end state is read back. Only a directory that is not there
 /// (ENOENT) is "nothing to close": a link, a refusal, EMFILE or a wrong owner or mode is an error, and no guest starts.
@@ -253,12 +253,12 @@ pub fn restrict_shared_dirs(dirs: &[&str], app_gid: u32) -> Result<(), String> {
         }
         unsafe {
             libc::fchown(fd, 0, app_gid);
-            libc::fchmod(fd, 0o1770);
+            libc::fchmod(fd, 0o1771);
         }
         let mut stat: libc::stat = unsafe { std::mem::zeroed() };
         let read = unsafe { libc::fstat(fd, &mut stat) } == 0;
         unsafe { libc::close(fd) };
-        if !read || stat.st_uid != 0 || stat.st_gid != app_gid || (stat.st_mode & 0o7777) != 0o1770 {
+        if !read || stat.st_uid != 0 || stat.st_gid != app_gid || (stat.st_mode & 0o7777) != 0o1771 {
             failures.push(format!("{dir} (owner {}:{}, mode {:o})", stat.st_uid, stat.st_gid, stat.st_mode & 0o7777));
         }
     }
@@ -517,7 +517,7 @@ mod tests {
         first.wait().unwrap();
         for dir in crate::watchdog::SHARED_DIRS {
             if !Path::new(dir).is_dir() { continue; }
-            assert_eq!(fs::metadata(dir).unwrap().mode() & 0o7777, 0o1770, "{dir}");
+            assert_eq!(fs::metadata(dir).unwrap().mode() & 0o7777, 0o1771, "{dir}");
             assert_eq!(fs::metadata(dir).unwrap().gid(), 1000, "{dir}");
             let script: &'static str = Box::leak(format!("echo x > {dir}/guest-file 2>&1; echo status=$?").into_boxed_str());
             let mut child = spawn(&GuestSpec { id: "shared.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: 20452, gid: 20452, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None).unwrap();
@@ -526,6 +526,19 @@ mod tests {
             child.wait().unwrap();
             assert!(out.contains("status=1") || out.contains("status=2"), "a guest could write in {dir}: {out}");
             assert!(!Path::new(dir).join("guest-file").exists(), "{dir}");
+            // A guest still reaches what the app put below the directory by path (the native program under /tmp/fromcode-native-<uid>/<hash>): 1770 removed that and failed every native site.
+            let below = Path::new(dir).join("fc-traverse-check");
+            fs::create_dir_all(&below).unwrap();
+            fs::set_permissions(&below, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+            fs::write(below.join("program.json"), "{}").unwrap();
+            fs::set_permissions(below.join("program.json"), std::os::unix::fs::PermissionsExt::from_mode(0o644)).unwrap();
+            let read_script: &'static str = Box::leak(format!("cat {dir}/fc-traverse-check/program.json; echo status=$?").into_boxed_str());
+            let mut reader = spawn(&GuestSpec { id: "shared.2", executable: "/bin/sh", args: Box::leak(Box::new(["-c", read_script])), uid: 20453, gid: 20453, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None).unwrap();
+            let mut seen = String::new();
+            std::io::Read::read_to_string(&mut reader.stdout.take().unwrap(), &mut seen).unwrap();
+            reader.wait().unwrap();
+            let _ = fs::remove_dir_all(&below);
+            assert!(seen.contains("{}") && seen.contains("status=0"), "a guest could not reach a file below {dir}: {seen}");
             // The app (uid 1000, gid 1000) still writes there.
             let app_script: &'static str = Box::leak(format!("echo x > {dir}/app-file && echo ok").into_boxed_str());
             let mut app = spawn(&GuestSpec { id: "app.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", app_script])), uid: 1000, gid: 1000, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None);
@@ -554,12 +567,12 @@ mod tests {
         assert_eq!(fs::metadata(&victim).unwrap().mode() & 0o7777, 0o755, "what the link points at was not touched");
         // A missing directory is nothing to close.
         assert!(restrict_shared_dirs(&[dir.path().join("absent").to_str().unwrap()], 1000).is_ok());
-        // An existing one is made exactly root:app 1770.
+        // An existing one is made exactly root:app 1771.
         let shared = dir.path().join("shared");
         fs::create_dir(&shared).unwrap();
         restrict_shared_dirs(&[shared.to_str().unwrap()], 1000).unwrap();
         let meta = fs::metadata(&shared).unwrap();
-        assert_eq!((meta.uid(), meta.gid(), meta.mode() & 0o7777), (0, 1000, 0o1770));
+        assert_eq!((meta.uid(), meta.gid(), meta.mode() & 0o7777), (0, 1000, 0o1771));
         assert!(restrict_shared_dirs(&[], u32::MAX).is_err(), "-1 is not a group id");
     }
 
