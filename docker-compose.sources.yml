@@ -156,6 +156,8 @@ services:
       - ./packages/core/src:/app/packages/core/src
       - ./packages/react/src:/app/packages/react/src
       - ./packages/sdk/src:/app/packages/sdk/src
+      - ./packages/document-plan/src:/app/packages/document-plan/src
+      - ./packages/document-plan/package.json:/app/packages/document-plan/package.json
       - ./packages/database/src:/app/packages/database/src
       # Both halves of the config, for the reason the admin block above records: mounting
       # next.config.js without `config/` runs the shared half from the image's baked copy, which is

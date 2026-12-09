@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation';
+import { DocumentRedirect } from '@fromcode119/document-plan';
 import { AccountRouteUtils, RouteConstants } from '@fromcode119/core/client';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 
@@ -45,8 +45,8 @@ export class AccountRouteGuard {
   static async enforce(pathname: string, returnTo: string): Promise<void> {
     if (!AccountRouteGuard.covers(pathname)) return;
     if (await AccountRouteGuard.hasSession()) return;
-    // Outside any try/catch: `redirect()` signals by throwing, and swallowing that turns the gate off.
-    redirect(`${RouteConstants.SEGMENTS.LOGIN}?next=${encodeURIComponent(returnTo)}`);
+    // Outside any try/catch: a `DocumentRedirect` signals by throwing, and swallowing that turns the gate off.
+    throw new DocumentRedirect(`${RouteConstants.SEGMENTS.LOGIN}?next=${encodeURIComponent(returnTo)}`, false);
   }
 
   /**

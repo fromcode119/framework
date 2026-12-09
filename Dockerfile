@@ -64,6 +64,7 @@ COPY packages/cli/package.json ./packages/cli/
 COPY packages/core/package.json ./packages/core/
 COPY packages/create/package.json ./packages/create/
 COPY packages/database/package.json ./packages/database/
+COPY packages/document-plan/package.json ./packages/document-plan/
 COPY packages/email/package.json ./packages/email/
 COPY packages/frontend/package.json ./packages/frontend/
 COPY packages/marketplace-client/package.json ./packages/marketplace-client/

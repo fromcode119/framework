@@ -1,4 +1,4 @@
-import { cookies } from 'next/headers';
+import { NextRequestContext } from '@/lib/next-request-context';
 import { CookieConstants, LocalizationUtils } from '@fromcode119/core/client';
 import { FrontendPublicSettings } from '@/lib/frontend-public-settings';
 import { QueryParamUtils } from '@/lib/query-param-utils';
@@ -37,8 +37,7 @@ export class FrontendLocaleService {
       }
     }
 
-    const cookieStore = await cookies();
-    const fromCookie = FrontendLocaleService.normalize(cookieStore.get(CookieConstants.LOCALE)?.value || '');
+    const fromCookie = FrontendLocaleService.normalize(await new NextRequestContext().cookie(CookieConstants.LOCALE));
     if (fromCookie) {
       return fromCookie;
     }

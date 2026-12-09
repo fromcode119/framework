@@ -1,5 +1,5 @@
 import { SiteRevisionMemo } from '@/lib/site-revision-memo';
-import { headers } from 'next/headers';
+import { NextRequestContext } from '@/lib/next-request-context';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 
@@ -15,10 +15,10 @@ import { ServerApiUtils } from '@/lib/server-api/server-api';
 export class MissedResolutionFetch {
   static readonly fetch = SiteRevisionMemo.memo(async (queryString: string): Promise<Record<string, any> | null> => {
     const path = ServerApiPaths.buildSystemResolvePath(queryString);
-    const visitor = await headers();
+    const visitor = new NextRequestContext();
     const visitorHeaders: Record<string, string> = {};
-    const referer = String(visitor.get('referer') || '').trim();
-    const userAgent = String(visitor.get('user-agent') || '').trim();
+    const referer = String(await visitor.header('referer')).trim();
+    const userAgent = String(await visitor.header('user-agent')).trim();
     if (referer) visitorHeaders.referer = referer;
     if (userAgent) visitorHeaders['user-agent'] = userAgent;
     const response = (await ServerApiUtils.serverFetchResponseOutcome(path, { headers: visitorHeaders })).valueOrThrow(path);

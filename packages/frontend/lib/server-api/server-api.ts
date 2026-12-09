@@ -2,7 +2,7 @@ import { ResponseDrain } from '@/lib/server-api/response-drain';
 import { ServerApiInflight } from '@/lib/server-api/server-api-inflight';
 import { SystemConstants, ApiVersionUtils, CookieConstants } from '@fromcode119/core/client';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
-import { cookies, headers } from 'next/headers';
+import { NextRequestContext } from '@/lib/next-request-context';
 import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
 
 import { ServerApiConfig } from '@/lib/server-api/server-api-config';
@@ -38,23 +38,23 @@ export class ServerApiUtils {
     options: { forwardOperatorSession?: boolean } = {},
   ): Promise<Record<string, string>> {
     try {
-      const store = await cookies();
+      const visitor = new NextRequestContext();
       const forwarded: Record<string, string> = {};
       const forwardedCookies: string[] = [];
-      const token = store.get(CookieConstants.CLIENT_AUTH_TOKEN)?.value;
+      const token = await visitor.cookie(CookieConstants.CLIENT_AUTH_TOKEN);
       if (token) forwardedCookies.push(`${CookieConstants.CLIENT_AUTH_TOKEN}=${token}`);
 
       // THE PREVIEW SESSION, on every server-side call, not just the config one. A site that is not
       // published is refused by the api with a 503 — `/system/resolve`, the page document, every
       // plugin endpoint the render touches — so forwarding it only where the visibility question is
       // asked would get the operator past the holding page and then hand them an empty site.
-      const preview = store.get(CookieConstants.SITE_PREVIEW)?.value;
+      const preview = await visitor.cookie(CookieConstants.SITE_PREVIEW);
       if (preview) forwardedCookies.push(`${CookieConstants.SITE_PREVIEW}=${preview}`);
 
       if (forwardedCookies.length) forwarded.cookie = forwardedCookies.join('; ');
 
       if (options.forwardOperatorSession) {
-        const operatorToken = store.get(CookieConstants.AUTH_TOKEN)?.value;
+        const operatorToken = await visitor.cookie(CookieConstants.AUTH_TOKEN);
         if (operatorToken) forwarded.authorization = `Bearer ${operatorToken}`;
       }
 
@@ -65,10 +65,9 @@ export class ServerApiUtils {
       // the INCOMING request is what identifies the customer; `x-forwarded-host` is what the API's
       // tenant router reads first (`RequestTenantService.hostFrom`). Harmless on a single-tenant
       // deployment, where the tenancy middleware passes everything through.
-      const incoming = await headers();
-      const publicHost = String(incoming.get('x-forwarded-host') || incoming.get('host') || '').split(',')[0].trim();
+      const publicHost = String(await visitor.header('x-forwarded-host') || await visitor.header('host')).split(',')[0].trim();
       if (publicHost) forwarded['x-forwarded-host'] = publicHost;
-      const publicProto = String(incoming.get('x-forwarded-proto') || '').split(',')[0].trim();
+      const publicProto = String(await visitor.header('x-forwarded-proto')).split(',')[0].trim();
       if (publicProto) forwarded['x-forwarded-proto'] = publicProto;
 
       return forwarded;
