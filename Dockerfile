@@ -306,7 +306,11 @@ FROM builder AS frontend-only
 ENV NODE_ENV=production
 EXPOSE 3000
 ENV DEPLOYMENT_MODE=frontend
-CMD ["npm", "run", "start", "--workspace=@fromcode119/frontend"]
+# The launcher itself, not `npm run start`: npm stays resident as the parent of the app and holds ~15 MB
+# of a 512 MB container for nothing. The app reads its files relative to its own directory, so it runs
+# from there, as `npm --workspace` ran it.
+WORKDIR /app/packages/frontend
+CMD ["node", "../core/dist/process/app-launcher-main.js", "--app", "frontend", "--hostname", "0.0.0.0"]
 
 # ===================================
 # MODE 5: Admin Only

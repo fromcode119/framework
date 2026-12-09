@@ -6,7 +6,9 @@ services:
     build:
       context: ..
       target: base
-    command: npm run start --workspace=@fromcode119/frontend
+    working_dir: /app/packages/frontend
+    command: ["node", "../core/dist/process/app-launcher-main.js", "--app", "frontend", "--hostname", "0.0.0.0"]
+    init: true
     environment:
       # Where this server reaches the api (a separate stack). Server-to-server only: the visitor's
       # browser always calls the api on the page's own host.
