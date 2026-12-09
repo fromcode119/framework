@@ -6,6 +6,8 @@
 
 mod proxy;
 mod rules;
+#[allow(dead_code)]
+mod spawner;
 mod static_files;
 
 use bytes::Bytes;

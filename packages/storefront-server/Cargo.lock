@@ -419,6 +419,7 @@ dependencies = [
  "httpdate",
  "hyper",
  "hyper-util",
+ "libc",
  "percent-encoding",
  "regex",
  "serde",
