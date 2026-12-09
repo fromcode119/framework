@@ -22,7 +22,7 @@ pub struct GuestSpec<'a> {
     pub max_tasks: u64,
     pub cwd: Option<&'a str>,
     /// The guest's own temp directory, handed to it as TMPDIR: its files there are measured and no tenant's are beside them.
-    pub tmp_dir: Option<&'a str>,
+    pub tmp_dir: &'a str,
 }
 
 /// Ids name directories: one that is not a plain slug is refused, not sanitised.
@@ -73,6 +73,9 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
     if unsafe { libc::geteuid() } != 0 {
         return Err("spawner: not root, so it cannot start a guest as another user".into());
     }
+    // Guests are kept out of the shared places on every spawn path, once: they have a temp dir of their own.
+    static SHARED_RESTRICTED: std::sync::Once = std::sync::Once::new();
+    SHARED_RESTRICTED.call_once(|| restrict_shared_dirs(&crate::watchdog::SHARED_DIRS));
     let mut command = Command::new(program);
     command.args(spec.args).env_clear().stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     for key in PASSED_ENV {
@@ -80,9 +83,7 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
             command.env(key, value);
         }
     }
-    if let Some(tmp) = spec.tmp_dir {
-        command.env("TMPDIR", tmp);
-    }
+    command.env("TMPDIR", spec.tmp_dir);
     if let Some(cwd) = spec.cwd {
         command.current_dir(cwd);
     }
@@ -223,8 +224,7 @@ pub fn ticks_of_pid(pid: u32) -> Option<u64> {
     Some(at(11) + at(12) + at(13) + at(14))
 }
 
-/// The places any user may write become 1733: a guest can still create a file there by name but cannot list what
-/// other tenants keep. Done on the descriptor, so a link is never followed; a missing or linked one is left alone.
+/// The places any user may write become 1711: a guest can neither create a file there nor list what others keep. Done on the descriptor, so a link is never followed; a missing or linked one is left alone.
 pub fn restrict_shared_dirs(dirs: &[&str]) {
     if unsafe { libc::geteuid() } != 0 {
         return;
@@ -234,7 +234,7 @@ pub fn restrict_shared_dirs(dirs: &[&str]) {
         let fd = unsafe { libc::open(path.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
         if fd >= 0 {
             unsafe {
-                libc::fchmod(fd, 0o1733);
+                libc::fchmod(fd, 0o1711);
                 libc::close(fd);
             }
         }
@@ -314,7 +314,7 @@ mod tests {
     }
 
     fn sh(script: &'static str, max_tasks: u64) -> GuestSpec<'static> {
-        GuestSpec { id: "theme-render.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: GUEST_UID, gid: GUEST_GID, max_tasks, cwd: Some("/"), tmp_dir: None }
+        GuestSpec { id: "theme-render.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: GUEST_UID, gid: GUEST_GID, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }
     }
 
     #[test]
@@ -358,7 +358,7 @@ mod tests {
         };
         let mut seen: Vec<String> = run(&sh("/usr/bin/env", 0), &source).lines().map(str::to_string).filter(|l| !l.starts_with("PWD=") && !l.starts_with("SHLVL=") && !l.starts_with("_=")).collect();
         seen.sort();
-        assert_eq!(seen, vec!["MALLOC_ARENA_MAX=2".to_string(), "NODE_ENV=production".to_string()]);
+        assert_eq!(seen, vec!["MALLOC_ARENA_MAX=2".to_string(), "NODE_ENV=production".to_string(), "TMPDIR=/run/test-guest/tmp".to_string()]);
     }
 
     #[test]
@@ -470,7 +470,7 @@ mod tests {
     #[test]
     fn a_guest_gets_its_own_tmpdir_and_nothing_else_of_the_hosts_environment() {
         if !is_root() { return; }
-        let spec = GuestSpec { id: "env.1", executable: "/bin/sh", args: &["-c", "echo $TMPDIR; env | wc -l"], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: Some("/run/x/env.1/guest/tmp") };
+        let spec = GuestSpec { id: "env.1", executable: "/bin/sh", args: &["-c", "echo $TMPDIR; env | wc -l"], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/x/env.1/guest/tmp" };
         let mut child = spawn(&spec, &|key| Some(format!("v-{key}"))).unwrap();
         let mut out = String::new();
         std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
@@ -479,23 +479,22 @@ mod tests {
     }
 
     #[test]
-    fn restricted_shared_dirs_hide_other_tenants_entries_but_still_take_a_file_by_name() {
+    fn a_guest_cannot_create_a_file_in_any_shared_dir_after_spawn_restricts_them() {
         if !is_root() { return; }
-        use std::os::unix::fs::{MetadataExt, PermissionsExt};
-        let dir = tempfile::tempdir().unwrap();
-        let shared = dir.path().join("shared");
-        fs::create_dir(&shared).unwrap();
-        fs::set_permissions(&shared, fs::Permissions::from_mode(0o1777)).unwrap();
-        restrict_shared_dirs(&[shared.to_str().unwrap(), "/nonexistent-dir"]);
-        assert_eq!(fs::metadata(&shared).unwrap().mode() & 0o7777, 0o1733);
-        // a guest user can create a file there but cannot list it
-        let script = format!("echo x > {0}/mine && ls {0} 2>&1 | head -1", shared.display());
-        let leaked: &'static str = Box::leak(script.into_boxed_str());
-        let mut child = spawn(&GuestSpec { id: "shared.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", leaked])), uid: 20452, gid: 20452, max_tasks: 0, cwd: Some("/"), tmp_dir: None }, &|_| None).unwrap();
-        let mut out = String::new();
-        std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
-        child.wait().unwrap();
-        assert!(out.contains("Permission denied"), "listing is refused: {out}");
-        assert!(shared.join("mine").exists(), "creating by name still works");
+        use std::os::unix::fs::MetadataExt;
+        // Any spawn restricts the real shared places, once.
+        let mut first = spawn(&GuestSpec { id: "shared.0", executable: "/bin/true", args: &[], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }, &|_| None).unwrap();
+        first.wait().unwrap();
+        for dir in crate::watchdog::SHARED_DIRS {
+            if !Path::new(dir).is_dir() { continue; }
+            assert_eq!(fs::metadata(dir).unwrap().mode() & 0o7777, 0o1711, "{dir}");
+            let script: &'static str = Box::leak(format!("echo x > {dir}/guest-file 2>&1; echo status=$?").into_boxed_str());
+            let mut child = spawn(&GuestSpec { id: "shared.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: 20452, gid: 20452, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }, &|_| None).unwrap();
+            let mut out = String::new();
+            std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
+            child.wait().unwrap();
+            assert!(out.contains("status=1") || out.contains("status=2"), "a guest could write in {dir}: {out}");
+            assert!(!Path::new(dir).join("guest-file").exists(), "{dir}");
+        }
     }
 }

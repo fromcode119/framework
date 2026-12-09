@@ -98,7 +98,7 @@ mod tests {
         }
         adopt_orphans(Duration::from_millis(50)).unwrap();
         // The guest starts a burner and exits at once: the burner is an orphan, reparented to this process.
-        let spec = GuestSpec { id: "orphan.1", executable: "/bin/sh", args: &["-c", "(i=0; while [ $i -lt 60000 ]; do i=$((i+1)); done) &"], uid: 20461, gid: 20461, max_tasks: 0, cwd: Some("/"), tmp_dir: None };
+        let spec = GuestSpec { id: "orphan.1", executable: "/bin/sh", args: &["-c", "(i=0; while [ $i -lt 60000 ]; do i=$((i+1)); done) &"], uid: 20461, gid: 20461, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" };
         let mut child = spawn(&spec, &|_| None).unwrap();
         manage(child.id());
         child.wait().unwrap();
@@ -116,7 +116,7 @@ mod tests {
             return;
         }
         adopt_orphans(Duration::from_millis(50)).unwrap();
-        let spec = GuestSpec { id: "managed.1", executable: "/bin/true", args: &[], uid: 20462, gid: 20462, max_tasks: 0, cwd: Some("/"), tmp_dir: None };
+        let spec = GuestSpec { id: "managed.1", executable: "/bin/true", args: &[], uid: 20462, gid: 20462, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" };
         let mut child = spawn(&spec, &|_| None).unwrap();
         manage(child.id());
         std::thread::sleep(Duration::from_millis(300));

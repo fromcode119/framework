@@ -201,7 +201,7 @@ mod tests {
 
     // Each test has a user of its own: the watchdog stops every process of a user, and tests run side by side.
     fn guest(script: &'static str, uid: u32) -> GuestSpec<'static> {
-        GuestSpec { id: "wd-test.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid, gid: uid, max_tasks: 0, cwd: Some("/"), tmp_dir: None }
+        GuestSpec { id: "wd-test.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid, gid: uid, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }
     }
 
     fn breach_of(uid: u32, script: &'static str, limits: Limits, dirs: Vec<PathBuf>) -> (String, std::process::ExitStatus) {
