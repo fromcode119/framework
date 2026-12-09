@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ResponseDrain } from '@/lib/server-api/response-drain';
+import { ResponseDrain } from '@fromcode119/document-plan';
 import { SiteVisibilityProxyGuard } from '@/lib/document/site-visibility-proxy-guard';
 
 /** A response nobody reads is released, so a long-lived storefront process does not hold its connection. */

@@ -1,7 +1,7 @@
 import { SiteRevisionMemo } from '@/lib/site-revision-memo';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
-
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
+
 
 /**
  * Memoized `/system/i18n?locale=…` payload (`RequestScope.memo`), keyed by locale — the same

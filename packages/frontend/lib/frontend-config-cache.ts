@@ -1,8 +1,7 @@
 import { RequestScope } from '@/lib/request-scope';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
-
+import { ServerApiPaths, ServerFetchOutcome } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
+
 
 /**
  * Per-request memoized `/system/frontend` payload (`RequestScope.memo`).

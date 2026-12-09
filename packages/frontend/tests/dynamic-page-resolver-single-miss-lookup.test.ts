@@ -2,8 +2,8 @@ import { headers } from 'next/headers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
+import { ServerFetchOutcome } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),

@@ -1,6 +1,6 @@
 import { ThemeAssetTextCache } from '@/lib/document/theme-asset-text-cache';
 import { ApiPathUtils, PublicAssetUrlUtils, ThemePackageLayout } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { FrontendAssetVersionUrlService } from '@/lib/frontend-asset-version-url-service';
 import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { ThemeCssUrlRewriter } from '@/lib/theme/theme-css-url-rewriter';

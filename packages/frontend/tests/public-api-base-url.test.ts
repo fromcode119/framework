@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 
 /**
  * This base is baked into server-rendered HTML — the theme bundle, `@font-face src:url(...)`, resized

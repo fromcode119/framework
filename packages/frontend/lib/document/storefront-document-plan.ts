@@ -18,7 +18,7 @@ import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { FrontendTranslationsCache } from '@/lib/frontend-translations-cache';
 import { PluginInjectionRenderer } from '@/lib/plugin-injection-renderer';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { PageDocPrefetchRequestCache } from '@/lib/theme/page-doc-prefetch-request-cache';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';

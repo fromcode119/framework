@@ -1,5 +1,5 @@
 import { ApiVersionUtils } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { IResolvedDocOrigin } from '@/lib/interfaces/resolved-doc-origin.interface';
 

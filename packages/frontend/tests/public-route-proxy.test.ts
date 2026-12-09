@@ -1,9 +1,8 @@
 import { headers } from 'next/headers';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths, ServerFetchOutcome } from '@fromcode119/document-plan';
+import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PublicRouteProxy } from '@/lib/public-route-proxy';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),

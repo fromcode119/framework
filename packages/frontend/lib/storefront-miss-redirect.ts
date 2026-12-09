@@ -1,5 +1,5 @@
 import { MissedResolutionFetch } from '@/lib/missed-resolution-fetch';
-import { ServerApiUnreachableError } from '@/lib/server-api-unreachable-error';
+import { ServerApiUnreachableError } from '@fromcode119/document-plan';
 import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
 import { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
 

@@ -13,7 +13,7 @@ vi.mock('@/lib/frontend-config-cache', () => ({
 vi.mock('@/lib/frontend-translations-cache', () => ({ FrontendTranslationsCache: { read: async () => ({}) } }));
 vi.mock('@/lib/theme/theme-prefetch-request-cache', () => ({ ThemePrefetchRequestCache: { read: async () => ({}) } }));
 vi.mock('@/lib/theme/page-doc-prefetch-request-cache', () => ({ PageDocPrefetchRequestCache: { read: async () => ({}) } }));
-vi.mock('@/lib/server-api/server-api-paths', () => ({ ServerApiPaths: { buildPublicApiBaseUrl: () => 'http://api.test' } }));
+vi.mock('@fromcode119/document-plan', async (importActual) => ({ ...(await importActual<Record<string, unknown>>()), ServerApiPaths: { buildPublicApiBaseUrl: () => 'http://api.test' } }));
 vi.mock('@/lib/ssr/template/template-render-host', () => ({ TemplateRenderHost: { available: () => false, themeHasTemplates: () => false } }));
 vi.mock('@/lib/ssr/host/theme-render-host', () => ({ ThemeRenderHost: { available: () => true, GUEST_MAIN: 'guest' } }));
 vi.mock('@/lib/ssr/host/theme-render-host-pool', () => ({ ThemeRenderHostPool: { render: vi.fn(async () => state.nodeMarkup), leave: vi.fn() } }));

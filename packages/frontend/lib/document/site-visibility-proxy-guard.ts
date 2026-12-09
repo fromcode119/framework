@@ -1,5 +1,4 @@
-import { ResponseDrain } from '@/lib/server-api/response-drain';
-import { ServerApiConfig } from '@/lib/server-api/server-api-config';
+import { ResponseDrain, ServerApiConfig } from '@fromcode119/document-plan';
 import { ApiPathUtils, CoercionUtils, CookieConstants } from '@fromcode119/core/client';
 import { ISiteProxyVerdict } from '@/lib/document/interfaces/site-proxy-verdict.interface';
 /**

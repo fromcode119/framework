@@ -1,6 +1,4 @@
-import { SystemConstants, ApiVersionUtils, CookieConstants } from '@fromcode119/core/client';
-import { ApplicationUrlUtils } from '@fromcode119/core/client';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
+import { SystemConstants, ApiVersionUtils, ApplicationUrlUtils } from '@fromcode119/core/client';
 
 /**
  * Where the storefront server sends a request: the API base URLs it may use, in order, and the paths

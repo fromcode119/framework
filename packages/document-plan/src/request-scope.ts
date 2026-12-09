@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { IRequestContext } from './interfaces/request-context.interface';
 
 /**
  * One storefront request's memo, so a payload every step of a render asks for is fetched once.
@@ -9,7 +10,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
  * `/system/resolve` made its own round trip to the api, one after another, and every page paid for
  * all of them: about a second, on every path, 404s included.
  *
- * `run` opens the scope for one request; `memo` dedupes by argument inside it (primitives by value,
+ * `run` opens the scope for one request (and may bind the request reader the server api calls use); `memo` dedupes by argument inside it (primitives by value,
  * objects by identity — the same rule as `cache()`). Outside a scope it calls `outsideScope` when the
  * host gives one (a server component render keeps the memo its framework already had) and the function
  * itself otherwise. Nothing outlives the request.
@@ -27,13 +28,20 @@ export class RequestScope {
    * those payloads still depend on (the origin they were requested at). Only such a request may read
    * the site-wide payloads kept across requests (`SiteRevisionMemo`).
    */
-  static run<T>(work: () => Promise<T>, options: { shareKey?: string } = {}): Promise<T> {
+  static run<T>(work: () => Promise<T>, options: { shareKey?: string; context?: IRequestContext } = {}): Promise<T> {
     const store = new Map<unknown, Map<string, unknown>>();
+    if (options.context) store.set(RequestScope.CONTEXT, new Map([['context', options.context]]));
     if (options.shareKey) store.set(RequestScope.ANONYMOUS, new Map([['key', options.shareKey]]));
     return RequestScope.storage.run(store, work);
   }
 
   private static readonly NOTES = Symbol('notes');
+  private static readonly CONTEXT = Symbol('context');
+
+  /** The request reader this scope was opened with; undefined when it was opened without one or there is no scope. */
+  static context(): IRequestContext | undefined {
+    return RequestScope.storage.getStore()?.get(RequestScope.CONTEXT)?.get('context') as IRequestContext | undefined;
+  }
 
   /** Records a fixed word about this request (a memo hit, say); repeated words count once. Nothing outside a scope. */
   static note(name: string): void {

@@ -38,7 +38,7 @@ export class StorefrontDocumentRoute {
   static async PLAN(request: NextRequest, context: { params: Promise<{ path?: string[] }> }): Promise<Response> {
     return RequestScope.run(async () => {
       const host = String(request.headers.get('x-forwarded-host') || request.headers.get('host') || '');
-      const response = await StorefrontDocumentRoute.document(request, context, true);
+      const response = await NextDocumentSignals.translate(() => StorefrontDocumentRoute.document(request, context, true));
       return DocumentResponseHeaders.apply(response, await DocumentResponseHeaders.forSite(host));
     }, { shareKey: '' });
   }
