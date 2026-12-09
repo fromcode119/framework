@@ -1,6 +1,6 @@
 /**
  * How a server-side render reaches the api. Two implementations satisfy it — an HTTP call to the api's
- * address, and (next) an in-memory dispatch through the api's own application — and both pass the same
+ * address, and an in-memory dispatch through the api's own application — and both pass the same
  * contract suite, so the render cannot tell them apart.
  *
  * The render loops over `prefixes()` and calls `fetch` for each, so a transport that has only one way in
