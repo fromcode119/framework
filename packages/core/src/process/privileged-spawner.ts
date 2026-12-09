@@ -30,11 +30,8 @@ import { GuestEnvironment } from '@core/process/guest-environment';
  * side of the guest's socket.
  */
 export class PrivilegedSpawner {
-  /** True once closing the shared temp dirs was attempted; no guest starts before. */
-  private static sharedAttempted = false;
-  /** True only when every shared dir was verified (owner, group, mode) closed to guests; otherwise they stay in the disk walk. */
-  private static sharedClosed = false;
-  private static sharedWarned = false;
+  /** True once every shared temp dir was verified closed to guests; no guest starts before. */
+  private static sharedRestricted = false;
   private readonly channel: PluginChannel;
   private readonly watchdog = new GuestResourceWatchdog();
 
@@ -145,7 +142,7 @@ export class PrivilegedSpawner {
 
   private spawn(args: (IGuestProcessSpec & { hostSocket: string }) | INativeGuestSpec): { pid: number } {
     const id = PrivilegedSpawner.safeId(args.id);
-    if (!PrivilegedSpawner.sharedAttempted) throw new Error('spawner: the shared temp dirs are not restricted yet; prepare comes before spawn');
+    if (!PrivilegedSpawner.sharedRestricted) throw new Error('spawner: the shared temp dirs are not restricted yet; prepare comes before spawn');
     if (!args.identity) throw new Error(`spawner: guest "${id}" has no identity`);
     // A replaced guest (restart, reload): its predecessor may still be exiting. Kill it and forget it
     // now — its exit notification carries ITS pid, so the host will not mistake it for the new one.
@@ -177,7 +174,7 @@ export class PrivilegedSpawner {
     // Its share of the machine, counted over every process running as its user; past it, all of them stop.
     let stoppedFor: string | null = null;
     const unwatch = args.resourceLimits
-      ? this.watchdog.watch({ pid: child.pid, uid: args.identity.uid, dirs: [...args.writableDirs, path.join(this.runtimeDir, id, 'guest')], sharedDirs: PrivilegedSpawner.openSharedDirs() }, args.resourceLimits, (reason) => {
+      ? this.watchdog.watch({ pid: child.pid, uid: args.identity.uid, dirs: [...args.writableDirs, path.join(this.runtimeDir, id, 'guest')] }, args.resourceLimits, (reason) => {
         stoppedFor = reason;
         tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `[resource limit] this plugin ${reason} — stopping it` });
         PrivilegedSpawner.killUser(args.identity!.uid);
@@ -210,38 +207,34 @@ export class PrivilegedSpawner {
    * the others keep. Guests are pointed at a temp dir of their own (`TMPDIR`). Done as root on the descriptor, so a
    * link is never followed, before any guest starts: `spawn` refuses until it was.
    */
-  static restrictSharedDirs(appGid: number, dirs: string[] = GuestDiskUsage.SHARED_DIRS): boolean {
+  static restrictSharedDirs(appGid: number, dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
     if (!Number.isSafeInteger(appGid) || appGid < 0) throw new Error(`spawner: the app group ${String(appGid)} is not a group id`);
-    PrivilegedSpawner.sharedAttempted = true;
     const failures: string[] = [];
     for (const dir of dirs) {
       let fd: number;
       try {
         fd = fs.openSync(dir, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW);
-      } catch {
-        continue; // not there in this container (or a link): nothing to close
+      } catch (error) {
+        // Only a directory that is not there is "nothing to close"; a link, a refusal or no descriptors left is a failure.
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') failures.push(`${dir} (${(error as NodeJS.ErrnoException).code ?? 'error'})`);
+        continue;
       }
       try {
-        // Separately: a chown that fails must not hide whether the chmod worked, and the end state is read back.
+        // Separately, and the end state is read back: it must be exactly root:<app group> 1770.
         try { fs.fchownSync(fd, 0, appGid); } catch { /* checked below */ }
         try { fs.fchmodSync(fd, 0o1770); } catch { /* checked below */ }
         const stat = fs.fstatSync(fd);
-        if (stat.uid !== 0 || stat.gid !== appGid || (stat.mode & 0o7777) !== 0o1770) failures.push(dir);
+        if (stat.uid !== 0 || stat.gid !== appGid || (stat.mode & 0o7777) !== 0o1770) failures.push(`${dir} (owner ${stat.uid}:${stat.gid}, mode ${(stat.mode & 0o7777).toString(8)})`);
       } finally {
         fs.closeSync(fd);
       }
     }
-    PrivilegedSpawner.sharedClosed = failures.length === 0;
-    if (failures.length && !PrivilegedSpawner.sharedWarned) {
-      PrivilegedSpawner.sharedWarned = true;
-      process.stderr.write(`[spawner] could not close ${failures.join(', ')} to guests; they stay in the disk measurement\n`);
+    PrivilegedSpawner.sharedRestricted = failures.length === 0;
+    if (failures.length) {
+      const reason = `spawner: will not start guests: could not close ${failures.join(', ')} to them`;
+      process.stderr.write(`[spawner] ${reason}\n`);
+      throw new Error(reason);
     }
-    return PrivilegedSpawner.sharedClosed;
-  }
-
-  /** The shared dirs a guest's disk measurement must still cover: all of them unless they were verified closed. */
-  static openSharedDirs(): string[] {
-    return PrivilegedSpawner.sharedClosed ? [] : GuestDiskUsage.SHARED_DIRS;
   }
 
   /** Only an api that holds a process may stop it. */

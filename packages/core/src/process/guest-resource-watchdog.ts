@@ -31,7 +31,7 @@ export class GuestResourceWatchdog {
     private readonly read: (target: IGuestResourceTarget) => { cpuTicks: number; rssMb: number } | null = GuestResourceWatchdog.readProc,
     private readonly sampleMs = GuestResourceWatchdog.SAMPLE_MS,
     private readonly now: () => number = Date.now,
-    private readonly measureDisk: (uid: number, dirs: string[], sharedDirs?: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskUsage.measure,
+    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskUsage.measure,
   ) {}
 
   static isSupported(): boolean {
@@ -61,7 +61,7 @@ export class GuestResourceWatchdog {
       }
       ticks += 1;
       const disk = limits.diskMb > 0 && target.uid !== undefined && target.uid !== null && ticks % GuestResourceWatchdog.DISK_EVERY === 0
-        ? this.measureDisk(target.uid, target.dirs ?? [], target.sharedDirs ?? [])
+        ? this.measureDisk(target.uid, target.dirs ?? [])
         : null;
       if (disk?.exhausted) {
         stop();

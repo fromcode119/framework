@@ -74,13 +74,13 @@ describe('GuestDiskUsage walk bounds', () => {
     const shared = temp();
     for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(shared, `mine${n}`), 'x');
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
-    expect(GuestDiskUsage.measure(uid, [], [], 10)).toEqual({ bytes: 0, files: 0, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [], 10)).toEqual({ bytes: 0, files: 0, exhausted: false });
   });
 
   it('counts the guest temp dir it is given, and past the bound that is a breach', () => {
     const tmp = temp();
     for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(tmp, `t${n}`), 'x');
-    expect(GuestDiskUsage.measure(uid, [tmp], [], 10).exhausted).toBe(true);
+    expect(GuestDiskUsage.measure(uid, [tmp], 10).exhausted).toBe(true);
     expect(GuestDiskUsage.measure(uid, [tmp]).files).toBe(30);
   });
 
@@ -88,30 +88,7 @@ describe('GuestDiskUsage walk bounds', () => {
     const dir = temp();
     for (let n = 0; n < 30; n += 1) fs.mkdirSync(path.join(dir, `d${n}`));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid, [dir], [], 10).exhausted).toBe(true);
+    expect(GuestDiskUsage.measure(uid, [dir], 10).exhausted).toBe(true);
     expect(GuestDiskUsage.measure(uid, [dir]).exhausted).toBe(false);
-  });
-});
-
-describe('GuestDiskUsage when a shared dir could not be closed', () => {
-  const roots: string[] = [];
-  const uid = process.getuid?.() ?? 0;
-  afterEach(() => { while (roots.length) fs.rmSync(roots.pop() as string, { recursive: true, force: true }); });
-  const temp = () => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-disk-')); roots.push(dir); return dir; };
-
-  it('counts the guest files in it and lets other tenants entries use none of the bound', () => {
-    const shared = temp();
-    for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(shared, `other${n}`), 'x');
-    // Not ours (another uid would own them): nothing counted, bound untouched.
-    expect(GuestDiskUsage.measure(uid + 5000, [], [shared], 5).exhausted).toBe(false);
-    // Ours: counted, and past the bound it is a breach.
-    const usage = GuestDiskUsage.measure(uid, [], [shared], 5);
-    expect(usage.exhausted).toBe(true);
-  });
-
-  it('a walk that runs out of its time budget is a breach, not a pass', () => {
-    const shared = temp();
-    for (let n = 0; n < 50; n += 1) fs.writeFileSync(path.join(shared, `f${n}`), 'x');
-    expect(GuestDiskUsage.measure(uid, [], [shared], 1_000_000, -1).exhausted).toBe(true);
   });
 });

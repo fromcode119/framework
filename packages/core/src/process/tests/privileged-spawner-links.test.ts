@@ -78,21 +78,27 @@ describe('PrivilegedSpawner directories', () => {
     expect(fs.existsSync(path.join(shared, 'fromcode-native-1000'))).toBe(true);
   });
 
-  it('says it could not close a shared dir when the owner or mode is not what was meant, and keeps it in the walk', () => {
+  it('refuses to start guests when a shared dir is a link, and changes nothing the link points at', () => {
+    const base = temp();
+    const victim = path.join(base, 'victim');
+    fs.mkdirSync(victim, { mode: 0o755 });
+    fs.chmodSync(victim, 0o755);
+    const link = path.join(base, 'tmp-link');
+    fs.symlinkSync(victim, link);
+    expect(() => PrivilegedSpawner.restrictSharedDirs(gid, [link])).toThrow(/will not start guests.*ELOOP|will not start guests.*ENOTDIR/s);
+    expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
+  });
+
+  it('refuses to start guests when a shared dir cannot be given the intended owner and mode', () => {
+    if (process.getuid?.() === 0) return; // root can always chown; the failure needs a user that cannot
     const base = temp();
     const shared = path.join(base, 'shared');
     fs.mkdirSync(shared);
-    // Not root: the chown to root fails, the end state is read back and found wrong.
-    const closed = process.getuid?.() === 0
-      ? (fs.chmodSync(shared, 0o1777), PrivilegedSpawner.restrictSharedDirs(1000, [shared]))
-      : PrivilegedSpawner.restrictSharedDirs(gid, [shared]);
-    if (process.getuid?.() !== 0) {
-      expect(closed).toBe(false);
-      expect(PrivilegedSpawner.openSharedDirs().length).toBeGreaterThan(0);
-    } else {
-      expect(closed).toBe(true);
-      expect(PrivilegedSpawner.openSharedDirs()).toEqual([]);
-    }
+    expect(() => PrivilegedSpawner.restrictSharedDirs(gid, [shared])).toThrow(/will not start guests/);
+  });
+
+  it('a directory that is not there is nothing to close', () => {
+    expect(() => PrivilegedSpawner.restrictSharedDirs(gid, [path.join(temp(), 'absent')])).not.toThrow();
   });
 
   it('refuses an app group that is not a non-negative integer', () => {
