@@ -24,6 +24,19 @@ describe('a native guest\'s files', () => {
     expect(GuestProcessLauncher.nativeArgsFor(spec(files), '/run/g/guest', host)).toEqual(['serve', `${host}/no-templates`, '--program', `${host}/program.json`, '--listen', 'unix:/run/g/guest/s']);
   });
 
+  it('copy a directory tree, with fresh modes and without following a link inside it', () => {
+    const source = temp();
+    const host = temp();
+    fs.mkdirSync(path.join(source, 'program.data', 'src'), { recursive: true });
+    fs.writeFileSync(path.join(source, 'program.data', 'src', '0.js'), 'x', { mode: 0o600 });
+    fs.symlinkSync('/etc/hostname', path.join(source, 'program.data', 'link'));
+    GuestProcessLauncher.installFiles(spec([{ from: path.join(source, 'program.data'), name: 'program.data' }]), host);
+    expect(fs.readFileSync(path.join(host, 'program.data', 'src', '0.js'), 'utf8')).toBe('x');
+    expect(fs.statSync(path.join(host, 'program.data', 'src', '0.js')).mode & 0o777).toBe(0o644);
+    expect(fs.statSync(path.join(host, 'program.data', 'src')).mode & 0o777).toBe(0o755);
+    expect(fs.existsSync(path.join(host, 'program.data', 'link'))).toBe(false);
+  });
+
   it('refuse a name that is a path, so nothing is written outside the directory', () => {
     const host = temp();
     expect(() => GuestProcessLauncher.installFiles(spec([{ from: '/etc/hostname', name: '../escape' }]), host)).toThrow(/plain name/);

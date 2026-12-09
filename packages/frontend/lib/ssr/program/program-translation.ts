@@ -1,5 +1,5 @@
 import { execFile, spawn } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
@@ -63,7 +63,7 @@ export class ProgramTranslation {
     const dir = path.join(root, generation.token);
     const program = path.join(dir, 'program.json');
     // A program kept from before its problems were written beside it is translated again, so it has a list.
-    if (existsSync(program) && ProgramProblems.read(dir)) return Promise.resolve(program);
+    if (existsSync(program) && ProgramProblems.read(dir)) return ProgramTranslation.withAbsoluteLink(frontendDir, program).then(() => program);
     const size = pluginsWithBundles.filter((slug) => generation.pluginSlugs.has(slug)).length;
     return ProgramTranslation.enqueue(size, async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
   }
@@ -175,8 +175,25 @@ export class ProgramTranslation {
     renameSync(work, dir);
     console.info(`[frontend] native program for ${generation.signature} translated in ${Date.now() - started} ms`);
     const program = path.join(dir, 'program.json');
-    await ProgramTranslation.writeIndex(frontendDir, program);
+    await ProgramTranslation.withAbsoluteLink(frontendDir, program, true);
     return program;
+  }
+
+  /**
+   * The translator writes the prelude's place as a path relative to the program, so a program only runs from a
+   * directory at the depth it was made in. A native guest reads its own copy, in a directory of its own, where
+   * that path leads nowhere: the link is made absolute (and the index rewritten for the changed program) once,
+   * here, so the program runs wherever it is copied to. Idempotent.
+   */
+  private static async withAbsoluteLink(frontendDir: string, program: string, forceIndex = false): Promise<void> {
+    const wanted = path.join(frontendDir, ProgramTranslation.PRELUDE);
+    const text = readFileSync(program, 'utf8');
+    // Replaced in the text, not through JSON.parse and stringify: a program holds numbers a double cannot keep exactly.
+    const current = /"link":"((?:[^"\\]|\\.)*)"/.exec(text);
+    if (current && current[1] !== JSON.stringify(wanted).slice(1, -1)) {
+      writeFileSync(program, text.slice(0, current.index) + `"link":${JSON.stringify(wanted)}` + text.slice(current.index + current[0].length));
+    } else if (!forceIndex) return;
+    await ProgramTranslation.writeIndex(frontendDir, program);
   }
 
   /**

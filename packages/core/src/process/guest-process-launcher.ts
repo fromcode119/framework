@@ -47,14 +47,39 @@ export abstract class GuestProcessLauncher {
     for (const file of spec.files ?? []) {
       if (path.basename(file.name) !== file.name) throw new Error(`guest "${spec.id}": file name "${file.name}" is not a plain name`);
       const target = path.join(hostDir, file.name);
-      // A file made now and never followed through a link: an earlier file or planted link of that name is removed first.
-      fs.rmSync(target, { force: true });
+      // Whatever was there, a planted link included, is removed first; nothing below is followed through a link.
+      fs.rmSync(target, { force: true, recursive: true });
+      if (fs.lstatSync(file.from).isDirectory()) {
+        GuestProcessLauncher.copyTree(file.from, target);
+        continue;
+      }
       const fd = fs.openSync(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o644);
       try {
         fs.writeSync(fd, fs.readFileSync(file.from));
         fs.fchmodSync(fd, 0o644);
       } finally {
         fs.closeSync(fd);
+      }
+    }
+  }
+
+  /** A directory tree copied with fresh files: directories 0755, files 0644, nothing followed through a link. */
+  private static copyTree(from: string, to: string): void {
+    fs.mkdirSync(to, { mode: 0o755 });
+    fs.chmodSync(to, 0o755);
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      const source = path.join(from, entry.name);
+      const target = path.join(to, entry.name);
+      if (entry.isDirectory()) {
+        GuestProcessLauncher.copyTree(source, target);
+      } else if (entry.isFile()) {
+        const fd = fs.openSync(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o644);
+        try {
+          fs.writeSync(fd, fs.readFileSync(source));
+          fs.fchmodSync(fd, 0o644);
+        } finally {
+          fs.closeSync(fd);
+        }
       }
     }
   }

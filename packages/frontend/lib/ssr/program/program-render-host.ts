@@ -64,9 +64,9 @@ export class ProgramRenderHost {
         '--socket-mode', ProgramRenderHost.SOCKET_MODE,
         '--timeout', String(Math.max(1, this.settings.timeoutMs / 1000)),
       ],
-      // The program and its index, copied into this guest's own directory: only its group can enter it, so another
+      // The program, its index and its data, copied into this guest's own directory: only its group can enter it, so another
       // site's guest cannot read them (a world-readable path in /tmp would be readable by every guest that guessed it).
-      files: readdirSync(path.dirname(program)).filter((name) => name === path.basename(program) || name.startsWith(`${path.basename(program)}.`)).map((name) => ({ from: path.join(path.dirname(program), name), name })),
+      files: readdirSync(path.dirname(program)).filter((name) => name === path.basename(program) || name.startsWith(`${path.basename(program)}.`) || name === 'program.data').map((name) => ({ from: path.join(path.dirname(program), name), name })),
       cwd: this.frontendDir,
       identity: { uid, gid: uid },
       writableDirs: [],
