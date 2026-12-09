@@ -3,7 +3,7 @@ export class ResolvedDocResponseService {
     type: string;
     plugin: string;
     doc: Record<string, unknown> | null;
-    redirect?: { target: string; permanent: boolean };
+    redirect?: { target: string; permanent: boolean; gone?: boolean };
     canonicalPath?: string;
   } | null {
     if (!result) {
@@ -14,7 +14,7 @@ export class ResolvedDocResponseService {
       type: string;
       plugin: string;
       doc: Record<string, unknown> | null;
-      redirect?: { target: string; permanent: boolean };
+      redirect?: { target: string; permanent: boolean; gone?: boolean };
       canonicalPath?: string;
     } = {
       type: String(result.type || '').trim(),
@@ -23,7 +23,10 @@ export class ResolvedDocResponseService {
     };
 
     const redirect = this.toRecord(result.redirect);
-    if (redirect && this.readString(redirect.target)) {
+    // A rule that says the path is gone for good has no target; the storefront answers it 410.
+    if (redirect && redirect.gone === true) {
+      normalized.redirect = { target: '', permanent: true, gone: true };
+    } else if (redirect && this.readString(redirect.target)) {
       normalized.redirect = {
         target: this.readString(redirect.target),
         permanent: redirect.permanent === true,
