@@ -74,7 +74,6 @@ export { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-
 export { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
 export { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';
 export { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
-
 // Capability Registry
 export { CapabilityRegistry } from '@core/capabilities';
 

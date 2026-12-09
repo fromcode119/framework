@@ -222,11 +222,9 @@ export class ServerRoutesSetup {
     // The first-run wizard polls this across the restart that commits its database choice. It has to
     // exist on THIS server too, or the poll never sees the platform come back — see SetupStatusRouter.
     vApi.use(new SetupStatusRouter().router);
-
     // The platform gateway's host → app map (T6). Secret-only; see RoutingRouter.
     const tenantRegistry = new TenantRegistryService((this.manager as any).db, TenantResolverService.shared((this.manager as any).db));
     vApi.use(new RoutingRouter(tenantRegistry, this.settingsCache, new EdgeProtectionReader((this.manager as any).db, this.settingsCache), edgeStops, () => this.manager.getPlugins(), (this.manager as any).db).router);
-    // Which renderer draws each site's pages: what the storefront's warm-up orders its work by. Secret-only.
     vApi.use(new SiteRenderersRouter(tenantRegistry, new TenantRendererReader((this.manager as any).db)).router);
     // The same truth as the routing map, asked one host at a time — what an edge doing on-demand TLS
     // needs at handshake time, when it cannot poll a list or send a header.
@@ -247,7 +245,6 @@ export class ServerRoutesSetup {
     this.app.use(PlatformRobotsRouter.MOUNT_PATH, new PlatformRobotsRouter().router);
     this.app.use(PLUGINS, pluginAssetRouter);
     this.app.use(THEMES, themeAssetRouter);
-
     const baseCollectionRouter = new BaseCollectionRouter(this.manager, this.restController).router;
     this.app.use(ApiConfig.getInstance().routes.collections.BASE, baseCollectionRouter);
   }
