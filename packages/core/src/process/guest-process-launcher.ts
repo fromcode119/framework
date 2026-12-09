@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
 import { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
 import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
@@ -20,8 +22,40 @@ export abstract class GuestProcessLauncher {
   /** Starts a native program as a guest; it answers on a socket of its own in `socketDir`. */
   abstract launchNative(spec: INativeGuestSpec): Promise<IGuestProcessHandle>;
 
-  /** `{socketDir}` in a native guest's arguments, filled in. */
-  static nativeArgsFor(spec: INativeGuestSpec, socketDir: string): string[] {
-    return spec.args.map((arg) => arg.split('{socketDir}').join(socketDir));
+  /** `{socketDir}` and `{hostDir}` in a native guest's arguments, filled in. */
+  static nativeArgsFor(spec: INativeGuestSpec, socketDir: string, hostDir: string): string[] {
+    return spec.args.map((arg) => arg.split('{socketDir}').join(socketDir).split('{hostDir}').join(hostDir));
+  }
+
+  /**
+   * A directory this process owns and no one else can enter, made or found at `dir`. One that is already there is
+   * accepted only when it is a real directory (not a link), belongs to this user and is exactly 0700: whatever else
+   * could have been planted there would receive the files written into it.
+   */
+  static ownDirectory(dir: string): string {
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+    const stat = fs.lstatSync(dir);
+    const uid = process.getuid?.();
+    if (!stat.isDirectory() || stat.isSymbolicLink() || (uid !== undefined && stat.uid !== uid) || (stat.mode & 0o777) !== 0o700) {
+      throw new Error(`refusing ${dir}: it is not a directory of this user with mode 0700 (a link, another user's, or open to others)`);
+    }
+    return dir;
+  }
+
+  /** Copies a native guest's files into its directory, readable by whoever may enter it (the directory is what limits that). */
+  static installFiles(spec: INativeGuestSpec, hostDir: string): void {
+    for (const file of spec.files ?? []) {
+      if (path.basename(file.name) !== file.name) throw new Error(`guest "${spec.id}": file name "${file.name}" is not a plain name`);
+      const target = path.join(hostDir, file.name);
+      // A file made now and never followed through a link: an earlier file or planted link of that name is removed first.
+      fs.rmSync(target, { force: true });
+      const fd = fs.openSync(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o644);
+      try {
+        fs.writeSync(fd, fs.readFileSync(file.from));
+        fs.fchmodSync(fd, 0o644);
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
   }
 }
