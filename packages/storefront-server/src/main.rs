@@ -14,6 +14,9 @@ mod spawner;
 #[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod watchdog;
+#[cfg(target_os = "linux")]
+#[allow(dead_code)]
+mod guests;
 mod static_files;
 
 use bytes::Bytes;

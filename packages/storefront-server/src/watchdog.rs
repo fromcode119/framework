@@ -18,7 +18,7 @@ const TICKS_PER_SECOND: f64 = 100.0;
 const DISK_EVERY: u64 = 2;
 /// A guest's own files past this count are a limit of their own: inodes run out before bytes do.
 pub const MAX_FILES: u64 = 100_000;
-const MAX_VISITS: u64 = 1_000_000;
+pub const MAX_VISITS: u64 = 1_000_000;
 const SHARED_DIRS: [&str; 4] = ["/tmp", "/var/tmp", "/run/lock", "/dev/shm"];
 
 #[derive(Clone, Copy, Default)]
@@ -26,6 +26,8 @@ pub struct Limits {
     pub cpu_percent: f64,
     pub memory_mb: f64,
     pub disk_mb: f64,
+    /// Files and directories the user may own; 0 = the default, `MAX_FILES`.
+    pub max_inodes: u64,
 }
 
 pub struct Watch {
@@ -38,10 +40,22 @@ impl Watch {
     }
 }
 
-/// Bytes and file count of everything `uid` owns in `dirs` and the shared places. Symlinks are never followed.
+/// What a disk walk found. `inodes` counts every file AND directory the user owns: a guest cannot hide in many
+/// directories. `exhausted` is true when the walk stopped at its bound before it saw everything.
+pub struct DiskUsage {
+    pub bytes: u64,
+    pub inodes: u64,
+    pub exhausted: bool,
+}
+
+/// Bytes and inode count of everything `uid` owns in `dirs` and the shared places. Symlinks are never followed.
 pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
-    let mut bytes = 0u64;
-    let mut files = 0u64;
+    let usage = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    (usage.bytes, usage.inodes)
+}
+
+pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> DiskUsage {
+    let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false };
     let mut visits = 0u64;
     let mut pending: Vec<PathBuf> = dirs.to_vec();
     for shared in SHARED_DIRS {
@@ -51,25 +65,57 @@ pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
         }
     }
     while let Some(dir) = pending.pop() {
-        if visits >= MAX_VISITS || files > MAX_FILES {
-            break;
-        }
         let Ok(entries) = fs::read_dir(&dir) else { continue };
         for entry in entries.flatten() {
             visits += 1;
+            // Past the bound the walk cannot say what the guest keeps: that is reported, never taken as "fine".
+            if visits > max_visits {
+                usage.exhausted = true;
+                return usage;
+            }
             let Ok(meta) = fs::symlink_metadata(entry.path()) else { continue };
             if meta.file_type().is_symlink() {
                 continue;
             }
+            if meta.uid() == uid {
+                usage.inodes += 1;
+                if !meta.is_dir() {
+                    usage.bytes += meta.len();
+                }
+            }
             if meta.is_dir() {
                 pending.push(entry.path());
-            } else if meta.uid() == uid {
-                files += 1;
-                bytes += meta.len();
             }
         }
     }
-    (bytes, files)
+    usage
+}
+
+/// A user's CPU over time, surviving the exit of its processes: the live processes' ticks (their own and their reaped
+/// children's) plus what each process had used when it was last seen, once it is gone. A cgroup would count this in
+/// the kernel; a container that mounts cgroups read-only cannot offer one.
+pub struct CpuMeter {
+    uid: u32,
+    last_seen: std::collections::HashMap<u32, u64>,
+    retired: u64,
+}
+
+impl CpuMeter {
+    pub fn new(uid: u32) -> CpuMeter {
+        CpuMeter { uid, last_seen: std::collections::HashMap::new(), retired: 0 }
+    }
+
+    /// Total ticks the user has used since the meter began.
+    pub fn sample(&mut self) -> u64 {
+        let live: std::collections::HashMap<u32, u64> = spawner::pids_of(self.uid).into_iter().filter_map(|pid| spawner::ticks_of_pid(pid).map(|t| (pid, t))).collect();
+        for (pid, ticks) in &self.last_seen {
+            if !live.contains_key(pid) {
+                self.retired += ticks;
+            }
+        }
+        self.last_seen = live;
+        self.retired + self.last_seen.values().sum::<u64>()
+    }
 }
 
 /// Watches `uid` on a thread until it has no process left or breaks a limit; `on_breach` is told why, once, after
@@ -81,6 +127,7 @@ pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_
         let mut samples: Vec<(Instant, u64)> = Vec::new();
         let mut tick = 0u64;
         let mut seen_any = false;
+        let mut meter = CpuMeter::new(uid);
         loop {
             std::thread::sleep(sample);
             if flag.load(Ordering::SeqCst) {
@@ -94,21 +141,27 @@ pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_
                 continue;
             }
             seen_any = true;
-            let (rss_mb, cpu_ticks) = spawner::usage_of_user(uid);
+            let (rss_mb, _) = spawner::usage_of_user(uid);
+            let cpu_ticks = meter.sample();
             tick += 1;
             if limits.memory_mb > 0.0 && rss_mb > limits.memory_mb {
                 spawner::kill_user(uid);
                 return on_breach(format!("used {} MB of memory; the limit for this guest is {} MB", rss_mb.round(), limits.memory_mb));
             }
             if limits.disk_mb > 0.0 && tick % DISK_EVERY == 0 {
-                let (bytes, files) = measure_disk(uid, &dirs);
-                if files > MAX_FILES {
+                let usage = measure_disk_bounded(uid, &dirs, MAX_VISITS);
+                let max_inodes = if limits.max_inodes > 0 { limits.max_inodes } else { MAX_FILES };
+                if usage.exhausted {
                     spawner::kill_user(uid);
-                    return on_breach(format!("kept more than {MAX_FILES} files on disk"));
+                    return on_breach(format!("left more than {MAX_VISITS} entries to look through on disk"));
                 }
-                if bytes as f64 > limits.disk_mb * 1024.0 * 1024.0 {
+                if usage.inodes > max_inodes {
                     spawner::kill_user(uid);
-                    return on_breach(format!("stored {} MB on disk; the limit for this guest is {} MB", (bytes as f64 / 1048576.0).round(), limits.disk_mb));
+                    return on_breach(format!("kept more than {max_inodes} files and directories on disk"));
+                }
+                if usage.bytes as f64 > limits.disk_mb * 1024.0 * 1024.0 {
+                    spawner::kill_user(uid);
+                    return on_breach(format!("stored {} MB on disk; the limit for this guest is {} MB", (usage.bytes as f64 / 1048576.0).round(), limits.disk_mb));
                 }
             }
             samples.push((Instant::now(), cpu_ticks));
@@ -195,7 +248,7 @@ mod tests {
         if !root() { return; }
         let mut child = spawn(&guest("sleep 1", 20204), &|_| None).unwrap();
         let (tx, rx) = mpsc::channel();
-        let _watch = watch(20204, vec![], Limits { cpu_percent: 90.0, memory_mb: 4096.0, disk_mb: 100.0 }, Duration::from_millis(100), Box::new(move |reason| { let _ = tx.send(reason); }));
+        let _watch = watch(20204, vec![], Limits { cpu_percent: 90.0, memory_mb: 4096.0, disk_mb: 100.0, max_inodes: 0 }, Duration::from_millis(100), Box::new(move |reason| { let _ = tx.send(reason); }));
         assert!(child.wait().unwrap().success());
         assert!(rx.recv_timeout(Duration::from_millis(500)).is_err(), "no breach reported");
     }
@@ -210,5 +263,71 @@ mod tests {
         assert!(bytes >= 1000 && files >= 1);
         let (other_bytes, _) = measure_disk(me + 7777, &[dir.path().to_path_buf()]);
         assert_eq!(other_bytes, 0);
+    }
+
+    #[test]
+    fn directories_the_user_owns_count_as_inodes() {
+        if !root() { return; }
+        use std::os::unix::fs::{chown, PermissionsExt};
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o777)).unwrap();
+        for n in 0..40 {
+            let sub = dir.path().join(format!("d{n}"));
+            std::fs::create_dir(&sub).unwrap();
+            chown(&sub, Some(20411), Some(20411)).unwrap();
+        }
+        let (_, inodes) = measure_disk(20411, &[dir.path().to_path_buf()]);
+        assert!(inodes >= 40, "forty empty directories are forty inodes, not zero: {inodes}");
+    }
+
+    #[test]
+    fn a_walk_that_hits_its_visit_bound_is_a_breach_not_a_pass() {
+        let dir = tempfile::tempdir().unwrap();
+        for n in 0..30 {
+            std::fs::create_dir(dir.path().join(format!("d{n}"))).unwrap();
+        }
+        let usage = measure_disk_bounded(unsafe { libc::getuid() }, &[dir.path().to_path_buf()], 10);
+        assert!(usage.exhausted, "the walk stopped early and says so");
+        let whole = measure_disk_bounded(unsafe { libc::getuid() }, &[dir.path().to_path_buf()], 1_000_000);
+        assert!(!whole.exhausted);
+    }
+
+    #[test]
+    fn a_guest_that_fills_the_disk_with_directories_is_stopped() {
+        if !root() { return; }
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let script: &'static str = Box::leak(format!("i=0; while [ $i -lt 400 ]; do mkdir {}/d$i; i=$((i+1)); done; sleep 30", dir.path().display()).into_boxed_str());
+        let (reason, status) = breach_of(20412, script, Limits { disk_mb: 100.0, max_inodes: 100, ..Default::default() }, vec![dir.path().to_path_buf()]);
+        assert!(reason.contains("files and directories"), "{reason}");
+        assert!(!status.success());
+    }
+
+    #[test]
+    fn cpu_burnt_by_workers_that_have_exited_still_counts() {
+        if !root() { return; }
+        // The guest's shell stays; each worker burns CPU and exits before the next sample.
+        let mut child = spawn(&guest("while :; do sh -c 'i=0; while [ $i -lt 20000 ]; do i=$((i+1)); done'; done", 20421), &|_| None).unwrap();
+        let mut meter = CpuMeter::new(20421);
+        std::thread::sleep(Duration::from_millis(1500));
+        let first = meter.sample();
+        std::thread::sleep(Duration::from_millis(1500));
+        let second = meter.sample();
+        spawner::kill_user(20421);
+        child.wait().ok();
+        // Over 1.5 s the loop keeps a core busy: about 150 ticks, almost all of it in workers that already exited.
+        assert!(second - first >= 60, "the workers' time is counted: {} ticks", second - first);
+    }
+
+    #[test]
+    fn a_pid_that_disappears_between_samples_keeps_what_it_had_used() {
+        if !root() { return; }
+        let mut child = spawn(&guest("i=0; while [ $i -lt 60000 ]; do i=$((i+1)); done", 20422), &|_| None).unwrap();
+        let mut meter = CpuMeter::new(20422);
+        std::thread::sleep(Duration::from_millis(400));
+        let seen = meter.sample();
+        child.wait().unwrap();
+        let after = meter.sample();
+        assert!(seen > 0 && after >= seen, "the total never goes down when a process exits: {seen} then {after}");
     }
 }

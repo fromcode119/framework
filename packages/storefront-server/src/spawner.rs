@@ -6,7 +6,7 @@
 use std::fs;
 use std::io;
 use std::os::unix::process::CommandExt;
-use std::path::Path;
+use std::path::{Component, Path};
 use std::process::{Child, Command, Stdio};
 
 /// The only variables a guest sees: how the C allocator behaves and which build of its libraries loads.
@@ -53,6 +53,16 @@ fn check_identity(uid: u32, gid: u32) -> Result<(), String> {
     Ok(())
 }
 
+/// The kernel's per-user process limit (threads included). A limit the kernel refuses is an error, never skipped:
+/// a guest that cannot be held to its limit does not start.
+pub fn set_task_limit(soft: u64, hard: u64) -> io::Result<()> {
+    let limit = libc::rlimit { rlim_cur: soft, rlim_max: hard };
+    if unsafe { libc::setrlimit(libc::RLIMIT_NPROC, &limit) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(())
+}
+
 /// Starts the guest. Must run as root (the only way to change user); refuses otherwise.
 pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<Child, String> {
     safe_id(spec.id)?;
@@ -77,10 +87,7 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
     unsafe {
         command.pre_exec(move || {
             if max_tasks > 0 {
-                let limit = libc::rlimit { rlim_cur: max_tasks, rlim_max: max_tasks };
-                if libc::setrlimit(libc::RLIMIT_NPROC, &limit) != 0 {
-                    return Err(io::Error::last_os_error());
-                }
+                set_task_limit(max_tasks, max_tasks)?;
             }
             if libc::setgroups(0, std::ptr::null()) != 0 || libc::setgid(gid) != 0 || libc::setuid(uid) != 0 {
                 return Err(io::Error::last_os_error());
@@ -108,37 +115,101 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
 
 /// `<runtime>/<id>/host` — owner the app, group the guest, 0710: the app listens here and only the guest can walk in.
 /// `<runtime>/<id>/guest` — owner the guest, group the app, 0710: the mirror image. Writable dirs become the guest's, 0700.
-/// A directory whose ownership cannot be changed (a bind mount that refuses) is reported, not fatal.
+///
+/// Root makes and owns these, and a guest may control a parent of one, so no path is ever resolved by name while
+/// root holds it: every component is opened relative to its parent's descriptor with `O_NOFOLLOW | O_DIRECTORY`
+/// (a symlink is refused, not followed) and ownership and mode are set on the descriptor (`fchown`, `fchmod`).
+/// A directory whose ownership the filesystem refuses to change (a bind mount) is reported, not fatal.
 pub struct Prepared {
     pub host_dir: std::path::PathBuf,
     pub guest_dir: std::path::PathBuf,
     pub warnings: Vec<String>,
 }
 
+fn c_name(name: &std::ffi::OsStr) -> Result<std::ffi::CString, String> {
+    use std::os::unix::ffi::OsStrExt;
+    std::ffi::CString::new(name.as_bytes()).map_err(|_| "spawner: a path holds a NUL byte".to_string())
+}
+
+/// `name` under `parent`, created if missing, opened without following a link. Err when it is a link or not a directory.
+fn open_dir_at(parent: libc::c_int, name: &std::ffi::OsStr, create_mode: u32) -> Result<std::os::fd::OwnedFd, String> {
+    use std::os::fd::FromRawFd;
+    let cname = c_name(name)?;
+    let flags = libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC;
+    let mut fd = unsafe { libc::openat(parent, cname.as_ptr(), flags) };
+    if fd < 0 && io::Error::last_os_error().raw_os_error() == Some(libc::ENOENT) {
+        if unsafe { libc::mkdirat(parent, cname.as_ptr(), create_mode as libc::mode_t) } != 0 && io::Error::last_os_error().raw_os_error() != Some(libc::EEXIST) {
+            return Err(format!("spawner: cannot create {}: {}", name.to_string_lossy(), io::Error::last_os_error()));
+        }
+        fd = unsafe { libc::openat(parent, cname.as_ptr(), flags) };
+    }
+    if fd < 0 {
+        return Err(format!("spawner: refusing {} ({}): a link, or not a directory", name.to_string_lossy(), io::Error::last_os_error()));
+    }
+    Ok(unsafe { std::os::fd::OwnedFd::from_raw_fd(fd) })
+}
+
+/// Every directory of `path`, from `/`, opened without following a link; the last one is returned.
+fn open_path_nofollow(path: &Path, create_mode: u32) -> Result<std::os::fd::OwnedFd, String> {
+    use std::os::fd::{AsRawFd, FromRawFd};
+    if !path.is_absolute() {
+        return Err(format!("spawner: refusing relative path {}", path.display()));
+    }
+    let root = unsafe { libc::open(c"/".as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_CLOEXEC) };
+    if root < 0 {
+        return Err("spawner: cannot open /".into());
+    }
+    let mut current = unsafe { std::os::fd::OwnedFd::from_raw_fd(root) };
+    for part in path.components() {
+        match part {
+            Component::RootDir => {}
+            Component::Normal(name) => current = open_dir_at(current.as_raw_fd(), name, create_mode)?,
+            _ => return Err(format!("spawner: refusing path {}", path.display())),
+        }
+    }
+    Ok(current)
+}
+
+fn own_fd(fd: &std::os::fd::OwnedFd, uid: u32, gid: u32, mode: u32, label: &Path, warnings: &mut Vec<String>) {
+    use std::os::fd::AsRawFd;
+    let chowned = unsafe { libc::fchown(fd.as_raw_fd(), uid, gid) };
+    let chmoded = if chowned == 0 { unsafe { libc::fchmod(fd.as_raw_fd(), mode as libc::mode_t) } } else { -1 };
+    if chowned != 0 || chmoded != 0 {
+        warnings.push(format!("could not own {} as {uid}:{gid}: {}", label.display(), io::Error::last_os_error()));
+    }
+}
+
 pub fn prepare(runtime_dir: &Path, id: &str, guest_uid: u32, guest_gid: u32, app_uid: u32, app_gid: u32, writable: &[&Path]) -> Result<Prepared, String> {
-    use std::os::unix::fs::{chown, PermissionsExt};
+    use std::os::fd::AsRawFd;
     safe_id(id)?;
     let mut warnings = Vec::new();
-    let base = runtime_dir.join(id);
-    let host_dir = base.join("host");
-    let guest_dir = base.join("guest");
-    let make = |dir: &Path, mode: u32| fs::create_dir_all(dir).and_then(|_| fs::set_permissions(dir, fs::Permissions::from_mode(mode))).map_err(|e| format!("spawner: {}: {e}", dir.display()));
-    make(runtime_dir, 0o711)?;
-    make(&base, 0o711)?;
-    let mut own = |dir: &Path, uid: u32, gid: u32, mode: u32| -> Result<(), String> {
-        fs::create_dir_all(dir).map_err(|e| format!("spawner: {}: {e}", dir.display()))?;
-        match chown(dir, Some(uid), Some(gid)).and_then(|_| fs::set_permissions(dir, fs::Permissions::from_mode(mode))) {
-            Ok(()) => {}
-            Err(e) => warnings.push(format!("could not own {} as {uid}:{gid}: {e}", dir.display())),
-        }
-        Ok(())
-    };
-    own(&host_dir, app_uid, guest_gid, 0o710)?;
-    own(&guest_dir, guest_uid, app_gid, 0o710)?;
+    // The runtime directory and its id directory belong to root (0711); nothing a guest controls is below them yet.
+    let runtime = open_path_nofollow(runtime_dir, 0o711)?;
+    own_fd(&runtime, 0, 0, 0o711, runtime_dir, &mut warnings);
+    let base = open_dir_at(runtime.as_raw_fd(), std::ffi::OsStr::new(id), 0o711)?;
+    own_fd(&base, 0, 0, 0o711, &runtime_dir.join(id), &mut warnings);
+    let host_dir = runtime_dir.join(id).join("host");
+    let guest_dir = runtime_dir.join(id).join("guest");
+    let host = open_dir_at(base.as_raw_fd(), std::ffi::OsStr::new("host"), 0o710)?;
+    own_fd(&host, app_uid, guest_gid, 0o710, &host_dir, &mut warnings);
+    let guest = open_dir_at(base.as_raw_fd(), std::ffi::OsStr::new("guest"), 0o710)?;
+    own_fd(&guest, guest_uid, app_gid, 0o710, &guest_dir, &mut warnings);
     for dir in writable {
-        own(dir, guest_uid, guest_gid, 0o700)?;
+        let fd = open_path_nofollow(dir, 0o700)?;
+        own_fd(&fd, guest_uid, guest_gid, 0o700, dir, &mut warnings);
     }
     Ok(Prepared { host_dir, guest_dir, warnings })
+}
+
+/// CPU ticks a process has used, its own and those of the children it has already waited for (`cutime`, `cstime`):
+/// a worker that ran and was reaped is still the guest's.
+pub fn ticks_of_pid(pid: u32) -> Option<u64> {
+    let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+    // Fields start after the LAST ')': the command name may hold spaces or parentheses.
+    let rest = &stat[stat.rfind(')')? + 2..];
+    let f: Vec<&str> = rest.split(' ').collect();
+    let at = |i: usize| f.get(i).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
+    Some(at(11) + at(12) + at(13) + at(14))
 }
 
 /// Resident memory (MB) and CPU ticks summed over every process of a user, from `/proc`.
@@ -149,13 +220,7 @@ pub fn usage_of_user(uid: u32) -> (f64, u64) {
         if let Ok(status) = fs::read_to_string(format!("/proc/{pid}/status")) {
             rss_kb += status.lines().find_map(|l| l.strip_prefix("VmRSS:")).and_then(|v| v.split_whitespace().next()).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
         }
-        if let Ok(stat) = fs::read_to_string(format!("/proc/{pid}/stat")) {
-            // Fields start after the LAST ')': the command name may hold spaces or parentheses.
-            if let Some(rest) = stat.rfind(')').map(|i| &stat[i + 2..]) {
-                let f: Vec<&str> = rest.split(' ').collect();
-                ticks += f.get(11).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0) + f.get(12).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
-            }
-        }
+        ticks += ticks_of_pid(pid).unwrap_or(0);
     }
     (rss_kb as f64 / 1024.0, ticks)
 }
@@ -318,5 +383,56 @@ mod tests {
         assert!(mine.try_wait().unwrap().is_none(), "the own user's process is still running");
         mine.kill().ok();
         mine.wait().ok();
+    }
+
+    #[test]
+    fn prepare_makes_the_directories_with_the_owners_and_modes_of_the_node_spawner() {
+        if !is_root() { return; }
+        use std::os::unix::fs::MetadataExt;
+        let dir = tempfile::tempdir().unwrap();
+        let data = dir.path().join("data");
+        let prepared = prepare(&dir.path().join("run"), "plugin-x.1", 20401, 20401, 1000, 1000, &[data.as_path()]).unwrap();
+        let host = fs::metadata(&prepared.host_dir).unwrap();
+        let guest = fs::metadata(&prepared.guest_dir).unwrap();
+        assert_eq!((host.uid(), host.gid(), host.mode() & 0o7777), (1000, 20401, 0o710));
+        assert_eq!((guest.uid(), guest.gid(), guest.mode() & 0o7777), (20401, 1000, 0o710));
+        let writable = fs::metadata(&data).unwrap();
+        assert_eq!((writable.uid(), writable.gid(), writable.mode() & 0o7777), (20401, 20401, 0o700));
+        assert_eq!(fs::metadata(dir.path().join("run")).unwrap().mode() & 0o7777, 0o711);
+    }
+
+    #[test]
+    fn prepare_refuses_a_symlink_where_a_directory_belongs_and_changes_nothing_it_points_at() {
+        if !is_root() { return; }
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+        let dir = tempfile::tempdir().unwrap();
+        let victim = dir.path().join("victim");
+        fs::create_dir(&victim).unwrap();
+        fs::set_permissions(&victim, fs::Permissions::from_mode(0o755)).unwrap();
+        let run = dir.path().join("run");
+        fs::create_dir_all(run.join("plugin-x.1")).unwrap();
+        std::os::unix::fs::symlink(&victim, run.join("plugin-x.1").join("host")).unwrap();
+        let refused = prepare(&run, "plugin-x.1", 20402, 20402, 1000, 1000, &[]);
+        assert!(refused.is_err(), "a symlink is refused: {:?}", refused.as_ref().map(|_| ()));
+        let after = fs::metadata(&victim).unwrap();
+        assert_eq!((after.uid(), after.mode() & 0o7777), (0, 0o755), "what the link points at was not touched");
+    }
+
+    #[test]
+    fn prepare_refuses_a_symlink_in_the_path_of_a_writable_directory() {
+        if !is_root() { return; }
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+        let dir = tempfile::tempdir().unwrap();
+        let victim = dir.path().join("victim");
+        fs::create_dir(&victim).unwrap();
+        fs::set_permissions(&victim, fs::Permissions::from_mode(0o755)).unwrap();
+        // The guest controls `data` and swapped it for a link; the writable directory is under it.
+        let data = dir.path().join("data");
+        std::os::unix::fs::symlink(&victim, &data).unwrap();
+        let refused = prepare(&dir.path().join("run"), "plugin-x.2", 20403, 20403, 1000, 1000, &[data.join("state").as_path()]);
+        assert!(refused.is_err());
+        assert!(!victim.join("state").exists(), "nothing was created through the link");
+        let after = fs::metadata(&victim).unwrap();
+        assert_eq!((after.uid(), after.mode() & 0o7777), (0, 0o755));
     }
 }
