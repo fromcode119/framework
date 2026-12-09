@@ -1,37 +1,28 @@
 import { IStorefrontHeaderRule } from './interfaces/storefront-header-rule.interface';
 
 /**
- * The headers every storefront response carries, in the one place both servers read: `next.config.ts`
- * hands `forNext()` to Next, and the direct server applies `forPath()` itself. Same rules, same order.
+ * The headers every storefront response carries. The rules are DATA (`header-rules.json`), read
+ * by every server that answers a storefront request: `next.config.ts` hands `forNext()` to Next, the direct
+ * server applies `forPath()` itself, and the native storefront server loads the same file. One list, so the
+ * servers cannot drift.
+ *
+ * Why each rule exists. The first: another site may not frame a page (a framed customer login is a
+ * clickjacking target), browsers may not sniff a type, and full URLs do not leak to other sites as
+ * referrers; no CSP here, themes ship their own scripts and styles. The second and third: hashed build
+ * chunks and the runtime bundle are content-addressed, so they cache for a year. The fourth: documents and
+ * data routes revalidate (`private, no-cache` lets the browser use bfcache and still check with the
+ * server), except the hashed assets above and the theme and plugin UI assets the api serves with their own
+ * cache policy: stamping `no-cache` on them made every returning visitor download the theme's fonts again.
  */
 export class StorefrontHeaderRules {
-  private static readonly NEVER_FRAMED = [
-    // Another site may not frame a page (a framed customer login is a clickjacking target), browsers may
-    // not sniff a type, and full URLs do not leak to other sites as referrers. No CSP here: themes ship
-    // their own scripts and styles.
-    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-    { key: 'X-Content-Type-Options', value: 'nosniff' },
-    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  ];
-
-  private static readonly IMMUTABLE = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
-
-  private static readonly RULES: IStorefrontHeaderRule[] = [
-    { source: '/:path*', pattern: /^\/.*$/, headers: StorefrontHeaderRules.NEVER_FRAMED },
-    // Hashed build chunks are content-addressed, so they cache for a year.
-    { source: '/_next/static/:path*', pattern: /^\/_next\/static\/.*$/, headers: StorefrontHeaderRules.IMMUTABLE },
-    // The storefront runtime bundle is content-addressed by the hash in its filename: a rebuild mints a new URL.
-    { source: '/fc-runtime/:path*', pattern: /^\/fc-runtime\/.*$/, headers: StorefrontHeaderRules.IMMUTABLE },
-    {
-      // Documents and data routes revalidate (`private, no-cache` lets the browser use bfcache and still
-      // check with the server). Not the hashed assets above, nor the theme and plugin UI assets the api
-      // serves with their own cache policy: stamping `no-cache` on them made every returning visitor
-      // download the theme's fonts again.
-      source: '/((?!_next/static/|fc-runtime/|api/(?:v[0-9]+/)?themes/|api/(?:v[0-9]+/)?plugins/[^/]+/ui/).*)',
-      pattern: /^\/(?!_next\/static\/|fc-runtime\/|api\/(?:v[0-9]+\/)?themes\/|api\/(?:v[0-9]+\/)?plugins\/[^/]+\/ui\/).*$/,
-      headers: [{ key: 'Cache-Control', value: 'private, no-cache' }],
-    },
-  ];
+  private static readonly RULES: IStorefrontHeaderRule[] = (require('./header-rules.json') as Array<{
+    source: string; include: string; exclude: string[]; headers: Array<{ key: string; value: string }>;
+  }>).map((rule) => ({
+    source: rule.source,
+    include: new RegExp(rule.include),
+    exclude: rule.exclude.map((pattern) => new RegExp(pattern)),
+    headers: rule.headers,
+  }));
 
   /** The shape Next's `headers()` config expects. */
   static forNext(): Array<{ source: string; headers: Array<{ key: string; value: string }> }> {
@@ -42,7 +33,7 @@ export class StorefrontHeaderRules {
   static forPath(pathname: string): Array<{ key: string; value: string }> {
     const merged = new Map<string, { key: string; value: string }>();
     for (const rule of StorefrontHeaderRules.RULES) {
-      if (!rule.pattern.test(pathname)) continue;
+      if (!rule.include.test(pathname) || rule.exclude.some((pattern) => pattern.test(pathname))) continue;
       for (const header of rule.headers) merged.set(header.key.toLowerCase(), header);
     }
     return [...merged.values()];

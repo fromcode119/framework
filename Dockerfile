@@ -144,6 +144,15 @@ RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
     install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer && \
     install -D -m 0644 data/lyite-icu.dat /out/lyite-icu.dat
 
+# The storefront front: a small native HTTP server that answers static files, the header rules and
+# compression itself and passes everything else to the storefront backend (`FRONTEND_SERVER=front`).
+FROM public.ecr.aws/docker/library/rust:1-bookworm AS storefront-front
+WORKDIR /src
+COPY config/header-rules.json config/header-rules.json
+COPY packages/storefront-server packages/storefront-server
+RUN cd packages/storefront-server && cargo build --release --locked && \
+    install -D -m 0755 target/release/storefront-server /out/storefront-server
+
 FROM base AS builder
 ARG NEXT_PUBLIC_ADMIN_APPEARANCE=
 ENV NEXT_PUBLIC_ADMIN_APPEARANCE=$NEXT_PUBLIC_ADMIN_APPEARANCE
@@ -235,6 +244,8 @@ RUN npm run build:frontend-direct > /tmp/build-frontend-direct.log 2>&1; ec=$?; 
     tail -40 /tmp/build-frontend-direct.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-direct FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-direct OK ==="
+
+COPY --from=storefront-front /out/storefront-server packages/frontend/dist-direct/storefront-server
 
 # Step 7b: The template renderer next to the render host, where the storefront looks for it.
 COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host/template-renderer

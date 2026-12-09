@@ -1,0 +1,98 @@
+//! The storefront's HTTP front. It answers what needs no platform logic itself (files under `public/`,
+//! the header rules every answer carries, compression of what it serves) and passes every other request to
+//! the storefront backend on a private address.
+//!
+//!   storefront-server --listen 0.0.0.0:3000 --upstream 127.0.0.1:3100 --app /app/packages/frontend
+
+mod proxy;
+mod rules;
+mod static_files;
+
+use bytes::Bytes;
+use http_body_util::{combinators::BoxBody, BodyExt, Full};
+use hyper::body::Incoming;
+use hyper::server::conn::http1;
+use hyper::service::service_fn;
+use hyper::{Request, Response, StatusCode};
+use hyper_util::rt::TokioIo;
+use std::path::PathBuf;
+use std::sync::Arc;
+use tokio::net::TcpListener;
+
+pub type Body = BoxBody<Bytes, Box<dyn std::error::Error + Send + Sync>>;
+
+pub struct Front {
+    pub rules: rules::HeaderRules,
+    pub files: static_files::StaticFiles,
+    pub upstream: proxy::Upstream,
+}
+
+fn argument(args: &[String], name: &str) -> Option<String> {
+    args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned()
+}
+
+pub fn full(bytes: Bytes) -> Body {
+    Full::new(bytes).map_err(|never| match never {}).boxed()
+}
+
+impl Front {
+    pub async fn handle(self: Arc<Self>, request: Request<Incoming>) -> Result<Response<Body>, std::convert::Infallible> {
+        let path = request.uri().path().to_string();
+        let accept_encoding = request.headers().get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
+        let if_none_match = request.headers().get("if-none-match").and_then(|v| v.to_str().ok()).map(str::to_string);
+        // A page the proxy would answer (a document) is never a file; files under public/ win only for a path that names one.
+        let mut response = match self.files.serve(request.method(), &path, if_none_match.as_deref(), &accept_encoding) {
+            Some(answer) => {
+                let mut builder = Response::builder().status(answer.status);
+                for (name, value) in answer.headers {
+                    builder = builder.header(name, value);
+                }
+                builder.body(full(answer.body)).unwrap_or_else(|_| failure(StatusCode::INTERNAL_SERVER_ERROR))
+            }
+            None => self.upstream.forward(request).await,
+        };
+        for (name, value) in self.rules.for_path(&path) {
+            if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
+                response.headers_mut().insert(name, value);
+            }
+        }
+        Ok(response)
+    }
+}
+
+pub fn failure(status: StatusCode) -> Response<Body> {
+    Response::builder()
+        .status(status)
+        .header("content-type", "text/plain; charset=utf-8")
+        .body(full(Bytes::from(status.canonical_reason().unwrap_or("Error").to_string())))
+        .unwrap()
+}
+
+#[tokio::main(flavor = "current_thread")]
+async fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let listen = argument(&args, "--listen").unwrap_or_else(|| exit("--listen <host:port> is required"));
+    let upstream = argument(&args, "--upstream").unwrap_or_else(|| exit("--upstream <host:port> is required"));
+    let app = PathBuf::from(argument(&args, "--app").unwrap_or_else(|| exit("--app <directory> is required")));
+    let rules = rules::HeaderRules::parse(include_str!("../../../config/header-rules.json")).unwrap_or_else(|e| exit(&e));
+    let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&app), upstream: proxy::Upstream::new(&upstream) });
+
+    let listener = TcpListener::bind(&listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {listen}: {e}")));
+    println!("[storefront-server] listening on {listen}, backend {upstream}");
+    loop {
+        let (stream, _) = match listener.accept().await {
+            Ok(accepted) => accepted,
+            Err(_) => continue,
+        };
+        let front = front.clone();
+        tokio::task::spawn(async move {
+            let service = service_fn(move |request| front.clone().handle(request));
+            let _ = http1::Builder::new().keep_alive(true).serve_connection(TokioIo::new(stream), service).await;
+        });
+    }
+}
+
+fn exit(message: &str) -> ! {
+    eprintln!("[storefront-server] {message}");
+    std::process::exit(2)
+}
