@@ -6,7 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.767] - 2026-12-09
+
+### Fixed
+
+- **core**: guest spawner follows no link, counts directories, meters CPU of exited workers ([#1924](https://github.com/fromcode119/framework/pull/1924))
+
+### Performance
+
+- **frontend**: translate a native site's program before its Node world starts ([#1928](https://github.com/fromcode119/framework/pull/1928))
+
 ## [0.2.766] - 2026-12-09
+
+_No user-facing changes._
+
+## [0.2.765] - 2026-12-09
 
 ### Added
 
