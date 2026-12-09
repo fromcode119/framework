@@ -47,7 +47,7 @@ describe('PrivilegedSpawner directories', () => {
     expect(warnings).toEqual([]);
   });
 
-  it('makes the shared places 1711 (no write, no listing for a guest) and leaves a missing or linked one alone', () => {
+  it('makes the shared places root:app-group 1770 and leaves a missing or linked one alone and leaves a missing or linked one alone', () => {
     if (process.getuid?.() !== 0) return;
     const base = temp();
     const shared = path.join(base, 'shared');
@@ -56,8 +56,9 @@ describe('PrivilegedSpawner directories', () => {
     const victim = path.join(base, 'victim');
     fs.mkdirSync(victim, { mode: 0o755 });
     fs.symlinkSync(victim, path.join(base, 'link'));
-    PrivilegedSpawner.restrictSharedDirs([shared, path.join(base, 'absent'), path.join(base, 'link')]);
-    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1711);
+    PrivilegedSpawner.restrictSharedDirs(1000, [shared, path.join(base, 'absent'), path.join(base, 'link')]);
+    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1770);
+    expect(fs.statSync(shared).gid).toBe(1000);
     expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
   });
 
@@ -67,9 +68,13 @@ describe('PrivilegedSpawner directories', () => {
     const shared = path.join(base, 'shared');
     fs.mkdirSync(shared);
     fs.chmodSync(shared, 0o1777);
-    PrivilegedSpawner.restrictSharedDirs([shared]);
-    const attempt = spawnSync('/bin/sh', ['-c', `echo x > ${shared}/guest-file`], { uid: 20511, gid: 20511 });
-    expect(attempt.status).not.toBe(0);
+    PrivilegedSpawner.restrictSharedDirs(1000, [shared]);
+    const guest = spawnSync('/bin/sh', ['-c', `echo x > ${shared}/guest-file`], { uid: 20511, gid: 20511 });
+    expect(guest.status).not.toBe(0);
     expect(fs.existsSync(path.join(shared, 'guest-file'))).toBe(false);
+    // The app (its own gid) still writes there: its caches, the native renderer's directory.
+    const app = spawnSync('/bin/sh', ['-c', `mkdir ${shared}/fromcode-native-1000 && echo x > ${shared}/app-file`], { uid: 1000, gid: 1000 });
+    expect(app.status).toBe(0);
+    expect(fs.existsSync(path.join(shared, 'fromcode-native-1000'))).toBe(true);
   });
 });

@@ -30,6 +30,8 @@ import { GuestEnvironment } from '@core/process/guest-environment';
  * side of the guest's socket.
  */
 export class PrivilegedSpawner {
+  /** True once the shared temp dirs were closed to guests; no guest starts before. */
+  private static sharedRestricted = false;
   private readonly channel: PluginChannel;
   private readonly watchdog = new GuestResourceWatchdog();
 
@@ -40,7 +42,6 @@ export class PrivilegedSpawner {
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
     private readonly guests: SpawnerGuests<PrivilegedSpawner> = PrivilegedSpawner.newGuests(0),
   ) {
-    PrivilegedSpawner.restrictSharedDirs();
     this.channel = new PluginChannel(port);
     this.channel.serve((type, payload) => this.handle(type, payload));
     this.channel.onNotify((type, payload) => { if (type === String(SpawnerMessage.KILL.value)) this.kill(String(payload?.id ?? ''), payload?.signal); });
@@ -66,6 +67,7 @@ export class PrivilegedSpawner {
    */
   private prepare(args: { id: string; identity: IGuestIdentity; appUid: number; appGid: number; writableDirs: string[] }): ISpawnerPrepared {
     const warnings: string[] = [];
+    PrivilegedSpawner.restrictSharedDirs(args.appGid);
     const base = path.join(this.runtimeDir, PrivilegedSpawner.safeId(args.id));
     const hostDir = path.join(base, 'host');
     const guestDir = path.join(base, 'guest');
@@ -140,6 +142,7 @@ export class PrivilegedSpawner {
 
   private spawn(args: (IGuestProcessSpec & { hostSocket: string }) | INativeGuestSpec): { pid: number } {
     const id = PrivilegedSpawner.safeId(args.id);
+    if (!PrivilegedSpawner.sharedRestricted) throw new Error('spawner: the shared temp dirs are not restricted yet; prepare comes before spawn');
     if (!args.identity) throw new Error(`spawner: guest "${id}" has no identity`);
     // A replaced guest (restart, reload): its predecessor may still be exiting. Kill it and forget it
     // now — its exit notification carries ITS pid, so the host will not mistake it for the new one.
@@ -198,18 +201,24 @@ export class PrivilegedSpawner {
   }
 
   /**
-   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become 1711: a guest can neither
-   * create a file there nor list what other tenants keep. Guests are pointed at a temp dir of
-   * their own (`TMPDIR`) and only that is measured. Done once, as root, on the descriptor so a link is never followed.
+   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become root:<app group> 1770: the
+   * app (its own group) keeps writing there — its caches, the native renderer's directory, the translator — and a
+   * guest, whose gid is its own and whose supplementary groups are dropped, can neither create a file nor list what
+   * the others keep. Guests are pointed at a temp dir of their own (`TMPDIR`). Done as root on the descriptor, so a
+   * link is never followed, before any guest starts: `spawn` refuses until it was.
    */
-  static restrictSharedDirs(dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
-    if (process.getuid?.() !== 0) return;
+  static restrictSharedDirs(appGid: number, dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
+    if (process.getuid?.() !== 0) { PrivilegedSpawner.sharedRestricted = true; return; }
     for (const dir of dirs) {
       try {
         const fd = fs.openSync(dir, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW);
-        try { fs.fchmodSync(fd, 0o1711); } finally { fs.closeSync(fd); }
+        try {
+          fs.fchownSync(fd, 0, appGid);
+          fs.fchmodSync(fd, 0o1770);
+        } finally { fs.closeSync(fd); }
       } catch { /* not there in this container, or not ours to change */ }
     }
+    PrivilegedSpawner.sharedRestricted = true;
   }
 
   /** Only an api that holds a process may stop it. */
