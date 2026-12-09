@@ -41,10 +41,11 @@ impl Watch {
 }
 
 /// What a disk walk found. `inodes` counts every file AND directory the user owns: a guest cannot hide in many
-/// directories. `exhausted` is true when the walk stopped at its bound before it saw everything.
+/// directories. `exhausted`: the user owns more entries than the bound allows (a breach).
 pub struct DiskUsage {
     pub bytes: u64,
     pub inodes: u64,
+    /// The user's own directories could not be walked to the end: a breach.
     pub exhausted: bool,
 }
 
@@ -56,29 +57,29 @@ pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
 
 pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> DiskUsage {
     let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false };
-    let mut visits = 0u64;
-    let mut pending: Vec<PathBuf> = dirs.to_vec();
+    let mut roots: Vec<PathBuf> = dirs.to_vec();
     for shared in SHARED_DIRS {
         let path = PathBuf::from(shared);
-        if !pending.contains(&path) {
-            pending.push(path);
+        if !roots.contains(&path) {
+            roots.push(path);
         }
     }
+    // Only entries the user owns count toward the bound: other tenants' entries in the shared places can never
+    // use it up, so a guest cannot be stopped for what others keep, nor hide its own files behind them.
+    let mut pending = roots;
     while let Some(dir) = pending.pop() {
         let Ok(entries) = fs::read_dir(&dir) else { continue };
         for entry in entries.flatten() {
-            visits += 1;
-            // Past the bound the walk cannot say what the guest keeps: that is reported, never taken as "fine".
-            if visits > max_visits {
-                usage.exhausted = true;
-                return usage;
-            }
             let Ok(meta) = fs::symlink_metadata(entry.path()) else { continue };
             if meta.file_type().is_symlink() {
                 continue;
             }
             if meta.uid() == uid {
                 usage.inodes += 1;
+                if usage.inodes > max_visits {
+                    usage.exhausted = true;
+                    return usage;
+                }
                 if !meta.is_dir() {
                     usage.bytes += meta.len();
                 }
@@ -281,13 +282,38 @@ mod tests {
     }
 
     #[test]
+    fn other_tenants_entries_never_use_up_the_bound() {
+        let fill = tempfile::tempdir_in("/tmp").unwrap();
+        for n in 0..30 {
+            std::fs::write(fill.path().join(format!("o{n}")), "x").unwrap();
+        }
+        let usage = measure_disk_bounded(unsafe { libc::getuid() } + 6000, &[], 3);
+        assert!(!usage.exhausted, "thirty entries of someone else are not this guest's");
+    }
+
+    #[test]
+    fn a_guest_cannot_hide_its_files_in_a_shared_dir_behind_other_entries() {
+        let fill = tempfile::tempdir_in("/tmp").unwrap();
+        for n in 0..30 {
+            std::fs::write(fill.path().join(format!("m{n}")), "x").unwrap();
+        }
+        let me = unsafe { libc::getuid() };
+        let usage = measure_disk_bounded(me, &[], 5);
+        assert!(usage.exhausted, "its own files in /tmp are counted and past the bound it is a breach");
+    }
+
+    #[test]
     fn a_walk_that_hits_its_visit_bound_is_a_breach_not_a_pass() {
         let dir = tempfile::tempdir().unwrap();
         for n in 0..30 {
             std::fs::create_dir(dir.path().join(format!("d{n}"))).unwrap();
         }
-        let usage = measure_disk_bounded(unsafe { libc::getuid() }, &[dir.path().to_path_buf()], 10);
-        assert!(usage.exhausted, "the walk stopped early and says so");
+        let me = unsafe { libc::getuid() };
+        for n in 0..30 {
+            std::fs::write(dir.path().join(format!("f{n}")), "x").unwrap();
+        }
+        let usage = measure_disk_bounded(me, &[dir.path().to_path_buf()], 10);
+        assert!(usage.exhausted, "past the bound it says so");
         let whole = measure_disk_bounded(unsafe { libc::getuid() }, &[dir.path().to_path_buf()], 1_000_000);
         assert!(!whole.exhausted);
     }

@@ -8,27 +8,30 @@ use std::sync::Mutex;
 
 #[derive(Default)]
 pub struct Guests {
-    held: Mutex<HashMap<String, Child>>,
+    held: Mutex<HashMap<String, (Child, u32)>>,
 }
 
 impl Guests {
     pub fn start(&self, spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<u32, String> {
         let id = spawner::safe_id(spec.id)?.to_string();
         let mut held = self.held.lock().unwrap();
-        if let Some(mut previous) = held.remove(&id) {
+        if let Some((mut previous, previous_uid)) = held.remove(&id) {
+            // The guest's own children are not stopped by stopping the guest: everything of its user goes.
+            spawner::kill_user(previous_uid);
             let _ = previous.kill();
             let _ = previous.wait();
         }
         let child = spawner::spawn(spec, source_env)?;
         let pid = child.id();
-        held.insert(id, child);
+        held.insert(id, (child, spec.uid));
         Ok(pid)
     }
 
     /// Stops the guest held under `id`, if any.
     pub fn kill(&self, id: &str) -> bool {
         match self.held.lock().unwrap().remove(id) {
-            Some(mut child) => {
+            Some((mut child, uid)) => {
+                spawner::kill_user(uid);
                 let _ = child.kill();
                 let _ = child.wait();
                 true
@@ -39,7 +42,8 @@ impl Guests {
 
     /// Stops every guest held (the app is gone).
     pub fn kill_all(&self) {
-        for (_, mut child) in self.held.lock().unwrap().drain() {
+        for (_, (mut child, uid)) in self.held.lock().unwrap().drain() {
+            spawner::kill_user(uid);
             let _ = child.kill();
             let _ = child.wait();
         }
@@ -89,6 +93,29 @@ mod tests {
         guests.kill_all();
         assert!(!guests.is_held("b.1"));
         assert!(!std::path::Path::new(&format!("/proc/{b}")).exists());
+    }
+
+    #[test]
+    fn stopping_a_guest_stops_the_processes_it_started_too() {
+        if !root() { return; }
+        let guests = Guests::default();
+        // The guest hands work to a detached grandchild and keeps running itself.
+        let spec = GuestSpec { id: "tree.1", executable: "/bin/sh", args: &["-c", "(sleep 30 &) ; sleep 30"], uid: 20306, gid: 20306, max_tasks: 0, cwd: Some("/") };
+        guests.start(&spec, &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        assert!(spawner::pids_of(20306).len() >= 2, "a grandchild runs beside the guest");
+        assert!(guests.kill("tree.1"));
+        std::thread::sleep(Duration::from_millis(200));
+        assert!(spawner::pids_of(20306).is_empty(), "nothing of the user is left");
+        // And a replacement under the same id starts from nothing.
+        guests.start(&spec, &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        guests.start(&GuestSpec { args: &["-c", "exec sleep 30"], ..spec }, &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        assert_eq!(spawner::pids_of(20306).len(), 1, "the predecessor's grandchild went with it");
+        guests.kill_all();
+        std::thread::sleep(Duration::from_millis(200));
+        assert!(spawner::pids_of(20306).is_empty());
     }
 
     #[test]
