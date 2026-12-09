@@ -106,12 +106,13 @@ impl CpuMeter {
     pub fn sample(&mut self) -> u64 {
         let live: std::collections::HashMap<u32, u64> = spawner::pids_of(self.uid).into_iter().filter_map(|pid| spawner::ticks_of_pid(pid).map(|t| (pid, t))).collect();
         for (pid, ticks) in &self.last_seen {
-            if !live.contains_key(pid) {
+            // A pid the reaper took is counted from its zombie (the final figure), not from the last sighting.
+            if !live.contains_key(pid) && crate::reaper::reaped(*pid).is_none() {
                 self.retired += ticks;
             }
         }
         self.last_seen = live;
-        self.retired + self.last_seen.values().sum::<u64>()
+        self.retired + self.last_seen.values().sum::<u64>() + crate::reaper::credited(self.uid)
     }
 }
 

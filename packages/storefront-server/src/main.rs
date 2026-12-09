@@ -17,6 +17,9 @@ mod watchdog;
 #[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod guests;
+#[cfg(target_os = "linux")]
+#[allow(dead_code)]
+mod reaper;
 mod static_files;
 
 use bytes::Bytes;

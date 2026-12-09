@@ -115,7 +115,10 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
             Ok(())
         });
     }
-    command.spawn().map_err(|e| format!("spawner: could not start guest \"{}\": {e}", spec.id))
+    let child = command.spawn().map_err(|e| format!("spawner: could not start guest \"{}\": {e}", spec.id))?;
+    // The server waits for its guests itself; the reaper only takes orphans.
+    crate::reaper::manage(child.id());
+    Ok(child)
 }
 
 /// `<runtime>/<id>/host` — owner the app, group the guest, 0710: the app listens here and only the guest can walk in.
