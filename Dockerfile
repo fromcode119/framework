@@ -229,6 +229,13 @@ RUN npm run build:frontend-host > /tmp/build-frontend-host.log 2>&1; ec=$?; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-host FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-host OK ==="
 
+# Step 7a: The storefront server that runs without Next (`FRONTEND_SERVER=direct`). Bundled here so the image
+# ships it beside Next's build; the app launcher picks one of the two at start.
+RUN npm run build:frontend-direct > /tmp/build-frontend-direct.log 2>&1; ec=$?; \
+    tail -40 /tmp/build-frontend-direct.log; \
+    [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-direct FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
+    echo "=== build:frontend-direct OK ==="
+
 # Step 7b: The template renderer next to the render host, where the storefront looks for it.
 COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host/template-renderer
 # Its ICU data (collation, segmentation, units): read from beside the binary, mapped once for every site.
