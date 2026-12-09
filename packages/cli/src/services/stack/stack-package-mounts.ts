@@ -15,6 +15,8 @@ export class StackPackageMounts {
   static readonly OUTPUT = 'dist';
   /** The root manifest: the one file that says which version of the platform is running. */
   private static readonly ROOT_MANIFEST = 'package.json';
+  /** A package's manifest: its `exports` say which subpaths of the compiled output exist. */
+  private static readonly MANIFEST = 'package.json';
 
   constructor(private readonly framework: string, private readonly layout: StackLayout) {}
 
@@ -24,8 +26,20 @@ export class StackPackageMounts {
   }
 
   mounts(): string[] {
-    const mounts = this.built().map((pkg) => `${path.join(this.workspaces, pkg, StackPackageMounts.OUTPUT)}:${this.layout.containerPackage(pkg, StackPackageMounts.OUTPUT)}`);
+    const mounts = this.built().flatMap((pkg) => [
+      `${path.join(this.workspaces, pkg, StackPackageMounts.OUTPUT)}:${this.layout.containerPackage(pkg, StackPackageMounts.OUTPUT)}`,
+      ...this.manifestMount(pkg),
+    ]);
     return [...mounts, ...this.versionMount()];
+  }
+
+  /**
+   * The manifest of a package whose `dist` is mounted, read-only. Compiled output from the worktree can import a
+   * subpath the image's own manifest does not export yet; with the image's manifest that import fails.
+   */
+  private manifestMount(pkg: string): string[] {
+    const host = path.join(this.workspaces, pkg, StackPackageMounts.MANIFEST);
+    return fs.existsSync(host) ? [`${host}:${this.layout.containerPackage(pkg, StackPackageMounts.MANIFEST)}:ro`] : [];
   }
 
   /** Every workspace package this worktree has actually built. */

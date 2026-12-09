@@ -144,7 +144,7 @@ export class StackPlan {
     return [...this.packages.mounts(), ...this.extensionMounts()];
   }
   /** A Next app serves its build, so these are what a worktree has to supply for one. */
-  private static readonly APP_OUTPUTS = ['.next', 'public'];
+  private static readonly APP_OUTPUTS = ['.next', 'public', 'dist-direct'];
 
   /** The extension kind a `--plugin` belongs to, as the topology names its mount. */
   private static readonly PLUGIN_KIND = 'plugins';
@@ -165,6 +165,7 @@ export class StackPlan {
     if (!mounts.length) return [];
 
     const lines = [`  ${app}:`];
+    if (built && this.request.frontendServer) lines.push('    environment:', `      - FRONTEND_SERVER=${this.request.frontendServer}`);
     if (source) {
       lines.push(`    command: ${JSON.stringify(source.command)}`, '    environment:');
       for (const line of source.environment) lines.push(`      - ${line}`);

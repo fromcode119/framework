@@ -14,6 +14,11 @@ export interface IStackRequest {
    * ever runs as its own user and a fault in how they are spawned cannot show.
    */
   readonly builtStorefront?: boolean;
+  /**
+   * Which server answers the built storefront (`FRONTEND_SERVER`): `next`, `direct`, or `front` (the native front).
+   * Only with `builtStorefront`; unset leaves the image's own choice.
+   */
+  readonly frontendServer?: string;
   readonly version: string;
   readonly port: number;
 }
