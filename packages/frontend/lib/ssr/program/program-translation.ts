@@ -1,6 +1,6 @@
 import { execFile, spawn } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { NativeProgramRoot } from '@fromcode119/core/process';
 import path from 'node:path';
 import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
@@ -24,6 +24,7 @@ export class ProgramTranslation {
   static readonly PRELUDE = path.join('dist-host', 'lyite-prelude', 'prelude.json');
   /** The module the prelude exposes for a generation's program to call. */
   static readonly WORLD = '@/lib/ssr/program/program-world';
+  static readonly DOCUMENT = '@/lib/ssr/program/program-document';
   private static readonly TIMEOUT_MS = 120_000;
   private static readonly INDEX_TIMEOUT_MS = 30_000;
   /** The translator's exit code when it passed its memory limit and stopped itself. */
@@ -143,18 +144,26 @@ export class ProgramTranslation {
       '}',
       '',
     ].join('\n'));
+    // The document around the page, in the same program: the page's markup parts go in with the plan, the HTML comes out.
+    writeFileSync(path.join(work, 'document.ts'), [
+      `import { ProgramDocument } from '${ProgramTranslation.DOCUMENT}';`,
+      'export function document(request: any): string {',
+      '  return ProgramDocument.render(request);',
+      '}',
+      '',
+    ].join('\n'));
     // Only the bundles are opened: what the prelude exposes is never resolved, and no type library is read.
     writeFileSync(path.join(work, 'tsconfig.json'), JSON.stringify({
       compilerOptions: {
         module: 'esnext', moduleResolution: 'bundler', target: 'esnext', allowJs: true, jsx: 'react-jsx', skipLibCheck: true,
         resolveJsonModule: true, noLib: true, types: [], baseUrl: frameworkRoot, paths: { '*': [path.join(frameworkRoot, 'node_modules', '*')] },
       },
-      include: [path.join(work, 'entry.ts')],
+      include: [path.join(work, 'entry.ts'), path.join(work, 'document.ts')],
     }));
     writeFileSync(path.join(work, 'build.json'), JSON.stringify({
       tsconfig: 'tsconfig.json',
       root: ProgramTranslation.commonRoot([frameworkRoot, path.dirname(ThemeSsrBundles.themeEntry(generation.themeSlug)), ...plugins.map((slug) => path.dirname(ThemeSsrBundles.pluginEntry(slug)))]),
-      entries: [{ file: 'entry.ts', export: 'page' }],
+      entries: [{ file: 'entry.ts', export: 'page' }, { file: 'document.ts', export: 'document' }],
       link: path.join(frontendDir, ProgramTranslation.PRELUDE),
       out: 'program.json',
     }));
@@ -269,7 +278,7 @@ export class ProgramTranslation {
    * writable by one. Null when it is refused, and pages render in the Node world.
    */
   private static ownedRoot(): string | null {
-    const root = path.join(os.tmpdir(), `fromcode-native-${process.getuid?.() ?? 0}`);
+    const root = NativeProgramRoot.path();
     mkdirSync(root, { recursive: true, mode: 0o711 });
     const stat = lstatSync(root);
     const owned = stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === (process.getuid?.() ?? stat.uid) && (stat.mode & 0o022) === 0;

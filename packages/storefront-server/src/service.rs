@@ -116,6 +116,12 @@ impl Client {
         self.ask(order.to_json()).map(|reply| reply["pid"].as_u64().unwrap_or(0) as u32)
     }
 
+    /// Makes the guest's two directories (`host`: the app writes the files it reads; `guest`: the guest's own, where its
+    /// socket goes) without starting it, so the app can put files in before the program runs. Idempotent.
+    pub fn prepare(&self, id: &str, uid: u32, gid: u32) -> Result<(PathBuf, PathBuf), String> {
+        self.ask(json!({"op": "prepare", "id": id, "uid": uid, "gid": gid})).map(|reply| (PathBuf::from(reply["host_dir"].as_str().unwrap_or_default()), PathBuf::from(reply["guest_dir"].as_str().unwrap_or_default())))
+    }
+
     pub fn kill(&self, id: &str) -> Result<bool, String> {
         self.ask(json!({"op": "kill", "id": id})).map(|reply| reply["killed"].as_bool().unwrap_or(false))
     }
@@ -147,6 +153,14 @@ fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust
     let number = |key: &str| order[key].as_u64().unwrap_or(0);
     match order["op"].as_str() {
         Some("kill") => Ok(json!({"killed": guests.kill(&text("id").unwrap_or_default())})),
+        Some("prepare") => {
+            let id = text("id").ok_or("order has no id")?;
+            let (uid, gid) = (number("uid") as u32, number("gid") as u32);
+            Trust::identity(uid, gid, app_uid, app_gid)?;
+            spawner::restrict_shared_dirs(&crate::watchdog::SHARED_DIRS, app_gid)?;
+            let prepared = spawner::prepare(runtime_dir, &id, uid, gid, app_uid, app_gid, &[])?;
+            Ok(json!({"host_dir": prepared.host_dir, "guest_dir": prepared.guest_dir, "warnings": prepared.warnings}))
+        }
         Some("spawn") => {
             let id = text("id").ok_or("order has no id")?;
             let executable = text("executable").ok_or("order has no executable")?;
@@ -283,6 +297,10 @@ mod tests {
         let mut split = order("svc.5", 20604, "true");
         split.gid = 20605;
         assert!(c2.spawn(&split).is_err(), "a guest's group is its own");
+        let (host, guest) = c2.prepare("svc.6", 20606, 20606).unwrap();
+        assert_eq!((host.ends_with("svc.6/host"), guest.ends_with("svc.6/guest")), (true, true));
+        assert!(host.is_dir() && guest.join("tmp").is_dir(), "prepared without starting anything");
+        assert!(c2.prepare("svc.6", 1000, 1000).is_err(), "prepare checks the identity like spawn does");
         drop(c2);
         t.join().unwrap();
     }

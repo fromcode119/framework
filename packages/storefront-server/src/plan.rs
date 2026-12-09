@@ -9,13 +9,11 @@
 //! to get as it stands: a redirect, a 404, the holding page, an error.
 
 use bytes::Bytes;
-use http_body_util::{BodyExt, Empty};
+use http_body_util::{BodyExt, Full};
 use hyper::header::{HeaderMap, HeaderName, HOST};
 use hyper::{Request, StatusCode};
-use hyper_util::rt::TokioIo;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
-use tokio::net::UnixStream;
 
 /// What drawing the theme's markup takes (`IThemeRenderPlan`): the request a render host is sent, which renderer the
 /// site uses, which generation of the world draws it, and whether its translated program exists. The program is named by
@@ -83,31 +81,10 @@ impl PlanClient {
         PlanClient { socket: socket.to_path_buf() }
     }
 
-    async fn send(&self, request: Request<Empty<Bytes>>) -> Result<hyper::Response<hyper::body::Incoming>, String> {
-        let stream = UnixStream::connect(&self.socket).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
-        let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
-        tokio::spawn(connection);
-        sender.send_request(request).await.map_err(|e| format!("plan: backend unreachable: {e}"))
-    }
-
-    /// `document_path` is the path under `/fc-document` with its query, as the backend resolves it (`/` for the home page).
-    pub async fn fetch(&self, document_path: &str, visitor: &HeaderMap) -> Result<Planned, String> {
-        let suffix = if document_path == "/" { String::new() } else { document_path.to_string() };
-        let (path, query) = suffix.split_once('?').map(|(p, q)| (p.to_string(), format!("?{q}"))).unwrap_or((suffix, String::new()));
-        let uri = format!("/fc-document{path}{query}");
-        let mut request = Request::builder().method("GET").uri(uri).header("x-fc-document-plan", "1");
-        for name in FORWARDED {
-            let name = HeaderName::from_static(name);
-            if let Some(value) = visitor.get(&name) {
-                request = request.header(&name, value);
-            }
-        }
-        if !visitor.contains_key(HOST) {
-            return Err("plan: the request names no host, so no site".into());
-        }
-        let answer = self.send(request.body(Empty::new()).map_err(|e| e.to_string())?).await?;
-        let (head, body) = answer.into_parts();
-        let body = body.collect().await.map_err(|e| format!("plan: backend answer cut off: {e}"))?.to_bytes();
+    /// `visitor_path` is the path and query the visitor asked for. The backend runs its own proxy rules on it (a redirect
+    /// or an answer of its own comes back as `Planned::Answer`) and plans only what resolves to a document.
+    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap) -> Result<Planned, String> {
+        let (head, body) = self.ask("1", visitor_path, visitor).await?;
         let is_plan = head.status == StatusCode::OK && head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) == Some("1");
         if !is_plan {
             return Ok(Planned::Answer { status: head.status, headers: head.headers, body });
@@ -122,6 +99,41 @@ impl PlanClient {
         };
         Ok(Planned::Document { plan, render, headers: head.headers })
     }
+
+    /// The key the backend would cache this visitor's document under (None: it may not be served from a cache) and the
+    /// site's security headers, which every answer, cached or not, leaves with. Cheap: nothing is resolved or rendered.
+    /// `Ok(None)` when the backend answered something else, which the visitor is then to get from the backend itself.
+    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap) -> Result<Option<(Option<String>, HeaderMap)>, String> {
+        let (head, body) = self.ask("key", visitor_path, visitor).await?;
+        if head.status != StatusCode::OK || head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) != Some("key") {
+            return Ok(None);
+        }
+        let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan: not JSON: {e}"))?;
+        let key = match parsed.get("cacheKey") {
+            Some(Value::Null) => None,
+            Some(Value::String(key)) => Some(key.clone()),
+            _ => return Err("plan: the answer has no cacheKey".into()),
+        };
+        Ok(Some((key, head.headers)))
+    }
+
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap) -> Result<(hyper::http::response::Parts, Bytes), String> {
+        let uri = visitor_path.to_string();
+        let mut request = Request::builder().method("GET").uri(uri).header("x-fc-document-plan", kind);
+        for name in FORWARDED {
+            let name = HeaderName::from_static(name);
+            if let Some(value) = visitor.get(&name) {
+                request = request.header(&name, value);
+            }
+        }
+        if !visitor.contains_key(HOST) {
+            return Err("plan: the request names no host, so no site".into());
+        }
+        let answer = crate::unix_http::send(&self.socket, request.body(Full::new(Bytes::new())).map_err(|e| e.to_string())?).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
+        let (head, body) = answer.into_parts();
+        let body = body.collect().await.map_err(|e| format!("plan: backend answer cut off: {e}"))?.to_bytes();
+        Ok((head, body))
+    }
 }
 
 /// The status the document is to be answered with: the plan's own (200 when it names none).
@@ -134,9 +146,9 @@ mod tests {
     use super::*;
     use hyper::server::conn::http1;
     use hyper::service::service_fn;
-    use hyper::Response;
     use hyper_util::rt::TokioIo;
-    use std::sync::{Arc, Mutex};
+    use hyper::Response;
+        use std::sync::{Arc, Mutex};
     use tokio::net::UnixListener;
 
     type Seen = Arc<Mutex<Vec<(String, HeaderMap)>>>;
@@ -160,15 +172,15 @@ mod tests {
                             let path = request.uri().path_and_query().unwrap().as_str().to_string();
                             record.lock().unwrap().push((path.clone(), request.headers().clone()));
                             let answer = match path.split('?').next().unwrap() {
-                                "/fc-document" | "/fc-document/about" => Response::builder().status(200).header("x-fc-document-plan", "1").header("x-frame-options", "DENY")
+                                "/" | "/about" => Response::builder().status(200).header("x-fc-document-plan", "1").header("x-frame-options", "DENY")
                                     .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"0123456789ab","signature":"s1","themeSlug":"shop"},"timeoutMs":10000,"programReady":true,"problems":[]}}"#))).unwrap(),
-                                "/fc-document/gone" => Response::builder().status(200).header("x-fc-document-plan", "1")
+                                "/gone" => Response::builder().status(200).header("x-fc-document-plan", "1")
                                     .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":410},"render":null}"#))).unwrap(),
-                                "/fc-document/old" => Response::builder().status(301).header("location", "/new").body(http_body_util::Full::new(Bytes::new())).unwrap(),
-                                "/fc-document/norender" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200}}"#))).unwrap(),
-                                "/fc-document/evil" => Response::builder().status(200).header("x-fc-document-plan", "1")
+                                "/old" => Response::builder().status(301).header("location", "/new").body(http_body_util::Full::new(Bytes::new())).unwrap(),
+                                "/norender" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200}}"#))).unwrap(),
+                                "/evil" => Response::builder().status(200).header("x-fc-document-plan", "1")
                                     .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200},"render":{"request":{},"renderer":"native","generation":{"token":"../../etc","signature":"s","themeSlug":"shop"},"timeoutMs":1,"programReady":true,"problems":[]}}"#))).unwrap(),
-                                "/fc-document/broken" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from("{}"))).unwrap(),
+                                "/broken" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from("{}"))).unwrap(),
                                 _ => Response::builder().status(503).body(http_body_util::Full::new(Bytes::from("holding"))).unwrap(),
                             };
                             Ok::<_, std::convert::Infallible>(answer)
@@ -206,13 +218,13 @@ mod tests {
             other => panic!("{other:?}"),
         }
         let (path, headers) = seen.lock().unwrap()[0].clone();
-        assert_eq!(path, "/fc-document");
+        assert_eq!(path, "/");
         assert_eq!(headers.get("x-fc-document-plan").unwrap(), "1");
         assert_eq!(headers.get("host").unwrap(), "shop.example", "the backend tells the site by the host the visitor used");
         assert_eq!(headers.get("cookie").unwrap(), "a=b");
         assert!(headers.get("user-agent").is_none(), "only what decides the site and the visitor is forwarded");
         client.fetch("/about?x=1", &visitor()).await.unwrap();
-        assert_eq!(seen.lock().unwrap()[1].0, "/fc-document/about?x=1");
+        assert_eq!(seen.lock().unwrap()[1].0, "/about?x=1");
     }
 
     #[tokio::test]

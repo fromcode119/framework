@@ -27,6 +27,11 @@ describe('the storefront without Next', () => {
     expect(DirectPlanRequest.answered(asking, false)).toBe(false);
     expect(DirectPlanRequest.answered(new Headers(), true)).toBe(false);
     expect(DirectPlanRequest.answered(new Headers({ 'x-fc-document-plan': '0' }), true)).toBe(false);
+    // The cache-key question is a plan question too: only the internal listener answers it.
+    const asking_key = new Headers({ 'x-fc-document-plan': 'key' });
+    expect(DirectPlanRequest.kind(asking_key, true)).toBe('key');
+    expect(DirectPlanRequest.kind(asking_key, false)).toBeNull();
+    expect(DirectPlanRequest.answered(asking_key, true)).toBe(false);
   });
 
   it('reads cookies the way Next does, and decodes their values', () => {

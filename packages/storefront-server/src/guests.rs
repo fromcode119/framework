@@ -21,10 +21,23 @@ impl Guests {
             let _ = previous.kill();
             let _ = previous.wait();
         }
-        let child = spawner::spawn(spec, source_env)?;
+        let mut child = spawner::spawn(spec, source_env)?;
         let pid = child.id();
+        // Its output is read for as long as it runs: a guest that writes into a pipe nobody empties stops at 64 KB.
+        if let Some(out) = child.stdout.take() { Guests::forward(&id, "out", out); }
+        if let Some(err) = child.stderr.take() { Guests::forward(&id, "err", err); }
         held.insert(id, (child, spec.uid));
         Ok(pid)
+    }
+
+    fn forward(id: &str, stream: &'static str, source: impl std::io::Read + Send + 'static) {
+        use std::io::{BufRead, BufReader};
+        let id = id.to_string();
+        std::thread::spawn(move || {
+            for line in BufReader::new(source).split(b'\n').map_while(Result::ok) {
+                eprintln!("[guest {id} {stream}] {}", String::from_utf8_lossy(&line));
+            }
+        });
     }
 
     /// Stops the guest held under `id`, if any.
@@ -65,6 +78,24 @@ mod tests {
 
     fn sleeper(id: &'static str, uid: u32, max_tasks: u64) -> GuestSpec<'static> {
         GuestSpec { id, executable: "/bin/sleep", args: &["30"], uid, gid: uid, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }
+    }
+
+    #[test]
+    fn a_guest_that_writes_a_lot_is_not_blocked_by_its_own_output() {
+        if !root() { return; }
+        let guests = Guests::default();
+        let spec = GuestSpec { id: "theme.chatty", executable: "/bin/sh", args: &["-c", "/usr/bin/head -c 200000 /dev/zero; /usr/bin/head -c 200000 /dev/zero >&2; : > /run/test-chatty/tmp/done"], uid: 20302, gid: 20302, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-chatty/tmp", app_gid: 1000 };
+        std::fs::create_dir_all("/run/test-chatty/tmp").unwrap();
+        let _ = std::fs::remove_file("/run/test-chatty/tmp/done");
+        std::process::Command::new("chown").args(["20302", "/run/test-chatty/tmp"]).status().unwrap();
+        std::process::Command::new("chmod").args(["755", "/run/test-chatty"]).status().unwrap();
+        guests.start(&spec, &|_| None).unwrap();
+        for _ in 0..150 {
+            if std::path::Path::new("/run/test-chatty/tmp/done").exists() { break; }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        assert!(std::path::Path::new("/run/test-chatty/tmp/done").exists(), "225 KB of output did not stop it: {:?} / {}", std::fs::read_dir("/run/test-chatty/tmp").map(|d| d.flatten().map(|e| e.file_name()).collect::<Vec<_>>()), std::process::Command::new("sh").args(["-c","ls -ld /run/test-chatty /run/test-chatty/tmp; ps -eo user,pid,stat,args | grep -c yes"]).output().map(|o| String::from_utf8_lossy(&o.stdout).to_string()).unwrap_or_default());
+        guests.kill_all();
     }
 
     #[test]

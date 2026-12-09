@@ -155,6 +155,7 @@
     }
   },
   "include": [
-    "../lib/ssr/program/program-world.ts"
+    "../lib/ssr/program/program-world.ts",
+    "../lib/ssr/program/program-document.ts"
   ]
 }
