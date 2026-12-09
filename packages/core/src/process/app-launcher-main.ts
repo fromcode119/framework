@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'fs';
+import { mkdtempSync, rmSync } from 'fs';
 import { createRequire } from 'module';
 import os from 'os';
 import path from 'path';
@@ -53,7 +53,10 @@ export class AppLauncherMain {
     const warmUp = FrontendWarmup.listen(port, hostname);
     const privatePort = warmUp.port;
     ApplicationUrlUtils.recordOwnPorts([port, privatePort]);
-    const planSocket = nativeFront ? path.join(mkdtempSync(path.join(os.tmpdir(), 'fc-plan-')), 'plan.sock') : undefined;
+    const planDir = nativeFront ? mkdtempSync(path.join(os.tmpdir(), 'fc-plan-')) : null;
+    // The directory is this process's own; it goes when the process does, so a restart does not leave one behind.
+    if (planDir) process.once('exit', () => rmSync(planDir, { recursive: true, force: true }));
+    const planSocket = planDir ? path.join(planDir, 'plan.sock') : undefined;
     const servers = await PublicServerHandover.capture(() => AppLauncherMain.startFrontend(warmUp, dir, nextStart, planSocket));
     const next = PublicServerHandover.listeningOn(servers, privatePort);
     if (!next) throw new Error(`The frontend did not start on its private port ${privatePort}.`);
