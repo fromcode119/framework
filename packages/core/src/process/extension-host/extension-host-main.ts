@@ -54,7 +54,7 @@ export class ExtensionHostMain {
 
     const socketPath = path.join(hostDir, ExtensionHostSocket.FILE);
     // One registry for every api that connects: a new api takes over what the one before it started.
-    const guests = new SpawnerGuests<PrivilegedSpawner>();
+    const guests = PrivilegedSpawner.newGuests();
     let apis = 0;
     const server = net.createServer((socket) => {
       apis += 1;

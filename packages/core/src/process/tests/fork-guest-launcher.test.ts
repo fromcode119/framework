@@ -19,8 +19,9 @@ describe('ForkGuestLauncher', () => {
     const reply = await channel.request<{ pid: number; envKeys: string[]; payload: unknown }>('hello', { n: 1 }, 5_000);
     expect(reply.pid).toBe(guest.pid);
     // macOS stamps `__CF_USER_TEXT_ENCODING` into every child it starts; and the build mode is passed on
-    // deliberately (see `GuestEnvironment`). Nothing else of OURS may be there.
-    expect(reply.envKeys.filter((key) => key !== '__CF_USER_TEXT_ENCODING' && key !== 'NODE_ENV')).toEqual([]);
+    // deliberately (see `GuestEnvironment`); Node on Linux sets `UV_USE_IO_URING` in every process it starts.
+    // Nothing else of OURS may be there.
+    expect(reply.envKeys.filter((key) => key !== '__CF_USER_TEXT_ENCODING' && key !== 'NODE_ENV' && key !== 'UV_USE_IO_URING')).toEqual([]);
     expect(reply.payload).toEqual({ n: 1 });
     expect(guest.socketMode).toBe(0o600);
 

@@ -30,6 +30,8 @@ import { GuestEnvironment } from '@core/process/guest-environment';
  * side of the guest's socket.
  */
 export class PrivilegedSpawner {
+  /** True once every shared temp dir was verified closed to guests; no guest starts before. */
+  private static sharedRestricted = false;
   private readonly channel: PluginChannel;
   private readonly watchdog = new GuestResourceWatchdog();
 
@@ -38,7 +40,7 @@ export class PrivilegedSpawner {
     private readonly runtimeDir: string,
     private readonly exitWithApp = true,
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
-    private readonly guests: SpawnerGuests<PrivilegedSpawner> = new SpawnerGuests<PrivilegedSpawner>(0),
+    private readonly guests: SpawnerGuests<PrivilegedSpawner> = PrivilegedSpawner.newGuests(0),
   ) {
     this.channel = new PluginChannel(port);
     this.channel.serve((type, payload) => this.handle(type, payload));
@@ -65,38 +67,89 @@ export class PrivilegedSpawner {
    */
   private prepare(args: { id: string; identity: IGuestIdentity; appUid: number; appGid: number; writableDirs: string[] }): ISpawnerPrepared {
     const warnings: string[] = [];
+    PrivilegedSpawner.restrictSharedDirs(args.appGid);
     const base = path.join(this.runtimeDir, PrivilegedSpawner.safeId(args.id));
     const hostDir = path.join(base, 'host');
     const guestDir = path.join(base, 'guest');
-    fs.mkdirSync(this.runtimeDir, { recursive: true, mode: 0o711 });
-    fs.mkdirSync(base, { recursive: true, mode: 0o711 });
+    PrivilegedSpawner.own(this.runtimeDir, 0, 0, 0o711, warnings);
+    PrivilegedSpawner.own(base, 0, 0, 0o711, warnings);
     PrivilegedSpawner.own(hostDir, args.appUid, args.identity.gid, 0o710, warnings);
     PrivilegedSpawner.own(guestDir, args.identity.uid, args.appGid, 0o710, warnings);
+    // The guest's own temp directory (TMPDIR): inside the guest dir, so it is measured with the rest of what it owns.
+    PrivilegedSpawner.own(path.join(guestDir, 'tmp'), args.identity.uid, args.identity.gid, 0o700, warnings);
     for (const dir of args.writableDirs) PrivilegedSpawner.own(dir, args.identity.uid, args.identity.gid, 0o700, warnings);
     return { hostDir, guestDir, warnings };
   }
 
+  /**
+   * Makes `dir` (and any missing parent) and gives it to `uid:gid`. Root runs this and a guest may control a
+   * parent, so no component is followed through a link: each is opened relative to its parent's descriptor with
+   * O_NOFOLLOW | O_DIRECTORY (a link is refused), and owner and mode are set on the descriptor.
+   */
   private static own(dir: string, uid: number, gid: number, mode: number, warnings: string[]): void {
-    fs.mkdirSync(dir, { recursive: true });
+    const fd = PrivilegedSpawner.openDirectory(dir);
     try {
-      fs.chownSync(dir, uid, gid);
-      fs.chmodSync(dir, mode);
+      fs.fchownSync(fd, uid, gid);
+      fs.fchmodSync(fd, mode);
     } catch (error) {
       // A bind mount from a host that refuses ownership changes (Docker Desktop). The directory exists;
       // the guest's user may or may not be able to use it — that is the deployment's fact to know.
       warnings.push(`could not own ${dir} as ${uid}:${gid}: ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      fs.closeSync(fd);
     }
+  }
+
+  private static openDirectory(dir: string): number {
+    if (!path.isAbsolute(dir)) throw new Error(`spawner: refusing relative path ${dir}`);
+    const flags = fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW;
+    // Linux: a component is reached through the parent's descriptor, so a link swapped in between steps cannot redirect it.
+    const viaProc = fs.existsSync('/proc/self/fd');
+    let fd = fs.openSync('/', fs.constants.O_RDONLY | fs.constants.O_DIRECTORY);
+    let walked = '/';
+    // Without /proc (a developer's macOS, where /var itself is a link) only what is below the resolved existing
+    // ancestor is checked; production is Linux and takes the descriptor path above.
+    const full = path.resolve(dir);
+    let start = '/';
+    let rest = full;
+    if (!viaProc) {
+      // The first existing component is itself checked: only ITS parent is resolved and trusted.
+      let ancestor = full;
+      while (!fs.lstatSync(ancestor, { throwIfNoEntry: false }) && ancestor !== '/') ancestor = path.dirname(ancestor);
+      const trusted = fs.realpathSync(path.dirname(ancestor));
+      start = trusted;
+      rest = path.join(trusted, path.relative(path.dirname(ancestor), full));
+      walked = trusted;
+      fs.closeSync(fd);
+      fd = fs.openSync(trusted, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY);
+    }
+    for (const part of path.relative(start, rest).split(path.sep).filter(Boolean)) {
+      const next = viaProc ? `/proc/self/fd/${fd}/${part}` : path.join(walked, part);
+      try {
+        if (!viaProc && fs.lstatSync(next, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error('is a link');
+        if (!fs.lstatSync(next, { throwIfNoEntry: false })) fs.mkdirSync(next);
+        const child = fs.openSync(next, flags);
+        fs.closeSync(fd);
+        fd = child;
+      } catch (error) {
+        fs.closeSync(fd);
+        throw new Error(`spawner: refusing ${dir}: ${part} is a link or not a directory (${error instanceof Error ? error.message : String(error)})`);
+      }
+      walked = path.join(walked, part);
+    }
+    return fd;
   }
 
   private spawn(args: (IGuestProcessSpec & { hostSocket: string }) | INativeGuestSpec): { pid: number } {
     const id = PrivilegedSpawner.safeId(args.id);
+    if (!PrivilegedSpawner.sharedRestricted) throw new Error('spawner: the shared temp dirs are not restricted yet; prepare comes before spawn');
     if (!args.identity) throw new Error(`spawner: guest "${id}" has no identity`);
     // A replaced guest (restart, reload): its predecessor may still be exiting. Kill it and forget it
     // now — its exit notification carries ITS pid, so the host will not mistake it for the new one.
     const previous = this.guests.child(id);
     if (previous) {
+      this.guests.stop(id);
       this.guests.removeIf(id, previous);
-      previous.kill('SIGKILL');
     }
     // A native program runs as itself; a Node guest runs as this node with its script and the socket to call back on.
     const launch = 'executable' in args
@@ -105,13 +158,13 @@ export class PrivilegedSpawner {
     const child = spawn(launch.command, launch.args, {
       cwd: args.cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
-      env: GuestEnvironment.build(),
+      env: GuestEnvironment.build(process.env, path.join(this.runtimeDir, id, 'guest', 'tmp')),
       uid: args.identity.uid,
       gid: args.identity.gid,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     if (!child.pid) throw new Error(`spawner: could not start guest "${id}"`);
-    this.guests.add(id, child, this, args.label ?? null);
+    this.guests.add(id, child, this, args.label ?? null, args.identity.uid);
     // To every api that holds it now — the one that started it, and any that took it over since.
     const tell = (type: string, payload: Record<string, unknown>) => { for (const holder of this.guests.holders(id)) holder.channel.notify(type, payload); };
     const out = new LineSplitter((line) => tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDOUT.value), line }));
@@ -147,10 +200,49 @@ export class PrivilegedSpawner {
     return { pid: child.pid };
   }
 
+  /**
+   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become root:<app group> 1770: the
+   * app (its own group) keeps writing there — its caches, the native renderer's directory, the translator — and a
+   * guest, whose gid is its own and whose supplementary groups are dropped, can neither create a file nor list what
+   * the others keep. Guests are pointed at a temp dir of their own (`TMPDIR`). Done as root on the descriptor, so a
+   * link is never followed, before any guest starts: `spawn` refuses until it was.
+   */
+  static restrictSharedDirs(appGid: number, dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
+    if (!Number.isSafeInteger(appGid) || appGid < 0) throw new Error(`spawner: the app group ${String(appGid)} is not a group id`);
+    const failures: string[] = [];
+    for (const dir of dirs) {
+      let fd: number;
+      try {
+        fd = fs.openSync(dir, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW);
+      } catch (error) {
+        // Only a directory that is not there is "nothing to close"; a link, a refusal or no descriptors left is a failure.
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') failures.push(`${dir} (${(error as NodeJS.ErrnoException).code ?? 'error'})`);
+        continue;
+      }
+      try {
+        // Separately, and the end state is read back: it must be exactly root:<app group> 1770.
+        try { fs.fchownSync(fd, 0, appGid); } catch { /* checked below */ }
+        try { fs.fchmodSync(fd, 0o1770); } catch { /* checked below */ }
+        const stat = fs.fstatSync(fd);
+        if (stat.uid !== 0 || stat.gid !== appGid || (stat.mode & 0o7777) !== 0o1770) failures.push(`${dir} (owner ${stat.uid}:${stat.gid}, mode ${(stat.mode & 0o7777).toString(8)})`);
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
+    PrivilegedSpawner.sharedRestricted = failures.length === 0;
+    if (failures.length) {
+      const reason = `spawner: will not start guests: could not close ${failures.join(', ')} to them`;
+      process.stderr.write(`[spawner] ${reason}\n`);
+      throw new Error(reason);
+    }
+  }
+
   /** Only an api that holds a process may stop it. */
   private kill(id: string, signal: NodeJS.Signals = 'SIGKILL'): void {
     const safe = PrivilegedSpawner.safeId(id);
-    if (this.guests.isHeldBy(safe, this)) this.guests.child(safe)?.kill(signal);
+    if (!this.guests.isHeldBy(safe, this)) return;
+    if (signal === 'SIGKILL') this.guests.stop(safe);
+    else this.guests.child(safe)?.kill(signal);
   }
 
   /**
@@ -163,8 +255,13 @@ export class PrivilegedSpawner {
     if (this.exitWithApp) process.exit(0);
   }
 
+  /** A guest registry that stops a guest's whole user with it. Every registry that holds guests is made here. */
+  static newGuests(graceMs?: number): SpawnerGuests<PrivilegedSpawner> {
+    return new SpawnerGuests<PrivilegedSpawner>(graceMs, (uid) => PrivilegedSpawner.killUser(uid));
+  }
+
   /** Every process running as a guest's own user. Never the app's or root: a guest uid is only ever a guest. */
-  private static killUser(uid: number): void {
+  static killUser(uid: number): void {
     if (!(uid > 0) || uid === process.getuid?.()) return;
     for (const pid of GuestResourceWatchdog.pidsOf(uid)) {
       try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
