@@ -16,23 +16,16 @@ export class GuestDiskUsage {
   private static readonly MAX_VISITS = 1_000_000;
 
   /**
-   * Counts every file AND directory the user owns. Its own directories are walked to the end or the walk is
-   * `exhausted` (a breach: the guest made more than can be looked through). The places anyone may write are
-   * walked with a bound of their own, because other sites' entries fill them: running out there is `incomplete`,
-   * which is a warning and never a reason to stop this guest.
+   * Counts every file AND directory the user owns, in its own directories and the shared places. Only the user's
+   * OWN entries count toward the bound: other tenants' entries in the shared places can never use it up, so a
+   * guest is not stopped for what others keep and cannot hide its files behind them. `exhausted` (a breach) means
+   * the user owns more than `maxVisits` entries.
    */
-  static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS): { bytes: number; files: number; exhausted: boolean; incomplete: boolean } {
-    const own = GuestDiskUsage.walk(uid, dirs, maxVisits);
-    const shared = GuestDiskUsage.walk(uid, GuestDiskUsage.SHARED_DIRS.filter((dir) => !dirs.includes(dir)), maxVisits);
-    return { bytes: own.bytes + shared.bytes, files: own.files + shared.files, exhausted: own.exhausted, incomplete: shared.exhausted };
-  }
-
-  private static walk(uid: number, roots: string[], maxVisits: number): { bytes: number; files: number; exhausted: boolean } {
+  static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS): { bytes: number; files: number; exhausted: boolean } {
     let bytes = 0;
     let files = 0;
-    let visits = 0;
-    const pending = [...new Set(roots)];
-    while (pending.length && files <= GuestDiskUsage.MAX_FILES) {
+    const pending = [...new Set([...dirs, ...GuestDiskUsage.SHARED_DIRS])];
+    while (pending.length) {
       const dir = pending.pop() as string;
       let names: string[];
       try {
@@ -41,8 +34,6 @@ export class GuestDiskUsage {
         continue;
       }
       for (const name of names) {
-        visits += 1;
-        if (visits > maxVisits) return { bytes, files, exhausted: true };
         const entry = path.join(dir, name);
         let stat: fs.Stats;
         try {
@@ -53,6 +44,7 @@ export class GuestDiskUsage {
         if (stat.isSymbolicLink()) continue;
         if (stat.uid === uid) {
           files += 1;
+          if (files > maxVisits) return { bytes, files, exhausted: true };
           if (!stat.isDirectory()) bytes += stat.size;
         }
         if (stat.isDirectory()) pending.push(entry);

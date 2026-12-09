@@ -113,10 +113,10 @@ describe('GuestResourceWatchdog CPU that outlives its processes', () => {
     let clock = 0;
     const read = () => ({ cpuTicks: 0, rssMb: 10 });
     const onBreach = vi.fn();
-    new GuestResourceWatchdog(read, 5_000, () => clock, () => ({ bytes: 0, files: 0, exhausted: true }), vi.fn()).watch({ pid: 1, uid: 20024 }, { cpuPercent: 50, memoryMb: 384, diskMb: 100, maxTasks: 64 }, onBreach);
+    new GuestResourceWatchdog(read, 5_000, () => clock, () => ({ bytes: 0, files: 0, exhausted: true })).watch({ pid: 1, uid: 20024 }, { cpuPercent: 50, memoryMb: 384, diskMb: 100, maxTasks: 64 }, onBreach);
     clock += 10_000;
     vi.advanceTimersByTime(10_000);
-    expect(onBreach).toHaveBeenCalledWith(expect.stringMatching(/too many entries to look through on disk/));
+    expect(onBreach).toHaveBeenCalledWith(expect.stringMatching(/more files and directories on disk than can be looked through/));
     vi.useRealTimers();
   });
 
@@ -136,17 +136,3 @@ describe('GuestResourceWatchdog CPU that outlives its processes', () => {
   });
 });
 
-describe('GuestResourceWatchdog shared-directory incompleteness', () => {
-  it('warns and keeps the guest when only the shared places could not be walked', () => {
-    vi.useFakeTimers();
-    let clock = 0;
-    const warn = vi.fn();
-    const onBreach = vi.fn();
-    new GuestResourceWatchdog(() => ({ cpuTicks: 0, rssMb: 10 }), 5_000, () => clock, () => ({ bytes: 0, files: 0, exhausted: false, incomplete: true }), warn).watch({ pid: 1, uid: 20024 }, { cpuPercent: 50, memoryMb: 384, diskMb: 100, maxTasks: 64 }, onBreach);
-    clock += 10_000;
-    vi.advanceTimersByTime(10_000);
-    expect(warn).toHaveBeenCalled();
-    expect(onBreach).not.toHaveBeenCalled();
-    vi.useRealTimers();
-  });
-});

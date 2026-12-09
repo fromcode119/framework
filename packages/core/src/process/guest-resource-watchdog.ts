@@ -31,8 +31,7 @@ export class GuestResourceWatchdog {
     private readonly read: (target: IGuestResourceTarget) => { cpuTicks: number; rssMb: number } | null = GuestResourceWatchdog.readProc,
     private readonly sampleMs = GuestResourceWatchdog.SAMPLE_MS,
     private readonly now: () => number = Date.now,
-    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean; incomplete?: boolean } = GuestDiskUsage.measure,
-    private readonly warn: (message: string) => void = (message) => { process.stderr.write(`[watchdog] ${message}\n`); },
+    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskUsage.measure,
   ) {}
 
   static isSupported(): boolean {
@@ -64,10 +63,9 @@ export class GuestResourceWatchdog {
       const disk = limits.diskMb > 0 && target.uid !== undefined && target.uid !== null && ticks % GuestResourceWatchdog.DISK_EVERY === 0
         ? this.measureDisk(target.uid, target.dirs ?? [])
         : null;
-      if (disk?.incomplete) this.warn(`the shared temp directories hold more entries than one walk covers; guest ${target.uid} was not stopped for it`);
       if (disk?.exhausted) {
         stop();
-        return onBreach('left too many entries to look through on disk');
+        return onBreach('kept more files and directories on disk than can be looked through');
       }
       if (disk && disk.files > GuestDiskUsage.MAX_FILES) {
         stop();
