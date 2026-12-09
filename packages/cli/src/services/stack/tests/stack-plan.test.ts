@@ -7,7 +7,7 @@ import { StackTemplateRestore } from '@cli/services/stack/stack-template-restore
 
 describe('StackPlan', () => {
   let framework: string;
-  let request: { name: string; framework: string; plugins: string[]; themes?: string[]; builtStorefront?: boolean; version: string; port: number };
+  let request: { name: string; framework: string; plugins: string[]; themes?: string[]; builtStorefront?: boolean; frontendServer?: string; version: string; port: number };
 
   /**
    * A checkout that declares its own layout, because the plan reads it rather than assuming it:
@@ -37,6 +37,27 @@ describe('StackPlan', () => {
     expect(overlay).toMatch(/frontend:[\s\S]*modules\/core\/dist:\/srv\/modules\/core\/dist/);
     expect(overlay).not.toContain('"npm","run","dev"');
     expect(overlay).not.toContain('NODE_ENV=development');
+  });
+
+  it('mounts the manifest of every package whose dist it mounts, so a worktree bundle resolves its exports', () => {
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(framework, 'modules', 'core', 'package.json'), '{}');
+    fs.mkdirSync(path.join(framework, 'modules', 'unbuilt'), { recursive: true });
+    fs.writeFileSync(path.join(framework, 'modules', 'unbuilt', 'package.json'), '{}');
+    const overlay = new StackPlan(request).overlay();
+    expect(overlay).toContain(`${path.join(framework, 'modules', 'core', 'package.json')}:/srv/modules/core/package.json:ro`);
+    expect(overlay).not.toContain('modules/unbuilt');
+  });
+
+  it('runs the built storefront on the server it is asked for, with the native front binary mounted', () => {
+    fs.mkdirSync(path.join(framework, 'app'));
+    fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', ''].join('\n'));
+    fs.mkdirSync(path.join(framework, 'modules', 'frontend', 'dist-direct'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    const overlay = new StackPlan({ ...request, builtStorefront: true, frontendServer: 'front' }).overlay();
+    expect(overlay).toMatch(/frontend:\n    environment:\n      - FRONTEND_SERVER=front/);
+    expect(overlay).toContain('modules/frontend/dist-direct:/srv/modules/frontend/dist-direct');
+    expect(new StackPlan({ ...request, builtStorefront: true }).overlay()).not.toContain('FRONTEND_SERVER');
   });
 
   it('reads the workspace folder and container root from the checkout, never a built-in path', () => {
