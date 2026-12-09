@@ -92,6 +92,10 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
                     libc::close(fd);
                 }
             }
+            // The guest dies with the process that started it (set after the user change, which would clear it).
+            if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL as libc::c_ulong, 0, 0, 0) != 0 {
+                return Err(io::Error::last_os_error());
+            }
             // Fail closed: root must not come back.
             if libc::setuid(0) == 0 {
                 return Err(io::Error::new(io::ErrorKind::PermissionDenied, "could not drop privileges"));
@@ -100,6 +104,41 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
         });
     }
     command.spawn().map_err(|e| format!("spawner: could not start guest \"{}\": {e}", spec.id))
+}
+
+/// `<runtime>/<id>/host` — owner the app, group the guest, 0710: the app listens here and only the guest can walk in.
+/// `<runtime>/<id>/guest` — owner the guest, group the app, 0710: the mirror image. Writable dirs become the guest's, 0700.
+/// A directory whose ownership cannot be changed (a bind mount that refuses) is reported, not fatal.
+pub struct Prepared {
+    pub host_dir: std::path::PathBuf,
+    pub guest_dir: std::path::PathBuf,
+    pub warnings: Vec<String>,
+}
+
+pub fn prepare(runtime_dir: &Path, id: &str, guest_uid: u32, guest_gid: u32, app_uid: u32, app_gid: u32, writable: &[&Path]) -> Result<Prepared, String> {
+    use std::os::unix::fs::{chown, PermissionsExt};
+    safe_id(id)?;
+    let mut warnings = Vec::new();
+    let base = runtime_dir.join(id);
+    let host_dir = base.join("host");
+    let guest_dir = base.join("guest");
+    let make = |dir: &Path, mode: u32| fs::create_dir_all(dir).and_then(|_| fs::set_permissions(dir, fs::Permissions::from_mode(mode))).map_err(|e| format!("spawner: {}: {e}", dir.display()));
+    make(runtime_dir, 0o711)?;
+    make(&base, 0o711)?;
+    let mut own = |dir: &Path, uid: u32, gid: u32, mode: u32| -> Result<(), String> {
+        fs::create_dir_all(dir).map_err(|e| format!("spawner: {}: {e}", dir.display()))?;
+        match chown(dir, Some(uid), Some(gid)).and_then(|_| fs::set_permissions(dir, fs::Permissions::from_mode(mode))) {
+            Ok(()) => {}
+            Err(e) => warnings.push(format!("could not own {} as {uid}:{gid}: {e}", dir.display())),
+        }
+        Ok(())
+    };
+    own(&host_dir, app_uid, guest_gid, 0o710)?;
+    own(&guest_dir, guest_uid, app_gid, 0o710)?;
+    for dir in writable {
+        own(dir, guest_uid, guest_gid, 0o700)?;
+    }
+    Ok(Prepared { host_dir, guest_dir, warnings })
 }
 
 /// Resident memory (MB) and CPU ticks summed over every process of a user, from `/proc`.
