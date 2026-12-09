@@ -101,3 +101,4 @@ export * from './interfaces/document-metadata.interface';
 export * from './interfaces/document-assets.interface';
 export * from './interfaces/document-plan-request.interface';
 export { DocumentPlanGatherer } from './plan/document-plan-gatherer';
+export { InProcessApiTransport } from './server-api/in-process-api-transport';
