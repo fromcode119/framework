@@ -83,6 +83,6 @@ export class WorkspacePlanGrants {
     }
     const upgradeUrl = CoercionUtils.toString(grant.upgradeUrl).trim();
     const attribution = CoercionUtils.toString(grant.attribution).trim().slice(0, WorkspacePlanGrants.ATTRIBUTION_MAX);
-    return { plan: { slug, name: CoercionUtils.toString(grant.plan?.name).trim() }, limits, upgradeUrl: /^https?:\/\//.test(upgradeUrl) ? upgradeUrl : '', attribution };
+    return { plan: { slug, name: CoercionUtils.toString(grant.plan?.name).trim() }, limits, upgradeUrl: /^https?:\/\//.test(upgradeUrl) ? upgradeUrl : '', attribution, details: WorkspaceSale.details(grant.details) };
   }
 }
