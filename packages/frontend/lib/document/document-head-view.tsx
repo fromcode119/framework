@@ -1,9 +1,7 @@
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
 import { Metadata } from 'next';
 import { ReactElement, ReactNode } from 'react';
-import { ColorSchemeBootScript } from '@/lib/color-scheme-boot-script';
-import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
-import { RuntimeBootTrigger } from '@/lib/document/runtime-boot-trigger';
+import { IDocumentInlineScripts } from '@/lib/document/interfaces/document-inline-scripts.interface';
 import { MetadataHeadView } from '@/lib/document/metadata-head-view';
 import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
@@ -26,7 +24,7 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
  *    visitor intent or after an idle fallback, the only JavaScript delivery this document has.
  */
 export class DocumentHeadView {
-  static render({ page, site, theme, markup, injections, runtimeScriptPath, layoutInlineCss }: {
+  static render({ page, site, theme, markup, injections, runtimeScriptPath, layoutInlineCss, inlineScripts }: {
     page: Metadata;
     site: Metadata;
     theme: ThemeHeadModel | null;
@@ -35,19 +33,20 @@ export class DocumentHeadView {
     runtimeScriptPath: string;
     /** The framework's layout CSS, inlined; see `FrontendLayoutStylesheets`. */
     layoutInlineCss: string;
+    inlineScripts: IDocumentInlineScripts;
   }): ReactNode {
     return (
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <script dangerouslySetInnerHTML={{ __html: ColorSchemeBootScript.inlineScript() }} />
-        <script dangerouslySetInnerHTML={{ __html: EarlyInteractionBuffer.inlineScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: inlineScripts.colorScheme }} />
+        <script dangerouslySetInnerHTML={{ __html: inlineScripts.earlyInteraction }} />
         <MetadataHeadView.render page={page} site={site} />
         {layoutInlineCss ? <style id="fc-framework-baseline" dangerouslySetInnerHTML={{ __html: layoutInlineCss }} /> : null}
         {theme ? DocumentHeadView.themeHead(theme) : null}
         {markup ? DocumentHeadView.liftedHead(markup) : null}
         {injections}
-        {runtimeScriptPath ? <script dangerouslySetInnerHTML={{ __html: RuntimeBootTrigger.inlineScript(runtimeScriptPath) }} /> : null}
+        {runtimeScriptPath ? <script dangerouslySetInnerHTML={{ __html: inlineScripts.runtimeBoot }} /> : null}
       </head>
     );
   }
@@ -72,7 +71,7 @@ export class DocumentHeadView {
         {theme.cssVariables ? <style id="fc-theme-variables" dangerouslySetInnerHTML={{ __html: theme.cssVariables }} /> : null}
         {theme.inlinedCss ? <style data-theme={theme.slug} dangerouslySetInnerHTML={{ __html: theme.inlinedCss }} /> : null}
         {/* The theme's boot script, inlined so it runs at FIRST PAINT rather than behind the bundle
-            chain — see `ThemeHeadModel.loadBootScript`. */}
+            chain — see `ThemeHeadLoader.loadBootScript`. */}
         {theme.inlinedBootScript ? <script dangerouslySetInnerHTML={{ __html: theme.inlinedBootScript }} /> : null}
         <PagePrefetchScriptView.render payload={theme.prefetchData} />
         {theme.versionedEntryUrl ? <meta name="fromcode:theme-entry" content={theme.versionedEntryUrl} /> : null}

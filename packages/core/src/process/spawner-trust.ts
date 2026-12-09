@@ -1,4 +1,5 @@
 import path from 'path';
+import { ProjectPaths } from '@core/config/paths';
 import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
 
 /**
@@ -18,9 +19,14 @@ export class SpawnerTrust {
   static readonly GUEST_UID_MAX = 21999;
 
   constructor(
-    private readonly dataRoots: string[],
-    private readonly cwdRoots: string[],
+    readonly dataRoots: string[],
+    readonly cwdRoots: string[],
   ) {}
+
+  /** What a spawner is configured with: the project's plugin data directories, and programs starting inside the project or the runtime dir. One source for the Node spawner and the Rust server's. */
+  static configured(runtimeDir: string): SpawnerTrust {
+    return new SpawnerTrust([ProjectPaths.getPluginDataRoot()], [ProjectPaths.getProjectRoot(), runtimeDir]);
+  }
 
   /** The user and group a guest may run as. */
   identity(identity: IGuestIdentity, appUid: number, appGid: number): void {

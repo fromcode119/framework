@@ -14,6 +14,7 @@ as needed.
 | `PORT` | `3000` | API server port |
 | `ADMIN_PORT` | `3001` | Admin panel port |
 | `FRONTEND_PORT` | `3002` | Frontend server port |
+| `FRONTEND_SERVER` | `next` | `direct` runs the storefront on the server that has no Next in it (`build:frontend-direct`); `front` puts the native front (`packages/storefront-server`) on the public port with the direct server behind it; anything else runs Next |
 | `INTERNAL_API_URL` | `http://api:3000` | Server-to-server API address for the admin and storefront servers — the Docker service name in containers. Never a domain: the browser always calls the API on the page's own host. |
 | `CORS_ALLOWED_DOMAINS` | `localhost` | Comma-separated allowed origins |
 | `DEFAULT_LOCALE` | `en` | Default language/locale |

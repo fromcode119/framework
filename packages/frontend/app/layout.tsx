@@ -21,6 +21,7 @@ import { ColorSchemeBootScript } from '@/lib/color-scheme-boot-script';
 import { SitePreviewBannerView } from '@/lib/document/site-preview-banner-view';
 import { SiteEnvironmentBannerView } from '@/lib/document/site-environment-banner-view';
 import { SiteBannersView } from '@/lib/document/site-banners-view';
+import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 
 export class FrontendRootLayoutRoute {
@@ -52,7 +53,7 @@ export class FrontendRootLayoutRoute {
           {headElements}
         </head>
         <body>
-          <SiteBannersView.render bars={[
+          <SiteBannersView.render css={SitePreviewBannerStylesheet.css()} bars={[
             SitePreviewBannerView.render({ visible: preview, locale: documentLocale }),
             SiteEnvironmentBannerView.render({ visible: nonProduction, locale: documentLocale }),
           ]} />

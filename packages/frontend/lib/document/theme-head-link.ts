@@ -35,6 +35,15 @@ export class ThemeHeadLink {
     );
   }
 
+  /** The link as plain data (what a document plan carries) and back. */
+  static fromData(data: Record<string, string>): ThemeHeadLink {
+    return new ThemeHeadLink(data.rel, data.href, data.as, data.type, data.crossOrigin, data.media, data.precedence, data.fetchPriority);
+  }
+
+  toData(): Record<string, string> {
+    return { rel: this.rel, href: this.href, as: this.as, type: this.type, crossOrigin: this.crossOrigin, media: this.media, precedence: this.precedence, fetchPriority: this.fetchPriority };
+  }
+
   get isPreload(): boolean {
     return this.rel === 'preload';
   }

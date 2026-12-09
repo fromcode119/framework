@@ -1,13 +1,10 @@
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
-import { ThemePrefetchRequestCache } from '@/lib/theme/theme-prefetch-request-cache';
-import { PageDocPrefetchRequestCache } from '@/lib/theme/page-doc-prefetch-request-cache';
-import { FrontendTranslationsCache } from '@/lib/frontend-translations-cache';
 import { ThemeRenderHost } from '@/lib/ssr/host/theme-render-host';
 import { ThemeRenderHostPool } from '@/lib/ssr/host/theme-render-host-pool';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
 import { ThemeInProcessWorlds } from '@/lib/ssr/theme-in-process-worlds';
+import { ThemeRenderInputs } from '@/lib/ssr/theme-render-inputs';
 import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
@@ -81,31 +78,12 @@ export class ThemeServerRenderer {
     contentStyle: Record<string, string> | null;
     timing?: DocumentRenderTiming;
   }): Promise<ThemeSsrMarkup | null> {
-    const { content, locale, contentClassName, contentStyle, notFoundPath, requestPath } = args;
-    const requestOrigin = args.requestOrigin || '';
-    const requestSearch = args.requestSearch || '';
-    // Started before anything is awaited: neither depends on the config or the theme, and both are
-    // per-request cached, so kicking them off here overlaps their round-trips with the theme boot
-    // instead of adding two more serial hops to TTFB — which is 12% of this page's LCP.
-    const translationsRequest = FrontendTranslationsCache.read(locale);
-    // BOTH prefetch passes, exactly what the browser receives: the theme's page-agnostic entries (its
-    // navigation menus) AND the page-scoped ones. Seeding only the page-scoped half left the theme's
-    // navbar and footer reading `null` during render, so they painted their STATIC fallback menu and the
-    // real navigation appeared only after the client booted — a visible change on every first load.
+    const { requestPath } = args;
     const timing = args.timing ?? new DocumentRenderTiming();
-    const prefetchRequest = Promise.all([
-      timing.measure('themePrefetch', ThemePrefetchRequestCache.read(locale)),
-      PageDocPrefetchRequestCache.read(content, requestSearch, args.resolutionPlugin || '', args.resolutionType || '', locale),
-    ]).then(([themeWide, pageScoped]) => ({ ...themeWide, ...pageScoped }));
-
-    const config = (await FrontendConfigCache.read()) || {};
-    // The installed artifact versions, read off the config this render already needed — no extra fetch.
-    const generation = ThemeSsrGeneration.from(config);
-    if (!generation.themeSlug) return null;
-    const settings = ThemeRenderSettings.from(config);
+    const inputs = await ThemeRenderInputs.gather(args, timing);
+    if (!inputs) return null;
+    const { request, generation, settings, config } = inputs;
     const publicApiBaseUrl = ServerApiPaths.buildPublicApiBaseUrl();
-    const [serverTranslations, prefetched] = await timing.measure('themeInputs', Promise.all([translationsRequest, prefetchRequest]));
-    const request: IThemeRenderRequest = { content, locale, contentClassName, contentStyle, notFoundPath, requestPath, requestOrigin, requestSearch, config, serverTranslations, prefetched };
 
     const frontendDir = process.cwd();
     const siteId = String((config as { site?: { id?: unknown } }).site?.id ?? '');

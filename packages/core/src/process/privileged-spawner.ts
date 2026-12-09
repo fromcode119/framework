@@ -18,7 +18,6 @@ import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum'
 import { SpawnerMessage } from '@core/process/enums/spawner-message.enum';
 import { GuestEnvironment } from '@core/process/guest-environment';
 import { SpawnerTrust } from '@core/process/spawner-trust';
-import { ProjectPaths } from '@core/config/paths';
 
 /**
  * The one process that keeps root after the app gives it up — and does exactly three things with it:
@@ -44,7 +43,7 @@ export class PrivilegedSpawner {
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
     private readonly guests: SpawnerGuests<PrivilegedSpawner> = PrivilegedSpawner.newGuests(0),
     /** What an order may name; by default the project's own plugin data directories, and programs starting inside the project. */
-    private readonly trust: SpawnerTrust = new SpawnerTrust([ProjectPaths.getPluginDataRoot()], [ProjectPaths.getProjectRoot(), runtimeDir]),
+    private readonly trust: SpawnerTrust = SpawnerTrust.configured(runtimeDir),
   ) {
     this.channel = new PluginChannel(port);
     this.channel.serve((type, payload) => this.handle(type, payload));

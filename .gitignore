@@ -11,6 +11,7 @@ out/
 # Build outputs
 dist/
 dist-host/
+dist-direct/
 dist-packages/
 build/
 # Authored build-config classes (Vite runtime config, icon emitter) live here on purpose — not artifacts.
@@ -139,3 +140,4 @@ packages/admin/dist/
 packages/frontend/dist/
 packages/create/dist/
 packages/create/template/proxy.js
+packages/storefront-server/target/

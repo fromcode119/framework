@@ -48,7 +48,7 @@ export class ScriptPathGuard {
    * files from git and a bootstrap call from every scanner. Output goes to `dist` and `.next`; a
    * directory named `build` is the hazard, not an exemption.
    */
-  private static readonly OUTPUT = /(^|\/)(dist|dist-host|\.next|coverage|public\/fc-runtime)\//;
+  private static readonly OUTPUT = /(^|\/)(dist|dist-host|dist-direct|\.next|coverage|public\/fc-runtime)\//;
 
   private static packageFiles(root: string): string[] {
     const found = [path.join(root, 'package.json')];

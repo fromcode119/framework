@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { NextConfigEnvironment } from '../../config/next-config-environment';
 import { NextConfigAliases } from '../../config/next-config-aliases';
+import { StorefrontHeaderRules } from '../../config/storefront-header-rules';
 import { INextWebpackConfig } from '../../config/interfaces/next-webpack-config.interface';
 import { INextWebpackContext } from '../../config/interfaces/next-webpack-context.interface';
 
@@ -134,48 +135,7 @@ const nextConfig = {
     ];
   },
   async headers() {
-    return [
-      {
-        // Every storefront page: another site may not frame it (a framed customer login is a
-        // clickjacking target), browsers may not sniff a type, and full URLs do not leak to other
-        // sites as referrers. No CSP here: themes ship their own scripts and styles.
-        source: '/:path*',
-        headers: [
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        ],
-      },
-      {
-        // Hashed build chunks are content-addressed (filename changes on every build),
-        // so they are safe to cache immutably for a year. This restores Next's own
-        // default for `/_next/static/*`, which the document-route rule below would
-        // otherwise clobber.
-        source: '/_next/static/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      {
-        // The storefront runtime bundle (`/fc-runtime/runtime-<contenthash>.js`, built by
-        // `npm run build:frontend-runtime` into `public/fc-runtime/`) is content-addressed by the hash
-        // in its filename — a rebuild mints a new URL — so it is safe to cache immutably for a year,
-        // exactly like the hashed build chunks above. Without this rule the document-route rule below
-        // would clobber it down to `no-cache`.
-        source: '/fc-runtime/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      {
-        // Override Next.js force-dynamic's `no-store` header to allow bfcache.
-        // `private, no-cache` lets the browser use bfcache (back/forward navigation)
-        // while still revalidating with the server on normal navigations.
-        // Scoped to exclude `/_next/static/*` and `/fc-runtime/*` so those hashed
-        // assets keep their immutable rule above, and the proxied theme / plugin UI assets
-        // (fonts, images, bundles — the API sets their own cache policy; stamping `no-cache` on
-        // them made every returning visitor re-download the theme's fonts). HTML/data routes
-        // stay private/no-cache (they can contain user-gated content).
-        source: '/((?!_next/static/|fc-runtime/|api/(?:v[0-9]+/)?themes/|api/(?:v[0-9]+/)?plugins/[^/]+/ui/).*)',
-        headers: [{ key: 'Cache-Control', value: 'private, no-cache' }],
-      },
-    ];
+    return StorefrontHeaderRules.forNext();
   },
 };
 
