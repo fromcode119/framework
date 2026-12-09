@@ -498,7 +498,12 @@ services:
       target: frontend-only
       args:
         - NODE_BASE_IMAGE=${NODE_BASE_IMAGE:-public.ecr.aws/docker/library/node:22-bookworm-slim}
-    command: npm run start --workspace=@fromcode119/frontend
+    # The launcher directly, from the app's own directory: under `npm run start` npm stayed resident as the
+    # app's parent, ~15 MB of this 512 MB container doing nothing.
+    working_dir: /app/packages/frontend
+    command: ["node", "../core/dist/process/app-launcher-main.js", "--app", "frontend", "--hostname", "0.0.0.0"]
+    # A reaper at PID 1 that passes on the stop signal: npm did both before, and the app spawns guests.
+    init: true
     # T5c: the container starts as root for exactly one fork (the privileged spawner that runs theme
     # render hosts as their own user); the app itself drops to `node` at once. Root keeps only the
     # capabilities that fork needs — change identity (SETUID/SETGID), own the guests' directories
