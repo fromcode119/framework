@@ -106,3 +106,32 @@ describe('GuestResourceWatchdog', () => {
     expect(GuestResourceWatchdog.pidsOf(process.getuid!())).toContain(process.pid);
   });
 });
+
+describe('GuestResourceWatchdog CPU that outlives its processes', () => {
+  it('stops a plugin whose disk walk could not finish', () => {
+    vi.useFakeTimers();
+    let clock = 0;
+    const read = () => ({ cpuTicks: 0, rssMb: 10 });
+    const onBreach = vi.fn();
+    new GuestResourceWatchdog(read, 5_000, () => clock, () => ({ bytes: 0, files: 0, exhausted: true })).watch({ pid: 1, uid: 20024 }, { cpuPercent: 50, memoryMb: 384, diskMb: 100, maxTasks: 64 }, onBreach);
+    clock += 10_000;
+    vi.advanceTimersByTime(10_000);
+    expect(onBreach).toHaveBeenCalledWith(expect.stringMatching(/too many entries to look through on disk/));
+    vi.useRealTimers();
+  });
+
+  it.skipIf(!GuestResourceWatchdog.isSupported())('counts the CPU of workers that already ran and exited', async () => {
+    const worker = 'i=0; while [ $i -lt 20000 ]; do i=$((i+1)); done';
+    const parent = spawn('/bin/sh', ['-c', `while :; do /bin/sh -c '${worker}'; done`], { stdio: 'ignore' });
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const first = GuestResourceWatchdog.readProc({ pid: parent.pid! })!.cpuTicks;
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const second = GuestResourceWatchdog.readProc({ pid: parent.pid! })!.cpuTicks;
+      // 1.5 s of a busy loop is about 150 ticks, nearly all of it in workers that had exited by the time they were read.
+      expect(second - first).toBeGreaterThanOrEqual(60);
+    } finally {
+      parent.kill('SIGKILL');
+    }
+  });
+});

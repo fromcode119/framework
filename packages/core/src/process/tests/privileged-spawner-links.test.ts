@@ -1,0 +1,48 @@
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { PrivilegedSpawner } from '@core/process/privileged-spawner';
+
+/**
+ * The spawner runs as root and makes directories a guest's user then uses. A guest controls a parent of one, so
+ * a link it plants there must never make root change what the link points at.
+ */
+describe('PrivilegedSpawner directories', () => {
+  const roots: string[] = [];
+  const temp = () => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-spawner-')); roots.push(dir); return dir; };
+  const uid = process.getuid?.() ?? 0;
+  const gid = process.getgid?.() ?? 0;
+  const own = (dir: string, mode: number, warnings: string[]) => (PrivilegedSpawner as unknown as { own: (d: string, u: number, g: number, m: number, w: string[]) => void }).own(dir, uid, gid, mode, warnings);
+  afterEach(() => { while (roots.length) fs.rmSync(roots.pop() as string, { recursive: true, force: true }); });
+
+  it('does not change the mode of what a link in place of the directory points at', () => {
+    const base = temp();
+    const victim = path.join(base, 'victim');
+    fs.mkdirSync(victim, { mode: 0o755 });
+    fs.chmodSync(victim, 0o755);
+    const link = path.join(base, 'host');
+    fs.symlinkSync(victim, link);
+    const warnings: string[] = [];
+    try { own(link, 0o710, warnings); } catch { /* refusing is the right answer */ }
+    expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
+  });
+
+  it('creates nothing through a link in the path of the directory', () => {
+    const base = temp();
+    const victim = path.join(base, 'victim');
+    fs.mkdirSync(victim);
+    const data = path.join(base, 'data');
+    fs.symlinkSync(victim, data);
+    try { own(path.join(data, 'state'), 0o700, []); } catch { /* refusing is the right answer */ }
+    expect(fs.existsSync(path.join(victim, 'state'))).toBe(false);
+  });
+
+  it('still makes an ordinary directory, owned and moded', () => {
+    const base = temp();
+    const warnings: string[] = [];
+    own(path.join(base, 'a', 'b'), 0o700, warnings);
+    expect(fs.statSync(path.join(base, 'a', 'b')).mode & 0o7777).toBe(0o700);
+    expect(warnings).toEqual([]);
+  });
+});

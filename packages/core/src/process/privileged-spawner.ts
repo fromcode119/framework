@@ -68,24 +68,71 @@ export class PrivilegedSpawner {
     const base = path.join(this.runtimeDir, PrivilegedSpawner.safeId(args.id));
     const hostDir = path.join(base, 'host');
     const guestDir = path.join(base, 'guest');
-    fs.mkdirSync(this.runtimeDir, { recursive: true, mode: 0o711 });
-    fs.mkdirSync(base, { recursive: true, mode: 0o711 });
+    PrivilegedSpawner.own(this.runtimeDir, 0, 0, 0o711, warnings);
+    PrivilegedSpawner.own(base, 0, 0, 0o711, warnings);
     PrivilegedSpawner.own(hostDir, args.appUid, args.identity.gid, 0o710, warnings);
     PrivilegedSpawner.own(guestDir, args.identity.uid, args.appGid, 0o710, warnings);
     for (const dir of args.writableDirs) PrivilegedSpawner.own(dir, args.identity.uid, args.identity.gid, 0o700, warnings);
     return { hostDir, guestDir, warnings };
   }
 
+  /**
+   * Makes `dir` (and any missing parent) and gives it to `uid:gid`. Root runs this and a guest may control a
+   * parent, so no component is followed through a link: each is opened relative to its parent's descriptor with
+   * O_NOFOLLOW | O_DIRECTORY (a link is refused), and owner and mode are set on the descriptor.
+   */
   private static own(dir: string, uid: number, gid: number, mode: number, warnings: string[]): void {
-    fs.mkdirSync(dir, { recursive: true });
+    const fd = PrivilegedSpawner.openDirectory(dir);
     try {
-      fs.chownSync(dir, uid, gid);
-      fs.chmodSync(dir, mode);
+      fs.fchownSync(fd, uid, gid);
+      fs.fchmodSync(fd, mode);
     } catch (error) {
       // A bind mount from a host that refuses ownership changes (Docker Desktop). The directory exists;
       // the guest's user may or may not be able to use it — that is the deployment's fact to know.
       warnings.push(`could not own ${dir} as ${uid}:${gid}: ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      fs.closeSync(fd);
     }
+  }
+
+  private static openDirectory(dir: string): number {
+    if (!path.isAbsolute(dir)) throw new Error(`spawner: refusing relative path ${dir}`);
+    const flags = fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW;
+    // Linux: a component is reached through the parent's descriptor, so a link swapped in between steps cannot redirect it.
+    const viaProc = fs.existsSync('/proc/self/fd');
+    let fd = fs.openSync('/', fs.constants.O_RDONLY | fs.constants.O_DIRECTORY);
+    let walked = '/';
+    // Without /proc (a developer's macOS, where /var itself is a link) only what is below the resolved existing
+    // ancestor is checked; production is Linux and takes the descriptor path above.
+    const full = path.resolve(dir);
+    let start = '/';
+    let rest = full;
+    if (!viaProc) {
+      // The first existing component is itself checked: only ITS parent is resolved and trusted.
+      let ancestor = full;
+      while (!fs.lstatSync(ancestor, { throwIfNoEntry: false }) && ancestor !== '/') ancestor = path.dirname(ancestor);
+      const trusted = fs.realpathSync(path.dirname(ancestor));
+      start = trusted;
+      rest = path.join(trusted, path.relative(path.dirname(ancestor), full));
+      walked = trusted;
+      fs.closeSync(fd);
+      fd = fs.openSync(trusted, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY);
+    }
+    for (const part of path.relative(start, rest).split(path.sep).filter(Boolean)) {
+      const next = viaProc ? `/proc/self/fd/${fd}/${part}` : path.join(walked, part);
+      try {
+        if (!viaProc && fs.lstatSync(next, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error('is a link');
+        if (!fs.lstatSync(next, { throwIfNoEntry: false })) fs.mkdirSync(next);
+        const child = fs.openSync(next, flags);
+        fs.closeSync(fd);
+        fd = child;
+      } catch (error) {
+        fs.closeSync(fd);
+        throw new Error(`spawner: refusing ${dir}: ${part} is a link or not a directory (${error instanceof Error ? error.message : String(error)})`);
+      }
+      walked = path.join(walked, part);
+    }
+    return fd;
   }
 
   private spawn(args: (IGuestProcessSpec & { hostSocket: string }) | INativeGuestSpec): { pid: number } {
