@@ -28,6 +28,8 @@ export class ProgramTranslation {
   private static readonly INDEX_TIMEOUT_MS = 30_000;
   /** The translator's exit code when it passed its memory limit and stopped itself. */
   private static readonly OUT_OF_MEMORY_EXIT = 3;
+  /** What `run` answers when the translator did not run to an exit: it could not be started, or was killed. */
+  private static readonly NOT_RUN = -1;
   /**
    * How much more memory than the failed attempt had a signature must be offered before it is tried again.
    * A translation that ran out of memory at one limit fails the same way at the same limit, and each attempt
@@ -128,8 +130,8 @@ export class ProgramTranslation {
     ProgramTranslation.lackReported.delete(generation.signature);
     const started = Date.now();
     const result = await ProgramTranslation.run(frontendDir, work, generation, limitMb);
-    if (result !== 'done') {
-      if (result === 'out-of-memory') ProgramTranslation.outOfMemoryAt.set(generation.signature, limitMb);
+    if (result !== 0) {
+      if (result === ProgramTranslation.OUT_OF_MEMORY_EXIT) ProgramTranslation.outOfMemoryAt.set(generation.signature, limitMb);
       rmSync(work, { recursive: true, force: true });
       return null;
     }
@@ -157,11 +159,11 @@ export class ProgramTranslation {
   }
 
   /**
-   * The translator, as its own process: what it parses is gone when it exits. Code it cannot translate is
+   * The translator, as its own process (answering its exit code): what it parses is gone when it exits. Code it cannot translate is
    * written as code that fails the render if reached, and listed (`ProgramProblems`): a program with a list
    * is still compared with Node's pages, but never served in their place.
    */
-  private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration, limitMb: number): Promise<'done' | 'out-of-memory' | 'failed'> {
+  private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration, limitMb: number): Promise<number> {
     const signature = generation.signature;
     return new Promise((resolve) => {
       const child = spawn(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['build', path.join(work, 'build.json'), '--allow-problems', '--max-memory', String(limitMb)], {
@@ -179,7 +181,7 @@ export class ProgramTranslation {
       const timer = setTimeout(() => child.kill('SIGKILL'), ProgramTranslation.TIMEOUT_MS);
       child.on('error', (error) => {
         ProgramNativeReport.translationFailed(generation.token, error.message);
-        resolve('failed');
+        resolve(ProgramTranslation.NOT_RUN);
       });
       child.on('close', (code) => {
         clearTimeout(timer);
@@ -188,13 +190,13 @@ export class ProgramTranslation {
         if (!translated) {
           console.warn(`[frontend] native program for ${signature} not translated (exit ${code}): ${text.slice(-2000)}`);
           ProgramNativeReport.translationFailed(generation.token, ProgramTranslation.lastLine(text) || `exit ${code}`);
-          resolve(code === ProgramTranslation.OUT_OF_MEMORY_EXIT ? 'out-of-memory' : 'failed');
+          resolve(code ?? ProgramTranslation.NOT_RUN);
           return;
         }
         const problems = ProgramProblems.parse(printed.join(''));
         ProgramProblems.write(work, problems);
         if (problems.length) console.info(`[frontend] native program for ${signature}: ${problems.length} part(s) lyite.js cannot run, so native does not serve it: ${problems.slice(0, 5).join(' | ')}`);
-        resolve('done');
+        resolve(0);
       });
     });
   }
