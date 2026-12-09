@@ -34,7 +34,7 @@ import { FrameworkRoot } from './cli/framework-root';
 export class LooseScriptGuard {
   /** Walked from each root, so the framework and every extension are covered by one rule. */
   private static readonly SKIP_DIRS = new Set([
-    'node_modules', 'dist', 'dist-host', '.next', '.git', 'coverage', 'build', '.turbo',
+    'node_modules', 'dist', 'dist-host', 'dist-direct', '.next', '.git', 'coverage', 'build', '.turbo',
     // Installed extension payloads and uploads: content this repo receives, not source it owns.
     'data', 'uploads',
   ]);

@@ -41,6 +41,11 @@
       "import": "./dist/constants/*.js",
       "require": "./dist/constants/*.js"
     },
+    "./security/internal-service-gate": {
+      "types": "./dist/security/internal-service-gate.d.ts",
+      "import": "./dist/security/internal-service-gate.js",
+      "require": "./dist/security/internal-service-gate.js"
+    },
     "./process": {
       "types": "./dist/process/index.d.ts",
       "import": "./dist/process/index.js",

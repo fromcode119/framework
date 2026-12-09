@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { ExportGlueCommand } from './export-glue-command';
 import { GenerateMiddlewareCommand } from './generate-middleware-command';
 import { NextorCommand } from './next-build-codegen-command';
 import { StampClientCommand } from './stamp-client-command';
@@ -17,6 +18,7 @@ import { WithMiddlewareCommand } from './with-middleware-command';
 export class NextorCli {
   /** command name -> the class that implements it. */
   static readonly COMMANDS: ReadonlyMap<string, new () => NextorCommand> = new Map<string, new () => NextorCommand>([
+    ['export-glue', ExportGlueCommand],
     ['generate-middleware', GenerateMiddlewareCommand],
     ['stamp-client', StampClientCommand],
     ['verify-middleware', VerifyMiddlewareCommand],
