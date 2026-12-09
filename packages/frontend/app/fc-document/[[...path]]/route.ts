@@ -7,6 +7,7 @@ import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { CookieConstants } from '@fromcode119/core/client';
 import { DocumentResponseHeaders } from '@/lib/document/document-response-headers';
 import { RequestScope } from '@/lib/request-scope';
+import { NextDocumentSignals } from '@/lib/next-document-signals';
 
 /**
  * The islands document route. Not addressed by visitors: the proxy rewrites `/` and every content
@@ -28,7 +29,7 @@ export class StorefrontDocumentRoute {
     const shareKey = anonymous ? StorefrontDocumentRequest.originOf(request.headers, request.nextUrl).toLowerCase() : '';
     return RequestScope.run(async () => {
       const host = String(request.headers.get('x-forwarded-host') || request.headers.get('host') || '');
-      const response = await StorefrontDocumentRoute.document(request, context);
+      const response = await NextDocumentSignals.translate(() => StorefrontDocumentRoute.document(request, context));
       return DocumentResponseHeaders.apply(response, await DocumentResponseHeaders.forSite(host));
     }, { shareKey });
   }

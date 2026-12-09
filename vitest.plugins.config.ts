@@ -90,6 +90,8 @@ const sharedAlias = {
   '@fromcode119/auth': path.resolve(frameworkRoot, 'packages/auth/src/index.ts'),
   // Same stale-dist rule: core imports the queue, and both must be exercised from source.
   '@fromcode119/queue': path.resolve(frameworkRoot, 'packages/queue/src/index.ts'),
+  // Same stale-dist rule for the document package: the storefront suites run its source, not a build.
+  '@fromcode119/document-plan': path.resolve(frameworkRoot, 'packages/document-plan/src/index.ts'),
   // mcp-server BEFORE mcp: a Vite string alias matches by PREFIX, so the bare mcp entry would
   // otherwise swallow '@fromcode119/mcp-server' ids. Both point at SOURCE (stale-dist rule above).
   '@fromcode119/mcp-server': path.resolve(frameworkRoot, 'packages/mcp-server/src/index.ts'),
@@ -142,6 +144,8 @@ export default defineConfig({
             // Same dark-by-omission rule: `packages/queue` was extracted out of core, and a test that
             // moves with it must move into a project's include glob too or it is collected by nothing.
             glob('packages/queue/**/*.test.ts'),
+            // Same dark-by-omission rule for the host-neutral document package.
+            glob('packages/document-plan/**/*.test.ts'),
             // `packages/ai` declared `jest -c jest.config.js` with no such config file, so its tests ran
             // under nothing while the jest toolchain still pulled a deprecated dependency chain in.
             glob('packages/ai/**/*.test.ts'),

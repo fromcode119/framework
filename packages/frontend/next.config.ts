@@ -28,7 +28,7 @@ const nextConfig = {
   experimental: { turbopackFileSystemCacheForDev: false },
   // serverExternalPackages intentionally omitted — all server-only @fromcode119/* packages
   // are replaced with no-op stubs via webpack aliases below, so no external resolution needed.
-  transpilePackages: ['@fromcode119/core', '@fromcode119/react', '@fromcode119/sdk'],
+  transpilePackages: ['@fromcode119/core', '@fromcode119/document-plan', '@fromcode119/react', '@fromcode119/sdk'],
   turbopack: {
     // [next-build-codegen] Source declares ONLY `export class`. This loader generates, at BUILD time, the two
     // things Next needs but a class cannot express: the exports it resolves routes by (GET/POST,

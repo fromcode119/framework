@@ -1,7 +1,7 @@
 import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { NextResponse } from 'next/server';
-import { notFound, permanentRedirect, redirect } from 'next/navigation';
+import { DocumentNotFound, DocumentRedirect } from '@fromcode119/document-plan';
 import { LocaleUrlStrategy, LocalizationUtils } from '@fromcode119/core/client';
 import { HomePageResolver } from '@/app/home-page-resolver';
 import { QueryParamUtils } from '@/lib/query-param-utils';
@@ -27,8 +27,8 @@ import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
  * one static HTML response: server-rendered theme + one deferred runtime script. No Next client
  * runtime, no flight payload.
  *
- * `redirect()`/`permanentRedirect()`/`notFound()` are Next's own signals and work in route handlers
- * exactly as in pages; nothing here catches them.
+ * `DocumentRedirect` / `DocumentNotFound` are thrown, never caught here; the host turns them into its
+ * own answer (`NextDocumentSignals` at the route).
  */
 export class StorefrontDocumentRenderer {
   static async render(request: StorefrontDocumentRequest): Promise<Response> {
@@ -45,14 +45,14 @@ export class StorefrontDocumentRenderer {
   }
 
   private static async route(request: StorefrontDocumentRequest, timing: DocumentRenderTiming): Promise<Response> {
-    if (RouteSegmentUtils.shouldBypassDynamicRouting(request.segments)) notFound();
+    if (RouteSegmentUtils.shouldBypassDynamicRouting(request.segments)) throw new DocumentNotFound();
     const routingConfig = await timing.measure('routing', DynamicPageResolver.getLocaleRoutingConfig());
     const { pathLocale, segments } = StorefrontDocumentRenderer.stripPathLocale(request.segments, routingConfig.strategy, routingConfig.enabledLocales);
-    if (RouteSegmentUtils.shouldBypassDynamicRouting(segments)) notFound();
+    if (RouteSegmentUtils.shouldBypassDynamicRouting(segments)) throw new DocumentNotFound();
     const slug = segments.join('/').trim();
     // A path the operator publishes in the default language only has no `/<locale>/` twin: the language
     // prefix is dropped by a permanent redirect rather than serving the fallback copy under a second address.
-    if (pathLocale && slug && await LocaleAlternateLinks.isDefaultLocaleOnly(`/${slug}`)) permanentRedirect(`/${slug}`);
+    if (pathLocale && slug && await LocaleAlternateLinks.isDefaultLocaleOnly(`/${slug}`)) throw new DocumentRedirect(`/${slug}`, true);
     await timing.measure('session', AccountRouteGuard.enforce(`/${slug}`, request.pathname));
     // One language for the whole document, the one its address names: `<html lang>`, the theme's render
     // and the translations must be the locale the content was resolved in.
@@ -76,7 +76,7 @@ export class StorefrontDocumentRenderer {
       const canonicalTarget = CanonicalPathRedirect.resolveTarget({
         canonicalPath: resolution.canonicalPath || await HomePageResolver.homeCanonicalPath(resolution.doc, resolution.type, locale, LocalizationUtils.normalizeLocaleCode(QueryParamUtils.readSearchValue(request.searchParams, 'fallback_locale'))), requestSlug: slug, pathLocale, strategy: routingConfig.strategy, searchParams: request.searchParams,
       });
-      if (canonicalTarget) permanentRedirect(canonicalTarget);
+      if (canonicalTarget) throw new DocumentRedirect(canonicalTarget, true);
       return StorefrontDocumentRenderer.document({
         content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${slug}`, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', contentPreview: resolution.preview === true,
         pageKind: StorefrontPageKind.CONTENT, locale, acceptEncoding: request.acceptEncoding,
@@ -86,8 +86,8 @@ export class StorefrontDocumentRenderer {
     // A rule saying the page is gone for good: the not-found page, answered 410 so crawlers drop it.
     if (redirectRule?.gone) return StorefrontDocumentRenderer.notFoundDocument(request, locale, timing, 410);
     if (redirectRule) {
-      if (redirectRule.permanent) permanentRedirect(redirectRule.target);
-      redirect(redirectRule.target);
+      if (redirectRule.permanent) throw new DocumentRedirect(redirectRule.target, true);
+      throw new DocumentRedirect(redirectRule.target, false);
     }
     // A sign-in or account path the site has no page for: the framework's own page, in the theme's layout.
     if (frameworkPage) {

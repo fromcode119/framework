@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@fromcode119/core": "*",
+    "@fromcode119/document-plan": "*",
     "@fromcode119/react": "*",
     "@fromcode119/sdk": "*",
     "@types/node": "^22.10.1",

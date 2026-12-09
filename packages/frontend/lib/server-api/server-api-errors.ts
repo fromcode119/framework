@@ -1,7 +1,6 @@
 import { ServerApiInflight } from '@/lib/server-api/server-api-inflight';
 import { SystemConstants, ApiVersionUtils, CookieConstants } from '@fromcode119/core/client';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
-import { cookies, headers } from 'next/headers';
 import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
 
 /**
