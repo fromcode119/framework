@@ -160,7 +160,8 @@ export class StackPlan {
     // The storefront as production runs it keeps the image's own command: the launcher that holds the spawner.
     const built = app === 'frontend' && this.request.builtStorefront === true;
     const source = built ? null : StackSourceApps.of(this.request.framework).app(app);
-    const mounts = source ? [...source.volumes, ...this.extensionMounts()] : this.appMounts(app);
+    // Built as production runs it, the launcher and the spawner it forks are the worktree's own compiled core.
+    const mounts = source ? [...source.volumes, ...this.extensionMounts()] : [...(built ? this.packages.mounts() : []), ...this.appMounts(app)];
     if (!mounts.length) return [];
 
     const lines = [`  ${app}:`];

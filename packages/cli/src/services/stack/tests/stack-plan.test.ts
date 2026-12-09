@@ -32,7 +32,9 @@ describe('StackPlan', () => {
     fs.mkdirSync(path.join(framework, 'app'));
     fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', '    environment:', '      - NODE_ENV=development', '    volumes:', '      - ./app:/srv/app', ''].join('\n'));
     expect(new StackPlan(request).overlay()).toContain('command: ["npm","run","dev"]');
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
     const overlay = new StackPlan({ ...request, builtStorefront: true }).overlay();
+    expect(overlay).toMatch(/frontend:[\s\S]*modules\/core\/dist:\/srv\/modules\/core\/dist/);
     expect(overlay).not.toContain('"npm","run","dev"');
     expect(overlay).not.toContain('NODE_ENV=development');
   });
