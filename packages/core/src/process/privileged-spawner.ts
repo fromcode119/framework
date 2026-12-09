@@ -17,6 +17,8 @@ import { MessagePortEvent } from '@core/process/enums/message-port-event.enum';
 import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
 import { SpawnerMessage } from '@core/process/enums/spawner-message.enum';
 import { GuestEnvironment } from '@core/process/guest-environment';
+import { SpawnerTrust } from '@core/process/spawner-trust';
+import { ProjectPaths } from '@core/config/paths';
 
 /**
  * The one process that keeps root after the app gives it up — and does exactly three things with it:
@@ -41,6 +43,8 @@ export class PrivilegedSpawner {
     private readonly exitWithApp = true,
     /** Shared by every connection in `extension-host`, so one api can take over another's processes. */
     private readonly guests: SpawnerGuests<PrivilegedSpawner> = PrivilegedSpawner.newGuests(0),
+    /** What an order may name; by default the project's own plugin data directories, and programs starting inside the project. */
+    private readonly trust: SpawnerTrust = new SpawnerTrust([ProjectPaths.getPluginDataRoot()], [ProjectPaths.getProjectRoot(), runtimeDir]),
   ) {
     this.channel = new PluginChannel(port);
     this.channel.serve((type, payload) => this.handle(type, payload));
@@ -66,6 +70,9 @@ export class PrivilegedSpawner {
    * 0710: the mirror image for the guest's own server. Writable dirs become the guest's, 0700.
    */
   private prepare(args: { id: string; identity: IGuestIdentity; appUid: number; appGid: number; writableDirs: string[] }): ISpawnerPrepared {
+    this.trust.app(args.appUid, args.appGid);
+    this.trust.identity(args.identity, args.appUid, args.appGid);
+    const writable = args.writableDirs.map((dir) => this.trust.writableDir(dir));
     const warnings: string[] = [];
     PrivilegedSpawner.restrictSharedDirs(args.appGid);
     const base = path.join(this.runtimeDir, PrivilegedSpawner.safeId(args.id));
@@ -77,7 +84,7 @@ export class PrivilegedSpawner {
     PrivilegedSpawner.own(guestDir, args.identity.uid, args.appGid, 0o710, warnings);
     // The guest's own temp directory (TMPDIR): inside the guest dir, so it is measured with the rest of what it owns.
     PrivilegedSpawner.own(path.join(guestDir, 'tmp'), args.identity.uid, args.identity.gid, 0o700, warnings);
-    for (const dir of args.writableDirs) PrivilegedSpawner.own(dir, args.identity.uid, args.identity.gid, 0o700, warnings);
+    for (const dir of writable) PrivilegedSpawner.own(dir, args.identity.uid, args.identity.gid, 0o700, warnings);
     return { hostDir, guestDir, warnings };
   }
 
@@ -142,8 +149,12 @@ export class PrivilegedSpawner {
 
   private spawn(args: (IGuestProcessSpec & { hostSocket: string }) | INativeGuestSpec): { pid: number } {
     const id = PrivilegedSpawner.safeId(args.id);
-    if (!PrivilegedSpawner.sharedRestricted) throw new Error('spawner: the shared temp dirs are not restricted yet; prepare comes before spawn');
     if (!args.identity) throw new Error(`spawner: guest "${id}" has no identity`);
+    // The app's ids are not known here; what must hold regardless is that the guest is in the guest range and own group.
+    this.trust.identity(args.identity, 0, 0);
+    const cwd = this.trust.cwd(args.cwd);
+    const writableDirs = args.writableDirs.map((dir) => this.trust.writableDir(dir));
+    if (!PrivilegedSpawner.sharedRestricted) throw new Error('spawner: the shared temp dirs are not restricted yet; prepare comes before spawn');
     // A replaced guest (restart, reload): its predecessor may still be exiting. Kill it and forget it
     // now — its exit notification carries ITS pid, so the host will not mistake it for the new one.
     const previous = this.guests.child(id);
@@ -156,7 +167,7 @@ export class PrivilegedSpawner {
       ? GuestLaunchCommand.build(PrivilegedSpawner.nativeProgram(args.executable), args.args, args.resourceLimits)
       : GuestLaunchCommand.build(process.execPath, [...args.execArgv, args.entryPath, ...args.args, '--fc-host-socket', args.hostSocket], args.resourceLimits);
     const child = spawn(launch.command, launch.args, {
-      cwd: args.cwd,
+      cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
       env: GuestEnvironment.build(process.env, path.join(this.runtimeDir, id, 'guest', 'tmp')),
       uid: args.identity.uid,
@@ -174,7 +185,7 @@ export class PrivilegedSpawner {
     // Its share of the machine, counted over every process running as its user; past it, all of them stop.
     let stoppedFor: string | null = null;
     const unwatch = args.resourceLimits
-      ? this.watchdog.watch({ pid: child.pid, uid: args.identity.uid, dirs: [...args.writableDirs, path.join(this.runtimeDir, id, 'guest')] }, args.resourceLimits, (reason) => {
+      ? this.watchdog.watch({ pid: child.pid, uid: args.identity.uid, dirs: [...writableDirs, path.join(this.runtimeDir, id, 'guest')] }, args.resourceLimits, (reason) => {
         stoppedFor = reason;
         tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `[resource limit] this plugin ${reason} — stopping it` });
         PrivilegedSpawner.killUser(args.identity!.uid);
