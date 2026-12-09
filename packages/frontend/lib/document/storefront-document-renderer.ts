@@ -1,32 +1,20 @@
 import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { NextResponse } from 'next/server';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
-import { LocaleUrlStrategy, LocalizationUtils, SystemConstants } from '@fromcode119/core/client';
+import { LocaleUrlStrategy, LocalizationUtils } from '@fromcode119/core/client';
 import { HomePageResolver } from '@/app/home-page-resolver';
 import { QueryParamUtils } from '@/lib/query-param-utils';
 import { AccountRouteGuard } from '@/lib/account-route-guard';
 import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
 import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 import { DocumentCompression } from '@/lib/document/document-compression';
+import { StorefrontDocumentPlan } from '@/lib/document/storefront-document-plan';
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
-import { DocumentMarkupRenderer } from '@/lib/document/document-markup-renderer';
-import { DocumentView } from '@/lib/document/document-view';
-import { FrontendLayoutStylesheets } from '@/lib/document/frontend-layout-stylesheets';
-import { FrontendRuntimeAssetManifest } from '@/lib/document/frontend-runtime-asset-manifest';
 import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { FrameworkSitePage } from '@/lib/document/framework-site-page';
-import { DocumentContactProtection } from '@/lib/contact/document-contact-protection';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
-import { FrontendTranslationsCache } from '@/lib/frontend-translations-cache';
-import { PluginInjectionRenderer } from '@/lib/plugin-injection-renderer';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { RouteSegmentUtils } from '@/lib/route-segment-utils';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { PageDocPrefetchRequestCache } from '@/lib/theme/page-doc-prefetch-request-cache';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 
@@ -160,93 +148,17 @@ export class StorefrontDocumentRenderer {
     });
   }
 
-  /**
-   * The translations the document carries. Every active plugin's dictionary was ~480 KB of the HTML
-   * on a shop site — more than the page itself — so a server-rendered page inlines only the key
-   * paths its render read; hydration needs exactly those, and the provider loads the rest once
-   * mounted. Without a server render the browser paints from scratch, so it gets the whole set.
-   */
-  private static inlineTranslations(all: Record<string, unknown>, paths: string[] | undefined): { translations: Record<string, unknown>; translationsComplete: boolean } {
-    if (!paths) return { translations: all, translationsComplete: true };
-    const translations: Record<string, unknown> = {};
-    const taken: string[] = [];
-    // Sorted, so a subtree comes before the keys inside it and those keys are skipped — writing into
-    // a subtree copied by reference would edit the cached dictionary.
-    for (const path of [...paths].sort()) {
-      if (taken.some((prefix) => path.startsWith(`${prefix}.`))) continue;
-      const parts = path.split('.');
-      let source: unknown = all;
-      for (const part of parts) source = source && typeof source === 'object' ? (source as Record<string, unknown>)[part] : undefined;
-      if (source === undefined) continue;
-      let target = translations;
-      for (const part of parts.slice(0, -1)) target = (target[part] ??= {}) as Record<string, unknown>;
-      target[parts[parts.length - 1]] = source;
-      taken.push(path);
-    }
-    return { translations, translationsComplete: false };
-  }
-
   private static async document(args: {
     content: unknown; resolutionType: string | undefined; resolutionPlugin?: string; url: string; requestPath: string; requestOrigin: string; requestSearch: string; layoutName: string; pageKind: StorefrontPageKind; locale: string;
     status?: number; notFoundPath?: string; acceptEncoding?: string; contentPreview?: boolean;
   }, timing: DocumentRenderTiming): Promise<Response> {
-    const content = (args.content as Record<string, unknown> | null) || null;
     const { locale } = args;
-    const [page, site, schema, markup, theme, headInjections, bodyStartInjections, frontend, translations, pageDocPrefetch] = await Promise.all([
-      // The robots directive is the FRAMEWORK's last word, applied after whichever plugin built the
-      // head. A 404 is never indexable, and neither is a site that has not been published — that is
-      // a fact about the site, not about its content, so no plugin gets to contradict it and it
-      // holds even when the plugin that would normally set robots is inactive.
-      timing.measure('metadata', ResolvedContentMetadata.buildEnriched(content, args.resolutionType, args.url, locale)
-        .then(async (page) => (args.status === 404 || args.status === 410 || !(await SiteVisibilityVerdict.indexableOrUntenanted())
-          ? { ...page, robots: { index: false, follow: false }, alternates: page.alternates?.canonical ? { canonical: page.alternates.canonical } : undefined }
-          : page))),
-      timing.measure('site', ResolvedContentMetadata.buildSiteMetadata()),
-      timing.measure('schema', ResolvedContentMetadata.buildStructuredData(content, args.resolutionType, args.url)),
+    const [plan, markup] = await Promise.all([
+      StorefrontDocumentPlan.gather(args, timing),
       timing.measure('themeRender', ThemeServerRenderer.render({ content: args.content, locale, contentClassName: args.pageKind.contentClassName, contentStyle: args.pageKind.contentStyle, notFoundPath: args.notFoundPath, requestPath: args.requestPath, requestOrigin: args.requestOrigin, requestSearch: args.requestSearch, resolutionPlugin: args.resolutionPlugin, resolutionType: args.resolutionType, timing })),
-      timing.measure('themeHead', ThemeHeadModel.load(locale)),
-      timing.measure('headInjections', PluginInjectionRenderer.loadHeadElements()),
-      timing.measure('bodyInjections', PluginInjectionRenderer.loadBodyStartElements()),
-      timing.measure('frontendConfig', FrontendConfigCache.read()),
-      timing.measure('translations', FrontendTranslationsCache.read(locale)),
-      timing.measure('prefetch', PageDocPrefetchRequestCache.read(args.content, args.requestSearch, args.resolutionPlugin || '', args.resolutionType || '', locale)),
     ]);
-    const runtimeConfig = {
-      apiUrl: ServerApiPaths.buildPublicApiBaseUrl(),
-      // The plugins whose components this render actually MOUNTED: their registrations are needed
-      // BEFORE hydration, so the runtime loads them eagerly instead of on browser idle. Every other
-      // plugin still loads on idle — none is skipped, because a component a page shows only after an
-      // interaction (a checkout drawer's booking calendar) is never mounted by the server render.
-      usedPlugins: markup?.usedPlugins ?? [],
-      locale,
-      content,
-      layoutName: args.layoutName,
-      ssrRendersContentSlot: Boolean(markup?.rendersContentSlot),
-      pageKind: args.pageKind.value,
-      notFoundPath: args.notFoundPath || '',
-      frontend: frontend || {},
-      ...StorefrontDocumentRenderer.inlineTranslations(translations, markup?.translationPaths),
-    };
-    const preview = await SiteVisibilityVerdict.isPreview();
-    const nonProduction = await SiteVisibilityVerdict.isNonProduction();
-    const html = timing.measureSync('markup', () => DocumentMarkupRenderer.render(DocumentView.render, {
-      lang: locale, page, site, theme, markup, headInjections, bodyStartInjections, schema, pageDocPrefetch, runtimeConfig,
-      // The render already got this far, so the site is either published or this caller may preview
-      // it. Only the second case says so on screen.
-      preview,
-      contentPreview: args.contentPreview === true,
-      // The islands document said nothing about a non-production site while the root layout did.
-      nonProduction,
-      runtimeScriptPath: FrontendRuntimeAssetManifest.runtimeScriptPath(),
-      layoutInlineCss: FrontendLayoutStylesheets.inlineCss(),
-      status: args.status || 200,
-    }));
-    // The site's "Hide email addresses and phone numbers from harvesters" (Settings → Security). Only 'true'
-    // is on — the rule the admin's switch reads, so the storefront never protects what the admin shows off.
-    const publicSettings = ((frontend as Record<string, unknown> | null)?.publicSettings || {}) as Record<string, unknown>;
-    const protectContacts = String(publicSettings[SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION] ?? '').trim() === 'true';
-    const served = protectContacts ? DocumentContactProtection.protect(html) : html;
-    const encoded = timing.measureSync('compress', () => DocumentCompression.encode(`<!DOCTYPE html>${served}`, args.acceptEncoding));
+    const html = StorefrontDocumentPlan.assemble(plan, markup, timing);
+    const encoded = timing.measureSync('compress', () => DocumentCompression.encode(html, args.acceptEncoding));
     const headers = new Headers(DocumentCompression.headers(encoded.encoding));
     headers.set('Server-Timing', timing.header(SiteRevisionMemo.timingEntries()));
     return new NextResponse(encoded.body as unknown as BodyInit, { status: args.status || 200, headers });

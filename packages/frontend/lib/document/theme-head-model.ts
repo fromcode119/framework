@@ -33,6 +33,23 @@ export class ThemeHeadModel {
     readonly lcpPreload: ILcpImagePreload | null,
   ) {}
 
+  /** The model as plain data (what a document plan carries) and back; both ends build the same getters from it. */
+  toData(): Record<string, unknown> {
+    return {
+      slug: this.slug, apiUrl: this.apiUrl, cssVariables: this.cssVariables, inlinedCss: this.inlinedCss, fallbackCssHrefs: this.fallbackCssHrefs,
+      headLinks: this.headLinks.map((link) => link.toData()), inlinedBootScript: this.inlinedBootScript, externalStylesheets: this.externalStylesheets,
+      versionedEntryUrl: this.versionedEntryUrl, modulePreloadUrls: this.modulePreloadUrls, prefetchData: this.prefetchData, lcpPreload: this.lcpPreload,
+    };
+  }
+
+  static fromData(data: Record<string, any>): ThemeHeadModel {
+    return new ThemeHeadModel(
+      data.slug, data.apiUrl, data.cssVariables, data.inlinedCss, data.fallbackCssHrefs,
+      data.headLinks.map((link: Record<string, string>) => ThemeHeadLink.fromData(link)), data.inlinedBootScript, data.externalStylesheets,
+      data.versionedEntryUrl, data.modulePreloadUrls, data.prefetchData, data.lcpPreload,
+    );
+  }
+
   /** Head links declared as `preload` (issued as hints, not elements, by the App Router head). */
   get preloadLinks(): ThemeHeadLink[] {
     return this.headLinks.filter((link) => link.isPreload);

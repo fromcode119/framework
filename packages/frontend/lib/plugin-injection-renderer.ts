@@ -3,22 +3,36 @@ import React from 'react';
 import { ReactElement } from 'react';
 
 import { FrontendConfigCache } from '@/lib/frontend-config-cache';
+import { IInjectionDescriptor } from '@/lib/interfaces/injection-descriptor.interface';
 
 export class PluginInjectionRenderer {
   static async loadHeadElements(): Promise<ReactElement[]> {
-    const injections = await PluginInjectionRenderer.readRenderableInjections();
-    return injections
-      .filter((injection) => PluginInjectionRenderer.resolveTarget(injection) === InjectionTarget.HEAD)
-      .map((injection, index) => PluginInjectionRenderer.renderInjection(injection, index))
-      .filter((element): element is ReactElement => element !== null);
+    return PluginInjectionRenderer.elementsOf(await PluginInjectionRenderer.loadHeadDescriptors());
   }
 
   static async loadBodyStartElements(): Promise<ReactElement[]> {
+    return PluginInjectionRenderer.elementsOf(await PluginInjectionRenderer.loadBodyStartDescriptors());
+  }
+
+  /** The head injections as plain data: what a plan carries to whoever renders the document. */
+  static async loadHeadDescriptors(): Promise<IInjectionDescriptor[]> {
+    return PluginInjectionRenderer.descriptorsFor(InjectionTarget.HEAD);
+  }
+
+  static async loadBodyStartDescriptors(): Promise<IInjectionDescriptor[]> {
+    return PluginInjectionRenderer.descriptorsFor(InjectionTarget.BODY_START);
+  }
+
+  /** The elements for descriptors: the one place a descriptor becomes React. */
+  static elementsOf(descriptors: IInjectionDescriptor[]): ReactElement[] {
+    return descriptors.map((descriptor, index) => PluginInjectionRenderer.renderInjection(descriptor, index)).filter((element): element is ReactElement => element !== null);
+  }
+
+  private static async descriptorsFor(target: InjectionTarget): Promise<IInjectionDescriptor[]> {
     const injections = await PluginInjectionRenderer.readRenderableInjections();
     return injections
-      .filter((injection) => PluginInjectionRenderer.resolveTarget(injection) === InjectionTarget.BODY_START)
-      .map((injection, index) => PluginInjectionRenderer.renderInjection(injection, index))
-      .filter((element): element is ReactElement => element !== null);
+      .filter((injection) => PluginInjectionRenderer.resolveTarget(injection) === target)
+      .map((injection) => ({ tag: String(injection?.tag || ''), props: (injection?.props && typeof injection.props === 'object' && !Array.isArray(injection.props) ? injection.props : {}) as Record<string, unknown>, content: String(injection?.content || '') }));
   }
 
   private static async readRenderableInjections(): Promise<Array<Record<string, unknown>>> {
@@ -44,7 +58,7 @@ export class PluginInjectionRenderer {
   }
 
   private static renderInjection(
-    injection: Record<string, unknown>,
+    injection: IInjectionDescriptor | Record<string, unknown>,
     index: number,
   ): ReactElement | null {
     const tag = String(injection?.tag || '').trim().toLowerCase();
