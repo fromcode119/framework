@@ -6,6 +6,8 @@
 
 #[allow(dead_code)]
 mod compression;
+#[allow(dead_code)]
+mod plan;
 mod proxy;
 mod rules;
 #[cfg(target_os = "linux")]
