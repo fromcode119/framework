@@ -1,5 +1,5 @@
+import { PublicRouteProxy } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PublicRouteProxy } from '@/lib/public-route-proxy';
 // Route files export only the class; bind the statics locally.
 import { PublicFileRoute } from '@/app/fc-public-route/[...file]/route';
 import { SitemapRoute } from '@/app/sitemap.xml/route';

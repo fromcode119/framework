@@ -1,5 +1,5 @@
+import { SiteVisibilityProxyGuard } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SiteVisibilityProxyGuard } from '@/lib/document/site-visibility-proxy-guard';
 
 /**
  * The guard memoises per host. These tests use a distinct host each, rather than reaching into the

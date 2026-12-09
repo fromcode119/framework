@@ -20,6 +20,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "@fromcode119/core": "*"
+    "@fromcode119/core": "*",
+    "@fromcode119/react-class-components": "*"
   }
 }

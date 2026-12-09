@@ -1,4 +1,7 @@
-import { PublicRouteProxy } from '@/lib/public-route-proxy';
+import { unstable_noStore as noStore } from 'next/cache';
+import { PublicRouteProxy } from '@fromcode119/document-plan';
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
 
 /**
  * Serves a file under `/.well-known/` that a plugin declares in `ui.publicRoutes` with the path
