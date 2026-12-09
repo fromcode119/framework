@@ -8,6 +8,7 @@
 mod compression;
 mod proxy;
 mod rules;
+#[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod spawner;
 mod static_files;
