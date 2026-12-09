@@ -12,8 +12,14 @@ export interface INativeGuestSpec {
   id: string;
   /** Absolute path of the program. */
   executable: string;
-  /** Its arguments. `{socketDir}` in any of them becomes the guest's socket directory. */
+  /** Its arguments. `{socketDir}` becomes the guest's socket directory, `{hostDir}` the directory its `files` are copied into. */
   args: string[];
+  /**
+   * Files the guest reads, copied into `{hostDir}` before it starts: a directory only this guest's group can enter,
+   * so another guest cannot read them. Never a path in a place every user can reach (`/tmp`): a guest that can guess a
+   * path reads any world-readable file there, another site's program with it.
+   */
+  files?: { from: string; name: string }[];
   cwd: string;
   identity: IGuestIdentity | null;
   writableDirs: string[];

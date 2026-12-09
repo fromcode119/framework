@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
 import { IGuestProcessHandle } from '@fromcode119/core/process';
@@ -56,14 +56,17 @@ export class ProgramRenderHost {
       executable: path.join(this.frontendDir, TemplateRenderHost.PROGRAM),
       args: [
         // No templates: only the program is served.
-        'serve', path.join(path.dirname(program), 'no-templates'),
-        '--program', program,
+        'serve', '{hostDir}/no-templates',
+        '--program', `{hostDir}/${path.basename(program)}`,
         '--listen', `unix:{socketDir}/${ProgramRenderHost.SOCKET}`,
         // The renderer runs as its own user and the app connects as another: the socket must take a
         // connection from any user who can reach it, and only the app can enter its directory (0710).
         '--socket-mode', ProgramRenderHost.SOCKET_MODE,
         '--timeout', String(Math.max(1, this.settings.timeoutMs / 1000)),
       ],
+      // The program, its index and its data, copied into this guest's own directory: only its group can enter it, so another
+      // site's guest cannot read them (a world-readable path in /tmp would be readable by every guest that guessed it).
+      files: readdirSync(path.dirname(program)).filter((name) => name === path.basename(program) || name.startsWith(`${path.basename(program)}.`) || name === 'program.data').map((name) => ({ from: path.join(path.dirname(program), name), name })),
       cwd: this.frontendDir,
       identity: { uid, gid: uid },
       writableDirs: [],

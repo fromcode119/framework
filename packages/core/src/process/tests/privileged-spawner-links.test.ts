@@ -47,7 +47,7 @@ describe('PrivilegedSpawner directories', () => {
     expect(warnings).toEqual([]);
   });
 
-  it('makes the shared places root:app-group 1771 and ignores a missing one', () => {
+  it('makes the shared places root:app-group 1770 and ignores a missing one', () => {
     if (process.getuid?.() !== 0) return;
     const base = temp();
     const shared = path.join(base, 'shared');
@@ -57,7 +57,7 @@ describe('PrivilegedSpawner directories', () => {
     fs.mkdirSync(victim, { mode: 0o755 });
     fs.symlinkSync(victim, path.join(base, 'link'));
     PrivilegedSpawner.restrictSharedDirs(1000, [shared, path.join(base, 'absent')]);
-    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1771);
+    expect(fs.statSync(shared).mode & 0o7777).toBe(0o1770);
     expect(fs.statSync(shared).gid).toBe(1000);
     expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
   });
@@ -76,10 +76,10 @@ describe('PrivilegedSpawner directories', () => {
     const app = spawnSync('/bin/sh', ['-c', `mkdir ${shared}/fromcode-native-1000 && echo x > ${shared}/app-file`], { uid: 1000, gid: 1000 });
     expect(app.status).toBe(0);
     expect(fs.existsSync(path.join(shared, 'fromcode-native-1000'))).toBe(true);
-    // A native guest reads the program the app wrote for it under there, by its path, but cannot list the place.
+    // A guest cannot read a world-readable file below it by guessing the path (another site's program), nor list the place.
     const program = path.join(shared, 'fromcode-native-1000', 'program.json');
     spawnSync('/bin/sh', ['-c', `chmod 711 ${shared}/fromcode-native-1000 && echo '{}' > ${program} && chmod 644 ${program}`], { uid: 1000, gid: 1000 });
-    expect(spawnSync('/bin/cat', [program], { uid: 20511, gid: 20511 }).status).toBe(0);
+    expect(spawnSync('/bin/cat', [program], { uid: 20511, gid: 20511 }).status).not.toBe(0);
     expect(spawnSync('/bin/ls', [shared], { uid: 20511, gid: 20511 }).status).not.toBe(0);
   });
 

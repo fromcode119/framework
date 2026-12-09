@@ -212,11 +212,12 @@ export class PrivilegedSpawner {
   }
 
   /**
-   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become root:<app group> 1771: the
+   * The places any user may write (`/tmp`, `/var/tmp`, `/run/lock`, `/dev/shm`) become root:<app group> 1770: the
    * app (its own group) keeps writing there — its caches, the native renderer's directory, the translator — and a
    * guest, whose gid is its own and whose supplementary groups are dropped, can neither create a file nor list what
-   * the others keep. It may still pass through to a path it is given (the execute bit for others): a native guest
-   * reads its program from a directory the app made under `/tmp`, so without it every native site fails to start. Guests are pointed at a temp dir of their own (`TMPDIR`). Done as root on the descriptor, so a
+   * the others keep, and it cannot pass through to a path it guesses: with the execute bit for others, any guest
+   * could open any world-readable file below them, another site's program with it. What a guest must read is copied
+   * into its own directory instead (`INativeGuestSpec.files`). Guests are pointed at a temp dir of their own (`TMPDIR`). Done as root on the descriptor, so a
    * link is never followed, before any guest starts: `spawn` refuses until it was.
    */
   static restrictSharedDirs(appGid: number, dirs: string[] = GuestDiskUsage.SHARED_DIRS): void {
@@ -232,11 +233,11 @@ export class PrivilegedSpawner {
         continue;
       }
       try {
-        // Separately, and the end state is read back: it must be exactly root:<app group> 1771.
+        // Separately, and the end state is read back: it must be exactly root:<app group> 1770.
         try { fs.fchownSync(fd, 0, appGid); } catch { /* checked below */ }
-        try { fs.fchmodSync(fd, 0o1771); } catch { /* checked below */ }
+        try { fs.fchmodSync(fd, 0o1770); } catch { /* checked below */ }
         const stat = fs.fstatSync(fd);
-        if (stat.uid !== 0 || stat.gid !== appGid || (stat.mode & 0o7777) !== 0o1771) failures.push(`${dir} (owner ${stat.uid}:${stat.gid}, mode ${(stat.mode & 0o7777).toString(8)})`);
+        if (stat.uid !== 0 || stat.gid !== appGid || (stat.mode & 0o7777) !== 0o1770) failures.push(`${dir} (owner ${stat.uid}:${stat.gid}, mode ${(stat.mode & 0o7777).toString(8)})`);
       } finally {
         fs.closeSync(fd);
       }
