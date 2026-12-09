@@ -4,7 +4,7 @@
 
 ## Purpose
 
-The host-neutral part of deciding a storefront document: the visitor's request as a small interface (`IRequestContext`), the `DocumentRedirect` / `DocumentNotFound` signals a host turns into its own answer, and the per-request memo (`RequestScope`). The storefront (Next) and the api each supply their own request reader; nothing here imports a web framework, a UI library or an extension.
+The host-neutral part of deciding a storefront document: the visitor's request as a small interface (`IRequestContext`), the `DocumentRedirect` / `DocumentNotFound` signals a host turns into its own answer, the per-request memo (`RequestScope`), and the server api seam — `ServerApi` reads the api through an `IApiTransport` (HTTP today, an in-process dispatch next) and the visitor through the request context, both supplied by the host via `ServerApiHost.configure`. Nothing here imports a web framework, a UI library or an extension.
 
 ## Workspace Commands
 

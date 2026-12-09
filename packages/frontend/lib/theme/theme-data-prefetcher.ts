@@ -1,7 +1,6 @@
-import { ResponseDrain } from '@/lib/server-api/response-drain';
-import { ApiVersionUtils, RuntimeConstants } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ResponseDrain, ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { ApiVersionUtils, RuntimeConstants } from '@fromcode119/core/client';
 import { ThemePrefetchApiEntry } from '@/lib/theme/theme-prefetch-api-entry';
 import { ILcpImagePreload } from '@/lib/theme/interfaces/lcp-image-preload.interface';
 

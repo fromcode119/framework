@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AccountRouteGuard } from '@/lib/account-route-guard';
+import { ServerFetchOutcome } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
 
 /**
  * Guards the hole this class was written to close: `/account/email-preferences` (and every other

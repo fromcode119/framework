@@ -1,5 +1,5 @@
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 import { ThemeRenderHost } from '@/lib/ssr/host/theme-render-host';
 import { ThemeRenderHostPool } from '@/lib/ssr/host/theme-render-host-pool';
 import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';

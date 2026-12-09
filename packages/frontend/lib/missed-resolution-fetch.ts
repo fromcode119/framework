@@ -1,6 +1,6 @@
 import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 import { NextRequestContext } from '@/lib/next-request-context';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 
 /**

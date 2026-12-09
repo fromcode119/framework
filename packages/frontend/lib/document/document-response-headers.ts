@@ -1,5 +1,5 @@
 import { FrontendConfigCache } from '@/lib/frontend-config-cache';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 
 /**

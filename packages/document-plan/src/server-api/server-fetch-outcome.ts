@@ -1,4 +1,4 @@
-import { ServerApiUnreachableError } from '@/lib/server-api-unreachable-error';
+import { ServerApiUnreachableError } from './server-api-unreachable-error';
 
 /**
  * The result of a server-side API fetch, keeping two states that used to collapse into a bare

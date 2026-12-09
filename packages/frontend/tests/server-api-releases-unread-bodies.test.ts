@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
 
 /**
  * A response the fallback loop moves past is never read. Unread, its body keeps the connection to

@@ -1,5 +1,5 @@
 import { ApiVersionUtils, LocalizationUtils, RuntimeConstants } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 import { PluginPagePrefetcher } from '@/lib/theme/plugin-page-prefetcher';

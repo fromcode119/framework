@@ -1,4 +1,16 @@
 export * from './interfaces/request-context.interface';
+export * from './interfaces/api-transport.interface';
+export * from './interfaces/server-api-host-options.interface';
 export { DocumentRedirect } from './document-redirect';
 export { DocumentNotFound } from './document-not-found';
 export { RequestScope } from './request-scope';
+export { ResponseDrain } from './server-api/response-drain';
+export { ServerApiConfig } from './server-api/server-api-config';
+export { ServerApiInflight } from './server-api/server-api-inflight';
+export { ServerApiErrors } from './server-api/server-api-errors';
+export { ServerApiPaths } from './server-api/server-api-paths';
+export { ServerFetchOutcome } from './server-api/server-fetch-outcome';
+export { ServerApiUnreachableError } from './server-api/server-api-unreachable-error';
+export { ServerApiHost } from './server-api/server-api-host';
+export { HttpApiTransport } from './server-api/http-api-transport';
+export { ServerApi } from './server-api/server-api';

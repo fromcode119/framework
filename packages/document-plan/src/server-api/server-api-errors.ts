@@ -1,15 +1,13 @@
-import { ServerApiInflight } from '@/lib/server-api/server-api-inflight';
-import { SystemConstants, ApiVersionUtils, CookieConstants } from '@fromcode119/core/client';
-import { ApplicationUrlUtils } from '@fromcode119/core/client';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
+import { ServerApiInflight } from './server-api-inflight';
+import { ServerApiHost } from './server-api-host';
 
 /**
- * Classifying what went wrong with a server fetch — an abort, an unavailable upstream, or Next's own
+ * Classifying what went wrong with a server fetch — an abort, an unavailable upstream, or the host's own
  * control-flow signals, which must be rethrown rather than swallowed.
  *
- * Split out of ServerApiUtils (431 lines) 2026-09-09.
+ * Split out of ServerApi (431 lines) 2026-09-09.
  */
-import { ServerApiConfig } from '@/lib/server-api/server-api-config';
+import { ServerApiConfig } from './server-api-config';
 
 export class ServerApiErrors {
 
@@ -22,13 +20,6 @@ export class ServerApiErrors {
   }
 
 
-  /**
-   * Next signals control flow by THROWING out of `fetch` — `DynamicServerError`
-   * (`digest: 'DYNAMIC_SERVER_USAGE'`) during a static prerender, and the `NEXT_*` digests used by
-   * `redirect()` / `notFound()`. Those are not transport failures and must reach Next untouched:
-   * swallowing the bailout is what let build-time prerenders capture an empty config, and wrapping
-   * it fails the build outright. Re-thrown before any outcome is built.
-   */
   /**
    * Statuses that mean "the API could not serve this request", NOT "there is no such document".
    * A 429 or a 5xx says nothing about whether the page exists, so it must never be rendered as a
@@ -46,11 +37,9 @@ export class ServerApiErrors {
   }
 
 
+  /** Rethrows what the host says is control flow; every other error is a transport failure and returns. */
   static rethrowIfControlFlowSignal(error: unknown): void {
-    if (!error || typeof error !== 'object') return;
-    const digest = (error as { digest?: unknown }).digest;
-    if (typeof digest !== 'string') return;
-    if (digest === 'DYNAMIC_SERVER_USAGE' || digest.startsWith('NEXT_')) throw error;
+    if (ServerApiHost.isControlFlow(error)) throw error;
   }
 
 

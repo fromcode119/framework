@@ -1,10 +1,10 @@
 import { LocalizationUtils } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths } from '@fromcode119/document-plan';
+import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { FrontendPublicSettings } from '@/lib/frontend-public-settings';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { QueryParamUtils } from '@/lib/query-param-utils';
 import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
 import { IHomeTargetResolution } from '@/app/interfaces/home-target-resolution.interface';

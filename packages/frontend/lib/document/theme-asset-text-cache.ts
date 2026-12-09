@@ -1,4 +1,4 @@
-import { ResponseDrain } from '@/lib/server-api/response-drain';
+import { ResponseDrain } from '@fromcode119/document-plan';
 
 /**
  * The text of a theme's own built files (`ui.css`, the head boot script) that the document inlines.

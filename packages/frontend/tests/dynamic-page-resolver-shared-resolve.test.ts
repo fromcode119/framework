@@ -6,7 +6,7 @@ vi.mock('@/lib/frontend-config-cache', () => ({ FrontendConfigCache: { read: asy
 const { DynamicPageResolver } = await import('@/lib/dynamic-page-resolver');
 const { LocaleUrlStrategy } = await import('@fromcode119/core/client');
 const { ServerApiUtils } = await import('@/lib/server-api/server-api');
-const { ServerFetchOutcome } = await import('@/lib/server-fetch-outcome');
+const { ServerFetchOutcome } = await import('@fromcode119/document-plan');
 const { RequestScope } = await import('@/lib/request-scope');
 const { SiteRevisionMemo } = await import('@/lib/site-revision-memo');
 
