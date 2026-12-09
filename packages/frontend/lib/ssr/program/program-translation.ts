@@ -190,7 +190,7 @@ export class ProgramTranslation {
         if (!translated) {
           console.warn(`[frontend] native program for ${signature} not translated (exit ${code}): ${text.slice(-2000)}`);
           ProgramNativeReport.translationFailed(generation.token, ProgramTranslation.lastLine(text) || `exit ${code}`);
-          resolve(code ?? ProgramTranslation.NOT_RUN);
+          resolve(code || ProgramTranslation.NOT_RUN);
           return;
         }
         const problems = ProgramProblems.parse(printed.join(''));
