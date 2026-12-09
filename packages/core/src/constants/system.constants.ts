@@ -33,15 +33,16 @@ export class SystemConstants {
   static readonly SSR_GENERATION_CAP_DEFAULT = 4;
 
   /**
-   * The values of `META_KEY.SSR_RENDERER`. NODE renders every page in a Node world, as always. COMPARE
-   * does the same and, beside it, renders the page with the native renderer and logs whether the two are
+   * The values of `META_KEY.SSR_RENDERER`. NATIVE serves the native renderer's page and falls back to the
+   * Node world whenever it is not ready or fails. NODE renders every page in a Node world. COMPARE does the
+   * same as NODE and, beside it, renders the page with the native renderer and logs whether the two are
    * identical, so a site can be checked on its real traffic without a visitor seeing the native output.
-   * NATIVE serves the native renderer's page and falls back to the Node world whenever it is not ready
-   * or fails. The default is NODE, the seed's value.
+   * A site with no value of its own (or one nobody recognises) uses `SSR_RENDERER_DEFAULT`, the seed's value.
    */
   static readonly SSR_RENDERER_NODE = 'node';
   static readonly SSR_RENDERER_COMPARE = 'compare';
   static readonly SSR_RENDERER_NATIVE = 'native';
+  static readonly SSR_RENDERER_DEFAULT = SystemConstants.SSR_RENDERER_NATIVE;
 
   /**
    * Plugin isolation (T5): the platform defaults the Infrastructure page shows as placeholders. An

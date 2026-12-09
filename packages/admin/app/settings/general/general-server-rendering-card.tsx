@@ -15,7 +15,7 @@ import { NativeRendererView } from '@/app/settings/general/interfaces/native-ren
 
 /**
  * Which renderer draws this site's pages on the server (`ssr_renderer`). A site with no value of its own
- * renders with Node, the setting's declared default, and the control says so by showing it.
+ * renders natively (Node only as the fallback), the setting's declared default, and the control says so by showing it.
  *
  * Under it, what the storefront found when it tried the native renderer (lyite.js) on this site, read from the
  * storefront itself: whether lyite.js can run the site's theme and plugins — and if not, what it cannot run,
@@ -80,7 +80,7 @@ export class GeneralServerRenderingCard extends AdminComponent {
           description={AdminI18n.t('settings.general.serverRendererDescription')}
         >
           <Select
-            value={settings.ssr_renderer || SystemConstants.SSR_RENDERER_NODE}
+            value={settings.ssr_renderer || SystemConstants.SSR_RENDERER_DEFAULT}
             onChange={this.changeRenderer}
             options={[
               { value: SystemConstants.SSR_RENDERER_NODE, label: AdminI18n.t('settings.general.serverRendererNode') },

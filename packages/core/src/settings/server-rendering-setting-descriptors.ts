@@ -9,7 +9,7 @@ export class ServerRenderingSettingDescriptors {
   static readonly ALL = {
     [SystemConstants.META_KEY.SSR_RENDERER]: {
       scope: SettingScope.SITE, writable: true, exposed: true,
-      seed: { value: SystemConstants.SSR_RENDERER_NODE, description: "Which renderer draws this site's pages on the server: node, compare (node, checked against the native renderer) or native.", group: "General" },
+      seed: { value: SystemConstants.SSR_RENDERER_DEFAULT, description: "Which renderer draws this site's pages on the server: native (Node only as the fallback), node, or compare (node, checked against the native renderer).", group: "General" },
     },
   };
 }
