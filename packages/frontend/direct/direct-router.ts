@@ -74,7 +74,10 @@ export class DirectRouter {
     }
     if (read && (target === '/fc-document' || target.startsWith('/fc-document/'))) {
       const path = target.split('/').slice(2).filter(Boolean).map((part) => decodeURIComponent(part));
-      return StorefrontDocumentRoute.GET(request as unknown as Parameters<typeof StorefrontDocumentRoute.GET>[0], { params: Promise.resolve({ path: path.length ? path : undefined }) });
+      const context = { params: Promise.resolve({ path: path.length ? path : undefined }) };
+      // The native front asks for the plan as data (`x-fc-document-plan: 1`) instead of the finished document: same proxy rules, same resolution.
+      if (request.headers.get('x-fc-document-plan') === '1') return StorefrontDocumentRoute.PLAN(request as unknown as Parameters<typeof StorefrontDocumentRoute.PLAN>[0], context);
+      return StorefrontDocumentRoute.GET(request as unknown as Parameters<typeof StorefrontDocumentRoute.GET>[0], context);
     }
     if (read && DirectRouter.MACHINE_FILE.test(target)) {
       const file = target.split('/').filter(Boolean).map((part) => decodeURIComponent(part));

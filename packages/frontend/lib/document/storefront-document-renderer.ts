@@ -62,7 +62,7 @@ export class StorefrontDocumentRenderer {
       return StorefrontDocumentRenderer.document({
         content: home.content, resolutionType: home.resolution?.type, resolutionPlugin: home.resolution?.plugin, url: '/', requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: home.forcedLayout || '', contentPreview: home.resolution?.preview === true,
         pageKind: StorefrontPageKind.HOME, locale, acceptEncoding: request.acceptEncoding,
-      }, timing);
+      }, timing, request.planOnly);
     }
 
     // A path the framework answers itself (sign-in, registration, the account) is no miss when no content
@@ -78,7 +78,7 @@ export class StorefrontDocumentRenderer {
       return StorefrontDocumentRenderer.document({
         content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${slug}`, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', contentPreview: resolution.preview === true,
         pageKind: StorefrontPageKind.CONTENT, locale, acceptEncoding: request.acceptEncoding,
-      }, timing);
+      }, timing, request.planOnly);
     }
     const redirectRule = await timing.measure('redirect', DynamicPageResolver.redirectAfterMiss(slug, resolution, !frameworkPage));
     // A rule saying the page is gone for good: the not-found page, answered 410 so crawlers drop it.
@@ -92,7 +92,7 @@ export class StorefrontDocumentRenderer {
       return StorefrontDocumentRenderer.document({
         content: frameworkPage, resolutionType: undefined, url: `/${slug}`, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '',
         pageKind: StorefrontPageKind.CONTENT, locale, acceptEncoding: request.acceptEncoding,
-      }, timing);
+      }, timing, request.planOnly);
     }
     return StorefrontDocumentRenderer.notFoundDocument(request, locale, timing);
   }
@@ -106,7 +106,7 @@ export class StorefrontDocumentRenderer {
     return StorefrontDocumentRenderer.document({
       content: null, resolutionType: undefined, url: request.pathname, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', pageKind: StorefrontPageKind.NOT_FOUND,
       locale, status, notFoundPath: request.pathname, acceptEncoding: request.acceptEncoding,
-    }, timing);
+    }, timing, request.planOnly);
   }
 
   private static stripPathLocale(raw: string[], strategy: LocaleUrlStrategy, enabledLocales: Set<string>): { pathLocale: string; segments: string[] } {
@@ -151,11 +151,20 @@ export class StorefrontDocumentRenderer {
   private static async document(args: {
     content: unknown; resolutionType: string | undefined; resolutionPlugin?: string; url: string; requestPath: string; requestOrigin: string; requestSearch: string; layoutName: string; pageKind: StorefrontPageKind; locale: string;
     status?: number; notFoundPath?: string; acceptEncoding?: string; contentPreview?: boolean;
-  }, timing: DocumentRenderTiming): Promise<Response> {
+  }, timing: DocumentRenderTiming, planOnly: boolean): Promise<Response> {
     const { locale } = args;
+    const themeRender = {
+      content: args.content, locale, contentClassName: args.pageKind.contentClassName, contentStyle: args.pageKind.contentStyle, notFoundPath: args.notFoundPath, requestPath: args.requestPath,
+      requestOrigin: args.requestOrigin, requestSearch: args.requestSearch, resolutionPlugin: args.resolutionPlugin, resolutionType: args.resolutionType,
+    };
+    if (planOnly) {
+      // The plan and what the theme render needs, as data: whoever renders the document takes it from here.
+      const plan = await StorefrontDocumentPlan.gather(args, timing);
+      return new Response(JSON.stringify({ plan, themeRender }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
+    }
     const [plan, markup] = await Promise.all([
       StorefrontDocumentPlan.gather(args, timing),
-      timing.measure('themeRender', ThemeServerRenderer.render({ content: args.content, locale, contentClassName: args.pageKind.contentClassName, contentStyle: args.pageKind.contentStyle, notFoundPath: args.notFoundPath, requestPath: args.requestPath, requestOrigin: args.requestOrigin, requestSearch: args.requestSearch, resolutionPlugin: args.resolutionPlugin, resolutionType: args.resolutionType, timing })),
+      timing.measure('themeRender', ThemeServerRenderer.render({ ...themeRender, timing })),
     ]);
     const html = StorefrontDocumentPlan.assemble(plan, markup, timing);
     const encoded = timing.measureSync('compress', () => DocumentCompression.encode(html, args.acceptEncoding));
