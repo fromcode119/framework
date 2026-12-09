@@ -55,7 +55,12 @@ export class AppLauncherMain {
     ApplicationUrlUtils.recordOwnPorts([port, privatePort]);
     const planDir = nativeFront ? mkdtempSync(path.join(os.tmpdir(), 'fc-plan-')) : null;
     // The directory is this process's own; it goes when the process does, so a restart does not leave one behind.
-    if (planDir) process.once('exit', () => rmSync(planDir, { recursive: true, force: true }));
+    // A stop (`docker stop`, a restart) arrives as a signal, which ends a process without an `exit` event, so the
+    // signals leave through `process.exit` and the cleanup runs for them too.
+    if (planDir) {
+      process.once('exit', () => rmSync(planDir, { recursive: true, force: true }));
+      for (const signal of ['SIGTERM', 'SIGINT'] as const) process.once(signal, () => process.exit(0));
+    }
     const planSocket = planDir ? path.join(planDir, 'plan.sock') : undefined;
     const servers = await PublicServerHandover.capture(() => AppLauncherMain.startFrontend(warmUp, dir, nextStart, planSocket));
     const next = PublicServerHandover.listeningOn(servers, privatePort);

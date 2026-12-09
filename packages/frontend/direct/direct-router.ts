@@ -2,6 +2,8 @@ import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
 import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
 import { DirectPlanRequest } from '@/direct/direct-plan-request';
 import { DirectRequestContext } from '@/direct/direct-request-context';
+import { DirectLocation } from '@/direct/direct-location';
+import { DirectTrailingSlash } from '@/direct/direct-trailing-slash';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
 import { NextRequest } from '@/direct/shims/next-request';
 import { NextResponse } from '@/direct/shims/next-response';
@@ -36,6 +38,8 @@ export class DirectRouter {
   constructor(private readonly files: DirectStaticFiles, private readonly answersPlans: boolean = false) {}
 
   async handle(request: NextRequest): Promise<Response> {
+    const slashless = DirectTrailingSlash.redirect(request);
+    if (slashless) return slashless;
     return DirectRequestContext.run(request, async () => {
       const pathname = request.nextUrl.pathname;
       const carried = new Headers();
@@ -45,17 +49,36 @@ export class DirectRouter {
       } catch (error) {
         answer = DirectRouter.failure(error);
       }
-      return DirectRouter.withHeaders(answer, pathname, carried);
+      return DirectRouter.withHeaders(answer, pathname, carried, DirectRouter.proxyAnswers.has(answer));
     });
+  }
+
+  /** The answers the proxy gave itself: the header rules fill in what they left unset and replace nothing. */
+  private static readonly proxyAnswers = new WeakSet<Response>();
+
+  private static answeredByProxy(answer: Response, request: NextRequest): Response {
+    const location = answer.headers.get('location');
+    let sent = answer;
+    if (location) {
+      const target = DirectLocation.relative(location, request.nextUrl);
+      // Next writes the target into the body of a redirect its proxy makes, as it does for the trailing-slash one.
+      const headers = new Headers(answer.headers);
+      headers.set('location', target);
+      sent = new Response(new TextEncoder().encode(target), { status: answer.status, headers });
+    }
+    DirectRouter.proxyAnswers.add(sent);
+    return sent;
   }
 
   private async answer(request: NextRequest, pathname: string, carried: Headers): Promise<Response> {
     let target = pathname;
     if (DirectRouter.PROXY_PATHS.test(pathname)) {
       const proxied = (await FrontendProxyRoute.proxy(request as unknown as Parameters<typeof FrontendProxyRoute.proxy>[0])) as NextResponse;
-      for (const [name, value] of proxied.headers) carried.set(name, value);
       const action = proxied.action ?? 'respond';
-      if (action === 'respond') return proxied;
+      // Next's proxy answers (a redirect, the holding page) keep the headers they set themselves (the holding page is
+      // `no-store`), and a redirect to this very site is written relative, as Next writes it.
+      if (action === 'respond') return DirectRouter.answeredByProxy(proxied, request);
+      for (const [name, value] of proxied.headers) carried.set(name, value);
       if (action === 'rewrite' && proxied.rewriteTarget) target = proxied.rewriteTarget.pathname;
     }
     const file = this.files.serve(pathname, request);
@@ -121,9 +144,9 @@ export class DirectRouter {
    * The answer with the rules' headers over its own (Next applies them last, which is how `private, no-cache`
    * replaces a route's own `no-store`), and whatever the proxy asked to carry on top of both.
    */
-  private static withHeaders(answer: Response, pathname: string, carried: Headers): Response {
+  private static withHeaders(answer: Response, pathname: string, carried: Headers, ownWins = false): Response {
     const headers = new Headers(answer.headers);
-    for (const rule of StorefrontHeaderRules.forPath(pathname)) headers.set(rule.key, rule.value);
+    for (const rule of StorefrontHeaderRules.forPath(pathname)) if (!ownWins || !headers.has(rule.key)) headers.set(rule.key, rule.value);
     for (const [name, value] of carried) headers.set(name, value);
     return new Response(answer.body, { status: answer.status, statusText: answer.statusText, headers });
   }

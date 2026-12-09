@@ -9,6 +9,8 @@ import { DirectPlanRequest } from '@/direct/direct-plan-request';
 import { DirectRequestContext } from '@/direct/direct-request-context';
 import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
 import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
+import { DirectLocation } from '@/direct/direct-location';
+import { DirectTrailingSlash } from '@/direct/direct-trailing-slash';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
 import { DirectHeadersFunctions } from '@/direct/shims/direct-headers-functions';
 import { DirectNavigationFunctions } from '@/direct/shims/direct-navigation-functions';
@@ -32,6 +34,24 @@ describe('the storefront without Next', () => {
     expect(DirectPlanRequest.kind(asking_key, true)).toBe('key');
     expect(DirectPlanRequest.kind(asking_key, false)).toBeNull();
     expect(DirectPlanRequest.answered(asking_key, true)).toBe(false);
+  });
+
+  it('sends a path with a trailing slash to the same path without it, as Next does, keeping the query', () => {
+    const answer = DirectTrailingSlash.redirect(new NextRequest('http://shop.test/shop/test-mug-1//?a=1&b=%20'));
+    expect(answer?.status).toBe(308);
+    expect(answer?.headers.get('location')).toBe('/shop/test-mug-1?a=1&b=%20');
+    expect(answer?.headers.get('refresh')).toBe('0;url=/shop/test-mug-1?a=1&b=%20');
+    expect(answer?.headers.get('content-type')).toBeNull();
+    expect(DirectTrailingSlash.redirect(new NextRequest('http://shop.test/'))).toBeNull();
+    expect(DirectTrailingSlash.redirect(new NextRequest('http://shop.test/shop?a=/'))).toBeNull();
+  });
+
+  it('writes a redirect to its own site as a path and leaves one to another site alone', () => {
+    const base = new URL('http://shop.test:8080/shop?x=1');
+    expect(DirectLocation.relative('http://shop.test:8080/api/auth/circle/go?return=%2Fshop', base)).toBe('/api/auth/circle/go?return=%2Fshop');
+    expect(DirectLocation.relative('/already/a/path?a=1#top', base)).toBe('/already/a/path?a=1#top');
+    expect(DirectLocation.relative('https://example.com/x?y=1', base)).toBe('https://example.com/x?y=1');
+    expect(DirectLocation.relative('http://shop.test:9090/x', base)).toBe('http://shop.test:9090/x');
   });
 
   it('reads cookies the way Next does, and decodes their values', () => {

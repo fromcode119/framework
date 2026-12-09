@@ -62,8 +62,13 @@ impl Render {
     }
 }
 
-/// The request headers that decide which site and which visitor a plan is for. Nothing else is forwarded.
-const FORWARDED: [&str; 5] = ["host", "x-forwarded-host", "x-forwarded-proto", "cookie", "accept-language"];
+/// The request headers that decide which site and which visitor a plan is for, and whether the request is a person
+/// opening a page (the circle's shared sign-in asks that of `sec-fetch-*`, `purpose` and the user agent). Nothing else
+/// is forwarded.
+const FORWARDED: [&str; 10] = [
+    "host", "x-forwarded-host", "x-forwarded-proto", "cookie", "accept-language",
+    "sec-fetch-mode", "sec-fetch-dest", "sec-purpose", "purpose", "user-agent",
+];
 
 #[derive(Debug)]
 pub enum Planned {

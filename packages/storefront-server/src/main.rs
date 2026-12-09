@@ -36,6 +36,7 @@ mod service;
 #[allow(dead_code)]
 mod build;
 mod static_files;
+mod trailing_slash;
 #[cfg(target_os = "linux")]
 mod spawner_config;
 
@@ -72,6 +73,9 @@ pub fn full(bytes: Bytes) -> Body {
 impl Front {
     pub async fn handle(self: Arc<Self>, request: Request<Incoming>) -> Result<Response<Body>, std::convert::Infallible> {
         let path = request.uri().path().to_string();
+        if let Some(answer) = trailing_slash::redirect(&path, request.uri().query()) {
+            return Ok(answer);
+        }
         let accept_encoding = request.headers().get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
         #[cfg(target_os = "linux")]
         if let Some(native) = self.native.as_ref().filter(|_| native_page::is_page_path(&path) && matches!(*request.method(), hyper::Method::GET)) {
@@ -87,21 +91,24 @@ impl Front {
         }
         let if_none_match = request.headers().get("if-none-match").and_then(|v| v.to_str().ok()).map(str::to_string);
         // A page the proxy would answer (a document) is never a file; files under public/ win only for a path that names one.
-        let mut response = match self.files.serve(request.method(), &path, if_none_match.as_deref(), &accept_encoding) {
+        // A file is answered here, so the site's header rules are applied here. What the backend answers already carries
+        // them (or, for a redirect or holding page from its proxy, deliberately does not, as under Next).
+        let response = match self.files.serve(request.method(), &path, if_none_match.as_deref(), &accept_encoding) {
             Some(answer) => {
                 let mut builder = Response::builder().status(answer.status);
                 for (name, value) in answer.headers {
                     builder = builder.header(name, value);
                 }
-                builder.body(full(answer.body)).unwrap_or_else(|_| failure(StatusCode::INTERNAL_SERVER_ERROR))
+                let mut response = builder.body(full(answer.body)).unwrap_or_else(|_| failure(StatusCode::INTERNAL_SERVER_ERROR));
+                for (name, value) in self.rules.for_path(&path) {
+                    if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
+                        response.headers_mut().insert(name, value);
+                    }
+                }
+                response
             }
             None => self.upstream.forward(request).await,
         };
-        for (name, value) in self.rules.for_path(&path) {
-            if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
-                response.headers_mut().insert(name, value);
-            }
-        }
         Ok(response)
     }
 }
