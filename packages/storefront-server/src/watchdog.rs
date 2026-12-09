@@ -51,21 +51,34 @@ pub struct DiskUsage {
 
 /// Bytes and inode count of everything `uid` owns in `dirs` and the shared places. Symlinks are never followed.
 pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
-    let usage = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    let usage = measure_disk_bounded(uid, dirs, &[], MAX_VISITS, SHARED_BUDGET);
     (usage.bytes, usage.inodes)
 }
 
-pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> DiskUsage {
+/// Time the walk of shared places (only when they could not be closed) may take: other tenants' entries are free to list there.
+pub const SHARED_BUDGET: Duration = Duration::from_secs(2);
+
+pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], shared: &[PathBuf], max_visits: u64, budget: Duration) -> DiskUsage {
     let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false };
     // Only the guest's own directories (its TMPDIR is one): the shared places are never walked, so what other
     // tenants keep there can neither stall the walk nor be blamed on the guest. Every entry here is the guest's own,
     // so more than `max_visits` entries walked is a breach, as is more than MAX_FILES owned.
+    let started = Instant::now();
     let mut pending: Vec<PathBuf> = dirs.to_vec();
+    pending.extend(shared.iter().cloned());
     let mut visits = 0u64;
     while let Some(dir) = pending.pop() {
+        let in_shared = shared.iter().any(|root| dir.starts_with(root));
         let Ok(entries) = fs::read_dir(&dir) else { continue };
         for entry in entries.flatten() {
-            visits += 1;
+            // In a shared place other tenants' entries are free to list: only the user's own count toward the bound,
+            // and the walk has a time budget. Out of either is a breach: it cannot be shown the guest keeps nothing.
+            if !in_shared {
+                visits += 1;
+            } else if started.elapsed() > budget {
+                usage.exhausted = true;
+                return usage;
+            }
             if visits > max_visits || usage.inodes > MAX_FILES {
                 usage.exhausted = true;
                 return usage;
@@ -75,6 +88,9 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
                 continue;
             }
             if meta.uid() == uid {
+                if in_shared {
+                    visits += 1;
+                }
                 usage.inodes += 1;
                 if !meta.is_dir() {
                     usage.bytes += meta.len();
@@ -121,6 +137,7 @@ impl CpuMeter {
 pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_breach: Box<dyn Fn(String) + Send>) -> Watch {
     let stopped = Arc::new(AtomicBool::new(false));
     let flag = stopped.clone();
+    let shared_dirs = spawner::open_shared_dirs();
     std::thread::spawn(move || {
         let mut samples: Vec<(Instant, u64)> = Vec::new();
         let mut tick = 0u64;
@@ -147,7 +164,7 @@ pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_
                 return on_breach(format!("used {} MB of memory; the limit for this guest is {} MB", rss_mb.round(), limits.memory_mb));
             }
             if limits.disk_mb > 0.0 && tick % DISK_EVERY == 0 {
-                let usage = measure_disk_bounded(uid, &dirs, MAX_VISITS);
+                let usage = measure_disk_bounded(uid, &dirs, &shared_dirs, MAX_VISITS, SHARED_BUDGET);
                 let max_inodes = if limits.max_inodes > 0 { limits.max_inodes } else { MAX_FILES };
                 if usage.exhausted {
                     spawner::kill_user(uid);
@@ -191,6 +208,11 @@ fn _assert_path(_: &Path) {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A directory outside the shared places (a guest cannot walk /tmp once it is closed to guests).
+    fn scratch() -> tempfile::TempDir {
+        tempfile::Builder::new().tempdir_in("/run").or_else(|_| tempfile::tempdir()).unwrap()
+    }
     use crate::spawner::{spawn, GuestSpec};
     use std::sync::mpsc;
 
@@ -201,7 +223,7 @@ mod tests {
 
     // Each test has a user of its own: the watchdog stops every process of a user, and tests run side by side.
     fn guest(script: &'static str, uid: u32) -> GuestSpec<'static> {
-        GuestSpec { id: "wd-test.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid, gid: uid, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }
+        GuestSpec { id: "wd-test.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid, gid: uid, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }
     }
 
     fn breach_of(uid: u32, script: &'static str, limits: Limits, dirs: Vec<PathBuf>) -> (String, std::process::ExitStatus) {
@@ -233,7 +255,7 @@ mod tests {
     #[test]
     fn disk_kept_over_the_limit_is_stopped() {
         if !root() { return; }
-        let dir = tempfile::tempdir().unwrap();
+        let dir = scratch();
         std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
         let script: &'static str = Box::leak(format!("head -c 3000000 /dev/zero > {}/big; sleep 30", dir.path().display()).into_boxed_str());
         let (reason, status) = breach_of(20203, script, Limits { disk_mb: 1.0, ..Default::default() }, vec![dir.path().to_path_buf()]);
@@ -253,7 +275,7 @@ mod tests {
 
     #[test]
     fn disk_walk_counts_only_the_users_own_files_and_skips_symlinks() {
-        let dir = tempfile::tempdir().unwrap();
+        let dir = scratch();
         std::fs::write(dir.path().join("mine"), vec![0u8; 1000]).unwrap();
         std::os::unix::fs::symlink("/etc/hostname", dir.path().join("link")).unwrap();
         let me = unsafe { libc::getuid() };
@@ -267,7 +289,7 @@ mod tests {
     fn directories_the_user_owns_count_as_inodes() {
         if !root() { return; }
         use std::os::unix::fs::{chown, PermissionsExt};
-        let dir = tempfile::tempdir().unwrap();
+        let dir = scratch();
         std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o777)).unwrap();
         for n in 0..40 {
             let sub = dir.path().join(format!("d{n}"));
@@ -284,24 +306,24 @@ mod tests {
         for n in 0..30 {
             std::fs::write(fill.path().join(format!("m{n}")), "x").unwrap();
         }
-        let usage = measure_disk_bounded(unsafe { libc::getuid() }, &[], 3);
+        let usage = measure_disk_bounded(unsafe { libc::getuid() }, &[], &[], 3, SHARED_BUDGET);
         assert_eq!((usage.inodes, usage.exhausted), (0, false), "not even the guest's own files in /tmp are looked at");
     }
 
     #[test]
     fn the_guests_own_tmp_dir_is_counted_and_past_the_bound_is_a_breach() {
-        let tmp = tempfile::tempdir().unwrap();
+        let tmp = scratch();
         for n in 0..30 {
             std::fs::write(tmp.path().join(format!("t{n}")), "x").unwrap();
         }
         let me = unsafe { libc::getuid() };
-        assert!(measure_disk_bounded(me, &[tmp.path().to_path_buf()], 5).exhausted);
-        assert_eq!(measure_disk_bounded(me, &[tmp.path().to_path_buf()], 1000).inodes, 30);
+        assert!(measure_disk_bounded(me, &[tmp.path().to_path_buf()], &[], 5, SHARED_BUDGET).exhausted);
+        assert_eq!(measure_disk_bounded(me, &[tmp.path().to_path_buf()], &[], 1000, SHARED_BUDGET).inodes, 30);
     }
 
     #[test]
     fn a_walk_that_hits_its_visit_bound_is_a_breach_not_a_pass() {
-        let dir = tempfile::tempdir().unwrap();
+        let dir = scratch();
         for n in 0..30 {
             std::fs::create_dir(dir.path().join(format!("d{n}"))).unwrap();
         }
@@ -309,16 +331,16 @@ mod tests {
         for n in 0..30 {
             std::fs::write(dir.path().join(format!("f{n}")), "x").unwrap();
         }
-        let usage = measure_disk_bounded(me, &[dir.path().to_path_buf()], 10);
+        let usage = measure_disk_bounded(me, &[dir.path().to_path_buf()], &[], 10, SHARED_BUDGET);
         assert!(usage.exhausted, "past the bound it says so");
-        let whole = measure_disk_bounded(unsafe { libc::getuid() }, &[dir.path().to_path_buf()], 1_000_000);
+        let whole = measure_disk_bounded(unsafe { libc::getuid() }, &[dir.path().to_path_buf()], &[], 1_000_000, SHARED_BUDGET);
         assert!(!whole.exhausted);
     }
 
     #[test]
     fn a_guest_that_fills_the_disk_with_directories_is_stopped() {
         if !root() { return; }
-        let dir = tempfile::tempdir().unwrap();
+        let dir = scratch();
         std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
         let script: &'static str = Box::leak(format!("i=0; while [ $i -lt 400 ]; do mkdir {}/d$i; i=$((i+1)); done; sleep 30", dir.path().display()).into_boxed_str());
         let (reason, status) = breach_of(20412, script, Limits { disk_mb: 100.0, max_inodes: 100, ..Default::default() }, vec![dir.path().to_path_buf()]);
@@ -352,5 +374,20 @@ mod tests {
         child.wait().unwrap();
         let after = meter.sample();
         assert!(seen > 0 && after >= seen, "the total never goes down when a process exits: {seen} then {after}");
+    }
+
+    #[test]
+    fn dirs_that_could_not_be_closed_stay_in_the_walk_with_only_own_entries_counted() {
+        let shared = scratch();
+        for n in 0..30 {
+            std::fs::write(shared.path().join(format!("o{n}")), "x").unwrap();
+        }
+        let me = unsafe { libc::getuid() };
+        // not ours by uid: nothing counted, bound untouched
+        assert!(!measure_disk_bounded(me + 5000, &[], &[shared.path().to_path_buf()], 5, SHARED_BUDGET).exhausted);
+        // ours: counted, past the bound is a breach
+        assert!(measure_disk_bounded(me, &[], &[shared.path().to_path_buf()], 5, SHARED_BUDGET).exhausted);
+        // out of time budget is a breach too
+        assert!(measure_disk_bounded(me, &[], &[shared.path().to_path_buf()], 1_000_000, Duration::from_secs(0)).exhausted);
     }
 }

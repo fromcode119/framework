@@ -64,7 +64,7 @@ mod tests {
     }
 
     fn sleeper(id: &'static str, uid: u32, max_tasks: u64) -> GuestSpec<'static> {
-        GuestSpec { id, executable: "/bin/sleep", args: &["30"], uid, gid: uid, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }
+        GuestSpec { id, executable: "/bin/sleep", args: &["30"], uid, gid: uid, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }
     }
 
     #[test]
@@ -100,7 +100,7 @@ mod tests {
         if !root() { return; }
         let guests = Guests::default();
         // The guest hands work to a detached grandchild and keeps running itself.
-        let spec = GuestSpec { id: "tree.1", executable: "/bin/sh", args: &["-c", "(sleep 30 &) ; sleep 30"], uid: 20306, gid: 20306, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" };
+        let spec = GuestSpec { id: "tree.1", executable: "/bin/sh", args: &["-c", "(sleep 30 &) ; sleep 30"], uid: 20306, gid: 20306, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 };
         guests.start(&spec, &|_| None).unwrap();
         std::thread::sleep(Duration::from_millis(300));
         assert!(spawner::pids_of(20306).len() >= 2, "a grandchild runs beside the guest");
@@ -130,7 +130,7 @@ mod tests {
     fn a_guest_held_to_a_task_limit_cannot_start_more_processes_than_it_allows() {
         if !root() { return; }
         let script = "for i in 1 2 3 4 5 6 7 8; do sleep 5 & done 2>/dev/null; sleep 5";
-        let mut child = spawner::spawn(&GuestSpec { id: "fork.1", executable: "/bin/sh", args: &["-c", script], uid: 20305, gid: 20305, max_tasks: 3, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }, &|_| None).unwrap();
+        let mut child = spawner::spawn(&GuestSpec { id: "fork.1", executable: "/bin/sh", args: &["-c", script], uid: 20305, gid: 20305, max_tasks: 3, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None).unwrap();
         std::thread::sleep(Duration::from_millis(500));
         let held = spawner::pids_of(20305).len();
         spawner::kill_user(20305);

@@ -23,6 +23,8 @@ pub struct GuestSpec<'a> {
     pub cwd: Option<&'a str>,
     /// The guest's own temp directory, handed to it as TMPDIR: its files there are measured and no tenant's are beside them.
     pub tmp_dir: &'a str,
+    /// The app's group: the shared temp dirs stay writable to it and to nobody else.
+    pub app_gid: u32,
 }
 
 /// Ids name directories: one that is not a plain slug is refused, not sanitised.
@@ -75,7 +77,9 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
     }
     // Guests are kept out of the shared places on every spawn path, once: they have a temp dir of their own.
     static SHARED_RESTRICTED: std::sync::Once = std::sync::Once::new();
-    SHARED_RESTRICTED.call_once(|| restrict_shared_dirs(&crate::watchdog::SHARED_DIRS));
+    let mut restricted = Ok(true);
+    SHARED_RESTRICTED.call_once(|| restricted = restrict_shared_dirs(&crate::watchdog::SHARED_DIRS, spec.app_gid));
+    restricted?;
     let mut command = Command::new(program);
     command.args(spec.args).env_clear().stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     for key in PASSED_ENV {
@@ -224,20 +228,54 @@ pub fn ticks_of_pid(pid: u32) -> Option<u64> {
     Some(at(11) + at(12) + at(13) + at(14))
 }
 
-/// The places any user may write become 1711: a guest can neither create a file there nor list what others keep. Done on the descriptor, so a link is never followed; a missing or linked one is left alone.
-pub fn restrict_shared_dirs(dirs: &[&str]) {
-    if unsafe { libc::geteuid() } != 0 {
-        return;
+static SHARED_CLOSED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// The places any user may write become root:<app group> 1770: the app keeps writing there, a guest (its own gid, no
+/// supplementary groups) can neither create a file nor list what others keep. Done on the descriptor, so a link is
+/// never followed; a missing or linked one is left alone. chown and chmod run separately and the end state is read
+/// back: the dirs count as closed only when every existing one is exactly root:<app group> 1770. Otherwise they stay
+/// in the disk measurement (`open_shared_dirs`) and that is said once on stderr.
+pub fn restrict_shared_dirs(dirs: &[&str], app_gid: u32) -> Result<bool, String> {
+    if app_gid == u32::MAX {
+        return Err(format!("spawner: the app group {app_gid} is not a group id"));
     }
-    for dir in dirs {
-        let Ok(path) = std::ffi::CString::new(*dir) else { continue };
-        let fd = unsafe { libc::open(path.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
-        if fd >= 0 {
+    let mut failures: Vec<&str> = Vec::new();
+    if unsafe { libc::geteuid() } == 0 {
+        for dir in dirs {
+            let Ok(path) = std::ffi::CString::new(*dir) else { continue };
+            let fd = unsafe { libc::open(path.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
+            if fd < 0 {
+                continue;
+            }
             unsafe {
-                libc::fchmod(fd, 0o1711);
-                libc::close(fd);
+                libc::fchown(fd, 0, app_gid);
+                libc::fchmod(fd, 0o1770);
+            }
+            let mut stat: libc::stat = unsafe { std::mem::zeroed() };
+            let ok = unsafe { libc::fstat(fd, &mut stat) } == 0 && stat.st_uid == 0 && stat.st_gid == app_gid && (stat.st_mode & 0o7777) == 0o1770;
+            unsafe { libc::close(fd) };
+            if !ok {
+                failures.push(dir);
             }
         }
+    } else {
+        failures.extend(dirs.iter().filter(|d| Path::new(d).is_dir()));
+    }
+    let closed = failures.is_empty();
+    SHARED_CLOSED.store(closed, std::sync::atomic::Ordering::SeqCst);
+    if !closed {
+        static WARNED: std::sync::Once = std::sync::Once::new();
+        WARNED.call_once(|| eprintln!("[spawner] could not close {} to guests; they stay in the disk measurement", failures.join(", ")));
+    }
+    Ok(closed)
+}
+
+/// The shared dirs a guest's disk measurement must still cover: all of them unless they were verified closed.
+pub fn open_shared_dirs() -> Vec<std::path::PathBuf> {
+    if SHARED_CLOSED.load(std::sync::atomic::Ordering::SeqCst) {
+        Vec::new()
+    } else {
+        crate::watchdog::SHARED_DIRS.iter().map(std::path::PathBuf::from).collect()
     }
 }
 
@@ -314,7 +352,7 @@ mod tests {
     }
 
     fn sh(script: &'static str, max_tasks: u64) -> GuestSpec<'static> {
-        GuestSpec { id: "theme-render.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: GUEST_UID, gid: GUEST_GID, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }
+        GuestSpec { id: "theme-render.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: GUEST_UID, gid: GUEST_GID, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }
     }
 
     #[test]
@@ -470,7 +508,7 @@ mod tests {
     #[test]
     fn a_guest_gets_its_own_tmpdir_and_nothing_else_of_the_hosts_environment() {
         if !is_root() { return; }
-        let spec = GuestSpec { id: "env.1", executable: "/bin/sh", args: &["-c", "echo $TMPDIR; env | wc -l"], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/x/env.1/guest/tmp" };
+        let spec = GuestSpec { id: "env.1", executable: "/bin/sh", args: &["-c", "echo $TMPDIR; env | wc -l"], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/x/env.1/guest/tmp", app_gid: 1000 };
         let mut child = spawn(&spec, &|key| Some(format!("v-{key}"))).unwrap();
         let mut out = String::new();
         std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
@@ -483,18 +521,44 @@ mod tests {
         if !is_root() { return; }
         use std::os::unix::fs::MetadataExt;
         // Any spawn restricts the real shared places, once.
-        let mut first = spawn(&GuestSpec { id: "shared.0", executable: "/bin/true", args: &[], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }, &|_| None).unwrap();
+        let mut first = spawn(&GuestSpec { id: "shared.0", executable: "/bin/true", args: &[], uid: 20451, gid: 20451, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None).unwrap();
         first.wait().unwrap();
         for dir in crate::watchdog::SHARED_DIRS {
             if !Path::new(dir).is_dir() { continue; }
-            assert_eq!(fs::metadata(dir).unwrap().mode() & 0o7777, 0o1711, "{dir}");
+            assert_eq!(fs::metadata(dir).unwrap().mode() & 0o7777, 0o1770, "{dir}");
+            assert_eq!(fs::metadata(dir).unwrap().gid(), 1000, "{dir}");
             let script: &'static str = Box::leak(format!("echo x > {dir}/guest-file 2>&1; echo status=$?").into_boxed_str());
-            let mut child = spawn(&GuestSpec { id: "shared.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: 20452, gid: 20452, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp" }, &|_| None).unwrap();
+            let mut child = spawn(&GuestSpec { id: "shared.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", script])), uid: 20452, gid: 20452, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None).unwrap();
             let mut out = String::new();
             std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
             child.wait().unwrap();
             assert!(out.contains("status=1") || out.contains("status=2"), "a guest could write in {dir}: {out}");
             assert!(!Path::new(dir).join("guest-file").exists(), "{dir}");
+            // The app (uid 1000, gid 1000) still writes there.
+            let app_script: &'static str = Box::leak(format!("echo x > {dir}/app-file && echo ok").into_boxed_str());
+            let mut app = spawn(&GuestSpec { id: "app.1", executable: "/bin/sh", args: Box::leak(Box::new(["-c", app_script])), uid: 1000, gid: 1000, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }, &|_| None);
+            if let Ok(child) = app.as_mut() {
+                let mut out = String::new();
+                std::io::Read::read_to_string(&mut child.stdout.take().unwrap(), &mut out).unwrap();
+                child.wait().unwrap();
+                assert!(out.contains("ok"), "the app group could not write in {dir}: {out}");
+                let _ = fs::remove_file(Path::new(dir).join("app-file"));
+            }
         }
+    }
+
+    #[test]
+    fn a_failed_close_is_reported_and_keeps_the_dirs_in_the_walk() {
+        // A directory the process cannot own correctly (not root: chown to root fails; root: gid is read back and must match).
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().to_str().unwrap().to_string();
+        let closed = restrict_shared_dirs(&[path.as_str()], 1000).unwrap();
+        if is_root() {
+            assert!(closed);
+        } else {
+            assert!(!closed, "not verified closed");
+            assert!(!open_shared_dirs().is_empty());
+        }
+        assert!(restrict_shared_dirs(&[], u32::MAX).is_err(), "-1 is not a group id");
     }
 }
