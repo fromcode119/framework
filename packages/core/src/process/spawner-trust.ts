@@ -54,7 +54,7 @@ export class SpawnerTrust {
   }
 
   private static below(dir: string, roots: string[], what: string): string {
-    if (typeof dir !== 'string' || !path.isAbsolute(dir) || dir.includes('\0')) throw new Error(`spawner: refusing ${what} ${JSON.stringify(dir)}: not an absolute path`);
+    if (!path.isAbsolute(dir) || dir.includes('\0')) throw new Error(`spawner: refusing ${what} ${JSON.stringify(dir)}: not an absolute path`);
     const clean = dir.length > 1 && dir.endsWith('/') ? dir.slice(0, -1) : dir;
     if (path.normalize(clean) !== clean) throw new Error(`spawner: refusing ${what} ${dir}: it is not spelled plainly (no "..", ".", or doubled separators)`);
     const inside = roots.some((root) => clean.startsWith(root.endsWith('/') ? root : `${root}/`) && clean.length > root.length);
