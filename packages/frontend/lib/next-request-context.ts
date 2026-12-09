@@ -1,5 +1,5 @@
 import { cookies, headers } from 'next/headers';
-import type { IRequestContext } from '@fromcode119/document-plan';
+import { IRequestContext } from '@fromcode119/document-plan';
 
 /**
  * The visitor's request as Next serves it. The one place the storefront's document logic reads
