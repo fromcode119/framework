@@ -68,6 +68,15 @@ export class ProgramTranslation {
     return ProgramTranslation.enqueue(size, async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
   }
 
+  /** The generation's translated program when an earlier translation left one (and its problem list), else null. Never starts one. */
+  static keptProgram(generation: ThemeSsrGeneration): string | null {
+    const root = ProgramTranslation.ownedRoot();
+    if (!root) return null;
+    const dir = path.join(root, generation.token);
+    const program = path.join(dir, 'program.json');
+    return existsSync(program) && ProgramProblems.read(dir) ? program : null;
+  }
+
   /** Whether the generation's last translation stopped for want of memory, and has not been tried again since. */
   static ranOutOfMemory(generation: ThemeSsrGeneration): boolean {
     return ProgramTranslation.outOfMemoryAt.has(generation.signature);

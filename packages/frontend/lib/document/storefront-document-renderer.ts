@@ -16,6 +16,8 @@ import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { FrameworkSitePage } from '@/lib/document/framework-site-page';
 import { RouteSegmentUtils } from '@/lib/route-segment-utils';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
+import { ThemeRenderInputs } from '@/lib/ssr/theme-render-inputs';
+import { ThemeRenderPlan } from '@/lib/ssr/theme-render-plan';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 
 /**
@@ -159,8 +161,9 @@ export class StorefrontDocumentRenderer {
     };
     if (planOnly) {
       // The plan and what the theme render needs, as data: whoever renders the document takes it from here.
-      const plan = await StorefrontDocumentPlan.gather(args, timing);
-      return new Response(JSON.stringify({ plan, themeRender }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
+      const [plan, inputs] = await Promise.all([StorefrontDocumentPlan.gather(args, timing), ThemeRenderInputs.gather(themeRender, timing)]);
+      const render = inputs ? ThemeRenderPlan.of(inputs) : null;
+      return new Response(JSON.stringify({ plan, render }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
     }
     const [plan, markup] = await Promise.all([
       StorefrontDocumentPlan.gather(args, timing),
