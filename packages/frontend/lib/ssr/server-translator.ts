@@ -30,8 +30,10 @@ export class ServerTranslator {
      * enumerated), so a world that has not loaded every plugin can load the one whose copy was asked for.
      */
     private readonly onRead: ((path: string) => void) | null = null,
+    /** The merged dictionary when the caller already holds it (`EffectiveTranslationsCache`); merged here when absent. */
+    effective: Record<string, unknown> | null = null,
   ) {
-    this.dictionary = FrontendI18nService.resolveEffective(
+    this.dictionary = effective ?? FrontendI18nService.resolveEffective(
       serverTranslations,
       registeredByLocale,
       locale,

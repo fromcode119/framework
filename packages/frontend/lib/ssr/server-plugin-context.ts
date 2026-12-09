@@ -1,6 +1,6 @@
-import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerPluginApiSubscription } from '@/lib/ssr/server-plugin-api-subscription';
+import { EffectiveTranslationsCache } from '@/lib/ssr/effective-translations-cache';
 import { ServerTranslator } from '@/lib/ssr/server-translator';
 import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
 
@@ -51,19 +51,17 @@ export class ServerPluginContext {
     // collisions by registration order and swap the wording at hydration.
     // Framework copy first: in the browser it is queued when its module evaluates, ahead of every plugin
     // bundle, so a plugin registering the same key wins on both sides.
-    // Only this render's language: a bundle built with every language lazily (`PluginUiLazyJsonPlugin`) then
-    // parses just the one it is asked for, and the translator below reads no other bucket anyway.
-    const only = FrontendI18nService.localesFor(locale);
-    let registered: Record<string, Record<string, unknown>> = FrontendI18nService.foldRegistration({}, frameworkTranslations, only);
-    for (const payload of ThemeServerRegistry.translationPayloads(signature)) {
-      registered = FrontendI18nService.foldRegistration(registered, payload, only);
-    }
-    let themeRegistered: Record<string, Record<string, unknown>> = {};
-    for (const payload of ThemeServerRegistry.themeTranslationPayloads(signature)) {
-      themeRegistered = FrontendI18nService.foldRegistration(themeRegistered, payload, only);
-    }
+    // Merged once per change, not once per render: see EffectiveTranslationsCache for what makes it stale.
+    const { registered, themeRegistered, dictionary } = EffectiveTranslationsCache.resolve({
+      signature,
+      locale,
+      serverTranslations,
+      frameworkTranslations,
+      payloads: ThemeServerRegistry.translationPayloads(signature),
+      themePayloads: ThemeServerRegistry.themeTranslationPayloads(signature),
+    });
     const translator = new ServerTranslator(serverTranslations, registered, locale, themeRegistered,
-      demand ? (path: string) => demand.need(ServerPluginContext.TRANSLATION, path) : null);
+      demand ? (path: string) => demand.need(ServerPluginContext.TRANSLATION, path) : null, dictionary);
     const pluginApiSubscription = new ServerPluginApiSubscription();
 
     return {
