@@ -40,7 +40,12 @@ export class ProgramTranslation {
   private static readonly outOfMemoryAt = new Map<string, number>();
   /** The signatures whose lack of free memory was already reported. */
   private static readonly lackReported = new Set<string>();
-  private static queue: Promise<unknown> = Promise.resolve();
+  /**
+   * Translations waiting for the one running, with the size of each program. They run one at a time, the largest
+   * first: the largest program needs the most memory, and the most is free before the others are resident.
+   */
+  private static readonly waiting: Array<{ size: number; start: () => void }> = [];
+  private static busy = false;
 
   static available(frontendDir: string): boolean {
     return existsSync(path.join(frontendDir, TemplateRenderHost.PROGRAM)) && existsSync(path.join(frontendDir, ProgramTranslation.PRELUDE));
@@ -59,9 +64,39 @@ export class ProgramTranslation {
     const program = path.join(dir, 'program.json');
     // A program kept from before its problems were written beside it is translated again, so it has a list.
     if (existsSync(program) && ProgramProblems.read(dir)) return Promise.resolve(program);
-    const run = ProgramTranslation.queue.then(async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
-    ProgramTranslation.queue = run.catch(() => null);
-    return run;
+    const size = pluginsWithBundles.filter((slug) => generation.pluginSlugs.has(slug)).length;
+    return ProgramTranslation.enqueue(size, async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
+  }
+
+  /** Whether the generation's last translation stopped for want of memory, and has not been tried again since. */
+  static ranOutOfMemory(generation: ThemeSsrGeneration): boolean {
+    return ProgramTranslation.outOfMemoryAt.has(generation.signature);
+  }
+
+  private static enqueue<T>(size: number, task: () => Promise<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      ProgramTranslation.waiting.push({
+        size,
+        start: () => {
+          void task().then(resolve, reject).finally(() => {
+            ProgramTranslation.busy = false;
+            ProgramTranslation.startNext();
+          });
+        },
+      });
+      ProgramTranslation.startNext();
+    });
+  }
+
+  private static startNext(): void {
+    if (ProgramTranslation.busy || !ProgramTranslation.waiting.length) return;
+    let largest = 0;
+    ProgramTranslation.waiting.forEach((entry, index) => {
+      if (entry.size > ProgramTranslation.waiting[largest].size) largest = index;
+    });
+    const [next] = ProgramTranslation.waiting.splice(largest, 1);
+    ProgramTranslation.busy = true;
+    next.start();
   }
 
   /**

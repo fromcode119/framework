@@ -23,6 +23,10 @@ export class ProgramRenderPool {
   /** When a generation's last translation or start failed; the next attempt waits `RETRY_AFTER_MS` from it. */
   private static readonly failedAt = new Map<string, number>();
   private static readonly RETRY_AFTER_MS = 60_000;
+  /** The longest a native site's page waits for its program to be translated and started. */
+  private static readonly NATIVE_WAIT_MS = 15_000;
+  /** What the system is given to take back a retired host's memory before the translation is tried again. */
+  private static readonly RELEASE_WAIT_MS = 500;
   private static recency: string[] = [];
   /** Each site's current generation, so the one it leaves can be stopped. */
   private static readonly siteKeys = new Map<string, string>();
@@ -40,23 +44,28 @@ export class ProgramRenderPool {
     if (args.refuseProblems) ProgramRenderPool.nativeSites.add(args.siteId);
     else ProgramRenderPool.nativeSites.delete(args.siteId);
     ProgramRenderPool.evictAbove(args.settings.generationCap, key);
-    const host = ProgramRenderPool.ready.get(key);
+    let host = ProgramRenderPool.ready.get(key);
     if (!host?.isAlive) {
-      ProgramRenderPool.ensureStarting(key, args, host ?? null);
-      return null;
+      const starting = ProgramRenderPool.ensureStarting(key, args, host ?? null);
+      // A native site's first page waits for its program, so the Node world that would draw it meanwhile never
+      // starts to take the memory the translation needs. A program that is slow is not waited for.
+      if (!args.refuseProblems || !starting) return null;
+      host = (await ProgramRenderPool.within(starting, ProgramRenderPool.NATIVE_WAIT_MS)) ?? undefined;
+      if (!host?.isAlive) return null;
     }
     const parts = await host.render(args.request);
     return parts ? ThemeSsrMarkup.fromParts(parts) : null;
   }
 
-  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }, dead: ProgramRenderHost | null): void {
+  private static ensureStarting(key: string, args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; siteId: string; refuseProblems?: boolean }, dead: ProgramRenderHost | null): Promise<ProgramRenderHost | null> | null {
     if (dead) {
       ProgramRenderPool.ready.delete(key);
       ProgramRenderPool.hosts.delete(key);
       dead.stop();
     }
-    if (ProgramRenderPool.hosts.has(key)) return;
-    if (Date.now() - (ProgramRenderPool.failedAt.get(key) ?? 0) < ProgramRenderPool.RETRY_AFTER_MS) return;
+    const existing = ProgramRenderPool.hosts.get(key);
+    if (existing) return existing;
+    if (Date.now() - (ProgramRenderPool.failedAt.get(key) ?? 0) < ProgramRenderPool.RETRY_AFTER_MS) return null;
     const pending: Promise<ProgramRenderHost | null> = ProgramRenderPool.start(args).then((host) => {
       const current = ProgramRenderPool.hosts.get(key) === pending;
       if (host?.isAlive) {
@@ -73,16 +82,33 @@ export class ProgramRenderPool {
       return null;
     });
     ProgramRenderPool.hosts.set(key, pending);
+    return pending;
   }
 
-  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; refuseProblems?: boolean }): Promise<ProgramRenderHost | null> {
+  /** The answer of `pending`, or null when it takes longer than `ms`. */
+  private static within<T>(pending: Promise<T>, ms: number): Promise<T | null> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<null>((resolve) => {
+      timer = setTimeout(() => resolve(null), ms);
+    });
+    return Promise.race([pending, late]).finally(() => clearTimeout(timer));
+  }
+
+  private static async start(args: { generation: ThemeSsrGeneration; settings: ThemeRenderSettings; frontendDir: string; request: IThemeRenderRequest; siteId: string; refuseProblems?: boolean }): Promise<ProgramRenderHost | null> {
     const { generation, settings, frontendDir } = args;
     // What each plugin provides, written into the program so it loads a plugin when a page needs it. Asked for
     // only when the program is translated; the native world bakes no URL, so the api base is not needed.
     const provisions = () => ThemeRenderProbe.provisionsFor(generation, settings, frontendDir, {
       config: args.request.config, publicApiBaseUrl: '', themesDir: ThemeSsrRuntime.themesDir(), pluginsDir: ThemeSsrRuntime.pluginsDir(), frontendDir,
     });
-    const program = await ProgramTranslation.programFor(generation, frontendDir, ThemeWorldBuilder.pluginsWithServerBundle(), provisions);
+    const translate = () => ProgramTranslation.programFor(generation, frontendDir, ThemeWorldBuilder.pluginsWithServerBundle(), provisions);
+    let program = await translate();
+    // A translation that stopped for want of memory while this site's Node world holds some is tried once more
+    // with that world gone; only then does the site stay on Node.
+    if (!program && args.refuseProblems && ProgramTranslation.ranOutOfMemory(generation) && await ThemeRenderHostPool.retireSite(args.siteId, generation.signature, 'its native program ran out of memory beside it')) {
+      await new Promise((resolve) => setTimeout(resolve, ProgramRenderPool.RELEASE_WAIT_MS));
+      program = await translate();
+    }
     if (!program) return null;
     if (args.refuseProblems && ProgramTranslation.problemsOf(args.generation)?.length) return null;
     const host = new ProgramRenderHost(args.generation, args.settings, args.frontendDir);
