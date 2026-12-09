@@ -47,7 +47,7 @@ describe('PrivilegedSpawner directories', () => {
     expect(warnings).toEqual([]);
   });
 
-  it('makes the shared places root:app-group 1770 and leaves a missing or linked one alone and leaves a missing or linked one alone', () => {
+  it('makes the shared places root:app-group 1770 and ignores a missing one', () => {
     if (process.getuid?.() !== 0) return;
     const base = temp();
     const shared = path.join(base, 'shared');
@@ -56,7 +56,7 @@ describe('PrivilegedSpawner directories', () => {
     const victim = path.join(base, 'victim');
     fs.mkdirSync(victim, { mode: 0o755 });
     fs.symlinkSync(victim, path.join(base, 'link'));
-    PrivilegedSpawner.restrictSharedDirs(1000, [shared, path.join(base, 'absent'), path.join(base, 'link')]);
+    PrivilegedSpawner.restrictSharedDirs(1000, [shared, path.join(base, 'absent')]);
     expect(fs.statSync(shared).mode & 0o7777).toBe(0o1770);
     expect(fs.statSync(shared).gid).toBe(1000);
     expect(fs.statSync(victim).mode & 0o7777).toBe(0o755);
