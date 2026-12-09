@@ -4,6 +4,8 @@
 //!
 //!   storefront-server --listen 0.0.0.0:3000 --upstream 127.0.0.1:3100 --app /app/packages/frontend
 
+#[allow(dead_code)]
+mod compression;
 mod proxy;
 mod rules;
 #[allow(dead_code)]
