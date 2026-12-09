@@ -1998,7 +1998,7 @@
       "serverRendering": "Server rendering",
       "serverRenderingCardDescription": "How this site's pages are drawn on the server before they reach the browser.",
       "serverRenderer": "Renderer",
-      "serverRendererDescription": "Node draws every page, as before. Compare keeps Node and checks the native renderer against it, in the storefront's log. Native serves the native renderer's page, and Node's whenever it cannot.",
+      "serverRendererDescription": "Native serves the native renderer's page, and Node's whenever it cannot; it is the default. Node draws every page. Compare keeps Node and checks the native renderer against it, in the storefront's log.",
       "serverRendererNode": "Node",
       "serverRendererCompare": "Node, compared with native (lyite.js)",
       "serverRendererNative": "Native (lyite.js), with Node as fallback",
