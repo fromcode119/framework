@@ -10,7 +10,7 @@ import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interfac
  *   is its own, and neither is root's or the app's;
  * - a directory the spawner makes or owns is strictly below a root it was configured with, spelled without `..`
  *   or `.` (it is then opened component by component without following links);
- * - a program starts in a directory below a root it was configured with.
+ * - a program starts in a root it was configured with or a directory below one.
  */
 export class SpawnerTrust {
   /** The guest range: plugins from PLUGIN_UID_BASE, themes from THEME_UID, up to the egress rule's end. */
@@ -50,14 +50,14 @@ export class SpawnerTrust {
 
   /** The directory a program may start in. */
   cwd(dir: string | undefined): string | undefined {
-    return dir === undefined ? undefined : SpawnerTrust.below(dir, this.cwdRoots, 'a working directory');
+    return dir === undefined ? undefined : SpawnerTrust.below(dir, this.cwdRoots, 'a working directory', true);
   }
 
-  private static below(dir: string, roots: string[], what: string): string {
+  private static below(dir: string, roots: string[], what: string, rootItself = false): string {
     if (!path.isAbsolute(dir) || dir.includes('\0')) throw new Error(`spawner: refusing ${what} ${JSON.stringify(dir)}: not an absolute path`);
     const clean = dir.length > 1 && dir.endsWith('/') ? dir.slice(0, -1) : dir;
     if (path.normalize(clean) !== clean) throw new Error(`spawner: refusing ${what} ${dir}: it is not spelled plainly (no "..", ".", or doubled separators)`);
-    const inside = roots.some((root) => clean.startsWith(root.endsWith('/') ? root : `${root}/`) && clean.length > root.length);
+    const inside = roots.some((root) => (rootItself && clean === root) || (clean.startsWith(root.endsWith('/') ? root : `${root}/`) && clean.length > root.length));
     if (!inside) throw new Error(`spawner: refusing ${what} ${dir}: outside what this spawner is configured to touch`);
     return clean;
   }

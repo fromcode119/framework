@@ -68,6 +68,8 @@ describe('SpawnerTrust', () => {
     expect(() => trust.writableDir('/app/data/plugins')).toThrow();
     expect(() => trust.writableDir('/app/data/plugins-evil/x')).toThrow();
     expect(trust.cwd('/app/packages/frontend')).toBe('/app/packages/frontend');
+    expect(trust.cwd('/app')).toBe('/app');
+    expect(() => trust.writableDir('/app')).toThrow();
     expect(trust.cwd(undefined)).toBeUndefined();
   });
 });
