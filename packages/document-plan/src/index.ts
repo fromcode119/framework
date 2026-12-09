@@ -68,7 +68,6 @@ export { ThemeAssetTextCache } from './plan/document/theme-asset-text-cache';
 export { ThemeHeadLink } from './plan/document/theme-head-link';
 export { ThemeHeadLoader } from './plan/document/theme-head-loader';
 export { ThemeHeadModel } from './plan/document/theme-head-model';
-export { FrontendAssetVersionUrlService } from './plan/frontend-asset-version-url-service';
 export { FrontendTranslationsCache } from './plan/frontend-translations-cache';
 export { HeadSiteTags } from './plan/head-site-tags';
 export { LocaleAlternateLinks } from './plan/locale-alternate-links';

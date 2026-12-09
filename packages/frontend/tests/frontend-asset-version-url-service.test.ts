@@ -1,4 +1,4 @@
-import { FrontendAssetVersionUrlService } from '@fromcode119/document-plan';
+import { FrontendAssetVersionUrlService } from '@fromcode119/core/client';
 import { describe, it, expect } from 'vitest';
 
 describe('FrontendAssetVersionUrlService.appendVersion', () => {
