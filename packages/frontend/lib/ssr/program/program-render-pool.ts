@@ -1,14 +1,9 @@
-import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
+import { ThemeRenderIdentities, ThemeRenderSettings, IThemeRenderRequest, ThemeSsrGeneration, ProgramTranslation, ThemeSsrRuntime } from '@fromcode119/document-plan';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
-import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 import { ThemeRenderProbe } from '@/lib/ssr/host/theme-render-probe';
 import { ThemeRenderHostPool } from '@/lib/ssr/host/theme-render-host-pool';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 
 /**
  * The resident native program hosts, one per generation, least-recently-used above the operator's cap:

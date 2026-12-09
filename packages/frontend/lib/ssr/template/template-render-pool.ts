@@ -1,11 +1,7 @@
+import { ThemeRenderIdentities, ThemeRenderSettings, IThemeRenderRequest, ThemeSsrGeneration, TemplateRenderHost } from '@fromcode119/document-plan';
 import { ApiPathUtils } from '@fromcode119/core/client';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateTranslations } from '@/lib/ssr/template/template-translations';
 import { ITemplateHostStartArgs } from '@/lib/ssr/template/interfaces/template-host-start-args.interface';
 

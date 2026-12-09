@@ -1,7 +1,6 @@
+import { ThemeHeadLink, ThemeHeadModel, PluginInjectionRenderer } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { ThemeHeadLink } from '@/lib/document/theme-head-link';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
-import { PluginInjectionRenderer } from '@/lib/plugin-injection-renderer';
+import { InjectionElements } from '@/lib/injection-elements';
 
 describe('a document plan is plain data', () => {
   it('a theme head model survives JSON and keeps its derived getters', () => {
@@ -19,7 +18,7 @@ describe('a document plan is plain data', () => {
 
   it('injection descriptors become the same elements the plugin declared, after JSON', () => {
     const descriptors = JSON.parse(JSON.stringify([{ tag: 'script', props: { async: '', 'data-x': '1', class: 'a' }, content: 'var a=1' }, { tag: '', props: {}, content: '' }]));
-    const elements = PluginInjectionRenderer.elementsOf(descriptors);
+    const elements = InjectionElements.elementsOf(descriptors);
     expect(elements).toHaveLength(1);
     expect(elements[0].type).toBe('script');
     expect((elements[0].props as Record<string, unknown>).async).toBe(true);

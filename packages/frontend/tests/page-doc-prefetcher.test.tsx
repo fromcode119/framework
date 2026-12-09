@@ -1,8 +1,7 @@
+import { ThemeDataPrefetcher, PageDocPrefetcher } from '@fromcode119/document-plan';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
 import { describe, it, expect, vi } from 'vitest';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
-import { PageDocPrefetcher } from '@/lib/theme/page-doc-prefetcher';
 
 describe('PageDocPrefetcher.deriveValues', () => {
   it('derives the page slug by default', () => {

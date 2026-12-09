@@ -1,14 +1,10 @@
+import { ThemeSsrGeneration, ThemeSsrRuntime, ThemeSsrBundles, IPluginProvision, IPluginProvisions } from '@fromcode119/document-plan';
 import { existsSync, readdirSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
-import { ThemeSsrBundles } from '@/lib/ssr/theme-ssr-bundles';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
 import { ThemeServerRegistryState } from '@/lib/ssr/theme-server-registry-state';
-import { IPluginProvision } from '@/lib/ssr/interfaces/plugin-provision.interface';
-import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
 import { IThemeWorld } from '@/lib/ssr/interfaces/theme-world.interface';
 
 /**

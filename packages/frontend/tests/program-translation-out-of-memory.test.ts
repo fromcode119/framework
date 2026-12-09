@@ -1,12 +1,12 @@
+import { ProgramTranslation } from '@fromcode119/document-plan';
 import { describe, expect, it, vi } from 'vitest';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const state = vi.hoisted(() => ({ limit: 100 as number | null }));
-vi.mock('@/lib/ssr/program/program-translation-budget', () => ({ ProgramTranslationBudget: { limitMb: () => state.limit } }));
+vi.mock('../../document-plan/src/plan/ssr/program/program-translation-budget', () => ({ ProgramTranslationBudget: { limitMb: () => state.limit } }));
 
-import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 
 /**
  * A translation that stopped itself for memory fails the same way at the same limit, and each attempt grows to

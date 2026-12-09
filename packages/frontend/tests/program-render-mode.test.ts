@@ -1,6 +1,6 @@
+import { ProgramRenderMode } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
 import { SystemConstants } from '@fromcode119/core/client';
-import { ProgramRenderMode } from '@/lib/ssr/program/program-render-mode';
 
 const config = (value?: unknown) => ({ publicSettings: value === undefined ? {} : { ssr_renderer: value } });
 

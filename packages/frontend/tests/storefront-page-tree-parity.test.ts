@@ -1,3 +1,4 @@
+import { ThemeSsrRuntime } from '@fromcode119/document-plan';
 import React, { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -17,7 +18,6 @@ import { ThemeOverrideRegistrar } from '@fromcode119/react/theme-override-regist
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { RenderableContentTransformerRegistry } from '@fromcode119/react/renderable-content-transformer-registry';
 import { ThemeSsrContentTree } from '@/lib/ssr/theme-ssr-content-tree';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';

@@ -1,5 +1,4 @@
-import { IProgramNativeChecks } from '@/lib/ssr/program/interfaces/program-native-checks.interface';
-import { IProgramNativeDifference } from '@/lib/ssr/program/interfaces/program-native-difference.interface';
+import { IProgramNativeChecks, IProgramNativeDifference } from '@fromcode119/document-plan';
 
 /**
  * What this frontend process found when it drew one site's pages: the renderer the site asked for, whether

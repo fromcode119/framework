@@ -1,8 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 // Configures the storefront host (transport, request reader) the server api calls read.
 import '@/lib/server-api/server-api';
-import { ServerApi } from '@fromcode119/document-plan';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
+import { ServerApi, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 
 describe('ThemeDataPrefetcher.fetchEntry', () => {
   afterEach(() => {

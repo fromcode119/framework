@@ -1,9 +1,9 @@
+import { IDocumentPlan } from '@fromcode119/document-plan';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { DocumentContactProtection } from '@/lib/contact/document-contact-protection';
 import { DocumentView } from '@/lib/document/document-view';
 import { DocumentViewProps } from '@/lib/document/document-view-props';
-import { IDocumentPlan } from '@/lib/document/interfaces/document-plan.interface';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 

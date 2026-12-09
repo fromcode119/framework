@@ -1,10 +1,9 @@
+import { ThemeSsrGeneration, ThemeSsrRuntime } from '@fromcode119/document-plan';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 
 /**

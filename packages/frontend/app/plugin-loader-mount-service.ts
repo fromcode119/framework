@@ -1,5 +1,5 @@
+import { FrontendAssetVersionUrlService } from '@fromcode119/document-plan';
 import { ApiPathUtils, PluginFrontendRuntimeUtils, PublicAssetUrlUtils, RuntimeImportMapReadiness, RuntimeRegistryAccess } from '@fromcode119/core/client';
-import { FrontendAssetVersionUrlService } from '@/lib/frontend-asset-version-url-service';
 import { RuntimeModuleRef } from '@/app/runtime-module-ref';
 
 export class PluginLoaderMountService {

@@ -1,17 +1,13 @@
-import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { NextResponse } from 'next/server';
-import { DocumentNotFound, DocumentRedirect, SiteRevisionMemo, HomePageResolver, QueryParamUtils, AccountRouteGuard, CanonicalPathRedirect, DynamicPageResolver, FrameworkSitePage } from '@fromcode119/document-plan';
+import { DocumentNotFound, DocumentRedirect, SiteRevisionMemo, HomePageResolver, QueryParamUtils, AccountRouteGuard, CanonicalPathRedirect, DynamicPageResolver, FrameworkSitePage, SiteVisibilityVerdict, LocaleAlternateLinks, DocumentRenderTiming, ThemeRenderInputs, ThemeRenderPlan, DocumentPlanGatherer } from '@fromcode119/document-plan';
 import { LocaleUrlStrategy, LocalizationUtils } from '@fromcode119/core/client';
-import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { StorefrontDocumentPlan } from '@/lib/document/storefront-document-plan';
-import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
+import { StorefrontDocumentAssets } from '@/lib/document/storefront-document-assets';
 import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
 import { RouteSegmentUtils } from '@/lib/route-segment-utils';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
-import { ThemeRenderInputs } from '@/lib/ssr/theme-render-inputs';
-import { ThemeRenderPlan } from '@/lib/ssr/theme-render-plan';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 
 /**
@@ -153,17 +149,18 @@ export class StorefrontDocumentRenderer {
       content: args.content, locale, contentClassName: args.pageKind.contentClassName, contentStyle: args.pageKind.contentStyle, notFoundPath: args.notFoundPath, requestPath: args.requestPath,
       requestOrigin: args.requestOrigin, requestSearch: args.requestSearch, resolutionPlugin: args.resolutionPlugin, resolutionType: args.resolutionType,
     };
+    const plan = DocumentPlanGatherer.gather({ ...args, pageKind: args.pageKind.value }, timing, StorefrontDocumentAssets.INSTANCE);
     if (planOnly) {
       // The plan and what the theme render needs, as data: whoever renders the document takes it from here.
-      const [plan, inputs] = await Promise.all([StorefrontDocumentPlan.gather(args, timing), ThemeRenderInputs.gather(themeRender, timing)]);
+      const [gathered, inputs] = await Promise.all([plan, ThemeRenderInputs.gather(themeRender, timing)]);
       const render = inputs ? ThemeRenderPlan.of(inputs) : null;
-      return new Response(JSON.stringify({ plan, render }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
+      return new Response(JSON.stringify({ plan: gathered, render }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
     }
-    const [plan, markup] = await Promise.all([
-      StorefrontDocumentPlan.gather(args, timing),
+    const [document, markup] = await Promise.all([
+      plan,
       timing.measure('themeRender', ThemeServerRenderer.render({ ...themeRender, timing })),
     ]);
-    const html = StorefrontDocumentPlan.assemble(plan, markup, timing);
+    const html = StorefrontDocumentPlan.assemble(document, markup, timing);
     const encoded = timing.measureSync('compress', () => DocumentCompression.encode(html, args.acceptEncoding));
     const headers = new Headers(DocumentCompression.headers(encoded.encoding));
     headers.set('Server-Timing', timing.header(SiteRevisionMemo.timingEntries()));

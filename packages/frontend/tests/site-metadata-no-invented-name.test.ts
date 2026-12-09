@@ -1,5 +1,5 @@
+import { ResolvedContentMetadata } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 
 /** A site without a head-data provider has no brand name, and the head must not make one up. */
 describe('ResolvedContentMetadata.buildSiteMetadata', () => {

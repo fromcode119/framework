@@ -1,6 +1,6 @@
+import { SiteVisibilityVerdict } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-renderer';
-import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 
 /**
  * The page's route starts beside the site's visibility check, not after it — but the verdict still

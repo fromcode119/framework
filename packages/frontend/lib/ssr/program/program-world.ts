@@ -1,13 +1,12 @@
+import { ThemeSsrRuntime, IThemeRenderRequest } from '@fromcode119/document-plan';
 import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import * as FrameworkReact from '@fromcode119/react';
 import * as FrameworkCore from '@fromcode119/core/client';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world-imports.interface';
 
 /**

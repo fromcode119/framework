@@ -1,5 +1,4 @@
-import { PublicRouteProxy } from '@fromcode119/document-plan';
-import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
+import { PublicRouteProxy, SiteVisibilityVerdict } from '@fromcode119/document-plan';
 import { connection } from 'next/server';
 // The document logic reads the api through the storefront host; loading the seam configures it.
 import '@/lib/server-api/server-api';

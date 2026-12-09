@@ -1,6 +1,5 @@
+import { IThemeRenderRequest, NativeRenderSocket } from '@fromcode119/document-plan';
 import { createHash } from 'node:crypto';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
-import { NativeRenderSocket } from '@/lib/ssr/native-render-socket';
 import { IProgramKeptPart } from '@/lib/ssr/program/interfaces/program-kept-part.interface';
 
 /**

@@ -1,6 +1,5 @@
+import { ProgramNativeReport, ProgramTranslation } from '@fromcode119/document-plan';
 import { IProgramNativeSiteReport } from '@/lib/ssr/program/interfaces/program-native-site-report.interface';
-import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
-import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 
 /**
  * One site's native renderer status as the console shows it: the record its pages left in this process,

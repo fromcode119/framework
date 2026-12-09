@@ -1,5 +1,5 @@
+import { ThemeCssUrlRewriter } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { ThemeCssUrlRewriter } from '@/lib/theme/theme-css-url-rewriter';
 
 const sheet = 'http://api.framework.local/api/themes/aurora/ui/aurora-theme.css';
 
@@ -32,7 +32,7 @@ describe('ThemeCssUrlRewriter', () => {
 });
 
 describe('ThemeHeadLink href forms', async () => {
-  const { ThemeHeadLink } = await import('@/lib/document/theme-head-link');
+  const { ThemeHeadLink } = await import('../../document-plan/src/plan/document/theme-head-link');
   const { ApiPathUtils } = await import('@fromcode119/core/client');
   it('resolves absolute, root-relative and bare (theme ui asset) hrefs', () => {
     const api = 'http://api.test';

@@ -1,5 +1,5 @@
+import { ThemeAssetTextCache } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ThemeAssetTextCache } from '@/lib/document/theme-asset-text-cache';
 
 /** A stamped theme file is fetched once per process, not once per page view. */
 describe('ThemeAssetTextCache', () => {

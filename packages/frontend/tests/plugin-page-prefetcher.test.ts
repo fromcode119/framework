@@ -1,7 +1,5 @@
+import { PageDocPrefetcher, PluginPagePrefetcher, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { PageDocPrefetcher } from '@/lib/theme/page-doc-prefetcher';
-import { PluginPagePrefetcher } from '@/lib/theme/plugin-page-prefetcher';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 
 // A plugin's own page loaded its list after mount, so the server sent a spinner: the plugin now declares
 // the records its page needs, and the storefront fetches them before rendering.

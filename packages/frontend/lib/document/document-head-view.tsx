@@ -1,9 +1,8 @@
+import { IDocumentInlineScripts, ThemeHeadModel } from '@fromcode119/document-plan';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
 import { Metadata } from 'next';
 import { ReactElement, ReactNode } from 'react';
-import { IDocumentInlineScripts } from '@/lib/document/interfaces/document-inline-scripts.interface';
 import { MetadataHeadView } from '@/lib/document/metadata-head-view';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 
 /**
