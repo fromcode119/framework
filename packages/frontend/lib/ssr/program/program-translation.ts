@@ -23,6 +23,13 @@ export class ProgramTranslation {
   static readonly PRELUDE = path.join('dist-host', 'lyite-prelude', 'prelude.json');
   /** The module the prelude exposes for a generation's program to call. */
   static readonly WORLD = '@/lib/ssr/program/program-world';
+  /**
+   * What the translator may allocate before it stops itself. The frontend's container holds 512 MiB for every site
+   * and the Node world; the largest site measured peaks at 312 MiB resident. A translation that passes this ends
+   * alone, with a message and its own exit code, and the generation renders in Node: a kill by the system at the
+   * container's limit would take every site down with it.
+   */
+  private static readonly MAX_MEMORY_MB = 384;
   private static readonly TIMEOUT_MS = 120_000;
   private static readonly INDEX_TIMEOUT_MS = 30_000;
   private static queue: Promise<unknown> = Promise.resolve();
@@ -135,7 +142,7 @@ export class ProgramTranslation {
   private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration): Promise<boolean> {
     const signature = generation.signature;
     return new Promise((resolve) => {
-      const child = spawn(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['build', path.join(work, 'build.json'), '--allow-problems'], {
+      const child = spawn(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['build', path.join(work, 'build.json'), '--allow-problems', '--max-memory', String(ProgramTranslation.MAX_MEMORY_MB)], {
         cwd: work,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
