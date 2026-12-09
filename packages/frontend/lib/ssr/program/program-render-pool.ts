@@ -7,6 +7,7 @@ import { ThemeWorldBuilder } from '@/lib/ssr/theme-world-builder';
 import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
 import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 import { ThemeRenderProbe } from '@/lib/ssr/host/theme-render-probe';
+import { ThemeRenderHostPool } from '@/lib/ssr/host/theme-render-host-pool';
 import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 
 /**
@@ -25,6 +26,8 @@ export class ProgramRenderPool {
   private static recency: string[] = [];
   /** Each site's current generation, so the one it leaves can be stopped. */
   private static readonly siteKeys = new Map<string, string>();
+  /** The sites the native renderer serves (`refuseProblems`): their Node world goes once their program is ready. */
+  private static readonly nativeSites = new Set<string>();
 
   /**
    * The page as the native renderer draws it, or null when it cannot yet (or failed). With `refuseProblems`
@@ -34,6 +37,8 @@ export class ProgramRenderPool {
     const key = args.generation.token;
     ProgramRenderPool.touch(key);
     ProgramRenderPool.moveSite(args.siteId, key);
+    if (args.refuseProblems) ProgramRenderPool.nativeSites.add(args.siteId);
+    else ProgramRenderPool.nativeSites.delete(args.siteId);
     ProgramRenderPool.evictAbove(args.settings.generationCap, key);
     const host = ProgramRenderPool.ready.get(key);
     if (!host?.isAlive) {
@@ -56,8 +61,10 @@ export class ProgramRenderPool {
       const current = ProgramRenderPool.hosts.get(key) === pending;
       if (host?.isAlive) {
         ProgramRenderPool.failedAt.delete(key);
-        if (current) ProgramRenderPool.ready.set(key, host);
-        else host.stop();
+        if (current) {
+          ProgramRenderPool.ready.set(key, host);
+          ProgramRenderPool.retireNodeWorlds(key, args.generation);
+        } else host.stop();
         return current ? host : null;
       }
       ProgramRenderPool.failedAt.set(key, Date.now());
@@ -92,6 +99,17 @@ export class ProgramRenderPool {
     }
     host.stop();
     return host;
+  }
+
+  /**
+   * The Node render hosts that drew the pages of the program's native sites while it was translated and started
+   * go as soon as it is ready. Retired only by the next page the program served, a quiet site's Node host stayed
+   * resident, wholly swapped out, beside the program that had replaced it.
+   */
+  private static retireNodeWorlds(key: string, generation: ThemeSsrGeneration): void {
+    for (const [siteId, siteKey] of ProgramRenderPool.siteKeys) {
+      if (siteKey === key && ProgramRenderPool.nativeSites.has(siteId)) ThemeRenderHostPool.leave(siteId, generation.signature);
+    }
   }
 
   /** The generation's uid goes back to the range only once its process is gone and no host took it over. */
