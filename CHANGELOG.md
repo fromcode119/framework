@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.765] - 2026-12-09
+## [0.2.766] - 2026-12-09
 
 ### Added
 
@@ -16,6 +16,11 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 ### Fixed
 
 - **core**: a stored ssr_renderer of node becomes native, once ([#1919](https://github.com/fromcode119/framework/pull/1919))
+
+## [0.2.764] - 2026-12-09
+
+### Fixed
+
 - **frontend**: retire a native site's Node render host when its program is ready ([#1915](https://github.com/fromcode119/framework/pull/1915))
 - **frontend**: do not retry a translation that ran out of memory until more is offered ([#1914](https://github.com/fromcode119/framework/pull/1914))
 
@@ -23,6 +28,11 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - **frontend**: start the launcher directly, not under npm run start ([#1913](https://github.com/fromcode119/framework/pull/1913))
 - **frontend**: merge a server render's translations once per change ([#1911](https://github.com/fromcode119/framework/pull/1911))
+
+## [0.2.763] - 2026-12-09
+
+### Performance
+
 - **frontend**: translate site programs with the native renderer binary ([#1910](https://github.com/fromcode119/framework/pull/1910))
 
 ## [0.2.762] - 2026-12-09
