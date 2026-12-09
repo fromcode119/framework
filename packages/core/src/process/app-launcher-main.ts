@@ -1,6 +1,7 @@
 import { spawn } from 'child_process';
-import { existsSync } from 'fs';
+import { existsSync, mkdtempSync } from 'fs';
 import { createRequire } from 'module';
+import os from 'os';
 import path from 'path';
 import { SystemConstants } from '@core/constants/system.constants';
 import { InternalServiceSecret } from '@core/security/internal-service-secret';
@@ -50,12 +51,14 @@ export class AppLauncherMain {
     const warmUp = FrontendWarmup.listen(port, hostname);
     const privatePort = warmUp.port;
     ApplicationUrlUtils.recordOwnPorts([port, privatePort]);
-    const servers = await PublicServerHandover.capture(() => AppLauncherMain.startFrontend(warmUp, dir, nextStart));
+    const front = AppLauncherMain.frontendServer() === 'front';
+    const planSocket = front ? path.join(mkdtempSync(path.join(os.tmpdir(), 'fc-plan-')), 'plan.sock') : undefined;
+    const servers = await PublicServerHandover.capture(() => AppLauncherMain.startFrontend(warmUp, dir, nextStart, planSocket));
     const next = PublicServerHandover.listeningOn(servers, privatePort);
     if (!next) throw new Error(`The frontend did not start on its private port ${privatePort}.`);
     await new FrontendWarmup(ApplicationUrlUtils.getServerApiBaseUrlCandidates()[0] || '', privatePort).run();
-    if (AppLauncherMain.frontendServer() === 'front') {
-      AppLauncherMain.startFront(dir, hostname, port, privatePort);
+    if (planSocket) {
+      AppLauncherMain.startFront(dir, hostname, port, privatePort, planSocket);
       console.log(`[app-launcher] frontend takes visitors on ${hostname}:${port} through the storefront front`);
       return;
     }
@@ -77,20 +80,21 @@ export class AppLauncherMain {
     listen: { port: number; hostname: string },
     dir: string,
     nextStart: (options: { port: number; hostname: string }, directory: string) => Promise<void>,
+    planSocket?: string,
   ): Promise<void> {
     if (AppLauncherMain.frontendServer() === 'next') return nextStart(listen, dir);
     const bundle = path.join(dir, 'dist-direct', 'server.cjs');
     const { DirectFrontend } = createRequire(path.join(dir, 'package.json'))(bundle) as {
-      DirectFrontend: { start: (options: { port: number; hostname: string }, appDirectory: string) => Promise<unknown> };
+      DirectFrontend: { start: (options: { port: number; hostname: string }, appDirectory: string, planSocket?: string) => Promise<unknown> };
     };
-    await DirectFrontend.start(listen, dir);
+    await DirectFrontend.start(listen, dir, planSocket);
   }
 
   /** The native front on the public port; this process ends when it does, so the container notices. */
-  private static startFront(dir: string, hostname: string, port: number, privatePort: number): void {
+  private static startFront(dir: string, hostname: string, port: number, privatePort: number, planSocket: string): void {
     const binary = process.env.STOREFRONT_SERVER_BIN || path.join(dir, 'dist-direct', 'storefront-server');
     if (!existsSync(binary)) throw new Error(`FRONTEND_SERVER=front, but the storefront front is not at ${binary}.`);
-    const child = spawn(binary, ['--listen', `${hostname}:${port}`, '--upstream', `127.0.0.1:${privatePort}`, '--app', dir], { stdio: 'inherit' });
+    const child = spawn(binary, ['--listen', `${hostname}:${port}`, '--upstream', `127.0.0.1:${privatePort}`, '--app', dir, '--plan-socket', planSocket], { stdio: 'inherit' });
     child.on('exit', (code) => process.exit(code ?? 1));
   }
 

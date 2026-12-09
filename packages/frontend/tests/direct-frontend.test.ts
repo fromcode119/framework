@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { DirectCompression } from '@/direct/direct-compression';
 import { DirectCookieJar } from '@/direct/direct-cookie-jar';
+import { DirectPlanRequest } from '@/direct/direct-plan-request';
 import { DirectRequestContext } from '@/direct/direct-request-context';
 import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
 import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
@@ -20,6 +21,14 @@ import { ExportGlueGenerator } from '../../next-build-codegen/src/export-glue-ge
 import { StorefrontHeaderRules } from '../../../config/storefront-header-rules';
 
 describe('the storefront without Next', () => {
+  it('answers a plan only on the internal listener: a visitor sending the header gets the page', () => {
+    const asking = new Headers({ 'x-fc-document-plan': '1' });
+    expect(DirectPlanRequest.answered(asking, true)).toBe(true);
+    expect(DirectPlanRequest.answered(asking, false)).toBe(false);
+    expect(DirectPlanRequest.answered(new Headers(), true)).toBe(false);
+    expect(DirectPlanRequest.answered(new Headers({ 'x-fc-document-plan': '0' }), true)).toBe(false);
+  });
+
   it('reads cookies the way Next does, and decodes their values', () => {
     const jar = new DirectCookieJar('a=1; locale=bg%2DBG; broken; =x; b=%E0%A4%A');
     expect(jar.get('a')?.value).toBe('1');

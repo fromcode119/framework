@@ -11,8 +11,18 @@ import { IDirectListenOptions } from '@/direct/interfaces/direct-listen-options.
  * `DirectRouter`. Started by the app launcher in place of `next start` when the deployment asks for it.
  */
 export class DirectFrontend {
-  static start(options: IDirectListenOptions, appDirectory: string): Promise<http.Server> {
-    const router = new DirectRouter(new DirectStaticFiles(appDirectory));
+  /**
+   * `planSocket` is the internal listener the native front asks for plans on (`x-fc-document-plan`). It is a unix
+   * socket in a directory only this user can enter, and it is the only listener that answers a plan: on the public
+   * one the header means nothing, because a plan carries server-internal data.
+   */
+  static async start(options: IDirectListenOptions, appDirectory: string, planSocket?: string): Promise<http.Server> {
+    const files = new DirectStaticFiles(appDirectory);
+    if (planSocket) await DirectFrontend.listen(new DirectRouter(files, true), (server) => server.listen(planSocket));
+    return DirectFrontend.listen(new DirectRouter(files), (server) => server.listen(options.port, options.hostname));
+  }
+
+  private static listen(router: DirectRouter, bind: (server: http.Server) => void): Promise<http.Server> {
     const server = http.createServer((incoming, outgoing) => {
       DirectFrontend.serve(router, incoming, outgoing).catch((error) => {
         console.error('[direct-frontend] could not answer', error);
@@ -22,10 +32,11 @@ export class DirectFrontend {
     });
     return new Promise((resolve, reject) => {
       server.once('error', reject);
-      server.listen(options.port, options.hostname, () => {
+      server.once('listening', () => {
         server.off('error', reject);
         resolve(server);
       });
+      bind(server);
     });
   }
 

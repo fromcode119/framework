@@ -1,5 +1,6 @@
 import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
 import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
+import { DirectPlanRequest } from '@/direct/direct-plan-request';
 import { DirectRequestContext } from '@/direct/direct-request-context';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
 import { NextRequest } from '@/direct/shims/next-request';
@@ -28,7 +29,11 @@ export class DirectRouter {
   private static readonly MACHINE_FILE = /^\/(?:.+\/)?[^/]+\.(?:txt|xml|json|csv|tsv|rss|atom|ics|webmanifest|yaml|yml)$/;
   private static readonly PROXY_PATHS = new RegExp(`^${FrontendProxyRoute.config.matcher[0]}$`);
 
-  constructor(private readonly files: DirectStaticFiles) {}
+  /**
+   * `answersPlans` is true only for the internal listener (`DirectFrontend`'s plan socket). A router that does not
+   * answer plans treats `x-fc-document-plan` like any other header, so a visitor sending it gets the page.
+   */
+  constructor(private readonly files: DirectStaticFiles, private readonly answersPlans: boolean = false) {}
 
   async handle(request: NextRequest): Promise<Response> {
     return DirectRequestContext.run(request, async () => {
@@ -75,8 +80,8 @@ export class DirectRouter {
     if (read && (target === '/fc-document' || target.startsWith('/fc-document/'))) {
       const path = target.split('/').slice(2).filter(Boolean).map((part) => decodeURIComponent(part));
       const context = { params: Promise.resolve({ path: path.length ? path : undefined }) };
-      // The native front asks for the plan as data (`x-fc-document-plan: 1`) instead of the finished document: same proxy rules, same resolution.
-      if (request.headers.get('x-fc-document-plan') === '1') return StorefrontDocumentRoute.PLAN(request as unknown as Parameters<typeof StorefrontDocumentRoute.PLAN>[0], context);
+      // The native front asks for the plan as data (`x-fc-document-plan: 1`) over the internal socket, instead of the finished document: same proxy rules, same resolution.
+      if (DirectPlanRequest.answered(request.headers, this.answersPlans)) return StorefrontDocumentRoute.PLAN(request as unknown as Parameters<typeof StorefrontDocumentRoute.PLAN>[0], context);
       return StorefrontDocumentRoute.GET(request as unknown as Parameters<typeof StorefrontDocumentRoute.GET>[0], context);
     }
     if (read && DirectRouter.MACHINE_FILE.test(target)) {

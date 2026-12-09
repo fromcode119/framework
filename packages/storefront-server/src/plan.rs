@@ -2,19 +2,24 @@
 //! theme (`IDocumentPlan`), plus the theme render's inputs (`render`: null when the site has no theme), as data (`x-fc-document-plan: 1`). The backend does
 //! the resolution (which page, which site, redirects, the unpublished holding page); this side only reads the answer.
 //!
+//! The plan is asked for over a unix socket only the app user can open (the backend's internal listener); the backend
+//! ignores `x-fc-document-plan` on its public port, so a visitor sending it gets the page.
+//!
 //! The backend answers a plan with 200 and `x-fc-document-plan: 1`. Anything else is the answer the visitor is
 //! to get as it stands: a redirect, a 404, the holding page, an error.
 
 use bytes::Bytes;
 use http_body_util::{BodyExt, Empty};
 use hyper::header::{HeaderMap, HeaderName, HOST};
-use hyper::{Request, StatusCode, Uri};
-use hyper_util::client::legacy::{connect::HttpConnector, Client};
-use hyper_util::rt::TokioExecutor;
+use hyper::{Request, StatusCode};
+use hyper_util::rt::TokioIo;
 use serde_json::Value;
+use std::path::{Path, PathBuf};
+use tokio::net::UnixStream;
 
 /// What drawing the theme's markup takes (`IThemeRenderPlan`): the request a render host is sent, which renderer the
-/// site uses, which generation of the world draws it, and the translated program when one exists.
+/// site uses, which generation of the world draws it, and whether its translated program exists. The program is named by
+/// the generation's token, never by a path: this side finds it under its own directory (`program_file`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Render {
     pub request: Value,
@@ -23,22 +28,36 @@ pub struct Render {
     pub generation_signature: String,
     pub theme_slug: String,
     pub timeout_ms: u64,
-    pub program: Option<String>,
+    pub program_ready: bool,
     pub problems: Vec<String>,
 }
 
 impl Render {
+    /// A generation token is twelve lowercase hex digits (`ThemeSsrGeneration.token`); nothing else names a directory.
+    fn is_token(token: &str) -> bool {
+        token.len() == 12 && token.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+    }
+
+    /// Where the generation's program is under `root`, when the plan says it exists.
+    pub fn program_file(&self, root: &Path) -> Option<PathBuf> {
+        self.program_ready.then(|| root.join(&self.generation_token).join("program.json"))
+    }
+
     fn from_json(value: &Value) -> Result<Render, String> {
         let text = |v: &Value, key: &str| v.get(key).and_then(Value::as_str).map(str::to_string).ok_or_else(|| format!("plan: render has no {key}"));
         let generation = value.get("generation").ok_or("plan: render has no generation")?;
+        let token = text(generation, "token")?;
+        if !Render::is_token(&token) {
+            return Err("plan: render names a generation that is not a token".into());
+        }
         Ok(Render {
             request: value.get("request").filter(|v| v.is_object()).cloned().ok_or("plan: render has no request")?,
             renderer: text(value, "renderer")?,
-            generation_token: text(generation, "token")?,
+            generation_token: token,
             generation_signature: text(generation, "signature")?,
             theme_slug: text(generation, "themeSlug")?,
             timeout_ms: value.get("timeoutMs").and_then(Value::as_u64).ok_or("plan: render has no timeoutMs")?,
-            program: value.get("program").and_then(Value::as_str).map(str::to_string),
+            program_ready: value.get("programReady").and_then(Value::as_bool).ok_or("plan: render has no programReady")?,
             problems: value.get("problems").and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect()).unwrap_or_default(),
         })
     }
@@ -56,20 +75,26 @@ pub enum Planned {
 }
 
 pub struct PlanClient {
-    address: String,
-    client: Client<HttpConnector, Empty<Bytes>>,
+    socket: PathBuf,
 }
 
 impl PlanClient {
-    pub fn new(address: &str) -> PlanClient {
-        PlanClient { address: address.to_string(), client: Client::builder(TokioExecutor::new()).build(HttpConnector::new()) }
+    pub fn new(socket: &Path) -> PlanClient {
+        PlanClient { socket: socket.to_path_buf() }
+    }
+
+    async fn send(&self, request: Request<Empty<Bytes>>) -> Result<hyper::Response<hyper::body::Incoming>, String> {
+        let stream = UnixStream::connect(&self.socket).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
+        let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
+        tokio::spawn(connection);
+        sender.send_request(request).await.map_err(|e| format!("plan: backend unreachable: {e}"))
     }
 
     /// `document_path` is the path under `/fc-document` with its query, as the backend resolves it (`/` for the home page).
     pub async fn fetch(&self, document_path: &str, visitor: &HeaderMap) -> Result<Planned, String> {
         let suffix = if document_path == "/" { String::new() } else { document_path.to_string() };
         let (path, query) = suffix.split_once('?').map(|(p, q)| (p.to_string(), format!("?{q}"))).unwrap_or((suffix, String::new()));
-        let uri: Uri = format!("http://{}/fc-document{}{}", self.address, path, query).parse().map_err(|e| format!("plan: bad path {document_path:?}: {e}"))?;
+        let uri = format!("/fc-document{path}{query}");
         let mut request = Request::builder().method("GET").uri(uri).header("x-fc-document-plan", "1");
         for name in FORWARDED {
             let name = HeaderName::from_static(name);
@@ -80,7 +105,7 @@ impl PlanClient {
         if !visitor.contains_key(HOST) {
             return Err("plan: the request names no host, so no site".into());
         }
-        let answer = self.client.request(request.body(Empty::new()).map_err(|e| e.to_string())?).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
+        let answer = self.send(request.body(Empty::new()).map_err(|e| e.to_string())?).await?;
         let (head, body) = answer.into_parts();
         let body = body.collect().await.map_err(|e| format!("plan: backend answer cut off: {e}"))?.to_bytes();
         let is_plan = head.status == StatusCode::OK && head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) == Some("1");
@@ -112,14 +137,16 @@ mod tests {
     use hyper::Response;
     use hyper_util::rt::TokioIo;
     use std::sync::{Arc, Mutex};
-    use tokio::net::TcpListener;
+    use tokio::net::UnixListener;
 
     type Seen = Arc<Mutex<Vec<(String, HeaderMap)>>>;
 
     /// A backend that answers by path: what a plan looks like, a redirect, a miss.
-    async fn backend() -> (String, Seen) {
-        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-        let address = listener.local_addr().unwrap().to_string();
+    async fn backend() -> (PathBuf, Seen) {
+        let dir = std::env::temp_dir().join(format!("plan-test-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let address = dir.join("plan.sock");
+        let listener = UnixListener::bind(&address).unwrap();
         let seen: Seen = Arc::new(Mutex::new(Vec::new()));
         let record = seen.clone();
         tokio::spawn(async move {
@@ -134,11 +161,13 @@ mod tests {
                             record.lock().unwrap().push((path.clone(), request.headers().clone()));
                             let answer = match path.split('?').next().unwrap() {
                                 "/fc-document" | "/fc-document/about" => Response::builder().status(200).header("x-fc-document-plan", "1").header("x-frame-options", "DENY")
-                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"t1","signature":"s1","themeSlug":"shop"},"timeoutMs":10000,"program":"/tmp/p/program.json","problems":[]}}"#))).unwrap(),
+                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"0123456789ab","signature":"s1","themeSlug":"shop"},"timeoutMs":10000,"programReady":true,"problems":[]}}"#))).unwrap(),
                                 "/fc-document/gone" => Response::builder().status(200).header("x-fc-document-plan", "1")
                                     .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":410},"render":null}"#))).unwrap(),
                                 "/fc-document/old" => Response::builder().status(301).header("location", "/new").body(http_body_util::Full::new(Bytes::new())).unwrap(),
                                 "/fc-document/norender" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200}}"#))).unwrap(),
+                                "/fc-document/evil" => Response::builder().status(200).header("x-fc-document-plan", "1")
+                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200},"render":{"request":{},"renderer":"native","generation":{"token":"../../etc","signature":"s","themeSlug":"shop"},"timeoutMs":1,"programReady":true,"problems":[]}}"#))).unwrap(),
                                 "/fc-document/broken" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from("{}"))).unwrap(),
                                 _ => Response::builder().status(503).body(http_body_util::Full::new(Bytes::from("holding"))).unwrap(),
                             };
@@ -169,8 +198,8 @@ mod tests {
                 assert_eq!(plan["locale"], "en");
                 let render = render.expect("the site has a theme");
                 assert_eq!(render.request["locale"], "en");
-                assert_eq!((render.renderer.as_str(), render.generation_token.as_str(), render.theme_slug.as_str(), render.timeout_ms), ("native", "t1", "shop", 10000));
-                assert_eq!(render.program.as_deref(), Some("/tmp/p/program.json"));
+                assert_eq!((render.renderer.as_str(), render.generation_token.as_str(), render.theme_slug.as_str(), render.timeout_ms), ("native", "0123456789ab", "shop", 10000));
+                assert_eq!(render.program_file(Path::new("/run/programs")), Some(PathBuf::from("/run/programs/0123456789ab/program.json")));
                 assert_eq!(headers.get("x-frame-options").unwrap(), "DENY");
                 assert_eq!(document_status(&plan), StatusCode::OK);
             }
@@ -216,9 +245,10 @@ mod tests {
         let client = PlanClient::new(&address);
         assert!(client.fetch("/broken", &visitor()).await.unwrap_err().contains("no plan"));
         assert!(client.fetch("/norender", &visitor()).await.unwrap_err().contains("no render"));
+        assert!(client.fetch("/evil", &visitor()).await.unwrap_err().contains("not a token"), "a generation is never a path");
         let mut no_host = HeaderMap::new();
         no_host.insert("cookie", "a=b".parse().unwrap());
         assert!(client.fetch("/", &no_host).await.unwrap_err().contains("no host"));
-        assert!(PlanClient::new("127.0.0.1:1").fetch("/", &visitor()).await.unwrap_err().contains("unreachable"));
+        assert!(PlanClient::new(Path::new("/nonexistent/plan.sock")).fetch("/", &visitor()).await.unwrap_err().contains("unreachable"));
     }
 }
