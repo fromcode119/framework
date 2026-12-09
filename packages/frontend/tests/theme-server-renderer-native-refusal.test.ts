@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({
   nodeMarkup: { from: 'node' } as unknown,
 }));
 
-vi.mock('@/lib/frontend-config-cache', () => ({
+vi.mock('../../document-plan/src/resolution/frontend-config-cache', () => ({
   FrontendConfigCache: { read: async () => ({ site: { id: 'site-1' }, activeTheme: { slug: 'example-theme', version: '1.0.0' }, plugins: [], publicSettings: { ssr_renderer: state.renderer } }) },
 }));
 vi.mock('@/lib/frontend-translations-cache', () => ({ FrontendTranslationsCache: { read: async () => ({}) } }));

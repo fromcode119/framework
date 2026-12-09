@@ -1,6 +1,6 @@
 import { AccountRouteUtils, RouteConstants } from '@fromcode119/core/client';
-import { DocumentRedirect } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { DocumentRedirect } from '../document-redirect';
+import { ServerApi } from '../server-api/server-api';
 
 /**
  * Server-side authentication gate for the account area.
@@ -54,7 +54,7 @@ export class AccountRouteGuard {
    * "signed in" on the one surface whose entire job is to be private.
    */
   private static async hasSession(): Promise<boolean> {
-    const outcome = await ServerApiUtils.serverFetchResponseOutcome(AccountRouteGuard.SESSION_PROBE_PATH);
+    const outcome = await ServerApi.serverFetchResponseOutcome(AccountRouteGuard.SESSION_PROBE_PATH);
     if (outcome.isUnreachable) return false;
     const response = outcome.value;
     // The probe sits behind the auth guard: a guest gets 401, so a 200 IS a session. Requiring a person

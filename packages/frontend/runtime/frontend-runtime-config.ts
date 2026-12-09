@@ -1,6 +1,5 @@
-import { CoercionUtils } from '@fromcode119/core/client';
+import { CoercionUtils, ResolvedContentShape } from '@fromcode119/core/client';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 
 /**

@@ -11,14 +11,17 @@ describe('RequestScope without a host memo', () => {
     expect(calls).toBe(3);
   });
 
-  it('outside a scope calls the function itself, or the host memo when one is given', async () => {
+  it('outside a scope calls the function itself until a host configures its memo, then that memo, made once', async () => {
     let plain = 0;
     const read = RequestScope.memo(async () => { plain += 1; return plain; });
     await read(); await read();
     expect(plain).toBe(2);
-    let hosted = 0;
-    const viaHost = RequestScope.memo(async () => { hosted += 1; }, async () => { hosted += 10; });
-    await viaHost();
-    expect(hosted).toBe(10);
+    let wrapped = 0;
+    RequestScope.configureOutsideScope((fn) => { wrapped += 1; let first: unknown; let ran = false; return ((...args: unknown[]) => { if (!ran) { ran = true; first = (fn as (...a: unknown[]) => unknown)(...args); } return first; }) as typeof fn; });
+    await read(); await read();
+    expect(plain).toBe(3);
+    expect(wrapped).toBe(1);
+    await RequestScope.run(async () => { await read(); });
+    expect(plain).toBe(4);
   });
 });

@@ -1,19 +1,13 @@
-import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 import { SiteVisibilityVerdict } from '@/lib/document/site-visibility-verdict';
 import { NextResponse } from 'next/server';
-import { DocumentNotFound, DocumentRedirect } from '@fromcode119/document-plan';
+import { DocumentNotFound, DocumentRedirect, SiteRevisionMemo, HomePageResolver, QueryParamUtils, AccountRouteGuard, CanonicalPathRedirect, DynamicPageResolver, FrameworkSitePage } from '@fromcode119/document-plan';
 import { LocaleUrlStrategy, LocalizationUtils } from '@fromcode119/core/client';
-import { HomePageResolver } from '@/app/home-page-resolver';
-import { QueryParamUtils } from '@/lib/query-param-utils';
-import { AccountRouteGuard } from '@/lib/account-route-guard';
-import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
 import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
+import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { StorefrontDocumentPlan } from '@/lib/document/storefront-document-plan';
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
 import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrameworkSitePage } from '@/lib/document/framework-site-page';
 import { RouteSegmentUtils } from '@/lib/route-segment-utils';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
 import { ThemeRenderInputs } from '@/lib/ssr/theme-render-inputs';
@@ -70,7 +64,7 @@ export class StorefrontDocumentRenderer {
     // A path the framework answers itself (sign-in, registration, the account) is no miss when no content
     // claims it: reporting one logged every visit to /login as a 404 and moved the site's content revision,
     // which emptied every cached page.
-    const frameworkPage = await FrameworkSitePage.resolve(slug, locale);
+    const frameworkPage = await FrameworkSitePage.resolve(slug, locale, FrontendCopy);
     const resolution = await timing.measure('resolve', DynamicPageResolver.resolveDocWithPermalinkFallbackResult(slug, request.searchParams, locale, routingConfig.strategy, !frameworkPage));
     if (resolution?.doc) {
       const canonicalTarget = CanonicalPathRedirect.resolveTarget({

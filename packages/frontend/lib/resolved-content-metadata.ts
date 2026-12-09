@@ -1,10 +1,8 @@
 import { IHeadData } from '@/lib/interfaces/head-data.interface';
-import { ServerApiPaths } from '@fromcode119/document-plan';
+import { ServerApiPaths, SiteRevisionMemo, FrontendConfigCache } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { SiteRevisionMemo } from '@/lib/site-revision-memo';
 
 import { Metadata } from 'next';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 import { HeadSiteTags } from '@/lib/head-site-tags';
 

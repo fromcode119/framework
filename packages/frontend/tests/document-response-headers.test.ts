@@ -1,7 +1,8 @@
+import { FrontendConfigCache, ServerApi } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DocumentResponseHeaders } from '@/lib/document/document-response-headers';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
 
 const html = (body = '<html></html>', type = 'text/html; charset=utf-8') =>
   new Response(body, { status: 200, headers: { 'content-type': type, 'x-fc-document-cache': 'hit' } });
@@ -47,7 +48,7 @@ describe('DocumentResponseHeaders', () => {
 
   it('asks the declaring plugin once per host within the window', async () => {
     vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue(providerConfig() as any);
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockResolvedValue(answer({ 'Permissions-Policy': 'camera=()' }));
+    const fetch = vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockResolvedValue(answer({ 'Permissions-Policy': 'camera=()' }));
     expect(await DocumentResponseHeaders.forSite('Example.com')).toEqual({ 'permissions-policy': 'camera=()' });
     expect(await DocumentResponseHeaders.forSite('example.com')).toEqual({ 'permissions-policy': 'camera=()' });
     expect(fetch).toHaveBeenCalledTimes(1);
@@ -58,7 +59,7 @@ describe('DocumentResponseHeaders', () => {
     vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue({ plugins: [{ slug: 'seo', ui: {} }] } as any);
     expect(await DocumentResponseHeaders.forSite('a.example')).toEqual({});
     vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue(providerConfig() as any);
-    vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockRejectedValue(new Error('down'));
+    vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockRejectedValue(new Error('down'));
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(await DocumentResponseHeaders.forSite('b.example')).toEqual({});
   });

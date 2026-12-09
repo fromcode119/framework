@@ -1,5 +1,5 @@
 import { headers } from 'next/headers';
-import { ServerApiPaths, ServerFetchOutcome } from '@fromcode119/document-plan';
+import { ServerApiPaths, ServerFetchOutcome, ServerApi } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PublicRouteProxy } from '@/lib/public-route-proxy';
@@ -19,7 +19,7 @@ describe('PublicRouteProxy', () => {
       'x-forwarded-proto': 'https',
     }));
     vi.spyOn(ServerApiPaths, 'buildSystemFrontendPath').mockReturnValue('/api/system/frontend');
-    vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({
+    vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({
       plugins: [
         {
           slug: 'content',
@@ -35,7 +35,7 @@ describe('PublicRouteProxy', () => {
       ],
     }));
     vi.spyOn(ServerApiPaths, 'buildPluginPath').mockReturnValue('/api/plugins/content/feed.xml');
-    vi.spyOn(ServerApiUtils, 'serverFetchResponse').mockResolvedValue(
+    vi.spyOn(ServerApi, 'serverFetchResponse').mockResolvedValue(
       new Response('<feed />', {
         status: 200,
         headers: {
@@ -76,7 +76,7 @@ describe('PublicRouteProxy', () => {
   it('returns a gateway error when the upstream public route is unavailable', async () => {
     vi.mocked(headers).mockResolvedValue(new Headers({ host: 'frontend.framework.local' }));
     vi.spyOn(ServerApiPaths, 'buildSystemFrontendPath').mockReturnValue('/api/system/frontend');
-    vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({
+    vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({
       plugins: [
         {
           slug: 'content',
@@ -92,7 +92,7 @@ describe('PublicRouteProxy', () => {
       ],
     }));
     vi.spyOn(ServerApiPaths, 'buildPluginPath').mockReturnValue('/api/plugins/content/directory.xml');
-    vi.spyOn(ServerApiUtils, 'serverFetchResponse').mockResolvedValue(null);
+    vi.spyOn(ServerApi, 'serverFetchResponse').mockResolvedValue(null);
 
     const response = await PublicRouteProxy.getResponse('directory.xml');
 
@@ -103,7 +103,7 @@ describe('PublicRouteProxy', () => {
 
   it('returns not found when no plugin claims the requested public route', async () => {
     vi.spyOn(ServerApiPaths, 'buildSystemFrontendPath').mockReturnValue('/api/system/frontend');
-    vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({ plugins: [] }));
+    vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockResolvedValue(ServerFetchOutcome.resolved({ plugins: [] }));
 
     const response = await PublicRouteProxy.getResponse('catalog.xml');
 
@@ -113,7 +113,7 @@ describe('PublicRouteProxy', () => {
 
   it('returns a gateway error, NOT a 404, when the route table itself is unreachable', async () => {
     vi.spyOn(ServerApiPaths, 'buildSystemFrontendPath').mockReturnValue('/api/system/frontend');
-    vi.spyOn(ServerApiUtils, 'serverFetchJsonOutcome').mockResolvedValue(
+    vi.spyOn(ServerApi, 'serverFetchJsonOutcome').mockResolvedValue(
       ServerFetchOutcome.unreachable(new TypeError('fetch failed')),
     );
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ServerApiPaths } from '@fromcode119/document-plan';
+import { ServerApiPaths, ServerApi } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 
 /**
@@ -22,7 +22,7 @@ describe('ServerApiUtils releases the api responses it does not read', () => {
   beforeEach(() => {
     cancelled = [];
     vi.spyOn(ServerApiPaths, 'getServerApiPrefixes').mockReturnValue(['http://api-a:3000/api/v1', 'http://api-b:3000/api/v1']);
-    vi.spyOn(ServerApiUtils, 'buildForwardedAuthHeaders').mockResolvedValue(new Headers());
+    vi.spyOn(ServerApi, 'buildForwardedAuthHeaders').mockResolvedValue(new Headers());
   });
 
   afterEach(() => {

@@ -1,13 +1,12 @@
-import { LocalizationUtils } from '@fromcode119/core/client';
-import { ServerApiPaths } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
-import { FrontendPublicSettings } from '@/lib/frontend-public-settings';
-import { QueryParamUtils } from '@/lib/query-param-utils';
-import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
-import { IHomeTargetResolution } from '@/app/interfaces/home-target-resolution.interface';
+import { LocalizationUtils, ResolvedContentShape } from '@fromcode119/core/client';
+import { ServerApiPaths } from '../server-api/server-api-paths';
+import { ServerApi } from '../server-api/server-api';
+import { DynamicPageResolver } from './dynamic-page-resolver';
+import { FrontendLocaleService } from './frontend-locale-service';
+import { FrontendPublicSettings } from './frontend-public-settings';
+import { QueryParamUtils } from './query-param-utils';
+import { IResolvedDocResult } from '../interfaces/resolved-doc-result.interface';
+import { IHomeTargetResolution } from '../interfaces/home-target-resolution.interface';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
 
 export class HomePageResolver {
@@ -103,10 +102,10 @@ export class HomePageResolver {
       const recordId = parts.slice(2).join(':');
 
       if (collectionSlug && recordId) {
-        const result = await ServerApiUtils.serverFetchJson(
+        const result = await ServerApi.serverFetchJson(
           ServerApiPaths.buildCollectionLookupPath(collectionSlug, { id: recordId, limit: 1 })
         );
-        const doc = ServerApiUtils.extractFirstDoc(result);
+        const doc = ServerApi.extractFirstDoc(result);
         if (doc) {
           const normalizedDoc = ResolvedContentShape.normalize(doc as Record<string, unknown>);
           return {

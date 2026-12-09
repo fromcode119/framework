@@ -1,3 +1,4 @@
+import { FrontendLocaleService, DynamicPageResolver } from '@fromcode119/document-plan';
 import "@/app/globals.css";
 import "@/app/auth.css";
 // The framework-owned AccountShell stylesheet. Imported HERE rather than inside `account-shell.tsx`:
@@ -13,8 +14,6 @@ import { Metadata } from 'next';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { StorefrontRuntimeGate } from "@/app/components/view/storefront-runtime-gate.client";
 import { ThemeAssetsView } from '@/components/theme-assets';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
 import { PluginInjectionRenderer } from '@/lib/plugin-injection-renderer';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { ColorSchemeBootScript } from '@/lib/color-scheme-boot-script';

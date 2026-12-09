@@ -1,7 +1,8 @@
+import { HomePageResolver, ServerApi } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { HomePageResolver } from '@/app/home-page-resolver';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
 
 /**
  * A `/bg` page asks for its menus and its home document in Bulgarian. Both once asked without the
@@ -11,7 +12,7 @@ describe('server-side reads follow the document language', () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
   it('names the language on a theme prefetch', async () => {
-    vi.spyOn(ServerApiUtils, 'buildForwardedAuthHeaders').mockResolvedValue({} as never);
+    vi.spyOn(ServerApi, 'buildForwardedAuthHeaders').mockResolvedValue({} as never);
     const asked: string[] = [];
     vi.stubGlobal('fetch', async (url: string) => { asked.push(url); return new Response('{}'); });
     await ThemeDataPrefetcher.prefetch({ ui: { prefetchApis: [{ key: 'menu', pluginSlug: 'cms', path: '/navigation/header-links' }] } }, 'bg');

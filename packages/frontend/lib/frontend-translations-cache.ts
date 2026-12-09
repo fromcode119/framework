@@ -1,5 +1,4 @@
-import { SiteRevisionMemo } from '@/lib/site-revision-memo';
-import { ServerApiPaths } from '@fromcode119/document-plan';
+import { ServerApiPaths, SiteRevisionMemo } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 
 

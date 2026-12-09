@@ -1,8 +1,8 @@
 import { AccountRouteUtils, FrameworkPageRecipe, RouteConstants, SystemConstants } from '@fromcode119/core/client';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { FrontendAuthUtils } from '@/lib/frontend-auth-settings';
-import { FrontendCopy } from '@/lib/i18n/frontend-copy';
-import { IFrameworkSitePageRoute } from '@/lib/document/interfaces/framework-site-page-route.interface';
+import { ServerApi } from '../server-api/server-api';
+import { FrontendAuthUtils } from './frontend-auth-settings';
+import { IDocumentCopy } from '../interfaces/document-copy.interface';
+import { IFrameworkSitePageRoute } from '../interfaces/framework-site-page-route.interface';
 
 /**
  * The page a site shows at a sign-in or account path when its content has none.
@@ -28,8 +28,11 @@ export class FrameworkSitePage {
 
   private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false };
 
-  /** The framework page for `slug` (no leading slash), or null when the path is not one or is switched off. */
-  static async resolve(slug: string, locale: string): Promise<Record<string, unknown> | null> {
+  /**
+   * The framework page for `slug` (no leading slash), or null when the path is not one or is switched off.
+   * Its title comes from `copy`, the host's own language packs.
+   */
+  static async resolve(slug: string, locale: string, copy: IDocumentCopy): Promise<Record<string, unknown> | null> {
     const path = `/${String(slug || '').replace(/^\/+|\/+$/g, '')}`;
     const account = AccountRouteUtils.base();
     const route = path === account || AccountRouteUtils.parseSection(path) ? FrameworkSitePage.ACCOUNT_ROUTE : FrameworkSitePage.ROUTES[path];
@@ -38,7 +41,7 @@ export class FrameworkSitePage {
     if (route.needsRegistration && !(await FrontendAuthUtils.isFrontendRegistrationEnabled())) return null;
     return {
       slug: path.slice(1),
-      title: FrontendCopy.t(locale, `frontend.frameworkPages.${route.titleKey}.title`),
+      title: copy.t(locale, `frontend.frameworkPages.${route.titleKey}.title`),
       recipe: route.recipe,
       locale,
       ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
@@ -51,7 +54,7 @@ export class FrameworkSitePage {
    * leaves the key out, and the form asks for them itself as before.
    */
   private static async providers(): Promise<{ ssoProviders?: unknown }> {
-    const listed = await ServerApiUtils.serverFetchJson(SystemConstants.API_PATH.AUTH.SSO_PROVIDERS);
+    const listed = await ServerApi.serverFetchJson(SystemConstants.API_PATH.AUTH.SSO_PROVIDERS);
     return listed && typeof listed === 'object' ? { ssoProviders: listed } : {};
   }
 }

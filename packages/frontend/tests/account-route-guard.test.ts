@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AccountRouteGuard } from '@/lib/account-route-guard';
-import { ServerFetchOutcome } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { ServerFetchOutcome, AccountRouteGuard, ServerApi } from '@fromcode119/document-plan';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
 
 /**
  * Guards the hole this class was written to close: `/account/email-preferences` (and every other
@@ -37,7 +37,7 @@ describe('AccountRouteGuard.enforce', () => {
   });
 
   const probeReturning = (outcome: ServerFetchOutcome<Response>) =>
-    vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome').mockResolvedValue(outcome as never);
+    vi.spyOn(ServerApi, 'serverFetchResponseOutcome').mockResolvedValue(outcome as never);
 
   const jsonResponse = (status: number, body: unknown) =>
     ServerFetchOutcome.resolved<Response>({

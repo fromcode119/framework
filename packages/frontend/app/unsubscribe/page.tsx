@@ -1,9 +1,7 @@
+import { DynamicPageResolver, FrontendLocaleService, QueryParamUtils } from '@fromcode119/document-plan';
 import { connection } from 'next/server';
 import { TokenEmailPreferencesPanelImplementation } from '@fromcode119/react/account/token-email-preferences-panel-implementation.client';
 import { ResolvedContentPage } from '@/app/resolved-content-page';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { QueryParamUtils } from '@/lib/query-param-utils';
 import { ThemedRouteMetadata } from '@/lib/themed-route-metadata';
 
 /**

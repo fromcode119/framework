@@ -1,3 +1,4 @@
+import { PayloadFingerprint } from '@fromcode119/document-plan';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { SystemConstants } from '@fromcode119/core/client';
@@ -8,7 +9,6 @@ import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
 import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { IThemeRenderWireRequest } from '@/lib/ssr/host/interfaces/theme-render-wire-request.interface';
-import { PayloadFingerprint } from '@/lib/payload-fingerprint';
 import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';

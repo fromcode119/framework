@@ -1,18 +1,18 @@
-import { SiteRevisionMemo } from '@/lib/site-revision-memo';
-import { RequestScope } from '@/lib/request-scope';
-import { ServerApiPaths, ServerApiUnreachableError } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { SiteRevisionMemo } from './site-revision-memo';
+import { RequestScope } from '../request-scope';
+import { ServerApiPaths } from '../server-api/server-api-paths';
+import { ServerApiUnreachableError } from '../server-api/server-api-unreachable-error';
+import { ServerApi } from '../server-api/server-api';
 
-import { AccountRouteUtils, LocalizationUtils } from '@fromcode119/core/client';
-import { FrontendPublicSettings } from '@/lib/frontend-public-settings';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { QueryParamUtils } from '@/lib/query-param-utils';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
+import { AccountRouteUtils, LocalizationUtils, ResolvedContentShape } from '@fromcode119/core/client';
+import { FrontendPublicSettings } from './frontend-public-settings';
+import { FrontendLocaleService } from './frontend-locale-service';
+import { QueryParamUtils } from './query-param-utils';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
-import { IResolvedDocResult } from '@/lib/interfaces/resolved-doc-result.interface';
-import { MissedResolutionFetch } from '@/lib/missed-resolution-fetch';
-import { StorefrontMissRedirect } from '@/lib/storefront-miss-redirect';
-import { IStorefrontRedirectRule } from '@/lib/interfaces/storefront-redirect-rule.interface';
+import { IResolvedDocResult } from '../interfaces/resolved-doc-result.interface';
+import { MissedResolutionFetch } from './missed-resolution-fetch';
+import { StorefrontMissRedirect } from './storefront-miss-redirect';
+import { IStorefrontRedirectRule } from '../interfaces/storefront-redirect-rule.interface';
 
 export class DynamicPageResolver {
   /**
@@ -37,7 +37,7 @@ export class DynamicPageResolver {
     // decision below and keeps this memo key distinct); the API deliberately ignores it, and must
     // keep ignoring it — reading it back there is the exact hole that let anyone read drafts.
     const forwardOperatorSession = new URLSearchParams(queryString).get('preview') === '1';
-    const response = (await ServerApiUtils.serverFetchResponseOutcome(path, undefined, { forwardOperatorSession }))
+    const response = (await ServerApi.serverFetchResponseOutcome(path, undefined, { forwardOperatorSession }))
       .valueOrThrow(path);
     // `null` is the api's answer "nothing here" (404) and is kept like any answer; any other failure is
     // `undefined`, which callers read the same way but which is never kept for the next visitor.
@@ -256,8 +256,8 @@ export class DynamicPageResolver {
       const collectionSlug = parts[1];
       const recordId = parts.slice(2).join(':');
       if (collectionSlug && recordId) {
-        const result = await ServerApiUtils.serverFetchJson(ServerApiPaths.buildCollectionLookupPath(collectionSlug, { id: recordId, limit: 1 }));
-        const doc = ServerApiUtils.extractFirstDoc(result);
+        const result = await ServerApi.serverFetchJson(ServerApiPaths.buildCollectionLookupPath(collectionSlug, { id: recordId, limit: 1 }));
+        const doc = ServerApi.extractFirstDoc(result);
         if (doc) {
           const normalized = ResolvedContentShape.normalize(doc as Record<string, unknown>);
           // An operator pinned this record to the home route, so home IS where it belongs — declaring

@@ -1,16 +1,12 @@
+import { QueryParamUtils, DynamicPageResolver, HomePageResolver, CanonicalPathRedirect, AccountRouteGuard } from '@fromcode119/document-plan';
 import { connection } from 'next/server';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { ResolvedContentPage } from '@/app/resolved-content-page';
 import { notFound, redirect, permanentRedirect } from 'next/navigation';
 import { RouteSegmentUtils } from '@/lib/route-segment-utils';
-import { QueryParamUtils } from '@/lib/query-param-utils';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { HomePageResolver } from '@/app/home-page-resolver';
-import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
 import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { NextDocumentSignals } from '@/lib/next-document-signals';
-import { AccountRouteGuard } from '@/lib/account-route-guard';
 import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 
 export class DynamicContentPageRoute {

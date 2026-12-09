@@ -1,7 +1,7 @@
+import { FrontendConfigCache } from '@fromcode119/document-plan';
 import { InjectionTarget } from '@fromcode119/core/client';
 import { ReactElement } from 'react';
 
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { InjectionElements } from '@/lib/injection-elements';
 import { IInjectionDescriptor } from '@/lib/interfaces/injection-descriptor.interface';
 

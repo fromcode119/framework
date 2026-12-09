@@ -1,7 +1,6 @@
-import { SiteRevisionMemo } from '@/lib/site-revision-memo';
+import { SiteRevisionMemo, FrontendConfigCache } from '@fromcode119/document-plan';
 import { RuntimeConstants } from '@fromcode119/core/client';
 
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 
 /**

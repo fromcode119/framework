@@ -1,11 +1,9 @@
+import { DynamicPageResolver, AccountRouteGuard, HomePageResolver } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
 import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-renderer';
 import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
 import { DocumentRenderTiming } from '@/lib/document/document-render-timing';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { AccountRouteGuard } from '@/lib/account-route-guard';
-import { HomePageResolver } from '@/app/home-page-resolver';
 
 /**
  * The document speaks the language its address names. It once read only the cookie and the site's

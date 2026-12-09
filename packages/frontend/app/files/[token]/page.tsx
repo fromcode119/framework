@@ -1,12 +1,10 @@
+import { DynamicPageResolver, FrontendLocaleService, QueryParamUtils } from '@fromcode119/document-plan';
 import { connection } from 'next/server';
 // From core/CLIENT, not the full barrel: importing `@fromcode119/core` here drags server-only modules
 // (sandbox-manager's `import x = require()`) into the Next build.
 import { FileSharePageSlug } from '@fromcode119/core/client';
 import { FileSharePanel } from '@fromcode119/react/files/file-share-panel.client';
 import { ResolvedContentPage } from '@/app/resolved-content-page';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { QueryParamUtils } from '@/lib/query-param-utils';
 import { ThemedRouteMetadata } from '@/lib/themed-route-metadata';
 
 /**

@@ -1,6 +1,8 @@
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
+import { FrontendConfigCache } from '@fromcode119/document-plan';
 import { NextResponse } from 'next/server';
 import { SiteIcon, SiteIconChoice } from '@fromcode119/core/client';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { FrontendPublicFile } from '@/lib/theme/frontend-public-file';
 
 /**

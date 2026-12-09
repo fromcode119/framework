@@ -1,6 +1,6 @@
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
-import { RequestScope } from '@/lib/request-scope';
-import { PayloadFingerprint } from '@/lib/payload-fingerprint';
+import { FrontendConfigCache } from './frontend-config-cache';
+import { RequestScope } from '../request-scope';
+import { PayloadFingerprint } from './payload-fingerprint';
 
 /**
  * Site-wide payloads kept ACROSS requests while the site's content revision stays the same.

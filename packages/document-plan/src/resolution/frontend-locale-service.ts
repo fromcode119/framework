@@ -1,7 +1,7 @@
-import { NextRequestContext } from '@/lib/next-request-context';
+import { ServerApiHost } from '../server-api/server-api-host';
 import { CookieConstants, LocalizationUtils } from '@fromcode119/core/client';
-import { FrontendPublicSettings } from '@/lib/frontend-public-settings';
-import { QueryParamUtils } from '@/lib/query-param-utils';
+import { FrontendPublicSettings } from './frontend-public-settings';
+import { QueryParamUtils } from './query-param-utils';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
 
 export class FrontendLocaleService {
@@ -37,7 +37,7 @@ export class FrontendLocaleService {
       }
     }
 
-    const fromCookie = FrontendLocaleService.normalize(await new NextRequestContext().cookie(CookieConstants.LOCALE));
+    const fromCookie = FrontendLocaleService.normalize(await ServerApiHost.context().cookie(CookieConstants.LOCALE));
     if (fromCookie) {
       return fromCookie;
     }

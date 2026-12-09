@@ -1,6 +1,6 @@
-import { RequestScope } from '@/lib/request-scope';
+import { RequestScope } from '../request-scope';
 
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
+import { FrontendConfigCache } from './frontend-config-cache';
 
 export class FrontendPublicSettings {
   /**

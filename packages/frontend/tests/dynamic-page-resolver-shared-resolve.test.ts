@@ -1,14 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/headers', () => ({ headers: vi.fn(async () => new Headers()) }));
-vi.mock('@/lib/frontend-config-cache', () => ({ FrontendConfigCache: { read: async () => ({ contentRevision: 'r1' }) } }));
+vi.mock('../../document-plan/src/resolution/frontend-config-cache', () => ({ FrontendConfigCache: { read: async () => ({ contentRevision: 'r1' }) } }));
 
-const { DynamicPageResolver } = await import('@/lib/dynamic-page-resolver');
+const { DynamicPageResolver, ServerFetchOutcome, RequestScope, SiteRevisionMemo, ServerApi } = await import('@fromcode119/document-plan');
 const { LocaleUrlStrategy } = await import('@fromcode119/core/client');
 const { ServerApiUtils } = await import('@/lib/server-api/server-api');
-const { ServerFetchOutcome } = await import('@fromcode119/document-plan');
-const { RequestScope } = await import('@/lib/request-scope');
-const { SiteRevisionMemo } = await import('@/lib/site-revision-memo');
 
 /**
  * A framework page (/login) has no content document. It used to be resolved as a reported miss on every
@@ -21,7 +18,7 @@ describe('a path no visitor miss is reported for', () => {
   const anonymous = <T>(work: () => Promise<T>) => RequestScope.run(work, { shareKey: 'https://shop' });
 
   it('asks without missed=1 and serves the next anonymous visitor from the first answer', async () => {
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome')
+    const fetch = vi.spyOn(ServerApi, 'serverFetchResponseOutcome')
       .mockImplementation(async () => ServerFetchOutcome.resolved<Response>(new Response('{}', { status: 404 })));
     for (let i = 0; i < 3; i += 1) {
       await anonymous(() => DynamicPageResolver.resolveDocWithPermalinkFallbackResult('login', {}, 'bg', LocaleUrlStrategy.QUERY, false));
@@ -31,7 +28,7 @@ describe('a path no visitor miss is reported for', () => {
   });
 
   it('never keeps a failed answer', async () => {
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome')
+    const fetch = vi.spyOn(ServerApi, 'serverFetchResponseOutcome')
       .mockImplementation(async () => ServerFetchOutcome.resolved<Response>(new Response('{}', { status: 500 })));
     await anonymous(() => DynamicPageResolver.resolveDocWithPermalinkFallbackResult('login', {}, 'bg', LocaleUrlStrategy.QUERY, false));
     await anonymous(() => DynamicPageResolver.resolveDocWithPermalinkFallbackResult('login', {}, 'bg', LocaleUrlStrategy.QUERY, false));
@@ -39,7 +36,7 @@ describe('a path no visitor miss is reported for', () => {
   });
 
   it('still reports every real miss', async () => {
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome')
+    const fetch = vi.spyOn(ServerApi, 'serverFetchResponseOutcome')
       .mockImplementation(async () => ServerFetchOutcome.resolved<Response>(new Response('{}', { status: 404 })));
     await anonymous(() => DynamicPageResolver.resolveDocWithPermalinkFallbackResult('nope', {}, 'bg', LocaleUrlStrategy.QUERY, true));
     await anonymous(() => DynamicPageResolver.resolveDocWithPermalinkFallbackResult('nope', {}, 'bg', LocaleUrlStrategy.QUERY, true));

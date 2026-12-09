@@ -1,8 +1,8 @@
 import { headers } from 'next/headers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { ServerFetchOutcome } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { ServerFetchOutcome, DynamicPageResolver, ServerApi } from '@fromcode119/document-plan';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
 
 vi.mock('next/headers', () => ({
   headers: vi.fn(),
@@ -23,7 +23,7 @@ describe('DynamicPageResolver.resolveRedirect', () => {
       referer: 'https://example.test/from',
       'user-agent': 'Mozilla/5.0 Visitor',
     }) as never);
-    const fetch = vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome')
+    const fetch = vi.spyOn(ServerApi, 'serverFetchResponseOutcome')
       .mockResolvedValue(ServerFetchOutcome.resolved<Response>(new Response('{}', { status: 404 })));
 
     await expect(DynamicPageResolver.resolveRedirect('/gone/page')).resolves.toBeNull();
@@ -36,7 +36,7 @@ describe('DynamicPageResolver.resolveRedirect', () => {
 
   it('returns the redirect the API answered with', async () => {
     vi.mocked(headers).mockResolvedValue(new Headers() as never);
-    vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(
+    vi.spyOn(ServerApi, 'serverFetchResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(
       new Response(JSON.stringify({ type: 'redirect', redirect: { target: '/new', permanent: false } }), { status: 200 }),
     ));
 
@@ -45,7 +45,7 @@ describe('DynamicPageResolver.resolveRedirect', () => {
 
   it('a rule saying the page is gone has no target to send the visitor to', async () => {
     vi.mocked(headers).mockResolvedValue(new Headers() as never);
-    vi.spyOn(ServerApiUtils, 'serverFetchResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(
+    vi.spyOn(ServerApi, 'serverFetchResponseOutcome').mockResolvedValue(ServerFetchOutcome.resolved<Response>(
       new Response(JSON.stringify({ type: 'redirect', redirect: { target: '', permanent: true, gone: true } }), { status: 200 }),
     ));
 

@@ -58,6 +58,7 @@ export { RuntimeHostModule } from '@core/constants/runtime-host-module.constants
 export { RuntimeImportMapReadiness } from '@core/runtime-import-map-readiness';
 export { RouteConstants } from '@core/constants/route.constants';
 export { AccountRouteUtils } from '@core/utils/account-route-utils';
+export { ResolvedContentShape } from '@core/utils/resolved-content-shape';
 export { RenderLocationUtils } from '@core/utils/render-location-utils';
 export { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 export { PagePrefetch } from '@core/page-prefetch';

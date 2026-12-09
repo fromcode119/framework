@@ -1,5 +1,5 @@
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
-import { QueryParamUtils } from '@/lib/query-param-utils';
+import { QueryParamUtils } from './query-param-utils';
 
 /**
  * Decides whether a request that RESOLVED to a document arrived on the wrong path.

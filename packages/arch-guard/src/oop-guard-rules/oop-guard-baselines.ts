@@ -198,10 +198,10 @@ export class OopGuardBaselines {
     'admin/components/collection/collection-edit-page.tsx',
 
     // --- FRONTEND: legitimate React RUNTIME-VALUE consumers -------------------------------------------------
-    // `RequestScope` falls back to React 19's `cache()` outside a request scope (server component renders).
-    // `cache` is a runtime VALUE, so it MUST stay a value import — type-ifying it erased it at runtime and
-    // broke `next build` ("ReferenceError: cache is not defined"). Every per-request memo goes through it.
-    'frontend/lib/request-scope.ts',
+    // The storefront host hands the request memo React 19's `cache()` for renders outside a request scope
+    // (server component renders). `cache` is a runtime VALUE, so it MUST stay a value import — type-ifying it
+    // erased it at runtime and broke `next build` ("ReferenceError: cache is not defined").
+    'frontend/lib/storefront-server-api-host.ts',
     // Builds React elements for plugin head/body injections (the one place a descriptor becomes an element).
     'frontend/lib/injection-elements.ts',
     // The document around a server-rendered theme, as the native renderer runs it: translated, not run by Node,

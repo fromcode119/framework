@@ -7,7 +7,7 @@ const resolver = vi.hoisted(() => ({
 }));
 const metadata = vi.hoisted(() => ({ buildEnriched: vi.fn(async () => ({ title: 'Unsubscribe | Site' })) }));
 
-vi.mock('@/lib/dynamic-page-resolver', () => ({ DynamicPageResolver: resolver }));
+vi.mock('../../document-plan/src/resolution/dynamic-page-resolver', () => ({ DynamicPageResolver: resolver }));
 vi.mock('@/lib/resolved-content-metadata', () => ({ ResolvedContentMetadata: metadata }));
 
 import { ThemedRouteMetadata } from '@/lib/themed-route-metadata';
