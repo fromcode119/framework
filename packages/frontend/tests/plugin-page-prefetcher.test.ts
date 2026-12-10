@@ -25,6 +25,14 @@ describe('PluginPagePrefetcher', () => {
     expect(fetchEntry).not.toHaveBeenCalled();
   });
 
+  it('fetches an every-page entry for any page, recipe or none', async () => {
+    const fetchEntry = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue({ display: {} });
+    const everywhere = [{ slug: 'money', ui: { pagePrefetch: [{ everyPage: true, key: 'display', path: 'display' }] } }];
+    expect((await PageDocPrefetcher.prefetch({ content: [] }, { ui: {} }, everywhere, ''))['money:display']).toEqual({ query: '', data: { display: {} } });
+    expect((await PageDocPrefetcher.prefetch({ recipe: 'other', content: [] }, { ui: {} }, everywhere, ''))['money:display']).toEqual({ query: '', data: { display: {} } });
+    expect(String(fetchEntry.mock.calls[0][0])).toContain('/plugins/money/display');
+  });
+
   it('refuses a route that leaves the plugin\'s base, and leaves out a fetch that came back empty', async () => {
     const fetchEntry = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue(undefined);
     const results: Record<string, unknown> = {};
