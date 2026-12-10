@@ -1,5 +1,6 @@
 export * from './interfaces/request-context.interface';
 export * from './interfaces/api-transport.interface';
+export * from './interfaces/in-process-caller.interface';
 export * from './interfaces/server-api-host-options.interface';
 export { DocumentRedirect } from './document-redirect';
 export { DocumentNotFound } from './document-not-found';

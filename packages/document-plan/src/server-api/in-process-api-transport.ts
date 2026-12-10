@@ -2,6 +2,7 @@ import http, { IncomingMessage, RequestListener } from 'node:http';
 import { duplexPair } from 'node:stream';
 import { ApiVersionUtils } from '@fromcode119/core/client';
 import { IApiTransport } from '../interfaces/api-transport.interface';
+import { IInProcessCaller } from '../interfaces/in-process-caller.interface';
 
 /**
  * The api inside the same process: each call is handed to the api's own request listener over an in-memory
@@ -13,10 +14,25 @@ export class InProcessApiTransport implements IApiTransport {
   /** The address calls are made against. It names no real host: it only fills the url a render builds. */
   static readonly BASE = 'http://api.in-process';
 
+  /**
+   * The mark every call carries on its socket: that it was made in this process, and for which visitor address. A
+   * symbol on the socket object, which nothing that arrives over the network can set — a header, a body or a url is
+   * text, and a real socket is created by node, never by the client — so the api may trust what it says.
+   */
+  private static readonly CALLER = Symbol('in-process api caller');
+
   private readonly server: http.Server;
 
-  constructor(listener: RequestListener) {
+  /** `visitorAddress` names, at the moment of each call, the visitor the call is made for ('' when unknown). */
+  constructor(listener: RequestListener, private readonly visitorAddress: () => string = () => '') {
     this.server = http.createServer(listener);
+  }
+
+  /** The mark of a request made through this transport, or null for any other request (one that came over the network). */
+  static callerOf(request: { socket?: unknown } | null | undefined): IInProcessCaller | null {
+    const socket = request?.socket as Record<symbol, unknown> | null | undefined;
+    const caller = socket ? socket[InProcessApiTransport.CALLER] : undefined;
+    return caller && typeof caller === 'object' ? (caller as IInProcessCaller) : null;
   }
 
   prefixes(): string[] {
@@ -35,6 +51,8 @@ export class InProcessApiTransport implements IApiTransport {
     headers.connection = 'close';
     if (body) headers['content-length'] = String(body.length);
     const [client, server] = duplexPair();
+    const caller: IInProcessCaller = { visitorAddress: this.visitorAddress() };
+    Object.defineProperty(server, InProcessApiTransport.CALLER, { value: Object.freeze(caller) });
     this.server.emit('connection', server);
     return new Promise<Response>((resolve, reject) => {
       const request = http.request({ method: init.method || 'GET', path: `${target.pathname}${target.search}`, headers, createConnection: () => client });

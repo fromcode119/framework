@@ -12,20 +12,23 @@ export class ForwardedVisitor {
   private readonly headerValues: Map<string, string>;
   private readonly cookies: Array<{ name: string; value: string }>;
 
-  private constructor(path: string, headers: Record<string, string>) {
+  private constructor(path: string, headers: Record<string, string>, private readonly visitorAddress: string) {
     this.headerValues = new Map(Object.entries(headers).map(([name, value]) => [name.toLowerCase(), String(value)]));
     this.url = new URL(`http://${this.header('host') || 'localhost'}${path}`);
     this.cookies = ForwardedVisitor.parseCookies(this.header('cookie'));
   }
 
-  /** Null when `path` is not a path (`/…`) or the host makes no address. */
-  static of(path: unknown, headers: unknown): ForwardedVisitor | null {
+  /**
+   * Null when `path` is not a path (`/…`) or the host makes no address. `address` is the visitor's network address
+   * as the caller resolved it, never read from the forwarded headers here.
+   */
+  static of(path: unknown, headers: unknown, address = ''): ForwardedVisitor | null {
     if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) return null;
     const source = headers && typeof headers === 'object' && !Array.isArray(headers) ? (headers as Record<string, unknown>) : {};
     const text: Record<string, string> = {};
     for (const [name, value] of Object.entries(source)) if (typeof value === 'string') text[name] = value;
     try {
-      return new ForwardedVisitor(path, text);
+      return new ForwardedVisitor(path, text, address);
     } catch {
       return null;
     }
@@ -54,7 +57,7 @@ export class ForwardedVisitor {
 
   /** The request as the server api calls read it. */
   context(): IRequestContext {
-    return { cookie: async (name) => this.cookie(name) ?? '', header: async (name) => this.header(name) };
+    return { cookie: async (name) => this.cookie(name) ?? '', header: async (name) => this.header(name), address: () => this.visitorAddress };
   }
 
   private static parseCookies(header: string): Array<{ name: string; value: string }> {

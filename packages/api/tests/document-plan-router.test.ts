@@ -14,6 +14,8 @@ describe('DocumentPlanRouter', () => {
   beforeAll(async () => {
     process.env[InternalServiceAuth.ENV_KEY] = 'document-plan-router-test-secret-0123456789';
     const app = express();
+    // As the api sets it: the storefront calls from a private address, so the chain it forwards is believed.
+    app.set('trust proxy', 'loopback');
     app.use(express.json());
     app.use(ApiPathUtils.versioned(''), new DocumentPlanRouter(app).router);
     server = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
@@ -41,6 +43,13 @@ describe('DocumentPlanRouter', () => {
     expect([(visitor as ForwardedVisitor).url.href, (visitor as ForwardedVisitor).cookie('a')]).toEqual(['http://shop.test/shop?x=1', '1']);
     // The storefront's own packs: a framework page is titled as the storefront titles it.
     expect((copy as LocalePackCopy).t('en', 'frontend.frameworkPages.login.title')).toBe('Sign in');
+  });
+
+  it('plans for the visitor at the end of the chain the storefront forwards, never for an address in the body', async () => {
+    const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue(null);
+    await post({ path: '/', headers: { host: 'shop.test', 'x-forwarded-for': '203.0.113.9' }, address: '198.51.100.1' });
+    await post({ path: '/', headers: { host: 'shop.test' } });
+    expect(planned.mock.calls.map(([visitor]) => (visitor as ForwardedVisitor).context().address?.())).toEqual(['203.0.113.9', '127.0.0.1']);
   });
 
   it('declines what is not a document, and refuses what is not a request', async () => {

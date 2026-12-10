@@ -2,6 +2,9 @@ import { SystemConstants } from '@fromcode119/core';
 import { RateLimitBucketUtils } from '@api/utils/rate-limit-bucket-utils';
 import { RateLimitSettingsUtils } from '@api/utils/rate-limit-settings-utils';
 import { createHmac } from 'crypto';
+import http from 'node:http';
+import net from 'node:net';
+import { InProcessApiTransport } from '@fromcode119/document-plan';
 
 const JWT_SECRET = 'rate-limit-test-secret';
 process.env.JWT_SECRET = JWT_SECRET;
@@ -92,5 +95,47 @@ describe('RateLimitBucketUtils — internal service bucket', () => {
   it('spends the operator-configured internal budget', () => {
     const settings = settingsWith({ [SystemConstants.META_KEY.RATE_LIMIT_MAX_INTERNAL]: '250' });
     expect(RateLimitBucketUtils.resolveLimit(renderRequest(), settings)).toBe(250);
+  });
+});
+
+describe('RateLimitBucketUtils — calls the api makes to itself while planning a page', () => {
+  /** A listener that answers with the bucket the request counts against. */
+  const bucketListener = (request: http.IncomingMessage, response: http.ServerResponse) => {
+    const asLimiterSeesIt = Object.assign(request, { ip: request.socket.remoteAddress, path: '/v1/system/resolve' });
+    response.end(JSON.stringify({ key: RateLimitBucketUtils.resolveKey(asLimiterSeesIt), limit: RateLimitBucketUtils.resolveLimit(asLimiterSeesIt) }));
+  };
+
+  it('counts an in-process call against the visitor it plans for, with the renderer budget', async () => {
+    let visitor = '203.0.113.9';
+    const transport = new InProcessApiTransport(bucketListener, () => visitor);
+    expect(await (await transport.fetch(`${InProcessApiTransport.BASE}/v1/system/resolve`, {})).json())
+      .toEqual({ key: 'render:203.0.113.9', limit: Number(RateLimitSettingsUtils.DEFAULT_MAX_REQUESTS_INTERNAL) });
+    visitor = '198.51.100.4';
+    expect((await (await transport.fetch(`${InProcessApiTransport.BASE}/v1/system/resolve`, {})).json()).key).toBe('render:198.51.100.4');
+    const signedIn = await (await transport.fetch(`${InProcessApiTransport.BASE}/v1/system/resolve`, { headers: { authorization: `Bearer ${TOKEN}` } })).json();
+    expect(signedIn.key).toMatch(/^tok:198\.51\.100\.4:/);
+  });
+
+  it('cannot be claimed by a request that came over the network', async () => {
+    const server = http.createServer(bucketListener);
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = (server.address() as net.AddressInfo).port;
+      const forged = await fetch(`http://127.0.0.1:${port}/v1/system/resolve`, {
+        headers: { 'in-process-api-caller': '{"visitorAddress":"203.0.113.9"}', 'x-in-process': '1', 'x-forwarded-for': '203.0.113.9', visitoraddress: '203.0.113.9' },
+      });
+      const answer = await forged.json();
+      expect(answer.key).not.toMatch(/^render:/);
+      // Counted by its own socket peer, exactly as before; the forged visitor appears nowhere.
+      expect(answer.key).toBe('internal:127.0.0.1');
+      expect(JSON.stringify(answer)).not.toContain('203.0.113.9');
+    } finally {
+      server.close();
+    }
+  });
+
+  it('reads the mark only from the socket the transport made', () => {
+    expect(InProcessApiTransport.callerOf({ socket: { visitorAddress: '203.0.113.9', [Symbol('in-process api caller')]: { visitorAddress: '203.0.113.9' } } })).toBeNull();
+    expect(InProcessApiTransport.callerOf(null)).toBeNull();
   });
 });

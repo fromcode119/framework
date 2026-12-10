@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { RequestListener } from 'node:http';
 import express from 'express';
-import { InternalServiceAuth, Logger, RouteConstants } from '@fromcode119/core';
-import { ForwardedVisitor, InProcessApiTransport, IRequestContext, LocalePackCopy, ServerApiHost, StorefrontDocumentPlanning } from '@fromcode119/document-plan';
+import { InternalServiceAuth, Logger, NetworkAddressUtils, RouteConstants } from '@fromcode119/core';
+import { ForwardedVisitor, InProcessApiTransport, IRequestContext, LocalePackCopy, RequestScope, ServerApiHost, StorefrontDocumentPlanning } from '@fromcode119/document-plan';
 
 /**
  * `POST /internal/document-plan` — a storefront page's plan, decided here instead of in the storefront: the body
@@ -29,7 +29,10 @@ export class DocumentPlanRouter {
   private copy: LocalePackCopy | null = null;
 
   constructor(app: RequestListener) {
-    ServerApiHost.configure({ transport: new InProcessApiTransport(app), context: DocumentPlanRouter.NO_VISITOR, isControlFlow: () => false });
+    // Every call a plan makes is marked as made for the visitor being planned (`InProcessApiTransport.callerOf`), so
+    // the api's rate limits count it against that visitor and not against one bucket every page shares.
+    const transport = new InProcessApiTransport(app, () => RequestScope.context()?.address?.() ?? '');
+    ServerApiHost.configure({ transport, context: DocumentPlanRouter.NO_VISITOR, isControlFlow: () => false });
     this.router.post(RouteConstants.SEGMENTS.INTERNAL_DOCUMENT_PLAN, (req, res) => { void this.plan(req, res); });
   }
 
@@ -39,7 +42,7 @@ export class DocumentPlanRouter {
       res.status(401).json({ error: 'internal_secret_required' });
       return;
     }
-    const visitor = ForwardedVisitor.of(req.body?.path, req.body?.headers);
+    const visitor = ForwardedVisitor.of(req.body?.path, req.body?.headers, DocumentPlanRouter.visitorAddress(req));
     if (!visitor) {
       res.status(400).json({ error: 'path_required' });
       return;
@@ -56,6 +59,19 @@ export class DocumentPlanRouter {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });
     }
+  }
+
+  /**
+   * The visitor's address, resolved exactly as it would be had the visitor's request reached the api through the
+   * storefront: this call's own peer (the storefront), the proxy chain the storefront forwards in `x-forwarded-for`,
+   * the api's `trust proxy` rule over both, then a known edge provider's own client header.
+   */
+  private static visitorAddress(req: express.Request): string {
+    const forwarded = (req.body?.headers ?? {}) as Record<string, unknown>;
+    const headers: Record<string, string> = {};
+    for (const [name, value] of Object.entries(forwarded)) if (typeof value === 'string') headers[name.toLowerCase()] = value;
+    const asVisitor = Object.create(req, { headers: { value: headers } }) as express.Request;
+    return NetworkAddressUtils.resolveClientIp(asVisitor);
   }
 
   /** The storefront's own language packs, read once from the storefront package beside this one. */
