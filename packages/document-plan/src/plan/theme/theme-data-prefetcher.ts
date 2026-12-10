@@ -1,3 +1,4 @@
+import { ServerApiHost } from '../../server-api/server-api-host';
 import { ResponseDrain } from '../../server-api/response-drain';
 import { ServerApiPaths } from '../../server-api/server-api-paths';
 import { ServerApi } from '../../server-api/server-api';
@@ -60,7 +61,7 @@ export class ThemeDataPrefetcher {
         // shared cache entry would serve one customer's navigation and content to another. The call
         // is already memoised per request by `ThemePrefetchRequestCache`, so the cache bought little
         // and could not be kept safely.
-        const response = await fetch(url, {
+        const response = await ServerApiHost.transport().fetch(url, {
           cache: 'no-store',
           headers: forwardedHeaders,
         } as RequestInit);
@@ -86,7 +87,7 @@ export class ThemeDataPrefetcher {
       : [];
     if (!apis.length) return {};
 
-    const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
+    const internalBase = ServerApiHost.transport().internalBase();
     const results: Record<string, unknown> = {};
 
     await Promise.allSettled(

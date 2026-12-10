@@ -29,14 +29,14 @@ describe('DocumentPlanRouter', () => {
     { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) },
   );
 
-  it('answers a document as its plan with the site headers', async () => {
+  it('answers a document as its plan, the site headers in the body', async () => {
     const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ answer: { plan: { status: 200 } as never, render: null }, headers: { 'strict-transport-security': 'max-age=60' } });
     const response = await post({ path: '/shop?x=1', headers: { host: 'shop.test', cookie: 'a=1' } });
     expect(response.status).toBe(200);
     expect(response.headers.get('x-fc-document-plan')).toBe('1');
-    expect(response.headers.get('strict-transport-security')).toBe('max-age=60');
+    expect(response.headers.get('strict-transport-security')).toBeNull();
     expect(response.headers.get('cache-control')).toBe('no-store, no-transform');
-    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null });
+    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'strict-transport-security': 'max-age=60' } });
     const [visitor, copy] = planned.mock.calls[0];
     expect([(visitor as ForwardedVisitor).url.href, (visitor as ForwardedVisitor).cookie('a')]).toEqual(['http://shop.test/shop?x=1', '1']);
     // The storefront's own packs: a framework page is titled as the storefront titles it.

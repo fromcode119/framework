@@ -39,6 +39,8 @@ export class StorefrontDocumentPlanning {
 
   static async plan(visitor: ForwardedVisitor, copy: IDocumentCopy): Promise<IPlannedDocument | null> {
     if (!StorefrontDocumentProxyRules.runsFor(visitor.url.pathname)) return null;
+    // The storefront answers a trailing slash with a permanent redirect to the address without it, before any plan.
+    if (visitor.url.pathname.length > 1 && visitor.url.pathname.endsWith('/')) return null;
     const decision = await StorefrontDocumentProxyRules.decide(visitor.proxyRequest(), ServerApiHost.transport());
     if (decision.action !== ProxyAction.REWRITE) return null;
     const segments = decision.path.split('/').slice(2).filter(Boolean).map((part) => decodeURIComponent(part));

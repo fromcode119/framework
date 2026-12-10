@@ -42,6 +42,7 @@ describe('StorefrontDocumentPlanning', () => {
     const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
     expect(await StorefrontDocumentPlanning.plan(visitor('/api/v1/x'), copy)).toBeNull();
     expect(await StorefrontDocumentPlanning.plan(visitor('/logo.png'), copy)).toBeNull();
+    expect(await StorefrontDocumentPlanning.plan(visitor('/shop/'), copy)).toBeNull();
     expect(decide).not.toHaveBeenCalled();
     decide.mockResolvedValueOnce(ProxyDecision.redirect('/circle'));
     expect(await StorefrontDocumentPlanning.plan(visitor('/cart'), copy)).toBeNull();

@@ -10,9 +10,11 @@ import { ForwardedVisitor, InProcessApiTransport, IRequestContext, LocalePackCop
  * (`{ path, headers }`). The api answers its own calls in process (`InProcessApiTransport` over this application),
  * so a plan costs no round trip over the network.
  *
- * Answers 200 with `{ plan, render }` and `x-fc-document-plan: 1`, carrying the site's security headers, when the
- * address is a document to draw; 204 for anything else (a redirect, the holding page, a page of its own, a miss),
- * which the storefront then answers itself. Secret-only: a plan carries what was prefetched for the visitor's cookie.
+ * Answers 200 with `{ plan, render, headers }` and `x-fc-document-plan: 1` when the address is a document to draw;
+ * 204 for anything else (a redirect, the holding page, a page of its own, a miss), which the storefront then answers
+ * itself. The headers the document is to leave with travel in the BODY: this response's own headers are the api's
+ * (its cookies, its CORS, its `noindex`), and none of them belongs on a page. Secret-only: a plan carries what was
+ * prefetched for the visitor's cookie.
  */
 export class DocumentPlanRouter {
   readonly router = express.Router();
@@ -48,9 +50,8 @@ export class DocumentPlanRouter {
         res.status(204).end();
         return;
       }
-      for (const [name, value] of Object.entries(planned.headers)) res.setHeader(name, value);
       res.setHeader('X-Fc-Document-Plan', '1');
-      res.type('application/json').send(JSON.stringify(planned.answer));
+      res.type('application/json').send(JSON.stringify({ ...planned.answer, headers: planned.headers }));
     } catch (error) {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });
