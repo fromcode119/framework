@@ -12,4 +12,6 @@ export interface IDocumentPlanRequest {
   status?: number;
   notFoundPath?: string;
   contentPreview?: boolean;
+  /** A page no search engine may list, whatever its content says: its address carries a credential. */
+  unlisted?: boolean;
 }

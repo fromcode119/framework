@@ -22,6 +22,7 @@ export * from '@react/account/interfaces/account-summaries.interface';
 export * from '@react/account/interfaces/account-two-factor-panel-state.interface';
 export * from '@react/auth/enums/auth-mode.enum';
 export * from '@react/auth/enums/auth-verify-status.enum';
+export * from '@react/auth/interfaces/auth-email-change-form-state.interface';
 export * from '@react/auth/interfaces/auth-forgot-form-state.interface';
 export * from '@react/auth/interfaces/auth-form-props.interface';
 export * from '@react/auth/interfaces/auth-login-form-state.interface';

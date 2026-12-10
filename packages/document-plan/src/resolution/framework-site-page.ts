@@ -1,11 +1,13 @@
-import { AccountRouteUtils, FrameworkPageRecipe, RouteConstants, SystemConstants } from '@fromcode119/core/client';
+import { AccountRouteUtils, AppPathConstants, FileSharePageSlug, FrameworkPageRecipe, RouteConstants, SystemConstants } from '@fromcode119/core/client';
 import { ServerApi } from '../server-api/server-api';
 import { FrontendAuthUtils } from './frontend-auth-settings';
 import { IDocumentCopy } from '../interfaces/document-copy.interface';
 import { IFrameworkSitePageRoute } from '../interfaces/framework-site-page-route.interface';
 
 /**
- * The page a site shows at a sign-in or account path when its content has none.
+ * The page a site shows at a path the framework answers when its content has none: the sign-in pages, the
+ * account, and the pages a link in an email opens (the email preferences, a confirmed address change, a shared
+ * file).
  *
  * Signing in is the framework's flow, not the theme's: a theme that seeds a `login` page keeps it,
  * and one that seeds nothing still gets a working sign-in — rendered through the same islands document
@@ -14,19 +16,44 @@ import { IFrameworkSitePageRoute } from '../interfaces/framework-site-page-route
  * the server and in the browser.
  *
  * The switches the operator sets still apply: with storefront sign-in off, the sign-in paths are
- * not offered (404), and with registration off, neither is `/register`. A reset or confirmation link
- * from an email always works, because it was sent to someone who already has an account.
+ * not offered (404), and with registration off, neither is `/register`. A link from an email always
+ * works, because it was sent to someone who already has an account, or who has no account at all.
+ *
+ * A share link is `/files/<token>`: the token is the credential, so the page is the content page `files`
+ * (`FileSharePageSlug`) whatever the token, the document is drawn without it, never kept in a cache
+ * (`isCredentialPath`) and never listed by a search engine. The panel reads the token from the address itself.
  */
 export class FrameworkSitePage {
   private static readonly ROUTES: Record<string, IFrameworkSitePageRoute> = {
-    [RouteConstants.SEGMENTS.LOGIN]: { recipe: FrameworkPageRecipe.LOGIN, titleKey: 'login', needsAuth: true, needsRegistration: false, listsProviders: true },
-    [RouteConstants.SEGMENTS.REGISTER]: { recipe: FrameworkPageRecipe.REGISTER, titleKey: 'register', needsAuth: true, needsRegistration: true, listsProviders: true },
-    [RouteConstants.SEGMENTS.FORGOT_PASSWORD]: { recipe: FrameworkPageRecipe.FORGOT_PASSWORD, titleKey: 'forgotPassword', needsAuth: true, needsRegistration: false, listsProviders: false },
-    [RouteConstants.SEGMENTS.RESET_PASSWORD]: { recipe: FrameworkPageRecipe.RESET_PASSWORD, titleKey: 'resetPassword', needsAuth: false, needsRegistration: false, listsProviders: false },
-    [RouteConstants.SEGMENTS.VERIFY_EMAIL]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL, titleKey: 'verifyEmail', needsAuth: false, needsRegistration: false, listsProviders: false },
+    [RouteConstants.SEGMENTS.LOGIN]: { recipe: FrameworkPageRecipe.LOGIN, titleKey: 'login', needsAuth: true, needsRegistration: false, listsProviders: true, reportsSignIn: false },
+    [RouteConstants.SEGMENTS.REGISTER]: { recipe: FrameworkPageRecipe.REGISTER, titleKey: 'register', needsAuth: true, needsRegistration: true, listsProviders: true, reportsSignIn: false },
+    [RouteConstants.SEGMENTS.FORGOT_PASSWORD]: { recipe: FrameworkPageRecipe.FORGOT_PASSWORD, titleKey: 'forgotPassword', needsAuth: true, needsRegistration: false, listsProviders: false, reportsSignIn: false },
+    [RouteConstants.SEGMENTS.RESET_PASSWORD]: { recipe: FrameworkPageRecipe.RESET_PASSWORD, titleKey: 'resetPassword', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
+    [RouteConstants.SEGMENTS.VERIFY_EMAIL]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL, titleKey: 'verifyEmail', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
+    [AppPathConstants.AUTH.VERIFY_EMAIL_CHANGE]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL_CHANGE, titleKey: 'verifyEmailChange', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: true },
+    [AppPathConstants.FRONTEND.EMAIL_PREFERENCES]: { recipe: FrameworkPageRecipe.EMAIL_PREFERENCES, titleKey: 'emailPreferences', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
   };
 
-  private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false };
+  private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
+
+  private static readonly FILE_SHARE_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.FILE_SHARE, titleKey: 'fileShare', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
+
+  /**
+   * The content slug a theme seeds to brand the page at `slug` (no leading slash): `files` for a share link,
+   * `slug` itself for every other path.
+   */
+  static contentSlug(slug: string): string {
+    return FrameworkSitePage.shareToken(slug) ? FileSharePageSlug.CONTENT_PAGE_SLUG : slug;
+  }
+
+  /**
+   * An address whose last part is a credential (a share link, with or without a language before it). Its document
+   * is never kept in a cache: one entry per token is of no use to anyone else, and the address must not be stored.
+   */
+  static isCredentialPath(pathname: string): boolean {
+    const segments = String(pathname || '').split('/').filter(Boolean);
+    return segments.length >= 2 && segments.length <= 3 && segments[segments.length - 2].toLowerCase() === FileSharePageSlug.PATH;
+  }
 
   /**
    * The framework page for `slug` (no leading slash), or null when the path is not one or is switched off.
@@ -34,18 +61,30 @@ export class FrameworkSitePage {
    */
   static async resolve(slug: string, locale: string, copy: IDocumentCopy): Promise<Record<string, unknown> | null> {
     const path = `/${String(slug || '').replace(/^\/+|\/+$/g, '')}`;
-    const account = AccountRouteUtils.base();
-    const route = path === account || AccountRouteUtils.parseSection(path) ? FrameworkSitePage.ACCOUNT_ROUTE : FrameworkSitePage.ROUTES[path];
+    const route = FrameworkSitePage.routeFor(path);
     if (!route) return null;
     if (route.needsAuth && !(await FrontendAuthUtils.isFrontendAuthEnabled())) return null;
     if (route.needsRegistration && !(await FrontendAuthUtils.isFrontendRegistrationEnabled())) return null;
     return {
-      slug: path.slice(1),
+      slug: FrameworkSitePage.contentSlug(path.slice(1)),
       title: copy.t(locale, `frontend.frameworkPages.${route.titleKey}.title`),
       recipe: route.recipe,
       locale,
       ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
+      ...(route.reportsSignIn ? { siteSignIn: await FrontendAuthUtils.isFrontendAuthEnabled() } : {}),
     };
+  }
+
+  private static routeFor(path: string): IFrameworkSitePageRoute | null {
+    if (path === AccountRouteUtils.base() || AccountRouteUtils.parseSection(path)) return FrameworkSitePage.ACCOUNT_ROUTE;
+    if (FrameworkSitePage.shareToken(path.slice(1))) return FrameworkSitePage.FILE_SHARE_ROUTE;
+    return FrameworkSitePage.ROUTES[path] ?? null;
+  }
+
+  /** The token of a share link `files/<token>`, or '' for any other slug. */
+  private static shareToken(slug: string): string {
+    const segments = String(slug || '').split('/').filter(Boolean);
+    return segments.length === 2 && segments[0].toLowerCase() === FileSharePageSlug.PATH ? segments[1] : '';
   }
 
   /**

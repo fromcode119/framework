@@ -82,7 +82,7 @@ describe('DocumentPlanRouter', () => {
 
   it('declines what is no page here, and refuses what is not a request', async () => {
     vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue(null);
-    expect((await post({ path: '/unsubscribe', headers: { host: 'shop.test' } })).status).toBe(204);
+    expect((await post({ path: '/fc-document/x', headers: { host: 'shop.test' } })).status).toBe(204);
     expect((await post({ headers: { host: 'shop.test' } })).status).toBe(400);
     expect((await post({ path: 'http://elsewhere.test/', headers: {} })).status).toBe(400);
   });

@@ -1,8 +1,8 @@
 import { Enum } from '@fromcode119/react-class-components';
-import { FrameworkPageRecipe, RouteConstants } from '@fromcode119/core/client';
+import { AppPathConstants, FrameworkPageRecipe, RouteConstants } from '@fromcode119/core/client';
 
 /**
- * The auth surface (login / register / forgot / reset) as a method-bearing reactor `Enum`. It is a UI-only
+ * The auth surface (login / register / forgot / reset / the two email confirmations) as a method-bearing reactor `Enum`. It is a UI-only
  * routing discriminator — never persisted or JSON-serialized; the value only maps to/from a URL PATH SEGMENT.
  * Each member owns its `path`, so the mode↔path mapping (previously duplicated across `readModeFromUrl` and
  * `pathForMode`) lives in one place.
@@ -13,6 +13,7 @@ export class AuthMode extends Enum {
   static readonly FORGOT = new AuthMode('forgot', RouteConstants.SEGMENTS.FORGOT_PASSWORD, FrameworkPageRecipe.FORGOT_PASSWORD);
   static readonly RESET = new AuthMode('reset', RouteConstants.SEGMENTS.RESET_PASSWORD, FrameworkPageRecipe.RESET_PASSWORD);
   static readonly VERIFY = new AuthMode('verify', RouteConstants.SEGMENTS.VERIFY_EMAIL, FrameworkPageRecipe.VERIFY_EMAIL);
+  static readonly EMAIL_CHANGE = new AuthMode('emailChange', AppPathConstants.AUTH.VERIFY_EMAIL_CHANGE, FrameworkPageRecipe.VERIFY_EMAIL_CHANGE);
 
   private constructor(
     value: string,
@@ -25,7 +26,7 @@ export class AuthMode extends Enum {
 
   /** Every surface, for the page-design registration and the storefront's path table. */
   static all(): AuthMode[] {
-    return [AuthMode.LOGIN, AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY];
+    return [AuthMode.LOGIN, AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE];
   }
 
   /** The surface a page recipe names, or null for a recipe that is not an auth surface. */
@@ -34,15 +35,15 @@ export class AuthMode extends Enum {
     return AuthMode.all().find((mode) => mode.recipe === value) ?? null;
   }
 
-  /** Token links (reset, verify) are fresh actions even for a signed-in visitor. */
+  /** Token links (reset, verify, the new address) are fresh actions even for a signed-in visitor. */
   get isTokenLink(): boolean {
-    return this === AuthMode.RESET || this === AuthMode.VERIFY;
+    return this === AuthMode.RESET || this === AuthMode.VERIFY || this === AuthMode.EMAIL_CHANGE;
   }
 
   /** Resolve the mode from a URL pathname (suffix match); defaults to LOGIN. */
   static fromPath(pathname: string): AuthMode {
     const path = String(pathname || '');
-    for (const mode of [AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY]) {
+    for (const mode of [AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE]) {
       if (path.endsWith(mode.path)) return mode;
     }
     return AuthMode.LOGIN;

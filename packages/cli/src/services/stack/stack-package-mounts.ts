@@ -19,6 +19,11 @@ export class StackPackageMounts {
   private static readonly MODULES = 'node_modules';
   /** A package's manifest: its `exports` say which subpaths of the compiled output exist. */
   private static readonly MANIFEST = 'package.json';
+  /**
+   * A package's language packs, read from disk at runtime rather than compiled in: the api titles the pages it plans
+   * from the storefront's. Without them a stack drew a page the worktree added with its title key for a title.
+   */
+  private static readonly LANGUAGE_PACKS = 'i18n';
 
   constructor(private readonly framework: string, private readonly layout: StackLayout) {}
 
@@ -32,6 +37,7 @@ export class StackPackageMounts {
     const mounts = built.flatMap((pkg) => [
       `${path.join(this.workspaces, pkg, StackPackageMounts.OUTPUT)}:${this.layout.containerPackage(pkg, StackPackageMounts.OUTPUT)}`,
       ...this.manifestMount(pkg),
+      ...this.languagePackMount(pkg),
     ]);
     return [...mounts, ...(built.length ? this.linkMount() : []), ...this.versionMount()];
   }
@@ -63,6 +69,12 @@ export class StackPackageMounts {
   private manifestMount(pkg: string): string[] {
     const host = path.join(this.workspaces, pkg, StackPackageMounts.MANIFEST);
     return fs.existsSync(host) ? [`${host}:${this.layout.containerPackage(pkg, StackPackageMounts.MANIFEST)}:ro`] : [];
+  }
+
+  /** The language packs of a package whose `dist` is mounted, read-only, when it keeps them beside its compiled output. */
+  private languagePackMount(pkg: string): string[] {
+    const host = path.join(this.workspaces, pkg, StackPackageMounts.LANGUAGE_PACKS);
+    return fs.existsSync(host) ? [`${host}:${this.layout.containerPackage(pkg, StackPackageMounts.LANGUAGE_PACKS)}:ro`] : [];
   }
 
   /** Every workspace package this worktree has actually built. */

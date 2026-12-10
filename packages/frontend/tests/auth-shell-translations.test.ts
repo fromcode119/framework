@@ -27,7 +27,7 @@ describe('the framework auth shell copy', () => {
 
   it('every key the forms read is in the copy', () => {
     const dir = join(__dirname, '..', '..', 'react', 'src', 'auth');
-    const used = ['auth-login-form.tsx', 'auth-register-form.tsx', 'auth-forgot-form.tsx', 'auth-reset-form.tsx', 'auth-verify-form.tsx', 'auth-shell-implementation.tsx', 'auth-social-sign-in.tsx']
+    const used = ['auth-login-form.tsx', 'auth-register-form.tsx', 'auth-forgot-form.tsx', 'auth-reset-form.tsx', 'auth-verify-form.tsx', 'auth-email-change-form.tsx', 'auth-shell-implementation.tsx', 'auth-social-sign-in.tsx']
       .flatMap((file) => [...readFileSync(join(dir, file), 'utf8').matchAll(/this\.tr\('([^']+)'/g)].map((match) => match[1]));
     for (const key of used) expect(FrameworkTranslations.in('bg', key), key).not.toBe(key);
   });

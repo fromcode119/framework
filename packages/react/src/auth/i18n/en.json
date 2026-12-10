@@ -124,6 +124,20 @@
       "workspaceTitle": "Your space is ready",
       "workspaceBody": "Your email is confirmed. Sign in here once and your space opens.",
       "workspaceOpen": "Sign in and open your space"
+    },
+    "emailChange": {
+      "title": "Confirm your new email address",
+      "subtitle": "Finish changing the email address of your account.",
+      "token": "Code",
+      "tokenPlaceholder": "Paste the code from the email",
+      "submit": "Confirm the new address",
+      "confirming": "Confirming…",
+      "missingToken": "Paste the code from the email to confirm the new address.",
+      "failed": "The new address could not be confirmed. The link may have expired.",
+      "doneTitle": "Your email address is changed",
+      "doneBody": "Sign in again with the new address.",
+      "passwordHelp": "Need password help?",
+      "resetPassword": "Reset password"
     }
   }
 }
