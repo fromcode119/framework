@@ -14,6 +14,8 @@ import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-gran
 export class WorkspaceSale {
   static readonly SALE_KEY = 'workspace_sale';
   static readonly PLAN_KEY = 'workspace_plan';
+  /** The most the selling site's plan details may take, as JSON. */
+  static readonly DETAILS_MAX = 16384;
 
   constructor(readonly sellerSiteId: string, readonly ownerUserId: string) {}
 
@@ -39,7 +41,13 @@ export class WorkspaceSale {
       const number = Number(amount);
       if (key && Number.isFinite(number) && number >= 0) limits[key] = Math.floor(number);
     }
-    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl), attribution: CoercionUtils.toString(value?.attribution) };
+    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl), attribution: CoercionUtils.toString(value?.attribution), details: WorkspaceSale.details(value?.details) };
+  }
+
+  /** The selling site's plan details as given, when they are an object small enough to keep; else none. */
+  static details(value: unknown): Record<string, unknown> {
+    const details = CoercionUtils.toObject(value);
+    return JSON.stringify(details).length <= WorkspaceSale.DETAILS_MAX ? details : {};
   }
 
   static async writePlan(db: any, workspaceId: string, grant: IWorkspacePlanGrant | null): Promise<void> {

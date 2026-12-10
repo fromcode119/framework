@@ -40,7 +40,7 @@ describe('WorkspacePlanGrants', () => {
     await new WorkspaceSale('another-site', '7').write(db, 'other-seller');
 
     expect(await new WorkspacePlanGrants(db).grant('seller', '7', PRO)).toBe(1);
-    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual(PRO);
+    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ ...PRO, details: {} });
     expect(await WorkspaceSale.readPlan(db, 'other-seller')).toBeNull();
     expect(await WorkspaceSale.readPlan(db, 'by-hand')).toBeNull();
   });
@@ -69,7 +69,19 @@ describe('WorkspacePlanGrants', () => {
       upgradeUrl: 'javascript:alert(1)',
       attribution: `  ${'x'.repeat(250)}  `,
     });
-    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '', attribution: 'x'.repeat(WorkspacePlanGrants.ATTRIBUTION_MAX) });
+    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '', attribution: 'x'.repeat(WorkspacePlanGrants.ATTRIBUTION_MAX), details: {} });
+  });
+
+  it('hands the selling site\'s details on as given, and none that are not an object or too large', async () => {
+    const { db } = fakeDb([{ tenant_id: 'mine', user_id: '7' }]);
+    await new WorkspaceSale('seller', '7').write(db, 'mine');
+    const details = { offers: [{ slug: 'pro', price: 19 }], billing: { url: 'https://seller.example/account' } };
+    await new WorkspacePlanGrants(db).grant('seller', '7', { ...PRO, details });
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.details).toEqual(details);
+    await new WorkspacePlanGrants(db).grant('seller', '7', { ...PRO, details: ['not', 'an', 'object'] as never });
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.details).toEqual({});
+    await new WorkspacePlanGrants(db).grant('seller', '7', { ...PRO, details: { note: 'x'.repeat(WorkspaceSale.DETAILS_MAX) } });
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.details).toEqual({});
   });
 
   it('lists each account this site sold a workspace to, once, and none another site sold', async () => {

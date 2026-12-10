@@ -13,4 +13,11 @@ export interface IWorkspacePlanGrant {
    * (for example a "sent with" line on a free plan); '' when the plan asks for none.
    */
   attribution: string;
+  /**
+   * What the selling site shows the owner about this plan there, in the selling site's own shape (the
+   * plans it offers, how the plan is paid). Stored as given and handed to the workspace as given; the
+   * platform reads nothing in it. Absent or over `WorkspaceSale.DETAILS_MAX` characters as
+   * JSON: an empty object.
+   */
+  details?: Record<string, unknown>;
 }
