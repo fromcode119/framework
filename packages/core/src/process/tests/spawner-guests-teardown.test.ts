@@ -14,7 +14,7 @@ describe('SpawnerGuests teardown', () => {
     guests.add('a.1', c, 'api', null, 20001);
     guests.stop('a.1');
     expect(c.kill).toHaveBeenCalledWith('SIGKILL');
-    expect(killUser).toHaveBeenCalledWith(20001);
+    expect(killUser).toHaveBeenCalledWith(20001, []);
   });
 
   it('letting go of a guest nobody holds stops its whole user', () => {
@@ -22,7 +22,7 @@ describe('SpawnerGuests teardown', () => {
     const guests = new SpawnerGuests<string>(0, killUser);
     guests.add('a.1', child(), 'api', null, 20002);
     guests.release('api');
-    expect(killUser).toHaveBeenCalledWith(20002);
+    expect(killUser).toHaveBeenCalledWith(20002, []);
   });
 
   it('the registry the extension host builds kills the whole user of a guest nobody holds any more', () => {
@@ -31,7 +31,7 @@ describe('SpawnerGuests teardown', () => {
     const guests = PrivilegedSpawner.newGuests(0);
     guests.add('a.1', child(), holder, null, 20003);
     guests.release(holder);
-    expect(kill).toHaveBeenCalledWith(20003);
+    expect(kill).toHaveBeenCalledWith(20003, []);
     kill.mockRestore();
   });
 });

@@ -113,7 +113,7 @@ export abstract class PluginHostAvailability extends PluginHostGuestBridge {
       this.logger.warn(`stays in its extension-host for now: ${error instanceof Error ? error.message : String(error)}`);
       return false;
     } finally {
-      this.restarting = false;
+      this.endSwap();
     }
   }
 }

@@ -53,9 +53,8 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
         generation.held.push(registration);
         return true;
       }
-      // Registrations are normally fire-and-forget, but one of them ANSWERS: `tenants.forEach` runs
-      // the guest's work once per site and reports how many it ran for. Returning what `apply` gave
-      // back is what lets the guest await its own count instead of a bare `true`.
+      // One registration ANSWERS: `tenants.forEach` runs the guest's work once per site and reports
+      // how many it ran for, so what `apply` gave back is returned instead of a bare `true`.
       const invoke = replacing ? (kind: string, handlerId: string, args: unknown[], store: IRequestStore | undefined) => this.invoke({ kind, handlerId, args }, store, generation.channel) : undefined;
       const answer = await this.registrations.apply(this.context, registration, invoke);
       return answer === undefined ? true : answer;
@@ -65,9 +64,8 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
 
   protected notified(type: string, payload: any): void {
     if (type !== String(PluginChannelMessage.LOG.value) || !this.context) return;
-    // The guest names a level; `LogLevel` owns that list. Its `.value` is the LABEL (`INFO`), and the
-    // logger's method is the lower-case form of it — INFO when the guest says nothing usable, which is
-    // what this did before and is the level a plugin's own `console.log` should land at.
+    // `LogLevel.value` is the LABEL (`INFO`); the logger's method is its lower-case form. INFO when the
+    // guest says nothing usable — where a plugin's own `console.log` should land.
     const level = LogLevel.find(payload?.level) ?? LogLevel.INFO;
     const target = (this.context.logger as any)[String(level.value).toLowerCase()] ?? this.context.logger.info;
     target.call(this.context.logger, String(payload?.msg ?? ''), ...(Array.isArray(payload?.meta) ? payload.meta : []));
@@ -102,8 +100,10 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     this.describeResult = null; this.sentPeerSignatures = new Map();
     // Mid-replacement the tokens in the map also belong to the process taking over; they must live.
     if (!this.restarting) this.tokens.revokeAll();
-    if (this.stopping || this.restarting) return;
-    void this.restart(stoppedFor ? `stopped because this plugin ${stoppedFor}` : `process exited (${signal ?? code})`);
+    if (this.stopping) return;
+    const reason = stoppedFor ? `stopped because this plugin ${stoppedFor}` : `process exited (${signal ?? code})`;
+    if (this.restarting) this.lostDuringSwap = reason; // `endSwap` restarts it unless another takes over.
+    else void this.restart(reason);
   }
 
   /**
@@ -119,11 +119,11 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     this.logger.info('plugin files replaced; starting a fresh process with the new code');
     this.restarting = true;
     try { await this.relaunch(); } catch (error) {
-      this.restarting = false; // FIRST: stopping the old process starts the crash restart, which sets it again.
+      this.endSwap(); // FIRST: stopping the old process starts the crash restart, which sets it again.
       this.abandonOldCode(error);
       throw error;
     }
-    this.restarting = false;
+    this.endSwap();
   }
 
   /** The new code did not start: stop the process still running the old code, so the plugin restarts on the new files (or is disabled with the reason). */
@@ -156,7 +156,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     try {
       await this.relaunch();
     } finally {
-      this.restarting = false;
+      this.endSwap();
     }
   }
 
@@ -206,7 +206,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
 
   /** Makes `generation` the process that serves: routes, messages, and the restart budget's clock. */
   protected adopt(generation: PluginGuestGeneration): void {
-    this.generation = generation;
+    this.generation = generation; this.lostDuringSwap = null;
     this.guest = generation.guest;
     this.channel = generation.channel;
     this.socketPath = generation.socketPath;
@@ -247,7 +247,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     try {
       await this.relaunch({ drain: false });
       this.logger.info('guest restarted and re-initialised');
-      this.restarting = false;
+      this.endSwap();
     } catch (error) {
       this.logger.error(`restart failed: ${error instanceof Error ? error.message : String(error)}`);
       this.restarting = false;

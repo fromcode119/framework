@@ -63,7 +63,7 @@ export class PluginHost extends PluginHostSharedProcesses {
     this.tokens = new PluginInvocationTokens();
     this.socketPath = ''; this.guest = null; this.channel = null; this.context = null; this.generation = null; this.generationCount = 0;
     this.describeResult = null;
-    this.sentPeerSignatures = new Map(); this.restarts = 0; this.stopping = false; this.restarting = false;
+    this.sentPeerSignatures = new Map(); this.restarts = 0; this.stopping = false; this.restarting = false; this.lostDuringSwap = null;
     this.healthyTimer = null; this.wasEnabled = false; this.initDeferred = false; this.takenOver = null; this.operatorRelaunch = false; this.awaitingReplacement = false;
     this.settings = settings;
     this.limits = settings.forPlugin(manifest.sandbox, Boolean(PluginOwners.ownerOf(slug)));

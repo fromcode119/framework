@@ -129,7 +129,23 @@ export class GuestResourceWatchdog {
     return pids;
   }
 
-  private static readPid(pid: number): { cpuTicks: number; rssMb: number; uid: number } | null {
+  /** Every live process running as `uid` that is neither one of `roots` nor started by one of them. */
+  static pidsOutside(uid: number, roots: number[]): number[] {
+    return GuestResourceWatchdog.pidsOf(uid).filter((pid) => {
+      // Up the parents to init; the bound only guards against a pid reused while walking.
+      for (let at = pid, depth = 0; at > 1 && depth < 64; at = GuestResourceWatchdog.parentOf(at), depth += 1) {
+        if (roots.includes(at)) return false;
+      }
+      return true;
+    });
+  }
+
+  /** The pid that started `pid`, or 0 once it is gone. */
+  static parentOf(pid: number): number {
+    return GuestResourceWatchdog.readPid(pid)?.ppid ?? 0;
+  }
+
+  private static readPid(pid: number): { cpuTicks: number; rssMb: number; uid: number; ppid: number } | null {
     try {
       const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
       // The command name is in parentheses and may itself hold spaces or parentheses: fields start after the LAST ')'.
@@ -141,7 +157,7 @@ export class GuestResourceWatchdog {
       const rssKb = Number(/^VmRSS:\s+(\d+)\s+kB/m.exec(status)?.[1] ?? 0);
       const uid = Number(/^Uid:\s+(\d+)/m.exec(status)?.[1] ?? -1);
       if (!Number.isFinite(cpuTicks)) return null;
-      return { cpuTicks, rssMb: rssKb / 1024, uid };
+      return { cpuTicks, rssMb: rssKb / 1024, uid, ppid: Number(fields[1]) || 0 };
     } catch {
       return null;
     }

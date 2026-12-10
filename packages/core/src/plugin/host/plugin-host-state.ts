@@ -63,6 +63,8 @@ export abstract class PluginHostState {
   protected declare restarts: any;
   protected declare stopping: any;
   protected declare restarting: any;
+  /** Why the serving process died while a swap was under way, until another one takes over. */
+  protected declare lostDuringSwap: string | null;
   protected declare healthyTimer: NodeJS.Timeout | null;
   protected declare wasEnabled: any;
   protected declare initDeferred: any;
@@ -91,6 +93,17 @@ export abstract class PluginHostState {
   protected declare projectRoot: string;
 
   /**
+   * Every swap (update, new limits, move, restart) ends here. One that ends with its process dead and
+   * none in its place starts the crash restart; without it the plugin stayed down until the api restarted.
+   */
+  protected endSwap(): void {
+    this.restarting = false;
+    const lost = this.lostDuringSwap;
+    this.lostDuringSwap = null;
+    if (lost && !this.stopping) void this.restart(lost);
+  }
+
+  /**
    * Implemented on `PluginHost` itself and called from the guest-bridge half: a crashed guest is
    * relaunched by calling `start` again, and every message it sends is dispatched through `invoke`.
    */
@@ -98,4 +111,5 @@ export abstract class PluginHostState {
   protected abstract invoke(work: any, store: any, channel?: any): Promise<unknown>;
   protected abstract launchGeneration(): Promise<PluginGuestGeneration>;
   protected abstract stubs(): Record<string, unknown>;
+  protected abstract restart(reason: string): Promise<void>;
 }
