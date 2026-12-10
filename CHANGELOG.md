@@ -6,10 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.777] - 2026-12-10
+## [0.2.778] - 2026-12-10
 
 ### Added
 
+- **storefront**: the native front asks the api for a page's plan first ([#1962](https://github.com/fromcode119/framework/pull/1962))
+- **api**: answer a storefront page's plan from the api, in process ([#1961](https://github.com/fromcode119/framework/pull/1961))
 - **frontend**: the native front lays the build's document assets over every plan ([#1959](https://github.com/fromcode119/framework/pull/1959))
 - **frontend**: the native front decides itself whether a program can be served ([#1958](https://github.com/fromcode119/framework/pull/1958))
 - **document-plan**: an in-process api transport ([#1949](https://github.com/fromcode119/framework/pull/1949))
