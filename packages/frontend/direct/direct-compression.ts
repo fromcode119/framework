@@ -1,4 +1,5 @@
 import { gzipSync } from 'node:zlib';
+import { DirectPlanRequest } from '@/direct/direct-plan-request';
 
 /**
  * Gzip for the plain answers that are not already encoded, as Next's own compression does. Next streams an
@@ -11,6 +12,9 @@ export class DirectCompression {
 
   static apply(body: Buffer, headers: Headers, acceptEncoding: string, method: string): Buffer {
     if (method === 'HEAD' || headers.has('content-encoding') || headers.has('content-range')) return body;
+    // A plan or cache key is data for the native front on the internal socket, which reads it as it is: the encoding it
+    // names when asking is the one the DOCUMENT is to be drawn in, not one to wrap the plan in.
+    if (headers.has(DirectPlanRequest.HEADER)) return body;
     if (!DirectCompression.COMPRESSIBLE.test(String(headers.get('content-type') || ''))) return body;
     const cacheControl = String(headers.get('cache-control') || '');
     if (/no-transform/i.test(cacheControl)) return body;
