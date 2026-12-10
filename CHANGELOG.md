@@ -6,23 +6,67 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.779] - 2026-12-10
+
+### Added
+
+- **storefront**: the api answers every page address the native front is asked for ([#1964](https://github.com/fromcode119/framework/pull/1964))
+
+### Fixed
+
+- **frontend**: the document route configures the server api host again ([#1965](https://github.com/fromcode119/framework/pull/1965))
+
+### Performance
+
+- **storefront**: a page the native front draws costs what it costs under Next ([#1966](https://github.com/fromcode119/framework/pull/1966))
+
 ## [0.2.778] - 2026-12-10
 
 ### Added
 
 - **storefront**: the native front asks the api for a page's plan first ([#1962](https://github.com/fromcode119/framework/pull/1962))
 - **api**: answer a storefront page's plan from the api, in process ([#1961](https://github.com/fromcode119/framework/pull/1961))
+
+## [0.2.777] - 2026-12-10
+
+### Added
+
 - **frontend**: the native front lays the build's document assets over every plan ([#1959](https://github.com/fromcode119/framework/pull/1959))
 - **frontend**: the native front decides itself whether a program can be served ([#1958](https://github.com/fromcode119/framework/pull/1958))
+
+## [0.2.776] - 2026-12-10
+
+### Fixed
+
+- **frontend**: server render formats with the same plugin APIs as the browser ([#1956](https://github.com/fromcode119/framework/pull/1956))
+
+## [0.2.775] - 2026-12-10
+
+### Fixed
+
+- **frontend**: send the site's security headers with natively drawn pages ([#1954](https://github.com/fromcode119/framework/pull/1954))
+
+## [0.2.774] - 2026-12-10
+
+### Fixed
+
+- **frontend**: the native prelude resolves the document-plan package to source ([#1952](https://github.com/fromcode119/framework/pull/1952))
+
+## [0.2.773] - 2026-12-10
+
+### Added
+
 - **document-plan**: an in-process api transport ([#1949](https://github.com/fromcode119/framework/pull/1949))
+
+## [0.2.772] - 2026-12-09
+
+### Added
+
 - **frontend**: native storefront front, stage A of the no-Node storefront (FRONTEND_SERVER=front) ([#1923](https://github.com/fromcode119/framework/pull/1923))
 - **cli**: --frontend-server front builds the native front and the prelude it mounts ([#1939](https://github.com/fromcode119/framework/pull/1939))
 
 ### Fixed
 
-- **frontend**: server render formats with the same plugin APIs as the browser ([#1956](https://github.com/fromcode119/framework/pull/1956))
-- **frontend**: send the site's security headers with natively drawn pages ([#1954](https://github.com/fromcode119/framework/pull/1954))
-- **frontend**: the native prelude resolves the document-plan package to source ([#1952](https://github.com/fromcode119/framework/pull/1952))
 - **api**: a redirect rule that says a path is gone reaches the storefront, so it answers 410 ([#1942](https://github.com/fromcode119/framework/pull/1942))
 
 ## [0.2.771] - 2026-12-09
