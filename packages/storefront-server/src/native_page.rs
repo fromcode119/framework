@@ -157,7 +157,7 @@ impl Native {
     }
 
     /// The page with the theme's markup in it; None when no host could draw it.
-    async fn themed(&self, mut render: Render, plan: &Value, path: &str) -> Option<String> {
+    async fn themed(&self, render: Render, plan: &Value, path: &str) -> Option<String> {
         let site = render.site_id();
         self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
         let (native, compare) = (render.renderer == NATIVE, render.renderer == COMPARE);
@@ -166,14 +166,14 @@ impl Native {
         let ready = (native || compare) && matches!(self.programs.program(&render).await, Program::Ready(_));
         let mut drawn = None;
         if native && ready {
-            match draw(&self.programs, Kind::Program, &mut render, plan).await {
+            match draw(&self.programs, Kind::Program, &render, plan).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] native page not drawn, Node draws it: {error}"),
             }
         }
         let natively = drawn.is_some();
         if drawn.is_none() {
-            match draw(&self.programs, Kind::Node, &mut render, plan).await {
+            match draw(&self.programs, Kind::Node, &render, plan).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] the Node render host did not draw the page, it is served without the theme's markup: {error}"),
             }
@@ -235,11 +235,8 @@ impl Native {
 
 /// The page's markup and document from the host of `kind` for this generation; Err (the host forgotten when it failed
 /// mid-call) when it cannot.
-async fn draw(programs: &Arc<Programs>, kind: Kind, render: &mut Render, plan: &Value) -> Result<(Value, String), String> {
+async fn draw(programs: &Arc<Programs>, kind: Kind, render: &Render, plan: &Value) -> Result<(Value, String), String> {
     let host = programs.host(render, kind).await?;
-    if let Some(request) = render.request.as_object_mut() {
-        request.insert("provisions".into(), host.provisions.clone());
-    }
     let now = now();
     let drawn = async {
         let markup = host.page(&render.request, now).await?;

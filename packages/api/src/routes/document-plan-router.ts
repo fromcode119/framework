@@ -65,21 +65,27 @@ export class DocumentPlanRouter {
       }
       if (outcome.answer) {
         res.setHeader('X-Fc-Document-Plan', DocumentPlanRouter.ANSWER);
-        res.type('application/json').send(JSON.stringify({ answer: outcome.answer }));
+        DocumentPlanRouter.reply(res, { answer: outcome.answer });
         return;
       }
       const document = outcome.document as IDocumentKey | IPlannedDocument;
       if ('cacheKey' in document) {
         res.setHeader('X-Fc-Document-Plan', 'key');
-        res.type('application/json').send(JSON.stringify(document));
+        DocumentPlanRouter.reply(res, document);
         return;
       }
       res.setHeader('X-Fc-Document-Plan', '1');
-      res.type('application/json').send(JSON.stringify({ ...document.answer, headers: document.headers }));
+      DocumentPlanRouter.reply(res, { ...document.answer, headers: document.headers });
     } catch (error) {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });
     }
+  }
+
+  /** `res.end`, not `res.send`, which hashes the whole plan into an ETag that nobody asks for again. */
+  private static reply(res: express.Response, body: unknown): void {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify(body));
   }
 
   /**
