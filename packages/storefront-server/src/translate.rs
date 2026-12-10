@@ -8,7 +8,6 @@
 
 use crate::build::{Outcome, Translator};
 use crate::plan::{Program, Render};
-use regex::Regex;
 use serde_json::json;
 use std::collections::HashMap;
 use std::fs;
@@ -179,20 +178,15 @@ impl Translation {
         }).to_string())
     }
 
-    /// The translator writes the prelude's place relative to the program; a guest runs its own copy elsewhere, so the
-    /// link is made absolute, then the index of where each declaration sits is written beside it (without it the
-    /// program still runs, building the index in memory, so a failure there is only reported).
+    /// The program's link to the prelude is made absolute (`program_link`), then the index of where each declaration
+    /// sits is written beside it (without it the program still runs, building the index in memory, so a failure there
+    /// is only reported).
     fn with_absolute_link(&self, program: &Path) -> Result<(), String> {
-        let text = fs::read_to_string(program).map_err(|e| format!("{}: {e}", program.display()))?;
         let wanted = serde_json::to_string(&self.app.join(PRELUDE).to_string_lossy()).map_err(|e| e.to_string())?;
-        // Replaced in the text, not through a parse: a program holds numbers a double cannot keep exactly.
-        let link = Regex::new(r#""link":"((?:[^"\\]|\\.)*)""#).map_err(|e| e.to_string())?;
-        if let Some(found) = link.find(&text) {
-            if found.as_str() != format!("\"link\":{wanted}") {
-                fs::write(program, format!("{}\"link\":{wanted}{}", &text[..found.start()], &text[found.end()..])).map_err(|e| e.to_string())?;
-            }
-        }
-        let mut child = Command::new(self.app.join(TRANSLATOR)).arg("image").arg(program).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::piped()).spawn().map_err(|e| e.to_string())?;
+        crate::program_link::set(program, &wanted)?;
+        let mut index = Command::new(self.app.join(TRANSLATOR));
+        index.arg("image").arg(program).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::piped());
+        let (mut child, _ours) = crate::reaper::spawn_waited(&mut index).map_err(|e| e.to_string())?;
         let started = Instant::now();
         loop {
             match child.try_wait() {

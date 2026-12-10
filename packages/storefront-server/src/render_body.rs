@@ -5,6 +5,7 @@
 use bytes::Bytes;
 use serde_json::Value;
 use sha1::{Digest, Sha1};
+use std::io::{self, Write};
 use std::sync::Mutex;
 
 /// The keys of a page's request that a host keeps.
@@ -22,7 +23,8 @@ pub struct Part {
 
 #[derive(Default)]
 pub struct RenderBody {
-    seen: Mutex<Vec<(Value, Part)>>,
+    /// Only the text of each part is kept: its parsed value takes several times the memory, for every host.
+    seen: Mutex<Vec<Part>>,
 }
 
 impl RenderBody {
@@ -75,17 +77,17 @@ impl RenderBody {
 
     fn part(&self, key: &'static str, value: &Value) -> Result<Part, String> {
         let mut seen = self.seen.lock().unwrap();
-        if let Some(at) = seen.iter().position(|(known, part)| part.key == key && same(known, value)) {
-            return Ok(seen[at].1.clone());
+        if let Some(part) = seen.iter().find(|part| part.key == key && written_as(value, &part.text)) {
+            return Ok(part.clone());
         }
         let text = serde_json::to_vec(value).map_err(|e| e.to_string())?;
         let digest: String = Sha1::digest(&text).iter().map(|b| format!("{b:02x}")).collect();
         let part = Part { key, name: format!("{key}-{}", &digest[..20]), text: Bytes::from(text) };
-        if seen.iter().filter(|(_, other)| other.key == key).count() >= REMEMBERED {
-            let oldest = seen.iter().position(|(_, other)| other.key == key).unwrap_or(0);
+        if seen.iter().filter(|other| other.key == key).count() >= REMEMBERED {
+            let oldest = seen.iter().position(|other| other.key == key).unwrap_or(0);
             seen.remove(oldest);
         }
-        seen.push((value.clone(), part.clone()));
+        seen.push(part.clone());
         Ok(part)
     }
 }
@@ -94,12 +96,29 @@ fn write<T: serde::Serialize + ?Sized>(out: &mut Vec<u8>, value: &T) -> Result<(
     serde_json::to_writer(out, value).map_err(|e| e.to_string())
 }
 
-/// Whether two values are written the same: equal, the keys of every object in the same order (`==` ignores the order).
-fn same(a: &Value, b: &Value) -> bool {
-    match (a, b) {
-        (Value::Object(a), Value::Object(b)) => a.len() == b.len() && a.iter().zip(b).all(|((ka, va), (kb, vb))| ka == kb && same(va, vb)),
-        (Value::Array(a), Value::Array(b)) => a.len() == b.len() && a.iter().zip(b).all(|(va, vb)| same(va, vb)),
-        _ => a == b,
+/// Whether `value` is written as `text`, byte for byte (so the keys of every object in the same order): it is written
+/// against the text, stopping at the first byte that differs, and nothing is kept of it.
+fn written_as(value: &Value, text: &[u8]) -> bool {
+    let mut rest = Against(text);
+    serde_json::to_writer(&mut rest, value).is_ok() && rest.0.is_empty()
+}
+
+/// Takes only the bytes it already holds, in order.
+struct Against<'a>(&'a [u8]);
+
+impl Write for Against<'_> {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        self.write_all(bytes).map(|_| bytes.len())
+    }
+
+    #[inline]
+    fn write_all(&mut self, bytes: &[u8]) -> io::Result<()> {
+        self.0 = self.0.strip_prefix(bytes).ok_or(io::ErrorKind::InvalidData)?;
+        Ok(())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
     }
 }
 
@@ -147,6 +166,16 @@ mod tests {
         }
         assert_eq!(name(r#"{"a":1,"b":[2]}"#), first, "forgotten, and written again to the same name");
         assert!(bodies.seen.lock().unwrap().len() <= REMEMBERED);
+    }
+
+    #[test]
+    fn a_value_is_the_same_part_only_when_it_is_written_exactly_as_the_kept_text() {
+        let value = json!({"a": [1, 2.5, "q\"uote", null]});
+        let text = serde_json::to_vec(&value).unwrap();
+        assert!(written_as(&value, &text));
+        assert!(!written_as(&value, &text[..text.len() - 1]), "the text ends early");
+        assert!(!written_as(&value, &[text.as_slice(), b" "].concat()), "the text goes on");
+        assert!(!written_as(&json!({"a": [1]}), &text));
     }
 
     #[test]

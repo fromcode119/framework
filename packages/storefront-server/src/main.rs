@@ -32,6 +32,8 @@ mod program_host;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod render_body;
 #[cfg(target_os = "linux")]
+mod program_link;
+#[cfg(target_os = "linux")]
 mod translate;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod warm;
@@ -278,18 +280,31 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
         }
         Err(error) => eprintln!("[storefront-server] the sites are not warmed: {error}"),
     }
-    // A Node render host no page needs is stopped, so with every site drawn natively no Node process runs.
+    // A Node render host no page needs is stopped, so with every site drawn natively no Node process runs. On the same
+    // tick (the first one right after the warm-up) the memory that is free now goes back to the system.
     let programs = front.native.programs.clone();
     tokio::spawn(async move {
         let mut tick = tokio::time::interval(std::time::Duration::from_secs(30));
         loop {
             tick.tick().await;
             programs.retire_idle(program_host::NODE_IDLE).await;
+            return_free_memory();
         }
     });
     let listener = TcpListener::bind(&config.listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {}: {e}", config.listen)));
     println!("[storefront-server] listening on {}, api {}", config.listen, config.api);
     accept(listener, front).await;
+}
+
+/// Gives the allocator's free memory back to the system. Pages drawn at once need several times what the server holds
+/// at rest, and glibc keeps all of that for itself after: it only ever returns the top of its heap, and not even that
+/// once a few large buffers have raised its threshold. A call takes a few milliseconds.
+#[cfg(target_os = "linux")]
+fn return_free_memory() {
+    #[cfg(target_env = "gnu")]
+    unsafe {
+        libc::malloc_trim(0);
+    }
 }
 
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
