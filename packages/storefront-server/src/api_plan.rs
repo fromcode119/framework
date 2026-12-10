@@ -2,14 +2,16 @@
 //! plans a document in its own process, so a page the api can plan costs the backend nothing.
 //!
 //! The api answers a document with 200 and `x-fc-document-plan` (`1` for a plan, `key` for a cache key), the headers
-//! the document leaves with in the body; and 204 for anything that is not a document to draw (a redirect, the holding
-//! page, a page of its own). Neither 204 nor a failure is an answer for the visitor: the caller then asks the backend,
-//! which answers as it always has.
+//! the document leaves with in the body; an address that is no document to draw (a redirect, a 400, the holding page,
+//! a miss) with `x-fc-document-plan: answer` and the answer the visitor is to get (`VisitorAnswer`); and 204 for an
+//! address that is no page at all (a page of its own). Neither 204 nor a failure is an answer for the visitor: the
+//! caller then passes the request to the backend, which answers as it always has.
 //!
 //! Where the api is and how it is authenticated is given by the launcher (`planApi`); nothing here names a path.
 
 use crate::compression::Encoding;
 use crate::plan::{parse_plan, Planned, FORWARDED};
+use crate::visitor_answer::VisitorAnswer;
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full};
 use hyper::header::{HeaderMap, HeaderName, HeaderValue, HOST};
@@ -22,6 +24,28 @@ use tokio::net::TcpStream;
 
 /// How long a plan may take before the backend is asked instead.
 const TIMEOUT: Duration = Duration::from_secs(10);
+
+/// What the api said about an address.
+#[derive(Debug)]
+pub enum ApiOutcome<T> {
+    /// A document: its plan or its cache key, as asked.
+    Document(T),
+    /// What the visitor is to get as it stands.
+    Answer(VisitorAnswer),
+    /// No page here; the backend answers it.
+    Declined,
+}
+
+impl<T> ApiOutcome<T> {
+    /// The same outcome with the document mapped.
+    pub fn map<U>(self, f: impl FnOnce(T) -> U) -> ApiOutcome<U> {
+        match self {
+            ApiOutcome::Document(document) => ApiOutcome::Document(f(document)),
+            ApiOutcome::Answer(answer) => ApiOutcome::Answer(answer),
+            ApiOutcome::Declined => ApiOutcome::Declined,
+        }
+    }
+}
 
 pub struct ApiPlans {
     /// `host:port` the api listens on.
@@ -50,30 +74,38 @@ impl ApiPlans {
         Ok(ApiPlans { authority, path: path.to_string(), headers: sent })
     }
 
-    /// The key the document is kept under (None: never from a cache) and the headers it leaves with; `Ok(None)` when
-    /// the api declines the address.
-    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<Option<(Option<String>, HeaderMap)>, String> {
-        let Some(body) = self.ask("key", visitor_path, visitor, peer, encoding).await? else { return Ok(None) };
+    /// The key the document is kept under (None: never from a cache) and the headers it leaves with, or what the api
+    /// answered instead.
+    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<(Option<String>, HeaderMap)>, String> {
+        let body = match self.ask("key", visitor_path, visitor, peer, encoding).await? {
+            ApiOutcome::Document(body) => body,
+            ApiOutcome::Answer(answer) => return Ok(ApiOutcome::Answer(answer)),
+            ApiOutcome::Declined => return Ok(ApiOutcome::Declined),
+        };
         let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
         let key = match parsed.get("cacheKey") {
             Some(Value::Null) => None,
             Some(Value::String(key)) => Some(key.clone()),
             _ => return Err("plan api: the answer has no cacheKey".into()),
         };
-        Ok(Some((key, document_headers(&parsed)?)))
+        Ok(ApiOutcome::Document((key, document_headers(&parsed)?)))
     }
 
-    /// The page's plan, as `Planned::Document`; `Ok(None)` when the api declines the address.
-    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<Option<Planned>, String> {
-        let Some(body) = self.ask("plan", visitor_path, visitor, peer, encoding).await? else { return Ok(None) };
+    /// The page's plan, as `Planned::Document`, or what the api answered instead.
+    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Planned>, String> {
+        let body = match self.ask("plan", visitor_path, visitor, peer, encoding).await? {
+            ApiOutcome::Document(body) => body,
+            ApiOutcome::Answer(answer) => return Ok(ApiOutcome::Answer(answer)),
+            ApiOutcome::Declined => return Ok(ApiOutcome::Declined),
+        };
         let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
         let headers = document_headers(&parsed)?;
         let (plan, render) = parse_plan(&body)?;
-        Ok(Some(Planned::Document { plan, render, headers }))
+        Ok(ApiOutcome::Document(Planned::Document { plan, render, headers }))
     }
 
-    /// One call: the body if the api answered a document of `kind`, None if it declined, an error otherwise.
-    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<Option<Bytes>, String> {
+    /// One call: the body if the api answered a document of `kind`, the answer if it gave one, a decline, or an error.
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Bytes>, String> {
         if !visitor.contains_key(HOST) {
             return Err("plan api: the request names no host, so no site".into());
         }
@@ -96,8 +128,12 @@ impl ApiPlans {
         let marked = head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok());
         let wanted = if kind == "key" { "key" } else { "1" };
         match head.status {
-            StatusCode::NO_CONTENT => Ok(None),
-            StatusCode::OK if marked == Some(wanted) => Ok(Some(bytes)),
+            StatusCode::NO_CONTENT => Ok(ApiOutcome::Declined),
+            StatusCode::OK if marked == Some(wanted) => Ok(ApiOutcome::Document(bytes)),
+            StatusCode::OK if marked == Some("answer") => {
+                let parsed: Value = serde_json::from_slice(&bytes).map_err(|e| format!("plan api: not JSON: {e}"))?;
+                Ok(ApiOutcome::Answer(VisitorAnswer::parse(parsed.get("answer").ok_or("plan api: the answer has no answer")?)?))
+            }
             status => Err(format!("plan api: answered {status}")),
         }
     }
@@ -166,6 +202,8 @@ mod tests {
                                 ("plan", "/") => answer(200, "1", r#"{"plan":{"status":200},"render":null,"headers":{"content-security-policy":"default-src 'self'"}}"#),
                                 ("plan", "/wrong-mark") => answer(200, "key", r#"{"cacheKey":"k"}"#),
                                 ("plan", "/broken") => answer(200, "1", r#"{"plan":{"status":200},"render":null}"#),
+                                (_, "/old") => answer(200, "answer", r#"{"answer":{"status":308,"headers":{"location":"/new"},"body":"","ownHeadersWin":false}}"#),
+                                (_, "/bad-answer") => answer(200, "answer", r#"{"answer":{"status":308}}"#),
                                 (_, "/fails") => answer(500, "", "{}"),
                                 _ => Response::builder().status(204).body(Full::new(Bytes::new())).unwrap(),
                             };
@@ -200,12 +238,12 @@ mod tests {
         let (url, seen) = api().await;
         let client = plans(&url);
         let peer: Option<IpAddr> = Some("172.18.0.5".parse().unwrap());
-        let (key, headers) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap().unwrap();
+        let ApiOutcome::Document((key, headers)) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap() else { panic!("no key") };
         assert_eq!(key.as_deref(), Some("k1"));
         assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
         assert!(headers.get("set-cookie").is_none(), "the api's own cookie is never the page's");
-        match client.fetch("/", &visitor(), peer, Encoding::Gzip).await.unwrap().unwrap() {
-            Planned::Document { plan, render, headers } => {
+        match client.fetch("/", &visitor(), peer, Encoding::Gzip).await.unwrap() {
+            ApiOutcome::Document(Planned::Document { plan, render, headers }) => {
                 assert_eq!(plan["status"], 200);
                 assert!(render.is_none());
                 assert_eq!(headers.len(), 1);
@@ -220,15 +258,22 @@ mod tests {
         assert_eq!(body["headers"]["accept-encoding"], "gzip", "the negotiated encoding, not the visitor's header");
         assert_eq!(body["headers"]["x-forwarded-for"], "203.0.113.9, 172.18.0.5", "the chain, with this hop's peer");
         assert!(body["headers"].get("referer").is_none(), "only what decides the site and the visitor");
-        assert_eq!(client.cache_key("/personal", &visitor(), None, Encoding::Identity).await.unwrap().unwrap().0, None);
+        assert!(matches!(client.cache_key("/personal", &visitor(), None, Encoding::Identity).await.unwrap(), ApiOutcome::Document((None, _))));
     }
 
     #[tokio::test]
-    async fn a_decline_is_none_and_anything_else_is_an_error() {
+    async fn an_answer_and_a_decline_are_said_and_anything_else_is_an_error() {
         let (url, _) = api().await;
         let client = plans(&url);
-        assert!(client.cache_key("/old", &visitor(), None, Encoding::Identity).await.unwrap().is_none());
-        assert!(client.fetch("/old", &visitor(), None, Encoding::Identity).await.unwrap().is_none());
+        for outcome in [client.cache_key("/old", &visitor(), None, Encoding::Identity).await.unwrap().map(|_| ()), client.fetch("/old", &visitor(), None, Encoding::Identity).await.unwrap().map(|_| ())] {
+            match outcome {
+                ApiOutcome::Answer(answer) => assert_eq!((answer.status.as_u16(), answer.headers.get("location").unwrap().to_str().unwrap(), answer.own_headers_win), (308, "/new", false)),
+                other => panic!("{other:?}"),
+            }
+        }
+        assert!(matches!(client.cache_key("/own-page", &visitor(), None, Encoding::Identity).await.unwrap(), ApiOutcome::Declined));
+        assert!(matches!(client.fetch("/own-page", &visitor(), None, Encoding::Identity).await.unwrap(), ApiOutcome::Declined));
+        assert!(client.fetch("/bad-answer", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("no headers"));
         assert!(client.fetch("/fails", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("500"));
         assert!(client.fetch("/wrong-mark", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("200"));
         assert!(client.fetch("/broken", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("no headers"));
