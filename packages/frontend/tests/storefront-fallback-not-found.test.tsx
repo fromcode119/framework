@@ -1,9 +1,9 @@
+import { StorefrontPageKind } from '@fromcode119/core/client';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { StorefrontFallbackPage } from '@/runtime/view/storefront-fallback-page.client';
 import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 
 const configFor = (raw: Record<string, unknown>) => FrontendRuntimeConfig.fromJson(raw);
 

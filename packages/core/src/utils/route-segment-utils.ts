@@ -1,4 +1,4 @@
-import { RuntimeAssetConstants } from '@fromcode119/core/client';
+import { RuntimeAssetConstants } from '@core/constants/runtime-asset.constants';
 
 /**
  * Utilities for processing route segments and path matching.

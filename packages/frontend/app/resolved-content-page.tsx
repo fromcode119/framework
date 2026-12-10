@@ -1,10 +1,9 @@
 import { FrontendLocaleService, ResolvedContentMetadata } from '@fromcode119/document-plan';
-import { LocaleUrlStrategy } from '@fromcode119/core/client';
+import { LocaleUrlStrategy, StorefrontPageKind } from '@fromcode119/core/client';
 import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';
 import { PageDocPrefetchView } from '@/components/page-doc-prefetch';
 import { ThemeSsrHeadView } from '@/components/theme-ssr-head';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 
 /**
