@@ -6,12 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.782] - 2026-12-10
+
+### Added
+
+- **storefront**: the native front answers every other page request as the storefront does ([#1974](https://github.com/fromcode119/framework/pull/1974))
+- **storefront**: the api answers the site's root files and the front passes /api to the api ([#1973](https://github.com/fromcode119/framework/pull/1973))
+
 ## [0.2.781] - 2026-12-10
 
 ### Added
 
 - **storefront**: the native front translates, measures and warms its programs itself ([#1970](https://github.com/fromcode119/framework/pull/1970))
+
+## [0.2.780] - 2026-12-10
+
+### Added
+
 - **storefront**: the pages an emailed link opens are drawn by every storefront host ([#1968](https://github.com/fromcode119/framework/pull/1968))
+
+## [0.2.779] - 2026-12-10
+
+### Added
+
 - **storefront**: the api answers every page address the native front is asked for ([#1964](https://github.com/fromcode119/framework/pull/1964))
 
 ### Fixed
