@@ -4,6 +4,8 @@ import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-r
 import { StorefrontDocumentCache } from '@/lib/document/storefront-document-cache';
 import { CookieConstants } from '@fromcode119/core/client';
 import { NextDocumentSignals } from '@/lib/next-document-signals';
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
 
 /**
  * The islands document route. Not addressed by visitors: the proxy rewrites `/` and every content
