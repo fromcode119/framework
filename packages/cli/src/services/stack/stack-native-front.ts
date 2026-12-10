@@ -2,6 +2,8 @@ import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import chalk from 'chalk';
+import { StackLayout } from '@cli/services/stack/stack-layout';
+import { StackPackageMounts } from '@cli/services/stack/stack-package-mounts';
 
 /**
  * What `--frontend-server front` needs a worktree to have BUILT, made the way the image is made and in place, so the
@@ -24,6 +26,7 @@ export class StackNativeFront {
 
   static prepare(framework: string, image: string): void {
     StackNativeFront.bundle(framework);
+    StackNativeFront.assets(framework, image);
     StackNativeFront.binary(framework);
     StackNativeFront.prelude(framework, image);
   }
@@ -36,6 +39,27 @@ export class StackNativeFront {
     if (fs.existsSync(target) && Math.max(...sources.map((dir) => StackNativeFront.newest(dir))) <= fs.statSync(target).mtimeMs) return;
     console.log(chalk.blue('  Building the direct server bundle (build:frontend-direct)'));
     execFileSync('npm', ['run', 'build:frontend-direct'], { cwd: framework, stdio: ['ignore', 'inherit', 'inherit'] });
+  }
+
+  /**
+   * The bundle's document assets (`npm run build:frontend-assets`), written inside the image the storefront runs as: the
+   * layout CSS is read from the image's own Next build, the runtime script from the worktree's `public` and the bundle's
+   * framework packages from the worktree's builds, as the storefront container sees them.
+   */
+  private static assets(framework: string, image: string): void {
+    const frontend = path.join(framework, 'packages', 'frontend');
+    const bundle = path.join(frontend, 'dist-direct', 'server.cjs');
+    const target = path.join(frontend, 'dist-direct', 'document-assets.json');
+    if (fs.existsSync(target) && fs.statSync(bundle).mtimeMs <= fs.statSync(target).mtimeMs) return;
+    console.log(chalk.blue('  Writing the document assets (build:frontend-assets, in the storefront image)'));
+    const app = '/app/packages/frontend';
+    const write = `require('./dist-direct/server.cjs').DirectFrontend.writeDocumentAssets(process.cwd())`;
+    execFileSync('docker', [
+      'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'node', '-w', app,
+      ...new StackPackageMounts(framework, StackLayout.of(framework)).mounts().flatMap((mount) => ['-v', mount]),
+      '-v', `${path.join(frontend, 'dist-direct')}:${app}/dist-direct`, '-v', `${path.join(frontend, 'public')}:${app}/public:ro`,
+      image, '-e', write,
+    ], { stdio: ['ignore', 'inherit', 'inherit'] });
   }
 
   private static binary(framework: string): void {

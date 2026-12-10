@@ -8,6 +8,8 @@
 mod compression;
 #[allow(dead_code)]
 mod plan;
+#[allow(dead_code)]
+mod document_assets;
 mod proxy;
 #[cfg(target_os = "linux")]
 mod native_page;
@@ -197,6 +199,9 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
             plan: plan::PlanClient::new(std::path::Path::new(&socket)),
             programs: Arc::new(program_host::Programs::new(client, runtime_dir, app.clone(), PathBuf::from(programs))),
             cache: document_cache::DocumentCache::default(),
+            assets: document_assets::DocumentAssets::load(&app)
+                .inspect_err(|e| eprintln!("[storefront-server] no build document assets, only plans that carry them are drawn: {e}"))
+                .ok(),
         }),
         _ => None,
     };
