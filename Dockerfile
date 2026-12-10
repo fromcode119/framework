@@ -255,10 +255,14 @@ COPY --from=template-renderer /out/lyite-icu.dat packages/frontend/dist-host/lyi
 
 # Step 7c: The prelude: the framework's half of every site's translated program (`ProgramWorld` and the SDK),
 # translated once here by the renderer binary itself, so a site's own program translates only its theme and
-# plugin bundles when they change.
+# plugin bundles when they change. A framework package the prelude cannot resolve to source leaves every page's
+# program without it, so every site would quietly render on Node: that fails the build instead.
 RUN npm run build:frontend-lyite > /tmp/build-frontend-lyite.log 2>&1; ec=$?; \
     tail -40 /tmp/build-frontend-lyite.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-lyite FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
+    if grep -E 'library @fromcode119/[^ ]* has no runtime export' /tmp/build-frontend-lyite.log; then \
+      echo "=== build:frontend-lyite FAILED: a framework package resolved to no source; map it in packages/frontend/lyite/tsconfig.prelude.json ===" && exit 1; \
+    fi; \
     echo "=== build:frontend-lyite OK ==="
 
 # Step 8: Runtime identities (T5c). Every app process gives up root for `node` the moment it starts
