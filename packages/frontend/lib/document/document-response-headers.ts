@@ -29,6 +29,9 @@ export class DocumentResponseHeaders {
 
   static readonly TTL_MS = 30_000;
 
+  /** Marks an answer given as data for the native front: the plan (`1`) or the cache key (`key`). */
+  private static readonly PLAN_HEADER = 'x-fc-document-plan';
+
   private static readonly MAX_VALUE_LENGTH = 4096;
 
   /** The host is the caller's to choose, so the number of hosts remembered is bounded. */
@@ -51,11 +54,16 @@ export class DocumentResponseHeaders {
     return headers;
   }
 
-  /** `response` with `headers` added; a non-HTML response (a redirect, a file) is returned as it is. */
+  /**
+   * `response` with `headers` added; a non-HTML response (a redirect, a file) is returned as it is. A plan or cache-key
+   * answer (`x-fc-document-plan`) is JSON but stands for a document the native front draws from it and sends with the
+   * headers it carries, so it gets them too.
+   */
   static apply(response: Response, headers: Record<string, string>): Response {
     const names = Object.keys(headers);
     if (!names.length) return response;
-    if (!String(response.headers.get('content-type') || '').toLowerCase().startsWith('text/html')) return response;
+    const document = String(response.headers.get('content-type') || '').toLowerCase().startsWith('text/html') || response.headers.has(DocumentResponseHeaders.PLAN_HEADER);
+    if (!document) return response;
     const merged = new Headers(response.headers);
     for (const name of names) merged.set(name, headers[name]);
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers: merged });
