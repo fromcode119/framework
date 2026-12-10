@@ -17,8 +17,8 @@ export class SpawnerGuests<THolder> {
 
   private readonly entries = new Map<string, { child: ChildProcess; uid: number | null; label: ISpawnerGuestLabel | null; holders: Set<THolder>; orphaned: NodeJS.Timeout | null }>();
 
-  /** `killUser` stops every process of a guest's user: a guest's own children are not stopped by killing the guest. */
-  constructor(private readonly graceMs: number = SpawnerGuests.ORPHAN_GRACE_MS, private readonly killUser: (uid: number) => void = () => undefined) {}
+  /** `killUser` stops every process of a guest's user, except the trees of `spare`: a guest's own children are not stopped by killing the guest. */
+  constructor(private readonly graceMs: number = SpawnerGuests.ORPHAN_GRACE_MS, private readonly killUser: (uid: number, spare: number[]) => void = () => undefined) {}
 
   add(id: string, child: ChildProcess, holder: THolder, label: ISpawnerGuestLabel | null, uid: number | null = null): void {
     this.entries.set(id, { child, uid, label, holders: new Set([holder]), orphaned: null });
@@ -28,7 +28,7 @@ export class SpawnerGuests<THolder> {
     return this.entries.get(id)?.child ?? null;
   }
 
-  /** Stops the guest and everything running as its user. */
+  /** Stops the guest and everything running as its user that is not another running guest's. */
   stop(id: string): void {
     const entry = this.entries.get(id);
     if (entry) this.stopEntry(entry);
@@ -36,7 +36,18 @@ export class SpawnerGuests<THolder> {
 
   private stopEntry(entry: { child: ChildProcess; uid: number | null }): void {
     entry.child.kill('SIGKILL');
-    if (entry.uid !== null) this.killUser(entry.uid);
+    if (entry.uid !== null) this.killUser(entry.uid, this.runningBeside(entry, entry.uid));
+  }
+
+  /**
+   * The other guests still running as this user. A plugin's next process runs BESIDE the one it replaces,
+   * as the same user: stopping the replaced one with its whole user killed the new one too, and the plugin
+   * stayed down after an update.
+   */
+  private runningBeside(stopped: { child: ChildProcess }, uid: number): number[] {
+    return [...this.entries.values()]
+      .filter(({ child, uid: other }) => child !== stopped.child && other === uid && !child.killed && child.exitCode === null && !child.signalCode)
+      .flatMap(({ child }) => (child.pid ? [child.pid] : []));
   }
 
   /** Who is told about this process's output and exit. */
