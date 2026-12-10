@@ -7,6 +7,8 @@ import { IStorefrontPlanApi } from '@core/process/interfaces/storefront-plan-api
 import { IStorefrontWarmUp } from '@core/process/interfaces/storefront-warm-up.interface';
 import { FrontendWarmup } from '@core/process/frontend-warmup';
 import { InternalServiceSecret } from '@core/security/internal-service-secret';
+import { InternalServiceSecretFile } from '@core/security/internal-service-secret-file';
+import { ProjectPaths } from '@core/config/paths';
 import { SystemConstants } from '@core/constants/system.constants';
 import { InternalServiceAuth } from '@core/security/internal-service-auth';
 import { ApiPathUtils } from '@core/api/api-path-utils';
@@ -40,10 +42,11 @@ export class StorefrontFrontProcess {
   /**
    * Lets the front take visitors on `listen`, passing what it does not answer to `upstream`, asking plans of the api
    * first (`planApi`, when given) and on `planSocket` for what the api declines. The programs directory is named now,
-   * not at start: it is the app user's own, which this process only is after it gave up root.
+   * not at start: it is the app user's own, which this process only is after it gave up root. `secretFile` is where the
+   * api writes the internal secret, which the front reads for its internal endpoints while it was handed none.
    */
   open(listen: string, upstream: string, planSocket: string, planApi: IStorefrontPlanApi | null, warmUp: IStorefrontWarmUp | null = null): void {
-    this.child.stdin?.write(`${JSON.stringify({ listen, upstream, planSocket, programs: NativeProgramRoot.path(), planApi, warmUp })}\n`);
+    this.child.stdin?.write(`${JSON.stringify({ listen, upstream, planSocket, programs: NativeProgramRoot.path(), planApi, warmUp, secretFile: InternalServiceSecretFile.pathIn(ProjectPaths.getDataDir()) })}\n`);
   }
 
   /**

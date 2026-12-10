@@ -64,6 +64,11 @@ impl Programs {
         Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), translation: translation.map(Arc::new) }
     }
 
+    /// Whether this process has the native renderer's translator and prelude (`available` in the console's report).
+    pub fn translates(&self) -> bool {
+        self.translation.is_some()
+    }
+
     /// Whether a page may be drawn natively at all: the generation's program, translated now if none is there and
     /// this process translates.
     pub async fn program(&self, render: &Render) -> Program {

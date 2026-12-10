@@ -45,6 +45,11 @@ impl DocumentAssets {
         }
     }
 
+    /// This build's runtime script (`/fc-runtime/runtime-<hash>.js`).
+    pub fn runtime_script(&self) -> String {
+        self.0.get("runtimeScriptPath").and_then(Value::as_str).unwrap_or("").to_string()
+    }
+
     /// Whether a plan carries the assets itself (a plan made by this build's own direct server does).
     pub fn carried_by(plan: &Value) -> bool {
         plan.get("runtimeScriptPath").is_some_and(Value::is_string) && plan.get("inlineScripts").is_some_and(Value::is_object)
