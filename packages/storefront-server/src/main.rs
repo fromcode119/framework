@@ -9,6 +9,8 @@ mod compression;
 #[allow(dead_code)]
 mod plan;
 #[allow(dead_code)]
+mod api_plan;
+#[allow(dead_code)]
 mod document_assets;
 mod proxy;
 #[cfg(target_os = "linux")]
@@ -73,7 +75,8 @@ pub fn full(bytes: Bytes) -> Body {
 }
 
 impl Front {
-    pub async fn handle(self: Arc<Self>, request: Request<Incoming>) -> Result<Response<Body>, std::convert::Infallible> {
+    /// `peer` is the address the request came from (the gateway in front of this process).
+    pub async fn handle(self: Arc<Self>, request: Request<Incoming>, #[allow(unused_variables)] peer: Option<std::net::IpAddr>) -> Result<Response<Body>, std::convert::Infallible> {
         let path = request.uri().path().to_string();
         if let Some(answer) = trailing_slash::redirect(&path, request.uri().query()) {
             return Ok(answer);
@@ -82,7 +85,7 @@ impl Front {
         #[cfg(target_os = "linux")]
         if let Some(native) = self.native.as_ref().filter(|_| native_page::is_page_path(&path) && matches!(*request.method(), hyper::Method::GET)) {
             let target = request.uri().path_and_query().map(|p| p.as_str().to_string()).unwrap_or_else(|| "/".into());
-            if let Some(mut page) = native.page(&target, request.headers()).await {
+            if let Some(mut page) = native.page(&target, request.headers(), peer).await {
                 for (name, value) in self.rules.for_path(&path) {
                     if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
                         page.headers_mut().insert(name, value);
@@ -149,6 +152,8 @@ struct Open {
     upstream: String,
     plan_socket: String,
     programs: String,
+    /// Where the api plans pages and what to send it (`{ url, headers }`); absent when plans are the backend's alone.
+    plan_api: Option<serde_json::Value>,
 }
 
 /// Waits for the launcher's `open` line on stdin, then watches stdin: its end means the launcher is gone, and so is the front.
@@ -160,7 +165,7 @@ fn await_open() -> Open {
     }
     let order: serde_json::Value = serde_json::from_str(&line).unwrap_or_else(|e| exit(&format!("bad open line: {e}")));
     let text = |key: &str| order[key].as_str().map(str::to_string).unwrap_or_else(|| exit(&format!("the open line has no {key}")));
-    let open = Open { listen: text("listen"), upstream: text("upstream"), plan_socket: text("planSocket"), programs: text("programs") };
+    let open = Open { listen: text("listen"), upstream: text("upstream"), plan_socket: text("planSocket"), programs: text("programs"), plan_api: order.get("planApi").filter(|v| v.is_object()).cloned() };
     std::thread::spawn(|| {
         let mut sink = String::new();
         while std::io::stdin().lock().read_line(&mut sink).unwrap_or(0) > 0 {
@@ -196,6 +201,11 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
     #[cfg(target_os = "linux")]
     let native = match (plan_socket, open.as_ref().map(|o| o.programs.clone()).or_else(|| argument(&args, "--programs")), spawner.clone()) {
         (Some(socket), Some(programs), Some((client, runtime_dir))) => Some(native_page::Native {
+            api: open.as_ref().and_then(|o| o.plan_api.as_ref()).and_then(|api| {
+                let url = api.get("url").and_then(|v| v.as_str()).unwrap_or("");
+                let headers = api.get("headers").and_then(|v| v.as_object()).cloned().unwrap_or_default();
+                api_plan::ApiPlans::new(url, &headers).inspect_err(|e| eprintln!("[storefront-server] plans come from the backend alone: {e}")).ok()
+            }),
             plan: plan::PlanClient::new(std::path::Path::new(&socket)),
             programs: Arc::new(program_host::Programs::new(client, runtime_dir, app.clone(), PathBuf::from(programs))),
             cache: document_cache::DocumentCache::default(),
@@ -210,13 +220,13 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
     let listener = TcpListener::bind(&listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {listen}: {e}")));
     println!("[storefront-server] listening on {listen}, backend {upstream}");
     loop {
-        let (stream, _) = match listener.accept().await {
+        let (stream, address) = match listener.accept().await {
             Ok(accepted) => accepted,
             Err(_) => continue,
         };
         let front = front.clone();
         tokio::task::spawn(async move {
-            let service = service_fn(move |request| front.clone().handle(request));
+            let service = service_fn(move |request| front.clone().handle(request, Some(address.ip())));
             let _ = http1::Builder::new().keep_alive(true).serve_connection(TokioIo::new(stream), service).await;
         });
     }

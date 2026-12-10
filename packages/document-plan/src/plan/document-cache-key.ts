@@ -1,0 +1,51 @@
+import { CookieConstants } from '@fromcode119/core/client';
+import { PayloadFingerprint } from '../resolution/payload-fingerprint';
+
+/**
+ * Which storefront documents may be kept for anonymous visitors, and the key each is kept under — decided the same
+ * way wherever the document is drawn, so the storefront and the native front keep a page under one key.
+ *
+ * The key carries the site's content revision (`/system/frontend` → `contentRevision`), a fingerprint of that whole
+ * payload, the origin (scheme AND host), the path, the query, the locale cookie and the response encoding. Nothing in
+ * it is time-based: an entry goes stale when the site changes, never when a clock says so.
+ */
+export class DocumentCacheKey {
+  /** Query parameters that only choose the language, which the key already carries. */
+  private static readonly NEUTRAL_PARAMS = new Set(['locale', 'lang']);
+
+  /** A request whose document may be read from, and written to, the cache. */
+  static cacheable(method: string, cookieNames: Iterable<string>, searchParams: URLSearchParams): boolean {
+    if (!DocumentCacheKey.impersonal(method, cookieNames)) return false;
+    for (const key of searchParams.keys()) if (!DocumentCacheKey.NEUTRAL_PARAMS.has(key)) return false;
+    return true;
+  }
+
+  /**
+   * A request whose server fetches carry nothing personal: no session or preview cookie. Its WHOLE document may still
+   * depend on its query (above), but the site-wide payloads the render reads are keyed by their own arguments and
+   * never by the query, so they may be shared.
+   */
+  static impersonal(method: string, cookieNames: Iterable<string>): boolean {
+    if (method !== 'GET' && method !== 'HEAD') return false;
+    const personal = new Set<string>([...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW]);
+    for (const name of cookieNames) if (personal.has(name)) return false;
+    return true;
+  }
+
+  /** The key for one URL, as one site, in one language and encoding, at one revision. */
+  static key(args: { origin: string; pathname: string; searchParams: URLSearchParams; locale: string; encoding: string; frontend: Record<string, unknown> | null }): string | null {
+    const revision = String(args.frontend?.contentRevision ?? '');
+    if (!revision) return null;
+    const fingerprint = PayloadFingerprint.of(args.frontend as Record<string, unknown>);
+    const query = [...args.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join('&');
+    return [args.origin.toLowerCase(), args.pathname, query, args.locale, args.encoding, revision, fingerprint].join('|');
+  }
+
+  /** The encoding a document is answered in for this `Accept-Encoding`: `br`, `gzip` or '' (identity). */
+  static encoding(acceptEncoding: string | null | undefined): string {
+    const accepts = String(acceptEncoding || '').toLowerCase();
+    if (/\bbr\b/.test(accepts)) return 'br';
+    if (/\bgzip\b/.test(accepts)) return 'gzip';
+    return '';
+  }
+}

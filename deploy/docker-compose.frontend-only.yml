@@ -16,6 +16,10 @@ services:
       # Shared secret for api -> admin/frontend calls (Settings -> Infrastructure restart buttons).
       # Same value on every service of the deployment; unset means those endpoints reject every call.
       - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET:-}
+      # Which server answers the storefront and, for `front`, where it gets a page's plan (docs/configuration.md).
+      # Listed so a value set in `.env` reaches the container: compose passes only what a service declares.
+      - FRONTEND_SERVER=${FRONTEND_SERVER:-next}
+      - STOREFRONT_PLAN_SOURCE=${STOREFRONT_PLAN_SOURCE:-api}
       # The frontend SERVER-RENDERS the active theme and the plugins' storefront surfaces, so it reads
       # those two roots off disk — the same container paths every other service declares. Without them
       # this app serves every page as an empty body, silently: the theme's server bundle cannot be

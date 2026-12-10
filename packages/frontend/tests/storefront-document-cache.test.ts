@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { StorefrontDocumentCache } from '@/lib/document/storefront-document-cache';
+import { DocumentCacheKey } from '@fromcode119/document-plan';
 import { CookieConstants } from '@fromcode119/core/client';
 
 const params = (query = '') => new URLSearchParams(query);
 const frontend = (revision: string, extra: Record<string, unknown> = {}) => ({ contentRevision: revision, activeTheme: { slug: 't', version: '1' }, ...extra });
-const keyOf = (overrides: Partial<Parameters<typeof StorefrontDocumentCache.key>[0]> = {}) => StorefrontDocumentCache.key({
+const keyOf = (overrides: Partial<Parameters<typeof DocumentCacheKey.key>[0]> = {}) => DocumentCacheKey.key({
   origin: 'https://shop.example', pathname: '/', searchParams: params(), locale: '', encoding: 'br', frontend: frontend('a.0.1'), ...overrides,
 });
 const html = (text: string, status = 200, extra: Record<string, string> = {}) => new Response(text, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', ...extra } });
@@ -13,20 +14,20 @@ afterEach(() => StorefrontDocumentCache.reset());
 
 describe('StorefrontDocumentCache: who is served from it', () => {
   it('serves anonymous GET and HEAD navigations', () => {
-    expect(StorefrontDocumentCache.cacheable('GET', ['fc_locale', 'fc_consent_vid'], params())).toBe(true);
-    expect(StorefrontDocumentCache.cacheable('HEAD', [], params('locale=bg'))).toBe(true);
+    expect(DocumentCacheKey.cacheable('GET', ['fc_locale', 'fc_consent_vid'], params())).toBe(true);
+    expect(DocumentCacheKey.cacheable('HEAD', [], params('locale=bg'))).toBe(true);
   });
 
   it('never serves a signed-in visitor, an operator or a preview holder', () => {
     for (const cookie of ['userToken', 'fc_token', 'fc_site_preview']) {
-      expect(StorefrontDocumentCache.cacheable('GET', [cookie], params()), cookie).toBe(false);
+      expect(DocumentCacheKey.cacheable('GET', [cookie], params()), cookie).toBe(false);
     }
   });
 
   it('never serves a request carrying any other query (preview, editor sessions, plugin links)', () => {
-    expect(StorefrontDocumentCache.cacheable('GET', [], params('preview=1'))).toBe(false);
-    expect(StorefrontDocumentCache.cacheable('GET', [], params('booking=42'))).toBe(false);
-    expect(StorefrontDocumentCache.cacheable('POST', [], params())).toBe(false);
+    expect(DocumentCacheKey.cacheable('GET', [], params('preview=1'))).toBe(false);
+    expect(DocumentCacheKey.cacheable('GET', [], params('booking=42'))).toBe(false);
+    expect(DocumentCacheKey.cacheable('POST', [], params())).toBe(false);
   });
 });
 
@@ -87,11 +88,11 @@ describe('StorefrontDocumentCache: storing and serving', () => {
   });
 
   it('shares site-wide payloads with a request that has a query, but never with a session or preview', () => {
-    expect(StorefrontDocumentCache.impersonal('GET', [])).toBe(true);
-    expect(StorefrontDocumentCache.cacheable('GET', [], new URLSearchParams('fbclid=x'))).toBe(false);
+    expect(DocumentCacheKey.impersonal('GET', [])).toBe(true);
+    expect(DocumentCacheKey.cacheable('GET', [], new URLSearchParams('fbclid=x'))).toBe(false);
     for (const name of [...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW]) {
-      expect(StorefrontDocumentCache.impersonal('GET', [name]), name).toBe(false);
+      expect(DocumentCacheKey.impersonal('GET', [name]), name).toBe(false);
     }
-    expect(StorefrontDocumentCache.impersonal('POST', [])).toBe(false);
+    expect(DocumentCacheKey.impersonal('POST', [])).toBe(false);
   });
 });
