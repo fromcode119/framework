@@ -30,6 +30,8 @@ mod document_cache;
 #[cfg(target_os = "linux")]
 mod program_host;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+mod generations;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod render_body;
 #[cfg(target_os = "linux")]
 mod program_link;
@@ -280,7 +282,8 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
         }
         Err(error) => eprintln!("[storefront-server] the sites are not warmed: {error}"),
     }
-    // A Node render host no page needs is stopped, so with every site drawn natively no Node process runs. On the same
+    // A Node render host no page needs is stopped, so with every site drawn natively no Node process runs, and so is
+    // the host of a generation every site has moved on from. On the same
     // tick (the first one right after the warm-up) the memory that is free now goes back to the system.
     let programs = front.native.programs.clone();
     tokio::spawn(async move {
