@@ -1,5 +1,5 @@
-//! One HTTP/1 request to a server on a unix socket: the plan socket of the storefront backend, and the render socket
-//! of a native program guest. A connection per request; these are local sockets, where connecting costs a syscall.
+//! One HTTP/1 request to a server on a unix socket: the render socket of a program guest or a Node render host. A
+//! connection per request; these are local sockets, where connecting costs a syscall.
 
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full};
@@ -9,7 +9,7 @@ use std::path::Path;
 use std::time::Duration;
 use tokio::net::UnixStream;
 
-pub async fn send(socket: &Path, request: Request<Full<Bytes>>) -> Result<Response<hyper::body::Incoming>, String> {
+async fn send(socket: &Path, request: Request<Full<Bytes>>) -> Result<Response<hyper::body::Incoming>, String> {
     let stream = UnixStream::connect(socket).await.map_err(|e| format!("{}: {e}", socket.display()))?;
     let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(|e| format!("{}: {e}", socket.display()))?;
     tokio::spawn(connection);

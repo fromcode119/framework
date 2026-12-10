@@ -1,13 +1,11 @@
-//! Asks the api for a page's plan (`POST /internal/document-plan`), before the storefront backend is asked: the api
-//! plans a document in its own process, so a page the api can plan costs the backend nothing.
+//! Asks the api for a page's plan (`POST /internal/document-plan`): the api plans a document in its own process.
 //!
 //! The api answers a document with 200 and `x-fc-document-plan` (`1` for a plan, `key` for a cache key), the headers
 //! the document leaves with in the body; an address that is no document to draw (a redirect, a 400, the holding page,
 //! a miss) with `x-fc-document-plan: answer` and the answer the visitor is to get (`VisitorAnswer`); and 204 for an
-//! address that is no page at all (a page of its own). Neither 204 nor a failure is an answer for the visitor: the
-//! caller then passes the request to the backend, which answers as it always has.
+//! address that is no page at all.
 //!
-//! Where the api is and how it is authenticated is given by the launcher (`planApi`); nothing here names a path.
+//! Where the api is and how it is authenticated is given by `config`.
 
 use crate::compression::Encoding;
 use crate::plan::{plan_parts, Planned, FORWARDED};
@@ -22,7 +20,7 @@ use std::net::IpAddr;
 use std::time::Duration;
 use tokio::net::TcpStream;
 
-/// How long a plan may take before the backend is asked instead.
+/// How long a plan may take before the visitor is told the site cannot be reached.
 const TIMEOUT: Duration = Duration::from_secs(10);
 
 /// What the api said about an address.
@@ -32,7 +30,7 @@ pub enum ApiOutcome<T> {
     Document(T),
     /// What the visitor is to get as it stands.
     Answer(VisitorAnswer),
-    /// No page here; the backend answers it.
+    /// No page here.
     Declined,
 }
 
@@ -61,7 +59,7 @@ pub struct ApiPlans {
     authority: String,
     /// The endpoint's path on it.
     path: String,
-    /// What authenticates this caller (the internal secret header), as the launcher gave it.
+    /// What authenticates this caller (the internal secret header).
     headers: Vec<(HeaderName, HeaderValue)>,
 }
 
@@ -103,7 +101,7 @@ impl ApiPlans {
         Ok(ApiOutcome::Document(Keyed::Key { key, headers: document_headers(&parsed)? }))
     }
 
-    /// The page's plan, as `Planned::Document`, or what the api answered instead.
+    /// The page's plan, or what the api answered instead.
     pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Planned>, String> {
         let (_, body) = match self.ask("plan", visitor_path, visitor, peer, encoding).await? {
             ApiOutcome::Document(document) => document,
@@ -158,7 +156,7 @@ const KEYED: &str = "key";
 fn planned(parsed: Value) -> Result<Planned, String> {
     let headers = document_headers(&parsed)?;
     let (plan, render) = plan_parts(parsed)?;
-    Ok(Planned::Document { plan, render, headers })
+    Ok(Planned { plan, render, headers })
 }
 
 /// The visitor's request as the api is to read it: the headers that decide the site and the visitor, the encoding
@@ -266,7 +264,7 @@ mod tests {
         assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
         assert!(headers.get("set-cookie").is_none(), "the api's own cookie is never the page's");
         match client.fetch("/", &visitor(), peer, Encoding::Gzip).await.unwrap() {
-            ApiOutcome::Document(Planned::Document { plan, render, headers }) => {
+            ApiOutcome::Document(Planned { plan, render, headers }) => {
                 assert_eq!(plan["status"], 200);
                 assert!(render.is_none());
                 assert_eq!(headers.len(), 1);
@@ -289,7 +287,7 @@ mod tests {
         let (url, seen) = api().await;
         let client = plans(&url);
         match client.cache_key("/drawn-every-time", &visitor(), None, Encoding::Identity).await.unwrap() {
-            ApiOutcome::Document(Keyed::Planned(Planned::Document { plan, headers, .. })) => {
+            ApiOutcome::Document(Keyed::Planned(Planned { plan, headers, .. })) => {
                 assert_eq!(plan["status"], 200);
                 assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
             }

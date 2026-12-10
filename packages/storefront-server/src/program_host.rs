@@ -18,6 +18,9 @@
 //! `theme-render-serve` bundle, started the same way through the spawner, answering the same routes on its socket. One
 //! runs only while pages need it: a Node host no page has used for `NODE_IDLE` is stopped (`retire_idle`), as the
 //! storefront retires a fallback world, so with every site drawn natively no Node process runs at all.
+//!
+//! A document with no theme's markup (a site with no theme, a page no host could draw) is drawn by a program of the
+//! document alone (`document_host`), translated once like any other.
 
 use crate::plan::{Program, Render};
 use crate::translate::Translation;
@@ -76,7 +79,7 @@ pub struct NodeHosts {
 
 impl NodeHosts {
     /// From the environment the storefront reads (`THEMES_DIR`, `PLUGINS_DIR`) and Node on `PATH`; Err when this
-    /// process cannot start one (then a page the native renderer cannot draw is the backend's).
+    /// process cannot start one (then a page the native renderer cannot draw is served without the theme's markup).
     pub fn find(app: &Path, env: &dyn Fn(&str) -> Option<String>) -> Result<NodeHosts, String> {
         let dir = |key: &str| env(key).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()).map(PathBuf::from).ok_or(format!("{key} is not set"));
         let (themes, plugins) = (dir("THEMES_DIR")?, dir("PLUGINS_DIR")?);
@@ -127,9 +130,18 @@ impl Programs {
         Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), translation: translation.map(Arc::new), node }
     }
 
-    /// Whether this process can start a Node render host.
-    pub fn starts_node(&self) -> bool {
-        self.node.is_some()
+    /// The host that draws a document with no theme's markup in it: the program of the document alone, else a Node
+    /// render host, which draws it without building a world. With it, the render that names it (to forget it by).
+    pub async fn document_host(self: &Arc<Self>) -> Result<(Render, Arc<Host>), String> {
+        let render = Render::document_only();
+        if matches!(self.program(&render).await, Program::Ready(_)) {
+            match self.host(&render, Kind::Program).await {
+                Ok(host) => return Ok((render, host)),
+                Err(error) => eprintln!("[storefront-server] the document program did not start, Node draws the document: {error}"),
+            }
+        }
+        let host = self.host(&render, Kind::Node).await?;
+        Ok((render, host))
     }
 
     /// Stops every Node render host no page has used for `idle`; how many were stopped.
@@ -180,7 +192,8 @@ impl Programs {
             Some(program) => program.with_file_name(PROVISIONS),
             None => self.root.join(&render.generation_token).join(PROVISIONS),
         };
-        let provisions = self.provisions(render, kind, program.as_deref(), &kept).await;
+        // The document alone has no plugins to measure.
+        let provisions = if render.is_document_only() { Value::Null } else { self.provisions(render, kind, program.as_deref(), &kept).await };
         let id = kind.id("program", &render.generation_token);
         let host = Arc::new(self.start(&id, kind, render, program.as_deref(), provisions).await?);
         if let Err(error) = host.wait_ready().await {

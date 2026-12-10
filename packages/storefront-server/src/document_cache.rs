@@ -1,7 +1,7 @@
-//! Documents the native front has drawn, kept for the visitors the backend says may be served from a cache, under the key
-//! the backend gives (`StorefrontDocumentCache.key`: site revision and payload fingerprint, origin, path, query, locale
+//! Documents the native front has drawn, kept for the visitors the api says may be served from a cache, under the key
+//! the api gives (`StorefrontDocumentCache.key`: site revision and payload fingerprint, origin, path, query, locale
 //! and encoding, so a changed site starts new keys by itself). Bounded by bytes, least recently used out first, like the
-//! backend's own. Only the compressed body and its status are kept: the headers an answer leaves with are the site's
+//! storefront's Next server's own. Only the compressed body and its status are kept: the headers an answer leaves with are the site's
 //! current ones, fetched with the key, so a cached page never keeps headers the site has since changed.
 
 use crate::compression::Encoding;

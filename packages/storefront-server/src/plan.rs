@@ -1,18 +1,9 @@
-//! Asks the storefront backend for a page's PLAN: what the document needs that does not depend on rendering the
-//! theme (`IDocumentPlan`), plus the theme render's inputs (`render`: null when the site has no theme), as data (`x-fc-document-plan: 1`). The backend does
-//! the resolution (which page, which site, redirects, the unpublished holding page); this side only reads the answer.
-//!
-//! The plan is asked for over a unix socket only the app user can open (the backend's internal listener); the backend
-//! ignores `x-fc-document-plan` on its public port, so a visitor sending it gets the page.
-//!
-//! The backend answers a plan with 200 and `x-fc-document-plan: 1`. Anything else is the answer the visitor is
-//! to get as it stands: a redirect, a 404, the holding page, an error.
+//! A page's PLAN, as the api answers it: what the document needs that does not depend on rendering the theme
+//! (`IDocumentPlan`), plus the theme render's inputs (`render`: null when the site has no theme). The api does the
+//! resolution (which page, which site, redirects, the unpublished holding page); this side only reads the answer.
 
-use crate::compression::Encoding;
-use bytes::Bytes;
-use http_body_util::{BodyExt, Full};
-use hyper::header::{HeaderMap, HeaderName, HOST};
-use hyper::{Request, StatusCode};
+use hyper::header::HeaderMap;
+use hyper::StatusCode;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 
@@ -27,10 +18,10 @@ pub struct Render {
     pub generation_signature: String,
     pub theme_slug: String,
     /// The generation's plugins that ship a server bundle, in the order its world loads them: what its program is
-    /// translated from. None from a backend that does not say, and then this side translates nothing.
+    /// translated from. None from an api that does not say, and then this side translates nothing.
     pub plugins: Option<Vec<String>>,
     pub timeout_ms: u64,
-    /// The heap ceiling of a Node render host for this site (`ssr_render_memory_mb`); None from a backend that does not say.
+    /// The heap ceiling of a Node render host for this site (`ssr_render_memory_mb`); None from an api that does not say.
     pub memory_mb: Option<u64>,
 }
 
@@ -45,7 +36,21 @@ pub enum Program {
     Missing,
 }
 
+/// The generation a document with no theme's markup is drawn by: no theme and no plugins, under a token no theme's
+/// generation has (a token is a hash).
+const DOCUMENT_ONLY: &str = "000000000000";
+/// How long drawing the document alone may take.
+const DOCUMENT_TIMEOUT_MS: u64 = 10_000;
+
 impl Render {
+    pub fn document_only() -> Render {
+        Render { request: Value::Object(Default::default()), renderer: "native".into(), generation_token: DOCUMENT_ONLY.into(), generation_signature: "the document alone".into(), theme_slug: String::new(), plugins: Some(Vec::new()), timeout_ms: DOCUMENT_TIMEOUT_MS, memory_mb: None }
+    }
+
+    pub fn is_document_only(&self) -> bool {
+        self.generation_token == DOCUMENT_ONLY
+    }
+
     /// A generation token is twelve lowercase hex digits (`ThemeSsrGeneration.token`); nothing else names a directory.
     fn is_token(token: &str) -> bool {
         token.len() == 12 && token.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
@@ -117,71 +122,13 @@ pub const FORWARDED: [&str; 10] = [
     "sec-fetch-mode", "sec-fetch-dest", "sec-purpose", "purpose", "user-agent",
 ];
 
+/// A page to be drawn: its plan, the theme render's inputs, and the headers the document leaves with (the site's
+/// security headers).
 #[derive(Debug)]
-pub enum Planned {
-    /// The page is to be rendered: its plan, the theme render's inputs, and the headers the backend put on the answer (the site's security headers).
-    Document { plan: Value, render: Option<Render>, headers: HeaderMap },
-    /// Any other answer, relayed as it is.
-    Answer { status: StatusCode, headers: HeaderMap, body: Bytes },
-}
-
-pub struct PlanClient {
-    socket: PathBuf,
-}
-
-impl PlanClient {
-    pub fn new(socket: &Path) -> PlanClient {
-        PlanClient { socket: socket.to_path_buf() }
-    }
-
-    /// `visitor_path` is the path and query the visitor asked for. The backend runs its own proxy rules on it (a redirect
-    /// or an answer of its own comes back as `Planned::Answer`) and plans only what resolves to a document.
-    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, encoding: Encoding) -> Result<Planned, String> {
-        let (head, body) = self.ask("1", visitor_path, visitor, encoding).await?;
-        let is_plan = head.status == StatusCode::OK && head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) == Some("1");
-        if !is_plan {
-            return Ok(Planned::Answer { status: head.status, headers: head.headers, body });
-        }
-        let (plan, render) = parse_plan(&body)?;
-        Ok(Planned::Document { plan, render, headers: head.headers })
-    }
-
-    /// The key the backend would cache this visitor's document under (None: it may not be served from a cache) and the
-    /// site's security headers, which every answer, cached or not, leaves with. Cheap: nothing is resolved or rendered.
-    /// `Ok(None)` when the backend answered something else, which the visitor is then to get from the backend itself.
-    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, encoding: Encoding) -> Result<Option<(Option<String>, HeaderMap)>, String> {
-        let (head, body) = self.ask("key", visitor_path, visitor, encoding).await?;
-        if head.status != StatusCode::OK || head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok()) != Some("key") {
-            return Ok(None);
-        }
-        let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan: not JSON: {e}"))?;
-        let key = match parsed.get("cacheKey") {
-            Some(Value::Null) => None,
-            Some(Value::String(key)) => Some(key.clone()),
-            _ => return Err("plan: the answer has no cacheKey".into()),
-        };
-        Ok(Some((key, head.headers)))
-    }
-
-    /// The visitor's `Accept-Encoding` is never forwarded: the encoding is negotiated once, here, and the backend is told
-    /// that one, so the key it gives and the body this side stores agree whatever bytes the header held.
-    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, encoding: Encoding) -> Result<(hyper::http::response::Parts, Bytes), String> {
-        let uri = visitor_path.to_string();
-        let mut request = Request::builder().method("GET").uri(uri).header("x-fc-document-plan", kind).header("accept-encoding", encoding.canonical());
-        for name in FORWARDED {
-            let name = HeaderName::from_static(name);
-            if let Some(value) = visitor.get(&name) {
-                request = request.header(&name, value);
-            }
-        }
-        if !visitor.contains_key(HOST) {
-            return Err("plan: the request names no host, so no site".into());
-        }
-        let answer = crate::unix_http::send(&self.socket, request.body(Full::new(Bytes::new())).map_err(|e| e.to_string())?).await.map_err(|e| format!("plan: backend unreachable: {e}"))?;
-        let (head, body) = answer.into_parts();
-        let body = body.collect().await.map_err(|e| format!("plan: backend answer cut off: {e}"))?.to_bytes();
-        Ok((head, body))
-    }
+pub struct Planned {
+    pub plan: Value,
+    pub render: Option<Render>,
+    pub headers: HeaderMap,
 }
 
 /// Render request fields the api sends only in the plan, and the plan's name for each.
@@ -222,132 +169,19 @@ pub fn document_status(plan: &Value) -> StatusCode {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use hyper::server::conn::http1;
-    use hyper::service::service_fn;
-    use hyper_util::rt::TokioIo;
-    use hyper::Response;
-        use std::sync::{Arc, Mutex};
-    use tokio::net::UnixListener;
 
-    type Seen = Arc<Mutex<Vec<(String, HeaderMap)>>>;
-
-    /// A backend that answers by path: what a plan looks like, a redirect, a miss.
-    async fn backend() -> (PathBuf, Seen) {
-        let dir = std::env::temp_dir().join(format!("plan-test-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let address = dir.join("plan.sock");
-        let listener = UnixListener::bind(&address).unwrap();
-        let seen: Seen = Arc::new(Mutex::new(Vec::new()));
-        let record = seen.clone();
-        tokio::spawn(async move {
-            loop {
-                let (stream, _) = listener.accept().await.unwrap();
-                let record = record.clone();
-                tokio::spawn(async move {
-                    let service = service_fn(move |request: Request<hyper::body::Incoming>| {
-                        let record = record.clone();
-                        async move {
-                            let path = request.uri().path_and_query().unwrap().as_str().to_string();
-                            record.lock().unwrap().push((path.clone(), request.headers().clone()));
-                            let answer = match path.split('?').next().unwrap() {
-                                "/" | "/about" => Response::builder().status(200).header("x-fc-document-plan", "1").header("x-frame-options", "DENY")
-                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"0123456789ab","signature":"s1","themeSlug":"shop"},"timeoutMs":10000}}"#))).unwrap(),
-                                "/gone" => Response::builder().status(200).header("x-fc-document-plan", "1")
-                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":410},"render":null}"#))).unwrap(),
-                                "/old" => Response::builder().status(301).header("location", "/new").body(http_body_util::Full::new(Bytes::new())).unwrap(),
-                                "/norender" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200}}"#))).unwrap(),
-                                "/evil" => Response::builder().status(200).header("x-fc-document-plan", "1")
-                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200},"render":{"request":{},"renderer":"native","generation":{"token":"../../etc","signature":"s","themeSlug":"shop"},"timeoutMs":1}}"#))).unwrap(),
-                                "/broken" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from("{}"))).unwrap(),
-                                _ => Response::builder().status(503).body(http_body_util::Full::new(Bytes::from("holding"))).unwrap(),
-                            };
-                            Ok::<_, std::convert::Infallible>(answer)
-                        }
-                    });
-                    let _ = http1::Builder::new().serve_connection(TokioIo::new(stream), service).await;
-                });
-            }
-        });
-        (address, seen)
-    }
-
-    fn visitor() -> HeaderMap {
-        let mut headers = HeaderMap::new();
-        headers.insert("host", "shop.example".parse().unwrap());
-        headers.insert("cookie", "a=b".parse().unwrap());
-        headers.insert("user-agent", "secret-agent".parse().unwrap());
-        headers.insert("referer", "https://elsewhere.example/".parse().unwrap());
-        headers
-    }
-
-    #[tokio::test]
-    async fn a_plan_comes_back_as_data_with_the_headers_the_backend_put_on_it() {
-        let (address, seen) = backend().await;
-        let client = PlanClient::new(&address);
-        match client.fetch("/", &visitor(), Encoding::Identity).await.unwrap() {
-            Planned::Document { plan, render, headers } => {
-                assert_eq!(plan["locale"], "en");
-                let render = render.expect("the site has a theme");
-                assert_eq!(render.request["locale"], "en");
-                assert_eq!((render.renderer.as_str(), render.generation_token.as_str(), render.theme_slug.as_str(), render.timeout_ms), ("native", "0123456789ab", "shop", 10000));
-                assert_eq!(headers.get("x-frame-options").unwrap(), "DENY");
-                assert_eq!(document_status(&plan), StatusCode::OK);
-            }
-            other => panic!("{other:?}"),
-        }
-        let (path, headers) = seen.lock().unwrap()[0].clone();
-        assert_eq!(path, "/");
-        assert_eq!(headers.get("x-fc-document-plan").unwrap(), "1");
-        assert_eq!(headers.get("host").unwrap(), "shop.example", "the backend tells the site by the host the visitor used");
-        assert_eq!(headers.get("cookie").unwrap(), "a=b");
-        assert_eq!(headers.get("user-agent").unwrap(), "secret-agent", "the shared sign-in asks whether a person opened the page");
-        assert!(headers.get("referer").is_none(), "only what decides the site and the visitor is forwarded");
-        client.fetch("/about?x=1", &visitor(), Encoding::Identity).await.unwrap();
-        assert_eq!(seen.lock().unwrap()[1].0, "/about?x=1");
-        // The visitor's own Accept-Encoding, odd or not even text, never reaches the backend: it is told the negotiated one.
-        let mut odd = visitor();
-        odd.insert("accept-encoding", hyper::header::HeaderValue::from_bytes(&[0xff, b'b', b'r']).unwrap());
-        client.fetch("/", &odd, Encoding::Gzip).await.unwrap();
-        assert_eq!(seen.lock().unwrap()[2].1.get("accept-encoding").unwrap(), "gzip");
-        client.cache_key("/", &odd, Encoding::Identity).await.ok();
-        assert_eq!(seen.lock().unwrap()[3].1.get("accept-encoding").unwrap(), "identity");
-    }
-
-    #[tokio::test]
-    async fn a_redirect_a_holding_page_and_a_gone_page_are_what_the_backend_said() {
-        let (address, _) = backend().await;
-        let client = PlanClient::new(&address);
-        match client.fetch("/old", &visitor(), Encoding::Identity).await.unwrap() {
-            Planned::Answer { status, headers, .. } => {
-                assert_eq!(status, StatusCode::MOVED_PERMANENTLY);
-                assert_eq!(headers.get("location").unwrap(), "/new");
-            }
-            other => panic!("{other:?}"),
-        }
-        match client.fetch("/anything-else", &visitor(), Encoding::Identity).await.unwrap() {
-            Planned::Answer { status, body, .. } => {
-                assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
-                assert_eq!(&body[..], b"holding");
-            }
-            other => panic!("{other:?}"),
-        }
-        match client.fetch("/gone", &visitor(), Encoding::Identity).await.unwrap() {
-            Planned::Document { plan, render, .. } => { assert_eq!(document_status(&plan), StatusCode::GONE); assert!(render.is_none(), "no theme, nothing to render"); }
-            other => panic!("{other:?}"),
-        }
-    }
-
-    #[tokio::test]
-    async fn an_answer_that_is_not_a_plan_is_an_error_not_a_guess() {
-        let (address, _) = backend().await;
-        let client = PlanClient::new(&address);
-        assert!(client.fetch("/broken", &visitor(), Encoding::Identity).await.unwrap_err().contains("no plan"));
-        assert!(client.fetch("/norender", &visitor(), Encoding::Identity).await.unwrap_err().contains("no render"));
-        assert!(client.fetch("/evil", &visitor(), Encoding::Identity).await.unwrap_err().contains("not a token"), "a generation is never a path");
-        let mut no_host = HeaderMap::new();
-        no_host.insert("cookie", "a=b".parse().unwrap());
-        assert!(client.fetch("/", &no_host, Encoding::Identity).await.unwrap_err().contains("no host"));
-        assert!(PlanClient::new(Path::new("/nonexistent/plan.sock")).fetch("/", &visitor(), Encoding::Identity).await.unwrap_err().contains("unreachable"));
+    #[test]
+    fn a_plan_comes_with_its_render_or_none_for_a_site_with_no_theme_and_anything_else_is_an_error() {
+        let (plan, render) = parse_plan(br#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"0123456789ab","signature":"s1","themeSlug":"shop"},"timeoutMs":10000}}"#).unwrap();
+        let render = render.expect("the site has a theme");
+        assert_eq!((plan["locale"].as_str(), render.renderer.as_str(), render.generation_token.as_str(), render.theme_slug.as_str(), render.timeout_ms), (Some("en"), "native", "0123456789ab", "shop", 10000));
+        let (plan, render) = parse_plan(br#"{"plan":{"status":410},"render":null}"#).unwrap();
+        assert_eq!(document_status(&plan), StatusCode::GONE);
+        assert!(render.is_none(), "no theme, nothing to render");
+        assert!(parse_plan(b"{}").unwrap_err().contains("no plan"));
+        assert!(parse_plan(br#"{"plan":{"status":200}}"#).unwrap_err().contains("no render"));
+        let evil = br#"{"plan":{},"render":{"request":{},"renderer":"native","generation":{"token":"../../etc","signature":"s","themeSlug":"shop"},"timeoutMs":1}}"#;
+        assert!(parse_plan(evil).unwrap_err().contains("not a token"), "a generation is never a path");
     }
 
     #[test]
@@ -365,7 +199,7 @@ mod tests {
         let with = |plugins: &str| format!(r#"{{"plan":{{}},"render":{{"request":{{}},"renderer":"native","timeoutMs":1,"generation":{{"token":"0123456789ab","signature":"s","themeSlug":"shop"{plugins}}}}}}}"#);
         let parsed = |body: String| parse_plan(body.as_bytes()).map(|(_, render)| render.unwrap().plugins);
         assert_eq!(parsed(with(r#","plugins":["b-two","a_one"]"#)).unwrap(), Some(vec!["b-two".to_string(), "a_one".to_string()]), "kept in the order given");
-        assert_eq!(parsed(with("")).unwrap(), None, "a backend that does not say");
+        assert_eq!(parsed(with("")).unwrap(), None, "an api that does not say");
         for bad in [r#","plugins":["../x"]"#, r#","plugins":[".hidden"]"#, r#","plugins":["a/b"]"#, r#","plugins":[""]"#, r#","plugins":[1]"#, r#","plugins":"a""#] {
             assert!(parsed(with(bad)).is_err(), "{bad}");
         }
