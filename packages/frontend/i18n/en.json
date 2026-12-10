@@ -1,14 +1,5 @@
 {
   "frontend": {
-    "verifyEmailChangeClient": {
-      "confirmEmailChange": "Confirm Email Change",
-      "finalizeYourAccountEmailUpdate": "Finalize your account email update.",
-      "token": "Token",
-      "pasteEmailChangeToken": "Paste email-change token",
-      "confirming": "Confirming...",
-      "resetPassword": "Reset password",
-      "needPasswordHelp": "Need password help?"
-    },
     "overviewPanel": {
       "accountSettings": "Account Settings",
       "manageYourProfileSecurityAnd": "Manage your profile, security, and sessions."
@@ -86,6 +77,15 @@
       },
       "account": {
         "title": "My account"
+      },
+      "verifyEmailChange": {
+        "title": "Confirm email change"
+      },
+      "emailPreferences": {
+        "title": "Email preferences"
+      },
+      "fileShare": {
+        "title": "Shared files"
       }
     }
   }

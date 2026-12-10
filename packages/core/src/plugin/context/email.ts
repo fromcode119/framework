@@ -5,6 +5,7 @@ import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { EmailPreferencesTokenService } from '@core/email/email-preferences-token-service';
 import { EmailLogoUrl } from '@core/email/email-logo-url';
 import { SystemConstants } from '@core/constants/system.constants';
+import { AppPathConstants } from '@core/constants/app-path.constants';
 import { MetaContextProxy } from '@core/plugin/context/meta';
 import { SigningSecretService } from '@core/security/signing-secret-service';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
@@ -27,7 +28,7 @@ import { IInboxAccount, IInboxFetchOptions } from '@fromcode119/email';
  */
 export class EmailContextProxy {
   /** The framework-owned preferences page. Kept here so no plugin hardcodes the path. */
-  private static readonly PREFERENCES_PATH = '/unsubscribe';
+  private static readonly PREFERENCES_PATH = AppPathConstants.FRONTEND.EMAIL_PREFERENCES;
 
   /**
    * `activeThemeSlug` is the plugin's own `paths.resolveActiveThemeSlug` — the theme this request's

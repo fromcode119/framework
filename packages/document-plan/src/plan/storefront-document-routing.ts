@@ -56,19 +56,24 @@ export class StorefrontDocumentRouting {
       });
     }
 
-    // A path the framework answers itself (sign-in, registration, the account) is no miss when no content
-    // claims it: reporting one logged every visit to /login as a 404 and moved the site's content revision,
-    // which emptied every cached page.
+    // A path the framework answers itself (sign-in, registration, the account, a link from an email) is no miss
+    // when no content claims it: reporting one logged every visit to /login as a 404 and moved the site's content
+    // revision, which emptied every cached page.
     const frameworkPage = await FrameworkSitePage.resolve(slug, locale, copy);
-    const resolution = await timing.measure('resolve', DynamicPageResolver.resolveDocWithPermalinkFallbackResult(slug, request.searchParams, locale, routingConfig.strategy, !frameworkPage));
+    // A share link's address carries its token: the page is the content page that brands every share link, and
+    // the document is drawn without the token (`FrameworkSitePage`).
+    const contentSlug = FrameworkSitePage.contentSlug(slug);
+    const credential = contentSlug !== slug;
+    const requestPath = credential ? request.pathname.slice(0, request.pathname.lastIndexOf('/')) : request.pathname;
+    const resolution = await timing.measure('resolve', DynamicPageResolver.resolveDocWithPermalinkFallbackResult(contentSlug, request.searchParams, locale, routingConfig.strategy, !frameworkPage));
     if (resolution?.doc) {
-      const canonicalTarget = CanonicalPathRedirect.resolveTarget({
+      const canonicalTarget = credential ? null : CanonicalPathRedirect.resolveTarget({
         canonicalPath: resolution.canonicalPath || await HomePageResolver.homeCanonicalPath(resolution.doc, resolution.type, locale, LocalizationUtils.normalizeLocaleCode(QueryParamUtils.readSearchValue(request.searchParams, 'fallback_locale'))), requestSlug: slug, pathLocale, strategy: routingConfig.strategy, searchParams: request.searchParams,
       });
       if (canonicalTarget) throw new DocumentRedirect(canonicalTarget, true);
       return DocumentRoute.document({
-        content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${slug}`, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', contentPreview: resolution.preview === true,
-        pageKind: StorefrontPageKind.CONTENT, locale,
+        content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', contentPreview: resolution.preview === true,
+        pageKind: StorefrontPageKind.CONTENT, locale, unlisted: credential,
       });
     }
     const redirectRule = await timing.measure('redirect', DynamicPageResolver.redirectAfterMiss(slug, resolution, !frameworkPage));
@@ -78,11 +83,11 @@ export class StorefrontDocumentRouting {
       if (redirectRule.permanent) throw new DocumentRedirect(redirectRule.target, true);
       throw new DocumentRedirect(redirectRule.target, false);
     }
-    // A sign-in or account path the site has no page for: the framework's own page, in the theme's layout.
+    // A path the framework answers itself that the site has no page for: the framework's own page, in the theme's layout.
     if (frameworkPage) {
       return DocumentRoute.document({
-        content: frameworkPage, resolutionType: undefined, url: `/${slug}`, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '',
-        pageKind: StorefrontPageKind.CONTENT, locale,
+        content: frameworkPage, resolutionType: undefined, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: request.search, layoutName: '',
+        pageKind: StorefrontPageKind.CONTENT, locale, unlisted: credential,
       });
     }
     return StorefrontDocumentRouting.notFoundDocument(request, locale);

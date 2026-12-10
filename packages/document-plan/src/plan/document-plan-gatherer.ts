@@ -25,9 +25,10 @@ export class DocumentPlanGatherer {
       // The robots directive is the FRAMEWORK's last word, applied after whichever plugin built the
       // head. A 404 is never indexable, and neither is a site that has not been published — that is
       // a fact about the site, not about its content, so no plugin gets to contradict it and it
-      // holds even when the plugin that would normally set robots is inactive.
+      // holds even when the plugin that would normally set robots is inactive. Nor is a page whose address
+      // carries a credential (`unlisted`): any token answers there, valid or not.
       timing.measure('metadata', ResolvedContentMetadata.buildEnriched(content, args.resolutionType, args.url, locale)
-        .then(async (built) => (args.status === 404 || args.status === 410 || !(await SiteVisibilityVerdict.indexableOrUntenanted())
+        .then(async (built) => (args.status === 404 || args.status === 410 || args.unlisted === true || !(await SiteVisibilityVerdict.indexableOrUntenanted())
           ? { ...built, robots: { index: false, follow: false }, alternates: built.alternates?.canonical ? { canonical: built.alternates.canonical } : undefined }
           : built))),
       timing.measure('site', ResolvedContentMetadata.buildSiteMetadata()),

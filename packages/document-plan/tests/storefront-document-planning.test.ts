@@ -46,9 +46,9 @@ describe('StorefrontDocumentPlanning', () => {
     expect(await StorefrontDocumentPlanning.plan(visitor('/shop/'), copy)).toBeNull();
     expect(decide).not.toHaveBeenCalled();
     decide.mockResolvedValueOnce(ProxyDecision.next());
-    expect(await StorefrontDocumentPlanning.plan(visitor('/unsubscribe'), copy)).toBeNull();
+    expect(await StorefrontDocumentPlanning.plan(visitor('/contact'), copy)).toBeNull();
     decide.mockResolvedValueOnce(ProxyDecision.next());
-    expect(await StorefrontDocumentPlanning.key(visitor('/unsubscribe'))).toBeNull();
+    expect(await StorefrontDocumentPlanning.key(visitor('/contact'))).toBeNull();
   });
 
   const text = (answer: { body: string } | undefined) => answer?.body;

@@ -29,6 +29,12 @@ describe('StorefrontDocumentCache: who is served from it', () => {
     expect(DocumentCacheKey.cacheable('GET', [], params('booking=42'))).toBe(false);
     expect(DocumentCacheKey.cacheable('POST', [], params())).toBe(false);
   });
+
+  it('never keeps a share link: its address is the credential', () => {
+    expect(keyOf({ pathname: '/files/abc123' })).toBeNull();
+    expect(keyOf({ pathname: '/bg/files/abc123' })).toBeNull();
+    expect(keyOf({ pathname: '/files' })).not.toBeNull();
+  });
 });
 
 describe('StorefrontDocumentCache: what makes an entry stale', () => {

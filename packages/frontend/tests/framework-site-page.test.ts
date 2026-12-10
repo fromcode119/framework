@@ -30,11 +30,33 @@ describe('FrameworkSitePage', () => {
       'verify-email': [FrameworkPageRecipe.VERIFY_EMAIL, 'Потвърждаване на имейла'],
       account: [FrameworkPageRecipe.ACCOUNT, 'Моят профил'],
       'account/orders': [FrameworkPageRecipe.ACCOUNT, 'Моят профил'],
+      unsubscribe: [FrameworkPageRecipe.EMAIL_PREFERENCES, 'Настройки за имейли'],
     };
     for (const [slug, [recipe, title]] of Object.entries(expected)) {
       const providers = slug === 'login' || slug === 'register' ? { ssoProviders: listed } : {};
       expect(await FrameworkSitePage.resolve(slug, 'bg', FrontendCopy), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers });
     }
+  });
+
+  it('gives the pages a link from an email opens their recipe, whatever the sign-in switches say', async () => {
+    settings(false, false);
+    expect(await FrameworkSitePage.resolve('verify-email-change', 'en', FrontendCopy))
+      .toEqual({ slug: 'verify-email-change', title: 'Confirm email change', recipe: FrameworkPageRecipe.VERIFY_EMAIL_CHANGE, locale: 'en', siteSignIn: false });
+    expect(await FrameworkSitePage.resolve('unsubscribe', 'en', FrontendCopy)).toMatchObject({ recipe: FrameworkPageRecipe.EMAIL_PREFERENCES });
+    // A share link is the page `files` whatever its token: the token never reaches the document.
+    expect(await FrameworkSitePage.resolve('files/abc123', 'en', FrontendCopy))
+      .toEqual({ slug: 'files', title: 'Shared files', recipe: FrameworkPageRecipe.FILE_SHARE, locale: 'en' });
+    vi.restoreAllMocks();
+    settings(true, false);
+    expect(await FrameworkSitePage.resolve('verify-email-change', 'en', FrontendCopy)).toMatchObject({ siteSignIn: true });
+  });
+
+  it('knows a share link by its address, so no cache keeps one', () => {
+    expect(FrameworkSitePage.contentSlug('files/abc123')).toBe('files');
+    expect(FrameworkSitePage.contentSlug('files')).toBe('files');
+    expect(FrameworkSitePage.contentSlug('about/team')).toBe('about/team');
+    for (const path of ['/files/abc', '/bg/files/abc']) expect(FrameworkSitePage.isCredentialPath(path), path).toBe(true);
+    for (const path of ['/files', '/about', '/files/a/b', '/']) expect(FrameworkSitePage.isCredentialPath(path), path).toBe(false);
   });
 
   it('lists the sign-in providers only with the pages that show their buttons', async () => {
@@ -53,7 +75,7 @@ describe('FrameworkSitePage', () => {
 
   it('is not a page for any other path', async () => {
     settings(true, true);
-    for (const slug of ['about', 'login/extra', 'accounts', 'verify-email-change']) {
+    for (const slug of ['about', 'login/extra', 'accounts', 'files', 'files/a/b', 'unsubscribe/x']) {
       expect(await FrameworkSitePage.resolve(slug, 'en', FrontendCopy), slug).toBeNull();
     }
   });

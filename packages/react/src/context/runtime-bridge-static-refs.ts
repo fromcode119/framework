@@ -14,6 +14,7 @@ import { AccountShell } from '@react/account-shell';
 import { AuthShell } from '@react/auth/auth-shell';
 import { RecordsHub } from '@react/records-hub';
 import { TokenEmailPreferencesPanel } from '@react/account/token-email-preferences-panel.client';
+import { FileShareShell } from '@react/files/file-share-shell.client';
 import { AccountShellPlaceholder } from '@react/account/account-shell-placeholder';
 import { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 import { AccountShellDefault } from '@react/account/account-shell-default';
@@ -60,7 +61,7 @@ export class RuntimeBridgeStaticRefs {
 
   /**
    * The route-level shells, with their implementations code-split. LAZY on purpose: they are only ever
-   * rendered by a theme layout (`/account`, `/login`, `/unsubscribe`), and as static imports ~400 KB of
+   * rendered by a theme layout or a framework page (`/account`, `/login`, `/unsubscribe`, `/files/<token>`), and as static imports ~400 KB of
    * account/auth/records UI would be parsed on a product page that renders none of it.
    *
    * The bridge hands out the shell CLASSES themselves — each is its own Suspense boundary
@@ -85,6 +86,11 @@ export class RuntimeBridgeStaticRefs {
     TokenEmailPreferencesPanel.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
       'token-email-preferences-panel',
       () => import('@react/account/token-email-preferences-panel-implementation.client').then((m) => ({ default: m.TokenEmailPreferencesPanelImplementation })),
+    ));
+    // Not handed to bundles: only the framework's own share page renders it (`FrameworkPageDesigns`).
+    FileShareShell.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
+      'file-share',
+      () => import('@react/files/file-share-panel.client').then((m) => ({ default: m.FileSharePanel })),
     ));
     return { AccountShell, AuthShell, RecordsHub, TokenEmailPreferencesPanel };
   }

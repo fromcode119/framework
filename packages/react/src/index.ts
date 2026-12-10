@@ -44,7 +44,10 @@ export { TokenEmailPreferencesPanelImplementation } from '@react/account/token-e
 export { AuthShell } from '@react/auth/auth-shell';
 export { AuthShellImplementation } from '@react/auth/auth-shell-implementation';
 export { AuthVerifyForm } from '@react/auth/auth-verify-form';
-// Evaluated for its registration: the framework's sign-in and account page designs (`auth.*`, `account.shell`).
+// The page a share link opens: the boundary, and the panel that registers itself as its implementation.
+export { FileShareShell } from '@react/files/file-share-shell.client';
+export { FileSharePanel } from '@react/files/file-share-panel.client';
+// Evaluated for its registration: the framework's own page designs (`auth.*`, `account.*`, `files.share`).
 export { FrameworkPageDesigns } from '@react/view/framework-page-designs';
 export { Override } from '@react/view/override.client';
 export { PluginMountErrorBoundary } from '@react/view/plugin-mount-error-boundary';

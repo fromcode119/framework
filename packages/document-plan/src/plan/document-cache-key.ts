@@ -1,4 +1,5 @@
 import { CookieConstants } from '@fromcode119/core/client';
+import { FrameworkSitePage } from '../resolution/framework-site-page';
 import { PayloadFingerprint } from '../resolution/payload-fingerprint';
 
 /**
@@ -32,8 +33,12 @@ export class DocumentCacheKey {
     return true;
   }
 
-  /** The key for one URL, as one site, in one language and encoding, at one revision. */
+  /**
+   * The key for one URL, as one site, in one language and encoding, at one revision. Null for an address that
+   * carries a credential (`FrameworkSitePage.isCredentialPath`): it is never kept.
+   */
   static key(args: { origin: string; pathname: string; searchParams: URLSearchParams; locale: string; encoding: string; frontend: Record<string, unknown> | null }): string | null {
+    if (FrameworkSitePage.isCredentialPath(args.pathname)) return null;
     const revision = String(args.frontend?.contentRevision ?? '');
     if (!revision) return null;
     const fingerprint = PayloadFingerprint.of(args.frontend as Record<string, unknown>);

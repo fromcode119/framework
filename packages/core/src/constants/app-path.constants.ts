@@ -36,6 +36,8 @@ export class AppPathConstants {
   /** Frontend (storefront) app routes referenced from other apps (e.g. admin linking to self-service). */
   static readonly FRONTEND = {
     ACCOUNT: '/account',
+    /** The email preferences page every message links to; the signed token in its query names the address. */
+    EMAIL_PREFERENCES: '/unsubscribe',
   } as const;
 
   static readonly ADMIN = {

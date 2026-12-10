@@ -7,6 +7,7 @@ import { AuthRegisterForm } from '@react/auth/auth-register-form';
 import { AuthForgotForm } from '@react/auth/auth-forgot-form';
 import { AuthResetForm } from '@react/auth/auth-reset-form';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
+import { AuthEmailChangeForm } from '@react/auth/auth-email-change-form';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { IAuthShellProps } from '@react/auth/interfaces/auth-shell-props.interface';
 import { IAuthShellState } from '@react/auth/interfaces/auth-shell-state.interface';
@@ -114,24 +115,26 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
   }
 
   /**
-   * The form, with the sign-in providers the page carries: passed in by a page design, or read from the page
-   * the theme layout is drawing — most layouts place this shell by URL and pass it nothing else.
+   * The form, with the sign-in providers (and whether the site has sign-in at all) the page carries: passed in by a
+   * page design, or read from the page the theme layout is drawing — most layouts place this shell by URL and pass
+   * it nothing else.
    */
   private renderForm(): ReactNode {
     return (
       <LayoutPageContext.context.Consumer>
-        {(page) => this.renderFormFor(this.props.ssoProviders ?? page?.ssoProviders)}
+        {(page) => this.renderFormFor(this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true)}
       </LayoutPageContext.context.Consumer>
     );
   }
 
-  private renderFormFor(ssoProviders: unknown): ReactNode {
+  private renderFormFor(ssoProviders: unknown, siteSignIn: boolean): ReactNode {
     const onSwitchMode = (mode: AuthMode) => this.switchMode(mode);
     switch (this.state.mode) {
       case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
       case AuthMode.FORGOT: return <AuthForgotForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
       case AuthMode.RESET: return <AuthResetForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
       case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
+      case AuthMode.EMAIL_CHANGE: return <AuthEmailChangeForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} siteSignIn={siteSignIn} />;
       default: return <AuthLoginForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
     }
   }

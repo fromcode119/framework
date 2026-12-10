@@ -1,14 +1,5 @@
 {
   "frontend": {
-    "verifyEmailChangeClient": {
-      "confirmEmailChange": "Потвърждаване на нов имейл",
-      "finalizeYourAccountEmailUpdate": "Завършете смяната на имейла на профила си.",
-      "token": "Код",
-      "pasteEmailChangeToken": "Поставете кода за смяна на имейла",
-      "confirming": "Потвърждаване...",
-      "resetPassword": "Нова парола",
-      "needPasswordHelp": "Проблем с паролата?"
-    },
     "overviewPanel": {
       "accountSettings": "Настройки на профила",
       "manageYourProfileSecurityAnd": "Управлявайте профила, сигурността и сесиите си."
@@ -86,6 +77,15 @@
       },
       "account": {
         "title": "Моят профил"
+      },
+      "verifyEmailChange": {
+        "title": "Потвърждаване на нов имейл"
+      },
+      "emailPreferences": {
+        "title": "Настройки за имейли"
+      },
+      "fileShare": {
+        "title": "Споделени файлове"
       }
     }
   }
