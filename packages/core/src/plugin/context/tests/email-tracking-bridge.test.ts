@@ -41,6 +41,11 @@ describe('context.email.send with an email.tracking provider', () => {
     expect(driver.send.mock.calls[0][0].html).toBe('<p>Hi</p>');
   });
 
+  it('splits one string holding several addresses, so each person gets their own copy', async () => {
+    await email().send({ to: 'a@x.test, b@x.test', subject: 'Hi', html: '<p>Hi</p>' });
+    expect(driver.send.mock.calls.map((c: any) => c[0].to)).toEqual(['a@x.test', 'b@x.test']);
+  });
+
   it('never offers credential mail', async () => {
     await email().send({ to: 'a@x.test', subject: 'Reset', html: '<a href="https://x.test/reset?t=1">go</a>', sensitive: true });
     expect(track).not.toHaveBeenCalled();
