@@ -17,6 +17,7 @@ export class ThemeRenderPlan {
       renderer: ProgramRenderMode.of(config),
       generation: { token: generation.token, signature: generation.signature, themeSlug: generation.themeSlug, plugins: generation.serverPlugins() },
       timeoutMs: settings.timeoutMs,
+      memoryMb: settings.memoryMb,
     };
   }
 }

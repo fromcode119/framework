@@ -263,6 +263,9 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
                 translate::Translation::new(&app, &|key| std::env::var(key).ok(), report.clone())
                     .inspect_err(|e| eprintln!("[storefront-server] programs are not translated here, only those the storefront left are drawn: {e}"))
                     .ok(),
+                program_host::NodeHosts::find(&app, &|key| std::env::var(key).ok())
+                    .inspect_err(|e| eprintln!("[storefront-server] no Node render host is started here, the backend draws what the native program cannot: {e}"))
+                    .ok(),
             )),
             cache: document_cache::DocumentCache::default(),
             assets: assets.clone().inspect_err(|e| eprintln!("[storefront-server] no build document assets, only plans that carry them are drawn: {e}")).ok(),
@@ -299,6 +302,18 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
             },
             Err(error) => eprintln!("[storefront-server] the sites are not warmed: {error}"),
         }
+    }
+    // A Node render host no page needs is stopped, so with every site drawn natively no Node process runs.
+    #[cfg(target_os = "linux")]
+    if let Some(native) = front.native.as_ref() {
+        let programs = native.programs.clone();
+        tokio::spawn(async move {
+            let mut tick = tokio::time::interval(std::time::Duration::from_secs(30));
+            loop {
+                tick.tick().await;
+                programs.retire_idle(program_host::NODE_IDLE).await;
+            }
+        });
     }
     let listener = TcpListener::bind(&listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {listen}: {e}")));
     println!("[storefront-server] listening on {listen}, backend {upstream}");

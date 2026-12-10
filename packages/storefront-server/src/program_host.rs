@@ -12,6 +12,12 @@
 //! once per generation by a guest of the program started for that alone (`/logic/probe`: a bundle registers only when
 //! it is first evaluated, so the guest that measures is not the one that renders), kept beside the program and sent
 //! with every render, as a part kept by name.
+//!
+//! A page the native program cannot draw (a site set to the Node renderer or to compare, a program with parts lyite.js
+//! cannot run, a native render that failed) is drawn by a Node render host instead (`Kind::Node`): the storefront's
+//! `theme-render-serve` bundle, started the same way through the spawner, answering the same routes on its socket. One
+//! runs only while pages need it: a Node host no page has used for `NODE_IDLE` is stopped (`retire_idle`), as the
+//! storefront retires a fallback world, so with every site drawn natively no Node process runs at all.
 
 use crate::plan::{Program, Render};
 use crate::translate::Translation;
@@ -25,7 +31,7 @@ use sha1::{Digest, Sha1};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::OpenOptionsExt;
+use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -37,6 +43,56 @@ const KEPT: [&str; 3] = ["serverTranslations", "config", "provisions"];
 const PROVISIONS: &str = "provisions.json";
 const SOCKET: &str = "render.sock";
 const READY_TIMEOUT: Duration = Duration::from_secs(10);
+/// A Node host builds its world on its first page: that call may take as long as a Node render host's boot.
+const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
+/// How long a Node render host may go unused before it is stopped (`ThemeRenderHostPool.IDLE_RETIRE_MS`).
+pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
+/// The Node render host's bundle, and the flags a Node render host runs with (`ThemeRenderHost.LEAN_ARGS`).
+const NODE_SERVE: &str = "dist-host/theme-render-serve.cjs";
+const NODE_LEAN_ARGS: [&str; 4] = ["--max-semi-space-size=1", "--single-threaded", "--jitless", "--expose-gc"];
+
+/// What draws a page: the generation's translated program, or a Node world of the same generation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Kind {
+    Program,
+    Node,
+}
+
+impl Kind {
+    fn id(self, what: &str, token: &str) -> String {
+        match self {
+            Kind::Program => format!("front-{what}-{token}"),
+            Kind::Node => format!("front-node-{what}-{token}"),
+        }
+    }
+}
+
+/// What a Node render host is started with: Node itself and the directories its world reads.
+pub struct NodeHosts {
+    pub node: PathBuf,
+    pub themes: PathBuf,
+    pub plugins: PathBuf,
+}
+
+impl NodeHosts {
+    /// From the environment the storefront reads (`THEMES_DIR`, `PLUGINS_DIR`) and Node on `PATH`; Err when this
+    /// process cannot start one (then a page the native renderer cannot draw is the backend's).
+    pub fn find(app: &Path, env: &dyn Fn(&str) -> Option<String>) -> Result<NodeHosts, String> {
+        let dir = |key: &str| env(key).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()).map(PathBuf::from).ok_or(format!("{key} is not set"));
+        let (themes, plugins) = (dir("THEMES_DIR")?, dir("PLUGINS_DIR")?);
+        if !app.join(NODE_SERVE).is_file() {
+            return Err(format!("{} is missing", app.join(NODE_SERVE).display()));
+        }
+        let node = env("PATH")
+            .unwrap_or_default()
+            .split(':')
+            .filter(|dir| dir.starts_with('/'))
+            .map(|dir| Path::new(dir).join("node"))
+            .find(|candidate| candidate.is_file())
+            .ok_or("node is not on PATH")?;
+        Ok(NodeHosts { node, themes, plugins })
+    }
+}
 
 pub struct Programs {
     client: Arc<Client>,
@@ -44,24 +100,49 @@ pub struct Programs {
     app_dir: PathBuf,
     /// Where the storefront left each generation's program: `<root>/<token>/program.json`.
     root: PathBuf,
-    hosts: tokio::sync::Mutex<HashMap<String, Arc<Host>>>,
+    hosts: tokio::sync::Mutex<HashMap<(Kind, String), Arc<Host>>>,
     uids: Mutex<HashSet<u32>>,
     /// Translates a generation's program when none is there; None when this process cannot (it is then the storefront's).
     translation: Option<Arc<Translation>>,
+    /// Starts Node render hosts; None when this process cannot.
+    node: Option<NodeHosts>,
 }
 
 pub struct Host {
+    kind: Kind,
     socket: PathBuf,
     uid: u32,
     stored: Mutex<HashSet<String>>,
     timeout: Duration,
+    /// Whether the first call (which builds a Node host's world) has been answered.
+    booted: std::sync::atomic::AtomicBool,
+    /// When a page last used it, for retiring a Node host no page needs.
+    used: Mutex<std::time::Instant>,
     /// What each plugin of the generation provides, sent with every render; null when it could not be measured.
     pub provisions: Value,
 }
 
 impl Programs {
-    pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>) -> Programs {
-        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), translation: translation.map(Arc::new) }
+    pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
+        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), translation: translation.map(Arc::new), node }
+    }
+
+    /// Whether this process can start a Node render host.
+    pub fn starts_node(&self) -> bool {
+        self.node.is_some()
+    }
+
+    /// Stops every Node render host no page has used for `idle`; how many were stopped.
+    pub async fn retire_idle(&self, idle: Duration) -> usize {
+        let mut hosts = self.hosts.lock().await;
+        let stale: Vec<(Kind, String)> = hosts.iter().filter(|((kind, _), host)| *kind == Kind::Node && host.used.lock().unwrap().elapsed() >= idle).map(|(key, _)| key.clone()).collect();
+        for key in &stale {
+            if let Some(host) = hosts.remove(key) {
+                self.stop(&Kind::Node.id("program", &key.1), &host);
+                println!("[storefront-server] Node render host for {} retired: no page needed it for {} minutes", key.1, idle.as_secs() / 60);
+            }
+        }
+        stale.len()
     }
 
     /// Whether this process has the native renderer's translator and prelude (`available` in the console's report).
@@ -78,27 +159,45 @@ impl Programs {
         }
     }
 
-    /// The guest serving this generation's program, started if there is none. Err when there is no program or it would not start.
-    pub async fn host(self: &Arc<Self>, render: &Render) -> Result<Arc<Host>, String> {
-        let Program::Ready(program) = render.program(&self.root) else { return Err("no translated program for this generation".into()) };
+    /// The guest drawing this generation's pages of `kind`, started if there is none: its translated program, or a Node
+    /// world. Err when it cannot be started (no program, no Node here) or would not answer.
+    pub async fn host(self: &Arc<Self>, render: &Render, kind: Kind) -> Result<Arc<Host>, String> {
+        let program = match kind {
+            Kind::Program => match render.program(&self.root) {
+                Program::Ready(program) => Some(program),
+                _ => return Err("no translated program for this generation".into()),
+            },
+            Kind::Node if self.node.is_none() => return Err("this process cannot start a Node render host".into()),
+            Kind::Node => None,
+        };
+        let key = (kind, render.generation_token.clone());
         let mut hosts = self.hosts.lock().await;
-        if let Some(host) = hosts.get(&render.generation_token) {
+        if let Some(host) = hosts.get(&key) {
+            *host.used.lock().unwrap() = std::time::Instant::now();
             return Ok(host.clone());
         }
-        let provisions = self.provisions(render, &program).await;
-        let host = Arc::new(self.start(&format!("front-program-{}", render.generation_token), render, &program, provisions).await?);
+        let kept = match &program {
+            Some(program) => program.with_file_name(PROVISIONS),
+            None => self.root.join(&render.generation_token).join(PROVISIONS),
+        };
+        let provisions = self.provisions(render, kind, program.as_deref(), &kept).await;
+        let id = kind.id("program", &render.generation_token);
+        let host = Arc::new(self.start(&id, kind, render, program.as_deref(), provisions).await?);
         if let Err(error) = host.wait_ready().await {
-            self.stop(&format!("front-program-{}", render.generation_token), &host);
+            self.stop(&id, &host);
             return Err(error);
         }
-        hosts.insert(render.generation_token.clone(), host.clone());
+        if kind == Kind::Node {
+            println!("[storefront-server] Node render host started for {}", render.generation_signature);
+        }
+        hosts.insert(key, host.clone());
         Ok(host)
     }
 
-    async fn start(self: &Arc<Self>, id: &str, render: &Render, program: &Path, provisions: Value) -> Result<Host, String> {
+    async fn start(self: &Arc<Self>, id: &str, kind: Kind, render: &Render, program: Option<&Path>, provisions: Value) -> Result<Host, String> {
         let this = self.clone();
-        let (id, token, program, timeout) = (id.to_string(), render.generation_token.clone(), program.to_path_buf(), Duration::from_millis(render.timeout_ms));
-        tokio::task::spawn_blocking(move || this.launch(&id, &token, &program, timeout, provisions)).await.map_err(|e| e.to_string())?
+        let (id, token, program, timeout, memory) = (id.to_string(), render.generation_token.clone(), program.map(Path::to_path_buf), Duration::from_millis(render.timeout_ms), render.memory_mb);
+        tokio::task::spawn_blocking(move || this.launch(&id, kind, &token, program.as_deref(), timeout, memory, provisions)).await.map_err(|e| e.to_string())?
     }
 
     fn stop(&self, id: &str, host: &Host) {
@@ -107,15 +206,14 @@ impl Programs {
     }
 
     /// What each plugin of the generation provides: kept beside the program once measured, else measured now by a guest
-    /// of the program that is stopped after answering. Null when it cannot be (the program then loads every plugin at boot).
-    async fn provisions(self: &Arc<Self>, render: &Render, program: &Path) -> Value {
-        let kept = program.with_file_name(PROVISIONS);
-        if let Some(value) = fs::read(&kept).ok().and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok()) {
+    /// of `kind` that is stopped after answering. Null when it cannot be (the world then loads every plugin at boot).
+    async fn provisions(self: &Arc<Self>, render: &Render, kind: Kind, program: Option<&Path>, kept: &Path) -> Value {
+        if let Some(value) = fs::read(kept).ok().and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok()) {
             return value;
         }
-        let id = format!("front-probe-{}", render.generation_token);
+        let id = kind.id("probe", &render.generation_token);
         let measured = async {
-            let guest = self.start(&id, render, program, Value::Null).await?;
+            let guest = self.start(&id, kind, render, program, Value::Null).await?;
             let answer = async {
                 guest.wait_ready().await?;
                 let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
@@ -130,8 +228,15 @@ impl Programs {
         match measured {
             Ok(value) => {
                 // Written beside and moved into place, so a half-written list is never read.
-                let partial = program.with_file_name(format!("{PROVISIONS}.{}", std::process::id()));
-                if fs::write(&partial, serde_json::to_vec(&value).unwrap_or_default()).and_then(|_| fs::rename(&partial, &kept)).is_err() {
+                let partial = kept.with_file_name(format!("{PROVISIONS}.{}", std::process::id()));
+                let written = (|| {
+                    if let Some(dir) = kept.parent().filter(|dir| !dir.is_dir()) {
+                        crate::translate::owned_root(&self.root)?;
+                        fs::DirBuilder::new().mode(0o711).create(dir).map_err(|e| e.to_string())?;
+                    }
+                    fs::write(&partial, serde_json::to_vec(&value).unwrap_or_default()).and_then(|_| fs::rename(&partial, kept)).map_err(|e| e.to_string())
+                })();
+                if written.is_err() {
                     let _ = fs::remove_file(&partial);
                 }
                 println!("[storefront-server] what each plugin provides measured for {}", render.generation_signature);
@@ -147,10 +252,10 @@ impl Programs {
     /// Forgets a guest that stopped answering, so the next render starts a new one.
     pub async fn lost(&self, render: &Render, host: &Arc<Host>) {
         let mut hosts = self.hosts.lock().await;
-        if hosts.get(&render.generation_token).is_some_and(|held| Arc::ptr_eq(held, host)) {
-            hosts.remove(&render.generation_token);
-            self.uids.lock().unwrap().remove(&host.uid);
-            let _ = self.client.kill(&format!("front-program-{}", render.generation_token));
+        let key = (host.kind, render.generation_token.clone());
+        if hosts.get(&key).is_some_and(|held| Arc::ptr_eq(held, host)) {
+            hosts.remove(&key);
+            self.stop(&host.kind.id("program", &render.generation_token), host);
         }
     }
 
@@ -166,33 +271,67 @@ impl Programs {
         Err(format!("no free render-host user: {UID_COUNT} hosts are resident"))
     }
 
-    fn launch(&self, id: &str, token: &str, program: &Path, timeout: Duration, provisions: Value) -> Result<Host, String> {
+    #[allow(clippy::too_many_arguments)]
+    fn launch(&self, id: &str, kind: Kind, token: &str, program: Option<&Path>, timeout: Duration, memory_mb: Option<u64>, provisions: Value) -> Result<Host, String> {
         let uid = self.free_uid(token)?;
         let started = (|| {
             let id = id.to_string();
             let (host_dir, guest_dir) = self.client.prepare(&id, uid, uid)?;
-            let name = program.file_name().and_then(|n| n.to_str()).ok_or("program has no name")?;
-            let from = program.parent().ok_or("program has no directory")?;
-            for entry in fs::read_dir(from).map_err(|e| format!("{}: {e}", from.display()))?.flatten() {
-                let file = entry.file_name().to_string_lossy().to_string();
-                if file == name || file.starts_with(&format!("{name}.")) || file == "program.data" {
-                    install(&entry.path(), &host_dir.join(&file))?;
+            let socket = format!("unix:{}/{SOCKET}", guest_dir.display());
+            let (executable, args) = match (kind, program) {
+                (Kind::Program, Some(program)) => {
+                    let name = program.file_name().and_then(|n| n.to_str()).ok_or("program has no name")?;
+                    let from = program.parent().ok_or("program has no directory")?;
+                    for entry in fs::read_dir(from).map_err(|e| format!("{}: {e}", from.display()))?.flatten() {
+                        let file = entry.file_name().to_string_lossy().to_string();
+                        if file == name || file.starts_with(&format!("{name}.")) || file == "program.data" {
+                            install(&entry.path(), &host_dir.join(&file))?;
+                        }
+                    }
+                    let args = vec![
+                        "serve".into(), format!("{}/no-templates", host_dir.display()),
+                        "--program".into(), format!("{}/{name}", host_dir.display()),
+                        "--listen".into(), socket,
+                        "--socket-mode".into(), "666".into(),
+                        "--timeout".into(), format!("{}", (timeout.as_secs_f64()).max(1.0)),
+                    ];
+                    (self.app_dir.join("dist-host").join("template-renderer"), args)
                 }
-            }
+                (Kind::Node, _) => {
+                    let node = self.node.as_ref().ok_or("this process cannot start a Node render host")?;
+                    let mut args: Vec<String> = NODE_LEAN_ARGS.iter().map(|a| a.to_string()).collect();
+                    if let Some(mb) = memory_mb {
+                        args.push(format!("--max-old-space-size={mb}"));
+                    }
+                    args.extend([
+                        self.app_dir.join(NODE_SERVE).to_string_lossy().to_string(),
+                        "--listen".into(), socket,
+                        "--socket-mode".into(), "666".into(),
+                        "--themes".into(), node.themes.to_string_lossy().to_string(),
+                        "--plugins".into(), node.plugins.to_string_lossy().to_string(),
+                        "--app".into(), self.app_dir.to_string_lossy().to_string(),
+                    ]);
+                    (node.node.clone(), args)
+                }
+                (Kind::Program, None) => return Err("no translated program for this generation".into()),
+            };
             let order = SpawnOrder {
                 id,
-                executable: self.app_dir.join("dist-host").join("template-renderer").to_string_lossy().to_string(),
-                args: vec![
-                    "serve".into(), format!("{}/no-templates", host_dir.display()),
-                    "--program".into(), format!("{}/{name}", host_dir.display()),
-                    "--listen".into(), format!("unix:{}/{SOCKET}", guest_dir.display()),
-                    "--socket-mode".into(), "666".into(),
-                    "--timeout".into(), format!("{}", (timeout.as_secs_f64()).max(1.0)),
-                ],
+                executable: executable.to_string_lossy().to_string(),
+                args,
                 uid, gid: uid, max_tasks: 0, cwd: Some(self.app_dir.to_string_lossy().to_string()), writable: vec![], limits: Limits::default(),
             };
             self.client.spawn(&order)?;
-            Ok::<_, String>(Host { socket: guest_dir.join(SOCKET), uid, stored: Mutex::new(HashSet::new()), timeout, provisions })
+            Ok::<_, String>(Host {
+                kind,
+                socket: guest_dir.join(SOCKET),
+                uid,
+                stored: Mutex::new(HashSet::new()),
+                timeout,
+                booted: std::sync::atomic::AtomicBool::new(kind == Kind::Program),
+                used: Mutex::new(std::time::Instant::now()),
+                provisions,
+            })
         })();
         if started.is_err() {
             self.uids.lock().unwrap().remove(&uid);
@@ -269,11 +408,17 @@ impl Host {
         let shared: Vec<Value> = parts.iter().map(|(key, name, _)| json!({"arg": 0, "key": key, "name": name})).collect();
         let body = Bytes::from(serde_json::to_vec(&json!({"args": [rest], "now": now, "shared": shared})).map_err(|e| e.to_string())?);
         self.store(&parts, false).await?;
-        let (mut status, mut answer) = unix_http::exchange(&self.socket, "POST", route, Some(body.clone()), self.timeout).await?;
+        *self.used.lock().unwrap() = std::time::Instant::now();
+        let booted = self.booted.load(std::sync::atomic::Ordering::SeqCst);
+        let timeout = if booted { self.timeout } else { NODE_BOOT_TIMEOUT.max(self.timeout) };
+        let (mut status, mut answer) = unix_http::exchange(&self.socket, "POST", route, Some(body.clone()), timeout).await?;
         if status == StatusCode::CONFLICT {
             // The guest forgot a part: store them all again, once.
             self.store(&parts, true).await?;
-            (status, answer) = unix_http::exchange(&self.socket, "POST", route, Some(body), self.timeout).await?;
+            (status, answer) = unix_http::exchange(&self.socket, "POST", route, Some(body), timeout).await?;
+        }
+        if !booted && route == "/logic/page" && status == StatusCode::OK {
+            self.booted.store(true, std::sync::atomic::Ordering::SeqCst);
         }
         if status != StatusCode::OK {
             return Err(format!("{route} answered {status}: {}", String::from_utf8_lossy(&answer).chars().take(300).collect::<String>()));
@@ -297,4 +442,29 @@ impl Host {
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_node_host_is_started_only_with_node_its_bundle_and_the_bundle_directories() {
+        let dir = tempfile::tempdir().unwrap();
+        let app = dir.path().join("app");
+        let bin = dir.path().join("bin");
+        fs::create_dir_all(app.join("dist-host")).unwrap();
+        fs::create_dir_all(&bin).unwrap();
+        let path = format!("relative:{}", bin.display());
+        let env = |key: &str| match key { "THEMES_DIR" => Some("/x/themes".to_string()), "PLUGINS_DIR" => Some("/x/plugins".to_string()), "PATH" => Some(path.clone()), _ => None };
+        assert!(NodeHosts::find(&app, &env).is_err(), "no bundle");
+        fs::write(app.join(NODE_SERVE), "").unwrap();
+        assert!(NodeHosts::find(&app, &env).is_err(), "no node on PATH");
+        fs::write(bin.join("node"), "").unwrap();
+        let found = NodeHosts::find(&app, &env).unwrap();
+        assert_eq!((found.node, found.themes, found.plugins), (bin.join("node"), PathBuf::from("/x/themes"), PathBuf::from("/x/plugins")));
+        assert!(NodeHosts::find(&app, &|key| env(key).filter(|_| key != "PLUGINS_DIR")).is_err(), "no plugins directory");
+        assert_eq!(Kind::Node.id("program", "0123456789ab"), "front-node-program-0123456789ab");
+        assert_eq!(Kind::Program.id("probe", "0123456789ab"), "front-probe-0123456789ab", "as before");
+    }
 }

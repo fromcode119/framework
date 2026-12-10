@@ -8,4 +8,6 @@ export interface IThemeRenderPlan {
   /** `plugins`: the generation's plugins that ship a server bundle, in the order its world loads them. */
   generation: { token: string; signature: string; themeSlug: string; plugins: string[] };
   timeoutMs: number;
+  /** The heap ceiling of a Node render host (`ssr_render_memory_mb`), for a page the native front has Node draw. */
+  memoryMb: number;
 }

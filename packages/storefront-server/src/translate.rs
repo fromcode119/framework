@@ -9,7 +9,7 @@
 use crate::build::{Outcome, Translator};
 use crate::plan::{Program, Render};
 use regex::Regex;
-use serde_json::{json, Value};
+use serde_json::json;
 use std::collections::HashMap;
 use std::fs;
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt};
@@ -204,7 +204,7 @@ impl Translation {
 
 /// The programs directory, made if absent: this process's own, traversable but not listable or writable by others
 /// (a guest reads a program by its path). Refused when it is a link, another user's, or writable by one.
-fn owned_root(root: &Path) -> Result<(), String> {
+pub fn owned_root(root: &Path) -> Result<(), String> {
     if !root.exists() {
         fs::DirBuilder::new().recursive(true).mode(0o711).create(root).map_err(|e| format!("{}: {e}", root.display()))?;
         fs::set_permissions(root, fs::Permissions::from_mode(0o711)).map_err(|e| e.to_string())?;
@@ -271,7 +271,7 @@ mod tests {
         fs::write(app.join(PRELUDE), "{}").unwrap();
         let env = |key: &str| match key { "THEMES_DIR" => Some("/x/themes".to_string()), "PLUGINS_DIR" => Some("/x/plugins".to_string()), _ => None };
         let translation = Translation::new(&app, &env, Default::default()).unwrap();
-        let render = Render { request: json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: Some(vec!["b".into(), "a".into()]), timeout_ms: 1 };
+        let render = Render { request: json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: Some(vec!["b".into(), "a".into()]), timeout_ms: 1, memory_mb: None };
         let work = dir.path().join("work");
         fs::create_dir(&work).unwrap();
         translation.write_build(&render, render.plugins.as_deref().unwrap(), &work).unwrap();
@@ -280,7 +280,7 @@ mod tests {
         assert!(entry.find("\"b\": { load").unwrap() < entry.find("\"a\": { load").unwrap(), "in the order the plan gives");
         assert!(entry.contains("provisions: null"), "measured by the probe, not written in");
         assert!(entry.contains("export function probe("));
-        let build: Value = serde_json::from_slice(&fs::read(work.join("build.json")).unwrap()).unwrap();
+        let build: serde_json::Value = serde_json::from_slice(&fs::read(work.join("build.json")).unwrap()).unwrap();
         assert_eq!(build["entries"].as_array().unwrap().len(), 3);
         assert_eq!(build["link"], json!(app.join(PRELUDE)));
         assert!(Translation::new(&app, &|_| None, Default::default()).is_err(), "no bundle directories, nothing translated here");
