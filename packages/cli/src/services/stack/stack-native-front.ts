@@ -50,7 +50,10 @@ export class StackNativeFront {
     const frontend = path.join(framework, 'packages', 'frontend');
     const bundle = path.join(frontend, 'dist-direct', 'server.cjs');
     const target = path.join(frontend, 'dist-direct', 'document-assets.json');
-    if (fs.existsSync(target) && fs.statSync(bundle).mtimeMs <= fs.statSync(target).mtimeMs) return;
+    // Written again when the bundle or the runtime it names (`build:frontend-runtime`) is newer than the file.
+    const runtime = path.join(frontend, 'public', 'fc-runtime', 'manifest.json');
+    const inputs = [bundle, runtime].filter((file) => fs.existsSync(file)).map((file) => fs.statSync(file).mtimeMs);
+    if (fs.existsSync(target) && Math.max(...inputs) <= fs.statSync(target).mtimeMs) return;
     console.log(chalk.blue('  Writing the document assets (build:frontend-assets, in the storefront image)'));
     const app = '/app/packages/frontend';
     const write = `require('./dist-direct/server.cjs').DirectFrontend.writeDocumentAssets(process.cwd())`;
