@@ -16,6 +16,7 @@ use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
 use crate::plan::{document_status, PlanClient, Planned, Program};
+use crate::native_report::NativeReport;
 use crate::program_host::Programs;
 use crate::{full, Body};
 use hyper::header::{HeaderMap, HeaderName, HeaderValue};
@@ -28,14 +29,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// What the plan answer carries that is not the document's: the plan's own type, length and cache rule.
 const PLAN_ONLY: [&str; 5] = ["x-fc-document-plan", "content-type", "content-length", "cache-control", "content-encoding"];
 
-/// The storefront server's own internal endpoints, called by the api with the internal secret; never a page.
-pub const INTERNAL_ENDPOINTS: [&str; 3] = ["/internal/restart", "/internal/native-status", "/internal/ssr-status"];
-
 /// Whether the api is asked what a path that is no page answers: a root file (robots, sitemap, a well-known or
 /// plugin-declared file, a site icon), the document route's own address, and the not-found page at any address the
 /// storefront has no route for. Anything but a page, the site's api and the internal endpoints.
 pub fn is_api_answered(path: &str) -> bool {
-    !is_page_path(path) && !crate::api_proxy::is_api_path(path) && !INTERNAL_ENDPOINTS.contains(&path)
+    !is_page_path(path) && !crate::api_proxy::is_api_path(path) && !crate::internal::ENDPOINTS.contains(&path)
 }
 
 /// Whether a path may be a page: not under `/api`, `/internal` or `/fc-` (the backend's own routes) and its last segment
@@ -79,6 +77,8 @@ pub struct Native {
     pub cache: DocumentCache,
     /// This build's document assets, laid over every plan; without them only a plan that carries its own is drawn.
     pub assets: Option<DocumentAssets>,
+    /// What the native renderer did for each site, for the console.
+    pub report: Arc<NativeReport>,
 }
 
 /// The visitor's request as a page takes it: what was asked, by whom, and where the header rules are looked up.
@@ -163,17 +163,27 @@ impl Native {
             None => {}
         }
         let mut render = render?;
+        let site = render.site_id();
+        self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
+        let native = render.renderer == "native";
+        // A page another renderer draws for a site set to the native one is counted as such.
+        let elsewhere = |why: String| -> Option<Response<Body>> {
+            if !why.is_empty() {
+                eprintln!("[storefront-server] native page skipped: {why}");
+            }
+            if native {
+                self.report.served(&site, false);
+            }
+            None
+        };
         // A generation with no program is translated first (the page waits for it); one that cannot be, or has parts
         // lyite.js cannot run, is the backend's.
-        if render.renderer != "native" || !matches!(self.programs.program(&render).await, Program::Ready(_)) {
-            return None;
+        if !native || !matches!(self.programs.program(&render).await, Program::Ready(_)) {
+            return elsewhere(String::new());
         }
         let host = match self.programs.host(&render).await {
             Ok(host) => host,
-            Err(error) => {
-                eprintln!("[storefront-server] native page skipped: {error}");
-                return None;
-            }
+            Err(error) => return elsewhere(error),
         };
         let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
         if let Some(request) = render.request.as_object_mut() {
@@ -187,11 +197,11 @@ impl Native {
         let html = match html {
             Ok(html) => html,
             Err(error) => {
-                eprintln!("[storefront-server] native page skipped: {error}");
                 self.programs.lost(&render, &host).await;
-                return None;
+                return elsewhere(error);
             }
         };
+        self.report.served(&site, true);
         let body = Bytes::from(compression::encode(html.as_bytes(), encoding));
         let status = document_status(&plan);
         // Kept only for what the backend's own cache would keep: a key, and no cookie set on the way.

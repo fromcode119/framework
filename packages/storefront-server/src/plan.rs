@@ -68,6 +68,15 @@ impl Render {
         }
     }
 
+    /// The site the page belongs to, as its render request's config names it ('' for an install with no site id).
+    pub fn site_id(&self) -> String {
+        match self.request.get("config").and_then(|c| c.get("site")).and_then(|s| s.get("id")) {
+            Some(Value::String(id)) => id.clone(),
+            Some(Value::Number(id)) => id.to_string(),
+            _ => String::new(),
+        }
+    }
+
     /// Takes the request out of `value` rather than copying it: it is most of the answer.
     fn from_json(mut value: Value) -> Result<Render, String> {
         let text = |v: &Value, key: &str| v.get(key).and_then(Value::as_str).map(str::to_string).ok_or_else(|| format!("plan: render has no {key}"));

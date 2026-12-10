@@ -143,7 +143,7 @@ fn json_of(status: StatusCode, body: &Bytes) -> Result<Value, String> {
 }
 
 /// A GET over plain http (the api and this front are on the private network), its status and whole body.
-async fn get(url: &str, headers: &[(HeaderName, HeaderValue)], timeout: Duration) -> Result<(StatusCode, Bytes), String> {
+pub async fn get(url: &str, headers: &[(HeaderName, HeaderValue)], timeout: Duration) -> Result<(StatusCode, Bytes), String> {
     let rest = url.strip_prefix("http://").ok_or_else(|| format!("{url} is not an http:// address"))?;
     let (authority, path) = rest.split_at(rest.find('/').unwrap_or(rest.len()));
     let authority = if authority.contains(':') { authority.to_string() } else { format!("{authority}:80") };

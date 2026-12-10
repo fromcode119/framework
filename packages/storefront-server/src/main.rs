@@ -16,6 +16,9 @@ mod document_assets;
 mod visitor_answer;
 mod proxy;
 mod api_proxy;
+mod internal;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+mod native_report;
 #[cfg(target_os = "linux")]
 mod native_page;
 #[cfg(target_os = "linux")]
@@ -69,6 +72,8 @@ pub struct Front {
     pub upstream: proxy::Upstream,
     /// The site's `/api/*`, passed to the api when the launcher named where it is (`planApi`); else the backend's.
     pub api: Option<api_proxy::ApiProxy>,
+    /// The internal endpoints the api calls with the shared secret (restart, native and server-rendering status).
+    pub internal: internal::Internal,
     /// Draws the home page itself when the launcher gave it the plan socket and the programs directory and a spawner runs.
     #[cfg(target_os = "linux")]
     pub native: Option<native_page::Native>,
@@ -88,6 +93,10 @@ impl Front {
         let path = request.uri().path().to_string();
         if let Some(answer) = trailing_slash::redirect(&path, request.uri().query()) {
             return Ok(answer);
+        }
+        if internal::ENDPOINTS.contains(&path.as_str()) {
+            let answer = self.internal.answer(&path, request.method(), request.uri().query(), request.headers()).await;
+            return Ok(self.with_rules(answer, &path));
         }
         let accept_encoding = request.headers().get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
         let method = request.method().clone();
@@ -187,6 +196,8 @@ struct Open {
     plan_api: Option<serde_json::Value>,
     /// What to read to warm every site before taking visitors (`IStorefrontWarmUp`); absent when the launcher warmed them.
     warm_up: Option<serde_json::Value>,
+    /// Where the api writes the internal secret, read while none was handed over.
+    secret_file: Option<String>,
 }
 
 /// Waits for the launcher's `open` line on stdin, then watches stdin: its end means the launcher is gone, and so is the front.
@@ -198,7 +209,7 @@ fn await_open() -> Open {
     }
     let order: serde_json::Value = serde_json::from_str(&line).unwrap_or_else(|e| exit(&format!("bad open line: {e}")));
     let text = |key: &str| order[key].as_str().map(str::to_string).unwrap_or_else(|| exit(&format!("the open line has no {key}")));
-    let open = Open { listen: text("listen"), upstream: text("upstream"), plan_socket: text("planSocket"), programs: text("programs"), plan_api: order.get("planApi").filter(|v| v.is_object()).cloned(), warm_up: order.get("warmUp").filter(|v| v.is_object()).cloned() };
+    let open = Open { listen: text("listen"), upstream: text("upstream"), plan_socket: text("planSocket"), programs: text("programs"), plan_api: order.get("planApi").filter(|v| v.is_object()).cloned(), warm_up: order.get("warmUp").filter(|v| v.is_object()).cloned(), secret_file: order.get("secretFile").and_then(|v| v.as_str()).map(str::to_string) };
     std::thread::spawn(|| {
         let mut sink = String::new();
         while std::io::stdin().lock().read_line(&mut sink).unwrap_or(0) > 0 {
@@ -210,6 +221,7 @@ fn await_open() -> Open {
 }
 
 fn main() {
+    let started_at = native_report::now_ms();
     #[cfg(target_os = "linux")]
     let spawner = start_spawner();
     let args: Vec<String> = std::env::args().collect();
@@ -217,12 +229,12 @@ fn main() {
     #[cfg(target_os = "linux")]
     let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap_or_else(|e| exit(&format!("cannot start the runtime: {e}")));
     #[cfg(target_os = "linux")]
-    runtime.block_on(serve(spawner, open));
+    runtime.block_on(serve(spawner, open, started_at));
     #[cfg(not(target_os = "linux"))]
-    tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap_or_else(|e| exit(&format!("cannot start the runtime: {e}"))).block_on(serve(open));
+    tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap_or_else(|e| exit(&format!("cannot start the runtime: {e}"))).block_on(serve(open, started_at));
 }
 
-async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>, PathBuf)>, open: Option<Open>) {
+async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>, PathBuf)>, open: Option<Open>, started_at: u64) {
     let args: Vec<String> = std::env::args().collect();
     let listen = open.as_ref().map(|o| o.listen.clone()).or_else(|| argument(&args, "--listen")).unwrap_or_else(|| exit("--listen <host:port> is required"));
     let upstream = open.as_ref().map(|o| o.upstream.clone()).or_else(|| argument(&args, "--upstream")).unwrap_or_else(|| exit("--upstream <host:port> is required"));
@@ -230,9 +242,12 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
     let plan_socket = open.as_ref().map(|o| o.plan_socket.clone()).or_else(|| argument(&args, "--plan-socket"));
     let app = PathBuf::from(argument(&args, "--app").unwrap_or_else(|| exit("--app <directory> is required")));
     let rules = rules::HeaderRules::parse(include_str!("../../../config/header-rules.json")).unwrap_or_else(|e| exit(&e));
+    let programs_dir = open.as_ref().map(|o| o.programs.clone()).or_else(|| argument(&args, "--programs"));
+    let report = Arc::new(native_report::NativeReport::new(programs_dir.as_ref().map(PathBuf::from)));
+    let assets = document_assets::DocumentAssets::load(&app);
     // The home page is drawn here only when everything it takes was given: the plan socket, where the programs are, a spawner.
     #[cfg(target_os = "linux")]
-    let native = match (plan_socket, open.as_ref().map(|o| o.programs.clone()).or_else(|| argument(&args, "--programs")), spawner.clone()) {
+    let native = match (plan_socket, programs_dir.clone(), spawner.clone()) {
         (Some(socket), Some(programs), Some((client, runtime_dir))) => Some(native_page::Native {
             api: open.as_ref().and_then(|o| o.plan_api.as_ref()).and_then(|api| {
                 let url = api.get("url").and_then(|v| v.as_str()).unwrap_or("");
@@ -245,21 +260,29 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
                 runtime_dir,
                 app.clone(),
                 PathBuf::from(programs),
-                translate::Translation::new(&app, &|key| std::env::var(key).ok())
+                translate::Translation::new(&app, &|key| std::env::var(key).ok(), report.clone())
                     .inspect_err(|e| eprintln!("[storefront-server] programs are not translated here, only those the storefront left are drawn: {e}"))
                     .ok(),
             )),
             cache: document_cache::DocumentCache::default(),
-            assets: document_assets::DocumentAssets::load(&app)
-                .inspect_err(|e| eprintln!("[storefront-server] no build document assets, only plans that carry them are drawn: {e}"))
-                .ok(),
+            assets: assets.clone().inspect_err(|e| eprintln!("[storefront-server] no build document assets, only plans that carry them are drawn: {e}")).ok(),
+            report: report.clone(),
         }),
         _ => None,
     };
     let api = open.as_ref().and_then(|o| o.plan_api.as_ref()).and_then(|api| api.get("url").and_then(|v| v.as_str())).and_then(|url| {
         api_proxy::ApiProxy::at_plan_api(url).inspect_err(|e| eprintln!("[storefront-server] the site's api goes through the backend: {e}")).ok()
     });
-    let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&app), upstream: proxy::Upstream::new(&upstream), api, #[cfg(target_os = "linux")] native });
+    let internal = internal::Internal::new(internal::InternalConfig {
+        secret: open.as_ref().and_then(|o| o.plan_api.as_ref()).and_then(|api| api.get("headers")).and_then(|h| h.get(internal::HEADER)).and_then(|v| v.as_str()).map(str::to_string),
+        secret_file: open.as_ref().and_then(|o| o.secret_file.as_ref()).map(PathBuf::from),
+        started_at,
+        report,
+        env: Box::new(|key| std::env::var(key).ok()),
+        config_url: open.as_ref().and_then(|o| o.warm_up.as_ref()).and_then(|w| w.get("siteConfigUrl")).and_then(|v| v.as_str()).map(str::to_string),
+        runtime_script: assets.as_ref().ok().map(|a| a.runtime_script()).unwrap_or_default(),
+    });
+    let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&app), upstream: proxy::Upstream::new(&upstream), api, internal, #[cfg(target_os = "linux")] native });
 
     // The sites are warmed through this front on a private address before the public one is taken, so a new container
     // refuses visitors until then and a rolling deploy keeps sending them to the old one meanwhile.

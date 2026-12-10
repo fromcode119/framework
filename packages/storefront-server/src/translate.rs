@@ -34,6 +34,8 @@ pub struct Translation {
     themes: PathBuf,
     plugins: PathBuf,
     failed_at: Mutex<HashMap<String, Instant>>,
+    /// Where a failure is said, for the console (`/internal/native-status`).
+    report: std::sync::Arc<crate::native_report::NativeReport>,
     /// One translation at a time; a request for the same generation waits for it rather than starting another.
     running: tokio::sync::Mutex<()>,
 }
@@ -41,7 +43,7 @@ pub struct Translation {
 impl Translation {
     /// What translating needs: the translator and prelude in the app, and the directories the bundles are in
     /// (`THEMES_DIR`, `PLUGINS_DIR`, as the storefront reads them). None when any is missing: nothing is translated here.
-    pub fn new(app: &Path, env: &dyn Fn(&str) -> Option<String>) -> Result<Translation, String> {
+    pub fn new(app: &Path, env: &dyn Fn(&str) -> Option<String>, report: std::sync::Arc<crate::native_report::NativeReport>) -> Result<Translation, String> {
         let dir = |key: &str| env(key).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()).map(PathBuf::from).ok_or(format!("{key} is not set"));
         let (themes, plugins) = (dir("THEMES_DIR")?, dir("PLUGINS_DIR")?);
         for needed in [TRANSLATOR, PRELUDE] {
@@ -49,7 +51,7 @@ impl Translation {
                 return Err(format!("{} is missing", app.join(needed).display()));
             }
         }
-        Ok(Translation { translator: Translator::new(&app.join(TRANSLATOR).to_string_lossy(), TIMEOUT), app: app.to_path_buf(), themes, plugins, failed_at: Mutex::new(HashMap::new()), running: tokio::sync::Mutex::new(()) })
+        Ok(Translation { translator: Translator::new(&app.join(TRANSLATOR).to_string_lossy(), TIMEOUT), app: app.to_path_buf(), themes, plugins, failed_at: Mutex::new(HashMap::new()), report, running: tokio::sync::Mutex::new(()) })
     }
 
     /// The generation's program under `root`, translated now if no translation left one. Missing when it cannot be:
@@ -72,11 +74,13 @@ impl Translation {
         match outcome {
             Ok(()) => {
                 self.failed_at.lock().unwrap().remove(&render.generation_token);
+                self.report.translation_succeeded(&render.generation_token);
                 render.program(root)
             }
             Err(error) => {
                 eprintln!("[storefront-server] native program for {} not translated: {error}", render.generation_signature);
                 self.failed_at.lock().unwrap().insert(render.generation_token.clone(), Instant::now());
+                self.report.translation_failed(&render.generation_token, &error);
                 Program::Missing
             }
         }
@@ -266,7 +270,7 @@ mod tests {
         fs::write(app.join(TRANSLATOR), "").unwrap();
         fs::write(app.join(PRELUDE), "{}").unwrap();
         let env = |key: &str| match key { "THEMES_DIR" => Some("/x/themes".to_string()), "PLUGINS_DIR" => Some("/x/plugins".to_string()), _ => None };
-        let translation = Translation::new(&app, &env).unwrap();
+        let translation = Translation::new(&app, &env, Default::default()).unwrap();
         let render = Render { request: json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: Some(vec!["b".into(), "a".into()]), timeout_ms: 1 };
         let work = dir.path().join("work");
         fs::create_dir(&work).unwrap();
@@ -279,6 +283,6 @@ mod tests {
         let build: Value = serde_json::from_slice(&fs::read(work.join("build.json")).unwrap()).unwrap();
         assert_eq!(build["entries"].as_array().unwrap().len(), 3);
         assert_eq!(build["link"], json!(app.join(PRELUDE)));
-        assert!(Translation::new(&app, &|_| None).is_err(), "no bundle directories, nothing translated here");
+        assert!(Translation::new(&app, &|_| None, Default::default()).is_err(), "no bundle directories, nothing translated here");
     }
 }
