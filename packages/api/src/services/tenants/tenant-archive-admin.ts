@@ -270,8 +270,8 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     return this.membersService.members(tenantId, options);
   }
 
-  async addMember(tenantId: string, email: string, roles: string[]): Promise<void> {
-    return this.membersService.addMember(tenantId, email, roles);
+  async addMember(tenantId: string, email: string, roles: string[], accountId = ''): Promise<void> {
+    return this.membersService.addMember(tenantId, email, roles, accountId);
   }
 
   async removeMember(tenantId: string, userId: string): Promise<void> {

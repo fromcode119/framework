@@ -98,7 +98,7 @@ export class TenantMembersService {
    * request — so the same account can be a customer on one site and an administrator on another. The
    * account's global roles are not touched.
    */
-  async addMember(tenantId: string, email: string, roles: string[]): Promise<void> {
+  async addMember(tenantId: string, email: string, roles: string[], accountId = ''): Promise<void> {
     // The site's own account first, then a console account: those are the two that can work here.
     const site = await this.db.findOne(SystemConstants.TABLE.TENANTS, { id: tenantId });
     const scopes = [AccountScope.forSite(tenantId, CoercionUtils.toString(site?.circle_id)), AccountScope.CONSOLE];
@@ -106,6 +106,9 @@ export class TenantMembersService {
     for (const scope of scopes) {
       user ??= await this.db.findOne(SystemConstants.TABLE.USERS, { email: CoercionUtils.toKey(email), account_scope: scope });
     }
+    // A person who signed up on another site and gets this one of their own has an account in neither scope
+    // yet, so the sign-up names it. The grant below then makes it a console account.
+    if (accountId) user ??= await this.db.findOne(SystemConstants.TABLE.USERS, { id: CoercionUtils.toRelationId(accountId), email: CoercionUtils.toKey(email) });
     if (!user) throw new Error(`No account with email "${email}" exists for this site or the console. Create the account first.`);
     const userId = CoercionUtils.toString(user.id);
     await this.memberships.grant(userId, tenantId, roles);
