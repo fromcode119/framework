@@ -1,5 +1,6 @@
 import { ServerApiPaths, ThemeRenderSettings, ThemeRenderInputs, ThemeSsrGeneration, ThemeSsrRuntime, IThemeRenderRequest, DocumentRenderTiming, TemplateRenderHost, ProgramRenderMode, ProgramNativeReport, ProgramTranslation } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+// The document logic reads the api through the storefront host; loading the seam configures it.
+import '@/lib/server-api/server-api';
 import { ThemeRenderHost } from '@/lib/ssr/host/theme-render-host';
 import { ThemeRenderHostPool } from '@/lib/ssr/host/theme-render-host-pool';
 import { ThemeInProcessWorlds } from '@/lib/ssr/theme-in-process-worlds';

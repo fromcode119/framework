@@ -43,7 +43,7 @@ export class StackNativeFront {
 
   /**
    * The bundle's document assets (`npm run build:frontend-assets`), written inside the image the storefront runs as: the
-   * layout CSS is read from the image's own Next build, the runtime script from the worktree's `public` and the bundle's
+   * layout CSS is read from the Next build the stack mounts (the worktree's, see StackNextBuild), the runtime script from the worktree's `public` and the bundle's
    * framework packages from the worktree's builds, as the storefront container sees them.
    */
   private static assets(framework: string, image: string): void {
@@ -52,7 +52,10 @@ export class StackNativeFront {
     const target = path.join(frontend, 'dist-direct', 'document-assets.json');
     // Written again when the bundle or the runtime it names (`build:frontend-runtime`) is newer than the file.
     const runtime = path.join(frontend, 'public', 'fc-runtime', 'manifest.json');
-    const inputs = [bundle, runtime].filter((file) => fs.existsSync(file)).map((file) => fs.statSync(file).mtimeMs);
+    // The layout CSS comes from the Next build the storefront serves: the worktree's own when it has one (StackNextBuild).
+    const next = path.join(frontend, '.next');
+    const nextBuild = path.join(next, 'BUILD_ID');
+    const inputs = [bundle, runtime, nextBuild].filter((file) => fs.existsSync(file)).map((file) => fs.statSync(file).mtimeMs);
     if (fs.existsSync(target) && Math.max(...inputs) <= fs.statSync(target).mtimeMs) return;
     console.log(chalk.blue('  Writing the document assets (build:frontend-assets, in the storefront image)'));
     const app = '/app/packages/frontend';
@@ -61,6 +64,7 @@ export class StackNativeFront {
       'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'node', '-w', app,
       ...new StackPackageMounts(framework, StackLayout.of(framework)).mounts().flatMap((mount) => ['-v', mount]),
       '-v', `${path.join(frontend, 'dist-direct')}:${app}/dist-direct`, '-v', `${path.join(frontend, 'public')}:${app}/public:ro`,
+      ...(fs.existsSync(nextBuild) ? ['-v', `${next}:${app}/.next:ro`] : []),
       image, '-e', write,
     ], { stdio: ['ignore', 'inherit', 'inherit'] });
   }
@@ -106,7 +110,7 @@ export class StackNativeFront {
   }
 
   /** The latest modification time under `directory`. */
-  private static newest(directory: string): number {
+  static newest(directory: string): number {
     let latest = 0;
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       const full = path.join(directory, entry.name);

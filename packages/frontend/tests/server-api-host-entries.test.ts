@@ -29,12 +29,25 @@ class EntryGraph {
       if (seen.has(file)) continue;
       seen.add(file);
       const source = readFileSync(file, 'utf8');
-      for (const match of source.matchAll(/^(?:import|export)\s(?:[^;]*?\sfrom\s)?'([^']+)'/gms)) {
-        const next = EntryGraph.resolve(file, match[1]);
+      for (const match of source.matchAll(/^(?:import|export)\s(?:([^;]*?)\sfrom\s)?'([^']+)'/gms)) {
+        if (!EntryGraph.kept(source, match[0], match[1])) continue;
+        const next = EntryGraph.resolve(file, match[2]);
         if (next) pending.push(next);
       }
     }
     return { seam: seen.has(SEAM), documentLogic: [...seen].some((file) => ['resolution', 'proxy', 'plan'].some((dir) => file.startsWith(join(DOCUMENT_PLAN, dir)))) };
+  }
+
+  /**
+   * Whether the compiled module still loads this import. TypeScript drops a named import none of whose names the file
+   * uses, so `import { X } from '…'` with `X` unused loads nothing — which is how the document route stopped configuring
+   * the host while this walk still saw the seam. A bare import and an `export … from` are always kept.
+   */
+  private static kept(source: string, statement: string, clause: string | undefined): boolean {
+    if (!clause || statement.startsWith('export')) return true;
+    const names = clause.replace(/[{}]/g, ' ').split(',').map((part) => part.trim().split(/\s+as\s+/).pop()?.replace(/^\*\s*as\s+/, '').trim() ?? '').filter(Boolean);
+    const rest = source.replace(statement, '');
+    return names.some((name) => new RegExp(`\\b${name.replace(/[$]/g, '\\$')}\\b`).test(rest));
   }
 
   private static resolve(from: string, specifier: string): string | null {
