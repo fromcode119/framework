@@ -22,6 +22,8 @@ pub struct VisitorAnswer {
     pub body: Bytes,
     /// The proxy gave it: the header rules fill in only what it left unset.
     pub own_headers_win: bool,
+    /// A file under the storefront's `public/` that is the body (`with_public_file`).
+    pub public_file: Option<String>,
 }
 
 impl VisitorAnswer {
@@ -36,7 +38,27 @@ impl VisitorAnswer {
         }
         let body = value.get("body").and_then(Value::as_str).ok_or("answer: no body")?;
         let own_headers_win = value.get("ownHeadersWin").and_then(Value::as_bool).ok_or("answer: no ownHeadersWin")?;
-        Ok(VisitorAnswer { status, headers, body: Bytes::from(body.to_string()), own_headers_win })
+        let public_file = match value.get("publicFile") {
+            None | Some(Value::Null) => None,
+            Some(Value::String(file)) => Some(file.clone()),
+            Some(_) => return Err("answer: publicFile is not text".into()),
+        };
+        Ok(VisitorAnswer { status, headers, body: Bytes::from(body.to_string()), own_headers_win, public_file })
+    }
+
+    /// The answer with the public file it names as its body, read by `read` (a path from `public/`); without that file,
+    /// a 204 with no type, as the storefront answers an icon it does not ship.
+    pub fn with_public_file(mut self, read: impl FnOnce(&str) -> Option<Vec<u8>>) -> VisitorAnswer {
+        let Some(file) = self.public_file.take() else { return self };
+        match read(&file) {
+            Some(bytes) => self.body = Bytes::from(bytes),
+            None => {
+                self.status = StatusCode::NO_CONTENT;
+                self.headers.remove(CONTENT_TYPE);
+                self.body = Bytes::new();
+            }
+        }
+        self
     }
 
     /// The response for the visitor of `path`, who sent `accept_encoding`; a HEAD request gets the headers alone.
@@ -143,9 +165,23 @@ mod tests {
         assert!(body(sent).await.is_empty());
     }
 
+    #[tokio::test]
+    async fn a_public_file_is_the_body_and_a_missing_one_a_204_without_a_type() {
+        let icon = || answer(r#"{"status":200,"headers":{"content-type":"image/png","cache-control":"public, max-age=86400"},"body":"","publicFile":"/brand/mark.png","ownHeadersWin":false}"#);
+        let sent = icon().with_public_file(|path| (path == "/brand/mark.png").then(|| vec![137, 80, 78, 71])).respond("/favicon.ico", &rules(), "gzip", false);
+        assert_eq!((sent.status().as_u16(), sent.headers()["content-type"].to_str().unwrap(), sent.headers()["content-length"].to_str().unwrap()), (200, "image/png", "4"));
+        assert!(sent.headers().get("content-encoding").is_none() && sent.headers().get("vary").is_none());
+        assert_eq!(sent.headers()["cache-control"], "private, no-cache", "the header rules replace a routed answer's own");
+        assert_eq!(body(sent).await, vec![137, 80, 78, 71]);
+        let missing = icon().with_public_file(|_| None).respond("/favicon.ico", &rules(), "gzip", false);
+        assert_eq!(missing.status(), 204);
+        assert!(missing.headers().get("content-type").is_none() && missing.headers().get("content-length").is_none());
+        assert!(body(missing).await.is_empty());
+    }
+
     #[test]
     fn a_malformed_answer_is_an_error() {
-        for json in [r#"{"headers":{},"body":"","ownHeadersWin":true}"#, r#"{"status":200,"body":"","ownHeadersWin":true}"#, r#"{"status":200,"headers":{"a":1},"body":"","ownHeadersWin":true}"#, r#"{"status":200,"headers":{},"ownHeadersWin":true}"#, r#"{"status":200,"headers":{},"body":""}"#] {
+        for json in [r#"{"headers":{},"body":"","ownHeadersWin":true}"#, r#"{"status":200,"body":"","ownHeadersWin":true}"#, r#"{"status":200,"headers":{"a":1},"body":"","ownHeadersWin":true}"#, r#"{"status":200,"headers":{},"ownHeadersWin":true}"#, r#"{"status":200,"headers":{},"body":""}"#, r#"{"status":200,"headers":{},"body":"","ownHeadersWin":true,"publicFile":1}"#] {
             assert!(VisitorAnswer::parse(&serde_json::from_str(json).unwrap()).is_err(), "{json}");
         }
     }

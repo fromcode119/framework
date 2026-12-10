@@ -1,3 +1,4 @@
+import { StorefrontOwnFiles } from '@fromcode119/document-plan';
 import { DirectNotFoundSignal } from '@/direct/direct-not-found-signal';
 import { DirectRedirectSignal } from '@/direct/direct-redirect-signal';
 import { DirectPlanRequest } from '@/direct/direct-plan-request';
@@ -27,8 +28,6 @@ import { InternalSsrStatusRoute } from '@/app/internal/ssr-status/route';
  * header rules every answer carries. The code behind each route is the same code Next runs.
  */
 export class DirectRouter {
-  /** The file requests a plugin may declare (`llms.txt`, a feed, a catalogue), at any folder depth. */
-  private static readonly MACHINE_FILE = /^\/(?:.+\/)?[^/]+\.(?:txt|xml|json|csv|tsv|rss|atom|ics|webmanifest|yaml|yml)$/;
   private static readonly PROXY_PATHS = new RegExp(`^${FrontendProxyRoute.config.matcher[0]}$`);
 
   /**
@@ -109,7 +108,7 @@ export class DirectRouter {
       if (asked === DirectPlanRequest.KEY) return StorefrontDocumentRoute.CACHE_KEY(request as unknown as Parameters<typeof StorefrontDocumentRoute.CACHE_KEY>[0], context);
       return StorefrontDocumentRoute.GET(request as unknown as Parameters<typeof StorefrontDocumentRoute.GET>[0], context);
     }
-    if (read && DirectRouter.MACHINE_FILE.test(target)) {
+    if (read && StorefrontOwnFiles.MACHINE_FILE.test(target)) {
       const file = target.split('/').filter(Boolean).map((part) => decodeURIComponent(part));
       return PublicFileRoute.GET(request, { params: Promise.resolve({ file }) });
     }

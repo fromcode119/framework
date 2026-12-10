@@ -15,6 +15,7 @@ mod document_assets;
 #[allow(dead_code)]
 mod visitor_answer;
 mod proxy;
+mod api_proxy;
 #[cfg(target_os = "linux")]
 mod native_page;
 #[cfg(target_os = "linux")]
@@ -66,6 +67,8 @@ pub struct Front {
     pub rules: rules::HeaderRules,
     pub files: static_files::StaticFiles,
     pub upstream: proxy::Upstream,
+    /// The site's `/api/*`, passed to the api when the launcher named where it is (`planApi`); else the backend's.
+    pub api: Option<api_proxy::ApiProxy>,
     /// Draws the home page itself when the launcher gave it the plan socket and the programs directory and a spawner runs.
     #[cfg(target_os = "linux")]
     pub native: Option<native_page::Native>,
@@ -99,23 +102,39 @@ impl Front {
         // A page the proxy would answer (a document) is never a file; files under public/ win only for a path that names one.
         // A file is answered here, so the site's header rules are applied here. What the backend answers already carries
         // them (or, for a redirect or holding page from its proxy, deliberately does not, as under Next).
-        let response = match self.files.serve(request.method(), &path, if_none_match.as_deref(), &accept_encoding) {
-            Some(answer) => {
-                let mut builder = Response::builder().status(answer.status);
-                for (name, value) in answer.headers {
-                    builder = builder.header(name, value);
-                }
-                let mut response = builder.body(full(answer.body)).unwrap_or_else(|_| failure(StatusCode::INTERNAL_SERVER_ERROR));
-                for (name, value) in self.rules.for_path(&path) {
-                    if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
-                        response.headers_mut().insert(name, value);
-                    }
-                }
-                response
+        if let Some(answer) = self.files.serve(request.method(), &path, if_none_match.as_deref(), &accept_encoding) {
+            let mut builder = Response::builder().status(answer.status);
+            for (name, value) in answer.headers {
+                builder = builder.header(name, value);
             }
-            None => self.upstream.forward(request).await,
-        };
+            let response = builder.body(full(answer.body)).unwrap_or_else(|_| failure(StatusCode::INTERNAL_SERVER_ERROR));
+            return Ok(self.with_rules(response, &path));
+        }
+        if let Some(api) = self.api.as_ref().filter(|_| api_proxy::is_api_path(&path)) {
+            return Ok(self.with_rules(api.forward(request).await, &path));
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(native) = self.native.as_ref().filter(|_| native_page::is_api_answered(&path) && matches!(*request.method(), hyper::Method::GET | hyper::Method::HEAD)) {
+            let target = request.uri().path_and_query().map(|p| p.as_str().to_string()).unwrap_or_else(|| "/".into());
+            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: request.method() == hyper::Method::HEAD };
+            if let Some(answer) = native.other(&visit, &self.rules, &self.files).await {
+                return Ok(answer);
+            }
+        }
+        let response = self.upstream.forward(request).await;
         Ok(response)
+    }
+}
+
+impl Front {
+    /// `response` with the site's header rules over its own headers, as the storefront applies them to a routed answer.
+    fn with_rules(&self, mut response: Response<Body>, path: &str) -> Response<Body> {
+        for (name, value) in self.rules.for_path(path) {
+            if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.to_ascii_lowercase().as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
+                response.headers_mut().insert(name, value);
+            }
+        }
+        response
     }
 }
 
@@ -226,7 +245,10 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
         }),
         _ => None,
     };
-    let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&app), upstream: proxy::Upstream::new(&upstream), #[cfg(target_os = "linux")] native });
+    let api = open.as_ref().and_then(|o| o.plan_api.as_ref()).and_then(|api| api.get("url").and_then(|v| v.as_str())).and_then(|url| {
+        api_proxy::ApiProxy::at_plan_api(url).inspect_err(|e| eprintln!("[storefront-server] the site's api goes through the backend: {e}")).ok()
+    });
+    let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&app), upstream: proxy::Upstream::new(&upstream), api, #[cfg(target_os = "linux")] native });
 
     // The sites are warmed through this front on a private address before the public one is taken, so a new container
     // refuses visitors until then and a rolling deploy keeps sending them to the old one meanwhile.

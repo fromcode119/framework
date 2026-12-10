@@ -20,6 +20,7 @@ import { ForwardedVisitor } from './forwarded-visitor';
 import { HoldingPage } from './holding-page';
 import { StorefrontDocumentRequest } from './storefront-document-request';
 import { StorefrontDocumentRouting } from './storefront-document-routing';
+import { StorefrontOwnFiles } from './storefront-own-files';
 import { VisitorAnswer } from './visitor-answer';
 
 /**
@@ -28,7 +29,8 @@ import { VisitorAnswer } from './visitor-answer';
  * for its own plan.
  *
  * A document is planned (`document`). A redirect, a 400, the holding page or a miss is answered as the storefront's
- * own server answers it (`answer`, `VisitorAnswer`), so the front sends it without asking the storefront. Null only
+ * own server answers it (`answer`, `VisitorAnswer`), so the front sends it without asking the storefront; so is a root
+ * file the storefront answers itself (`StorefrontOwnFiles`). Null only
  * for an address that is no page at all here (a path the proxy rules do not run for, a trailing slash, a page of its
  * own): the caller declines it, and the storefront answers it as it always has.
  *
@@ -54,6 +56,8 @@ export class StorefrontDocumentPlanning {
   };
 
   static async plan(visitor: ForwardedVisitor, copy: IDocumentCopy): Promise<IDocumentOutcome<IPlannedDocument> | null> {
+    const file = await StorefrontDocumentPlanning.ownFile(visitor);
+    if (file) return file;
     const document = await StorefrontDocumentPlanning.document(visitor);
     if (!document) return null;
     if (document.answer) return { answer: document.answer };
@@ -90,6 +94,8 @@ export class StorefrontDocumentPlanning {
    * document that is no 200 or 404 is never kept.
    */
   static async key(visitor: ForwardedVisitor): Promise<IDocumentOutcome<IDocumentKey> | null> {
+    const file = await StorefrontDocumentPlanning.ownFile(visitor);
+    if (file) return file;
     const document = await StorefrontDocumentPlanning.document(visitor);
     if (!document) return null;
     if (document.answer) return { answer: document.answer };
@@ -101,6 +107,8 @@ export class StorefrontDocumentPlanning {
    * plan next, and asking again repeats the proxy rules and a round trip for nothing.
    */
   static async keyOrPlan(visitor: ForwardedVisitor, copy: IDocumentCopy): Promise<IDocumentOutcome<IDocumentKey | IPlannedDocument> | null> {
+    const file = await StorefrontDocumentPlanning.ownFile(visitor);
+    if (file) return file;
     const document = await StorefrontDocumentPlanning.document(visitor);
     if (!document) return null;
     if (document.answer) return { answer: document.answer };
@@ -146,6 +154,17 @@ export class StorefrontDocumentPlanning {
   private static shareKey(visitor: ForwardedVisitor): string {
     if (!DocumentCacheKey.impersonal('GET', visitor.cookieNames())) return '';
     return StorefrontDocumentRequest.originOf(visitor.headers(), visitor.url).toLowerCase();
+  }
+
+  /**
+   * A root file the storefront answers itself (`StorefrontOwnFiles`: robots, sitemap, a well-known or machine file, the
+   * site icons), answered as it answers it; null for any other address. The proxy rules come first: a path they run for
+   * (`/.well-known/change-password`, which names no file type) is a document, as it is in the storefront.
+   */
+  private static async ownFile(visitor: ForwardedVisitor): Promise<{ answer: IVisitorAnswer } | null> {
+    if (StorefrontDocumentProxyRules.runsFor(visitor.url.pathname) || !StorefrontOwnFiles.owns(visitor.url.pathname)) return null;
+    const answer = await RequestScope.run(() => StorefrontOwnFiles.answer(visitor.url.pathname), { shareKey: StorefrontDocumentPlanning.shareKey(visitor), context: visitor.context() });
+    return answer ? { answer } : null;
   }
 
   /**

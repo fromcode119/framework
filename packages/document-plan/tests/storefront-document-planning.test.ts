@@ -2,7 +2,8 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { CookieConstants } from '@fromcode119/core/client';
 import {
   DocumentCacheKey, DocumentNotFound, FrontendConfigCache, DocumentPlanAnswer, DocumentRedirect, DocumentResponseHeaders, DocumentRoute, ForwardedVisitor, HttpApiTransport,
-  IDocumentCopy, IDocumentPlan, ProxyDecision, RequestScope, ServerApiHost, StorefrontDocumentPlanning, StorefrontDocumentProxyRules, StorefrontDocumentRouting,
+  IDocumentCopy, IDocumentPlan, ProxyDecision, PublicRouteProxy, RequestScope, RobotsFile, ServerApiHost, SiteIconFile, StorefrontDocumentPlanning, StorefrontDocumentProxyRules, StorefrontDocumentRouting,
+  StorefrontOwnFiles,
 } from '../src';
 
 /** The plan the api answers for the native front: a document only, without the storefront build's assets. */
@@ -141,5 +142,29 @@ describe('StorefrontDocumentPlanning', () => {
     expect(ForwardedVisitor.of('/x', { host: 'bad host name' })).toBeNull();
     const read = ForwardedVisitor.of('/x', { Host: 'shop.test', Cookie: 'a=1; a=2', n: 5 })!;
     expect([read.url.href, read.cookie('a'), read.cookie('b'), read.header('n'), read.header('HOST')]).toEqual(['http://shop.test/x', '1', null, '', 'shop.test']);
+  });
+
+  it('answers the root files the storefront serves itself, in its order, inside the visitor scope, and never runs the proxy rules for them', async () => {
+    const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
+    let host = '';
+    vi.spyOn(RobotsFile, 'response').mockImplementation(async () => { host = await RequestScope.context()!.header('host'); return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } }); });
+    const declared = vi.spyOn(PublicRouteProxy, 'getResponse').mockImplementation(async (path) => new Response(`file ${path}`, { status: 200, headers: { 'content-type': 'application/xml' } }));
+    const named = vi.spyOn(SiteIconFile, 'named');
+    const robots = (await StorefrontDocumentPlanning.plan(visitor('/robots.txt'), copy))?.answer;
+    expect([robots?.status, robots?.body, robots?.headers['cache-control'], robots?.ownHeadersWin, host]).toEqual([200, 'User-agent: *\nDisallow: /\n', 'no-store', false, 'shop.test']);
+    for (const [path, file] of [['/sitemap.xml', 'sitemap.xml'], ['/.well-known/security.txt', '.well-known/security.txt'], ['/feeds/a%20b.xml', 'feeds/a b.xml'], ['/fc-public-route/llms.txt', 'fc-public-route/llms.txt'], ['/fc-public-route/brand.png', 'brand.png']]) {
+      expect((await StorefrontDocumentPlanning.keyOrPlan(visitor(path), copy))?.answer?.body).toBe(`file ${file}`);
+    }
+    expect(declared).toHaveBeenCalledTimes(5);
+    named.mockResolvedValueOnce('/uploads/icon.png');
+    expect((await StorefrontDocumentPlanning.key(visitor('/favicon.ico')))?.answer).toEqual({ status: 302, headers: { location: '/uploads/icon.png', 'cache-control': 'public, max-age=3600' }, body: '', ownHeadersWin: false });
+    named.mockResolvedValueOnce(null);
+    expect((await StorefrontDocumentPlanning.plan(visitor('/apple-touch-icon.png'), copy))?.answer).toEqual({ status: 200, headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' }, body: '', publicFile: SiteIconFile.PLATFORM_MARK, ownHeadersWin: false });
+    expect((await StorefrontDocumentPlanning.plan(visitor('/feeds/%zz.xml'), copy))?.answer).toMatchObject({ status: 500, body: 'Internal Server Error', ownHeadersWin: true });
+    expect(decide).not.toHaveBeenCalled();
+    decide.mockResolvedValueOnce(ProxyDecision.next());
+    expect(await StorefrontDocumentPlanning.plan(visitor('/.well-known/change-password'), copy)).toBeNull();
+    expect(decide).toHaveBeenCalledTimes(1);
+    for (const other of ['/logo.png', '/fc-public-route', '/.well-known/a/b', '/a.css']) expect(StorefrontOwnFiles.owns(other), other).toBe(false);
   });
 });

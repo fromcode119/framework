@@ -28,6 +28,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// What the plan answer carries that is not the document's: the plan's own type, length and cache rule.
 const PLAN_ONLY: [&str; 5] = ["x-fc-document-plan", "content-type", "content-length", "cache-control", "content-encoding"];
 
+/// Whether the api is asked what a path that is no page answers (a root file: robots, sitemap, a well-known or
+/// plugin-declared file, a site icon): anything but the site's api, the internal addresses and a page.
+pub fn is_api_answered(path: &str) -> bool {
+    !is_page_path(path) && !crate::api_proxy::is_api_path(path) && path != "/internal" && !path.starts_with("/internal/")
+}
+
 /// Whether a path may be a page: not under `/api`, `/internal` or `/fc-` (the backend's own routes) and its last segment
 /// names no file (no dot). The backend decides the rest: a path that is no document comes back from the plan as an
 /// answer of its own and is passed on to it.
@@ -47,6 +53,16 @@ mod tests {
         }
         for other in ["/robots.txt", "/a/b.css", "/api", "/api/v1/x", "/internal/restart", "/fc-runtime/x", "/fc-document/a"] {
             assert!(!is_page_path(other), "{other}");
+        }
+    }
+
+    #[test]
+    fn the_api_is_asked_about_every_other_path_but_its_own_and_the_internal_ones() {
+        for asked in ["/robots.txt", "/favicon.ico", "/.well-known/security.txt", "/feeds/a.xml", "/fc-public-route/llms.txt", "/a/b.css"] {
+            assert!(super::is_api_answered(asked), "{asked}");
+        }
+        for other in ["/", "/shop", "/api", "/api/v1/x", "/internal", "/internal/restart"] {
+            assert!(!super::is_api_answered(other), "{other}");
         }
     }
 }
@@ -74,6 +90,17 @@ pub struct Visit<'a> {
 }
 
 impl Native {
+    /// What the api answers for an address that is no page (`is_api_answered`), the site's header rules applied, a file
+    /// it names read from `files`; None when the api has no answer for it, or none was given, and the backend answers it.
+    pub async fn other(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Option<Response<Body>> {
+        let api = self.api.as_ref()?;
+        let accept = visit.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
+        match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, Encoding::negotiate(accept)).await)? {
+            ApiOutcome::Answer(answer) => Some(answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, accept, visit.head)),
+            ApiOutcome::Document(_) | ApiOutcome::Declined => None,
+        }
+    }
+
     /// The visitor's answer, the site's header rules applied; None when the backend is to answer.
     pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules) -> Option<Response<Body>> {
         // Negotiated once, here. A header that is not text is no header: identity.
