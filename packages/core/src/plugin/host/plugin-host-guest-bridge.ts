@@ -115,7 +115,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     this.logger.info('plugin files replaced; starting a fresh process with the new code');
     this.restarting = true;
     try { await this.relaunch(); } catch (error) {
-      this.restarting = false; // FIRST: stopping the old process starts the crash restart, which sets it again.
+      this.replaced(); // FIRST: the old process may have died too; stopping a live one starts the crash restart.
       this.abandonOldCode(error);
       throw error;
     }
@@ -123,7 +123,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
   }
 
   /** A replacement is over. A process that died while it was taking over was not restarted then, so it is now. */
-  private replaced(): void {
+  protected replaced(): void {
     this.restarting = false;
     if (!this.guest && !this.stopping) void this.restart('process exited while it was taking over');
   }
