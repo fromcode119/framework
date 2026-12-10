@@ -57,6 +57,15 @@ describe('StackPlan', () => {
     expect(overlay).not.toContain('modules/unbuilt');
   });
 
+  it('mounts the language packs a built package reads from disk, so a page the worktree added is titled in words', () => {
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'i18n'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'unbuilt', 'i18n'), { recursive: true });
+    const overlay = new StackPlan(request).overlay();
+    expect(overlay).toContain(`${path.join(framework, 'modules', 'core', 'i18n')}:/srv/modules/core/i18n:ro`);
+    expect(overlay).not.toContain('modules/unbuilt');
+  });
+
   it('runs the built storefront on the server it is asked for, with the native front binary mounted', () => {
     fs.mkdirSync(path.join(framework, 'app'));
     fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', ''].join('\n'));
