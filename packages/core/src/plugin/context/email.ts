@@ -152,7 +152,8 @@ export class EmailContextProxy {
         } as unknown as IEmailOptions;
         if (!EmailTrackingBridge.applies(stamped)) return driver.send(stamped);
         // Tracking is per person, so each recipient gets their own copy — only when something tracks.
-        const addresses = (Array.isArray(stamped.to) ? stamped.to : [stamped.to]).map((entry) => String(entry ?? '').trim()).filter(Boolean);
+        // A caller may pass one string holding several addresses ("a@x.test, b@x.test"), which the transport accepts.
+        const addresses = (Array.isArray(stamped.to) ? stamped.to : [stamped.to]).flatMap((entry) => String(entry ?? '').split(/[,;]/)).map((entry) => entry.trim()).filter(Boolean);
         const results: unknown[] = [];
         for (const address of addresses) {
           const suppressed = await driver.isSuppressed(address, stamped.category);
