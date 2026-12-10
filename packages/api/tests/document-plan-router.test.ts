@@ -32,7 +32,7 @@ describe('DocumentPlanRouter', () => {
   );
 
   it('answers a document as its plan, the site headers in the body', async () => {
-    const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ answer: { plan: { status: 200 } as never, render: null }, headers: { 'strict-transport-security': 'max-age=60' } });
+    const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ document: { answer: { plan: { status: 200 } as never, render: null }, headers: { 'strict-transport-security': 'max-age=60' } } });
     const response = await post({ path: '/shop?x=1', headers: { host: 'shop.test', cookie: 'a=1' } });
     expect(response.status).toBe(200);
     expect(response.headers.get('x-fc-document-plan')).toBe('1');
@@ -54,7 +54,7 @@ describe('DocumentPlanRouter', () => {
 
   it('answers the cache key alone when asked for the key', async () => {
     const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan');
-    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'key').mockResolvedValueOnce({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } }).mockResolvedValueOnce(null);
+    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'key').mockResolvedValueOnce({ document: { cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } } }).mockResolvedValueOnce(null);
     const response = await post({ kind: 'key', path: '/shop', headers: { host: 'shop.test' } });
     expect([response.status, response.headers.get('x-fc-document-plan'), response.headers.get('x-frame-options')]).toEqual([200, 'key', null]);
     expect(await response.json()).toEqual({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } });
@@ -62,9 +62,20 @@ describe('DocumentPlanRouter', () => {
     expect([keyed.mock.calls.length, planned.mock.calls.length]).toEqual([2, 0]);
   });
 
-  it('declines what is not a document, and refuses what is not a request', async () => {
+  it('answers what the visitor is to get as it stands, for a plan and for a key alike', async () => {
+    const answer = { status: 308, headers: { location: '/new' }, body: '', ownHeadersWin: false };
+    vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ answer });
+    vi.spyOn(StorefrontDocumentPlanning, 'key').mockResolvedValue({ answer });
+    for (const kind of ['plan', 'key']) {
+      const response = await post({ kind, path: '/old', headers: { host: 'shop.test' } });
+      expect([response.status, response.headers.get('x-fc-document-plan'), response.headers.get('location')]).toEqual([200, 'answer', null]);
+      expect(await response.json()).toEqual({ answer });
+    }
+  });
+
+  it('declines what is no page here, and refuses what is not a request', async () => {
     vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue(null);
-    expect((await post({ path: '/old', headers: { host: 'shop.test' } })).status).toBe(204);
+    expect((await post({ path: '/unsubscribe', headers: { host: 'shop.test' } })).status).toBe(204);
     expect((await post({ headers: { host: 'shop.test' } })).status).toBe(400);
     expect((await post({ path: 'http://elsewhere.test/', headers: {} })).status).toBe(400);
   });

@@ -22,7 +22,7 @@ describe('StorefrontDocumentPlanning', () => {
     const routed = vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValue(page);
     vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan, render: null });
     vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({ 'strict-transport-security': 'max-age=60' });
-    const planned = await StorefrontDocumentPlanning.plan(visitor('/shop/a%20b?x=1', { host: 'shop.test', 'x-forwarded-proto': 'https' }), copy);
+    const planned = (await StorefrontDocumentPlanning.plan(visitor('/shop/a%20b?x=1', { host: 'shop.test', 'x-forwarded-proto': 'https' }), copy))?.document;
     expect(planned?.answer).toEqual({ plan: { status: 200, locale: 'en' }, render: null });
     expect(planned?.headers).toEqual({ 'strict-transport-security': 'max-age=60', 'content-security-policy': "default-src 'self'" });
     const request = routed.mock.calls[0][0];
@@ -39,25 +39,46 @@ describe('StorefrontDocumentPlanning', () => {
     expect(seen).toBe('x y');
   });
 
-  it('declines everything that is not a document to draw', async () => {
+  it('declines only what is no page here', async () => {
     const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
     expect(await StorefrontDocumentPlanning.plan(visitor('/api/v1/x'), copy)).toBeNull();
     expect(await StorefrontDocumentPlanning.plan(visitor('/logo.png'), copy)).toBeNull();
     expect(await StorefrontDocumentPlanning.plan(visitor('/shop/'), copy)).toBeNull();
     expect(decide).not.toHaveBeenCalled();
-    decide.mockResolvedValueOnce(ProxyDecision.redirect('/circle'));
-    expect(await StorefrontDocumentPlanning.plan(visitor('/cart'), copy)).toBeNull();
-    decide.mockResolvedValueOnce(ProxyDecision.respond(new Response('Bad Request', { status: 400 })));
-    expect(await StorefrontDocumentPlanning.plan(visitor('/%%x'), copy)).toBeNull();
     decide.mockResolvedValueOnce(ProxyDecision.next());
-    expect(await StorefrontDocumentPlanning.plan(visitor('/register'), copy)).toBeNull();
-    decide.mockResolvedValue(ProxyDecision.rewrite('/fc-document/x', null));
-    const routed = vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValueOnce(DocumentRoute.holding());
-    expect(await StorefrontDocumentPlanning.plan(visitor('/x'), copy)).toBeNull();
+    expect(await StorefrontDocumentPlanning.plan(visitor('/unsubscribe'), copy)).toBeNull();
+    decide.mockResolvedValueOnce(ProxyDecision.next());
+    expect(await StorefrontDocumentPlanning.key(visitor('/unsubscribe'))).toBeNull();
+  });
+
+  const text = (answer: { body: string } | undefined) => answer?.body;
+
+  it('answers what the proxy rules answer themselves, as they answer it', async () => {
+    const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
+    decide.mockResolvedValueOnce(ProxyDecision.redirect('https://shop.test/circle?from=%2Fcart'));
+    const redirect = (await StorefrontDocumentPlanning.plan(visitor('/cart'), copy))?.answer;
+    expect(redirect).toMatchObject({ status: 307, headers: { location: '/circle?from=%2Fcart', 'cache-control': 'no-store' }, ownHeadersWin: true });
+    expect(text(redirect)).toBe('/circle?from=%2Fcart');
+    decide.mockResolvedValueOnce(ProxyDecision.respond(new Response('Bad Request', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })));
+    const bad = (await StorefrontDocumentPlanning.key(visitor('/%%x')))?.answer;
+    expect([bad?.status, bad?.headers, text(bad), bad?.ownHeadersWin]).toEqual([400, { 'content-type': 'text/plain; charset=utf-8' }, 'Bad Request', true]);
+  });
+
+  it('answers a redirect, a miss and the holding page as the document route answers them', async () => {
+    vi.spyOn(StorefrontDocumentProxyRules, 'decide').mockResolvedValue(ProxyDecision.rewrite('/fc-document/x', "default-src 'self'"));
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({ 'strict-transport-security': 'max-age=60' });
+    const routed = vi.spyOn(StorefrontDocumentRouting, 'decide');
     routed.mockRejectedValueOnce(new DocumentRedirect('/y', true));
-    expect(await StorefrontDocumentPlanning.plan(visitor('/x'), copy)).toBeNull();
+    expect((await StorefrontDocumentPlanning.plan(visitor('/x'), copy))?.answer).toEqual({ status: 308, headers: { location: '/y', 'content-security-policy': "default-src 'self'" }, body: '', ownHeadersWin: false });
+    routed.mockRejectedValueOnce(new DocumentRedirect('https://elsewhere.test/', false));
+    expect((await StorefrontDocumentPlanning.plan(visitor('/x'), copy))?.answer?.status).toBe(307);
     routed.mockRejectedValueOnce(new DocumentNotFound());
-    expect(await StorefrontDocumentPlanning.plan(visitor('/x'), copy)).toBeNull();
+    const missing = (await StorefrontDocumentPlanning.plan(visitor('/x'), copy))?.answer;
+    expect([missing?.status, missing?.headers['content-type'], text(missing), missing?.headers['strict-transport-security']]).toEqual([404, 'text/plain; charset=utf-8', 'Not Found', undefined]);
+    routed.mockResolvedValueOnce(DocumentRoute.holding());
+    const holding = (await StorefrontDocumentPlanning.plan(visitor('/x'), copy))?.answer;
+    expect(holding).toMatchObject({ status: 503, ownHeadersWin: false, headers: { 'cache-control': 'no-store', 'retry-after': '3600', 'strict-transport-security': 'max-age=60', 'content-security-policy': "default-src 'self'", 'x-fc-document-cache': 'bypass' } });
+    expect(text(holding)).toContain('This site is not published yet.');
     routed.mockRejectedValueOnce(new Error('api down'));
     await expect(StorefrontDocumentPlanning.plan(visitor('/x'), copy)).rejects.toThrow('api down');
   });
@@ -67,18 +88,19 @@ describe('StorefrontDocumentPlanning', () => {
     vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({ 'x-frame-options': 'DENY' });
     vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue({ contentRevision: 'r1' });
     const routed = vi.spyOn(StorefrontDocumentRouting, 'decide');
-    const keyed = await StorefrontDocumentPlanning.key(visitor('/shop?lang=bg', { host: 'shop.test', 'accept-encoding': 'gzip', cookie: 'fc_locale=bg' }));
+    const keyed = (await StorefrontDocumentPlanning.key(visitor('/shop?lang=bg', { host: 'shop.test', 'accept-encoding': 'gzip', cookie: 'fc_locale=bg' })))?.document;
     expect(keyed?.headers).toEqual({ 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'self'" });
     expect(keyed?.cacheKey).toBe(DocumentCacheKey.key({ origin: 'http://shop.test', pathname: '/shop', searchParams: new URLSearchParams('lang=bg'), locale: 'bg', encoding: 'gzip', frontend: { contentRevision: 'r1' } }));
-    expect((await StorefrontDocumentPlanning.key(visitor('/shop?utm_source=x')))?.cacheKey).toBeNull();
-    expect((await StorefrontDocumentPlanning.key(visitor('/shop', { host: 'shop.test', cookie: `${CookieConstants.SITE_PREVIEW}=t` })))?.cacheKey).toBeNull();
+    expect((await StorefrontDocumentPlanning.key(visitor('/shop?utm_source=x')))?.document?.cacheKey).toBeNull();
+    expect((await StorefrontDocumentPlanning.key(visitor('/shop', { host: 'shop.test', cookie: `${CookieConstants.SITE_PREVIEW}=t` })))?.document?.cacheKey).toBeNull();
     expect(await StorefrontDocumentPlanning.key(visitor('/shop/'))).toBeNull();
     expect(routed).not.toHaveBeenCalled();
   });
 
   it('takes only a path, and only text headers', () => {
     expect(ForwardedVisitor.of('shop', {})).toBeNull();
-    expect(ForwardedVisitor.of('//evil.test/x', {})).toBeNull();
+    // A path that starts with `//` stays a path on the forwarded host; it never names another.
+    expect(ForwardedVisitor.of('//evil.test/x', { host: 'shop.test' })!.url.href).toBe('http://shop.test//evil.test/x');
     expect(ForwardedVisitor.of(7, {})).toBeNull();
     expect(ForwardedVisitor.of('/x', { host: 'bad host name' })).toBeNull();
     const read = ForwardedVisitor.of('/x', { Host: 'shop.test', Cookie: 'a=1; a=2', n: 5 })!;

@@ -47,7 +47,8 @@ impl Encoding {
     }
 }
 
-fn has_word(haystack: &str, word: &str) -> bool {
+/// Whether `word` appears in `haystack` as a word (the regex `\bword\b`).
+pub fn has_word(haystack: &str, word: &str) -> bool {
     let is_word = |c: char| c.is_ascii_alphanumeric() || c == '_';
     haystack.match_indices(word).any(|(i, _)| {
         let before = haystack[..i].chars().next_back().map(is_word).unwrap_or(false);

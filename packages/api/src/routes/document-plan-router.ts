@@ -2,7 +2,7 @@ import path from 'node:path';
 import { RequestListener } from 'node:http';
 import express from 'express';
 import { InternalServiceAuth, Logger, NetworkAddressUtils, RouteConstants } from '@fromcode119/core';
-import { ForwardedVisitor, InProcessApiTransport, IRequestContext, LocalePackCopy, RequestScope, ServerApiHost, StorefrontDocumentPlanning } from '@fromcode119/document-plan';
+import { ForwardedVisitor, IDocumentKey, InProcessApiTransport, IPlannedDocument, IRequestContext, LocalePackCopy, RequestScope, ServerApiHost, StorefrontDocumentPlanning } from '@fromcode119/document-plan';
 
 /**
  * `POST /internal/document-plan` — a storefront page's plan, decided here instead of in the storefront: the body
@@ -12,9 +12,10 @@ import { ForwardedVisitor, InProcessApiTransport, IRequestContext, LocalePackCop
  *
  * Answers 200 with `{ plan, render, headers }` and `x-fc-document-plan: 1` when the address is a document to draw.
  * Asked with `kind: 'key'`, it answers only what a cached copy takes, `{ cacheKey, headers }` with
- * `x-fc-document-plan: key`, which resolves nothing (`StorefrontDocumentPlanning.key`). Either answers
- * 204 for anything else (a redirect, the holding page, a page of its own, a miss), which the storefront then answers
- * itself. The headers the document is to leave with travel in the BODY: this response's own headers are the api's
+ * `x-fc-document-plan: key`, which resolves nothing (`StorefrontDocumentPlanning.key`). An address that is no
+ * document to draw (a redirect, a 400, the holding page, a miss) is answered as the visitor is to get it, `{ answer }`
+ * (`IVisitorAnswer`) with `x-fc-document-plan: answer`, so the front needs nobody else for it. Either answers 204 only
+ * for an address that is no page here at all (a page of its own), which the storefront then answers itself. The headers the document is to leave with travel in the BODY: this response's own headers are the api's
  * (its cookies, its CORS, its `noindex`), and none of them belongs on a page. Secret-only: a plan carries what was
  * prefetched for the visitor's cookie.
  */
@@ -26,6 +27,9 @@ export class DocumentPlanRouter {
     cookie: () => Promise.reject(new Error('No visitor request: a document plan runs inside RequestScope.run')),
     header: () => Promise.reject(new Error('No visitor request: a document plan runs inside RequestScope.run')),
   };
+
+  /** The mark on an answer the visitor gets as it stands. */
+  static readonly ANSWER = 'answer';
 
   private readonly logger = new Logger({ namespace: 'document-plan' });
   private copy: LocalePackCopy | null = null;
@@ -50,23 +54,26 @@ export class DocumentPlanRouter {
       return;
     }
     try {
-      if (req.body?.kind === 'key') {
-        const keyed = await StorefrontDocumentPlanning.key(visitor);
-        if (!keyed) {
-          res.status(204).end();
-          return;
-        }
-        res.setHeader('X-Fc-Document-Plan', 'key');
-        res.type('application/json').send(JSON.stringify(keyed));
-        return;
-      }
-      const planned = await StorefrontDocumentPlanning.plan(visitor, this.storefrontCopy());
-      if (!planned) {
+      const outcome = req.body?.kind === 'key'
+        ? await StorefrontDocumentPlanning.key(visitor)
+        : await StorefrontDocumentPlanning.plan(visitor, this.storefrontCopy());
+      if (!outcome) {
         res.status(204).end();
         return;
       }
+      if (outcome.answer) {
+        res.setHeader('X-Fc-Document-Plan', DocumentPlanRouter.ANSWER);
+        res.type('application/json').send(JSON.stringify({ answer: outcome.answer }));
+        return;
+      }
+      const document = outcome.document as IDocumentKey | IPlannedDocument;
+      if ('cacheKey' in document) {
+        res.setHeader('X-Fc-Document-Plan', 'key');
+        res.type('application/json').send(JSON.stringify(document));
+        return;
+      }
       res.setHeader('X-Fc-Document-Plan', '1');
-      res.type('application/json').send(JSON.stringify({ ...planned.answer, headers: planned.headers }));
+      res.type('application/json').send(JSON.stringify({ ...document.answer, headers: document.headers }));
     } catch (error) {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });

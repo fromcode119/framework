@@ -12,6 +12,8 @@ mod plan;
 mod api_plan;
 #[allow(dead_code)]
 mod document_assets;
+#[allow(dead_code)]
+mod visitor_answer;
 mod proxy;
 #[cfg(target_os = "linux")]
 mod native_page;
@@ -83,14 +85,10 @@ impl Front {
         }
         let accept_encoding = request.headers().get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
         #[cfg(target_os = "linux")]
-        if let Some(native) = self.native.as_ref().filter(|_| native_page::is_page_path(&path) && matches!(*request.method(), hyper::Method::GET)) {
+        if let Some(native) = self.native.as_ref().filter(|_| native_page::is_page_path(&path) && matches!(*request.method(), hyper::Method::GET | hyper::Method::HEAD)) {
             let target = request.uri().path_and_query().map(|p| p.as_str().to_string()).unwrap_or_else(|| "/".into());
-            if let Some(mut page) = native.page(&target, request.headers(), peer).await {
-                for (name, value) in self.rules.for_path(&path) {
-                    if let (Ok(name), Ok(value)) = (hyper::header::HeaderName::from_bytes(name.as_bytes()), hyper::header::HeaderValue::from_str(&value)) {
-                        page.headers_mut().insert(name, value);
-                    }
-                }
+            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: request.method() == hyper::Method::HEAD };
+            if let Some(page) = native.page(&visit, &self.rules).await {
                 return Ok(page);
             }
         }

@@ -1,12 +1,17 @@
 //! A page drawn by the native front itself: the backend's plan for it, the theme's markup from the generation's
 //! program guest, the document around it from the same program, compressed as `DocumentCompression` compresses it.
 //!
+//! When the api plans (`planApi`), it also answers every address that is no document to draw (a redirect, a 400, the
+//! holding page, a miss) and that answer is sent from here, so the backend's plan socket is never asked. Without it,
+//! the backend plans.
+//!
 //! Anything this cannot do for certain is not done: it returns `None` and the visitor's request goes to the backend,
-//! which answers as it always has. That covers a redirect or any answer of the backend's own, a site with no theme, a
-//! generation with no translated program or with parts the renderer cannot run, a site not set to the native renderer,
-//! and any failure of the program guest.
+//! which answers as it always has. That covers an address the api declines, a site with no theme, a generation with no
+//! translated program or with parts the renderer cannot run, a site not set to the native renderer, and any failure of
+//! the api or of the program guest.
 
-use crate::api_plan::ApiPlans;
+use crate::api_plan::{ApiOutcome, ApiPlans};
+use crate::rules::HeaderRules;
 use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
@@ -56,22 +61,34 @@ pub struct Native {
     pub assets: Option<DocumentAssets>,
 }
 
+/// The visitor's request as a page takes it: what was asked, by whom, and where the header rules are looked up.
+pub struct Visit<'a> {
+    pub path_and_query: &'a str,
+    /// The path the header rules are matched against.
+    pub path: &'a str,
+    pub headers: &'a HeaderMap,
+    /// The address this request came from, appended to the proxy chain the api resolves the visitor from.
+    pub peer: Option<IpAddr>,
+    /// A HEAD request: the same answer, without its body.
+    pub head: bool,
+}
+
 impl Native {
-    /// `peer` is the address this request came from, appended to the proxy chain the api resolves the visitor from.
-    pub async fn page(&self, path_and_query: &str, visitor: &HeaderMap, peer: Option<IpAddr>) -> Option<Response<Body>> {
+    /// The visitor's answer, the site's header rules applied; None when the backend is to answer.
+    pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules) -> Option<Response<Body>> {
         // Negotiated once, here. A header that is not text is no header: identity.
-        let accept = visitor.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
+        let accept = visit.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
         let encoding = Encoding::negotiate(accept);
+        let relay = |answer: crate::visitor_answer::VisitorAnswer| Some(answer.respond(visit.path, rules, accept, visit.head));
         // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
-        // headers. The api is asked first; what it declines or cannot answer, the backend is asked, and anything else
-        // the backend answers is the backend's to give.
-        let api = match &self.api {
-            Some(api) => api_answer(api.cache_key(path_and_query, visitor, peer, encoding).await).map(|keyed| (api, keyed)),
-            None => None,
-        };
-        let (key, site_headers) = match &api {
-            Some((_, keyed)) => keyed.clone(),
-            None => match self.plan.cache_key(path_and_query, visitor, encoding).await {
+        // headers. The api is asked when it plans; what it declines or cannot answer goes to the backend whole.
+        let (key, site_headers) = match &self.api {
+            Some(api) => match api_answer(api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
+                ApiOutcome::Document(keyed) => keyed,
+                ApiOutcome::Answer(answer) => return relay(answer),
+                ApiOutcome::Declined => return None,
+            },
+            None => match self.plan.cache_key(visit.path_and_query, visit.headers, encoding).await {
                 Ok(Some(keyed)) => keyed,
                 Ok(None) => return None,
                 Err(error) => {
@@ -81,15 +98,15 @@ impl Native {
             },
         };
         if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
-            return answer(stored.status, stored.body, stored.encoding, &site_headers, "hit");
+            return answer(stored.status, stored.body, stored.encoding, &site_headers, "hit", visit, rules);
         }
-        let from_api = match &api {
-            Some((api, _)) => api_answer(api.fetch(path_and_query, visitor, peer, encoding).await),
-            None => None,
-        };
-        let planned = match from_api {
-            Some(planned) => planned,
-            None => match self.plan.fetch(path_and_query, visitor, encoding).await {
+        let planned = match &self.api {
+            Some(api) => match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
+                ApiOutcome::Document(planned) => planned,
+                ApiOutcome::Answer(answer) => return relay(answer),
+                ApiOutcome::Declined => return None,
+            },
+            None => match self.plan.fetch(visit.path_and_query, visit.headers, encoding).await {
                 Ok(planned) => planned,
                 Err(error) => {
                     eprintln!("[storefront-server] native page skipped: {error}");
@@ -135,24 +152,25 @@ impl Native {
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
             self.cache.put(key, Stored { status, encoding, body: body.clone() });
         }
-        answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" })
+        answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
     }
 }
 
-/// The api's answer if it gave one; None (the backend is asked) when it declined or failed, the failure said in the log.
-fn api_answer<T>(answer: Result<Option<T>, String>) -> Option<T> {
+/// What the api said; None (the backend answers the request) when it failed, the failure said in the log.
+fn api_answer<T>(answer: Result<ApiOutcome<T>, String>) -> Option<ApiOutcome<T>> {
     match answer {
-        Ok(answer) => answer,
+        Ok(answer) => Some(answer),
         Err(error) => {
-            eprintln!("[storefront-server] the api did not plan this page, the backend does: {error}");
+            eprintln!("[storefront-server] the api did not plan this page, the backend answers it: {error}");
             None
         }
     }
 }
 
 /// A document answer: the site's headers from the backend (less what belongs to the plan's own JSON), the type and
-/// encoding of this body, and what the cache did, as the backend labels it.
-fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &HeaderMap, cache: &'static str) -> Option<Response<Body>> {
+/// encoding of this body, what the cache did, as the backend labels it, and the header rules over all of it. A HEAD
+/// request gets the same headers, its length included, and no body.
+fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &HeaderMap, cache: &'static str, visit: &Visit<'_>, rules: &HeaderRules) -> Option<Response<Body>> {
     let mut response = Response::builder().status(status);
     let carried = response.headers_mut()?;
     for (name, value) in site_headers.iter() {
@@ -167,5 +185,10 @@ fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &He
     }
     carried.insert(HeaderName::from_static("content-length"), HeaderValue::from(body.len()));
     carried.insert(HeaderName::from_static("x-fc-document-cache"), HeaderValue::from_static(cache));
-    response.body(full(body)).ok()
+    for (name, value) in rules.for_path(visit.path) {
+        if let (Ok(name), Ok(value)) = (HeaderName::from_bytes(name.to_ascii_lowercase().as_bytes()), HeaderValue::from_str(&value)) {
+            carried.insert(name, value);
+        }
+    }
+    response.body(full(if visit.head { Bytes::new() } else { body })).ok()
 }

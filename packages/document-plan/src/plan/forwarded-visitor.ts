@@ -19,11 +19,13 @@ export class ForwardedVisitor {
   }
 
   /**
-   * Null when `path` is not a path (`/…`) or the host makes no address. `address` is the visitor's network address
-   * as the caller resolved it, never read from the forwarded headers here.
+   * Null when `path` is not a path (`/…`) or the host makes no address. A path that starts with `//` is still a path
+   * on the forwarded host (`//shop` is `/shop`'s document, as the storefront reads it): it is written after the host,
+   * so it can never name another one. `address` is the visitor's network address as the caller resolved it, never
+   * read from the forwarded headers here.
    */
   static of(path: unknown, headers: unknown, address = ''): ForwardedVisitor | null {
-    if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) return null;
+    if (typeof path !== 'string' || !path.startsWith('/')) return null;
     const source = headers && typeof headers === 'object' && !Array.isArray(headers) ? (headers as Record<string, unknown>) : {};
     const text: Record<string, string> = {};
     for (const [name, value] of Object.entries(source)) if (typeof value === 'string') text[name] = value;
