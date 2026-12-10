@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.783] - 2026-12-10
+
+### Added
+
+- **tenants**: a workspace plan grant carries the selling site's own details ([#1978](https://github.com/fromcode119/framework/pull/1978))
+- **storefront**: the native front starts a Node render host only when a page needs one ([#1977](https://github.com/fromcode119/framework/pull/1977))
+- **storefront**: the native front answers the internal restart and status endpoints itself ([#1976](https://github.com/fromcode119/framework/pull/1976))
+
 ## [0.2.782] - 2026-12-10
 
 ### Added
