@@ -22,15 +22,12 @@ import { PluginHostCollectionPrune } from '@core/plugin/host/plugin-host-collect
 
 /**
  * What the guest asks of the HOST, and what happens when the guest dies.
- *
  * Every request a plugin makes back — a peer call, a notification, "which plugins are enabled" — is
  * answered here, under the token of the invocation that caused it, so a guest can never act outside
  * the tenant it was called for.
- *
  * Death is normal: a plugin can throw, leak or be killed by the OS, so it is restarted with backoff.
  * Only up to MAX_RESTARTS, though — a plugin that cannot survive three boots is broken, and a restart
  * loop burns the box while hiding the reason. Past that it is disabled WITH the reason.
- *
  * The base of `PluginHost`, which owns construction, start/stop and the stub surface.
  */
 export abstract class PluginHostGuestBridge extends PluginHostState {
@@ -53,8 +50,9 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
         generation.held.push(registration);
         return true;
       }
-      // One registration ANSWERS: `tenants.forEach` runs the guest's work once per site and reports
-      // how many it ran for, so what `apply` gave back is returned instead of a bare `true`.
+      // Registrations are normally fire-and-forget, but one of them ANSWERS: `tenants.forEach` runs
+      // the guest's work once per site and reports how many it ran for. Returning what `apply` gave
+      // back is what lets the guest await its own count instead of a bare `true`.
       const invoke = replacing ? (kind: string, handlerId: string, args: unknown[], store: IRequestStore | undefined) => this.invoke({ kind, handlerId, args }, store, generation.channel) : undefined;
       const answer = await this.registrations.apply(this.context, registration, invoke);
       return answer === undefined ? true : answer;
@@ -64,8 +62,9 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
 
   protected notified(type: string, payload: any): void {
     if (type !== String(PluginChannelMessage.LOG.value) || !this.context) return;
-    // `LogLevel.value` is the LABEL (`INFO`); the logger's method is its lower-case form. INFO when the
-    // guest says nothing usable — where a plugin's own `console.log` should land.
+    // The guest names a level; `LogLevel` owns that list. Its `.value` is the LABEL (`INFO`), and the
+    // logger's method is the lower-case form of it — INFO when the guest says nothing usable, which is
+    // what this did before and is the level a plugin's own `console.log` should land at.
     const level = LogLevel.find(payload?.level) ?? LogLevel.INFO;
     const target = (this.context.logger as any)[String(level.value).toLowerCase()] ?? this.context.logger.info;
     target.call(this.context.logger, String(payload?.msg ?? ''), ...(Array.isArray(payload?.meta) ? payload.meta : []));
@@ -100,16 +99,13 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     this.describeResult = null; this.sentPeerSignatures = new Map();
     // Mid-replacement the tokens in the map also belong to the process taking over; they must live.
     if (!this.restarting) this.tokens.revokeAll();
-    if (this.stopping) return;
-    const reason = stoppedFor ? `stopped because this plugin ${stoppedFor}` : `process exited (${signal ?? code})`;
-    if (this.restarting) this.lostDuringSwap = reason; // `endSwap` restarts it unless another takes over.
-    else void this.restart(reason);
+    if (this.stopping || this.restarting) return;
+    void this.restart(stoppedFor ? `stopped because this plugin ${stoppedFor}` : `process exited (${signal ?? code})`);
   }
 
   /**
    * The plugin's files were replaced on disk (an update): a fresh process loads the new code, and the
-   * old registrations are re-pointed at it exactly as after a crash — no api restart, no lost routes.
-   * A guest that is not running (inactive plugin) has nothing to replace; its next `onEnable` loads the
+   * old registrations are re-pointed at it as after a crash — no api restart, no lost routes. A guest that is not running (inactive plugin) has nothing to replace; its next `onEnable` loads the
    * new code anyway. Not counted against the restart budget: this is the operator's doing.
    */
   async reload(manifest: Record<string, unknown>): Promise<void> {
@@ -119,11 +115,17 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     this.logger.info('plugin files replaced; starting a fresh process with the new code');
     this.restarting = true;
     try { await this.relaunch(); } catch (error) {
-      this.endSwap(); // FIRST: stopping the old process starts the crash restart, which sets it again.
+      this.replaced(); // FIRST: the old process may have died too; stopping a live one starts the crash restart.
       this.abandonOldCode(error);
       throw error;
     }
-    this.endSwap();
+    this.replaced();
+  }
+
+  /** A replacement is over. A process that died while it was taking over was not restarted then, so it is now. */
+  protected replaced(): void {
+    this.restarting = false;
+    if (!this.guest && !this.stopping) void this.restart('process exited while it was taking over');
   }
 
   /** The new code did not start: stop the process still running the old code, so the plugin restarts on the new files (or is disabled with the reason). */
@@ -136,10 +138,9 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
   }
 
   /**
-   * The platform's isolation limits were saved. A new deadline governs the next call as it is; a new
-   * heap ceiling is a node flag fixed when the process starts, so a running guest whose ceiling
-   * changed is replaced the same way an update replaces it. A manifest's own `sandbox` limits still
-   * win, so a plugin that declares both sees no change and keeps its process.
+   * The platform's isolation limits were saved. A new deadline governs the next call; a new heap ceiling
+   * is a node flag fixed at start, so a running guest whose ceiling changed is replaced as an update
+   * replaces it. A manifest's own `sandbox` limits still win.
    */
   async applySettings(settings: PluginIsolationSettings): Promise<void> {
     const siteOwned = Boolean(PluginOwners.ownerOf(this.slug));
@@ -156,7 +157,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     try {
       await this.relaunch();
     } finally {
-      this.endSwap();
+      this.replaced();
     }
   }
 
@@ -206,7 +207,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
 
   /** Makes `generation` the process that serves: routes, messages, and the restart budget's clock. */
   protected adopt(generation: PluginGuestGeneration): void {
-    this.generation = generation; this.lostDuringSwap = null;
+    this.generation = generation;
     this.guest = generation.guest;
     this.channel = generation.channel;
     this.socketPath = generation.socketPath;
@@ -240,14 +241,13 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
       }
       const delayMs = 1000 * 2 ** (this.restarts - 1);
       this.logger.warn(`${reason}; restarting in ${delayMs} ms (attempt ${this.restarts}/${PluginHostState.MAX_RESTARTS}).`);
-      // A process that is still ALIVE here overran its deadline: it keeps its channel until the replacement
-      // has taken over, and is then retired without waiting for it (`drain: false`).
+      // A process still ALIVE here overran its deadline: it keeps serving until the replacement takes over (`drain: false`).
       await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
     try {
       await this.relaunch({ drain: false });
       this.logger.info('guest restarted and re-initialised');
-      this.endSwap();
+      this.replaced();
     } catch (error) {
       this.logger.error(`restart failed: ${error instanceof Error ? error.message : String(error)}`);
       this.restarting = false;

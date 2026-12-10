@@ -269,13 +269,13 @@ export class PrivilegedSpawner {
 
   /** A guest registry that stops a guest's whole user with it. Every registry that holds guests is made here. */
   static newGuests(graceMs?: number): SpawnerGuests<PrivilegedSpawner> {
-    return new SpawnerGuests<PrivilegedSpawner>(graceMs, (uid, keep) => PrivilegedSpawner.killUser(uid, keep));
+    return new SpawnerGuests<PrivilegedSpawner>(graceMs, (uid, spare) => PrivilegedSpawner.killUser(uid, spare));
   }
 
-  /** Every process running as a guest's own user, bar `keep` and theirs. Never the app's or root: a guest uid is only ever a guest. */
-  static killUser(uid: number, keep: number[] = []): void {
+  /** Every process running as a guest's own user, but for the trees of `spare`. Never the app's or root: a guest uid is only ever a guest. */
+  static killUser(uid: number, spare: number[] = []): void {
     if (!(uid > 0) || uid === process.getuid?.()) return;
-    for (const pid of GuestResourceWatchdog.pidsOutside(uid, keep)) {
+    for (const pid of GuestResourceWatchdog.pidsOf(uid, spare)) {
       try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
     }
   }

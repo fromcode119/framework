@@ -21,7 +21,12 @@
 //!
 //! A document with no theme's markup (a site with no theme, a page no host could draw) is drawn by a program of the
 //! document alone (`document_host`), translated once like any other.
+//!
+//! A release of a theme or a plugin gives its sites a new generation. Once every site that used a generation has been
+//! drawn by a newer one (`Generations`), its host is stopped too, after `SUPERSEDED_IDLE` with no call; a page that
+//! asks for it again starts it again.
 
+use crate::generations::Generations;
 use crate::render_body::{Part, RenderBody};
 use crate::plan::{Program, Render};
 use crate::translate::Translation;
@@ -48,6 +53,9 @@ const READY_TIMEOUT: Duration = Duration::from_secs(10);
 const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
 /// How long a Node render host may go unused before it is stopped (`ThemeRenderHostPool.IDLE_RETIRE_MS`).
 pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
+/// How long the host of a superseded generation may go unused before it is stopped: long enough for pages already
+/// being drawn by it, and for an api that still names it while a release rolls out.
+const SUPERSEDED_IDLE: Duration = Duration::from_secs(60);
 /// The Node render host's bundle, and the flags a Node render host runs with (`ThemeRenderHost.LEAN_ARGS`).
 const NODE_SERVE: &str = "dist-host/theme-render-serve.cjs";
 const NODE_LEAN_ARGS: [&str; 4] = ["--max-semi-space-size=1", "--single-threaded", "--jitless", "--expose-gc"];
@@ -103,6 +111,7 @@ pub struct Programs {
     root: PathBuf,
     hosts: tokio::sync::Mutex<HashMap<(Kind, String), Arc<Host>>>,
     uids: Mutex<HashSet<u32>>,
+    generations: Mutex<Generations>,
     /// Translates a generation's program when none is there; None when this process cannot (it is then the storefront's).
     translation: Option<Arc<Translation>>,
     /// Starts Node render hosts; None when this process cannot.
@@ -119,7 +128,7 @@ pub struct Host {
     timeout: Duration,
     /// Whether the first call (which builds a Node host's world) has been answered.
     booted: std::sync::atomic::AtomicBool,
-    /// When a page last used it, for retiring a Node host no page needs.
+    /// When a page last used it, for retiring a host no page needs.
     used: Mutex<std::time::Instant>,
     /// What each plugin of the generation provides, sent with every render; null when it could not be measured.
     pub provisions: Value,
@@ -127,7 +136,7 @@ pub struct Host {
 
 impl Programs {
     pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
-        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), translation: translation.map(Arc::new), node }
+        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), translation: translation.map(Arc::new), node }
     }
 
     /// The host that draws a document with no theme's markup in it: the program of the document alone, else a Node
@@ -144,14 +153,37 @@ impl Programs {
         Ok((render, host))
     }
 
-    /// Stops every Node render host no page has used for `idle`; how many were stopped.
+    /// A page of `site` is being drawn by this generation.
+    pub fn draws(&self, site: &str, token: &str) {
+        self.generations.lock().unwrap().draws(site, token);
+    }
+
+    /// Stops every Node render host no page has used for `idle`, and every host of a superseded generation no page has
+    /// used for `SUPERSEDED_IDLE`; how many were stopped.
     pub async fn retire_idle(&self, idle: Duration) -> usize {
         let mut hosts = self.hosts.lock().await;
-        let stale: Vec<(Kind, String)> = hosts.iter().filter(|((kind, _), host)| *kind == Kind::Node && host.used.lock().unwrap().elapsed() >= idle).map(|(key, _)| key.clone()).collect();
-        for key in &stale {
+        let stale: Vec<((Kind, String), String)> = {
+            let generations = self.generations.lock().unwrap();
+            hosts
+                .iter()
+                .filter_map(|((kind, token), host)| {
+                    let unused = host.used.lock().unwrap().elapsed();
+                    let why = if unused >= SUPERSEDED_IDLE && generations.superseded(token) {
+                        "its sites are drawn by a newer generation".to_string()
+                    } else if *kind == Kind::Node && unused >= idle {
+                        format!("no page needed it for {} minutes", idle.as_secs() / 60)
+                    } else {
+                        return None;
+                    };
+                    Some(((*kind, token.clone()), why))
+                })
+                .collect()
+        };
+        for (key, why) in &stale {
             if let Some(host) = hosts.remove(key) {
-                self.stop(&Kind::Node.id("program", &key.1), &host);
-                println!("[storefront-server] Node render host for {} retired: no page needed it for {} minutes", key.1, idle.as_secs() / 60);
+                self.stop(&key.0.id("program", &key.1), &host);
+                let what = if key.0 == Kind::Node { "Node render host" } else { "native program host" };
+                println!("[storefront-server] {what} for {} retired: {why}", key.1);
             }
         }
         stale.len()

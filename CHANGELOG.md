@@ -6,22 +6,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.786] - 2026-12-10
+
+### Fixed
+
+- **core**: updating an extension no longer kills its new process ([#1986](https://github.com/fromcode119/framework/pull/1986))
+
 ## [0.2.785] - 2026-12-10
-
-### Added
-
-- **storefront**: the front mode container runs no Node server ([#1980](https://github.com/fromcode119/framework/pull/1980))
-- **tenants**: a workspace plan grant carries the selling site's own details ([#1978](https://github.com/fromcode119/framework/pull/1978))
-- **storefront**: the native front starts a Node render host only when a page needs one ([#1977](https://github.com/fromcode119/framework/pull/1977))
-- **storefront**: the native front answers the internal restart and status endpoints itself ([#1976](https://github.com/fromcode119/framework/pull/1976))
 
 ### Fixed
 
 - **storefront**: the front stops holding memory it is not using ([#1983](https://github.com/fromcode119/framework/pull/1983))
 
+## [0.2.784] - 2026-12-10
+
+### Added
+
+- **storefront**: the front mode container runs no Node server ([#1980](https://github.com/fromcode119/framework/pull/1980))
+
 ### Performance
 
 - **storefront**: the front keeps its api connections and stops copying the plan for every page ([#1981](https://github.com/fromcode119/framework/pull/1981))
+
+## [0.2.783] - 2026-12-10
+
+### Added
+
+- **tenants**: a workspace plan grant carries the selling site's own details ([#1978](https://github.com/fromcode119/framework/pull/1978))
+- **storefront**: the native front starts a Node render host only when a page needs one ([#1977](https://github.com/fromcode119/framework/pull/1977))
+- **storefront**: the native front answers the internal restart and status endpoints itself ([#1976](https://github.com/fromcode119/framework/pull/1976))
 
 ## [0.2.782] - 2026-12-10
 

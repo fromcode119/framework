@@ -117,7 +117,7 @@ export class GuestResourceWatchdog {
   }
 
   /** Every live process running as `uid`. */
-  static pidsOf(uid: number): number[] {
+  static pidsOf(uid: number, outsideTreesOf: number[] = []): number[] {
     const pids: number[] = [];
     let entries: string[] = [];
     try { entries = fs.readdirSync('/proc'); } catch { return pids; }
@@ -126,26 +126,25 @@ export class GuestResourceWatchdog {
       const usage = GuestResourceWatchdog.readPid(Number(entry));
       if (usage && usage.uid === uid) pids.push(Number(entry));
     }
-    return pids;
+    return outsideTreesOf.length ? pids.filter((pid) => !GuestResourceWatchdog.descendsFrom(pid, outsideTreesOf)) : pids;
   }
 
-  /** Every live process running as `uid` that is neither one of `roots` nor started by one of them. */
-  static pidsOutside(uid: number, roots: number[]): number[] {
-    return GuestResourceWatchdog.pidsOf(uid).filter((pid) => {
-      // Up the parents to init; the bound only guards against a pid reused while walking.
-      for (let at = pid, depth = 0; at > 1 && depth < 64; at = GuestResourceWatchdog.parentOf(at), depth += 1) {
-        if (roots.includes(at)) return false;
-      }
-      return true;
-    });
+  /** Whether `pid` is one of `roots` or was started, however indirectly, by one of them. */
+  static descendsFrom(pid: number, roots: number[], parentOf: (pid: number) => number = GuestResourceWatchdog.parentOf): boolean {
+    for (let current = pid, steps = 0; current > 1 && steps < 64; current = parentOf(current), steps += 1) {
+      if (roots.includes(current)) return true;
+    }
+    return false;
   }
 
-  /** The pid that started `pid`, or 0 once it is gone. */
-  static parentOf(pid: number): number {
-    return GuestResourceWatchdog.readPid(pid)?.ppid ?? 0;
+  private static parentOf(pid: number): number {
+    try {
+      const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+      return Number(stat.slice(stat.lastIndexOf(')') + 2).split(' ')[1]) || 0;
+    } catch { return 0; }
   }
 
-  private static readPid(pid: number): { cpuTicks: number; rssMb: number; uid: number; ppid: number } | null {
+  private static readPid(pid: number): { cpuTicks: number; rssMb: number; uid: number } | null {
     try {
       const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
       // The command name is in parentheses and may itself hold spaces or parentheses: fields start after the LAST ')'.
@@ -157,7 +156,7 @@ export class GuestResourceWatchdog {
       const rssKb = Number(/^VmRSS:\s+(\d+)\s+kB/m.exec(status)?.[1] ?? 0);
       const uid = Number(/^Uid:\s+(\d+)/m.exec(status)?.[1] ?? -1);
       if (!Number.isFinite(cpuTicks)) return null;
-      return { cpuTicks, rssMb: rssKb / 1024, uid, ppid: Number(fields[1]) || 0 };
+      return { cpuTicks, rssMb: rssKb / 1024, uid };
     } catch {
       return null;
     }
