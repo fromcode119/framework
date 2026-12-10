@@ -12,10 +12,11 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
  *  - the pre-paint colour-scheme restore script;
  *  - the early-interaction buffer, which holds taps made before the runtime boots (EarlyInteractionBuffer);
  *  - the page metadata (title, description, canonical, robots, Open Graph, Twitter, icons);
+ *  - the plugin default sheets, which must sit AHEAD of the theme's stylesheet — the same order the
+ *    plugin gives them in the browser with `head.prepend`;
  *  - the theme's contribution (`ThemeHeadModel`): preconnect/preload hints as `<link>`s, declared head
  *    links, theme variables + inlined CSS, prefetch script, entry meta, the stylesheet injector — no theme-entry `modulepreload`, since the runtime boots on intent;
- *  - the server-rendered theme's lifted head: plugin default sheets FIRST (they must sit ahead of the
- *    theme's stylesheet — same order the plugin gives them in the browser with `head.prepend`), then the
+ *  - the server-rendered theme's lifted head: the
  *    emotion groups with `data-emotion` VERBATIM so emotion's browser cache adopts them, then the LCP
  *    image preloads;
  *  - plugin head injections;
@@ -42,6 +43,7 @@ export class DocumentHeadView {
         <script dangerouslySetInnerHTML={{ __html: inlineScripts.earlyInteraction }} />
         <MetadataHeadView.render page={page} site={site} />
         {layoutInlineCss ? <style id="fc-framework-baseline" dangerouslySetInnerHTML={{ __html: layoutInlineCss }} /> : null}
+        {markup ? DocumentHeadView.pluginDefaults(markup) : null}
         {theme ? DocumentHeadView.themeHead(theme) : null}
         {markup ? DocumentHeadView.liftedHead(markup) : null}
         {injections}
@@ -83,13 +85,17 @@ export class DocumentHeadView {
     );
   }
 
-  /** Server-generated CSS (emotion from the theme's own style objects, plugin sheets from installed files) — never request input. */
+  /** Plugin sheets from installed files. Ahead of the theme's stylesheet, so a theme rule of equal weight wins. */
+  private static pluginDefaults(markup: ThemeSsrMarkup): ReactNode {
+    return markup.pluginStyles.map((style) => (
+      <style key={style.href} data-fc-plugin-default={style.key} dangerouslySetInnerHTML={{ __html: style.css }} />
+    ));
+  }
+
+  /** Server-generated emotion CSS from the theme's own style objects — never request input — and the image preloads. */
   private static liftedHead(markup: ThemeSsrMarkup): ReactNode {
     return (
       <>
-        {markup.pluginStyles.map((style) => (
-          <style key={style.href} data-fc-plugin-default={style.key} dangerouslySetInnerHTML={{ __html: style.css }} />
-        ))}
         {markup.styleGroups.map((group) => (
           <style key={group.href} data-emotion={group.dataEmotion} dangerouslySetInnerHTML={{ __html: group.css }} />
         ))}
