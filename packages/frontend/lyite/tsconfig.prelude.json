@@ -140,6 +140,12 @@
       "@fromcode119/react/*": [
         "../../react/src/*"
       ],
+      "@fromcode119/document-plan": [
+        "../../document-plan/src"
+      ],
+      "@fromcode119/document-plan/*": [
+        "../../document-plan/src/*"
+      ],
       "@fromcode119/admin/components": [
         "../../admin/components/index.ts"
       ],
