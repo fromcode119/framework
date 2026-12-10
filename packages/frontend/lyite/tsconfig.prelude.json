@@ -89,9 +89,6 @@
       "@fromcode119/database/*": [
         "../../database/src/*"
       ],
-      "@fromcode119/document-plan": [
-        "../../document-plan/src"
-      ],
       "@fromcode119/sdk": [
         "../../sdk/src"
       ],
