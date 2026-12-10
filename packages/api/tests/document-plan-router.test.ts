@@ -54,7 +54,7 @@ describe('DocumentPlanRouter', () => {
 
   it('answers the cache key alone when asked for the key', async () => {
     const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan');
-    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'key').mockResolvedValueOnce({ document: { cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } } }).mockResolvedValueOnce(null);
+    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValueOnce({ document: { cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } } }).mockResolvedValueOnce(null);
     const response = await post({ kind: 'key', path: '/shop', headers: { host: 'shop.test' } });
     expect([response.status, response.headers.get('x-fc-document-plan'), response.headers.get('x-frame-options')]).toEqual([200, 'key', null]);
     expect(await response.json()).toEqual({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } });
@@ -62,10 +62,17 @@ describe('DocumentPlanRouter', () => {
     expect([keyed.mock.calls.length, planned.mock.calls.length]).toEqual([2, 0]);
   });
 
+  it('answers the plan itself to a key call for a page no copy may serve', async () => {
+    vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValue({ document: { answer: { plan: { status: 200 }, render: null }, headers: { 'x-frame-options': 'DENY' } } } as never);
+    const response = await post({ kind: 'key', path: '/shop?q=x', headers: { host: 'shop.test' } });
+    expect([response.status, response.headers.get('x-fc-document-plan')]).toEqual([200, '1']);
+    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'x-frame-options': 'DENY' } });
+  });
+
   it('answers what the visitor is to get as it stands, for a plan and for a key alike', async () => {
     const answer = { status: 308, headers: { location: '/new' }, body: '', ownHeadersWin: false };
     vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ answer });
-    vi.spyOn(StorefrontDocumentPlanning, 'key').mockResolvedValue({ answer });
+    vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValue({ answer });
     for (const kind of ['plan', 'key']) {
       const response = await post({ kind, path: '/old', headers: { host: 'shop.test' } });
       expect([response.status, response.headers.get('x-fc-document-plan'), response.headers.get('location')]).toEqual([200, 'answer', null]);

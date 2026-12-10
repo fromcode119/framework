@@ -12,7 +12,8 @@ import { ForwardedVisitor, IDocumentKey, InProcessApiTransport, IPlannedDocument
  *
  * Answers 200 with `{ plan, render, headers }` and `x-fc-document-plan: 1` when the address is a document to draw.
  * Asked with `kind: 'key'`, it answers only what a cached copy takes, `{ cacheKey, headers }` with
- * `x-fc-document-plan: key`, which resolves nothing (`StorefrontDocumentPlanning.key`). An address that is no
+ * `x-fc-document-plan: key`, which resolves nothing; a request no cached copy may serve is planned in that same call
+ * and answered as a plan (`StorefrontDocumentPlanning.keyOrPlan`), since its plan is the next thing asked. An address that is no
  * document to draw (a redirect, a 400, the holding page, a miss) is answered as the visitor is to get it, `{ answer }`
  * (`IVisitorAnswer`) with `x-fc-document-plan: answer`, so the front needs nobody else for it. Either answers 204 only
  * for an address that is no page here at all (a page of its own), which the storefront then answers itself. The headers the document is to leave with travel in the BODY: this response's own headers are the api's
@@ -55,7 +56,7 @@ export class DocumentPlanRouter {
     }
     try {
       const outcome = req.body?.kind === 'key'
-        ? await StorefrontDocumentPlanning.key(visitor)
+        ? await StorefrontDocumentPlanning.keyOrPlan(visitor, this.storefrontCopy())
         : await StorefrontDocumentPlanning.plan(visitor, this.storefrontCopy());
       if (!outcome) {
         res.status(204).end();
