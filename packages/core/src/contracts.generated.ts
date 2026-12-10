@@ -490,6 +490,7 @@ export * from '@core/process/interfaces/spawner-guest-label.interface';
 export * from '@core/process/interfaces/spawner-guest-listing.interface';
 export * from '@core/process/interfaces/spawner-prepared.interface';
 export * from '@core/process/interfaces/storefront-plan-api.interface';
+export * from '@core/process/interfaces/storefront-warm-up.interface';
 export * from '@core/public-listing/enums/public-listing-surface.enum';
 export * from '@core/push/enums/push-surface.enum';
 export * from '@core/realtime/interfaces/message.interface';
