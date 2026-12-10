@@ -44,6 +44,7 @@ export class SelfServeWorkspaceService {
     const created = await this.tenants.create(
       { slug, primaryHost: host, kind: 'workspace', preset: offer.preset, adminEmail: input.email },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
+      input.userId,
     );
     // Who sold it and to whom: what lets the selling site set this workspace's plan later.
     await new WorkspaceSale(input.siteId, input.userId).write(this.db, created.tenant.id);
