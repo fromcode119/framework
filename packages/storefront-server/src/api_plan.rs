@@ -7,18 +7,17 @@
 //!
 //! Where the api is and how it is authenticated is given by `config`.
 
+use crate::api_connections::ApiConnections;
 use crate::compression::Encoding;
 use crate::plan::{plan_parts, Planned, FORWARDED};
 use crate::visitor_answer::VisitorAnswer;
 use bytes::Bytes;
-use http_body_util::{BodyExt, Full};
+use http_body_util::Full;
 use hyper::header::{HeaderMap, HeaderName, HeaderValue, HOST};
 use hyper::{Request, StatusCode};
-use hyper_util::rt::TokioIo;
 use serde_json::{Map, Value};
 use std::net::IpAddr;
 use std::time::Duration;
-use tokio::net::TcpStream;
 
 /// How long a plan may take before the visitor is told the site cannot be reached.
 const TIMEOUT: Duration = Duration::from_secs(10);
@@ -55,9 +54,8 @@ pub enum Keyed {
 }
 
 pub struct ApiPlans {
-    /// `host:port` the api listens on.
-    authority: String,
-    /// The endpoint's path on it.
+    connections: ApiConnections,
+    /// The endpoint's path on the api.
     path: String,
     /// What authenticates this caller (the internal secret header).
     headers: Vec<(HeaderName, HeaderValue)>,
@@ -78,7 +76,7 @@ impl ApiPlans {
             let value = value.as_str().ok_or_else(|| format!("plan api: header {name} is not text"))?;
             sent.push((HeaderName::from_bytes(name.as_bytes()).map_err(|e| e.to_string())?, HeaderValue::from_str(value).map_err(|e| e.to_string())?));
         }
-        Ok(ApiPlans { authority, path: path.to_string(), headers: sent })
+        Ok(ApiPlans { connections: ApiConnections::new(authority), path: path.to_string(), headers: sent })
     }
 
     /// The key the document is kept under (None: never from a cache) and the headers it leaves with, or what the api
@@ -118,21 +116,18 @@ impl ApiPlans {
             return Err("plan api: the request names no host, so no site".into());
         }
         let body = serde_json::to_vec(&serde_json::json!({ "kind": kind, "path": visitor_path, "headers": forwarded(visitor, peer, encoding) })).map_err(|e| e.to_string())?;
-        let mut request = Request::builder().method("POST").uri(&self.path).header(HOST, &self.authority).header("content-type", "application/json");
-        for (name, value) in &self.headers {
-            request = request.header(name, value);
-        }
-        let request = request.body(Full::new(Bytes::from(body))).map_err(|e| e.to_string())?;
-        let exchange = async {
-            let stream = TcpStream::connect(&self.authority).await.map_err(|e| format!("plan api: {} unreachable: {e}", self.authority))?;
-            let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(|e| format!("plan api: {e}"))?;
-            tokio::spawn(connection);
-            let answer = sender.send_request(request).await.map_err(|e| format!("plan api: {e}"))?;
-            let (head, incoming) = answer.into_parts();
-            let bytes = incoming.collect().await.map_err(|e| format!("plan api: answer cut off: {e}"))?.to_bytes();
-            Ok::<_, String>((head, bytes))
+        let body = Bytes::from(body);
+        let request = || {
+            let mut request = Request::builder().method("POST").uri(&self.path).header(HOST, self.connections.authority()).header("content-type", "application/json");
+            for (name, value) in &self.headers {
+                request = request.header(name, value);
+            }
+            request.body(Full::new(body.clone())).map_err(|e| e.to_string())
         };
-        let (head, bytes) = tokio::time::timeout(TIMEOUT, exchange).await.map_err(|_| format!("plan api: no answer in {} ms", TIMEOUT.as_millis()))??;
+        let (head, bytes) = tokio::time::timeout(TIMEOUT, self.connections.exchange(request))
+            .await
+            .map_err(|_| format!("plan api: no answer in {} ms", TIMEOUT.as_millis()))?
+            .map_err(|e| format!("plan api: {e}"))?;
         let marked = head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok());
         match head.status {
             StatusCode::NO_CONTENT => Ok(ApiOutcome::Declined),
@@ -190,7 +185,9 @@ fn document_headers(parsed: &Value) -> Result<HeaderMap, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use http_body_util::BodyExt;
     use hyper::server::conn::http1;
+    use hyper_util::rt::TokioIo;
     use hyper::service::service_fn;
     use hyper::Response;
     use std::sync::{Arc, Mutex};
@@ -323,6 +320,6 @@ mod tests {
         assert!(ApiPlans::new("https://api:3000/x", &Map::new()).is_err());
         assert!(ApiPlans::new("http://api:3000", &Map::new()).is_err());
         let plans = ApiPlans::new("http://api/x/y", &Map::new()).unwrap();
-        assert_eq!((plans.authority.as_str(), plans.path.as_str()), ("api:80", "/x/y"));
+        assert_eq!((plans.connections.authority(), plans.path.as_str()), ("api:80", "/x/y"));
     }
 }

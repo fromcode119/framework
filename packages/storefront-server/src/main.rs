@@ -10,6 +10,7 @@ mod compression;
 mod config;
 #[allow(dead_code)]
 mod plan;
+mod api_connections;
 #[allow(dead_code)]
 mod api_plan;
 #[allow(dead_code)]
@@ -28,6 +29,8 @@ mod native_page;
 mod document_cache;
 #[cfg(target_os = "linux")]
 mod program_host;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+mod render_body;
 #[cfg(target_os = "linux")]
 mod translate;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]

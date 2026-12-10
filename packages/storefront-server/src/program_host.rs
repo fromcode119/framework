@@ -22,6 +22,7 @@
 //! A document with no theme's markup (a site with no theme, a page no host could draw) is drawn by a program of the
 //! document alone (`document_host`), translated once like any other.
 
+use crate::render_body::{Part, RenderBody};
 use crate::plan::{Program, Render};
 use crate::translate::Translation;
 use crate::service::{Client, SpawnOrder};
@@ -29,8 +30,7 @@ use crate::unix_http;
 use crate::watchdog::Limits;
 use bytes::Bytes;
 use hyper::StatusCode;
-use serde_json::{json, Value};
-use sha1::{Digest, Sha1};
+use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::Write;
@@ -42,7 +42,6 @@ use std::time::Duration;
 /// The upper half of the theme range of the guest users (the egress rule covers the range; the Node spawner hands out the lower half while both run).
 const UID_FIRST: u32 = 21500;
 const UID_COUNT: u32 = 500;
-const KEPT: [&str; 3] = ["serverTranslations", "config", "provisions"];
 const PROVISIONS: &str = "provisions.json";
 const SOCKET: &str = "render.sock";
 const READY_TIMEOUT: Duration = Duration::from_secs(10);
@@ -116,6 +115,8 @@ pub struct Host {
     socket: PathBuf,
     uid: u32,
     stored: Mutex<HashSet<String>>,
+    /// Writes the calls, remembering the parts sent before.
+    bodies: RenderBody,
     timeout: Duration,
     /// Whether the first call (which builds a Node host's world) has been answered.
     booted: std::sync::atomic::AtomicBool,
@@ -230,7 +231,8 @@ impl Programs {
             let answer = async {
                 guest.wait_ready().await?;
                 let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-                let bytes = guest.call("/logic/probe", &render.request, now).await?;
+                let (body, parts) = guest.bodies.page(&render.request, None, now)?;
+                let bytes = guest.call("/logic/probe", body, &parts).await?;
                 serde_json::from_slice::<Value>(&bytes).map_err(|e| format!("/logic/probe: not JSON: {e}"))
             }
             .await;
@@ -340,6 +342,7 @@ impl Programs {
                 socket: guest_dir.join(SOCKET),
                 uid,
                 stored: Mutex::new(HashSet::new()),
+                bodies: RenderBody::default(),
                 timeout,
                 booted: std::sync::atomic::AtomicBool::new(kind == Kind::Program),
                 used: Mutex::new(std::time::Instant::now()),
@@ -393,41 +396,27 @@ impl Host {
 
     /// The page's theme markup parts as the program draws them for `request` (null when the page has none).
     pub async fn page(&self, request: &Value, now: u64) -> Result<Value, String> {
-        let answer = self.call("/logic/page", request, now).await?;
+        let (body, parts) = self.bodies.page(request, Some(&self.provisions), now)?;
+        let answer = self.call("/logic/page", body, &parts).await?;
         serde_json::from_slice(&answer).map_err(|e| format!("/logic/page: not JSON: {e}"))
     }
 
     /// The document's HTML for a plan and the page's markup parts.
     pub async fn document(&self, plan: &Value, markup: &Value, now: u64) -> Result<String, String> {
-        let request = json!({"plan": plan, "markup": markup});
         // A string a program returns is sent as it is, not as a JSON string.
-        let html = self.call("/logic/document", &request, now).await?;
+        let html = self.call("/logic/document", RenderBody::document(plan, markup, now)?, &[]).await?;
         String::from_utf8(html.to_vec()).map_err(|e| format!("/logic/document: not text: {e}"))
     }
 
-    async fn call(&self, route: &str, request: &Value, now: u64) -> Result<Bytes, String> {
-        let mut rest = request.clone();
-        let mut parts: Vec<(String, String, String)> = Vec::new();
-        if let Some(object) = rest.as_object_mut() {
-            for key in KEPT {
-                if let Some(value) = object.get(key).filter(|v| v.is_object()) {
-                    let text = serde_json::to_string(value).map_err(|e| e.to_string())?;
-                    let name = format!("{key}-{}", hex(&Sha1::digest(text.as_bytes()))[..20].to_string());
-                    parts.push((key.to_string(), name, text));
-                    object.remove(key);
-                }
-            }
-        }
-        let shared: Vec<Value> = parts.iter().map(|(key, name, _)| json!({"arg": 0, "key": key, "name": name})).collect();
-        let body = Bytes::from(serde_json::to_vec(&json!({"args": [rest], "now": now, "shared": shared})).map_err(|e| e.to_string())?);
-        self.store(&parts, false).await?;
+    async fn call(&self, route: &str, body: Bytes, parts: &[Part]) -> Result<Bytes, String> {
+        self.store(parts, false).await?;
         *self.used.lock().unwrap() = std::time::Instant::now();
         let booted = self.booted.load(std::sync::atomic::Ordering::SeqCst);
         let timeout = if booted { self.timeout } else { NODE_BOOT_TIMEOUT.max(self.timeout) };
         let (mut status, mut answer) = unix_http::exchange(&self.socket, "POST", route, Some(body.clone()), timeout).await?;
         if status == StatusCode::CONFLICT {
             // The guest forgot a part: store them all again, once.
-            self.store(&parts, true).await?;
+            self.store(parts, true).await?;
             (status, answer) = unix_http::exchange(&self.socket, "POST", route, Some(body), timeout).await?;
         }
         if !booted && route == "/logic/page" && status == StatusCode::OK {
@@ -439,22 +428,18 @@ impl Host {
         Ok(answer)
     }
 
-    async fn store(&self, parts: &[(String, String, String)], all: bool) -> Result<(), String> {
-        for (_, name, text) in parts {
-            if !all && self.stored.lock().unwrap().contains(name) {
+    async fn store(&self, parts: &[Part], all: bool) -> Result<(), String> {
+        for part in parts {
+            if !all && self.stored.lock().unwrap().contains(&part.name) {
                 continue;
             }
-            let (status, _) = unix_http::exchange(&self.socket, "PUT", &format!("/shared/{name}"), Some(Bytes::from(text.clone())), self.timeout).await?;
+            let (status, _) = unix_http::exchange(&self.socket, "PUT", &format!("/shared/{}", part.name), Some(part.text.clone()), self.timeout).await?;
             if status == StatusCode::NO_CONTENT {
-                self.stored.lock().unwrap().insert(name.clone());
+                self.stored.lock().unwrap().insert(part.name.clone());
             }
         }
         Ok(())
     }
-}
-
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 #[cfg(test)]
