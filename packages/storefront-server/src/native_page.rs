@@ -7,6 +7,7 @@
 //! and any failure of the program guest.
 
 use crate::compression::{self, Encoding};
+use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
 use crate::plan::{document_status, PlanClient, Planned, Program};
 use crate::program_host::Programs;
@@ -47,6 +48,8 @@ pub struct Native {
     pub plan: PlanClient,
     pub programs: Arc<Programs>,
     pub cache: DocumentCache,
+    /// This build's document assets, laid over every plan; without them only a plan that carries its own is drawn.
+    pub assets: Option<DocumentAssets>,
 }
 
 impl Native {
@@ -74,7 +77,12 @@ impl Native {
                 return None;
             }
         };
-        let Planned::Document { plan, render, headers } = planned else { return None };
+        let Planned::Document { mut plan, render, headers } = planned else { return None };
+        match &self.assets {
+            Some(assets) => assets.overlay(&mut plan),
+            None if !DocumentAssets::carried_by(&plan) => return None,
+            None => {}
+        }
         let render = render?;
         if render.renderer != "native" || self.programs.program(&render) == Program::Problems {
             return None;

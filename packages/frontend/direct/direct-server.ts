@@ -1,6 +1,7 @@
 import http, { IncomingMessage, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
 import { DirectCompression } from '@/direct/direct-compression';
+import { DirectDocumentAssets } from '@/direct/direct-document-assets';
 import { DirectRouter } from '@/direct/direct-router';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
 import { NextRequest } from '@/direct/shims/next-request';
@@ -20,6 +21,14 @@ export class DirectFrontend {
     const files = new DirectStaticFiles(appDirectory);
     if (planSocket) await DirectFrontend.listen(new DirectRouter(files, true), (server) => server.listen(planSocket));
     return DirectFrontend.listen(new DirectRouter(files), (server) => server.listen(options.port, options.hostname));
+  }
+
+  /**
+   * Writes this build's document assets (`DirectDocumentAssets`) for the native front. Run once at build time from
+   * the storefront directory, after the storefront and its runtime are built: `npm run build:frontend-assets`.
+   */
+  static writeDocumentAssets(frontendDirectory: string): string {
+    return DirectDocumentAssets.write(frontendDirectory);
   }
 
   private static listen(router: DirectRouter, bind: (server: http.Server) => void): Promise<http.Server> {

@@ -246,6 +246,15 @@ RUN npm run build:frontend-direct > /tmp/build-frontend-direct.log 2>&1; ec=$?; 
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-direct FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-direct OK ==="
 
+# Step 7a': This build's document assets (runtime script, layout CSS, inline boot scripts, banner CSS) beside the
+# direct bundle, for the native front to lay over a plan made where this build is not. Needs Next's build and the
+# runtime bundle above; a document with no runtime script would boot nothing, so an empty one fails the build.
+RUN npm run build:frontend-assets > /tmp/build-frontend-assets.log 2>&1; ec=$?; \
+    tail -5 /tmp/build-frontend-assets.log; \
+    [ $ec -ne 0 ] && echo "=== build:frontend-assets FAILED (exit $ec) ===" && exit $ec; \
+    grep -q '"runtimeScriptPath":"/' packages/frontend/dist-direct/document-assets.json || { echo "=== build:frontend-assets FAILED: no runtime script ===" && exit 1; }; \
+    echo "=== build:frontend-assets OK ==="
+
 COPY --from=storefront-front /out/storefront-server packages/frontend/dist-direct/storefront-server
 
 # Step 7b: The template renderer next to the render host, where the storefront looks for it.
