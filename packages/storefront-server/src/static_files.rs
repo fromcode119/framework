@@ -69,6 +69,13 @@ impl StaticFiles {
         Some(StaticAnswer { status: StatusCode::OK, headers, body })
     }
 
+    /// The bytes of the file at `public_path` (a path from `public/`), whatever its size; None when there is none.
+    pub fn read(&self, public_path: &str) -> Option<Vec<u8>> {
+        let file = self.locate(public_path)?;
+        std::fs::metadata(&file).ok().filter(|m| m.is_file())?;
+        std::fs::read(file).ok()
+    }
+
     fn locate(&self, request_path: &str) -> Option<PathBuf> {
         let decoded = percent_encoding::percent_decode_str(request_path).decode_utf8().ok()?;
         if decoded.contains('\0') {
@@ -159,6 +166,16 @@ mod tests {
         assert!(files.serve(&Method::GET, "/brand", None, "").is_none());
         assert!(files.serve(&Method::GET, "/", None, "").is_none());
         assert!(files.serve(&Method::POST, "/brand/mark.svg", None, "").is_none());
+    }
+
+    #[test]
+    fn reads_a_file_by_its_path_under_public_and_nothing_outside_it() {
+        let dir = app();
+        let files = StaticFiles::new(dir.path());
+        assert_eq!(files.read("/brand/mark.svg").unwrap(), b"<svg/>");
+        assert!(files.read("/../secret.txt").is_none());
+        assert!(files.read("/brand").is_none());
+        assert!(files.read("/brand/none.png").is_none());
     }
 
     #[test]
