@@ -12,10 +12,13 @@ vi.mock('@core/plugin/plugins-manager-resolver', () => ({
  * at a time, and never lets that decide whether the mail goes out.
  */
 describe('context.email.send with an email.tracking provider', () => {
+  let capabilities: string[] = ['database', 'email'];
+  const plugins = () => new Map([['tracker', { manifest: { slug: 'tracker', capabilities } }]]);
   const driver = { send: vi.fn(async (o: any) => o), suppress: vi.fn(), isSuppressed: vi.fn(async (a: string) => a === 'out@x.test') };
-  const email = () => EmailContextProxy.createEmailProxy({ manifest: { slug: 'shop' } } as any, { integrations: { email: driver }, plugins: {} } as any, async () => null);
+  const email = () => EmailContextProxy.createEmailProxy({ manifest: { slug: 'shop' } } as any, { integrations: { email: driver }, plugins: plugins() } as any, async () => null);
 
   beforeEach(() => {
+    capabilities = ['database', 'email'];
     CapabilityProviderRegistry.reset();
     CapabilityProviderRegistry.provide({ capability: 'email.tracking', slug: 'tracker', namespace: 'ns' });
     track.mockReset();
@@ -29,6 +32,13 @@ describe('context.email.send with an email.tracking provider', () => {
     expect(driver.send).toHaveBeenCalledTimes(2);
     expect(driver.send.mock.calls[0][0]).toMatchObject({ to: 'a@x.test', html: '<p>Hi</p><img data-for="a@x.test">', sender: 'shop' });
     expect(driver.send.mock.calls[1][0]).toMatchObject({ to: 'b@x.test', html: '<p>Hi</p><img data-for="b@x.test">' });
+  });
+
+  it('ignores a provider whose manifest does not declare the email capability', async () => {
+    capabilities = ['database', 'plugins:interact'];
+    await email().send({ to: 'a@x.test', subject: 'Hi', html: '<p>Hi</p>' });
+    expect(track).not.toHaveBeenCalled();
+    expect(driver.send.mock.calls[0][0].html).toBe('<p>Hi</p>');
   });
 
   it('never offers credential mail', async () => {
