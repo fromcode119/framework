@@ -10,7 +10,7 @@
 //! Where the api is and how it is authenticated is given by the launcher (`planApi`); nothing here names a path.
 
 use crate::compression::Encoding;
-use crate::plan::{parse_plan, Planned, FORWARDED};
+use crate::plan::{plan_parts, Planned, FORWARDED};
 use crate::visitor_answer::VisitorAnswer;
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full};
@@ -47,6 +47,15 @@ impl<T> ApiOutcome<T> {
     }
 }
 
+/// What the api says first about a request: the key a kept copy would be under, or — for a request no copy may serve —
+/// the plan itself, so a page that is drawn every time costs one call and one pass of the proxy rules, not two.
+pub enum Keyed {
+    /// The key (None: never from a cache) and the headers the document leaves with.
+    Key { key: Option<String>, headers: HeaderMap },
+    /// The plan of a document no cache may serve.
+    Planned(Planned),
+}
+
 pub struct ApiPlans {
     /// `host:port` the api listens on.
     authority: String,
@@ -76,36 +85,37 @@ impl ApiPlans {
 
     /// The key the document is kept under (None: never from a cache) and the headers it leaves with, or what the api
     /// answered instead.
-    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<(Option<String>, HeaderMap)>, String> {
-        let body = match self.ask("key", visitor_path, visitor, peer, encoding).await? {
-            ApiOutcome::Document(body) => body,
+    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Keyed>, String> {
+        let (mark, body) = match self.ask("key", visitor_path, visitor, peer, encoding).await? {
+            ApiOutcome::Document(document) => document,
             ApiOutcome::Answer(answer) => return Ok(ApiOutcome::Answer(answer)),
             ApiOutcome::Declined => return Ok(ApiOutcome::Declined),
         };
         let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
+        if mark == PLANNED {
+            return Ok(ApiOutcome::Document(Keyed::Planned(planned(parsed)?)));
+        }
         let key = match parsed.get("cacheKey") {
             Some(Value::Null) => None,
             Some(Value::String(key)) => Some(key.clone()),
             _ => return Err("plan api: the answer has no cacheKey".into()),
         };
-        Ok(ApiOutcome::Document((key, document_headers(&parsed)?)))
+        Ok(ApiOutcome::Document(Keyed::Key { key, headers: document_headers(&parsed)? }))
     }
 
     /// The page's plan, as `Planned::Document`, or what the api answered instead.
     pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Planned>, String> {
-        let body = match self.ask("plan", visitor_path, visitor, peer, encoding).await? {
-            ApiOutcome::Document(body) => body,
+        let (_, body) = match self.ask("plan", visitor_path, visitor, peer, encoding).await? {
+            ApiOutcome::Document(document) => document,
             ApiOutcome::Answer(answer) => return Ok(ApiOutcome::Answer(answer)),
             ApiOutcome::Declined => return Ok(ApiOutcome::Declined),
         };
-        let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
-        let headers = document_headers(&parsed)?;
-        let (plan, render) = parse_plan(&body)?;
-        Ok(ApiOutcome::Document(Planned::Document { plan, render, headers }))
+        Ok(ApiOutcome::Document(planned(serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?)?))
     }
 
-    /// One call: the body if the api answered a document of `kind`, the answer if it gave one, a decline, or an error.
-    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Bytes>, String> {
+    /// One call: the document's mark and body if the api answered a document (for `key`, a key or the plan itself), the
+    /// answer if it gave one, a decline, or an error.
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<(&'static str, Bytes)>, String> {
         if !visitor.contains_key(HOST) {
             return Err("plan api: the request names no host, so no site".into());
         }
@@ -126,10 +136,10 @@ impl ApiPlans {
         };
         let (head, bytes) = tokio::time::timeout(TIMEOUT, exchange).await.map_err(|_| format!("plan api: no answer in {} ms", TIMEOUT.as_millis()))??;
         let marked = head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok());
-        let wanted = if kind == "key" { "key" } else { "1" };
         match head.status {
             StatusCode::NO_CONTENT => Ok(ApiOutcome::Declined),
-            StatusCode::OK if marked == Some(wanted) => Ok(ApiOutcome::Document(bytes)),
+            StatusCode::OK if marked == Some(PLANNED) => Ok(ApiOutcome::Document((PLANNED, bytes))),
+            StatusCode::OK if kind == "key" && marked == Some(KEYED) => Ok(ApiOutcome::Document((KEYED, bytes))),
             StatusCode::OK if marked == Some("answer") => {
                 let parsed: Value = serde_json::from_slice(&bytes).map_err(|e| format!("plan api: not JSON: {e}"))?;
                 Ok(ApiOutcome::Answer(VisitorAnswer::parse(parsed.get("answer").ok_or("plan api: the answer has no answer")?)?))
@@ -137,6 +147,18 @@ impl ApiPlans {
             status => Err(format!("plan api: answered {status}")),
         }
     }
+}
+
+/// The mark of an answer that is a document's plan.
+const PLANNED: &str = "1";
+/// The mark of an answer that is only a document's cache key.
+const KEYED: &str = "key";
+
+/// A plan answer, read once: its plan, its render and the headers the document leaves with.
+fn planned(parsed: Value) -> Result<Planned, String> {
+    let headers = document_headers(&parsed)?;
+    let (plan, render) = plan_parts(parsed)?;
+    Ok(Planned::Document { plan, render, headers })
 }
 
 /// The visitor's request as the api is to read it: the headers that decide the site and the visitor, the encoding
@@ -199,6 +221,7 @@ mod tests {
                             let response = match (body["kind"].as_str().unwrap(), body["path"].as_str().unwrap()) {
                                 ("key", "/") => answer(200, "key", r#"{"cacheKey":"k1","headers":{"content-security-policy":"default-src 'self'"}}"#),
                                 ("key", "/personal") => answer(200, "key", r#"{"cacheKey":null,"headers":{}}"#),
+                                ("key", "/drawn-every-time") => answer(200, "1", r#"{"plan":{"status":200},"render":null,"headers":{"content-security-policy":"default-src 'self'"}}"#),
                                 ("plan", "/") => answer(200, "1", r#"{"plan":{"status":200},"render":null,"headers":{"content-security-policy":"default-src 'self'"}}"#),
                                 ("plan", "/wrong-mark") => answer(200, "key", r#"{"cacheKey":"k"}"#),
                                 ("plan", "/broken") => answer(200, "1", r#"{"plan":{"status":200},"render":null}"#),
@@ -238,7 +261,7 @@ mod tests {
         let (url, seen) = api().await;
         let client = plans(&url);
         let peer: Option<IpAddr> = Some("172.18.0.5".parse().unwrap());
-        let ApiOutcome::Document((key, headers)) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap() else { panic!("no key") };
+        let ApiOutcome::Document(Keyed::Key { key, headers }) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap() else { panic!("no key") };
         assert_eq!(key.as_deref(), Some("k1"));
         assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
         assert!(headers.get("set-cookie").is_none(), "the api's own cookie is never the page's");
@@ -258,7 +281,21 @@ mod tests {
         assert_eq!(body["headers"]["accept-encoding"], "gzip", "the negotiated encoding, not the visitor's header");
         assert_eq!(body["headers"]["x-forwarded-for"], "203.0.113.9, 172.18.0.5", "the chain, with this hop's peer");
         assert!(body["headers"].get("referer").is_none(), "only what decides the site and the visitor");
-        assert!(matches!(client.cache_key("/personal", &visitor(), None, Encoding::Identity).await.unwrap(), ApiOutcome::Document((None, _))));
+        assert!(matches!(client.cache_key("/personal", &visitor(), None, Encoding::Identity).await.unwrap(), ApiOutcome::Document(Keyed::Key { key: None, .. })));
+    }
+
+    #[tokio::test]
+    async fn a_page_no_copy_may_serve_comes_back_planned_from_the_key_call() {
+        let (url, seen) = api().await;
+        let client = plans(&url);
+        match client.cache_key("/drawn-every-time", &visitor(), None, Encoding::Identity).await.unwrap() {
+            ApiOutcome::Document(Keyed::Planned(Planned::Document { plan, headers, .. })) => {
+                assert_eq!(plan["status"], 200);
+                assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
+            }
+            _ => panic!("not planned"),
+        }
+        assert_eq!(seen.lock().unwrap().len(), 1, "one call");
     }
 
     #[tokio::test]

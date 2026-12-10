@@ -42,6 +42,9 @@ export class StorefrontDocumentPlanning {
   /** The plan fields that come from the storefront's build, never from here. */
   static readonly BUILD_FIELDS = ['runtimeScriptPath', 'layoutInlineCss', 'inlineScripts', 'bannerCss'] as const;
 
+  /** Render request fields the plan carries too, and the plan's name for each: sent once, in the plan. */
+  static readonly PLAN_COPIES = [['serverTranslations', 'translations'], ['config', 'frontend']] as const;
+
   /** What stands in for the build's assets while the plan is gathered; the fields are taken out of the plan after. */
   private static readonly NO_BUILD: IDocumentAssets = {
     runtimeScriptPath: () => '',
@@ -54,6 +57,11 @@ export class StorefrontDocumentPlanning {
     const document = await StorefrontDocumentPlanning.document(visitor);
     if (!document) return null;
     if (document.answer) return { answer: document.answer };
+    return StorefrontDocumentPlanning.planned(visitor, document, copy);
+  }
+
+  /** The plan of a document the proxy rules rewrote to (`document`). */
+  private static async planned(visitor: ForwardedVisitor, document: { request: StorefrontDocumentRequest; policy: string | null }, copy: IDocumentCopy): Promise<IDocumentOutcome<IPlannedDocument>> {
     const { request, policy } = document;
     const carried: Record<string, string> = policy ? { 'content-security-policy': policy } : {};
     return RequestScope.run(async (): Promise<IDocumentOutcome<IPlannedDocument>> => {
@@ -64,14 +72,15 @@ export class StorefrontDocumentPlanning {
         const answer = await DocumentPlanAnswer.of(route, timing, StorefrontDocumentPlanning.NO_BUILD);
         const plan = { ...answer.plan } as Record<string, unknown>;
         for (const field of StorefrontDocumentPlanning.BUILD_FIELDS) delete plan[field];
-        return { document: { answer: { ...answer, plan: plan as unknown as typeof answer.plan }, headers: await StorefrontDocumentPlanning.headers(visitor, policy) } };
+        const render = answer.render ? { ...answer.render, request: StorefrontDocumentPlanning.withoutPlanCopies(answer.render.request, plan) } : null;
+        return { document: { answer: { plan: plan as unknown as typeof answer.plan, render }, headers: await StorefrontDocumentPlanning.headers(visitor, policy) } };
       } catch (error) {
         // As the storefront's route answers them: the signal escapes the document, so only the proxy's policy is carried.
         if (error instanceof DocumentRedirect) return { answer: VisitorAnswer.redirect(error.location, error.permanent, carried) };
         if (error instanceof DocumentNotFound) return { answer: await VisitorAnswer.notFound(carried) };
         throw error;
       }
-    }, { shareKey: '', context: visitor.context() });
+    }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), context: visitor.context() });
   }
 
   /**
@@ -84,6 +93,22 @@ export class StorefrontDocumentPlanning {
     const document = await StorefrontDocumentPlanning.document(visitor);
     if (!document) return null;
     if (document.answer) return { answer: document.answer };
+    return StorefrontDocumentPlanning.keyed(visitor, document);
+  }
+
+  /**
+   * As `key`, except that a request no cache may serve is planned in the same call: the caller would only ask for its
+   * plan next, and asking again repeats the proxy rules and a round trip for nothing.
+   */
+  static async keyOrPlan(visitor: ForwardedVisitor, copy: IDocumentCopy): Promise<IDocumentOutcome<IDocumentKey | IPlannedDocument> | null> {
+    const document = await StorefrontDocumentPlanning.document(visitor);
+    if (!document) return null;
+    if (document.answer) return { answer: document.answer };
+    if (!DocumentCacheKey.cacheable('GET', visitor.cookieNames(), visitor.url.searchParams)) return StorefrontDocumentPlanning.planned(visitor, document, copy);
+    return StorefrontDocumentPlanning.keyed(visitor, document);
+  }
+
+  private static async keyed(visitor: ForwardedVisitor, document: { request: StorefrontDocumentRequest; policy: string | null }): Promise<IDocumentOutcome<IDocumentKey>> {
     return RequestScope.run(async (): Promise<IDocumentOutcome<IDocumentKey>> => {
       const cacheKey = DocumentCacheKey.cacheable('GET', visitor.cookieNames(), visitor.url.searchParams)
         ? DocumentCacheKey.key({
@@ -96,7 +121,31 @@ export class StorefrontDocumentPlanning {
         })
         : null;
       return { document: { cacheKey, headers: await StorefrontDocumentPlanning.headers(visitor, document.policy) } };
-    }, { shareKey: '', context: visitor.context() });
+    }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), context: visitor.context() });
+  }
+
+  /**
+   * The render request without the parts the plan already carries as the very same objects: the site's dictionary
+   * (`translations`) and frontend configuration (`frontend`), about half of the answer. The front puts them back from
+   * the plan (`PLAN_COPIES`); a part that is not the plan's own object stays where it is.
+   */
+  private static withoutPlanCopies<T extends object>(request: T, plan: Record<string, unknown>): T {
+    const rest = { ...request } as Record<string, unknown>;
+    for (const [field, planField] of StorefrontDocumentPlanning.PLAN_COPIES) {
+      if (rest[field] !== undefined && rest[field] === plan[planField]) delete rest[field];
+    }
+    return rest as T;
+  }
+
+  /**
+   * What the plan may share with other requests, as the storefront's document route decides it: a request with nothing
+   * personal on it shares the site-wide payloads kept at the site's current revision (`SiteRevisionMemo`), keyed by its
+   * origin; any other request reads them for itself. Without it every planned page fetched the site's dictionary, menus
+   * and head data again, in process, and a page drawn by the front took about twice as long as the same page from Next.
+   */
+  private static shareKey(visitor: ForwardedVisitor): string {
+    if (!DocumentCacheKey.impersonal('GET', visitor.cookieNames())) return '';
+    return StorefrontDocumentRequest.originOf(visitor.headers(), visitor.url).toLowerCase();
   }
 
   /**

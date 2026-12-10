@@ -97,6 +97,42 @@ describe('StorefrontDocumentPlanning', () => {
     expect(routed).not.toHaveBeenCalled();
   });
 
+  it('plans a page no copy may serve in the key call itself, deciding the proxy rules once', async () => {
+    const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide').mockResolvedValue(ProxyDecision.rewrite('/fc-document/shop', null));
+    vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValue(page);
+    vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan, render: null });
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({});
+    vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue({ contentRevision: 'r1' });
+    const drawn = (await StorefrontDocumentPlanning.keyOrPlan(visitor('/shop?utm_source=x'), copy))?.document;
+    expect(drawn && 'answer' in drawn ? drawn.answer.plan : null).toEqual({ status: 200, locale: 'en' });
+    expect(decide).toHaveBeenCalledTimes(1);
+    const kept = (await StorefrontDocumentPlanning.keyOrPlan(visitor('/shop'), copy))?.document;
+    expect(kept && 'cacheKey' in kept ? typeof kept.cacheKey : null).toBe('string');
+  });
+
+  it('sends a part the render shares with the plan once, in the plan', async () => {
+    vi.spyOn(StorefrontDocumentProxyRules, 'decide').mockResolvedValue(ProxyDecision.rewrite('/fc-document', null));
+    vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValue(page);
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({});
+    const translations = { a: 'b' };
+    const render = { request: { serverTranslations: translations, config: { own: true } }, generation: {} };
+    vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan: { ...plan, translations, frontend: { c: 1 } } as unknown as IDocumentPlan, render } as never);
+    const planned = (await StorefrontDocumentPlanning.plan(visitor('/'), copy))?.document;
+    expect(planned?.answer.render?.request).toEqual({ config: { own: true } });
+    expect((planned?.answer.plan as unknown as Record<string, unknown>).translations).toBe(translations);
+  });
+
+  it('shares the site payloads only for a visitor with nothing personal on the request, by origin', async () => {
+    vi.spyOn(StorefrontDocumentProxyRules, 'decide').mockResolvedValue(ProxyDecision.rewrite('/fc-document', null));
+    const shared: string[] = [];
+    vi.spyOn(StorefrontDocumentRouting, 'decide').mockImplementation(async () => { shared.push(RequestScope.shareKey()); return page; });
+    vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan, render: null });
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({});
+    await StorefrontDocumentPlanning.plan(visitor('/?q=1', { host: 'Shop.Test', 'x-forwarded-proto': 'https' }), copy);
+    await StorefrontDocumentPlanning.plan(visitor('/', { host: 'shop.test', cookie: `${CookieConstants.SITE_PREVIEW}=t` }), copy);
+    expect(shared).toEqual(['https://shop.test', '']);
+  });
+
   it('takes only a path, and only text headers', () => {
     expect(ForwardedVisitor.of('shop', {})).toBeNull();
     // A path that starts with `//` stays a path on the forwarded host; it never names another.

@@ -10,7 +10,7 @@
 //! translated program or with parts the renderer cannot run, a site not set to the native renderer, and any failure of
 //! the api or of the program guest.
 
-use crate::api_plan::{ApiOutcome, ApiPlans};
+use crate::api_plan::{ApiOutcome, ApiPlans, Keyed};
 use crate::rules::HeaderRules;
 use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
@@ -82,9 +82,16 @@ impl Native {
         let relay = |answer: crate::visitor_answer::VisitorAnswer| Some(answer.respond(visit.path, rules, accept, visit.head));
         // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
         // headers. The api is asked when it plans; what it declines or cannot answer goes to the backend whole.
+        // A request no copy may serve comes back planned already, in the same call.
+        let mut planned_now = None;
         let (key, site_headers) = match &self.api {
             Some(api) => match api_answer(api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
-                ApiOutcome::Document(keyed) => keyed,
+                ApiOutcome::Document(Keyed::Key { key, headers }) => (key, headers),
+                ApiOutcome::Document(Keyed::Planned(planned)) => {
+                    let headers = match &planned { Planned::Document { headers, .. } => headers.clone(), Planned::Answer { .. } => return None };
+                    planned_now = Some(planned);
+                    (None, headers)
+                }
                 ApiOutcome::Answer(answer) => return relay(answer),
                 ApiOutcome::Declined => return None,
             },
@@ -100,13 +107,14 @@ impl Native {
         if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
             return answer(stored.status, stored.body, stored.encoding, &site_headers, "hit", visit, rules);
         }
-        let planned = match &self.api {
-            Some(api) => match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
+        let planned = match (planned_now, &self.api) {
+            (Some(planned), _) => planned,
+            (None, Some(api)) => match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
                 ApiOutcome::Document(planned) => planned,
                 ApiOutcome::Answer(answer) => return relay(answer),
                 ApiOutcome::Declined => return None,
             },
-            None => match self.plan.fetch(visit.path_and_query, visit.headers, encoding).await {
+            (None, None) => match self.plan.fetch(visit.path_and_query, visit.headers, encoding).await {
                 Ok(planned) => planned,
                 Err(error) => {
                     eprintln!("[storefront-server] native page skipped: {error}");

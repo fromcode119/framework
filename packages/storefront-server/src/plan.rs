@@ -59,16 +59,18 @@ impl Render {
         }
     }
 
-    fn from_json(value: &Value) -> Result<Render, String> {
+    /// Takes the request out of `value` rather than copying it: it is most of the answer.
+    fn from_json(mut value: Value) -> Result<Render, String> {
         let text = |v: &Value, key: &str| v.get(key).and_then(Value::as_str).map(str::to_string).ok_or_else(|| format!("plan: render has no {key}"));
+        let request = value.get_mut("request").filter(|v| v.is_object()).map(Value::take).ok_or("plan: render has no request")?;
         let generation = value.get("generation").ok_or("plan: render has no generation")?;
         let token = text(generation, "token")?;
         if !Render::is_token(&token) {
             return Err("plan: render names a generation that is not a token".into());
         }
         Ok(Render {
-            request: value.get("request").filter(|v| v.is_object()).cloned().ok_or("plan: render has no request")?,
-            renderer: text(value, "renderer")?,
+            request,
+            renderer: text(&value, "renderer")?,
             generation_token: token,
             generation_signature: text(generation, "signature")?,
             theme_slug: text(generation, "themeSlug")?,
@@ -152,16 +154,33 @@ impl PlanClient {
     }
 }
 
+/// Render request fields the api sends only in the plan, and the plan's name for each.
+const PLAN_COPIES: [(&str, &str); 2] = [("serverTranslations", "translations"), ("config", "frontend")];
+
 /// A plan answer's `plan` and `render`, from whichever side planned it; anything malformed is an error, never a guess.
 pub fn parse_plan(body: &[u8]) -> Result<(Value, Option<Render>), String> {
-    let mut parsed: Value = serde_json::from_slice(body).map_err(|e| format!("plan: not JSON: {e}"))?;
+    plan_parts(serde_json::from_slice(body).map_err(|e| format!("plan: not JSON: {e}"))?)
+}
+
+/// The plan and the render of an answer already parsed: an answer is read once, however many parts are taken from it.
+pub fn plan_parts(mut parsed: Value) -> Result<(Value, Option<Render>), String> {
     let plan = parsed.get_mut("plan").map(Value::take).filter(|v| v.is_object()).ok_or("plan: the answer has no plan")?;
     // `render` is null for a site with no theme; absent is a malformed answer.
-    let render = match parsed.get("render") {
+    let mut render = match parsed.get_mut("render").map(Value::take) {
         Some(Value::Null) => None,
         Some(value) => Some(Render::from_json(value)?),
         None => return Err("plan: the answer has no render".into()),
     };
+    // The api sends the parts the render shares with the plan once, in the plan (`StorefrontDocumentPlanning.PLAN_COPIES`).
+    if let Some(request) = render.as_mut().and_then(|r| r.request.as_object_mut()) {
+        for (field, plan_field) in PLAN_COPIES {
+            if !request.contains_key(field) {
+                if let Some(value) = plan.get(plan_field) {
+                    request.insert(field.to_string(), value.clone());
+                }
+            }
+        }
+    }
     Ok((plan, render))
 }
 
@@ -299,6 +318,16 @@ mod tests {
         no_host.insert("cookie", "a=b".parse().unwrap());
         assert!(client.fetch("/", &no_host, Encoding::Identity).await.unwrap_err().contains("no host"));
         assert!(PlanClient::new(Path::new("/nonexistent/plan.sock")).fetch("/", &visitor(), Encoding::Identity).await.unwrap_err().contains("unreachable"));
+    }
+
+    #[test]
+    fn a_render_request_takes_back_what_the_plan_carries_for_it() {
+        let body = br#"{"plan":{"translations":{"a":"b"},"frontend":{"c":1}},"render":{"request":{"config":{"own":true}},"renderer":"native","timeoutMs":1,"generation":{"token":"0123456789ab","signature":"s","themeSlug":"shop"}}}"#;
+        let (plan, render) = parse_plan(body).unwrap();
+        let request = render.unwrap().request;
+        assert_eq!(request["serverTranslations"], serde_json::json!({"a": "b"}), "sent once, in the plan");
+        assert_eq!(request["config"], serde_json::json!({"own": true}), "a part of its own stays its own");
+        assert_eq!(plan["translations"], serde_json::json!({"a": "b"}));
     }
 
     #[test]
