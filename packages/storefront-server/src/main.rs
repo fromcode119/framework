@@ -111,7 +111,7 @@ impl Front {
             return Ok(self.with_rules(response, &path));
         }
         if let Some(api) = self.api.as_ref().filter(|_| api_proxy::is_api_path(&path)) {
-            return Ok(self.with_rules(api.forward(request).await, &path));
+            return Ok(self.with_rules(api.forward(request, peer).await, &path));
         }
         #[cfg(target_os = "linux")]
         if let Some(native) = self.native.as_ref().filter(|_| native_page::is_api_answered(&path) && matches!(*request.method(), hyper::Method::GET | hyper::Method::HEAD)) {

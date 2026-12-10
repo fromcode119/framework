@@ -51,7 +51,10 @@ impl ApiProxy {
         Ok(ApiProxy { authority, client: Client::builder(TokioExecutor::new()).build(HttpConnector::new()) })
     }
 
-    pub async fn forward(&self, request: Request<Incoming>) -> Response<Body> {
+    /// `peer` is the address the request came from; it is appended to the proxy chain (`x-forwarded-for`) as any proxy
+    /// appends it, so the api, which trusts only private hops, resolves the visitor as it would behind the storefront and
+    /// a chain the visitor wrote itself never names the address the api counts them by.
+    pub async fn forward(&self, request: Request<Incoming>, peer: Option<std::net::IpAddr>) -> Response<Body> {
         let (mut parts, body) = request.into_parts();
         let target: Uri = match format!("http://{}{}", self.authority, parts.uri.path_and_query().map(|p| p.as_str()).unwrap_or("/")).parse() {
             Ok(uri) => uri,
@@ -65,6 +68,12 @@ impl ApiProxy {
             parts.headers.remove(name);
         }
         parts.headers.remove(HOST);
+        parts.headers.remove("x-real-ip");
+        let chain: Vec<String> = parts.headers.get_all("x-forwarded-for").iter().filter_map(|v| v.to_str().ok()).map(str::to_string).chain(peer.map(|p| p.to_canonical().to_string())).collect();
+        parts.headers.remove("x-forwarded-for");
+        if let Some(chain) = (!chain.is_empty()).then(|| HeaderValue::from_str(&chain.join(", ")).ok()).flatten() {
+            parts.headers.insert(HeaderName::from_static("x-forwarded-for"), chain);
+        }
         if let Some(host) = public_host {
             parts.headers.insert(HeaderName::from_static("x-forwarded-host"), host);
         }
@@ -149,12 +158,12 @@ mod tests {
         let address = listener.local_addr().unwrap();
         tokio::spawn(async move {
             loop {
-                let (stream, _) = listener.accept().await.unwrap();
+                let (stream, peer) = listener.accept().await.unwrap();
                 let proxy = proxy.clone();
                 tokio::spawn(async move {
                     let service = service_fn(move |request| {
                         let proxy = proxy.clone();
-                        async move { Ok::<_, std::convert::Infallible>(proxy.forward(request).await) }
+                        async move { Ok::<_, std::convert::Infallible>(proxy.forward(request, Some(peer.ip())).await) }
                     });
                     let _ = http1::Builder::new().serve_connection(TokioIo::new(stream), service).await;
                 });
@@ -188,6 +197,18 @@ mod tests {
         let redirect = send(&front, Request::builder().uri("/api/go").header("host", "shop.example").header("x-forwarded-host", "public.example, edge.internal").body(http_body_util::Full::new(Bytes::new())).unwrap()).await;
         assert_eq!((redirect.status().as_u16(), redirect.headers()["location"].to_str().unwrap()), (302, "/elsewhere"), "a redirect is the browser's to follow");
         assert_eq!(seen.lock().unwrap()[1].2["x-forwarded-host"], "public.example");
+        assert_eq!(seen.lock().unwrap()[0].2["x-forwarded-for"], "127.0.0.1", "no chain came in: the peer alone");
+    }
+
+    #[tokio::test]
+    async fn a_chain_the_visitor_wrote_ends_with_the_address_it_came_from_and_its_own_real_ip_is_dropped() {
+        let (url, seen) = api().await;
+        let front = front(ApiProxy::at_plan_api(&url).unwrap()).await;
+        let request = Request::builder().uri("/api/x").header("host", "shop.example").header("x-forwarded-for", "203.0.113.9").header("x-real-ip", "198.51.100.1").body(http_body_util::Full::new(Bytes::new())).unwrap();
+        send(&front, request).await;
+        let headers = seen.lock().unwrap()[0].2.clone();
+        assert_eq!(headers["x-forwarded-for"], "203.0.113.9, 127.0.0.1");
+        assert!(headers.get("x-real-ip").is_none());
     }
 
     #[tokio::test]
