@@ -1,0 +1,248 @@
+//! Asks the api for a page's plan (`POST /internal/document-plan`), before the storefront backend is asked: the api
+//! plans a document in its own process, so a page the api can plan costs the backend nothing.
+//!
+//! The api answers a document with 200 and `x-fc-document-plan` (`1` for a plan, `key` for a cache key), the headers
+//! the document leaves with in the body; and 204 for anything that is not a document to draw (a redirect, the holding
+//! page, a page of its own). Neither 204 nor a failure is an answer for the visitor: the caller then asks the backend,
+//! which answers as it always has.
+//!
+//! Where the api is and how it is authenticated is given by the launcher (`planApi`); nothing here names a path.
+
+use crate::compression::Encoding;
+use crate::plan::{parse_plan, Planned, FORWARDED};
+use bytes::Bytes;
+use http_body_util::{BodyExt, Full};
+use hyper::header::{HeaderMap, HeaderName, HeaderValue, HOST};
+use hyper::{Request, StatusCode};
+use hyper_util::rt::TokioIo;
+use serde_json::{Map, Value};
+use std::net::IpAddr;
+use std::time::Duration;
+use tokio::net::TcpStream;
+
+/// How long a plan may take before the backend is asked instead.
+const TIMEOUT: Duration = Duration::from_secs(10);
+
+pub struct ApiPlans {
+    /// `host:port` the api listens on.
+    authority: String,
+    /// The endpoint's path on it.
+    path: String,
+    /// What authenticates this caller (the internal secret header), as the launcher gave it.
+    headers: Vec<(HeaderName, HeaderValue)>,
+}
+
+impl ApiPlans {
+    /// `url` is the endpoint (`http://host:port/path`); `headers` are sent with every call. Only plain http: the api is
+    /// on the private network beside this process.
+    pub fn new(url: &str, headers: &Map<String, Value>) -> Result<ApiPlans, String> {
+        let rest = url.strip_prefix("http://").ok_or_else(|| format!("plan api: {url} is not an http:// address"))?;
+        let (authority, path) = rest.split_at(rest.find('/').ok_or_else(|| format!("plan api: {url} names no path"))?);
+        if authority.is_empty() {
+            return Err(format!("plan api: {url} names no host"));
+        }
+        let authority = if authority.contains(':') { authority.to_string() } else { format!("{authority}:80") };
+        let mut sent = Vec::new();
+        for (name, value) in headers {
+            let value = value.as_str().ok_or_else(|| format!("plan api: header {name} is not text"))?;
+            sent.push((HeaderName::from_bytes(name.as_bytes()).map_err(|e| e.to_string())?, HeaderValue::from_str(value).map_err(|e| e.to_string())?));
+        }
+        Ok(ApiPlans { authority, path: path.to_string(), headers: sent })
+    }
+
+    /// The key the document is kept under (None: never from a cache) and the headers it leaves with; `Ok(None)` when
+    /// the api declines the address.
+    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<Option<(Option<String>, HeaderMap)>, String> {
+        let Some(body) = self.ask("key", visitor_path, visitor, peer, encoding).await? else { return Ok(None) };
+        let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
+        let key = match parsed.get("cacheKey") {
+            Some(Value::Null) => None,
+            Some(Value::String(key)) => Some(key.clone()),
+            _ => return Err("plan api: the answer has no cacheKey".into()),
+        };
+        Ok(Some((key, document_headers(&parsed)?)))
+    }
+
+    /// The page's plan, as `Planned::Document`; `Ok(None)` when the api declines the address.
+    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<Option<Planned>, String> {
+        let Some(body) = self.ask("plan", visitor_path, visitor, peer, encoding).await? else { return Ok(None) };
+        let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
+        let headers = document_headers(&parsed)?;
+        let (plan, render) = parse_plan(&body)?;
+        Ok(Some(Planned::Document { plan, render, headers }))
+    }
+
+    /// One call: the body if the api answered a document of `kind`, None if it declined, an error otherwise.
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<Option<Bytes>, String> {
+        if !visitor.contains_key(HOST) {
+            return Err("plan api: the request names no host, so no site".into());
+        }
+        let body = serde_json::to_vec(&serde_json::json!({ "kind": kind, "path": visitor_path, "headers": forwarded(visitor, peer, encoding) })).map_err(|e| e.to_string())?;
+        let mut request = Request::builder().method("POST").uri(&self.path).header(HOST, &self.authority).header("content-type", "application/json");
+        for (name, value) in &self.headers {
+            request = request.header(name, value);
+        }
+        let request = request.body(Full::new(Bytes::from(body))).map_err(|e| e.to_string())?;
+        let exchange = async {
+            let stream = TcpStream::connect(&self.authority).await.map_err(|e| format!("plan api: {} unreachable: {e}", self.authority))?;
+            let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(|e| format!("plan api: {e}"))?;
+            tokio::spawn(connection);
+            let answer = sender.send_request(request).await.map_err(|e| format!("plan api: {e}"))?;
+            let (head, incoming) = answer.into_parts();
+            let bytes = incoming.collect().await.map_err(|e| format!("plan api: answer cut off: {e}"))?.to_bytes();
+            Ok::<_, String>((head, bytes))
+        };
+        let (head, bytes) = tokio::time::timeout(TIMEOUT, exchange).await.map_err(|_| format!("plan api: no answer in {} ms", TIMEOUT.as_millis()))??;
+        let marked = head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok());
+        let wanted = if kind == "key" { "key" } else { "1" };
+        match head.status {
+            StatusCode::NO_CONTENT => Ok(None),
+            StatusCode::OK if marked == Some(wanted) => Ok(Some(bytes)),
+            status => Err(format!("plan api: answered {status}")),
+        }
+    }
+}
+
+/// The visitor's request as the api is to read it: the headers that decide the site and the visitor, the encoding
+/// negotiated here, and the proxy chain with this hop's peer appended, as any proxy appends it.
+fn forwarded(visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Map<String, Value> {
+    let mut headers = Map::new();
+    for name in FORWARDED {
+        if let Some(value) = visitor.get(name).and_then(|v| v.to_str().ok()) {
+            headers.insert(name.to_string(), Value::String(value.to_string()));
+        }
+    }
+    headers.insert("accept-encoding".into(), Value::String(encoding.canonical().to_string()));
+    let chain: Vec<String> = visitor.get_all("x-forwarded-for").iter().filter_map(|v| v.to_str().ok()).map(str::to_string).chain(peer.map(|p| p.to_canonical().to_string())).collect();
+    if !chain.is_empty() {
+        headers.insert("x-forwarded-for".into(), Value::String(chain.join(", ")));
+    }
+    headers
+}
+
+/// The `headers` object of an answer, as headers; a name or value that is not a header is an error.
+fn document_headers(parsed: &Value) -> Result<HeaderMap, String> {
+    let object = parsed.get("headers").and_then(Value::as_object).ok_or("plan api: the answer has no headers")?;
+    let mut headers = HeaderMap::new();
+    for (name, value) in object {
+        let value = value.as_str().ok_or_else(|| format!("plan api: header {name} is not text"))?;
+        headers.insert(HeaderName::from_bytes(name.as_bytes()).map_err(|e| e.to_string())?, HeaderValue::from_str(value).map_err(|e| e.to_string())?);
+    }
+    Ok(headers)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use hyper::server::conn::http1;
+    use hyper::service::service_fn;
+    use hyper::Response;
+    use std::sync::{Arc, Mutex};
+    use tokio::net::TcpListener;
+
+    type Seen = Arc<Mutex<Vec<(HeaderMap, Value)>>>;
+
+    /// An api that answers by the asked path: a plan, a key, a decline, a failure.
+    async fn api() -> (String, Seen) {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let seen: Seen = Arc::new(Mutex::new(Vec::new()));
+        let record = seen.clone();
+        tokio::spawn(async move {
+            loop {
+                let (stream, _) = listener.accept().await.unwrap();
+                let record = record.clone();
+                tokio::spawn(async move {
+                    let service = service_fn(move |request: Request<hyper::body::Incoming>| {
+                        let record = record.clone();
+                        async move {
+                            let headers = request.headers().clone();
+                            let body: Value = serde_json::from_slice(&request.into_body().collect().await.unwrap().to_bytes()).unwrap();
+                            record.lock().unwrap().push((headers, body.clone()));
+                            let answer = |status: u16, mark: &str, text: &str| Response::builder().status(status).header("x-fc-document-plan", mark).header("set-cookie", "fc_csrf=x").body(Full::new(Bytes::from(text.to_string()))).unwrap();
+                            let response = match (body["kind"].as_str().unwrap(), body["path"].as_str().unwrap()) {
+                                ("key", "/") => answer(200, "key", r#"{"cacheKey":"k1","headers":{"content-security-policy":"default-src 'self'"}}"#),
+                                ("key", "/personal") => answer(200, "key", r#"{"cacheKey":null,"headers":{}}"#),
+                                ("plan", "/") => answer(200, "1", r#"{"plan":{"status":200},"render":null,"headers":{"content-security-policy":"default-src 'self'"}}"#),
+                                ("plan", "/wrong-mark") => answer(200, "key", r#"{"cacheKey":"k"}"#),
+                                ("plan", "/broken") => answer(200, "1", r#"{"plan":{"status":200},"render":null}"#),
+                                (_, "/fails") => answer(500, "", "{}"),
+                                _ => Response::builder().status(204).body(Full::new(Bytes::new())).unwrap(),
+                            };
+                            Ok::<_, std::convert::Infallible>(response)
+                        }
+                    });
+                    let _ = http1::Builder::new().serve_connection(TokioIo::new(stream), service).await;
+                });
+            }
+        });
+        (format!("http://{address}/api/internal/document-plan"), seen)
+    }
+
+    fn plans(url: &str) -> ApiPlans {
+        let mut auth = Map::new();
+        auth.insert("x-test-secret".into(), Value::String("s3cret".into()));
+        ApiPlans::new(url, &auth).unwrap()
+    }
+
+    fn visitor() -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        headers.insert("host", "shop.example".parse().unwrap());
+        headers.insert("cookie", "a=b".parse().unwrap());
+        headers.insert("referer", "https://elsewhere.example/".parse().unwrap());
+        headers.insert("x-forwarded-for", "203.0.113.9".parse().unwrap());
+        headers.insert("accept-encoding", "br, gzip".parse().unwrap());
+        headers
+    }
+
+    #[tokio::test]
+    async fn a_document_comes_back_with_the_headers_from_the_body_and_never_the_api_s_own() {
+        let (url, seen) = api().await;
+        let client = plans(&url);
+        let peer: Option<IpAddr> = Some("172.18.0.5".parse().unwrap());
+        let (key, headers) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap().unwrap();
+        assert_eq!(key.as_deref(), Some("k1"));
+        assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
+        assert!(headers.get("set-cookie").is_none(), "the api's own cookie is never the page's");
+        match client.fetch("/", &visitor(), peer, Encoding::Gzip).await.unwrap().unwrap() {
+            Planned::Document { plan, render, headers } => {
+                assert_eq!(plan["status"], 200);
+                assert!(render.is_none());
+                assert_eq!(headers.len(), 1);
+            }
+            other => panic!("{other:?}"),
+        }
+        let (sent, body) = seen.lock().unwrap()[0].clone();
+        assert_eq!(sent.get("x-test-secret").unwrap(), "s3cret");
+        assert_eq!(body["kind"], "key");
+        assert_eq!(body["headers"]["host"], "shop.example");
+        assert_eq!(body["headers"]["cookie"], "a=b");
+        assert_eq!(body["headers"]["accept-encoding"], "gzip", "the negotiated encoding, not the visitor's header");
+        assert_eq!(body["headers"]["x-forwarded-for"], "203.0.113.9, 172.18.0.5", "the chain, with this hop's peer");
+        assert!(body["headers"].get("referer").is_none(), "only what decides the site and the visitor");
+        assert_eq!(client.cache_key("/personal", &visitor(), None, Encoding::Identity).await.unwrap().unwrap().0, None);
+    }
+
+    #[tokio::test]
+    async fn a_decline_is_none_and_anything_else_is_an_error() {
+        let (url, _) = api().await;
+        let client = plans(&url);
+        assert!(client.cache_key("/old", &visitor(), None, Encoding::Identity).await.unwrap().is_none());
+        assert!(client.fetch("/old", &visitor(), None, Encoding::Identity).await.unwrap().is_none());
+        assert!(client.fetch("/fails", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("500"));
+        assert!(client.fetch("/wrong-mark", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("200"));
+        assert!(client.fetch("/broken", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("no headers"));
+        let mut no_host = visitor();
+        no_host.remove("host");
+        assert!(client.fetch("/", &no_host, None, Encoding::Identity).await.unwrap_err().contains("no host"));
+        assert!(plans("http://127.0.0.1:9/x").fetch("/", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("unreachable"));
+    }
+
+    #[test]
+    fn only_a_plain_http_address_with_a_path_is_taken() {
+        assert!(ApiPlans::new("https://api:3000/x", &Map::new()).is_err());
+        assert!(ApiPlans::new("http://api:3000", &Map::new()).is_err());
+        let plans = ApiPlans::new("http://api/x/y", &Map::new()).unwrap();
+        assert_eq!((plans.authority.as_str(), plans.path.as_str()), ("api:80", "/x/y"));
+    }
+}

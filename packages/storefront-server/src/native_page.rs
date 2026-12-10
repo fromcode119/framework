@@ -6,6 +6,7 @@
 //! generation with no translated program or with parts the renderer cannot run, a site not set to the native renderer,
 //! and any failure of the program guest.
 
+use crate::api_plan::ApiPlans;
 use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
@@ -15,6 +16,7 @@ use crate::{full, Body};
 use hyper::header::{HeaderMap, HeaderName, HeaderValue};
 use bytes::Bytes;
 use hyper::{Response, StatusCode};
+use std::net::IpAddr;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -45,6 +47,8 @@ mod tests {
 }
 
 pub struct Native {
+    /// Asked first when the launcher named it; the backend (`plan`) plans what it declines or fails to answer.
+    pub api: Option<ApiPlans>,
     pub plan: PlanClient,
     pub programs: Arc<Programs>,
     pub cache: DocumentCache,
@@ -53,29 +57,45 @@ pub struct Native {
 }
 
 impl Native {
-    pub async fn page(&self, path_and_query: &str, visitor: &HeaderMap) -> Option<Response<Body>> {
+    /// `peer` is the address this request came from, appended to the proxy chain the api resolves the visitor from.
+    pub async fn page(&self, path_and_query: &str, visitor: &HeaderMap, peer: Option<IpAddr>) -> Option<Response<Body>> {
         // Negotiated once, here. A header that is not text is no header: identity.
         let accept = visitor.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
         let encoding = Encoding::negotiate(accept);
-        // What the backend says about this request first, which is cheap: whether a cache may serve it and the site's
-        // security headers. Anything else it answers is the backend's to give.
-        let (key, site_headers) = match self.plan.cache_key(path_and_query, visitor, encoding).await {
-            Ok(Some(keyed)) => keyed,
-            Ok(None) => return None,
-            Err(error) => {
-                eprintln!("[storefront-server] native page skipped: {error}");
-                return None;
-            }
+        // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
+        // headers. The api is asked first; what it declines or cannot answer, the backend is asked, and anything else
+        // the backend answers is the backend's to give.
+        let api = match &self.api {
+            Some(api) => api_answer(api.cache_key(path_and_query, visitor, peer, encoding).await).map(|keyed| (api, keyed)),
+            None => None,
+        };
+        let (key, site_headers) = match &api {
+            Some((_, keyed)) => keyed.clone(),
+            None => match self.plan.cache_key(path_and_query, visitor, encoding).await {
+                Ok(Some(keyed)) => keyed,
+                Ok(None) => return None,
+                Err(error) => {
+                    eprintln!("[storefront-server] native page skipped: {error}");
+                    return None;
+                }
+            },
         };
         if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
             return answer(stored.status, stored.body, stored.encoding, &site_headers, "hit");
         }
-        let planned = match self.plan.fetch(path_and_query, visitor, encoding).await {
-            Ok(planned) => planned,
-            Err(error) => {
-                eprintln!("[storefront-server] native page skipped: {error}");
-                return None;
-            }
+        let from_api = match &api {
+            Some((api, _)) => api_answer(api.fetch(path_and_query, visitor, peer, encoding).await),
+            None => None,
+        };
+        let planned = match from_api {
+            Some(planned) => planned,
+            None => match self.plan.fetch(path_and_query, visitor, encoding).await {
+                Ok(planned) => planned,
+                Err(error) => {
+                    eprintln!("[storefront-server] native page skipped: {error}");
+                    return None;
+                }
+            },
         };
         let Planned::Document { mut plan, render, headers } = planned else { return None };
         match &self.assets {
@@ -116,6 +136,17 @@ impl Native {
             self.cache.put(key, Stored { status, encoding, body: body.clone() });
         }
         answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" })
+    }
+}
+
+/// The api's answer if it gave one; None (the backend is asked) when it declined or failed, the failure said in the log.
+fn api_answer<T>(answer: Result<Option<T>, String>) -> Option<T> {
+    match answer {
+        Ok(answer) => answer,
+        Err(error) => {
+            eprintln!("[storefront-server] the api did not plan this page, the backend does: {error}");
+            None
+        }
     }
 }
 

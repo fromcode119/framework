@@ -1,8 +1,7 @@
-import { DocumentResponseHeaders, FrontendConfigCache, RequestScope, StorefrontDocumentRequest } from '@fromcode119/document-plan';
+import { DocumentCacheKey, DocumentResponseHeaders, FrontendConfigCache, RequestScope, StorefrontDocumentRequest } from '@fromcode119/document-plan';
 import { NextRequest } from 'next/server';
 import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-renderer';
 import { StorefrontDocumentCache } from '@/lib/document/storefront-document-cache';
-import { DocumentCompression } from '@/lib/document/document-compression';
 import { CookieConstants } from '@fromcode119/core/client';
 import { NextDocumentSignals } from '@/lib/next-document-signals';
 
@@ -22,7 +21,7 @@ export class StorefrontDocumentRoute {
     // payload share one fetch instead of each making its own round trip to the api.
     // A request with nothing personal on it may also share the site-wide payloads kept across requests
     // at the site's current revision (SiteRevisionMemo) — with or without a query string.
-    const anonymous = StorefrontDocumentCache.impersonal(request.method, request.cookies.getAll().map((cookie) => cookie.name));
+    const anonymous = DocumentCacheKey.impersonal(request.method, request.cookies.getAll().map((cookie) => cookie.name));
     const shareKey = anonymous ? StorefrontDocumentRequest.originOf(request.headers, request.nextUrl).toLowerCase() : '';
     return RequestScope.run(async () => {
       const host = String(request.headers.get('x-forwarded-host') || request.headers.get('host') || '');
@@ -58,14 +57,14 @@ export class StorefrontDocumentRoute {
 
   /** The key this request's document is cached under, or null when it must not be served from the cache. */
   private static async keyFor(request: NextRequest, documentRequest: StorefrontDocumentRequest, origin: string): Promise<string | null> {
-    if (!StorefrontDocumentCache.cacheable(request.method, request.cookies.getAll().map((cookie) => cookie.name), request.nextUrl.searchParams)) return null;
+    if (!DocumentCacheKey.cacheable(request.method, request.cookies.getAll().map((cookie) => cookie.name), request.nextUrl.searchParams)) return null;
     // The same `/system/frontend` payload the render reads (request-scoped cache), so a miss fetches it once.
-    return StorefrontDocumentCache.key({
+    return DocumentCacheKey.key({
       origin,
       pathname: documentRequest.pathname,
       searchParams: request.nextUrl.searchParams,
       locale: String(request.cookies.get(CookieConstants.LOCALE)?.value || ''),
-      encoding: DocumentCompression.negotiate(documentRequest.acceptEncoding),
+      encoding: DocumentCacheKey.encoding(documentRequest.acceptEncoding),
       frontend: await FrontendConfigCache.read(),
     });
   }

@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { CookieConstants } from '@fromcode119/core/client';
 import {
-  DocumentNotFound, DocumentPlanAnswer, DocumentRedirect, DocumentResponseHeaders, DocumentRoute, ForwardedVisitor, HttpApiTransport,
+  DocumentCacheKey, DocumentNotFound, FrontendConfigCache, DocumentPlanAnswer, DocumentRedirect, DocumentResponseHeaders, DocumentRoute, ForwardedVisitor, HttpApiTransport,
   IDocumentCopy, IDocumentPlan, ProxyDecision, RequestScope, ServerApiHost, StorefrontDocumentPlanning, StorefrontDocumentProxyRules, StorefrontDocumentRouting,
 } from '../src';
 
@@ -59,6 +60,20 @@ describe('StorefrontDocumentPlanning', () => {
     expect(await StorefrontDocumentPlanning.plan(visitor('/x'), copy)).toBeNull();
     routed.mockRejectedValueOnce(new Error('api down'));
     await expect(StorefrontDocumentPlanning.plan(visitor('/x'), copy)).rejects.toThrow('api down');
+  });
+
+  it('keys a document without resolving it, and keys nothing personal', async () => {
+    vi.spyOn(StorefrontDocumentProxyRules, 'decide').mockResolvedValue(ProxyDecision.rewrite('/fc-document/shop', "default-src 'self'"));
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({ 'x-frame-options': 'DENY' });
+    vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue({ contentRevision: 'r1' });
+    const routed = vi.spyOn(StorefrontDocumentRouting, 'decide');
+    const keyed = await StorefrontDocumentPlanning.key(visitor('/shop?lang=bg', { host: 'shop.test', 'accept-encoding': 'gzip', cookie: 'fc_locale=bg' }));
+    expect(keyed?.headers).toEqual({ 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'self'" });
+    expect(keyed?.cacheKey).toBe(DocumentCacheKey.key({ origin: 'http://shop.test', pathname: '/shop', searchParams: new URLSearchParams('lang=bg'), locale: 'bg', encoding: 'gzip', frontend: { contentRevision: 'r1' } }));
+    expect((await StorefrontDocumentPlanning.key(visitor('/shop?utm_source=x')))?.cacheKey).toBeNull();
+    expect((await StorefrontDocumentPlanning.key(visitor('/shop', { host: 'shop.test', cookie: `${CookieConstants.SITE_PREVIEW}=t` })))?.cacheKey).toBeNull();
+    expect(await StorefrontDocumentPlanning.key(visitor('/shop/'))).toBeNull();
+    expect(routed).not.toHaveBeenCalled();
   });
 
   it('takes only a path, and only text headers', () => {

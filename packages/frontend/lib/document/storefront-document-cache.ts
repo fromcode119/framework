@@ -1,5 +1,3 @@
-import { PayloadFingerprint } from '@fromcode119/document-plan';
-import { CookieConstants } from '@fromcode119/core/client';
 import { IStoredDocument } from '@/lib/interfaces/stored-document.interface';
 
 /**
@@ -37,42 +35,9 @@ export class StorefrontDocumentCache {
 
   private static readonly MAX_BYTES = 12 * 1024 * 1024;
 
-  /** Query parameters that only choose the language, which the key already carries. */
-  private static readonly NEUTRAL_PARAMS = new Set(['locale', 'lang']);
-
   private static readonly entries = new Map<string, IStoredDocument>();
 
   private static bytes = 0;
-
-  /** A request whose document may be read from, and written to, the cache. */
-  static cacheable(method: string, cookieNames: Iterable<string>, searchParams: URLSearchParams): boolean {
-    if (!StorefrontDocumentCache.impersonal(method, cookieNames)) return false;
-    for (const key of searchParams.keys()) if (!StorefrontDocumentCache.NEUTRAL_PARAMS.has(key)) return false;
-    return true;
-  }
-
-  /**
-   * A request whose server fetches carry nothing personal: no session or preview cookie. Its WHOLE
-   * document may still depend on its query (above), but the site-wide payloads the render reads
-   * (dictionary, menus, head data, a resolve) are keyed by their own arguments and never by the query,
-   * so they may be shared (SiteRevisionMemo). Tying that to the document rule made every `?fbclid=` or
-   * `?utm_` visit fetch all of them again.
-   */
-  static impersonal(method: string, cookieNames: Iterable<string>): boolean {
-    if (method !== 'GET' && method !== 'HEAD') return false;
-    const personal = new Set<string>([...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW]);
-    for (const name of cookieNames) if (personal.has(name)) return false;
-    return true;
-  }
-
-  /** The key for one URL, as one site, in one language and encoding, at one revision. */
-  static key(args: { origin: string; pathname: string; searchParams: URLSearchParams; locale: string; encoding: string; frontend: Record<string, unknown> | null }): string | null {
-    const revision = String(args.frontend?.contentRevision ?? '');
-    if (!revision) return null;
-    const fingerprint = PayloadFingerprint.of(args.frontend as Record<string, unknown>);
-    const query = [...args.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join('&');
-    return [args.origin.toLowerCase(), args.pathname, query, args.locale, args.encoding, revision, fingerprint].join('|');
-  }
 
   static read(key: string): Response | null {
     const stored = StorefrontDocumentCache.entries.get(key);

@@ -50,6 +50,11 @@ export class ForwardedVisitor {
     return this.cookies.find((cookie) => cookie.name === name)?.value ?? null;
   }
 
+  /** The names of the cookies the visitor sent, in order. */
+  cookieNames(): string[] {
+    return this.cookies.map((cookie) => cookie.name);
+  }
+
   /** The request as the storefront's proxy rules read it: a page view, GET. */
   proxyRequest(): IProxyRequest {
     return { method: 'GET', pathname: this.url.pathname, search: this.url.search, header: (name) => this.header(name), cookie: (name) => this.cookie(name) };

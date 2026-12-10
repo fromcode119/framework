@@ -10,7 +10,9 @@ import { ForwardedVisitor, InProcessApiTransport, IRequestContext, LocalePackCop
  * (`{ path, headers }`). The api answers its own calls in process (`InProcessApiTransport` over this application),
  * so a plan costs no round trip over the network.
  *
- * Answers 200 with `{ plan, render, headers }` and `x-fc-document-plan: 1` when the address is a document to draw;
+ * Answers 200 with `{ plan, render, headers }` and `x-fc-document-plan: 1` when the address is a document to draw.
+ * Asked with `kind: 'key'`, it answers only what a cached copy takes, `{ cacheKey, headers }` with
+ * `x-fc-document-plan: key`, which resolves nothing (`StorefrontDocumentPlanning.key`). Either answers
  * 204 for anything else (a redirect, the holding page, a page of its own, a miss), which the storefront then answers
  * itself. The headers the document is to leave with travel in the BODY: this response's own headers are the api's
  * (its cookies, its CORS, its `noindex`), and none of them belongs on a page. Secret-only: a plan carries what was
@@ -48,6 +50,16 @@ export class DocumentPlanRouter {
       return;
     }
     try {
+      if (req.body?.kind === 'key') {
+        const keyed = await StorefrontDocumentPlanning.key(visitor);
+        if (!keyed) {
+          res.status(204).end();
+          return;
+        }
+        res.setHeader('X-Fc-Document-Plan', 'key');
+        res.type('application/json').send(JSON.stringify(keyed));
+        return;
+      }
       const planned = await StorefrontDocumentPlanning.plan(visitor, this.storefrontCopy());
       if (!planned) {
         res.status(204).end();

@@ -65,9 +65,10 @@ export class AppLauncherMain {
     const servers = await PublicServerHandover.capture(() => AppLauncherMain.startFrontend(warmUp, dir, nextStart, planSocket));
     const next = PublicServerHandover.listeningOn(servers, privatePort);
     if (!next) throw new Error(`The frontend did not start on its private port ${privatePort}.`);
-    await new FrontendWarmup(ApplicationUrlUtils.getServerApiBaseUrlCandidates()[0] || '', privatePort).run();
+    const apiBase = ApplicationUrlUtils.getServerApiBaseUrlCandidates()[0] || '';
+    await new FrontendWarmup(apiBase, privatePort).run();
     if (nativeFront && planSocket) {
-      nativeFront.open(`${hostname}:${port}`, `127.0.0.1:${privatePort}`, planSocket);
+      nativeFront.open(`${hostname}:${port}`, `127.0.0.1:${privatePort}`, planSocket, StorefrontFrontProcess.planApi(apiBase));
       console.log(`[app-launcher] frontend takes visitors on ${hostname}:${port} through the storefront front`);
       return;
     }

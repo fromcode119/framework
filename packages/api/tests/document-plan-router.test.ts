@@ -52,6 +52,16 @@ describe('DocumentPlanRouter', () => {
     expect(planned.mock.calls.map(([visitor]) => (visitor as ForwardedVisitor).context().address?.())).toEqual(['203.0.113.9', '127.0.0.1']);
   });
 
+  it('answers the cache key alone when asked for the key', async () => {
+    const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan');
+    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'key').mockResolvedValueOnce({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } }).mockResolvedValueOnce(null);
+    const response = await post({ kind: 'key', path: '/shop', headers: { host: 'shop.test' } });
+    expect([response.status, response.headers.get('x-fc-document-plan'), response.headers.get('x-frame-options')]).toEqual([200, 'key', null]);
+    expect(await response.json()).toEqual({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } });
+    expect((await post({ kind: 'key', path: '/old', headers: { host: 'shop.test' } })).status).toBe(204);
+    expect([keyed.mock.calls.length, planned.mock.calls.length]).toEqual([2, 0]);
+  });
+
   it('declines what is not a document, and refuses what is not a request', async () => {
     vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue(null);
     expect((await post({ path: '/old', headers: { host: 'shop.test' } })).status).toBe(204);

@@ -80,7 +80,7 @@ impl Render {
 /// The request headers that decide which site and which visitor a plan is for, and whether the request is a person
 /// opening a page (the circle's shared sign-in asks that of `sec-fetch-*`, `purpose` and the user agent). Nothing else
 /// is forwarded.
-const FORWARDED: [&str; 10] = [
+pub const FORWARDED: [&str; 10] = [
     "host", "x-forwarded-host", "x-forwarded-proto", "cookie", "accept-language",
     "sec-fetch-mode", "sec-fetch-dest", "sec-purpose", "purpose", "user-agent",
 ];
@@ -110,14 +110,7 @@ impl PlanClient {
         if !is_plan {
             return Ok(Planned::Answer { status: head.status, headers: head.headers, body });
         }
-        let mut parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan: not JSON: {e}"))?;
-        let plan = parsed.get_mut("plan").map(Value::take).filter(|v| v.is_object()).ok_or("plan: the answer has no plan")?;
-        // `render` is null for a site with no theme; absent is a malformed answer.
-        let render = match parsed.get("render") {
-            Some(Value::Null) => None,
-            Some(value) => Some(Render::from_json(value)?),
-            None => return Err("plan: the answer has no render".into()),
-        };
+        let (plan, render) = parse_plan(&body)?;
         Ok(Planned::Document { plan, render, headers: head.headers })
     }
 
@@ -157,6 +150,19 @@ impl PlanClient {
         let body = body.collect().await.map_err(|e| format!("plan: backend answer cut off: {e}"))?.to_bytes();
         Ok((head, body))
     }
+}
+
+/// A plan answer's `plan` and `render`, from whichever side planned it; anything malformed is an error, never a guess.
+pub fn parse_plan(body: &[u8]) -> Result<(Value, Option<Render>), String> {
+    let mut parsed: Value = serde_json::from_slice(body).map_err(|e| format!("plan: not JSON: {e}"))?;
+    let plan = parsed.get_mut("plan").map(Value::take).filter(|v| v.is_object()).ok_or("plan: the answer has no plan")?;
+    // `render` is null for a site with no theme; absent is a malformed answer.
+    let render = match parsed.get("render") {
+        Some(Value::Null) => None,
+        Some(value) => Some(Render::from_json(value)?),
+        None => return Err("plan: the answer has no render".into()),
+    };
+    Ok((plan, render))
 }
 
 /// The status the document is to be answered with: the plan's own (200 when it names none).
