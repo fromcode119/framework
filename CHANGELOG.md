@@ -6,10 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.787] - 2026-12-10
+
+### Fixed
+
+- **core**: a plugin update no longer kills the new process with the old one ([#1987](https://github.com/fromcode119/framework/pull/1987))
+
 ## [0.2.786] - 2026-12-10
 
 ### Fixed
 
+- **storefront**: stop the render host of a generation no site is drawn by ([#1985](https://github.com/fromcode119/framework/pull/1985))
 - **core**: updating an extension no longer kills its new process ([#1986](https://github.com/fromcode119/framework/pull/1986))
 
 ## [0.2.785] - 2026-12-10
