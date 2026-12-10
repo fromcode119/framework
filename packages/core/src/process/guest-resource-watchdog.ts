@@ -117,7 +117,7 @@ export class GuestResourceWatchdog {
   }
 
   /** Every live process running as `uid`. */
-  static pidsOf(uid: number): number[] {
+  static pidsOf(uid: number, outsideTreesOf: number[] = []): number[] {
     const pids: number[] = [];
     let entries: string[] = [];
     try { entries = fs.readdirSync('/proc'); } catch { return pids; }
@@ -126,7 +126,22 @@ export class GuestResourceWatchdog {
       const usage = GuestResourceWatchdog.readPid(Number(entry));
       if (usage && usage.uid === uid) pids.push(Number(entry));
     }
-    return pids;
+    return outsideTreesOf.length ? pids.filter((pid) => !GuestResourceWatchdog.descendsFrom(pid, outsideTreesOf)) : pids;
+  }
+
+  /** Whether `pid` is one of `roots` or was started, however indirectly, by one of them. */
+  static descendsFrom(pid: number, roots: number[], parentOf: (pid: number) => number = GuestResourceWatchdog.parentOf): boolean {
+    for (let current = pid, steps = 0; current > 1 && steps < 64; current = parentOf(current), steps += 1) {
+      if (roots.includes(current)) return true;
+    }
+    return false;
+  }
+
+  private static parentOf(pid: number): number {
+    try {
+      const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+      return Number(stat.slice(stat.lastIndexOf(')') + 2).split(' ')[1]) || 0;
+    } catch { return 0; }
   }
 
   private static readPid(pid: number): { cpuTicks: number; rssMb: number; uid: number } | null {
