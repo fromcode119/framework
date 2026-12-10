@@ -30,6 +30,8 @@ pub struct Render {
     /// translated from. None from a backend that does not say, and then this side translates nothing.
     pub plugins: Option<Vec<String>>,
     pub timeout_ms: u64,
+    /// The heap ceiling of a Node render host for this site (`ssr_render_memory_mb`); None from a backend that does not say.
+    pub memory_mb: Option<u64>,
 }
 
 /// What a generation's translation left under the program root.
@@ -102,6 +104,7 @@ impl Render {
                 Some(_) => return Err("plan: render's plugins are not a list".into()),
             },
             timeout_ms: value.get("timeoutMs").and_then(Value::as_u64).ok_or("plan: render has no timeoutMs")?,
+            memory_mb: value.get("memoryMb").and_then(Value::as_u64).filter(|mb| *mb > 0),
         })
     }
 }
@@ -371,7 +374,7 @@ mod tests {
     #[test]
     fn a_program_is_served_only_when_its_translation_left_it_whole() {
         let root = std::env::temp_dir().join(format!("plan-program-{}", std::process::id()));
-        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: None, timeout_ms: 1 };
+        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: None, timeout_ms: 1, memory_mb: None };
         let dir = root.join("0123456789ab");
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(render.program(&root), Program::Missing);

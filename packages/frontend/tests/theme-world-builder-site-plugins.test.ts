@@ -82,7 +82,8 @@ describe('ThemeWorldBuilder — a world holds only the site\'s plugins', () => {
     const listed = ThemeWorldBuilder.pluginsWithServerBundle().filter((slug) => slug !== 'beta');
     expect(generation.serverPlugins()).toEqual(listed);
     expect(generation.serverPlugins().sort()).toEqual(['alpha', 'gamma']);
-    const plan = ThemeRenderPlan.of({ generation, settings: { timeoutMs: 5 }, config: {}, request: {} } as never);
+    const plan = ThemeRenderPlan.of({ generation, settings: { timeoutMs: 5, memoryMb: 96 }, config: {}, request: {} } as never);
+    expect(plan.memoryMb).toBe(96);
     expect(plan.generation).toEqual({ token: generation.token, signature: generation.signature, themeSlug: 'example-theme', plugins: generation.serverPlugins() });
   });
 });

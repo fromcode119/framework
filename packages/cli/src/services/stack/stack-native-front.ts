@@ -17,6 +17,8 @@ import { StackPackageMounts } from '@cli/services/stack/stack-package-mounts';
 export class StackNativeFront {
   static readonly BINARY = path.join('packages', 'frontend', 'dist-direct', 'storefront-server');
   static readonly PRELUDE = path.join('packages', 'frontend', 'dist-host', 'lyite-prelude');
+  /** The Node render host the front starts when a page needs Node, relative to the storefront app. */
+  static readonly NODE_HOST = path.join('dist-host', 'theme-render-serve.cjs');
   /** The worktree's sources the prelude is translated from, relative to `packages/`. */
   private static readonly PRELUDE_SOURCES = [
     path.join('frontend', 'lib'), path.join('frontend', 'components'), path.join('frontend', 'lyite'),
@@ -31,14 +33,21 @@ export class StackNativeFront {
     StackNativeFront.prelude(framework, image);
   }
 
-  /** The direct server bundle beside the binary: a mounted `dist-direct` hides the image's own, so it is built too. */
+  /**
+   * The direct server bundle beside the binary (a mounted `dist-direct` hides the image's own, so it is built too) and
+   * the Node render host the front starts on demand (`StackNativeFront.NODE_HOST`, mounted over the image's copy).
+   */
   private static bundle(framework: string): void {
     const frontend = path.join(framework, 'packages', 'frontend');
-    const target = path.join(frontend, 'dist-direct', 'server.cjs');
     const sources = ['direct', 'lib', 'app', 'components'].map((dir) => path.join(frontend, dir));
-    if (fs.existsSync(target) && Math.max(...sources.map((dir) => StackNativeFront.newest(dir))) <= fs.statSync(target).mtimeMs) return;
-    console.log(chalk.blue('  Building the direct server bundle (build:frontend-direct)'));
-    execFileSync('npm', ['run', 'build:frontend-direct'], { cwd: framework, stdio: ['ignore', 'inherit', 'inherit'] });
+    const newest = Math.max(...sources.map((dir) => StackNativeFront.newest(dir)), StackNativeFront.newest(path.join(framework, 'packages', 'document-plan', 'src')));
+    const built = [['dist-direct/server.cjs', 'build:frontend-direct'], [StackNativeFront.NODE_HOST, 'build:frontend-host']];
+    for (const [output, script] of built) {
+      const target = path.join(frontend, output);
+      if (fs.existsSync(target) && newest <= fs.statSync(target).mtimeMs) continue;
+      console.log(chalk.blue(`  Building ${output} (${script})`));
+      execFileSync('npm', ['run', script], { cwd: framework, stdio: ['ignore', 'inherit', 'inherit'] });
+    }
   }
 
   /**
