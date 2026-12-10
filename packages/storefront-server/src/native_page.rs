@@ -159,6 +159,7 @@ impl Native {
     /// The page with the theme's markup in it; None when no host could draw it.
     async fn themed(&self, render: Render, plan: &Value, path: &str) -> Option<String> {
         let site = render.site_id();
+        self.programs.draws(&site, &render.generation_token);
         self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
         let (native, compare) = (render.renderer == NATIVE, render.renderer == COMPARE);
         // A generation with no program is translated first (the page waits for it); one that cannot be, or has parts
