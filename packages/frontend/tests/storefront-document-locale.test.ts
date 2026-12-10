@@ -2,7 +2,7 @@ import { DynamicPageResolver, AccountRouteGuard, HomePageResolver, DocumentRende
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
-import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
+import { StorefrontDocumentRequest } from '@fromcode119/document-plan';
 
 /**
  * The document speaks the language its address names. It once read only the cookie and the site's

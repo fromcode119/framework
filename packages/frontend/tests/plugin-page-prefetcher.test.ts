@@ -1,3 +1,5 @@
+// Configures the storefront host (transport, request reader) the server api calls go through.
+import '@/lib/server-api/server-api';
 import { PageDocPrefetcher, PluginPagePrefetcher, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 

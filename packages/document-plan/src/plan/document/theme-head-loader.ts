@@ -1,3 +1,4 @@
+import { ServerApiHost } from '../../server-api/server-api-host';
 import { ThemeAssetTextCache } from './theme-asset-text-cache';
 import { ApiPathUtils, FrontendAssetVersionUrlService, PublicAssetUrlUtils, ThemePackageLayout } from '@fromcode119/core/client';
 import { ServerApiPaths } from '../../server-api/server-api-paths';
@@ -83,7 +84,7 @@ export class ThemeHeadLoader {
     if (!bootFile || bootFile.includes('/') || bootFile.includes('\\')) return '';
     try {
       const publicHref = ApiPathUtils.themeUiAssetUrl(apiUrl, theme.slug, bootFile);
-      const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
+      const internalBase = ServerApiHost.transport().internalBase();
       const versioned = FrontendAssetVersionUrlService.appendVersion(publicHref, assetStamp);
       const source = await ThemeAssetTextCache.read(versioned.replace(apiUrl, internalBase), Boolean(assetStamp));
       if (source === null) return '';
@@ -99,7 +100,7 @@ export class ThemeHeadLoader {
     if (!cssPaths.length) return { inlinedCss: '', fallbackCssHrefs: [] };
     const publicHrefs = cssPaths.map((cssPath) => (cssPath.startsWith('http') ? cssPath : ApiPathUtils.themeUiAssetUrl(apiUrl, theme.slug, cssPath)));
     try {
-      const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
+      const internalBase = ServerApiHost.transport().internalBase();
       const cssResults = await Promise.all(publicHrefs.map(async (publicHref) => {
         const versionedPublicHref = FrontendAssetVersionUrlService.appendVersion(publicHref, assetStamp);
         const css = await ThemeAssetTextCache.read(versionedPublicHref.replace(apiUrl, internalBase), Boolean(assetStamp) && publicHref.startsWith(apiUrl));

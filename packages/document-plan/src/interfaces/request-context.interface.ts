@@ -12,4 +12,7 @@ export interface IRequestContext {
 
   /** The value of one request header (case-insensitive name); '' when it is absent. */
   header(name: string): Promise<string>;
+
+  /** The visitor's network address as the host resolved it; absent where the host does not know it. */
+  address?(): string;
 }

@@ -1,3 +1,5 @@
+// Configures the storefront host (transport, request reader) the server api calls go through.
+import '@/lib/server-api/server-api';
 import { ThemeDataPrefetcher, PageDocPrefetcher } from '@fromcode119/document-plan';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';

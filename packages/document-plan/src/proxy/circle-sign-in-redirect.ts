@@ -2,6 +2,7 @@ import { CircleRecognition, CircleSignInConstants, CircleSignInPaths, CookieCons
 import { CircleSessionProbe } from './circle-session-probe';
 import { ISiteProxyVerdict } from '../interfaces/site-proxy-verdict.interface';
 import { IProxyRequest } from '../interfaces/proxy-request.interface';
+import { IApiTransport } from '../interfaces/api-transport.interface';
 
 /**
  * Whether this page view first goes through the circle's shared sign-in, and where. Only a person
@@ -13,7 +14,7 @@ import { IProxyRequest } from '../interfaces/proxy-request.interface';
 export class CircleSignInRedirect {
   private static readonly ROBOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp/i;
 
-  static async target(request: IProxyRequest, verdict: ISiteProxyVerdict, host: string, apiBase: string): Promise<string | null> {
+  static async target(request: IProxyRequest, verdict: ISiteProxyVerdict, host: string, api: IApiTransport): Promise<string | null> {
     const circle = verdict.circle;
     if (!circle || !CircleSignInRedirect.isPersonOpeningPage(request)) return null;
     const path = `${request.pathname}${request.search}`;
@@ -22,7 +23,7 @@ export class CircleSignInRedirect {
     const due = CircleSignInRedirect.isDue(request, circle, path, token)
       // Signed in here and already known to the circle: due only if that sign-in has ended meanwhile.
       || (Boolean(token) && request.cookie(CircleSignInConstants.SKIP_COOKIE) !== path
-        && await CircleSessionProbe.hasEnded(host, apiBase, token));
+        && await CircleSessionProbe.hasEnded(host, api, token));
     if (!due) return null;
     return `${CircleSignInConstants.apiPath(CircleSignInConstants.ROUTES.GO)}?${new URLSearchParams({ [CircleSignInConstants.RETURN_PARAM]: path })}`;
   }

@@ -1,3 +1,4 @@
+import { ServerApiHost } from '../../server-api/server-api-host';
 import { ApiVersionUtils, LocalizationUtils, RuntimeConstants } from '@fromcode119/core/client';
 import { ServerApiPaths } from '../../server-api/server-api-paths';
 import { ServerApi } from '../../server-api/server-api';
@@ -50,7 +51,7 @@ export class PageDocPrefetcher {
       ? blockTypes.has(entry.block)
       : Array.isArray(entry?.pages) ? Boolean(slug) && entry.pages.includes(slug) : entry?.fromPage) && entry.key && entry.pluginSlug);
 
-    const internalBase = ServerApiPaths.buildInternalApiBaseUrl();
+    const internalBase = ServerApiHost.transport().internalBase();
     const results: Record<string, unknown> = {};
 
     await Promise.allSettled(

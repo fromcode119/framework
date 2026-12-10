@@ -1,5 +1,6 @@
 export * from './interfaces/request-context.interface';
 export * from './interfaces/api-transport.interface';
+export * from './interfaces/in-process-caller.interface';
 export * from './interfaces/server-api-host-options.interface';
 export { DocumentRedirect } from './document-redirect';
 export { DocumentNotFound } from './document-not-found';
@@ -108,3 +109,11 @@ export * from './interfaces/document-target.interface';
 export { DocumentRoute } from './plan/document-route';
 export { HoldingPage } from './plan/holding-page';
 export { StorefrontDocumentRouting } from './plan/storefront-document-routing';
+export { StorefrontDocumentRequest } from './plan/storefront-document-request';
+export { DocumentResponseHeaders } from './plan/document-response-headers';
+export * from './interfaces/document-plan-answer.interface';
+export * from './interfaces/planned-document.interface';
+export { DocumentPlanAnswer } from './plan/document-plan-answer';
+export { ForwardedVisitor } from './plan/forwarded-visitor';
+export { LocalePackCopy } from './plan/locale-pack-copy';
+export { StorefrontDocumentPlanning } from './plan/storefront-document-planning';

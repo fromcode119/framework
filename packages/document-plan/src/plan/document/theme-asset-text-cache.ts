@@ -1,3 +1,4 @@
+import { ServerApiHost } from '../../server-api/server-api-host';
 import { ResponseDrain } from '../../server-api/response-drain';
 
 /**
@@ -38,7 +39,7 @@ export class ThemeAssetTextCache {
   }
 
   private static async fetchText(url: string): Promise<string | null> {
-    const response = await fetch(url, { cache: 'no-store' });
+    const response = await ServerApiHost.transport().fetch(url, { cache: 'no-store' });
     if (!response.ok) {
       ResponseDrain.discard(response);
       return null;

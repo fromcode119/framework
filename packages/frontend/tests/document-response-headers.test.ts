@@ -1,6 +1,6 @@
 import { FrontendConfigCache, ServerApi } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DocumentResponseHeaders } from '@/lib/document/document-response-headers';
+import { DocumentResponseHeaders } from '@fromcode119/document-plan';
 // Configures the storefront host (transport, request reader) the server api calls read.
 import '@/lib/server-api/server-api';
 

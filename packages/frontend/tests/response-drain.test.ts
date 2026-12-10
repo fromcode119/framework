@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ResponseDrain, SiteVisibilityProxyGuard } from '@fromcode119/document-plan';
+import { HttpApiTransport, ResponseDrain, SiteVisibilityProxyGuard } from '@fromcode119/document-plan';
 
 /** A response nobody reads is released, so a long-lived storefront process does not hold its connection. */
 describe('ResponseDrain', () => {
@@ -27,7 +27,7 @@ describe('ResponseDrain', () => {
   it('the site-visibility check releases a 503 it does not read, and still lets the visitor in', async () => {
     const cancel = vi.fn();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(openBody(cancel, 503)));
-    expect(await SiteVisibilityProxyGuard.isReadable(`drain-${Date.now()}.test`, 'http://api', '')).toBe(true);
+    expect(await SiteVisibilityProxyGuard.isReadable(`drain-${Date.now()}.test`, new HttpApiTransport('http://api'), '')).toBe(true);
     expect(cancel).toHaveBeenCalledTimes(1);
   });
 });
