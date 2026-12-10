@@ -6,10 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.788] - 2026-12-10
+
+### Fixed
+
+- **tenants**: the person who signs up becomes the owner of their new workspace ([#1991](https://github.com/fromcode119/framework/pull/1991))
+
 ## [0.2.787] - 2026-12-10
 
 ### Fixed
 
+- **frontend**: put plugin default sheets ahead of the theme stylesheet ([#1989](https://github.com/fromcode119/framework/pull/1989))
 - **core**: a plugin update no longer kills the new process with the old one ([#1987](https://github.com/fromcode119/framework/pull/1987))
 
 ## [0.2.786] - 2026-12-10
