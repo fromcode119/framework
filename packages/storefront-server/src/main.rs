@@ -90,12 +90,23 @@ impl Front {
             return Ok(answer);
         }
         let accept_encoding = request.headers().get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
+        let method = request.method().clone();
+        #[allow(unused_variables)]
+        let read = matches!(method, hyper::Method::GET | hyper::Method::HEAD);
         #[cfg(target_os = "linux")]
-        if let Some(native) = self.native.as_ref().filter(|_| native_page::is_page_path(&path) && matches!(*request.method(), hyper::Method::GET | hyper::Method::HEAD)) {
+        if let Some(native) = self.native.as_ref().filter(|_| native_page::is_page_path(&path)) {
+            // A page asked with OPTIONS is a 400 with no body, as the storefront answers it.
+            if method == hyper::Method::OPTIONS {
+                let response = Response::builder().status(StatusCode::BAD_REQUEST).body(full(Bytes::new())).unwrap_or_else(|_| failure(StatusCode::INTERNAL_SERVER_ERROR));
+                return Ok(self.with_rules(response, &path));
+            }
             let target = request.uri().path_and_query().map(|p| p.as_str().to_string()).unwrap_or_else(|| "/".into());
-            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: request.method() == hyper::Method::HEAD };
-            if let Some(page) = native.page(&visit, &self.rules).await {
-                return Ok(page);
+            let fresh = matches!(method, hyper::Method::POST | hyper::Method::PUT | hyper::Method::PATCH | hyper::Method::DELETE);
+            if read || fresh {
+                let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: method == hyper::Method::HEAD, fresh };
+                if let Some(page) = native.page(&visit, &self.rules, &self.files).await {
+                    return Ok(page);
+                }
             }
         }
         let if_none_match = request.headers().get("if-none-match").and_then(|v| v.to_str().ok()).map(str::to_string);
@@ -114,10 +125,10 @@ impl Front {
             return Ok(self.with_rules(api.forward(request, peer).await, &path));
         }
         #[cfg(target_os = "linux")]
-        if let Some(native) = self.native.as_ref().filter(|_| native_page::is_api_answered(&path) && matches!(*request.method(), hyper::Method::GET | hyper::Method::HEAD)) {
+        if let Some(native) = self.native.as_ref().filter(|_| read && native_page::is_api_answered(&path)) {
             let target = request.uri().path_and_query().map(|p| p.as_str().to_string()).unwrap_or_else(|| "/".into());
-            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: request.method() == hyper::Method::HEAD };
-            if let Some(answer) = native.other(&visit, &self.rules, &self.files).await {
+            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: method == hyper::Method::HEAD, fresh: false };
+            if let Some(answer) = native.page(&visit, &self.rules, &self.files).await {
                 return Ok(answer);
             }
         }

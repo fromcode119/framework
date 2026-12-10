@@ -28,10 +28,14 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// What the plan answer carries that is not the document's: the plan's own type, length and cache rule.
 const PLAN_ONLY: [&str; 5] = ["x-fc-document-plan", "content-type", "content-length", "cache-control", "content-encoding"];
 
-/// Whether the api is asked what a path that is no page answers (a root file: robots, sitemap, a well-known or
-/// plugin-declared file, a site icon): anything but the site's api, the internal addresses and a page.
+/// The storefront server's own internal endpoints, called by the api with the internal secret; never a page.
+pub const INTERNAL_ENDPOINTS: [&str; 3] = ["/internal/restart", "/internal/native-status", "/internal/ssr-status"];
+
+/// Whether the api is asked what a path that is no page answers: a root file (robots, sitemap, a well-known or
+/// plugin-declared file, a site icon), the document route's own address, and the not-found page at any address the
+/// storefront has no route for. Anything but a page, the site's api and the internal endpoints.
 pub fn is_api_answered(path: &str) -> bool {
-    !is_page_path(path) && !crate::api_proxy::is_api_path(path) && path != "/internal" && !path.starts_with("/internal/")
+    !is_page_path(path) && !crate::api_proxy::is_api_path(path) && !INTERNAL_ENDPOINTS.contains(&path)
 }
 
 /// Whether a path may be a page: not under `/api`, `/internal` or `/fc-` (the backend's own routes) and its last segment
@@ -58,10 +62,10 @@ mod tests {
 
     #[test]
     fn the_api_is_asked_about_every_other_path_but_its_own_and_the_internal_ones() {
-        for asked in ["/robots.txt", "/favicon.ico", "/.well-known/security.txt", "/feeds/a.xml", "/fc-public-route/llms.txt", "/a/b.css"] {
+        for asked in ["/robots.txt", "/favicon.ico", "/.well-known/security.txt", "/feeds/a.xml", "/fc-public-route/llms.txt", "/a/b.css", "/index.html", "/_next/static/x.js", "/internal/status", "/fc-document/shop"] {
             assert!(super::is_api_answered(asked), "{asked}");
         }
-        for other in ["/", "/shop", "/api", "/api/v1/x", "/internal", "/internal/restart"] {
+        for other in ["/", "/shop", "/api", "/api/v1/x", "/internal/restart", "/internal/native-status", "/internal/ssr-status"] {
             assert!(!super::is_api_answered(other), "{other}");
         }
     }
@@ -87,31 +91,34 @@ pub struct Visit<'a> {
     pub peer: Option<IpAddr>,
     /// A HEAD request: the same answer, without its body.
     pub head: bool,
+    /// A request no copy may answer and none is kept from (a page asked with POST, PUT, PATCH or DELETE): drawn as the
+    /// page is drawn for a GET, as the storefront draws it.
+    pub fresh: bool,
 }
 
 impl Native {
-    /// What the api answers for an address that is no page (`is_api_answered`), the site's header rules applied, a file
-    /// it names read from `files`; None when the api has no answer for it, or none was given, and the backend answers it.
-    pub async fn other(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Option<Response<Body>> {
-        let api = self.api.as_ref()?;
-        let accept = visit.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
-        match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, Encoding::negotiate(accept)).await)? {
-            ApiOutcome::Answer(answer) => Some(answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, accept, visit.head)),
-            ApiOutcome::Document(_) | ApiOutcome::Declined => None,
-        }
-    }
-
-    /// The visitor's answer, the site's header rules applied; None when the backend is to answer.
-    pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules) -> Option<Response<Body>> {
+    /// The visitor's answer, the site's header rules applied, a public file an answer names read from `files`; None when
+    /// the backend is to answer.
+    pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Option<Response<Body>> {
         // Negotiated once, here. A header that is not text is no header: identity.
         let accept = visit.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
         let encoding = Encoding::negotiate(accept);
-        let relay = |answer: crate::visitor_answer::VisitorAnswer| Some(answer.respond(visit.path, rules, accept, visit.head));
+        let relay = |answer: crate::visitor_answer::VisitorAnswer| Some(answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, accept, visit.head));
         // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
         // headers. The api is asked when it plans; what it declines or cannot answer goes to the backend whole.
         // A request no copy may serve comes back planned already, in the same call.
         let mut planned_now = None;
         let (key, site_headers) = match &self.api {
+            Some(api) if visit.fresh => match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
+                ApiOutcome::Document(planned) => {
+                    let headers = match &planned { Planned::Document { headers, .. } => headers.clone(), Planned::Answer { .. } => return None };
+                    planned_now = Some(planned);
+                    (None, headers)
+                }
+                ApiOutcome::Answer(answer) => return relay(answer),
+                ApiOutcome::Declined => return None,
+            },
+            None if visit.fresh => return None,
             Some(api) => match api_answer(api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
                 ApiOutcome::Document(Keyed::Key { key, headers }) => (key, headers),
                 ApiOutcome::Document(Keyed::Planned(planned)) => {

@@ -94,6 +94,18 @@ export class StorefrontDocumentRouting {
   }
 
   /**
+   * The not-found document for an address the storefront has no route for at all (a file name nothing serves, a path
+   * under its own build's prefix): what its not-found page answers there, in the site's language, or the holding page
+   * for a site this request may not read.
+   */
+  static async notFound(request: IDocumentRouteRequest, timing: DocumentRenderTiming): Promise<DocumentRoute> {
+    if (!(await timing.measure('visibility', SiteVisibilityVerdict.isReadable()))) return DocumentRoute.holding();
+    const routingConfig = await timing.measure('routing', DynamicPageResolver.getLocaleRoutingConfig());
+    const locale = await timing.measure('locale', DynamicPageResolver.resolveLocale(request.searchParams, '', routingConfig.strategy));
+    return StorefrontDocumentRouting.notFoundDocument(request, locale);
+  }
+
+  /**
    * Nothing resolved: the theme layout around the framework's 404 body (a theme's `frontend.page.404`
    * override wins), status 404, `noindex` — what the App Router's `not-found` renders, as a document
    * the runtime can hydrate. A route handler's `notFound()` would answer with an EMPTY 404 instead.

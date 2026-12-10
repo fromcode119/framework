@@ -40,16 +40,41 @@ describe('StorefrontDocumentPlanning', () => {
     expect(seen).toBe('x y');
   });
 
-  it('declines only what is no page here', async () => {
+  it('declines only the site api and a trailing slash', async () => {
     const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
     expect(await StorefrontDocumentPlanning.plan(visitor('/api/v1/x'), copy)).toBeNull();
-    expect(await StorefrontDocumentPlanning.plan(visitor('/logo.png'), copy)).toBeNull();
+    expect(await StorefrontDocumentPlanning.key(visitor('/api'))).toBeNull();
     expect(await StorefrontDocumentPlanning.plan(visitor('/shop/'), copy)).toBeNull();
     expect(decide).not.toHaveBeenCalled();
+  });
+
+  it('draws the not-found page at an address the storefront has no route for, and the document route at its own address', async () => {
+    const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
+    const notFound = vi.spyOn(StorefrontDocumentRouting, 'notFound').mockResolvedValue(page);
+    const routed = vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValue(page);
+    vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan, render: null });
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({});
+    for (const path of ['/index.html', '/_next/static/x.js', '/internal/status', '/fc-runtime/gone.js']) {
+      expect((await StorefrontDocumentPlanning.plan(visitor(path), copy))?.document?.headers, path).toEqual({});
+    }
+    expect(notFound.mock.calls.map(([request]) => request.pathname)).toEqual(['/index.html', '/_next/static/x.js', '/internal/status', '/fc-runtime/gone.js']);
     decide.mockResolvedValueOnce(ProxyDecision.next());
-    expect(await StorefrontDocumentPlanning.plan(visitor('/contact'), copy)).toBeNull();
+    await StorefrontDocumentPlanning.plan(visitor('/contact'), copy);
+    expect(notFound).toHaveBeenCalledTimes(5);
+    // A file name the rules run for and pass on is the storefront's own file route's, not its not-found page.
+    const file = vi.spyOn(StorefrontOwnFiles, 'answer').mockResolvedValue({ status: 404, headers: { 'content-type': 'text/plain' }, body: 'Not Found', ownHeadersWin: false });
     decide.mockResolvedValueOnce(ProxyDecision.next());
-    expect(await StorefrontDocumentPlanning.key(visitor('/contact'))).toBeNull();
+    expect((await StorefrontDocumentPlanning.plan(visitor('/a/b/catalogue.csv'), copy))?.answer?.status).toBe(404);
+    expect(file).toHaveBeenCalledWith('/a/b/catalogue.csv');
+    expect(notFound).toHaveBeenCalledTimes(5);
+    file.mockRestore();
+    expect((await StorefrontDocumentPlanning.plan(visitor('/fc-document/shop/a%20b'), copy))?.document?.headers).toEqual({});
+    expect(routed.mock.calls[0][0].segments).toEqual(['shop', 'a b']);
+    expect(notFound).toHaveBeenCalledTimes(5);
+    const keyed = (await StorefrontDocumentPlanning.key(visitor('/index.html')))?.document;
+    expect(keyed !== undefined && 'cacheKey' in keyed).toBe(true);
+    // `/index.html` names a type the rules still run for (they pass it on); `/contact` they passed on too.
+    expect(decide.mock.calls.map(([request]) => request.pathname)).toEqual(['/index.html', '/contact', '/a/b/catalogue.csv', '/index.html']);
   });
 
   const text = (answer: { body: string } | undefined) => answer?.body;
@@ -162,8 +187,11 @@ describe('StorefrontDocumentPlanning', () => {
     expect((await StorefrontDocumentPlanning.plan(visitor('/apple-touch-icon.png'), copy))?.answer).toEqual({ status: 200, headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' }, body: '', publicFile: SiteIconFile.PLATFORM_MARK, ownHeadersWin: false });
     expect((await StorefrontDocumentPlanning.plan(visitor('/feeds/%zz.xml'), copy))?.answer).toMatchObject({ status: 500, body: 'Internal Server Error', ownHeadersWin: true });
     expect(decide).not.toHaveBeenCalled();
-    decide.mockResolvedValueOnce(ProxyDecision.next());
-    expect(await StorefrontDocumentPlanning.plan(visitor('/.well-known/change-password'), copy)).toBeNull();
+    decide.mockResolvedValueOnce(ProxyDecision.rewrite('/fc-document/.well-known/change-password', null));
+    vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValue(page);
+    vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan, render: null });
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({});
+    expect((await StorefrontDocumentPlanning.plan(visitor('/.well-known/change-password'), copy))?.document).toBeTruthy();
     expect(decide).toHaveBeenCalledTimes(1);
     for (const other of ['/logo.png', '/fc-public-route', '/.well-known/a/b', '/a.css']) expect(StorefrontOwnFiles.owns(other), other).toBe(false);
   });
