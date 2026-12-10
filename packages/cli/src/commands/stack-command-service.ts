@@ -47,14 +47,14 @@ export class StackCommandService {
       .option('--port <port>', 'Port on 127.0.0.1', (value) => parseInt(value, 10))
       .option('--from <template>', 'Start from a captured template instead of the setup wizard')
       .option('--built-storefront', 'Run the storefront as production does (built, under the privileged spawner) instead of the dev server. Required to verify any change to process, spawner or launcher code', false)
-      .option('--frontend-server <server>', 'Which server answers the built storefront: next, direct or front (the native front). Needs --built-storefront')
+      .option('--frontend-server <server>', 'Which server answers the built storefront: next or front (the native storefront server). Needs --built-storefront')
       .action(async (name: string, options: Record<string, unknown>) => {
         const service = new StackService();
         let request: IStackRequest | null = null;
 
         try {
           const frontendServer = options.frontendServer ? String(options.frontendServer) : undefined;
-          if (frontendServer && !['next', 'direct', 'front'].includes(frontendServer)) throw new Error('--frontend-server must be next, direct or front');
+          if (frontendServer && !['next', 'front'].includes(frontendServer)) throw new Error('--frontend-server must be next or front');
           if (frontendServer && options.builtStorefront !== true) throw new Error('--frontend-server needs --built-storefront');
           const runtime = await new StackRuntime().resolve({
             framework: options.framework ? String(options.framework) : undefined,

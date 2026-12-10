@@ -146,6 +146,12 @@ export class StackPlan {
   /** A Next app serves its build, so these are what a worktree has to supply for one. */
   private static readonly APP_OUTPUTS = ['.next', 'public', 'dist-direct', path.join('dist-host', 'lyite-prelude'), path.join('dist-host', 'theme-render-serve.cjs')];
 
+  /**
+   * The storefront image's own command for the native server. Said here because a released image from before that
+   * command runs the Next launcher, which cannot start it.
+   */
+  private static readonly FRONT_COMMAND = ['dist-direct/storefront-server', '--app'];
+
   /** The extension kind a `--plugin` belongs to, as the topology names its mount. */
   private static readonly PLUGIN_KIND = 'plugins';
 
@@ -157,7 +163,7 @@ export class StackPlan {
    * otherwise only its built output over the image's own build.
    */
   private appSection(app: string): string[] {
-    // The storefront as production runs it keeps the image's own command: the launcher that holds the spawner.
+    // The storefront as production runs it keeps the image's own command, unless the native server is asked for.
     const built = app === 'frontend' && this.request.builtStorefront === true;
     const source = built ? null : StackSourceApps.of(this.request.framework).app(app);
     // Built as production runs it, the launcher and the spawner it forks are the worktree's own compiled core.
@@ -165,6 +171,10 @@ export class StackPlan {
     if (!mounts.length) return [];
 
     const lines = [`  ${app}:`];
+    if (built && this.request.frontendServer === 'front') {
+      const directory = this.layout.containerPackage(app, '').replace(/\/$/, '');
+      lines.push(`    command: ${JSON.stringify([path.posix.join(directory, StackPlan.FRONT_COMMAND[0]), StackPlan.FRONT_COMMAND[1], directory])}`);
+    }
     if (built && this.request.frontendServer) lines.push('    environment:', `      - FRONTEND_SERVER=${this.request.frontendServer}`);
     if (source) {
       lines.push(`    command: ${JSON.stringify(source.command)}`, '    environment:');

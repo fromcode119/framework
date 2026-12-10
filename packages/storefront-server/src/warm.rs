@@ -1,4 +1,4 @@
-//! Every site's home page drawn once before the front takes a single visitor, as `FrontendWarmup` does for a Node
+//! Every site's home page drawn once before the front takes a single visitor, as `FrontendWarmup` does for the Next
 //! server: the front draws a site's page natively, so warming it here translates the site's program, measures what its
 //! plugins provide and starts its guest, and the first visitor after a release does not wait for any of that.
 //!
@@ -9,6 +9,7 @@
 //! would. Never fails the start: a site that does not answer in time is logged and warms on its first request, and the
 //! whole pass is bounded.
 
+use crate::config::{Config, RENDERERS_PATH, ROUTING_PATH, SITE_CONFIG_PATH};
 use bytes::Bytes;
 use http_body_util::{BodyExt, Empty};
 use hyper::header::{HeaderName, HeaderValue, HOST};
@@ -19,6 +20,12 @@ use std::time::{Duration, Instant};
 use tokio::net::TcpStream;
 
 const MAP_TIMEOUT: Duration = Duration::from_secs(10);
+/// Per site: a cold theme process takes ~25 s; twice that is a site that is not coming.
+const SITE_TIMEOUT: Duration = Duration::from_secs(60);
+/// The whole pass, well inside the 240 s a rolling deploy waits for the new storefront to answer.
+const BUDGET: Duration = Duration::from_secs(150);
+/// How long the api is waited for before the pass gives up reading the sites.
+pub const API_WAIT: Duration = Duration::from_secs(60);
 const API_RETRY: Duration = Duration::from_secs(2);
 const NATIVE: &str = "native";
 
@@ -40,16 +47,10 @@ pub struct Site {
 }
 
 impl WarmUp {
-    /// From the launcher's `warmUp` (`IStorefrontWarmUp`).
-    pub fn from_json(value: &Value) -> Result<WarmUp, String> {
-        let text = |key: &str| value.get(key).and_then(Value::as_str).map(str::to_string).ok_or_else(|| format!("warm-up: no {key}"));
-        let ms = |key: &str| value.get(key).and_then(Value::as_u64).map(Duration::from_millis).ok_or_else(|| format!("warm-up: no {key}"));
-        let mut headers = Vec::new();
-        for (name, value) in value.get("headers").and_then(Value::as_object).cloned().unwrap_or_default() {
-            let value = value.as_str().ok_or_else(|| format!("warm-up: header {name} is not text"))?;
-            headers.push((HeaderName::from_bytes(name.as_bytes()).map_err(|e| e.to_string())?, HeaderValue::from_str(value).map_err(|e| e.to_string())?));
-        }
-        Ok(WarmUp { routing: text("routingUrl")?, renderers: text("renderersUrl")?, site_config: text("siteConfigUrl")?, headers, site_timeout: ms("siteTimeoutMs")?, budget: ms("budgetMs")?, api_wait: ms("apiWaitMs")? })
+    /// What to read, all on the api: the routing map and each site's renderer (with the internal secret, `headers`),
+    /// and a site's public config. Each time is the one `FrontendWarmup` gives a Node storefront.
+    pub fn new(config: &Config, headers: Vec<(HeaderName, HeaderValue)>) -> WarmUp {
+        WarmUp { routing: config.url(ROUTING_PATH), renderers: config.url(RENDERERS_PATH), site_config: config.url(SITE_CONFIG_PATH), headers, site_timeout: SITE_TIMEOUT, budget: BUDGET, api_wait: API_WAIT }
     }
 
     /// Draws each site's home page through the front listening on `local`.
@@ -217,12 +218,15 @@ mod tests {
                 });
             }
         });
-        let warm = WarmUp::from_json(&json!({
-            "routingUrl": format!("http://{address}/routing"), "renderersUrl": format!("http://{address}/renderers"), "siteConfigUrl": format!("http://{address}/config"),
-            "headers": {"x-secret": "s"}, "siteTimeoutMs": 1000, "budgetMs": 5000, "apiWaitMs": 1000,
-        }))
-        .unwrap();
+        let warm = WarmUp {
+            routing: format!("http://{address}/routing"),
+            renderers: format!("http://{address}/renderers"),
+            site_config: format!("http://{address}/config"),
+            headers: vec![(HeaderName::from_static("x-secret"), HeaderValue::from_static("s"))],
+            site_timeout: Duration::from_secs(1),
+            budget: Duration::from_secs(5),
+            api_wait: Duration::from_secs(1),
+        };
         assert_eq!(warm.ordered_hosts(Instant::now() + Duration::from_secs(5)).await, vec!["c.x", "b.x", "d.x", "a.x"]);
-        assert!(WarmUp::from_json(&json!({"routingUrl": "x"})).is_err());
     }
 }

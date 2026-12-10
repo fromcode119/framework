@@ -29,7 +29,7 @@ impl Encoding {
         }
     }
 
-    /// What to send the backend as `Accept-Encoding` so its idea of the encoding is this one, whatever the visitor sent.
+    /// What to send the api as `Accept-Encoding` so its idea of the encoding is this one, whatever the visitor sent.
     pub fn canonical(self) -> &'static str {
         match self {
             Encoding::Brotli => "br",

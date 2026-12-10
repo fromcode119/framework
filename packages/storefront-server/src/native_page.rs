@@ -1,32 +1,30 @@
-//! A page drawn by the native front itself: the backend's plan for it, the theme's markup from the generation's
-//! program guest, the document around it from the same program, compressed as `DocumentCompression` compresses it.
-//!
-//! When the api plans (`planApi`), it also answers every address that is no document to draw (a redirect, a 400, the
-//! holding page, a miss) and that answer is sent from here, so the backend's plan socket is never asked. Without it,
-//! the backend plans.
+//! A page drawn by the native front itself: the api's plan for it, the theme's markup from the generation's program
+//! guest, the document around it from the same program, compressed as `DocumentCompression` compresses it. The api
+//! also answers every address that is no document to draw (a redirect, a 400, the holding page, a miss, a root file)
+//! and that answer is sent from here.
 //!
 //! A page the native program cannot draw is drawn by a Node render host of the same generation, started for it
 //! (`Kind::Node`): a site set to the Node renderer or to compare (whose native page is then drawn after the answer and
 //! compared), a program that could not be translated or has parts lyite.js cannot run, and a native render that failed.
 //!
-//! Anything this cannot do for certain is not done: it returns `None` and the visitor's request goes to the backend,
-//! which answers as it always has. That covers an address the api declines, a site with no theme, a failure of the api,
-//! and a page no host could draw.
+//! A site with no theme, and a page no host could draw, get the document alone, with no markup in it, for the browser
+//! to draw. When even that cannot be made, or the api cannot be reached, the visitor is told so with a 503 no cache
+//! may keep.
 
 use crate::api_plan::{ApiOutcome, ApiPlans, Keyed};
 use crate::rules::HeaderRules;
 use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
-use crate::plan::{document_status, PlanClient, Planned, Program};
+use crate::plan::{document_status, Planned, Program};
 use crate::native_report::{Check, NativeReport};
 use crate::plan::Render;
 use crate::program_host::{Kind, Programs};
 use serde_json::Value;
-use crate::{full, Body};
+use crate::{failure, full, method_answer, Body};
 use hyper::header::{HeaderMap, HeaderName, HeaderValue};
 use bytes::Bytes;
-use hyper::{Response, StatusCode};
+use hyper::{Method, Response, StatusCode};
 use std::net::IpAddr;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -38,35 +36,8 @@ const COMPARE: &str = "compare";
 /// What the plan answer carries that is not the document's: the plan's own type, length and cache rule.
 const PLAN_ONLY: [&str; 5] = ["x-fc-document-plan", "content-type", "content-length", "cache-control", "content-encoding"];
 
-/// Whether the api is asked what a path that is no page answers: a root file (robots, sitemap, a well-known or
-/// plugin-declared file, a site icon), the document route's own address, and the not-found page at any address the
-/// storefront has no route for. Anything but a page, the site's api and the internal endpoints.
-pub fn is_api_answered(path: &str) -> bool {
-    !is_page_path(path) && !crate::api_proxy::is_api_path(path) && !crate::internal::ENDPOINTS.contains(&path)
-}
-
-/// Whether a path may be a page: not under `/api`, `/internal` or `/fc-` (the backend's own routes) and its last segment
-/// names no file (no dot). The backend decides the rest: a path that is no document comes back from the plan as an
-/// answer of its own and is passed on to it.
-pub fn is_page_path(path: &str) -> bool {
-    let last = path.rsplit('/').next().unwrap_or("");
-    !last.contains('.') && !["/api", "/internal", "/fc-"].iter().any(|prefix| path == *prefix || path.starts_with(&format!("{prefix}/")) || (*prefix == "/fc-" && path.starts_with("/fc-")))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::is_page_path;
-
-    #[test]
-    fn only_a_path_that_may_be_a_page_is_planned() {
-        for page in ["/", "/shop", "/shop/a-b", "/bg/about"] {
-            assert!(is_page_path(page), "{page}");
-        }
-        for other in ["/robots.txt", "/a/b.css", "/api", "/api/v1/x", "/internal/restart", "/fc-runtime/x", "/fc-document/a"] {
-            assert!(!is_page_path(other), "{other}");
-        }
-    }
-
     #[test]
     fn a_compared_page_says_which_part_differed_first() {
         use serde_json::json;
@@ -75,26 +46,14 @@ mod tests {
         assert_eq!(super::first_difference(&json!({"html": "a"}), &json!({"html": "a", "styles": []})), Some("styles".into()));
         assert_eq!(super::first_difference(&json!({"html": "a"}), &json!(null)), Some(String::new()));
     }
-
-    #[test]
-    fn the_api_is_asked_about_every_other_path_but_its_own_and_the_internal_ones() {
-        for asked in ["/robots.txt", "/favicon.ico", "/.well-known/security.txt", "/feeds/a.xml", "/fc-public-route/llms.txt", "/a/b.css", "/index.html", "/_next/static/x.js", "/internal/status", "/fc-document/shop"] {
-            assert!(super::is_api_answered(asked), "{asked}");
-        }
-        for other in ["/", "/shop", "/api", "/api/v1/x", "/internal/restart", "/internal/native-status", "/internal/ssr-status"] {
-            assert!(!super::is_api_answered(other), "{other}");
-        }
-    }
 }
 
 pub struct Native {
-    /// Asked first when the launcher named it; the backend (`plan`) plans what it declines or fails to answer.
-    pub api: Option<ApiPlans>,
-    pub plan: PlanClient,
+    pub api: ApiPlans,
     pub programs: Arc<Programs>,
     pub cache: DocumentCache,
-    /// This build's document assets, laid over every plan; without them only a plan that carries its own is drawn.
-    pub assets: Option<DocumentAssets>,
+    /// This build's document assets, laid over every plan.
+    pub assets: DocumentAssets,
     /// What the native renderer did for each site, for the console.
     pub report: Arc<NativeReport>,
 }
@@ -114,73 +73,91 @@ pub struct Visit<'a> {
     pub fresh: bool,
 }
 
+impl Visit<'_> {
+    fn accept(&self) -> &str {
+        // A header that is not text is no header: identity.
+        self.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("")
+    }
+}
+
 impl Native {
-    /// The visitor's answer, the site's header rules applied, a public file an answer names read from `files`; None when
-    /// the backend is to answer.
-    pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Option<Response<Body>> {
-        // Negotiated once, here. A header that is not text is no header: identity.
-        let accept = visit.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("");
-        let encoding = Encoding::negotiate(accept);
-        let relay = |answer: crate::visitor_answer::VisitorAnswer| Some(answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, accept, visit.head));
+    /// The visitor's answer, the site's header rules applied, a public file an answer names read from `files`.
+    pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Response<Body> {
+        self.answered(visit, rules, files).await.unwrap_or_else(|error| unavailable(&format!("the api did not plan this page: {error}"), visit, rules))
+    }
+
+    /// Err when the api could not say.
+    async fn answered(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Result<Response<Body>, String> {
+        // Negotiated once, here.
+        let encoding = Encoding::negotiate(visit.accept());
+        let relay = |answer: crate::visitor_answer::VisitorAnswer| answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, visit.accept(), visit.head);
         // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
-        // headers. The api is asked when it plans; what it declines or cannot answer goes to the backend whole.
-        // A request no copy may serve comes back planned already, in the same call.
-        let mut planned_now = None;
-        let (key, site_headers) = match &self.api {
-            Some(api) if visit.fresh => match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
-                ApiOutcome::Document(planned) => {
-                    let headers = match &planned { Planned::Document { headers, .. } => headers.clone(), Planned::Answer { .. } => return None };
-                    planned_now = Some(planned);
-                    (None, headers)
+        // headers. A request no copy may serve comes back planned already, in the same call.
+        let outcome = match visit.fresh {
+            true => self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await?.map(Keyed::Planned),
+            false => self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding).await?,
+        };
+        let (key, planned) = match outcome {
+            ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
+            ApiOutcome::Document(Keyed::Key { key, headers }) => {
+                if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
+                    return Ok(answer(stored.status, stored.body, stored.encoding, &headers, "hit", visit, rules));
                 }
-                ApiOutcome::Answer(answer) => return relay(answer),
-                ApiOutcome::Declined => return None,
+                match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
+                    ApiOutcome::Document(planned) => (key, planned),
+                    ApiOutcome::Answer(answer) => return Ok(relay(answer)),
+                    ApiOutcome::Declined => return Ok(not_found(visit, rules)),
+                }
+            }
+            ApiOutcome::Answer(answer) => return Ok(relay(answer)),
+            ApiOutcome::Declined => return Ok(not_found(visit, rules)),
+        };
+        Ok(self.document(planned, key, encoding, visit, rules).await)
+    }
+
+    /// A method that does not read, asked of an address that is no page: an address the storefront has no route for
+    /// shows its not-found page to every method, and a route of its own takes only reads.
+    pub async fn other_method(&self, visit: &Visit<'_>, method: &Method, rules: &HeaderRules) -> Response<Body> {
+        let encoding = Encoding::negotiate(visit.accept());
+        match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await {
+            Ok(ApiOutcome::Document(planned)) if document_status(&planned.plan) == StatusCode::NOT_FOUND => match method_answer::for_page(method) {
+                Some(refused) => with_rules(refused, visit.path, rules),
+                None => self.document(planned, None, encoding, visit, rules).await,
             },
-            None if visit.fresh => return None,
-            Some(api) => match api_answer(api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
-                ApiOutcome::Document(Keyed::Key { key, headers }) => (key, headers),
-                ApiOutcome::Document(Keyed::Planned(planned)) => {
-                    let headers = match &planned { Planned::Document { headers, .. } => headers.clone(), Planned::Answer { .. } => return None };
-                    planned_now = Some(planned);
-                    (None, headers)
-                }
-                ApiOutcome::Answer(answer) => return relay(answer),
-                ApiOutcome::Declined => return None,
-            },
-            None => match self.plan.cache_key(visit.path_and_query, visit.headers, encoding).await {
-                Ok(Some(keyed)) => keyed,
-                Ok(None) => return None,
-                Err(error) => {
-                    eprintln!("[storefront-server] native page skipped: {error}");
-                    return None;
-                }
+            Ok(ApiOutcome::Declined) => not_found(visit, rules),
+            Ok(_) => with_rules(method_answer::for_route(method), visit.path, rules),
+            Err(error) => unavailable(&format!("the api did not plan this page: {error}"), visit, rules),
+        }
+    }
+
+    /// The planned page, drawn and kept under `key` when it may be.
+    async fn document(&self, planned: Planned, key: Option<String>, encoding: Encoding, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
+        let Planned { mut plan, render, headers } = planned;
+        self.assets.overlay(&mut plan);
+        // A page with a theme whose markup no host could draw is served without it, and is not kept.
+        let (drawn, whole) = match render {
+            Some(render) => (self.themed(render, &plan, visit.path).await, false),
+            None => (None, true),
+        };
+        let (html, whole) = match drawn {
+            Some(html) => (html, true),
+            None => match self.bare(&plan).await {
+                Ok(html) => (html, whole),
+                Err(error) => return unavailable(&format!("the page could not be drawn: {error}"), visit, rules),
             },
         };
-        if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
-            return answer(stored.status, stored.body, stored.encoding, &site_headers, "hit", visit, rules);
+        let body = Bytes::from(compression::encode(html.as_bytes(), encoding));
+        let status = document_status(&plan);
+        // Kept only for what a document cache keeps: a key, and no cookie set on the way.
+        let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
+        if let (true, Some(key)) = (cacheable, key.as_deref()) {
+            self.cache.put(key, Stored { status, encoding, body: body.clone() });
         }
-        let planned = match (planned_now, &self.api) {
-            (Some(planned), _) => planned,
-            (None, Some(api)) => match api_answer(api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await)? {
-                ApiOutcome::Document(planned) => planned,
-                ApiOutcome::Answer(answer) => return relay(answer),
-                ApiOutcome::Declined => return None,
-            },
-            (None, None) => match self.plan.fetch(visit.path_and_query, visit.headers, encoding).await {
-                Ok(planned) => planned,
-                Err(error) => {
-                    eprintln!("[storefront-server] native page skipped: {error}");
-                    return None;
-                }
-            },
-        };
-        let Planned::Document { mut plan, render, headers } = planned else { return None };
-        match &self.assets {
-            Some(assets) => assets.overlay(&mut plan),
-            None if !DocumentAssets::carried_by(&plan) => return None,
-            None => {}
-        }
-        let mut render = render?;
+        answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
+    }
+
+    /// The page with the theme's markup in it; None when no host could draw it.
+    async fn themed(&self, mut render: Render, plan: &Value, path: &str) -> Option<String> {
         let site = render.site_id();
         self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
         let (native, compare) = (render.renderer == NATIVE, render.renderer == COMPARE);
@@ -189,16 +166,16 @@ impl Native {
         let ready = (native || compare) && matches!(self.programs.program(&render).await, Program::Ready(_));
         let mut drawn = None;
         if native && ready {
-            match draw(&self.programs, Kind::Program, &mut render, &plan).await {
+            match draw(&self.programs, Kind::Program, &mut render, plan).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] native page not drawn, Node draws it: {error}"),
             }
         }
         let natively = drawn.is_some();
-        if drawn.is_none() && self.programs.starts_node() {
-            match draw(&self.programs, Kind::Node, &mut render, &plan).await {
+        if drawn.is_none() {
+            match draw(&self.programs, Kind::Node, &mut render, plan).await {
                 Ok(page) => drawn = Some(page),
-                Err(error) => eprintln!("[storefront-server] the Node render host did not draw the page, the backend does: {error}"),
+                Err(error) => eprintln!("[storefront-server] the Node render host did not draw the page, it is served without the theme's markup: {error}"),
             }
         }
         if native {
@@ -206,16 +183,19 @@ impl Native {
         }
         let (markup, html) = drawn?;
         if compare {
-            self.check(render, ready, markup, site, visit.path.to_string());
+            self.check(render, ready, markup, site, path.to_string());
         }
-        let body = Bytes::from(compression::encode(html.as_bytes(), encoding));
-        let status = document_status(&plan);
-        // Kept only for what the backend's own cache would keep: a key, and no cookie set on the way.
-        let cacheable = key.is_some() && !headers.contains_key("set-cookie");
-        if let (true, Some(key)) = (cacheable, key.as_deref()) {
-            self.cache.put(key, Stored { status, encoding, body: body.clone() });
+        Some(html)
+    }
+
+    /// The document alone, with no theme's markup in it.
+    async fn bare(&self, plan: &Value) -> Result<String, String> {
+        let (render, host) = self.programs.document_host().await?;
+        let html = host.document(plan, &Value::Null, now()).await;
+        if html.is_err() {
+            self.programs.lost(&render, &host).await;
         }
-        answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
+        html
     }
 }
 
@@ -288,23 +268,39 @@ fn first_difference(a: &Value, b: &Value) -> Option<String> {
     }
 }
 
-/// What the api said; None (the backend answers the request) when it failed, the failure said in the log.
-fn api_answer<T>(answer: Result<ApiOutcome<T>, String>) -> Option<ApiOutcome<T>> {
-    match answer {
-        Ok(answer) => Some(answer),
-        Err(error) => {
-            eprintln!("[storefront-server] the api did not plan this page, the backend answers it: {error}");
-            None
+fn with_rules(mut response: Response<Body>, path: &str, rules: &HeaderRules) -> Response<Body> {
+    for (name, value) in rules.for_path(path) {
+        if let (Ok(name), Ok(value)) = (HeaderName::from_bytes(name.to_ascii_lowercase().as_bytes()), HeaderValue::from_str(&value)) {
+            response.headers_mut().insert(name, value);
         }
     }
+    response
 }
 
-/// A document answer: the site's headers from the backend (less what belongs to the plan's own JSON), the type and
-/// encoding of this body, what the cache did, as the backend labels it, and the header rules over all of it. A HEAD
-/// request gets the same headers, its length included, and no body.
-fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &HeaderMap, cache: &'static str, visit: &Visit<'_>, rules: &HeaderRules) -> Option<Response<Body>> {
-    let mut response = Response::builder().status(status);
-    let carried = response.headers_mut()?;
+fn not_found(visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
+    with_rules(failure(StatusCode::NOT_FOUND), visit.path, rules)
+}
+
+/// The visitor's answer when the page cannot be made now: a 503 no cache may keep, asking to try again shortly. Why is
+/// said in the log, not to the visitor.
+fn unavailable(reason: &str, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
+    eprintln!("[storefront-server] {} answered 503: {reason}", visit.path);
+    let mut response = with_rules(failure(StatusCode::SERVICE_UNAVAILABLE), visit.path, rules);
+    response.headers_mut().insert(HeaderName::from_static("cache-control"), HeaderValue::from_static("no-store"));
+    response.headers_mut().insert(HeaderName::from_static("retry-after"), HeaderValue::from_static("5"));
+    if visit.head {
+        *response.body_mut() = full(Bytes::new());
+    }
+    response
+}
+
+/// A document answer: the site's headers from the api (less what belongs to the plan's own JSON), the type and
+/// encoding of this body, what the cache did, and the header rules over all of it. A HEAD request gets the same headers,
+/// its length included, and no body.
+fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &HeaderMap, cache: &'static str, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
+    let mut response = Response::new(full(if visit.head { Bytes::new() } else { body.clone() }));
+    *response.status_mut() = status;
+    let carried = response.headers_mut();
     for (name, value) in site_headers.iter() {
         if !PLAN_ONLY.contains(&name.as_str()) {
             carried.append(name.clone(), value.clone());
@@ -317,10 +313,5 @@ fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &He
     }
     carried.insert(HeaderName::from_static("content-length"), HeaderValue::from(body.len()));
     carried.insert(HeaderName::from_static("x-fc-document-cache"), HeaderValue::from_static(cache));
-    for (name, value) in rules.for_path(visit.path) {
-        if let (Ok(name), Ok(value)) = (HeaderName::from_bytes(name.to_ascii_lowercase().as_bytes()), HeaderValue::from_str(&value)) {
-            carried.insert(name, value);
-        }
-    }
-    response.body(full(if visit.head { Bytes::new() } else { body })).ok()
+    with_rules(response, visit.path, rules)
 }

@@ -96,12 +96,14 @@ impl Translation {
 
     fn translate(&self, render: &Render, root: &Path) -> Result<(), String> {
         let plugins = render.plugins.as_deref().unwrap_or_default();
-        if !Render::is_slug(&render.theme_slug) {
-            return Err(format!("theme {:?} is not a slug", render.theme_slug));
-        }
-        for entry in std::iter::once(self.theme_entry(&render.theme_slug)).chain(plugins.iter().map(|slug| self.plugin_entry(slug))) {
-            if !entry.is_file() {
-                return Err(format!("{} is not here", entry.display()));
+        if !render.is_document_only() {
+            if !Render::is_slug(&render.theme_slug) {
+                return Err(format!("theme {:?} is not a slug", render.theme_slug));
+            }
+            for entry in std::iter::once(self.theme_entry(&render.theme_slug)).chain(plugins.iter().map(|slug| self.plugin_entry(slug))) {
+                if !entry.is_file() {
+                    return Err(format!("{} is not here", entry.display()));
+                }
             }
         }
         owned_root(root)?;
@@ -135,10 +137,11 @@ impl Translation {
     }
 
     /// `entry.ts` (the page and the probe, with the generation's bundles), `document.ts`, and the translator's
-    /// `tsconfig.json` and `build.json`, as `ProgramTranslation` writes them.
+    /// `tsconfig.json` and `build.json`, as `ProgramTranslation` writes them. The document alone has no `entry.ts`.
     fn write_build(&self, render: &Render, plugins: &[String], work: &Path) -> Result<(), String> {
         let quoted = |path: &Path| serde_json::to_string(&path.to_string_lossy()).unwrap_or_default();
         let framework = self.app.parent().and_then(Path::parent).ok_or("the app has no framework directory")?.to_path_buf();
+        let themed = !render.is_document_only();
         let mut entry = vec![format!("import {{ ProgramWorld }} from '{WORLD}';"), "const IMPORTS = {".into(), format!("  theme: () => import({}),", quoted(&self.theme_entry(&render.theme_slug))), "  plugins: {".into()];
         for slug in plugins {
             entry.push(format!("    {}: {{ load: () => import({}) }},", serde_json::to_string(slug).unwrap_or_default(), quoted(&self.plugin_entry(slug))));
@@ -146,7 +149,9 @@ impl Translation {
         entry.extend(["  },".into(), "  provisions: null,".into(), "};".into()]);
         entry.extend(["export function page(request: any): Promise<unknown> {", "  return ProgramWorld.render(request, IMPORTS);", "}", "export function probe(request: any): Promise<unknown> {", "  return ProgramWorld.probe(request, IMPORTS);", "}", ""].map(String::from));
         let write = |name: &str, text: String| fs::write(work.join(name), text).map_err(|e| format!("{name}: {e}"));
-        write("entry.ts", entry.join("\n"))?;
+        if themed {
+            write("entry.ts", entry.join("\n"))?;
+        }
         write("document.ts", format!("import {{ ProgramDocument }} from '{DOCUMENT}';\nexport function document(request: any): string {{\n  return ProgramDocument.render(request);\n}}\n"))?;
         // Only the bundles are opened: what the prelude exposes is never resolved, and no type library is read.
         write("tsconfig.json", json!({
@@ -154,14 +159,21 @@ impl Translation {
                 "module": "esnext", "moduleResolution": "bundler", "target": "esnext", "allowJs": true, "jsx": "react-jsx", "skipLibCheck": true,
                 "resolveJsonModule": true, "noLib": true, "types": [], "baseUrl": framework, "paths": { "*": [framework.join("node_modules").join("*")] },
             },
-            "include": [work.join("entry.ts"), work.join("document.ts")],
+            "include": if themed { vec![work.join("entry.ts"), work.join("document.ts")] } else { vec![work.join("document.ts")] },
         }).to_string())?;
-        let mut dirs = vec![framework.clone(), self.theme_entry(&render.theme_slug).parent().unwrap_or(Path::new("/")).to_path_buf()];
+        let mut dirs = vec![framework.clone()];
+        if themed {
+            dirs.push(self.theme_entry(&render.theme_slug).parent().unwrap_or(Path::new("/")).to_path_buf());
+        }
         dirs.extend(plugins.iter().map(|slug| self.plugin_entry(slug).parent().unwrap_or(Path::new("/")).to_path_buf()));
+        let mut entries = vec![json!({ "file": "document.ts", "export": "document" })];
+        if themed {
+            entries.splice(0..0, [json!({ "file": "entry.ts", "export": "page" }), json!({ "file": "entry.ts", "export": "probe" })]);
+        }
         write("build.json", json!({
             "tsconfig": "tsconfig.json",
             "root": common_root(&dirs),
-            "entries": [{ "file": "entry.ts", "export": "page" }, { "file": "entry.ts", "export": "probe" }, { "file": "document.ts", "export": "document" }],
+            "entries": entries,
             "link": self.app.join(PRELUDE),
             "out": "program.json",
         }).to_string())
@@ -283,6 +295,12 @@ mod tests {
         let build: serde_json::Value = serde_json::from_slice(&fs::read(work.join("build.json")).unwrap()).unwrap();
         assert_eq!(build["entries"].as_array().unwrap().len(), 3);
         assert_eq!(build["link"], json!(app.join(PRELUDE)));
+        let alone = dir.path().join("alone");
+        fs::create_dir(&alone).unwrap();
+        translation.write_build(&Render::document_only(), &[], &alone).unwrap();
+        assert!(!alone.join("entry.ts").exists());
+        let build: serde_json::Value = serde_json::from_slice(&fs::read(alone.join("build.json")).unwrap()).unwrap();
+        assert_eq!(build["entries"], json!([{ "file": "document.ts", "export": "document" }]), "the document alone: no theme, no plugins");
         assert!(Translation::new(&app, &|_| None, Default::default()).is_err(), "no bundle directories, nothing translated here");
     }
 }

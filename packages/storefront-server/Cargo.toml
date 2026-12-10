@@ -2,7 +2,7 @@
 name = "storefront-server"
 version = "0.1.0"
 edition = "2021"
-description = "The storefront's HTTP front: static files, header rules and compression itself, everything else passed to the storefront backend."
+description = "The storefront server: static files, header rules and pages drawn from the api's plan."
 publish = false
 
 [dependencies]

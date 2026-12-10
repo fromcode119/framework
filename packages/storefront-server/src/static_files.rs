@@ -19,8 +19,6 @@ pub struct StaticFiles {
 }
 
 const GZIP_THRESHOLD: usize = 1024;
-/// A file larger than this is not read into memory here; the backend answers it.
-const MAX_FILE: u64 = 32 * 1024 * 1024;
 
 impl StaticFiles {
     pub fn new(app_directory: &Path) -> StaticFiles {
@@ -34,7 +32,7 @@ impl StaticFiles {
         }
         let file = self.locate(request_path)?;
         let meta = std::fs::metadata(&file).ok()?;
-        if !meta.is_file() || meta.len() > MAX_FILE {
+        if !meta.is_file() {
             return None;
         }
         let mtime = meta.modified().ok()?;

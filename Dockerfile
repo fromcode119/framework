@@ -145,8 +145,9 @@ RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
     install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer && \
     install -D -m 0644 data/lyite-icu.dat /out/lyite-icu.dat
 
-# The storefront front: a small native HTTP server that answers static files, the header rules and
-# compression itself and passes everything else to the storefront backend (`FRONTEND_SERVER=front`).
+# The storefront server (`FRONTEND_SERVER=front`): a native HTTP server that serves the files and draws every
+# page itself from the api's plan, with no Node process unless a site needs a Node render host. It is also the
+# frontend container's command: with any other setting it replaces itself with the Next launcher.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS storefront-front
 WORKDIR /src
 COPY config/header-rules.json config/header-rules.json
@@ -239,8 +240,8 @@ RUN npm run build:frontend-host > /tmp/build-frontend-host.log 2>&1; ec=$?; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-host FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-host OK ==="
 
-# Step 7a: The storefront server that runs without Next (`FRONTEND_SERVER=direct`). Bundled here so the image
-# ships it beside Next's build; the app launcher picks one of the two at start.
+# Step 7a: The storefront's document code bundled without Next. The next step runs it to write this build's
+# document assets, which the storefront server lays over every plan.
 RUN npm run build:frontend-direct > /tmp/build-frontend-direct.log 2>&1; ec=$?; \
     tail -40 /tmp/build-frontend-direct.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-direct FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
@@ -338,11 +339,12 @@ FROM builder AS frontend-only
 ENV NODE_ENV=production
 EXPOSE 3000
 ENV DEPLOYMENT_MODE=frontend
-# The launcher itself, not `npm run start`: npm stays resident as the parent of the app and holds ~15 MB
-# of a 512 MB container for nothing. The app reads its files relative to its own directory, so it runs
+# The storefront server itself, not `npm run start`: npm stays resident as the parent of the app and holds
+# ~15 MB of a 512 MB container for nothing. `FRONTEND_SERVER=front` makes it the storefront; otherwise it
+# execs the Next launcher in its place. The app reads its files relative to its own directory, so it runs
 # from there, as `npm --workspace` ran it.
 WORKDIR /app/packages/frontend
-CMD ["node", "../core/dist/process/app-launcher-main.js", "--app", "frontend", "--hostname", "0.0.0.0"]
+CMD ["/app/packages/frontend/dist-direct/storefront-server", "--app", "/app/packages/frontend"]
 
 # ===================================
 # MODE 5: Admin Only

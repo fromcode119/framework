@@ -120,6 +120,6 @@ esac
 unset DATABASE_BOOTSTRAP_URL
 
 case "$1" in
-  npm|node|sh|./node_modules/.bin/tsx) exec "$@" ;;
+  npm|node|sh|./node_modules/.bin/tsx|/app/packages/frontend/dist-direct/storefront-server) exec "$@" ;;
   *) exec sh -lc "$*" ;;
 esac
