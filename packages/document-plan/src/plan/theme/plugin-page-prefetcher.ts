@@ -40,7 +40,7 @@ export class PluginPagePrefetcher {
     const owner = PluginPagePrefetcher.token(origin.plugin);
     const type = PluginPagePrefetcher.token(origin.type);
     const blockTypes = PluginPagePrefetcher.blockTypesOf(record, embeds);
-    if ((!recipe && !(owner && type) && !blockTypes.size) || !Array.isArray(plugins)) return;
+    if (!Array.isArray(plugins)) return;
     const address = new URLSearchParams(requestSearch);
 
     const requests: Array<Promise<void>> = [];
@@ -55,14 +55,15 @@ export class PluginPagePrefetcher {
         const forRecipe = String(entry?.recipe ?? '').trim();
         const forCollection = String(entry?.collection ?? '').trim();
         const forBlock = String(entry?.block ?? '').trim();
-        // A recipe page of any plugin, a page holding the entry's block, or a record page of THIS plugin's own
-        // collection — never another's.
-        const applies = forRecipe
+        const everyPage = entry?.everyPage === true;
+        // Every page, a recipe page of any plugin, a page holding the entry's block, or a record page of THIS
+        // plugin's own collection — never another's.
+        const applies = everyPage || (forRecipe
           ? forRecipe === recipe
           : forBlock
             ? blockTypes.has(forBlock)
-            : Boolean(forCollection) && slug === owner && forCollection === type;
-        const path = applies && key ? PluginPagePrefetcher.routeFor(String(entry?.path ?? '').trim(), forCollection && !forRecipe && !forBlock ? record : null) : '';
+            : Boolean(forCollection) && slug === owner && forCollection === type);
+        const path = applies && key ? PluginPagePrefetcher.routeFor(String(entry?.path ?? '').trim(), forCollection && !forRecipe && !forBlock && !everyPage ? record : null) : '';
         if (!path) continue;
         const query = PluginPagePrefetcher.queryOf(entry, address);
         requests.push((async () => {

@@ -16,6 +16,8 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
+import { ServerPluginApiScope } from '@/lib/ssr/server-plugin-api-scope';
+import { IServerPluginApiLookup } from '@/lib/ssr/interfaces/server-plugin-api-lookup.interface';
 
 /**
  * Renders one page against a BUILT world: the theme's layout around the page's block flow, with every
@@ -116,8 +118,22 @@ export class ThemeWorldRenderer {
     // synchronous, so the set belongs to this render alone.
     const tracker = runtime.frameworkReact.PluginUsageTracker;
     tracker?.reset?.();
-    const html = ThemeServerRegistry.renderInLocale(locale, () =>
-      ThemeWorldRenderer.renderWithPrefetch(runtime, tree, prefetched, { path: requestPath, origin: requestOrigin, search: requestSearch || '' }));
+    // A plugin API the render used is a registration the browser needs before it hydrates, like a mounted component.
+    const lookup = contextValue as unknown as IServerPluginApiLookup;
+    const apis: IServerPluginApiLookup = {
+      getPluginApi: (namespace, slug) => {
+        const api = lookup.getPluginApi(namespace, slug);
+        if (api !== undefined) tracker?.record?.(slug);
+        return api;
+      },
+      hasPluginApi: (namespace, slug) => {
+        const found = lookup.hasPluginApi(namespace, slug);
+        if (found) tracker?.record?.(slug);
+        return found;
+      },
+    };
+    const html = ServerPluginApiScope.run(apis, () => ThemeServerRegistry.renderInLocale(locale, () =>
+      ThemeWorldRenderer.renderWithPrefetch(runtime, tree, prefetched, { path: requestPath, origin: requestOrigin, search: requestSearch || '' })));
     const usedPlugins: string[] = tracker?.drain?.() ?? [];
     // A `recipe` page's body is an empty box (`ThemeSsrContentTree`): the display slot was never
     // rendered, however many components are registered to it. Claiming otherwise made the browser hold
