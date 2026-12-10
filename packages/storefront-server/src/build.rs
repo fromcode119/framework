@@ -101,17 +101,22 @@ impl Translator {
 
     /// The exit code (None: not started, or killed), what it printed, and that followed by what it said on stderr.
     fn run(&self, work: &Path, limit_mb: u64) -> (Option<i32>, String, String) {
-        let spawned = Command::new(&self.binary)
+        let mut command = Command::new(&self.binary);
+        command
             .args(["build", work.join("build.json").to_str().unwrap_or(""), "--allow-problems", "--max-memory", &limit_mb.to_string()])
             .current_dir(work)
             // Its own process group: a timeout stops everything it started, not only the program the shell ran.
             .process_group(0)
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn();
-        let mut child = match spawned {
-            Ok(child) => child,
+            .stderr(Stdio::piped());
+        // Waited for here, so the orphan reaper must not take its exit status first.
+        #[cfg(target_os = "linux")]
+        let spawned = crate::reaper::spawn_waited(&mut command);
+        #[cfg(not(target_os = "linux"))]
+        let spawned = command.spawn().map(|child| (child, ()));
+        let (mut child, _ours) = match spawned {
+            Ok(spawned) => spawned,
             Err(error) => return (None, String::new(), error.to_string()),
         };
         // Both streams are drained while it runs, or a chatty translator would block on a full pipe.

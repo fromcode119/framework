@@ -33,7 +33,6 @@ use hyper::StatusCode;
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::fs;
-use std::io::Write;
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -375,7 +374,9 @@ fn install(from: &Path, to: &Path) -> Result<(), String> {
         }
     } else if meta.is_file() {
         let mut file = fs::OpenOptions::new().write(true).create_new(true).mode(0o644).custom_flags(libc::O_NOFOLLOW).open(to).map_err(|e| format!("{}: {e}", to.display()))?;
-        file.write_all(&fs::read(from).map_err(|e| format!("{}: {e}", from.display()))?).map_err(|e| e.to_string())?;
+        // Streamed: a program is megabytes, and read whole it would stay with the allocator.
+        let mut source = fs::File::open(from).map_err(|e| format!("{}: {e}", from.display()))?;
+        std::io::copy(&mut source, &mut file).map_err(|e| format!("{}: {e}", to.display()))?;
     }
     Ok(())
 }

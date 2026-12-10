@@ -5,6 +5,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
+use std::process::{Child, Command};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
@@ -26,6 +27,25 @@ fn books() -> &'static Mutex<Books> {
 /// A child the server waits for itself.
 pub fn manage(pid: u32) {
     books().lock().unwrap().managed.insert(pid);
+}
+
+/// A child of the server's own that its starter waits for: it is not reaped here while this is held.
+pub struct Waited(u32);
+
+impl Drop for Waited {
+    fn drop(&mut self) {
+        books().lock().unwrap().managed.remove(&self.0);
+    }
+}
+
+/// Starts `command` as a child its starter waits for. The books are held while it starts, so one that exits at once is
+/// not taken for an orphan before it is known.
+pub fn spawn_waited(command: &mut Command) -> std::io::Result<(Child, Waited)> {
+    let mut books = books().lock().unwrap();
+    let child = command.spawn()?;
+    books.managed.insert(child.id());
+    let waited = Waited(child.id());
+    Ok((child, waited))
 }
 
 /// Ticks orphans of `uid` used before they were reaped.
@@ -108,6 +128,17 @@ mod tests {
         }
         assert!(credited(20461) >= 5, "the orphan's time was credited: {} ticks", credited(20461));
         assert!(crate::spawner::pids_of(20461).is_empty(), "and nothing of the user is left, zombie included");
+    }
+
+    #[test]
+    fn a_child_its_starter_waits_for_keeps_its_exit_status() {
+        if unsafe { libc::geteuid() } != 0 {
+            return;
+        }
+        adopt_orphans(Duration::from_millis(50)).unwrap();
+        let (mut child, _waited) = spawn_waited(&mut Command::new("/bin/true")).unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        assert!(child.wait().unwrap().success(), "its starter reads how it ended");
     }
 
     #[test]
