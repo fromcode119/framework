@@ -26,6 +26,9 @@ pub struct Render {
     pub generation_token: String,
     pub generation_signature: String,
     pub theme_slug: String,
+    /// The generation's plugins that ship a server bundle, in the order its world loads them: what its program is
+    /// translated from. None from a backend that does not say, and then this side translates nothing.
+    pub plugins: Option<Vec<String>>,
     pub timeout_ms: u64,
 }
 
@@ -44,6 +47,12 @@ impl Render {
     /// A generation token is twelve lowercase hex digits (`ThemeSsrGeneration.token`); nothing else names a directory.
     fn is_token(token: &str) -> bool {
         token.len() == 12 && token.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+    }
+
+    /// A theme's or plugin's slug, as it names a directory under the themes or plugins directory: nothing that could
+    /// lead out of it.
+    pub fn is_slug(slug: &str) -> bool {
+        !slug.is_empty() && !slug.starts_with('.') && slug.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
     }
 
     /// The generation's program under `root`. A translation writes `problems.json` (what lyite.js cannot run, a JSON
@@ -74,6 +83,15 @@ impl Render {
             generation_token: token,
             generation_signature: text(generation, "signature")?,
             theme_slug: text(generation, "themeSlug")?,
+            plugins: match generation.get("plugins") {
+                None | Some(Value::Null) => None,
+                Some(Value::Array(list)) => Some(
+                    list.iter()
+                        .map(|slug| slug.as_str().filter(|s| Render::is_slug(s)).map(str::to_string).ok_or("plan: render names a plugin that is not a slug"))
+                        .collect::<Result<Vec<_>, _>>()?,
+                ),
+                Some(_) => return Err("plan: render's plugins are not a list".into()),
+            },
             timeout_ms: value.get("timeoutMs").and_then(Value::as_u64).ok_or("plan: render has no timeoutMs")?,
         })
     }
@@ -331,9 +349,20 @@ mod tests {
     }
 
     #[test]
+    fn the_generations_plugins_are_slugs_in_load_order_or_nothing_is_translated() {
+        let with = |plugins: &str| format!(r#"{{"plan":{{}},"render":{{"request":{{}},"renderer":"native","timeoutMs":1,"generation":{{"token":"0123456789ab","signature":"s","themeSlug":"shop"{plugins}}}}}}}"#);
+        let parsed = |body: String| parse_plan(body.as_bytes()).map(|(_, render)| render.unwrap().plugins);
+        assert_eq!(parsed(with(r#","plugins":["b-two","a_one"]"#)).unwrap(), Some(vec!["b-two".to_string(), "a_one".to_string()]), "kept in the order given");
+        assert_eq!(parsed(with("")).unwrap(), None, "a backend that does not say");
+        for bad in [r#","plugins":["../x"]"#, r#","plugins":[".hidden"]"#, r#","plugins":["a/b"]"#, r#","plugins":[""]"#, r#","plugins":[1]"#, r#","plugins":"a""#] {
+            assert!(parsed(with(bad)).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
     fn a_program_is_served_only_when_its_translation_left_it_whole() {
         let root = std::env::temp_dir().join(format!("plan-program-{}", std::process::id()));
-        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), timeout_ms: 1 };
+        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: None, timeout_ms: 1 };
         let dir = root.join("0123456789ab");
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(render.program(&root), Program::Missing);

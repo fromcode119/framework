@@ -5,6 +5,7 @@ export interface IThemeRenderPlan {
   request: IThemeRenderRequest;
   /** The site's `ssr_renderer`: node, compare or native. */
   renderer: string;
-  generation: { token: string; signature: string; themeSlug: string };
+  /** `plugins`: the generation's plugins that ship a server bundle, in the order its world loads them. */
+  generation: { token: string; signature: string; themeSlug: string; plugins: string[] };
   timeoutMs: number;
 }

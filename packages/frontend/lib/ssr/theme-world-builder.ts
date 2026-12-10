@@ -1,10 +1,9 @@
-import { ThemeSsrGeneration, ThemeSsrRuntime, ThemeSsrBundles, IPluginProvision, IPluginProvisions } from '@fromcode119/document-plan';
-import { existsSync, readdirSync } from 'node:fs';
-import { basename, dirname } from 'node:path';
+import { ThemeSsrGeneration, ThemeSsrRuntime, ThemeSsrBundles, IPluginProvisions } from '@fromcode119/document-plan';
+import { existsSync } from 'node:fs';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
-import { ThemeServerRegistryState } from '@/lib/ssr/theme-server-registry-state';
+import { ThemeWorldProbe } from '@/lib/ssr/theme-world-probe';
 import { IThemeWorld } from '@/lib/ssr/interfaces/theme-world.interface';
 
 /**
@@ -111,62 +110,17 @@ export class ThemeWorldBuilder {
       ThemeServerRegistry.discardGeneration(theme);
       return null;
     }
-    const trace = runtime.frameworkCore.RenderRegistrationTrace;
-    const provisions: IPluginProvisions = { plugins: {} };
-    for (const slug of ThemeWorldBuilder.sitePlugins(generation)) {
-      const state = ThemeServerRegistry.beginGeneration();
-      const designs: string[] = [];
-      let everyPage = false;
-      const previous = trace.observe({
-        provided: (kind: string, key: string) => {
-          if (kind === trace.DESIGN) designs.push(key);
-          else everyPage = true;
-        },
-        needed: () => undefined,
-      });
-      let loaded = false;
-      try {
-        loaded = await ThemeWorldBuilder.importBundle(ThemeSsrBundles.pluginEntry(slug), generation.token);
-      } finally {
-        trace.observe(previous);
-        ThemeServerRegistry.discardGeneration(state);
-      }
-      provisions.plugins[slug] = ThemeWorldBuilder.provisionOf(state, designs, everyPage || !loaded);
-    }
-    return provisions;
-  }
-
-  private static provisionOf(state: ThemeServerRegistryState, designs: string[], boot: boolean): IPluginProvision {
-    const { slots, overrides, apis, translations, everyPage } = state.provisions();
-    return { boot: boot || everyPage, slots, overrides, apis, translations, designs };
+    return ThemeWorldProbe.measure(runtime, ThemeWorldBuilder.sitePlugins(generation), (slug) => ThemeWorldBuilder.importBundle(ThemeSsrBundles.pluginEntry(slug), generation.token));
   }
 
   /** The site's plugins that ship a server bundle, in the order the directory lists them. */
   private static sitePlugins(generation: ThemeSsrGeneration): string[] {
-    return ThemeWorldBuilder.pluginEntries()
-      .map((entry) => ThemeWorldBuilder.slugOf(entry))
-      .filter((slug) => generation.pluginSlugs.has(slug));
+    return generation.serverPlugins();
   }
 
   /** Slugs of the plugins that ship a server bundle here — the ones whose registrations the server render sees in full. */
   static pluginsWithServerBundle(): string[] {
-    return ThemeWorldBuilder.pluginEntries().map((entry) => ThemeWorldBuilder.slugOf(entry));
-  }
-
-  /** `plugins/<slug>/ui-ssr/entry.mjs` → `<slug>`. */
-  private static slugOf(entry: string): string {
-    return basename(dirname(dirname(entry)));
-  }
-
-  /** Every `plugins/<slug>/ui-ssr/entry.mjs` on disk. A plugin without one simply renders client-side. */
-  private static pluginEntries(): string[] {
-    const pluginsDir = ThemeSsrRuntime.pluginsDir();
-    if (!pluginsDir || !existsSync(pluginsDir)) return [];
-    return readdirSync(pluginsDir, { withFileTypes: true })
-      // A hidden directory is an install in progress (or a leftover), never an installed plugin.
-      .filter((item) => item.isDirectory() && !item.name.startsWith('.'))
-      .map((item) => ThemeSsrBundles.pluginEntry(item.name))
-      .filter((entry) => existsSync(entry));
+    return ThemeSsrBundles.pluginsWithServerBundle();
   }
 
   /**

@@ -1,4 +1,4 @@
-import { ThemeSsrGeneration, ThemeSsrRuntime } from '@fromcode119/document-plan';
+import { ThemeRenderPlan, ThemeSsrGeneration, ThemeSsrRuntime } from '@fromcode119/document-plan';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -70,5 +70,19 @@ describe('ThemeWorldBuilder — a world holds only the site\'s plugins', () => {
     expect(importedPluginSlugs()).toEqual([]);
     // The theme itself still loads — only the plugin set is narrowed.
     expect(imported.some((path) => path.includes(join(root, 'themes', 'example-theme')))).toBe(true);
+  });
+
+  it('the plan names the same plugins, in the order the world loads them, for the native front to translate', () => {
+    // A plugin of the site with no server bundle here is not in the program; one the site does not run never is.
+    rmSync(join(root, 'plugins', 'beta', 'ui-ssr', 'entry.mjs'));
+    const generation = ThemeSsrGeneration.from({
+      activeTheme: { slug: 'example-theme', version: '1.0.0' },
+      plugins: [{ slug: 'gamma', version: '1.0.0' }, { slug: 'beta', version: '1.0.0' }, { slug: 'alpha', version: '1.0.0' }],
+    });
+    const listed = ThemeWorldBuilder.pluginsWithServerBundle().filter((slug) => slug !== 'beta');
+    expect(generation.serverPlugins()).toEqual(listed);
+    expect(generation.serverPlugins().sort()).toEqual(['alpha', 'gamma']);
+    const plan = ThemeRenderPlan.of({ generation, settings: { timeoutMs: 5 }, config: {}, request: {} } as never);
+    expect(plan.generation).toEqual({ token: generation.token, signature: generation.signature, themeSlug: 'example-theme', plugins: generation.serverPlugins() });
   });
 });

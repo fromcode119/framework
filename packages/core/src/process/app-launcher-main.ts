@@ -66,12 +66,16 @@ export class AppLauncherMain {
     const next = PublicServerHandover.listeningOn(servers, privatePort);
     if (!next) throw new Error(`The frontend did not start on its private port ${privatePort}.`);
     const apiBase = ApplicationUrlUtils.getServerApiBaseUrlCandidates()[0] || '';
-    await new FrontendWarmup(apiBase, privatePort).run();
     if (nativeFront && planSocket) {
-      nativeFront.open(`${hostname}:${port}`, `127.0.0.1:${privatePort}`, planSocket, StorefrontFrontProcess.planApi(apiBase));
+      // When the api plans, the front warms the sites itself (it translates and starts their programs), then takes
+      // visitors; otherwise this process warms them through its own server first, as for a Node server.
+      const planApi = await StorefrontFrontProcess.awaitPlanApi(apiBase);
+      if (!planApi) await new FrontendWarmup(apiBase, privatePort).run();
+      nativeFront.open(`${hostname}:${port}`, `127.0.0.1:${privatePort}`, planSocket, planApi, planApi ? StorefrontFrontProcess.warmUp(apiBase) : null);
       console.log(`[app-launcher] frontend takes visitors on ${hostname}:${port} through the storefront front`);
       return;
     }
+    await new FrontendWarmup(apiBase, privatePort).run();
     await PublicServerHandover.open(next, port, hostname);
     console.log(`[app-launcher] frontend takes visitors on ${hostname}:${port}`);
   }

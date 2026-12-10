@@ -21,6 +21,9 @@ mod native_page;
 mod document_cache;
 #[cfg(target_os = "linux")]
 mod program_host;
+#[cfg(target_os = "linux")]
+mod translate;
+mod warm;
 #[allow(dead_code)]
 mod unix_http;
 mod rules;
@@ -152,6 +155,8 @@ struct Open {
     programs: String,
     /// Where the api plans pages and what to send it (`{ url, headers }`); absent when plans are the backend's alone.
     plan_api: Option<serde_json::Value>,
+    /// What to read to warm every site before taking visitors (`IStorefrontWarmUp`); absent when the launcher warmed them.
+    warm_up: Option<serde_json::Value>,
 }
 
 /// Waits for the launcher's `open` line on stdin, then watches stdin: its end means the launcher is gone, and so is the front.
@@ -163,7 +168,7 @@ fn await_open() -> Open {
     }
     let order: serde_json::Value = serde_json::from_str(&line).unwrap_or_else(|e| exit(&format!("bad open line: {e}")));
     let text = |key: &str| order[key].as_str().map(str::to_string).unwrap_or_else(|| exit(&format!("the open line has no {key}")));
-    let open = Open { listen: text("listen"), upstream: text("upstream"), plan_socket: text("planSocket"), programs: text("programs"), plan_api: order.get("planApi").filter(|v| v.is_object()).cloned() };
+    let open = Open { listen: text("listen"), upstream: text("upstream"), plan_socket: text("planSocket"), programs: text("programs"), plan_api: order.get("planApi").filter(|v| v.is_object()).cloned(), warm_up: order.get("warmUp").filter(|v| v.is_object()).cloned() };
     std::thread::spawn(|| {
         let mut sink = String::new();
         while std::io::stdin().lock().read_line(&mut sink).unwrap_or(0) > 0 {
@@ -205,7 +210,15 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
                 api_plan::ApiPlans::new(url, &headers).inspect_err(|e| eprintln!("[storefront-server] plans come from the backend alone: {e}")).ok()
             }),
             plan: plan::PlanClient::new(std::path::Path::new(&socket)),
-            programs: Arc::new(program_host::Programs::new(client, runtime_dir, app.clone(), PathBuf::from(programs))),
+            programs: Arc::new(program_host::Programs::new(
+                client,
+                runtime_dir,
+                app.clone(),
+                PathBuf::from(programs),
+                translate::Translation::new(&app, &|key| std::env::var(key).ok())
+                    .inspect_err(|e| eprintln!("[storefront-server] programs are not translated here, only those the storefront left are drawn: {e}"))
+                    .ok(),
+            )),
             cache: document_cache::DocumentCache::default(),
             assets: document_assets::DocumentAssets::load(&app)
                 .inspect_err(|e| eprintln!("[storefront-server] no build document assets, only plans that carry them are drawn: {e}"))
@@ -215,8 +228,28 @@ async fn serve(#[cfg(target_os = "linux")] spawner: Option<(Arc<service::Client>
     };
     let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&app), upstream: proxy::Upstream::new(&upstream), #[cfg(target_os = "linux")] native });
 
+    // The sites are warmed through this front on a private address before the public one is taken, so a new container
+    // refuses visitors until then and a rolling deploy keeps sending them to the old one meanwhile.
+    if let Some(warm) = open.as_ref().and_then(|o| o.warm_up.as_ref()) {
+        match warm::WarmUp::from_json(warm) {
+            Ok(warm) => match TcpListener::bind("127.0.0.1:0").await {
+                Ok(private) => {
+                    let local = private.local_addr().map(|a| a.to_string()).unwrap_or_default();
+                    let serving = tokio::task::spawn(accept(private, front.clone()));
+                    warm.run(&local).await;
+                    serving.abort();
+                }
+                Err(error) => eprintln!("[storefront-server] the sites are not warmed: {error}"),
+            },
+            Err(error) => eprintln!("[storefront-server] the sites are not warmed: {error}"),
+        }
+    }
     let listener = TcpListener::bind(&listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {listen}: {e}")));
     println!("[storefront-server] listening on {listen}, backend {upstream}");
+    accept(listener, front).await;
+}
+
+async fn accept(listener: TcpListener, front: Arc<Front>) {
     loop {
         let (stream, address) = match listener.accept().await {
             Ok(accepted) => accepted,

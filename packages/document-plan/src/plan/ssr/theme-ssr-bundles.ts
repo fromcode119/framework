@@ -1,4 +1,4 @@
-import { statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { ThemeSsrRuntime } from './theme-ssr-runtime';
@@ -20,6 +20,20 @@ export class ThemeSsrBundles {
 
   static pluginEntry(slug: string): string {
     return join(ThemeSsrRuntime.pluginsDir(), slug, 'ui-ssr', 'entry.mjs');
+  }
+
+  /**
+   * Slugs of the plugins that ship a server bundle here, in the order the directory lists them: the order a world
+   * loads them in, so each registration is placed by its plugin's rank. A plugin without one renders client-side.
+   */
+  static pluginsWithServerBundle(): string[] {
+    const pluginsDir = ThemeSsrRuntime.pluginsDir();
+    if (!pluginsDir || !existsSync(pluginsDir)) return [];
+    return readdirSync(pluginsDir, { withFileTypes: true })
+      // A hidden directory is an install in progress (or a leftover), never an installed plugin.
+      .filter((item) => item.isDirectory() && !item.name.startsWith('.'))
+      .map((item) => item.name)
+      .filter((slug) => existsSync(ThemeSsrBundles.pluginEntry(slug)));
   }
 
   /** A short digest of the bundle file, or `''` when it is not on disk — never an invented stamp. */

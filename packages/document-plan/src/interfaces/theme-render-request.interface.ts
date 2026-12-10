@@ -1,3 +1,5 @@
+import { IPluginProvisions } from './plugin-provisions.interface';
+
 /** One page render, as sent to a theme render host. Everything the in-process renderer used to read itself. */
 export interface IThemeRenderRequest {
   content: unknown;
@@ -15,4 +17,9 @@ export interface IThemeRenderRequest {
   serverTranslations: Record<string, unknown>;
   /** Both prefetch passes merged — the theme's page-agnostic entries and the page-scoped ones. */
   prefetched: Record<string, unknown>;
+  /**
+   * What each plugin of the generation provides, for a native program translated without that index: the native
+   * front measured it and sends it with every render, and the program's world reads it when it boots.
+   */
+  provisions?: IPluginProvisions | null;
 }

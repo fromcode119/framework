@@ -1,5 +1,5 @@
-import { ThemeRenderIdentities, ThemeRenderSettings, IThemeRenderRequest, NativeRenderSocket, ThemeSsrGeneration, TemplateRenderHost, ProgramTranslation } from '@fromcode119/document-plan';
-import { existsSync, readdirSync } from 'node:fs';
+import { ThemeRenderIdentities, ThemeRenderSettings, IThemeRenderRequest, IPluginProvisions, NativeRenderSocket, ThemeSsrGeneration, TemplateRenderHost, ProgramTranslation } from '@fromcode119/document-plan';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
 import { IGuestProcessHandle } from '@fromcode119/core/process';
@@ -19,6 +19,12 @@ export class ProgramRenderHost {
   private static readonly SOCKET_MODE = '666';
   private static readonly READY_TIMEOUT_MS = 10_000;
   private static readonly ENTRY = 'page';
+  /**
+   * What each plugin provides, kept beside a program the native front translated without that index (it measured it
+   * with the program's `probe`); sent with every render, as the front sends it, so the program boots the same world.
+   */
+  private static readonly PROVISIONS = 'provisions.json';
+  private provisions: IPluginProvisions | null | undefined = undefined;
 
   private guest: IGuestProcessHandle | null = null;
   private socket = '';
@@ -43,6 +49,7 @@ export class ProgramRenderHost {
   }
 
   async start(program: string): Promise<boolean> {
+    this.provisions = ProgramRenderHost.keptProvisions(path.dirname(program));
     const uid = ThemeRenderIdentities.uidFor(`program:${this.generation.signature}`);
     const label = `program-host:${this.generation.themeSlug}`;
     const guest = await GuestProcessLaunchers.current().launchNative({
@@ -96,7 +103,8 @@ export class ProgramRenderHost {
   async render(request: IThemeRenderRequest): Promise<IThemeSsrMarkupParts | null> {
     if (!this.alive || !this.kept) return null;
     try {
-      const answer = await this.kept.render(`/logic/${ProgramRenderHost.ENTRY}`, request, Date.now());
+      const sent = this.provisions === undefined || request.provisions !== undefined ? request : { ...request, provisions: this.provisions };
+      const answer = await this.kept.render(`/logic/${ProgramRenderHost.ENTRY}`, sent, Date.now());
       if (answer.status !== 200) {
         console.warn(`[program-host:${this.generation.themeSlug}] render failed (${answer.status}): ${answer.body.slice(0, 300)}`);
         return null;
@@ -106,6 +114,15 @@ export class ProgramRenderHost {
       console.warn(`[program-host:${this.generation.themeSlug}] render failed: ${error instanceof Error ? error.message : String(error)}`);
       this.stop();
       return null;
+    }
+  }
+
+  /** The provisions the native front kept beside the program, or undefined when it kept none (the program carries its own). */
+  private static keptProvisions(dir: string): IPluginProvisions | null | undefined {
+    try {
+      return JSON.parse(readFileSync(path.join(dir, ProgramRenderHost.PROVISIONS), 'utf8')) as IPluginProvisions | null;
+    } catch {
+      return undefined;
     }
   }
 
