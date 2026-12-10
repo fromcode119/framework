@@ -1,7 +1,8 @@
-import { SiteVisibilityProxyGuard } from '@fromcode119/document-plan';
+import { SiteVisibilityProxyGuard, StorefrontDocumentProxyRules } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { StorefrontDocumentProxy } from '@/lib/document/storefront-document-proxy';
+import { FrontendProxyRoute } from '@/proxy-route';
 
 const request = (path: string, method = 'GET') => new NextRequest(`http://frontend.local${path}`, { method });
 
@@ -67,5 +68,10 @@ describe('StorefrontDocumentProxy', () => {
     expect((await StorefrontDocumentProxy.handle(request('/product/1/%%GDPRPOLICYURL%%'))).status).toBe(400);
     expect((await StorefrontDocumentProxy.handle(request('/shop/%E0%A4%A'))).status).toBe(400);
     expect((await StorefrontDocumentProxy.handle(request('/shop/%D0%B0'))).status).not.toBe(400);
+  });
+
+  it('runs for exactly the paths every other host runs the rules for', () => {
+    // Next needs its matcher as a literal; the rules' copy is what the api asks. One must never drift from the other.
+    expect(FrontendProxyRoute.config.matcher[0]).toBe(StorefrontDocumentProxyRules.PROXIED_PATHS);
   });
 });

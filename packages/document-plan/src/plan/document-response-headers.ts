@@ -1,5 +1,6 @@
-import { ServerApiPaths, FrontendConfigCache } from '@fromcode119/document-plan';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { FrontendConfigCache } from '../resolution/frontend-config-cache';
+import { ServerApi } from '../server-api/server-api';
+import { ServerApiPaths } from '../server-api/server-api-paths';
 
 /**
  * Security headers a plugin adds to a site's pages.
@@ -91,7 +92,7 @@ export class DocumentResponseHeaders {
     try {
       const provider = await DocumentResponseHeaders.resolveProvider();
       if (!provider) return {};
-      const outcome = await ServerApiUtils.serverFetchJsonOutcome(ServerApiPaths.buildPluginPath(provider.pluginSlug, provider.path));
+      const outcome = await ServerApi.serverFetchJsonOutcome(ServerApiPaths.buildPluginPath(provider.pluginSlug, provider.path));
       const data = outcome.valueOrThrow(provider.path) as { headers?: unknown } | null;
       return DocumentResponseHeaders.sanitize(data?.headers);
     } catch (error) {

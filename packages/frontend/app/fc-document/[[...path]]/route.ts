@@ -1,11 +1,9 @@
-import { FrontendConfigCache, RequestScope } from '@fromcode119/document-plan';
+import { DocumentResponseHeaders, FrontendConfigCache, RequestScope, StorefrontDocumentRequest } from '@fromcode119/document-plan';
 import { NextRequest } from 'next/server';
 import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-renderer';
-import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
 import { StorefrontDocumentCache } from '@/lib/document/storefront-document-cache';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { CookieConstants } from '@fromcode119/core/client';
-import { DocumentResponseHeaders } from '@/lib/document/document-response-headers';
 import { NextDocumentSignals } from '@/lib/next-document-signals';
 
 /**

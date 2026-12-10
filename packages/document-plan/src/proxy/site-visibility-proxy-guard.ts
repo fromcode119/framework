@@ -2,6 +2,7 @@ import { ResponseDrain } from '../server-api/response-drain';
 import { ServerApiConfig } from '../server-api/server-api-config';
 import { ApiPathUtils, CoercionUtils, CookieConstants } from '@fromcode119/core/client';
 import { ISiteProxyVerdict } from '../interfaces/site-proxy-verdict.interface';
+import { IApiTransport } from '../interfaces/api-transport.interface';
 /**
  * Answers for a site that has not been published, before any page runs.
  *
@@ -44,14 +45,17 @@ export class SiteVisibilityProxyGuard {
    * operator's answer and see an unpublished site, and the operator would inherit the stranger's and
    * be locked out of their own.
    */
-  static async isReadable(host: string, apiBase: string, previewCookie: string): Promise<boolean> {
-    return (await SiteVisibilityProxyGuard.verdict(host, apiBase, previewCookie)).readable;
+  static async isReadable(host: string, api: IApiTransport, previewCookie: string): Promise<boolean> {
+    return (await SiteVisibilityProxyGuard.verdict(host, api, previewCookie)).readable;
   }
 
-  /** The readability answer, plus the Content-Security-Policy the site's pages carry (null for none). */
-  static async verdict(host: string, apiBase: string, previewCookie: string): Promise<ISiteProxyVerdict> {
+  /**
+   * The readability answer, plus the Content-Security-Policy the site's pages carry (null for none). `api` is how the
+   * host reaches the api: over HTTP in the storefront, in process inside the api itself.
+   */
+  static async verdict(host: string, api: IApiTransport, previewCookie: string): Promise<ISiteProxyVerdict> {
     const hostKey = String(host || '').trim().toLowerCase();
-    if (!hostKey || !apiBase) return SiteVisibilityProxyGuard.OPEN;
+    if (!hostKey || !api.internalBase()) return SiteVisibilityProxyGuard.OPEN;
 
     const cookie = String(previewCookie || '').trim();
     const key = cookie ? `${hostKey}\u0000${await SiteVisibilityProxyGuard.fingerprint(cookie)}` : hostKey;
@@ -59,7 +63,7 @@ export class SiteVisibilityProxyGuard {
     const cached = SiteVisibilityProxyGuard.cache.get(key);
     if (cached && Date.now() - cached.at < SiteVisibilityProxyGuard.TTL_MS) return cached.verdict;
 
-    const verdict = await SiteVisibilityProxyGuard.ask(hostKey, apiBase, cookie);
+    const verdict = await SiteVisibilityProxyGuard.ask(hostKey, api, cookie);
     // Re-inserted, so the first key is always the one asked longest ago.
     SiteVisibilityProxyGuard.cache.delete(key);
     SiteVisibilityProxyGuard.cache.set(key, { verdict, at: Date.now() });
@@ -71,7 +75,7 @@ export class SiteVisibilityProxyGuard {
 
   private static readonly OPEN: ISiteProxyVerdict = { readable: true, contentSecurityPolicy: null, circle: null };
 
-  private static async ask(host: string, apiBase: string, previewCookie: string): Promise<ISiteProxyVerdict> {
+  private static async ask(host: string, api: IApiTransport, previewCookie: string): Promise<ISiteProxyVerdict> {
     try {
       const headers: Record<string, string> = { 'x-forwarded-host': host, host };
       // Only this one cookie is forwarded, by name. Passing the visitor's whole Cookie header would
@@ -80,7 +84,7 @@ export class SiteVisibilityProxyGuard {
 
       // Bounded like every other server-side api call: unbounded, a stalled api held every page
       // request here for as long as it took, though this guard fails open by design.
-      const response = await fetch(`${apiBase.replace(/\/+$/, '')}${ApiPathUtils.systemFrontendPath()}`, {
+      const response = await api.fetch(`${api.internalBase().replace(/\/+$/, '')}${ApiPathUtils.systemFrontendPath()}`, {
         headers,
         cache: 'no-store',
         signal: AbortSignal.timeout(ServerApiConfig.SERVER_FETCH_TIMEOUT_MS),

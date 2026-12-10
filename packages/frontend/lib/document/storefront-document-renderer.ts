@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
-import { SiteRevisionMemo, DocumentRenderTiming, ThemeRenderInputs, ThemeRenderPlan, DocumentPlanGatherer, DocumentRoute, HoldingPage, StorefrontDocumentRouting } from '@fromcode119/document-plan';
+import { SiteRevisionMemo, DocumentRenderTiming, DocumentPlanAnswer, DocumentPlanGatherer, DocumentRoute, HoldingPage, StorefrontDocumentRequest, StorefrontDocumentRouting } from '@fromcode119/document-plan';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { StorefrontDocumentPlan } from '@/lib/document/storefront-document-plan';
 import { StorefrontDocumentAssets } from '@/lib/document/storefront-document-assets';
-import { StorefrontDocumentRequest } from '@/lib/document/storefront-document-request';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
 
 /**
@@ -24,16 +23,14 @@ export class StorefrontDocumentRenderer {
   }
 
   private static async document(route: DocumentRoute, request: StorefrontDocumentRequest, timing: DocumentRenderTiming): Promise<Response> {
-    const themeRender = route.renderRequest();
-    const plan = DocumentPlanGatherer.gather(route.planRequest(), timing, StorefrontDocumentAssets.INSTANCE);
     if (request.planOnly) {
       // The plan and what the theme render needs, as data: whoever renders the document takes it from here.
-      const [gathered, inputs] = await Promise.all([plan, ThemeRenderInputs.gather(themeRender, timing)]);
-      const render = inputs ? ThemeRenderPlan.of(inputs) : null;
-      return new Response(JSON.stringify({ plan: gathered, render }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
+      const answer = await DocumentPlanAnswer.of(route, timing, StorefrontDocumentAssets.INSTANCE);
+      return new Response(JSON.stringify(answer), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Fc-Document-Plan': '1' } });
     }
+    const themeRender = route.renderRequest();
     const [document, markup] = await Promise.all([
-      plan,
+      DocumentPlanGatherer.gather(route.planRequest(), timing, StorefrontDocumentAssets.INSTANCE),
       timing.measure('themeRender', ThemeServerRenderer.render({ ...themeRender, timing })),
     ]);
     const html = StorefrontDocumentPlan.assemble(document, markup, timing);

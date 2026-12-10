@@ -180,7 +180,7 @@ export class RouteAuthSegments {
   TENANTS_ID_PAGES: '/:id/pages',
   TENANTS_ID_MEMBERS_LIST: '/:id/members',
   INTERNAL: '/internal',
-  INTERNAL_ROUTING: '/internal/routing', INTERNAL_SITE_RENDERERS: '/internal/site-renderers',
+  INTERNAL_ROUTING: '/internal/routing', INTERNAL_SITE_RENDERERS: '/internal/site-renderers', INTERNAL_DOCUMENT_PLAN: '/internal/document-plan',
   /** The updater service asks what to install, and reports how it went. Secret-only, like the routing map. */
   INTERNAL_UPDATER_PLAN: '/internal/updater/plan',
   INTERNAL_UPDATER_STATUS: '/internal/updater/status',

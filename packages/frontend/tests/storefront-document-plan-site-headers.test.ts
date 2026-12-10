@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FrontendConfigCache } from '@fromcode119/document-plan';
 import { NextRequest } from 'next/server';
 import { StorefrontDocumentRoute } from '@/app/fc-document/[[...path]]/route';
-import { DocumentResponseHeaders } from '@/lib/document/document-response-headers';
+import { DocumentResponseHeaders } from '@fromcode119/document-plan';
 import { StorefrontDocumentRenderer } from '@/lib/document/storefront-document-renderer';
 
 /**

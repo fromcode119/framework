@@ -15,6 +15,8 @@ export class StackPackageMounts {
   static readonly OUTPUT = 'dist';
   /** The root manifest: the one file that says which version of the platform is running. */
   private static readonly ROOT_MANIFEST = 'package.json';
+  /** Where installed packages, and the links to the workspace's own, live. */
+  private static readonly MODULES = 'node_modules';
   /** A package's manifest: its `exports` say which subpaths of the compiled output exist. */
   private static readonly MANIFEST = 'package.json';
 
@@ -26,11 +28,32 @@ export class StackPackageMounts {
   }
 
   mounts(): string[] {
-    const mounts = this.built().flatMap((pkg) => [
+    const built = this.built();
+    const mounts = built.flatMap((pkg) => [
       `${path.join(this.workspaces, pkg, StackPackageMounts.OUTPUT)}:${this.layout.containerPackage(pkg, StackPackageMounts.OUTPUT)}`,
       ...this.manifestMount(pkg),
     ]);
-    return [...mounts, ...this.versionMount()];
+    return [...mounts, ...(built.length ? this.linkMount() : []), ...this.versionMount()];
+  }
+
+  /**
+   * The worktree's links to its own workspace packages (`node_modules/<scope>`), read-only, over the image's. A package
+   * added since the image was built has no link in the image, so its mounted `dist` could not be imported by name: the
+   * api of v0.2.767 could not load a package that release did not have. The links are relative
+   * (`../../<workspaces>/<name>`), so in the container each one names the package folder there.
+   */
+  private linkMount(): string[] {
+    const scope = this.scope();
+    const host = scope ? path.join(this.framework, StackPackageMounts.MODULES, scope) : '';
+    return host && fs.existsSync(host) ? [`${host}:${this.layout.containerRoot}/${StackPackageMounts.MODULES}/${scope}:ro`] : [];
+  }
+
+  /** The scope the workspace packages are named under, from the root manifest's own name (`@scope/…`); '' when unscoped. */
+  private scope(): string {
+    const file = path.join(this.framework, StackPackageMounts.ROOT_MANIFEST);
+    if (!fs.existsSync(file)) return '';
+    const name = String((JSON.parse(fs.readFileSync(file, 'utf8')) as { name?: unknown }).name ?? '');
+    return name.startsWith('@') && name.includes('/') ? name.slice(0, name.indexOf('/')) : '';
   }
 
   /**

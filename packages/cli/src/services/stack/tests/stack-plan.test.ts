@@ -39,6 +39,14 @@ describe('StackPlan', () => {
     expect(overlay).not.toContain('NODE_ENV=development');
   });
 
+  it('mounts the worktree\'s links to its packages, so a package the image never had is found by name', () => {
+    fs.writeFileSync(path.join(framework, 'package.json'), JSON.stringify({ name: '@acme/platform', workspaces: ['modules/*'] }));
+    fs.mkdirSync(path.join(framework, 'node_modules', '@acme'), { recursive: true });
+    expect(new StackPlan(request).overlay()).not.toContain('node_modules/@acme');
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    expect(new StackPlan(request).overlay()).toContain(`${path.join(framework, 'node_modules', '@acme')}:/srv/node_modules/@acme:ro`);
+  });
+
   it('mounts the manifest of every package whose dist it mounts, so a worktree bundle resolves its exports', () => {
     fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
     fs.writeFileSync(path.join(framework, 'modules', 'core', 'package.json'), '{}');
