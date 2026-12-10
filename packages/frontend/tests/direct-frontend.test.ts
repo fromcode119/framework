@@ -139,7 +139,14 @@ describe('the storefront without Next', () => {
     const packed = DirectCompression.apply(big, headers, 'gzip, br', 'GET');
     expect(headers.get('content-encoding')).toBe('gzip');
     expect(gunzipSync(packed).equals(big)).toBe(true);
-    expect(DirectCompression.apply(Buffer.from('small'), new Headers({ 'content-type': 'text/html' }), 'gzip', 'GET').toString()).toBe('small');
+    expect(DirectCompression.apply(Buffer.from('small'), new Headers({ 'content-type': 'text/html', 'content-length': '5' }), 'gzip', 'GET').toString()).toBe('small');
+    const plan = new Headers({ 'content-type': 'application/json', 'x-fc-document-plan': '1' });
+    const planBody = Buffer.from(JSON.stringify({ plan: { padding: 'x'.repeat(4096) } }));
+    expect(DirectCompression.apply(planBody, plan, 'gzip', 'GET')).toBe(planBody);
+    expect(plan.get('content-encoding')).toBeNull();
+    const undeclared = new Headers({ 'content-type': 'text/html; charset=utf-8' });
+    const holding = DirectCompression.apply(Buffer.from('<p>held</p>'), undeclared, 'gzip', 'GET');
+    expect([undeclared.get('content-encoding'), undeclared.get('vary'), gunzipSync(holding).toString()]).toEqual(['gzip', 'Accept-Encoding', '<p>held</p>']);
     const encoded = new Headers({ 'content-type': 'text/html', 'content-encoding': 'br' });
     expect(DirectCompression.apply(big, encoded, 'gzip', 'GET')).toBe(big);
     expect(DirectCompression.apply(big, new Headers({ 'content-type': 'image/png' }), 'gzip', 'GET')).toBe(big);

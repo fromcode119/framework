@@ -8,7 +8,7 @@
  * the server markup, and a literal restated on each side is a literal that can drift. The parity test
  * (`storefront-page-tree-parity.test.ts`) still diffs the rendered HTML; this removes the way it could
  * ever differ by a slot name or a class string. The wrapper each route renders around this body is
- * `StorefrontPageKind` (`runtime/storefront-page-kind.ts`).
+ * `StorefrontPageKind` (`core/src/enums/storefront-page-kind.enum.ts`).
  */
 export class StorefrontContentContract {
   /** The 404 override chain, outermost first: the framework's, then the theme's, then `NotFoundBody`. */

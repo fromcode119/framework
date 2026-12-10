@@ -178,6 +178,7 @@ export * from '@core/enums/plugin-health-status.enum';
 export * from '@core/enums/site-icon-source.enum';
 export * from '@core/enums/site-preview-grant-state.enum';
 export * from '@core/enums/sort-order.enum';
+export * from '@core/enums/storefront-page-kind.enum';
 export * from '@core/enums/tenant-environment.enum';
 export * from '@core/enums/tenant-state.enum';
 export * from '@core/enums/tenant-visibility.enum';

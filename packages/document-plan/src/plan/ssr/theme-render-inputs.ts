@@ -1,3 +1,4 @@
+import { IDocumentRenderRequest } from '../../interfaces/document-render-request.interface';
 import { FrontendConfigCache } from '../../resolution/frontend-config-cache';
 import { FrontendTranslationsCache } from '../frontend-translations-cache';
 import { ThemePrefetchRequestCache } from '../theme/theme-prefetch-request-cache';
@@ -15,18 +16,7 @@ import { IThemeRenderInputs } from '../../interfaces/theme-render-inputs.interfa
  */
 export class ThemeRenderInputs {
   /** Null when the site has no active theme. */
-  static async gather(args: {
-    content: unknown;
-    locale: string;
-    contentClassName: string;
-    contentStyle: Record<string, string> | null;
-    notFoundPath?: string;
-    requestPath: string;
-    requestOrigin?: string;
-    requestSearch?: string;
-    resolutionPlugin?: string;
-    resolutionType?: string;
-  }, timing: DocumentRenderTiming): Promise<IThemeRenderInputs | null> {
+  static async gather(args: IDocumentRenderRequest, timing: DocumentRenderTiming): Promise<IThemeRenderInputs | null> {
     const { content, locale, contentClassName, contentStyle, notFoundPath, requestPath } = args;
     const requestOrigin = args.requestOrigin || '';
     const requestSearch = args.requestSearch || '';
