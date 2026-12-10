@@ -8,7 +8,7 @@
 
 use crate::compression::{self, Encoding};
 use crate::document_cache::{DocumentCache, Stored};
-use crate::plan::{document_status, PlanClient, Planned};
+use crate::plan::{document_status, PlanClient, Planned, Program};
 use crate::program_host::Programs;
 use crate::{full, Body};
 use hyper::header::{HeaderMap, HeaderName, HeaderValue};
@@ -76,7 +76,7 @@ impl Native {
         };
         let Planned::Document { plan, render, headers } = planned else { return None };
         let render = render?;
-        if render.renderer != "native" || !render.problems.is_empty() {
+        if render.renderer != "native" || self.programs.program(&render) == Program::Problems {
             return None;
         }
         let host = match self.programs.host(&render).await {

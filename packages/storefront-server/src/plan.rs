@@ -17,8 +17,8 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 
 /// What drawing the theme's markup takes (`IThemeRenderPlan`): the request a render host is sent, which renderer the
-/// site uses, which generation of the world draws it, and whether its translated program exists. The program is named by
-/// the generation's token, never by a path: this side finds it under its own directory (`program_file`).
+/// site uses, and which generation of the world draws it. The program is named by the generation's token, never by a
+/// path: this side finds it under its own directory and decides itself whether it can be served (`program`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Render {
     pub request: Value,
@@ -27,8 +27,17 @@ pub struct Render {
     pub generation_signature: String,
     pub theme_slug: String,
     pub timeout_ms: u64,
-    pub program_ready: bool,
-    pub problems: Vec<String>,
+}
+
+/// What a generation's translation left under the program root.
+#[derive(Debug, PartialEq)]
+pub enum Program {
+    /// Translated whole: the program to run.
+    Ready(PathBuf),
+    /// Translated, with parts lyite.js cannot run: never served in place of Node's page.
+    Problems,
+    /// Not translated (yet), or a translation that left no program.
+    Missing,
 }
 
 impl Render {
@@ -37,9 +46,17 @@ impl Render {
         token.len() == 12 && token.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
     }
 
-    /// Where the generation's program is under `root`, when the plan says it exists.
-    pub fn program_file(&self, root: &Path) -> Option<PathBuf> {
-        self.program_ready.then(|| root.join(&self.generation_token).join("program.json"))
+    /// The generation's program under `root`. A translation writes `problems.json` (what lyite.js cannot run, a JSON
+    /// list) beside `program.json`; only a program with an empty list is served, as `ProgramProblems` reads it in Node.
+    pub fn program(&self, root: &Path) -> Program {
+        let dir = root.join(&self.generation_token);
+        let problems = std::fs::read(dir.join("problems.json")).ok().and_then(|bytes| serde_json::from_slice::<Vec<Value>>(&bytes).ok());
+        let program = dir.join("program.json");
+        match problems {
+            Some(problems) if !problems.is_empty() => Program::Problems,
+            Some(_) if program.is_file() => Program::Ready(program),
+            _ => Program::Missing,
+        }
     }
 
     fn from_json(value: &Value) -> Result<Render, String> {
@@ -56,8 +73,6 @@ impl Render {
             generation_signature: text(generation, "signature")?,
             theme_slug: text(generation, "themeSlug")?,
             timeout_ms: value.get("timeoutMs").and_then(Value::as_u64).ok_or("plan: render has no timeoutMs")?,
-            program_ready: value.get("programReady").and_then(Value::as_bool).ok_or("plan: render has no programReady")?,
-            problems: value.get("problems").and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect()).unwrap_or_default(),
         })
     }
 }
@@ -181,13 +196,13 @@ mod tests {
                             record.lock().unwrap().push((path.clone(), request.headers().clone()));
                             let answer = match path.split('?').next().unwrap() {
                                 "/" | "/about" => Response::builder().status(200).header("x-fc-document-plan", "1").header("x-frame-options", "DENY")
-                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"0123456789ab","signature":"s1","themeSlug":"shop"},"timeoutMs":10000,"programReady":true,"problems":[]}}"#))).unwrap(),
+                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200,"locale":"en"},"render":{"request":{"locale":"en"},"renderer":"native","generation":{"token":"0123456789ab","signature":"s1","themeSlug":"shop"},"timeoutMs":10000}}"#))).unwrap(),
                                 "/gone" => Response::builder().status(200).header("x-fc-document-plan", "1")
                                     .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":410},"render":null}"#))).unwrap(),
                                 "/old" => Response::builder().status(301).header("location", "/new").body(http_body_util::Full::new(Bytes::new())).unwrap(),
                                 "/norender" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200}}"#))).unwrap(),
                                 "/evil" => Response::builder().status(200).header("x-fc-document-plan", "1")
-                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200},"render":{"request":{},"renderer":"native","generation":{"token":"../../etc","signature":"s","themeSlug":"shop"},"timeoutMs":1,"programReady":true,"problems":[]}}"#))).unwrap(),
+                                    .body(http_body_util::Full::new(Bytes::from(r#"{"plan":{"status":200},"render":{"request":{},"renderer":"native","generation":{"token":"../../etc","signature":"s","themeSlug":"shop"},"timeoutMs":1}}"#))).unwrap(),
                                 "/broken" => Response::builder().status(200).header("x-fc-document-plan", "1").body(http_body_util::Full::new(Bytes::from("{}"))).unwrap(),
                                 _ => Response::builder().status(503).body(http_body_util::Full::new(Bytes::from("holding"))).unwrap(),
                             };
@@ -206,6 +221,7 @@ mod tests {
         headers.insert("host", "shop.example".parse().unwrap());
         headers.insert("cookie", "a=b".parse().unwrap());
         headers.insert("user-agent", "secret-agent".parse().unwrap());
+        headers.insert("referer", "https://elsewhere.example/".parse().unwrap());
         headers
     }
 
@@ -219,7 +235,6 @@ mod tests {
                 let render = render.expect("the site has a theme");
                 assert_eq!(render.request["locale"], "en");
                 assert_eq!((render.renderer.as_str(), render.generation_token.as_str(), render.theme_slug.as_str(), render.timeout_ms), ("native", "0123456789ab", "shop", 10000));
-                assert_eq!(render.program_file(Path::new("/run/programs")), Some(PathBuf::from("/run/programs/0123456789ab/program.json")));
                 assert_eq!(headers.get("x-frame-options").unwrap(), "DENY");
                 assert_eq!(document_status(&plan), StatusCode::OK);
             }
@@ -230,7 +245,8 @@ mod tests {
         assert_eq!(headers.get("x-fc-document-plan").unwrap(), "1");
         assert_eq!(headers.get("host").unwrap(), "shop.example", "the backend tells the site by the host the visitor used");
         assert_eq!(headers.get("cookie").unwrap(), "a=b");
-        assert!(headers.get("user-agent").is_none(), "only what decides the site and the visitor is forwarded");
+        assert_eq!(headers.get("user-agent").unwrap(), "secret-agent", "the shared sign-in asks whether a person opened the page");
+        assert!(headers.get("referer").is_none(), "only what decides the site and the visitor is forwarded");
         client.fetch("/about?x=1", &visitor(), Encoding::Identity).await.unwrap();
         assert_eq!(seen.lock().unwrap()[1].0, "/about?x=1");
         // The visitor's own Accept-Encoding, odd or not even text, never reaches the backend: it is told the negotiated one.
@@ -277,5 +293,21 @@ mod tests {
         no_host.insert("cookie", "a=b".parse().unwrap());
         assert!(client.fetch("/", &no_host, Encoding::Identity).await.unwrap_err().contains("no host"));
         assert!(PlanClient::new(Path::new("/nonexistent/plan.sock")).fetch("/", &visitor(), Encoding::Identity).await.unwrap_err().contains("unreachable"));
+    }
+
+    #[test]
+    fn a_program_is_served_only_when_its_translation_left_it_whole() {
+        let root = std::env::temp_dir().join(format!("plan-program-{}", std::process::id()));
+        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), timeout_ms: 1 };
+        let dir = root.join("0123456789ab");
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(render.program(&root), Program::Missing);
+        std::fs::write(dir.join("program.json"), "{}").unwrap();
+        assert_eq!(render.program(&root), Program::Missing, "a program without its problem list is still being written");
+        std::fs::write(dir.join("problems.json"), r#"["Intl.supportedValuesOf is not implemented"]"#).unwrap();
+        assert_eq!(render.program(&root), Program::Problems);
+        std::fs::write(dir.join("problems.json"), "[]").unwrap();
+        assert_eq!(render.program(&root), Program::Ready(dir.join("program.json")));
+        std::fs::remove_dir_all(&root).unwrap();
     }
 }

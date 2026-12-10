@@ -8,7 +8,7 @@
 //! again on a 409 (the guest restarted or forgot it). The names are a hash of the part's JSON, so a changed part is a new
 //! name and an old one is never read by mistake.
 
-use crate::plan::Render;
+use crate::plan::{Program, Render};
 use crate::service::{Client, SpawnOrder};
 use crate::unix_http;
 use crate::watchdog::Limits;
@@ -53,9 +53,14 @@ impl Programs {
         Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()) }
     }
 
+    /// What the generation's translation left: whether a page may be drawn natively at all.
+    pub fn program(&self, render: &Render) -> Program {
+        render.program(&self.root)
+    }
+
     /// The guest serving this generation's program, started if there is none. Err when there is no program or it would not start.
     pub async fn host(self: &Arc<Self>, render: &Render) -> Result<Arc<Host>, String> {
-        let program = render.program_file(&self.root).filter(|p| p.is_file()).ok_or("no translated program for this generation")?;
+        let Program::Ready(program) = render.program(&self.root) else { return Err("no translated program for this generation".into()) };
         let mut hosts = self.hosts.lock().await;
         if let Some(host) = hosts.get(&render.generation_token) {
             return Ok(host.clone());
