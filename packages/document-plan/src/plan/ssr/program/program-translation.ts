@@ -142,6 +142,11 @@ export class ProgramTranslation {
       'export function page(request: any): Promise<unknown> {',
       '  return ProgramWorld.render(request, IMPORTS);',
       '}',
+      // What each plugin provides, measured by a guest that answers this alone: how the native front learns it for a
+      // program translated without that index (see `ProgramWorld.probe`).
+      'export function probe(request: any): Promise<unknown> {',
+      '  return ProgramWorld.probe(request, IMPORTS);',
+      '}',
       '',
     ].join('\n'));
     // The document around the page, in the same program: the page's markup parts go in with the plan, the HTML comes out.
@@ -157,7 +162,7 @@ export class ProgramTranslation {
     writeFileSync(path.join(work, 'build.json'), JSON.stringify({
       tsconfig: 'tsconfig.json',
       root: ProgramTranslation.commonRoot([frameworkRoot, path.dirname(ThemeSsrBundles.themeEntry(generation.themeSlug)), ...plugins.map((slug) => path.dirname(ThemeSsrBundles.pluginEntry(slug)))]),
-      entries: [{ file: 'entry.ts', export: 'page' }, { file: 'document.ts', export: 'document' }],
+      entries: [{ file: 'entry.ts', export: 'page' }, { file: 'entry.ts', export: 'probe' }, { file: 'document.ts', export: 'document' }],
       link: path.join(frontendDir, ProgramTranslation.PRELUDE),
       out: 'program.json',
     }));

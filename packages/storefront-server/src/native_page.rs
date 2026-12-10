@@ -6,8 +6,8 @@
 //! the backend plans.
 //!
 //! Anything this cannot do for certain is not done: it returns `None` and the visitor's request goes to the backend,
-//! which answers as it always has. That covers an address the api declines, a site with no theme, a generation with no
-//! translated program or with parts the renderer cannot run, a site not set to the native renderer, and any failure of
+//! which answers as it always has. That covers an address the api declines, a site with no theme, a generation whose
+//! program could not be translated here or has parts the renderer cannot run, a site not set to the native renderer, and any failure of
 //! the api or of the program guest.
 
 use crate::api_plan::{ApiOutcome, ApiPlans, Keyed};
@@ -128,8 +128,10 @@ impl Native {
             None if !DocumentAssets::carried_by(&plan) => return None,
             None => {}
         }
-        let render = render?;
-        if render.renderer != "native" || self.programs.program(&render) == Program::Problems {
+        let mut render = render?;
+        // A generation with no program is translated first (the page waits for it); one that cannot be, or has parts
+        // lyite.js cannot run, is the backend's.
+        if render.renderer != "native" || !matches!(self.programs.program(&render).await, Program::Ready(_)) {
             return None;
         }
         let host = match self.programs.host(&render).await {
@@ -140,6 +142,9 @@ impl Native {
             }
         };
         let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+        if let Some(request) = render.request.as_object_mut() {
+            request.insert("provisions".into(), host.provisions.clone());
+        }
         let html = async {
             let markup = host.page(&render.request, now).await?;
             host.document(&plan, &markup, now).await

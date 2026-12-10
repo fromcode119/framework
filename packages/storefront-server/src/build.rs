@@ -85,11 +85,12 @@ impl Translator {
                 return Outcome::OutOfMemoryBefore(failed_at);
             }
         }
-        let (code, output) = self.run(work, limit);
+        let (code, printed, output) = self.run(work, limit);
         let translated = code == Some(0) && work.join("program.json").exists();
         if translated {
             self.out_of_memory_at.lock().unwrap().remove(signature);
-            return Outcome::Translated { problems_output: output };
+            // The problem list is what the translator printed; what it said on stderr is not part of it.
+            return Outcome::Translated { problems_output: printed };
         }
         if code == Some(OUT_OF_MEMORY_EXIT) {
             self.out_of_memory_at.lock().unwrap().insert(signature.to_string(), limit);
@@ -98,7 +99,8 @@ impl Translator {
         Outcome::Failed { code, last_output }
     }
 
-    fn run(&self, work: &Path, limit_mb: u64) -> (Option<i32>, String) {
+    /// The exit code (None: not started, or killed), what it printed, and that followed by what it said on stderr.
+    fn run(&self, work: &Path, limit_mb: u64) -> (Option<i32>, String, String) {
         let spawned = Command::new(&self.binary)
             .args(["build", work.join("build.json").to_str().unwrap_or(""), "--allow-problems", "--max-memory", &limit_mb.to_string()])
             .current_dir(work)
@@ -110,7 +112,7 @@ impl Translator {
             .spawn();
         let mut child = match spawned {
             Ok(child) => child,
-            Err(error) => return (None, error.to_string()),
+            Err(error) => return (None, String::new(), error.to_string()),
         };
         // Both streams are drained while it runs, or a chatty translator would block on a full pipe.
         let mut out = child.stdout.take().unwrap();
@@ -130,9 +132,9 @@ impl Translator {
                 Err(_) => break None,
             }
         };
-        let mut text = out_reader.join().unwrap_or_default();
-        text.push_str(&err_reader.join().unwrap_or_default());
-        (code, text)
+        let printed = out_reader.join().unwrap_or_default();
+        let text = format!("{printed}{}", err_reader.join().unwrap_or_default());
+        (code, printed, text)
     }
 }
 

@@ -72,6 +72,14 @@ export class ThemeSsrGeneration {
     );
   }
 
+  /**
+   * The generation's plugins that ship a server bundle, in the order the plugins directory lists them: what its world
+   * loads, and in which order. The native front translates the generation's program from this list.
+   */
+  serverPlugins(): string[] {
+    return ThemeSsrBundles.pluginsWithServerBundle().filter((slug) => this.pluginSlugs.has(slug));
+  }
+
   matches(other: ThemeSsrGeneration | null): boolean {
     return Boolean(other) && other?.signature === this.signature;
   }

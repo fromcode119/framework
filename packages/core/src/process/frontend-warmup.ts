@@ -32,7 +32,7 @@ export class FrontendWarmup {
   private static readonly MAP_TIMEOUT_MS = 10_000;
   /** How long the api is waited for before the pass gives up reading the sites, and how often it is asked. */
   static readonly API_WAIT_MS = 60_000;
-  private static readonly API_RETRY_MS = 2_000;
+  static readonly API_RETRY_MS = 2_000;
 
   /** The warm-up port is the public one plus this. Never published and never named by the gateway. */
   static readonly PORT_OFFSET = 100;

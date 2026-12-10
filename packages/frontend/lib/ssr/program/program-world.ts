@@ -1,4 +1,4 @@
-import { ThemeSsrRuntime, IThemeRenderRequest } from '@fromcode119/document-plan';
+import { ThemeSsrRuntime, IThemeRenderRequest, IPluginProvisions } from '@fromcode119/document-plan';
 import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import * as FrameworkReact from '@fromcode119/react';
@@ -7,6 +7,7 @@ import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
+import { ThemeWorldProbe } from '@/lib/ssr/theme-world-probe';
 import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world-imports.interface';
 
 /**
@@ -16,6 +17,10 @@ import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world
  * This file is not run by Node. It is translated, once per framework build, into the native renderer's
  * prelude (`packages/frontend/lyite/`), and each generation's program calls `render` with its own bundles.
  * The world is built by the first render and kept, as in a Node render host.
+ *
+ * What each plugin provides (`IPluginProvisions`) lets the world load a plugin only when a page needs it. A program
+ * translated with that index carries it in its imports; one translated without it is told by the render request
+ * (`provisions`), which the native front measured with `probe` in a guest of its own that ended after answering.
  */
 export class ProgramWorld {
   private static runtime: ThemeSsrRuntime | null = null;
@@ -24,7 +29,7 @@ export class ProgramWorld {
   private static themeSlug = '';
 
   static async render(request: IThemeRenderRequest, imports: IProgramWorldImports): Promise<unknown> {
-    if (!ProgramWorld.runtime) await ProgramWorld.boot(request.config, imports);
+    if (!ProgramWorld.runtime) await ProgramWorld.boot(request.config, { ...imports, provisions: imports.provisions ?? request.provisions ?? null });
     const markup = await ThemeWorldRenderer.renderOnDemand({
       runtime: ProgramWorld.runtime!,
       plugins: ProgramWorld.plugins!,
@@ -33,6 +38,24 @@ export class ProgramWorld {
       ...request,
     });
     return markup ? markup.toParts() : null;
+  }
+
+  /**
+   * What each of the generation's plugins provides, measured as `ThemeWorldBuilder.probe` measures it. A bundle
+   * registers only when it is first evaluated, so the program that answers this is not the one that renders.
+   */
+  static async probe(request: IThemeRenderRequest, imports: IProgramWorldImports): Promise<IPluginProvisions | null> {
+    const runtime = ThemeSsrRuntime.of(React, (element) => renderToString(element as React.ReactNode), FrameworkReact, FrameworkCore);
+    ThemeServerRegistry.install(runtime.contextBridge, new ServerApiBridge(''));
+    const { themeSlug, pluginSlugs } = ProgramWorld.generationOf(request.config);
+    const theme = ThemeServerRegistry.beginGeneration();
+    await imports.theme();
+    if (!theme.payloadFor(themeSlug)) {
+      ThemeServerRegistry.discardGeneration(theme);
+      return null;
+    }
+    const slugs = Object.keys(imports.plugins).filter((slug) => pluginSlugs.has(slug));
+    return ThemeWorldProbe.measure(runtime, slugs, (slug) => imports.plugins[slug].load().then(() => true, () => false));
   }
 
   private static async boot(config: Record<string, unknown>, imports: IProgramWorldImports): Promise<void> {
