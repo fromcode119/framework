@@ -1,6 +1,5 @@
-import { CoercionUtils, ResolvedContentShape } from '@fromcode119/core/client';
+import { CoercionUtils, ResolvedContentShape, StorefrontPageKind } from '@fromcode119/core/client';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 
 /**
  * What the document tells the runtime about itself — the JSON in `<script type="application/json"

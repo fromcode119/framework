@@ -8,10 +8,18 @@ import chalk from 'chalk';
  * stack mounts it over a released image: the direct server bundle, the native front's binary (the Dockerfile's own `storefront-front` stage, so
  * the same toolchain and `--locked`) and the translator's prelude (the image's own `template-renderer` run against the
  * worktree's sources, so a program that names a part the worktree added finds it). Neither is written by hand.
+ *
+ * The prelude reads every source the program reaches, not only the frontend's `lib`: a part that moved into a package
+ * would otherwise be looked for in the image's older copy of that package and reported as untranslatable.
  */
 export class StackNativeFront {
   static readonly BINARY = path.join('packages', 'frontend', 'dist-direct', 'storefront-server');
   static readonly PRELUDE = path.join('packages', 'frontend', 'dist-host', 'lyite-prelude');
+  /** The worktree's sources the prelude is translated from, relative to `packages/`. */
+  private static readonly PRELUDE_SOURCES = [
+    path.join('frontend', 'lib'), path.join('frontend', 'components'), path.join('frontend', 'lyite'),
+    path.join('document-plan', 'src'), path.join('core', 'src'), path.join('react', 'src'), path.join('sdk', 'src'),
+  ];
   private static readonly PLATFORM = 'linux/amd64';
 
   static prepare(framework: string, image: string): void {
@@ -54,8 +62,8 @@ export class StackNativeFront {
 
   private static prelude(framework: string, image: string): void {
     const out = path.join(framework, StackNativeFront.PRELUDE);
-    const frontend = path.join(framework, 'packages', 'frontend');
-    const sources = [path.join(frontend, 'lyite'), path.join(frontend, 'lib', 'ssr', 'program')];
+    const packages = path.join(framework, 'packages');
+    const sources = StackNativeFront.PRELUDE_SOURCES.map((source) => path.join(packages, source));
     const marker = path.join(out, 'prelude.json');
     if (fs.existsSync(marker) && Math.max(...sources.map((dir) => StackNativeFront.newest(dir))) <= fs.statSync(marker).mtimeMs) return;
     console.log(chalk.blue('  Translating the prelude (the image\'s template-renderer over this worktree)'));
@@ -65,7 +73,7 @@ export class StackNativeFront {
     const script = `cd /app && ${app}/dist-host/template-renderer build ${app}/lyite/prelude.build.json --allow-problems >&2 && ${app}/dist-host/template-renderer image ${app}/dist-host/lyite-prelude/prelude.json >&2`;
     execFileSync('docker', [
       'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'sh',
-      '-v', `${path.join(frontend, 'lib')}:${app}/lib:ro`, '-v', `${path.join(frontend, 'lyite')}:${app}/lyite:ro`,
+      ...sources.flatMap((source, index) => ['-v', `${source}:/app/packages/${StackNativeFront.PRELUDE_SOURCES[index].split(path.sep).join('/')}:ro`]),
       '-v', `${out}:${app}/dist-host/lyite-prelude`, image, '-c', script,
     ], { stdio: ['ignore', 'inherit', 'inherit'] });
   }

@@ -1,3 +1,4 @@
+import { StorefrontPageKind } from '@fromcode119/core/client';
 import { ThemeSsrRuntime } from '@fromcode119/document-plan';
 import React, { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -20,7 +21,6 @@ import { RenderableContentTransformerRegistry } from '@fromcode119/react/rendera
 import { ThemeSsrContentTree } from '@/lib/ssr/theme-ssr-content-tree';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 import { StorefrontPageTree } from '@/runtime/view/storefront-page-tree.client';
 
 /**
