@@ -57,6 +57,7 @@ export class BridgeObjectBuilder {
       TokenEmailPreferencesPanel: args.TokenEmailPreferencesPanel,
       AuthMode: args.AuthMode,
       AuthShell: args.AuthShell,
+      AuthSocialSignIn: args.AuthSocialSignIn,
       RecordsHub: args.RecordsHub,
       ReactPrimitives: args.ReactPrimitives,
       Reactor: args.Reactor,

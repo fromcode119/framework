@@ -4,4 +4,6 @@ export interface IAuthSocialSignInProps {
    * Given, the buttons are part of the first paint; absent, they are asked for after mounting.
    */
   listed?: unknown;
+  /** The same-site path to return to after signing in; absent, the page's own `?next=` or the account page. */
+  next?: string;
 }

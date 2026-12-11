@@ -66,6 +66,7 @@ export interface IRuntimeBridgeInstallArgs {
   /** The AuthMode Enum. A VALUE the theme reads at class-init — must be on the bridge, not lazy. */
   AuthMode: any;
   AuthShell: any;
+  AuthSocialSignIn: any;
   RecordsHub: any;
   // reactor's OOP surface, handed to plugin/theme bundles so they never import @fromcode119/react-class-components
   /** reactor's raw React namespace. Listed in SDK_REACT_EXPORT_KEYS, so it MUST be supplied here too. */

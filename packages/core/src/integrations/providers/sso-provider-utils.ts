@@ -11,6 +11,13 @@ export class SsoProviderUtils {
   /** Config key of the extra client IDs whose id tokens a provider accepts (native mobile apps). */
   static readonly APP_CLIENT_IDS = 'appClientIds';
 
+  /** Config key: the provider sends the visitor back to the site's api host instead of its storefront. */
+  static readonly RETURN_ON_API_HOST = 'returnOnApiHost';
+
+  static returnsOnApiHost(config: Record<string, unknown> | null | undefined): boolean {
+    return String(config?.[SsoProviderUtils.RETURN_ON_API_HOST] ?? '') === 'true';
+  }
+
   /** The listed app client IDs, one per line (commas and spaces also separate), without duplicates. */
   static appClientIdList(config: Record<string, unknown> | null | undefined): string[] {
     const raw = String(config?.[SsoProviderUtils.APP_CLIENT_IDS] || '');
@@ -33,6 +40,7 @@ export class SsoProviderUtils {
       // A key keeps its line breaks; trimming only the ends.
       privateKey: String(input?.privateKey || '').trim(),
       [SsoProviderUtils.APP_CLIENT_IDS]: SsoProviderUtils.appClientIdList(input).join('\n'),
+      [SsoProviderUtils.RETURN_ON_API_HOST]: SsoProviderUtils.returnsOnApiHost(input),
     };
   }
 

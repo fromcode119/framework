@@ -63,4 +63,13 @@ describe('social sign-in buttons in the first paint', () => {
     render(tree(<AuthLoginForm />));
     expect(load).toHaveBeenCalledTimes(1);
   });
+
+  it('buttons placed on their own page return to the path that page gives, and never to another site', () => {
+    const href = (next: string) => {
+      const { container } = render(tree(<AuthSocialSignIn listed={listed} next={next} />));
+      return new URL(container.querySelector('a')!.getAttribute('href')!, 'https://site.test').searchParams.get('returnTo');
+    };
+    expect(href('/subscribe?claim=abc')).toBe('/subscribe?claim=abc');
+    expect(href('https://elsewhere.test/')).not.toContain('elsewhere');
+  });
 });

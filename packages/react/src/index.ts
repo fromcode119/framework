@@ -43,6 +43,8 @@ export { TokenEmailPreferencesPanel } from '@react/account/token-email-preferenc
 export { TokenEmailPreferencesPanelImplementation } from '@react/account/token-email-preferences-panel-implementation.client';
 export { AuthShell } from '@react/auth/auth-shell';
 export { AuthShellImplementation } from '@react/auth/auth-shell-implementation';
+// The "Continue with …" buttons on their own, for a page that offers an account outside the sign-in form.
+export { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 export { AuthVerifyForm } from '@react/auth/auth-verify-form';
 // The page a share link opens: the boundary, and the panel that registers itself as its implementation.
 export { FileShareShell } from '@react/files/file-share-shell.client';

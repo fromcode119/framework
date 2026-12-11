@@ -12,6 +12,7 @@ import { FrameworkIconRegistry } from '@react/icons/framework-icon-registry';
 import { FrameworkIcons } from '@react/icons/view/framework-icons.client';
 import { AccountShell } from '@react/account-shell';
 import { AuthShell } from '@react/auth/auth-shell';
+import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { RecordsHub } from '@react/records-hub';
 import { TokenEmailPreferencesPanel } from '@react/account/token-email-preferences-panel.client';
 import { FileShareShell } from '@react/files/file-share-shell.client';
@@ -132,6 +133,7 @@ export class RuntimeBridgeStaticRefs {
       Override,
       AccountShellSkeleton,
       AccountShellPlaceholder,
+      AuthSocialSignIn,
       SlotsContext,
       Platform,
       AccountShellDefault,

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CookieConstants, SystemConstants } from '@fromcode119/core';
+import { CookieConstants, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
 import { AuthControllerSsoOauth } from '@api/controllers/auth/auth-controller-sso-oauth';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
@@ -321,5 +321,39 @@ describe('SsoOauthState.localPath', () => {
     ['', ''],
   ])('%s → %s', (input, expected) => {
     expect(SsoOauthState.localPath(input)).toBe(expected);
+  });
+});
+
+describe('a provider that returns to the api host', () => {
+  const apiHost = () => vi.spyOn(SiteBaseUrl, 'apiHostUrl')
+    .mockImplementation(async (_tenant: string, path = '') => (path ? `https://api.shop.example${path.replace(/^\/api/, '')}` : 'https://api.shop.example'));
+
+  it('is told the api address when its settings ask for it', async () => {
+    const { instance } = controller();
+    apiHost();
+    const client = { ...fakeClient(new SsoIdentity('x@example.com', true)), returnsOnApiHost: true };
+    vi.spyOn(SsoOauthClientFactory.prototype, 'forProvider').mockResolvedValue(client as any);
+    const res = response();
+    await instance.ssoStart(request() as any, res as any);
+    expect((client.authorizationUrl.mock.calls[0] as any[])[0]).toBe('https://api.shop.example/auth/sso/google/callback');
+    expect(res.cookie.mock.calls[0][2]).toMatchObject({ path: '/api/auth/sso/google/callback' });
+  });
+
+  it('is passed on from the api host to the website with the same answer, method kept', async () => {
+    const { instance } = controller();
+    apiHost();
+    const res = response();
+    const arrived = { ...request(), headers: { host: 'api.shop.example' }, get: () => 'api.shop.example', originalUrl: '/api/auth/sso/google/callback?code=c&state=s' };
+    await instance.ssoCallback(arrived as any, res as any);
+    expect(res.redirect).toHaveBeenCalledWith(307, 'https://shop.example/api/auth/sso/google/callback?code=c&state=s');
+    expect(res.clearCookie).not.toHaveBeenCalled();
+  });
+
+  it('is handled in place once it is on the website', async () => {
+    const { instance } = controller();
+    apiHost();
+    const res = response();
+    await instance.ssoCallback(request({ code: 'c', state: 's' }) as any, res as any);
+    expect(res.redirect.mock.calls[0][0]).toBe(302);
   });
 });
