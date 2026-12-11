@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.789] - 2026-12-11
+
+### Fixed
+
+- **admin**: start the record's side column level with the main one ([#1994](https://github.com/fromcode119/framework/pull/1994))
+- **admin**: a list setting's multi-line field is a text area, and Add stays inside the card ([#1993](https://github.com/fromcode119/framework/pull/1993))
+
 ## [0.2.788] - 2026-12-10
 
 ### Fixed
