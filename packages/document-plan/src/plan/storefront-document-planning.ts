@@ -53,7 +53,7 @@ export class StorefrontDocumentPlanning {
   private static readonly NO_BUILD: IDocumentAssets = {
     runtimeScriptPath: () => '',
     layoutInlineCss: () => '',
-    inlineScripts: () => ({ colorScheme: '', earlyInteraction: '', runtimeBoot: '' }),
+    inlineScripts: () => ({ colorScheme: '', session: '', earlyInteraction: '', runtimeBoot: '' }),
     bannerCss: () => '',
   };
 

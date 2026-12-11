@@ -10,7 +10,7 @@ import {
 describe('StorefrontDocumentPlanning', () => {
   const copy: IDocumentCopy = { t: () => '' };
   const visitor = (path: string, headers: Record<string, string> = { host: 'shop.test' }) => ForwardedVisitor.of(path, headers)!;
-  const plan = { status: 200, locale: 'en', runtimeScriptPath: '/fc-runtime/a.js', layoutInlineCss: 'body{}', inlineScripts: { colorScheme: '', earlyInteraction: '', runtimeBoot: '' }, bannerCss: 'b' } as unknown as IDocumentPlan;
+  const plan = { status: 200, locale: 'en', runtimeScriptPath: '/fc-runtime/a.js', layoutInlineCss: 'body{}', inlineScripts: { colorScheme: '', session: '', earlyInteraction: '', runtimeBoot: '' }, bannerCss: 'b' } as unknown as IDocumentPlan;
   const page = DocumentRoute.document({ status: 200 } as never);
 
   beforeAll(() => {

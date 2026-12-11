@@ -9,7 +9,7 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
  * The `<head>` of the islands document. Same content as the App Router head, as plain elements:
  *
  *  - charset + viewport (Next emitted these itself);
- *  - the pre-paint colour-scheme restore script;
+ *  - the pre-paint colour-scheme restore script, and the one that says whether a session exists (`SessionBootScript`);
  *  - the early-interaction buffer, which holds taps made before the runtime boots (EarlyInteractionBuffer);
  *  - the page metadata (title, description, canonical, robots, Open Graph, Twitter, icons);
  *  - the plugin default sheets, which must sit AHEAD of the theme's stylesheet — the same order the
@@ -40,6 +40,7 @@ export class DocumentHeadView {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={{ __html: inlineScripts.colorScheme }} />
+        <script dangerouslySetInnerHTML={{ __html: inlineScripts.session }} />
         <script dangerouslySetInnerHTML={{ __html: inlineScripts.earlyInteraction }} />
         <MetadataHeadView.render page={page} site={site} />
         {layoutInlineCss ? <style id="fc-framework-baseline" dangerouslySetInnerHTML={{ __html: layoutInlineCss }} /> : null}

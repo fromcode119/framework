@@ -28,7 +28,7 @@ impl DocumentAssets {
             }
         }
         let scripts = map.get("inlineScripts").and_then(Value::as_object).ok_or("inlineScripts is not an object")?;
-        for key in ["colorScheme", "earlyInteraction", "runtimeBoot"] {
+        for key in ["colorScheme", "session", "earlyInteraction", "runtimeBoot"] {
             if !scripts.get(key).is_some_and(Value::is_string) {
                 return Err(format!("inlineScripts.{key} is not text"));
             }
@@ -61,7 +61,7 @@ mod tests {
     use super::DocumentAssets;
     use serde_json::json;
 
-    const BUILT: &str = r#"{"runtimeScriptPath":"/fc-runtime/runtime-a.js","layoutInlineCss":"body{}","inlineScripts":{"colorScheme":"c","earlyInteraction":"e","runtimeBoot":"r"},"bannerCss":"b"}"#;
+    const BUILT: &str = r#"{"runtimeScriptPath":"/fc-runtime/runtime-a.js","layoutInlineCss":"body{}","inlineScripts":{"colorScheme":"c","session":"s","earlyInteraction":"e","runtimeBoot":"r"},"bannerCss":"b"}"#;
 
     #[test]
     fn the_build_assets_replace_what_a_plan_carried_and_add_what_it_lacked() {

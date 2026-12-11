@@ -62,6 +62,8 @@ export class ClientRuntimeConstants {
     ATTRIBUTES: {
       /** `<html>` attribute mirroring COLOR_SCHEME — palette CSS keys off it. */
       COLOR_SCHEME: `${ClientRuntimeConstants.ATTRIBUTE_PREFIX}color-scheme`,
+      /** `<html>` says before first paint whether the browser holds a session: `present` or `none`. */
+      SESSION: `${ClientRuntimeConstants.ATTRIBUTE_PREFIX}session`,
       /** `<html>` flag the theme sets on its first real paint; hides the SSR shell. */
       THEME_LIVE: `${ClientRuntimeConstants.ATTRIBUTE_PREFIX}theme-live`,
     },
