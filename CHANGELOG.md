@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.792] - 2026-12-11
+
+### Added
+
+- **storefront**: the document says before first paint whether a session exists ([#2001](https://github.com/fromcode119/framework/pull/2001))
+
+### Fixed
+
+- **auth**: an ended session removes the domain-wide signed-in marker ([#2000](https://github.com/fromcode119/framework/pull/2000))
+
 ## [0.2.791] - 2026-12-11
 
 ### Added
