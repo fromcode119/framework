@@ -15,10 +15,15 @@ import { AdminConstants } from '@/lib/constants/admin.constants';
  * lookup is never worse than before this existed.
  */
 export class SiteStorefrontClient {
-  private static pending: Promise<{ storefrontUrl: string; siteId: string }> | null = null;
+  private static pending: Promise<{ storefrontUrl: string; apiHostUrl: string; siteId: string }> | null = null;
 
   static current(): Promise<string> {
     return SiteStorefrontClient.load().then((answer) => answer.storefrontUrl);
+  }
+
+  /** The origin of the api host the bound site declares; '' when it declares none. */
+  static apiHostUrl(): Promise<string> {
+    return SiteStorefrontClient.load().then((answer) => answer.apiHostUrl);
   }
 
   /**
@@ -34,13 +39,14 @@ export class SiteStorefrontClient {
     SiteStorefrontClient.pending = null;
   }
 
-  private static load(): Promise<{ storefrontUrl: string; siteId: string }> {
+  private static load(): Promise<{ storefrontUrl: string; apiHostUrl: string; siteId: string }> {
     SiteStorefrontClient.pending ??= AdminApi.get(AdminConstants.ENDPOINTS.AUTH.TENANTS_AVAILABLE)
       .then((response: any) => ({
         storefrontUrl: String(response?.storefrontUrl ?? '').trim(),
+        apiHostUrl: String(response?.apiHostUrl ?? '').trim(),
         siteId: String(response?.current ?? '').trim(),
       }))
-      .catch(() => ({ storefrontUrl: '', siteId: '' }));
+      .catch(() => ({ storefrontUrl: '', apiHostUrl: '', siteId: '' }));
     return SiteStorefrontClient.pending;
   }
 }

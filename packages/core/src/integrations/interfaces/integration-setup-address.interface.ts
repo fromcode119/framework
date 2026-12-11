@@ -7,4 +7,9 @@ export interface IIntegrationSetupAddress {
   label: string;
   path: string;
   description?: string;
+  /**
+   * Name of a boolean config field of the provider. While it is on, and the site declares an api host,
+   * the address is on that host instead of the storefront's.
+   */
+  apiHostField?: string;
 }

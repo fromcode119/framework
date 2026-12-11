@@ -181,7 +181,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
       locked: workspace !== null || (sold !== null && tenants.length <= 1),
       mode: String(user?.workspaceMode || '') || null,
       platformChosen: user?.[AuthControllerTenantSelection.PLATFORM_CHOSEN_CLAIM] === true,
-      storefrontUrl,
+      storefrontUrl, apiHostUrl: current ? await SiteBaseUrl.apiHostUrl(current) : '',
       ...(await this.boundLook(current ? tenants.find((tenant) => tenant.id === current) : undefined)),
       tenants,
       siteOwnedWrites: SiteOwnedWrites.possible(req),

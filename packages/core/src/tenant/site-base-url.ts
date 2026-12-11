@@ -110,6 +110,19 @@ export class SiteBaseUrl {
   }
 
   /**
+   * `path` on the host the site `tenantId` DECLARES as its api (`https://api.example.com/auth/…`), or ''
+   * when it declares none. Unlike {@link apiUrlForCurrentSite} there is no fallback: a caller asking for
+   * the api host keeps its own address when the site has no such host.
+   */
+  static async apiHostUrl(tenantId: string, path = ''): Promise<string> {
+    const scheme = SiteBaseUrl.declaredScheme(ApplicationUrlUtils.API_APP);
+    const host = await SiteBaseUrl.declaredApiHost(String(tenantId ?? '').trim());
+    if (!scheme || !host) return '';
+    const origin = `${scheme}://${host}${SiteBaseUrl.declaredPort(ApplicationUrlUtils.API_APP, host)}`;
+    return path ? `${origin}${SiteBaseUrl.atApiRoot(path)}` : origin;
+  }
+
+  /**
    * The absolute address of a short root path an extension claims (`/r/<code>`, ExtensionShortPaths) —
    * on the same origin `apiUrlForCurrentSite` would use, because that is the host the gateway hands to
    * the api for this site. '' when no api address is declared.

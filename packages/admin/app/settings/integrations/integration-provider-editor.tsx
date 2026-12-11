@@ -197,7 +197,7 @@ export class IntegrationProviderEditor extends PureReactor {
             )}
             {this.renderFields()}
           </div>
-          <IntegrationSetupAddresses addresses={this.currentProviderDefinition?.setupAddresses || []} />
+          <IntegrationSetupAddresses addresses={this.currentProviderDefinition?.setupAddresses || []} config={editor.config} />
           {this.renderRemove()}
         </form>
       </RecordCard>
