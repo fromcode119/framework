@@ -2433,6 +2433,8 @@
       "secretSaved": "segreto salvato",
       "noProvidersYetHint": "Aggiunga un provider per attivare questa funzione.",
       "fileReadFailed": "Impossibile leggere {{name}}.",
+      "settingsFileFilled": "{{fields}} compilati da {{name}}. Premi Salva per mantenerli.",
+      "settingsFileMissing": "{{fields}} non trovati in {{name}}.",
       "fileTypes": "{{types}} · letto nel browser; viene salvato solo il contenuto, cifrato.",
       "fileSavedChooseToReplace": "Un file è salvato in modo sicuro. Ne scelga uno nuovo solo per sostituirlo.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client ID delle app mobile",
                   "description": "Uno per riga. L'accesso dalla tua app iOS o Android è accettato solo per gli ID elencati qui."
                 }
+              },
+              "settingsFile": {
+                "label": "File di Google (compila Client ID e Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Chiave privata (.p8)",
-                  "description": "L'intero contenuto del file .p8 che Apple ti ha permesso di scaricare una sola volta per quella chiave."
+                  "description": "Il file .p8 che Apple ti ha fatto scaricare una sola volta per quella chiave."
                 }
               }
             },

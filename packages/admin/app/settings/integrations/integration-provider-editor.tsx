@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/view/input.client';
 import { Select } from '@/components/ui/view/select.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { IntegrationFieldInput } from '@/app/settings/integrations/integration-field-input';
+import { IntegrationSettingsFileInput } from '@/app/settings/integrations/integration-settings-file-input';
 import { IntegrationSetupAddresses } from '@/app/settings/integrations/integration-setup-addresses';
 import { IntegrationsFieldOptionsService } from '@/app/settings/integrations/integrations-field-options-service';
 import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/integration-config-field.interface';
@@ -137,6 +138,25 @@ export class IntegrationProviderEditor extends PureReactor {
     );
   }
 
+  @bound
+  private handleFileFill(values: Record<string, string>): void {
+    const replaced = Object.fromEntries(Object.keys(values).map((name) => [name, false]));
+    this.patchEditor((previous) => ({
+      ...previous,
+      preservedSecretFields: { ...previous.preservedSecretFields, ...replaced },
+      config: { ...previous.config, ...values },
+    }));
+  }
+
+  private renderSettingsFile(): ReactNode {
+    const settingsFile = this.currentProviderDefinition?.settingsFile;
+    if (!settingsFile) return null;
+    return (
+      <IntegrationSettingsFileInput key={`${this.editor.providerKey}:${this.editor.providerId}`}
+        settingsFile={settingsFile} fields={this.fields} onFill={this.handleFileFill} />
+    );
+  }
+
   private renderFields(): ReactNode {
     return this.fields.map((field) => (
       <IntegrationFieldInput
@@ -195,6 +215,7 @@ export class IntegrationProviderEditor extends PureReactor {
                 label={AdminI18n.t('settings.integrations.displayNameOptional')}
                 placeholder={this.currentProviderDefinition?.label} autoComplete="off" />
             )}
+            {this.renderSettingsFile()}
             {this.renderFields()}
           </div>
           <IntegrationSetupAddresses addresses={this.currentProviderDefinition?.setupAddresses || []} config={editor.config} />

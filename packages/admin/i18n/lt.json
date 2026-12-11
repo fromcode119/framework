@@ -2433,6 +2433,8 @@
       "secretSaved": "slaptas raktas išsaugotas",
       "noProvidersYetHint": "Pridėkite teikėją, kad tai įjungtumėte.",
       "fileReadFailed": "Nepavyko nuskaityti {{name}}.",
+      "settingsFileFilled": "{{fields}} užpildyta iš {{name}}. Norėdami išsaugoti, spauskite Išsaugoti.",
+      "settingsFileMissing": "Faile {{name}} nerasta: {{fields}}.",
       "fileTypes": "{{types}} · nuskaitoma naršyklėje; išsaugomas tik šifruotas turinys.",
       "fileSavedChooseToReplace": "Failas saugiai išsaugotas. Naują pasirinkite tik norėdami jį pakeisti.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobiliųjų programėlių kliento ID",
                   "description": "Po vieną eilutėje. Prisijungimas iš jūsų iOS ar Android programėlės priimamas tik čia nurodytiems ID."
                 }
+              },
+              "settingsFile": {
+                "label": "„Google“ failas (užpildo Client ID ir Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privatusis raktas (.p8)",
-                  "description": "Visas .p8 failo turinys, kurį Apple leido vieną kartą atsisiųsti šiam raktui."
+                  "description": ".p8 failas, kurį „Apple“ leido vieną kartą atsisiųsti šiam raktui."
                 }
               }
             },

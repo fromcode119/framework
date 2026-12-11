@@ -2433,6 +2433,8 @@
       "secretSaved": "sekreti u ruajt",
       "noProvidersYetHint": "Shtoni një ofrues për ta aktivizuar.",
       "fileReadFailed": "{{name}} nuk mund të lexohej.",
+      "settingsFileFilled": "{{fields}} u plotësuan nga {{name}}. Shtypni Ruaj për t'i mbajtur.",
+      "settingsFileMissing": "{{fields}} nuk u gjetën në {{name}}.",
       "fileTypes": "{{types}} · lexohet në shfletuesin tuaj; ruhet vetëm përmbajtja, e enkriptuar.",
       "fileSavedChooseToReplace": "Një skedar është ruajtur në mënyrë të sigurt. Zgjidhni një të ri vetëm për ta zëvendësuar.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "ID-të e klientit të aplikacionit celular",
                   "description": "Një për rresht. Hyrja nga aplikacioni juaj iOS ose Android pranohet vetëm për ID-të e listuara këtu."
                 }
+              },
+              "settingsFile": {
+                "label": "Skedar nga Google (plotëson Client ID dhe Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Çelësi privat (.p8)",
-                  "description": "I gjithë përmbajtja e skedarit .p8 që Apple ju lejoi ta shkarkoni një herë për atë çelës."
+                  "description": "Skedari .p8 që Apple ju lejoi ta shkarkoni një herë për atë çelës."
                 }
               }
             },

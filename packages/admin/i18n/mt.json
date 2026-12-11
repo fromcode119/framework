@@ -2433,6 +2433,8 @@
       "secretSaved": "sigriet issejvjat",
       "noProvidersYetHint": "Żid fornitur biex tixgħel dan.",
       "fileReadFailed": "Ma setax jinqara {{name}}.",
+      "settingsFileFilled": "{{fields}} imtlew minn {{name}}. Agħfas Issejvja biex iżżommhom.",
+      "settingsFileMissing": "{{fields}} ma nstabux f'{{name}}.",
       "fileTypes": "{{types}} · jinqara fil-browser tiegħek; il-kontenut biss jiġi ssejvjat, kriptat.",
       "fileSavedChooseToReplace": "Hemm fajl issejvjat b'mod sigur. Agħżel wieħed ġdid biss biex tissostitwih.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client IDs tal-app mobbli",
                   "description": "Wieħed f'kull linja. Il-login mill-app iOS jew Android tiegħek jiġi aċċettat biss għall-IDs elenkati hawn."
                 }
+              },
+              "settingsFile": {
+                "label": "Fajl minn Google (jimla Client ID u Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Ċavetta privata (.p8)",
-                  "description": "Il-kontenut sħiħ tal-fajl .p8 li Apple ħallietek tniżżel darba għal dik iċ-ċavetta."
+                  "description": "Il-fajl .p8 li Apple ħallietek tniżżel darba għal dik iċ-ċavetta."
                 }
               }
             },

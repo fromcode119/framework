@@ -2433,6 +2433,8 @@
       "secretSaved": "đã lưu thông tin bí mật",
       "noProvidersYetHint": "Thêm một nhà cung cấp để bật tính năng này.",
       "fileReadFailed": "Không đọc được {{name}}.",
+      "settingsFileFilled": "Đã điền {{fields}} từ {{name}}. Nhấn Lưu để giữ lại.",
+      "settingsFileMissing": "Không tìm thấy {{fields}} trong {{name}}.",
       "fileTypes": "{{types}} · được đọc trong trình duyệt; chỉ nội dung tệp được lưu và mã hóa.",
       "fileSavedChooseToReplace": "Đã lưu tệp an toàn. Chỉ chọn tệp mới nếu muốn thay thế.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client ID của ứng dụng di động",
                   "description": "Mỗi dòng một ID. Chỉ chấp nhận đăng nhập từ ứng dụng iOS hoặc Android của bạn với các ID được liệt kê ở đây."
                 }
+              },
+              "settingsFile": {
+                "label": "Tệp từ Google (điền Client ID và Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Khóa riêng tư (.p8)",
-                  "description": "Toàn bộ nội dung tệp .p8 mà Apple cho phép bạn tải xuống một lần cho khóa đó."
+                  "description": "Tệp .p8 mà Apple cho bạn tải xuống một lần cho khóa đó."
                 }
               }
             },

@@ -2433,6 +2433,8 @@
       "secretSaved": "titkos adat mentve",
       "noProvidersYetHint": "A bekapcsoláshoz adjon hozzá egy szolgáltatót.",
       "fileReadFailed": "Nem sikerült beolvasni: {{name}}.",
+      "settingsFileFilled": "{{fields}} kitöltve innen: {{name}}. A megtartáshoz kattintson a Mentés gombra.",
+      "settingsFileMissing": "Nem található a(z) {{name}} fájlban: {{fields}}.",
       "fileTypes": "{{types}} · a böngészőben kerül beolvasásra; csak a tartalma mentődik, titkosítva.",
       "fileSavedChooseToReplace": "Egy fájl biztonságosan el van mentve. Csak akkor válasszon újat, ha le szeretné cserélni.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobilalkalmazás-kliensazonosítók",
                   "description": "Soronként egy. Az iOS- vagy Android-alkalmazásból történő bejelentkezés csak az itt felsorolt azonosítókkal fogadható el."
                 }
+              },
+              "settingsFile": {
+                "label": "A Google-től kapott fájl (kitölti a Client ID és Client Secret mezőt)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privát kulcs (.p8)",
-                  "description": "A .p8 fájl teljes tartalma, amelyet az Apple egyszer engedett letölteni ehhez a kulcshoz."
+                  "description": "A .p8 fájl, amelyet az Apple egyszer engedett letölteni ehhez a kulcshoz."
                 }
               }
             },

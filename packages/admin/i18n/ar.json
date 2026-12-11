@@ -2433,6 +2433,8 @@
       "secretSaved": "تم حفظ البيانات السرية",
       "noProvidersYetHint": "أضف مزوّدًا لتفعيل هذه الميزة.",
       "fileReadFailed": "تعذّرت قراءة {{name}}.",
+      "settingsFileFilled": "تم ملء {{fields}} من {{name}}. اضغط «حفظ» للاحتفاظ بها.",
+      "settingsFileMissing": "لم يتم العثور على {{fields}} في {{name}}.",
       "fileTypes": "{{types}} · تتم قراءته في متصفحك، ولا يُحفظ إلا محتواه مشفّرًا.",
       "fileSavedChooseToReplace": "تم حفظ ملف بشكل آمن. لا تختر ملفًا جديدًا إلا إذا أردت استبداله.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "معرّفات عملاء تطبيقات الجوال",
                   "description": "معرّف واحد في كل سطر. لا يُقبل تسجيل الدخول من تطبيق iOS أو Android إلا للمعرّفات المدرجة هنا."
                 }
+              },
+              "settingsFile": {
+                "label": "ملف من Google (يملأ Client ID وClient Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "المفتاح الخاص (.p8)",
-                  "description": "المحتوى الكامل لملف .p8 الذي أتاحت لك Apple تنزيله مرة واحدة لهذا المفتاح."
+                  "description": "ملف ‎.p8 الذي سمحت لك Apple بتنزيله مرة واحدة لهذا المفتاح."
                 }
               }
             },

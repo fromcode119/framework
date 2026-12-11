@@ -2579,6 +2579,8 @@
       "secretSaved": "тайната е запазена",
       "noProvidersYetHint": "Добавете доставчик, за да го включите.",
       "fileReadFailed": "Файлът {{name}} не може да бъде прочетен.",
+      "settingsFileFilled": "{{fields}} са попълнени от {{name}}. Натиснете „Запази“.",
+      "settingsFileMissing": "В {{name}} няма {{fields}}.",
       "fileTypes": "{{types}} · чете се в браузъра; пази се само съдържанието, криптирано.",
       "fileSavedChooseToReplace": "Файлът е запазен сигурно. Изберете нов само ако искате да го смените.",
       "types": {
@@ -2735,6 +2737,9 @@
                   "label": "Client ID на мобилните приложения",
                   "description": "По един на ред. Вход от вашето iOS или Android приложение се приема само за изброените тук."
                 }
+              },
+              "settingsFile": {
+                "label": "Файл от Google (попълва Client ID и Client Secret)"
               }
             },
             "apple": {
@@ -2763,7 +2768,7 @@
                 },
                 "privateKey": {
                   "label": "Частен ключ (.p8)",
-                  "description": "Цялото съдържание на .p8 файла, който Apple ви позволи да изтеглите веднъж за този ключ."
+                  "description": ".p8 файлът, който Apple ви позволи да изтеглите веднъж за този ключ."
                 }
               }
             },

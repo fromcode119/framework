@@ -1,3 +1,4 @@
+import { IIntegrationSettingsFile } from '@core/integrations/interfaces/integration-settings-file.interface';
 import { IIntegrationSetupAddress } from '@core/integrations/interfaces/integration-setup-address.interface';
 
 import { Logger } from '@core/logging';
@@ -10,6 +11,8 @@ export interface IIntegrationProviderDefinition <TInstance = any> {
   fields?: IIntegrationConfigField[];
   /** Site addresses to register with the provider (see {@link IIntegrationSetupAddress}). */
   setupAddresses?: IIntegrationSetupAddress[];
+  /** A file from the provider's dashboard that fills several fields at once. */
+  settingsFile?: IIntegrationSettingsFile;
   create: (config: Record<string, any>, context?: { projectRoot?: string; logger?: Logger }) => TInstance | Promise<TInstance>;
   normalizeConfig?: (config: Record<string, any>) => Record<string, any>;
   /**

@@ -2433,6 +2433,8 @@
       "secretSaved": "הסוד נשמר",
       "noProvidersYetHint": "הוסיפו ספק כדי להפעיל אפשרות זו.",
       "fileReadFailed": "לא ניתן לקרוא את {{name}}.",
+      "settingsFileFilled": "{{fields}} מולאו מתוך {{name}}. לחצו על שמירה כדי לשמור.",
+      "settingsFileMissing": "{{fields}} לא נמצאו ב-{{name}}.",
       "fileTypes": "{{types}} · נקרא בדפדפן שלכם; רק התוכן שלו נשמר, מוצפן.",
       "fileSavedChooseToReplace": "קובץ שמור באופן מאובטח. בחרו קובץ חדש רק כדי להחליף אותו.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "מזהי לקוח של אפליקציות מובייל",
                   "description": "מזהה אחד בכל שורה. התחברות מאפליקציית iOS או Android מתקבלת רק עבור המזהים הרשומים כאן."
                 }
+              },
+              "settingsFile": {
+                "label": "קובץ מ-Google (ממלא את Client ID ו-Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "מפתח פרטי (.p8)",
-                  "description": "כל תוכן קובץ ה-.p8 ש-Apple אפשרה לכם להוריד פעם אחת עבור המפתח הזה."
+                  "description": "קובץ ה-.p8 ש-Apple אפשרה להוריד פעם אחת עבור המפתח הזה."
                 }
               }
             },

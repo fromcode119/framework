@@ -2433,6 +2433,8 @@
       "secretSaved": "密鑰已儲存",
       "noProvidersYetHint": "新增供應商即可啟用此功能。",
       "fileReadFailed": "無法讀取 {{name}}。",
+      "settingsFileFilled": "已從 {{name}} 填入 {{fields}}。按「儲存」保留。",
+      "settingsFileMissing": "{{name}} 中找不到 {{fields}}。",
       "fileTypes": "{{types}} · 在您的瀏覽器中讀取；僅會加密儲存其內容。",
       "fileSavedChooseToReplace": "檔案已安全儲存。僅在需要替換時才選擇新檔案。",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "行動應用程式用戶端 ID",
                   "description": "每行一個。只有此處列出的 ID 才接受來自您 iOS 或 Android 應用程式的登入。"
                 }
+              },
+              "settingsFile": {
+                "label": "來自 Google 的檔案（填入 Client ID 和 Client Secret）"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "私密金鑰 (.p8)",
-                  "description": "Apple 讓您為該金鑰下載一次的 .p8 檔案的完整內容。"
+                  "description": "Apple 僅讓您為該金鑰下載一次的 .p8 檔案。"
                 }
               }
             },

@@ -2433,6 +2433,8 @@
       "secretSaved": "hemlighet sparad",
       "noProvidersYetHint": "Lägg till en leverantör för att aktivera detta.",
       "fileReadFailed": "Det gick inte att läsa {{name}}.",
+      "settingsFileFilled": "{{fields}} ifyllda från {{name}}. Tryck på Spara för att behålla dem.",
+      "settingsFileMissing": "{{fields}} hittades inte i {{name}}.",
       "fileTypes": "{{types}} · läses i webbläsaren; endast innehållet sparas, krypterat.",
       "fileSavedChooseToReplace": "En fil är sparad på ett säkert sätt. Välj en ny endast om du vill ersätta den.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Klient-ID:n för mobilappar",
                   "description": "Ett per rad. Inloggning från din iOS- eller Android-app godkänns bara för de ID:n som anges här."
                 }
+              },
+              "settingsFile": {
+                "label": "Fil från Google (fyller i Client ID och Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privat nyckel (.p8)",
-                  "description": "Hela innehållet i .p8-filen som Apple lät dig ladda ned en gång för den nyckeln."
+                  "description": ".p8-filen som Apple lät dig hämta en gång för den nyckeln."
                 }
               }
             },

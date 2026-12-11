@@ -2433,6 +2433,8 @@
       "secretSaved": "hemmelighed gemt",
       "noProvidersYetHint": "Tilføj en udbyder for at slå dette til.",
       "fileReadFailed": "{{name}} kunne ikke læses.",
+      "settingsFileFilled": "{{fields}} udfyldt fra {{name}}. Tryk på Gem for at beholde dem.",
+      "settingsFileMissing": "{{fields}} blev ikke fundet i {{name}}.",
       "fileTypes": "{{types}} · læses i din browser; kun indholdet gemmes, krypteret.",
       "fileSavedChooseToReplace": "En fil er gemt sikkert. Vælg kun en ny, hvis den skal erstattes.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Klient-id'er for mobilapps",
                   "description": "Ét pr. linje. Login fra din iOS- eller Android-app accepteres kun for de id'er, der er angivet her."
                 }
+              },
+              "settingsFile": {
+                "label": "Fil fra Google (udfylder Client ID og Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privat nøgle (.p8)",
-                  "description": "Hele indholdet af .p8-filen, som Apple lod dig downloade én gang for den nøgle."
+                  "description": "Den .p8-fil, Apple lod dig hente én gang til denne nøgle."
                 }
               }
             },

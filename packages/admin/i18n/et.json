@@ -2433,6 +2433,8 @@
       "secretSaved": "saladus salvestatud",
       "noProvidersYetHint": "Selle sisselülitamiseks lisage teenusepakkuja.",
       "fileReadFailed": "Faili {{name}} ei õnnestunud lugeda.",
+      "settingsFileFilled": "{{fields}} täideti failist {{name}}. Säilitamiseks vajutage Salvesta.",
+      "settingsFileMissing": "Failist {{name}} ei leitud: {{fields}}.",
       "fileTypes": "{{types}} · loetakse teie brauseris; salvestatakse ainult sisu, krüpteeritult.",
       "fileSavedChooseToReplace": "Fail on turvaliselt salvestatud. Valige uus ainult selle asendamiseks.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobiilirakenduse kliendi ID-d",
                   "description": "Üks rea kohta. Sisselogimine teie iOS- või Android-rakendusest on lubatud ainult siin loetletud ID-dega."
                 }
+              },
+              "settingsFile": {
+                "label": "Google'i fail (täidab Client ID ja Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privaatvõti (.p8)",
-                  "description": "Kogu .p8-faili sisu, mille Apple lasi teil selle võtme jaoks ühe korra alla laadida."
+                  "description": ".p8-fail, mille Apple lubas teil selle võtme jaoks ühe korra alla laadida."
                 }
               }
             },

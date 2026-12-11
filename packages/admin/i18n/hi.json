@@ -2433,6 +2433,8 @@
       "secretSaved": "सीक्रेट सहेजा गया",
       "noProvidersYetHint": "इसे चालू करने के लिए एक प्रदाता जोड़ें।",
       "fileReadFailed": "{{name}} पढ़ी नहीं जा सकी।",
+      "settingsFileFilled": "{{name}} से {{fields}} भर दिए गए। रखने के लिए सेव करें।",
+      "settingsFileMissing": "{{name}} में {{fields}} नहीं मिले।",
       "fileTypes": "{{types}} · आपके ब्राउज़र में पढ़ी जाती है; केवल इसकी सामग्री एन्क्रिप्ट करके सहेजी जाती है।",
       "fileSavedChooseToReplace": "एक फ़ाइल सुरक्षित रूप से सहेजी गई है। केवल उसे बदलने के लिए नई फ़ाइल चुनें।",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "मोबाइल ऐप क्लाइंट ID",
                   "description": "हर पंक्ति में एक। आपके iOS या Android ऐप से साइन-इन केवल यहाँ सूचीबद्ध ID के लिए स्वीकार किया जाता है।"
                 }
+              },
+              "settingsFile": {
+                "label": "Google की फ़ाइल (Client ID और Client Secret भरती है)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "निजी की (.p8)",
-                  "description": "उस की के लिए Apple ने आपको एक बार जो .p8 फ़ाइल डाउनलोड करने दी, उसकी पूरी सामग्री।"
+                  "description": "वह .p8 फ़ाइल जिसे Apple ने इस कुंजी के लिए एक बार डाउनलोड करने दिया था।"
                 }
               }
             },

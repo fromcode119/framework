@@ -2433,6 +2433,8 @@
       "secretSaved": "sekret zapisany",
       "noProvidersYetHint": "Dodaj dostawcę, aby to włączyć.",
       "fileReadFailed": "Nie można odczytać pliku {{name}}.",
+      "settingsFileFilled": "Pola {{fields}} uzupełniono z pliku {{name}}. Naciśnij Zapisz, aby je zachować.",
+      "settingsFileMissing": "W pliku {{name}} nie znaleziono: {{fields}}.",
       "fileTypes": "{{types}} · odczytywany w przeglądarce; zapisywana jest wyłącznie zaszyfrowana zawartość.",
       "fileSavedChooseToReplace": "Plik jest bezpiecznie zapisany. Wybierz nowy tylko wtedy, gdy chcesz go zastąpić.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Identyfikatory klienta aplikacji mobilnych",
                   "description": "Jeden w wierszu. Logowanie z aplikacji na iOS lub Androida jest akceptowane tylko dla wymienionych tu identyfikatorów."
                 }
+              },
+              "settingsFile": {
+                "label": "Plik od Google (uzupełnia Client ID i Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Klucz prywatny (.p8)",
-                  "description": "Cała zawartość pliku .p8, który Apple pozwoliło pobrać jednorazowo dla tego klucza."
+                  "description": "Plik .p8, który Apple pozwoliło pobrać jeden raz dla tego klucza."
                 }
               }
             },

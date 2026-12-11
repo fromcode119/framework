@@ -2433,6 +2433,8 @@
       "secretSaved": "gizli bilgi kaydedildi",
       "noProvidersYetHint": "Bunu açmak için bir sağlayıcı ekleyin.",
       "fileReadFailed": "{{name}} okunamadı.",
+      "settingsFileFilled": "{{fields}}, {{name}} dosyasından dolduruldu. Saklamak için Kaydet'e basın.",
+      "settingsFileMissing": "{{name}} dosyasında {{fields}} bulunamadı.",
       "fileTypes": "{{types}} · tarayıcınızda okunur; yalnızca içeriği şifrelenerek kaydedilir.",
       "fileSavedChooseToReplace": "Bir dosya güvenli şekilde kaydedildi. Yalnızca değiştirmek için yeni bir dosya seçin.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobil uygulama istemci kimlikleri",
                   "description": "Her satıra bir tane. iOS veya Android uygulamanızdan oturum açma yalnızca burada listelenen kimlikler için kabul edilir."
                 }
+              },
+              "settingsFile": {
+                "label": "Google dosyası (Client ID ve Client Secret alanlarını doldurur)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Özel anahtar (.p8)",
-                  "description": "Apple'ın o anahtar için bir kez indirmenize izin verdiği .p8 dosyasının tüm içeriği."
+                  "description": "Apple'ın bu anahtar için bir kez indirmenize izin verdiği .p8 dosyası."
                 }
               }
             },

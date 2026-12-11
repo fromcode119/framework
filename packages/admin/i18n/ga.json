@@ -2433,6 +2433,8 @@
       "secretSaved": "rún sábháilte",
       "noProvidersYetHint": "Cuir soláthraí leis chun é seo a chur ar siúl.",
       "fileReadFailed": "Níorbh fhéidir {{name}} a léamh.",
+      "settingsFileFilled": "Líonadh {{fields}} ó {{name}}. Brúigh Sábháil chun iad a choinneáil.",
+      "settingsFileMissing": "Níor aimsíodh {{fields}} in {{name}}.",
       "fileTypes": "{{types}} · léite i do bhrabhsálaí; ní shábháiltear ach a ábhar, criptithe.",
       "fileSavedChooseToReplace": "Tá comhad sábháilte go slán. Ná roghnaigh ceann nua ach chun é a athsholáthar.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Aitheantais cliaint na haipe móibílí",
                   "description": "Ceann amháin in aghaidh na líne. Ní ghlactar le síniú isteach ó d'aip iOS nó Android ach amháin do na haitheantais atá liostaithe anseo."
                 }
+              },
+              "settingsFile": {
+                "label": "Comhad ó Google (líonann sé Client ID agus Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Eochair phríobháideach (.p8)",
-                  "description": "Inneachar iomlán an chomhaid .p8 a lig Apple duit a íoslódáil uair amháin don eochair sin."
+                  "description": "An comhad .p8 a lig Apple duit a íoslódáil uair amháin don eochair sin."
                 }
               }
             },

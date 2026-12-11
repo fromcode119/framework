@@ -2433,6 +2433,8 @@
       "secretSaved": "rahasia tersimpan",
       "noProvidersYetHint": "Tambahkan penyedia untuk mengaktifkan fitur ini.",
       "fileReadFailed": "Tidak dapat membaca {{name}}.",
+      "settingsFileFilled": "{{fields}} diisi dari {{name}}. Tekan Simpan untuk menyimpannya.",
+      "settingsFileMissing": "{{fields}} tidak ditemukan di {{name}}.",
       "fileTypes": "{{types}} · dibaca di browser Anda; hanya isinya yang disimpan, dalam bentuk terenkripsi.",
       "fileSavedChooseToReplace": "Sebuah file telah disimpan dengan aman. Pilih file baru hanya jika ingin menggantinya.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client ID aplikasi seluler",
                   "description": "Satu per baris. Login dari aplikasi iOS atau Android Anda hanya diterima untuk ID yang tercantum di sini."
                 }
+              },
+              "settingsFile": {
+                "label": "File dari Google (mengisi Client ID dan Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Kunci privat (.p8)",
-                  "description": "Seluruh isi file .p8 yang diizinkan Apple untuk Anda unduh satu kali untuk kunci tersebut."
+                  "description": "File .p8 yang diizinkan Apple untuk Anda unduh sekali untuk kunci tersebut."
                 }
               }
             },

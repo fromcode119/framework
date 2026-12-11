@@ -2433,6 +2433,8 @@
       "secretSaved": "密钥已保存",
       "noProvidersYetHint": "添加服务提供商以启用此功能。",
       "fileReadFailed": "无法读取 {{name}}。",
+      "settingsFileFilled": "已从 {{name}} 填入 {{fields}}。点击“保存”保留。",
+      "settingsFileMissing": "{{name}} 中找不到 {{fields}}。",
       "fileTypes": "{{types}} · 在浏览器中读取，仅加密保存其内容。",
       "fileSavedChooseToReplace": "文件已安全保存。仅在需要替换时选择新文件。",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "移动应用客户端 ID",
                   "description": "每行一个。仅接受此处列出的 ID 从您的 iOS 或 Android 应用登录。"
                 }
+              },
+              "settingsFile": {
+                "label": "来自 Google 的文件（填入 Client ID 和 Client Secret）"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "私钥 (.p8)",
-                  "description": "Apple 允许您为该密钥下载一次的 .p8 文件的完整内容。"
+                  "description": "Apple 仅允许您为该密钥下载一次的 .p8 文件。"
                 }
               }
             },

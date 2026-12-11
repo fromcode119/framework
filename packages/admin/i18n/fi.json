@@ -2433,6 +2433,8 @@
       "secretSaved": "salaisuus tallennettu",
       "noProvidersYetHint": "Ota tämä käyttöön lisäämällä palveluntarjoaja.",
       "fileReadFailed": "Tiedostoa {{name}} ei voitu lukea.",
+      "settingsFileFilled": "{{fields}} täytettiin tiedostosta {{name}}. Säilytä painamalla Tallenna.",
+      "settingsFileMissing": "Tiedostosta {{name}} ei löytynyt: {{fields}}.",
       "fileTypes": "{{types}} · luetaan selaimessasi; vain sisältö tallennetaan salattuna.",
       "fileSavedChooseToReplace": "Tiedosto on tallennettu turvallisesti. Valitse uusi vain, jos haluat korvata sen.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobiilisovellusten client ID:t",
                   "description": "Yksi per rivi. Kirjautuminen iOS- tai Android-sovelluksesta hyväksytään vain tässä luetelluille ID:ille."
                 }
+              },
+              "settingsFile": {
+                "label": "Googlen tiedosto (täyttää Client ID:n ja Client Secretin)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Yksityinen avain (.p8)",
-                  "description": "Koko .p8-tiedoston sisältö, jonka Apple antoi ladata kerran kyseiselle avaimelle."
+                  "description": ".p8-tiedosto, jonka Apple antoi sinun ladata kerran tätä avainta varten."
                 }
               }
             },
