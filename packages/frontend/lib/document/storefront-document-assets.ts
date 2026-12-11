@@ -4,6 +4,7 @@ import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer'
 import { FrontendLayoutStylesheets } from '@/lib/document/frontend-layout-stylesheets';
 import { FrontendRuntimeAssetManifest } from '@/lib/document/frontend-runtime-asset-manifest';
 import { RuntimeBootTrigger } from '@/lib/document/runtime-boot-trigger';
+import { SessionBootScript } from '@/lib/document/session-boot-script';
 import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
 
 /** The storefront build's own assets, as every document it renders carries them. */
@@ -22,6 +23,7 @@ export class StorefrontDocumentAssets implements IDocumentAssets {
     const runtime = this.runtimeScriptPath();
     return {
       colorScheme: ColorSchemeBootScript.inlineScript(),
+      session: SessionBootScript.inlineScript(),
       earlyInteraction: EarlyInteractionBuffer.inlineScript(),
       runtimeBoot: runtime ? RuntimeBootTrigger.inlineScript(runtime) : '',
     };

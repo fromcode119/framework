@@ -18,7 +18,7 @@ describe('DocumentHeadView', () => {
       warmupUrls: ['https://api.example.test/themes/demo/ui/bundle.js?v=1', 'https://api.example.test/themes/demo/ui/chunk-a.js'],
     } as unknown as ThemeHeadModel;
     const html = renderToStaticMarkup(DocumentHeadView.render({
-      page: {}, site: {}, theme, markup: null, injections: [], runtimeScriptPath: '/fc-runtime/r.js', layoutInlineCss: '', inlineScripts: { colorScheme: '', earlyInteraction: '', runtimeBoot: '' },
+      page: {}, site: {}, theme, markup: null, injections: [], runtimeScriptPath: '/fc-runtime/r.js', layoutInlineCss: '', inlineScripts: { colorScheme: '', session: '', earlyInteraction: '', runtimeBoot: '' },
     }) as any);
     expect(html).toContain('fromcode:theme-entry');
     expect(html).not.toContain('modulepreload');
@@ -32,7 +32,7 @@ describe('DocumentHeadView', () => {
     } as unknown as ThemeHeadModel;
     const markup = ThemeSsrMarkup.from('<main><style data-fc-plugin-default="beta-collection">.card{color:black}</style></main>');
     const html = renderToStaticMarkup(DocumentHeadView.render({
-      page: {}, site: {}, theme, markup, injections: [], runtimeScriptPath: '', layoutInlineCss: '', inlineScripts: { colorScheme: '', earlyInteraction: '', runtimeBoot: '' },
+      page: {}, site: {}, theme, markup, injections: [], runtimeScriptPath: '', layoutInlineCss: '', inlineScripts: { colorScheme: '', session: '', earlyInteraction: '', runtimeBoot: '' },
     }) as any);
     expect(html.indexOf('data-fc-plugin-default="beta-collection"')).toBeGreaterThan(-1);
     expect(html.indexOf('data-fc-plugin-default="beta-collection"')).toBeLessThan(html.indexOf('data-theme="demo"'));
