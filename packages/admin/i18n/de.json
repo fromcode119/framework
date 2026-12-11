@@ -2433,6 +2433,8 @@
       "secretSaved": "Geheimnis gespeichert",
       "noProvidersYetHint": "Fügen Sie einen Anbieter hinzu, um dies zu aktivieren.",
       "fileReadFailed": "{{name}} konnte nicht gelesen werden.",
+      "settingsFileFilled": "{{fields}} aus {{name}} übernommen. Zum Behalten auf Speichern klicken.",
+      "settingsFileMissing": "{{fields}} nicht in {{name}} gefunden.",
       "fileTypes": "{{types}} · wird in Ihrem Browser gelesen; nur der Inhalt wird verschlüsselt gespeichert.",
       "fileSavedChooseToReplace": "Eine Datei ist sicher gespeichert. Wählen Sie nur dann eine neue, wenn Sie sie ersetzen möchten.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client-IDs mobiler Apps",
                   "description": "Eine pro Zeile. Anmeldungen aus Ihrer iOS- oder Android-App werden nur für die hier aufgeführten IDs akzeptiert."
                 }
+              },
+              "settingsFile": {
+                "label": "Datei von Google (füllt Client ID und Client Secret aus)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privater Schlüssel (.p8)",
-                  "description": "Der gesamte Inhalt der .p8-Datei, die Apple Sie für diesen Schlüssel einmalig herunterladen ließ."
+                  "description": "Die .p8-Datei, die Apple Sie für diesen Schlüssel einmalig herunterladen ließ."
                 }
               }
             },

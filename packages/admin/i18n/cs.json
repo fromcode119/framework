@@ -2433,6 +2433,8 @@
       "secretSaved": "tajný údaj uložen",
       "noProvidersYetHint": "Pro zapnutí přidejte poskytovatele.",
       "fileReadFailed": "Soubor {{name}} se nepodařilo načíst.",
+      "settingsFileFilled": "{{fields}} vyplněno ze souboru {{name}}. Uložte stisknutím tlačítka Uložit.",
+      "settingsFileMissing": "V souboru {{name}} chybí {{fields}}.",
       "fileTypes": "{{types}} · načte se ve vašem prohlížeči; uloží se jen jeho obsah, šifrovaně.",
       "fileSavedChooseToReplace": "Soubor je bezpečně uložen. Nový vyberte, jen pokud ho chcete nahradit.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client ID mobilních aplikací",
                   "description": "Jedno na řádek. Přihlášení z vaší aplikace pro iOS nebo Android je přijato pouze pro zde uvedená ID."
                 }
+              },
+              "settingsFile": {
+                "label": "Soubor od Google (vyplní Client ID a Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Soukromý klíč (.p8)",
-                  "description": "Celý obsah souboru .p8, který vám Apple umožnil stáhnout jednou pro tento klíč."
+                  "description": "Soubor .p8, který vám Apple k tomuto klíči umožnil jednou stáhnout."
                 }
               }
             },

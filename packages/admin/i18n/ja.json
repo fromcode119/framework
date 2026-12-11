@@ -2433,6 +2433,8 @@
       "secretSaved": "シークレット保存済み",
       "noProvidersYetHint": "有効にするにはプロバイダーを追加してください。",
       "fileReadFailed": "{{name}} を読み込めませんでした。",
+      "settingsFileFilled": "{{name}} から {{fields}} を入力しました。「保存」を押してください。",
+      "settingsFileMissing": "{{name}} に {{fields}} がありません。",
       "fileTypes": "{{types}} · ブラウザー内で読み込まれ、内容のみが暗号化して保存されます。",
       "fileSavedChooseToReplace": "ファイルは安全に保存されています。置き換える場合のみ新しいファイルを選択してください。",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "モバイルアプリのクライアント ID",
                   "description": "1 行に 1 つずつ入力します。iOS または Android アプリからのサインインは、ここに記載された ID の場合のみ受け付けます。"
                 }
+              },
+              "settingsFile": {
+                "label": "Google のファイル（Client ID と Client Secret を入力）"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "秘密鍵(.p8)",
-                  "description": "そのキーについて Apple が 1 回だけダウンロードを許可した .p8 ファイルの全内容。"
+                  "description": "Apple がこのキーについて一度だけダウンロードを許可した .p8 ファイル。"
                 }
               }
             },

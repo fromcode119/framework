@@ -132,7 +132,8 @@ export class SsoIntegrationDefinition {
         name: 'privateKey',
         label: 'Private key (.p8)',
         type: IntegrationConfigFieldType.PASSWORD,
-        description: 'The whole contents of the .p8 file Apple let you download once for that key.',
+        description: 'The .p8 file Apple let you download once for that key.',
+        acceptFile: ['.p8'],
       },
       {
         name: SsoProviderUtils.RETURN_ON_API_HOST,
@@ -153,6 +154,16 @@ export class SsoIntegrationDefinition {
     }),
   };
 
+  /** Google hands the web client out as a JSON file; reading it saves copying two long values by hand. */
+  private static readonly google = {
+    ...SsoIntegrationDefinition.provider('google', 'Google OAuth', 'Sign in with Google accounts.', [SsoIntegrationDefinition.appClientIdsField]),
+    settingsFile: {
+      label: 'File from Google (fills Client ID and Client Secret)',
+      accept: ['.json'],
+      values: { clientId: 'web.client_id', clientSecret: 'web.client_secret' },
+    },
+  };
+
   static readonly definition: IIntegrationTypeDefinition<Record<string, unknown>> = {
     key: 'sso',
     label: 'Federated Login (SSO)',
@@ -163,7 +174,7 @@ export class SsoIntegrationDefinition {
     allowMultipleActiveProviders: true,
     resolveFromEnv: SsoProviderUtils.resolveSsoFromEnv,
     providers: [
-      SsoIntegrationDefinition.provider('google', 'Google OAuth', 'Sign in with Google accounts.', [SsoIntegrationDefinition.appClientIdsField]),
+      SsoIntegrationDefinition.google,
       SsoIntegrationDefinition.apple,
       SsoIntegrationDefinition.provider('microsoft', 'Microsoft OAuth', 'Sign in with Microsoft/Azure AD accounts.'),
       SsoIntegrationDefinition.provider('github', 'GitHub OAuth', 'Sign in with GitHub accounts.'),

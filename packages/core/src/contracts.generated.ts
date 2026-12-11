@@ -211,6 +211,7 @@ export * from '@core/integrations/enums/integration-config-field-type.enum';
 export * from '@core/integrations/interfaces/integration-config-field.interface';
 export * from '@core/integrations/interfaces/integration-provider-definition.interface';
 export * from '@core/integrations/interfaces/integration-resolved.interface';
+export * from '@core/integrations/interfaces/integration-settings-file.interface';
 export * from '@core/integrations/interfaces/integration-setup-address.interface';
 export * from '@core/integrations/interfaces/integration-stored-profile.interface';
 export * from '@core/integrations/interfaces/integration-stored-profiles.interface';

@@ -1,3 +1,4 @@
+import { IIntegrationSettingsFile } from '@core/integrations/interfaces/integration-settings-file.interface';
 import { IIntegrationSetupAddress } from '@core/integrations/interfaces/integration-setup-address.interface';
 import { IIntegrationConfigField } from '@core/integrations/interfaces/integration-config-field.interface';
 
@@ -18,6 +19,7 @@ export interface IIntegrationTypeSummary {
     description?: string;
     fields?: IIntegrationConfigField[];
     setupAddresses?: IIntegrationSetupAddress[];
+    settingsFile?: IIntegrationSettingsFile;
     /** Who registered the provider ('' = the framework). */
     registeredBy: string;
     /** The plugin whose dictionary words it ({@link IIntegrationProviderDefinition.dictionary}); '' = the console's. */

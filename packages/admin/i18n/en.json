@@ -2433,6 +2433,8 @@
       "secretSaved": "secret saved",
       "noProvidersYetHint": "Add a provider to turn this on.",
       "fileReadFailed": "Could not read {{name}}.",
+      "settingsFileFilled": "{{fields}} filled in from {{name}}. Press Save to keep them.",
+      "settingsFileMissing": "{{fields}} not found in {{name}}.",
       "fileTypes": "{{types}} · read in your browser; only its contents are saved, encrypted.",
       "fileSavedChooseToReplace": "A file is saved securely. Choose a new one only to replace it.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobile app client IDs",
                   "description": "One per line. Sign-in from your iOS or Android app is accepted only for the IDs listed here."
                 }
+              },
+              "settingsFile": {
+                "label": "File from Google (fills Client ID and Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Private key (.p8)",
-                  "description": "The whole contents of the .p8 file Apple let you download once for that key."
+                  "description": "The .p8 file Apple let you download once for that key."
                 }
               }
             },

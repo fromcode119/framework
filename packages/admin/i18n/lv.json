@@ -2433,6 +2433,8 @@
       "secretSaved": "noslēpums saglabāts",
       "noProvidersYetHint": "Pievienojiet pakalpojumu sniedzēju, lai to ieslēgtu.",
       "fileReadFailed": "Neizdevās nolasīt {{name}}.",
+      "settingsFileFilled": "{{fields}} aizpildīts no {{name}}. Lai saglabātu, nospiediet Saglabāt.",
+      "settingsFileMissing": "Failā {{name}} nav atrasts: {{fields}}.",
       "fileTypes": "{{types}} · tiek nolasīts jūsu pārlūkā; saglabāts tiek tikai saturs, šifrētā veidā.",
       "fileSavedChooseToReplace": "Fails ir droši saglabāts. Izvēlieties jaunu tikai tad, ja vēlaties to aizstāt.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mobilās lietotnes klientu ID",
                   "description": "Pa vienam katrā rindā. Pieteikšanās no jūsu iOS vai Android lietotnes tiek pieņemta tikai šeit norādītajiem ID."
                 }
+              },
+              "settingsFile": {
+                "label": "Google fails (aizpilda Client ID un Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privātā atslēga (.p8)",
-                  "description": "Viss .p8 faila saturs, ko Apple ļāva lejupielādēt vienu reizi šai atslēgai."
+                  "description": ".p8 fails, ko Apple ļāva vienu reizi lejupielādēt šai atslēgai."
                 }
               }
             },

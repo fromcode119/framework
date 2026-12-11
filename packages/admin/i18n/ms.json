@@ -2433,6 +2433,8 @@
       "secretSaved": "rahsia disimpan",
       "noProvidersYetHint": "Tambah penyedia untuk menghidupkan ciri ini.",
       "fileReadFailed": "Tidak dapat membaca {{name}}.",
+      "settingsFileFilled": "{{fields}} diisi daripada {{name}}. Tekan Simpan untuk menyimpannya.",
+      "settingsFileMissing": "{{fields}} tidak ditemui dalam {{name}}.",
       "fileTypes": "{{types}} · dibaca dalam pelayar anda; hanya kandungannya disimpan, secara disulitkan.",
       "fileSavedChooseToReplace": "Fail telah disimpan dengan selamat. Pilih fail baharu hanya jika ingin menggantikannya.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "ID klien aplikasi mudah alih",
                   "description": "Satu bagi setiap baris. Log masuk daripada aplikasi iOS atau Android anda hanya diterima untuk ID yang disenaraikan di sini."
                 }
+              },
+              "settingsFile": {
+                "label": "Fail daripada Google (mengisi Client ID dan Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Kunci peribadi (.p8)",
-                  "description": "Keseluruhan kandungan fail .p8 yang Apple benarkan anda muat turun sekali untuk kunci itu."
+                  "description": "Fail .p8 yang Apple benarkan anda muat turun sekali untuk kunci itu."
                 }
               }
             },

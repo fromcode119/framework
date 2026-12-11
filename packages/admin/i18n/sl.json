@@ -2433,6 +2433,8 @@
       "secretSaved": "skrivnost shranjena",
       "noProvidersYetHint": "Za vklop dodajte ponudnika.",
       "fileReadFailed": "Datoteke {{name}} ni bilo mogoče prebrati.",
+      "settingsFileFilled": "{{fields}} izpolnjeno iz datoteke {{name}}. Za shranjevanje pritisnite Shrani.",
+      "settingsFileMissing": "V datoteki {{name}} ni: {{fields}}.",
       "fileTypes": "{{types}} · prebrano v vašem brskalniku; shrani se le vsebina, šifrirana.",
       "fileSavedChooseToReplace": "Datoteka je varno shranjena. Novo izberite le, če jo želite zamenjati.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "ID-ji odjemalcev mobilnih aplikacij",
                   "description": "En na vrstico. Prijava iz vaše aplikacije za iOS ali Android je sprejeta samo za tukaj navedene ID-je."
                 }
+              },
+              "settingsFile": {
+                "label": "Datoteka od Googla (izpolni Client ID in Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Zasebni ključ (.p8)",
-                  "description": "Celotna vsebina datoteke .p8, ki vam jo je Apple dovolil prenesti enkrat za ta ključ."
+                  "description": "Datoteka .p8, ki vam jo je Apple za ta ključ dovolil enkrat prenesti."
                 }
               }
             },

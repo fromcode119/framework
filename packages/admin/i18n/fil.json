@@ -2433,6 +2433,8 @@
       "secretSaved": "naka-save ang secret",
       "noProvidersYetHint": "Magdagdag ng provider para i-on ito.",
       "fileReadFailed": "Hindi mabasa ang {{name}}.",
+      "settingsFileFilled": "Napunan ang {{fields}} mula sa {{name}}. Pindutin ang I-save para itago.",
+      "settingsFileMissing": "Walang {{fields}} sa {{name}}.",
       "fileTypes": "{{types}} · binabasa sa iyong browser; ang nilalaman lang nito ang sine-save, naka-encrypt.",
       "fileSavedChooseToReplace": "May file na ligtas na naka-save. Pumili lang ng bago kung papalitan ito.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Mga client ID ng mobile app",
                   "description": "Isa bawat linya. Tinatanggap lang ang pag-sign in mula sa iyong iOS o Android app para sa mga ID na nakalista rito."
                 }
+              },
+              "settingsFile": {
+                "label": "File mula sa Google (pinupunan ang Client ID at Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Private key (.p8)",
-                  "description": "Ang buong nilalaman ng .p8 file na pinayagan kang i-download ng Apple nang isang beses para sa key na iyon."
+                  "description": "Ang .p8 file na minsan mong na-download mula sa Apple para sa key na iyon."
                 }
               }
             },

@@ -2433,6 +2433,8 @@
       "secretSaved": "geheim opgeslagen",
       "noProvidersYetHint": "Voeg een provider toe om dit in te schakelen.",
       "fileReadFailed": "{{name}} kan niet worden gelezen.",
+      "settingsFileFilled": "{{fields}} ingevuld uit {{name}}. Klik op Opslaan om ze te bewaren.",
+      "settingsFileMissing": "{{fields}} niet gevonden in {{name}}.",
       "fileTypes": "{{types}} · wordt in uw browser gelezen; alleen de inhoud wordt versleuteld opgeslagen.",
       "fileSavedChooseToReplace": "Er is een bestand veilig opgeslagen. Kies alleen een nieuw bestand om het te vervangen.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "Client-ID's van mobiele apps",
                   "description": "Eén per regel. Inloggen vanuit uw iOS- of Android-app wordt alleen geaccepteerd voor de hier vermelde ID's."
                 }
+              },
+              "settingsFile": {
+                "label": "Bestand van Google (vult Client ID en Client Secret in)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Privésleutel (.p8)",
-                  "description": "De volledige inhoud van het .p8-bestand dat Apple u eenmalig liet downloaden voor die sleutel."
+                  "description": "Het .p8-bestand dat Apple je voor die sleutel eenmalig liet downloaden."
                 }
               }
             },

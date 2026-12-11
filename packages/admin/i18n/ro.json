@@ -2433,6 +2433,8 @@
       "secretSaved": "secret salvat",
       "noProvidersYetHint": "Adăugați un furnizor pentru a activa această funcție.",
       "fileReadFailed": "{{name}} nu a putut fi citit.",
+      "settingsFileFilled": "{{fields}} completate din {{name}}. Apăsați Salvare pentru a le păstra.",
+      "settingsFileMissing": "{{fields}} nu au fost găsite în {{name}}.",
       "fileTypes": "{{types}} · citit în browser; se salvează doar conținutul, criptat.",
       "fileSavedChooseToReplace": "Un fișier este salvat în siguranță. Alegeți unul nou doar pentru a-l înlocui.",
       "types": {
@@ -2589,6 +2591,9 @@
                   "label": "ID-uri client ale aplicației mobile",
                   "description": "Câte unul pe linie. Autentificarea din aplicația iOS sau Android este acceptată doar pentru ID-urile listate aici."
                 }
+              },
+              "settingsFile": {
+                "label": "Fișier de la Google (completează Client ID și Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2622,7 @@
                 },
                 "privateKey": {
                   "label": "Cheie privată (.p8)",
-                  "description": "Tot conținutul fișierului .p8 pe care Apple ți-a permis să îl descarci o singură dată pentru acea cheie."
+                  "description": "Fișierul .p8 pe care Apple v-a permis să îl descărcați o singură dată pentru acea cheie."
                 }
               }
             },
