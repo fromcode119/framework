@@ -123,6 +123,7 @@ export { CoercionUtils } from '@core/utils/coercion-utils';
 export { ContentPreviewAccessUtils } from '@core/utils/content-preview-access-utils';
 export { EditorSessionParams } from '@core/editor-session-params';
 export { StringUtils } from '@core/utils/string-utils';
+export { UserAgentDeviceUtils } from '@core/utils/user-agent-device-utils';
 export { PermissionGrants } from '@core/utils/permission-grants';
 export { PermissionNames } from '@core/utils/permission-names';
 export { CollectionLabelUtils } from '@core/collections/collection-label-utils';
