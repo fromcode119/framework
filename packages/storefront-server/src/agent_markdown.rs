@@ -9,14 +9,20 @@ use htmd::HtmlToMarkdown;
 pub const CONTENT_TYPE: &str = "text/markdown; charset=utf-8";
 
 /// Tags whose content is no reading matter: code, styling, pictures and drawings, embedded frames, the page's own
-/// controls, and the menu and footer every page repeats.
-const SKIPPED: [&str; 20] = [
+/// controls and forms (with their controls gone, a form leaves only the names of its fields), and the menu and footer
+/// every page repeats.
+const SKIPPED: [&str; 22] = [
     "head", "script", "style", "noscript", "template", "svg", "iframe", "canvas", "link", "button", "input", "select", "textarea", "dialog",
+    "form", "label",
     "img", "picture", "video", "audio", "nav", "footer",
 ];
 
 /// Tags that may be hidden from readers (`hidden`, `aria-hidden="true"`): a duplicate a design animates, a decoration.
-const HIDEABLE: [&str; 22] = ["div", "span", "p", "a", "ul", "ol", "li", "section", "figure", "i", "b", "em", "strong", "small", "aside", "h2", "h3", "h4", "h5", "h6", "header", "table"];
+const HIDEABLE: [&str; 23] = ["div", "span", "p", "a", "ul", "ol", "li", "section", "figure", "i", "b", "em", "strong", "small", "aside", "h2", "h3", "h4", "h5", "h6", "header", "table", "code"];
+
+/// Inline tags a design sets side by side with a gap instead of a space ("Works with" next to "macOS" in a row of
+/// labels): in the text they are set apart by a space, as the eye sees them.
+const SIDE_BY_SIDE: [&str; 8] = ["span", "a", "i", "b", "em", "strong", "small", "code"];
 
 /// The document as Markdown: the page's title, description and address as front matter, then its body.
 pub fn from_html(html: &str) -> String {
@@ -61,7 +67,12 @@ fn unless_hidden(handlers: &dyn Handlers, element: &Element) -> Option<HandlerRe
     if hidden {
         return None;
     }
-    handlers.fallback(element)
+    let mut result = handlers.fallback(element)?;
+    let next_is_element = node.next_sibling().is_some_and(|next| next.tag_name().is_some());
+    if SIDE_BY_SIDE.contains(&element.tag) && next_is_element && !result.content.ends_with(char::is_whitespace) && !result.content.is_empty() {
+        result.content.push(' ');
+    }
+    Some(result)
 }
 
 /// A link left with no words once its picture is gone (a logo linking home) says nothing to a reader.
@@ -255,6 +266,17 @@ mod tests {
         assert!(markdown.contains("Crystals and a bracelet."), "{markdown}");
         assert!(!markdown.contains("200+ orders"), "{markdown}");
         assert!(!markdown.contains("Secure payment"), "{markdown}");
+    }
+
+    #[test]
+    fn labels_set_side_by_side_read_as_words_and_forms_are_left_out() {
+        let html = r#"<body><div><span>Works with</span><span><svg></svg>Claude Code</span><span>macOS</span></div><p><strong>One admin</strong><span>Orders and invoices</span></p><p>Hel<b>lo</b> world</p><form><label><span>Email</span><input name="email"/></label><button>Send</button></form><p><code data-nosnippet="">$ run</code>Plan</p></body>"#;
+        let markdown = from_html(html);
+        assert!(markdown.contains("Works with Claude Code macOS"), "{markdown}");
+        assert!(markdown.contains("**One admin** Orders and invoices"), "{markdown}");
+        assert!(markdown.contains("Hel**lo** world"), "{markdown}");
+        assert!(!markdown.contains("Email"), "{markdown}");
+        assert!(!markdown.contains("$ run"), "{markdown}");
     }
 
     #[test]
