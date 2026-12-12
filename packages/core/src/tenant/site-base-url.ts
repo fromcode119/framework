@@ -136,9 +136,8 @@ export class SiteBaseUrl {
   }
 
   /**
-   * A workspace sold through its seller's customers' console has no address of its own, so its short
-   * addresses go out on the seller's storefront domain with the workspace's key in front of the code
-   * (SoldWorkspaceShortAddress). Null for every other site, which keeps its own address.
+   * A workspace sold through its seller's customers' console has no address of its own: its short addresses
+   * go out on the seller's storefront domain, keyed (SoldWorkspaceShortAddress). Null for every other site.
    */
   private static async soldWorkspaceShortUrl(path: string): Promise<string | null> {
     const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();

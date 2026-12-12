@@ -238,7 +238,6 @@ export class PlatformGateway {
   async targetFor(req: http.IncomingMessage): Promise<string | null> {
     const map = await this.routing.resolveMap();
     const host = PlatformGateway.hostOf(req);
-    if (GatewayApiHostPath.refusesOnShortOnlyHost(map, host, req.url || '/')) return null;
     req.url = GatewayApiHostPath.upstream(map, host, req.url || '/');
     const mounted = GatewayConsoleMount.resolve(map, host, req.url);
     GatewayConsoleMount.applyHeader(req, mounted?.mount ?? null);

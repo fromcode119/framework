@@ -1,4 +1,4 @@
-import { Logger, TenantMembershipService, TenantResolverService, WorkspacePlanGrants } from '@fromcode119/core';
+import { IShortPathClaimant, Logger, TenantMembershipService, TenantResolverService, WorkspacePlanGrants } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AdminTenantResolver } from '@api/services/request/admin-tenant-resolver';
@@ -7,6 +7,7 @@ import { ApiKeyTenantGate } from '@api/server/api-key-tenant-gate';
 import { SiteVisibilityGate } from '@api/server/site-visibility-gate';
 import { SiteVisibilityMiddleware } from '@api/server/site-visibility-middleware';
 import { TenantRequestBinder } from '@api/server/tenant-request-binder';
+import { SoldWorkspaceShortAddressRequest } from '@api/server/sold-workspace-short-address-request';
 
 /**
  * The collaborators the tenant middlewares are built from.
@@ -25,11 +26,14 @@ export class ServerTenantMiddlewareParts {
   private tenantBinder: TenantRequestBinder | null = null;
   private siteVisibility: SiteVisibilityMiddleware | null = null;
   private adminTenant: AdminTenantResolver | null = null;
+  private soldShortAddress: SoldWorkspaceShortAddressRequest | null = null;
 
   constructor(
     private readonly db: IDatabaseManager,
     private readonly auth: AuthManager,
     private readonly logger: Logger,
+    /** The installed plugins, for the short root addresses their manifests claim. */
+    private readonly plugins: () => Iterable<IShortPathClaimant> = () => [],
   ) {}
 
   /** Host -> tenant. Shared, because it caches. */
@@ -61,5 +65,10 @@ export class ServerTenantMiddlewareParts {
       new WorkspaceHostService(this.resolver()),
       (siteId, userId) => new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, userId),
     ));
+  }
+
+  /** A sold workspace's short address on its seller's domain -> that workspace. */
+  soldWorkspaceShortAddress(): SoldWorkspaceShortAddressRequest {
+    return (this.soldShortAddress ??= new SoldWorkspaceShortAddressRequest(this.db, this.resolver(), this.plugins));
   }
 }

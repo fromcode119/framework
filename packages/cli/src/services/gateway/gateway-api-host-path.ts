@@ -37,12 +37,15 @@ export class GatewayApiHostPath {
   }
 
   /**
-   * Whether this request is refused because its host answers short addresses only (`TenantRoute.shortPathsOnly`)
-   * and this is not one of them. Such a host answers nothing else — not the console, not the api.
+   * Whether `url` is the extension api path a claimed short address became (`/r/abc` ->
+   * `/api/plugins/<the claiming slug>/r/abc`): what a host that answers short addresses only may serve.
    */
-  static refusesOnShortOnlyHost(map: TenantRouteMap | null, host: string, url: string): boolean {
-    if (!map || map.setup || !map.resolve(host)?.shortPathsOnly) return false;
-    return ExtensionShortPaths.upstream(map.shortPaths, url) === null;
+  static isShortUpstream(map: TenantRouteMap, url: string): boolean {
+    const prefix = `${ApiPathUtils.pluginPath('')}/`;
+    const value = String(url ?? '');
+    if (!value.startsWith(prefix)) return false;
+    const [, slug = '', segment = ''] = /^([^/?#]+)\/([a-z]{1,2})(?:[/?#]|$)/.exec(value.slice(prefix.length)) ?? [];
+    return Boolean(slug) && map.shortPaths[segment] === slug;
   }
 
   /** Whether `url` addresses an extension by slug (`/plugins/<slug>/...`), as on an unbound api host. */

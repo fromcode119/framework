@@ -13,10 +13,10 @@ const record = (id: string, kind: 'site' | 'workspace') =>
 
 describe('the key of a sold workspace', () => {
   it('is six lowercase letters and digits, the same every time, and names no customer', () => {
-    const key = SoldWorkspaceShortAddress.keyOf('vselenski-portal');
+    const key = SoldWorkspaceShortAddress.keyOf('ws-ana');
     expect(key).toMatch(SoldWorkspaceShortAddress.KEY);
-    expect(SoldWorkspaceShortAddress.keyOf('vselenski-portal')).toBe(key);
-    expect(SoldWorkspaceShortAddress.keyOf('meta-review')).not.toBe(key);
+    expect(SoldWorkspaceShortAddress.keyOf('ws-ana')).toBe(key);
+    expect(SoldWorkspaceShortAddress.keyOf('ws-bea')).not.toBe(key);
   });
 
   it('goes right after the claimed segment', () => {
@@ -44,7 +44,7 @@ describe('reading a short address with a key', () => {
 describe('the workspace a key names', () => {
   const seller = record('keywordtodm', 'site');
   const other = record('other-site', 'site');
-  const workspace = record('vselenski-portal', 'workspace');
+  const workspace = record('ws-ana', 'workspace');
   const key = SoldWorkspaceShortAddress.keyOf(workspace.id);
   const db = {
     withTenant: async (tenantId: string) => (tenantId === workspace.id
