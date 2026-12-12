@@ -16,5 +16,11 @@ export class EmailMetaKeys {
      * the mailbox itself is set in the site's Email integration.
      */
     EMAIL_BOUNCE_CURSOR: 'email_bounce_cursor',
+    /**
+     * What a site's mail is From while it goes through the platform's mail server: `Name <address>` or a
+     * bare address. Empty: the platform's own sender. The mail server still decides which addresses the
+     * platform's mailbox may send as; this only says which one to use. Only a platform admin writes it.
+     */
+    EMAIL_PLATFORM_FROM: 'email_platform_from',
   } as const;
 }

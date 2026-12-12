@@ -86,7 +86,7 @@ export class IntegrationManager {
     // A site's mail driver carries the "may send through the platform" decision it was resolved with,
     // so turning that setting on or off has to drop the driver, not just the row.
     SettingChangeInvalidators.register(
-      [SystemConstants.META_KEY.EMAIL_PLATFORM_FALLBACK],
+      [SystemConstants.META_KEY.EMAIL_PLATFORM_FALLBACK, SystemConstants.META_KEY.EMAIL_PLATFORM_FROM],
       (tenantId) => new IntegrationInstanceInvalidator(this.instances).forget('email', tenantId),
     );
   }

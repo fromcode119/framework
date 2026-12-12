@@ -7,6 +7,7 @@ import { UnconfiguredTenantEmailDriver } from '@core/integrations/unconfigured-t
 import { PlatformMailUnavailableEmailDriver } from '@core/integrations/platform-mail-unavailable-email-driver';
 import { IEmailDriver } from '@fromcode119/email';
 import { NonProductionEmailDriver } from '@core/integrations/non-production-email-driver';
+import { SiteSenderEmailDriver } from '@core/integrations/site-sender-email-driver';
 import { TenantEnvironmentGate } from '@core/tenant/tenant-environment-gate';
 import { AuditManager } from '@core/security/audit-manager';
 import { RequestContextUtils } from '@core/context/request-context';
@@ -88,7 +89,7 @@ export class IntegrationTenantResolver {
     if (cached) return cached;
     const { email, resolved } = await this.coreRefresh.refreshEmail(true);
     const route = await this.emailRoute(resolved?.source);
-    const resolvedDriver = route === EmailDeliveryRoute.OWN ? email : this.platformSenderOrRefusal(tenantId, route);
+    const resolvedDriver = route === EmailDeliveryRoute.OWN ? email : await this.asSite(this.platformSenderOrRefusal(tenantId, route), route);
     // Wrapped, always — the wrapper decides per SEND, not here. A non-production site must stop
     // sending the moment an operator says so, and this driver is cached for the life of the tenant's
     // integrations, so a decision taken at resolve time would outlive the switch that changed it.
@@ -137,6 +138,13 @@ export class IntegrationTenantResolver {
   async routeFor(type: string, source: unknown): Promise<string | null> {
     if (type !== 'email' || !RequestContextUtils.getTenantId()) return null;
     return String(await this.emailRoute(source));
+  }
+
+  /** The platform's server under this site's own From, when the site names one; the driver unchanged otherwise. */
+  private async asSite(driver: IEmailDriver, route: EmailDeliveryRoute): Promise<IEmailDriver> {
+    if (route !== EmailDeliveryRoute.PLATFORM) return driver;
+    const sender = await TenantEmailPolicy.platformSenderFor(this.db);
+    return sender ? new SiteSenderEmailDriver(driver, this.platformMail.sender.address, sender) : driver;
   }
 
   /** The platform's own driver when this site has opted in and the platform has a real one; a refusing driver otherwise. */
