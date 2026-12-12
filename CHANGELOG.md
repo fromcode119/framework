@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.793] - 2026-12-12
+
+### Added
+
+- **storefront**: answer a page as Markdown to a client that asks for it ([#2003](https://github.com/fromcode119/framework/pull/2003))
+
 ## [0.2.792] - 2026-12-11
 
 ### Added
