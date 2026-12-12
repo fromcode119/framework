@@ -18,6 +18,9 @@ pub struct Stored {
     /// How `body` is encoded; it is served only to a request that negotiated exactly this, and says so itself.
     pub encoding: Encoding,
     pub body: Bytes,
+    /// The body is the page as Markdown (`agent_markdown`), not its HTML. A request that asks for Markdown is kept
+    /// under a key of its own, and that key holds the HTML when the site does not offer Markdown.
+    pub markdown: bool,
 }
 
 #[derive(Default)]
@@ -69,7 +72,7 @@ mod tests {
     use super::*;
 
     fn doc(status: StatusCode, size: usize) -> Stored {
-        Stored { status, encoding: Encoding::Identity, body: Bytes::from(vec![b'x'; size]) }
+        Stored { status, encoding: Encoding::Identity, body: Bytes::from(vec![b'x'; size]), markdown: false }
     }
 
     #[test]

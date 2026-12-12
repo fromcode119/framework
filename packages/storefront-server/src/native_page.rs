@@ -112,10 +112,10 @@ impl Native {
             ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
             ApiOutcome::Document(Keyed::Key { key, headers }) => {
                 let markdown = visit.markdown();
-                // Markdown is kept under a key of its own, so a hit for one format never answers the other.
+                // A request for Markdown is kept under a key of its own, so a page kept for a browser never answers it.
                 let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
                 if let Some(stored) = kept.as_deref().and_then(|key| self.cache.get(key, encoding)) {
-                    let format = if markdown { Format::Markdown } else { Format::Html };
+                    let format = if stored.markdown { Format::Markdown } else { Format::Html };
                     return Ok(answer(stored.status, stored.body, stored.encoding, format, &headers, "hit", visit, rules));
                 }
                 match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
@@ -172,11 +172,9 @@ impl Native {
         // Kept only for what a document cache keeps: a key, and no cookie set on the way.
         let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
-            let key = match format {
-                Format::Markdown => markdown_key(key),
-                Format::Html => key.to_string(),
-            };
-            self.cache.put(&key, Stored { status, encoding, body: body.clone() });
+            // Under the key this request asked by, whichever format it got.
+            let key = if visit.markdown() { markdown_key(key) } else { key.to_string() };
+            self.cache.put(&key, Stored { status, encoding, body: body.clone(), markdown: matches!(format, Format::Markdown) });
         }
         answer(status, body, encoding, format, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
     }
