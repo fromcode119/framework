@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.797] - 2026-12-12
+
+### Fixed
+
+- **auth**: security emails name the device instead of the raw User-Agent ([#2012](https://github.com/fromcode119/framework/pull/2012))
+- **tenants**: links a sold workspace sends work, on its seller's domain ([#2011](https://github.com/fromcode119/framework/pull/2011))
+
 ## [0.2.796] - 2026-12-12
 
 ### Added
