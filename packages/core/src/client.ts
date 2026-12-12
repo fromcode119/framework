@@ -72,6 +72,7 @@ export { EnvUtils } from '@core/utils/env-utils';
 export { CoercionUtils } from '@core/utils/coercion-utils';
 export { EditorSessionParams } from '@core/editor-session-params';
 export { StringUtils } from '@core/utils/string-utils';
+export { UserAgentDeviceUtils } from '@core/utils/user-agent-device-utils';
 export { NumberUtils } from '@core/utils/number-utils';
 export { MeasurementSystemUtils } from '@core/utils/measurement-system-utils';
 export { TimeFormatUtils } from '@core/utils/time-format-utils';

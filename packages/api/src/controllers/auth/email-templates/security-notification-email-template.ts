@@ -1,5 +1,6 @@
 import { AuthEmailTemplateRenderService } from '@api/controllers/auth/email-templates/auth-email-template-render-service';
 import { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
+import { UserAgentDeviceUtils } from '@fromcode119/core';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 
 /**
@@ -24,7 +25,21 @@ export class SecurityNotificationEmailTemplate {
       ...options,
       // `event.passwordChanged` etc. — one flag per event, so a template can branch without helpers.
       event: { name: options.event.value, [options.event.value]: true },
-      facts: { ...options.facts, time, timeIso: now.toISOString() },
+      // `facts.device` is what a person reads ("Chrome", "macOS"); the raw header stays in
+      // `facts.userAgent` for a client the parser does not recognise.
+      facts: {
+        ...options.facts,
+        device: SecurityNotificationEmailTemplate.device(options.facts.userAgent),
+        time,
+        timeIso: now.toISOString(),
+      },
     }, options.locale);
+  }
+
+  /** `known` and `both` let a template join the two names in its own words without helpers. */
+  private static device(userAgent: unknown): { browser: string; os: string; known: boolean; both: boolean } {
+    const browser = UserAgentDeviceUtils.browser(userAgent);
+    const os = UserAgentDeviceUtils.os(userAgent);
+    return { browser, os, known: Boolean(browser || os), both: Boolean(browser && os) };
   }
 }
