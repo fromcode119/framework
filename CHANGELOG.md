@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.797] - 2026-12-12
+## [0.2.798] - 2026-12-12
+
+### Added
+
+- **admin**: appearances can draw the forgot and reset password screens ([#2014](https://github.com/fromcode119/framework/pull/2014))
 
 ### Fixed
 
