@@ -150,6 +150,7 @@ export * from '@/lib/appearance/interfaces/appearance-nav-item.interface';
 export * from '@/lib/appearance/interfaces/appearance-shell-user.interface';
 /** What an appearance's own sign-in is given: values, setters and `submit` — never a way to mint a session. */
 export * from '@/lib/appearance/interfaces/login-controller.interface';
+export * from '@/lib/appearance/interfaces/password-recovery-controller.interface';
 /** What an appearance's own record editor is given: the layout, a field renderer bound to the record, save and delete. */
 export * from '@/lib/appearance/interfaces/collection-edit-controller.interface';
 /** What an appearance's own list screen is given: the collection, where its records open, what the person may do, and the standard list. */
