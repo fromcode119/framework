@@ -5,6 +5,8 @@
 //!
 //!   storefront-server --app /app/packages/frontend
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+mod agent_markdown;
 #[allow(dead_code)]
 mod compression;
 mod config;

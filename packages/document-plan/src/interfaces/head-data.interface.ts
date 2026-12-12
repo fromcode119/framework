@@ -28,6 +28,11 @@ export interface IHeadData {
   ogType?: string;
   // Only `title` is validated at the provider-response boundary (`headDataCache`); `schema` comes
   // straight off the plugin's JSON response, so each entry is checked before use, not trusted here.
+  /**
+   * True when the site answers a client that asks for `text/markdown` (an AI agent reading the site) with the page as
+   * Markdown: the same content as the page, without its markup. Absent or false: every client gets the page.
+   */
+  markdownAlternate?: boolean;
   /** JSON-LD payloads (each one standalone JSON) rendered as ld+json scripts in the page body. */
   schema?: unknown[];
 }

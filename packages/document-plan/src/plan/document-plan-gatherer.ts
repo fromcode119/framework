@@ -68,6 +68,8 @@ export class DocumentPlanGatherer {
       // The site's "Hide email addresses and phone numbers from harvesters" (Settings → Security). Only 'true'
       // is on — the rule the admin's switch reads, so the storefront never protects what the admin shows off.
       protectContacts: String(publicSettings[SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION] ?? '').trim() === 'true',
+      // The head-data provider's switch, read from the site's head data `buildSiteMetadata` already fetched.
+      markdownAlternate: (await ResolvedContentMetadata.fetchSite())?.markdownAlternate === true,
     };
   }
 
