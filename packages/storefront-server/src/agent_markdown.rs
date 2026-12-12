@@ -16,7 +16,7 @@ const SKIPPED: [&str; 20] = [
 ];
 
 /// Tags that may be hidden from readers (`hidden`, `aria-hidden="true"`): a duplicate a design animates, a decoration.
-const HIDEABLE: [&str; 15] = ["div", "span", "p", "a", "ul", "ol", "li", "section", "figure", "i", "b", "em", "strong", "small", "aside"];
+const HIDEABLE: [&str; 22] = ["div", "span", "p", "a", "ul", "ol", "li", "section", "figure", "i", "b", "em", "strong", "small", "aside", "h2", "h3", "h4", "h5", "h6", "header", "table"];
 
 /// The document as Markdown: the page's title, description and address as front matter, then its body.
 pub fn from_html(html: &str) -> String {
@@ -32,6 +32,10 @@ pub fn from_html(html: &str) -> String {
     if let Some(canonical) = canonical(html, &lower) {
         front.push(format!("url: {}", yaml_string(&canonical)));
     }
+    // What the page states about itself as structured data: the facts an agent wants first.
+    for (key, value) in crate::agent_facts::of(html, &lower) {
+        front.push(format!("{key}: {}", yaml_string(&value)));
+    }
     let converter = HtmlToMarkdown::builder().skip_tags(SKIPPED.to_vec()).add_handler(HIDEABLE.to_vec(), unless_hidden).build();
     let body = converter.convert(html).unwrap_or_default();
     let body = collapse_blank_lines(&without_empty_links(&tidy_links(body.trim())));
@@ -44,7 +48,11 @@ pub fn from_html(html: &str) -> String {
 /// An element hidden from readers is left out; any other is converted as it would be.
 fn unless_hidden(handlers: &dyn Handlers, element: &Element) -> Option<HandlerResult> {
     let node = element.node;
-    let hidden = node.attr("hidden").is_some() || node.attr("aria-hidden").is_some_and(|value| value.trim().eq_ignore_ascii_case("true"));
+    // `data-nosnippet` is how a page says a part is not to be quoted (a search engine leaves it out of its snippets): the
+    // page's reassurances, counters and empty states, which tell a reader of the text nothing about the page.
+    let hidden = node.attr("hidden").is_some()
+        || node.attr("aria-hidden").is_some_and(|value| value.trim().eq_ignore_ascii_case("true"))
+        || node.attr("data-nosnippet").is_some();
     // A link to a place on the same page ("skip to content") leads nowhere for a reader of the text.
     let in_page = element.tag == "a" && node.attr("href").is_some_and(|href| href.trim_start().starts_with('#'));
     if in_page {
@@ -237,6 +245,16 @@ mod tests {
         let logos = from_html(r#"<body><ul><li><img src="/a.webp"></li><li><img src="/b.webp"></li></ul><p>After</p><a href="/"> <img src="/logo.webp"> </a></body>"#);
         assert!(!logos.lines().any(|line| line.trim() == "*" || line.trim() == "-"), "{logos}");
         assert!(!logos.contains("]("), "{logos}");
+    }
+
+    #[test]
+    fn what_the_page_says_not_to_quote_is_left_out_and_its_facts_come_first() {
+        let html = r#"<head><title>Box</title><script type="application/ld+json">{"@type":"Product","name":"Box","offers":{"price":"63.00","priceCurrency":"EUR","availability":"https://schema.org/InStock"}}</script></head><body><h1>Box</h1><div data-nosnippet><span>200+ orders</span></div><p>Crystals and a bracelet.</p><p data-nosnippet="">Secure payment</p></body>"#;
+        let markdown = from_html(html);
+        assert!(markdown.starts_with("---\ntitle: \"Box\"\ntype: \"Product\"\nname: \"Box\"\nprice: \"63.00 EUR\"\navailability: \"InStock\"\n---"), "{markdown}");
+        assert!(markdown.contains("Crystals and a bracelet."), "{markdown}");
+        assert!(!markdown.contains("200+ orders"), "{markdown}");
+        assert!(!markdown.contains("Secure payment"), "{markdown}");
     }
 
     #[test]
