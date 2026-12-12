@@ -76,6 +76,20 @@ mod tests {
         unsafe { libc::geteuid() == 0 }
     }
 
+    /// The processes of `uid` still running once they have settled at `count`, or what runs after two seconds. A killed
+    /// grandchild is an orphan: its zombie waits for the server's reaper, which this test does not run.
+    fn settled(uid: u32, count: usize) -> usize {
+        let deadline = std::time::Instant::now() + Duration::from_secs(2);
+        loop {
+            let left = spawner::running_pids_of(uid).len();
+            if left == count || std::time::Instant::now() >= deadline {
+                return left;
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+    }
+
+    // Every test runs as users of its own: tests run in parallel, and stopping a guest stops everything of its user.
     fn sleeper(id: &'static str, uid: u32, max_tasks: u64) -> GuestSpec<'static> {
         GuestSpec { id, executable: "/bin/sleep", args: &["30"], uid, gid: uid, max_tasks, cwd: Some("/"), tmp_dir: "/run/test-guest/tmp", app_gid: 1000 }
     }
@@ -84,10 +98,10 @@ mod tests {
     fn a_guest_that_writes_a_lot_is_not_blocked_by_its_own_output() {
         if !root() { return; }
         let guests = Guests::default();
-        let spec = GuestSpec { id: "theme.chatty", executable: "/bin/sh", args: &["-c", "/usr/bin/head -c 200000 /dev/zero; /usr/bin/head -c 200000 /dev/zero >&2; : > /run/test-chatty/tmp/done"], uid: 20302, gid: 20302, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-chatty/tmp", app_gid: 1000 };
+        let spec = GuestSpec { id: "theme.chatty", executable: "/bin/sh", args: &["-c", "/usr/bin/head -c 200000 /dev/zero; /usr/bin/head -c 200000 /dev/zero >&2; : > /run/test-chatty/tmp/done"], uid: 20307, gid: 20307, max_tasks: 0, cwd: Some("/"), tmp_dir: "/run/test-chatty/tmp", app_gid: 1000 };
         std::fs::create_dir_all("/run/test-chatty/tmp").unwrap();
         let _ = std::fs::remove_file("/run/test-chatty/tmp/done");
-        std::process::Command::new("chown").args(["20302", "/run/test-chatty/tmp"]).status().unwrap();
+        std::process::Command::new("chown").args(["20307", "/run/test-chatty/tmp"]).status().unwrap();
         std::process::Command::new("chmod").args(["755", "/run/test-chatty"]).status().unwrap();
         guests.start(&spec, &|_| None).unwrap();
         for _ in 0..150 {
@@ -136,17 +150,14 @@ mod tests {
         std::thread::sleep(Duration::from_millis(300));
         assert!(spawner::pids_of(20306).len() >= 2, "a grandchild runs beside the guest");
         assert!(guests.kill("tree.1"));
-        std::thread::sleep(Duration::from_millis(200));
-        assert!(spawner::pids_of(20306).is_empty(), "nothing of the user is left");
+        assert_eq!(settled(20306, 0), 0, "nothing of the user is left");
         // And a replacement under the same id starts from nothing.
         guests.start(&spec, &|_| None).unwrap();
         std::thread::sleep(Duration::from_millis(300));
         guests.start(&GuestSpec { args: &["-c", "exec sleep 30"], ..spec }, &|_| None).unwrap();
-        std::thread::sleep(Duration::from_millis(300));
-        assert_eq!(spawner::pids_of(20306).len(), 1, "the predecessor's grandchild went with it");
+        assert_eq!(settled(20306, 1), 1, "the predecessor's grandchild went with it");
         guests.kill_all();
-        std::thread::sleep(Duration::from_millis(200));
-        assert!(spawner::pids_of(20306).is_empty());
+        assert_eq!(settled(20306, 0), 0);
     }
 
     #[test]
