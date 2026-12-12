@@ -6,6 +6,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Card } from '@/components/ui/view/card.client';
 import { Switch } from '@/components/ui/view/switch.client';
+import { Input } from '@/components/ui/view/input.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
@@ -27,9 +28,12 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
  */
 export class EmailPlatformSenderPanel extends AdminComponent {
   private static readonly KEY = SystemConstants.META_KEY.EMAIL_PLATFORM_FALLBACK;
+  private static readonly FROM_KEY = SystemConstants.META_KEY.EMAIL_PLATFORM_FROM;
 
   @state loading = true;
   @state enabled = false;
+  /** The From this site's mail carries on the platform's server; '' sends as the platform. */
+  @state from = '';
   @state locks: PlatformSettingLocks | null = null;
 
   private mounted = false;
@@ -39,9 +43,9 @@ export class EmailPlatformSenderPanel extends AdminComponent {
   async componentDidMount(): Promise<void> {
     this.mounted = true;
     this.pending = new PendingSave(
-      () => this.enabled,
+      () => ({ enabled: this.enabled, from: this.from }),
       () => this.save(),
-      (value) => { this.enabled = value; },
+      (value) => { this.enabled = value.enabled; this.from = value.from; },
     );
     try {
       const [settings, locks] = await Promise.all([
@@ -51,6 +55,7 @@ export class EmailPlatformSenderPanel extends AdminComponent {
       if (!this.mounted) return;
       const value = settings?.[EmailPlatformSenderPanel.KEY];
       this.enabled = value === true || String(value ?? '') === 'true';
+      this.from = String(settings?.[EmailPlatformSenderPanel.FROM_KEY] ?? '');
       this.locks = locks;
       this.pending.mark();
     } catch (error: any) {
@@ -71,7 +76,7 @@ export class EmailPlatformSenderPanel extends AdminComponent {
 
   private async save(): Promise<void> {
     try {
-      await AdminApi.post(SystemConstants.API_PATH.SYSTEM.ADMIN_SETTINGS, { [EmailPlatformSenderPanel.KEY]: this.enabled });
+      await AdminApi.post(SystemConstants.API_PATH.SYSTEM.ADMIN_SETTINGS, { [EmailPlatformSenderPanel.KEY]: this.enabled, [EmailPlatformSenderPanel.FROM_KEY]: this.from.trim() });
     } catch (error: any) {
       this.pending?.failed();
       this.notifyError(AdminI18n.t('settings.integrations.failedToSaveThePlatform'), error);
@@ -79,6 +84,7 @@ export class EmailPlatformSenderPanel extends AdminComponent {
   }
 
   @bound private onEnabled(next: boolean): void { this.enabled = next; }
+  @bound private onFrom(event: { target: { value: string } }): void { this.from = event.target.value; }
 
   private notifyError(title: string, error: any): void {
     this.runtime.notify.addNotification({ type: NotificationType.ERROR, title, message: error?.message || AdminI18n.t('settings.integrations.unexpectedError') });
@@ -90,6 +96,7 @@ export class EmailPlatformSenderPanel extends AdminComponent {
     }
     const locked = locks.locks(EmailPlatformSenderPanel.KEY);
     return (
+      <>
       <SettingRow
         theme={this.theme}
         title={AdminI18n.t('settings.integrations.sendThroughThePlatformS')}
@@ -102,6 +109,16 @@ export class EmailPlatformSenderPanel extends AdminComponent {
       >
         <Switch checked={this.enabled} disabled={locked} onChange={this.onEnabled} />
       </SettingRow>
+      {this.enabled ? (
+        <SettingRow
+          theme={this.theme}
+          title={AdminI18n.t('settings.integrations.platformSenderFrom')}
+          description={AdminI18n.t(locked ? 'settings.integrations.platformSenderFromLocked' : 'settings.integrations.platformSenderFromHelp')}
+        >
+          <Input value={this.from} disabled={locked} onChange={this.onFrom} className="w-full" placeholder={AdminI18n.t('settings.integrations.platformSenderFromPlaceholder')} />
+        </SettingRow>
+      ) : null}
+      </>
     );
   }
 

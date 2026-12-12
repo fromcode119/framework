@@ -19,6 +19,23 @@ export class FrameworkEmailSender {
     this.name = name.trim();
   }
 
+  /**
+   * `Name <address>`, `"Name" <address>` or a bare address, as an operator types it; null when there is
+   * no single plausible address in it.
+   */
+  static parse(raw: unknown): FrameworkEmailSender | null {
+    const text = String(raw ?? '').trim();
+    const match = /^(?:"?([^"<>]*?)"?\s*<([^<>\s]+)>|([^<>\s]+))$/.exec(text);
+    const address = (match?.[2] ?? match?.[3] ?? '').toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(address)) return null;
+    return new FrameworkEmailSender(address, match?.[1] ?? '');
+  }
+
+  /** The address part of a `From` value in any of the forms {@link parse} reads, lower-cased; '' for none. */
+  static addressOf(raw: unknown): string {
+    return FrameworkEmailSender.parse(raw)?.address ?? '';
+  }
+
   /** True only when there is a real address to send from. */
   get isConfigured(): boolean {
     return this.address.length > 0;
