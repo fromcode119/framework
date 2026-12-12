@@ -226,7 +226,7 @@ mod tests {
         assert!(reason.contains("of memory"), "{reason}");
         assert!(!status.success());
         std::thread::sleep(Duration::from_millis(200));
-        assert!(spawner::pids_of(20201).is_empty());
+        assert!(spawner::running_pids_of(20201).is_empty());
     }
 
     #[test]

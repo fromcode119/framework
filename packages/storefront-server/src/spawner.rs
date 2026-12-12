@@ -298,6 +298,18 @@ pub fn pids_of(uid: u32) -> Vec<u32> {
     pids
 }
 
+/// The processes of `uid` that still run: a killed process stays in the table as a zombie until its parent (the
+/// server's reaper) collects it, which is no longer running anything. Tests check what a kill left running with it.
+#[cfg(test)]
+pub fn running_pids_of(uid: u32) -> Vec<u32> {
+    pids_of(uid)
+        .into_iter()
+        .filter(|pid| {
+            fs::read_to_string(format!("/proc/{pid}/stat")).ok().and_then(|stat| stat.rfind(')').map(|close| stat[close + 2..].starts_with('Z'))) == Some(false)
+        })
+        .collect()
+}
+
 /// Every process running as a guest's own user. Never root or the spawner's user: a guest uid is only a guest.
 pub fn kill_user(uid: u32) {
     if uid == 0 || uid == unsafe { libc::getuid() } {
@@ -424,7 +436,7 @@ mod tests {
         assert!(enforce_memory(GUEST_UID, 0.0001).is_some());
         assert!(!child.wait().unwrap().success());
         std::thread::sleep(Duration::from_millis(300));
-        assert!(pids_of(GUEST_UID).is_empty(), "every process of the user is gone");
+        assert!(running_pids_of(GUEST_UID).is_empty(), "every process of the user is gone");
         let mut calm = spawn(&sh("sleep 2", 0), &|_| None).unwrap();
         std::thread::sleep(Duration::from_millis(200));
         assert!(enforce_memory(GUEST_UID, 4096.0).is_none(), "under the limit nothing is killed");
