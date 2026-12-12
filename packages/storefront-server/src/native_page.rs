@@ -11,6 +11,7 @@
 //! to draw. When even that cannot be made, or the api cannot be reached, the visitor is told so with a 503 no cache
 //! may keep.
 
+use crate::agent_markdown;
 use crate::api_plan::{ApiOutcome, ApiPlans, Keyed};
 use crate::rules::HeaderRules;
 use crate::compression::{self, Encoding};
@@ -78,6 +79,16 @@ impl Visit<'_> {
         // A header that is not text is no header: identity.
         self.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("")
     }
+
+    /// Whether the client asks for the page as Markdown (`agent_markdown::wanted`).
+    fn markdown(&self) -> bool {
+        agent_markdown::wanted(self.headers.get("accept").and_then(|v| v.to_str().ok()).unwrap_or(""))
+    }
+}
+
+/// The key a page's Markdown is kept under, beside its HTML's.
+fn markdown_key(key: &str) -> String {
+    format!("{key}|{}", agent_markdown::CONTENT_TYPE)
 }
 
 impl Native {
@@ -100,8 +111,12 @@ impl Native {
         let (key, planned) = match outcome {
             ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
             ApiOutcome::Document(Keyed::Key { key, headers }) => {
-                if let Some(stored) = key.as_deref().and_then(|key| self.cache.get(key, encoding)) {
-                    return Ok(answer(stored.status, stored.body, stored.encoding, &headers, "hit", visit, rules));
+                let markdown = visit.markdown();
+                // Markdown is kept under a key of its own, so a hit for one format never answers the other.
+                let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
+                if let Some(stored) = kept.as_deref().and_then(|key| self.cache.get(key, encoding)) {
+                    let format = if markdown { Format::Markdown } else { Format::Html };
+                    return Ok(answer(stored.status, stored.body, stored.encoding, format, &headers, "hit", visit, rules));
                 }
                 match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
                     ApiOutcome::Document(planned) => (key, planned),
@@ -146,14 +161,24 @@ impl Native {
                 Err(error) => return unavailable(&format!("the page could not be drawn: {error}"), visit, rules),
             },
         };
-        let body = Bytes::from(compression::encode(html.as_bytes(), encoding));
+        // Markdown only when the client asks for it and the site offers it; otherwise the page as every browser gets it.
+        let format = if visit.markdown() && plan.get("markdownAlternate").and_then(Value::as_bool) == Some(true) { Format::Markdown } else { Format::Html };
+        let text = match format {
+            Format::Markdown => agent_markdown::from_html(&html),
+            Format::Html => html,
+        };
+        let body = Bytes::from(compression::encode(text.as_bytes(), encoding));
         let status = document_status(&plan);
         // Kept only for what a document cache keeps: a key, and no cookie set on the way.
         let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
-            self.cache.put(key, Stored { status, encoding, body: body.clone() });
+            let key = match format {
+                Format::Markdown => markdown_key(key),
+                Format::Html => key.to_string(),
+            };
+            self.cache.put(&key, Stored { status, encoding, body: body.clone() });
         }
-        answer(status, body, encoding, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
+        answer(status, body, encoding, format, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
     }
 
     /// The page with the theme's markup in it; None when no host could draw it.
@@ -292,10 +317,18 @@ fn unavailable(reason: &str, visit: &Visit<'_>, rules: &HeaderRules) -> Response
     response
 }
 
+/// What a document is answered as.
+#[derive(Clone, Copy)]
+enum Format {
+    Html,
+    Markdown,
+}
+
 /// A document answer: the site's headers from the api (less what belongs to the plan's own JSON), the type and
 /// encoding of this body, what the cache did, and the header rules over all of it. A HEAD request gets the same headers,
 /// its length included, and no body.
-fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &HeaderMap, cache: &'static str, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
+#[allow(clippy::too_many_arguments)]
+fn answer(status: StatusCode, body: Bytes, encoding: Encoding, format: Format, site_headers: &HeaderMap, cache: &'static str, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
     let mut response = Response::new(full(if visit.head { Bytes::new() } else { body.clone() }));
     *response.status_mut() = status;
     let carried = response.headers_mut();
@@ -304,8 +337,13 @@ fn answer(status: StatusCode, body: Bytes, encoding: Encoding, site_headers: &He
             carried.append(name.clone(), value.clone());
         }
     }
-    carried.insert(HeaderName::from_static("content-type"), HeaderValue::from_static("text/html; charset=utf-8"));
-    carried.insert(HeaderName::from_static("vary"), HeaderValue::from_static("Accept-Encoding"));
+    let content_type = match format {
+        Format::Html => "text/html; charset=utf-8",
+        Format::Markdown => agent_markdown::CONTENT_TYPE,
+    };
+    carried.insert(HeaderName::from_static("content-type"), HeaderValue::from_static(content_type));
+    // The same address answers HTML or Markdown by what the client accepts, so a cache must tell the two apart.
+    carried.insert(HeaderName::from_static("vary"), HeaderValue::from_static("Accept, Accept-Encoding"));
     if let Some(value) = encoding.header_value() {
         carried.insert(HeaderName::from_static("content-encoding"), HeaderValue::from_static(value));
     }
