@@ -33,6 +33,12 @@ export interface IHeadData {
    * Markdown: the same content as the page, without its markup. Absent or false: every client gets the page.
    */
   markdownAlternate?: boolean;
+  /**
+   * User-agent tokens (`ClaudeBot`, `PerplexityBot`) whose requests get the page as Markdown without asking for it, when
+   * `markdownAlternate` is on. Matched as a word in the request's `User-Agent`, case ignored. Empty or absent: only a
+   * client that asks for `text/markdown` gets it.
+   */
+  markdownUserAgents?: string[];
   /** JSON-LD payloads (each one standalone JSON) rendered as ld+json scripts in the page body. */
   schema?: unknown[];
 }

@@ -79,11 +79,6 @@ impl Visit<'_> {
         // A header that is not text is no header: identity.
         self.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("")
     }
-
-    /// Whether the client asks for the page as Markdown (`agent_markdown::wanted`).
-    fn markdown(&self) -> bool {
-        agent_markdown::wanted(self.headers.get("accept").and_then(|v| v.to_str().ok()).unwrap_or(""))
-    }
 }
 
 /// The key a page's Markdown is kept under, beside its HTML's.
@@ -110,8 +105,7 @@ impl Native {
         };
         let (key, planned) = match outcome {
             ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
-            ApiOutcome::Document(Keyed::Key { key, headers }) => {
-                let markdown = visit.markdown();
+            ApiOutcome::Document(Keyed::Key { key, headers, markdown }) => {
                 // A request for Markdown is kept under a key of its own, so a page kept for a browser never answers it.
                 let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
                 if let Some(stored) = kept.as_deref().and_then(|key| self.cache.get(key, encoding)) {
@@ -147,7 +141,7 @@ impl Native {
 
     /// The planned page, drawn and kept under `key` when it may be.
     async fn document(&self, planned: Planned, key: Option<String>, encoding: Encoding, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
-        let Planned { mut plan, render, headers } = planned;
+        let Planned { mut plan, render, headers, markdown } = planned;
         self.assets.overlay(&mut plan);
         // A page with a theme whose markup no host could draw is served without it, and is not kept.
         let (drawn, whole) = match render {
@@ -161,8 +155,8 @@ impl Native {
                 Err(error) => return unavailable(&format!("the page could not be drawn: {error}"), visit, rules),
             },
         };
-        // Markdown only when the client asks for it and the site offers it; otherwise the page as every browser gets it.
-        let format = if visit.markdown() && plan.get("markdownAlternate").and_then(Value::as_bool) == Some(true) { Format::Markdown } else { Format::Html };
+        // Markdown when the api said so (an AI agent, on a site that offers it); otherwise the page as every browser gets it.
+        let format = if markdown { Format::Markdown } else { Format::Html };
         let text = match format {
             Format::Markdown => agent_markdown::from_html(&html),
             Format::Html => html,
@@ -173,7 +167,7 @@ impl Native {
         let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
             // Under the key this request asked by, whichever format it got.
-            let key = if visit.markdown() { markdown_key(key) } else { key.to_string() };
+            let key = if markdown { markdown_key(key) } else { key.to_string() };
             self.cache.put(&key, Stored { status, encoding, body: body.clone(), markdown: matches!(format, Format::Markdown) });
         }
         answer(status, body, encoding, format, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
@@ -340,8 +334,9 @@ fn answer(status: StatusCode, body: Bytes, encoding: Encoding, format: Format, s
         Format::Markdown => agent_markdown::CONTENT_TYPE,
     };
     carried.insert(HeaderName::from_static("content-type"), HeaderValue::from_static(content_type));
-    // The same address answers HTML or Markdown by what the client accepts, so a cache must tell the two apart.
-    carried.insert(HeaderName::from_static("vary"), HeaderValue::from_static("Accept, Accept-Encoding"));
+    // The same address answers HTML or Markdown by what the client accepts and which agent it is, so a cache must
+    // tell them apart.
+    carried.insert(HeaderName::from_static("vary"), HeaderValue::from_static("Accept, Accept-Encoding, User-Agent"));
     if let Some(value) = encoding.header_value() {
         carried.insert(HeaderName::from_static("content-encoding"), HeaderValue::from_static(value));
     }

@@ -32,13 +32,13 @@ describe('DocumentPlanRouter', () => {
   );
 
   it('answers a document as its plan, the site headers in the body', async () => {
-    const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ document: { answer: { plan: { status: 200 } as never, render: null }, headers: { 'strict-transport-security': 'max-age=60' } } });
+    const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ document: { answer: { plan: { status: 200 } as never, render: null }, headers: { 'strict-transport-security': 'max-age=60' }, markdown: true } });
     const response = await post({ path: '/shop?x=1', headers: { host: 'shop.test', cookie: 'a=1' } });
     expect(response.status).toBe(200);
     expect(response.headers.get('x-fc-document-plan')).toBe('1');
     expect(response.headers.get('strict-transport-security')).toBeNull();
     expect(response.headers.get('cache-control')).toBe('no-store, no-transform');
-    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'strict-transport-security': 'max-age=60' } });
+    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'strict-transport-security': 'max-age=60' }, markdown: true });
     const [visitor, copy] = planned.mock.calls[0];
     expect([(visitor as ForwardedVisitor).url.href, (visitor as ForwardedVisitor).cookie('a')]).toEqual(['http://shop.test/shop?x=1', '1']);
     // The storefront's own packs: a framework page is titled as the storefront titles it.
@@ -54,19 +54,19 @@ describe('DocumentPlanRouter', () => {
 
   it('answers the cache key alone when asked for the key', async () => {
     const planned = vi.spyOn(StorefrontDocumentPlanning, 'plan');
-    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValueOnce({ document: { cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } } }).mockResolvedValueOnce(null);
+    const keyed = vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValueOnce({ document: { cacheKey: 'k', headers: { 'x-frame-options': 'DENY' }, markdown: false } }).mockResolvedValueOnce(null);
     const response = await post({ kind: 'key', path: '/shop', headers: { host: 'shop.test' } });
     expect([response.status, response.headers.get('x-fc-document-plan'), response.headers.get('x-frame-options')]).toEqual([200, 'key', null]);
-    expect(await response.json()).toEqual({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' } });
+    expect(await response.json()).toEqual({ cacheKey: 'k', headers: { 'x-frame-options': 'DENY' }, markdown: false });
     expect((await post({ kind: 'key', path: '/old', headers: { host: 'shop.test' } })).status).toBe(204);
     expect([keyed.mock.calls.length, planned.mock.calls.length]).toEqual([2, 0]);
   });
 
   it('answers the plan itself to a key call for a page no copy may serve', async () => {
-    vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValue({ document: { answer: { plan: { status: 200 }, render: null }, headers: { 'x-frame-options': 'DENY' } } } as never);
+    vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockResolvedValue({ document: { answer: { plan: { status: 200 }, render: null }, headers: { 'x-frame-options': 'DENY' }, markdown: false } } as never);
     const response = await post({ kind: 'key', path: '/shop?q=x', headers: { host: 'shop.test' } });
     expect([response.status, response.headers.get('x-fc-document-plan')]).toEqual([200, '1']);
-    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'x-frame-options': 'DENY' } });
+    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'x-frame-options': 'DENY' }, markdown: false });
   });
 
   it('answers what the visitor is to get as it stands, for a plan and for a key alike', async () => {

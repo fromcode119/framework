@@ -119,6 +119,7 @@ export * from './interfaces/visitor-answer.interface';
 export * from './interfaces/document-outcome.interface';
 export * from './interfaces/document-key.interface';
 export { DocumentCacheKey } from './plan/document-cache-key';
+export { DocumentFormat } from './plan/document-format';
 export { DocumentPlanAnswer } from './plan/document-plan-answer';
 export { ForwardedVisitor } from './plan/forwarded-visitor';
 export { LocalePackCopy } from './plan/locale-pack-copy';

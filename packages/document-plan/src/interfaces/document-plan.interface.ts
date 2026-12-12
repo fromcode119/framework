@@ -36,6 +36,4 @@ export interface IDocumentPlan {
   inlineScripts: IDocumentInlineScripts;
   bannerCss: string;
   protectContacts: boolean;
-  /** The site offers its pages as Markdown to a client that asks for it (`IHeadData.markdownAlternate`). */
-  markdownAlternate: boolean;
 }

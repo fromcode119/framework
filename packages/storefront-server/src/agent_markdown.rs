@@ -1,45 +1,22 @@
-//! A page as Markdown, for a client that asks for it with `Accept: text/markdown` (an AI agent reading the site): the
-//! same document a browser gets, drawn the same way, with its markup, scripts and styles left out. Only the format
-//! changes, never the content, and only when the site's plan says the site offers it (`markdownAlternate`).
-//!
-//! A browser never names `text/markdown`, so it always gets the page; a client that names both formats gets Markdown
-//! only when it does not rank HTML higher.
+//! A page as Markdown, for an AI agent reading the site: the same document a browser gets, drawn the same way, as its
+//! text in sections — headings, paragraphs, lists, prices and links — with no markup, scripts, styles or pictures, and
+//! without the menu and footer every page repeats. Who gets it is decided by the api (`DocumentFormat`), from the
+//! site's settings: an agent the site lists, or a client that asks for `text/markdown`.
 
 use htmd::element_handler::{Element, HandlerResult, Handlers};
 use htmd::HtmlToMarkdown;
 
 pub const CONTENT_TYPE: &str = "text/markdown; charset=utf-8";
 
-/// Tags whose content is no reading matter: code, styling, drawings, embedded frames and the page's own controls.
-const SKIPPED: [&str; 14] = ["head", "script", "style", "noscript", "template", "svg", "iframe", "canvas", "link", "button", "input", "select", "textarea", "dialog"];
+/// Tags whose content is no reading matter: code, styling, pictures and drawings, embedded frames, the page's own
+/// controls, and the menu and footer every page repeats.
+const SKIPPED: [&str; 20] = [
+    "head", "script", "style", "noscript", "template", "svg", "iframe", "canvas", "link", "button", "input", "select", "textarea", "dialog",
+    "img", "picture", "video", "audio", "nav", "footer",
+];
 
 /// Tags that may be hidden from readers (`hidden`, `aria-hidden="true"`): a duplicate a design animates, a decoration.
-const HIDEABLE: [&str; 16] = ["div", "span", "p", "a", "ul", "ol", "li", "section", "figure", "img", "i", "b", "em", "strong", "small", "aside"];
-
-/// Whether this `Accept` header asks for Markdown before HTML: `text/markdown` named with a weight above zero and at
-/// least the weight of `text/html` (or of `text/*` and `*/*` when HTML is not named).
-pub fn wanted(accept: &str) -> bool {
-    let markdown = weight(accept, "text/markdown");
-    if markdown <= 0.0 {
-        return false;
-    }
-    let html = weight(accept, "text/html");
-    let html = if html >= 0.0 { html } else { weight(accept, "text/*").max(weight(accept, "*/*")) };
-    markdown >= html
-}
-
-/// The weight (`q`) a media range is given in `accept`, -1 when it is not named.
-fn weight(accept: &str, range: &str) -> f32 {
-    for part in accept.split(',') {
-        let mut fields = part.split(';').map(str::trim);
-        if !fields.next().unwrap_or("").eq_ignore_ascii_case(range) {
-            continue;
-        }
-        let q = fields.find_map(|field| field.strip_prefix("q=").or_else(|| field.strip_prefix("Q=")));
-        return q.and_then(|q| q.trim().parse::<f32>().ok()).unwrap_or(1.0).clamp(0.0, 1.0);
-    }
-    -1.0
-}
+const HIDEABLE: [&str; 15] = ["div", "span", "p", "a", "ul", "ol", "li", "section", "figure", "i", "b", "em", "strong", "small", "aside"];
 
 /// The document as Markdown: the page's title, description and address as front matter, then its body.
 pub fn from_html(html: &str) -> String {
@@ -57,7 +34,7 @@ pub fn from_html(html: &str) -> String {
     }
     let converter = HtmlToMarkdown::builder().skip_tags(SKIPPED.to_vec()).add_handler(HIDEABLE.to_vec(), unless_hidden).build();
     let body = converter.convert(html).unwrap_or_default();
-    let body = collapse_blank_lines(&tidy_links(body.trim()));
+    let body = collapse_blank_lines(&without_empty_links(&tidy_links(body.trim())));
     if front.is_empty() {
         return format!("{body}\n");
     }
@@ -68,10 +45,35 @@ pub fn from_html(html: &str) -> String {
 fn unless_hidden(handlers: &dyn Handlers, element: &Element) -> Option<HandlerResult> {
     let node = element.node;
     let hidden = node.attr("hidden").is_some() || node.attr("aria-hidden").is_some_and(|value| value.trim().eq_ignore_ascii_case("true"));
+    // A link to a place on the same page ("skip to content") leads nowhere for a reader of the text.
+    let in_page = element.tag == "a" && node.attr("href").is_some_and(|href| href.trim_start().starts_with('#'));
+    if in_page {
+        return None;
+    }
     if hidden {
         return None;
     }
     handlers.fallback(element)
+}
+
+/// A link left with no words once its picture is gone (a logo linking home) says nothing to a reader.
+fn without_empty_links(text: &str) -> String {
+    // A link whose words were only spaces reads as `[ ](...)` once spaces are tidied.
+    let text = text.replace("[ ](", "[](");
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text.as_str();
+    while let Some(at) = rest.find("[](") {
+        out.push_str(&rest[..at]);
+        match rest[at + 3..].find(')') {
+            Some(end) => rest = &rest[at + 3 + end + 1..],
+            None => {
+                out.push_str(&rest[at..]);
+                rest = "";
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 /// A link wrapped around a whole card keeps its line breaks as `&#10;`; as words they read as one line. Links that
@@ -174,6 +176,10 @@ fn collapse_blank_lines(text: &str) -> String {
     let mut blank = 0;
     for line in text.lines() {
         let line = line.trim_end();
+        // A list item left with no words (a row of logos) is no item.
+        if matches!(line.trim_start(), "*" | "-" | "+") {
+            continue;
+        }
         if line.is_empty() {
             blank += 1;
             if blank > 1 {
@@ -193,23 +199,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn markdown_is_chosen_only_when_asked_for_before_html() {
-        assert!(wanted("text/markdown"));
-        assert!(wanted("text/markdown, text/html;q=0.9, */*;q=0.8"));
-        assert!(wanted("text/markdown, text/html"));
-        assert!(!wanted("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"));
-        assert!(!wanted("text/html, text/markdown;q=0.5"));
-        assert!(!wanted("text/markdown;q=0"));
-        assert!(!wanted("*/*"));
-        assert!(!wanted(""));
-    }
-
-    #[test]
     fn the_page_becomes_its_text_with_its_head_as_front_matter() {
         let html = r#"<!DOCTYPE html><html><head><title>Shop &amp; Co</title><meta name="description" content="Fresh &quot;bread&quot;"><link rel="canonical" href="https://example.test/p"><style>.a{}</style><script>var x=1</script></head><body><nav><a href="/">Home</a></nav><main><h1>Bread</h1><p>Baked <strong>daily</strong>.</p><svg><text>icon</text></svg></main><script>alert(1)</script></body></html>"#;
         let markdown = from_html(html);
         assert!(markdown.starts_with("---\ntitle: \"Shop & Co\"\ndescription: \"Fresh \\\"bread\\\"\"\nurl: \"https://example.test/p\"\n---\n\n"), "{markdown}");
-        assert!(markdown.contains("[Home](/)"));
+        assert!(!markdown.contains("Home"), "the menu every page repeats is left out: {markdown}");
         assert!(markdown.contains("# Bread"));
         assert!(markdown.contains("Baked **daily**."));
         assert!(!markdown.contains("alert"));
@@ -220,13 +214,29 @@ mod tests {
 
     #[test]
     fn hidden_duplicates_and_controls_are_left_out_and_card_links_read_as_one_line() {
-        let html = r#"<body><a href="/contact"><span>Talk to us</span><span aria-hidden="true">Talk to us</span></a><button>Menu</button><nav><a href="/a">A</a><a href="/b">B</a></nav><a href="/card"><div><h3>Web</h3><p>Apps that run.</p></div></a></body>"#;
+        let html = r#"<body><a href="/contact"><span>Talk to us</span><span aria-hidden="true">Talk to us</span></a><button>Menu</button><p><a href="/a">A</a><a href="/b">B</a></p><a href="/card"><div><h3>Web</h3><p>Apps that run.</p></div></a></body>"#;
         let markdown = from_html(html);
         assert!(markdown.contains("[Talk to us](/contact)"), "{markdown}");
         assert!(!markdown.contains("Menu"));
         assert!(markdown.contains("[A](/a) [B](/b)"), "{markdown}");
         assert!(!markdown.contains("&#10;"), "{markdown}");
         assert!(markdown.contains("[Web Apps that run.](/card)") || markdown.contains("[### Web Apps that run.](/card)"), "{markdown}");
+    }
+
+    #[test]
+    fn pictures_menus_footers_and_in_page_links_are_left_out() {
+        let html = r##"<body><a href="#content">Skip to content</a><header><a href="/"><img src="/logo.webp" alt="Logo"></a><nav><a href="/about">About</a></nav></header><main id="content"><h1>Box</h1><picture><img src="/box.webp" alt="A box"></picture><h2>Price: 63,00€</h2><p>Made in <a href="/about">our studio</a>.</p></main><footer><p>© Shop</p></footer></body>"##;
+        let markdown = from_html(html);
+        assert!(!markdown.contains("Skip to content"), "{markdown}");
+        assert!(!markdown.contains(".webp"), "{markdown}");
+        assert!(!markdown.contains("© Shop"), "{markdown}");
+        assert!(markdown.contains("# Box"), "{markdown}");
+        assert!(markdown.contains("## Price: 63,00€"), "{markdown}");
+        assert!(markdown.contains("[our studio](/about)"), "{markdown}");
+        assert!(!markdown.contains("[]("), "a logo link leaves nothing behind: {markdown}");
+        let logos = from_html(r#"<body><ul><li><img src="/a.webp"></li><li><img src="/b.webp"></li></ul><p>After</p><a href="/"> <img src="/logo.webp"> </a></body>"#);
+        assert!(!logos.lines().any(|line| line.trim() == "*" || line.trim() == "-"), "{logos}");
+        assert!(!logos.contains("]("), "{logos}");
     }
 
     #[test]
