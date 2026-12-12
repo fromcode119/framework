@@ -9,5 +9,6 @@ describe('AdminPageKeys', () => {
     expect(AdminPageKeys.SETTINGS).toBe('settings');
     // A FRAME, not the login page — see the key's own note and appearance-login-frame.test.tsx.
     expect(AdminPageKeys.LOGIN_FRAME).toBe('login-frame');
+    expect(AdminPageKeys.PASSWORD_RECOVERY_FRAME).toBe('password-recovery-frame');
   });
 });
