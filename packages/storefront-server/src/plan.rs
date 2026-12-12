@@ -115,11 +115,11 @@ impl Render {
 }
 
 /// The request headers that decide which site and which visitor a plan is for, and whether the request is a person
-/// opening a page (the circle's shared sign-in asks that of `sec-fetch-*`, `purpose` and the user agent). Nothing else
-/// is forwarded.
-pub const FORWARDED: [&str; 10] = [
+/// opening a page (the circle's shared sign-in asks that of `sec-fetch-*`, `purpose` and the user agent), and in which
+/// format it gets the page (`accept` and the user agent: `DocumentFormat`). Nothing else is forwarded.
+pub const FORWARDED: [&str; 11] = [
     "host", "x-forwarded-host", "x-forwarded-proto", "cookie", "accept-language",
-    "sec-fetch-mode", "sec-fetch-dest", "sec-purpose", "purpose", "user-agent",
+    "sec-fetch-mode", "sec-fetch-dest", "sec-purpose", "purpose", "user-agent", "accept",
 ];
 
 /// A page to be drawn: its plan, the theme render's inputs, and the headers the document leaves with (the site's
@@ -129,6 +129,8 @@ pub struct Planned {
     pub plan: Value,
     pub render: Option<Render>,
     pub headers: HeaderMap,
+    /// The api decided this request gets the page as Markdown (`DocumentFormat`): an AI agent, on a site that offers it.
+    pub markdown: bool,
 }
 
 /// Render request fields the api sends only in the plan, and the plan's name for each.

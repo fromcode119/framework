@@ -13,6 +13,7 @@ import { RequestScope } from '../request-scope';
 import { FrontendConfigCache } from '../resolution/frontend-config-cache';
 import { ServerApiHost } from '../server-api/server-api-host';
 import { DocumentCacheKey } from './document-cache-key';
+import { DocumentFormat } from './document-format';
 import { DocumentRenderTiming } from './document/document-render-timing';
 import { DocumentPlanAnswer } from './document-plan-answer';
 import { DocumentResponseHeaders } from './document-response-headers';
@@ -79,7 +80,7 @@ export class StorefrontDocumentPlanning {
         const plan = { ...answer.plan } as Record<string, unknown>;
         for (const field of StorefrontDocumentPlanning.BUILD_FIELDS) delete plan[field];
         const render = answer.render ? { ...answer.render, request: StorefrontDocumentPlanning.withoutPlanCopies(answer.render.request, plan) } : null;
-        return { document: { answer: { plan: plan as unknown as typeof answer.plan, render }, headers: await StorefrontDocumentPlanning.headers(visitor, policy) } };
+        return { document: { answer: { plan: plan as unknown as typeof answer.plan, render }, headers: await StorefrontDocumentPlanning.headers(visitor, policy), markdown: await DocumentFormat.markdown(visitor) } };
       } catch (error) {
         // As the storefront's route answers them: the signal escapes the document, so only the proxy's policy is carried.
         if (error instanceof DocumentRedirect) return { answer: VisitorAnswer.redirect(error.location, error.permanent, carried) };
@@ -130,7 +131,7 @@ export class StorefrontDocumentPlanning {
           frontend: await FrontendConfigCache.read(),
         })
         : null;
-      return { document: { cacheKey, headers: await StorefrontDocumentPlanning.headers(visitor, document.policy) } };
+      return { document: { cacheKey, headers: await StorefrontDocumentPlanning.headers(visitor, document.policy), markdown: await DocumentFormat.markdown(visitor) } };
     }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), context: visitor.context() });
   }
 

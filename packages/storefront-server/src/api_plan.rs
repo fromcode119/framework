@@ -48,7 +48,7 @@ impl<T> ApiOutcome<T> {
 /// the plan itself, so a page that is drawn every time costs one call and one pass of the proxy rules, not two.
 pub enum Keyed {
     /// The key (None: never from a cache) and the headers the document leaves with.
-    Key { key: Option<String>, headers: HeaderMap },
+    Key { key: Option<String>, headers: HeaderMap, markdown: bool },
     /// The plan of a document no cache may serve.
     Planned(Planned),
 }
@@ -96,7 +96,7 @@ impl ApiPlans {
             Some(Value::String(key)) => Some(key.clone()),
             _ => return Err("plan api: the answer has no cacheKey".into()),
         };
-        Ok(ApiOutcome::Document(Keyed::Key { key, headers: document_headers(&parsed)? }))
+        Ok(ApiOutcome::Document(Keyed::Key { key, headers: document_headers(&parsed)?, markdown: markdown(&parsed) }))
     }
 
     /// The page's plan, or what the api answered instead.
@@ -150,8 +150,14 @@ const KEYED: &str = "key";
 /// A plan answer, read once: its plan, its render and the headers the document leaves with.
 fn planned(parsed: Value) -> Result<Planned, String> {
     let headers = document_headers(&parsed)?;
+    let markdown = markdown(&parsed);
     let (plan, render) = plan_parts(parsed)?;
-    Ok(Planned { plan, render, headers })
+    Ok(Planned { plan, render, headers, markdown })
+}
+
+/// Whether the api decided this request gets the page as Markdown; absent is the page.
+fn markdown(parsed: &Value) -> bool {
+    parsed.get("markdown").and_then(Value::as_bool) == Some(true)
 }
 
 /// The visitor's request as the api is to read it: the headers that decide the site and the visitor, the encoding
@@ -256,12 +262,14 @@ mod tests {
         let (url, seen) = api().await;
         let client = plans(&url);
         let peer: Option<IpAddr> = Some("172.18.0.5".parse().unwrap());
-        let ApiOutcome::Document(Keyed::Key { key, headers }) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap() else { panic!("no key") };
+        let ApiOutcome::Document(Keyed::Key { key, headers, markdown }) = client.cache_key("/", &visitor(), peer, Encoding::Gzip).await.unwrap() else { panic!("no key") };
         assert_eq!(key.as_deref(), Some("k1"));
+        assert!(!markdown, "a key that names no format is the page's");
         assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
         assert!(headers.get("set-cookie").is_none(), "the api's own cookie is never the page's");
         match client.fetch("/", &visitor(), peer, Encoding::Gzip).await.unwrap() {
-            ApiOutcome::Document(Planned { plan, render, headers }) => {
+            ApiOutcome::Document(Planned { plan, render, headers, markdown }) => {
+                assert!(!markdown, "an answer that names no format is the page");
                 assert_eq!(plan["status"], 200);
                 assert!(render.is_none());
                 assert_eq!(headers.len(), 1);

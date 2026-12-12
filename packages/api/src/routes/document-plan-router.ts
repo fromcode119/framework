@@ -75,7 +75,7 @@ export class DocumentPlanRouter {
         return;
       }
       res.setHeader('X-Fc-Document-Plan', '1');
-      DocumentPlanRouter.reply(res, { ...document.answer, headers: document.headers });
+      DocumentPlanRouter.reply(res, { ...document.answer, headers: document.headers, markdown: document.markdown });
     } catch (error) {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });

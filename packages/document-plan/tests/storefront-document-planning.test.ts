@@ -1,7 +1,7 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CookieConstants } from '@fromcode119/core/client';
 import {
-  DocumentCacheKey, DocumentNotFound, FrontendConfigCache, DocumentPlanAnswer, DocumentRedirect, DocumentResponseHeaders, DocumentRoute, ForwardedVisitor, HttpApiTransport,
+  DocumentCacheKey, DocumentFormat, DocumentNotFound, FrontendConfigCache, DocumentPlanAnswer, DocumentRedirect, DocumentResponseHeaders, DocumentRoute, ForwardedVisitor, HttpApiTransport,
   IDocumentCopy, IDocumentPlan, ProxyDecision, PublicRouteProxy, RequestScope, RobotsFile, ServerApiHost, SiteIconFile, StorefrontDocumentPlanning, StorefrontDocumentProxyRules, StorefrontDocumentRouting,
   StorefrontOwnFiles,
 } from '../src';
@@ -16,6 +16,8 @@ describe('StorefrontDocumentPlanning', () => {
   beforeAll(() => {
     ServerApiHost.configure({ transport: new HttpApiTransport('http://api'), context: { cookie: async () => '', header: async () => '' }, isControlFlow: () => false });
   });
+  // Which format a request gets is `DocumentFormat`'s own test; here every request is a browser's.
+  beforeEach(() => { vi.spyOn(DocumentFormat, 'markdown').mockResolvedValue(false); });
   afterEach(() => { vi.restoreAllMocks(); });
 
   it('plans a document with the site headers and the proxy policy, and leaves the build assets out', async () => {
@@ -26,6 +28,7 @@ describe('StorefrontDocumentPlanning', () => {
     const planned = (await StorefrontDocumentPlanning.plan(visitor('/shop/a%20b?x=1', { host: 'shop.test', 'x-forwarded-proto': 'https' }), copy))?.document;
     expect(planned?.answer).toEqual({ plan: { status: 200, locale: 'en' }, render: null });
     expect(planned?.headers).toEqual({ 'strict-transport-security': 'max-age=60', 'content-security-policy': "default-src 'self'" });
+    expect(planned?.markdown).toBe(false);
     const request = routed.mock.calls[0][0];
     expect([request.segments, request.pathname, request.search, request.origin, request.searchParams]).toEqual([['shop', 'a b'], '/shop/a b', '?x=1', 'https://shop.test', { x: '1' }]);
   });
@@ -116,6 +119,7 @@ describe('StorefrontDocumentPlanning', () => {
     const routed = vi.spyOn(StorefrontDocumentRouting, 'decide');
     const keyed = (await StorefrontDocumentPlanning.key(visitor('/shop?lang=bg', { host: 'shop.test', 'accept-encoding': 'gzip', cookie: 'fc_locale=bg' })))?.document;
     expect(keyed?.headers).toEqual({ 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'self'" });
+    expect(keyed?.markdown).toBe(false);
     expect(keyed?.cacheKey).toBe(DocumentCacheKey.key({ origin: 'http://shop.test', pathname: '/shop', searchParams: new URLSearchParams('lang=bg'), locale: 'bg', encoding: 'gzip', frontend: { contentRevision: 'r1' } }));
     expect((await StorefrontDocumentPlanning.key(visitor('/shop?utm_source=x')))?.document?.cacheKey).toBeNull();
     expect((await StorefrontDocumentPlanning.key(visitor('/shop', { host: 'shop.test', cookie: `${CookieConstants.SITE_PREVIEW}=t` })))?.document?.cacheKey).toBeNull();

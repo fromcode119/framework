@@ -5,4 +5,6 @@ export interface IPlannedDocument {
   answer: IDocumentPlanAnswer;
   /** The site's security headers and the Content-Security-Policy its proxy verdict carries, lower-case names. */
   headers: Record<string, string>;
+  /** This request gets the document as Markdown (`DocumentFormat.markdown`). */
+  markdown: boolean;
 }
