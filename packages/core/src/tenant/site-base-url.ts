@@ -6,6 +6,7 @@ import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+import { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 
 /**
  * The absolute base URL of the SITE this code is running for.
@@ -128,8 +129,29 @@ export class SiteBaseUrl {
    * the api for this site. '' when no api address is declared.
    */
   static async shortUrlForCurrentSite(path: string): Promise<string> {
+    const sold = await SiteBaseUrl.soldWorkspaceShortUrl(path);
+    if (sold !== null) return sold;
     const origin = SiteBaseUrl.originOf(await SiteBaseUrl.apiUrlForCurrentSite('/'));
     return origin ? ApplicationUrlUtils.joinApiPath(origin, path) : '';
+  }
+
+  /**
+   * A workspace sold through its seller's customers' console has no address of its own: its short addresses
+   * go out on the seller's storefront domain, keyed (SoldWorkspaceShortAddress). Null for every other site.
+   */
+  private static async soldWorkspaceShortUrl(path: string): Promise<string | null> {
+    const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();
+    if (!TenantMode.isEnabled() || !tenantId || !SiteBaseUrl.database) return null;
+    try {
+      const resolver = TenantResolverService.shared(SiteBaseUrl.database);
+      const seller = await SoldWorkspaceShortAddress.sellerOf(SiteBaseUrl.database, resolver, await resolver.resolveById(tenantId));
+      if (!seller) return null;
+      const origin = await SiteBaseUrl.forSite(seller.id, ApplicationUrlUtils.FRONTEND_APP);
+      return origin ? ApplicationUrlUtils.joinApiPath(origin, SoldWorkspaceShortAddress.withKey(path, SoldWorkspaceShortAddress.keyOf(tenantId))) : '';
+    } catch (error: unknown) {
+      SiteBaseUrl.logger.warn(`Could not resolve the seller of workspace "${tenantId}". ${error instanceof Error ? error.message : String(error)}`);
+      return null;
+    }
   }
 
   /** The first host the site declares for the api, or '' — the primary-host fallback is not one. */

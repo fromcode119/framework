@@ -81,7 +81,7 @@ describe('A site\'s customers\' console', () => {
     expect(result.reason?.isAccessRevoked).toBe(true);
   });
 
-  it('leaves a workspace it sold no address of its own: that host is not routed and gets no certificate', async () => {
+  it('leaves a workspace it sold no address of its own: that host answers only the short links it already sent', async () => {
     const product = site();
     const sold = TenantRecord.from({ id: 'ws-ana', slug: 'ana', primary_host: 'ana.product.example', state: 'active', kind: 'workspace' });
     const byHand = TenantRecord.from({ id: 'ws-own', slug: 'own', primary_host: 'own.product.example', state: 'active', kind: 'workspace' });
@@ -90,8 +90,10 @@ describe('A site\'s customers\' console', () => {
     read.mockRestore();
     expect([...consoles]).toEqual([['ws-ana', 'app.product.example']]);
     const map = TenantRouteMap.build([product, sold, byHand], { admin: 'https://console.example' }, false, consoles);
-    expect(map.resolve('ana.product.example')).toBeUndefined();
-    expect(HostPermission.decide('ana.product.example', [product, sold, byHand], {}, consoles)).toBe(HostPermissionVerdict.UNKNOWN);
+    expect(map.resolve('ana.product.example')?.shortPathsOnly).toBe(true);
+    expect(map.resolve('ana.product.example')?.target).toBe(GatewayTarget.API);
+    expect(HostPermission.decide('ana.product.example', [product, sold, byHand], {}, consoles)).toBe(HostPermissionVerdict.PERMITTED);
+    expect(map.resolve('own.product.example')?.shortPathsOnly).toBe(false);
     expect(HostPermission.decide('own.product.example', [product, sold, byHand], {}, consoles)).toBe(HostPermissionVerdict.PERMITTED);
     expect(map.resolve('own.product.example')?.redirectHost).toBe('');
     expect(map.resolve('own.product.example')?.target).toBe(GatewayTarget.ADMIN);

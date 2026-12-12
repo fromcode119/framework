@@ -36,6 +36,18 @@ export class GatewayApiHostPath {
     return `${ApiVersionUtils.API_BASE_PATH}${url.startsWith('/') ? url : `/${url}`}`;
   }
 
+  /**
+   * Whether `url` is the extension api path a claimed short address became (`/r/abc` ->
+   * `/api/plugins/<the claiming slug>/r/abc`): what a host that answers short addresses only may serve.
+   */
+  static isShortUpstream(map: TenantRouteMap, url: string): boolean {
+    const prefix = `${ApiPathUtils.pluginPath('')}/`;
+    const value = String(url ?? '');
+    if (!value.startsWith(prefix)) return false;
+    const [, slug = '', segment = ''] = /^([^/?#]+)\/([a-z]{1,2})(?:[/?#]|$)/.exec(value.slice(prefix.length)) ?? [];
+    return Boolean(slug) && map.shortPaths[segment] === slug;
+  }
+
   /** Whether `url` addresses an extension by slug (`/plugins/<slug>/...`), as on an unbound api host. */
   private static namesAnExtension(url: string): boolean {
     return /^\/plugins\/[^/?#]+(?:[/?#]|$)/.test(url);

@@ -6,6 +6,8 @@ import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
+import { WorkspaceSale } from '@core/tenant/workspace-sale';
+import { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 
 /**
  * The absolute address a link in an EMAIL should point at.
@@ -320,5 +322,33 @@ describe('the console path a site serves its console on', () => {
   it('is nothing on a single-site deployment', async () => {
     wireHost(site('/admin', ['shop.customer.example']));
     expect(await SiteBaseUrl.consoleMount('https://shop.customer.example', 'my-site')).toBe('');
+  });
+});
+
+describe('the short address of a workspace sold through a customers\' console', () => {
+  const seller = TenantRecord.from({ id: 'product', slug: 'product', primary_host: 'product.example', host_aliases: JSON.stringify(['app.product.example', 'api.product.example']), host_roles: JSON.stringify({ 'app.product.example': 'customer-console', 'api.product.example': 'api' }), state: 'active', kind: 'site' });
+  const sold = TenantRecord.from({ id: 'ws-ana', slug: 'ana', primary_host: 'ana.platform.example', state: 'active', kind: 'workspace' });
+  const byHand = TenantRecord.from({ id: 'ws-own', slug: 'own', primary_host: 'own.platform.example', state: 'active', kind: 'workspace' });
+  const records: Record<string, TenantRecord> = { product: seller, 'ws-ana': sold, 'ws-own': byHand };
+
+  const wireAll = () => {
+    multiTenant();
+    withUrls('https://platform.example', 'https://api.platform.example');
+    SiteBaseUrl.registerDatabase({} as never);
+    vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveById: async (id: string) => records[id] ?? null } as never);
+    vi.spyOn(WorkspaceSale, 'read').mockImplementation(async (_db, id) => (id === 'ws-ana' ? new WorkspaceSale('product', '7') : null));
+  };
+
+  it('is on the seller\'s own domain, with the workspace\'s key in front of the code', async () => {
+    wireAll();
+    const key = SoldWorkspaceShortAddress.keyOf('ws-ana');
+    expect(await inSite('ws-ana', () => SiteBaseUrl.shortUrlForCurrentSite('/r'))).toBe(`https://product.example/r/${key}`);
+    expect(await inSite('ws-ana', () => SiteBaseUrl.shortUrlForCurrentSite('/r/AbCd1234'))).toBe(`https://product.example/r/${key}/AbCd1234`);
+  });
+
+  it('stays on its own address for a workspace nobody sold, and for the seller itself', async () => {
+    wireAll();
+    expect(await inSite('ws-own', () => SiteBaseUrl.shortUrlForCurrentSite('/r'))).toBe('https://own.platform.example/r');
+    expect(await inSite('product', () => SiteBaseUrl.shortUrlForCurrentSite('/r'))).toBe('https://api.product.example/r');
   });
 });

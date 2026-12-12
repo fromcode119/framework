@@ -109,9 +109,14 @@ export class TenantRouteMap {
         // nothing on any screen saying so. `roleFor` answers from what the operator set, falling
         // back to the tenant's own kind.
         const role = tenant.roleFor(host);
-        // A workspace whose seller has one console for all its customers has no address of its own:
-        // its host is not routed at all, so it answers nothing and is never given a certificate.
-        if (tenant.isWorkspace && consoles.has(tenant.id)) continue;
+        // A workspace whose seller has one console for all its customers has no address of its own: its
+        // console is opened there, so this host answers nothing — except the short addresses (`/r/<code>`)
+        // it sent out in messages before its links moved to the seller's domain. Those are already in
+        // people's inboxes and cannot be changed, so they keep working.
+        if (tenant.isWorkspace && consoles.has(tenant.id)) {
+          routes.push(new TenantRoute(host, GatewayTarget.API, tenant.id, '', '', '', true));
+          continue;
+        }
         if (role === TenantHostRole.REDIRECT) {
           routes.push(new TenantRoute(host, GatewayTarget.FRONTEND, tenant.id, '', TenantRouteMap.hostOf(tenant.primaryHost)));
           continue;

@@ -220,7 +220,7 @@ export class ServerMiddlewareSetup {
         }
         // Visibility is NOT decided here — it needs to know WHO is asking, and nothing does until the
         // auth middleware has run, which is necessarily after this. See SiteVisibilityMiddleware.
-        await this.parts().binder().bind(req, res, locale, tenant, next, TenantRequestBinder.STOREFRONT_SURFACE);
+        await this.parts().binder().bind(req, res, locale, (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? tenant, next, TenantRequestBinder.STOREFRONT_SURFACE);
       })
       .catch((error: unknown) => {
         this.logger.error(`Tenant resolution failed for host "${host}"`, error);
@@ -295,6 +295,6 @@ export class ServerMiddlewareSetup {
 
   /** The tenant collaborators — see ServerTenantMiddlewareParts for why they are one object. */
   private parts(): ServerTenantMiddlewareParts {
-    return (this.tenantParts ??= new ServerTenantMiddlewareParts(this.manager.db, this.auth, this.logger));
+    return (this.tenantParts ??= new ServerTenantMiddlewareParts(this.manager.db, this.auth, this.logger, () => this.manager.getPlugins()));
   }
 }
