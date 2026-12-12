@@ -222,6 +222,7 @@ export { TenantRoute } from '@core/tenant/tenant-route';
 export { WorkspaceConsoleAddresses } from '@core/tenant/workspace-console-addresses';
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
+export { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 export { EdgeProtection } from '@core/security/edge/edge-protection';
 export { EdgeStop } from '@core/security/edge/edge-stop';
 export { EdgeRuleSnapshot } from '@core/security/edge/edge-rule-snapshot';

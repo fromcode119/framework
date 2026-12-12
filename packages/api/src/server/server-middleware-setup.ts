@@ -1,7 +1,8 @@
 /** ServerMiddlewareSetup — configures Express middlewares. Extracted from APIServer (ARC-007). */
 
 import express from 'express';
-import { ApiOutcomeCounter, ApiPathUtils, CookieConstants, Logger, MiddlewareStage, PluginManager, RequestContextUtils, RequestSurfaceUtils, TenantMode, TenantResolutionRefusal } from '@fromcode119/core';
+import { ApiOutcomeCounter, ApiPathUtils, CookieConstants, ExtensionShortPaths, SoldWorkspaceShortAddress, Logger, MiddlewareStage, PluginManager, RequestContextUtils, RequestSurfaceUtils, TenantMode, TenantResolutionRefusal } from '@fromcode119/core';
+import type { TenantRecord } from '@fromcode119/core';
 import { DatabasePoolWatch } from '@api/server/database-pool-watch';
 import { InFlightRequests } from '@api/server/in-flight-requests';
 import { AuthManager } from '@fromcode119/auth';
@@ -220,12 +221,30 @@ export class ServerMiddlewareSetup {
         }
         // Visibility is NOT decided here — it needs to know WHO is asking, and nothing does until the
         // auth middleware has run, which is necessarily after this. See SiteVisibilityMiddleware.
-        await this.parts().binder().bind(req, res, locale, tenant, next, TenantRequestBinder.STOREFRONT_SURFACE);
+        const sold = await this.soldWorkspaceShortAddress(req, tenant);
+        await this.parts().binder().bind(req, res, locale, sold ?? tenant, next, TenantRequestBinder.STOREFRONT_SURFACE);
       })
       .catch((error: unknown) => {
         this.logger.error(`Tenant resolution failed for host "${host}"`, error);
         res.status(500).json({ error: 'tenant_resolution_failed' });
       });
+  }
+
+  /**
+   * A short address of a workspace this site sold (`/r/<key>/<code>` on the seller's own domain, see
+   * SoldWorkspaceShortAddress): the workspace the key names, with the key taken out of the path so the
+   * extension sees its own `/r/<code>`. Null for every other request, which stays the host's site.
+   */
+  private async soldWorkspaceShortAddress(req: any, tenant: TenantRecord): Promise<TenantRecord | null> {
+    if (tenant.isWorkspace) return null;
+    const split = SoldWorkspaceShortAddress.split(String(req.url || ''), ApiPathUtils.pluginPath(''), ExtensionShortPaths.fromPlugins(this.manager.getPlugins()));
+    if (!split) return null;
+    const db = (this.manager as any).schemaDb ?? this.manager.db;
+    const workspace = await SoldWorkspaceShortAddress.workspaceFor(db, tenant, split.key, await this.parts().resolver().listActive());
+    if (!workspace) return null;
+    req.url = split.url;
+    req.originalUrl = split.url;
+    return workspace;
   }
 
   /** The first candidate host that names a tenant, or null. Order is the trust order. */

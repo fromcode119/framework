@@ -36,6 +36,15 @@ export class GatewayApiHostPath {
     return `${ApiVersionUtils.API_BASE_PATH}${url.startsWith('/') ? url : `/${url}`}`;
   }
 
+  /**
+   * Whether this request is refused because its host answers short addresses only (`TenantRoute.shortPathsOnly`)
+   * and this is not one of them. Such a host answers nothing else — not the console, not the api.
+   */
+  static refusesOnShortOnlyHost(map: TenantRouteMap | null, host: string, url: string): boolean {
+    if (!map || map.setup || !map.resolve(host)?.shortPathsOnly) return false;
+    return ExtensionShortPaths.upstream(map.shortPaths, url) === null;
+  }
+
   /** Whether `url` addresses an extension by slug (`/plugins/<slug>/...`), as on an unbound api host. */
   private static namesAnExtension(url: string): boolean {
     return /^\/plugins\/[^/?#]+(?:[/?#]|$)/.test(url);

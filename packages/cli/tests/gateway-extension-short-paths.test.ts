@@ -49,3 +49,26 @@ describe('extension short paths', () => {
     expect(GatewayRouteRules.resolveTarget(map, 'elsewhere.test', '/r/abc', targets)).toBeNull();
   });
 });
+
+describe('the own host of a workspace sold through a customers\' console', () => {
+  const soldMap = TenantRouteMap.build([site, workspace], { api: 'https://api.example.com' }, false, new Map([['ws', 'app.shop.example.com']])).withShortPaths(claims);
+
+  it('still answers the short links it already sent, on the api', () => {
+    expect(GatewayApiHostPath.refusesOnShortOnlyHost(soldMap, 'ws.example.com', '/r/abc123')).toBe(false);
+    const url = GatewayApiHostPath.upstream(soldMap, 'ws.example.com', '/r/abc123');
+    expect(url).toBe(ApiPathUtils.pluginPath('links', '/r/abc123'));
+    expect(GatewayRouteRules.resolveTarget(soldMap, 'ws.example.com', url, targets)).toBe('http://api');
+  });
+
+  it('answers nothing else: not the console, not the api', () => {
+    for (const path of ['/', '/rules', '/login', '/api/auth/session', '/plugins/links/r/abc']) {
+      expect(GatewayApiHostPath.refusesOnShortOnlyHost(soldMap, 'ws.example.com', path)).toBe(true);
+    }
+  });
+
+  it('keeps that rule through the trip to the gateway as JSON, and leaves every other host alone', () => {
+    const copy = TenantRouteMap.fromJson(JSON.parse(JSON.stringify(soldMap.toJSON())));
+    expect(GatewayApiHostPath.refusesOnShortOnlyHost(copy, 'ws.example.com', '/rules')).toBe(true);
+    expect(GatewayApiHostPath.refusesOnShortOnlyHost(copy, 'shop.example.com', '/rules')).toBe(false);
+  });
+});
