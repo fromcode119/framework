@@ -20,6 +20,8 @@ export class AccountAuthGate extends PluginComponent {
   @prop declare children?: ReactNode;
   @state status: AuthGateState = AuthGateState.CHECKING;
   private static readonly UNAUTHORIZED = 401;
+  /** Marks the account page a person was sent back to after being asked to sign in again. */
+  private static readonly PROVE = 'signed-in-again';
   private mounted = false;
   private checking = false;
 
@@ -87,11 +89,17 @@ export class AccountAuthGate extends PluginComponent {
     const answer = await (async () => {
       try {
         const data: any = await new SdkClient(this.api).getSystemAuth().workspaceConsole({ silent: true, noDedupe: true });
-        return { url: String(data?.url || ''), console: String(data?.console || '') };
+        return { url: String(data?.url || ''), console: String(data?.console || ''), prove: data?.prove === true };
       } catch {
-        return { url: '', console: '' };
+        return { url: '', console: '', prove: false };
       }
     })();
+    // The console holds this person's workspace under the same address, and opens it once the address is
+    // proved: signing in on the site again proves it. Asked once — a second visit goes to the console.
+    if (answer.prove && !AccountAuthGate.reproving() && this.mounted) {
+      await this.signInAgain();
+      return true;
+    }
     // The console holds the account too: a section other than the front page opens there, as itself.
     const section = AccountAuthGate.isFrontPage(window.location.pathname) ? '' : AccountRouteUtils.currentSection();
     const target = answer.console
@@ -100,6 +108,23 @@ export class AccountAuthGate extends PluginComponent {
     if (!target || !this.mounted) return false;
     window.location.assign(target);
     return true;
+  }
+
+  private static reproving(): boolean {
+    return new URLSearchParams(window.location.search).has(AccountAuthGate.PROVE);
+  }
+
+  /** Ends this sign-in and sends the person to sign in again, back to this page marked as asked once. */
+  private async signInAgain(): Promise<void> {
+    try {
+      await AccountAuthClient.of(this.api).post(RouteConstants.SEGMENTS.LOGOUT, {}, { silent: true });
+    } catch {
+      // Signed out or not, the sign-in page is where the person goes next.
+    }
+    const query = new URLSearchParams(window.location.search);
+    query.set(AccountAuthGate.PROVE, '1');
+    const next = encodeURIComponent(`${window.location.pathname}?${query.toString()}`);
+    window.location.replace(`${RouteConstants.SEGMENTS.LOGIN}?next=${next}`);
   }
 
   private retry = (): void => {
