@@ -22,6 +22,10 @@
 //! A document with no theme's markup (a site with no theme, a page no host could draw) is drawn by a program of the
 //! document alone (`document_host`), translated once like any other.
 //!
+//! A program guest holds its site's whole program in memory and starts in a fraction of a second, so one no page has
+//! used for `PROGRAM_IDLE` is stopped too: a site nobody is being drawn for costs nothing, and pages already drawn are
+//! answered from the document cache without it. The next page that has to be drawn starts it again.
+//!
 //! A release of a theme or a plugin gives its sites a new generation. Once every site that used a generation has been
 //! drawn by a newer one (`Generations`), its host is stopped too, after `SUPERSEDED_IDLE` with no call; a page that
 //! asks for it again starts it again.
@@ -53,6 +57,8 @@ const READY_TIMEOUT: Duration = Duration::from_secs(10);
 const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
 /// How long a Node render host may go unused before it is stopped (`ThemeRenderHostPool.IDLE_RETIRE_MS`).
 pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
+/// How long a program guest may go unused before it is stopped.
+const PROGRAM_IDLE: Duration = Duration::from_secs(60);
 /// How long the host of a superseded generation may go unused before it is stopped: long enough for pages already
 /// being drawn by it, and for an api that still names it while a release rolls out.
 const SUPERSEDED_IDLE: Duration = Duration::from_secs(60);
@@ -134,6 +140,21 @@ pub struct Host {
     pub provisions: Value,
 }
 
+/// Why a host of `kind` unused for `unused` is stopped now, or None while it is kept.
+fn retirement(kind: Kind, unused: Duration, superseded: bool, node_idle: Duration) -> Option<String> {
+    let idle = match kind {
+        Kind::Program => PROGRAM_IDLE,
+        Kind::Node => node_idle,
+    };
+    if superseded && unused >= SUPERSEDED_IDLE {
+        Some("its sites are drawn by a newer generation".to_string())
+    } else if unused >= idle {
+        Some(format!("no page needed it for {} seconds", idle.as_secs()))
+    } else {
+        None
+    }
+}
+
 impl Programs {
     pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
         Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), translation: translation.map(Arc::new), node }
@@ -158,8 +179,8 @@ impl Programs {
         self.generations.lock().unwrap().draws(site, token);
     }
 
-    /// Stops every Node render host no page has used for `idle`, and every host of a superseded generation no page has
-    /// used for `SUPERSEDED_IDLE`; how many were stopped.
+    /// Stops every program guest no page has used for `PROGRAM_IDLE`, every Node render host unused for `idle`, and
+    /// every host of a superseded generation unused for `SUPERSEDED_IDLE`; how many were stopped.
     pub async fn retire_idle(&self, idle: Duration) -> usize {
         let mut hosts = self.hosts.lock().await;
         let stale: Vec<((Kind, String), String)> = {
@@ -168,13 +189,7 @@ impl Programs {
                 .iter()
                 .filter_map(|((kind, token), host)| {
                     let unused = host.used.lock().unwrap().elapsed();
-                    let why = if unused >= SUPERSEDED_IDLE && generations.superseded(token) {
-                        "its sites are drawn by a newer generation".to_string()
-                    } else if *kind == Kind::Node && unused >= idle {
-                        format!("no page needed it for {} minutes", idle.as_secs() / 60)
-                    } else {
-                        return None;
-                    };
+                    let why = retirement(*kind, unused, generations.superseded(token), idle)?;
                     Some(((*kind, token.clone()), why))
                 })
                 .collect()
@@ -478,6 +493,17 @@ impl Host {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_unused_host_is_stopped_and_a_used_one_kept() {
+        let (now, idle, long) = (Duration::from_secs(1), PROGRAM_IDLE, Duration::from_secs(3600));
+        assert!(retirement(Kind::Program, now, false, NODE_IDLE).is_none());
+        assert!(retirement(Kind::Program, idle, false, NODE_IDLE).is_some());
+        assert!(retirement(Kind::Node, idle, false, NODE_IDLE).is_none());
+        assert!(retirement(Kind::Node, long, false, NODE_IDLE).is_some());
+        assert!(retirement(Kind::Node, SUPERSEDED_IDLE, true, NODE_IDLE).is_some());
+        assert!(retirement(Kind::Program, now, true, NODE_IDLE).is_none());
+    }
 
     #[test]
     fn a_node_host_is_started_only_with_node_its_bundle_and_the_bundle_directories() {
