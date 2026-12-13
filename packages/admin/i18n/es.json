@@ -684,6 +684,7 @@
       "singleSite": "El sitio que sirve esta implementación",
       "sites": "Sitios",
       "addSite": "Añadir un sitio",
+      "notHere": "Esta consola no tiene página de cuenta.",
       "profile": "Ver perfil",
       "certificates": "Certificados",
       "systemSettings": "Ajustes del sistema",

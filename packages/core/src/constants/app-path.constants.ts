@@ -44,6 +44,8 @@ export class AppPathConstants {
     ROOT: '/',
     MINIMAL: '/atlantis',
     ACTIVITY: '/activity',
+    /** The person's own account with the site whose customers' console this is (`accountHost`). */
+    ACCOUNT: '/account',
     JOBS: '/jobs',
     EMAILS: '/emails',
     EMAILS_CATALOG: '/emails/catalog',

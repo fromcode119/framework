@@ -684,6 +684,7 @@
       "singleSite": "A telepítés által kiszolgált webhely",
       "sites": "Webhelyek",
       "addSite": "Webhely hozzáadása",
+      "notHere": "Ennek a konzolnak nincs fiókoldala.",
       "profile": "Profil megtekintése",
       "certificates": "Tanúsítványok",
       "systemSettings": "Rendszerbeállítások",

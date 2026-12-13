@@ -684,6 +684,7 @@
       "singleSite": "이 배포가 제공하는 사이트",
       "sites": "사이트",
       "addSite": "사이트 추가",
+      "notHere": "이 콘솔에는 계정 페이지가 없습니다.",
       "profile": "프로필 보기",
       "certificates": "인증서",
       "systemSettings": "시스템 설정",

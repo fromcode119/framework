@@ -15,6 +15,17 @@ export class AccountDirectory {
     return db.findOne(SystemConstants.TABLE.USERS, AccountDirectory.where({ email }));
   }
 
+  /**
+   * The account a site keeps for this address, or null. A site's customers' console signs in the people
+   * the site sold a workspace to — the site's own customers, whose accounts belong to the site and are
+   * not found by {@link findByEmail} outside it. The session that follows is still narrowed to the
+   * workspaces this site sold that account.
+   */
+  static findOnSite(db: any, email: string, site: { id: string; circleId: string } | null): Promise<any> {
+    if (!site) return Promise.resolve(null);
+    return db.findOne(SystemConstants.TABLE.USERS, { email, account_scope: AccountScope.forSite(site.id, site.circleId) });
+  }
+
   static where(match: Record<string, unknown>): Record<string, unknown> {
     const insideSite = TenantMode.isEnabled() && String(RequestContextUtils.getTenantId() ?? '').trim();
     return !TenantMode.isEnabled() || insideSite ? match : { ...match, account_scope: AccountScope.CONSOLE };

@@ -15,7 +15,9 @@ export class StorefrontVisitorUser {
 
   static of<T extends { roles?: unknown; permissions?: unknown }>(user: T, req?: { method?: string; headers?: Record<string, unknown> }): T {
     const roles = Array.isArray(user.roles) ? user.roles.map(String) : [];
-    if (!roles.includes(StorefrontVisitorUser.ADMIN_ROLE) || StorefrontVisitorUser.fromPreviewPage(req)) return user;
+    // A customers' console acting on the person's account is never a preview: it is always the visitor.
+    const preview = !(req as { consoleAccountSessionTenant?: unknown } | undefined)?.consoleAccountSessionTenant && StorefrontVisitorUser.fromPreviewPage(req);
+    if (!roles.includes(StorefrontVisitorUser.ADMIN_ROLE) || preview) return user;
     return { ...user, roles: roles.filter((role) => role !== StorefrontVisitorUser.ADMIN_ROLE), permissions: [] };
   }
 

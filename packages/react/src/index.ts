@@ -35,6 +35,9 @@ export { AccountSectionIcons } from '@react/account/account-section-icons';
 export { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 export { AccountShellPlaceholder } from '@react/account/account-shell-placeholder';
 export { AccountClass } from '@react/account/account-class';
+export { AccountTranslations } from '@react/account/account-translations';
+export { AccountSummaryStore } from '@react/account/account-summary-store';
+export { AccountSummaryLoader } from '@react/account/account-summary-loader';
 // The token-authenticated email-preferences surface. Exported because a THEME renders it: `/unsubscribe`
 // resolves a themed content page, and the theme's layout renders this panel for that page's slug — the same
 // way it renders AccountShell for `/account`. Without the export the theme cannot reach it and the route

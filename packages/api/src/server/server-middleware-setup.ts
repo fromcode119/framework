@@ -156,17 +156,15 @@ export class ServerMiddlewareSetup {
       return;
     }
 
-    // The platform gateway's own calls (the host → app routing map) are internal, authenticated by
-    // the shared secret, and read the tenant table itself — no tenant applies. Without the secret the
-    // path is an ordinary request and gets the ordinary answer (404 unknown_host).
+    // The platform gateway's own calls (the host → app routing map) are internal, authenticated by the shared secret, and read
+    // the tenant table itself — no tenant applies. Without the secret the path is an ordinary request (404 unknown_host).
     if (InternalRouteUtils.isAuthorizedInternal(req)) {
       RequestContextUtils.storage.run({ locale }, () => next());
       return;
     }
 
-    // Single-tenant deployment: no tenants configured, so there is nothing to route by and nothing
-    // to isolate. Behaves exactly as it did before tenancy existed. Every EXISTING installation is
-    // in this state, which is why this is a required path and not an optimisation.
+    // Single-tenant deployment: no tenants configured, so nothing to route by or isolate; behaves as before tenancy existed.
+    // Every EXISTING installation is in this state, which is why this is a required path and not an optimisation.
     if (!TenantMode.isEnabled()) {
       RequestContextUtils.storage.run({ locale }, () => next());
       return;
@@ -218,6 +216,8 @@ export class ServerMiddlewareSetup {
           res.status(503).json({ error: 'tenant_suspended', host });
           return;
         }
+        // A customers' console session acting on the person's account here: AdminTenantResolver.customerConsoleWorkspace.
+        req.consoleAccountSessionTenant = await this.parts().admin().customerConsoleWorkspace(req, tenant);
         // Visibility is NOT decided here — it needs to know WHO is asking, and nothing does until the
         // auth middleware has run, which is necessarily after this. See SiteVisibilityMiddleware.
         await this.parts().binder().bind(req, res, locale, (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? tenant, next, TenantRequestBinder.STOREFRONT_SURFACE);

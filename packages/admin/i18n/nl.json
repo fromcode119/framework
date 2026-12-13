@@ -684,6 +684,7 @@
       "singleSite": "De site die deze installatie bedient",
       "sites": "Sites",
       "addSite": "Site toevoegen",
+      "notHere": "Deze console heeft geen accountpagina.",
       "profile": "Profiel bekijken",
       "certificates": "Certificaten",
       "systemSettings": "Systeeminstellingen",

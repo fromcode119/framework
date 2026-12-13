@@ -684,6 +684,7 @@
       "singleSite": "Lokalita, ktorú obsluhuje toto nasadenie",
       "sites": "Lokality",
       "addSite": "Pridať lokalitu",
+      "notHere": "Táto konzola nemá stránku účtu.",
       "profile": "Zobraziť profil",
       "certificates": "Certifikáty",
       "systemSettings": "Systémové nastavenia",

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, TenantMembershipService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
+import { AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, TenantMembershipService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
@@ -24,6 +24,8 @@ import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-work
 export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
   /** The console's own sign-in keeps the readable user cookie as long as the session: seven days. */
   private static readonly USER_COOKIE_SECONDS = 7 * 24 * 60 * 60;
+  /** A section of the account, as the site's account page names it in its address. */
+  private static readonly SECTION = /^[a-z0-9-]{1,64}$/;
 
   async workspaceConsole(req: Request, res: Response) {
     res.setHeader('Cache-Control', 'no-store');
@@ -122,7 +124,9 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
       httpOnly: false,
       domain: undefined,
     });
-    return res.redirect(302, '/');
+    // A customers' console also holds the person's account with its site: a link to one of its sections lands there.
+    const section = CoercionUtils.toString(req.query?.section).trim().toLowerCase();
+    return res.redirect(302, customerConsole && AuthControllerConsoleHandoff.SECTION.test(section) ? AccountRouteUtils.sectionPath(section) : '/');
   }
 
   /** Whether the navigation's Referer is one of the issuing site's own hosts. */

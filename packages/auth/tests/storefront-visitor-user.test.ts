@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { AuthManager } from '@fromcode119/auth';
 
 /** An administrator on the storefront sees the site as a visitor; the console and the preview keep the role. */
-async function signedIn(roles: string[], headers: Record<string, string>, method = 'GET') {
+async function signedIn(roles: string[], headers: Record<string, string>, method = 'GET', request: Record<string, unknown> = {}, claims: Record<string, unknown> = {}) {
   const auth = new AuthManager('test-secret-123');
-  const token = await auth.generateToken({ id: '7', email: 'owner@shop.test', roles, permissions: ['content:read'] } as any);
+  const token = await auth.generateToken({ id: '7', email: 'owner@shop.test', roles, permissions: ['content:read'], ...claims } as any);
   const fill = (value: string) => value.replace('TOKEN', token);
-  const req: any = { method, path: '/api/v1/system/resolve', url: '/api/v1/system/resolve', headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, fill(v)])), cookies: {}, get: () => '' };
+  const req: any = { method, path: '/api/v1/system/resolve', url: '/api/v1/system/resolve', headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, fill(v)])), cookies: {}, get: () => '', ...request };
   const res: any = { status() { return this; }, json() { return this; } };
   await auth.middleware()(req, res, () => undefined);
   return req.user;
@@ -35,5 +35,16 @@ describe('a storefront session', () => {
     expect((await signedIn(['admin'], { ...page, referer: 'https://shop.test/shop/x' })).roles).not.toContain('admin');
     expect((await signedIn(['admin'], { ...page, referer: 'https://other.test/shop/x?preview=1' })).roles).not.toContain('admin');
     expect((await signedIn(['admin'], { ...page, referer: 'https://shop.test/shop/x?preview=1' }, 'POST')).roles).not.toContain('admin');
+  });
+
+  it('in a customers\' console\'s account, is the console session, bound to its workspace and never an administrator', async () => {
+    const account = { consoleAccountSessionTenant: 'ws-ana' };
+    const console = await signedIn(['admin'], { cookie: 'fc_token=TOKEN', host: 'app.shop.test', referer: 'https://app.shop.test/x?preview=1' }, 'GET', account, { tenantId: 'ws-ana' });
+    expect(console.roles).not.toContain('admin');
+    expect(console.id).toBe('7');
+    // Another workspace's session, the storefront's own cookie or a bearer token do not stand in for it.
+    expect(await signedIn(['customer'], { cookie: 'fc_token=TOKEN' }, 'GET', account, { tenantId: 'ws-other' })).toBeUndefined();
+    expect(await signedIn(['customer'], { cookie: 'userToken=TOKEN' }, 'GET', account, { tenantId: 'ws-ana' })).toBeUndefined();
+    expect(await signedIn(['customer'], { authorization: 'Bearer TOKEN' }, 'GET', account, { tenantId: 'ws-ana' })).toBeUndefined();
   });
 });

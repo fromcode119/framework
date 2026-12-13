@@ -684,6 +684,7 @@
       "singleSite": "Det websted, denne installation betjener",
       "sites": "Websteder",
       "addSite": "Tilføj et websted",
+      "notHere": "Denne konsol har ingen kontoside.",
       "profile": "Vis profil",
       "certificates": "Certifikater",
       "systemSettings": "Systemindstillinger",
