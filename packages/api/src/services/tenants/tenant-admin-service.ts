@@ -98,7 +98,9 @@ export class TenantAdminService extends TenantIdAdmin {
     if (identity.kind.isWorkspace && theme) throw new Error('A workspace has no storefront, so it takes no theme.');
     const adminEmail = CoercionUtils.toKey(input.adminEmail);
     // Checked before the row exists: a refusal after it left a half-made site that blocked its own slug.
-    if (adminEmail && !(await AccountDirectory.findByEmail(this.db, adminEmail))) {
+    // A caller that names the account already holds it (a sign-up), and a site's own account is not found
+    // by its address outside that site.
+    if (adminEmail && !ownerAccountId && !(await AccountDirectory.findByEmail(this.db, adminEmail))) {
       throw new Error(`No account with email "${adminEmail}" exists on this platform. Create the account first.`);
     }
 

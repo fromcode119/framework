@@ -3,7 +3,7 @@ import { RequestContextUtils, TenantResolverService, WorkspaceConsoleHandoff, Wo
 
 /**
  * An existing account that signed up before the site sold workspaces gets its workspace when it opens the
- * console, once, and only when it is a account that administers nothing, with a proved email.
+ * console, once, with a proved email — the site's own staff included: signing in is the same for everyone.
  */
 function controller(user: any, offered: boolean, verified = true) {
   const owed = {
@@ -34,9 +34,14 @@ describe('settleOwedWorkspace', () => {
     expect(owed.remember).toHaveBeenCalledWith('9', 'site-1', 'Meta Reviewer');
   });
 
-  it('leaves staff, unverified accounts and sites that sell none alone', async () => {
+  it("creates it for the site's own staff too, who sign in like anyone else", async () => {
+    const { c, owed } = controller({ id: 9, email: 'a@b.test', roles: ['admin'] }, true);
+    expect(await call(c)).toBe(true);
+    expect(owed.settle).toHaveBeenCalled();
+  });
+
+  it('leaves unverified accounts and sites that sell none alone', async () => {
     for (const [user, offered, verified] of [
-      [{ id: 9, email: 'a@b.test', roles: ['admin'] }, true, true],
       [{ id: 9, email: 'a@b.test', roles: ['customer'] }, true, false],
       [{ id: 9, email: 'a@b.test', roles: ['customer'] }, false, true],
     ] as const) {
