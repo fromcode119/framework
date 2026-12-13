@@ -48,7 +48,7 @@ export class SelfServeWorkspaceService {
     );
     // Who sold it and to whom: what lets the selling site set this workspace's plan later. The owner is the
     // account the membership went to — the person's console account when the address has one.
-    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId)).write(this.db, created.tenant.id);
+    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId).write(this.db, created.tenant.id);
     // Where the person opens it: the site's one console for its customers when it has one.
     const seller = await this.registry.get(input.siteId);
     return { slug, host: seller?.customerConsoleHosts()[0] || host };

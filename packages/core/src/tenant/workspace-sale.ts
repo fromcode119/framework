@@ -17,18 +17,24 @@ export class WorkspaceSale {
   /** The most the selling site's plan details may take, as JSON. */
   static readonly DETAILS_MAX = 16384;
 
-  constructor(readonly sellerSiteId: string, readonly ownerUserId: string) {}
+  /**
+   * `ownerUserId` is the account that holds the workspace (its membership); `buyerUserId` is the selling
+   * site's own account that bought it, the one that site's plans and payments are kept under. They are one
+   * account unless the buyer's address also has a console account, which then holds the workspace.
+   */
+  constructor(readonly sellerSiteId: string, readonly ownerUserId: string, readonly buyerUserId: string = ownerUserId) {}
 
   /** The sale recorded for this workspace, or null for one nobody sold (made by hand, or a site). */
   static async read(db: any, workspaceId: string): Promise<WorkspaceSale | null> {
     const value = await WorkspaceSale.readJson(db, workspaceId, WorkspaceSale.SALE_KEY);
     const seller = CoercionUtils.toString(value?.sellerSiteId).trim();
     const owner = CoercionUtils.toString(value?.ownerUserId).trim();
-    return seller && owner ? new WorkspaceSale(seller, owner) : null;
+    const buyer = CoercionUtils.toString(value?.buyerUserId).trim();
+    return seller && owner ? new WorkspaceSale(seller, owner, buyer || owner) : null;
   }
 
   async write(db: any, workspaceId: string): Promise<void> {
-    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId });
+    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId, buyerUserId: this.buyerUserId });
   }
 
   /** The plan granted to this workspace, or null when its seller has granted none. */

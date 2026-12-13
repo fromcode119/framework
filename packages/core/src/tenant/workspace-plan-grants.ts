@@ -16,12 +16,18 @@ export class WorkspacePlanGrants {
 
   constructor(private readonly db: any) {}
 
-  /** Sets (or, with null, takes back) the plan on every workspace this site sold this account. Returns how many. */
+  /**
+   * Sets (or, with null, takes back) the plan on every workspace this site sold this account — the site's own
+   * account that bought it — while its owner still holds it. Returns how many.
+   */
   async grant(sellerSiteId: string, userId: string, grant: IWorkspacePlanGrant | null): Promise<number> {
     const seller = CoercionUtils.toString(sellerSiteId).trim();
-    const owner = CoercionUtils.toString(userId).trim();
-    if (!seller || !owner) return 0;
-    const workspaces = await this.soldTo(seller, owner);
+    const buyer = CoercionUtils.toString(userId).trim();
+    if (!seller || !buyer) return 0;
+    const workspaces: string[] = [];
+    for (const [workspaceId, sale] of await this.salesBy(seller)) {
+      if (sale.buyerUserId === buyer && (await this.soldTo(seller, sale.ownerUserId)).includes(workspaceId)) workspaces.push(workspaceId);
+    }
     for (const workspaceId of workspaces) await WorkspaceSale.writePlan(this.db, workspaceId, WorkspacePlanGrants.clean(grant));
     return workspaces.length;
   }
@@ -54,22 +60,26 @@ export class WorkspacePlanGrants {
   }
 
   /**
-   * The accounts this site sold a workspace to, each once — so a site whose plans change can hand every
-   * owner their plan again. Read from the sale rows the platform wrote; nothing another site sold.
+   * The site's own accounts that bought a workspace here, each once — so a site whose plans change can hand
+   * every buyer their plan again. Read from the sale rows the platform wrote; nothing another site sold.
    */
   async owners(sellerSiteId: string): Promise<string[]> {
     const seller = CoercionUtils.toString(sellerSiteId).trim();
     if (!seller) return [];
-    // Each sale is read in its workspace's own scope, the same way `grant` reads it.
+    return [...new Set([...(await this.salesBy(seller)).values()].map((sale) => sale.buyerUserId))];
+  }
+
+  /** Every sale this site made, by workspace. Each is read in its workspace's own scope. */
+  private async salesBy(seller: string): Promise<Map<string, WorkspaceSale>> {
     const tenants = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANTS, {}));
-    const owners = new Set<string>();
+    const sales = new Map<string, WorkspaceSale>();
     for (const tenant of tenants ?? []) {
       const id = CoercionUtils.toString(tenant?.id).trim();
       if (!id || id === seller) continue;
       const sale = await WorkspaceSale.read(this.db, id);
-      if (sale?.sellerSiteId === seller) owners.add(sale.ownerUserId);
+      if (sale?.sellerSiteId === seller) sales.set(id, sale);
     }
-    return [...owners];
+    return sales;
   }
 
   private static clean(grant: IWorkspacePlanGrant | null): IWorkspacePlanGrant | null {
