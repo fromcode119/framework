@@ -6,11 +6,12 @@ export class AccountIsolationSql {
   static statements(): string[] {
     const mine = 'account_scope = (SELECT fc_account_scope())';
     const platformAdmin = "account_scope = 'console' AND is_platform_admin";
-    // A member of this site, whatever scope the account was made in: a console account working here, and
-    // the person a site sold a workspace to, whose account belongs to the site that sold it.
+    // A member of this site who is either a console account working here, or the person this WORKSPACE
+    // was sold to — whose account belongs to the site that sold it, and to no other site.
     const memberHere = 'EXISTS (SELECT 1 FROM _system_tenant_memberships m '
       + 'WHERE m.user_id = users.id::text AND m.tenant_id = (SELECT fc_bound_tenant()))';
-    const predicate = `(SELECT fc_unbound()) OR ${mine} OR (${platformAdmin}) OR ${memberHere}`;
+    const fromHereOrSeller = "(account_scope = 'console' OR account_scope = (SELECT fc_workspace_seller_scope()))";
+    const predicate = `(SELECT fc_unbound()) OR ${mine} OR (${platformAdmin}) OR (${fromHereOrSeller} AND ${memberHere})`;
     return [
       // The old platform-wide rules, whatever name they were made under: a constraint or a bare index.
       `DO $$ DECLARE r record; BEGIN
@@ -30,6 +31,13 @@ export class AccountIsolationSql {
       `CREATE OR REPLACE FUNCTION fc_account_scope() RETURNS text LANGUAGE sql STABLE AS $f$
          SELECT CASE WHEN coalesce(t.circle_id, '') <> '' THEN 'circle:' || t.circle_id ELSE 'site:' || t.id END
          FROM _system_tenants t WHERE t.id = fc_bound_tenant()
+       $f$`,
+      // The account scope of the site that sold the bound workspace (`workspace_sale`), or NULL.
+      `CREATE OR REPLACE FUNCTION fc_workspace_seller_scope() RETURNS text LANGUAGE sql STABLE AS $f$
+         SELECT CASE WHEN coalesce(t.circle_id, '') <> '' THEN 'circle:' || t.circle_id ELSE 'site:' || t.id END
+         FROM _system_tenants t
+         WHERE t.id = (SELECT s.value::jsonb ->> 'sellerSiteId' FROM _system_meta s
+                       WHERE s.key = 'workspace_sale' AND s.tenant_id = fc_bound_tenant() LIMIT 1)
        $f$`,
       "ALTER TABLE users ALTER COLUMN account_scope SET DEFAULT coalesce(fc_account_scope(), 'console')",
       'ALTER TABLE users ENABLE ROW LEVEL SECURITY',
