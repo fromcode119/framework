@@ -54,11 +54,11 @@ describe('settleOwedWorkspace', () => {
 
 describe('workspaceConsole', () => {
   const site = (consoleHost: string) => ({ customerConsoleHosts: () => (consoleHost ? [consoleHost] : []), primaryHost: 'shop.example.test' });
-  function answer(consoleHost: string, soldWorkspace: string, accounts: any[] = []) {
+  function answer(consoleHost: string, soldWorkspace: string, accounts: any[] = [], proven = true) {
     const c: any = Object.create(AuthControllerConsoleHandoff.prototype);
     c.getRequestHostAndProto = () => ({ host: 'shop.example.test:443', proto: 'https' });
     c.settleOwedWorkspace = async () => false;
-    c.requiresEmailVerification = async () => false;
+    c.isEmailProven = async () => proven;
     c.db = {
       withPlatformAdmin: (fn: () => unknown) => fn(),
       findOne: async (_table: string, where: any) => accounts.find((a) => (where.id !== undefined ? a.id === where.id : a.email === where.email && a.account_scope === where.account_scope)) ?? null,
@@ -93,6 +93,16 @@ describe('workspaceConsole', () => {
     const run = answer('app.example.test', 'ws-1', accounts);
     expect((await run.run()).url).toMatch(/workspace-console\/enter\?token=k$/);
     expect(run.issued()).toBe('2');
+  });
+
+  it('never opens the console account for a site account whose address the person did not prove', async () => {
+    const accounts = [
+      { id: 9, email: 'p@x.test', accountScope: 'site:site-1', account_scope: 'site:site-1' },
+      { id: 2, email: 'p@x.test', accountScope: 'console', account_scope: 'console' },
+    ];
+    const run = answer('app.example.test', 'ws-1', accounts, false);
+    expect((await run.run()).url).toBe('');
+    expect(run.issued()).toBeUndefined();
   });
 
   it('names no console on a site without one', async () => {

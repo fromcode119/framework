@@ -58,11 +58,13 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
   }
 
   /**
-   * The account the console opens for the person signed in with this site account: the one holding the
-   * person's roles (AccountDirectory.roleHolderOf), once the site account's address is proved.
+   * The account the console opens for the person signed in with this site account: the console account
+   * with the same address, which holds the person's roles — but only once the person proved that address
+   * themselves (emailed link or a sign-in provider). An address merely typed in, or confirmed by a site's
+   * operator, never opens another account.
    */
   private async consoleAccountOf(userId: string): Promise<string> {
-    return (await this.requiresEmailVerification(Number(userId))) ? userId : AccountDirectory.roleHolderOf(this.db, userId);
+    return (await this.isEmailProven(Number(userId))) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
   }
 
   protected override openOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {

@@ -52,6 +52,25 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
     await this.upsertMeta(this.getEmailVerifiedKey(userId), verified ? 'true' : 'false');
   }
 
+  /**
+   * Whether the PERSON proved this account's address themselves — through the emailed link or a sign-in
+   * provider that vouched for it. Unlike {@link isEmailVerified}, an account nothing was asked of and an
+   * address an operator confirmed by hand do not count: this is what lets one account speak for the
+   * other account with the same address.
+   */
+  protected async isEmailProven(userId: number): Promise<boolean> {
+    const row = await this.readMetaRow(this.getEmailProvenKey(userId));
+    return String(row?.value || '').trim().toLowerCase() === 'true';
+  }
+
+  protected async setEmailProven(userId: number): Promise<void> {
+    await this.upsertMeta(this.getEmailProvenKey(userId), 'true');
+  }
+
+  protected getEmailProvenKey(userId: number) {
+    return `user:${userId}:email_proven`;
+  }
+
   protected async isEmailVerified(userId: number): Promise<boolean> {
     const row = await this.readMetaRow(this.getEmailVerifiedKey(userId));
     if (!row) return true;
@@ -129,6 +148,7 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
     }
 
     await this.setEmailVerified(userId, true);
+    await this.setEmailProven(userId);
     await this.deleteMeta(tokenKey);
     await this.deleteMeta(this.getEmailVerifyTokenHashKey(userId));
     await this.deleteMeta(this.getEmailVerifyTokenExpiresKey(userId));
