@@ -38,13 +38,13 @@ export class WorkspaceSaleBuyerMigration extends BaseMigration {
   private async provenSiteAccount(db: IDatabaseManager, ownerId: string, seller: Record<string, unknown>): Promise<string> {
     const owner: any = await db.withPlatformAdmin(() => db.findOne(SystemConstants.TABLE.USERS, { id: Number(ownerId) }));
     const email = String(owner?.email ?? '').trim().toLowerCase();
-    if (!email || owner?.accountScope !== AccountScope.CONSOLE) return '';
-    const circle = String(seller.circleId ?? seller.circle_id ?? '').trim();
-    const scope = circle ? `circle:${circle}` : `site:${String(seller.id)}`;
+    // A migration reads rows as stored, column names included.
+    if (!email || owner?.account_scope !== AccountScope.CONSOLE) return '';
+    const scope = AccountScope.forSite(String(seller.id), String(seller.circle_id ?? '').trim());
     const account: any = await db.withPlatformAdmin(() => db.findOne(SystemConstants.TABLE.USERS, { email: owner.email, account_scope: scope }));
     if (!account) return '';
     const proofs: any[] = await db.withPlatformAdmin(() => db.find(SystemConstants.TABLE.META, { where: { key: `user:${account.id}:email_proven` } }));
-    const proven = (Array.isArray(proofs) ? proofs : []).some((row) => [null, undefined, String(seller.id)].includes(row?.tenant_id ?? row?.tenantId ?? null)
+    const proven = (Array.isArray(proofs) ? proofs : []).some((row) => [null, String(seller.id)].includes(row?.tenant_id ?? null)
       && String(row?.value ?? '').trim().toLowerCase() === email);
     return proven ? String(account.id) : '';
   }

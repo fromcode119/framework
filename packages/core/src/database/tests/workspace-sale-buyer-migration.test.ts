@@ -21,7 +21,7 @@ function fakeDb(users: any[], proofs: Array<{ key: string; value: string; tenant
     },
     findOne: async (table: string, where: any) => {
       if (table === SystemConstants.TABLE.USERS) {
-        return users.find((user) => Object.entries(where).every(([key, value]) => (key === 'account_scope' ? user.accountScope : user[key]) === value)) ?? null;
+        return users.find((user) => Object.entries(where).every(([key, value]) => user[key] === value)) ?? null;
       }
       return meta.has(`${scope}/${where.key}`) ? { key: where.key, value: meta.get(`${scope}/${where.key}`) } : null;
     },
@@ -34,10 +34,10 @@ function fakeDb(users: any[], proofs: Array<{ key: string; value: string; tenant
 describe('WorkspaceSaleBuyerMigration', () => {
   it('names the proven site account as buyer, and leaves a sale whose site account never proved the address', async () => {
     const db = fakeDb([
-      { id: 2, email: 'kim@example.com', accountScope: 'console' },
-      { id: 763, email: 'kim@example.com', accountScope: 'site:seller' },
-      { id: 3, email: 'eve@example.com', accountScope: 'console' },
-      { id: 800, email: 'eve@example.com', accountScope: 'site:seller' },
+      { id: 2, email: 'kim@example.com', account_scope: 'console' },
+      { id: 763, email: 'kim@example.com', account_scope: 'site:seller' },
+      { id: 3, email: 'eve@example.com', account_scope: 'console' },
+      { id: 800, email: 'eve@example.com', account_scope: 'site:seller' },
     ], [
       { key: 'user:763:email_proven', value: 'kim@example.com', tenant_id: null },
       { key: 'user:800:email_proven', value: 'other@example.com', tenant_id: null },
