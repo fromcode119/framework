@@ -76,24 +76,27 @@ export class AccountAuthGate extends PluginComponent {
   }
 
   /**
-   * On a site that sold this person a workspace, the front page of the account is that workspace's console
-   * (it lives on its own address, so the server hands over a one-time key). Everything else about the
-   * account (subscription, profile, security) stays where it is, and so does the account itself when the
-   * site sold no workspace or the hand-over fails.
+   * The account lives in the console on a site that has a customers' console: none of these pages exist
+   * there, and every one of them sends the person on, into the workspace the site sold them (the server
+   * hands over a one-time key) or, with none, to the console's own address. On any other site only the
+   * account's front page opens a sold workspace's console, and the rest of the account stays here.
+   * Asking is best effort: whatever goes wrong, the person keeps the account page they came for.
    */
   private async openedWorkspace(): Promise<boolean> {
-    if (!Platform.isBrowser || !AccountAuthGate.isFrontPage(window.location.pathname)) return false;
-    // Asking is best effort: whatever goes wrong, the person keeps the account page they came for.
-    const url = await (async () => {
+    if (!Platform.isBrowser) return false;
+    const answer = await (async () => {
       try {
         const data: any = await new SdkClient(this.api).getSystemAuth().workspaceConsole({ silent: true, noDedupe: true });
-        return String(data?.url || '');
+        return { url: String(data?.url || ''), console: String(data?.console || '') };
       } catch {
-        return '';
+        return { url: '', console: '' };
       }
     })();
-    if (!url || !this.mounted) return false;
-    window.location.assign(url);
+    const target = answer.console
+      ? answer.url || answer.console
+      : (AccountAuthGate.isFrontPage(window.location.pathname) ? answer.url : '');
+    if (!target || !this.mounted) return false;
+    window.location.assign(target);
     return true;
   }
 

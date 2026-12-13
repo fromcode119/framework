@@ -71,7 +71,8 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
    */
   private async openWorkspaceOrContinue(): Promise<void> {
     if (!this.requestedNext || this.requestedNext === RouteConstants.SEGMENTS.ACCOUNT) {
-      const url = await this.systemAuth.workspaceConsole({ silent: true, noDedupe: true }).then((data: any) => String(data?.url || ''), () => '');
+      // With no workspace to open, a site whose account lives in its customers' console still goes there.
+      const url = await this.systemAuth.workspaceConsole({ silent: true, noDedupe: true }).then((data: any) => String(data?.url || data?.console || ''), () => '');
       if (url && Platform.isBrowser) {
         window.location.assign(url);
         return;
