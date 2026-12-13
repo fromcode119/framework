@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
+import { AccountDirectory, AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
@@ -39,9 +39,12 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
     const consoleHost = CoercionUtils.toString(seller?.customerConsoleHosts()[0]).trim().toLowerCase();
     const consoleAddress = consoleHost ? SelfServeWorkspaceService.address(consoleHost, this.getRequestHostAndProto(req)) : '';
-    let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+    // The workspace belongs to the PERSON: a site account whose address also has a console account owns
+    // it through that console account (the one that holds roles), so that is whom the console opens for.
+    const person = await this.consoleAccountOf(userId);
+    let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
-      [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+      [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
     }
     if (!workspaceId) return res.json({ url: '', console: consoleAddress });
     // The site's customers' console when it has one (one address for all its customers), else the
@@ -49,9 +52,20 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
     const host = consoleHost || CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
     if (!host) return res.json({ url: '', console: consoleAddress });
-    const token = await new WorkspaceConsoleHandoff(this.db).issue(userId, workspaceId, site);
+    const token = await new WorkspaceConsoleHandoff(this.db).issue(person, workspaceId, site);
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
     return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}`, console: consoleAddress });
+  }
+
+  /**
+   * The account the console opens for the person signed in with this site account: the console account
+   * with the same address, which holds the person's roles — but only once the person proved that address
+   * themselves (emailed link or a sign-in provider). An address merely typed in, or confirmed by a site's
+   * operator, never opens another account.
+   */
+  private async consoleAccountOf(userId: string): Promise<string> {
+    const user: any = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) }));
+    return user && (await this.isEmailProven(user.id, user.email)) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
   }
 
   protected override openOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {
@@ -73,7 +87,8 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     if (await this.requiresEmailVerification(user.id)) return false;
     if (await this.isAnonymousAccount(user.id) || !this.isValidEmail(this.normalizeEmail(user.email))) return false;
     // Once per account and site: a workspace that was sold and later left is not sold again.
-    if ((await new WorkspacePlanGrants(this.db).owners(site)).includes(userId)) return false;
+    const owners = await new WorkspacePlanGrants(this.db).owners(site);
+    if (owners.includes(userId) || owners.includes(await AccountDirectory.roleHolderOf(this.db, userId))) return false;
     const name = [user.firstName, user.lastName].map((part) => CoercionUtils.toString(part).trim()).filter(Boolean).join(' ') || CoercionUtils.toString(user.email).split('@')[0];
     // A row already owed (or being created by another request) is settled, never overwritten.
     if (!(await PendingSignupWorkspace.metaStore(this.db).get(PendingSignupWorkspace.key(userId)))) await owed.remember(userId, site, name);
@@ -99,7 +114,9 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     // whoever followed it in to somebody else's console. Our pages send their origin as the Referer.
     if (!(await this.cameFromSite(req, key.sellerSiteId))) return res.redirect(302, login);
 
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(key.userId) });
+    // The key names the account itself, and that may be the person's console account, which this site's
+    // view of accounts does not show.
+    const user = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(key.userId) }));
     if (!user || (await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return res.redirect(302, login);
     // The same gates as a password sign-in: the key stands in for none of them, so such an account
     // signs in here and is taken through the step it owes (second factor, new password, confirmed email).
