@@ -79,7 +79,7 @@ describe('workspaceConsole', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('names the customers\' console with or without a workspace to open', async () => {
-    expect(await answer('app.example.test', '').run()).toEqual({ url: '', console: 'https://app.example.test/' });
+    expect(await answer('app.example.test', '').run()).toEqual({ url: '', console: 'https://app.example.test/', prove: false });
     const sold = await answer('app.example.test', 'ws-1').run();
     expect(sold.console).toBe('https://app.example.test/');
     expect(sold.url).toMatch(/^https:\/\/app\.example\.test\/.*workspace-console\/enter\?token=k$/);
@@ -101,12 +101,15 @@ describe('workspaceConsole', () => {
       { id: 2, email: 'p@x.test', accountScope: 'console', account_scope: 'console' },
     ];
     const run = answer('app.example.test', 'ws-1', accounts, false);
-    expect((await run.run()).url).toBe('');
+    const result = await run.run();
+    expect(result.url).toBe('');
+    // Asked to sign in again, which proves the address, instead of being left at the console's sign-in.
+    expect(result.prove).toBe(true);
     expect(run.issued()).toBeUndefined();
   });
 
   it('names no console on a site without one', async () => {
-    expect(await answer('', '').run()).toEqual({ url: '', console: '' });
+    expect(await answer('', '').run()).toEqual({ url: '', console: '', prove: false });
     const sold = await answer('', 'ws-1').run();
     expect(sold.console).toBe('');
     expect(sold.url).toMatch(/^https:\/\/ws\.example\.test\//);

@@ -46,7 +46,10 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
       [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
     }
-    if (!workspaceId) return res.json({ url: '', console: consoleAddress });
+    // The person's workspace is held by the console account with this address, which this sign-in may not
+    // open until the address is proved: the site asks for its sign-in again (a provider or the emailed
+    // link proves it) instead of leaving the person at a console sign-in they have no password for.
+    if (!workspaceId) return res.json({ url: '', console: consoleAddress, prove: person === userId && (await this.heldByConsoleAccount(site, userId)) });
     // The site's customers' console when it has one (one address for all its customers), else the
     // workspace's own host.
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
@@ -66,6 +69,12 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
   private async consoleAccountOf(userId: string): Promise<string> {
     const user: any = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) }));
     return user && (await this.isEmailProven(user.id, user.email)) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
+  }
+
+  /** Whether the console account with this account's address holds a workspace this site sold. */
+  private async heldByConsoleAccount(site: string, userId: string): Promise<boolean> {
+    const holder = await AccountDirectory.roleHolderOf(this.db, userId);
+    return holder !== userId && (await new WorkspacePlanGrants(this.db).soldTo(site, holder)).length > 0;
   }
 
   protected override openOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {
