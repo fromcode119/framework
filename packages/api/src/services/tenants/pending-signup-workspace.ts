@@ -48,6 +48,11 @@ export class PendingSignupWorkspace {
     return this.workspaces.offerFor(siteId);
   }
 
+  /** Owes a new account the workspace this site's sign-up offers, under `name`; nothing without a name or an offer. */
+  async oweOnSignUp(userId: number | string, siteId: string, name: string): Promise<void> {
+    if (name && (await this.offerFor(siteId)).enabled) await this.remember(userId, siteId, name);
+  }
+
   async remember(userId: number | string, siteId: string, name: string): Promise<void> {
     await this.store.put(PendingSignupWorkspace.key(userId), JSON.stringify({ siteId, name }));
   }
