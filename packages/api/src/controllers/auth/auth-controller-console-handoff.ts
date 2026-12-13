@@ -13,7 +13,8 @@ import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-work
  *
  * `POST /auth/workspace-console` (signed in, on the selling site) answers the address to open: the
  * workspace's own host with a one-minute, single-use key, or `''` when this site sold this account no
- * workspace. `GET /auth/workspace-console/enter?token=…` (on the workspace's host) spends the key, signs
+ * workspace; and `console`, the site's customers' console, when it has one.
+ * `GET /auth/workspace-console/enter?token=…` (on the workspace's host) spends the key, signs
  * the account in there and opens the console. Every refusal lands on that host's sign-in page, so the
  * worst case is the second sign-in the person used to need anyway.
  *
@@ -30,21 +31,25 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const userId = CoercionUtils.toString((req as any).user?.id).trim();
     // Only a person signed in in the browser: an API key must not turn into a console session.
     if ((req as any).user?.isApiKey) return res.status(403).json({ error: 'Forbidden' });
-    if (!site || !userId) return res.json({ url: '' });
+    if (!site || !userId) return res.json({ url: '', console: '' });
+    // A site with a customers' console keeps its whole account there: `console` is that address, so the
+    // site's own account pages can send everyone to it, with a workspace to open or without.
+    const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
+    const consoleHost = CoercionUtils.toString(seller?.customerConsoleHosts()[0]).trim().toLowerCase();
+    const consoleAddress = consoleHost ? SelfServeWorkspaceService.address(consoleHost, this.getRequestHostAndProto(req)) : '';
     let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
       [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
     }
-    if (!workspaceId) return res.json({ url: '' });
+    if (!workspaceId) return res.json({ url: '', console: consoleAddress });
     // The site's customers' console when it has one (one address for all its customers), else the
     // workspace's own host.
-    const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
-    const host = CoercionUtils.toString(seller?.customerConsoleHosts()[0] || workspace?.primaryHost).trim().toLowerCase();
-    if (!host) return res.json({ url: '' });
+    const host = consoleHost || CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
+    if (!host) return res.json({ url: '', console: consoleAddress });
     const token = await new WorkspaceConsoleHandoff(this.db).issue(userId, workspaceId, site);
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
-    return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}` });
+    return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}`, console: consoleAddress });
   }
 
   /**
