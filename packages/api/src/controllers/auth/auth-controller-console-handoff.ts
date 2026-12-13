@@ -64,7 +64,8 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
    * operator, never opens another account.
    */
   private async consoleAccountOf(userId: string): Promise<string> {
-    return (await this.isEmailProven(Number(userId))) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
+    const user: any = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) }));
+    return user && (await this.isEmailProven(user.id, user.email)) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
   }
 
   protected override openOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {

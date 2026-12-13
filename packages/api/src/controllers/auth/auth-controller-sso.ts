@@ -275,7 +275,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
       return SsoSignInError.REGISTRATION_CLOSED;
     }
     await this.setEmailVerified(user.id, true);
-    await this.setEmailProven(user.id);
+    await this.setEmailProven(user.id, identity.email);
     await this.joinStorefrontSite(req, user.id);
     return user;
   }
