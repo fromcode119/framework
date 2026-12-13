@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.805] - 2026-12-13
+
+### Fixed
+
+- **auth**: signing in to a customers' console always lands inside it ([#2030](https://github.com/fromcode119/framework/pull/2030))
+
 ## [0.2.804] - 2026-12-13
 
 ### Added
