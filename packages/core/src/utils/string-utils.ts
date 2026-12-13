@@ -62,6 +62,12 @@ export class StringUtils {
     if (!value || typeof value !== 'object') {
       return value;
     }
+    // Only a plain object has keys to rename. A Date, a Buffer or a class instance is a value: walking its
+    // own keys turned a database date into an empty object.
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) {
+      return value;
+    }
 
     const source = value as Record<string, unknown>;
     const output: Record<string, unknown> = {};
