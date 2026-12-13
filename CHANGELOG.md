@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.800] - 2026-12-13
+
+### Fixed
+
+- **dev**: mount document-plan into the api container ([#2019](https://github.com/fromcode119/framework/pull/2019))
+
+### Performance
+
+- **storefront**: stop a site's program guest once no page needs it ([#2021](https://github.com/fromcode119/framework/pull/2021))
+
 ## [0.2.799] - 2026-12-12
 
 ### Added
