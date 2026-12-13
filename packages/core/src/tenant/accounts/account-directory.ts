@@ -26,6 +26,18 @@ export class AccountDirectory {
     return db.findOne(SystemConstants.TABLE.USERS, { email, account_scope: AccountScope.forSite(site.id, site.circleId) });
   }
 
+  /**
+   * The account that holds roles for the person behind this one: its console account when the address
+   * has one (one address is one person, and a role is always given to the console account), else itself.
+   */
+  static async roleHolderOf(db: any, userId: string): Promise<string> {
+    const id = String(userId ?? '').trim();
+    const user = id ? await db.withPlatformAdmin(() => db.findOne(SystemConstants.TABLE.USERS, { id: Number(id) })) : null;
+    if (!user || user.accountScope === AccountScope.CONSOLE) return id;
+    const holder = await db.withPlatformAdmin(() => db.findOne(SystemConstants.TABLE.USERS, { email: user.email, account_scope: AccountScope.CONSOLE }));
+    return holder ? String(holder.id) : id;
+  }
+
   static where(match: Record<string, unknown>): Record<string, unknown> {
     const insideSite = TenantMode.isEnabled() && String(RequestContextUtils.getTenantId() ?? '').trim();
     return !TenantMode.isEnabled() || insideSite ? match : { ...match, account_scope: AccountScope.CONSOLE };

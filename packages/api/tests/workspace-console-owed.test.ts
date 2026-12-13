@@ -54,16 +54,23 @@ describe('settleOwedWorkspace', () => {
 
 describe('workspaceConsole', () => {
   const site = (consoleHost: string) => ({ customerConsoleHosts: () => (consoleHost ? [consoleHost] : []), primaryHost: 'shop.example.test' });
-  function answer(consoleHost: string, soldWorkspace: string) {
+  function answer(consoleHost: string, soldWorkspace: string, accounts: any[] = []) {
     const c: any = Object.create(AuthControllerConsoleHandoff.prototype);
     c.getRequestHostAndProto = () => ({ host: 'shop.example.test:443', proto: 'https' });
     c.settleOwedWorkspace = async () => false;
-    c.db = { withPlatformAdmin: (fn: () => unknown) => fn() };
+    c.requiresEmailVerification = async () => false;
+    c.db = {
+      withPlatformAdmin: (fn: () => unknown) => fn(),
+      findOne: async (_table: string, where: any) => accounts.find((a) => (where.id !== undefined ? a.id === where.id : a.email === where.email && a.account_scope === where.account_scope)) ?? null,
+    };
     const json = vi.fn();
-    return { c, json, run: async () => {
+    // The workspace's member: the console account with the site account's address when there is one.
+    const owner = String(accounts.find((a) => a.account_scope === 'console')?.id ?? '9');
+    let issue: any;
+    return { c, json, issued: () => issue.mock.calls[0]?.[0], run: async () => {
       vi.spyOn(TenantResolverService.prototype, 'resolveById').mockImplementation(async (id: string) => (id === 'site-1' ? site(consoleHost) : { primaryHost: 'ws.example.test', customerConsoleHosts: () => [] }) as any);
-      vi.spyOn(WorkspacePlanGrants.prototype, 'soldTo').mockResolvedValue(soldWorkspace ? [soldWorkspace] : []);
-      vi.spyOn(WorkspaceConsoleHandoff.prototype, 'issue').mockResolvedValue('k');
+      vi.spyOn(WorkspacePlanGrants.prototype, 'soldTo').mockImplementation(async (_site: string, person: string) => (soldWorkspace && person === owner ? [soldWorkspace] : []));
+      issue = vi.spyOn(WorkspaceConsoleHandoff.prototype, 'issue').mockResolvedValue('k');
       vi.spyOn(RequestContextUtils, 'getTenantId').mockReturnValue('site-1' as any);
       await c.workspaceConsole({ user: { id: '9' } }, { setHeader: () => undefined, json, status: () => ({ json }) });
       return json.mock.calls[0][0];
@@ -76,6 +83,16 @@ describe('workspaceConsole', () => {
     const sold = await answer('app.example.test', 'ws-1').run();
     expect(sold.console).toBe('https://app.example.test/');
     expect(sold.url).toMatch(/^https:\/\/app\.example\.test\/.*workspace-console\/enter\?token=k$/);
+  });
+
+  it("opens the workspace of the person's console account, signed in on the site with its site account", async () => {
+    const accounts = [
+      { id: 9, email: 'p@x.test', accountScope: 'site:site-1', account_scope: 'site:site-1' },
+      { id: 2, email: 'p@x.test', accountScope: 'console', account_scope: 'console' },
+    ];
+    const run = answer('app.example.test', 'ws-1', accounts);
+    expect((await run.run()).url).toMatch(/workspace-console\/enter\?token=k$/);
+    expect(run.issued()).toBe('2');
   });
 
   it('names no console on a site without one', async () => {
