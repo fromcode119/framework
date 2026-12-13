@@ -684,6 +684,7 @@
       "singleSite": "Le site servi par ce déploiement",
       "sites": "Sites",
       "addSite": "Ajouter un site",
+      "notHere": "Cette console n’a pas de page de compte.",
       "profile": "Voir le profil",
       "certificates": "Certificats",
       "systemSettings": "Paramètres système",

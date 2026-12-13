@@ -684,6 +684,7 @@
       "singleSite": "Bu kurulumun hizmet verdiği site",
       "sites": "Siteler",
       "addSite": "Site ekle",
+      "notHere": "Bu konsolun hesap sayfası yok.",
       "profile": "Profili görüntüle",
       "certificates": "Sertifikalar",
       "systemSettings": "Sistem ayarları",

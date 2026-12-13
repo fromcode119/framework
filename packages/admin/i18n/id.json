@@ -684,6 +684,7 @@
       "singleSite": "Situs yang dilayani deployment ini",
       "sites": "Situs",
       "addSite": "Tambah situs",
+      "notHere": "Konsol ini tidak memiliki halaman akun.",
       "profile": "Lihat profil",
       "certificates": "Sertifikat",
       "systemSettings": "Pengaturan sistem",

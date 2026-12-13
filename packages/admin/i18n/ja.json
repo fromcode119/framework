@@ -684,6 +684,7 @@
       "singleSite": "このデプロイが提供するサイト",
       "sites": "サイト",
       "addSite": "サイトを追加",
+      "notHere": "このコンソールにはアカウントページがありません。",
       "profile": "プロフィールを表示",
       "certificates": "証明書",
       "systemSettings": "システム設定",

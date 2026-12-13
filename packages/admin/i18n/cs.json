@@ -684,6 +684,7 @@
       "singleSite": "Web, který toto nasazení obsluhuje",
       "sites": "Weby",
       "addSite": "Přidat web",
+      "notHere": "Tato konzole nemá stránku účtu.",
       "profile": "Zobrazit profil",
       "certificates": "Certifikáty",
       "systemSettings": "Nastavení systému",

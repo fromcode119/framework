@@ -2,7 +2,7 @@ import { IAccountAuthGateState } from '@react/account/interfaces/account-auth-ga
 import { AuthGateState } from '@react/account/enums/auth-gate-state.enum';
 import { ReactNode } from 'react';
 import { Platform, prop, state } from '@fromcode119/react-class-components';
-import { RouteConstants, SdkClient } from '@fromcode119/core/client';
+import { AccountRouteUtils, RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountTranslations } from '@react/account/account-translations';
@@ -92,8 +92,10 @@ export class AccountAuthGate extends PluginComponent {
         return { url: '', console: '' };
       }
     })();
+    // The console holds the account too: a section other than the front page opens there, as itself.
+    const section = AccountAuthGate.isFrontPage(window.location.pathname) ? '' : AccountRouteUtils.currentSection();
     const target = answer.console
-      ? answer.url || answer.console
+      ? (answer.url ? `${answer.url}${section ? `&section=${encodeURIComponent(section)}` : ''}` : answer.console)
       : (AccountAuthGate.isFrontPage(window.location.pathname) ? answer.url : '');
     if (!target || !this.mounted) return false;
     window.location.assign(target);

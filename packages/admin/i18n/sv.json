@@ -684,6 +684,7 @@
       "singleSite": "Webbplatsen som den här driftsättningen betjänar",
       "sites": "Webbplatser",
       "addSite": "Lägg till webbplats",
+      "notHere": "Den här konsolen har ingen kontosida.",
       "profile": "Visa profil",
       "certificates": "Certifikat",
       "systemSettings": "Systeminställningar",

@@ -16,6 +16,16 @@ export class ApiScopeClient {
     private readonly basePath: string,
   ) {}
 
+  /**
+   * The same client — same class, same scope, same methods — sending its requests through another
+   * requester. For a surface that shows one site's pages inside another app (a customers' console
+   * holding the person's account with its site): the client a plugin registered speaks for the app
+   * it was loaded in, and this one speaks for the site instead.
+   */
+  withRequester(requester: ApiScopeClient['requester']): this {
+    return Object.assign(Object.create(Object.getPrototypeOf(this)), this, { requester });
+  }
+
   get(path = '', options?: any): Promise<any> {
     return this.requester.get(this.buildPath(path), options);
   }

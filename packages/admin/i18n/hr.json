@@ -684,6 +684,7 @@
       "singleSite": "Mjesto koje ova instalacija poslužuje",
       "sites": "Mjesta",
       "addSite": "Dodaj mjesto",
+      "notHere": "Ova konzola nema stranicu računa.",
       "profile": "Prikaži profil",
       "certificates": "Certifikati",
       "systemSettings": "Postavke sustava",

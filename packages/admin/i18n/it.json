@@ -684,6 +684,7 @@
       "singleSite": "Il sito servito da questa installazione",
       "sites": "Siti",
       "addSite": "Aggiungi un sito",
+      "notHere": "Questa console non ha una pagina account.",
       "profile": "Visualizza profilo",
       "certificates": "Certificati",
       "systemSettings": "Impostazioni di sistema",

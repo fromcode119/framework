@@ -1,0 +1,19 @@
+/*
+ * The site's account panels inside a customers' console. They are drawn with the framework's account
+ * classes (`fc-acct-*`); here those take the console's own tokens, so the panels read as part of the
+ * console — its accent, text, borders and surfaces, light and dark alike.
+ */
+.fc-console-account.fc-acct-tokens {
+  --fc-acct-accent: var(--fc-brand);
+  --fc-acct-fg: var(--fc-text);
+  --fc-acct-muted: var(--fc-text-muted);
+  --fc-acct-border: var(--fc-border);
+  --fc-acct-bg: var(--fc-surface);
+  --fc-acct-bg-soft: var(--fc-surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-stack-gap);
+  color: var(--fc-text);
+}
+
+.fc-console-account-none { color: var(--fc-text-muted); }

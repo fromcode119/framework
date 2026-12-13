@@ -5,9 +5,12 @@
 export class AccountIsolationSql {
   static statements(): string[] {
     const mine = 'account_scope = (SELECT fc_account_scope())';
-    const consoleHere = "account_scope = 'console' AND (is_platform_admin OR EXISTS (SELECT 1 FROM _system_tenant_memberships m "
-      + 'WHERE m.user_id = users.id::text AND m.tenant_id = (SELECT fc_bound_tenant())))';
-    const predicate = `(SELECT fc_unbound()) OR ${mine} OR (${consoleHere})`;
+    const platformAdmin = "account_scope = 'console' AND is_platform_admin";
+    // A member of this site, whatever scope the account was made in: a console account working here, and
+    // the person a site sold a workspace to, whose account belongs to the site that sold it.
+    const memberHere = 'EXISTS (SELECT 1 FROM _system_tenant_memberships m '
+      + 'WHERE m.user_id = users.id::text AND m.tenant_id = (SELECT fc_bound_tenant()))';
+    const predicate = `(SELECT fc_unbound()) OR ${mine} OR (${platformAdmin}) OR ${memberHere}`;
     return [
       // The old platform-wide rules, whatever name they were made under: a constraint or a bare index.
       `DO $$ DECLARE r record; BEGIN

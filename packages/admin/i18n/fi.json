@@ -684,6 +684,7 @@
       "singleSite": "Sivusto, jota tämä käyttöönotto palvelee",
       "sites": "Sivustot",
       "addSite": "Lisää sivusto",
+      "notHere": "Tässä konsolissa ei ole tilisivua.",
       "profile": "Näytä profiili",
       "certificates": "Varmenteet",
       "systemSettings": "Järjestelmäasetukset",

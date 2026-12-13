@@ -684,6 +684,7 @@
       "singleSite": "此部署所服务的站点",
       "sites": "站点",
       "addSite": "添加站点",
+      "notHere": "此控制台没有账户页面。",
       "profile": "查看个人资料",
       "certificates": "证书",
       "systemSettings": "系统设置",

@@ -684,6 +684,7 @@
       "singleSite": "Die Website, die diese Installation bedient",
       "sites": "Websites",
       "addSite": "Website hinzufügen",
+      "notHere": "Diese Konsole hat keine Kontoseite.",
       "profile": "Profil anzeigen",
       "certificates": "Zertifikate",
       "systemSettings": "Systemeinstellungen",

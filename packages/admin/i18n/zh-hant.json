@@ -684,6 +684,7 @@
       "singleSite": "此部署所服務的網站",
       "sites": "網站",
       "addSite": "新增網站",
+      "notHere": "此主控台沒有帳戶頁面。",
       "profile": "檢視個人檔案",
       "certificates": "憑證",
       "systemSettings": "系統設定",

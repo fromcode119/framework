@@ -684,6 +684,7 @@
       "singleSite": "The site this deployment serves",
       "sites": "Sites",
       "addSite": "Add a site",
+      "notHere": "This console has no account page.",
       "profile": "View profile",
       "certificates": "Certificates",
       "systemSettings": "System settings",

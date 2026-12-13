@@ -74,6 +74,25 @@ export class AdminTenantResolver {
   }
 
   /**
+   * On a site's customers' console host, the workspace a console session there is signed in to, when
+   * this site sold that workspace to the person; '' otherwise.
+   *
+   * The account the person keeps with the selling site (subscription, support, profile…) is shown in
+   * that console. Its requests are the SITE's storefront requests, authenticated by this session: the
+   * site is never named by the client (it owns the host the browser addressed, and only when the
+   * operator declared that host the customers' console), and the session must be one this console
+   * itself would accept — the same proof, re-checked on every request.
+   */
+  async customerConsoleWorkspace(req: any, site: TenantRecord): Promise<string> {
+    if ((await this.workspaceHosts.customerConsoleSite(req))?.id !== site.id) return '';
+    const claim = await this.newestValidClaim(AdminTenantResolver.tokensFrom(req));
+    const userId = String(claim?.id || '').trim();
+    const tenantId = String(claim?.tenantId || '').trim();
+    if (!userId || !tenantId) return '';
+    return (await this.soldWorkspaces(site.id, userId)).includes(tenantId) ? tenantId : '';
+  }
+
+  /**
    * The SESSION COOKIE only — never the Authorization header.
    *
    * AuthManager deliberately ignores Bearer tokens in admin context (a frontend user token arriving

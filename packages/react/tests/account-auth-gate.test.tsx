@@ -85,7 +85,7 @@ describe('AccountAuthGate across the runtime remount', () => {
     vi.stubGlobal('location', { ...window.location, pathname: '/account/subscription', search: '', replace, assign });
     const url = 'https://app.example.test/api/v1/auth/workspace-console/enter?token=k';
     const { unmount } = render(inRuntime({ get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url, console })) }));
-    await waitFor(() => expect(assign).toHaveBeenCalledWith(url));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(`${url}&section=subscription`));
     expect(screen.queryByText('Orders')).toBeNull();
     unmount();
     // No workspace to open (an operator, say): the console's own address, never the account here.

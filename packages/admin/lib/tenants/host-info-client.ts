@@ -32,6 +32,11 @@ export class HostInfoClient {
     return { id: String(workspace.id), slug: String(workspace.slug || ''), name: String(workspace.name || workspace.slug || ''), appearance: String(workspace.appearance || '') };
   }
 
+  /** Whether this host is a site's customers' console, which also holds the person's account with that site. */
+  static async accountHost(): Promise<boolean> {
+    return (await HostInfoClient.fetch())?.accountHost === true;
+  }
+
   /** Settings → General → Platform name, or '' when the operator left it empty. */
   static async platformName(): Promise<string> {
     const response = await HostInfoClient.fetch();

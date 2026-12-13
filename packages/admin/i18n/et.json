@@ -684,6 +684,7 @@
       "singleSite": "Sait, mida see juurutus teenindab",
       "sites": "Saidid",
       "addSite": "Lisa sait",
+      "notHere": "Sellel konsoolil pole kontolehte.",
       "profile": "Vaata profiili",
       "certificates": "Sertifikaadid",
       "systemSettings": "Süsteemi seaded",

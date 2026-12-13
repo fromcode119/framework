@@ -18,6 +18,7 @@ import { SidebarLanguageItems } from '@/app/components/view/sidebar-language-ite
 import { SidebarSiteItems } from '@/app/components/view/sidebar-site-items';
 import { TenantOption } from '@/lib/tenants/tenant-option';
 import { TenantScopeClient } from '@/lib/tenants/tenant-scope-client';
+import { HostInfoClient } from '@/lib/tenants/host-info-client';
 import { AdminSiteBinding } from '@/lib/admin-site-binding';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AppEnv } from '@/lib/env';
@@ -44,12 +45,15 @@ export class SidebarAccountCard extends AdminComponent {
   @state private mode = '';
   /** The reader's own console language ('' = the site's default) and what the site offers. */
   @state private personalLanguage = '';
+  /** A customers' console: the person's account with the site lives here, in place of the profile. */
+  @state private accountHost = false;
 
   private mounted = false;
 
   async componentDidMount(): Promise<void> {
     this.mounted = true;
     void this.loadLanguage();
+    void HostInfoClient.accountHost().then((accountHost) => { if (this.mounted) this.accountHost = accountHost; });
     // `noDedupe`: WHICH SITE YOU ARE ON must never come from AdminApi's GET memo — it changes every time
     // somebody switches or steps out, and a stale hit names a site the session has already left.
     const response = await AdminApi.get(AdminConstants.ENDPOINTS.AUTH.TENANTS_AVAILABLE, { noDedupe: true }).catch(() => null);
@@ -172,11 +176,13 @@ export class SidebarAccountCard extends AdminComponent {
   private get items(): IDropdownItem[] {
     const { user, logout } = this.auth;
     return [
-      {
-        label: AdminI18n.t('shell.account.profile'),
-        icon: <FrameworkIcons.User size={16} />,
-        onClick: () => user?.id && this.router.push(AdminConstants.ROUTES.USERS.DETAIL(user.id)),
-      },
+      this.accountHost
+        ? { label: AdminI18n.t('shell.account.account'), icon: <FrameworkIcons.User size={16} />, onClick: () => this.router.push(AdminConstants.ROUTES.ACCOUNT) }
+        : {
+            label: AdminI18n.t('shell.account.profile'),
+            icon: <FrameworkIcons.User size={16} />,
+            onClick: () => user?.id && this.router.push(AdminConstants.ROUTES.USERS.DETAIL(user.id)),
+          },
       ...(user?.roles?.includes('admin')
         ? [{
             label: AdminI18n.t('shell.account.certificates'),

@@ -684,6 +684,7 @@
       "singleSite": "Ang site na pinagsisilbihan ng deployment na ito",
       "sites": "Mga Site",
       "addSite": "Magdagdag ng site",
+      "notHere": "Walang account page ang console na ito.",
       "profile": "Tingnan ang profile",
       "certificates": "Mga Certificate",
       "systemSettings": "Mga setting ng system",
