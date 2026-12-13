@@ -32,7 +32,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     if (!provider || !client) return this.refuse(res, errorTo, SsoSignInError.NOT_ENABLED);
 
     const returnTo = SsoOauthState.localPath(CoercionUtils.toString(req.query?.returnTo)) || RouteConstants.SEGMENTS.ACCOUNT;
-    const state = SsoOauthState.begin(returnTo, errorTo, await this.ssoRedirectUri(req, provider, client.returnsOnApiHost));
+    const state = SsoOauthState.begin(returnTo, errorTo, await this.ssoRedirectUri(req, provider, client.returnsOnApiHost), CoercionUtils.toString(req.query?.workspaceName));
     const grant = await this.auth.generateGrantToken(
       { userId: provider.value, purpose: SsoOauthState.PURPOSE, scope: state.scope(provider.value, RequestContextUtils.getTenantId() ?? null) },
       { expiresIn: SsoOauthState.TTL_SECONDS },
@@ -73,7 +73,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
       return this.refuse(res, errorTo, SsoSignInError.PROVIDER);
     }
 
-    const user = await this.resolveSsoAccount(req, identity, provider.value);
+    const user = await this.resolveSsoAccount(req, identity, provider.value, parsed.state.workspaceName);
     if (user instanceof SsoSignInError) return this.refuse(res, errorTo, user);
     // A redirect cannot stop to ask for the second factor, and skipping it would make the provider a way
     // around it. The account signs in with its password and code instead.
