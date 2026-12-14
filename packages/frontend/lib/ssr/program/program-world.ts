@@ -84,6 +84,17 @@ export class ProgramWorld {
     ProgramWorld.themeSlug = themeSlug;
   }
 
+  /**
+   * Runs what every world's first render runs before it loads a bundle (the runtime, the registry, reading and ordering
+   * the generation `request` names, a generation of its own), with nothing loaded, in the parent program guests are
+   * made from, so each guest shares what it made instead of making it again. The generation is discarded and a guest's
+   * world installs its own registry when it boots, so nothing here reaches a page.
+   */
+  static async warm(request: IThemeRenderRequest): Promise<boolean> {
+    await ProgramWorld.probe(request, { theme: async () => undefined, plugins: {}, provisions: null });
+    return true;
+  }
+
   /** The generation the config names, as `ThemeSsrGeneration` reads it, without reading any file. */
   private static generationOf(config: Record<string, unknown>): { themeSlug: string; signature: string; pluginSlugs: Set<string> } {
     const theme = (config.activeTheme ?? {}) as { slug?: unknown; version?: unknown };

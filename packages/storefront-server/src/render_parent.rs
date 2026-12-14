@@ -32,7 +32,9 @@ const RETRY_AFTER: Duration = Duration::from_secs(60);
 pub struct Setup {
     pub binary: PathBuf,
     pub program: PathBuf,
-    pub warm: PathBuf,
+    /// The requests the parent answers before it makes any guest: the document, then the world's framework code
+    /// (`ProgramWorld.warm`), so every guest shares what answering them made.
+    pub warms: Vec<PathBuf>,
     /// Every file or directory the parent reads as root: each must be root's and writable by no one else.
     pub reads: Vec<PathBuf>,
 }
@@ -41,9 +43,11 @@ impl Setup {
     /// The parent of the storefront build in `app` (`packages/frontend`).
     pub fn in_app(app: &Path) -> Setup {
         let host = app.join("dist-host");
-        let (binary, program, warm) = (host.join("template-renderer"), host.join("lyite-document").join("program.json"), app.join("lyite").join("document-warm.http"));
-        let reads = vec![binary.clone(), host.join("lyite-icu.dat"), host.join("lyite-document"), host.join("lyite-prelude"), warm.clone()];
-        Setup { binary, program, warm, reads }
+        let (binary, program) = (host.join("template-renderer"), host.join("lyite-document").join("program.json"));
+        let warms = vec![app.join("lyite").join("document-warm.http"), app.join("lyite").join("world-warm.http")];
+        let mut reads = vec![binary.clone(), host.join("lyite-icu.dat"), host.join("lyite-document"), host.join("lyite-prelude")];
+        reads.extend(warms.iter().cloned());
+        Setup { binary, program, warms, reads }
     }
 
     /// Every path the parent reads, and every directory above one, is root's, not a link, and writable by root alone.
@@ -206,11 +210,11 @@ impl RenderParent {
         }
         self.setup.check().map_err(|e| format!("render parent: {e}"))?;
         let mut command = Command::new(&self.setup.binary);
+        command.args(["parent", "--program"]).arg(&self.setup.program);
+        for warm in &self.setup.warms {
+            command.arg("--warm").arg(warm);
+        }
         command
-            .args(["parent", "--program"])
-            .arg(&self.setup.program)
-            .arg("--warm")
-            .arg(&self.setup.warm)
             .env_clear()
             .envs(env.iter().filter(|(key, _)| key != "TMPDIR").cloned())
             .current_dir("/")
@@ -312,12 +316,13 @@ mod tests {
         fs::copy(binary.with_file_name("lyite-icu.dat"), host.join("lyite-icu.dat")).unwrap();
         let source = dir.path().join("source");
         fs::create_dir_all(&source).unwrap();
-        fs::write(source.join("document.ts"), "export function document(request: any): string {\n  return '<p>' + request.text + '</p>';\n}\n").unwrap();
+        fs::write(source.join("document.ts"), "export function document(request: any): string {\n  return '<p>' + request.text + '</p>';\n}\nexport function warm(): boolean {\n  return true;\n}\n").unwrap();
         fs::write(source.join("tsconfig.json"), r#"{"compilerOptions":{"module":"esnext","moduleResolution":"bundler","target":"esnext","noLib":true,"types":[]},"include":["document.ts"]}"#).unwrap();
-        fs::write(source.join("build.json"), format!(r#"{{"tsconfig":"tsconfig.json","entries":[{{"file":"document.ts","export":"document"}}],"out":{:?}}}"#, host.join("lyite-document/program.json").to_string_lossy())).unwrap();
+        fs::write(source.join("build.json"), format!(r#"{{"tsconfig":"tsconfig.json","entries":[{{"file":"document.ts","export":"document"}},{{"file":"document.ts","export":"warm"}}],"out":{:?}}}"#, host.join("lyite-document/program.json").to_string_lossy())).unwrap();
         let built = Command::new(host.join("template-renderer")).arg("build").arg(source.join("build.json")).output().unwrap();
         assert!(built.status.success(), "{}", String::from_utf8_lossy(&built.stderr));
         fs::write(app.join("lyite/document-warm.http"), "POST /logic/document\n{\"args\":[{\"text\":\"first\"}]}\n").unwrap();
+        fs::write(app.join("lyite/world-warm.http"), "POST /logic/warm\n{\"args\":[]}\n").unwrap();
         (dir, Setup::in_app(&app))
     }
 
@@ -370,7 +375,7 @@ mod tests {
     fn a_build_that_is_not_roots_alone_starts_every_guest_alone() {
         let Some(binary) = renderer() else { return };
         let (dir, setup) = build(&binary);
-        std::os::unix::fs::chown(&setup.warm, Some(1000), None).unwrap();
+        std::os::unix::fs::chown(&setup.warms[0], Some(1000), None).unwrap();
         assert!(setup.check().unwrap_err().contains("document-warm.http"));
         let program = setup.program.to_str().unwrap().to_string();
         let listen = format!("unix:{}", dir.path().join("t.sock").display());
@@ -381,7 +386,7 @@ mod tests {
         assert_eq!(parent_of(alone), Some(std::process::id()), "started here, alone");
         guests.kill_all();
         // A program the parent does not make (not the renderer serving) is started alone too.
-        std::os::unix::fs::chown(&setup.warm, Some(0), None).unwrap();
+        std::os::unix::fs::chown(&setup.warms[0], Some(0), None).unwrap();
         let parent = RenderParent::new(setup.clone());
         assert!(!parent.makes(&GuestSpec { executable: "/bin/sleep", args: &["serve"], ..guest(&setup, "x.1", 20714, &[]) }));
         assert!(!parent.makes(&guest(&setup, "x.1", 20714, &["build"])));
