@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.814] - 2026-12-14
+
+### Fixed
+
+- **admin**: a locked related record is drawn as a locked field ([#2050](https://github.com/fromcode119/framework/pull/2050))
+
 ## [0.2.813] - 2026-12-14
 
 ### Changed
