@@ -11,8 +11,12 @@
     "types": [],
     "baseUrl": "../../..",
     "paths": {
-      "*": ["../../../node_modules/*"]
+      "*": [
+        "../../../node_modules/*"
+      ]
     }
   },
-  "include": ["document.ts"]
+  "include": [
+    "../dist-host/lyite-document-entry/document.ts"
+  ]
 }

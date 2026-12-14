@@ -3,7 +3,7 @@
   "root": "../../..",
   "entries": [
     {
-      "file": "document.ts",
+      "file": "../dist-host/lyite-document-entry/document.ts",
       "export": "document"
     }
   ],
