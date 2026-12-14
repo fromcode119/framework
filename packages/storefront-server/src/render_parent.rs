@@ -47,12 +47,16 @@ impl Setup {
     }
 
     /// Every path the parent reads, and every directory above one, is root's, not a link, and writable by root alone.
-    /// A directory is checked with everything in it.
+    /// A directory is checked with everything in it. No link is followed anywhere: a path that leads through one is
+    /// refused, so what is checked is what the parent opens.
     pub fn check(&self) -> Result<(), String> {
         for path in &self.reads {
+            if fs::canonicalize(path).map_err(|e| format!("{}: {e}", path.display()))? != *path {
+                return Err(format!("{} leads through a link", path.display()));
+            }
             let mut above = path.parent();
             while let Some(dir) = above {
-                root_only(dir, false)?;
+                root_only(dir)?;
                 above = dir.parent();
             }
             root_tree(path)?;
@@ -61,13 +65,11 @@ impl Setup {
     }
 }
 
-fn root_only(path: &Path, link_refused: bool) -> Result<fs::Metadata, String> {
+fn root_only(path: &Path) -> Result<fs::Metadata, String> {
     let meta = fs::symlink_metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    if link_refused && meta.file_type().is_symlink() {
+    if meta.file_type().is_symlink() {
         return Err(format!("{} is a link", path.display()));
     }
-    // A directory above may be a link the system made (`/lib`), so it is read through; what it leads to is checked.
-    let meta = if meta.file_type().is_symlink() { fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))? } else { meta };
     if meta.uid() != 0 || meta.mode() & 0o022 != 0 {
         return Err(format!("{} is not root's alone (owner {}, mode {:o})", path.display(), meta.uid(), meta.mode() & 0o7777));
     }
@@ -75,7 +77,7 @@ fn root_only(path: &Path, link_refused: bool) -> Result<fs::Metadata, String> {
 }
 
 fn root_tree(path: &Path) -> Result<(), String> {
-    let meta = root_only(path, true)?;
+    let meta = root_only(path)?;
     if meta.is_dir() {
         for entry in fs::read_dir(path).map_err(|e| format!("{}: {e}", path.display()))? {
             root_tree(&entry.map_err(|e| e.to_string())?.path())?;
@@ -340,10 +342,17 @@ mod tests {
         let made = guests.start(&guest(&setup, "made.1", 20711, &args), &|_| None).unwrap();
         let parent = parent_of(made).unwrap();
         assert_ne!(parent, std::process::id(), "made by the render parent, not started here");
-        let status = fs::read_to_string(format!("/proc/{made}/status")).unwrap();
-        assert!(status.lines().any(|l| l.starts_with("Uid:") && l.split_whitespace().skip(1).all(|v| v == "20711")), "{status}");
+        // The pid is answered at the fork; the user is taken right after, before anything of the guest's runs.
+        let user = |pid: u32| fs::read_to_string(format!("/proc/{pid}/status")).unwrap_or_default();
+        assert!(settle(|| user(made).lines().any(|l| l.starts_with("Uid:") && l.split_whitespace().skip(1).all(|v| v == "20711"))), "{}", user(made));
+        let status = user(made);
         assert!(status.lines().any(|l| l.starts_with("Groups:") && l.split_whitespace().count() == 1), "no supplementary groups: {status}");
         assert!(settle(|| socket.exists()), "the guest serves");
+        // Its output is its own pipe to the parent, never the parent's answers to the spawner; it reads nothing.
+        let fd = |pid: u32, n: u32| fs::read_link(format!("/proc/{pid}/fd/{n}")).unwrap();
+        assert_eq!(fd(made, 0), PathBuf::from("/dev/null"));
+        assert_ne!(fd(made, 1), fd(parent, 1), "the guest cannot write the parent's answers");
+        assert_ne!(fd(made, 2), fd(parent, 1));
         // Replaced under the same id at once: the predecessor goes and the new one is made by the same parent.
         let _ = fs::remove_file(&socket);
         let again = guests.start(&guest(&setup, "made.1", 20711, &args), &|_| None).unwrap();
@@ -376,6 +385,10 @@ mod tests {
         let parent = RenderParent::new(setup.clone());
         assert!(!parent.makes(&GuestSpec { executable: "/bin/sleep", args: &["serve"], ..guest(&setup, "x.1", 20714, &[]) }));
         assert!(!parent.makes(&guest(&setup, "x.1", 20714, &["build"])));
+        // A build reached through a link is refused, even when the link and what it leads to are root's.
+        let linked = dir.path().join("linked");
+        std::os::unix::fs::symlink(setup.binary.parent().unwrap().parent().unwrap(), &linked).unwrap();
+        assert!(Setup::in_app(&linked).check().unwrap_err().contains("link"));
         // A group-writable directory above the build is refused.
         fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o775)).unwrap();
         assert!(setup.check().is_err());
