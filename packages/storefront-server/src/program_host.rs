@@ -59,6 +59,11 @@ const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
 pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
 /// How long a program guest may go unused before it is stopped.
 const PROGRAM_IDLE: Duration = Duration::from_secs(60);
+/// The JSON text of the parts a program guest keeps at once (`--max-shared-bytes`). A site in many languages sends a
+/// dictionary for each language its pages are asked in, and a guest holds each it keeps as objects: past this the
+/// one used longest ago is forgotten, and a language asked for again is stored again. The parts of the page being
+/// drawn are kept whatever their size.
+const PROGRAM_KEPT_BYTES: usize = 256 << 10;
 /// How long the host of a superseded generation may go unused before it is stopped: long enough for pages already
 /// being drawn by it, and for an api that still names it while a release rolls out.
 const SUPERSEDED_IDLE: Duration = Duration::from_secs(60);
@@ -355,6 +360,7 @@ impl Programs {
                         "--listen".into(), socket,
                         "--socket-mode".into(), "666".into(),
                         "--timeout".into(), format!("{}", (timeout.as_secs_f64()).max(1.0)),
+                        "--max-shared-bytes".into(), PROGRAM_KEPT_BYTES.to_string(),
                     ];
                     (self.app_dir.join("dist-host").join("template-renderer"), args)
                 }
