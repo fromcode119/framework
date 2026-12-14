@@ -18,18 +18,36 @@ import { ITenantScopeLease } from '@fromcode119/database';
  * calls reuse while this one piece of work runs. Revoking the token closes it.
  */
 export class PluginInvocationTokens {
-  private readonly live = new Map<string, { store: IRequestStore | undefined; tenantId: string | null; kind: string; rpc: { ms: number; count: number; by: Map<string, { ms: number; count: number }>; peers: Map<string, { ms: number; count: number }> } }>();
+  private readonly live = new Map<string, { store: IRequestStore | undefined; tenantId: string | null; kind: string; siteDataPass?: boolean; rpc: { ms: number; count: number; by: Map<string, { ms: number; count: number }>; peers: Map<string, { ms: number; count: number }> } }>();
   private readonly leases = new Map<string, ITenantScopeLease>();
   /** Per live token: host calls still running, and when the last one started or ended. */
   private readonly activity = new Map<string, { running: number; lastAt: number }>();
 
-  /** Mints a token for one invocation; `store` is the request context to re-enter for its calls. */
-  mint(kind: string, store: IRequestStore | undefined): string {
+  /**
+   * Mints a token for one invocation; `store` is the request context to re-enter for its calls.
+   * `siteDataPass` marks the per-site replay of `onInit`, whose registrations the host ignores
+   * (see {@link isSiteDataPass}).
+   */
+  mint(kind: string, store: IRequestStore | undefined, siteDataPass = false): string {
     const token = `${kind}:${randomBytes(18).toString('base64url')}`;
     const tenantId = String(store?.tenantId ?? '').trim() || null;
-    this.live.set(token, { store, tenantId, kind, rpc: { ms: 0, count: 0, by: new Map(), peers: new Map() } });
+    this.live.set(token, { store, tenantId, kind, siteDataPass, rpc: { ms: 0, count: 0, by: new Map(), peers: new Map() } });
     this.activity.set(token, { running: 0, lastAt: Date.now() });
     return token;
+  }
+
+  /**
+   * Whether `token` belongs to a per-site replay of `onInit` — true or false for a live token, null for
+   * one that is not live (or none), which the caller then judges as it did before tokens said.
+   *
+   * The replay swaps the host's context for a per-site view while it runs, and the host used to suppress
+   * EVERY registration that arrived meanwhile. One that a different invocation made — a peer re-registering
+   * its provider on `plugins:ready` right after a restart — was dropped with it, and the provider stayed
+   * missing until somebody restarted the peer.
+   */
+  isSiteDataPass(token: unknown): boolean | null {
+    const invocation = this.live.get(String(token ?? ''));
+    return invocation ? invocation.siteDataPass === true : null;
   }
 
   /** The invocation a token was minted for, or null — never a guess. */

@@ -46,7 +46,11 @@ export class PluginGuestRegistrar {
     const kept = repeated ? null : this.record(registration);
     // Sent to the api this invocation came from — the one that will apply it.
     const used = PluginGuestRemote.channelFor(this.channel as PluginChannel);
-    const answer = await used.request(String(PluginChannelMessage.REGISTER.value), registration, PluginGuestRegistrar.TIMEOUT_MS);
+    // With the invocation it was made in, so the api can tell a per-site replay's registration (ignored)
+    // from one another invocation made while that replay ran (kept). Not kept in the record: a token is
+    // valid only at the api that minted it, and only while that invocation runs.
+    const token = PluginGuestRemote.currentToken() ?? undefined;
+    const answer = await used.request(String(PluginChannelMessage.REGISTER.value), token ? { ...registration, token } : registration, PluginGuestRegistrar.TIMEOUT_MS);
     const accepted = answer !== PluginGuestRegistrar.SUPPRESSED;
     if (accepted && (kept || registration.kind === PluginGuestRegistrationKind.HOOK_OFF.value)) this.tellOthers(used, registration);
     if (!accepted && kept) this.standing.splice(this.standing.indexOf(kept), 1);
