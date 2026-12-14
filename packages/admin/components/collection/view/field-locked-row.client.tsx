@@ -27,6 +27,11 @@ export class FieldLockedRow extends PureReactor {
   @prop declare onUnlock: () => void;
   /** The description as a line under the name, on a settings row — see `FieldSummary`. */
   @prop declare summary?: ReactNode;
+  /**
+   * What the box shows in place of `value`, for a value the row cannot name by itself: a related record is
+   * stored as its id and named by its title, which its own control reads.
+   */
+  @prop declare content?: ReactNode;
 
   render(): ReactNode {
     const text = String(this.value ?? '').trim();
@@ -45,9 +50,11 @@ export class FieldLockedRow extends PureReactor {
           </div>
         ) : null}
         <div className="fc-locked-value">
-          <span className={`fc-locked-value__text${text ? '' : ' fc-locked-value__text--empty'}`}>
-            {text || AdminI18n.t('ui.field.notSet')}
-          </span>
+          {this.content ?? (
+            <span className={`fc-locked-value__text${text ? '' : ' fc-locked-value__text--empty'}`} title={text || undefined}>
+              {text || AdminI18n.t('ui.field.notSet')}
+            </span>
+          )}
           {this.hideLabel && description ? <FieldHelpButton label={this.label} open={this.helpOpen} onToggle={this.onToggleHelp} text={description} /> : null}
           <FieldLockControl label={this.label} canUnlock={this.canUnlock} onUnlock={this.onUnlock} />
         </div>

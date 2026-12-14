@@ -208,7 +208,9 @@ describe('./field-renderer', () => {
     const { unmount } = render(inRuntime(
       <FieldRenderer field={field as any} value="" onChange={vi.fn()} theme={ThemeMode.LIGHT} collectionSlug="profiles" onReadOnlyOverrideRequest={vi.fn()} />
     ));
-    expect(screen.getByTestId('mock-select')).toBeDisabled();
+    // Locked, it is a locked field like any other: no menu to repoint it, the lock inside its box.
+    expect(screen.queryByTestId('mock-select')).not.toBeInTheDocument();
+    expect(document.querySelector('.fc-locked-value')).not.toBeNull();
     expect(screen.getByTitle('Unlock "Invited by" to edit')).toBeInTheDocument();
     unmount();
     render(inRuntime(<FieldRenderer field={{ ...field, admin: {} } as any} value="" onChange={vi.fn()} theme={ThemeMode.LIGHT} collectionSlug="profiles" />));
