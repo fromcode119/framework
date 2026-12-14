@@ -35,4 +35,6 @@ export interface IPluginGuestRegistration {
   steps?: Array<{ name: string; args?: unknown[] }>;
   /** Where a declaration's call starts on the api (`PluginRemoteCallRoot`); the plugin context when absent. */
   root?: string;
+  /** The invocation it was made in (`PluginGuestRemote.currentToken`), set on the wire only; none outside one. */
+  token?: string;
 }

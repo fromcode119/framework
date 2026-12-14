@@ -38,11 +38,11 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     }
     if (type === String(PluginChannelMessage.REGISTER.value)) {
       if (!this.context) throw new Error(`plugin "${this.slug}" registered before it had a context`);
-      // A per-site replay of `onInit` does that site's data work with registration suppressed — the
-      // first pass already registered everything. Skip it here and SAY so, so the plugin process does not
-      // count it; a per-site run (`tenants.forEach`) is work, not a registration, and still runs.
+      // A per-site replay of `onInit` (judged by the invocation that SENT it: PluginInvocationTokens.isSiteDataPass)
+      // has its registrations suppressed and SAID so; a per-site run (`tenants.forEach`) is work, and still runs.
       const registration = payload as IPluginGuestRegistration;
-      if (PluginSiteDataContext.isSiteDataPass(this.context) && registration.kind !== PluginGuestRegistrationKind.TENANTS_FOR_EACH.value) return PluginGuestRegistrar.SUPPRESSED;
+      const siteDataPass = this.tokens.isSiteDataPass(registration.token) ?? PluginSiteDataContext.isSiteDataPass(this.context);
+      if (siteDataPass && registration.kind !== PluginGuestRegistrationKind.TENANTS_FOR_EACH.value) return PluginGuestRegistrar.SUPPRESSED;
       // A REPLACEMENT that is still initialising: its standing registrations wait for the switch, so the
       // serving process's stand-ins stay in place until then; its per-site runs are work and run now, in it.
       const replacing = generation !== undefined && generation !== this.generation;
