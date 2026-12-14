@@ -136,7 +136,7 @@ ENV MALLOC_ARENA_MAX=2
 # templates on a site that renders with Node never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
-ARG TEMPLATE_RENDERER_REF=22e441306fcd731e4ea538bc2b88630dc2aad3b2
+ARG TEMPLATE_RENDERER_REF=06bbebb2d245441e711238b67e19e1d3913ad13e
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
