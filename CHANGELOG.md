@@ -6,9 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.812] - 2026-12-14
+
+### Fixed
+
+- **core**: a peer's provider survives its parent's restart and a re-enable ([#2045](https://github.com/fromcode119/framework/pull/2045))
+
 ## [0.2.811] - 2026-12-14
 
-### Changed
+### Performance
 
 - **storefront**: a program guest keeps at most 256 KiB of a site's shared parts ([#2043](https://github.com/fromcode119/framework/pull/2043))
 
@@ -24,7 +30,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - **storefront**: make program guests from one render parent ([#2039](https://github.com/fromcode119/framework/pull/2039))
 
-## [0.2.808] - 2026-12-13
+## [0.2.808] - 2026-12-14
 
 ### Fixed
 
