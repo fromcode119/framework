@@ -6,6 +6,7 @@ import { SystemControllerRuntime } from '@api/controllers/system/system-controll
 import { AdminNavigationScopeFilter } from '@api/services/system/admin-navigation-scope-filter';
 import { SiteVisibilityGate } from '@api/server/site-visibility-gate';
 import { FrontendMetadataCachePolicy } from '@api/services/system/frontend-metadata-cache-policy';
+import { FrontendMetadataMenuPolicy } from '@api/services/system/frontend-metadata-menu-policy';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
 import { StepTimer } from '@api/services/system/step-timer';
 import { FrontendMetadataCache } from '@api/services/system/frontend-metadata-cache';
@@ -192,8 +193,9 @@ export class SystemMetadataController {
         }
         : null,
       // The admin's navigation, in the console's language — the admin reads its menu from this payload
-      // too, so leaving it as declared put the plugins' entries back into English.
-      menu,
+      // too, so leaving it as declared put the plugins' entries back into English. Never on a site's own
+      // host: see FrontendMetadataMenuPolicy.
+      menu: FrontendMetadataMenuPolicy.resolve((req as any).tenantSurface, menu),
       plugins,
       publicSettings,
       // The runtime `globalSettings`: each plugin's public settings, plus the site's own public ones.
