@@ -180,6 +180,8 @@ export class PluginDetailPageController {
         notify(NotificationType.SUCCESS, AdminI18n.t('plugins.detail.updateComplete'), AdminI18n.t('plugins.detail.hasBeenUpdatedToThe', { name: plugin.manifest.name }));
         triggerRefresh();
       } catch (error: any) {
+        const waiting = await PluginConsentRequest.pending(plugin.manifest.slug);
+        if (waiting) { setConsentInitial(waiting); setConsentSlugs([waiting.slug]); return; }
         console.error('[PluginDetailPage] Update error:', error);
         notify(NotificationType.ERROR, AdminI18n.t('plugins.detail.updateFailed'), error.message || AdminI18n.t('plugins.detail.updateFailed2'));
       } finally {
