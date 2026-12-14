@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.817] - 2026-12-14
+
+### Fixed
+
+- **api**: keep the console navigation out of storefront pages ([#2057](https://github.com/fromcode119/framework/pull/2057))
+
 ## [0.2.816] - 2026-12-14
 
 ### Fixed
@@ -16,8 +22,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Fixed
 
-- **storefront**: measure a program guest whenever it rests, against the least its generation held at rest ([#2051](https://github.com/fromcode119/framework/pull/2051))
 - **admin**: saving plugin settings keeps the secrets left blank ([#2053](https://github.com/fromcode119/framework/pull/2053))
+- **storefront**: measure a program guest whenever it rests, against the least its generation held at rest ([#2051](https://github.com/fromcode119/framework/pull/2051))
 
 ## [0.2.814] - 2026-12-14
 
@@ -27,13 +33,13 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ## [0.2.813] - 2026-12-14
 
-### Changed
-
-- **storefront**: renew a program guest that rests holding much more than at its first rest ([#2048](https://github.com/fromcode119/framework/pull/2048))
-
 ### Fixed
 
 - **admin**: an update that needs approval opens the approval dialog ([#2047](https://github.com/fromcode119/framework/pull/2047))
+
+### Performance
+
+- **storefront**: renew a program guest that rests holding much more than at its first rest ([#2048](https://github.com/fromcode119/framework/pull/2048))
 
 ## [0.2.812] - 2026-12-14
 
