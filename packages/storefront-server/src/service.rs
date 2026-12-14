@@ -127,9 +127,10 @@ impl Client {
     }
 }
 
-/// Serves orders until the channel closes, then stops every guest. Runs as root, in the spawner.
-pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust) {
-    let guests = Guests::default();
+/// Serves orders until the channel closes, then stops every guest. Runs as root, in the spawner. With `parent`, a guest
+/// of a translated program is made from the render parent it describes (`render_parent`).
+pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust, parent: Option<crate::render_parent::Setup>) {
+    let guests = parent.map(|setup| Guests::with_parent(crate::render_parent::RenderParent::new(setup))).unwrap_or_default();
     let mut writer = match stream.try_clone() {
         Ok(writer) => writer,
         Err(_) => return,
@@ -213,7 +214,7 @@ pub fn drop_privileges(uid: u32, gid: u32) -> Result<(), String> {
 
 /// Forks the spawner, THEN drops root in this process. Call before any thread exists (before the async runtime).
 /// Returns the client; the spawner child never returns.
-pub fn fork_spawner(runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust) -> Result<Client, String> {
+pub fn fork_spawner(runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust, parent: Option<crate::render_parent::Setup>) -> Result<Client, String> {
     if app_uid == 0 || app_gid == 0 || (GUEST_UID_MIN..=GUEST_UID_MAX).contains(&app_uid) || (GUEST_UID_MIN..=GUEST_UID_MAX).contains(&app_gid) {
         return Err(format!("spawner: refusing app ids {app_uid}:{app_gid}: root and the guest range are not the app"));
     }
@@ -230,7 +231,7 @@ pub fn fork_spawner(runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trus
                 // Nothing of the server's environment: no secrets, nothing a guest could inherit by mistake.
                 libc::clearenv();
             }
-            serve(spawner_end, runtime_dir, app_uid, app_gid, trust);
+            serve(spawner_end, runtime_dir, app_uid, app_gid, trust, parent);
             std::process::exit(0);
         }
         _child => {
@@ -268,7 +269,7 @@ mod tests {
         let runtime = tempfile::Builder::new().tempdir_in("/run").unwrap();
         let (server, spawner_end) = UnixStream::pair().unwrap();
         let runtime_path = runtime.path().to_path_buf();
-        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000, &trust_for("/")));
+        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000, &trust_for("/"), None));
         let client = Client::new(server).unwrap();
         let pid = client.spawn(&order("svc.1", 20601, "exec sleep 60")).unwrap();
         std::thread::sleep(Duration::from_millis(200));
@@ -287,7 +288,7 @@ mod tests {
         // Bad orders are refused, not obeyed.
         let (s2, e2) = UnixStream::pair().unwrap();
         let rp = runtime.path().to_path_buf();
-        let t = std::thread::spawn(move || serve(e2, &rp, 1000, 1000, &trust_for("/")));
+        let t = std::thread::spawn(move || serve(e2, &rp, 1000, 1000, &trust_for("/"), None));
         let c2 = Client::new(s2).unwrap();
         assert!(c2.spawn(&order("../escape", 20603, "true")).is_err());
         assert!(c2.spawn(&order("svc.3", 0, "true")).is_err(), "a guest that would be root is refused");
@@ -373,7 +374,7 @@ mod tests {
         let (server, spawner_end) = UnixStream::pair().unwrap();
         let runtime_path = runtime.path().to_path_buf();
         let trust = Trust { data_roots: vec![runtime.path().join("data")], cwd_roots: vec![PathBuf::from("/run/allowed")] };
-        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000, &trust));
+        let service = std::thread::spawn(move || serve(spawner_end, &runtime_path, 1000, 1000, &trust, None));
         let client = Client::new(server).unwrap();
         let mut o = order("trust.1", 20630, "true");
         o.writable = vec![victim.path().to_path_buf()];

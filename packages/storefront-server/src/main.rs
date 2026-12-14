@@ -56,6 +56,8 @@ mod watchdog;
 #[allow(dead_code)]
 mod guests;
 #[cfg(target_os = "linux")]
+mod render_parent;
+#[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod reaper;
 #[cfg(target_os = "linux")]
@@ -180,7 +182,9 @@ fn start_spawner(app: &std::path::Path) -> (Arc<service::Client>, std::path::Pat
         Err(error) => exit(&format!("spawner: {error}")),
     };
     let trust = config.trust.into_trust();
-    let client = service::fork_spawner(&config.runtime_dir, config.app_uid, config.app_gid, &trust).unwrap_or_else(|e| exit(&format!("spawner: {e}")));
+    // Program guests are made from one render parent of this build; a build it cannot trust starts each alone.
+    let parent = Some(render_parent::Setup::in_app(app));
+    let client = service::fork_spawner(&config.runtime_dir, config.app_uid, config.app_gid, &trust, parent).unwrap_or_else(|e| exit(&format!("spawner: {e}")));
     // Orphans of guests (a grandchild whose parent died) reparent to the server, which reaps them and keeps their CPU.
     if let Err(error) = reaper::adopt_orphans(std::time::Duration::from_millis(500)) {
         exit(&error);
