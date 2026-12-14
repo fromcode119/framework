@@ -28,8 +28,8 @@
 //!
 //! A program guest that has drawn many pages holds more than a new one would: what it freed lies between blocks still in
 //! use, on pages that cannot go back to the system, the more so on a site in many languages, whose dictionaries come
-//! and go. One that rests holding `RENEW_GROWTH` more than at its first rest is stopped too, and the next page starts
-//! a new one from the render parent, which takes a fraction of a second.
+//! and go. One that rests holding `RENEW_GROWTH_KB` more than the least any guest of its generation held at rest is
+//! stopped too, and the next page starts a new one from the render parent, which takes a fraction of a second.
 //!
 //! A release of a theme or a plugin gives its sites a new generation. Once every site that used a generation has been
 //! drawn by a newer one (`Generations`), its host is stopped too, after `SUPERSEDED_IDLE` with no call; a page that
@@ -64,10 +64,11 @@ const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
 pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
 /// How long a program guest may go unused before it is stopped.
 const PROGRAM_IDLE: Duration = Duration::from_secs(60);
-/// How much more memory of its own (`RssAnon`) a resting program guest may hold than at its first rest before it is
-/// stopped, for the next page to start a new one.
+/// How much more memory of its own (`RssAnon`) a resting program guest may hold than the least a guest of its
+/// generation held at rest before it is stopped, for the next page to start a new one.
 const RENEW_GROWTH_KB: u64 = 1024;
-/// How long a program guest must have gone unused to be measured, at least: it gives back what it freed once it rests.
+/// How long a program guest with no call under way must have gone unused to be measured: it gives back what it freed
+/// once it rests.
 const RENEW_REST: Duration = Duration::from_secs(5);
 /// The JSON text of the parts a program guest keeps at once (`--max-shared-bytes`). A site in many languages sends a
 /// dictionary for each language its pages are asked in, and a guest holds each it keeps as objects: past this the
@@ -133,6 +134,8 @@ pub struct Programs {
     hosts: tokio::sync::Mutex<HashMap<(Kind, String), Arc<Host>>>,
     uids: Mutex<HashSet<u32>>,
     generations: Mutex<Generations>,
+    /// The least memory of its own a program guest of each generation held at rest, in kB.
+    rested: Mutex<HashMap<String, u64>>,
     /// Translates a generation's program when none is there; None when this process cannot (it is then the storefront's).
     translation: Option<Arc<Translation>>,
     /// Starts Node render hosts; None when this process cannot.
@@ -151,22 +154,23 @@ pub struct Host {
     booted: std::sync::atomic::AtomicBool,
     /// When a page last used it, for retiring a host no page needs.
     used: Mutex<std::time::Instant>,
-    /// Its process, and the memory of its own it held at its first rest, in kB, once measured.
+    /// Its process, and how many calls to it are under way.
     pid: u32,
-    settled: Mutex<Option<u64>>,
+    calls: std::sync::atomic::AtomicUsize,
     /// What each plugin of the generation provides, sent with every render; null when it could not be measured.
     pub provisions: Value,
 }
 
-/// What a resting program guest holding `now` kB of its own does: its first rest is remembered, and one holding past
-/// `RENEW_GROWTH_KB` more than then is stopped, with why.
-fn renewal(settled: Option<u64>, now: u64) -> (Option<u64>, Option<String>) {
-    match settled {
-        None => (Some(now), None),
-        Some(first) if now > first + RENEW_GROWTH_KB => {
-            (Some(first), Some(format!("it held {now} kB of its own, {} kB more than at its first rest; the next page starts a new one", now - first)))
-        }
-        Some(first) => (Some(first), None),
+/// What a resting program guest holding `now` kB of its own does, given the least a guest of its generation held at
+/// rest: the new least, and why it is stopped when it holds past `RENEW_GROWTH_KB` more.
+fn renewal(least: Option<u64>, now: u64) -> (u64, Option<String>) {
+    match least {
+        Some(least) if now > least + RENEW_GROWTH_KB => (
+            least,
+            Some(format!("it held {now} kB of its own, {} kB more than a guest of its generation held at rest; the next page starts a new one", now - least)),
+        ),
+        Some(least) => (least.min(now), None),
+        None => (now, None),
     }
 }
 
@@ -193,7 +197,7 @@ fn retirement(kind: Kind, unused: Duration, superseded: bool, node_idle: Duratio
 
 impl Programs {
     pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
-        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), translation: translation.map(Arc::new), node }
+        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), rested: Mutex::default(), translation: translation.map(Arc::new), node }
     }
 
     /// The host that draws a document with no theme's markup in it: the program of the document alone, else a Node
@@ -225,11 +229,21 @@ impl Programs {
                 .iter()
                 .filter_map(|((kind, token), host)| {
                     let unused = host.used.lock().unwrap().elapsed();
-                    let why = retirement(*kind, unused, generations.superseded(token), idle).or_else(|| host.outgrown(unused))?;
+                    let why = retirement(*kind, unused, generations.superseded(token), idle).or_else(|| {
+                        let now = host.resting_kb(unused)?;
+                        let mut rested = self.rested.lock().unwrap();
+                        let (least, why) = renewal(rested.get(token).copied(), now);
+                        rested.insert(token.clone(), least);
+                        why
+                    })?;
                     Some(((*kind, token.clone()), why))
                 })
                 .collect()
         };
+        {
+            let generations = self.generations.lock().unwrap();
+            self.rested.lock().unwrap().retain(|token, _| !generations.superseded(token));
+        }
         for (key, why) in &stale {
             if let Some(host) = hosts.remove(key) {
                 self.stop(&key.0.id("program", &key.1), &host);
@@ -430,7 +444,7 @@ impl Programs {
                 booted: std::sync::atomic::AtomicBool::new(kind == Kind::Program),
                 used: Mutex::new(std::time::Instant::now()),
                 pid,
-                settled: Mutex::new(None),
+                calls: std::sync::atomic::AtomicUsize::new(0),
                 provisions,
             })
         })();
@@ -468,17 +482,13 @@ fn install(from: &Path, to: &Path) -> Result<(), String> {
 }
 
 impl Host {
-    /// Why this program guest, unused for `unused`, is stopped for holding much more than at its first rest; None while
-    /// it is kept, or it is still drawing, or it is not a program guest.
-    fn outgrown(&self, unused: Duration) -> Option<String> {
-        if self.kind != Kind::Program || unused < self.timeout.max(RENEW_REST) {
+    /// The memory of its own this program guest holds, in kB, when it rests: no call under way and none for `RENEW_REST`.
+    /// None while it draws, or it is not a program guest.
+    fn resting_kb(&self, unused: Duration) -> Option<u64> {
+        if self.kind != Kind::Program || unused < RENEW_REST || self.calls.load(std::sync::atomic::Ordering::SeqCst) > 0 {
             return None;
         }
-        let now = own_kb(self.pid)?;
-        let mut settled = self.settled.lock().unwrap();
-        let (first, why) = renewal(*settled, now);
-        *settled = first;
-        why
+        own_kb(self.pid)
     }
 
     async fn wait_ready(&self) -> Result<(), String> {
@@ -509,6 +519,16 @@ impl Host {
     }
 
     async fn call(&self, route: &str, body: Bytes, parts: &[Part]) -> Result<Bytes, String> {
+        /// Counts a call under way, and marks the host used when it ends, so it is measured only once it has rested.
+        struct UnderWay<'a>(&'a Host);
+        impl Drop for UnderWay<'_> {
+            fn drop(&mut self) {
+                *self.0.used.lock().unwrap() = std::time::Instant::now();
+                self.0.calls.fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+            }
+        }
+        self.calls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let _under_way = UnderWay(self);
         self.store(parts, false).await?;
         *self.used.lock().unwrap() = std::time::Instant::now();
         let booted = self.booted.load(std::sync::atomic::Ordering::SeqCst);
@@ -547,11 +567,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_resting_guest_is_stopped_once_it_holds_much_more_than_at_its_first_rest() {
-        assert_eq!(renewal(None, 3000), (Some(3000), None));
-        assert_eq!(renewal(Some(3000), 3000 + RENEW_GROWTH_KB), (Some(3000), None));
-        let (first, why) = renewal(Some(3000), 3001 + RENEW_GROWTH_KB);
-        assert_eq!(first, Some(3000));
+    fn a_resting_guest_is_stopped_once_it_holds_much_more_than_the_least_its_generation_held_at_rest() {
+        assert_eq!(renewal(None, 9000), (9000, None));
+        assert_eq!(renewal(Some(9000), 7000), (7000, None));
+        assert_eq!(renewal(Some(7000), 7000 + RENEW_GROWTH_KB), (7000, None));
+        let (least, why) = renewal(Some(7000), 7001 + RENEW_GROWTH_KB);
+        assert_eq!(least, 7000);
         assert!(why.unwrap().contains("1025 kB more"));
     }
 
