@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.809] - 2026-12-14
+
+### Added
+
+- **storefront**: make program guests from one render parent ([#2039](https://github.com/fromcode119/framework/pull/2039))
+
 ## [0.2.808] - 2026-12-13
 
 ### Fixed
