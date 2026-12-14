@@ -26,6 +26,11 @@
 //! used for `PROGRAM_IDLE` is stopped too: a site nobody is being drawn for costs nothing, and pages already drawn are
 //! answered from the document cache without it. The next page that has to be drawn starts it again.
 //!
+//! A program guest that has drawn many pages holds more than a new one would: what it freed lies between blocks still in
+//! use, on pages that cannot go back to the system, the more so on a site in many languages, whose dictionaries come
+//! and go. One that rests holding `RENEW_GROWTH` more than at its first rest is stopped too, and the next page starts
+//! a new one from the render parent, which takes a fraction of a second.
+//!
 //! A release of a theme or a plugin gives its sites a new generation. Once every site that used a generation has been
 //! drawn by a newer one (`Generations`), its host is stopped too, after `SUPERSEDED_IDLE` with no call; a page that
 //! asks for it again starts it again.
@@ -59,6 +64,11 @@ const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
 pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
 /// How long a program guest may go unused before it is stopped.
 const PROGRAM_IDLE: Duration = Duration::from_secs(60);
+/// How much more memory of its own (`RssAnon`) a resting program guest may hold than at its first rest before it is
+/// stopped, for the next page to start a new one.
+const RENEW_GROWTH_KB: u64 = 1024;
+/// How long a program guest must have gone unused to be measured, at least: it gives back what it freed once it rests.
+const RENEW_REST: Duration = Duration::from_secs(5);
 /// The JSON text of the parts a program guest keeps at once (`--max-shared-bytes`). A site in many languages sends a
 /// dictionary for each language its pages are asked in, and a guest holds each it keeps as objects: past this the
 /// one used longest ago is forgotten, and a language asked for again is stored again. The parts of the page being
@@ -141,8 +151,29 @@ pub struct Host {
     booted: std::sync::atomic::AtomicBool,
     /// When a page last used it, for retiring a host no page needs.
     used: Mutex<std::time::Instant>,
+    /// Its process, and the memory of its own it held at its first rest, in kB, once measured.
+    pid: u32,
+    settled: Mutex<Option<u64>>,
     /// What each plugin of the generation provides, sent with every render; null when it could not be measured.
     pub provisions: Value,
+}
+
+/// What a resting program guest holding `now` kB of its own does: its first rest is remembered, and one holding past
+/// `RENEW_GROWTH_KB` more than then is stopped, with why.
+fn renewal(settled: Option<u64>, now: u64) -> (Option<u64>, Option<String>) {
+    match settled {
+        None => (Some(now), None),
+        Some(first) if now > first + RENEW_GROWTH_KB => {
+            (Some(first), Some(format!("it held {now} kB of its own, {} kB more than at its first rest; the next page starts a new one", now - first)))
+        }
+        Some(first) => (Some(first), None),
+    }
+}
+
+/// The memory of its own process `pid` holds (`RssAnon`), in kB; None when it cannot be read.
+fn own_kb(pid: u32) -> Option<u64> {
+    let status = fs::read_to_string(format!("/proc/{pid}/status")).ok()?;
+    status.lines().find_map(|line| line.strip_prefix("RssAnon:")).and_then(|v| v.split_whitespace().next()).and_then(|v| v.parse().ok())
 }
 
 /// Why a host of `kind` unused for `unused` is stopped now, or None while it is kept.
@@ -194,7 +225,7 @@ impl Programs {
                 .iter()
                 .filter_map(|((kind, token), host)| {
                     let unused = host.used.lock().unwrap().elapsed();
-                    let why = retirement(*kind, unused, generations.superseded(token), idle)?;
+                    let why = retirement(*kind, unused, generations.superseded(token), idle).or_else(|| host.outgrown(unused))?;
                     Some(((*kind, token.clone()), why))
                 })
                 .collect()
@@ -388,7 +419,7 @@ impl Programs {
                 args,
                 uid, gid: uid, max_tasks: 0, cwd: Some(self.app_dir.to_string_lossy().to_string()), writable: vec![], limits: Limits::default(),
             };
-            self.client.spawn(&order)?;
+            let pid = self.client.spawn(&order)?;
             Ok::<_, String>(Host {
                 kind,
                 socket: guest_dir.join(SOCKET),
@@ -398,6 +429,8 @@ impl Programs {
                 timeout,
                 booted: std::sync::atomic::AtomicBool::new(kind == Kind::Program),
                 used: Mutex::new(std::time::Instant::now()),
+                pid,
+                settled: Mutex::new(None),
                 provisions,
             })
         })();
@@ -435,6 +468,19 @@ fn install(from: &Path, to: &Path) -> Result<(), String> {
 }
 
 impl Host {
+    /// Why this program guest, unused for `unused`, is stopped for holding much more than at its first rest; None while
+    /// it is kept, or it is still drawing, or it is not a program guest.
+    fn outgrown(&self, unused: Duration) -> Option<String> {
+        if self.kind != Kind::Program || unused < self.timeout.max(RENEW_REST) {
+            return None;
+        }
+        let now = own_kb(self.pid)?;
+        let mut settled = self.settled.lock().unwrap();
+        let (first, why) = renewal(*settled, now);
+        *settled = first;
+        why
+    }
+
     async fn wait_ready(&self) -> Result<(), String> {
         let deadline = tokio::time::Instant::now() + READY_TIMEOUT;
         loop {
@@ -499,6 +545,21 @@ impl Host {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_resting_guest_is_stopped_once_it_holds_much_more_than_at_its_first_rest() {
+        assert_eq!(renewal(None, 3000), (Some(3000), None));
+        assert_eq!(renewal(Some(3000), 3000 + RENEW_GROWTH_KB), (Some(3000), None));
+        let (first, why) = renewal(Some(3000), 3001 + RENEW_GROWTH_KB);
+        assert_eq!(first, Some(3000));
+        assert!(why.unwrap().contains("1025 kB more"));
+    }
+
+    #[test]
+    fn the_own_memory_of_a_process_is_read() {
+        assert!(own_kb(std::process::id()).is_some_and(|kb| kb > 0));
+        assert!(own_kb(u32::MAX).is_none());
+    }
 
     #[test]
     fn an_unused_host_is_stopped_and_a_used_one_kept() {
