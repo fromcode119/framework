@@ -172,8 +172,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
     await this.pushPasswordHistory(tokenResult.userId, hashed);
     await this.upsertMeta(this.getPasswordChangedAtKey(tokenResult.userId), new Date().toISOString());
     await this.setForcePasswordReset(tokenResult.userId, false);
-    // The reset link reached this address, which proves it as fully as the confirmation link does. A
-    // person whose confirmation email never arrived could otherwise set a password and still be refused.
+    // The reset link reached this address: that proves it as fully as the confirmation link does.
     await this.setEmailVerified(tokenResult.userId, true);
     await this.revokeAllSessionsForUser(tokenResult.userId);
     await this.liftLoginLock(tokenResult.email, NetworkAddressUtils.resolveClientIp(req) || '');
