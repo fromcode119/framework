@@ -34,8 +34,7 @@ impl Guests {
             self.end(previous, previous_uid);
         }
         if let Some(parent) = self.parent.as_ref().filter(|parent| parent.makes(spec)) {
-            spawner::native_program(spec.executable)?;
-            spawner::check_identity(spec.uid, spec.gid)?;
+            spawner::preflight(spec)?;
             match parent.start(spec, &spawner::guest_env(spec, source_env)) {
                 Ok((pid, name)) => {
                     held.insert(id, (Started::Made(name), spec.uid));

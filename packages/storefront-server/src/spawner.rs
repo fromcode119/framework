@@ -47,7 +47,7 @@ pub fn native_program(executable: &str) -> Result<&str, String> {
 }
 
 /// A guest is never root and never the spawner's own user.
-pub fn check_identity(uid: u32, gid: u32) -> Result<(), String> {
+fn check_identity(uid: u32, gid: u32) -> Result<(), String> {
     if uid == 0 || gid == 0 {
         return Err("spawner: a guest never runs as root".into());
     }
@@ -74,17 +74,24 @@ pub fn guest_env(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) 
     env
 }
 
-/// Starts the guest. Must run as root (the only way to change user); refuses otherwise.
-pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<Child, String> {
+/// What holds before any guest starts, whoever starts it (this process, or the render parent): a plain id, an absolute
+/// program, a user that is not root or the spawner's, root to change to it, and the shared places closed to guests
+/// (once: they have a temp dir of their own). Returns the program.
+pub fn preflight<'a>(spec: &GuestSpec<'a>) -> Result<&'a str, String> {
     safe_id(spec.id)?;
     let program = native_program(spec.executable)?;
     check_identity(spec.uid, spec.gid)?;
     if unsafe { libc::geteuid() } != 0 {
         return Err("spawner: not root, so it cannot start a guest as another user".into());
     }
-    // Guests are kept out of the shared places on every spawn path, once: they have a temp dir of their own.
     static SHARED_RESTRICTED: std::sync::OnceLock<Result<(), String>> = std::sync::OnceLock::new();
     SHARED_RESTRICTED.get_or_init(|| restrict_shared_dirs(&crate::watchdog::SHARED_DIRS, spec.app_gid)).clone()?;
+    Ok(program)
+}
+
+/// Starts the guest. Must run as root (the only way to change user); refuses otherwise.
+pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<Child, String> {
+    let program = preflight(spec)?;
     let mut command = Command::new(program);
     command.args(spec.args).env_clear().envs(guest_env(spec, source_env)).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     if let Some(cwd) = spec.cwd {
