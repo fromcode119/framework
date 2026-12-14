@@ -96,6 +96,11 @@ export class ApiContextProxy {
             // The middleware exempted this path from tenant resolution because it names the reserved
             // segment; only a declared platform route may answer it.
             if (PluginPlatformRoute.isPlatformRequest(req.originalUrl)) {
+              // A catch-all `use()` mounted at the plugin's first boot comes BEFORE a platform route an
+              // update adds (Express keeps the order routes were mounted in), so it steps aside: the newer
+              // route answers, or nothing does. Answering 404 here hid every new platform route until the
+              // api restarted.
+              if (method === 'use') return next();
               return res.status(404).json({ error: 'Not found', code: 'NOT_A_PLATFORM_ROUTE' });
             }
             // The TENANT axis. Routes are registered once at boot for every installed plugin, and
