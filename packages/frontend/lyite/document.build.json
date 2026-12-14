@@ -1,0 +1,12 @@
+{
+  "tsconfig": "tsconfig.document.json",
+  "root": "../../..",
+  "entries": [
+    {
+      "file": "document.ts",
+      "export": "document"
+    }
+  ],
+  "link": "../dist-host/lyite-prelude/prelude.json",
+  "out": "../dist-host/lyite-document/program.json"
+}

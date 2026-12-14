@@ -47,7 +47,7 @@ pub fn native_program(executable: &str) -> Result<&str, String> {
 }
 
 /// A guest is never root and never the spawner's own user.
-fn check_identity(uid: u32, gid: u32) -> Result<(), String> {
+pub fn check_identity(uid: u32, gid: u32) -> Result<(), String> {
     if uid == 0 || gid == 0 {
         return Err("spawner: a guest never runs as root".into());
     }
@@ -67,6 +67,13 @@ pub fn set_task_limit(soft: u64, hard: u64) -> io::Result<()> {
     Ok(())
 }
 
+/// Every variable a guest sees: the passed ones the source has, and its own TMPDIR.
+pub fn guest_env(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Vec<(String, String)> {
+    let mut env: Vec<(String, String)> = PASSED_ENV.iter().filter_map(|key| source_env(key).filter(|v| !v.is_empty()).map(|v| (key.to_string(), v))).collect();
+    env.push(("TMPDIR".into(), spec.tmp_dir.to_string()));
+    env
+}
+
 /// Starts the guest. Must run as root (the only way to change user); refuses otherwise.
 pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<Child, String> {
     safe_id(spec.id)?;
@@ -79,13 +86,7 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
     static SHARED_RESTRICTED: std::sync::OnceLock<Result<(), String>> = std::sync::OnceLock::new();
     SHARED_RESTRICTED.get_or_init(|| restrict_shared_dirs(&crate::watchdog::SHARED_DIRS, spec.app_gid)).clone()?;
     let mut command = Command::new(program);
-    command.args(spec.args).env_clear().stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
-    for key in PASSED_ENV {
-        if let Some(value) = source_env(key).filter(|v| !v.is_empty()) {
-            command.env(key, value);
-        }
-    }
-    command.env("TMPDIR", spec.tmp_dir);
+    command.args(spec.args).env_clear().envs(guest_env(spec, source_env)).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     if let Some(cwd) = spec.cwd {
         command.current_dir(cwd);
     }

@@ -1,33 +1,72 @@
 //! The guests a spawner holds, by id. Starting a guest under an id that is held kills its predecessor and forgets it
 //! first, as the Node spawner does (a replaced guest's predecessor may still be exiting).
+//!
+//! A guest of a translated program is made from the render parent when there is one (`render_parent`), and started
+//! alone otherwise; either way it runs as its own user and stopping it stops everything of that user.
 
+use crate::render_parent::RenderParent;
 use crate::spawner::{self, GuestSpec};
 use std::collections::HashMap;
 use std::process::Child;
 use std::sync::Mutex;
 
+/// How a held guest was started: alone (the spawner's child), or made by the render parent under a name.
+enum Started {
+    Alone(Child),
+    Made(String),
+}
+
 #[derive(Default)]
 pub struct Guests {
-    held: Mutex<HashMap<String, (Child, u32)>>,
+    held: Mutex<HashMap<String, (Started, u32)>>,
+    parent: Option<RenderParent>,
 }
 
 impl Guests {
+    pub fn with_parent(parent: RenderParent) -> Guests {
+        Guests { held: Mutex::default(), parent: Some(parent) }
+    }
+
     pub fn start(&self, spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<u32, String> {
         let id = spawner::safe_id(spec.id)?.to_string();
         let mut held = self.held.lock().unwrap();
-        if let Some((mut previous, previous_uid)) = held.remove(&id) {
-            // The guest's own children are not stopped by stopping the guest: everything of its user goes.
-            spawner::kill_user(previous_uid);
-            let _ = previous.kill();
-            let _ = previous.wait();
+        if let Some((previous, previous_uid)) = held.remove(&id) {
+            self.end(previous, previous_uid);
+        }
+        if let Some(parent) = self.parent.as_ref().filter(|parent| parent.makes(spec)) {
+            spawner::native_program(spec.executable)?;
+            spawner::check_identity(spec.uid, spec.gid)?;
+            match parent.start(spec, &spawner::guest_env(spec, source_env)) {
+                Ok((pid, name)) => {
+                    held.insert(id, (Started::Made(name), spec.uid));
+                    return Ok(pid);
+                }
+                Err(error) => eprintln!("[spawner] {id} started alone: {error}"),
+            }
         }
         let mut child = spawner::spawn(spec, source_env)?;
         let pid = child.id();
         // Its output is read for as long as it runs: a guest that writes into a pipe nobody empties stops at 64 KB.
         if let Some(out) = child.stdout.take() { Guests::forward(&id, "out", out); }
         if let Some(err) = child.stderr.take() { Guests::forward(&id, "err", err); }
-        held.insert(id, (child, spec.uid));
+        held.insert(id, (Started::Alone(child), spec.uid));
         Ok(pid)
+    }
+
+    /// The guest's own children are not stopped by stopping the guest: everything of its user goes.
+    fn end(&self, started: Started, uid: u32) {
+        spawner::kill_user(uid);
+        match started {
+            Started::Alone(mut child) => {
+                let _ = child.kill();
+                let _ = child.wait();
+            }
+            Started::Made(name) => {
+                if let Some(parent) = &self.parent {
+                    parent.stop(&name);
+                }
+            }
+        }
     }
 
     fn forward(id: &str, stream: &'static str, source: impl std::io::Read + Send + 'static) {
@@ -42,23 +81,24 @@ impl Guests {
 
     /// Stops the guest held under `id`, if any.
     pub fn kill(&self, id: &str) -> bool {
-        match self.held.lock().unwrap().remove(id) {
-            Some((mut child, uid)) => {
-                spawner::kill_user(uid);
-                let _ = child.kill();
-                let _ = child.wait();
+        let removed = self.held.lock().unwrap().remove(id);
+        match removed {
+            Some((started, uid)) => {
+                self.end(started, uid);
                 true
             }
             None => false,
         }
     }
 
-    /// Stops every guest held (the app is gone).
+    /// Stops every guest held, and the render parent (the app is gone).
     pub fn kill_all(&self) {
-        for (_, (mut child, uid)) in self.held.lock().unwrap().drain() {
-            spawner::kill_user(uid);
-            let _ = child.kill();
-            let _ = child.wait();
+        let held: Vec<(Started, u32)> = self.held.lock().unwrap().drain().map(|(_, guest)| guest).collect();
+        for (started, uid) in held {
+            self.end(started, uid);
+        }
+        if let Some(parent) = &self.parent {
+            parent.stop_all();
         }
     }
 

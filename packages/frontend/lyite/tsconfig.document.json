@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "esnext",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noLib": true,
+    "types": [],
+    "baseUrl": "../../..",
+    "paths": {
+      "*": ["../../../node_modules/*"]
+    }
+  },
+  "include": ["document.ts"]
+}

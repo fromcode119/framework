@@ -1,0 +1,59 @@
+POST /logic/document
+{
+  "args": [
+    {
+      "plan": {
+        "locale": "en",
+        "status": 404,
+        "content": null,
+        "layoutName": "",
+        "pageKind": "not-found",
+        "notFoundPath": "/",
+        "apiUrl": "",
+        "page": {
+          "robots": {
+            "index": false,
+            "follow": false
+          }
+        },
+        "site": {
+          "other": {},
+          "openGraph": {
+            "type": "website"
+          },
+          "twitter": {
+            "card": "summary_large_image"
+          },
+          "icons": {
+            "icon": "/favicon.ico",
+            "shortcut": "/favicon.ico",
+            "apple": "/apple-touch-icon.png"
+          }
+        },
+        "schema": [],
+        "theme": null,
+        "headInjections": [],
+        "bodyStartInjections": [],
+        "frontend": {},
+        "translations": {},
+        "pageDocPrefetch": {},
+        "preview": false,
+        "contentPreview": false,
+        "nonProduction": false,
+        "protectContacts": false,
+        "runtimeScriptPath": "/runtime.js",
+        "layoutInlineCss": "html,body{margin:0}",
+        "inlineScripts": {
+          "colorScheme": "void 0",
+          "session": "void 0",
+          "earlyInteraction": "void 0",
+          "runtimeBoot": "void 0"
+        },
+        "bannerCss": ""
+      },
+      "markup": null
+    }
+  ],
+  "now": 1797164442926,
+  "shared": []
+}
