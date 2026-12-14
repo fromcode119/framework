@@ -81,4 +81,23 @@ describe('a login lock and the password reset that follows it', () => {
     expect(meta.has(key)).toBe(false);
     expect(controller.isLoginLocked(await controller.readLoginThrottleState(key))).toBe(false);
   });
+
+  it('confirms the email of a person whose confirmation email never arrived, so the new password signs them in', async () => {
+    const { controller, meta } = controllerOf(AuthControllerSso);
+    meta.set('user:5:email_verified', 'false');
+    Object.assign(controller, {
+      consumePasswordResetToken: vi.fn(async () => ({ ok: true, userId: 5, email: EMAIL })),
+      validatePasswordAgainstPolicy: vi.fn(async () => null),
+      pushPasswordHistory: vi.fn(async () => {}),
+      setForcePasswordReset: vi.fn(async () => {}),
+      revokeAllSessionsForUser: vi.fn(async () => {}),
+      sendSecurityNotification: vi.fn(async () => {}),
+      getPasswordChangedAtKey: () => 'user:5:password_changed_at',
+    });
+    expect(await controller.requiresEmailVerification(5)).toBe(true);
+
+    await controller.resetPassword(request({ token: 'emailed-token', newPassword: 'a brand new one 9!' }), response());
+
+    expect(await controller.requiresEmailVerification(5)).toBe(false);
+  });
 });

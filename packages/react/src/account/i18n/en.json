@@ -99,7 +99,9 @@
       "failed": "Could not change password.",
       "forgot": "Forgot your password? Email me a reset link",
       "resetSent": "We sent a password reset link to {{email}}.",
-      "resetFailed": "The reset link could not be sent."
+      "resetFailed": "The reset link could not be sent.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
     },
     "sessions": {
       "loading": "Loading sessions…",

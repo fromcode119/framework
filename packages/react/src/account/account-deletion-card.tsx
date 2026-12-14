@@ -5,6 +5,7 @@ import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountClass } from '@react/account/account-class';
 import { AccountDeletionSite } from '@react/account/account-deletion-site';
+import { PasswordInput } from '@react/auth/password-input';
 
 /**
  * Deleting the account, from the account page. Where the account is shared by the sites of a circle the
@@ -119,7 +120,15 @@ export class AccountDeletionCard extends PluginComponent {
         {this.everywhere ? this.renderLoss() : null}
         <label className={AccountClass.of('field')}>
           {this.t('account.deletion.password')}
-          <input className={AccountClass.of('input')} type="password" autoComplete="current-password" value={this.password} onChange={(event) => this.setState({ password: event.target.value })} />
+          <PasswordInput
+            inputClassName={AccountClass.of('input')}
+            block={AccountClass.of('password')}
+            autoComplete="current-password"
+            value={this.password}
+            onChange={(value: string) => this.setState({ password: value })}
+            showLabel={this.t('account.security.showPassword')}
+            hideLabel={this.t('account.security.hidePassword')}
+          />
         </label>
         {this.error ? <p className={AccountClass.of('error')}>{this.error}</p> : null}
         <div className={AccountClass.of('actions')}>
