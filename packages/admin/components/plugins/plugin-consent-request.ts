@@ -16,6 +16,15 @@ export class PluginConsentRequest {
     return await AdminApi.get(path, { noDedupe: true }) as IPluginConsentSummary;
   }
 
+  /**
+   * What still waits for approval, or null. An update whose new version asks for more is refused until
+   * somebody approves it, and that refusal is a failed operation that carries no list of its own.
+   */
+  static async pending(slug: string): Promise<IPluginConsentSummary | null> {
+    const summary = await PluginConsentRequest.fetch(slug).catch(() => null);
+    return summary?.requiresApproval ? summary : null;
+  }
+
   /** Approves and turns the plugin on. */
   static async approve(summary: IPluginConsentSummary, scope: PluginConsentScope = PluginConsentScope.PLATFORM): Promise<void> {
     if (scope === PluginConsentScope.SITE) {
