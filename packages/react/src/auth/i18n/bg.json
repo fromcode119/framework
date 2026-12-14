@@ -16,11 +16,15 @@
       "submitting": "Влизане…",
       "submit": "Вход",
       "noAccount": "Нямате профил?",
-      "registerLink": "Регистрирайте се"
+      "registerLink": "Регистрирайте се",
+      "resendConfirmation": "Изпрати нова връзка за потвърждение",
+      "confirmationSent": "Изпратихме нова връзка за потвърждение на {{email}}. Отворете я и влезте."
     },
     "email": "Имейл",
     "emailPlaceholder": "you@example.com",
     "password": "Парола",
+    "showPassword": "Покажи паролата",
+    "hidePassword": "Скрий паролата",
     "forgot": {
       "invalidEmail": "Въведете валиден имейл адрес.",
       "sentTitle": "Проверете пощата си",

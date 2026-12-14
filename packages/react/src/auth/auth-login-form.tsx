@@ -13,7 +13,7 @@ import { IAuthLoginFormState } from '@react/auth/interfaces/auth-login-form-stat
  * loading/error states, and links across to register / forgot-password.
  */
 export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormState> {
-  state: IAuthLoginFormState = { email: '', password: '', loading: false, error: '' };
+  state: IAuthLoginFormState = { email: '', password: '', loading: false, error: '', unverified: false, resending: false, resendNotice: '' };
 
   /** English defaults for each `?signInLinkError=` code the emailed sign-in link comes back with; a locale pack translates `auth.login.linkErrors.<code>`. */
   private static readonly LINK_ERRORS: Record<string, string> = {
@@ -41,7 +41,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
       this.setState({ error: this.tr('auth.login.passwordRequired', 'Please enter your password.') });
       return;
     }
-    this.setState({ loading: true, error: '' });
+    this.setState({ loading: true, error: '', unverified: false, resendNotice: '' });
     try {
       const data = await this.systemAuth.login(
         { email, password: this.state.password },
@@ -58,8 +58,45 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
       }
       throw new Error(data?.message || this.tr('auth.login.failed', 'Incorrect email or password.'));
     } catch (error: any) {
-      this.setState({ loading: false, error: this.errorMessage(error, this.tr('auth.login.failed', 'Incorrect email or password.')) });
+      const body = error?.response?.data || error?.data || error?.body || error?.payload || {};
+      this.setState({
+        loading: false,
+        unverified: body?.requiresEmailVerification === true,
+        error: this.errorMessage(error, this.tr('auth.login.failed', 'Incorrect email or password.')),
+      });
     }
+  }
+
+  /**
+   * Sends a new confirmation link to the address typed above. The first one may never have arrived (a full
+   * inbox bounces it) and it expires in a day, so without this a person with the right password stays locked out.
+   */
+  private async resendConfirmation(): Promise<void> {
+    const email = this.state.email.trim();
+    this.setState({ resending: true });
+    try {
+      const data = await this.systemAuth.resendVerification(email, { silent: true, noDedupe: true }, this.requestedNext || undefined);
+      this.setState({
+        error: '',
+        unverified: false,
+        resendNotice: data?.alreadyVerified
+          ? this.tr('auth.verify.alreadyVerified', 'This email is already confirmed. You can sign in.')
+          : this.tr('auth.login.confirmationSent', 'We sent a new confirmation link to {{email}}. Open it, then sign in.', { email }),
+      });
+    } catch (error: any) {
+      this.setState({ error: this.errorMessage(error, this.tr('auth.errors.emailSendFailed', 'We could not send the email. Please try again later.')) });
+    } finally {
+      this.setState({ resending: false });
+    }
+  }
+
+  private renderUnverified(): ReactNode {
+    const { resending } = this.state;
+    return (
+      <button type="button" disabled={resending} className="fc-auth__button fc-auth__button--secondary fc-auth__resend" onClick={() => void this.resendConfirmation()}>
+        {resending ? this.tr('auth.verify.resending', 'Sending…') : this.tr('auth.login.resendConfirmation', 'Send a new confirmation link')}
+      </button>
+    );
   }
 
   /**
@@ -88,7 +125,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
   }
 
   render(): ReactNode {
-    const { email, password, loading, error } = this.state;
+    const { email, password, loading, error, unverified, resendNotice } = this.state;
     // A visitor who is already signed in lands here too, and only the runtime can tell: waiting for an
     // interaction would show them this form for seconds before "you're signed in" replaces it.
     return (
@@ -97,6 +134,8 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
         <p className="fc-auth__subtitle">{this.tr('auth.login.subtitle', 'Welcome back. Enter your details to continue.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
+          {resendNotice ? <div className="fc-auth__notice fc-auth__notice--inline">{resendNotice}</div> : null}
+          {unverified ? this.renderUnverified() : null}
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
           {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'current-password', name: 'password' })}
           <div className="fc-auth__forgot">
