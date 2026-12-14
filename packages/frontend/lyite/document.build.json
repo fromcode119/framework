@@ -5,6 +5,10 @@
     {
       "file": "../dist-host/lyite-document-entry/document.ts",
       "export": "document"
+    },
+    {
+      "file": "../dist-host/lyite-document-entry/document.ts",
+      "export": "warm"
     }
   ],
   "link": "../dist-host/lyite-prelude/prelude.json",
