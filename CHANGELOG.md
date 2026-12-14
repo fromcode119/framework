@@ -6,7 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.820] - 2026-12-14
+
+### Fixed
+
+- **storefront**: native pages that read process.env render from the render parent ([#2064](https://github.com/fromcode119/framework/pull/2064))
+
 ## [0.2.819] - 2026-12-14
+
+### Fixed
+
+- **auth**: a password reset confirms the email; show/hide password ([#2062](https://github.com/fromcode119/framework/pull/2062))
 
 ### Performance
 
