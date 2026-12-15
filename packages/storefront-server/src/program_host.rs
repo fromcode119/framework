@@ -1,6 +1,6 @@
 //! Native program guests, one per generation of a site's theme world, started through the spawner and kept while they
 //! answer. A guest is the `template-renderer` serving the generation's translated program on a socket in its own
-//! directory, as its own user, with nothing but the program, its index and its data to read (copied into the directory
+//! directory, as its own user, with nothing but the program, its index and its data to read (put into the directory
 //! only its group can enter: a path another guest could guess would let it read this site's program).
 //!
 //! A render sends the request without its two large, rarely changing parts, which the guest keeps by name
@@ -28,7 +28,7 @@
 //!
 //! A program guest that has drawn many pages holds more than a new one would: what it freed lies between blocks still in
 //! use, on pages that cannot go back to the system, the more so on a site in many languages, whose dictionaries come
-//! and go. One that rests holding `RENEW_GROWTH_KB` more than the least any guest of its generation held at rest is
+//! and go. One that rests holding much more (`growth_allowed`) than the least any guest of its generation held at rest is
 //! stopped too, and the next page starts a new one from the render parent, which takes a fraction of a second.
 //!
 //! A release of a theme or a plugin gives its sites a new generation. Once every site that used a generation has been
@@ -65,7 +65,9 @@ pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
 /// How long a program guest may go unused before it is stopped.
 const PROGRAM_IDLE: Duration = Duration::from_secs(60);
 /// How much more memory of its own (`RssAnon`) a resting program guest may hold than the least a guest of its
-/// generation held at rest before it is stopped, for the next page to start a new one.
+/// generation held at rest before it is stopped, for the next page to start a new one; at least this, and a quarter of
+/// that least for a large site: what it holds after one page or another differs by megabytes, and a new guest for each
+/// would make visitors wait for a start again and again.
 const RENEW_GROWTH_KB: u64 = 1024;
 /// How long a program guest with no call under way must have gone unused to be measured: it gives back what it freed
 /// once it rests.
@@ -164,11 +166,15 @@ pub struct Host {
     pub provisions: Value,
 }
 
+fn growth_allowed(least: u64) -> u64 {
+    RENEW_GROWTH_KB.max(least / 4)
+}
+
 /// What a resting program guest holding `now` kB of its own does, given the least a guest of its generation held at
-/// rest: the new least, and why it is stopped when it holds past `RENEW_GROWTH_KB` more.
+/// rest: the new least, and why it is stopped when it holds past `growth_allowed` more.
 fn renewal(least: Option<u64>, now: u64) -> (u64, Option<String>) {
     match least {
-        Some(least) if now > least + RENEW_GROWTH_KB => (
+        Some(least) if now > least + growth_allowed(least) => (
             least,
             Some(format!("it held {now} kB of its own, {} kB more than a guest of its generation held at rest; the next page starts a new one", now - least)),
         ),
@@ -343,7 +349,7 @@ impl Programs {
                 let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
                 let (body, parts) = guest.bodies.page(&render.request, None, now)?;
                 let bytes = guest.call("/logic/probe", body, &parts).await?;
-                serde_json::from_slice::<Value>(&bytes).map_err(|e| format!("/logic/probe: not JSON: {e}"))
+                json_or_null("/logic/probe", &bytes)
             }
             .await;
             self.stop(&id, &guest);
@@ -469,6 +475,15 @@ impl Programs {
     }
 }
 
+/// A guest's answer as JSON. A program that returns `null` answers with no bytes, as React draws `null` as nothing: a
+/// page the theme has no layout for (its "not found") is that, not a failure.
+fn json_or_null(route: &str, answer: &[u8]) -> Result<Value, String> {
+    if answer.is_empty() {
+        return Ok(Value::Null);
+    }
+    serde_json::from_slice(answer).map_err(|e| format!("{route}: not JSON: {e}"))
+}
+
 /// Deletes what is in `dir`, a directory of this process's, and leaves the directory. What cannot be deleted stays.
 fn clear(dir: &Path) {
     for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
@@ -477,8 +492,9 @@ fn clear(dir: &Path) {
     }
 }
 
-/// `from` (a file, or a directory tree) copied to `to` with fresh files, 0644, nothing followed through a link; whatever
-/// was at `to` is removed first.
+/// `from` (a file, or a directory tree) put at `to`, nothing followed through a link; whatever was at `to` is removed
+/// first. A file every guest may read and only this process write is given a second name there, as a program is tens of
+/// megabytes and is never written again once it is in its place; any other is copied, 0644.
 fn install(from: &Path, to: &Path) -> Result<(), String> {
     let remove = |p: &Path| match fs::symlink_metadata(p) {
         Ok(m) if m.is_dir() => fs::remove_dir_all(p),
@@ -494,6 +510,12 @@ fn install(from: &Path, to: &Path) -> Result<(), String> {
             install(&entry.path(), &to.join(entry.file_name()))?;
         }
     } else if meta.is_file() {
+        use std::os::unix::fs::MetadataExt;
+        let readable_only = meta.uid() == unsafe { libc::geteuid() } && meta.mode() & 0o7777 == 0o644;
+        // Refused between two file systems: copied then.
+        if readable_only && fs::hard_link(from, to).is_ok() {
+            return Ok(());
+        }
         let mut file = fs::OpenOptions::new().write(true).create_new(true).mode(0o644).custom_flags(libc::O_NOFOLLOW).open(to).map_err(|e| format!("{}: {e}", to.display()))?;
         // Streamed: a program is megabytes, and read whole it would stay with the allocator.
         let mut source = fs::File::open(from).map_err(|e| format!("{}: {e}", from.display()))?;
@@ -513,7 +535,8 @@ impl Host {
     }
 
     async fn wait_ready(&self) -> Result<(), String> {
-        let deadline = tokio::time::Instant::now() + READY_TIMEOUT;
+        let started = tokio::time::Instant::now();
+        let deadline = started + READY_TIMEOUT;
         loop {
             if let Ok((StatusCode::OK, _)) = unix_http::exchange(&self.socket, "GET", "/health", None, Duration::from_millis(500)).await {
                 return Ok(());
@@ -521,7 +544,9 @@ impl Host {
             if tokio::time::Instant::now() >= deadline {
                 return Err("the program guest did not answer in time".into());
             }
-            tokio::time::sleep(Duration::from_millis(25)).await;
+            // A program guest listens a few milliseconds after it is made, and a visitor is waiting for it.
+            let pause = if started.elapsed() < Duration::from_millis(100) { 2 } else { 25 };
+            tokio::time::sleep(Duration::from_millis(pause)).await;
         }
     }
 
@@ -529,7 +554,7 @@ impl Host {
     pub async fn page(&self, request: &Value, now: u64) -> Result<Value, String> {
         let (body, parts) = self.bodies.page(request, Some(&self.provisions), now)?;
         let answer = self.call("/logic/page", body, &parts).await?;
-        serde_json::from_slice(&answer).map_err(|e| format!("/logic/page: not JSON: {e}"))
+        json_or_null("/logic/page", &answer)
     }
 
     /// The document's HTML for a plan and the page's markup parts.
@@ -606,12 +631,46 @@ mod tests {
 
     #[test]
     fn a_resting_guest_is_stopped_once_it_holds_much_more_than_the_least_its_generation_held_at_rest() {
-        assert_eq!(renewal(None, 9000), (9000, None));
-        assert_eq!(renewal(Some(9000), 7000), (7000, None));
-        assert_eq!(renewal(Some(7000), 7000 + RENEW_GROWTH_KB), (7000, None));
-        let (least, why) = renewal(Some(7000), 7001 + RENEW_GROWTH_KB);
-        assert_eq!(least, 7000);
+        assert_eq!(renewal(None, 5000), (5000, None));
+        assert_eq!(renewal(Some(5000), 3000), (3000, None));
+        assert_eq!(renewal(Some(3000), 3000 + RENEW_GROWTH_KB), (3000, None));
+        let (least, why) = renewal(Some(3000), 3001 + RENEW_GROWTH_KB);
+        assert_eq!(least, 3000);
         assert!(why.unwrap().contains("1025 kB more"));
+        assert_eq!(renewal(Some(22_000), 22_000 + 5_500), (22_000, None), "a large site's guests differ by more");
+        assert!(renewal(Some(22_000), 22_000 + 5_501).1.is_some());
+    }
+
+    #[test]
+    fn a_page_with_no_markup_is_null_and_a_broken_answer_an_error() {
+        assert_eq!(json_or_null("/logic/page", b""), Ok(Value::Null));
+        assert_eq!(json_or_null("/logic/page", b"null"), Ok(Value::Null));
+        assert!(json_or_null("/logic/page", b"{\"a\":").unwrap_err().contains("/logic/page: not JSON"));
+    }
+
+    #[test]
+    fn a_program_is_put_in_its_place_without_copying_it_and_anything_else_is_copied() {
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+        let dir = tempfile::tempdir().unwrap();
+        let (from, to) = (dir.path().join("from"), dir.path().join("to"));
+        fs::create_dir_all(from.join("program.data")).unwrap();
+        for (file, mode) in [("program.json", 0o644), ("program.data/0.txt", 0o644), ("private", 0o600)] {
+            fs::write(from.join(file), file).unwrap();
+            fs::set_permissions(from.join(file), fs::Permissions::from_mode(mode)).unwrap();
+        }
+        std::os::unix::fs::symlink(from.join("private"), from.join("link")).unwrap();
+        for _ in 0..2 {
+            install(&from, &to).unwrap();
+        }
+        let inode = |p: PathBuf| fs::metadata(p).unwrap().ino();
+        for file in ["program.json", "program.data/0.txt"] {
+            assert_eq!(inode(to.join(file)), inode(from.join(file)), "{file}");
+        }
+        assert_ne!(inode(to.join("private")), inode(from.join("private")));
+        assert_eq!(fs::metadata(to.join("private")).unwrap().mode() & 0o777, 0o644);
+        assert!(!to.join("link").exists());
+        clear(&to);
+        assert_eq!(fs::read_to_string(from.join("program.data/0.txt")).unwrap(), "program.data/0.txt");
     }
 
     #[test]
