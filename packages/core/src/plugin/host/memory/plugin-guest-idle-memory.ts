@@ -6,7 +6,7 @@ import { PluginGuestFreeMemory } from '@core/plugin/host/memory/plugin-guest-fre
  * A server runs one process per plugin. V8 collects only while a process allocates and the C allocator keeps
  * most of what was freed, so each process stayed for good at the size of its busiest minute — starting up
  * included, which every plugin does. Work is counted as processor time, so a plugin's own timers count the same
- * as requests. Releasing takes tens of milliseconds and blocks the process, hence never while it is busy.
+ * as requests; a short burst that leaves the process much larger counts by its size. Releasing takes tens of milliseconds and blocks the process, hence never while it is busy.
  */
 export class PluginGuestIdleMemory {
   static readonly CHECK_MS = 10_000;
@@ -14,15 +14,19 @@ export class PluginGuestIdleMemory {
   static readonly QUIET_MS = 500;
   /** Processor time that leaves enough behind to be worth releasing again. */
   static readonly WORK_MS = 3_000;
+  /** Growth since the last release that is worth one whatever the work took: a burst under WORK_MS kept 100 MB. */
+  static readonly GROWN_BYTES = 16 * 1024 * 1024;
 
   private timer: NodeJS.Timeout | null = null;
   private last = 0;
   /** Starting up is work: the first quiet moment always releases. */
   private worked = PluginGuestIdleMemory.WORK_MS;
+  private size = 0;
 
   constructor(
     private readonly memory: Pick<PluginGuestFreeMemory, 'release'> = new PluginGuestFreeMemory(),
     private readonly processorMs: () => number = PluginGuestIdleMemory.processorMs,
+    private readonly residentBytes: () => number = () => process.memoryUsage.rss(),
   ) {}
 
   static processorMs(): number {
@@ -42,9 +46,13 @@ export class PluginGuestIdleMemory {
     const used = now - this.last;
     this.last = now;
     this.worked += used;
-    if (used >= PluginGuestIdleMemory.QUIET_MS || this.worked < PluginGuestIdleMemory.WORK_MS) return;
+    if (used >= PluginGuestIdleMemory.QUIET_MS) return;
+    const grown = this.residentBytes() - this.size;
+    if (this.worked < PluginGuestIdleMemory.WORK_MS && grown < PluginGuestIdleMemory.GROWN_BYTES) return;
     this.memory.release();
     this.worked = 0;
+    // What is left is in use: only growth past it counts, so a plugin that keeps more is not asked again.
+    this.size = this.residentBytes();
     // Releasing is not the plugin's work.
     this.last = this.processorMs();
   }
