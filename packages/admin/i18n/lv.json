@@ -4316,7 +4316,7 @@
       "explained": "Tās datubāze, kas izvēlēta iestatīšanā, uztur tikai vienu vietni, tāpēc šeit nevar pievienot vietnes. Lai darbinātu vairākas, iestatiet instalāciju ar PostgreSQL un importējiet tur šīs vietnes arhīvu."
     },
     "signupWorkspace": "Reģistrācija",
-    "signupWorkspaceText": "Ikviens, kas reģistrējas šajā vietnē, saņem arī savu darbvietu no šīs veidnes adresē <nosaukums>.<domēns> un kļūst par tās administratoru. Atstājiet abus tukšus, un reģistrācija izveido tikai kontu.",
+    "signupWorkspaceText": "Ikviens, kas reģistrējas šajā vietnē, saņem arī savu darbvietu no šīs veidnes adresē <nosaukums>.<domēns> un kļūst par tās administratoru. Atstājiet abus tukšus, un reģistrācija izveido tikai kontu. Vietnes klientu konsolei vienmēr ir šīs veidnes izskats neatkarīgi no pašas vietnes konsoles izskata.",
     "signupWorkspaceNone": "Bez darbvietas — reģistrācija izveido tikai kontu",
     "signupWorkspaceDomain": "Darbvietu domēns, piem. example.com",
     "siteId": "Vietnes ID",

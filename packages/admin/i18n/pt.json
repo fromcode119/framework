@@ -4316,7 +4316,7 @@
       "explained": "O banco de dados escolhido na configuração comporta um único site, portanto não é possível adicionar sites aqui. Para executar vários, configure uma instalação com PostgreSQL e importe lá o arquivo deste site."
     },
     "signupWorkspace": "Registo",
-    "signupWorkspaceText": "Quem se registar neste site recebe também o seu próprio espaço de trabalho a partir deste modelo, em <nome>.<domínio>, e passa a administrá-lo. Deixe ambos vazios e o registo cria apenas uma conta.",
+    "signupWorkspaceText": "Quem se registar neste site recebe também o seu próprio espaço de trabalho a partir deste modelo, em <nome>.<domínio>, e passa a administrá-lo. Deixe ambos vazios e o registo cria apenas uma conta. A consola para os clientes do site tem sempre o aspeto deste modelo, seja qual for o da consola do próprio site.",
     "signupWorkspaceNone": "Sem espaço — o registo cria apenas uma conta",
     "signupWorkspaceDomain": "Domínio dos espaços, ex. example.com",
     "siteId": "ID do site",

@@ -42,7 +42,9 @@ const installed = (items: Array<Record<string, unknown>>) =>
 
 const KEY = SystemConstants.META_KEY.ADMIN_APPEARANCE;
 const SHADOWS = SystemConstants.META_KEY.ADMIN_SHADOWS;
-const db = new MetaStub({ platform: { [KEY]: 'platform-brand', [SHADOWS]: 'false' }, rb: { [KEY]: 'acme', [SHADOWS]: 'false' }, bare: {} });
+const SOLD = SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET;
+const db = new MetaStub({ platform: { [KEY]: 'platform-brand', [SHADOWS]: 'false' }, rb: { [KEY]: 'acme', [SHADOWS]: 'false' }, bare: {},
+  'seller-off': { [KEY]: '', [SOLD]: 'acme' }, 'seller-other': { [KEY]: 'other', [SOLD]: 'acme' } });
 const probe = new AppearanceProbe({ db, hooks: { call: vi.fn() } } as any, {} as any);
 
 describe('the appearance of the bound scope', () => {
@@ -66,11 +68,11 @@ describe('the appearance of the bound scope', () => {
 });
 
 describe('the login on a console host', () => {
-  async function hostInfo(tenant: Record<string, unknown>, on: 'workspaceTenant' | 'customerConsoleSite' = 'workspaceTenant') {
+  async function hostInfo(tenant: Record<string, unknown>, on: 'workspaceTenant' | 'customerConsoleSite' = 'workspaceTenant', session?: Record<string, unknown>) {
     vi.spyOn(TenantMode, 'isEnabled').mockReturnValue(true);
     vi.spyOn(PlatformSettingsService, 'readFlag').mockResolvedValue(false);
     const json = vi.fn();
-    await probe.hostInfo({ [on]: tenant } as any, { json } as any);
+    await probe.hostInfo({ [on]: tenant, tenant: session } as any, { json } as any);
     return json.mock.calls[0][0].workspace;
   }
 
@@ -85,6 +87,29 @@ describe('the login on a console host', () => {
   it("names a site's customers' console by its brand, not by the site's slug", async () => {
     installed([{ slug: 'acme', name: 'Acme', icon: 'mark.png', builtIn: false }]);
     expect((await hostInfo({ id: 'rb', slug: 'rb', kind: { value: 'site' }, appearance: '' }, 'customerConsoleSite')).name).toBe('Acme');
+  });
+
+  /**
+   * An operator switched the site's OWN console to the built-in one for a minute, and every customer of
+   * the product got the platform's bare console at the product's address.
+   */
+  it("keeps a customers' console on the look the site sells, whatever the site's own console wears", async () => {
+    installed([{ slug: 'acme', name: 'Acme', icon: 'mark.png', builtIn: false, workspace: { plugins: [] } }]);
+    for (const id of ['seller-off', 'seller-other']) {
+      const shown = await hostInfo({ id, slug: id, kind: { value: 'site' }, appearance: '' }, 'customerConsoleSite');
+      expect(shown).toMatchObject({ id, name: 'Acme', appearance: 'acme' });
+    }
+  });
+
+  it("wears the signed-in customer's own workspace on the customers' console", async () => {
+    installed([{ slug: 'acme', name: 'Acme', builtIn: false, workspace: { plugins: [] } }, { slug: 'pro', name: 'Pro', builtIn: false }]);
+    const site = { id: 'seller-off', slug: 'seller-off', kind: { value: 'site' }, appearance: '' };
+    expect(await hostInfo(site, 'customerConsoleSite', { id: 'ws', isWorkspace: true, appearance: 'pro' })).toMatchObject({ name: 'Pro', appearance: 'pro' });
+  });
+
+  it("leaves the site's own console on the site's own setting, though its sign-up sells another look", async () => {
+    installed([{ slug: 'acme', name: 'Acme', builtIn: false, workspace: { plugins: [] } }]);
+    expect((await hostInfo({ id: 'seller-off', slug: 'seller-off', kind: { value: 'site' }, appearance: '' })).appearance).toBe('');
   });
 
   it("wears a workspace's kind lock", async () => {

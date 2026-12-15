@@ -4316,7 +4316,7 @@
       "explained": "Jej baza danych, wybrana podczas konfiguracji, przechowuje tylko jedną witrynę, więc nie można tu dodawać witryn. Aby obsługiwać kilka, skonfiguruj instalację na PostgreSQL i zaimportuj tam archiwum tej witryny."
     },
     "signupWorkspace": "Rejestracja",
-    "signupWorkspaceText": "Każdy, kto zarejestruje się na tej stronie, otrzymuje też własną przestrzeń roboczą z tego szablonu pod adresem <nazwa>.<domena> i zostaje jej administratorem. Zostaw oba pola puste, a rejestracja utworzy tylko konto.",
+    "signupWorkspaceText": "Każdy, kto zarejestruje się na tej stronie, otrzymuje też własną przestrzeń roboczą z tego szablonu pod adresem <nazwa>.<domena> i zostaje jej administratorem. Zostaw oba pola puste, a rejestracja utworzy tylko konto. Konsola dla klientów strony zawsze ma wygląd tego szablonu, niezależnie od wyglądu własnej konsoli strony.",
     "signupWorkspaceNone": "Bez przestrzeni — rejestracja tworzy tylko konto",
     "signupWorkspaceDomain": "Domena przestrzeni, np. example.com",
     "siteId": "ID witryny",

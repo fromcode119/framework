@@ -4316,7 +4316,7 @@
       "explained": "Jej databáza zvolená pri inštalácii uchováva iba jednu stránku, preto sem nemožno pridávať ďalšie. Ak chcete prevádzkovať viacero, nastavte inštaláciu na PostgreSQL a importujte tam archív tejto stránky."
     },
     "signupWorkspace": "Registrácia",
-    "signupWorkspaceText": "Každý, kto sa na tejto stránke zaregistruje, dostane aj vlastný pracovný priestor z tejto šablóny na adrese <názov>.<doména> a stane sa jeho správcom. Nechajte obe polia prázdne a registrácia vytvorí len účet.",
+    "signupWorkspaceText": "Každý, kto sa na tejto stránke zaregistruje, dostane aj vlastný pracovný priestor z tejto šablóny na adrese <názov>.<doména> a stane sa jeho správcom. Nechajte obe polia prázdne a registrácia vytvorí len účet. Konzola pre zákazníkov stránky má vždy vzhľad tejto šablóny, nech konzola samotnej stránky vyzerá akokoľvek.",
     "signupWorkspaceNone": "Bez priestoru — registrácia vytvorí len účet",
     "signupWorkspaceDomain": "Doména priestorov, napr. example.com",
     "siteId": "ID webu",

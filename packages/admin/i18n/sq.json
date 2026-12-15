@@ -4316,7 +4316,7 @@
       "explained": "Baza e të dhënave e zgjedhur gjatë konfigurimit mban vetëm një sajt, prandaj këtu nuk mund të shtohen sajte. Për të përdorur disa, konfiguroni një instalim në PostgreSQL dhe importoni atje arkivin e këtij sajti."
     },
     "signupWorkspace": "Regjistrimi",
-    "signupWorkspaceText": "Kushdo që regjistrohet në këtë faqe merr edhe hapësirën e vet të punës nga ky model, në <emri>.<domeni>, dhe bëhet administratori i saj. Lërini të dyja bosh dhe regjistrimi krijon vetëm një llogari.",
+    "signupWorkspaceText": "Kushdo që regjistrohet në këtë faqe merr edhe hapësirën e vet të punës nga ky model, në <emri>.<domeni>, dhe bëhet administratori i saj. Lërini të dyja bosh dhe regjistrimi krijon vetëm një llogari. Konsola për klientët e faqes ka gjithmonë pamjen e këtij modeli, cilado qoftë pamja e konsolës së vetë faqes.",
     "signupWorkspaceNone": "Pa hapësirë — regjistrimi krijon vetëm një llogari",
     "signupWorkspaceDomain": "Domeni për hapësirat, p.sh. example.com",
     "siteId": "ID e sajtit",
