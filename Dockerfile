@@ -155,6 +155,13 @@ COPY packages/storefront-server packages/storefront-server
 RUN cd packages/storefront-server && cargo build --release --locked && \
     install -D -m 0755 target/release/storefront-server /out/storefront-server
 
+# One function for the plugin processes: give the C allocator's free memory back (`packages/core/native`).
+# Built on the runtime image's Debian release, like the two above; it links against that glibc.
+FROM public.ecr.aws/docker/library/rust:1-bookworm AS memory-release
+WORKDIR /src
+COPY packages/core/native/memory-release ./
+RUN cargo build --release --locked && install -D -m 0644 target/release/libmemory_release.so /out/memory-release.node
+
 FROM base AS builder
 ARG NEXT_PUBLIC_ADMIN_APPEARANCE=
 ENV NEXT_PUBLIC_ADMIN_APPEARANCE=$NEXT_PUBLIC_ADMIN_APPEARANCE
@@ -255,6 +262,9 @@ RUN npm run build:frontend-assets > /tmp/build-frontend-assets.log 2>&1; ec=$?; 
     [ $ec -ne 0 ] && echo "=== build:frontend-assets FAILED (exit $ec) ===" && exit $ec; \
     grep -q '"runtimeScriptPath":"/' packages/frontend/dist-direct/document-assets.json || { echo "=== build:frontend-assets FAILED: no runtime script ===" && exit 1; }; \
     echo "=== build:frontend-assets OK ==="
+
+# Beside core's built output, where a plugin process looks for it.
+COPY --from=memory-release /out/memory-release.node packages/core/dist/native/memory-release.node
 
 COPY --from=storefront-front /out/storefront-server packages/frontend/dist-direct/storefront-server
 
