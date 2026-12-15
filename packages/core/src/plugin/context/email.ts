@@ -24,7 +24,7 @@ import { EmailTrackingBridge } from '@core/email/email-tracking-bridge';
  * private string constant (`'review-invitation'`) into something a preferences screen can enumerate and
  * name, without that screen having to know which plugins exist.
  *
- * The driver's own members a plugin may call are listed by name — `send`, `suppress`, `isSuppressed` —
+ * The driver's own members a plugin may call are listed by name — `send`, `suppress`, `isSuppressed`, `sendingRoom` —
  * and nothing else of the driver is reachable.
  */
 export class EmailContextProxy {
@@ -148,6 +148,8 @@ export class EmailContextProxy {
         const stamped = {
           ...(options ?? {}),
           sender: slug,
+          // Only the platform may say mail in a stream is not optional.
+          essential: undefined,
           template: options?.template ? EmailTemplateRegistry.idOf(slug, String(options.template)) : undefined,
         } as unknown as IEmailOptions;
         if (!EmailTrackingBridge.applies(stamped)) return driver.send(stamped);
@@ -164,6 +166,7 @@ export class EmailContextProxy {
       },
       suppress: (address: string, category?: string) => driver.suppress(address, category),
       isSuppressed: (address: string, category?: string) => driver.isSuppressed(address, category),
+      sendingRoom: async (): Promise<number | null> => (await driver.sendingUsage())?.optionalLeft ?? null,
     };
   }
 }

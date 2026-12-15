@@ -43,6 +43,25 @@ export class EmailIntegrationDefinition {
           type: IntegrationConfigFieldType.TEXT,
           placeholder: 'Shown beside the address; defaults to the platform name',
         },
+        // What the provider's plan allows. Blank: no limit is applied, and the Emails page only counts.
+        {
+          name: 'sendLimit',
+          label: 'Sending limit: emails',
+          type: IntegrationConfigFieldType.NUMBER,
+          description: "How many emails your provider's plan lets this account send in the period below. Empty: no limit is applied.",
+        },
+        {
+          name: 'sendLimitHours',
+          label: 'Sending limit: period in hours',
+          type: IntegrationConfigFieldType.NUMBER,
+          description: 'The period the limit is for, e.g. 24 for a daily limit. The limit applies only when both are filled.',
+        },
+        {
+          name: 'sendReserved',
+          label: 'Sending limit: kept for essential emails',
+          type: IntegrationConfigFieldType.NUMBER,
+          description: 'How many of those emails are kept for orders, passwords and sign-in. Campaigns and reminders stop before they use them.',
+        },
         // Where bounce and spam reports to this site's mail arrive (its Return-Path mailbox), read every
         // 15 minutes to mark emails in the email log as bounced. Blank host: not read, and the Emails page says so.
         { name: 'bounceHost', label: 'Bounce mailbox: IMAP host', type: IntegrationConfigFieldType.TEXT, placeholder: 'imap.example.com' },

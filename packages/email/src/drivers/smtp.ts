@@ -27,8 +27,10 @@ export class SMTPDriver implements IEmailDriver {
     from?: string;
     /** The bounce mailbox, for the platform's bounce reader — not a transport option. */
     bounce?: unknown;
+    /** The plan's sending limit, for the platform's sending meter — not a transport option. */
+    sendingLimit?: unknown;
   }) {
-    const { from, bounce: _bounce, ...transport } = config; // eslint-disable-line @typescript-eslint/no-unused-vars
+    const { from, bounce: _bounce, sendingLimit: _sendingLimit, ...transport } = config; // eslint-disable-line @typescript-eslint/no-unused-vars
     this.defaultFrom = from || '';
     // One pooled connection reused across messages. Without the pool every message opened its own
     // connection and logged in again, so a campaign of a hundred emails was a hundred logins in a

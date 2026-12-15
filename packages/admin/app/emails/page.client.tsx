@@ -36,6 +36,8 @@ export class EmailsPage extends AdminComponent {
   @state private platformScope = false;
   /** Whether bounces are read for this scope, and how the last read went (`bounceMailbox` of the list). */
   @state private bounce: any = null;
+  /** How many emails went out against the provider's plan (`sending` of the list). */
+  @state private sending: any = null;
   @state private loading = true;
   @state private failed = false;
   @state private more = false;
@@ -86,6 +88,7 @@ export class EmailsPage extends AdminComponent {
       this.platformScope = response?.scope === 'platform';
       this.senders = Array.isArray(response?.senders) ? response.senders : [];
       this.bounce = response?.bounceMailbox ?? null;
+      this.sending = response?.sending ?? null;
       this.emails = before ? [...this.emails, ...rows] : rows;
       this.more = rows.length === EmailsPage.PAGE;
     } catch {
@@ -145,6 +148,21 @@ export class EmailsPage extends AdminComponent {
       : <p className="fc-dt-quiet">{AdminI18n.t('emails.bounces.notReadYet')}</p>;
   }
 
+  /** The counter against the provider's plan, set on the Email integration; without a limit it only counts. */
+  private renderSending(): ReactNode {
+    const { sending } = this;
+    if (!sending) return null;
+    const settings = <AdminLink href={AdminConstants.ROUTES.SETTINGS.INTEGRATIONS_BY_TYPE('email')}>{AdminI18n.t('emails.sending.settingsLink')}</AdminLink>;
+    if (sending.limit === null) return <Alert tone="info" action={settings}>{AdminI18n.t('emails.sending.count', { used: sending.used, hours: sending.hours })}</Alert>;
+    const held = sending.optionalLeft === 0;
+    return (
+      <Alert tone={held ? 'warning' : 'info'} action={settings}>
+        {AdminI18n.t('emails.sending.ofLimit', { used: sending.used, limit: sending.limit, hours: sending.hours })}{' '}
+        {held ? AdminI18n.t('emails.sending.held') : AdminI18n.t('emails.sending.left', { left: sending.optionalLeft, reserved: sending.reserved })}
+      </Alert>
+    );
+  }
+
   private get emptyMessage(): string {
     if (this.loading) return AdminI18n.t('emails.loading');
     if (this.failed) return AdminI18n.t('emails.failed');
@@ -162,6 +180,7 @@ export class EmailsPage extends AdminComponent {
           actions={<Button variant={ButtonVariant.SECONDARY} as={AdminLink} href={AdminConstants.ROUTES.EMAILS_CATALOG}>{AdminI18n.t('emails.catalog.open')}</Button>}
         />
         <div className="w-full py-6 fc-page-stack">
+          {this.renderSending()}
           {this.renderBounceNote()}
           <ListShell
             subtitle={this.template ? (

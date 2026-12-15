@@ -1,4 +1,5 @@
 import { Logger } from '@core/logging';
+import { EmailSendingLimit } from '@core/email/email-sending-limit';
 import { FrameworkEmailSender } from '@core/email/framework-email-sender';
 
 export class EmailGateway {
@@ -14,6 +15,7 @@ export class EmailGateway {
     // Runs twice: the registry normalizes, then the provider's `create` normalizes that result again.
     // The second pass has only `from`, so without this it dropped the sender the first pass set.
     const from = sender.isConfigured ? sender.identity : String(input?.from || '').trim();
+    const limit = EmailSendingLimit.of(input);
     return {
       host: String(input?.host || ''),
       port: Number(input?.port) || 587,
@@ -30,6 +32,8 @@ export class EmailGateway {
       // The bounce mailbox rides along for the bounce-reading job; the SMTP driver drops it. The second
       // normalizing pass sees it already folded, so it keeps the folded form.
       ...(EmailGateway.bounceOf(input) ? { bounce: EmailGateway.bounceOf(input) } : {}),
+      // The plan's sending limit rides along the same way, for the sending meter.
+      ...(limit ? { sendingLimit: { limit: limit.limit, hours: limit.hours, reserved: limit.reserved } } : {}),
     };
   }
 

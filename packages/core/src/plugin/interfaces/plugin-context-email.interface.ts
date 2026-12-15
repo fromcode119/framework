@@ -14,6 +14,11 @@ import { IPluginContextEmailInbox } from '@core/plugin/interfaces/plugin-context
 export interface IPluginContextEmail extends IEmailDriver {
   /** True when the address opted out of this category (or of all mail). */
   isSuppressed(address: string, category?: string): Promise<boolean>;
+  /**
+   * How many emails in a stream (a campaign, a reminder) this site may still send now under its provider's
+   * plan; null when no limit is set. At 0, stop and go on later: `send` refuses such mail until there is room.
+   */
+  sendingRoom(): Promise<number | null>;
   suppress(address: string, category?: string, source?: string): Promise<void>;
   unsuppress(address: string, category?: string): Promise<void>;
   /** Declare an opt-outable stream this plugin sends; call in `onInit`. */

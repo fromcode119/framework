@@ -2,6 +2,8 @@ import { IEmailDriver, IEmailOptions } from '@fromcode119/email';
 import { EmailSuppressionService } from '@core/email/email-suppression-service';
 import { Logger } from '@core/logging';
 import { EmailLogRecorder } from '@core/email/email-log-recorder';
+import { EmailSendingMeter } from '@core/email/email-sending-meter';
+import { IEmailSendingUsage } from '@core/email/interfaces/email-sending-usage.interface';
 import { EmailLogStatus } from '@core/email/enums/email-log-status.enum';
 
 /**
@@ -24,6 +26,7 @@ export class SuppressedEmailDriver implements IEmailDriver {
   constructor(
     private readonly inner: IEmailDriver,
     private readonly db: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    private readonly meter: EmailSendingMeter | null = null,
   ) {
     this.log = new EmailLogRecorder(db);
   }
@@ -49,8 +52,11 @@ export class SuppressedEmailDriver implements IEmailDriver {
       return { skipped: true, reason: 'suppressed', suppressed: addresses.length };
     }
 
-    // `sender`, `template` and `sensitive` are the log's, not the transport's.
-    const { sender: _sender, template: _template, sensitive: _sensitive, ...outgoing } = options; // eslint-disable-line @typescript-eslint/no-unused-vars
+    // Mail in a stream is optional (a campaign, a reminder); mail in none is an order or a password.
+    if (category && !options.essential) await this.meter?.assertOptional(allowed.length);
+
+    // `sender`, `template`, `sensitive` and `essential` are the platform's, not the transport's.
+    const { sender: _sender, template: _template, sensitive: _sensitive, essential: _essential, ...outgoing } = options; // eslint-disable-line @typescript-eslint/no-unused-vars
     let result: unknown;
     try {
       result = await this.inner.send({ ...outgoing, to: allowed.length === 1 ? allowed[0] : allowed });
@@ -85,9 +91,14 @@ export class SuppressedEmailDriver implements IEmailDriver {
     return EmailSuppressionService.isSuppressed(this.db, address, category);
   }
 
+  /** What this site has sent against its provider's plan; null when nothing measures it. */
+  async sendingUsage(): Promise<IEmailSendingUsage | null> {
+    return this.meter ? this.meter.usage() : null;
+  }
+
   /** Wraps a driver, or returns it untouched when there is nothing to enforce against. */
-  static wrap(driver: IEmailDriver, db: any): IEmailDriver { // eslint-disable-line @typescript-eslint/no-explicit-any
+  static wrap(driver: IEmailDriver, db: any, meter: EmailSendingMeter | null = null): IEmailDriver { // eslint-disable-line @typescript-eslint/no-explicit-any
     if (!driver || !db) return driver;
-    return new SuppressedEmailDriver(driver, db);
+    return new SuppressedEmailDriver(driver, db, meter);
   }
 }
