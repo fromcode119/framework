@@ -65,6 +65,8 @@ mod reaper;
 mod service;
 #[allow(dead_code)]
 mod build;
+#[cfg(target_os = "linux")]
+mod last_drawn;
 mod static_files;
 mod trailing_slash;
 #[cfg(target_os = "linux")]

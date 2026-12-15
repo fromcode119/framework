@@ -135,7 +135,7 @@ impl Translation {
         result
     }
 
-    /// `entry.ts` (the page and the probe, with the generation's bundles), `document.ts`, and the translator's
+    /// `entry.ts` (the page, the probe and the boot of the world, with the generation's bundles), `document.ts`, and the translator's
     /// `tsconfig.json` and `build.json`, as `ProgramTranslation` writes them. The document alone has no `entry.ts`.
     fn write_build(&self, render: &Render, plugins: &[String], work: &Path) -> Result<(), String> {
         let quoted = |path: &Path| serde_json::to_string(&path.to_string_lossy()).unwrap_or_default();
@@ -146,7 +146,7 @@ impl Translation {
             entry.push(format!("    {}: {{ load: () => import({}) }},", serde_json::to_string(slug).unwrap_or_default(), quoted(&self.plugin_entry(slug))));
         }
         entry.extend(["  },".into(), "  provisions: null,".into(), "};".into()]);
-        entry.extend(["export function page(request: any): Promise<unknown> {", "  return ProgramWorld.render(request, IMPORTS);", "}", "export function probe(request: any): Promise<unknown> {", "  return ProgramWorld.probe(request, IMPORTS);", "}", ""].map(String::from));
+        entry.extend(["export function page(request: any): Promise<unknown> {", "  return ProgramWorld.render(request, IMPORTS);", "}", "export function probe(request: any): Promise<unknown> {", "  return ProgramWorld.probe(request, IMPORTS);", "}", "export function boot(request: any): Promise<unknown> {", "  return ProgramWorld.boot(request, IMPORTS);", "}", ""].map(String::from));
         let write = |name: &str, text: String| fs::write(work.join(name), text).map_err(|e| format!("{name}: {e}"));
         if themed {
             write("entry.ts", entry.join("\n"))?;
@@ -167,7 +167,7 @@ impl Translation {
         dirs.extend(plugins.iter().map(|slug| self.plugin_entry(slug).parent().unwrap_or(Path::new("/")).to_path_buf()));
         let mut entries = vec![json!({ "file": "document.ts", "export": "document" })];
         if themed {
-            entries.splice(0..0, [json!({ "file": "entry.ts", "export": "page" }), json!({ "file": "entry.ts", "export": "probe" })]);
+            entries.splice(0..0, [json!({ "file": "entry.ts", "export": "page" }), json!({ "file": "entry.ts", "export": "probe" }), json!({ "file": "entry.ts", "export": "boot" })]);
         }
         write("build.json", json!({
             "tsconfig": "tsconfig.json",
@@ -287,7 +287,8 @@ mod tests {
         assert!(entry.contains("provisions: null"), "measured by the probe, not written in");
         assert!(entry.contains("export function probe("));
         let build: serde_json::Value = serde_json::from_slice(&fs::read(work.join("build.json")).unwrap()).unwrap();
-        assert_eq!(build["entries"].as_array().unwrap().len(), 3);
+        let exports: Vec<&str> = build["entries"].as_array().unwrap().iter().filter_map(|e| e["export"].as_str()).collect();
+        assert_eq!(exports, ["page", "probe", "boot", "document"]);
         assert_eq!(build["link"], json!(app.join(PRELUDE)));
         let alone = dir.path().join("alone");
         fs::create_dir(&alone).unwrap();
