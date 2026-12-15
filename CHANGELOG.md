@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.822] - 2026-12-15
+
+### Added
+
+- **email**: offer each outgoing message to the email.tracking provider ([#1972](https://github.com/fromcode119/framework/pull/1972))
+
+### Fixed
+
+- **tenants**: a customers' console keeps the look the site sells ([#2068](https://github.com/fromcode119/framework/pull/2068))
+
 ## [0.2.821] - 2026-12-15
 
 ### Performance
