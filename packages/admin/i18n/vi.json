@@ -4316,7 +4316,7 @@
       "explained": "Cơ sở dữ liệu được chọn khi thiết lập chỉ lưu một trang, nên không thể thêm trang tại đây. Để chạy nhiều trang, hãy thiết lập một bản cài đặt trên PostgreSQL và nhập tệp lưu trữ của trang này vào đó."
     },
     "signupWorkspace": "Đăng ký",
-    "signupWorkspaceText": "Ai đăng ký trên trang này cũng nhận được không gian làm việc riêng từ mẫu này tại <tên>.<tên-miền> và trở thành quản trị viên của nó. Để trống cả hai thì đăng ký chỉ tạo tài khoản.",
+    "signupWorkspaceText": "Ai đăng ký trên trang này cũng nhận được không gian làm việc riêng từ mẫu này tại <tên>.<tên-miền> và trở thành quản trị viên của nó. Để trống cả hai thì đăng ký chỉ tạo tài khoản. Bảng điều khiển dành cho khách hàng của trang luôn mang giao diện của mẫu này, bất kể bảng điều khiển của chính trang dùng giao diện nào.",
     "signupWorkspaceNone": "Không có không gian — đăng ký chỉ tạo tài khoản",
     "signupWorkspaceDomain": "Tên miền cho các không gian, vd. example.com",
     "siteId": "ID trang",

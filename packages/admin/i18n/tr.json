@@ -4316,7 +4316,7 @@
       "explained": "Kurulumda seçilen veritabanı tek bir site barındırır, bu nedenle buraya site eklenemez. Birden fazla site çalıştırmak için PostgreSQL üzerinde bir kurulum yapıp bu sitenin arşivini oraya içe aktarın."
     },
     "signupWorkspace": "Kayıt",
-    "signupWorkspaceText": "Bu sitede kaydolan herkes bu şablondan <ad>.<alan-adı> adresinde kendi çalışma alanını da alır ve yöneticisi olur. İkisini de boş bırakırsanız kayıt yalnızca bir hesap oluşturur.",
+    "signupWorkspaceText": "Bu sitede kaydolan herkes bu şablondan <ad>.<alan-adı> adresinde kendi çalışma alanını da alır ve yöneticisi olur. İkisini de boş bırakırsanız kayıt yalnızca bir hesap oluşturur. Sitenin müşterilerine yönelik konsol, sitenin kendi konsolunun görünümü ne olursa olsun her zaman bu şablonun görünümünü taşır.",
     "signupWorkspaceNone": "Çalışma alanı yok — kayıt yalnızca hesap oluşturur",
     "signupWorkspaceDomain": "Çalışma alanlarının alan adı, ör. example.com",
     "siteId": "Site kimliği",

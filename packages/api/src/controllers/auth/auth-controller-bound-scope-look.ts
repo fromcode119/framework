@@ -1,6 +1,7 @@
 import { AuthControllerLoginThrottle } from '@api/controllers/auth/auth-controller-login-throttle';
-import { AppearanceManager, AppPathConstants, Logger, SystemConstants, TenantKind } from '@fromcode119/core';
+import { AppearanceManager, AppPathConstants, Logger, SystemConstants, TenantKind, TenantKindPresets, TenantRecord } from '@fromcode119/core';
 import { IAppearanceBrand } from '@fromcode119/core';
+import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /** What the bound scope's console looks like — readable by every member who may enter it. */
 export class AuthControllerBoundScopeLook extends AuthControllerLoginThrottle {
@@ -29,6 +30,26 @@ export class AuthControllerBoundScopeLook extends AuthControllerLoginThrottle {
       .findOne(SystemConstants.TABLE.META, { key: SystemConstants.META_KEY.ADMIN_APPEARANCE })
       .catch(() => null));
     return String((row as any)?.value ?? '').trim();
+  }
+
+  /**
+   * What a site's CUSTOMERS' console wears: never the site's own console choice when the site says what
+   * it sells. Signed in, it is the kind lock of the workspace the session opened. Before sign-in it is
+   * the appearance of the workspace preset the site's sign-up creates.
+   *
+   * It used to be the site's `admin_appearance`, so an operator who switched their OWN console to the
+   * built-in one took the product's console away from every customer at the same moment. That setting
+   * still answers for a site whose sign-up creates no workspace: nothing else there names a look.
+   */
+  protected async customerConsoleAppearance(site: TenantRecord, session: TenantRecord | null): Promise<string> {
+    if (session?.isWorkspace) return session.appearance;
+    const { preset } = await TenantSignupWorkspace.read(this.db, site.id);
+    const sold = preset ? TenantKindPresets.find(TenantKindPresets.fromAppearances(this.installedAppearances()), preset) : undefined;
+    return sold?.appearance ?? this.boundAppearance({ id: site.id, kind: String(site.kind.value), appearance: site.appearance });
+  }
+
+  private installedAppearances() {
+    return new AppearanceManager(new Logger({ namespace: 'appearance' })).list();
   }
 
   /**
@@ -72,7 +93,7 @@ export class AuthControllerBoundScopeLook extends AuthControllerLoginThrottle {
   protected boundBrand(appearance: string): IAppearanceBrand | null {
     const slug = String(appearance || '').trim();
     if (!slug) return null;
-    const installed = new AppearanceManager(new Logger({ namespace: 'appearance' })).list()
+    const installed = this.installedAppearances()
       .find((item) => item.slug === slug && !item.builtIn);
     if (!installed) return null;
     const file = String(installed.icon || '').trim();

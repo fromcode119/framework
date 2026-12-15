@@ -4316,7 +4316,7 @@
       "explained": "Databasen som valdes vid installationen rymmer en enda webbplats, så inga webbplatser kan läggas till här. Om du vill köra flera kan du konfigurera en installation på PostgreSQL och importera webbplatsens arkiv där."
     },
     "signupWorkspace": "Registrering",
-    "signupWorkspaceText": "Alla som registrerar sig på den här webbplatsen får också en egen arbetsyta från den här mallen på <namn>.<domän> och blir dess administratör. Lämna båda tomma så skapar registreringen bara ett konto.",
+    "signupWorkspaceText": "Alla som registrerar sig på den här webbplatsen får också en egen arbetsyta från den här mallen på <namn>.<domän> och blir dess administratör. Lämna båda tomma så skapar registreringen bara ett konto. Konsolen för webbplatsens kunder har alltid den här mallens utseende, oavsett hur webbplatsens egen konsol ser ut.",
     "signupWorkspaceNone": "Ingen arbetsyta — registreringen skapar bara ett konto",
     "signupWorkspaceDomain": "Domän för arbetsytorna, t.ex. example.com",
     "siteId": "Webbplats-ID",

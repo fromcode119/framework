@@ -4316,7 +4316,7 @@
       "explained": "Baza sa de date, aleasă la configurare, păstrează un singur site, așa că nu se pot adăuga site-uri aici. Pentru a rula mai multe, configurați o instalare pe PostgreSQL și importați acolo arhiva acestui site."
     },
     "signupWorkspace": "Înregistrare",
-    "signupWorkspaceText": "Oricine se înregistrează pe acest site primește și propriul spațiu de lucru din acest șablon, la <nume>.<domeniu>, și devine administratorul lui. Lăsați ambele goale și înregistrarea creează doar un cont.",
+    "signupWorkspaceText": "Oricine se înregistrează pe acest site primește și propriul spațiu de lucru din acest șablon, la <nume>.<domeniu>, și devine administratorul lui. Lăsați ambele goale și înregistrarea creează doar un cont. Consola pentru clienții site-ului are întotdeauna aspectul acestui șablon, oricare ar fi aspectul consolei proprii a site-ului.",
     "signupWorkspaceNone": "Fără spațiu — înregistrarea creează doar un cont",
     "signupWorkspaceDomain": "Domeniul spațiilor, ex. example.com",
     "siteId": "ID-ul site-ului",

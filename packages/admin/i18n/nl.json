@@ -4316,7 +4316,7 @@
       "explained": "De database die bij de installatie is gekozen, ondersteunt één site, dus hier kunnen geen sites worden toegevoegd. Wilt u er meerdere draaien, richt dan een installatie op PostgreSQL in en importeer daar het archief van deze site."
     },
     "signupWorkspace": "Registratie",
-    "signupWorkspaceText": "Wie zich op deze site registreert, krijgt ook een eigen werkruimte uit dit sjabloon op <naam>.<domein> en wordt daar beheerder van. Laat beide leeg en registratie maakt alleen een account aan.",
+    "signupWorkspaceText": "Wie zich op deze site registreert, krijgt ook een eigen werkruimte uit dit sjabloon op <naam>.<domein> en wordt daar beheerder van. Laat beide leeg en registratie maakt alleen een account aan. De console voor de klanten van de site heeft altijd het uiterlijk van dit sjabloon, ongeacht het uiterlijk van de eigen console van de site.",
     "signupWorkspaceNone": "Geen werkruimte — registratie maakt alleen een account aan",
     "signupWorkspaceDomain": "Domein voor de werkruimtes, bijv. example.com",
     "siteId": "Site-ID",
