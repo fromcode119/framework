@@ -5183,7 +5183,8 @@
       "suppressed": "Ikke sendt: afmeldt",
       "failed": "Mislykkedes",
       "bounced": "Returneret",
-      "complained": "Markeret som spam"
+      "complained": "Markeret som spam",
+      "retrying": "Sendes igen"
     },
     "resend": {
       "button": "Send igen",
@@ -5320,6 +5321,13 @@
       "failed": "Postkassen til returmails kunne ikke læses: {{error}}",
       "lastRead": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Sidst læst: {{date}}.",
       "notReadYet": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Den er ikke læst endnu."
+    },
+    "sending": {
+      "count": "{{used}} mails sendt de seneste {{hours}} timer.",
+      "ofLimit": "{{used}} af {{limit}} mails sendt de seneste {{hours}} timer.",
+      "left": "{{left}} tilbage til kampagner og påmindelser; {{reserved}} er reserveret til ordrer og adgangskoder.",
+      "held": "Kampagner og påmindelser venter, til der er plads.",
+      "settingsLink": "Angiv grænsen"
     }
   },
   "circles": {

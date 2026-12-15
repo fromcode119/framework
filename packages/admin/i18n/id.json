@@ -5183,7 +5183,8 @@
       "suppressed": "Tidak dikirim: berhenti berlangganan",
       "failed": "Gagal",
       "bounced": "Terpental",
-      "complained": "Ditandai sebagai spam"
+      "complained": "Ditandai sebagai spam",
+      "retrying": "Akan dikirim lagi"
     },
     "resend": {
       "button": "Kirim lagi",
@@ -5320,6 +5321,13 @@
       "failed": "Kotak surat email terpental tidak dapat dibaca: {{error}}",
       "lastRead": "Email yang dikembalikan dibaca dari kotak surat email terpental setiap 15 menit. Terakhir dibaca: {{date}}.",
       "notReadYet": "Email yang dikembalikan dibaca dari kotak surat email terpental setiap 15 menit. Belum pernah dibaca."
+    },
+    "sending": {
+      "count": "{{used}} email terkirim dalam {{hours}} jam terakhir.",
+      "ofLimit": "{{used}} dari {{limit}} email terkirim dalam {{hours}} jam terakhir.",
+      "left": "Tersisa {{left}} untuk kampanye dan pengingat; {{reserved}} disimpan untuk pesanan dan kata sandi.",
+      "held": "Kampanye dan pengingat menunggu sampai ada ruang.",
+      "settingsLink": "Atur batas"
     }
   },
   "circles": {

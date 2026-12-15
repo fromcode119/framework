@@ -5183,7 +5183,8 @@
       "suppressed": "Ni poslano: odjavljen",
       "failed": "Ni uspelo",
       "bounced": "Vrnjeno",
-      "complained": "Označeno kot vsiljena pošta"
+      "complained": "Označeno kot vsiljena pošta",
+      "retrying": "Poslano bo znova"
     },
     "resend": {
       "button": "Pošlji znova",
@@ -5320,6 +5321,13 @@
       "failed": "Nabiralnika za vrnjeno pošto ni bilo mogoče prebrati: {{error}}",
       "lastRead": "Vrnjena e-sporočila se iz nabiralnika za vrnjeno pošto berejo vsakih 15 minut. Zadnje branje: {{date}}.",
       "notReadYet": "Vrnjena e-sporočila se iz nabiralnika za vrnjeno pošto berejo vsakih 15 minut. Še ni bil prebran."
+    },
+    "sending": {
+      "count": "Poslana e-sporočila v zadnjih {{hours}} urah: {{used}}.",
+      "ofLimit": "Poslanih {{used}} od {{limit}} e-sporočil v zadnjih {{hours}} urah.",
+      "left": "Za kampanje in opomnike ostane {{left}}, {{reserved}} pa je prihranjenih za naročila in gesla.",
+      "held": "Kampanje in opomniki čakajo, da se sprosti prostor.",
+      "settingsLink": "Nastavi omejitev"
     }
   },
   "circles": {

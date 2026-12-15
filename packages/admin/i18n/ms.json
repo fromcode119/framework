@@ -5183,7 +5183,8 @@
       "suppressed": "Tidak dihantar: telah berhenti melanggan",
       "failed": "Gagal",
       "bounced": "Dipantulkan",
-      "complained": "Ditandakan sebagai spam"
+      "complained": "Ditandakan sebagai spam",
+      "retrying": "Akan dihantar semula"
     },
     "resend": {
       "button": "Hantar semula",
@@ -5320,6 +5321,13 @@
       "failed": "Peti mel e-mel terpantul tidak dapat dibaca: {{error}}",
       "lastRead": "E-mel yang dikembalikan dibaca daripada peti mel e-mel terpantul setiap 15 minit. Terakhir dibaca: {{date}}.",
       "notReadYet": "E-mel yang dikembalikan dibaca daripada peti mel e-mel terpantul setiap 15 minit. Belum dibaca lagi."
+    },
+    "sending": {
+      "count": "{{used}} e-mel dihantar dalam {{hours}} jam terakhir.",
+      "ofLimit": "{{used}} daripada {{limit}} e-mel dihantar dalam {{hours}} jam terakhir.",
+      "left": "Tinggal {{left}} untuk kempen dan peringatan; {{reserved}} disimpan untuk pesanan dan kata laluan.",
+      "held": "Kempen dan peringatan menunggu sehingga ada ruang.",
+      "settingsLink": "Tetapkan had"
     }
   },
   "circles": {

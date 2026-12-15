@@ -5183,7 +5183,8 @@
       "suppressed": "Nicht gesendet: abgemeldet",
       "failed": "Fehlgeschlagen",
       "bounced": "Zurückgewiesen",
-      "complained": "Als Spam markiert"
+      "complained": "Als Spam markiert",
+      "retrying": "Wird erneut gesendet"
     },
     "resend": {
       "button": "Erneut senden",
@@ -5320,6 +5321,13 @@
       "failed": "Das Postfach für Rückläufer konnte nicht gelesen werden: {{error}}",
       "lastRead": "Zurückgekommene E-Mails werden alle 15 Minuten aus dem Postfach für Rückläufer gelesen. Zuletzt gelesen: {{date}}.",
       "notReadYet": "Zurückgekommene E-Mails werden alle 15 Minuten aus dem Postfach für Rückläufer gelesen. Es wurde noch nicht gelesen."
+    },
+    "sending": {
+      "count": "{{used}} E-Mails in den letzten {{hours}} Stunden gesendet.",
+      "ofLimit": "{{used}} von {{limit}} E-Mails in den letzten {{hours}} Stunden gesendet.",
+      "left": "{{left}} bleiben für Kampagnen und Erinnerungen; {{reserved}} sind für Bestellungen und Passwörter reserviert.",
+      "held": "Kampagnen und Erinnerungen warten, bis wieder Platz ist.",
+      "settingsLink": "Limit festlegen"
     }
   },
   "circles": {

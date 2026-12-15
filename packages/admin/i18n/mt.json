@@ -5183,7 +5183,8 @@
       "suppressed": "Mhux mibgħut: ħareġ mis-sottoskrizzjoni",
       "failed": "Falla",
       "bounced": "Irritorna",
-      "complained": "Immarkat bħala spam"
+      "complained": "Immarkat bħala spam",
+      "retrying": "Jerġa' jintbagħat"
     },
     "resend": {
       "button": "Ibgħat mill-ġdid",
@@ -5320,6 +5321,13 @@
       "failed": "Il-kaxxa postali tar-ritorni ma setgħetx tinqara: {{error}}",
       "lastRead": "L-emails li reġgħu lura jinqraw mill-kaxxa postali tar-ritorni kull 15-il minuta. L-aħħar qari: {{date}}.",
       "notReadYet": "L-emails li reġgħu lura jinqraw mill-kaxxa postali tar-ritorni kull 15-il minuta. Għadha ma nqrietx."
+    },
+    "sending": {
+      "count": "Intbagħtu {{used}} emails fl-aħħar {{hours}} siegħa.",
+      "ofLimit": "Intbagħtu {{used}} minn {{limit}} emails fl-aħħar {{hours}} siegħa.",
+      "left": "Fadal {{left}} għall-kampanji u t-tfakkiriet; {{reserved}} jinżammu għall-ordnijiet u l-passwords.",
+      "held": "Il-kampanji u t-tfakkiriet jistennew sakemm ikun hemm spazju.",
+      "settingsLink": "Issettja l-limitu"
     }
   },
   "circles": {

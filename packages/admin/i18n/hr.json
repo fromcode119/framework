@@ -5183,7 +5183,8 @@
       "suppressed": "Nije poslano: odjavljen",
       "failed": "Nije uspjelo",
       "bounced": "Vraćeno",
-      "complained": "Označeno kao neželjena pošta"
+      "complained": "Označeno kao neželjena pošta",
+      "retrying": "Poslat će se ponovno"
     },
     "resend": {
       "button": "Pošalji ponovno",
@@ -5320,6 +5321,13 @@
       "failed": "Sandučić za vraćenu poštu nije bilo moguće pročitati: {{error}}",
       "lastRead": "Vraćene e-poruke čitaju se iz sandučića za vraćenu poštu svakih 15 minuta. Zadnje čitanje: {{date}}.",
       "notReadYet": "Vraćene e-poruke čitaju se iz sandučića za vraćenu poštu svakih 15 minuta. Još nije pročitan."
+    },
+    "sending": {
+      "count": "Poslani e-mailovi u zadnjih {{hours}} sati: {{used}}.",
+      "ofLimit": "Poslano {{used}} od {{limit}} e-mailova u zadnjih {{hours}} sati.",
+      "left": "Za kampanje i podsjetnike ostaje {{left}}, a {{reserved}} se čuva za narudžbe i lozinke.",
+      "held": "Kampanje i podsjetnici čekaju dok se ne oslobodi mjesto.",
+      "settingsLink": "Postavi ograničenje"
     }
   },
   "circles": {

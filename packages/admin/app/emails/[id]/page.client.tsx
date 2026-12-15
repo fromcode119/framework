@@ -103,7 +103,7 @@ export class EmailPage extends AdminComponent {
 
   render(): ReactNode {
     const email = this.email;
-    const canResend = Boolean(email && !email.contentRemovedAt && (email.html || email.text));
+    const canResend = Boolean(email && email.status !== 'retrying' && !email.contentRemovedAt && (email.html || email.text));
     return (
       <div className={`w-full ${AdminClass.of('settings-page')}`}>
         <CompactPageHeader

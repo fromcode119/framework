@@ -5183,7 +5183,8 @@
       "suppressed": "Gönderilmedi: abonelikten çıkmış",
       "failed": "Başarısız",
       "bounced": "Geri döndü",
-      "complained": "Spam olarak işaretlendi"
+      "complained": "Spam olarak işaretlendi",
+      "retrying": "Yeniden gönderilecek"
     },
     "resend": {
       "button": "Yeniden gönder",
@@ -5320,6 +5321,13 @@
       "failed": "Geri dönenler posta kutusu okunamadı: {{error}}",
       "lastRead": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Son okuma: {{date}}.",
       "notReadYet": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Henüz okunmadı."
+    },
+    "sending": {
+      "count": "Son {{hours}} saatte {{used}} e-posta gönderildi.",
+      "ofLimit": "Son {{hours}} saatte {{limit}} e-postadan {{used}} tanesi gönderildi.",
+      "left": "Kampanyalar ve hatırlatmalar için {{left}} kaldı; {{reserved}} tanesi siparişler ve şifreler için ayrıldı.",
+      "held": "Kampanyalar ve hatırlatmalar yer açılana kadar bekliyor.",
+      "settingsLink": "Sınırı belirle"
     }
   },
   "circles": {

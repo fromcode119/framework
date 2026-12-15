@@ -16,6 +16,8 @@ export class EmailMetaKeys {
      * the mailbox itself is set in the site's Email integration.
      */
     EMAIL_BOUNCE_CURSOR: 'email_bounce_cursor',
+    /** When the administrators were last told that campaigns are paused by the sending limit. Per SITE; written by the retry job. */
+    EMAIL_LIMIT_WARNED_AT: 'email_limit_warned_at',
     /**
      * What a site's mail is From while it goes through the platform's mail server: `Name <address>` or a
      * bare address. Empty: the platform's own sender. The mail server still decides which addresses the

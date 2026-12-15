@@ -5183,7 +5183,8 @@
       "suppressed": "Gan seoladh: díliostáilte",
       "failed": "Theip air",
       "bounced": "Phreab ar ais",
-      "complained": "Marcáilte mar turscar"
+      "complained": "Marcáilte mar turscar",
+      "retrying": "Seolfar arís é"
     },
     "resend": {
       "button": "Seol arís",
@@ -5320,6 +5321,13 @@
       "failed": "Níorbh fhéidir an bosca poist aisfhillte a léamh: {{error}}",
       "lastRead": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Léite go deireanach: {{date}}.",
       "notReadYet": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Níor léadh go fóill é."
+    },
+    "sending": {
+      "count": "{{used}} ríomhphost seolta le {{hours}} uair an chloig anuas.",
+      "ofLimit": "{{used}} as {{limit}} ríomhphost seolta le {{hours}} uair an chloig anuas.",
+      "left": "Tá {{left}} fágtha d'fheachtais agus do mheabhrúcháin; coinnítear {{reserved}} d'orduithe agus do phasfhocail.",
+      "held": "Tá feachtais agus meabhrúcháin ag fanacht go mbeidh spás ann.",
+      "settingsLink": "Socraigh an teorainn"
     }
   },
   "circles": {

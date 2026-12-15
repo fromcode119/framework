@@ -5183,7 +5183,8 @@
       "suppressed": "Niet verstuurd: uitgeschreven",
       "failed": "Mislukt",
       "bounced": "Teruggekaatst",
-      "complained": "Gemarkeerd als spam"
+      "complained": "Gemarkeerd als spam",
+      "retrying": "Wordt opnieuw verzonden"
     },
     "resend": {
       "button": "Opnieuw versturen",
@@ -5320,6 +5321,13 @@
       "failed": "De postbus voor teruggekomen berichten kon niet worden gelezen: {{error}}",
       "lastRead": "Teruggekomen e-mails worden elke 15 minuten uit de postbus voor teruggekomen berichten gelezen. Laatst gelezen: {{date}}.",
       "notReadYet": "Teruggekomen e-mails worden elke 15 minuten uit de postbus voor teruggekomen berichten gelezen. Hij is nog niet gelezen."
+    },
+    "sending": {
+      "count": "{{used}} e-mails verzonden in de laatste {{hours}} uur.",
+      "ofLimit": "{{used}} van {{limit}} e-mails verzonden in de laatste {{hours}} uur.",
+      "left": "Nog {{left}} voor campagnes en herinneringen; {{reserved}} zijn gereserveerd voor bestellingen en wachtwoorden.",
+      "held": "Campagnes en herinneringen wachten tot er ruimte is.",
+      "settingsLink": "Limiet instellen"
     }
   },
   "circles": {

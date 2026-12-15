@@ -5183,7 +5183,8 @@
       "suppressed": "No enviado: se dio de baja",
       "failed": "Falló",
       "bounced": "Rebotado",
-      "complained": "Marcado como spam"
+      "complained": "Marcado como spam",
+      "retrying": "Se enviará de nuevo"
     },
     "resend": {
       "button": "Enviar de nuevo",
@@ -5320,6 +5321,13 @@
       "failed": "No se pudo leer el buzón de rebotes: {{error}}",
       "lastRead": "Los correos devueltos se leen del buzón de rebotes cada 15 minutos. Última lectura: {{date}}.",
       "notReadYet": "Los correos devueltos se leen del buzón de rebotes cada 15 minutos. Aún no se ha leído."
+    },
+    "sending": {
+      "count": "{{used}} correos enviados en las últimas {{hours}} horas.",
+      "ofLimit": "{{used}} de {{limit}} correos enviados en las últimas {{hours}} horas.",
+      "left": "Quedan {{left}} para campañas y recordatorios; {{reserved}} se reservan para pedidos y contraseñas.",
+      "held": "Las campañas y los recordatorios esperan hasta que haya espacio.",
+      "settingsLink": "Definir el límite"
     }
   },
   "circles": {

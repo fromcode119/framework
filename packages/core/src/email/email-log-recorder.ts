@@ -19,7 +19,7 @@ export class EmailLogRecorder {
 
   constructor(private readonly db: any) {} // eslint-disable-line @typescript-eslint/no-explicit-any
 
-  async record(options: IEmailOptions, address: string, status: EmailLogStatus, outcome: { error?: unknown; result?: unknown } = {}): Promise<void> {
+  async record(options: IEmailOptions, address: string, status: EmailLogStatus, outcome: { error?: unknown; result?: unknown; retryAt?: Date } = {}): Promise<boolean> {
     try {
       const result = (outcome.result ?? {}) as { messageId?: unknown; response?: unknown };
       await this.db.insert(SystemConstants.TABLE.EMAIL_LOG, {
@@ -38,10 +38,29 @@ export class EmailLogRecorder {
         // Stored without its angle brackets, the form a bounce report is matched by.
         message_id: EmailLogRecorder.text(result.messageId).replace(/^<|>$/g, '') || null,
         scheduler_run_id: SchedulerRunJournal.currentRunId(),
+        ...(outcome.retryAt ? { from_address: EmailLogRecorder.text(options.from) || null, attempts: 1, retry_at: outcome.retryAt } : {}),
       });
+      return true;
     } catch (error) {
       EmailLogRecorder.logger.warn(`Could not record the email to ${address}: ${EmailLogRecorder.message(error)}`);
+      return false;
     }
+  }
+
+  /** What the retry of a logged email did, on its own row. */
+  async settle(id: unknown, status: EmailLogStatus, outcome: { error?: unknown; result?: unknown }): Promise<void> {
+    const result = (outcome.result ?? {}) as { messageId?: unknown; response?: unknown };
+    const now = new Date();
+    await this.db.update(SystemConstants.TABLE.EMAIL_LOG, { id }, {
+      status: status.value,
+      error: outcome.error === undefined ? null : EmailLogRecorder.message(outcome.error).slice(0, EmailLogRecorder.ERROR_LIMIT),
+      smtp_response: EmailLogRecorder.text(result.response).slice(0, EmailLogRecorder.ERROR_LIMIT) || null,
+      message_id: EmailLogRecorder.text(result.messageId).replace(/^<|>$/g, '') || null,
+      updated_at: now,
+      // It left now, not when it first failed: the sending limit counts it from here.
+      ...(status === EmailLogStatus.SENT ? { created_at: now } : {}),
+      ...(status === EmailLogStatus.RETRYING ? {} : { retry_at: null }),
+    });
   }
 
   /**

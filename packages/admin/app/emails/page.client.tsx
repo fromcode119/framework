@@ -25,7 +25,7 @@ import { EmailNames } from '@/app/emails/email-names';
  * the email itself. Before this, mail left with no record an operator could see.
  */
 export class EmailsPage extends AdminComponent {
-  private static readonly STATUSES = ['', 'sent', 'suppressed', 'failed', 'bounced', 'complained'];
+  private static readonly STATUSES = ['', 'sent', 'suppressed', 'retrying', 'failed', 'bounced', 'complained'];
   /** The value the API's sender filter uses for mail the platform itself sent. */
   private static readonly PLATFORM = 'platform';
   private static readonly PAGE = 100;

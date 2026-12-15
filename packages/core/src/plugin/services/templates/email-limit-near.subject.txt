@@ -1,0 +1,1 @@
+[Fromcode Framework] Campaigns and reminders are paused: {{used}} of {{limit}} emails used

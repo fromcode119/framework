@@ -5183,7 +5183,8 @@
       "suppressed": "未发送：已退订",
       "failed": "失败",
       "bounced": "被退回",
-      "complained": "已标记为垃圾邮件"
+      "complained": "已标记为垃圾邮件",
+      "retrying": "将重新发送"
     },
     "resend": {
       "button": "再次发送",
@@ -5320,6 +5321,13 @@
       "failed": "无法读取退信邮箱：{{error}}",
       "lastRead": "被退回的邮件每 15 分钟从退信邮箱读取一次。上次读取：{{date}}。",
       "notReadYet": "被退回的邮件每 15 分钟从退信邮箱读取一次。尚未读取过。"
+    },
+    "sending": {
+      "count": "过去 {{hours}} 小时已发送 {{used}} 封邮件。",
+      "ofLimit": "过去 {{hours}} 小时已发送 {{used}} 封邮件，上限 {{limit}} 封。",
+      "left": "营销活动和提醒还可发送 {{left}} 封；{{reserved}} 封留给订单和密码。",
+      "held": "营销活动和提醒将等到有余量时再发送。",
+      "settingsLink": "设置上限"
     }
   },
   "circles": {

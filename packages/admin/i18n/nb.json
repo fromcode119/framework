@@ -5183,7 +5183,8 @@
       "suppressed": "Ikke sendt: avmeldt",
       "failed": "Mislyktes",
       "bounced": "Returnert",
-      "complained": "Markert som søppelpost"
+      "complained": "Markert som søppelpost",
+      "retrying": "Sendes på nytt"
     },
     "resend": {
       "button": "Send på nytt",
@@ -5320,6 +5321,13 @@
       "failed": "Postboksen for returpost kunne ikke leses: {{error}}",
       "lastRead": "Returnerte e-poster leses fra postboksen for returpost hvert 15. minutt. Sist lest: {{date}}.",
       "notReadYet": "Returnerte e-poster leses fra postboksen for returpost hvert 15. minutt. Den er ikke lest ennå."
+    },
+    "sending": {
+      "count": "{{used}} e-poster sendt de siste {{hours}} timene.",
+      "ofLimit": "{{used}} av {{limit}} e-poster sendt de siste {{hours}} timene.",
+      "left": "{{left}} igjen til kampanjer og påminnelser; {{reserved}} er holdt av til bestillinger og passord.",
+      "held": "Kampanjer og påminnelser venter til det er plass.",
+      "settingsLink": "Angi grensen"
     }
   },
   "circles": {
