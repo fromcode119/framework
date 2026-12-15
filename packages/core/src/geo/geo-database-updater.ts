@@ -1,17 +1,17 @@
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
+import { GeoDatabaseKind } from '@core/geo/enums/geo-database-kind.enum';
 import { GeoDatabaseSource } from '@core/geo/geo-database-source';
 import { GeoDatabaseStore } from '@core/geo/geo-database-store';
 import { IGeoDatabaseStatus } from '@core/geo/interfaces/geo-database-status.interface';
-import fs from 'fs';
 
 /**
- * Keeps the IP-location database in the state the operator chose (`geo_ip_lookup`).
+ * Keeps the IP databases (city and network) in the state the operator chose (`geo_ip_lookup`).
  *
- * On: install the current month's edition when a newer one exists — the previous month's when the
- * current one is not published yet. Off: remove the file, so no location data stays on the server.
+ * On: install the current month's editions when newer ones exist — the previous month's when the
+ * current one is not published yet. Off: remove the files, so no location data stays on the server.
  * Checked at boot, daily, and whenever the operator presses "Update now" or changes the switch. Runs in
- * the api only; the extension host just reads the shared file.
+ * the api only; the extension host just reads the shared files.
  */
 export class GeoDatabaseUpdater {
   private static readonly INTERVAL_MS = 86_400_000;
@@ -56,12 +56,10 @@ export class GeoDatabaseUpdater {
 
   async status(): Promise<IGeoDatabaseStatus> {
     const state = this.store.readState();
-    const installed = fs.existsSync(this.store.databasePath);
     return {
       enabled: await this.enabled(),
-      edition: installed ? state.edition : '',
-      installedAt: installed ? state.installedAt : '',
-      sizeBytes: this.store.sizeBytes(),
+      ...this.store.installed(GeoDatabaseKind.CITY),
+      network: this.store.installed(GeoDatabaseKind.NETWORK),
       lastCheckedAt: state.lastCheckedAt,
       lastError: state.lastError,
       source: GeoDatabaseSource.attribution(),
@@ -77,38 +75,44 @@ export class GeoDatabaseUpdater {
   }
 
   private async run(): Promise<IGeoDatabaseStatus> {
+    const kinds = [GeoDatabaseKind.CITY, GeoDatabaseKind.NETWORK];
     try {
       if (!(await this.enabled())) {
-        if (fs.existsSync(this.store.databasePath)) {
-          fs.rmSync(this.store.databasePath, { force: true });
-          this.store.writeState({ edition: '', installedAt: '', lastError: '' });
-          this.logger.info('[geo] IP-location lookups switched off; the database was removed.');
+        if (kinds.map((kind) => this.store.remove(kind)).some(Boolean)) {
+          this.store.writeState({ lastError: '' });
+          this.logger.info('[geo] IP lookups switched off; the databases were removed.');
         }
         return this.status();
       }
-      const current = GeoDatabaseSource.editionFor(this.now());
-      const installed = fs.existsSync(this.store.databasePath) ? this.store.readState().edition : '';
-      if (installed === current) {
-        this.store.writeState({ lastCheckedAt: this.now().toISOString(), lastError: '' });
-        return this.status();
-      }
-      for (const edition of [current, GeoDatabaseSource.previousEdition(current)]) {
-        if (installed && edition <= installed) break;
-        try {
-          await this.store.install(edition, this.fetcher);
-          this.store.writeState({ lastCheckedAt: this.now().toISOString() });
-          this.logger.info(`[geo] Installed IP-location database edition ${edition}.`);
-          return this.status();
-        } catch (error) {
-          this.store.writeState({ lastCheckedAt: this.now().toISOString(), lastError: `Edition ${edition}: ${String((error as Error)?.message ?? error)}` });
-        }
-      }
-      if (installed) this.store.writeState({ lastError: '' });
+      const errors: string[] = [];
+      for (const kind of kinds) errors.push(await this.bringUpToDate(kind));
+      this.store.writeState({ lastCheckedAt: this.now().toISOString(), lastError: errors.filter(Boolean).join('; ') });
       return this.status();
     } catch (error) {
-      this.logger.error('[geo] Updating the IP-location database failed', error);
+      this.logger.error('[geo] Updating the IP databases failed', error);
       this.store.writeState({ lastCheckedAt: this.now().toISOString(), lastError: String((error as Error)?.message ?? error) });
       return this.status();
     }
+  }
+
+  /**
+   * Install the newest published edition of one database unless it is already there. Answers why it
+   * could not, or '' — an older edition staying in place while the new month is unpublished is normal.
+   */
+  private async bringUpToDate(kind: GeoDatabaseKind): Promise<string> {
+    const current = GeoDatabaseSource.editionFor(this.now());
+    const installed = this.store.installed(kind).edition;
+    let failure = '';
+    for (const edition of [current, GeoDatabaseSource.previousEdition(current)]) {
+      if (installed && edition <= installed) return '';
+      try {
+        await this.store.install(edition, this.fetcher, kind);
+        this.logger.info(`[geo] Installed the IP ${kind.value} database, edition ${edition}.`);
+        return '';
+      } catch (error) {
+        failure = `${kind.value} ${edition}: ${String((error as Error)?.message ?? error)}`;
+      }
+    }
+    return installed ? '' : failure;
   }
 }
