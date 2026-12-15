@@ -3,14 +3,15 @@
 //! A release of a theme or a plugin gives its sites a new generation, and a new host; the one of the generation before
 //! it holds a whole program in memory and would never be asked again.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
+use std::time::{Duration, Instant};
 
 #[derive(Default)]
 pub struct Generations {
     /// The generation each site's last page was drawn by.
     sites: HashMap<String, String>,
-    /// Generations some site has moved on from.
-    left: HashSet<String>,
+    /// Generations some site has moved on from, and when the last one did.
+    left: HashMap<String, Instant>,
 }
 
 impl Generations {
@@ -19,7 +20,7 @@ impl Generations {
         match self.sites.get_mut(site) {
             Some(before) if before == token => {}
             Some(before) => {
-                self.left.insert(std::mem::replace(before, token.to_string()));
+                self.left.insert(std::mem::replace(before, token.to_string()), Instant::now());
             }
             None => {
                 self.sites.insert(site.to_string(), token.to_string());
@@ -30,7 +31,16 @@ impl Generations {
 
     /// Whether every site that was drawn by `token` has since been drawn by another generation.
     pub fn superseded(&self, token: &str) -> bool {
-        self.left.contains(token) && !self.sites.values().any(|current| current == token)
+        self.left.contains_key(token) && !self.sites.values().any(|current| current == token)
+    }
+
+    /// The generations superseded for `time` or longer, each told once.
+    pub fn take_superseded_for(&mut self, time: Duration) -> Vec<String> {
+        let old: Vec<String> = self.left.iter().filter(|(token, at)| at.elapsed() >= time && self.superseded(token)).map(|(token, _)| token.clone()).collect();
+        for token in &old {
+            self.left.remove(token);
+        }
+        old
     }
 }
 
@@ -60,6 +70,19 @@ mod tests {
         generations.draws("one", "aaa");
         assert!(!generations.superseded("aaa"));
         assert!(generations.superseded("bbb"));
+    }
+
+    #[test]
+    fn a_generation_superseded_long_enough_is_told_once() {
+        let mut generations = Generations::default();
+        generations.draws("one", "aaa");
+        generations.draws("two", "aaa");
+        generations.draws("one", "bbb");
+        assert!(generations.take_superseded_for(Duration::ZERO).is_empty(), "the other site is still drawn by it");
+        generations.draws("two", "bbb");
+        assert!(generations.take_superseded_for(Duration::from_secs(60)).is_empty());
+        assert_eq!(generations.take_superseded_for(Duration::ZERO), ["aaa"]);
+        assert!(generations.take_superseded_for(Duration::ZERO).is_empty());
     }
 
     #[test]

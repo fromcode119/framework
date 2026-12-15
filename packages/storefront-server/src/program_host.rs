@@ -78,6 +78,9 @@ const PROGRAM_KEPT_BYTES: usize = 256 << 10;
 /// How long the host of a superseded generation may go unused before it is stopped: long enough for pages already
 /// being drawn by it, and for an api that still names it while a release rolls out.
 const SUPERSEDED_IDLE: Duration = Duration::from_secs(60);
+/// How long a generation must have been superseded before its translated program is deleted: it takes tens of megabytes
+/// of disk, and a site put back on it within this time is drawn at once instead of after a translation.
+const SUPERSEDED_KEPT: Duration = Duration::from_secs(60 * 60);
 /// The Node render host's bundle, and the flags a Node render host runs with (`ThemeRenderHost.LEAN_ARGS`).
 const NODE_SERVE: &str = "dist-host/theme-render-serve.cjs";
 const NODE_LEAN_ARGS: [&str; 4] = ["--max-semi-space-size=1", "--single-threaded", "--jitless", "--expose-gc"];
@@ -251,6 +254,15 @@ impl Programs {
                 println!("[storefront-server] {what} for {} retired: {why}", key.1);
             }
         }
+        // The lock on the hosts is held: none is being started from a program deleted here.
+        let old = self.generations.lock().unwrap().take_superseded_for(SUPERSEDED_KEPT);
+        for token in old.iter().filter(|token| !hosts.keys().any(|(_, held)| held == *token)) {
+            match fs::remove_dir_all(self.root.join(token)) {
+                Ok(()) => println!("[storefront-server] translated program of {token} deleted: no site has used it for {} min", SUPERSEDED_KEPT.as_secs() / 60),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => eprintln!("[storefront-server] translated program of {token} not deleted: {error}"),
+            }
+        }
         stale.len()
     }
 
@@ -312,6 +324,8 @@ impl Programs {
 
     fn stop(&self, id: &str, host: &Host) {
         let _ = self.client.kill(id);
+        // Its copy of the program goes with it: the next guest is given a new one, and a superseded generation none.
+        clear(&self.runtime_dir.join(id).join("host"));
         self.uids.lock().unwrap().remove(&host.uid);
     }
 
@@ -451,8 +465,15 @@ impl Programs {
         if started.is_err() {
             self.uids.lock().unwrap().remove(&uid);
         }
-        let _ = &self.runtime_dir;
         started
+    }
+}
+
+/// Deletes what is in `dir`, a directory of this process's, and leaves the directory. What cannot be deleted stays.
+fn clear(dir: &Path) {
+    for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
+        let path = entry.path();
+        let _ = if entry.file_type().is_ok_and(|kind| kind.is_dir()) { fs::remove_dir_all(&path) } else { fs::remove_file(&path) };
     }
 }
 
@@ -565,6 +586,23 @@ impl Host {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clearing_a_directory_deletes_what_is_in_it_and_not_what_a_link_in_it_names() {
+        let root = std::env::temp_dir().join(format!("program-host-clear-{}", std::process::id()));
+        let (dir, outside) = (root.join("host"), root.join("outside"));
+        fs::create_dir_all(dir.join("program.data")).unwrap();
+        fs::create_dir_all(&outside).unwrap();
+        for file in [dir.join("program.json"), dir.join("program.data/0.txt"), outside.join("kept")] {
+            fs::write(file, "x").unwrap();
+        }
+        std::os::unix::fs::symlink(&outside, dir.join("link")).unwrap();
+        clear(&dir);
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 0);
+        assert!(outside.join("kept").is_file());
+        clear(&root.join("never-made"));
+        fs::remove_dir_all(&root).unwrap();
+    }
 
     #[test]
     fn a_resting_guest_is_stopped_once_it_holds_much_more_than_the_least_its_generation_held_at_rest() {
