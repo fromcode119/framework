@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.824] - 2026-12-15
+
+### Performance
+
+- **storefront**: hiding contact details no longer slows a large page down ([#2072](https://github.com/fromcode119/framework/pull/2072))
+
 ## [0.2.823] - 2026-12-15
 
 ### Performance
