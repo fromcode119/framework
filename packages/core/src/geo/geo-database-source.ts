@@ -1,9 +1,11 @@
+import { GeoDatabaseKind } from '@core/geo/enums/geo-database-kind.enum';
+
 /**
- * Where the platform's IP-location data comes from: DB-IP's free "IP to City Lite" database.
+ * Where the platform's IP-location data comes from: DB-IP's free "IP to City Lite" and "IP to ASN Lite" databases.
  *
  * Free for any use under Creative Commons Attribution 4.0, which requires crediting DB-IP wherever the
  * data is shown — so the credit lives here, once, and every screen that shows a location reads it.
- * Published monthly as `dbip-city-lite-YYYY-MM.mmdb.gz`, in the same format as MaxMind's GeoIP2 City.
+ * Published monthly as `<name>-YYYY-MM.mmdb.gz`, in the same format as MaxMind's GeoIP2 City and ASN.
  */
 export class GeoDatabaseSource {
   static readonly NAME = 'DB-IP';
@@ -25,9 +27,9 @@ export class GeoDatabaseSource {
     return GeoDatabaseSource.editionFor(date);
   }
 
-  static downloadUrl(edition: string): string {
+  static downloadUrl(edition: string, kind: GeoDatabaseKind = GeoDatabaseKind.CITY): string {
     if (!/^\d{4}-\d{2}$/.test(edition)) throw new Error(`Invalid geo database edition: ${JSON.stringify(edition)}`);
-    return `${GeoDatabaseSource.DOWNLOAD_BASE}/dbip-city-lite-${edition}.mmdb.gz`;
+    return `${GeoDatabaseSource.DOWNLOAD_BASE}/${kind.publishedName}-${edition}.mmdb.gz`;
   }
 
   static attribution(): { name: string; url: string; license: string; licenseUrl: string } {

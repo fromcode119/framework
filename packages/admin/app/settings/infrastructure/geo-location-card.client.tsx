@@ -20,10 +20,10 @@ import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 
 /**
- * The platform's IP-location database: the switch, what is actually on disk, and the credit DB-IP's
+ * The platform's IP databases (cities and networks): the switch, what is actually on disk, and the credit DB-IP's
  * licence requires.
  *
- * The switch is the `geo_ip_lookup` platform setting, written by the page's one save bar. Saving it asks the server to bring the file in
+ * The switch is the `geo_ip_lookup` platform setting, written by the page's one save bar. Saving it asks the server to bring the files in
  * line straight away (install on, remove off), and the card then shows the server's answer — never a
  * state it assumed.
  */
@@ -106,13 +106,13 @@ export class GeoLocationCard extends AdminComponent {
     return date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short', hourCycle: SiteClock.hourCycle() });
   }
 
-  private databaseLine(): string {
-    const status = this.status;
-    if (!status?.edition) return AdminI18n.t('settings.infrastructure.geoDatabaseNone');
+  /** What is on disk for one of the two databases, as a sentence. */
+  private static databaseLine(database: Record<string, any> | null | undefined): string {
+    if (!database?.edition) return AdminI18n.t('settings.infrastructure.geoDatabaseNone');
     return AdminI18n.t('settings.infrastructure.geoDatabaseInstalled', {
-      edition: status.edition,
-      size: String(Math.round((Number(status.sizeBytes) / (1024 * 1024)) * 10) / 10),
-      installedAt: GeoLocationCard.when(status.installedAt),
+      edition: database.edition,
+      size: String(Math.round((Number(database.sizeBytes) / (1024 * 1024)) * 10) / 10),
+      installedAt: GeoLocationCard.when(database.installedAt),
     });
   }
 
@@ -125,13 +125,14 @@ export class GeoLocationCard extends AdminComponent {
         <SettingRow theme={theme} title={AdminI18n.t('settings.infrastructure.geoLookupTitle')} description={AdminI18n.t('settings.infrastructure.geoLookupDescription')} width={SettingRowWidth.AUTO}>
           <Switch checked={this.enabled} onChange={this.onToggle} disabled={!this.loaded || this.busy} />
         </SettingRow>
-        <SettingRow theme={theme} title={AdminI18n.t('settings.infrastructure.geoDatabaseTitle')} description={this.databaseLine()} width={SettingRowWidth.AUTO}>
+        <SettingRow theme={theme} title={AdminI18n.t('settings.infrastructure.geoDatabaseTitle')} description={GeoLocationCard.databaseLine(status)} width={SettingRowWidth.AUTO}>
           <div className="fc-settings-group">
             <Button variant={ButtonVariant.SECONDARY} onClick={this.updateNow} isLoading={this.busy} disabled={!this.loaded || !this.status?.enabled} icon={<FrameworkIcons.Refresh size={13} />}>
               {AdminI18n.t('settings.infrastructure.geoUpdateNow')}
             </Button>
           </div>
         </SettingRow>
+        <SettingRow theme={theme} title={AdminI18n.t('settings.infrastructure.geoNetworkTitle')} description={GeoLocationCard.databaseLine(status?.network)} width={SettingRowWidth.AUTO} />
         {status?.lastCheckedAt || status?.lastError || source ? (
           <div className="fc-settings-note">
             {status?.lastCheckedAt ? <Hint>{AdminI18n.t('settings.infrastructure.geoLastChecked', { lastCheckedAt: GeoLocationCard.when(status.lastCheckedAt) })}</Hint> : null}

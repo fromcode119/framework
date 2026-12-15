@@ -3,6 +3,7 @@ import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
 import { afterEach, describe, expect, it } from 'vitest';
+import { GeoDatabaseKind } from '@core/geo/enums/geo-database-kind.enum';
 import { GeoDatabaseSource } from '@core/geo/geo-database-source';
 import { GeoDatabaseStore } from '@core/geo/geo-database-store';
 import { GeoDatabaseUpdater } from '@core/geo/geo-database-updater';
@@ -25,7 +26,7 @@ describe('GeoDatabaseUpdater', () => {
       requested.push(url);
       const edition = /(\d{4}-\d{2})\.mmdb\.gz$/.exec(url)?.[1] ?? '';
       if (!published.includes(edition)) return new Response('not found', { status: 404 });
-      return new Response(zlib.gzipSync(Buffer.from(`mmdb ${edition}`)), { status: 200 });
+      return new Response(zlib.gzipSync(Buffer.from(url.includes('asn') ? `networks ${edition}` : `mmdb ${edition}`)), { status: 200 });
     }) as unknown as typeof fetch;
     const db = { findOne: async () => ({ value: enabled ? 'true' : 'false' }) };
     const logger = { info: () => undefined, error: () => undefined };
@@ -53,7 +54,25 @@ describe('GeoDatabaseUpdater', () => {
     const { updater, requested } = setup(true, ['2026-10']);
     await updater.apply();
     await updater.apply();
-    expect(requested.filter((url) => url.includes('2026-10'))).toHaveLength(1);
+    expect(requested).toEqual([
+      'https://download.db-ip.com/free/dbip-city-lite-2026-10.mmdb.gz',
+      'https://download.db-ip.com/free/dbip-asn-lite-2026-10.mmdb.gz',
+    ]);
+  });
+
+  it('installs the network database beside the city one, each with its own edition', async () => {
+    const { store, updater } = setup(true, ['2026-10']);
+    const status = await updater.apply();
+    expect(fs.readFileSync(store.pathOf(GeoDatabaseKind.NETWORK), 'utf8')).toBe('networks 2026-10');
+    expect(status.network).toMatchObject({ edition: '2026-10', sizeBytes: 'networks 2026-10'.length });
+  });
+
+  it('adds the network database to a server whose city database is already current', async () => {
+    const { store, updater, requested } = setup(true, ['2026-10']);
+    await store.install('2026-10', (async () => new Response(zlib.gzipSync(Buffer.from('cities')))) as unknown as typeof fetch);
+    const status = await updater.apply();
+    expect(requested).toEqual(['https://download.db-ip.com/free/dbip-asn-lite-2026-10.mmdb.gz']);
+    expect(status).toMatchObject({ edition: '2026-10', network: { edition: '2026-10' }, lastError: '' });
   });
 
   it('removes the database when switched off, and installs nothing', async () => {
@@ -62,7 +81,8 @@ describe('GeoDatabaseUpdater', () => {
     const off = new GeoDatabaseUpdater({ findOne: async () => ({ value: 'false' }) }, { info: () => undefined, error: () => undefined }, on.store, () => new Date('2026-10-02T08:00:00Z'));
     const status = await off.apply();
     expect(fs.existsSync(on.store.databasePath)).toBe(false);
-    expect(status).toMatchObject({ enabled: false, edition: '', sizeBytes: 0 });
+    expect(fs.existsSync(on.store.pathOf(GeoDatabaseKind.NETWORK))).toBe(false);
+    expect(status).toMatchObject({ enabled: false, edition: '', sizeBytes: 0, network: { edition: '', sizeBytes: 0 } });
   });
 
   it('reports a failed update instead of pretending a database exists', async () => {
@@ -93,6 +113,8 @@ describe('GeoIpLookup', () => {
       expect(lookup.lookup('88.99.185.7')).toBeNull();
       expect(lookup.lookup('not an address')).toBeNull();
       expect(lookup.available()).toBe(false);
+      expect(lookup.network('88.99.185.7')).toBeNull();
+      expect(lookup.networksAvailable()).toBe(false);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
