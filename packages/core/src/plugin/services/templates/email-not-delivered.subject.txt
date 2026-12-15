@@ -1,1 +1,1 @@
-[Fromcode Framework] An email to {{address}} could not be sent
+An email to {{address}} could not be sent

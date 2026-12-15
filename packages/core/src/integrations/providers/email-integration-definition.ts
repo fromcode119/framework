@@ -48,7 +48,7 @@ export class EmailIntegrationDefinition {
           name: 'sendLimit',
           label: 'Sending limit: emails',
           type: IntegrationConfigFieldType.NUMBER,
-          description: "How many emails your provider's plan lets this account send in the period below. Empty: no limit is applied.",
+          description: "How many emails your provider's plan lets this account send in that period. Empty: no limit is applied.",
         },
         {
           name: 'sendLimitHours',

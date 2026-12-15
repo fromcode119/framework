@@ -140,7 +140,7 @@ export class EmailLogAdminController extends BaseController {
         sender: email.sender ?? undefined,
         template: email.template ?? undefined,
       });
-      res.json({ ok: true, skipped: Boolean(result?.skipped) });
+      res.json({ ok: true, skipped: Boolean(result?.skipped), queued: Boolean(result?.queued) });
     } catch (error) {
       this.logger.error('Sending the email again failed', error);
       res.status(502).json({ error: 'email_resend_failed', message: error instanceof Error ? error.message : String(error) });

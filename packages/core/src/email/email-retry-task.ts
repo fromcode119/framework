@@ -38,13 +38,20 @@ export class EmailRetryTask {
     const key = SystemConstants.META_KEY.EMAIL_LIMIT_WARNED_AT;
     const row = await this.manager.db.findOne(SystemConstants.TABLE.META, { key });
     if (row && Date.now() - new Date(String(row.value)).getTime() < usage.hours * EmailRetryTask.HOUR_MS) return;
+    // Stamped only once the bell rang: a notice that failed is tried again by the next run.
+    if (!(await this.ring(EmailDeliveryBell.LIMIT_NEAR, { ...usage }))) return;
     const value = new Date().toISOString();
     if (row) await this.manager.db.update(SystemConstants.TABLE.META, { key }, { value });
     else await this.manager.db.insert(SystemConstants.TABLE.META, { key, value });
-    await this.ring(EmailDeliveryBell.LIMIT_NEAR, { ...usage });
   }
 
-  private async ring(template: string, data: Record<string, unknown>): Promise<void> {
-    await this.bell.ring(template, data).catch((error: unknown) => EmailRetryTask.logger.warn(`Could not notify the administrators: ${String(error)}`));
+  private async ring(template: string, data: Record<string, unknown>): Promise<boolean> {
+    try {
+      await this.bell.ring(template, data);
+      return true;
+    } catch (error) {
+      EmailRetryTask.logger.warn(`Could not notify the administrators: ${String(error)}`);
+      return false;
+    }
   }
 }

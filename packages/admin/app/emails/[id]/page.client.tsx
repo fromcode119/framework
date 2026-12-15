@@ -62,6 +62,10 @@ export class EmailPage extends AdminComponent {
     this.resending = true;
     try {
       const result = await AdminApi.post(AdminConstants.ENDPOINTS.SYSTEM.EMAILS.RESEND(this.email.id), {});
+      if (result?.queued) {
+        notify({ title: AdminI18n.t('emails.status.retrying'), message: this.email.to, type: NotificationType.INFO });
+        return;
+      }
       notify(result?.skipped
         ? { title: AdminI18n.t('emails.resend.skippedTitle'), message: AdminI18n.t('emails.resend.skipped', { address: this.email.to }), type: NotificationType.INFO }
         : { title: AdminI18n.t('emails.resend.sentTitle'), message: AdminI18n.t('emails.resend.sent', { address: this.email.to }), type: NotificationType.SUCCESS });
