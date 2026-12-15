@@ -7,6 +7,8 @@
 //! (`Kind::Node`): a site set to the Node renderer or to compare (whose native page is then drawn after the answer and
 //! compared), a program that could not be translated or has parts lyite.js cannot run, and a native render that failed.
 //!
+//! The guest a page will most likely be drawn by is started while the api plans the page (`ahead`), not after.
+//!
 //! A site with no theme, and a page no host could draw, get the document alone, with no markup in it, for the browser
 //! to draw. When even that cannot be made, or the api cannot be reached, the visitor is told so with a 503 no cache
 //! may keep.
@@ -17,6 +19,7 @@ use crate::rules::HeaderRules;
 use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
+use crate::last_drawn::LastDrawn;
 use crate::plan::{document_status, Planned, Program};
 use crate::native_report::{Check, NativeReport};
 use crate::plan::Render;
@@ -28,17 +31,31 @@ use bytes::Bytes;
 use hyper::{Method, Response, StatusCode};
 use std::net::IpAddr;
 use std::sync::Arc;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// The site renderer settings (`ssr_renderer`) that ask for the native program: alone, or compared with Node's page.
 const NATIVE: &str = "native";
 const COMPARE: &str = "compare";
+/// How long the api may take to say what a page is kept under before it is taken to be planning the page instead, which
+/// it does in the same call for a request no copy may serve (`Visit::may_be_planned_at_once`).
+const PLANNING: Duration = Duration::from_millis(30);
 
 /// What the plan answer carries that is not the document's: the plan's own type, length and cache rule.
 const PLAN_ONLY: [&str; 5] = ["x-fc-document-plan", "content-type", "content-length", "cache-control", "content-encoding"];
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn only_a_request_no_copy_may_serve_can_be_planned_at_once() {
+        use hyper::header::HeaderMap;
+        let (plain, mut known) = (HeaderMap::new(), HeaderMap::new());
+        known.insert("cookie", "a=b".parse().unwrap());
+        let ask = |path_and_query, headers| super::Visit { path_and_query, path: "/", headers, peer: None, head: false, fresh: false }.may_be_planned_at_once();
+        assert!(!ask("/", &plain));
+        assert!(ask("/?from=ad", &plain));
+        assert!(ask("/", &known));
+    }
+
     #[test]
     fn a_compared_page_says_which_part_differed_first() {
         use serde_json::json;
@@ -75,6 +92,12 @@ pub struct Visit<'a> {
 }
 
 impl Visit<'_> {
+    /// Whether the api may answer the first question with the plan: only for a request whose query or cookie a kept copy
+    /// may not serve (`DocumentCacheKey.cacheable`). Any other gets its key, and a page drawn before starts nothing.
+    fn may_be_planned_at_once(&self) -> bool {
+        self.path_and_query.contains('?') || self.headers.contains_key("cookie")
+    }
+
     fn accept(&self) -> &str {
         // A header that is not text is no header: identity.
         self.headers.get("accept-encoding").and_then(|v| v.to_str().ok()).unwrap_or("")
@@ -100,8 +123,25 @@ impl Native {
         // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
         // headers. A request no copy may serve comes back planned already, in the same call.
         let outcome = match visit.fresh {
-            true => self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await?.map(Keyed::Planned),
-            false => self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding).await?,
+            true => {
+                self.ahead(visit);
+                self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await?.map(Keyed::Planned)
+            }
+            false => {
+                let asked = self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding);
+                tokio::pin!(asked);
+                if visit.may_be_planned_at_once() {
+                    match tokio::time::timeout(PLANNING, &mut asked).await {
+                        Ok(said) => said?,
+                        Err(_) => {
+                            self.ahead(visit);
+                            asked.await?
+                        }
+                    }
+                } else {
+                    asked.await?
+                }
+            }
         };
         let (key, planned) = match outcome {
             ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
@@ -112,6 +152,7 @@ impl Native {
                     let format = if stored.markdown { Format::Markdown } else { Format::Html };
                     return Ok(answer(stored.status, stored.body, stored.encoding, format, &headers, "hit", visit, rules));
                 }
+                self.ahead(visit);
                 match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
                     ApiOutcome::Document(planned) => (key, planned),
                     ApiOutcome::Answer(answer) => return Ok(relay(answer)),
@@ -122,6 +163,12 @@ impl Native {
             ApiOutcome::Declined => return Ok(not_found(visit, rules)),
         };
         Ok(self.document(planned, key, encoding, visit, rules).await)
+    }
+
+    /// The program that drew the last page asked under this name is made ready beside the call that plans this one.
+    fn ahead(&self, visit: &Visit<'_>) {
+        let (programs, name) = (self.programs.clone(), LastDrawn::name(visit.headers));
+        tokio::spawn(async move { programs.ahead(&name, now()).await });
     }
 
     /// A method that does not read, asked of an address that is no page: an address the storefront has no route for
@@ -145,7 +192,7 @@ impl Native {
         self.assets.overlay(&mut plan);
         // A page with a theme whose markup no host could draw is served without it, and is not kept.
         let (drawn, whole) = match render {
-            Some(render) => (self.themed(render, &plan, visit.path).await, false),
+            Some(render) => (self.themed(render, &plan, visit).await, false),
             None => (None, true),
         };
         let (html, whole) = match drawn {
@@ -174,7 +221,7 @@ impl Native {
     }
 
     /// The page with the theme's markup in it; None when no host could draw it.
-    async fn themed(&self, render: Render, plan: &Value, path: &str) -> Option<String> {
+    async fn themed(&self, render: Render, plan: &Value, visit: &Visit<'_>) -> Option<String> {
         let site = render.site_id();
         self.programs.draws(&site, &render.generation_token);
         self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
@@ -190,6 +237,10 @@ impl Native {
             }
         }
         let natively = drawn.is_some();
+        match natively {
+            true => self.programs.last_drawn.drew(&LastDrawn::name(visit.headers), &render),
+            false => self.programs.last_drawn.forget(&LastDrawn::name(visit.headers)),
+        }
         if drawn.is_none() {
             match draw(&self.programs, Kind::Node, &render, plan).await {
                 Ok(page) => drawn = Some(page),
@@ -201,7 +252,7 @@ impl Native {
         }
         let (markup, html) = drawn?;
         if compare {
-            self.check(render, ready, markup, site, path.to_string());
+            self.check(render, ready, markup, site, visit.path.to_string());
         }
         Some(html)
     }

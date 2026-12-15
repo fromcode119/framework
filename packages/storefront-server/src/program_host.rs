@@ -31,11 +31,15 @@
 //! and go. One that rests holding much more (`growth_allowed`) than the least any guest of its generation held at rest is
 //! stopped too, and the next page starts a new one from the render parent, which takes a fraction of a second.
 //!
+//! A visitor of a site whose guest was stopped would wait for the page's data and then for the guest. So the guest its
+//! last page was drawn by (`LastDrawn`) is started, and its world built, while the data is fetched (`ahead`).
+//!
 //! A release of a theme or a plugin gives its sites a new generation. Once every site that used a generation has been
 //! drawn by a newer one (`Generations`), its host is stopped too, after `SUPERSEDED_IDLE` with no call; a page that
 //! asks for it again starts it again.
 
 use crate::generations::Generations;
+use crate::last_drawn::LastDrawn;
 use crate::render_body::{Part, RenderBody};
 use crate::plan::{Program, Render};
 use crate::translate::Translation;
@@ -139,6 +143,8 @@ pub struct Programs {
     hosts: tokio::sync::Mutex<HashMap<(Kind, String), Arc<Host>>>,
     uids: Mutex<HashSet<u32>>,
     generations: Mutex<Generations>,
+    /// What drew the last page asked under each name, for `ahead`.
+    pub last_drawn: LastDrawn,
     /// The least memory of its own a program guest of each generation held at rest, in kB.
     rested: Mutex<HashMap<String, u64>>,
     /// Translates a generation's program when none is there; None when this process cannot (it is then the storefront's).
@@ -157,6 +163,8 @@ pub struct Host {
     timeout: Duration,
     /// Whether the first call (which builds a Node host's world) has been answered.
     booted: std::sync::atomic::AtomicBool,
+    /// Whether it has drawn a page: one that only built its world holds less than any that drew.
+    drew: std::sync::atomic::AtomicBool,
     /// When a page last used it, for retiring a host no page needs.
     used: Mutex<std::time::Instant>,
     /// Its process, and how many calls to it are under way.
@@ -206,7 +214,7 @@ fn retirement(kind: Kind, unused: Duration, superseded: bool, node_idle: Duratio
 
 impl Programs {
     pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
-        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), rested: Mutex::default(), translation: translation.map(Arc::new), node }
+        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), last_drawn: LastDrawn::default(), rested: Mutex::default(), translation: translation.map(Arc::new), node }
     }
 
     /// The host that draws a document with no theme's markup in it: the program of the document alone, else a Node
@@ -320,6 +328,19 @@ impl Programs {
         }
         hosts.insert(key, host.clone());
         Ok(host)
+    }
+
+    /// Starts the program guest that drew the last page asked under `name` and builds its world, when none is running: a
+    /// page is being planned that it will most likely draw. Nothing depends on it: the page starts and builds what is
+    /// not there yet itself, and says why when it cannot.
+    pub async fn ahead(self: &Arc<Self>, name: &str, now: u64) {
+        let Some(render) = self.last_drawn.get(name) else { return };
+        if self.hosts.lock().await.contains_key(&(Kind::Program, render.generation_token.clone())) {
+            return;
+        }
+        if let Ok(host) = self.host(&render, Kind::Program).await {
+            let _ = host.boot(&render.request, now).await;
+        }
     }
 
     async fn start(self: &Arc<Self>, id: &str, kind: Kind, render: &Render, program: Option<&Path>, provisions: Value) -> Result<Host, String> {
@@ -462,6 +483,7 @@ impl Programs {
                 bodies: RenderBody::default(),
                 timeout,
                 booted: std::sync::atomic::AtomicBool::new(kind == Kind::Program),
+                drew: std::sync::atomic::AtomicBool::new(false),
                 used: Mutex::new(std::time::Instant::now()),
                 pid,
                 calls: std::sync::atomic::AtomicUsize::new(0),
@@ -526,9 +548,10 @@ fn install(from: &Path, to: &Path) -> Result<(), String> {
 
 impl Host {
     /// The memory of its own this program guest holds, in kB, when it rests: no call under way and none for `RENEW_REST`.
-    /// None while it draws, or it is not a program guest.
+    /// None while it draws, before it has drawn, or when it is not a program guest.
     fn resting_kb(&self, unused: Duration) -> Option<u64> {
-        if self.kind != Kind::Program || unused < RENEW_REST || self.calls.load(std::sync::atomic::Ordering::SeqCst) > 0 {
+        let drew = self.drew.load(std::sync::atomic::Ordering::SeqCst);
+        if self.kind != Kind::Program || !drew || unused < RENEW_REST || self.calls.load(std::sync::atomic::Ordering::SeqCst) > 0 {
             return None;
         }
         own_kb(self.pid)
@@ -554,7 +577,14 @@ impl Host {
     pub async fn page(&self, request: &Value, now: u64) -> Result<Value, String> {
         let (body, parts) = self.bodies.page(request, Some(&self.provisions), now)?;
         let answer = self.call("/logic/page", body, &parts).await?;
+        self.drew.store(true, std::sync::atomic::Ordering::SeqCst);
         json_or_null("/logic/page", &answer)
+    }
+
+    /// Builds the world the generation's pages are drawn in, with no page drawn; `request` names the generation.
+    async fn boot(&self, request: &Value, now: u64) -> Result<(), String> {
+        let (body, parts) = self.bodies.page(request, Some(&self.provisions), now)?;
+        self.call("/logic/boot", body, &parts).await.map(|_| ())
     }
 
     /// The document's HTML for a plan and the page's markup parts.
