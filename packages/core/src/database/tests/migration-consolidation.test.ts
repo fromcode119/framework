@@ -53,6 +53,7 @@ import { SsrRendererNodeToNativeMigration } from '@core/database/migrations/087_
 import { WorkspaceOwnerAccountsVisibleMigration } from '@core/database/migrations/088_workspace_owner_accounts_visible';
 import { WorkspaceSaleOwnerIsRoleHolderMigration } from '@core/database/migrations/089_workspace_sale_owner_is_role_holder';
 import { WorkspaceSaleBuyerMigration } from '@core/database/migrations/090_workspace_sale_buyer';
+import { EmailRetryMigration } from '@core/database/migrations/091_email_retry';
 
 /** `MigrationLoader` requires compiled files at runtime; under vitest the set is handed over directly. */
 const MIGRATIONS = [
@@ -93,7 +94,7 @@ const MIGRATIONS = [
   new MediaFoldersTenantColumnMigration(),
   new SiteReferencesFollowIdChangesMigration(),
   new TenantHostPluginsMigration(),
-  new SsrRendererNodeToNativeMigration(), new WorkspaceOwnerAccountsVisibleMigration(), new WorkspaceSaleOwnerIsRoleHolderMigration(), new WorkspaceSaleBuyerMigration(),
+  new SsrRendererNodeToNativeMigration(), new WorkspaceOwnerAccountsVisibleMigration(), new WorkspaceSaleOwnerIsRoleHolderMigration(), new WorkspaceSaleBuyerMigration(), new EmailRetryMigration(),
 ];
 
 /** The consolidated nine, then everything written after the consolidation. */

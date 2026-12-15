@@ -118,6 +118,7 @@ export * from '@core/default-page-contract/interfaces/theme-default-page-contrac
 export * from '@core/email/enums/email-category-audience.enum';
 export * from '@core/email/enums/email-log-status.enum';
 export * from '@core/email/interfaces/email-category.interface';
+export * from '@core/email/interfaces/email-sending-usage.interface';
 export * from '@core/email/interfaces/email-template-descriptor.interface';
 export * from '@core/email/interfaces/email-template-entry.interface';
 export * from '@core/email/interfaces/rendered-email.interface';
