@@ -2,6 +2,7 @@ import { SystemConstants } from '@fromcode119/core';
 import { PeopleSelfService } from '@api/services/people-self-service';
 import { AuthUtils } from '@api/utils/auth';
 import { UserManagementService } from '@api/services/user-management-service';
+import { SiteRoleScope } from '@api/services/tenants/site-role-scope';
 
 /**
  * Admin-facing management of the unified `people` model: list person records and promote a person
@@ -27,12 +28,13 @@ export class PeopleManagementService {
     return person;
   }
 
-  /** Linked login-account facet (null when the person has no user). Roles = column ∪ junction. */
+  /** Linked login-account facet (null when the person has no user). Roles = the site's own for this person; column ∪ junction outside a site. */
   private async resolveAccountFacet(userId: any): Promise<any | null> {
     const uid = Number(userId);
     if (!uid) return null;
     const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: uid }).catch(() => null);
     if (!user) return null;
+    const site = await SiteRoleScope.current(this.db);
     const legacy = PeopleManagementService.parseRoles(user.roles);
     const rows = await this.db.find(SystemConstants.TABLE.USERS_ROLES, { where: { userId: uid } }).catch(() => []);
     const junction = (Array.isArray(rows) ? rows : [])
@@ -42,7 +44,7 @@ export class PeopleManagementService {
       id: uid,
       email: String(user.email ?? '').trim(),
       username: String(user.username ?? '').trim(),
-      roles: Array.from(new Set([...legacy, ...junction])),
+      roles: site ? site.rolesOf(uid) : Array.from(new Set([...legacy, ...junction])),
     };
   }
 
@@ -83,6 +85,9 @@ export class PeopleManagementService {
    * The directory is the one list of everyone a site knows, and a person who can sign in is one of
    * them — so the row has to be able to say WHAT that person may do, not only that an account exists.
    * Read in one query for the whole page, and only for the people who have an account at all.
+   *
+   * On a site the roles are the person's roles THERE, as the Users screens say: the account's own
+   * roles called a site's administrator "customer".
    */
   private async withAccountRoles(people: any[]): Promise<any[]> {
     const ids = [...new Set(people.map((person: any) => person?.userId).filter(Boolean))];
@@ -90,10 +95,11 @@ export class PeopleManagementService {
     const accounts = await this.db
       .find(SystemConstants.TABLE.USERS, { where: { id: { in: ids } }, limit: ids.length })
       .catch(() => []);
+    const site = await SiteRoleScope.current(this.db);
     const rolesById = new Map<unknown, string[]>();
     (Array.isArray(accounts) ? accounts : []).forEach((account: any) => {
       const roles = Array.isArray(account?.roles) ? account.roles.map((role: unknown) => String(role)) : [];
-      rolesById.set(account?.id, roles);
+      rolesById.set(account?.id, site ? site.rolesOf(account?.id) : roles);
     });
     return people.map((person: any) => (rolesById.has(person?.userId)
       ? { ...person, accountRoles: rolesById.get(person.userId) }
