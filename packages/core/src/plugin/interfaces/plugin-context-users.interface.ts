@@ -1,3 +1,5 @@
+import { IPluginUserProfile } from '@core/plugin/interfaces/plugin-user-profile.interface';
+
 /**
  * The `context.users` surface of {@link PluginContext}.
  *
@@ -7,10 +9,10 @@
 export interface IPluginContextUsers {
   findAdmins(options?: { limit?: number }): Promise<Array<{ id: any; email: string; roles: string[] }>>;
   findByRole(role: string, options?: { limit?: number }): Promise<Array<{ id: any; email: string; roles: string[] }>>;
-  findById(id: any): Promise<{ id: any; email: string; username: string; firstName: string; lastName: string; roles: string[] } | null>;
-  findByEmail(email: string): Promise<{ id: any; email: string; username: string; firstName: string; lastName: string; roles: string[] } | null>;
+  findById(id: any): Promise<IPluginUserProfile | null>;
+  findByEmail(email: string): Promise<IPluginUserProfile | null>;
   /** List users (safe profiles, newest first). */
-  list(options?: { limit?: number }): Promise<Array<{ id: any; email: string; username: string; firstName: string; lastName: string; roles: string[] }>>;
+  list(options?: { limit?: number }): Promise<Array<IPluginUserProfile>>;
   /** Create a user (idempotent on email). Pass an ALREADY-HASHED password (context.auth.hashPassword). */
   create(input: { email: string; password?: string; roles?: string[]; firstName?: string; lastName?: string }): Promise<{ id: any; created: boolean } | null>;
   /**

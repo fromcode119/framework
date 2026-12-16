@@ -413,6 +413,7 @@ export * from '@core/plugin/interfaces/plugin-request-handler.interface';
 export * from '@core/plugin/interfaces/plugin-sandbox-host-access.interface';
 export * from '@core/plugin/interfaces/plugin-settings-field.interface';
 export * from '@core/plugin/interfaces/plugin-settings-schema.interface';
+export * from '@core/plugin/interfaces/plugin-user-profile.interface';
 export * from '@core/plugin/interfaces/sandbox-host-reload-result.interface';
 export * from '@core/plugin/layout/interfaces/plugin-frontend-layout-registrar-options.interface';
 export * from '@core/plugin/layout/interfaces/plugin-frontend-layout-registration.interface';
