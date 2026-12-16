@@ -17,6 +17,8 @@ export class PluginInvocationKind extends Enum {
   static readonly LIFECYCLE = new PluginInvocationKind('lifecycle');
   static readonly HOOK = new PluginInvocationKind('hook');
   static readonly SCHEDULER = new PluginInvocationKind('scheduler');
+  /** One site's turn of the plugin's own `context.tenants.forEach`. */
+  static readonly TENANTS = new PluginInvocationKind('tenants');
   static readonly JOB = new PluginInvocationKind('job');
   static readonly MCP_TOOL = new PluginInvocationKind('mcp-tool');
   static readonly GATE = new PluginInvocationKind('gate');

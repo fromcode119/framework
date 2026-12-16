@@ -341,6 +341,7 @@ export * from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
 export * from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
 export * from '@core/plugin/host/interfaces/plugin-invocation.interface';
 export * from '@core/plugin/host/interfaces/plugin-remote-call.interface';
+export * from '@core/plugin/host/memory/interfaces/memory-release-addon.interface';
 export * from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.interface';
 export * from '@core/plugin/host/runtime/enums/plugin-process-host.enum';
 export * from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
