@@ -1,7 +1,6 @@
 import { RequestServerTiming } from '@core/context/request-server-timing';
 import fs from 'fs';
-import express from 'express';
-import { Express, Router, Request, Response, NextFunction } from 'express';
+import express, { Express, Router, Request, RequestHandler, Response, NextFunction } from 'express';
 import { RequestContextUtils } from '@core/context/request-context';
 import { PermissionGrants } from '@core/utils/permission-grants';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
@@ -113,10 +112,11 @@ export class PluginGuestHttp {
     private readonly socketMode = 0o600,
     /** The api connection a request came from — named by `x-fc-connection`; the process's first when absent. */
     private readonly channelFor: (connectionId: string | null) => PluginChannel | undefined = () => undefined,
+    onRequest: RequestHandler = (_req, _res, next) => next(),
   ) {
     this.server = express();
     this.server.disable('x-powered-by');
-    this.server.use(this.enterInvocation.bind(this));
+    this.server.use(onRequest, this.enterInvocation.bind(this));
     this.server.use(express.json({ limit: '25mb', verify: PluginGuestHttp.keepRawBody }));
     // A browser's security-policy report: JSON under its own media types, forwarded only to a webhook path.
     this.server.use(express.json({ limit: '64kb', type: PluginGuestHttp.REPORT_MEDIA_TYPES as unknown as string[], verify: PluginGuestHttp.keepRawBody }));
