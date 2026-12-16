@@ -24,6 +24,7 @@ describe('integration provider field-type hydration', () => {
             { name: 'username', label: 'Username', type: 'text' },
             { name: 'password', label: 'Password', type: 'password' },
             { name: 'timeoutMs', label: 'Timeout', type: 'number' },
+            { name: 'background', label: 'Background', type: 'color' },
           ],
         },
       ],
@@ -41,6 +42,7 @@ describe('integration provider field-type hydration', () => {
     expect(fields[1].type).toBe(IntegrationFieldType.TEXT);
     expect(fields[2].type).toBe(IntegrationFieldType.PASSWORD);
     expect(fields[3].type).toBe(IntegrationFieldType.NUMBER);
+    expect(fields[4].type).toBe(IntegrationFieldType.COLOR);
   });
 
   it('keeps the saved-secret mask out of the editor rebuilt from a write response', () => {

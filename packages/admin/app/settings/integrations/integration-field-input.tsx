@@ -7,6 +7,7 @@ import { ChangeEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound, state } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
 import { TextArea } from '@/components/ui/view/text-area.client';
+import { ColorField } from '@/components/ui/view/color-field.client';
 import { Select } from '@/components/ui/view/select.client';
 import { Switch } from '@/components/ui/view/switch.client';
 import { FileDropzone } from '@/components/ui/view/file-dropzone.client';
@@ -165,6 +166,17 @@ export class IntegrationFieldInput extends PureReactor {
     );
   }
 
+  private renderColor(): ReactNode {
+    const field = this.field;
+    return (
+      <div className="fc-field-stack">
+        <Label>{`${field.label}${field.required ? ' *' : ''}`}</Label>
+        <ColorField value={this.value} onChange={this.onChange} />
+        {field.description ? <Hint>{field.description}</Hint> : null}
+      </div>
+    );
+  }
+
   private renderInput(): ReactNode {
     const { field, editor } = this;
     return (
@@ -195,6 +207,7 @@ export class IntegrationFieldInput extends PureReactor {
     if (this.field.type === IntegrationFieldType.BOOLEAN) return this.renderBoolean();
     if (this.field.type === IntegrationFieldType.TEXTAREA) return this.renderTextArea();
     if (this.field.type === IntegrationFieldType.SELECT) return this.renderSelect();
+    if (this.field.type === IntegrationFieldType.COLOR) return this.renderColor();
     return this.renderInput();
   }
 }
