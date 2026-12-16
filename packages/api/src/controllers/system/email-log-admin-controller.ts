@@ -85,7 +85,7 @@ export class EmailLogAdminController extends BaseController {
         until: CoercionUtils.toString(q.until),
         before: EmailLogOverviewService.id(q.before) || undefined,
       }));
-      res.json({ scope: EmailLogAdminController.tenantOf(req) ? 'site' : 'platform', ...result, names: this.names.read(), bounceMailbox: await this.bounceMailbox() });
+      res.json({ scope: EmailLogAdminController.tenantOf(req) ? 'site' : 'platform', ...result, names: this.names.read(), bounceMailbox: await this.bounceMailbox(), sending: await this.sending(req) });
     } catch (error) {
       this.logger.error('Reading the email log failed', error);
       res.status(500).json({ error: 'emails_unavailable' });
@@ -140,10 +140,20 @@ export class EmailLogAdminController extends BaseController {
         sender: email.sender ?? undefined,
         template: email.template ?? undefined,
       });
-      res.json({ ok: true, skipped: Boolean(result?.skipped) });
+      res.json({ ok: true, skipped: Boolean(result?.skipped), queued: Boolean(result?.queued) });
     } catch (error) {
       this.logger.error('Sending the email again failed', error);
       res.status(502).json({ error: 'email_resend_failed', message: error instanceof Error ? error.message : String(error) });
+    }
+  }
+
+  /** How much of the mail provider's plan this scope has used, or null when it cannot be read. */
+  private async sending(req: Request): Promise<unknown> {
+    try {
+      return await this.read(req, () => this.manager.integrations.email.sendingUsage());
+    } catch (error) {
+      this.logger.warn(`Counting the sent emails failed: ${error instanceof Error ? error.message : String(error)}`);
+      return null;
     }
   }
 

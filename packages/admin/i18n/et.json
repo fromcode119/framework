@@ -5183,7 +5183,8 @@
       "suppressed": "Saatmata: loobunud",
       "failed": "Ebaõnnestus",
       "bounced": "Tagasi põrganud",
-      "complained": "Märgitud rämpspostiks"
+      "complained": "Märgitud rämpspostiks",
+      "retrying": "Saadetakse uuesti"
     },
     "resend": {
       "button": "Saada uuesti",
@@ -5320,6 +5321,13 @@
       "failed": "Tagasipõrkepostkasti ei õnnestunud lugeda: {{error}}",
       "lastRead": "Tagasipõrganud e-kirju loetakse tagasipõrkepostkastist iga 15 minuti järel. Viimati loetud: {{date}}.",
       "notReadYet": "Tagasipõrganud e-kirju loetakse tagasipõrkepostkastist iga 15 minuti järel. Seda pole veel loetud."
+    },
+    "sending": {
+      "count": "Viimase {{hours}} tunni jooksul saadetud e-kirju: {{used}}.",
+      "ofLimit": "Viimase {{hours}} tunni jooksul saadetud {{used}} e-kirja {{limit}}-st.",
+      "left": "Kampaaniatele ja meeldetuletustele jääb {{left}}; {{reserved}} on hoitud tellimuste ja paroolide jaoks.",
+      "held": "Kampaaniad ja meeldetuletused ootavad, kuni ruumi tekib.",
+      "settingsLink": "Määra piirang"
     }
   },
   "circles": {

@@ -1,3 +1,4 @@
+import { EmailSendingMeter } from '@core/email/email-sending-meter';
 import { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
 import { IntegrationRegistry } from '@core/integrations/integration-registry';
 import { CoreIntegrationRegistration } from '@core/integrations/core-integration-registration';
@@ -202,7 +203,7 @@ export class IntegrationManager {
     const { email, resolved } = await this.coreRefresh.refreshEmail(preferStored);
     this.platformEmail = email;
     this.tenantResolver.usePlatformMail(email, resolved, await FrameworkEmailSenderService.configuredSender(this));
-    this.email = this.scopedFactory.email(() => this.platformEmail, this.db);
+    this.email = this.scopedFactory.email(() => this.platformEmail, this.db, new EmailSendingMeter(this.db, () => this.resolveMany('email')));
     return resolved;
   }
 

@@ -5183,7 +5183,8 @@
       "suppressed": "Non inviata: iscrizione annullata",
       "failed": "Non riuscita",
       "bounced": "Rimbalzata",
-      "complained": "Segnata come spam"
+      "complained": "Segnata come spam",
+      "retrying": "Verrà inviata di nuovo"
     },
     "resend": {
       "button": "Invia di nuovo",
@@ -5320,6 +5321,13 @@
       "failed": "Non è stato possibile leggere la casella dei rimbalzi: {{error}}",
       "lastRead": "Le email restituite vengono lette dalla casella dei rimbalzi ogni 15 minuti. Ultima lettura: {{date}}.",
       "notReadYet": "Le email restituite vengono lette dalla casella dei rimbalzi ogni 15 minuti. Non è ancora stata letta."
+    },
+    "sending": {
+      "count": "{{used}} e-mail inviate nelle ultime {{hours}} ore.",
+      "ofLimit": "{{used}} e-mail su {{limit}} inviate nelle ultime {{hours}} ore.",
+      "left": "Ne restano {{left}} per campagne e promemoria; {{reserved}} sono riservate a ordini e password.",
+      "held": "Campagne e promemoria attendono che si liberi spazio.",
+      "settingsLink": "Imposta il limite"
     }
   },
   "circles": {

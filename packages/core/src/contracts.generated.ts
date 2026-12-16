@@ -118,6 +118,7 @@ export * from '@core/default-page-contract/interfaces/theme-default-page-contrac
 export * from '@core/email/enums/email-category-audience.enum';
 export * from '@core/email/enums/email-log-status.enum';
 export * from '@core/email/interfaces/email-category.interface';
+export * from '@core/email/interfaces/email-sending-usage.interface';
 export * from '@core/email/interfaces/email-template-descriptor.interface';
 export * from '@core/email/interfaces/email-template-entry.interface';
 export * from '@core/email/interfaces/rendered-email.interface';
@@ -412,6 +413,7 @@ export * from '@core/plugin/interfaces/plugin-request-handler.interface';
 export * from '@core/plugin/interfaces/plugin-sandbox-host-access.interface';
 export * from '@core/plugin/interfaces/plugin-settings-field.interface';
 export * from '@core/plugin/interfaces/plugin-settings-schema.interface';
+export * from '@core/plugin/interfaces/plugin-user-profile.interface';
 export * from '@core/plugin/interfaces/sandbox-host-reload-result.interface';
 export * from '@core/plugin/layout/interfaces/plugin-frontend-layout-registrar-options.interface';
 export * from '@core/plugin/layout/interfaces/plugin-frontend-layout-registration.interface';

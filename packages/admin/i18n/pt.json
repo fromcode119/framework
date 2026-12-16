@@ -5183,7 +5183,8 @@
       "suppressed": "Não enviado: cancelou a subscrição",
       "failed": "Falhou",
       "bounced": "Devolvido",
-      "complained": "Marcado como spam"
+      "complained": "Marcado como spam",
+      "retrying": "Será enviado de novo"
     },
     "resend": {
       "button": "Enviar novamente",
@@ -5320,6 +5321,13 @@
       "failed": "Não foi possível ler a caixa de correio de devoluções: {{error}}",
       "lastRead": "Os e-mails devolvidos são lidos da caixa de correio de devoluções de 15 em 15 minutos. Última leitura: {{date}}.",
       "notReadYet": "Os e-mails devolvidos são lidos da caixa de correio de devoluções de 15 em 15 minutos. Ainda não foi lida."
+    },
+    "sending": {
+      "count": "{{used}} e-mails enviados nas últimas {{hours}} horas.",
+      "ofLimit": "{{used}} de {{limit}} e-mails enviados nas últimas {{hours}} horas.",
+      "left": "Restam {{left}} para campanhas e lembretes; {{reserved}} ficam reservados para encomendas e palavras-passe.",
+      "held": "As campanhas e os lembretes aguardam até haver espaço.",
+      "settingsLink": "Definir o limite"
     }
   },
   "circles": {

@@ -2,6 +2,10 @@ import { IEmailDriver, IEmailOptions } from '@fromcode119/email';
 import { EmailSuppressionService } from '@core/email/email-suppression-service';
 import { Logger } from '@core/logging';
 import { EmailLogRecorder } from '@core/email/email-log-recorder';
+import { SystemConstants } from '@core/constants/system.constants';
+import { EmailRetryPolicy } from '@core/email/email-retry-policy';
+import { EmailSendingMeter } from '@core/email/email-sending-meter';
+import { IEmailSendingUsage } from '@core/email/interfaces/email-sending-usage.interface';
 import { EmailLogStatus } from '@core/email/enums/email-log-status.enum';
 
 /**
@@ -24,6 +28,7 @@ export class SuppressedEmailDriver implements IEmailDriver {
   constructor(
     private readonly inner: IEmailDriver,
     private readonly db: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    private readonly meter: EmailSendingMeter | null = null,
   ) {
     this.log = new EmailLogRecorder(db);
   }
@@ -49,12 +54,16 @@ export class SuppressedEmailDriver implements IEmailDriver {
       return { skipped: true, reason: 'suppressed', suppressed: addresses.length };
     }
 
-    // `sender`, `template` and `sensitive` are the log's, not the transport's.
-    const { sender: _sender, template: _template, sensitive: _sensitive, ...outgoing } = options; // eslint-disable-line @typescript-eslint/no-unused-vars
+    // Mail in a stream is optional (a campaign, a reminder); mail in none is an order or a password.
+    if (category && !options.essential) await this.meter?.assertOptional(allowed.length);
+
+    // `sender`, `template`, `sensitive` and `essential` are the platform's, not the transport's.
+    const { sender: _sender, template: _template, sensitive: _sensitive, essential: _essential, ...outgoing } = options; // eslint-disable-line @typescript-eslint/no-unused-vars
     let result: unknown;
     try {
       result = await this.inner.send({ ...outgoing, to: allowed.length === 1 ? allowed[0] : allowed });
     } catch (error) {
+      if (await this.keepForRetry(options, allowed, error)) return { queued: true };
       for (const address of allowed) await this.log.record(options, address, EmailLogStatus.FAILED, { error });
       throw error;
     }
@@ -66,6 +75,46 @@ export class SuppressedEmailDriver implements IEmailDriver {
         : { result });
     }
     return result;
+  }
+
+  /**
+   * An order or an alert that met a temporary failure is kept and sent again by the retry job. Optional mail
+   * is its sender's to continue, and a sign-in or reset link is never stored — the person asks for another.
+   */
+  private async keepForRetry(options: IEmailOptions, addresses: string[], error: unknown): Promise<boolean> {
+    if (options.sensitive || (options.category && !options.essential) || !EmailRetryPolicy.isTemporary(error)) return false;
+    const retryAt = EmailRetryPolicy.nextAt(1);
+    if (!retryAt) return false;
+    let kept = 0;
+    for (const address of addresses) kept += (await this.log.record(options, address, EmailLogStatus.RETRYING, { error, retryAt })) ? 1 : 0;
+    // Kept for some but not all would be reported as safe while one is lost.
+    if (kept && kept < addresses.length) SuppressedEmailDriver.logger.error(`Only ${kept} of ${addresses.length} recipients could be kept for another try.`);
+    return kept === addresses.length;
+  }
+
+  /** One more attempt at a kept email. The attempt is claimed first, so two processes never send it twice. */
+  async retry(row: any): Promise<{ gaveUp: boolean; attempts?: number; reason?: string } | null> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const made = Number(row.attempts) || 0;
+    const nextAt = EmailRetryPolicy.nextAt(made + 1);
+    const claimed = await this.db.update(SystemConstants.TABLE.EMAIL_LOG, { id: row.id, status: EmailLogStatus.RETRYING.value, attempts: made }, {
+      attempts: made + 1, retry_at: nextAt,
+    });
+    if (!claimed) return null;
+    if (await EmailSuppressionService.isSuppressed(this.db, row.to_address, row.category ?? undefined)) {
+      await this.log.settle(row.id, EmailLogStatus.SUPPRESSED, {});
+      return { gaveUp: false };
+    }
+    try {
+      const result = await this.inner.send({
+        to: row.to_address, subject: row.subject ?? '', html: row.html ?? undefined, text: row.text ?? undefined, from: row.from_address ?? undefined,
+      });
+      await this.log.settle(row.id, EmailLogStatus.SENT, { result });
+      return { gaveUp: false };
+    } catch (error) {
+      const again = nextAt !== null && EmailRetryPolicy.isTemporary(error);
+      await this.log.settle(row.id, again ? EmailLogStatus.RETRYING : EmailLogStatus.FAILED, { error });
+      return again ? { gaveUp: false } : { gaveUp: true, attempts: made + 1, reason: error instanceof Error ? error.message : String(error) };
+    }
   }
 
   /**
@@ -85,9 +134,14 @@ export class SuppressedEmailDriver implements IEmailDriver {
     return EmailSuppressionService.isSuppressed(this.db, address, category);
   }
 
+  /** What this site has sent against its provider's plan; null when nothing measures it. */
+  async sendingUsage(): Promise<IEmailSendingUsage | null> {
+    return this.meter ? this.meter.usage() : null;
+  }
+
   /** Wraps a driver, or returns it untouched when there is nothing to enforce against. */
-  static wrap(driver: IEmailDriver, db: any): IEmailDriver { // eslint-disable-line @typescript-eslint/no-explicit-any
+  static wrap(driver: IEmailDriver, db: any, meter: EmailSendingMeter | null = null): IEmailDriver { // eslint-disable-line @typescript-eslint/no-explicit-any
     if (!driver || !db) return driver;
-    return new SuppressedEmailDriver(driver, db);
+    return new SuppressedEmailDriver(driver, db, meter);
   }
 }

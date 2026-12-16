@@ -5183,7 +5183,8 @@
       "suppressed": "Ei lähetetty: kieltäytynyt viesteistä",
       "failed": "Epäonnistui",
       "bounced": "Palautui",
-      "complained": "Merkitty roskapostiksi"
+      "complained": "Merkitty roskapostiksi",
+      "retrying": "Lähetetään uudelleen"
     },
     "resend": {
       "button": "Lähetä uudelleen",
@@ -5320,6 +5321,13 @@
       "failed": "Palautuspostilaatikkoa ei voitu lukea: {{error}}",
       "lastRead": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Viimeksi luettu: {{date}}.",
       "notReadYet": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Sitä ei ole vielä luettu."
+    },
+    "sending": {
+      "count": "{{used}} sähköpostia lähetetty viimeisten {{hours}} tunnin aikana.",
+      "ofLimit": "{{used}}/{{limit}} sähköpostia lähetetty viimeisten {{hours}} tunnin aikana.",
+      "left": "Kampanjoille ja muistutuksille jää {{left}}; {{reserved}} on varattu tilauksille ja salasanoille.",
+      "held": "Kampanjat ja muistutukset odottavat, kunnes tilaa on.",
+      "settingsLink": "Aseta raja"
     }
   },
   "circles": {

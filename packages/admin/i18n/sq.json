@@ -5183,7 +5183,8 @@
       "suppressed": "Nuk u dërgua: u çregjistrua",
       "failed": "Dështoi",
       "bounced": "U kthye mbrapsht",
-      "complained": "Shënuar si spam"
+      "complained": "Shënuar si spam",
+      "retrying": "Do të dërgohet përsëri"
     },
     "resend": {
       "button": "Dërgo përsëri",
@@ -5320,6 +5321,13 @@
       "failed": "Kutia postare e të kthyerave nuk mund të lexohej: {{error}}",
       "lastRead": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Leximi i fundit: {{date}}.",
       "notReadYet": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Ende nuk është lexuar."
+    },
+    "sending": {
+      "count": "{{used}} email-e të dërguara në {{hours}} orët e fundit.",
+      "ofLimit": "{{used}} nga {{limit}} email-e të dërguara në {{hours}} orët e fundit.",
+      "left": "Mbeten {{left}} për fushata dhe kujtesa; {{reserved}} ruhen për porosi dhe fjalëkalime.",
+      "held": "Fushatat dhe kujtesat presin derisa të ketë vend.",
+      "settingsLink": "Cakto kufirin"
     }
   },
   "circles": {

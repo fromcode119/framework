@@ -5183,7 +5183,8 @@
       "suppressed": "Neodesláno: odhlášen z odběru",
       "failed": "Selhalo",
       "bounced": "Nedoručeno (vráceno)",
-      "complained": "Označeno jako spam"
+      "complained": "Označeno jako spam",
+      "retrying": "Odešle se znovu"
     },
     "resend": {
       "button": "Odeslat znovu",
@@ -5320,6 +5321,13 @@
       "failed": "Schránku pro vrácenou poštu se nepodařilo přečíst: {{error}}",
       "lastRead": "Vrácené e-maily se ze schránky pro vrácenou poštu čtou každých 15 minut. Naposledy: {{date}}.",
       "notReadYet": "Vrácené e-maily se ze schránky pro vrácenou poštu čtou každých 15 minut. Zatím nebyla přečtena."
+    },
+    "sending": {
+      "count": "Odeslané e-maily za posledních {{hours}} hodin: {{used}}.",
+      "ofLimit": "Odesláno {{used}} z {{limit}} e-mailů za posledních {{hours}} hodin.",
+      "left": "Pro kampaně a připomínky zbývá {{left}}, {{reserved}} je vyhrazeno pro objednávky a hesla.",
+      "held": "Kampaně a připomínky čekají, než se uvolní místo.",
+      "settingsLink": "Nastavit limit"
     }
   },
   "circles": {

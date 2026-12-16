@@ -1,4 +1,5 @@
 import { SuppressedEmailDriver } from '@core/email/suppressed-email-driver';
+import { EmailSendingMeter } from '@core/email/email-sending-meter';
 import { IntegrationCoreRefreshService } from '@core/integrations/integration-core-refresh-service';
 import { IntegrationTenantAccess } from '@core/integrations/integration-tenant-access';
 import { IntegrationTenantResolver } from '@core/integrations/integration-tenant-resolver';
@@ -33,10 +34,11 @@ export class TenantScopedIntegrationFactory {
    * sits INSIDE the suppression layer, so a bounced or unsubscribed address is refused whichever
    * site's mail server is about to be used.
    */
-  email(platform: () => IEmailDriver, db: any): IEmailDriver { // eslint-disable-line @typescript-eslint/no-explicit-any
+  email(platform: () => IEmailDriver, db: any, meter: EmailSendingMeter | null = null): IEmailDriver { // eslint-disable-line @typescript-eslint/no-explicit-any
     return SuppressedEmailDriver.wrap(
       TenantScopedIntegration.wrap<IEmailDriver>(platform, (tenantId) => this.tenantResolver.emailFor(tenantId)),
       db,
+      meter,
     );
   }
 

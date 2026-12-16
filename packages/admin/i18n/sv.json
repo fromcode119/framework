@@ -5183,7 +5183,8 @@
       "suppressed": "Inte skickat: avregistrerad",
       "failed": "Misslyckades",
       "bounced": "Studsade",
-      "complained": "Markerat som skräppost"
+      "complained": "Markerat som skräppost",
+      "retrying": "Skickas igen"
     },
     "resend": {
       "button": "Skicka igen",
@@ -5320,6 +5321,13 @@
       "failed": "Brevlådan för returer kunde inte läsas: {{error}}",
       "lastRead": "Returnerad e-post läses från brevlådan för returer var 15:e minut. Senast läst: {{date}}.",
       "notReadYet": "Returnerad e-post läses från brevlådan för returer var 15:e minut. Den har inte lästs ännu."
+    },
+    "sending": {
+      "count": "{{used}} mejl skickade de senaste {{hours}} timmarna.",
+      "ofLimit": "{{used}} av {{limit}} mejl skickade de senaste {{hours}} timmarna.",
+      "left": "{{left}} kvar för kampanjer och påminnelser; {{reserved}} är reserverade för beställningar och lösenord.",
+      "held": "Kampanjer och påminnelser väntar tills det finns plats.",
+      "settingsLink": "Ange gränsen"
     }
   },
   "circles": {

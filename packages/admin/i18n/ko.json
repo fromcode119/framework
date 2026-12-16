@@ -5183,7 +5183,8 @@
       "suppressed": "발송 안 됨: 수신 거부",
       "failed": "실패",
       "bounced": "반송됨",
-      "complained": "스팸으로 표시됨"
+      "complained": "스팸으로 표시됨",
+      "retrying": "다시 전송 예정"
     },
     "resend": {
       "button": "다시 보내기",
@@ -5320,6 +5321,13 @@
       "failed": "반송 메일함을 읽을 수 없습니다: {{error}}",
       "lastRead": "반송된 이메일은 15분마다 반송 메일함에서 읽어 옵니다. 마지막으로 읽은 시각: {{date}}.",
       "notReadYet": "반송된 이메일은 15분마다 반송 메일함에서 읽어 옵니다. 아직 읽지 않았습니다."
+    },
+    "sending": {
+      "count": "지난 {{hours}}시간 동안 이메일 {{used}}건을 보냈습니다.",
+      "ofLimit": "지난 {{hours}}시간 동안 이메일 {{limit}}건 중 {{used}}건을 보냈습니다.",
+      "left": "캠페인과 알림에 {{left}}건이 남았고, {{reserved}}건은 주문과 비밀번호용으로 남겨 둡니다.",
+      "held": "여유가 생길 때까지 캠페인과 알림이 대기합니다.",
+      "settingsLink": "한도 설정"
     }
   },
   "circles": {

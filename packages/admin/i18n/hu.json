@@ -5183,7 +5183,8 @@
       "suppressed": "Nem küldve: leiratkozott",
       "failed": "Sikertelen",
       "bounced": "Visszapattant",
-      "complained": "Spamnek jelölve"
+      "complained": "Spamnek jelölve",
+      "retrying": "Újra elküldjük"
     },
     "resend": {
       "button": "Küldés újra",
@@ -5320,6 +5321,13 @@
       "failed": "A visszapattanási postafiókot nem sikerült beolvasni: {{error}}",
       "lastRead": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Utolsó beolvasás: {{date}}.",
       "notReadYet": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Még nem lett beolvasva."
+    },
+    "sending": {
+      "count": "{{used}} e-mail elküldve az elmúlt {{hours}} órában.",
+      "ofLimit": "{{used}} / {{limit}} e-mail elküldve az elmúlt {{hours}} órában.",
+      "left": "Kampányokra és emlékeztetőkre {{left}} maradt; {{reserved}} a rendeléseknek és jelszavaknak van fenntartva.",
+      "held": "A kampányok és emlékeztetők várnak, amíg lesz hely.",
+      "settingsLink": "Korlát megadása"
     }
   },
   "circles": {

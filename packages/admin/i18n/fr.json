@@ -5183,7 +5183,8 @@
       "suppressed": "Non envoyé : désinscrit",
       "failed": "Échec",
       "bounced": "Rejeté",
-      "complained": "Marqué comme spam"
+      "complained": "Marqué comme spam",
+      "retrying": "Sera renvoyé"
     },
     "resend": {
       "button": "Renvoyer",
@@ -5320,6 +5321,13 @@
       "failed": "La boîte des retours n'a pas pu être lue : {{error}}",
       "lastRead": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Dernière lecture : {{date}}.",
       "notReadYet": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Elle n'a pas encore été lue."
+    },
+    "sending": {
+      "count": "{{used}} e-mails envoyés au cours des {{hours}} dernières heures.",
+      "ofLimit": "{{used}} e-mails sur {{limit}} envoyés au cours des {{hours}} dernières heures.",
+      "left": "Il en reste {{left}} pour les campagnes et les rappels ; {{reserved}} sont réservés aux commandes et aux mots de passe.",
+      "held": "Les campagnes et les rappels attendent qu'une place se libère.",
+      "settingsLink": "Définir la limite"
     }
   },
   "circles": {

@@ -5183,7 +5183,8 @@
       "suppressed": "Neišsiųsta: atsisakė gauti",
       "failed": "Nepavyko",
       "bounced": "Grąžintas",
-      "complained": "Pažymėtas kaip šlamštas"
+      "complained": "Pažymėtas kaip šlamštas",
+      "retrying": "Bus išsiųsta dar kartą"
     },
     "resend": {
       "button": "Siųsti dar kartą",
@@ -5320,6 +5321,13 @@
       "failed": "Nepavyko nuskaityti grąžintų laiškų pašto dėžutės: {{error}}",
       "lastRead": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Paskutinį kartą skaityta: {{date}}.",
       "notReadYet": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Dar neskaityta."
+    },
+    "sending": {
+      "count": "Per pastarąsias {{hours}} val. išsiųsta el. laiškų: {{used}}.",
+      "ofLimit": "Per pastarąsias {{hours}} val. išsiųsta {{used}} iš {{limit}} el. laiškų.",
+      "left": "Kampanijoms ir priminimams liko {{left}}; {{reserved}} saugoma užsakymams ir slaptažodžiams.",
+      "held": "Kampanijos ir priminimai laukia, kol atsiras vietos.",
+      "settingsLink": "Nustatyti ribą"
     }
   },
   "circles": {

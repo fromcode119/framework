@@ -5183,7 +5183,8 @@
       "suppressed": "Nie wysłano: wypisano z odbioru",
       "failed": "Nie powiodło się",
       "bounced": "Odrzucony",
-      "complained": "Oznaczony jako spam"
+      "complained": "Oznaczony jako spam",
+      "retrying": "Zostanie wysłany ponownie"
     },
     "resend": {
       "button": "Wyślij ponownie",
@@ -5320,6 +5321,13 @@
       "failed": "Nie udało się odczytać skrzynki na zwroty: {{error}}",
       "lastRead": "Zwrócone e-maile są odczytywane ze skrzynki na zwroty co 15 minut. Ostatni odczyt: {{date}}.",
       "notReadYet": "Zwrócone e-maile są odczytywane ze skrzynki na zwroty co 15 minut. Nie została jeszcze odczytana."
+    },
+    "sending": {
+      "count": "E-maile wysłane w ciągu ostatnich {{hours}} godzin: {{used}}.",
+      "ofLimit": "Wysłano {{used}} z {{limit}} e-maili w ciągu ostatnich {{hours}} godzin.",
+      "left": "Na kampanie i przypomnienia zostało {{left}}; {{reserved}} jest zarezerwowane na zamówienia i hasła.",
+      "held": "Kampanie i przypomnienia czekają, aż zwolni się miejsce.",
+      "settingsLink": "Ustaw limit"
     }
   },
   "circles": {

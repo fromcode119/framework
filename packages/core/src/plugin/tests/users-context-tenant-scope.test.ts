@@ -20,7 +20,7 @@ const PLATFORM_USERS = [
   // Newest first, as the table is ordered. Ids 90+ belong to other sites and crowd the page.
   { id: 99, email: 'newest@other.test', roles: ['admin'], firstName: 'New', lastName: 'Other' },
   { id: 98, email: 'also@other.test', roles: ['admin'], firstName: 'Also', lastName: 'Other' },
-  { id: 3, email: 'owner@mysite.test', roles: ['admin'], firstName: 'Site', lastName: 'Owner' },
+  { id: 3, email: 'owner@mysite.test', roles: ['admin'], firstName: 'Site', lastName: 'Owner', createdAt: new Date('2026-12-03T16:00:00Z') },
   { id: 4, email: 'shopper@mysite.test', roles: ['customer'], firstName: 'Shop', lastName: 'Per' },
   // A platform operator imported into this site AS A CUSTOMER — global column says admin, the
   // site's own membership says customer. The repo has a note about exactly this shape.
@@ -129,6 +129,8 @@ describe('context.users inside one site', () => {
     const listed = await inSite('my-site', () => proxy(manager).list({ limit: 100 }));
 
     expect(listed.map((u: any) => u.id).sort()).toEqual([3, 4, 5]);
+    expect(listed.find((u: any) => u.id === 3)?.createdAt).toBe('2026-12-03T16:00:00.000Z');
+    expect(listed.find((u: any) => u.id === 4)?.createdAt).toBeNull();
   });
 
   it('answers for everyone when no site is bound — a background job has no site to narrow to', async () => {

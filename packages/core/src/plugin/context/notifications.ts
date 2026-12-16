@@ -220,7 +220,7 @@ export class NotificationsContextProxy {
         let sent = 0;
         for (const to of list) {
           try {
-            await email.send({ to, subject: message.subject, html, text: message.text, sender, template, ...(stream ? { category: stream } : {}) });
+            await email.send({ to, subject: message.subject, html, text: message.text, sender, template, ...(stream ? { category: stream, essential: true } : {}) });
             sent += 1;
           } catch { /* best-effort per recipient — one failure never blocks the rest */ }
         }

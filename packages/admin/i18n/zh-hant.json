@@ -5183,7 +5183,8 @@
       "suppressed": "未傳送：已取消訂閱",
       "failed": "失敗",
       "bounced": "被退回",
-      "complained": "已標記為垃圾郵件"
+      "complained": "已標記為垃圾郵件",
+      "retrying": "將重新寄出"
     },
     "resend": {
       "button": "再次傳送",
@@ -5320,6 +5321,13 @@
       "failed": "無法讀取退信信箱：{{error}}",
       "lastRead": "被退回的郵件每 15 分鐘從退信信箱讀取一次。上次讀取：{{date}}。",
       "notReadYet": "被退回的郵件每 15 分鐘從退信信箱讀取一次。尚未讀取過。"
+    },
+    "sending": {
+      "count": "過去 {{hours}} 小時已寄出 {{used}} 封郵件。",
+      "ofLimit": "過去 {{hours}} 小時已寄出 {{used}} 封郵件，上限 {{limit}} 封。",
+      "left": "行銷活動和提醒還可寄出 {{left}} 封；{{reserved}} 封保留給訂單和密碼。",
+      "held": "行銷活動和提醒會等到有餘額時再寄出。",
+      "settingsLink": "設定上限"
     }
   },
   "circles": {

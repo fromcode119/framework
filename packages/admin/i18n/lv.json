@@ -5183,7 +5183,8 @@
       "suppressed": "Nenosūtīts: atteicies saņemt",
       "failed": "Neizdevās",
       "bounced": "Atgriezts",
-      "complained": "Atzīmēts kā surogātpasts"
+      "complained": "Atzīmēts kā surogātpasts",
+      "retrying": "Tiks nosūtīts vēlreiz"
     },
     "resend": {
       "button": "Sūtīt vēlreiz",
@@ -5320,6 +5321,13 @@
       "failed": "Atgriezto vēstuļu pastkastīti neizdevās nolasīt: {{error}}",
       "lastRead": "Atgrieztie e-pasti tiek lasīti no atgriezto vēstuļu pastkastītes ik pēc 15 minūtēm. Pēdējoreiz lasīts: {{date}}.",
       "notReadYet": "Atgrieztie e-pasti tiek lasīti no atgriezto vēstuļu pastkastītes ik pēc 15 minūtēm. Tā vēl nav lasīta."
+    },
+    "sending": {
+      "count": "Pēdējās {{hours}} stundās nosūtīti e-pasti: {{used}}.",
+      "ofLimit": "Pēdējās {{hours}} stundās nosūtīti {{used}} no {{limit}} e-pastiem.",
+      "left": "Kampaņām un atgādinājumiem atlikuši {{left}}; {{reserved}} tiek glabāti pasūtījumiem un parolēm.",
+      "held": "Kampaņas un atgādinājumi gaida, līdz būs vieta.",
+      "settingsLink": "Iestatīt ierobežojumu"
     }
   },
   "circles": {

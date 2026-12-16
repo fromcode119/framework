@@ -5183,7 +5183,8 @@
       "suppressed": "Netrimis: dezabonat",
       "failed": "Eșuat",
       "bounced": "Returnat",
-      "complained": "Marcat ca spam"
+      "complained": "Marcat ca spam",
+      "retrying": "Va fi trimis din nou"
     },
     "resend": {
       "button": "Trimite din nou",
@@ -5320,6 +5321,13 @@
       "failed": "Căsuța pentru mesaje returnate nu a putut fi citită: {{error}}",
       "lastRead": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Ultima citire: {{date}}.",
       "notReadYet": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Nu a fost citită încă."
+    },
+    "sending": {
+      "count": "{{used}} e-mailuri trimise în ultimele {{hours}} ore.",
+      "ofLimit": "{{used}} din {{limit}} e-mailuri trimise în ultimele {{hours}} ore.",
+      "left": "Rămân {{left}} pentru campanii și mementouri; {{reserved}} sunt păstrate pentru comenzi și parole.",
+      "held": "Campaniile și mementourile așteaptă până se eliberează loc.",
+      "settingsLink": "Setează limita"
     }
   },
   "circles": {

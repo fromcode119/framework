@@ -16,6 +16,8 @@ export class EmailLogStatus extends Enum {
    * production, no mail server configured) lands here too, with that refusal as the error.
    */
   static readonly FAILED = new EmailLogStatus('failed');
+  /** An essential email that met a temporary failure and will be sent again by itself. */
+  static readonly RETRYING = new EmailLogStatus('retrying');
   /** Accepted, then reported undeliverable by the recipient's server. */
   static readonly BOUNCED = new EmailLogStatus('bounced');
   /** Accepted, then reported by the recipient as spam. */

@@ -5183,7 +5183,8 @@
       "suppressed": "Not sent: opted out",
       "failed": "Failed",
       "bounced": "Bounced",
-      "complained": "Marked as spam"
+      "complained": "Marked as spam",
+      "retrying": "Will be sent again"
     },
     "resend": {
       "button": "Send again",
@@ -5320,6 +5321,13 @@
       "failed": "The bounce mailbox could not be read: {{error}}",
       "lastRead": "Returned emails are read from the bounce mailbox every 15 minutes. Last read: {{date}}.",
       "notReadYet": "Returned emails are read from the bounce mailbox every 15 minutes. It has not been read yet."
+    },
+    "sending": {
+      "count": "{{used}} emails sent in the last {{hours}} hours.",
+      "ofLimit": "{{used}} of {{limit}} emails sent in the last {{hours}} hours.",
+      "left": "{{left}} left for campaigns and reminders; {{reserved}} are kept for orders and passwords.",
+      "held": "Campaigns and reminders wait until there is room.",
+      "settingsLink": "Set the limit"
     }
   },
   "circles": {

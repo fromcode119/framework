@@ -5183,7 +5183,8 @@
       "suppressed": "Hindi naipadala: nag-opt out",
       "failed": "Nabigo",
       "bounced": "Bumalik",
-      "complained": "Minarkahang spam"
+      "complained": "Minarkahang spam",
+      "retrying": "Ipapadala muli"
     },
     "resend": {
       "button": "Ipadala muli",
@@ -5320,6 +5321,13 @@
       "failed": "Hindi mabasa ang bounce mailbox: {{error}}",
       "lastRead": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Huling nabasa: {{date}}.",
       "notReadYet": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Hindi pa ito nababasa."
+    },
+    "sending": {
+      "count": "{{used}} email ang naipadala sa huling {{hours}} oras.",
+      "ofLimit": "{{used}} sa {{limit}} email ang naipadala sa huling {{hours}} oras.",
+      "left": "{{left}} ang natitira para sa mga kampanya at paalala; {{reserved}} ang nakalaan para sa mga order at password.",
+      "held": "Naghihintay ang mga kampanya at paalala hanggang magkaroon ng puwang.",
+      "settingsLink": "Itakda ang limitasyon"
     }
   },
   "circles": {

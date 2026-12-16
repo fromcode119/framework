@@ -5183,7 +5183,8 @@
       "suppressed": "Chưa gửi: đã hủy đăng ký",
       "failed": "Thất bại",
       "bounced": "Bị trả lại",
-      "complained": "Đã đánh dấu là spam"
+      "complained": "Đã đánh dấu là spam",
+      "retrying": "Sẽ được gửi lại"
     },
     "resend": {
       "button": "Gửi lại",
@@ -5320,6 +5321,13 @@
       "failed": "Không đọc được hộp thư nhận email bị trả lại: {{error}}",
       "lastRead": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Lần đọc gần nhất: {{date}}.",
       "notReadYet": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Hộp thư chưa được đọc."
+    },
+    "sending": {
+      "count": "Đã gửi {{used}} email trong {{hours}} giờ qua.",
+      "ofLimit": "Đã gửi {{used}} trên {{limit}} email trong {{hours}} giờ qua.",
+      "left": "Còn {{left}} cho chiến dịch và lời nhắc; {{reserved}} được giữ cho đơn hàng và mật khẩu.",
+      "held": "Chiến dịch và lời nhắc đang chờ đến khi có chỗ.",
+      "settingsLink": "Đặt giới hạn"
     }
   },
   "circles": {

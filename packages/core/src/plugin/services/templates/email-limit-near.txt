@@ -1,0 +1,1 @@
+This site sent {{used}} emails in the last {{hours}} hours. The last {{reserved}} of its plan are kept for orders and passwords; campaigns and reminders go on when there is room.
