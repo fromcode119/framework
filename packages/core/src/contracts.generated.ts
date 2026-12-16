@@ -345,6 +345,7 @@ export * from '@core/plugin/host/protocol/interfaces/plugin-protocol-identity.in
 export * from '@core/plugin/host/runtime/enums/plugin-process-host.enum';
 export * from '@core/plugin/host/runtime/interfaces/plugin-guest-runtime-report.interface';
 export * from '@core/plugin/host/runtime/interfaces/plugin-host-runtime.interface';
+export * from '@core/plugin/host/startup/interfaces/plugin-startup-code.interface';
 export * from '@core/plugin/interfaces/plugin-api-resolver.interface';
 export * from '@core/plugin/interfaces/plugin-context-api.interface';
 export * from '@core/plugin/interfaces/plugin-context-auth.interface';

@@ -285,6 +285,13 @@ RUN npm run build:frontend-lyite > /tmp/build-frontend-lyite.log 2>&1; ec=$?; \
     fi; \
     echo "=== build:frontend-lyite OK ==="
 
+# Step 7d: What every plugin's process loads as it starts, as one file (`PluginStartupCode`). After every step
+# that writes a package's dist: a file older than the code it holds is not used. `NODE_ENV` as at run time.
+RUN npm run build:plugin-startup > /tmp/build-plugin-startup.log 2>&1; ec=$?; \
+    tail -20 /tmp/build-plugin-startup.log; \
+    [ $ec -ne 0 ] && echo "=== build:plugin-startup FAILED (exit $ec) ===" && exit $ec; \
+    echo "=== build:plugin-startup OK ==="
+
 # Step 8: Runtime identities (T5c). Every app process gives up root for `node` the moment it starts
 # (`PrivilegeDrop`), so what it writes at runtime must be writable by `node`: the Next caches. The build
 # caches are dropped first — they are build-time state, and `chown -R` over them would double the layer.
