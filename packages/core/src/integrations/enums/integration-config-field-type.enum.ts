@@ -8,6 +8,7 @@ export class IntegrationConfigFieldType extends Enum {
   static readonly BOOLEAN = new IntegrationConfigFieldType('boolean');
   static readonly SELECT = new IntegrationConfigFieldType('select');
   static readonly PASSWORD = new IntegrationConfigFieldType('password');
+  static readonly COLOR = new IntegrationConfigFieldType('color');
 
   private constructor(value: string) {
     super(value);
