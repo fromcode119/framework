@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Saatja nimi",
                   "placeholder": "Kuvatakse aadressi kõrval; vaikimisi platvormi nimi"
+                },
+                "sendLimit": {
+                  "label": "Saatmispiirang: e-kirjad",
+                  "description": "Mitu e-kirja lubab teenusepakkuja pakett sellel kontol perioodi jooksul saata. Tühi: piirangut ei ole."
+                },
+                "sendLimitHours": {
+                  "label": "Saatmispiirang: periood tundides",
+                  "description": "Periood, mille kohta piirang kehtib, nt 24 päevase piirangu puhul. Piirang kehtib ainult siis, kui mõlemad väljad on täidetud."
+                },
+                "sendReserved": {
+                  "label": "Saatmispiirang: reserveeritud olulistele kirjadele",
+                  "description": "Mitu neist kirjadest on reserveeritud tellimustele, paroolidele ja sisselogimisele. Kampaaniad ja meeldetuletused peatuvad enne nende kasutamist."
                 }
               }
             }

@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Nama Pengirim",
                   "placeholder": "Dipaparkan di sebelah alamat; lalai kepada nama platform"
+                },
+                "sendLimit": {
+                  "label": "Had penghantaran: e-mel",
+                  "description": "Berapa banyak e-mel yang dibenarkan oleh pelan penyedia untuk dihantar oleh akaun ini dalam tempoh itu. Kosong: tiada had."
+                },
+                "sendLimitHours": {
+                  "label": "Had penghantaran: tempoh dalam jam",
+                  "description": "Tempoh had dikenakan, cth. 24 untuk had harian. Had hanya terpakai apabila kedua-duanya diisi."
+                },
+                "sendReserved": {
+                  "label": "Had penghantaran: disimpan untuk e-mel penting",
+                  "description": "Berapa banyak e-mel yang disimpan untuk pesanan, kata laluan dan log masuk. Kempen dan peringatan berhenti sebelum menggunakannya."
                 }
               }
             }

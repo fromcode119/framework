@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Meno odosielateľa",
                   "placeholder": "Zobrazí sa vedľa adresy; predvolene názov platformy"
+                },
+                "sendLimit": {
+                  "label": "Limit odosielania: e-maily",
+                  "description": "Koľko e-mailov môže tento účet podľa plánu poskytovateľa za dané obdobie odoslať. Prázdne: žiadny limit."
+                },
+                "sendLimitHours": {
+                  "label": "Limit odosielania: obdobie v hodinách",
+                  "description": "Obdobie, pre ktoré limit platí, napr. 24 pre denný limit. Limit platí, len keď sú vyplnené obe polia."
+                },
+                "sendReserved": {
+                  "label": "Limit odosielania: vyhradené pre dôležité e-maily",
+                  "description": "Koľko z týchto e-mailov je vyhradených pre objednávky, heslá a prihlásenie. Kampane a pripomienky sa zastavia skôr, než ich použijú."
                 }
               }
             }

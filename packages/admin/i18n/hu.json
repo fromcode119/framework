@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Feladó neve",
                   "placeholder": "A cím mellett jelenik meg; alapértelmezés szerint a platform neve"
+                },
+                "sendLimit": {
+                  "label": "Küldési korlát: e-mailek",
+                  "description": "Hány e-mailt küldhet ez a fiók az adott időszakban a szolgáltató csomagja szerint. Üres: nincs korlát."
+                },
+                "sendLimitHours": {
+                  "label": "Küldési korlát: időszak órában",
+                  "description": "Az időszak, amelyre a korlát vonatkozik, pl. napi korlátnál 24. Csak akkor érvényes, ha mindkét mező ki van töltve."
+                },
+                "sendReserved": {
+                  "label": "Küldési korlát: fontos e-mailekre fenntartva",
+                  "description": "Hány e-mail van fenntartva rendelésekre, jelszavakra és bejelentkezésre. A kampányok és emlékeztetők leállnak, mielőtt ezeket felhasználnák."
                 }
               }
             }

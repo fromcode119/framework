@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Ime pošiljatelja",
                   "placeholder": "Prikazano poleg naslova; privzeto ime platforme"
+                },
+                "sendLimit": {
+                  "label": "Omejitev pošiljanja: e-pošta",
+                  "description": "Koliko e-poštnih sporočil paket ponudnika temu računu dovoli poslati v tem obdobju. Prazno: brez omejitve."
+                },
+                "sendLimitHours": {
+                  "label": "Omejitev pošiljanja: obdobje v urah",
+                  "description": "Obdobje, za katero velja omejitev, npr. 24 za dnevno omejitev. Velja le, ko sta izpolnjeni obe polji."
+                },
+                "sendReserved": {
+                  "label": "Omejitev pošiljanja: prihranjeno za pomembna sporočila",
+                  "description": "Koliko teh sporočil je prihranjenih za naročila, gesla in prijavo. Kampanje in opomniki se ustavijo, preden jih porabijo."
                 }
               }
             }

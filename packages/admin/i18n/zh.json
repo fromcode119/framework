@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "发件人名称",
                   "placeholder": "显示在地址旁边；默认为平台名称"
+                },
+                "sendLimit": {
+                  "label": "发送上限：邮件数",
+                  "description": "服务商套餐允许此账户在该期间内发送的邮件数。留空：不设上限。"
+                },
+                "sendLimitHours": {
+                  "label": "发送上限：期间（小时）",
+                  "description": "上限适用的期间，例如每日上限为 24。两个字段都填写时才生效。"
+                },
+                "sendReserved": {
+                  "label": "发送上限：为重要邮件保留",
+                  "description": "为订单、密码和登录保留的邮件数。营销活动和提醒会在用到这部分之前停止。"
                 }
               }
             }

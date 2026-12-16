@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Absendername",
                   "placeholder": "Wird neben der Adresse angezeigt; standardmäßig der Plattformname"
+                },
+                "sendLimit": {
+                  "label": "Sendelimit: E-Mails",
+                  "description": "Wie viele E-Mails dieses Konto laut Tarif des Anbieters in diesem Zeitraum senden darf. Leer: kein Limit."
+                },
+                "sendLimitHours": {
+                  "label": "Sendelimit: Zeitraum in Stunden",
+                  "description": "Der Zeitraum, für den das Limit gilt, z. B. 24 für ein Tageslimit. Das Limit gilt nur, wenn beide Felder ausgefüllt sind."
+                },
+                "sendReserved": {
+                  "label": "Sendelimit: für wichtige E-Mails reserviert",
+                  "description": "Wie viele dieser E-Mails für Bestellungen, Passwörter und Anmeldung reserviert sind. Kampagnen und Erinnerungen stoppen, bevor sie diese verbrauchen."
                 }
               }
             }

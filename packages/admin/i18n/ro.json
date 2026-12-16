@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Numele expeditorului",
                   "placeholder": "Afișat lângă adresă; implicit, numele platformei"
+                },
+                "sendLimit": {
+                  "label": "Limită de trimitere: e-mailuri",
+                  "description": "Câte e-mailuri permite planul furnizorului să trimită acest cont în perioada respectivă. Gol: fără limită."
+                },
+                "sendLimitHours": {
+                  "label": "Limită de trimitere: perioada în ore",
+                  "description": "Perioada pentru care se aplică limita, de ex. 24 pentru o limită zilnică. Se aplică doar când ambele câmpuri sunt completate."
+                },
+                "sendReserved": {
+                  "label": "Limită de trimitere: rezervate pentru e-mailuri importante",
+                  "description": "Câte dintre aceste e-mailuri sunt rezervate pentru comenzi, parole și autentificare. Campaniile și mementourile se opresc înainte de a le folosi."
                 }
               }
             }

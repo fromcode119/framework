@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Afzendernaam",
                   "placeholder": "Getoond naast het adres; standaard de platformnaam"
+                },
+                "sendLimit": {
+                  "label": "Verzendlimiet: e-mails",
+                  "description": "Hoeveel e-mails dit account volgens het abonnement van de provider in die periode mag verzenden. Leeg: geen limiet."
+                },
+                "sendLimitHours": {
+                  "label": "Verzendlimiet: periode in uren",
+                  "description": "De periode waarvoor de limiet geldt, bijv. 24 voor een daglimiet. De limiet geldt alleen als beide velden zijn ingevuld."
+                },
+                "sendReserved": {
+                  "label": "Verzendlimiet: gereserveerd voor belangrijke e-mails",
+                  "description": "Hoeveel van die e-mails zijn gereserveerd voor bestellingen, wachtwoorden en inloggen. Campagnes en herinneringen stoppen voordat ze deze gebruiken."
                 }
               }
             }

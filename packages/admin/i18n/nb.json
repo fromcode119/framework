@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Avsendernavn",
                   "placeholder": "Vises ved siden av adressen; standard er plattformens navn"
+                },
+                "sendLimit": {
+                  "label": "Sendegrense: e-poster",
+                  "description": "Hvor mange e-poster leverandørens abonnement lar denne kontoen sende i perioden. Tomt: ingen grense."
+                },
+                "sendLimitHours": {
+                  "label": "Sendegrense: periode i timer",
+                  "description": "Perioden grensen gjelder for, f.eks. 24 for en daglig grense. Grensen gjelder bare når begge feltene er fylt ut."
+                },
+                "sendReserved": {
+                  "label": "Sendegrense: reservert for viktige e-poster",
+                  "description": "Hvor mange av disse e-postene som er reservert for bestillinger, passord og innlogging. Kampanjer og påminnelser stopper før de bruker dem."
                 }
               }
             }

@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Nama Pengirim",
                   "placeholder": "Ditampilkan di samping alamat; bawaannya nama platform"
+                },
+                "sendLimit": {
+                  "label": "Batas pengiriman: email",
+                  "description": "Berapa banyak email yang boleh dikirim akun ini dalam periode tersebut menurut paket penyedia. Kosong: tanpa batas."
+                },
+                "sendLimitHours": {
+                  "label": "Batas pengiriman: periode dalam jam",
+                  "description": "Periode berlakunya batas, mis. 24 untuk batas harian. Batas hanya berlaku bila keduanya diisi."
+                },
+                "sendReserved": {
+                  "label": "Batas pengiriman: disimpan untuk email penting",
+                  "description": "Berapa banyak email yang disimpan untuk pesanan, kata sandi, dan masuk. Kampanye dan pengingat berhenti sebelum memakainya."
                 }
               }
             }

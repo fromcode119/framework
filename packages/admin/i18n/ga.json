@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Ainm an tSeoltóra",
                   "placeholder": "Taispeántar in aice leis an seoladh; ainm an ardáin de réir réamhshocraithe"
+                },
+                "sendLimit": {
+                  "label": "Teorainn seolta: ríomhphoist",
+                  "description": "Cé mhéad ríomhphost a ligeann plean an tsoláthraí don chuntas seo a sheoladh sa tréimhse sin. Folamh: gan teorainn."
+                },
+                "sendLimitHours": {
+                  "label": "Teorainn seolta: tréimhse in uaireanta",
+                  "description": "An tréimhse a mbaineann an teorainn léi, m.sh. 24 do theorainn laethúil. Ní bhíonn sí i bhfeidhm ach nuair a líontar an dá réimse."
+                },
+                "sendReserved": {
+                  "label": "Teorainn seolta: coinnithe do ríomhphoist thábhachtacha",
+                  "description": "Cé mhéad de na ríomhphoist sin a choinnítear d’orduithe, pasfhocail agus síniú isteach. Stopann feachtais agus meabhrúcháin sula n-úsáideann siad iad."
                 }
               }
             }

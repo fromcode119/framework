@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Nom d'expéditeur",
                   "placeholder": "Affiché à côté de l'adresse ; par défaut, le nom de la plateforme"
+                },
+                "sendLimit": {
+                  "label": "Limite d’envoi : e-mails",
+                  "description": "Nombre d’e-mails que le forfait du fournisseur permet à ce compte d’envoyer sur la période. Vide : aucune limite."
+                },
+                "sendLimitHours": {
+                  "label": "Limite d’envoi : période en heures",
+                  "description": "La période concernée par la limite, p. ex. 24 pour une limite quotidienne. Elle ne s’applique que si les deux champs sont remplis."
+                },
+                "sendReserved": {
+                  "label": "Limite d’envoi : réservés aux e-mails importants",
+                  "description": "Nombre de ces e-mails réservés aux commandes, aux mots de passe et à la connexion. Les campagnes et les rappels s’arrêtent avant de les utiliser."
                 }
               }
             }

@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Lähettäjän nimi",
                   "placeholder": "Näytetään osoitteen vieressä; oletuksena alustan nimi"
+                },
+                "sendLimit": {
+                  "label": "Lähetysraja: sähköpostit",
+                  "description": "Kuinka monta sähköpostia palveluntarjoajan sopimus sallii tämän tilin lähettää jakson aikana. Tyhjä: ei rajaa."
+                },
+                "sendLimitHours": {
+                  "label": "Lähetysraja: jakso tunteina",
+                  "description": "Jakso, jota raja koskee, esim. 24 päivittäiselle rajalle. Raja on voimassa vain, kun molemmat kentät on täytetty."
+                },
+                "sendReserved": {
+                  "label": "Lähetysraja: varattu tärkeille sähköposteille",
+                  "description": "Kuinka monta näistä sähköposteista varataan tilauksille, salasanoille ja kirjautumiselle. Kampanjat ja muistutukset pysähtyvät ennen niiden käyttöä."
                 }
               }
             }

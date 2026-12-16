@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Emri i dërguesit",
                   "placeholder": "Shfaqet pranë adresës; si parazgjedhje, emri i platformës"
+                },
+                "sendLimit": {
+                  "label": "Kufiri i dërgimit: email-e",
+                  "description": "Sa email-e lejon plani i ofruesit të dërgojë kjo llogari në atë periudhë. Bosh: pa kufi."
+                },
+                "sendLimitHours": {
+                  "label": "Kufiri i dërgimit: periudha në orë",
+                  "description": "Periudha për të cilën vlen kufiri, p.sh. 24 për kufi ditor. Vlen vetëm kur plotësohen të dyja fushat."
+                },
+                "sendReserved": {
+                  "label": "Kufiri i dërgimit: të ruajtura për email-e të rëndësishme",
+                  "description": "Sa nga këto email-e ruhen për porosi, fjalëkalime dhe hyrje. Fushatat dhe kujtesat ndalen para se t’i përdorin."
                 }
               }
             }
