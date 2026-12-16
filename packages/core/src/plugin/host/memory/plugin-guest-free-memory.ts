@@ -4,13 +4,19 @@ import { setFlagsFromString } from 'v8';
 import { runInNewContext } from 'vm';
 
 /**
- * Gives back what this process holds and does not use: V8's garbage (a full collection, which also shrinks
- * the heap), then what the C allocator keeps free (`native/memory-release`, built into the image).
+ * Gives back what this process holds and does not use: V8's garbage, then what the C allocator keeps free
+ * (`native/memory-release`, built into the image).
+ *
+ * The collection is V8's "last resort" one. An ordinary full collection empties the space new objects are
+ * made in but keeps it, up to twice `--max-semi-space-size`: a process that had been busy held 27 MB of it,
+ * empty, until it ended. The last-resort one gives that back as well, and code not used lately.
  *
  * Where the addon is not there — a developer's macOS, a build without it — only the collection runs.
  */
 export class PluginGuestFreeMemory {
-  private collect: (() => void) | null = null;
+  private static readonly COLLECTION = { type: 'major', execution: 'sync', flavor: 'last-resort' } as const;
+
+  private collect: ((options: typeof PluginGuestFreeMemory.COLLECTION) => void) | null = null;
   private trim: (() => boolean) | null | undefined;
 
   constructor(private readonly addonPath: string = PluginGuestFreeMemory.addonPath()) {}
@@ -21,15 +27,15 @@ export class PluginGuestFreeMemory {
   }
 
   release(): void {
-    this.collector()();
+    this.collector()(PluginGuestFreeMemory.COLLECTION);
     this.trimmer()?.();
   }
 
   /** V8's own `gc`, taken from a context of its own: plugin code never gets a global it could call. */
-  private collector(): () => void {
+  private collector(): (options: typeof PluginGuestFreeMemory.COLLECTION) => void {
     if (!this.collect) {
       setFlagsFromString('--expose-gc');
-      this.collect = runInNewContext('gc') as () => void;
+      this.collect = runInNewContext('gc') as (options: typeof PluginGuestFreeMemory.COLLECTION) => void;
       setFlagsFromString('--no-expose-gc');
     }
     return this.collect;
