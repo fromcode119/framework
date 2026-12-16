@@ -7,7 +7,7 @@ import { StackTemplateRestore } from '@cli/services/stack/stack-template-restore
 
 describe('StackPlan', () => {
   let framework: string;
-  let request: { name: string; framework: string; plugins: string[]; themes?: string[]; version: string; port: number };
+  let request: { name: string; framework: string; plugins: string[]; themes?: string[]; builtStorefront?: boolean; frontendServer?: string; version: string; port: number };
 
   /**
    * A checkout that declares its own layout, because the plan reads it rather than assuming it:
@@ -26,6 +26,59 @@ describe('StackPlan', () => {
 
   afterEach(() => {
     fs.rmSync(framework, { recursive: true, force: true });
+  });
+
+  it('runs the storefront as production does when asked: no dev command, so the image\'s launcher holds the spawner', () => {
+    fs.mkdirSync(path.join(framework, 'app'));
+    fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', '    environment:', '      - NODE_ENV=development', '    volumes:', '      - ./app:/srv/app', ''].join('\n'));
+    expect(new StackPlan(request).overlay()).toContain('command: ["npm","run","dev"]');
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    const overlay = new StackPlan({ ...request, builtStorefront: true }).overlay();
+    expect(overlay).toMatch(/frontend:[\s\S]*modules\/core\/dist:\/srv\/modules\/core\/dist/);
+    expect(overlay).not.toContain('"npm","run","dev"');
+    expect(overlay).not.toContain('NODE_ENV=development');
+  });
+
+  it('mounts the worktree\'s links to its packages, so a package the image never had is found by name', () => {
+    fs.writeFileSync(path.join(framework, 'package.json'), JSON.stringify({ name: '@acme/platform', workspaces: ['modules/*'] }));
+    fs.mkdirSync(path.join(framework, 'node_modules', '@acme'), { recursive: true });
+    expect(new StackPlan(request).overlay()).not.toContain('node_modules/@acme');
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    expect(new StackPlan(request).overlay()).toContain(`${path.join(framework, 'node_modules', '@acme')}:/srv/node_modules/@acme:ro`);
+  });
+
+  it('mounts the manifest of every package whose dist it mounts, so a worktree bundle resolves its exports', () => {
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(framework, 'modules', 'core', 'package.json'), '{}');
+    fs.mkdirSync(path.join(framework, 'modules', 'unbuilt'), { recursive: true });
+    fs.writeFileSync(path.join(framework, 'modules', 'unbuilt', 'package.json'), '{}');
+    const overlay = new StackPlan(request).overlay();
+    expect(overlay).toContain(`${path.join(framework, 'modules', 'core', 'package.json')}:/srv/modules/core/package.json:ro`);
+    expect(overlay).not.toContain('modules/unbuilt');
+  });
+
+  it('mounts the language packs a built package reads from disk, so a page the worktree added is titled in words', () => {
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'i18n'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'unbuilt', 'i18n'), { recursive: true });
+    const overlay = new StackPlan(request).overlay();
+    expect(overlay).toContain(`${path.join(framework, 'modules', 'core', 'i18n')}:/srv/modules/core/i18n:ro`);
+    expect(overlay).not.toContain('modules/unbuilt');
+  });
+
+  it('runs the built storefront on the server it is asked for, with the native front binary mounted', () => {
+    fs.mkdirSync(path.join(framework, 'app'));
+    fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', ''].join('\n'));
+    fs.mkdirSync(path.join(framework, 'modules', 'frontend', 'dist-direct'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'frontend', 'dist-host', 'lyite-prelude'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
+    const overlay = new StackPlan({ ...request, builtStorefront: true, frontendServer: 'front' }).overlay();
+    expect(overlay).toMatch(/frontend:\n    command: .*\n    environment:\n      - FRONTEND_SERVER=front/);
+    expect(overlay).toContain('command: ["/srv/modules/frontend/dist-direct/storefront-server","--app","/srv/modules/frontend"]');
+    expect(new StackPlan({ ...request, builtStorefront: true, frontendServer: 'next' }).overlay()).not.toContain('storefront-server');
+    expect(overlay).toContain('modules/frontend/dist-direct:/srv/modules/frontend/dist-direct');
+    expect(overlay).toContain('modules/frontend/dist-host/lyite-prelude:/srv/modules/frontend/dist-host/lyite-prelude');
+    expect(new StackPlan({ ...request, builtStorefront: true }).overlay()).not.toContain('FRONTEND_SERVER');
   });
 
   it('reads the workspace folder and container root from the checkout, never a built-in path', () => {

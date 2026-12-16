@@ -684,6 +684,7 @@
       "singleSite": "このデプロイが提供するサイト",
       "sites": "サイト",
       "addSite": "サイトを追加",
+      "notHere": "このコンソールにはアカウントページがありません。",
       "profile": "プロフィールを表示",
       "certificates": "証明書",
       "systemSettings": "システム設定",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP 位置情報",
       "geoLookupTitle": "訪問者の国と都市を判定する",
       "geoLookupDescription": "DB-IP の無料都市データベースをこのサーバーに保持し、プラグイン（アナリティクスなど）が IP アドレスから国・地域・都市を判定できるようにします。精度は最大でも都市単位で、アドレスからそれ以上詳しくは判定できません。オフにするとデータベースが削除され、サーバーに位置情報データは残りません。",
-      "geoDatabaseTitle": "データベース",
+      "geoDatabaseTitle": "都市データベース",
+      "geoNetworkTitle": "ネットワークデータベース",
       "geoDatabaseNone": "未インストール",
       "geoDatabaseInstalled": "エディション {{edition}}、{{size}} MB、{{installedAt}} にインストール",
       "geoLastChecked": "最終確認: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "オフ — このサイトに独自のメールプロバイダーがない間、メッセージは送信されず拒否されます。",
       "platformMailFallback": "プラットフォームメールのフォールバック",
       "usedOnlyWhileThisSite": "上でこのサイトのメールプロバイダーが設定されていない場合にのみ使用されます。独自のプロバイダーが常に優先されます。",
+      "platformSenderFrom": "プラットフォームのサーバー経由の差出人",
+      "platformSenderFromHelp": "このサイトのメールで受信者に表示される差出人：名前 <アドレス> またはアドレスのみ。空欄：プラットフォームの差出人。メールサーバーがプラットフォームのメールボックスにこのアドレスからの送信を許可していないと、メッセージは拒否されます。",
+      "platformSenderFromLocked": "このサイト用にプラットフォームが設定します。空欄：プラットフォームの差出人。",
+      "platformSenderFromPlaceholder": "サンプルショップ <hello@example.com>",
       "platformSenderOnLocked": "オン — プラットフォーム独自のメールサーバーを使用するため、変更できるのはプラットフォーム管理者のみです。",
       "platformSenderOffLocked": "オフ — プラットフォーム独自のメールサーバーを使用するため、変更できるのはプラットフォーム管理者のみです。",
       "isRequired": "{{label}} は必須です。",
@@ -2433,6 +2439,8 @@
       "secretSaved": "シークレット保存済み",
       "noProvidersYetHint": "有効にするにはプロバイダーを追加してください。",
       "fileReadFailed": "{{name}} を読み込めませんでした。",
+      "settingsFileFilled": "{{name}} から {{fields}} を入力しました。「保存」を押してください。",
+      "settingsFileMissing": "{{name}} に {{fields}} がありません。",
       "fileTypes": "{{types}} · ブラウザー内で読み込まれ、内容のみが暗号化して保存されます。",
       "fileSavedChooseToReplace": "ファイルは安全に保存されています。置き換える場合のみ新しいファイルを選択してください。",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "送信者名",
                   "placeholder": "アドレスの横に表示されます。既定はプラットフォーム名です"
+                },
+                "sendLimit": {
+                  "label": "送信上限：メール数",
+                  "description": "プロバイダーのプランでこのアカウントが期間内に送信できるメール数。空欄：上限なし。"
+                },
+                "sendLimitHours": {
+                  "label": "送信上限：期間（時間）",
+                  "description": "上限が適用される期間。1日の上限なら24。両方を入力した場合のみ適用されます。"
+                },
+                "sendReserved": {
+                  "label": "送信上限：重要なメール用の確保分",
+                  "description": "注文、パスワード、サインイン用に確保するメール数。キャンペーンとリマインダーは、この分を使う前に停止します。"
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "モバイルアプリのクライアント ID",
                   "description": "1 行に 1 つずつ入力します。iOS または Android アプリからのサインインは、ここに記載された ID の場合のみ受け付けます。"
                 }
+              },
+              "settingsFile": {
+                "label": "Google のファイル（Client ID と Client Secret を入力）"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "秘密鍵(.p8)",
-                  "description": "そのキーについて Apple が 1 回だけダウンロードを許可した .p8 ファイルの全内容。"
+                  "description": "Apple がこのキーについて一度だけダウンロードを許可した .p8 ファイル。"
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "セットアップ時に選択したデータベースは単一サイト用のため、ここではサイトを追加できません。複数のサイトを運用するには、PostgreSQL でインストールを構築し、そこにこのサイトのアーカイブをインポートしてください。"
     },
     "signupWorkspace": "サインアップ",
-    "signupWorkspaceText": "このサイトでサインアップした人は、このテンプレートから <名前>.<ドメイン> に自分のワークスペースも作成され、その管理者になります。両方を空にすると、サインアップはアカウントのみを作成します。",
+    "signupWorkspaceText": "このサイトでサインアップした人は、このテンプレートから <名前>.<ドメイン> に自分のワークスペースも作成され、その管理者になります。両方を空にすると、サインアップはアカウントのみを作成します。サイトの顧客向けコンソールは、サイト自身のコンソールの外観にかかわらず、常にこのテンプレートの外観になります。",
     "signupWorkspaceNone": "ワークスペースなし — サインアップはアカウントのみ作成",
     "signupWorkspaceDomain": "ワークスペースのドメイン（例: example.com）",
     "siteId": "サイトID",
@@ -5172,7 +5195,8 @@
       "suppressed": "未送信：配信停止済み",
       "failed": "失敗",
       "bounced": "返送",
-      "complained": "迷惑メールとして報告"
+      "complained": "迷惑メールとして報告",
+      "retrying": "再送信されます"
     },
     "resend": {
       "button": "再送信",
@@ -5309,6 +5333,13 @@
       "failed": "返送用メールボックスを読み込めませんでした：{{error}}",
       "lastRead": "返送されたメールは15分ごとに返送用メールボックスから読み込まれます。最終読み込み：{{date}}。",
       "notReadYet": "返送されたメールは15分ごとに返送用メールボックスから読み込まれます。まだ読み込まれていません。"
+    },
+    "sending": {
+      "count": "過去{{hours}}時間に{{used}}件のメールを送信しました。",
+      "ofLimit": "過去{{hours}}時間に{{limit}}件中{{used}}件のメールを送信しました。",
+      "left": "キャンペーンとリマインダーの残りは{{left}}件です。{{reserved}}件は注文とパスワード用に確保されています。",
+      "held": "空きができるまでキャンペーンとリマインダーは待機します。",
+      "settingsLink": "上限を設定"
     }
   },
   "circles": {

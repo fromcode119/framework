@@ -684,6 +684,7 @@
       "singleSite": "Trang mà hệ thống này phục vụ",
       "sites": "Trang",
       "addSite": "Thêm trang",
+      "notHere": "Bảng điều khiển này không có trang tài khoản.",
       "profile": "Xem hồ sơ",
       "certificates": "Chứng chỉ",
       "systemSettings": "Cài đặt hệ thống",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Vị trí IP",
       "geoLookupTitle": "Tra cứu quốc gia và thành phố của khách truy cập",
       "geoLookupDescription": "Lưu cơ sở dữ liệu thành phố miễn phí của DB-IP trên máy chủ này và cho phép plugin chuyển một địa chỉ thành quốc gia, vùng và thành phố (ví dụ: phân tích). Độ chính xác tối đa là cấp thành phố; không thể chính xác hơn từ một địa chỉ. Khi tắt, cơ sở dữ liệu sẽ bị xóa, nên không còn dữ liệu vị trí nào trên máy chủ.",
-      "geoDatabaseTitle": "Cơ sở dữ liệu",
+      "geoDatabaseTitle": "Cơ sở dữ liệu thành phố",
+      "geoNetworkTitle": "Cơ sở dữ liệu mạng",
       "geoDatabaseNone": "Chưa cài đặt",
       "geoDatabaseInstalled": "Phiên bản {{edition}}, {{size}} MB, cài đặt lúc {{installedAt}}",
       "geoLastChecked": "Kiểm tra lần cuối {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Tắt — khi trang web này chưa có nhà cung cấp email riêng, thư sẽ bị từ chối thay vì được gửi.",
       "platformMailFallback": "Email dự phòng của nền tảng",
       "usedOnlyWhileThisSite": "Chỉ dùng khi trang web này chưa cấu hình nhà cung cấp email ở trên. Nhà cung cấp riêng của trang luôn được ưu tiên.",
+      "platformSenderFrom": "Người gửi qua máy chủ của nền tảng",
+      "platformSenderFromHelp": "Điều người nhận thấy là người gửi email của trang này: Tên <địa chỉ> hoặc chỉ địa chỉ. Để trống: người gửi của nền tảng. Máy chủ thư phải cho phép hộp thư của nền tảng gửi từ địa chỉ này, nếu không sẽ từ chối thư.",
+      "platformSenderFromLocked": "Do nền tảng đặt cho trang này. Để trống: người gửi của nền tảng.",
+      "platformSenderFromPlaceholder": "Cửa hàng mẫu <hello@example.com>",
       "platformSenderOnLocked": "Bật — chỉ quản trị viên nền tảng mới có thể thay đổi thiết lập này, vì nó dùng máy chủ thư của chính nền tảng.",
       "platformSenderOffLocked": "Tắt — chỉ quản trị viên nền tảng mới có thể thay đổi thiết lập này, vì nó dùng máy chủ thư của chính nền tảng.",
       "isRequired": "{{label}} là bắt buộc.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "đã lưu thông tin bí mật",
       "noProvidersYetHint": "Thêm một nhà cung cấp để bật tính năng này.",
       "fileReadFailed": "Không đọc được {{name}}.",
+      "settingsFileFilled": "Đã điền {{fields}} từ {{name}}. Nhấn Lưu để giữ lại.",
+      "settingsFileMissing": "Không tìm thấy {{fields}} trong {{name}}.",
       "fileTypes": "{{types}} · được đọc trong trình duyệt; chỉ nội dung tệp được lưu và mã hóa.",
       "fileSavedChooseToReplace": "Đã lưu tệp an toàn. Chỉ chọn tệp mới nếu muốn thay thế.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Tên người gửi",
                   "placeholder": "Hiển thị cạnh địa chỉ; mặc định là tên nền tảng"
+                },
+                "sendLimit": {
+                  "label": "Giới hạn gửi: số email",
+                  "description": "Số email mà gói của nhà cung cấp cho phép tài khoản này gửi trong khoảng thời gian đó. Để trống: không giới hạn."
+                },
+                "sendLimitHours": {
+                  "label": "Giới hạn gửi: khoảng thời gian tính bằng giờ",
+                  "description": "Khoảng thời gian áp dụng giới hạn, ví dụ 24 cho giới hạn hằng ngày. Chỉ áp dụng khi điền cả hai ô."
+                },
+                "sendReserved": {
+                  "label": "Giới hạn gửi: dành cho email quan trọng",
+                  "description": "Số email được dành cho đơn hàng, mật khẩu và đăng nhập. Chiến dịch và lời nhắc dừng lại trước khi dùng đến phần này."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client ID của ứng dụng di động",
                   "description": "Mỗi dòng một ID. Chỉ chấp nhận đăng nhập từ ứng dụng iOS hoặc Android của bạn với các ID được liệt kê ở đây."
                 }
+              },
+              "settingsFile": {
+                "label": "Tệp từ Google (điền Client ID và Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Khóa riêng tư (.p8)",
-                  "description": "Toàn bộ nội dung tệp .p8 mà Apple cho phép bạn tải xuống một lần cho khóa đó."
+                  "description": "Tệp .p8 mà Apple cho bạn tải xuống một lần cho khóa đó."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Cơ sở dữ liệu được chọn khi thiết lập chỉ lưu một trang, nên không thể thêm trang tại đây. Để chạy nhiều trang, hãy thiết lập một bản cài đặt trên PostgreSQL và nhập tệp lưu trữ của trang này vào đó."
     },
     "signupWorkspace": "Đăng ký",
-    "signupWorkspaceText": "Ai đăng ký trên trang này cũng nhận được không gian làm việc riêng từ mẫu này tại <tên>.<tên-miền> và trở thành quản trị viên của nó. Để trống cả hai thì đăng ký chỉ tạo tài khoản.",
+    "signupWorkspaceText": "Ai đăng ký trên trang này cũng nhận được không gian làm việc riêng từ mẫu này tại <tên>.<tên-miền> và trở thành quản trị viên của nó. Để trống cả hai thì đăng ký chỉ tạo tài khoản. Bảng điều khiển dành cho khách hàng của trang luôn mang giao diện của mẫu này, bất kể bảng điều khiển của chính trang dùng giao diện nào.",
     "signupWorkspaceNone": "Không có không gian — đăng ký chỉ tạo tài khoản",
     "signupWorkspaceDomain": "Tên miền cho các không gian, vd. example.com",
     "siteId": "ID trang",
@@ -5172,7 +5195,8 @@
       "suppressed": "Chưa gửi: đã hủy đăng ký",
       "failed": "Thất bại",
       "bounced": "Bị trả lại",
-      "complained": "Đã đánh dấu là spam"
+      "complained": "Đã đánh dấu là spam",
+      "retrying": "Sẽ được gửi lại"
     },
     "resend": {
       "button": "Gửi lại",
@@ -5309,6 +5333,13 @@
       "failed": "Không đọc được hộp thư nhận email bị trả lại: {{error}}",
       "lastRead": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Lần đọc gần nhất: {{date}}.",
       "notReadYet": "Email bị trả lại được đọc từ hộp thư nhận email bị trả lại mỗi 15 phút. Hộp thư chưa được đọc."
+    },
+    "sending": {
+      "count": "Đã gửi {{used}} email trong {{hours}} giờ qua.",
+      "ofLimit": "Đã gửi {{used}} trên {{limit}} email trong {{hours}} giờ qua.",
+      "left": "Còn {{left}} cho chiến dịch và lời nhắc; {{reserved}} được giữ cho đơn hàng và mật khẩu.",
+      "held": "Chiến dịch và lời nhắc đang chờ đến khi có chỗ.",
+      "settingsLink": "Đặt giới hạn"
     }
   },
   "circles": {

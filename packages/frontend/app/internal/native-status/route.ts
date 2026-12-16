@@ -1,3 +1,4 @@
+import '@/lib/server-api/server-api';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
 import { InternalServiceGate } from '@fromcode119/core/security/internal-service-gate';
 import { ProgramNativeStatus } from '@/lib/ssr/program/program-native-status';

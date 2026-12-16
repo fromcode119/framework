@@ -4,6 +4,7 @@ import React from 'react';
 import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
+import { TextArea } from '@/components/ui/view/text-area.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { Select } from '@/components/ui/view/select.client';
 import { BooleanToggleField } from '@/components/ui/view/boolean-toggle-field.client';
@@ -15,7 +16,7 @@ import { FieldPatternService } from '@/components/collection/field-pattern-servi
 /**
  * Resolves the correct admin control for a single array sub-field, mirroring the
  * top-level FieldRenderer (custom `admin.component`, relationship, tags, select,
- * boolean, fallback Input). Rendering and prop wiring are unchanged.
+ * boolean, textarea, fallback Input).
  */
 export class ArrayFieldRowRenderer extends PureReactor {
   @prop declare field: any;
@@ -159,6 +160,10 @@ export class ArrayFieldRowRenderer extends PureReactor {
           size={FieldSize.SM}
         />
       );
+    }
+
+    if (f.type === 'textarea') {
+      return <TextArea {...fieldProps} value={val ?? ''} rows={3} size={FieldSize.SM} disabled={Boolean(f.admin?.readOnly)} />;
     }
 
     const patternNote = FieldPatternService.noteFor(f, val);

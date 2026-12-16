@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { EditSheetUnsaved } from '@/components/ui/view/edit-sheet-unsaved';
+import { EditSheetSavesWith } from '@/components/ui/view/edit-sheet-saves-with';
 
 /**
  * The one place a piece of a record is edited: a panel with a title, the fields, and Cancel / Save.
@@ -41,6 +42,8 @@ export class EditSheet extends PureReactor {
   @prop declare children: ReactNode;
   /** What a field's pending change asks for, when Save was pressed while it was still on screen. */
   @state private held = '';
+  /** True while the fields that save with the sheet (`EditSheetSavesWith`) are writing, before the sheet's own save. */
+  @state private applying = false;
   private panel: HTMLDivElement | null = null;
 
   // The page stops scrolling under the sheet only on a phone, where it floats; `admin.css` does that.
@@ -54,19 +57,38 @@ export class EditSheet extends PureReactor {
   }
 
   @bound private onKeyDown(event: KeyboardEvent): void {
-    if (this.isOpen && event.key === 'Escape' && !this.saving) this.onClose();
+    if (this.isOpen && event.key === 'Escape' && !this.busy) this.onClose();
+  }
+
+  private get busy(): boolean {
+    return Boolean(this.saving) || this.applying;
   }
 
   @bound private close(): void {
-    if (this.saving) return;
+    if (this.busy) return;
     this.held = '';
     this.onClose();
   }
 
-  /** A field that applies its change by its own action holds Save while that change is pending (`EditSheetUnsaved`). */
-  @bound private save(): void {
+  /**
+   * A field that applies its change by its own action holds Save while that change is pending
+   * (`EditSheetUnsaved`); a field that saves with the sheet is written first (`EditSheetSavesWith`), and
+   * the sheet is saved only when every one of them was.
+   */
+  @bound private async save(): Promise<void> {
+    if (this.busy) return;
     this.held = EditSheetUnsaved.message(this.panel);
-    if (!this.held) this.onSave?.();
+    if (this.held) return;
+    if (EditSheetSavesWith.pending(this.panel)) {
+      this.applying = true;
+      const refused = await EditSheetSavesWith.run(this.panel);
+      this.applying = false;
+      if (refused !== null) {
+        this.held = refused || AdminI18n.t('common.unknownError');
+        return;
+      }
+    }
+    this.onSave?.();
   }
 
   @bound private keepPanel(node: HTMLDivElement | null): void {
@@ -110,10 +132,10 @@ export class EditSheet extends PureReactor {
           <div className={`${sheet}__foot`}>
             {this.foot ?? (
               <>
-                <Button type="button" variant={ButtonVariant.OUTLINE} onClick={this.close} disabled={this.saving}>
+                <Button type="button" variant={ButtonVariant.OUTLINE} onClick={this.close} disabled={this.busy}>
                   {this.cancelLabel ?? AdminI18n.t('common.cancel')}
                 </Button>
-                <Button type="button" variant={ButtonVariant.PRIMARY} onClick={this.save} isLoading={this.saving}>
+                <Button type="button" variant={ButtonVariant.PRIMARY} onClick={() => void this.save()} isLoading={this.busy}>
                   {this.saveLabel ?? AdminI18n.t('common.save')}
                 </Button>
               </>

@@ -684,6 +684,7 @@
       "singleSite": "Sivusto, jota tämä käyttöönotto palvelee",
       "sites": "Sivustot",
       "addSite": "Lisää sivusto",
+      "notHere": "Tässä konsolissa ei ole tilisivua.",
       "profile": "Näytä profiili",
       "certificates": "Varmenteet",
       "systemSettings": "Järjestelmäasetukset",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-sijainti",
       "geoLookupTitle": "Selvitä vierailijoiden maa ja kaupunki",
       "geoLookupDescription": "Säilyttää DB-IP:n maksutonta kaupunkitietokantaa tällä palvelimella ja antaa lisäosien muuntaa osoitteen maaksi, alueeksi ja kaupungiksi (esimerkiksi analytiikkaa varten). Tarkkuus on parhaimmillaankin kaupungin tasolla; osoitteesta ei voi päätellä tarkempaa sijaintia. Kun asetus on pois päältä, tietokanta poistetaan eikä palvelimelle jää sijaintitietoja.",
-      "geoDatabaseTitle": "Tietokanta",
+      "geoDatabaseTitle": "Kaupunkitietokanta",
+      "geoNetworkTitle": "Verkkotietokanta",
       "geoDatabaseNone": "Ei asennettu",
       "geoDatabaseInstalled": "Versio {{edition}}, {{size}} Mt, asennettu {{installedAt}}",
       "geoLastChecked": "Tarkistettu viimeksi {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Pois käytöstä — niin kauan kuin sivustolla ei ole omaa postipalveluntarjoajaa, sen viestit hylätään eikä niitä lähetetä.",
       "platformMailFallback": "Alustan varapostipalvelu",
       "usedOnlyWhileThisSite": "Käytetään vain, kun sivustolle ei ole määritetty yllä postipalveluntarjoajaa. Oma palveluntarjoaja on aina etusijalla.",
+      "platformSenderFrom": "Lähettäjä alustan palvelimen kautta",
+      "platformSenderFromHelp": "Mitä vastaanottajat näkevät tämän sivuston viestien lähettäjänä: Nimi <osoite> tai pelkkä osoite. Tyhjä: alustan lähettäjä. Sähköpostipalvelimen on sallittava alustan postilaatikon lähettää tästä osoitteesta, muuten se hylkää viestin.",
+      "platformSenderFromLocked": "Alusta määrittää tämän sivustolle. Tyhjä: alustan lähettäjä.",
+      "platformSenderFromPlaceholder": "Esimerkkikauppa <hello@example.com>",
       "platformSenderOnLocked": "Käytössä — vain alustan ylläpitäjä voi muuttaa tätä, koska se käyttää alustan omaa postipalvelinta.",
       "platformSenderOffLocked": "Pois käytöstä — vain alustan ylläpitäjä voi muuttaa tätä, koska se käyttää alustan omaa postipalvelinta.",
       "isRequired": "{{label}} on pakollinen.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "salaisuus tallennettu",
       "noProvidersYetHint": "Ota tämä käyttöön lisäämällä palveluntarjoaja.",
       "fileReadFailed": "Tiedostoa {{name}} ei voitu lukea.",
+      "settingsFileFilled": "{{fields}} täytettiin tiedostosta {{name}}. Säilytä painamalla Tallenna.",
+      "settingsFileMissing": "Tiedostosta {{name}} ei löytynyt: {{fields}}.",
       "fileTypes": "{{types}} · luetaan selaimessasi; vain sisältö tallennetaan salattuna.",
       "fileSavedChooseToReplace": "Tiedosto on tallennettu turvallisesti. Valitse uusi vain, jos haluat korvata sen.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Lähettäjän nimi",
                   "placeholder": "Näytetään osoitteen vieressä; oletuksena alustan nimi"
+                },
+                "sendLimit": {
+                  "label": "Lähetysraja: sähköpostit",
+                  "description": "Kuinka monta sähköpostia palveluntarjoajan sopimus sallii tämän tilin lähettää jakson aikana. Tyhjä: ei rajaa."
+                },
+                "sendLimitHours": {
+                  "label": "Lähetysraja: jakso tunteina",
+                  "description": "Jakso, jota raja koskee, esim. 24 päivittäiselle rajalle. Raja on voimassa vain, kun molemmat kentät on täytetty."
+                },
+                "sendReserved": {
+                  "label": "Lähetysraja: varattu tärkeille sähköposteille",
+                  "description": "Kuinka monta näistä sähköposteista varataan tilauksille, salasanoille ja kirjautumiselle. Kampanjat ja muistutukset pysähtyvät ennen niiden käyttöä."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobiilisovellusten client ID:t",
                   "description": "Yksi per rivi. Kirjautuminen iOS- tai Android-sovelluksesta hyväksytään vain tässä luetelluille ID:ille."
                 }
+              },
+              "settingsFile": {
+                "label": "Googlen tiedosto (täyttää Client ID:n ja Client Secretin)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Yksityinen avain (.p8)",
-                  "description": "Koko .p8-tiedoston sisältö, jonka Apple antoi ladata kerran kyseiselle avaimelle."
+                  "description": ".p8-tiedosto, jonka Apple antoi sinun ladata kerran tätä avainta varten."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Asennuksessa valittu tietokanta sisältää vain yhden sivuston, joten sivustoja ei voi lisätä tähän. Jos haluat useita, luo asennus PostgreSQL:llä ja tuo tämän sivuston arkisto sinne."
     },
     "signupWorkspace": "Rekisteröityminen",
-    "signupWorkspaceText": "Jokainen tälle sivustolle rekisteröityvä saa myös oman työtilan tästä mallista osoitteeseen <nimi>.<verkkotunnus> ja tulee sen ylläpitäjäksi. Jätä molemmat tyhjiksi, niin rekisteröityminen luo vain tilin.",
+    "signupWorkspaceText": "Jokainen tälle sivustolle rekisteröityvä saa myös oman työtilan tästä mallista osoitteeseen <nimi>.<verkkotunnus> ja tulee sen ylläpitäjäksi. Jätä molemmat tyhjiksi, niin rekisteröityminen luo vain tilin. Sivuston asiakkaiden konsolissa on aina tämän mallin ulkoasu riippumatta sivuston oman konsolin ulkoasusta.",
     "signupWorkspaceNone": "Ei työtilaa — rekisteröityminen luo vain tilin",
     "signupWorkspaceDomain": "Työtilojen verkkotunnus, esim. example.com",
     "siteId": "Sivuston tunnus",
@@ -5172,7 +5195,8 @@
       "suppressed": "Ei lähetetty: kieltäytynyt viesteistä",
       "failed": "Epäonnistui",
       "bounced": "Palautui",
-      "complained": "Merkitty roskapostiksi"
+      "complained": "Merkitty roskapostiksi",
+      "retrying": "Lähetetään uudelleen"
     },
     "resend": {
       "button": "Lähetä uudelleen",
@@ -5309,6 +5333,13 @@
       "failed": "Palautuspostilaatikkoa ei voitu lukea: {{error}}",
       "lastRead": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Viimeksi luettu: {{date}}.",
       "notReadYet": "Palautuneet sähköpostit luetaan palautuspostilaatikosta 15 minuutin välein. Sitä ei ole vielä luettu."
+    },
+    "sending": {
+      "count": "{{used}} sähköpostia lähetetty viimeisten {{hours}} tunnin aikana.",
+      "ofLimit": "{{used}}/{{limit}} sähköpostia lähetetty viimeisten {{hours}} tunnin aikana.",
+      "left": "Kampanjoille ja muistutuksille jää {{left}}; {{reserved}} on varattu tilauksille ja salasanoille.",
+      "held": "Kampanjat ja muistutukset odottavat, kunnes tilaa on.",
+      "settingsLink": "Aseta raja"
     }
   },
   "circles": {

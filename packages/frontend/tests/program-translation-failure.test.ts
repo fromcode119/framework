@@ -1,9 +1,8 @@
+import { ProgramTranslation, ProgramNativeReport } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
-import { ProgramNativeReport } from '@/lib/ssr/program/program-native-report';
 
 /**
  * A translation that fails (here: the translator exits non-zero, as it does when it passes its memory limit) is

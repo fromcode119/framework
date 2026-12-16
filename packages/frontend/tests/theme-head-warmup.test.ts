@@ -1,5 +1,5 @@
+import { ThemeHeadModel } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { ThemeHeadModel } from '@/lib/document/theme-head-model';
 
 describe('ThemeHeadModel warm-up script', () => {
   const model = (entry: string, chunks: string[] = []) => Object.assign(Object.create(ThemeHeadModel.prototype), {

@@ -1,7 +1,8 @@
+import { SiteVisibilityProxyGuard, StorefrontDocumentProxyRules } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { StorefrontDocumentProxy } from '@/lib/document/storefront-document-proxy';
-import { SiteVisibilityProxyGuard } from '@/lib/document/site-visibility-proxy-guard';
+import { FrontendProxyRoute } from '@/proxy-route';
 
 const request = (path: string, method = 'GET') => new NextRequest(`http://frontend.local${path}`, { method });
 
@@ -46,14 +47,14 @@ describe('StorefrontDocumentProxy', () => {
     expect((await StorefrontDocumentProxy.handle(request('/bg/technologies/react'))).headers.get('x-middleware-rewrite')).toBe('http://frontend.local/fc-document/bg/technologies/react');
   });
 
-  it('serves sign-in, registration, password, email confirmation and account pages as site documents', async () => {
-    for (const path of ['/login', '/account', '/account/orders', '/register', '/forgot-password', '/reset-password', '/verify-email']) {
+  it('serves sign-in, registration, password, email confirmation, account and emailed-link pages as site documents', async () => {
+    for (const path of ['/login', '/account', '/account/orders', '/register', '/forgot-password', '/reset-password', '/verify-email', '/verify-email-change', '/unsubscribe', '/files/share-token']) {
       expect((await StorefrontDocumentProxy.handle(request(path))).headers.get('x-middleware-rewrite'), path).toBe(`http://frontend.local/fc-document${path}`);
     }
   });
 
-  it('leaves the remaining Next pages, the document route, internals and files alone', async () => {
-    for (const path of ['/verify-email-change', '/unsubscribe', '/files/share-token', '/fc-document/x', '/internal/ssr-status', '/api/health', '/_next/static/a.js', '/logo.png', '/robots.txt']) {
+  it('leaves the document route, internals and files alone', async () => {
+    for (const path of ['/fc-document/x', '/internal/ssr-status', '/api/health', '/_next/static/a.js', '/logo.png', '/robots.txt']) {
       expect((await StorefrontDocumentProxy.handle(request(path))).headers.get('x-middleware-rewrite'), path).toBeNull();
     }
   });
@@ -67,5 +68,10 @@ describe('StorefrontDocumentProxy', () => {
     expect((await StorefrontDocumentProxy.handle(request('/product/1/%%GDPRPOLICYURL%%'))).status).toBe(400);
     expect((await StorefrontDocumentProxy.handle(request('/shop/%E0%A4%A'))).status).toBe(400);
     expect((await StorefrontDocumentProxy.handle(request('/shop/%D0%B0'))).status).not.toBe(400);
+  });
+
+  it('runs for exactly the paths every other host runs the rules for', () => {
+    // Next needs its matcher as a literal; the rules' copy is what the api asks. One must never drift from the other.
+    expect(FrontendProxyRoute.config.matcher[0]).toBe(StorefrontDocumentProxyRules.PROXIED_PATHS);
   });
 });

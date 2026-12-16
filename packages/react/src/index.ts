@@ -35,6 +35,9 @@ export { AccountSectionIcons } from '@react/account/account-section-icons';
 export { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 export { AccountShellPlaceholder } from '@react/account/account-shell-placeholder';
 export { AccountClass } from '@react/account/account-class';
+export { AccountTranslations } from '@react/account/account-translations';
+export { AccountSummaryStore } from '@react/account/account-summary-store';
+export { AccountSummaryLoader } from '@react/account/account-summary-loader';
 // The token-authenticated email-preferences surface. Exported because a THEME renders it: `/unsubscribe`
 // resolves a themed content page, and the theme's layout renders this panel for that page's slug — the same
 // way it renders AccountShell for `/account`. Without the export the theme cannot reach it and the route
@@ -43,8 +46,13 @@ export { TokenEmailPreferencesPanel } from '@react/account/token-email-preferenc
 export { TokenEmailPreferencesPanelImplementation } from '@react/account/token-email-preferences-panel-implementation.client';
 export { AuthShell } from '@react/auth/auth-shell';
 export { AuthShellImplementation } from '@react/auth/auth-shell-implementation';
+// The "Continue with …" buttons on their own, for a page that offers an account outside the sign-in form.
+export { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 export { AuthVerifyForm } from '@react/auth/auth-verify-form';
-// Evaluated for its registration: the framework's sign-in and account page designs (`auth.*`, `account.shell`).
+// The page a share link opens: the boundary, and the panel that registers itself as its implementation.
+export { FileShareShell } from '@react/files/file-share-shell.client';
+export { FileSharePanel } from '@react/files/file-share-panel.client';
+// Evaluated for its registration: the framework's own page designs (`auth.*`, `account.*`, `files.share`).
 export { FrameworkPageDesigns } from '@react/view/framework-page-designs';
 export { Override } from '@react/view/override.client';
 export { PluginMountErrorBoundary } from '@react/view/plugin-mount-error-boundary';

@@ -1,5 +1,5 @@
+import { RequestScope } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { RequestScope } from '@/lib/request-scope';
 
 describe('RequestScope', () => {
   it('runs a memoised fetch once per request, however many steps ask for it', async () => {

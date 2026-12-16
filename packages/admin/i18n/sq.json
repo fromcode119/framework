@@ -684,6 +684,7 @@
       "singleSite": "Sajti që shërben ky instalim",
       "sites": "Sajtet",
       "addSite": "Shto një sajt",
+      "notHere": "Kjo konsolë nuk ka faqe llogarie.",
       "profile": "Shiko profilin",
       "certificates": "Certifikatat",
       "systemSettings": "Cilësimet e sistemit",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Vendndodhja sipas IP-së",
       "geoLookupTitle": "Përcakto shtetin dhe qytetin e vizitorëve",
       "geoLookupDescription": "Mban në këtë server bazën falas të të dhënave të qyteteve të DB-IP dhe u lejon shtojcave të kthejnë një adresë në shtet, rajon dhe qytet (për shembull, për analitikë). Saktësia më e mirë është niveli i qytetit; nga një adresë nuk mund të merret diçka më e saktë. Çaktivizimi e heq bazën e të dhënave, kështu që në server nuk mbetet asnjë e dhënë vendndodhjeje.",
-      "geoDatabaseTitle": "Baza e të dhënave",
+      "geoDatabaseTitle": "Baza e të dhënave të qyteteve",
+      "geoNetworkTitle": "Baza e të dhënave të rrjeteve",
       "geoDatabaseNone": "Nuk është instaluar",
       "geoDatabaseInstalled": "Botimi {{edition}}, {{size}} MB, instaluar më {{installedAt}}",
       "geoLastChecked": "Kontrolluar së fundi më {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Joaktiv — për sa kohë ky sajt nuk ka ofrues të vetin të postës, mesazhet e tij refuzohen në vend që të dërgohen.",
       "platformMailFallback": "Posta rezervë e platformës",
       "usedOnlyWhileThisSite": "Përdoret vetëm për sa kohë ky sajt nuk ka ofrues poste të konfiguruar më sipër. Ofruesi i vetë sajtit ka gjithmonë përparësi.",
+      "platformSenderFrom": "Dërguesi përmes serverit të platformës",
+      "platformSenderFromHelp": "Çfarë shohin marrësit si dërgues të email-eve të kësaj faqeje: Emri <adresa> ose vetëm adresa. Bosh: dërguesi i platformës. Serveri i postës duhet të lejojë kutinë e platformës të dërgojë nga kjo adresë, përndryshe e refuzon mesazhin.",
+      "platformSenderFromLocked": "Caktohet nga platforma për këtë faqe. Bosh: dërguesi i platformës.",
+      "platformSenderFromPlaceholder": "Dyqan shembull <hello@example.com>",
       "platformSenderOnLocked": "Aktiv — vetëm një administrator i platformës mund ta ndryshojë, sepse përdor serverin e postës së vetë platformës.",
       "platformSenderOffLocked": "Joaktiv — vetëm një administrator i platformës mund ta ndryshojë, sepse përdor serverin e postës së vetë platformës.",
       "isRequired": "{{label}} është i detyrueshëm.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "sekreti u ruajt",
       "noProvidersYetHint": "Shtoni një ofrues për ta aktivizuar.",
       "fileReadFailed": "{{name}} nuk mund të lexohej.",
+      "settingsFileFilled": "{{fields}} u plotësuan nga {{name}}. Shtypni Ruaj për t'i mbajtur.",
+      "settingsFileMissing": "{{fields}} nuk u gjetën në {{name}}.",
       "fileTypes": "{{types}} · lexohet në shfletuesin tuaj; ruhet vetëm përmbajtja, e enkriptuar.",
       "fileSavedChooseToReplace": "Një skedar është ruajtur në mënyrë të sigurt. Zgjidhni një të ri vetëm për ta zëvendësuar.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Emri i dërguesit",
                   "placeholder": "Shfaqet pranë adresës; si parazgjedhje, emri i platformës"
+                },
+                "sendLimit": {
+                  "label": "Kufiri i dërgimit: email-e",
+                  "description": "Sa email-e lejon plani i ofruesit të dërgojë kjo llogari në atë periudhë. Bosh: pa kufi."
+                },
+                "sendLimitHours": {
+                  "label": "Kufiri i dërgimit: periudha në orë",
+                  "description": "Periudha për të cilën vlen kufiri, p.sh. 24 për kufi ditor. Vlen vetëm kur plotësohen të dyja fushat."
+                },
+                "sendReserved": {
+                  "label": "Kufiri i dërgimit: të ruajtura për email-e të rëndësishme",
+                  "description": "Sa nga këto email-e ruhen për porosi, fjalëkalime dhe hyrje. Fushatat dhe kujtesat ndalen para se t’i përdorin."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "ID-të e klientit të aplikacionit celular",
                   "description": "Një për rresht. Hyrja nga aplikacioni juaj iOS ose Android pranohet vetëm për ID-të e listuara këtu."
                 }
+              },
+              "settingsFile": {
+                "label": "Skedar nga Google (plotëson Client ID dhe Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Çelësi privat (.p8)",
-                  "description": "I gjithë përmbajtja e skedarit .p8 që Apple ju lejoi ta shkarkoni një herë për atë çelës."
+                  "description": "Skedari .p8 që Apple ju lejoi ta shkarkoni një herë për atë çelës."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Baza e të dhënave e zgjedhur gjatë konfigurimit mban vetëm një sajt, prandaj këtu nuk mund të shtohen sajte. Për të përdorur disa, konfiguroni një instalim në PostgreSQL dhe importoni atje arkivin e këtij sajti."
     },
     "signupWorkspace": "Regjistrimi",
-    "signupWorkspaceText": "Kushdo që regjistrohet në këtë faqe merr edhe hapësirën e vet të punës nga ky model, në <emri>.<domeni>, dhe bëhet administratori i saj. Lërini të dyja bosh dhe regjistrimi krijon vetëm një llogari.",
+    "signupWorkspaceText": "Kushdo që regjistrohet në këtë faqe merr edhe hapësirën e vet të punës nga ky model, në <emri>.<domeni>, dhe bëhet administratori i saj. Lërini të dyja bosh dhe regjistrimi krijon vetëm një llogari. Konsola për klientët e faqes ka gjithmonë pamjen e këtij modeli, cilado qoftë pamja e konsolës së vetë faqes.",
     "signupWorkspaceNone": "Pa hapësirë — regjistrimi krijon vetëm një llogari",
     "signupWorkspaceDomain": "Domeni për hapësirat, p.sh. example.com",
     "siteId": "ID e sajtit",
@@ -5172,7 +5195,8 @@
       "suppressed": "Nuk u dërgua: u çregjistrua",
       "failed": "Dështoi",
       "bounced": "U kthye mbrapsht",
-      "complained": "Shënuar si spam"
+      "complained": "Shënuar si spam",
+      "retrying": "Do të dërgohet përsëri"
     },
     "resend": {
       "button": "Dërgo përsëri",
@@ -5309,6 +5333,13 @@
       "failed": "Kutia postare e të kthyerave nuk mund të lexohej: {{error}}",
       "lastRead": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Leximi i fundit: {{date}}.",
       "notReadYet": "Emailet e kthyera lexohen nga kutia postare e të kthyerave çdo 15 minuta. Ende nuk është lexuar."
+    },
+    "sending": {
+      "count": "{{used}} email-e të dërguara në {{hours}} orët e fundit.",
+      "ofLimit": "{{used}} nga {{limit}} email-e të dërguara në {{hours}} orët e fundit.",
+      "left": "Mbeten {{left}} për fushata dhe kujtesa; {{reserved}} ruhen për porosi dhe fjalëkalime.",
+      "held": "Fushatat dhe kujtesat presin derisa të ketë vend.",
+      "settingsLink": "Cakto kufirin"
     }
   },
   "circles": {

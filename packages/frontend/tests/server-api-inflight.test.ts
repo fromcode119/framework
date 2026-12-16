@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ServerApiInflight } from '@/lib/server-api/server-api-inflight';
+import { ServerApiInflight } from '@fromcode119/document-plan';
 
 describe('ServerApiInflight', () => {
   it('counts the api calls open right now and how old the oldest is', async () => {

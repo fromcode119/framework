@@ -29,6 +29,7 @@
     "@fromcode119/auth": "*",
     "@fromcode119/core": "*",
     "@fromcode119/database": "*",
+    "@fromcode119/document-plan": "*",
     "@fromcode119/extension-builder": "*",
     "@fromcode119/frontend": "*",
     "@fromcode119/mcp-server": "*",

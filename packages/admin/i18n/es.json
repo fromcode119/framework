@@ -684,6 +684,7 @@
       "singleSite": "El sitio que sirve esta implementación",
       "sites": "Sitios",
       "addSite": "Añadir un sitio",
+      "notHere": "Esta consola no tiene página de cuenta.",
       "profile": "Ver perfil",
       "certificates": "Certificados",
       "systemSettings": "Ajustes del sistema",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Ubicación por IP",
       "geoLookupTitle": "Obtener el país y la ciudad de los visitantes",
       "geoLookupDescription": "Mantiene en este servidor la base de datos gratuita de ciudades de DB-IP y permite que los plugins conviertan una dirección en país, región y ciudad (por ejemplo, para analíticas). Como máximo, precisión de ciudad; una dirección no permite más detalle. Al desactivarlo se elimina la base de datos, de modo que no quedan datos de ubicación en el servidor.",
-      "geoDatabaseTitle": "Base de datos",
+      "geoDatabaseTitle": "Base de datos de ciudades",
+      "geoNetworkTitle": "Base de datos de redes",
       "geoDatabaseNone": "No instalada",
       "geoDatabaseInstalled": "Edición {{edition}}, {{size}} MB, instalada el {{installedAt}}",
       "geoLastChecked": "Última comprobación: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Desactivado: mientras este sitio no tenga proveedor de correo propio, sus mensajes se rechazarán en lugar de enviarse.",
       "platformMailFallback": "Correo de respaldo de la plataforma",
       "usedOnlyWhileThisSite": "Solo se usa mientras este sitio no tenga un proveedor de correo configurado arriba. Un proveedor propio siempre tiene prioridad.",
+      "platformSenderFrom": "Remitente en el servidor de la plataforma",
+      "platformSenderFromHelp": "Lo que los destinatarios ven como remitente de los correos de este sitio: Nombre <dirección> o solo la dirección. Vacío: el remitente de la plataforma. El servidor de correo debe permitir que el buzón de la plataforma envíe desde esta dirección; si no, rechaza el mensaje.",
+      "platformSenderFromLocked": "Lo fija la plataforma para este sitio. Vacío: el remitente de la plataforma.",
+      "platformSenderFromPlaceholder": "Tienda de ejemplo <hello@example.com>",
       "platformSenderOnLocked": "Activado: solo un administrador de la plataforma puede cambiarlo, porque usa el servidor de correo de la propia plataforma.",
       "platformSenderOffLocked": "Desactivado: solo un administrador de la plataforma puede cambiarlo, porque usa el servidor de correo de la propia plataforma.",
       "isRequired": "{{label}} es obligatorio.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "secreto guardado",
       "noProvidersYetHint": "Añada un proveedor para activar esta función.",
       "fileReadFailed": "No se pudo leer {{name}}.",
+      "settingsFileFilled": "{{fields}} rellenados desde {{name}}. Pulsa Guardar para conservarlos.",
+      "settingsFileMissing": "No se encontró {{fields}} en {{name}}.",
       "fileTypes": "{{types}} · se lee en su navegador; solo se guarda su contenido, cifrado.",
       "fileSavedChooseToReplace": "Hay un archivo guardado de forma segura. Elija uno nuevo solo si quiere reemplazarlo.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Nombre del remitente",
                   "placeholder": "Se muestra junto a la dirección; por defecto, el nombre de la plataforma"
+                },
+                "sendLimit": {
+                  "label": "Límite de envío: correos",
+                  "description": "Cuántos correos permite enviar a esta cuenta el plan del proveedor en ese periodo. Vacío: sin límite."
+                },
+                "sendLimitHours": {
+                  "label": "Límite de envío: periodo en horas",
+                  "description": "El periodo al que se aplica el límite, p. ej. 24 para un límite diario. Solo se aplica si ambos campos están rellenos."
+                },
+                "sendReserved": {
+                  "label": "Límite de envío: reservados para correos importantes",
+                  "description": "Cuántos de esos correos se reservan para pedidos, contraseñas e inicio de sesión. Las campañas y los recordatorios se detienen antes de usarlos."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "ID de cliente de apps móviles",
                   "description": "Uno por línea. Solo se acepta el inicio de sesión desde su app de iOS o Android para los ID indicados aquí."
                 }
+              },
+              "settingsFile": {
+                "label": "Archivo de Google (rellena Client ID y Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Clave privada (.p8)",
-                  "description": "Todo el contenido del archivo .p8 que Apple le permitió descargar una sola vez para esa clave."
+                  "description": "El archivo .p8 que Apple te permitió descargar una sola vez para esa clave."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Su base de datos, elegida en la configuración, admite un único sitio, así que aquí no se pueden añadir sitios. Para tener varios, configure una instalación en PostgreSQL e importe allí el archivo de este sitio."
     },
     "signupWorkspace": "Registro",
-    "signupWorkspaceText": "Quien se registre en este sitio recibe también su propio espacio de trabajo a partir de esta plantilla, en <nombre>.<dominio>, y pasa a administrarlo. Deje ambos vacíos y el registro solo crea una cuenta.",
+    "signupWorkspaceText": "Quien se registre en este sitio recibe también su propio espacio de trabajo a partir de esta plantilla, en <nombre>.<dominio>, y pasa a administrarlo. Deje ambos vacíos y el registro solo crea una cuenta. La consola para los clientes del sitio siempre lleva el aspecto de esta plantilla, sea cual sea el de la consola del propio sitio.",
     "signupWorkspaceNone": "Sin espacio — el registro solo crea una cuenta",
     "signupWorkspaceDomain": "Dominio de los espacios, p. ej. example.com",
     "siteId": "ID del sitio",
@@ -5172,7 +5195,8 @@
       "suppressed": "No enviado: se dio de baja",
       "failed": "Falló",
       "bounced": "Rebotado",
-      "complained": "Marcado como spam"
+      "complained": "Marcado como spam",
+      "retrying": "Se enviará de nuevo"
     },
     "resend": {
       "button": "Enviar de nuevo",
@@ -5309,6 +5333,13 @@
       "failed": "No se pudo leer el buzón de rebotes: {{error}}",
       "lastRead": "Los correos devueltos se leen del buzón de rebotes cada 15 minutos. Última lectura: {{date}}.",
       "notReadYet": "Los correos devueltos se leen del buzón de rebotes cada 15 minutos. Aún no se ha leído."
+    },
+    "sending": {
+      "count": "{{used}} correos enviados en las últimas {{hours}} horas.",
+      "ofLimit": "{{used}} de {{limit}} correos enviados en las últimas {{hours}} horas.",
+      "left": "Quedan {{left}} para campañas y recordatorios; {{reserved}} se reservan para pedidos y contraseñas.",
+      "held": "Las campañas y los recordatorios esperan hasta que haya espacio.",
+      "settingsLink": "Definir el límite"
     }
   },
   "circles": {

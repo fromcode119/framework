@@ -1,0 +1,106 @@
+POST /logic/document
+{
+  "args": [
+    {
+      "plan": {
+        "locale": "en",
+        "status": 200,
+        "content": null,
+        "layoutName": "page.default",
+        "pageKind": "page",
+        "notFoundPath": "/",
+        "apiUrl": "",
+        "page": {
+          "title": "Warm",
+          "description": "A page **drawn** once, [before](/) any site's."
+        },
+        "site": {
+          "other": {},
+          "openGraph": {
+            "type": "website"
+          },
+          "twitter": {
+            "card": "summary_large_image"
+          },
+          "icons": {
+            "icon": "/favicon.ico",
+            "shortcut": "/favicon.ico",
+            "apple": "/apple-touch-icon.png"
+          }
+        },
+        "schema": [
+          "{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Warm\"}"
+        ],
+        "theme": {
+          "slug": "warm",
+          "apiUrl": "",
+          "cssVariables": ":root {\n  --theme-primary-color: #000;\n  --theme-body-font: system-ui;\n}\n",
+          "inlinedCss": ".warm{font-family:system-ui,sans-serif;color:#000}",
+          "fallbackCssHrefs": [],
+          "headLinks": [
+            {
+              "rel": "preload",
+              "href": "/warm.woff2",
+              "as": "font",
+              "type": "font/woff2",
+              "crossOrigin": "anonymous",
+              "media": "",
+              "precedence": "",
+              "fetchPriority": ""
+            }
+          ],
+          "inlinedBootScript": "void 0",
+          "externalStylesheets": [],
+          "versionedEntryUrl": "/warm.js",
+          "modulePreloadUrls": [],
+          "prefetchData": {},
+          "lcpPreload": null
+        },
+        "headInjections": [],
+        "bodyStartInjections": [],
+        "frontend": {},
+        "translations": {},
+        "pageDocPrefetch": {},
+        "preview": false,
+        "contentPreview": false,
+        "nonProduction": false,
+        "protectContacts": true,
+        "runtimeScriptPath": "/runtime.js",
+        "layoutInlineCss": "html,body{margin:0}",
+        "inlineScripts": {
+          "colorScheme": "void 0",
+          "session": "void 0",
+          "earlyInteraction": "void 0",
+          "runtimeBoot": "void 0"
+        },
+        "bannerCss": ""
+      },
+      "markup": {
+        "bodyHtml": "<div class=\"warm\"><!-- warm --><header><a href=\"/\" type=\"text/html\">Home</a></header><main><h1>Warm &amp; ready</h1><p>Write to warm@example.com or call +1 555 010 0100, <a href=\"mailto:warm@example.com\">mail</a> <a href=\"tel:+15550100100\">call</a>.</p><img src=\"/warm.png\" alt=\"\"><style>.warm p{margin:0}</style><script type=\"application/json\">{}</script></main></div>",
+        "styleGroups": [
+          {
+            "emotionKey": "css",
+            "names": [
+              "warm1"
+            ],
+            "css": ".css-warm1{color:#000}"
+          }
+        ],
+        "imagePreloads": [
+          "<link rel=\"preload\" as=\"image\" href=\"/warm.png\"/>"
+        ],
+        "pluginStyles": [
+          {
+            "key": "warm",
+            "css": ".warm-plugin{color:#000}"
+          }
+        ],
+        "rendersContentSlot": true,
+        "usedPlugins": [],
+        "translationPaths": []
+      }
+    }
+  ],
+  "now": 1797164442926,
+  "shared": []
+}

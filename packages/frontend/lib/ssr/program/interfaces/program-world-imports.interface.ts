@@ -1,4 +1,4 @@
-import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
+import { IPluginProvisions } from '@fromcode119/document-plan';
 
 /**
  * The theme's and the active plugins' server bundles of one generation, as the native renderer's program

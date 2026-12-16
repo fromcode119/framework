@@ -684,6 +684,7 @@
       "singleSite": "Nettstedet denne installasjonen betjener",
       "sites": "Nettsteder",
       "addSite": "Legg til et nettsted",
+      "notHere": "Denne konsollen har ingen kontoside.",
       "profile": "Vis profil",
       "certificates": "Sertifikater",
       "systemSettings": "Systeminnstillinger",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-plassering",
       "geoLookupTitle": "Slå opp land og by for besøkende",
       "geoLookupDescription": "Lagrer DB-IPs gratis bydatabase på denne serveren og lar utvidelser gjøre om en adresse til land, region og by (for eksempel for analyse). Presisjonen er i beste fall på bynivå; noe mer nøyaktig er ikke mulig ut fra en adresse. Av fjerner databasen, slik at ingen plasseringsdata blir liggende på serveren.",
-      "geoDatabaseTitle": "Database",
+      "geoDatabaseTitle": "Bydatabase",
+      "geoNetworkTitle": "Nettverksdatabase",
       "geoDatabaseNone": "Ikke installert",
       "geoDatabaseInstalled": "Utgave {{edition}}, {{size}} MB, installert {{installedAt}}",
       "geoLastChecked": "Sist sjekket {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Av – så lenge dette nettstedet ikke har en egen e-postleverandør, avvises meldingene i stedet for å sendes.",
       "platformMailFallback": "Reserveløsning for plattformens e-post",
       "usedOnlyWhileThisSite": "Brukes bare så lenge dette nettstedet ikke har en e-postleverandør konfigurert ovenfor. En egen leverandør har alltid forrang.",
+      "platformSenderFrom": "Avsender via plattformens server",
+      "platformSenderFromHelp": "Det mottakerne ser som avsender av e-postene fra dette nettstedet: Navn <adresse> eller bare adressen. Tom: plattformens avsender. E-postserveren må tillate plattformens postkasse å sende fra denne adressen, ellers avviser den meldingen.",
+      "platformSenderFromLocked": "Settes av plattformen for dette nettstedet. Tom: plattformens avsender.",
+      "platformSenderFromPlaceholder": "Eksempelbutikk <hello@example.com>",
       "platformSenderOnLocked": "På – bare en plattformadministrator kan endre dette, fordi det bruker plattformens egen e-postserver.",
       "platformSenderOffLocked": "Av – bare en plattformadministrator kan endre dette, fordi det bruker plattformens egen e-postserver.",
       "isRequired": "{{label}} er påkrevd.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "hemmelighet lagret",
       "noProvidersYetHint": "Legg til en leverandør for å slå dette på.",
       "fileReadFailed": "Kunne ikke lese {{name}}.",
+      "settingsFileFilled": "{{fields}} fylt ut fra {{name}}. Trykk Lagre for å beholde dem.",
+      "settingsFileMissing": "Fant ikke {{fields}} i {{name}}.",
       "fileTypes": "{{types}} · leses i nettleseren; bare innholdet lagres, kryptert.",
       "fileSavedChooseToReplace": "En fil er lagret sikkert. Velg en ny bare hvis du vil erstatte den.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Avsendernavn",
                   "placeholder": "Vises ved siden av adressen; standard er plattformens navn"
+                },
+                "sendLimit": {
+                  "label": "Sendegrense: e-poster",
+                  "description": "Hvor mange e-poster leverandørens abonnement lar denne kontoen sende i perioden. Tomt: ingen grense."
+                },
+                "sendLimitHours": {
+                  "label": "Sendegrense: periode i timer",
+                  "description": "Perioden grensen gjelder for, f.eks. 24 for en daglig grense. Grensen gjelder bare når begge feltene er fylt ut."
+                },
+                "sendReserved": {
+                  "label": "Sendegrense: reservert for viktige e-poster",
+                  "description": "Hvor mange av disse e-postene som er reservert for bestillinger, passord og innlogging. Kampanjer og påminnelser stopper før de bruker dem."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Klient-ID-er for mobilapper",
                   "description": "Én per linje. Pålogging fra iOS- eller Android-appen godtas bare for ID-ene som er oppført her."
                 }
+              },
+              "settingsFile": {
+                "label": "Fil fra Google (fyller ut Client ID og Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privat nøkkel (.p8)",
-                  "description": "Hele innholdet i .p8-filen som Apple lot deg laste ned én gang for den nøkkelen."
+                  "description": ".p8-filen Apple lot deg laste ned én gang for denne nøkkelen."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Databasen som ble valgt under oppsettet, rommer ett enkelt nettsted, så nettsteder kan ikke legges til her. For å kjøre flere, sett opp en installasjon på PostgreSQL og importer dette nettstedets arkiv der."
     },
     "signupWorkspace": "Registrering",
-    "signupWorkspaceText": "Alle som registrerer seg på dette nettstedet får også sitt eget arbeidsområde fra denne malen på <navn>.<domene> og blir administrator for det. La begge stå tomme, så oppretter registreringen bare en konto.",
+    "signupWorkspaceText": "Alle som registrerer seg på dette nettstedet får også sitt eget arbeidsområde fra denne malen på <navn>.<domene> og blir administrator for det. La begge stå tomme, så oppretter registreringen bare en konto. Konsollen for nettstedets kunder har alltid utseendet til denne malen, uansett hvordan nettstedets egen konsoll ser ut.",
     "signupWorkspaceNone": "Ingen arbeidsområde — registreringen oppretter bare en konto",
     "signupWorkspaceDomain": "Domene for arbeidsområdene, f.eks. example.com",
     "siteId": "Nettsted-ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Ikke sendt: avmeldt",
       "failed": "Mislyktes",
       "bounced": "Returnert",
-      "complained": "Markert som søppelpost"
+      "complained": "Markert som søppelpost",
+      "retrying": "Sendes på nytt"
     },
     "resend": {
       "button": "Send på nytt",
@@ -5309,6 +5333,13 @@
       "failed": "Postboksen for returpost kunne ikke leses: {{error}}",
       "lastRead": "Returnerte e-poster leses fra postboksen for returpost hvert 15. minutt. Sist lest: {{date}}.",
       "notReadYet": "Returnerte e-poster leses fra postboksen for returpost hvert 15. minutt. Den er ikke lest ennå."
+    },
+    "sending": {
+      "count": "{{used}} e-poster sendt de siste {{hours}} timene.",
+      "ofLimit": "{{used}} av {{limit}} e-poster sendt de siste {{hours}} timene.",
+      "left": "{{left}} igjen til kampanjer og påminnelser; {{reserved}} er holdt av til bestillinger og passord.",
+      "held": "Kampanjer og påminnelser venter til det er plass.",
+      "settingsLink": "Angi grensen"
     }
   },
   "circles": {

@@ -16,6 +16,7 @@
     { "path": "../email" },
     { "path": "../mcp-server" },
     { "path": "../extension-builder" },
-    { "path": "../sources" }
+    { "path": "../sources" },
+    { "path": "../document-plan" }
   ]
 }

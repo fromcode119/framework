@@ -1,3 +1,4 @@
+import { PluginSettingsSubmission } from '@/components/plugins/plugin-settings-submission';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { ChangeEvent, FormEvent } from 'react';
 import { bound } from '@fromcode119/react-class-components';
@@ -72,7 +73,7 @@ export abstract class PluginSettingsFormActions extends PluginSettingsFormState 
     this.status = null;
 
     try {
-      await AdminApi.put(this.settingsEndpoint, this.settings);
+      await AdminApi.put(this.settingsEndpoint, PluginSettingsSubmission.of(this.settings, this.savedSecretFields));
       this.markClean();
       this.status = { type: NotificationType.SUCCESS, message: AdminI18n.t('plugins.list.settingsSavedSuccessfully') };
       this.triggerRefresh();

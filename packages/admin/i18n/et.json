@@ -684,6 +684,7 @@
       "singleSite": "Sait, mida see juurutus teenindab",
       "sites": "Saidid",
       "addSite": "Lisa sait",
+      "notHere": "Sellel konsoolil pole kontolehte.",
       "profile": "Vaata profiili",
       "certificates": "Sertifikaadid",
       "systemSettings": "Süsteemi seaded",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-asukoht",
       "geoLookupTitle": "Tuvasta külastajate riik ja linn",
       "geoLookupDescription": "Hoiab DB-IP tasuta linnade andmebaasi selles serveris ja võimaldab pluginatel (näiteks analüütikal) leida aadressi järgi riigi, piirkonna ja linna. Täpsus on parimal juhul linna tasemel; aadressi põhjal täpsemalt ei saa. Väljalülitamisel andmebaas eemaldatakse ja serverisse ei jää asukohaandmeid.",
-      "geoDatabaseTitle": "Andmebaas",
+      "geoDatabaseTitle": "Linnade andmebaas",
+      "geoNetworkTitle": "Võrkude andmebaas",
       "geoDatabaseNone": "Pole paigaldatud",
       "geoDatabaseInstalled": "Väljaanne {{edition}}, {{size}} MB, paigaldatud {{installedAt}}",
       "geoLastChecked": "Viimati kontrollitud {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Väljas — kuni sellel saidil pole oma meiliteenust, lükatakse selle kirjad saatmise asemel tagasi.",
       "platformMailFallback": "Platvormi varumeil",
       "usedOnlyWhileThisSite": "Kasutatakse ainult siis, kui sellel saidil pole ülal meiliteenust seadistatud. Saidi oma teenus on alati eelistatud.",
+      "platformSenderFrom": "Saatja platvormi serveri kaudu",
+      "platformSenderFromHelp": "Mida saajad näevad selle saidi kirjade saatjana: Nimi <aadress> või ainult aadress. Tühi: platvormi saatja. Meiliserver peab lubama platvormi postkastil sellelt aadressilt saata, muidu lükkab see kirja tagasi.",
+      "platformSenderFromLocked": "Määrab platvorm selle saidi jaoks. Tühi: platvormi saatja.",
+      "platformSenderFromPlaceholder": "Näidispood <hello@example.com>",
       "platformSenderOnLocked": "Sees — seda saab muuta ainult platvormi administraator, kuna see kasutab platvormi enda meiliserverit.",
       "platformSenderOffLocked": "Väljas — seda saab muuta ainult platvormi administraator, kuna see kasutab platvormi enda meiliserverit.",
       "isRequired": "{{label}} on kohustuslik.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "saladus salvestatud",
       "noProvidersYetHint": "Selle sisselülitamiseks lisage teenusepakkuja.",
       "fileReadFailed": "Faili {{name}} ei õnnestunud lugeda.",
+      "settingsFileFilled": "{{fields}} täideti failist {{name}}. Säilitamiseks vajutage Salvesta.",
+      "settingsFileMissing": "Failist {{name}} ei leitud: {{fields}}.",
       "fileTypes": "{{types}} · loetakse teie brauseris; salvestatakse ainult sisu, krüpteeritult.",
       "fileSavedChooseToReplace": "Fail on turvaliselt salvestatud. Valige uus ainult selle asendamiseks.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Saatja nimi",
                   "placeholder": "Kuvatakse aadressi kõrval; vaikimisi platvormi nimi"
+                },
+                "sendLimit": {
+                  "label": "Saatmispiirang: e-kirjad",
+                  "description": "Mitu e-kirja lubab teenusepakkuja pakett sellel kontol perioodi jooksul saata. Tühi: piirangut ei ole."
+                },
+                "sendLimitHours": {
+                  "label": "Saatmispiirang: periood tundides",
+                  "description": "Periood, mille kohta piirang kehtib, nt 24 päevase piirangu puhul. Piirang kehtib ainult siis, kui mõlemad väljad on täidetud."
+                },
+                "sendReserved": {
+                  "label": "Saatmispiirang: reserveeritud olulistele kirjadele",
+                  "description": "Mitu neist kirjadest on reserveeritud tellimustele, paroolidele ja sisselogimisele. Kampaaniad ja meeldetuletused peatuvad enne nende kasutamist."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobiilirakenduse kliendi ID-d",
                   "description": "Üks rea kohta. Sisselogimine teie iOS- või Android-rakendusest on lubatud ainult siin loetletud ID-dega."
                 }
+              },
+              "settingsFile": {
+                "label": "Google'i fail (täidab Client ID ja Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privaatvõti (.p8)",
-                  "description": "Kogu .p8-faili sisu, mille Apple lasi teil selle võtme jaoks ühe korra alla laadida."
+                  "description": ".p8-fail, mille Apple lubas teil selle võtme jaoks ühe korra alla laadida."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Seadistamisel valitud andmebaas hoiab ainult ühte saiti, seega siia ei saa saite lisada. Mitme saidi kasutamiseks seadistage PostgreSQL-il põhinev paigaldus ja importige sinna selle saidi arhiiv."
     },
     "signupWorkspace": "Registreerumine",
-    "signupWorkspaceText": "Igaüks, kes sellel saidil registreerub, saab ka oma tööruumi sellest mallist aadressil <nimi>.<domeen> ja temast saab selle administraator. Jätke mõlemad tühjaks ja registreerumine loob ainult konto.",
+    "signupWorkspaceText": "Igaüks, kes sellel saidil registreerub, saab ka oma tööruumi sellest mallist aadressil <nimi>.<domeen> ja temast saab selle administraator. Jätke mõlemad tühjaks ja registreerumine loob ainult konto. Saidi klientide konsool on alati selle malli välimusega, olenemata saidi enda konsooli välimusest.",
     "signupWorkspaceNone": "Tööruumita — registreerumine loob ainult konto",
     "signupWorkspaceDomain": "Tööruumide domeen, nt example.com",
     "siteId": "Saidi ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Saatmata: loobunud",
       "failed": "Ebaõnnestus",
       "bounced": "Tagasi põrganud",
-      "complained": "Märgitud rämpspostiks"
+      "complained": "Märgitud rämpspostiks",
+      "retrying": "Saadetakse uuesti"
     },
     "resend": {
       "button": "Saada uuesti",
@@ -5309,6 +5333,13 @@
       "failed": "Tagasipõrkepostkasti ei õnnestunud lugeda: {{error}}",
       "lastRead": "Tagasipõrganud e-kirju loetakse tagasipõrkepostkastist iga 15 minuti järel. Viimati loetud: {{date}}.",
       "notReadYet": "Tagasipõrganud e-kirju loetakse tagasipõrkepostkastist iga 15 minuti järel. Seda pole veel loetud."
+    },
+    "sending": {
+      "count": "Viimase {{hours}} tunni jooksul saadetud e-kirju: {{used}}.",
+      "ofLimit": "Viimase {{hours}} tunni jooksul saadetud {{used}} e-kirja {{limit}}-st.",
+      "left": "Kampaaniatele ja meeldetuletustele jääb {{left}}; {{reserved}} on hoitud tellimuste ja paroolide jaoks.",
+      "held": "Kampaaniad ja meeldetuletused ootavad, kuni ruumi tekib.",
+      "settingsLink": "Määra piirang"
     }
   },
   "circles": {

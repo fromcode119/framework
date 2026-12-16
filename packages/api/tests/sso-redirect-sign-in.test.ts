@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CookieConstants, SystemConstants } from '@fromcode119/core';
+import { CookieConstants, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
 import { AuthControllerSsoOauth } from '@api/controllers/auth/auth-controller-sso-oauth';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
 import { SsoOauthClientFactory } from '@api/controllers/auth/sso/sso-oauth-client-factory';
 import { SsoOauthState } from '@api/controllers/auth/sso/sso-oauth-state';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
 
 /**
  * Social sign-in: the redirect round trip and the one account rule every SSO login shares.
@@ -321,5 +322,97 @@ describe('SsoOauthState.localPath', () => {
     ['', ''],
   ])('%s → %s', (input, expected) => {
     expect(SsoOauthState.localPath(input)).toBe(expected);
+  });
+});
+
+describe('a provider that returns to the api host', () => {
+  const apiHost = () => vi.spyOn(SiteBaseUrl, 'apiHostUrl')
+    .mockImplementation(async (_tenant: string, path = '') => (path ? `https://api.shop.example${path.replace(/^\/api/, '')}` : 'https://api.shop.example'));
+
+  it('is told the api address when its settings ask for it', async () => {
+    const { instance } = controller();
+    apiHost();
+    const client = { ...fakeClient(new SsoIdentity('x@example.com', true)), returnsOnApiHost: true };
+    vi.spyOn(SsoOauthClientFactory.prototype, 'forProvider').mockResolvedValue(client as any);
+    const res = response();
+    await instance.ssoStart(request() as any, res as any);
+    expect((client.authorizationUrl.mock.calls[0] as any[])[0]).toBe('https://api.shop.example/auth/sso/google/callback');
+    expect(res.cookie.mock.calls[0][2]).toMatchObject({ path: '/api/auth/sso/google/callback' });
+  });
+
+  it('is passed on from the api host to the website with the same answer, method kept', async () => {
+    const { instance } = controller();
+    apiHost();
+    const res = response();
+    const arrived = { ...request(), headers: { host: 'api.shop.example' }, get: () => 'api.shop.example', originalUrl: '/api/auth/sso/google/callback?code=c&state=s' };
+    await instance.ssoCallback(arrived as any, res as any);
+    expect(res.redirect).toHaveBeenCalledWith(307, 'https://shop.example/api/auth/sso/google/callback?code=c&state=s');
+    expect(res.clearCookie).not.toHaveBeenCalled();
+  });
+
+  it('is handled in place once it is on the website', async () => {
+    const { instance } = controller();
+    apiHost();
+    const res = response();
+    await instance.ssoCallback(request({ code: 'c', state: 's' }) as any, res as any);
+    expect(res.redirect.mock.calls[0][0]).toBe(302);
+  });
+});
+
+describe('a provider sign-up on a site whose sign-up makes a workspace', () => {
+  const owed = (enabled = true) => {
+    const store = { get: vi.fn(), put: vi.fn(async () => undefined), remove: vi.fn(), swap: vi.fn() };
+    const real = new PendingSignupWorkspace({ offerFor: vi.fn(async () => ({ enabled })) } as any, store as any, { hooks: { emit: vi.fn() }, writeLog: vi.fn() } as any);
+    return Object.assign(real, { remember: vi.spyOn(real, 'remember'), settle: vi.fn(async () => null) });
+  };
+
+  it('start seals the business name with the rest of the state, so it cannot be changed on the way back', async () => {
+    const { instance } = controller();
+    vi.spyOn(SsoOauthClientFactory.prototype, 'forProvider').mockResolvedValue(fakeClient(new SsoIdentity('x@example.com', true)) as any);
+    const res = response();
+    await instance.ssoStart(request({ workspaceName: '  Studio Mila  ' }) as any, res as any);
+    const parsed = SsoOauthState.parse(res.cookie.mock.calls[0][1]);
+    expect(parsed?.state.workspaceName).toBe('Studio Mila');
+    const edited = new SsoOauthState(parsed!.state.state, parsed!.state.verifier, parsed!.state.returnTo, parsed!.state.errorTo, parsed!.state.redirectUri, 'Someone else');
+    expect(edited.scope('google', null)).not.toBe(parsed!.state.scope('google', null));
+  });
+
+  it('a new account owes the workspace under the name typed at sign-up', async () => {
+    const { self } = controller();
+    const pending = owed();
+    self.pendingWorkspaces = pending;
+    const outcome = await self.resolveSsoAccount(request(), new SsoIdentity('new@example.com', true, 'Ana'), 'google', 'Studio Mila');
+    expect(pending.remember).toHaveBeenCalledWith(outcome.id, expect.anything(), 'Studio Mila');
+  });
+
+  it('an existing account signing in with the provider is never given a second workspace', async () => {
+    const { self } = controller(new DatabaseStub([{ id: 7, email: 'owner@example.com' }]));
+    vi.spyOn(self, 'belongsToStorefrontSite').mockResolvedValue(true);
+    vi.spyOn(self, 'joinStorefrontSite').mockResolvedValue(undefined);
+    const pending = owed();
+    self.pendingWorkspaces = pending;
+    await self.resolveSsoAccount(request(), new SsoIdentity('owner@example.com', true), 'google', 'Studio Mila');
+    expect(pending.remember).not.toHaveBeenCalled();
+  });
+
+  it('a site that sells no workspace owes none', async () => {
+    const { self } = controller();
+    const pending = owed(false);
+    self.pendingWorkspaces = pending;
+    await self.resolveSsoAccount(request(), new SsoIdentity('new@example.com', true), 'google', 'Studio Mila');
+    expect(pending.remember).not.toHaveBeenCalled();
+  });
+
+  it('the owed workspace is created before the session, as a password sign-in creates it', async () => {
+    const { self } = controller();
+    const order: string[] = [];
+    const pending = owed();
+    pending.settle.mockImplementation(async () => { order.push('settle'); return null; });
+    self.pendingWorkspaces = pending;
+    vi.spyOn(self, 'issueLoginSession').mockImplementation(async () => { order.push('session'); return { token: 't', user: { id: 99 } }; });
+    vi.spyOn(self, 'clearLoginThrottleState').mockResolvedValue(undefined);
+    await self.completeSsoSignIn(request(), response(), { id: 99, email: 'new@example.com' }, 'google');
+    expect(pending.settle).toHaveBeenCalledWith('99', 'new@example.com', expect.anything());
+    expect(order).toEqual(['settle', 'session']);
   });
 });

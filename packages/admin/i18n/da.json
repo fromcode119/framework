@@ -684,6 +684,7 @@
       "singleSite": "Det websted, denne installation betjener",
       "sites": "Websteder",
       "addSite": "Tilføj et websted",
+      "notHere": "Denne konsol har ingen kontoside.",
       "profile": "Vis profil",
       "certificates": "Certifikater",
       "systemSettings": "Systemindstillinger",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-placering",
       "geoLookupTitle": "Slå besøgendes land og by op",
       "geoLookupDescription": "Gemmer DB-IP's gratis bydatabase på denne server og lader plugins omsætte en adresse til land, region og by (f.eks. til statistik). Højst præcision på byniveau; mere præcist kan en adresse ikke give. Slået fra fjernes databasen, så ingen placeringsdata bliver på serveren.",
-      "geoDatabaseTitle": "Database",
+      "geoDatabaseTitle": "Bydatabase",
+      "geoNetworkTitle": "Netværksdatabase",
       "geoDatabaseNone": "Ikke installeret",
       "geoDatabaseInstalled": "Udgave {{edition}}, {{size}} MB, installeret {{installedAt}}",
       "geoLastChecked": "Sidst tjekket {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Fra — så længe webstedet ikke har sin egen mailudbyder, afvises dets beskeder i stedet for at blive sendt.",
       "platformMailFallback": "Platformmail som reserve",
       "usedOnlyWhileThisSite": "Bruges kun, så længe der ikke er konfigureret en mailudbyder for webstedet ovenfor. En egen udbyder har altid forrang.",
+      "platformSenderFrom": "Afsender via platformens server",
+      "platformSenderFromHelp": "Det modtagerne ser som afsender af denne sides e-mails: Navn <adresse> eller kun adressen. Tom: platformens afsender. Mailserveren skal tillade platformens postkasse at sende fra denne adresse, ellers afviser den beskeden.",
+      "platformSenderFromLocked": "Angives af platformen for denne side. Tom: platformens afsender.",
+      "platformSenderFromPlaceholder": "Eksempelbutik <hello@example.com>",
       "platformSenderOnLocked": "Til — kun en platformadministrator kan ændre dette, fordi det bruger platformens egen mailserver.",
       "platformSenderOffLocked": "Fra — kun en platformadministrator kan ændre dette, fordi det bruger platformens egen mailserver.",
       "isRequired": "{{label}} er påkrævet.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "hemmelighed gemt",
       "noProvidersYetHint": "Tilføj en udbyder for at slå dette til.",
       "fileReadFailed": "{{name}} kunne ikke læses.",
+      "settingsFileFilled": "{{fields}} udfyldt fra {{name}}. Tryk på Gem for at beholde dem.",
+      "settingsFileMissing": "{{fields}} blev ikke fundet i {{name}}.",
       "fileTypes": "{{types}} · læses i din browser; kun indholdet gemmes, krypteret.",
       "fileSavedChooseToReplace": "En fil er gemt sikkert. Vælg kun en ny, hvis den skal erstattes.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Afsendernavn",
                   "placeholder": "Vises ved siden af adressen; som standard platformens navn"
+                },
+                "sendLimit": {
+                  "label": "Afsendelsesgrænse: e-mails",
+                  "description": "Hvor mange e-mails udbyderens abonnement lader denne konto sende i perioden. Tomt: ingen grænse."
+                },
+                "sendLimitHours": {
+                  "label": "Afsendelsesgrænse: periode i timer",
+                  "description": "Perioden grænsen gælder for, f.eks. 24 for en daglig grænse. Grænsen gælder kun, når begge felter er udfyldt."
+                },
+                "sendReserved": {
+                  "label": "Afsendelsesgrænse: reserveret til vigtige e-mails",
+                  "description": "Hvor mange af disse e-mails der er reserveret til ordrer, adgangskoder og login. Kampagner og påmindelser stopper, før de bruger dem."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Klient-id'er for mobilapps",
                   "description": "Ét pr. linje. Login fra din iOS- eller Android-app accepteres kun for de id'er, der er angivet her."
                 }
+              },
+              "settingsFile": {
+                "label": "Fil fra Google (udfylder Client ID og Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privat nøgle (.p8)",
-                  "description": "Hele indholdet af .p8-filen, som Apple lod dig downloade én gang for den nøgle."
+                  "description": "Den .p8-fil, Apple lod dig hente én gang til denne nøgle."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Dens database, valgt under opsætningen, rummer kun ét site, så der kan ikke tilføjes sites her. Hvis du vil køre flere, skal du opsætte en installation på PostgreSQL og importere dette sites arkiv der."
     },
     "signupWorkspace": "Tilmelding",
-    "signupWorkspaceText": "Alle, der tilmelder sig på dette websted, får også deres eget arbejdsområde fra denne skabelon på <navn>.<domæne> og bliver dets administrator. Lad begge stå tomme, så opretter tilmeldingen kun en konto.",
+    "signupWorkspaceText": "Alle, der tilmelder sig på dette websted, får også deres eget arbejdsområde fra denne skabelon på <navn>.<domæne> og bliver dets administrator. Lad begge stå tomme, så opretter tilmeldingen kun en konto. Konsollen til webstedets kunder har altid denne skabelons udseende, uanset hvordan webstedets egen konsol ser ud.",
     "signupWorkspaceNone": "Intet arbejdsområde — tilmeldingen opretter kun en konto",
     "signupWorkspaceDomain": "Domæne til arbejdsområderne, f.eks. example.com",
     "siteId": "Websted-ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Ikke sendt: afmeldt",
       "failed": "Mislykkedes",
       "bounced": "Returneret",
-      "complained": "Markeret som spam"
+      "complained": "Markeret som spam",
+      "retrying": "Sendes igen"
     },
     "resend": {
       "button": "Send igen",
@@ -5309,6 +5333,13 @@
       "failed": "Postkassen til returmails kunne ikke læses: {{error}}",
       "lastRead": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Sidst læst: {{date}}.",
       "notReadYet": "Returnerede e-mails læses fra postkassen til returmails hvert 15. minut. Den er ikke læst endnu."
+    },
+    "sending": {
+      "count": "{{used}} mails sendt de seneste {{hours}} timer.",
+      "ofLimit": "{{used}} af {{limit}} mails sendt de seneste {{hours}} timer.",
+      "left": "{{left}} tilbage til kampagner og påmindelser; {{reserved}} er reserveret til ordrer og adgangskoder.",
+      "held": "Kampagner og påmindelser venter, til der er plads.",
+      "settingsLink": "Angiv grænsen"
     }
   },
   "circles": {

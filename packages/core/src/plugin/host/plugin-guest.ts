@@ -9,6 +9,8 @@ import { PluginGuestCoreBridge } from '@core/plugin/host/plugin-guest-core-bridg
 import { PluginGuestHandlers } from '@core/plugin/host/plugin-guest-handlers';
 import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
+import { PluginGuestRehearsal } from '@core/plugin/host/memory/plugin-guest-rehearsal';
+import { PluginGuestUse } from '@core/plugin/host/memory/plugin-guest-use';
 import { PluginGuestState } from '@core/plugin/host/plugin-guest-state';
 import { PluginPublicApiNames } from '@core/plugin/host/plugin-public-api-names';
 import { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot.interface';
@@ -47,6 +49,7 @@ export class PluginGuest {
   private described: { contractKeys: string[]; publicApiKeys: string[]; manifest: unknown } | null = null;
   /** Its `onEnable` has finished (and no `onDisable` since): only a process that finished starting may be taken over. */
   private enabled = false;
+  private noteUse: () => void = () => undefined;
 
   constructor(transport: ConstructorParameters<typeof PluginChannel>[0]) {
     this.channel = new PluginChannel(transport);
@@ -56,11 +59,23 @@ export class PluginGuest {
     this.connections = new PluginGuestConnections(this.channel, (channel, type, payload) => this.handle(type, payload, channel), () => this.hello());
   }
 
+  /** Told of every request and call that somebody waits for, before it is served. */
+  onUse(listener: () => void): void {
+    this.noteUse = listener;
+  }
+
+  /** One request through its own routes and back, which no plugin code answers. */
+  async rehearse(): Promise<void> {
+    if (this.boot) await PluginGuestRehearsal.run(this.boot.socketPath);
+  }
+
   private async handle(type: string, payload: any, channel: PluginChannel): Promise<unknown> {
     switch (type) {
       // Only the api that started this process boots it; an attached one learns what it needs from `hello`.
       case String(PluginChannelMessage.BOOT.value): if (channel !== this.channel) throw new Error('guest: already booted'); return this.start(payload as IPluginGuestBoot);
-      case String(PluginChannelMessage.INVOKE.value): return this.invoke(payload as IPluginInvocation, channel);
+      case String(PluginChannelMessage.INVOKE.value):
+        if (PluginGuestUse.isUse(payload as IPluginInvocation)) this.noteUse();
+        return this.invoke(payload as IPluginInvocation, channel);
       // Routes this guest serves arrive on its socket, not through `invoke`, so they carry no
       // envelope. The host pushes the snapshot here instead, and only when it has changed.
       case String(PluginChannelMessage.PEERS.value): { this.state.update(payload as Pick<IPluginInvocation, 'peers' | 'enabledPlugins' | 'tenantId'>); return true; }
@@ -80,7 +95,7 @@ export class PluginGuest {
     PluginImportBoundary.guard(boot.pluginDir, boot.projectRoot);
     PluginGuestCoreBridge.install(this.registrar, this.remote, this.handlers, Boolean(boot.manifest.ownerTenantId));
 
-    this.http = new PluginGuestHttp(boot.socketPath, this.remote, boot.socketMode, (connectionId) => this.connections.channel(connectionId));
+    this.http = new PluginGuestHttp(boot.socketPath, this.remote, boot.socketMode, (connectionId) => this.connections.channel(connectionId), PluginGuestRehearsal.middleware(() => this.noteUse()));
     this.contextFactory = new PluginGuestContextFactory(this.channel, this.registrar, this.remote, this.handlers, this.http, this.state, boot);
     this.context = this.contextFactory.create();
 

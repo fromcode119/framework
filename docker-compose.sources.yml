@@ -156,6 +156,8 @@ services:
       - ./packages/core/src:/app/packages/core/src
       - ./packages/react/src:/app/packages/react/src
       - ./packages/sdk/src:/app/packages/sdk/src
+      - ./packages/document-plan/src:/app/packages/document-plan/src
+      - ./packages/document-plan/package.json:/app/packages/document-plan/package.json
       - ./packages/database/src:/app/packages/database/src
       # Both halves of the config, for the reason the admin block above records: mounting
       # next.config.js without `config/` runs the shared half from the image's baked copy, which is
@@ -236,6 +238,11 @@ services:
       # the host and not in the container. `database` is the one that bites first (137 imports), but
       # the rest fail the same way, silently, as soon as they gain an API the image predates.
       - ./packages/database/src:/app/packages/database/src
+      # The api answers a storefront page's plan in process, so it imports `@fromcode119/document-plan`,
+      # which the root tsconfig maps to its SRC. A workspace absent from any image built before it existed:
+      # without this mount the api dies at boot with MODULE_NOT_FOUND for @fromcode119/document-plan.
+      - ./packages/document-plan/src:/app/packages/document-plan/src
+      - ./packages/document-plan/package.json:/app/packages/document-plan/package.json
       - ./packages/react/src:/app/packages/react/src
       - ./packages/media/src:/app/packages/media/src
       - ./packages/mcp/src:/app/packages/mcp/src

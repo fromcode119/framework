@@ -68,6 +68,43 @@
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
+/* Password field with a show/hide button inside it. */
+.fc-auth__password {
+  position: relative;
+  display: block;
+}
+
+.fc-auth__password .fc-auth__input {
+  padding-right: 44px;
+}
+
+.fc-auth__password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.fc-auth__password-toggle:hover {
+  color: #334155;
+}
+
+.fc-auth__password-toggle:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
 .fc-auth__button {
   display: block;
   width: 100%;
@@ -124,6 +161,15 @@
   border-radius: 10px;
   text-align: center;
   line-height: 1.5;
+}
+
+/* Sign-in refused because the email was never confirmed: a new link, offered under the message. */
+.fc-auth__resend {
+  margin: -6px 0 16px;
+}
+
+.fc-auth__notice--inline {
+  margin: 0 0 16px;
 }
 
 .fc-auth__forgot {

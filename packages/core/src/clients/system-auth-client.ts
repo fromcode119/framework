@@ -76,6 +76,11 @@ export class SystemAuthClient {
     return this.requester.post(SystemApiPaths.ALL.AUTH.EMAIL_CHANGE_REQUEST, payload, options);
   }
 
+  /** Redeem the token from the email that confirms a new address. */
+  confirmEmailChange(token: string, options?: any): Promise<any> {
+    return this.requester.post(SystemApiPaths.ALL.AUTH.EMAIL_CHANGE_CONFIRM, { token }, options);
+  }
+
   getSessions(options?: any): Promise<any> {
     return this.requester.get(SystemApiPaths.ALL.AUTH.MY_SESSIONS, options);
   }

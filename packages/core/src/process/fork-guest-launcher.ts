@@ -27,7 +27,7 @@ export class ForkGuestLauncher extends GuestProcessLauncher {
   async launch(spec: IGuestProcessSpec): Promise<IGuestProcess> {
     for (const dir of spec.writableDirs) fs.mkdirSync(dir, { recursive: true });
     const socketDir = path.join(os.tmpdir(), `fromcode-${spec.id}`);
-    fs.mkdirSync(socketDir, { recursive: true, mode: 0o700 });
+    GuestProcessLauncher.ownDirectory(socketDir);
     const child = fork(spec.entryPath, spec.args, {
       cwd: spec.cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
@@ -56,8 +56,9 @@ export class ForkGuestLauncher extends GuestProcessLauncher {
   async launchNative(spec: INativeGuestSpec): Promise<IGuestProcessHandle> {
     for (const dir of spec.writableDirs) fs.mkdirSync(dir, { recursive: true });
     const socketDir = path.join(os.tmpdir(), `fromcode-${spec.id}`);
-    fs.mkdirSync(socketDir, { recursive: true, mode: 0o700 });
-    const child = spawn(spec.executable, GuestProcessLauncher.nativeArgsFor(spec, socketDir), {
+    GuestProcessLauncher.ownDirectory(socketDir);
+    GuestProcessLauncher.installFiles(spec, socketDir);
+    const child = spawn(spec.executable, GuestProcessLauncher.nativeArgsFor(spec, socketDir, socketDir), {
       cwd: spec.cwd,
       env: GuestEnvironment.build(),
       stdio: ['ignore', 'pipe', 'pipe'],

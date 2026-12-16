@@ -5,6 +5,7 @@ import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
 import { SystemConstants } from '@fromcode119/core/client';
+import { Platform } from '@fromcode119/react-class-components';
 
 /**
  * Framework-default registration form: firstName / lastName / email / password → `systemAuth.register`.
@@ -25,6 +26,14 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
     const system = (this.globalSettings[SystemConstants.PUBLIC_SETTINGS_NAMESPACE] || {}) as Record<string, unknown>;
     return Boolean(String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET] ?? '').trim()
       && String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN] ?? '').trim());
+  }
+
+  /** A provider sign-up that makes a workspace needs its name first, exactly as the form does. */
+  private workspaceNameGiven(): boolean {
+    if (this.state.workspaceName.trim()) return true;
+    this.setState({ error: this.tr('auth.errors.workspaceNameRequired', 'Please enter the name of your business.') });
+    if (Platform.isBrowser) document.querySelector<HTMLInputElement>('input[name="workspaceName"]')?.focus();
+    return false;
   }
 
   private validate(): string {
@@ -146,8 +155,8 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
             {loading ? this.tr('auth.register.submitting', 'Creating account…') : this.tr('auth.register.submit', 'Create account')}
           </button>
         </form>
-        {/* A provider sign-up creates the account alone; where sign-up also makes a workspace it is not offered. */}
-        {createsWorkspace ? null : <AuthSocialSignIn listed={this.props.ssoProviders} />}
+        {/* Where sign-up also makes a workspace, the provider carries the business name typed above to it. */}
+        <AuthSocialSignIn listed={this.props.ssoProviders} workspaceName={createsWorkspace ? workspaceName : undefined} canStart={createsWorkspace ? () => this.workspaceNameGiven() : undefined} />
         <p className="fc-auth__switch">
           {this.tr('auth.register.haveAccount', 'Already have an account?')}{' '}
           <a href={this.loginHref} className="fc-auth__link" onClick={(e) => this.switchToLogin(e)}>

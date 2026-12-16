@@ -684,6 +684,7 @@
       "singleSite": "Lokalita, ktorú obsluhuje toto nasadenie",
       "sites": "Lokality",
       "addSite": "Pridať lokalitu",
+      "notHere": "Táto konzola nemá stránku účtu.",
       "profile": "Zobraziť profil",
       "certificates": "Certifikáty",
       "systemSettings": "Systémové nastavenia",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Poloha podľa IP",
       "geoLookupTitle": "Zisťovať krajinu a mesto návštevníkov",
       "geoLookupDescription": "Uchováva bezplatnú databázu miest od DB-IP na tomto serveri a umožňuje pluginom (napríklad analytike) previesť adresu na krajinu, región a mesto. Presnosť je nanajvýš na úrovni mesta; jemnejšie určenie z adresy nie je možné. Vypnutie databázu odstráni, takže na serveri nezostanú žiadne údaje o polohe.",
-      "geoDatabaseTitle": "Databáza",
+      "geoDatabaseTitle": "Databáza miest",
+      "geoNetworkTitle": "Databáza sietí",
       "geoDatabaseNone": "Nenainštalovaná",
       "geoDatabaseInstalled": "Vydanie {{edition}}, {{size}} MB, nainštalované {{installedAt}}",
       "geoLastChecked": "Naposledy skontrolované {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Vypnuté — kým tento web nemá vlastného poskytovateľa pošty, jeho správy sa namiesto odoslania odmietnu.",
       "platformMailFallback": "Záložná pošta platformy",
       "usedOnlyWhileThisSite": "Použije sa iba vtedy, keď tento web nemá vyššie nastaveného poskytovateľa pošty. Vlastný poskytovateľ má vždy prednosť.",
+      "platformSenderFrom": "Odosielateľ cez server platformy",
+      "platformSenderFromHelp": "Čo príjemcovia uvidia ako odosielateľa e-mailov tohto webu: Meno <adresa> alebo len adresa. Prázdne: odosielateľ platformy. Poštový server musí schránke platformy povoliť odosielať z tejto adresy, inak správu odmietne.",
+      "platformSenderFromLocked": "Nastavuje platforma pre tento web. Prázdne: odosielateľ platformy.",
+      "platformSenderFromPlaceholder": "Ukážkový obchod <hello@example.com>",
       "platformSenderOnLocked": "Zapnuté — zmeniť to môže iba správca platformy, pretože sa používa vlastný poštový server platformy.",
       "platformSenderOffLocked": "Vypnuté — zmeniť to môže iba správca platformy, pretože sa používa vlastný poštový server platformy.",
       "isRequired": "{{label}} je povinné.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "tajný údaj uložený",
       "noProvidersYetHint": "Ak to chcete zapnúť, pridajte poskytovateľa.",
       "fileReadFailed": "Súbor {{name}} sa nepodarilo prečítať.",
+      "settingsFileFilled": "{{fields}} vyplnené zo súboru {{name}}. Uložte tlačidlom Uložiť.",
+      "settingsFileMissing": "V súbore {{name}} chýba {{fields}}.",
       "fileTypes": "{{types}} · načíta sa vo vašom prehliadači; uloží sa iba jeho obsah, zašifrovaný.",
       "fileSavedChooseToReplace": "Súbor je bezpečne uložený. Nový vyberte iba vtedy, ak ho chcete nahradiť.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Meno odosielateľa",
                   "placeholder": "Zobrazí sa vedľa adresy; predvolene názov platformy"
+                },
+                "sendLimit": {
+                  "label": "Limit odosielania: e-maily",
+                  "description": "Koľko e-mailov môže tento účet podľa plánu poskytovateľa za dané obdobie odoslať. Prázdne: žiadny limit."
+                },
+                "sendLimitHours": {
+                  "label": "Limit odosielania: obdobie v hodinách",
+                  "description": "Obdobie, pre ktoré limit platí, napr. 24 pre denný limit. Limit platí, len keď sú vyplnené obe polia."
+                },
+                "sendReserved": {
+                  "label": "Limit odosielania: vyhradené pre dôležité e-maily",
+                  "description": "Koľko z týchto e-mailov je vyhradených pre objednávky, heslá a prihlásenie. Kampane a pripomienky sa zastavia skôr, než ich použijú."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client ID mobilných aplikácií",
                   "description": "Jedno na riadok. Prihlásenie z vašej aplikácie pre iOS alebo Android sa prijme len pre tu uvedené ID."
                 }
+              },
+              "settingsFile": {
+                "label": "Súbor od Google (vyplní Client ID a Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Súkromný kľúč (.p8)",
-                  "description": "Celý obsah súboru .p8, ktorý vám Apple umožnil stiahnuť raz pre tento kľúč."
+                  "description": "Súbor .p8, ktorý vám Apple k tomuto kľúču umožnil raz stiahnuť."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Jej databáza zvolená pri inštalácii uchováva iba jednu stránku, preto sem nemožno pridávať ďalšie. Ak chcete prevádzkovať viacero, nastavte inštaláciu na PostgreSQL a importujte tam archív tejto stránky."
     },
     "signupWorkspace": "Registrácia",
-    "signupWorkspaceText": "Každý, kto sa na tejto stránke zaregistruje, dostane aj vlastný pracovný priestor z tejto šablóny na adrese <názov>.<doména> a stane sa jeho správcom. Nechajte obe polia prázdne a registrácia vytvorí len účet.",
+    "signupWorkspaceText": "Každý, kto sa na tejto stránke zaregistruje, dostane aj vlastný pracovný priestor z tejto šablóny na adrese <názov>.<doména> a stane sa jeho správcom. Nechajte obe polia prázdne a registrácia vytvorí len účet. Konzola pre zákazníkov stránky má vždy vzhľad tejto šablóny, nech konzola samotnej stránky vyzerá akokoľvek.",
     "signupWorkspaceNone": "Bez priestoru — registrácia vytvorí len účet",
     "signupWorkspaceDomain": "Doména priestorov, napr. example.com",
     "siteId": "ID webu",
@@ -5172,7 +5195,8 @@
       "suppressed": "Neodoslané: odhlásený z odberu",
       "failed": "Zlyhalo",
       "bounced": "Vrátené",
-      "complained": "Označené ako spam"
+      "complained": "Označené ako spam",
+      "retrying": "Odošle sa znova"
     },
     "resend": {
       "button": "Odoslať znova",
@@ -5309,6 +5333,13 @@
       "failed": "Schránku pre vrátenú poštu sa nepodarilo prečítať: {{error}}",
       "lastRead": "Vrátené e-maily sa zo schránky pre vrátenú poštu čítajú každých 15 minút. Naposledy: {{date}}.",
       "notReadYet": "Vrátené e-maily sa zo schránky pre vrátenú poštu čítajú každých 15 minút. Zatiaľ nebola prečítaná."
+    },
+    "sending": {
+      "count": "Odoslané e-maily za posledných {{hours}} hodín: {{used}}.",
+      "ofLimit": "Odoslaných {{used}} z {{limit}} e-mailov za posledných {{hours}} hodín.",
+      "left": "Na kampane a pripomienky zostáva {{left}}, {{reserved}} je vyhradených pre objednávky a heslá.",
+      "held": "Kampane a pripomienky čakajú, kým sa uvoľní miesto.",
+      "settingsLink": "Nastaviť limit"
     }
   },
   "circles": {

@@ -14,6 +14,10 @@
       "from": "../lib/ssr/program/program-world.ts"
     },
     {
+      "specifier": "@/lib/ssr/program/program-document",
+      "from": "../lib/ssr/program/program-document.ts"
+    },
+    {
       "specifier": "@fromcode119/sdk",
       "from": "../lib/ssr/program/program-world.ts"
     },

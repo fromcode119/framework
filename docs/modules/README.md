@@ -16,6 +16,7 @@ This index tracks framework-owned module documentation only — the packages und
 | `@fromcode119/core` | [packages/core.md](packages/core.md) |
 | `@fromcode119/create` | [packages/create.md](packages/create.md) |
 | `@fromcode119/database` | [packages/database.md](packages/database.md) |
+| `@fromcode119/document-plan` | [packages/document-plan.md](packages/document-plan.md) |
 | `@fromcode119/email` | [packages/email.md](packages/email.md) |
 | `@fromcode119/extension-builder` | [packages/extension-builder.md](packages/extension-builder.md) |
 | `@fromcode119/frontend` | [packages/frontend.md](packages/frontend.md) |

@@ -55,7 +55,7 @@ export class AuthRequestGate {
       const isAdminCtx = this.isAdminRequestContext(req);
       const authHeader = req.headers.authorization;
       let bearer = '';
-      if (!isAdminCtx && authHeader && authHeader.startsWith('Bearer ')) {
+      if (!isAdminCtx && !req.consoleAccountSessionTenant && authHeader && authHeader.startsWith('Bearer ')) {
         const t = authHeader.split(' ')[1];
         if (t && t !== 'undefined' && t !== 'null') {
           tokenCandidates.push(t);
@@ -103,7 +103,8 @@ export class AuthRequestGate {
           // token could be replayed while the request itself was scoped to tenant B; downstream role
           // guards saw only `admin` and the database correctly served the *request* tenant.
           const tenantId = String(req.tenantId ?? '').trim();
-          const user = await this.verifyToken(t, tenantId ? { tenantId } : {});
+          // A customers' console session acting on its site's account is the console's own: bound to its workspace.
+          const user = await this.verifyToken(t, req.consoleAccountSessionTenant ? { tenantId: String(req.consoleAccountSessionTenant) } : tenantId ? { tenantId } : {});
           if (user) {
             const signedIn = await this.applyTenantRoles(user, tenantId);
             // The storefront's own cookie: the site is seen as a visitor sees it (`StorefrontVisitorUser`).
@@ -175,9 +176,7 @@ export class AuthRequestGate {
   }
 
   getSessionCookieNames(req: any): string[] {
-    return this.isAdminRequestContext(req)
-      ? [CookieConstants.AUTH_TOKEN]
-      : [CookieConstants.CLIENT_AUTH_TOKEN];
+    return this.isAdminRequestContext(req) || req?.consoleAccountSessionTenant ? [CookieConstants.AUTH_TOKEN] : [CookieConstants.CLIENT_AUTH_TOKEN];
   }
 
   isAdminRequestContext(req: any): boolean {

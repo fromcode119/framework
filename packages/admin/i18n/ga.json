@@ -684,6 +684,7 @@
       "singleSite": "An suíomh a bhfreastalaíonn an t-imscaradh seo air",
       "sites": "Suíomhanna",
       "addSite": "Cuir suíomh leis",
+      "notHere": "Níl leathanach cuntais ar an gconsól seo.",
       "profile": "Féach ar an bpróifíl",
       "certificates": "Teastais",
       "systemSettings": "Socruithe córais",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Suíomh IP",
       "geoLookupTitle": "Aimsigh tír agus cathair na gcuairteoirí",
       "geoLookupDescription": "Coinníonn sé bunachar sonraí cathrach saor in aisce DB-IP ar an bhfreastalaí seo agus ligeann sé do bhreiseáin seoladh a thiontú ina thír, ina réigiún agus ina chathair (mar shampla, anailísíocht). Beachtas cathrach ar a mhéad; ní féidir aon rud níos mine a fháil ó sheoladh. Má mhúchtar é, bainfear an bunachar sonraí, ionas nach bhfanfaidh aon sonraí suímh ar an bhfreastalaí.",
-      "geoDatabaseTitle": "Bunachar sonraí",
+      "geoDatabaseTitle": "Bunachar sonraí cathracha",
+      "geoNetworkTitle": "Bunachar sonraí líonraí",
       "geoDatabaseNone": "Gan suiteáil",
       "geoDatabaseInstalled": "Eagrán {{edition}}, {{size}} MB, suiteáilte {{installedAt}}",
       "geoLastChecked": "Seiceáilte go deireanach {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "As — fad nach bhfuil soláthraí ríomhphoist dá chuid féin ag an suíomh seo, diúltaítear dá theachtaireachtaí in ionad iad a sheoladh.",
       "platformMailFallback": "Cúltaca ríomhphoist an ardáin",
       "usedOnlyWhileThisSite": "Ní úsáidtear é ach fad nach bhfuil soláthraí ríomhphoist cumraithe thuas don suíomh seo. Bíonn tús áite i gcónaí ag a sholáthraí féin.",
+      "platformSenderFrom": "Seoltóir trí fhreastalaí an ardáin",
+      "platformSenderFromHelp": "An rud a fheiceann faighteoirí mar sheoltóir ríomhphost an tsuímh seo: Ainm <seoladh> nó an seoladh amháin. Folamh: seoltóir an ardáin. Ní mór don fhreastalaí ríomhphoist cead a thabhairt do bhosca an ardáin seoladh ón seoladh seo, nó diúltóidh sé don teachtaireacht.",
+      "platformSenderFromLocked": "Socraithe ag an ardán don suíomh seo. Folamh: seoltóir an ardáin.",
+      "platformSenderFromPlaceholder": "Siopa Samplach <hello@example.com>",
       "platformSenderOnLocked": "Ar siúl — ní féidir ach le riarthóir ardáin é seo a athrú, mar go n-úsáideann sé freastalaí ríomhphoist an ardáin féin.",
       "platformSenderOffLocked": "As — ní féidir ach le riarthóir ardáin é seo a athrú, mar go n-úsáideann sé freastalaí ríomhphoist an ardáin féin.",
       "isRequired": "Tá {{label}} riachtanach.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "rún sábháilte",
       "noProvidersYetHint": "Cuir soláthraí leis chun é seo a chur ar siúl.",
       "fileReadFailed": "Níorbh fhéidir {{name}} a léamh.",
+      "settingsFileFilled": "Líonadh {{fields}} ó {{name}}. Brúigh Sábháil chun iad a choinneáil.",
+      "settingsFileMissing": "Níor aimsíodh {{fields}} in {{name}}.",
       "fileTypes": "{{types}} · léite i do bhrabhsálaí; ní shábháiltear ach a ábhar, criptithe.",
       "fileSavedChooseToReplace": "Tá comhad sábháilte go slán. Ná roghnaigh ceann nua ach chun é a athsholáthar.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Ainm an tSeoltóra",
                   "placeholder": "Taispeántar in aice leis an seoladh; ainm an ardáin de réir réamhshocraithe"
+                },
+                "sendLimit": {
+                  "label": "Teorainn seolta: ríomhphoist",
+                  "description": "Cé mhéad ríomhphost a ligeann plean an tsoláthraí don chuntas seo a sheoladh sa tréimhse sin. Folamh: gan teorainn."
+                },
+                "sendLimitHours": {
+                  "label": "Teorainn seolta: tréimhse in uaireanta",
+                  "description": "An tréimhse a mbaineann an teorainn léi, m.sh. 24 do theorainn laethúil. Ní bhíonn sí i bhfeidhm ach nuair a líontar an dá réimse."
+                },
+                "sendReserved": {
+                  "label": "Teorainn seolta: coinnithe do ríomhphoist thábhachtacha",
+                  "description": "Cé mhéad de na ríomhphoist sin a choinnítear d’orduithe, pasfhocail agus síniú isteach. Stopann feachtais agus meabhrúcháin sula n-úsáideann siad iad."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Aitheantais cliaint na haipe móibílí",
                   "description": "Ceann amháin in aghaidh na líne. Ní ghlactar le síniú isteach ó d'aip iOS nó Android ach amháin do na haitheantais atá liostaithe anseo."
                 }
+              },
+              "settingsFile": {
+                "label": "Comhad ó Google (líonann sé Client ID agus Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Eochair phríobháideach (.p8)",
-                  "description": "Inneachar iomlán an chomhaid .p8 a lig Apple duit a íoslódáil uair amháin don eochair sin."
+                  "description": "An comhad .p8 a lig Apple duit a íoslódáil uair amháin don eochair sin."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Ní choinníonn a bunachar sonraí, a roghnaíodh le linn an tsocraithe, ach suíomh amháin, mar sin ní féidir suíomhanna a chur leis anseo. Chun roinnt acu a rith, socraigh suiteáil ar PostgreSQL agus iompórtáil cartlann an tsuímh seo ansin."
     },
     "signupWorkspace": "Clárú",
-    "signupWorkspaceText": "Faigheann gach duine a chláraíonn ar an suíomh seo a spás oibre féin ón teimpléad seo freisin, ag <ainm>.<fearann>, agus is é a riarthóir é. Fág an dá cheann folamh agus ní chruthaíonn an clárú ach cuntas.",
+    "signupWorkspaceText": "Faigheann gach duine a chláraíonn ar an suíomh seo a spás oibre féin ón teimpléad seo freisin, ag <ainm>.<fearann>, agus is é a riarthóir é. Fág an dá cheann folamh agus ní chruthaíonn an clárú ach cuntas. Bíonn cuma an teimpléid seo i gcónaí ar an gconsól do chustaiméirí an tsuímh, is cuma cén chuma atá ar chonsól an tsuímh féin.",
     "signupWorkspaceNone": "Gan spás oibre — ní chruthaíonn an clárú ach cuntas",
     "signupWorkspaceDomain": "Fearann do na spásanna, m.sh. example.com",
     "siteId": "ID an tsuímh",
@@ -5172,7 +5195,8 @@
       "suppressed": "Gan seoladh: díliostáilte",
       "failed": "Theip air",
       "bounced": "Phreab ar ais",
-      "complained": "Marcáilte mar turscar"
+      "complained": "Marcáilte mar turscar",
+      "retrying": "Seolfar arís é"
     },
     "resend": {
       "button": "Seol arís",
@@ -5309,6 +5333,13 @@
       "failed": "Níorbh fhéidir an bosca poist aisfhillte a léamh: {{error}}",
       "lastRead": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Léite go deireanach: {{date}}.",
       "notReadYet": "Léitear ríomhphoist aisfhillte ón mbosca poist aisfhillte gach 15 nóiméad. Níor léadh go fóill é."
+    },
+    "sending": {
+      "count": "{{used}} ríomhphost seolta le {{hours}} uair an chloig anuas.",
+      "ofLimit": "{{used}} as {{limit}} ríomhphost seolta le {{hours}} uair an chloig anuas.",
+      "left": "Tá {{left}} fágtha d'fheachtais agus do mheabhrúcháin; coinnítear {{reserved}} d'orduithe agus do phasfhocail.",
+      "held": "Tá feachtais agus meabhrúcháin ag fanacht go mbeidh spás ann.",
+      "settingsLink": "Socraigh an teorainn"
     }
   },
   "circles": {

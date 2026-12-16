@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
+// Configures the storefront host (transport, request reader) the server api calls read.
+import '@/lib/server-api/server-api';
+import { ServerApi, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 
 describe('ThemeDataPrefetcher.fetchEntry', () => {
   afterEach(() => {
@@ -9,7 +10,7 @@ describe('ThemeDataPrefetcher.fetchEntry', () => {
   });
 
   const answering = (...statuses: number[]) => {
-    vi.spyOn(ServerApiUtils, 'buildForwardedAuthHeaders').mockResolvedValue({});
+    vi.spyOn(ServerApi, 'buildForwardedAuthHeaders').mockResolvedValue({});
     const fetch = vi.fn();
     for (const status of statuses) fetch.mockResolvedValueOnce(new Response(status === 200 ? '{"ok":1}' : '', { status }));
     vi.stubGlobal('fetch', fetch);

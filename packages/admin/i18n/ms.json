@@ -684,6 +684,7 @@
       "singleSite": "Laman yang dilayani oleh penggunaan ini",
       "sites": "Laman",
       "addSite": "Tambah laman",
+      "notHere": "Konsol ini tiada halaman akaun.",
       "profile": "Lihat profil",
       "certificates": "Sijil",
       "systemSettings": "Tetapan sistem",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Lokasi IP",
       "geoLookupTitle": "Kenal pasti negara dan bandar pelawat",
       "geoLookupDescription": "Menyimpan pangkalan data bandar percuma DB-IP pada pelayan ini dan membolehkan pemalam menukar alamat kepada negara, wilayah dan bandar (contohnya, analitik). Ketepatan paling tinggi hanya pada peringkat bandar; ketepatan yang lebih halus tidak mungkin diperoleh daripada alamat. Jika dimatikan, pangkalan data akan dialih keluar, jadi tiada data lokasi kekal pada pelayan.",
-      "geoDatabaseTitle": "Pangkalan data",
+      "geoDatabaseTitle": "Pangkalan data bandar",
+      "geoNetworkTitle": "Pangkalan data rangkaian",
       "geoDatabaseNone": "Tidak dipasang",
       "geoDatabaseInstalled": "Edisi {{edition}}, {{size}} MB, dipasang {{installedAt}}",
       "geoLastChecked": "Kali terakhir disemak {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Mati — selagi laman ini tiada penyedia mel sendiri, mesejnya akan ditolak dan tidak dihantar.",
       "platformMailFallback": "Mel sandaran platform",
       "usedOnlyWhileThisSite": "Digunakan hanya selagi laman ini tiada penyedia mel yang dikonfigurasikan di atas. Penyedia milik laman sendiri sentiasa diutamakan.",
+      "platformSenderFrom": "Pengirim melalui pelayan platform",
+      "platformSenderFromHelp": "Apa yang penerima lihat sebagai pengirim e-mel tapak ini: Nama <alamat> atau alamat sahaja. Kosong: pengirim platform. Pelayan mel mesti membenarkan peti mel platform menghantar dari alamat ini, jika tidak mesej ditolak.",
+      "platformSenderFromLocked": "Ditetapkan oleh platform untuk tapak ini. Kosong: pengirim platform.",
+      "platformSenderFromPlaceholder": "Kedai Contoh <hello@example.com>",
       "platformSenderOnLocked": "Hidup — hanya pentadbir platform boleh menukar tetapan ini kerana ia menggunakan pelayan mel platform sendiri.",
       "platformSenderOffLocked": "Mati — hanya pentadbir platform boleh menukar tetapan ini kerana ia menggunakan pelayan mel platform sendiri.",
       "isRequired": "{{label}} diperlukan.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "rahsia disimpan",
       "noProvidersYetHint": "Tambah penyedia untuk menghidupkan ciri ini.",
       "fileReadFailed": "Tidak dapat membaca {{name}}.",
+      "settingsFileFilled": "{{fields}} diisi daripada {{name}}. Tekan Simpan untuk menyimpannya.",
+      "settingsFileMissing": "{{fields}} tidak ditemui dalam {{name}}.",
       "fileTypes": "{{types}} · dibaca dalam pelayar anda; hanya kandungannya disimpan, secara disulitkan.",
       "fileSavedChooseToReplace": "Fail telah disimpan dengan selamat. Pilih fail baharu hanya jika ingin menggantikannya.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Nama Pengirim",
                   "placeholder": "Dipaparkan di sebelah alamat; lalai kepada nama platform"
+                },
+                "sendLimit": {
+                  "label": "Had penghantaran: e-mel",
+                  "description": "Berapa banyak e-mel yang dibenarkan oleh pelan penyedia untuk dihantar oleh akaun ini dalam tempoh itu. Kosong: tiada had."
+                },
+                "sendLimitHours": {
+                  "label": "Had penghantaran: tempoh dalam jam",
+                  "description": "Tempoh had dikenakan, cth. 24 untuk had harian. Had hanya terpakai apabila kedua-duanya diisi."
+                },
+                "sendReserved": {
+                  "label": "Had penghantaran: disimpan untuk e-mel penting",
+                  "description": "Berapa banyak e-mel yang disimpan untuk pesanan, kata laluan dan log masuk. Kempen dan peringatan berhenti sebelum menggunakannya."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "ID klien aplikasi mudah alih",
                   "description": "Satu bagi setiap baris. Log masuk daripada aplikasi iOS atau Android anda hanya diterima untuk ID yang disenaraikan di sini."
                 }
+              },
+              "settingsFile": {
+                "label": "Fail daripada Google (mengisi Client ID dan Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Kunci peribadi (.p8)",
-                  "description": "Keseluruhan kandungan fail .p8 yang Apple benarkan anda muat turun sekali untuk kunci itu."
+                  "description": "Fail .p8 yang Apple benarkan anda muat turun sekali untuk kunci itu."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Pangkalan datanya, yang dipilih semasa persediaan, hanya menyimpan satu tapak, jadi tapak tidak boleh ditambah di sini. Untuk menjalankan beberapa tapak, sediakan pemasangan pada PostgreSQL dan import arkib tapak ini di sana."
     },
     "signupWorkspace": "Pendaftaran",
-    "signupWorkspaceText": "Setiap orang yang mendaftar di laman ini juga mendapat ruang kerja sendiri daripada templat ini di <nama>.<domain> dan menjadi pentadbirnya. Biarkan kedua-duanya kosong dan pendaftaran hanya mencipta akaun.",
+    "signupWorkspaceText": "Setiap orang yang mendaftar di laman ini juga mendapat ruang kerja sendiri daripada templat ini di <nama>.<domain> dan menjadi pentadbirnya. Biarkan kedua-duanya kosong dan pendaftaran hanya mencipta akaun. Konsol untuk pelanggan laman sentiasa memakai rupa templat ini, walau apa pun rupa konsol laman itu sendiri.",
     "signupWorkspaceNone": "Tiada ruang kerja — pendaftaran hanya mencipta akaun",
     "signupWorkspaceDomain": "Domain untuk ruang kerja, cth. example.com",
     "siteId": "ID tapak",
@@ -5172,7 +5195,8 @@
       "suppressed": "Tidak dihantar: telah berhenti melanggan",
       "failed": "Gagal",
       "bounced": "Dipantulkan",
-      "complained": "Ditandakan sebagai spam"
+      "complained": "Ditandakan sebagai spam",
+      "retrying": "Akan dihantar semula"
     },
     "resend": {
       "button": "Hantar semula",
@@ -5309,6 +5333,13 @@
       "failed": "Peti mel e-mel terpantul tidak dapat dibaca: {{error}}",
       "lastRead": "E-mel yang dikembalikan dibaca daripada peti mel e-mel terpantul setiap 15 minit. Terakhir dibaca: {{date}}.",
       "notReadYet": "E-mel yang dikembalikan dibaca daripada peti mel e-mel terpantul setiap 15 minit. Belum dibaca lagi."
+    },
+    "sending": {
+      "count": "{{used}} e-mel dihantar dalam {{hours}} jam terakhir.",
+      "ofLimit": "{{used}} daripada {{limit}} e-mel dihantar dalam {{hours}} jam terakhir.",
+      "left": "Tinggal {{left}} untuk kempen dan peringatan; {{reserved}} disimpan untuk pesanan dan kata laluan.",
+      "held": "Kempen dan peringatan menunggu sehingga ada ruang.",
+      "settingsLink": "Tetapkan had"
     }
   },
   "circles": {

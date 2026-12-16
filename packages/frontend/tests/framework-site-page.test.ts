@@ -1,8 +1,8 @@
+import { FrameworkSitePage, FrontendAuthUtils, ServerApi } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FrameworkPageRecipe } from '@fromcode119/core/client';
-import { FrameworkSitePage } from '@/lib/document/framework-site-page';
-import { FrontendAuthUtils } from '@/lib/frontend-auth-settings';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
+import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 
 /**
  * A site whose theme seeds no sign-in or account page still has them: the storefront gives the path a
@@ -17,7 +17,7 @@ describe('FrameworkSitePage', () => {
   function settings(auth: boolean, registration: boolean, providers: unknown = listed): void {
     vi.spyOn(FrontendAuthUtils, 'isFrontendAuthEnabled').mockResolvedValue(auth);
     vi.spyOn(FrontendAuthUtils, 'isFrontendRegistrationEnabled').mockResolvedValue(registration);
-    vi.spyOn(ServerApiUtils, 'serverFetchJson').mockResolvedValue(providers);
+    vi.spyOn(ServerApi, 'serverFetchJson').mockResolvedValue(providers);
   }
 
   it('gives every sign-in path and the account its recipe, titled in the page language', async () => {
@@ -30,42 +30,64 @@ describe('FrameworkSitePage', () => {
       'verify-email': [FrameworkPageRecipe.VERIFY_EMAIL, 'Потвърждаване на имейла'],
       account: [FrameworkPageRecipe.ACCOUNT, 'Моят профил'],
       'account/orders': [FrameworkPageRecipe.ACCOUNT, 'Моят профил'],
+      unsubscribe: [FrameworkPageRecipe.EMAIL_PREFERENCES, 'Настройки за имейли'],
     };
     for (const [slug, [recipe, title]] of Object.entries(expected)) {
       const providers = slug === 'login' || slug === 'register' ? { ssoProviders: listed } : {};
-      expect(await FrameworkSitePage.resolve(slug, 'bg'), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers });
+      expect(await FrameworkSitePage.resolve(slug, 'bg', FrontendCopy), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers });
     }
+  });
+
+  it('gives the pages a link from an email opens their recipe, whatever the sign-in switches say', async () => {
+    settings(false, false);
+    expect(await FrameworkSitePage.resolve('verify-email-change', 'en', FrontendCopy))
+      .toEqual({ slug: 'verify-email-change', title: 'Confirm email change', recipe: FrameworkPageRecipe.VERIFY_EMAIL_CHANGE, locale: 'en', siteSignIn: false });
+    expect(await FrameworkSitePage.resolve('unsubscribe', 'en', FrontendCopy)).toMatchObject({ recipe: FrameworkPageRecipe.EMAIL_PREFERENCES });
+    // A share link is the page `files` whatever its token: the token never reaches the document.
+    expect(await FrameworkSitePage.resolve('files/abc123', 'en', FrontendCopy))
+      .toEqual({ slug: 'files', title: 'Shared files', recipe: FrameworkPageRecipe.FILE_SHARE, locale: 'en' });
+    vi.restoreAllMocks();
+    settings(true, false);
+    expect(await FrameworkSitePage.resolve('verify-email-change', 'en', FrontendCopy)).toMatchObject({ siteSignIn: true });
+  });
+
+  it('knows a share link by its address, so no cache keeps one', () => {
+    expect(FrameworkSitePage.contentSlug('files/abc123')).toBe('files');
+    expect(FrameworkSitePage.contentSlug('files')).toBe('files');
+    expect(FrameworkSitePage.contentSlug('about/team')).toBe('about/team');
+    for (const path of ['/files/abc', '/bg/files/abc']) expect(FrameworkSitePage.isCredentialPath(path), path).toBe(true);
+    for (const path of ['/files', '/about', '/files/a/b', '/']) expect(FrameworkSitePage.isCredentialPath(path), path).toBe(false);
   });
 
   it('lists the sign-in providers only with the pages that show their buttons', async () => {
     settings(true, true);
-    await FrameworkSitePage.resolve('forgot-password', 'en');
-    await FrameworkSitePage.resolve('account', 'en');
+    await FrameworkSitePage.resolve('forgot-password', 'en', FrontendCopy);
+    await FrameworkSitePage.resolve('account', 'en', FrontendCopy);
     expect(ServerApiUtils.serverFetchJson).not.toHaveBeenCalled();
-    await FrameworkSitePage.resolve('login', 'en');
+    await FrameworkSitePage.resolve('login', 'en', FrontendCopy);
     expect(ServerApiUtils.serverFetchJson).toHaveBeenCalledWith('/auth/sso/providers');
   });
 
   it('leaves the providers out when the api gave no answer, so the form asks for them itself', async () => {
     settings(true, true, null);
-    expect(await FrameworkSitePage.resolve('login', 'en')).not.toHaveProperty('ssoProviders');
+    expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).not.toHaveProperty('ssoProviders');
   });
 
   it('is not a page for any other path', async () => {
     settings(true, true);
-    for (const slug of ['about', 'login/extra', 'accounts', 'verify-email-change']) {
-      expect(await FrameworkSitePage.resolve(slug, 'en'), slug).toBeNull();
+    for (const slug of ['about', 'login/extra', 'accounts', 'files', 'files/a/b', 'unsubscribe/x']) {
+      expect(await FrameworkSitePage.resolve(slug, 'en', FrontendCopy), slug).toBeNull();
     }
   });
 
   it('honours the storefront sign-in and registration switches; emailed links always work', async () => {
     settings(false, false);
-    for (const slug of ['login', 'register', 'forgot-password']) expect(await FrameworkSitePage.resolve(slug, 'en'), slug).toBeNull();
-    for (const slug of ['reset-password', 'verify-email', 'account']) expect(await FrameworkSitePage.resolve(slug, 'en'), slug).not.toBeNull();
+    for (const slug of ['login', 'register', 'forgot-password']) expect(await FrameworkSitePage.resolve(slug, 'en', FrontendCopy), slug).toBeNull();
+    for (const slug of ['reset-password', 'verify-email', 'account']) expect(await FrameworkSitePage.resolve(slug, 'en', FrontendCopy), slug).not.toBeNull();
 
     vi.restoreAllMocks();
     settings(true, false);
-    expect(await FrameworkSitePage.resolve('register', 'en')).toBeNull();
-    expect(await FrameworkSitePage.resolve('login', 'en')).not.toBeNull();
+    expect(await FrameworkSitePage.resolve('register', 'en', FrontendCopy)).toBeNull();
+    expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).not.toBeNull();
   });
 });

@@ -1,16 +1,10 @@
+import { QueryParamUtils, DynamicPageResolver, HomePageResolver, CanonicalPathRedirect, AccountRouteGuard, ResolvedContentMetadata, LocaleAlternateLinks } from '@fromcode119/document-plan';
 import { connection } from 'next/server';
-import { LocaleUrlStrategy } from '@fromcode119/core/client';
+import { LocaleUrlStrategy, RouteSegmentUtils } from '@fromcode119/core/client';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { ResolvedContentPage } from '@/app/resolved-content-page';
 import { notFound, redirect, permanentRedirect } from 'next/navigation';
-import { RouteSegmentUtils } from '@/lib/route-segment-utils';
-import { QueryParamUtils } from '@/lib/query-param-utils';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { HomePageResolver } from '@/app/home-page-resolver';
-import { CanonicalPathRedirect } from '@/lib/canonical-path-redirect';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
-import { AccountRouteGuard } from '@/lib/account-route-guard';
-import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
+import { NextDocumentSignals } from '@/lib/next-document-signals';
 
 export class DynamicContentPageRoute {
   static async generateMetadata({ params, searchParams }: {
@@ -84,7 +78,7 @@ export class DynamicContentPageRoute {
     // a guest received the whole shell and every section name and was only bounced once a client
     // component had mounted and asked. Matched on the locale-stripped path, returned to the path the
     // visitor actually typed. A no-op everywhere outside `/account`.
-    await AccountRouteGuard.enforce(`/${slug}`, `/${slugArray.join('/')}`);
+    await NextDocumentSignals.translate(() => AccountRouteGuard.enforce(`/${slug}`, `/${slugArray.join('/')}`));
     // A path the operator publishes in the default language only has no `/<locale>/` twin: the language
     // prefix is dropped by a permanent redirect rather than serving the fallback copy under a second address.
     if (pathLocale && slug && await LocaleAlternateLinks.isDefaultLocaleOnly(`/${slug}`)) permanentRedirect(`/${slug}`);

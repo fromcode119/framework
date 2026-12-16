@@ -684,6 +684,7 @@
       "singleSite": "Webbplatsen som den här driftsättningen betjänar",
       "sites": "Webbplatser",
       "addSite": "Lägg till webbplats",
+      "notHere": "Den här konsolen har ingen kontosida.",
       "profile": "Visa profil",
       "certificates": "Certifikat",
       "systemSettings": "Systeminställningar",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-plats",
       "geoLookupTitle": "Slå upp besökarnas land och stad",
       "geoLookupDescription": "Lagrar DB-IP:s kostnadsfria stadsdatabas på den här servern och låter plugins omvandla en adress till land, region och stad (till exempel för analys). Precisionen är som bäst på stadsnivå; något mer exakt går inte att få fram från en adress. Avstängt tar bort databasen, så att inga platsdata finns kvar på servern.",
-      "geoDatabaseTitle": "Databas",
+      "geoDatabaseTitle": "Stadsdatabas",
+      "geoNetworkTitle": "Nätverksdatabas",
       "geoDatabaseNone": "Inte installerad",
       "geoDatabaseInstalled": "Utgåva {{edition}}, {{size}} MB, installerad {{installedAt}}",
       "geoLastChecked": "Senast kontrollerad {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Av – så länge webbplatsen saknar egen e-postleverantör avvisas dess meddelanden i stället för att skickas.",
       "platformMailFallback": "Reservutskick via plattformen",
       "usedOnlyWhileThisSite": "Används bara så länge webbplatsen inte har någon e-postleverantör konfigurerad ovan. En egen leverantör har alltid företräde.",
+      "platformSenderFrom": "Avsändare via plattformens server",
+      "platformSenderFromHelp": "Det mottagarna ser som avsändare för den här webbplatsens e-post: Namn <adress> eller bara adressen. Tomt: plattformens avsändare. E-postservern måste tillåta plattformens brevlåda att skicka från den här adressen, annars avvisar den meddelandet.",
+      "platformSenderFromLocked": "Anges av plattformen för den här webbplatsen. Tomt: plattformens avsändare.",
+      "platformSenderFromPlaceholder": "Exempelbutik <hello@example.com>",
       "platformSenderOnLocked": "På – endast en plattformsadministratör kan ändra detta, eftersom plattformens egen e-postserver används.",
       "platformSenderOffLocked": "Av – endast en plattformsadministratör kan ändra detta, eftersom plattformens egen e-postserver används.",
       "isRequired": "{{label}} krävs.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "hemlighet sparad",
       "noProvidersYetHint": "Lägg till en leverantör för att aktivera detta.",
       "fileReadFailed": "Det gick inte att läsa {{name}}.",
+      "settingsFileFilled": "{{fields}} ifyllda från {{name}}. Tryck på Spara för att behålla dem.",
+      "settingsFileMissing": "{{fields}} hittades inte i {{name}}.",
       "fileTypes": "{{types}} · läses i webbläsaren; endast innehållet sparas, krypterat.",
       "fileSavedChooseToReplace": "En fil är sparad på ett säkert sätt. Välj en ny endast om du vill ersätta den.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Avsändarnamn",
                   "placeholder": "Visas bredvid adressen; standard är plattformens namn"
+                },
+                "sendLimit": {
+                  "label": "Sändningsgräns: e-postmeddelanden",
+                  "description": "Hur många e-postmeddelanden leverantörens plan låter det här kontot skicka under perioden. Tomt: ingen gräns."
+                },
+                "sendLimitHours": {
+                  "label": "Sändningsgräns: period i timmar",
+                  "description": "Perioden som gränsen gäller, t.ex. 24 för en daglig gräns. Gränsen gäller bara när båda fälten är ifyllda."
+                },
+                "sendReserved": {
+                  "label": "Sändningsgräns: reserverade för viktiga meddelanden",
+                  "description": "Hur många av dessa meddelanden som reserveras för beställningar, lösenord och inloggning. Kampanjer och påminnelser stannar innan de använder dem."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Klient-ID:n för mobilappar",
                   "description": "Ett per rad. Inloggning från din iOS- eller Android-app godkänns bara för de ID:n som anges här."
                 }
+              },
+              "settingsFile": {
+                "label": "Fil från Google (fyller i Client ID och Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privat nyckel (.p8)",
-                  "description": "Hela innehållet i .p8-filen som Apple lät dig ladda ned en gång för den nyckeln."
+                  "description": ".p8-filen som Apple lät dig hämta en gång för den nyckeln."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Databasen som valdes vid installationen rymmer en enda webbplats, så inga webbplatser kan läggas till här. Om du vill köra flera kan du konfigurera en installation på PostgreSQL och importera webbplatsens arkiv där."
     },
     "signupWorkspace": "Registrering",
-    "signupWorkspaceText": "Alla som registrerar sig på den här webbplatsen får också en egen arbetsyta från den här mallen på <namn>.<domän> och blir dess administratör. Lämna båda tomma så skapar registreringen bara ett konto.",
+    "signupWorkspaceText": "Alla som registrerar sig på den här webbplatsen får också en egen arbetsyta från den här mallen på <namn>.<domän> och blir dess administratör. Lämna båda tomma så skapar registreringen bara ett konto. Konsolen för webbplatsens kunder har alltid den här mallens utseende, oavsett hur webbplatsens egen konsol ser ut.",
     "signupWorkspaceNone": "Ingen arbetsyta — registreringen skapar bara ett konto",
     "signupWorkspaceDomain": "Domän för arbetsytorna, t.ex. example.com",
     "siteId": "Webbplats-ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Inte skickat: avregistrerad",
       "failed": "Misslyckades",
       "bounced": "Studsade",
-      "complained": "Markerat som skräppost"
+      "complained": "Markerat som skräppost",
+      "retrying": "Skickas igen"
     },
     "resend": {
       "button": "Skicka igen",
@@ -5309,6 +5333,13 @@
       "failed": "Brevlådan för returer kunde inte läsas: {{error}}",
       "lastRead": "Returnerad e-post läses från brevlådan för returer var 15:e minut. Senast läst: {{date}}.",
       "notReadYet": "Returnerad e-post läses från brevlådan för returer var 15:e minut. Den har inte lästs ännu."
+    },
+    "sending": {
+      "count": "{{used}} mejl skickade de senaste {{hours}} timmarna.",
+      "ofLimit": "{{used}} av {{limit}} mejl skickade de senaste {{hours}} timmarna.",
+      "left": "{{left}} kvar för kampanjer och påminnelser; {{reserved}} är reserverade för beställningar och lösenord.",
+      "held": "Kampanjer och påminnelser väntar tills det finns plats.",
+      "settingsLink": "Ange gränsen"
     }
   },
   "circles": {

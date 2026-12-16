@@ -34,6 +34,10 @@ export class FrameworkIntegrationCopy {
       label: FrameworkIntegrationCopy.text(`${base}.label`, provider.label),
       description: FrameworkIntegrationCopy.text(`${base}.description`, provider.description),
       fields: provider.fields?.map((field) => FrameworkIntegrationCopy.field(`${base}.fields.${field.name}`, field)),
+      settingsFile: provider.settingsFile && {
+        ...provider.settingsFile,
+        label: FrameworkIntegrationCopy.text(`${base}.settingsFile.label`, provider.settingsFile.label),
+      },
     };
   }
 

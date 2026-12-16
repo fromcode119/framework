@@ -684,6 +684,7 @@
       "singleSite": "The site this deployment serves",
       "sites": "Sites",
       "addSite": "Add a site",
+      "notHere": "This console has no account page.",
       "profile": "View profile",
       "certificates": "Certificates",
       "systemSettings": "System settings",
@@ -2231,8 +2232,9 @@
       "restart": "Restart",
       "geoLocation": "IP location",
       "geoLookupTitle": "Look up visitors' country and city",
-      "geoLookupDescription": "Keeps DB-IP's free city database on this server and lets plugins turn an address into a country, region and city (for example, analytics). City precision at best; nothing finer is possible from an address. Off removes the database, so no location data stays on the server.",
-      "geoDatabaseTitle": "Database",
+      "geoLookupDescription": "Keeps DB-IP's free city and network databases on this server and lets plugins turn an address into a country, region and city, and into the network it belongs to (for example, analytics). City precision at best; nothing finer is possible from an address. Off removes both, so no location data stays on the server.",
+      "geoDatabaseTitle": "City database",
+      "geoNetworkTitle": "Network database",
       "geoDatabaseNone": "Not installed",
       "geoDatabaseInstalled": "Edition {{edition}}, {{size}} MB, installed {{installedAt}}",
       "geoLastChecked": "Last checked {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Off — while this site has no mail provider of its own, its messages are refused rather than sent.",
       "platformMailFallback": "Platform mail fallback",
       "usedOnlyWhileThisSite": "Used only while this site has no mail provider configured above. A provider of its own always wins.",
+      "platformSenderFrom": "From on the platform's server",
+      "platformSenderFromHelp": "What this site's emails show as the sender, as Name <address> or just the address. Empty: the platform's own sender. The mail server must allow the platform's mailbox to send as this address, or it refuses the message.",
+      "platformSenderFromLocked": "Set by the platform for this site. Empty: the platform's own sender.",
+      "platformSenderFromPlaceholder": "Example Shop <hello@example.com>",
       "platformSenderOnLocked": "On — only a platform administrator can change this, because it uses the platform's own mail server.",
       "platformSenderOffLocked": "Off — only a platform administrator can change this, because it uses the platform's own mail server.",
       "isRequired": "{{label}} is required.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "secret saved",
       "noProvidersYetHint": "Add a provider to turn this on.",
       "fileReadFailed": "Could not read {{name}}.",
+      "settingsFileFilled": "{{fields}} filled in from {{name}}. Press Save to keep them.",
+      "settingsFileMissing": "{{fields}} not found in {{name}}.",
       "fileTypes": "{{types}} · read in your browser; only its contents are saved, encrypted.",
       "fileSavedChooseToReplace": "A file is saved securely. Choose a new one only to replace it.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "From Name",
                   "placeholder": "Shown beside the address; defaults to the platform name"
+                },
+                "sendLimit": {
+                  "label": "Sending limit: emails",
+                  "description": "How many emails your provider's plan lets this account send in that period. Empty: no limit is applied."
+                },
+                "sendLimitHours": {
+                  "label": "Sending limit: period in hours",
+                  "description": "The period the limit is for, e.g. 24 for a daily limit. The limit applies only when both are filled."
+                },
+                "sendReserved": {
+                  "label": "Sending limit: kept for essential emails",
+                  "description": "How many of those emails are kept for orders, passwords and sign-in. Campaigns and reminders stop before they use them."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobile app client IDs",
                   "description": "One per line. Sign-in from your iOS or Android app is accepted only for the IDs listed here."
                 }
+              },
+              "settingsFile": {
+                "label": "File from Google (fills Client ID and Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Private key (.p8)",
-                  "description": "The whole contents of the .p8 file Apple let you download once for that key."
+                  "description": "The .p8 file Apple let you download once for that key."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Its database, chosen in setup, keeps a single site, so sites cannot be added here. To run several, set up an installation on PostgreSQL and import this site’s archive there."
     },
     "signupWorkspace": "Sign-up",
-    "signupWorkspaceText": "Everyone who signs up on this site also gets their own workspace from this preset, at <name>.<domain>, and becomes its administrator. Leave both empty and sign-up creates an account only.",
+    "signupWorkspaceText": "Everyone who signs up on this site also gets their own workspace from this preset, at <name>.<domain>, and becomes its administrator. Leave both empty and sign-up creates an account only. The console for this site's customers always wears this preset's look, whatever the site's own console wears.",
     "signupWorkspaceNone": "No workspace — sign-up creates an account only",
     "signupWorkspaceDomain": "Domain for the workspaces, e.g. example.com",
     "siteId": "Site ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Not sent: opted out",
       "failed": "Failed",
       "bounced": "Bounced",
-      "complained": "Marked as spam"
+      "complained": "Marked as spam",
+      "retrying": "Will be sent again"
     },
     "resend": {
       "button": "Send again",
@@ -5309,6 +5333,13 @@
       "failed": "The bounce mailbox could not be read: {{error}}",
       "lastRead": "Returned emails are read from the bounce mailbox every 15 minutes. Last read: {{date}}.",
       "notReadYet": "Returned emails are read from the bounce mailbox every 15 minutes. It has not been read yet."
+    },
+    "sending": {
+      "count": "{{used}} emails sent in the last {{hours}} hours.",
+      "ofLimit": "{{used}} of {{limit}} emails sent in the last {{hours}} hours.",
+      "left": "{{left}} left for campaigns and reminders; {{reserved}} are kept for orders and passwords.",
+      "held": "Campaigns and reminders wait until there is room.",
+      "settingsLink": "Set the limit"
     }
   },
   "circles": {

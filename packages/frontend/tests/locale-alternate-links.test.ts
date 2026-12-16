@@ -1,8 +1,6 @@
+import { DynamicPageResolver, FrontendLocaleService, LocaleAlternateLinks } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 import { LocaleUrlStrategy } from '@fromcode119/core/client';
-import { LocaleAlternateLinks } from '@/lib/locale-alternate-links';
 
 describe('LocaleAlternateLinks.links', () => {
   it('prefixes every non-default locale on the path strategy and keeps the bare path as x-default', () => {

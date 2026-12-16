@@ -684,6 +684,7 @@
       "singleSite": "Die Website, die diese Installation bedient",
       "sites": "Websites",
       "addSite": "Website hinzufügen",
+      "notHere": "Diese Konsole hat keine Kontoseite.",
       "profile": "Profil anzeigen",
       "certificates": "Zertifikate",
       "systemSettings": "Systemeinstellungen",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-Standort",
       "geoLookupTitle": "Land und Stadt der Besucher ermitteln",
       "geoLookupDescription": "Hält die kostenlose Städtedatenbank von DB-IP auf diesem Server vor und ermöglicht Plugins, eine Adresse in Land, Region und Stadt aufzulösen (z. B. für Analysen). Höchstens auf Stadtebene genau; feiner lässt sich eine Adresse nicht zuordnen. Beim Ausschalten wird die Datenbank entfernt, sodass keine Standortdaten auf dem Server verbleiben.",
-      "geoDatabaseTitle": "Datenbank",
+      "geoDatabaseTitle": "Städtedatenbank",
+      "geoNetworkTitle": "Netzwerkdatenbank",
       "geoDatabaseNone": "Nicht installiert",
       "geoDatabaseInstalled": "Edition {{edition}}, {{size}} MB, installiert am {{installedAt}}",
       "geoLastChecked": "Zuletzt geprüft: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Aus – solange diese Website keinen eigenen Mail-Anbieter hat, werden ihre Nachrichten abgewiesen statt versendet.",
       "platformMailFallback": "Plattform-Mail als Fallback",
       "usedOnlyWhileThisSite": "Wird nur verwendet, solange für diese Website oben kein Mail-Anbieter konfiguriert ist. Ein eigener Anbieter hat immer Vorrang.",
+      "platformSenderFrom": "Absender über den Server der Plattform",
+      "platformSenderFromHelp": "Was Empfänger als Absender der E-Mails dieser Website sehen: Name <Adresse> oder nur die Adresse. Leer: der Absender der Plattform. Der Mailserver muss dem Postfach der Plattform erlauben, von dieser Adresse zu senden, sonst lehnt er die Nachricht ab.",
+      "platformSenderFromLocked": "Wird von der Plattform für diese Website festgelegt. Leer: der Absender der Plattform.",
+      "platformSenderFromPlaceholder": "Beispielshop <hello@example.com>",
       "platformSenderOnLocked": "Ein – nur ein Plattform-Administrator kann dies ändern, da der eigene Mailserver der Plattform verwendet wird.",
       "platformSenderOffLocked": "Aus – nur ein Plattform-Administrator kann dies ändern, da der eigene Mailserver der Plattform verwendet wird.",
       "isRequired": "{{label}} ist erforderlich.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "Geheimnis gespeichert",
       "noProvidersYetHint": "Fügen Sie einen Anbieter hinzu, um dies zu aktivieren.",
       "fileReadFailed": "{{name}} konnte nicht gelesen werden.",
+      "settingsFileFilled": "{{fields}} aus {{name}} übernommen. Zum Behalten auf Speichern klicken.",
+      "settingsFileMissing": "{{fields}} nicht in {{name}} gefunden.",
       "fileTypes": "{{types}} · wird in Ihrem Browser gelesen; nur der Inhalt wird verschlüsselt gespeichert.",
       "fileSavedChooseToReplace": "Eine Datei ist sicher gespeichert. Wählen Sie nur dann eine neue, wenn Sie sie ersetzen möchten.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Absendername",
                   "placeholder": "Wird neben der Adresse angezeigt; standardmäßig der Plattformname"
+                },
+                "sendLimit": {
+                  "label": "Sendelimit: E-Mails",
+                  "description": "Wie viele E-Mails dieses Konto laut Tarif des Anbieters in diesem Zeitraum senden darf. Leer: kein Limit."
+                },
+                "sendLimitHours": {
+                  "label": "Sendelimit: Zeitraum in Stunden",
+                  "description": "Der Zeitraum, für den das Limit gilt, z. B. 24 für ein Tageslimit. Das Limit gilt nur, wenn beide Felder ausgefüllt sind."
+                },
+                "sendReserved": {
+                  "label": "Sendelimit: für wichtige E-Mails reserviert",
+                  "description": "Wie viele dieser E-Mails für Bestellungen, Passwörter und Anmeldung reserviert sind. Kampagnen und Erinnerungen stoppen, bevor sie diese verbrauchen."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client-IDs mobiler Apps",
                   "description": "Eine pro Zeile. Anmeldungen aus Ihrer iOS- oder Android-App werden nur für die hier aufgeführten IDs akzeptiert."
                 }
+              },
+              "settingsFile": {
+                "label": "Datei von Google (füllt Client ID und Client Secret aus)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privater Schlüssel (.p8)",
-                  "description": "Der gesamte Inhalt der .p8-Datei, die Apple Sie für diesen Schlüssel einmalig herunterladen ließ."
+                  "description": "Die .p8-Datei, die Apple Sie für diesen Schlüssel einmalig herunterladen ließ."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Die bei der Einrichtung gewählte Datenbank unterstützt nur eine Site, daher können hier keine Sites hinzugefügt werden. Um mehrere zu betreiben, richten Sie eine Installation mit PostgreSQL ein und importieren Sie dort das Archiv dieser Site."
     },
     "signupWorkspace": "Registrierung",
-    "signupWorkspaceText": "Wer sich auf dieser Website registriert, erhält auch einen eigenen Arbeitsbereich aus dieser Vorlage unter <name>.<domain> und wird dessen Administrator. Lassen Sie beides leer, legt die Registrierung nur ein Konto an.",
+    "signupWorkspaceText": "Wer sich auf dieser Website registriert, erhält auch einen eigenen Arbeitsbereich aus dieser Vorlage unter <name>.<domain> und wird dessen Administrator. Lassen Sie beides leer, legt die Registrierung nur ein Konto an. Die Konsole für die Kunden der Website trägt immer das Aussehen dieser Vorlage, unabhängig vom Aussehen der eigenen Konsole der Website.",
     "signupWorkspaceNone": "Kein Arbeitsbereich — die Registrierung legt nur ein Konto an",
     "signupWorkspaceDomain": "Domain für die Arbeitsbereiche, z. B. example.com",
     "siteId": "Website-ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Nicht gesendet: abgemeldet",
       "failed": "Fehlgeschlagen",
       "bounced": "Zurückgewiesen",
-      "complained": "Als Spam markiert"
+      "complained": "Als Spam markiert",
+      "retrying": "Wird erneut gesendet"
     },
     "resend": {
       "button": "Erneut senden",
@@ -5309,6 +5333,13 @@
       "failed": "Das Postfach für Rückläufer konnte nicht gelesen werden: {{error}}",
       "lastRead": "Zurückgekommene E-Mails werden alle 15 Minuten aus dem Postfach für Rückläufer gelesen. Zuletzt gelesen: {{date}}.",
       "notReadYet": "Zurückgekommene E-Mails werden alle 15 Minuten aus dem Postfach für Rückläufer gelesen. Es wurde noch nicht gelesen."
+    },
+    "sending": {
+      "count": "{{used}} E-Mails in den letzten {{hours}} Stunden gesendet.",
+      "ofLimit": "{{used}} von {{limit}} E-Mails in den letzten {{hours}} Stunden gesendet.",
+      "left": "{{left}} bleiben für Kampagnen und Erinnerungen; {{reserved}} sind für Bestellungen und Passwörter reserviert.",
+      "held": "Kampagnen und Erinnerungen warten, bis wieder Platz ist.",
+      "settingsLink": "Limit festlegen"
     }
   },
   "circles": {

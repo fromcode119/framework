@@ -5,6 +5,7 @@ import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { EmailPreferencesTokenService } from '@core/email/email-preferences-token-service';
 import { EmailLogoUrl } from '@core/email/email-logo-url';
 import { SystemConstants } from '@core/constants/system.constants';
+import { AppPathConstants } from '@core/constants/app-path.constants';
 import { MetaContextProxy } from '@core/plugin/context/meta';
 import { SigningSecretService } from '@core/security/signing-secret-service';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
@@ -12,7 +13,8 @@ import { PluginInbox } from '@core/email/plugin-inbox';
 import { EmailTemplateRegistry } from '@core/email/email-template-registry';
 import { IEmailTemplateDescriptor } from '@core/email/interfaces/email-template-descriptor.interface';
 import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
-import { IInboxAccount, IInboxFetchOptions } from '@fromcode119/email';
+import { IEmailOptions, IInboxAccount, IInboxFetchOptions } from '@fromcode119/email';
+import { EmailTrackingBridge } from '@core/email/email-tracking-bridge';
 
 /**
  * `context.email` — the mail driver, plus the ability to DECLARE an opt-outable stream.
@@ -22,12 +24,12 @@ import { IInboxAccount, IInboxFetchOptions } from '@fromcode119/email';
  * private string constant (`'review-invitation'`) into something a preferences screen can enumerate and
  * name, without that screen having to know which plugins exist.
  *
- * The driver's own members a plugin may call are listed by name — `send`, `suppress`, `isSuppressed` —
+ * The driver's own members a plugin may call are listed by name — `send`, `suppress`, `isSuppressed`, `sendingRoom` —
  * and nothing else of the driver is reachable.
  */
 export class EmailContextProxy {
   /** The framework-owned preferences page. Kept here so no plugin hardcodes the path. */
-  private static readonly PREFERENCES_PATH = '/unsubscribe';
+  private static readonly PREFERENCES_PATH = AppPathConstants.FRONTEND.EMAIL_PREFERENCES;
 
   /**
    * `activeThemeSlug` is the plugin's own `paths.resolveActiveThemeSlug` — the theme this request's
@@ -142,13 +144,29 @@ export class EmailContextProxy {
       // The sender is the platform's to state: whatever a plugin puts there is replaced by its own slug.
       // A template is named by the plugin and recorded under its slug, so one plugin's key never files
       // mail under another's.
-      send: (options: Record<string, unknown>) => driver.send({
-        ...(options ?? {}),
-        sender: slug,
-        template: options?.template ? EmailTemplateRegistry.idOf(slug, String(options.template)) : undefined,
-      }),
+      send: async (options: Record<string, unknown>) => {
+        const stamped = {
+          ...(options ?? {}),
+          sender: slug,
+          // Only the platform may say mail in a stream is not optional.
+          essential: undefined,
+          template: options?.template ? EmailTemplateRegistry.idOf(slug, String(options.template)) : undefined,
+        } as unknown as IEmailOptions;
+        if (!EmailTrackingBridge.applies(stamped)) return driver.send(stamped);
+        // Tracking is per person, so each recipient gets their own copy — only when something tracks.
+        // A caller may pass one string holding several addresses ("a@x.test, b@x.test"), which the transport accepts.
+        const addresses = (Array.isArray(stamped.to) ? stamped.to : [stamped.to]).flatMap((entry) => String(entry ?? '').split(/[,;]/)).map((entry) => entry.trim()).filter(Boolean);
+        const results: unknown[] = [];
+        for (const address of addresses) {
+          const suppressed = await driver.isSuppressed(address, stamped.category);
+          const html = suppressed ? null : await EmailTrackingBridge.htmlFor(manager, stamped, address);
+          results.push(await driver.send({ ...stamped, to: address, ...(html ? { html } : {}) }));
+        }
+        return results.length === 1 ? results[0] : results;
+      },
       suppress: (address: string, category?: string) => driver.suppress(address, category),
       isSuppressed: (address: string, category?: string) => driver.isSuppressed(address, category),
+      sendingRoom: async (): Promise<number | null> => (await driver.sendingUsage())?.optionalLeft ?? null,
     };
   }
 }

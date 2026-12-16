@@ -1,5 +1,5 @@
 import { IDatabaseManager } from '@fromcode119/database';
-import { CoercionUtils, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
+import { CoercionUtils, SystemConstants, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
@@ -44,12 +44,21 @@ export class SelfServeWorkspaceService {
     const created = await this.tenants.create(
       { slug, primaryHost: host, kind: 'workspace', preset: offer.preset, adminEmail: input.email },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
+      input.userId,
     );
-    // Who sold it and to whom: what lets the selling site set this workspace's plan later.
-    await new WorkspaceSale(input.siteId, input.userId).write(this.db, created.tenant.id);
+    // Who sold it and to whom: what lets the selling site set this workspace's plan later. The owner is the
+    // account the membership went to — the person's console account when the address has one.
+    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId).write(this.db, created.tenant.id);
     // Where the person opens it: the site's one console for its customers when it has one.
     const seller = await this.registry.get(input.siteId);
     return { slug, host: seller?.customerConsoleHosts()[0] || host };
+  }
+
+  /** The account the new workspace's membership went to — read from the membership itself, never guessed. */
+  private async ownerOf(workspaceId: string, buyerId: string): Promise<string> {
+    const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { tenant_id: workspaceId } }));
+    const members = (Array.isArray(rows) ? rows : []).map((row: any) => CoercionUtils.toString(row?.userId));
+    return members.includes(buyerId) || members.length !== 1 ? buyerId : members[0];
   }
 
   /**

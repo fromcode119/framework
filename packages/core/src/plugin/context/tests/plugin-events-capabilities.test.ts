@@ -45,4 +45,15 @@ describe('PluginEventsCapabilities.build — provide', () => {
     expect(provided.find((p) => p.id === 'historyDays')).toMatchObject({ slug: 'sample-unit-provider', label: 'History kept', unit: 'days' });
     expect(provided.find((p) => p.id === 'seats')).not.toHaveProperty('unit');
   });
+
+  it('keeps the label a provider declares for exactly one, so a consumer can say "1 seat"', () => {
+    const plugin = { manifest: { slug: 'sample-one-provider', namespace: 'org.sample' } } as any;
+    const security = { hasCapability: () => true, handleViolation: () => undefined };
+    const { capabilities } = PluginEventsCapabilities.build(plugin, {} as any, security, { warn: () => undefined } as any, () => undefined, () => undefined);
+    capabilities.provide('sample.one-limit', { id: 'seats', label: 'Seats', labelOne: 'Seat' });
+    capabilities.provide('sample.one-limit', { id: 'rooms', label: 'Rooms' });
+    const provided = CapabilityProviderRegistry.providersOf('sample.one-limit');
+    expect(provided.find((p) => p.id === 'seats')).toMatchObject({ label: 'Seats', labelOne: 'Seat' });
+    expect(provided.find((p) => p.id === 'rooms')).not.toHaveProperty('labelOne');
+  });
 });

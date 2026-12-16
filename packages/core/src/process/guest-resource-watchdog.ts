@@ -25,12 +25,13 @@ export class GuestResourceWatchdog {
   static readonly TICKS_PER_SECOND = 100;
   /** Disk is walked every second sample (10 s): a filesystem walk costs more than reading `/proc`. */
   static readonly DISK_EVERY = 2;
+  private static readonly books = new Map<number, { seen: Map<number, number>; retired: number }>();
 
   constructor(
     private readonly read: (target: IGuestResourceTarget) => { cpuTicks: number; rssMb: number } | null = GuestResourceWatchdog.readProc,
     private readonly sampleMs = GuestResourceWatchdog.SAMPLE_MS,
     private readonly now: () => number = Date.now,
-    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number } = GuestDiskUsage.measure,
+    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskUsage.measure,
   ) {}
 
   static isSupported(): boolean {
@@ -62,6 +63,10 @@ export class GuestResourceWatchdog {
       const disk = limits.diskMb > 0 && target.uid !== undefined && target.uid !== null && ticks % GuestResourceWatchdog.DISK_EVERY === 0
         ? this.measureDisk(target.uid, target.dirs ?? [])
         : null;
+      if (disk?.exhausted) {
+        stop();
+        return onBreach('kept more files and directories on disk than can be looked through');
+      }
       if (disk && disk.files > GuestDiskUsage.MAX_FILES) {
         stop();
         return onBreach(`kept more than ${GuestDiskUsage.MAX_FILES} files on disk`);
@@ -95,17 +100,24 @@ export class GuestResourceWatchdog {
     if (target.uid === undefined || target.uid === null) return { cpuTicks: own.cpuTicks, rssMb: own.rssMb };
     let cpuTicks = 0;
     let rssMb = 0;
+    const live = new Map<number, number>();
     for (const pid of GuestResourceWatchdog.pidsOf(target.uid)) {
       const usage = GuestResourceWatchdog.readPid(pid);
       if (!usage) continue;
+      live.set(pid, usage.cpuTicks);
       cpuTicks += usage.cpuTicks;
       rssMb += usage.rssMb;
     }
-    return { cpuTicks, rssMb };
+    // A process that disappeared between samples keeps what it had used: the total never goes down.
+    const book = GuestResourceWatchdog.books.get(target.uid) ?? { seen: new Map<number, number>(), retired: 0 };
+    for (const [pid, ticks] of book.seen) if (!live.has(pid)) book.retired += ticks;
+    book.seen = live;
+    GuestResourceWatchdog.books.set(target.uid, book);
+    return { cpuTicks: cpuTicks + book.retired, rssMb };
   }
 
   /** Every live process running as `uid`. */
-  static pidsOf(uid: number): number[] {
+  static pidsOf(uid: number, outsideTreesOf: number[] = []): number[] {
     const pids: number[] = [];
     let entries: string[] = [];
     try { entries = fs.readdirSync('/proc'); } catch { return pids; }
@@ -114,7 +126,22 @@ export class GuestResourceWatchdog {
       const usage = GuestResourceWatchdog.readPid(Number(entry));
       if (usage && usage.uid === uid) pids.push(Number(entry));
     }
-    return pids;
+    return outsideTreesOf.length ? pids.filter((pid) => !GuestResourceWatchdog.descendsFrom(pid, outsideTreesOf)) : pids;
+  }
+
+  /** Whether `pid` is one of `roots` or was started, however indirectly, by one of them. */
+  static descendsFrom(pid: number, roots: number[], parentOf: (pid: number) => number = GuestResourceWatchdog.parentOf): boolean {
+    for (let current = pid, steps = 0; current > 1 && steps < 64; current = parentOf(current), steps += 1) {
+      if (roots.includes(current)) return true;
+    }
+    return false;
+  }
+
+  private static parentOf(pid: number): number {
+    try {
+      const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+      return Number(stat.slice(stat.lastIndexOf(')') + 2).split(' ')[1]) || 0;
+    } catch { return 0; }
   }
 
   private static readPid(pid: number): { cpuTicks: number; rssMb: number; uid: number } | null {
@@ -122,8 +149,9 @@ export class GuestResourceWatchdog {
       const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
       // The command name is in parentheses and may itself hold spaces or parentheses: fields start after the LAST ')'.
       const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ');
-      // Field 3 (state) is fields[0], so utime (14) and stime (15) are fields[11] and fields[12].
-      const cpuTicks = Number(fields[11]) + Number(fields[12]);
+      // Field 3 (state) is fields[0]: utime, stime, cutime, cstime are fields[11..14]. The last two are the time of
+      // children already reaped, so a worker that ran and exited is still counted.
+      const cpuTicks = Number(fields[11]) + Number(fields[12]) + Number(fields[13]) + Number(fields[14]);
       const status = fs.readFileSync(`/proc/${pid}/status`, 'utf8');
       const rssKb = Number(/^VmRSS:\s+(\d+)\s+kB/m.exec(status)?.[1] ?? 0);
       const uid = Number(/^Uid:\s+(\d+)/m.exec(status)?.[1] ?? -1);

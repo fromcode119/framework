@@ -12,6 +12,7 @@ import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
 import { SsoOauthClientFactory } from '@api/controllers/auth/sso/sso-oauth-client-factory';
+import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 /**
  * Password-reset (forgot/reset) and SSO login handlers. Extracted from
@@ -56,20 +57,13 @@ export class AuthControllerSso extends AuthControllerRegistration {
     }
 
     const genericMessage = 'If an account exists, a password reset link has been sent.';
-
     try {
       if (await this.passwordResetLimitReached(email, NetworkAddressUtils.resolveClientIp(req) || '')) {
         return res.json({ success: true, message: genericMessage });
       }
       const user = await AccountDirectory.findByEmail(this.db, email);
-      if (!user) {
-        return res.json({ success: true, message: genericMessage });
-      }
-
-      const accountStatus = await this.getUserAccountStatus(user.id);
-      if (accountStatus !== AccountStatus.ACTIVE) {
-        return res.json({ success: true, message: genericMessage });
-      }
+      if (!user) return res.json({ success: true, message: genericMessage });
+      if ((await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return res.json({ success: true, message: genericMessage });
 
       const issued = await this.issuePasswordResetToken(user.id, email);
       const resetUrl = await this.buildPasswordResetUrl(req, issued.token, contextHint);
@@ -178,6 +172,8 @@ export class AuthControllerSso extends AuthControllerRegistration {
     await this.pushPasswordHistory(tokenResult.userId, hashed);
     await this.upsertMeta(this.getPasswordChangedAtKey(tokenResult.userId), new Date().toISOString());
     await this.setForcePasswordReset(tokenResult.userId, false);
+    // The reset link reached this address: that proves it as fully as the confirmation link does.
+    await this.setEmailVerified(tokenResult.userId, true);
     await this.revokeAllSessionsForUser(tokenResult.userId);
     await this.liftLoginLock(tokenResult.email, NetworkAddressUtils.resolveClientIp(req) || '');
 
@@ -253,7 +249,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
    * duplicated); otherwise a customer account is created, but only where registration is open. An
    * existing account that is not yet a member of this storefront's site joins it only there, too.
    */
-  protected async resolveSsoAccount(req: Request, identity: SsoIdentity, provider: string): Promise<any | SsoSignInError> {
+  protected async resolveSsoAccount(req: Request, identity: SsoIdentity, provider: string, workspaceName = ''): Promise<any | SsoSignInError> {
     if (!(await this.isFrontendAuthEnabledForRequest(req))) return SsoSignInError.SIGN_IN_DISABLED;
     if (!identity.emailVerified || !identity.email || !this.isValidEmail(identity.email)) return SsoSignInError.UNVERIFIED_EMAIL;
 
@@ -270,6 +266,8 @@ export class AuthControllerSso extends AuthControllerRegistration {
       await this.pushPasswordHistory(user.id, hashedPassword);
       await this.upsertMeta(this.getPasswordChangedAtKey(user.id), new Date().toISOString());
       this.manager.hooks.emit('auth:user:registered', { userId: user.id, email: identity.email, context: { ssoProvider: provider } });
+      // Owed as the password sign-up owes it; the provider proved the address, so `completeSsoSignIn` creates it.
+      await this.pendingWorkspaces?.oweOnSignUp(user.id, AuthControllerPolicy.storefrontSiteId(req), workspaceName);
     }
 
     if ((await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return SsoSignInError.ACCOUNT_INACTIVE;
@@ -279,6 +277,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
       return SsoSignInError.REGISTRATION_CLOSED;
     }
     await this.setEmailVerified(user.id, true);
+    await this.setEmailProven(user.id, identity.email);
     await this.joinStorefrontSite(req, user.id);
     return user;
   }
@@ -286,6 +285,8 @@ export class AuthControllerSso extends AuthControllerRegistration {
   /** Issues the session for an account a provider signed in, and records it. */
   protected async completeSsoSignIn(req: Request, res: Response, user: any, provider: string) {
     const email = this.normalizeEmail(user.email);
+    // Before the session, as a password sign-in does, so the session already administers the workspace.
+    await this.pendingWorkspaces?.settle(String(user.id), email, this.getRequestHostAndProto(req));
     const loginResult = await this.issueLoginSession(req, res, user);
     await this.clearLoginThrottleState(this.getLoginThrottleKey(email, NetworkAddressUtils.resolveClientIp(req) || ''));
     await this.manager.writeLog(

@@ -1,10 +1,9 @@
+import { IPluginProvision, IPluginProvisions } from '@fromcode119/document-plan';
 import { RenderRegistrationTrace } from '@fromcode119/core/client';
 import { ServerPluginContext } from '@/lib/ssr/server-plugin-context';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeServerRegistryState } from '@/lib/ssr/theme-server-registry-state';
 import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
-import { IPluginProvision } from '@/lib/ssr/interfaces/plugin-provision.interface';
-import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
 
 /**
  * The plugins of one server-render world, loaded when a page needs them rather than all at boot.

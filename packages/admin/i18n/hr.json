@@ -684,6 +684,7 @@
       "singleSite": "Mjesto koje ova instalacija poslužuje",
       "sites": "Mjesta",
       "addSite": "Dodaj mjesto",
+      "notHere": "Ova konzola nema stranicu računa.",
       "profile": "Prikaži profil",
       "certificates": "Certifikati",
       "systemSettings": "Postavke sustava",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Lokacija IP adrese",
       "geoLookupTitle": "Utvrđivanje države i grada posjetitelja",
       "geoLookupDescription": "Čuva besplatnu bazu gradova DB-IP na ovom poslužitelju i omogućuje dodacima da iz adrese utvrde državu, regiju i grad (na primjer za analitiku). Najveća je preciznost razina grada; iz adrese nije moguće dobiti točnije podatke. Isključivanjem se baza uklanja pa na poslužitelju ne ostaju nikakvi podaci o lokaciji.",
-      "geoDatabaseTitle": "Baza podataka",
+      "geoDatabaseTitle": "Baza podataka gradova",
+      "geoNetworkTitle": "Baza podataka mreža",
       "geoDatabaseNone": "Nije instalirana",
       "geoDatabaseInstalled": "Izdanje {{edition}}, {{size}} MB, instalirano {{installedAt}}",
       "geoLastChecked": "Zadnja provjera {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Isključeno — dok ova stranica nema vlastitog pružatelja e-pošte, njezine se poruke odbijaju umjesto da se pošalju.",
       "platformMailFallback": "Zamjenska e-pošta platforme",
       "usedOnlyWhileThisSite": "Koristi se samo dok ova stranica nema gore konfiguriranog pružatelja e-pošte. Vlastiti pružatelj uvijek ima prednost.",
+      "platformSenderFrom": "Pošiljatelj preko poslužitelja platforme",
+      "platformSenderFromHelp": "Što primatelji vide kao pošiljatelja e-pošte ove stranice: Ime <adresa> ili samo adresa. Prazno: pošiljatelj platforme. Poslužitelj pošte mora dopustiti sandučiću platforme slanje s ove adrese, inače odbija poruku.",
+      "platformSenderFromLocked": "Postavlja platforma za ovu stranicu. Prazno: pošiljatelj platforme.",
+      "platformSenderFromPlaceholder": "Primjer trgovina <hello@example.com>",
       "platformSenderOnLocked": "Uključeno — ovo može promijeniti samo administrator platforme jer se koristi vlastiti poslužitelj e-pošte platforme.",
       "platformSenderOffLocked": "Isključeno — ovo može promijeniti samo administrator platforme jer se koristi vlastiti poslužitelj e-pošte platforme.",
       "isRequired": "{{label}} je obavezno.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "tajna spremljena",
       "noProvidersYetHint": "Dodajte pružatelja kako biste ovo uključili.",
       "fileReadFailed": "Nije moguće pročitati {{name}}.",
+      "settingsFileFilled": "{{fields}} ispunjeno iz datoteke {{name}}. Pritisnite Spremi za zadržavanje.",
+      "settingsFileMissing": "U datoteci {{name}} nema: {{fields}}.",
       "fileTypes": "{{types}} · čita se u vašem pregledniku; sprema se samo sadržaj, šifrirano.",
       "fileSavedChooseToReplace": "Datoteka je sigurno spremljena. Odaberite novu samo ako je želite zamijeniti.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Ime pošiljatelja",
                   "placeholder": "Prikazuje se uz adresu; zadano je naziv platforme"
+                },
+                "sendLimit": {
+                  "label": "Ograničenje slanja: e-poruke",
+                  "description": "Koliko e-poruka plan pružatelja dopušta ovom računu poslati u tom razdoblju. Prazno: nema ograničenja."
+                },
+                "sendLimitHours": {
+                  "label": "Ograničenje slanja: razdoblje u satima",
+                  "description": "Razdoblje na koje se ograničenje odnosi, npr. 24 za dnevno ograničenje. Vrijedi samo kad su oba polja ispunjena."
+                },
+                "sendReserved": {
+                  "label": "Ograničenje slanja: rezervirano za važne e-poruke",
+                  "description": "Koliko je tih e-poruka rezervirano za narudžbe, lozinke i prijavu. Kampanje i podsjetnici staju prije nego što ih iskoriste."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client ID-jevi mobilnih aplikacija",
                   "description": "Jedan po retku. Prijava iz vaše iOS ili Android aplikacije prihvaća se samo za ovdje navedene ID-jeve."
                 }
+              },
+              "settingsFile": {
+                "label": "Datoteka od Googlea (ispunjava Client ID i Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privatni ključ (.p8)",
-                  "description": "Cijeli sadržaj datoteke .p8 koju vam je Apple omogućio preuzeti jednom za taj ključ."
+                  "description": "Datoteka .p8 koju vam je Apple dopustio jednom preuzeti za taj ključ."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Njezina baza podataka, odabrana pri postavljanju, sadrži samo jedno web-mjesto, pa se ovdje ne mogu dodavati nova. Za više web-mjesta postavite instalaciju na PostgreSQL i ondje uvezite arhivu ovog web-mjesta."
     },
     "signupWorkspace": "Registracija",
-    "signupWorkspaceText": "Svatko tko se registrira na ovoj stranici dobiva i vlastiti radni prostor iz ovog predloška na adresi <naziv>.<domena> i postaje njegov administrator. Ostavite oba polja prazna i registracija stvara samo račun.",
+    "signupWorkspaceText": "Svatko tko se registrira na ovoj stranici dobiva i vlastiti radni prostor iz ovog predloška na adresi <naziv>.<domena> i postaje njegov administrator. Ostavite oba polja prazna i registracija stvara samo račun. Konzola za korisnike stranice uvijek ima izgled ovog predloška, bez obzira na izgled vlastite konzole stranice.",
     "signupWorkspaceNone": "Bez prostora — registracija stvara samo račun",
     "signupWorkspaceDomain": "Domena prostora, npr. example.com",
     "siteId": "ID web-mjesta",
@@ -5172,7 +5195,8 @@
       "suppressed": "Nije poslano: odjavljen",
       "failed": "Nije uspjelo",
       "bounced": "Vraćeno",
-      "complained": "Označeno kao neželjena pošta"
+      "complained": "Označeno kao neželjena pošta",
+      "retrying": "Poslat će se ponovno"
     },
     "resend": {
       "button": "Pošalji ponovno",
@@ -5309,6 +5333,13 @@
       "failed": "Sandučić za vraćenu poštu nije bilo moguće pročitati: {{error}}",
       "lastRead": "Vraćene e-poruke čitaju se iz sandučića za vraćenu poštu svakih 15 minuta. Zadnje čitanje: {{date}}.",
       "notReadYet": "Vraćene e-poruke čitaju se iz sandučića za vraćenu poštu svakih 15 minuta. Još nije pročitan."
+    },
+    "sending": {
+      "count": "Poslani e-mailovi u zadnjih {{hours}} sati: {{used}}.",
+      "ofLimit": "Poslano {{used}} od {{limit}} e-mailova u zadnjih {{hours}} sati.",
+      "left": "Za kampanje i podsjetnike ostaje {{left}}, a {{reserved}} se čuva za narudžbe i lozinke.",
+      "held": "Kampanje i podsjetnici čekaju dok se ne oslobodi mjesto.",
+      "settingsLink": "Postavi ograničenje"
     }
   },
   "circles": {

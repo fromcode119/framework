@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { StringUtils } from '@core/utils/string-utils';
 
 describe('StringUtils', () => {
+  it('keeps a date, and any value that is not a plain object, as it is', () => {
+    const paidAt = new Date('2026-12-06T00:00:00.000Z');
+    const bytes = Buffer.from('pdf');
+    const row = StringUtils.toCamelCaseKeysDeep({ paid_at: paidAt, file_bytes: bytes, nested_row: { created_at: paidAt } }) as Record<string, any>;
+    expect(row.paidAt).toBe(paidAt);
+    expect(row.fileBytes).toBe(bytes);
+    expect(row.nestedRow.createdAt).toBe(paidAt);
+  });
+
   it('recursively normalizes object keys to camelCase', () => {
     expect(StringUtils.toCamelCaseKeysDeep({
       order_number: 'A-1',

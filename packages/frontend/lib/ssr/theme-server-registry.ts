@@ -1,5 +1,6 @@
 import { ServerSlotEntry } from '@/lib/ssr/server-slot-entry';
 import { ThemeServerRegistryState } from '@/lib/ssr/theme-server-registry-state';
+import { ServerPluginApiScope } from '@/lib/ssr/server-plugin-api-scope';
 
 /**
  * Server-side twin of the registration state that
@@ -97,6 +98,9 @@ export class ThemeServerRegistry {
       registerPluginApi: (namespace: string, slug: string, client: unknown) => {
         ThemeServerRegistry.target().registerPluginApi(namespace, slug, client);
       },
+      // Read back through the render in progress, so the static bridge answers what the React context does.
+      getPluginApi: (namespace: string, slug: string) => ServerPluginApiScope.getPluginApi(namespace, slug),
+      hasPluginApi: (namespace: string, slug: string) => ServerPluginApiScope.hasPluginApi(namespace, slug),
       // `ContextBridge.api` proxies onto this; plugin clients read `getBaseUrl()` from it to build
       // absolute URLs. Supplied by `ThemeServerRenderer` before any bundle is imported.
       stableApiBridge: apiBridge,

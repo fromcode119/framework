@@ -684,6 +684,7 @@
       "singleSite": "Is-sit li sservi din l-installazzjoni",
       "sites": "Siti",
       "addSite": "Żid sit",
+      "notHere": "Din il-console m’għandhiex paġna tal-kont.",
       "profile": "Ara l-profil",
       "certificates": "Ċertifikati",
       "systemSettings": "Issettjar tas-sistema",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Post tal-IP",
       "geoLookupTitle": "Sib il-pajjiż u l-belt tal-viżitaturi",
       "geoLookupDescription": "Iżomm id-database b'xejn tal-bliet ta' DB-IP fuq dan is-server u jħalli lill-plugins jibdlu indirizz f'pajjiż, reġjun u belt (pereżempju, għall-analitika). L-eqreb preċiżjoni hija l-belt; minn indirizz ma jistax jinkiseb aktar minn hekk. Meta jkun mitfi, id-database titneħħa, u għalhekk l-ebda dejta tal-post ma tibqa' fuq is-server.",
-      "geoDatabaseTitle": "Database",
+      "geoDatabaseTitle": "Database tal-ibliet",
+      "geoNetworkTitle": "Database tan-netwerks",
       "geoDatabaseNone": "Mhux installata",
       "geoDatabaseInstalled": "Edizzjoni {{edition}}, {{size}} MB, installata {{installedAt}}",
       "geoLastChecked": "L-aħħar verifika {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Mitfi — sakemm dan is-sit m'għandux fornitur tal-posta tiegħu, il-messaġġi tiegħu jiġu rifjutati minflok jintbagħtu.",
       "platformMailFallback": "Posta ta' riżerva tal-pjattaforma",
       "usedOnlyWhileThisSite": "Tintuża biss sakemm dan is-sit m'għandux fornitur tal-posta kkonfigurat hawn fuq. Fornitur tiegħu dejjem jieħu preċedenza.",
+      "platformSenderFrom": "Mittent permezz tas-server tal-pjattaforma",
+      "platformSenderFromHelp": "Dak li jaraw ir-riċevituri bħala l-mittent tal-emails ta' dan is-sit: Isem <indirizz> jew l-indirizz biss. Vojt: il-mittent tal-pjattaforma. Is-server tal-posta għandu jħalli l-kaxxa tal-pjattaforma tibgħat minn dan l-indirizz, inkella jirrifjuta l-messaġġ.",
+      "platformSenderFromLocked": "Issettjat mill-pjattaforma għal dan is-sit. Vojt: il-mittent tal-pjattaforma.",
+      "platformSenderFromPlaceholder": "Ħanut Eżempju <hello@example.com>",
       "platformSenderOnLocked": "Mixgħul — amministratur tal-pjattaforma biss jista' jibdel dan, għax juża s-server tal-posta tal-pjattaforma stess.",
       "platformSenderOffLocked": "Mitfi — amministratur tal-pjattaforma biss jista' jibdel dan, għax juża s-server tal-posta tal-pjattaforma stess.",
       "isRequired": "{{label}} huwa meħtieġ.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "sigriet issejvjat",
       "noProvidersYetHint": "Żid fornitur biex tixgħel dan.",
       "fileReadFailed": "Ma setax jinqara {{name}}.",
+      "settingsFileFilled": "{{fields}} imtlew minn {{name}}. Agħfas Issejvja biex iżżommhom.",
+      "settingsFileMissing": "{{fields}} ma nstabux f'{{name}}.",
       "fileTypes": "{{types}} · jinqara fil-browser tiegħek; il-kontenut biss jiġi ssejvjat, kriptat.",
       "fileSavedChooseToReplace": "Hemm fajl issejvjat b'mod sigur. Agħżel wieħed ġdid biss biex tissostitwih.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Isem tal-mittent",
                   "placeholder": "Jidher ħdejn l-indirizz; b'mod default huwa l-isem tal-pjattaforma"
+                },
+                "sendLimit": {
+                  "label": "Limitu tal-bgħit: emails",
+                  "description": "Kemm-il email il-pjan tal-fornitur iħalli lil dan il-kont jibgħat f’dak il-perjodu. Vojt: l-ebda limitu."
+                },
+                "sendLimitHours": {
+                  "label": "Limitu tal-bgħit: perjodu f’sigħat",
+                  "description": "Il-perjodu li għalih japplika l-limitu, eż. 24 għal limitu ta’ kuljum. Japplika biss meta jimtlew iż-żewġ oqsma."
+                },
+                "sendReserved": {
+                  "label": "Limitu tal-bgħit: miżmuma għal emails importanti",
+                  "description": "Kemm minn dawk l-emails jinżammu għall-ordnijiet, il-passwords u d-dħul. Il-kampanji u t-tfakkiriet jieqfu qabel ma jużawhom."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client IDs tal-app mobbli",
                   "description": "Wieħed f'kull linja. Il-login mill-app iOS jew Android tiegħek jiġi aċċettat biss għall-IDs elenkati hawn."
                 }
+              },
+              "settingsFile": {
+                "label": "Fajl minn Google (jimla Client ID u Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Ċavetta privata (.p8)",
-                  "description": "Il-kontenut sħiħ tal-fajl .p8 li Apple ħallietek tniżżel darba għal dik iċ-ċavetta."
+                  "description": "Il-fajl .p8 li Apple ħallietek tniżżel darba għal dik iċ-ċavetta."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Id-database tagħha, magħżula fis-setup, iżżomm sit wieħed biss, għalhekk ma jistgħux jiżdiedu siti hawn. Biex tħaddem diversi, waqqaf installazzjoni fuq PostgreSQL u importa l-arkivju ta' dan is-sit hemmhekk."
     },
     "signupWorkspace": "Reġistrazzjoni",
-    "signupWorkspaceText": "Kull min jirreġistra f’dan is-sit jieħu wkoll spazju tax-xogħol tiegħu minn dan il-mudell, f’<isem>.<dominju>, u jsir l-amministratur tiegħu. Ħalli t-tnejn vojta u r-reġistrazzjoni toħloq kont biss.",
+    "signupWorkspaceText": "Kull min jirreġistra f’dan is-sit jieħu wkoll spazju tax-xogħol tiegħu minn dan il-mudell, f’<isem>.<dominju>, u jsir l-amministratur tiegħu. Ħalli t-tnejn vojta u r-reġistrazzjoni toħloq kont biss. Il-console għall-klijenti tas-sit dejjem ikollha d-dehra ta’ dan il-mudell, tkun xi tkun id-dehra tal-console tas-sit innifsu.",
     "signupWorkspaceNone": "L-ebda spazju — ir-reġistrazzjoni toħloq kont biss",
     "signupWorkspaceDomain": "Dominju għall-ispazji, eż. example.com",
     "siteId": "ID tas-sit",
@@ -5172,7 +5195,8 @@
       "suppressed": "Mhux mibgħut: ħareġ mis-sottoskrizzjoni",
       "failed": "Falla",
       "bounced": "Irritorna",
-      "complained": "Immarkat bħala spam"
+      "complained": "Immarkat bħala spam",
+      "retrying": "Jerġa' jintbagħat"
     },
     "resend": {
       "button": "Ibgħat mill-ġdid",
@@ -5309,6 +5333,13 @@
       "failed": "Il-kaxxa postali tar-ritorni ma setgħetx tinqara: {{error}}",
       "lastRead": "L-emails li reġgħu lura jinqraw mill-kaxxa postali tar-ritorni kull 15-il minuta. L-aħħar qari: {{date}}.",
       "notReadYet": "L-emails li reġgħu lura jinqraw mill-kaxxa postali tar-ritorni kull 15-il minuta. Għadha ma nqrietx."
+    },
+    "sending": {
+      "count": "Intbagħtu {{used}} emails fl-aħħar {{hours}} siegħa.",
+      "ofLimit": "Intbagħtu {{used}} minn {{limit}} emails fl-aħħar {{hours}} siegħa.",
+      "left": "Fadal {{left}} għall-kampanji u t-tfakkiriet; {{reserved}} jinżammu għall-ordnijiet u l-passwords.",
+      "held": "Il-kampanji u t-tfakkiriet jistennew sakemm ikun hemm spazju.",
+      "settingsLink": "Issettja l-limitu"
     }
   },
   "circles": {

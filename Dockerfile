@@ -64,6 +64,7 @@ COPY packages/cli/package.json ./packages/cli/
 COPY packages/core/package.json ./packages/core/
 COPY packages/create/package.json ./packages/create/
 COPY packages/database/package.json ./packages/database/
+COPY packages/document-plan/package.json ./packages/document-plan/
 COPY packages/email/package.json ./packages/email/
 COPY packages/frontend/package.json ./packages/frontend/
 COPY packages/marketplace-client/package.json ./packages/marketplace-client/
@@ -135,7 +136,7 @@ ENV MALLOC_ARENA_MAX=2
 # templates on a site that renders with Node never starts it.
 FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
-ARG TEMPLATE_RENDERER_REF=443ecfb35beb16b93f1186e3beec7edcd70235b1
+ARG TEMPLATE_RENDERER_REF=c92328bf72540b1bb679dbbdd2734025c0739097
 ARG TEMPLATE_RENDERER_BIN=lyite
 WORKDIR /src
 RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
@@ -143,6 +144,23 @@ RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
     cargo build --release --locked && \
     install -D -m 0755 "target/release/$TEMPLATE_RENDERER_BIN" /out/template-renderer && \
     install -D -m 0644 data/lyite-icu.dat /out/lyite-icu.dat
+
+# The storefront server (`FRONTEND_SERVER=front`): a native HTTP server that serves the files and draws every
+# page itself from the api's plan, with no Node process unless a site needs a Node render host. It is also the
+# frontend container's command: with any other setting it replaces itself with the Next launcher.
+FROM public.ecr.aws/docker/library/rust:1-bookworm AS storefront-front
+WORKDIR /src
+COPY config/header-rules.json config/header-rules.json
+COPY packages/storefront-server packages/storefront-server
+RUN cd packages/storefront-server && cargo build --release --locked && \
+    install -D -m 0755 target/release/storefront-server /out/storefront-server
+
+# One function for the plugin processes: give the C allocator's free memory back (`packages/core/native`).
+# Built on the runtime image's Debian release, like the two above; it links against that glibc.
+FROM public.ecr.aws/docker/library/rust:1-bookworm AS memory-release
+WORKDIR /src
+COPY packages/core/native/memory-release ./
+RUN cargo build --release --locked && install -D -m 0644 target/release/libmemory_release.so /out/memory-release.node
 
 FROM base AS builder
 ARG NEXT_PUBLIC_ADMIN_APPEARANCE=
@@ -229,12 +247,26 @@ RUN npm run build:frontend-host > /tmp/build-frontend-host.log 2>&1; ec=$?; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-host FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-host OK ==="
 
-# Step 7a: The storefront server that runs without Next (`FRONTEND_SERVER=direct`). Bundled here so the image
-# ships it beside Next's build; the app launcher picks one of the two at start.
+# Step 7a: The storefront's document code bundled without Next. The next step runs it to write this build's
+# document assets, which the storefront server lays over every plan.
 RUN npm run build:frontend-direct > /tmp/build-frontend-direct.log 2>&1; ec=$?; \
     tail -40 /tmp/build-frontend-direct.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-direct FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
     echo "=== build:frontend-direct OK ==="
+
+# Step 7a': This build's document assets (runtime script, layout CSS, inline boot scripts, banner CSS) beside the
+# direct bundle, for the native front to lay over a plan made where this build is not. Needs Next's build and the
+# runtime bundle above; a document with no runtime script would boot nothing, so an empty one fails the build.
+RUN npm run build:frontend-assets > /tmp/build-frontend-assets.log 2>&1; ec=$?; \
+    tail -5 /tmp/build-frontend-assets.log; \
+    [ $ec -ne 0 ] && echo "=== build:frontend-assets FAILED (exit $ec) ===" && exit $ec; \
+    grep -q '"runtimeScriptPath":"/' packages/frontend/dist-direct/document-assets.json || { echo "=== build:frontend-assets FAILED: no runtime script ===" && exit 1; }; \
+    echo "=== build:frontend-assets OK ==="
+
+# Beside core's built output, where a plugin process looks for it.
+COPY --from=memory-release /out/memory-release.node packages/core/dist/native/memory-release.node
+
+COPY --from=storefront-front /out/storefront-server packages/frontend/dist-direct/storefront-server
 
 # Step 7b: The template renderer next to the render host, where the storefront looks for it.
 COPY --from=template-renderer /out/template-renderer packages/frontend/dist-host/template-renderer
@@ -243,11 +275,22 @@ COPY --from=template-renderer /out/lyite-icu.dat packages/frontend/dist-host/lyi
 
 # Step 7c: The prelude: the framework's half of every site's translated program (`ProgramWorld` and the SDK),
 # translated once here by the renderer binary itself, so a site's own program translates only its theme and
-# plugin bundles when they change.
+# plugin bundles when they change. A framework package the prelude cannot resolve to source leaves every page's
+# program without it, so every site would quietly render on Node: that fails the build instead.
 RUN npm run build:frontend-lyite > /tmp/build-frontend-lyite.log 2>&1; ec=$?; \
     tail -40 /tmp/build-frontend-lyite.log; \
     [ $ec -ne 0 ] && echo "" && echo "=== build:frontend-lyite FAILED (exit $ec) — ERRORS ABOVE ===" && exit $ec; \
+    if grep -E 'library @fromcode119/[^ ]* has no runtime export' /tmp/build-frontend-lyite.log; then \
+      echo "=== build:frontend-lyite FAILED: a framework package resolved to no source; map it in packages/frontend/lyite/tsconfig.prelude.json ===" && exit 1; \
+    fi; \
     echo "=== build:frontend-lyite OK ==="
+
+# Step 7d: What every plugin's process loads as it starts, as one file (`PluginStartupCode`). After every step
+# that writes a package's dist: a file older than the code it holds is not used. `NODE_ENV` as at run time.
+RUN npm run build:plugin-startup > /tmp/build-plugin-startup.log 2>&1; ec=$?; \
+    tail -20 /tmp/build-plugin-startup.log; \
+    [ $ec -ne 0 ] && echo "=== build:plugin-startup FAILED (exit $ec) ===" && exit $ec; \
+    echo "=== build:plugin-startup OK ==="
 
 # Step 8: Runtime identities (T5c). Every app process gives up root for `node` the moment it starts
 # (`PrivilegeDrop`), so what it writes at runtime must be writable by `node`: the Next caches. The build
@@ -313,11 +356,12 @@ FROM builder AS frontend-only
 ENV NODE_ENV=production
 EXPOSE 3000
 ENV DEPLOYMENT_MODE=frontend
-# The launcher itself, not `npm run start`: npm stays resident as the parent of the app and holds ~15 MB
-# of a 512 MB container for nothing. The app reads its files relative to its own directory, so it runs
+# The storefront server itself, not `npm run start`: npm stays resident as the parent of the app and holds
+# ~15 MB of a 512 MB container for nothing. `FRONTEND_SERVER=front` makes it the storefront; otherwise it
+# execs the Next launcher in its place. The app reads its files relative to its own directory, so it runs
 # from there, as `npm --workspace` ran it.
 WORKDIR /app/packages/frontend
-CMD ["node", "../core/dist/process/app-launcher-main.js", "--app", "frontend", "--hostname", "0.0.0.0"]
+CMD ["/app/packages/frontend/dist-direct/storefront-server", "--app", "/app/packages/frontend"]
 
 # ===================================
 # MODE 5: Admin Only

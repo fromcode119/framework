@@ -17,4 +17,12 @@ export class AdminPageKeys {
    * shell and skip the gate.
    */
   static readonly LOGIN_FRAME = 'login-frame';
+
+  /**
+   * The way back in when the password is forgotten: asking for the email link, and setting the new
+   * password from it. Same boundary as `LOGIN_FRAME` — the appearance lays the screen out from
+   * `IPasswordRecoveryController`; the requests to `/auth/forgot-password` and `/auth/reset-password`
+   * stay with the framework's pages.
+   */
+  static readonly PASSWORD_RECOVERY_FRAME = 'password-recovery-frame';
 }

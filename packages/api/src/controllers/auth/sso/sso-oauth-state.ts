@@ -20,10 +20,19 @@ export class SsoOauthState {
     readonly returnTo: string,
     readonly errorTo: string,
     readonly redirectUri: string,
+    /** The business name a sign-up typed before choosing the provider, for the workspace it creates; '' for a sign-in. */
+    readonly workspaceName: string = '',
   ) {}
 
-  static begin(returnTo: string, errorTo: string, redirectUri: string): SsoOauthState {
-    return new SsoOauthState(randomBytes(24).toString('base64url'), randomBytes(48).toString('base64url'), returnTo, errorTo, redirectUri);
+  static readonly WORKSPACE_NAME_MAX = 120;
+
+  static begin(returnTo: string, errorTo: string, redirectUri: string, workspaceName = ''): SsoOauthState {
+    return new SsoOauthState(randomBytes(24).toString('base64url'), randomBytes(48).toString('base64url'), returnTo, errorTo, redirectUri, SsoOauthState.cleanName(workspaceName));
+  }
+
+  /** A workspace name as sign-up accepts it: trimmed and at most WORKSPACE_NAME_MAX characters. */
+  static cleanName(value: unknown): string {
+    return String(value ?? '').trim().slice(0, SsoOauthState.WORKSPACE_NAME_MAX);
   }
 
   /** The PKCE `code_challenge` (S256) sent to the provider. */
@@ -42,7 +51,7 @@ export class SsoOauthState {
   /** What the grant is scoped to: this exact state, for this provider, on this site. */
   scope(provider: string, tenantId: string | null): string {
     return createHash('sha256')
-      .update([this.state, this.verifier, this.returnTo, this.errorTo, this.redirectUri, provider, tenantId ?? ''].join('\n'))
+      .update([this.state, this.verifier, this.returnTo, this.errorTo, this.redirectUri, this.workspaceName, provider, tenantId ?? ''].join('\n'))
       .digest('base64url');
   }
 
@@ -54,7 +63,7 @@ export class SsoOauthState {
   }
 
   serialize(grant: string): string {
-    return Buffer.from(JSON.stringify({ s: this.state, v: this.verifier, r: this.returnTo, e: this.errorTo, u: this.redirectUri, g: grant })).toString('base64url');
+    return Buffer.from(JSON.stringify({ s: this.state, v: this.verifier, r: this.returnTo, e: this.errorTo, u: this.redirectUri, w: this.workspaceName, g: grant })).toString('base64url');
   }
 
   /** The state and its grant from a cookie, or null when the cookie is absent or malformed. */
@@ -63,7 +72,7 @@ export class SsoOauthState {
       const data = JSON.parse(Buffer.from(String(raw || ''), 'base64url').toString('utf8'));
       if (!data?.s || !data?.v || !data?.u || !data?.g) return null;
       return {
-        state: new SsoOauthState(String(data.s), String(data.v), SsoOauthState.localPath(data.r), SsoOauthState.localPath(data.e), String(data.u)),
+        state: new SsoOauthState(String(data.s), String(data.v), SsoOauthState.localPath(data.r), SsoOauthState.localPath(data.e), String(data.u), SsoOauthState.cleanName(data.w)),
         grant: String(data.g),
       };
     } catch {

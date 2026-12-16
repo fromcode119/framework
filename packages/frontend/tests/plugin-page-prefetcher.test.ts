@@ -1,7 +1,7 @@
+// Configures the storefront host (transport, request reader) the server api calls go through.
+import '@/lib/server-api/server-api';
+import { PageDocPrefetcher, PluginPagePrefetcher, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { PageDocPrefetcher } from '@/lib/theme/page-doc-prefetcher';
-import { PluginPagePrefetcher } from '@/lib/theme/plugin-page-prefetcher';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 
 // A plugin's own page loaded its list after mount, so the server sent a spinner: the plugin now declares
 // the records its page needs, and the storefront fetches them before rendering.
@@ -25,6 +25,14 @@ describe('PluginPagePrefetcher', () => {
     expect(await PageDocPrefetcher.prefetch({ recipe: 'other', content: [] }, { ui: {} }, plugins, '')).toEqual({});
     expect(await PageDocPrefetcher.prefetch({ content: [] }, { ui: {} }, plugins, '')).toEqual({});
     expect(fetchEntry).not.toHaveBeenCalled();
+  });
+
+  it('fetches an every-page entry for any page, recipe or none', async () => {
+    const fetchEntry = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue({ display: {} });
+    const everywhere = [{ slug: 'money', ui: { pagePrefetch: [{ everyPage: true, key: 'display', path: 'display' }] } }];
+    expect((await PageDocPrefetcher.prefetch({ content: [] }, { ui: {} }, everywhere, ''))['money:display']).toEqual({ query: '', data: { display: {} } });
+    expect((await PageDocPrefetcher.prefetch({ recipe: 'other', content: [] }, { ui: {} }, everywhere, ''))['money:display']).toEqual({ query: '', data: { display: {} } });
+    expect(String(fetchEntry.mock.calls[0][0])).toContain('/plugins/money/display');
   });
 
   it('refuses a route that leaves the plugin\'s base, and leaves out a fetch that came back empty', async () => {

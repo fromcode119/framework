@@ -12,6 +12,8 @@ export interface ICapabilityProvider {
   label?: string;
   /** The word an amount this provider describes is counted in ("days"), when it is not a plain count. */
   unit?: string;
+  /** The label for exactly one of what an amount counts ("Connected account"), when it differs from `label`. */
+  labelOne?: string;
   /**
    * A weak ordering HINT (clamped to 0–100), not a decision: it may order a list, but it must never be
    * trusted to pick the active provider of a sensitive capability — a plugin could set a high priority to

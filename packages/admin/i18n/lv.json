@@ -684,6 +684,7 @@
       "singleSite": "Vietne, ko apkalpo šī izvietošana",
       "sites": "Vietnes",
       "addSite": "Pievienot vietni",
+      "notHere": "Šai konsolei nav konta lapas.",
       "profile": "Skatīt profilu",
       "certificates": "Sertifikāti",
       "systemSettings": "Sistēmas iestatījumi",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP atrašanās vieta",
       "geoLookupTitle": "Noteikt apmeklētāju valsti un pilsētu",
       "geoLookupDescription": "Uztur DB-IP bezmaksas pilsētu datubāzi šajā serverī un ļauj spraudņiem (piemēram, analītikai) pēc adreses noteikt valsti, reģionu un pilsētu. Precizitāte labākajā gadījumā ir pilsētas līmenī; precīzāk pēc adreses noteikt nav iespējams. Izslēdzot datubāze tiek dzēsta, tāpēc serverī nepaliek nekādi atrašanās vietas dati.",
-      "geoDatabaseTitle": "Datubāze",
+      "geoDatabaseTitle": "Pilsētu datubāze",
+      "geoNetworkTitle": "Tīklu datubāze",
       "geoDatabaseNone": "Nav instalēta",
       "geoDatabaseInstalled": "Izdevums {{edition}}, {{size}} MB, instalēts {{installedAt}}",
       "geoLastChecked": "Pēdējo reizi pārbaudīts {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Izslēgts — kamēr šai vietnei nav sava pasta pakalpojumu sniedzēja, tās ziņojumi tiek noraidīti, nevis nosūtīti.",
       "platformMailFallback": "Platformas pasta rezerves variants",
       "usedOnlyWhileThisSite": "Tiek izmantots tikai tad, ja šai vietnei augstāk nav konfigurēts pasta pakalpojumu sniedzējs. Vietnes pašas pakalpojumu sniedzējam vienmēr ir prioritāte.",
+      "platformSenderFrom": "Sūtītājs caur platformas serveri",
+      "platformSenderFromHelp": "Ko saņēmēji redz kā šīs vietnes e-pastu sūtītāju: Vārds <adrese> vai tikai adrese. Tukšs: platformas sūtītājs. Pasta serverim jāatļauj platformas pastkastei sūtīt no šīs adreses, citādi tas noraida ziņu.",
+      "platformSenderFromLocked": "Iestata platforma šai vietnei. Tukšs: platformas sūtītājs.",
+      "platformSenderFromPlaceholder": "Piemēra veikals <hello@example.com>",
       "platformSenderOnLocked": "Ieslēgts — to var mainīt tikai platformas administrators, jo tiek izmantots platformas pasta serveris.",
       "platformSenderOffLocked": "Izslēgts — to var mainīt tikai platformas administrators, jo tiek izmantots platformas pasta serveris.",
       "isRequired": "{{label}} ir obligāts.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "noslēpums saglabāts",
       "noProvidersYetHint": "Pievienojiet pakalpojumu sniedzēju, lai to ieslēgtu.",
       "fileReadFailed": "Neizdevās nolasīt {{name}}.",
+      "settingsFileFilled": "{{fields}} aizpildīts no {{name}}. Lai saglabātu, nospiediet Saglabāt.",
+      "settingsFileMissing": "Failā {{name}} nav atrasts: {{fields}}.",
       "fileTypes": "{{types}} · tiek nolasīts jūsu pārlūkā; saglabāts tiek tikai saturs, šifrētā veidā.",
       "fileSavedChooseToReplace": "Fails ir droši saglabāts. Izvēlieties jaunu tikai tad, ja vēlaties to aizstāt.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Sūtītāja vārds",
                   "placeholder": "Tiek rādīts blakus adresei; pēc noklusējuma — platformas nosaukums"
+                },
+                "sendLimit": {
+                  "label": "Sūtīšanas limits: e-pasti",
+                  "description": "Cik e-pastu pakalpojuma plāns ļauj šim kontam nosūtīt periodā. Tukšs: limita nav."
+                },
+                "sendLimitHours": {
+                  "label": "Sūtīšanas limits: periods stundās",
+                  "description": "Periods, uz kuru attiecas limits, piem., 24 dienas limitam. Limits darbojas tikai tad, ja aizpildīti abi lauki."
+                },
+                "sendReserved": {
+                  "label": "Sūtīšanas limits: rezervēts svarīgiem e-pastiem",
+                  "description": "Cik no šiem e-pastiem ir rezervēti pasūtījumiem, parolēm un pieteikšanās vajadzībām. Kampaņas un atgādinājumi apstājas, pirms tos izmanto."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobilās lietotnes klientu ID",
                   "description": "Pa vienam katrā rindā. Pieteikšanās no jūsu iOS vai Android lietotnes tiek pieņemta tikai šeit norādītajiem ID."
                 }
+              },
+              "settingsFile": {
+                "label": "Google fails (aizpilda Client ID un Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privātā atslēga (.p8)",
-                  "description": "Viss .p8 faila saturs, ko Apple ļāva lejupielādēt vienu reizi šai atslēgai."
+                  "description": ".p8 fails, ko Apple ļāva vienu reizi lejupielādēt šai atslēgai."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Tās datubāze, kas izvēlēta iestatīšanā, uztur tikai vienu vietni, tāpēc šeit nevar pievienot vietnes. Lai darbinātu vairākas, iestatiet instalāciju ar PostgreSQL un importējiet tur šīs vietnes arhīvu."
     },
     "signupWorkspace": "Reģistrācija",
-    "signupWorkspaceText": "Ikviens, kas reģistrējas šajā vietnē, saņem arī savu darbvietu no šīs veidnes adresē <nosaukums>.<domēns> un kļūst par tās administratoru. Atstājiet abus tukšus, un reģistrācija izveido tikai kontu.",
+    "signupWorkspaceText": "Ikviens, kas reģistrējas šajā vietnē, saņem arī savu darbvietu no šīs veidnes adresē <nosaukums>.<domēns> un kļūst par tās administratoru. Atstājiet abus tukšus, un reģistrācija izveido tikai kontu. Vietnes klientu konsolei vienmēr ir šīs veidnes izskats neatkarīgi no pašas vietnes konsoles izskata.",
     "signupWorkspaceNone": "Bez darbvietas — reģistrācija izveido tikai kontu",
     "signupWorkspaceDomain": "Darbvietu domēns, piem. example.com",
     "siteId": "Vietnes ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Nenosūtīts: atteicies saņemt",
       "failed": "Neizdevās",
       "bounced": "Atgriezts",
-      "complained": "Atzīmēts kā surogātpasts"
+      "complained": "Atzīmēts kā surogātpasts",
+      "retrying": "Tiks nosūtīts vēlreiz"
     },
     "resend": {
       "button": "Sūtīt vēlreiz",
@@ -5309,6 +5333,13 @@
       "failed": "Atgriezto vēstuļu pastkastīti neizdevās nolasīt: {{error}}",
       "lastRead": "Atgrieztie e-pasti tiek lasīti no atgriezto vēstuļu pastkastītes ik pēc 15 minūtēm. Pēdējoreiz lasīts: {{date}}.",
       "notReadYet": "Atgrieztie e-pasti tiek lasīti no atgriezto vēstuļu pastkastītes ik pēc 15 minūtēm. Tā vēl nav lasīta."
+    },
+    "sending": {
+      "count": "Pēdējās {{hours}} stundās nosūtīti e-pasti: {{used}}.",
+      "ofLimit": "Pēdējās {{hours}} stundās nosūtīti {{used}} no {{limit}} e-pastiem.",
+      "left": "Kampaņām un atgādinājumiem atlikuši {{left}}; {{reserved}} tiek glabāti pasūtījumiem un parolēm.",
+      "held": "Kampaņas un atgādinājumi gaida, līdz būs vieta.",
+      "settingsLink": "Iestatīt ierobežojumu"
     }
   },
   "circles": {

@@ -684,6 +684,7 @@
       "singleSite": "Witryna obsługiwana przez to wdrożenie",
       "sites": "Witryny",
       "addSite": "Dodaj witrynę",
+      "notHere": "Ta konsola nie ma strony konta.",
       "profile": "Wyświetl profil",
       "certificates": "Certyfikaty",
       "systemSettings": "Ustawienia systemowe",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Lokalizacja IP",
       "geoLookupTitle": "Ustalaj kraj i miasto odwiedzających",
       "geoLookupDescription": "Przechowuje na tym serwerze bezpłatną bazę miast DB-IP i pozwala wtyczkom (na przykład analitycznym) ustalać na podstawie adresu kraj, region i miasto. Dokładność wynosi co najwyżej poziom miasta; na podstawie adresu nie da się ustalić nic dokładniejszego. Wyłączenie usuwa bazę, więc na serwerze nie zostają żadne dane o lokalizacji.",
-      "geoDatabaseTitle": "Baza danych",
+      "geoDatabaseTitle": "Baza danych miast",
+      "geoNetworkTitle": "Baza danych sieci",
       "geoDatabaseNone": "Niezainstalowana",
       "geoDatabaseInstalled": "Wydanie {{edition}}, {{size}} MB, zainstalowano {{installedAt}}",
       "geoLastChecked": "Ostatnie sprawdzenie: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Wyłączone — dopóki ta witryna nie ma własnego dostawcy poczty, jej wiadomości są odrzucane zamiast wysyłane.",
       "platformMailFallback": "Zapasowa poczta platformy",
       "usedOnlyWhileThisSite": "Używane tylko wtedy, gdy ta witryna nie ma skonfigurowanego powyżej dostawcy poczty. Własny dostawca zawsze ma pierwszeństwo.",
+      "platformSenderFrom": "Nadawca przez serwer platformy",
+      "platformSenderFromHelp": "Co odbiorcy widzą jako nadawcę e-maili tej witryny: Nazwa <adres> lub sam adres. Puste: nadawca platformy. Serwer poczty musi zezwalać skrzynce platformy na wysyłanie z tego adresu, inaczej odrzuci wiadomość.",
+      "platformSenderFromLocked": "Ustawiane przez platformę dla tej witryny. Puste: nadawca platformy.",
+      "platformSenderFromPlaceholder": "Przykładowy sklep <hello@example.com>",
       "platformSenderOnLocked": "Włączone — tylko administrator platformy może to zmienić, ponieważ korzysta to z serwera pocztowego platformy.",
       "platformSenderOffLocked": "Wyłączone — tylko administrator platformy może to zmienić, ponieważ korzysta to z serwera pocztowego platformy.",
       "isRequired": "Pole {{label}} jest wymagane.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "sekret zapisany",
       "noProvidersYetHint": "Dodaj dostawcę, aby to włączyć.",
       "fileReadFailed": "Nie można odczytać pliku {{name}}.",
+      "settingsFileFilled": "Pola {{fields}} uzupełniono z pliku {{name}}. Naciśnij Zapisz, aby je zachować.",
+      "settingsFileMissing": "W pliku {{name}} nie znaleziono: {{fields}}.",
       "fileTypes": "{{types}} · odczytywany w przeglądarce; zapisywana jest wyłącznie zaszyfrowana zawartość.",
       "fileSavedChooseToReplace": "Plik jest bezpiecznie zapisany. Wybierz nowy tylko wtedy, gdy chcesz go zastąpić.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Nazwa nadawcy",
                   "placeholder": "Wyświetlana obok adresu; domyślnie nazwa platformy"
+                },
+                "sendLimit": {
+                  "label": "Limit wysyłki: e-maile",
+                  "description": "Ile e-maili plan dostawcy pozwala wysłać z tego konta w danym okresie. Puste: brak limitu."
+                },
+                "sendLimitHours": {
+                  "label": "Limit wysyłki: okres w godzinach",
+                  "description": "Okres, którego dotyczy limit, np. 24 dla limitu dziennego. Limit działa tylko po wypełnieniu obu pól."
+                },
+                "sendReserved": {
+                  "label": "Limit wysyłki: zarezerwowane dla ważnych e-maili",
+                  "description": "Ile z tych e-maili jest zarezerwowanych na zamówienia, hasła i logowanie. Kampanie i przypomnienia zatrzymują się, zanim je wykorzystają."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Identyfikatory klienta aplikacji mobilnych",
                   "description": "Jeden w wierszu. Logowanie z aplikacji na iOS lub Androida jest akceptowane tylko dla wymienionych tu identyfikatorów."
                 }
+              },
+              "settingsFile": {
+                "label": "Plik od Google (uzupełnia Client ID i Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Klucz prywatny (.p8)",
-                  "description": "Cała zawartość pliku .p8, który Apple pozwoliło pobrać jednorazowo dla tego klucza."
+                  "description": "Plik .p8, który Apple pozwoliło pobrać jeden raz dla tego klucza."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Jej baza danych, wybrana podczas konfiguracji, przechowuje tylko jedną witrynę, więc nie można tu dodawać witryn. Aby obsługiwać kilka, skonfiguruj instalację na PostgreSQL i zaimportuj tam archiwum tej witryny."
     },
     "signupWorkspace": "Rejestracja",
-    "signupWorkspaceText": "Każdy, kto zarejestruje się na tej stronie, otrzymuje też własną przestrzeń roboczą z tego szablonu pod adresem <nazwa>.<domena> i zostaje jej administratorem. Zostaw oba pola puste, a rejestracja utworzy tylko konto.",
+    "signupWorkspaceText": "Każdy, kto zarejestruje się na tej stronie, otrzymuje też własną przestrzeń roboczą z tego szablonu pod adresem <nazwa>.<domena> i zostaje jej administratorem. Zostaw oba pola puste, a rejestracja utworzy tylko konto. Konsola dla klientów strony zawsze ma wygląd tego szablonu, niezależnie od wyglądu własnej konsoli strony.",
     "signupWorkspaceNone": "Bez przestrzeni — rejestracja tworzy tylko konto",
     "signupWorkspaceDomain": "Domena przestrzeni, np. example.com",
     "siteId": "ID witryny",
@@ -5172,7 +5195,8 @@
       "suppressed": "Nie wysłano: wypisano z odbioru",
       "failed": "Nie powiodło się",
       "bounced": "Odrzucony",
-      "complained": "Oznaczony jako spam"
+      "complained": "Oznaczony jako spam",
+      "retrying": "Zostanie wysłany ponownie"
     },
     "resend": {
       "button": "Wyślij ponownie",
@@ -5309,6 +5333,13 @@
       "failed": "Nie udało się odczytać skrzynki na zwroty: {{error}}",
       "lastRead": "Zwrócone e-maile są odczytywane ze skrzynki na zwroty co 15 minut. Ostatni odczyt: {{date}}.",
       "notReadYet": "Zwrócone e-maile są odczytywane ze skrzynki na zwroty co 15 minut. Nie została jeszcze odczytana."
+    },
+    "sending": {
+      "count": "E-maile wysłane w ciągu ostatnich {{hours}} godzin: {{used}}.",
+      "ofLimit": "Wysłano {{used}} z {{limit}} e-maili w ciągu ostatnich {{hours}} godzin.",
+      "left": "Na kampanie i przypomnienia zostało {{left}}; {{reserved}} jest zarezerwowane na zamówienia i hasła.",
+      "held": "Kampanie i przypomnienia czekają, aż zwolni się miejsce.",
+      "settingsLink": "Ustaw limit"
     }
   },
   "circles": {

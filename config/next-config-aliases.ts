@@ -36,6 +36,7 @@ export class NextConfigAliases {
       // The browser-safe core entry is a FILE beside index.ts, not a directory.
       alias({ specifier: '@fromcode119/core/client', file: path.join(src('core'), 'client.ts') }),
       alias({ specifier: '@fromcode119/sdk', dir: src('sdk'), entry: 'index.ts' }),
+      alias({ specifier: '@fromcode119/document-plan', dir: src('document-plan'), entry: 'index.ts' }),
       // The two database modules the client graph legitimately needs (pure naming utilities); the
       // package itself stays a server-only stub (see getServerOnlyStubPackages).
       alias({ specifier: '@fromcode119/database/physical-table-name-utils', file: path.join(src('database'), 'physical-table-name-utils.ts') }),

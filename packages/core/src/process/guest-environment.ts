@@ -10,12 +10,14 @@
 export class GuestEnvironment {
   private static readonly PASSED = ['MALLOC_ARENA_MAX', 'NODE_ENV'] as const;
 
-  static build(source: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  /** `tmpDir`: the guest's own temp directory, under its runtime dir — its files there are metered and no other tenant's are beside them. */
+  static build(source: NodeJS.ProcessEnv = process.env, tmpDir?: string): NodeJS.ProcessEnv {
     const env: Record<string, string> = {};
     for (const key of GuestEnvironment.PASSED) {
       const value = source[key];
       if (value) env[key] = value;
     }
+    if (tmpDir) env.TMPDIR = tmpDir;
     // Typed loosely because the Next apps augment `ProcessEnv` with required keys.
     return env as NodeJS.ProcessEnv;
   }

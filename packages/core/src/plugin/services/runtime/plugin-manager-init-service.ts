@@ -1,5 +1,6 @@
 import { ApiWorkers } from '@core/cluster/api-workers';
 import { PerTenantRun } from '@core/tenant/per-tenant-run';
+import { EmailRetryTask } from '@core/email/email-retry-task';
 import { EmailBounceReader } from '@core/email/email-bounce-reader';
 import { AppRoleGrantService } from '@core/database/app-role-grant-service';
 import { Logger } from '@core/logging';
@@ -122,6 +123,12 @@ export class PluginManagerInitService {
       const reader = () => new EmailBounceReader(manager.db, () => manager.integrations.resolveMany('email')).run();
       if (TenantMode.isEnabled()) await reader();
       await PerTenantRun.forEach({ label: EmailBounceReader.NAME, db: manager.db, work: reader });
+    }, { type: 'cron' });
+    // Essential mail that met a temporary failure, sent again; and the bell when a sending limit pauses campaigns.
+    await manager.scheduler.register(EmailRetryTask.NAME, EmailRetryTask.SCHEDULE, async () => {
+      const retry = () => new EmailRetryTask(manager).run();
+      if (TenantMode.isEnabled()) await retry();
+      await PerTenantRun.forEach({ label: EmailRetryTask.NAME, db: manager.db, work: retry });
     }, { type: 'cron' });
     await manager.scheduler.register('site-preview-grant-sweep', '0 * * * *', async () => {
       await PerTenantRun.forEach({

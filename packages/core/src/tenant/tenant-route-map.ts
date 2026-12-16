@@ -109,9 +109,14 @@ export class TenantRouteMap {
         // nothing on any screen saying so. `roleFor` answers from what the operator set, falling
         // back to the tenant's own kind.
         const role = tenant.roleFor(host);
-        // A workspace whose seller has one console for all its customers has no address of its own:
-        // its host is not routed at all, so it answers nothing and is never given a certificate.
-        if (tenant.isWorkspace && consoles.has(tenant.id)) continue;
+        // A workspace whose seller has one console for all its customers has no address of its own: its
+        // console is opened there, so this host answers nothing — except the short addresses (`/r/<code>`)
+        // it sent out in messages before its links moved to the seller's domain. Those are already in
+        // people's inboxes and cannot be changed, so they keep working.
+        if (tenant.isWorkspace && consoles.has(tenant.id)) {
+          routes.push(new TenantRoute(host, GatewayTarget.API, tenant.id, '', '', '', true));
+          continue;
+        }
         if (role === TenantHostRole.REDIRECT) {
           routes.push(new TenantRoute(host, GatewayTarget.FRONTEND, tenant.id, '', TenantRouteMap.hostOf(tenant.primaryHost)));
           continue;
@@ -163,11 +168,16 @@ export class TenantRouteMap {
 
   /** One host for each site the frontend serves — what a new frontend renders once before it takes visitors. */
   siteHosts(): string[] {
+    return this.siteTargets().map((site) => site.host);
+  }
+
+  /** Each site's id with the host its storefront answers at (the same host {@link siteHosts} names for it). */
+  siteTargets(): Array<{ tenantId: string; host: string }> {
     const bySite = new Map<string, string>();
     for (const route of this.byHost.values()) {
       if (route.tenantId && route.target === GatewayTarget.FRONTEND && !route.redirectHost && !bySite.has(route.tenantId)) bySite.set(route.tenantId, route.host);
     }
-    return [...bySite.values()];
+    return [...bySite].map(([tenantId, host]) => ({ tenantId, host }));
   }
 
   toJSON(): Record<string, unknown> {

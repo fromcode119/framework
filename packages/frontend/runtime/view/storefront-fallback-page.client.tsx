@@ -1,3 +1,4 @@
+import { StorefrontPageKind } from '@fromcode119/core/client';
 import { ComponentType, ReactNode } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { PluginContextRegistry } from '@fromcode119/react/plugin-context';
@@ -7,7 +8,6 @@ import { HomeClient } from '@/app/components/view/home-client.client';
 import { ServerMarkupHandoff } from '@/app/components/view/server-markup-handoff.client';
 import { ThemeSsrShell } from '@/app/components/view/theme-ssr-shell.client';
 import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 import { StorefrontPageView } from '@/runtime/view/storefront-page-view.client';
 
 /**

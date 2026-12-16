@@ -171,6 +171,8 @@
 .fc-settings-fields > .fc-field-row .fc-field-locked > :not(.fc-field-head) { justify-self: end; width: var(--fc-settings-control-narrow); }
 .fc-settings-fields > .fc-field-row--full { display: block; }
 .fc-settings-fields > .fc-field-row--full .fc-field-head { padding-top: 0; }
+/* A list's "Add" sits on the title line, inside the row's padding rather than on the card's edge. */
+.fc-settings-fields > .fc-field-row:has(> .fc-field-head) .fc-repeat__add { inset-block-start: calc(var(--fc-settings-pad-y) - 3px); inset-inline-end: var(--fc-settings-pad-x); }
 /* One label style for every row, a field's and a switch's alike — the same as a framework setting row. */
 .fc-settings-fields .fc-field-head label, .fc-settings-fields .fc-field-locked > .fc-field-head > div > span:first-child,
 .fc-settings-fields .fc-bool-row__label {

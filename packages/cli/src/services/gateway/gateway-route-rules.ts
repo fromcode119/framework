@@ -1,4 +1,5 @@
 import { GatewayTarget, RequestSurfaceUtils, TenantRouteMap } from '@fromcode119/core';
+import { GatewayApiHostPath } from '@cli/services/gateway/gateway-api-host-path';
 
 /**
  * Which app answers a request — the gateway's routing rules, kept apart from its sockets so they can
@@ -19,6 +20,8 @@ export class GatewayRouteRules {
 
       const route = map.resolve(host);
       if (!route) return null;
+      // A host that answers short addresses only (TenantRoute.shortPathsOnly) answers nothing else.
+      if (route.shortPathsOnly && !GatewayApiHostPath.isShortUpstream(map, pathname)) return null;
       // An app host — a workspace console OR a site's storefront — calls the api on ITS OWN origin
       // (`/api/*`, uploads, plugin and theme assets): same site, so its session cookie and CORS need
       // nothing special, and the api reads the tenant from the Host. That last part is the point: on a

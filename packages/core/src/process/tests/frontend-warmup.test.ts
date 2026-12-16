@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FrontendWarmup } from '@core/process/frontend-warmup';
 import { PublicServerHandover } from '@core/process/public-server-handover';
 import { InternalServiceAuth } from '@core/security/internal-service-auth';
+import { InternalServiceSecret } from '@core/security/internal-service-secret';
 
 /** A stand-in frontend that answers by Host, so a warm-up that sent the wrong Host would show. */
 class FakeFrontend {
@@ -35,7 +36,7 @@ describe('FrontendWarmup', () => {
   beforeEach(async () => {
     frontend = new FakeFrontend();
     port = await frontend.start();
-    vi.spyOn(InternalServiceAuth, 'isConfigured').mockReturnValue(true);
+    vi.spyOn(InternalServiceSecret, 'resolve').mockReturnValue(true);
     vi.spyOn(InternalServiceAuth, 'requestHeaders').mockReturnValue({ 'x-fromcode-internal-secret': 's' });
   });
   afterEach(async () => { vi.restoreAllMocks(); await frontend.stop(); });
@@ -48,10 +49,69 @@ describe('FrontendWarmup', () => {
     expect(results).toEqual([{ host: 'shop.example', result: '200' }, { host: 'blog.example', result: '200' }]);
   });
 
-  it('warms nothing — and does not fail the start — when the site list cannot be read', async () => {
-    const results = await new FrontendWarmup('http://api', port, mapFetch({}, false), () => undefined).run();
+  it('warms nothing — and does not fail the start — when the site list cannot be read within the wait', async () => {
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0 as any; }) as any);
+    let clock = 0;
+    const results = await new FrontendWarmup('http://api', port, mapFetch({}, false), () => undefined).run(() => (clock += FrontendWarmup.API_WAIT_MS));
     expect(results).toEqual([]);
     expect(frontend.seen).toEqual([]);
+  });
+
+  /** An api that answers each path of the warm-up: the map, the renderers, and each site's public config. */
+  const api = (answers: { renderers?: Record<string, string> | 'down'; plugins?: Record<string, number> }) => vi.fn(async (url: string, init?: RequestInit) => {
+    const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body });
+    if (String(url).includes('/internal/routing')) return ok(routingMap);
+    if (String(url).includes('/internal/site-renderers')) return answers.renderers === 'down' ? { ok: false, status: 500, json: async () => ({}) } : ok({ renderers: answers.renderers ?? {} });
+    const host = String((init?.headers as Record<string, string>)['x-forwarded-host']);
+    return ok({ plugins: Array.from({ length: answers.plugins?.[host] ?? 0 }, () => ({})) });
+  }) as unknown as typeof fetch;
+
+  it('warms the native sites first, the largest first, then the others', async () => {
+    const fetchImpl = api({ renderers: { shop: 'native', blog: 'native', workspace: 'node' }, plugins: { 'shop.example': 3, 'blog.example': 9 } });
+    const results = await new FrontendWarmup('http://api', port, fetchImpl, () => undefined).run();
+    expect(frontend.seen).toEqual(['blog.example', 'shop.example']);
+    expect(results.map((r) => r.host)).toEqual(['blog.example', 'shop.example']);
+  });
+
+  it('puts a site that is not native after the native ones, whatever its size', async () => {
+    const fetchImpl = api({ renderers: { shop: 'compare', blog: 'native' }, plugins: { 'shop.example': 50, 'blog.example': 1 } });
+    await new FrontendWarmup('http://api', port, fetchImpl, () => undefined).run();
+    expect(frontend.seen).toEqual(['blog.example', 'shop.example']);
+  });
+
+  it('warms in the routing map order when the api cannot say which sites are native', async () => {
+    await new FrontendWarmup('http://api', port, api({ renderers: 'down' }), () => undefined).run();
+    expect(frontend.seen).toEqual(['shop.example', 'blog.example']);
+  });
+
+  it('asks the api again while it is still starting, then warms', async () => {
+    let calls = 0;
+    const real = api({ renderers: { shop: 'native', blog: 'native' } });
+    const starting = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes('/internal/routing') && ++calls < 3) throw new Error('connect ECONNREFUSED');
+      return real(url, init);
+    }) as unknown as typeof fetch;
+    const warmup = new FrontendWarmup('http://api', port, starting, () => undefined);
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0 as any; }) as any);
+    const results = await warmup.run();
+    expect(calls).toBe(3);
+    expect(results.map((r) => r.result)).toEqual(['200', '200']);
+  });
+
+  it('waits for the shared secret the api writes on its first boot, then warms', async () => {
+    let attempts = 0;
+    vi.spyOn(InternalServiceSecret, 'resolve').mockImplementation(() => ++attempts >= 3);
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0 as any; }) as any);
+    const results = await new FrontendWarmup('http://api', port, api({ renderers: { shop: 'native', blog: 'native' } }), () => undefined).run();
+    expect(attempts).toBe(3);
+    expect(results).toHaveLength(2);
+  });
+
+  it('warms nothing when no internal secret ever appears', async () => {
+    vi.spyOn(InternalServiceSecret, 'resolve').mockReturnValue(false);
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0 as any; }) as any);
+    let clock = 0;
+    expect(await new FrontendWarmup('http://api', port, api({}), () => undefined).run(() => (clock += FrontendWarmup.API_WAIT_MS))).toEqual([]);
   });
 
   it('stops warming when its time is used up, leaving the rest to warm on first request', async () => {

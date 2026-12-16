@@ -1,3 +1,4 @@
+import { ResolvedContentShape } from '@fromcode119/core/client';
 import { ComponentType } from 'react';
 import { Reactor, prop } from '@fromcode119/react-class-components';
 import { Slot } from '@fromcode119/react/slot';
@@ -6,7 +7,6 @@ import { IPluginContextValue } from '@fromcode119/react';
 import { PluginMountErrorBoundary } from '@fromcode119/react';
 import { ContentRenderingUtils } from '@/lib/content-rendering-utils';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { DefaultPageDesignRenderer } from '@/app/components/view/default-page-design-renderer.client';
 import { PassthroughLayout } from '@/components/view/passthrough-layout.client';
 import { ThemeSsrShell } from '@/app/components/view/theme-ssr-shell.client';

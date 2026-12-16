@@ -1,14 +1,10 @@
+import { ThemeRenderIdentities, ThemeRenderSettings, ThemeSsrGeneration, TemplateRenderHost, IThemeRenderRequest } from '@fromcode119/document-plan';
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ForkGuestLauncher } from '@fromcode119/core/process';
-import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
 import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 // The renderer is a native program shipped with the storefront build; point at one to run this suite.
 describe.skipIf(!process.env.TEMPLATE_RENDERER_BIN)('TemplateRenderPool', () => {

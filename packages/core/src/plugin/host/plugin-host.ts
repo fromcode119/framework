@@ -1,3 +1,4 @@
+import { PluginSiteDataContext } from '@core/plugin/tenant/plugin-site-data-context';
 import { PluginHostPublicApi } from '@core/plugin/host/plugin-host-public-api';
 import path from 'path';
 import { TenantConnectionScope } from '@fromcode119/database';
@@ -184,7 +185,9 @@ export class PluginHost extends PluginHostSharedProcesses {
   /** Runs work in the CURRENT process, or in `channel`'s — a replacement's, while it initialises. */
   protected async invoke(work: Partial<IPluginInvocation> & { kind: IPluginInvocation['kind'] }, store: IRequestStore | undefined, channel: PluginChannel | null = this.channel): Promise<unknown> {
     if (!channel || channel.isClosed) throw new Error(`plugin "${this.slug}" is not running`);
-    const token = this.tokens.mint(work.kind, store);
+    // The per-site replay of `onInit` runs with the host's context swapped for a per-site view; only ITS
+    // registrations are ignored, so its token says so (PluginInvocationTokens.isSiteDataPass).
+    const token = this.tokens.mint(work.kind, store, work.name === 'onInit' && PluginSiteDataContext.isSiteDataPass(this.context));
     try {
       const invocation: IPluginInvocation = {
         kind: work.kind,

@@ -684,6 +684,7 @@
       "singleSite": "此部署所服务的站点",
       "sites": "站点",
       "addSite": "添加站点",
+      "notHere": "此控制台没有账户页面。",
       "profile": "查看个人资料",
       "certificates": "证书",
       "systemSettings": "系统设置",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP 定位",
       "geoLookupTitle": "查询访客所在国家和城市",
       "geoLookupDescription": "在此服务器上保存 DB-IP 的免费城市数据库，使插件（例如分析插件）能够将地址解析为国家、地区和城市。精度最高到城市级别，仅凭地址无法获得更精确的位置。关闭后将删除该数据库，服务器上不会保留任何位置数据。",
-      "geoDatabaseTitle": "数据库",
+      "geoDatabaseTitle": "城市数据库",
+      "geoNetworkTitle": "网络数据库",
       "geoDatabaseNone": "未安装",
       "geoDatabaseInstalled": "版本 {{edition}}，{{size}} MB，安装于 {{installedAt}}",
       "geoLastChecked": "上次检查：{{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "关闭 — 在此站点没有自己的邮件服务提供商时，其邮件将被拒绝而不会发送。",
       "platformMailFallback": "平台邮件备用",
       "usedOnlyWhileThisSite": "仅在此站点未在上方配置邮件服务提供商时使用。站点自己的提供商始终优先。",
+      "platformSenderFrom": "通过平台服务器的发件人",
+      "platformSenderFromHelp": "收件人在此网站邮件中看到的发件人：名称 <地址> 或仅地址。留空：平台的发件人。邮件服务器必须允许平台邮箱以此地址发送，否则会拒收邮件。",
+      "platformSenderFromLocked": "由平台为此网站设置。留空：平台的发件人。",
+      "platformSenderFromPlaceholder": "示例商店 <hello@example.com>",
       "platformSenderOnLocked": "开启 — 仅平台管理员可更改此项，因为它使用平台自己的邮件服务器。",
       "platformSenderOffLocked": "关闭 — 仅平台管理员可更改此项，因为它使用平台自己的邮件服务器。",
       "isRequired": "{{label}}为必填项。",
@@ -2433,6 +2439,8 @@
       "secretSaved": "密钥已保存",
       "noProvidersYetHint": "添加服务提供商以启用此功能。",
       "fileReadFailed": "无法读取 {{name}}。",
+      "settingsFileFilled": "已从 {{name}} 填入 {{fields}}。点击“保存”保留。",
+      "settingsFileMissing": "{{name}} 中找不到 {{fields}}。",
       "fileTypes": "{{types}} · 在浏览器中读取，仅加密保存其内容。",
       "fileSavedChooseToReplace": "文件已安全保存。仅在需要替换时选择新文件。",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "发件人名称",
                   "placeholder": "显示在地址旁边；默认为平台名称"
+                },
+                "sendLimit": {
+                  "label": "发送上限：邮件数",
+                  "description": "服务商套餐允许此账户在该期间内发送的邮件数。留空：不设上限。"
+                },
+                "sendLimitHours": {
+                  "label": "发送上限：期间（小时）",
+                  "description": "上限适用的期间，例如每日上限为 24。两个字段都填写时才生效。"
+                },
+                "sendReserved": {
+                  "label": "发送上限：为重要邮件保留",
+                  "description": "为订单、密码和登录保留的邮件数。营销活动和提醒会在用到这部分之前停止。"
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "移动应用客户端 ID",
                   "description": "每行一个。仅接受此处列出的 ID 从您的 iOS 或 Android 应用登录。"
                 }
+              },
+              "settingsFile": {
+                "label": "来自 Google 的文件（填入 Client ID 和 Client Secret）"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "私钥 (.p8)",
-                  "description": "Apple 允许您为该密钥下载一次的 .p8 文件的完整内容。"
+                  "description": "Apple 仅允许您为该密钥下载一次的 .p8 文件。"
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "安装时选择的数据库仅支持单个站点，因此无法在此添加站点。如需运行多个站点，请在 PostgreSQL 上部署新安装，并在其中导入此站点的归档。"
     },
     "signupWorkspace": "注册",
-    "signupWorkspaceText": "在本站注册的每个人还会从此模板获得自己的工作区，地址为 <名称>.<域名>，并成为其管理员。两项都留空，则注册只创建账户。",
+    "signupWorkspaceText": "在本站注册的每个人还会从此模板获得自己的工作区，地址为 <名称>.<域名>，并成为其管理员。两项都留空，则注册只创建账户。本站客户的控制台始终使用此模板的外观，不受本站自身控制台外观影响。",
     "signupWorkspaceNone": "无工作区 — 注册只创建账户",
     "signupWorkspaceDomain": "工作区的域名，例如 example.com",
     "siteId": "站点 ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "未发送：已退订",
       "failed": "失败",
       "bounced": "被退回",
-      "complained": "已标记为垃圾邮件"
+      "complained": "已标记为垃圾邮件",
+      "retrying": "将重新发送"
     },
     "resend": {
       "button": "再次发送",
@@ -5309,6 +5333,13 @@
       "failed": "无法读取退信邮箱：{{error}}",
       "lastRead": "被退回的邮件每 15 分钟从退信邮箱读取一次。上次读取：{{date}}。",
       "notReadYet": "被退回的邮件每 15 分钟从退信邮箱读取一次。尚未读取过。"
+    },
+    "sending": {
+      "count": "过去 {{hours}} 小时已发送 {{used}} 封邮件。",
+      "ofLimit": "过去 {{hours}} 小时已发送 {{used}} 封邮件，上限 {{limit}} 封。",
+      "left": "营销活动和提醒还可发送 {{left}} 封；{{reserved}} 封留给订单和密码。",
+      "held": "营销活动和提醒将等到有余量时再发送。",
+      "settingsLink": "设置上限"
     }
   },
   "circles": {

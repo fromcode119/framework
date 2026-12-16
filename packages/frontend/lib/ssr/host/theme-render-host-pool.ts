@@ -1,11 +1,8 @@
+import { ThemeRenderIdentities, ThemeRenderSettings, ThemeSsrGeneration, IThemeRenderRequest } from '@fromcode119/document-plan';
 import { ThemeRenderHost } from '@/lib/ssr/host/theme-render-host';
-import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
 import { ThemeRenderProbe } from '@/lib/ssr/host/theme-render-probe';
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 
 /**
  * The resident render hosts, one per generation signature, least-recently-used above the cap.
@@ -43,6 +40,12 @@ export class ThemeRenderHostPool {
    */
   private static builds = new Map<string, Promise<unknown>>();
 
+  /** How long a fallback-only world may go unused before it is retired. */
+  static readonly IDLE_RETIRE_MS = 10 * 60_000;
+
+  /** The clock of each site whose world is only a fallback, restarted by every page that world renders. */
+  private static idle = new Map<string, ReturnType<typeof setTimeout>>();
+
   /** The newest signature each site has asked for: a queued boot for an older one is skipped, not run. */
   private static wanted = new Map<string, string>();
 
@@ -57,6 +60,8 @@ export class ThemeRenderHostPool {
     request: IThemeRenderRequest;
     /** The site this page belongs to — what ties a new generation to the one it supersedes. */
     siteId: string;
+    /** This world is only the fallback of a native site: it is retired once no page has needed it for a while. */
+    retireWhenIdle?: boolean;
   }): Promise<ThemeSsrMarkup | null> {
     const { generation, settings, frontendDir, boot, request } = args;
     // A single-site install carries no site id. It is still ONE site: without a key here its replaced
@@ -93,8 +98,32 @@ export class ThemeRenderHostPool {
     // only when the next world happens to be built. AFTER moveSite, which retires the world this site
     // left — trimming first would count that one as resident and evict another site's live world.
     ThemeRenderHostPool.evictAbove(settings.generationCap, key);
+    ThemeRenderHostPool.watchIdle(siteId, key, args.retireWhenIdle === true);
     const parts = await host.render(request);
+    ThemeRenderHostPool.watchIdle(siteId, key, args.retireWhenIdle === true);
     return parts ? ThemeSsrMarkup.fromParts(parts) : null;
+  }
+
+  /**
+   * A world a native site only falls back to must not stay resident for ever: every page that needs it restarts
+   * the clock, and a site whose pages are all served natively lets it run out. A site rendered by this world
+   * alone has no clock.
+   */
+  private static watchIdle(siteId: string, signature: string, fallbackOnly: boolean): void {
+    ThemeRenderHostPool.stopWatching(siteId);
+    if (!fallbackOnly) return;
+    const timer = setTimeout(() => {
+      ThemeRenderHostPool.idle.delete(siteId);
+      void ThemeRenderHostPool.retireSite(siteId, signature, `site ${siteId} has not needed it for ${ThemeRenderHostPool.IDLE_RETIRE_MS / 60_000} minutes`);
+    }, ThemeRenderHostPool.IDLE_RETIRE_MS);
+    timer.unref();
+    ThemeRenderHostPool.idle.set(siteId, timer);
+  }
+
+  private static stopWatching(siteId: string): void {
+    const timer = ThemeRenderHostPool.idle.get(siteId);
+    if (timer) clearTimeout(timer);
+    ThemeRenderHostPool.idle.delete(siteId);
   }
 
   /** Runs `boot` after the site's previous boot, unless a newer world was requested meanwhile. */
@@ -156,17 +185,28 @@ export class ThemeRenderHostPool {
    * pages it served while that renderer was not ready, so it is retired once no other site renders with it.
    */
   static leave(siteId: string, signature: string): void {
+    void ThemeRenderHostPool.retireSite(siteId, signature, `site ${siteId || ThemeRenderHostPool.STANDALONE_SITE} is served by the native renderer`);
+  }
+
+  /**
+   * Retires the site's host for `signature` unless another site renders with it. True when a host was retired.
+   * The native program of a site is translated in the memory such a host holds, so it goes before a second try.
+   */
+  static async retireSite(siteId: string, signature: string, why: string): Promise<boolean> {
     const site = siteId || ThemeRenderHostPool.STANDALONE_SITE;
-    if (ThemeRenderHostPool.siteSignatures.get(site) !== signature) return;
+    if (ThemeRenderHostPool.siteSignatures.get(site) !== signature) return false;
     ThemeRenderHostPool.siteSignatures.delete(site);
     ThemeRenderHostPool.wanted.delete(site);
-    if ([...ThemeRenderHostPool.siteSignatures.values()].includes(signature)) return;
+    ThemeRenderHostPool.stopWatching(site);
+    if ([...ThemeRenderHostPool.siteSignatures.values()].includes(signature)) return false;
     ThemeRenderHostPool.recency = ThemeRenderHostPool.recency.filter((entry) => entry !== signature);
     const pending = ThemeRenderHostPool.hosts.get(signature);
     ThemeRenderHostPool.hosts.delete(signature);
-    void pending?.then((host) => host?.retire());
     ThemeRenderIdentities.release(signature);
-    console.info(`[frontend] SSR render host retired, site ${site} is served by the native renderer: ${signature}`);
+    console.info(`[frontend] SSR render host retired, ${why}: ${signature}`);
+    const host = await pending;
+    host?.retire();
+    return Boolean(host);
   }
 
   private static touch(signature: string): void {

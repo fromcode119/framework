@@ -5,19 +5,19 @@
 // It only works in a Client Component..."). Nothing here ever wanted the shells; the barrel simply
 // dragged them in. Importing the one module directly is also what the codebase's own rule asks for —
 // consumers import from the actual source file, never through a re-export barrel.
+import { ThemeSsrRuntime, IThemeRenderRequest } from '@fromcode119/document-plan';
 import { PluginNavigation } from '@fromcode119/react/plugin-navigation';
-import { PagePrefetch, RenderLocationUtils } from '@fromcode119/core/client';
+import { PagePrefetch, RenderLocationUtils, ResolvedContentShape } from '@fromcode119/core/client';
 import { IRenderLocation } from '@fromcode119/core/client';
-import { ResolvedContentShape } from '@/lib/resolved-content-shape';
 import { ServerPluginContext } from '@/lib/ssr/server-plugin-context';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ThemeSsrContentTree } from '@/lib/ssr/theme-ssr-content-tree';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { IPluginDemand } from '@/lib/ssr/interfaces/plugin-demand.interface';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
+import { ServerPluginApiScope } from '@/lib/ssr/server-plugin-api-scope';
+import { IServerPluginApiLookup } from '@/lib/ssr/interfaces/server-plugin-api-lookup.interface';
 
 /**
  * Renders one page against a BUILT world: the theme's layout around the page's block flow, with every
@@ -118,8 +118,22 @@ export class ThemeWorldRenderer {
     // synchronous, so the set belongs to this render alone.
     const tracker = runtime.frameworkReact.PluginUsageTracker;
     tracker?.reset?.();
-    const html = ThemeServerRegistry.renderInLocale(locale, () =>
-      ThemeWorldRenderer.renderWithPrefetch(runtime, tree, prefetched, { path: requestPath, origin: requestOrigin, search: requestSearch || '' }));
+    // A plugin API the render used is a registration the browser needs before it hydrates, like a mounted component.
+    const lookup = contextValue as unknown as IServerPluginApiLookup;
+    const apis: IServerPluginApiLookup = {
+      getPluginApi: (namespace, slug) => {
+        const api = lookup.getPluginApi(namespace, slug);
+        if (api !== undefined) tracker?.record?.(slug);
+        return api;
+      },
+      hasPluginApi: (namespace, slug) => {
+        const found = lookup.hasPluginApi(namespace, slug);
+        if (found) tracker?.record?.(slug);
+        return found;
+      },
+    };
+    const html = ServerPluginApiScope.run(apis, () => ThemeServerRegistry.renderInLocale(locale, () =>
+      ThemeWorldRenderer.renderWithPrefetch(runtime, tree, prefetched, { path: requestPath, origin: requestOrigin, search: requestSearch || '' })));
     const usedPlugins: string[] = tracker?.drain?.() ?? [];
     // A `recipe` page's body is an empty box (`ThemeSsrContentTree`): the display slot was never
     // rendered, however many components are registered to it. Claiming otherwise made the browser hold

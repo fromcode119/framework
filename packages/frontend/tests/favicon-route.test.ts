@@ -1,9 +1,9 @@
+import { FrontendConfigCache } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // Route files export only the class — see RouteExportPlugin.
 import { FaviconRoute } from '@/app/favicon.ico/route';
 import { AppleTouchIconRoute } from '@/app/apple-touch-icon.png/route';
-import { FrontendConfigCache } from '@/lib/frontend-config-cache';
 import { FrontendPublicFile } from '@/lib/theme/frontend-public-file';
 
 describe('site icon routes', () => {

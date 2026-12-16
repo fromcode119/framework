@@ -14,19 +14,27 @@ import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-gran
 export class WorkspaceSale {
   static readonly SALE_KEY = 'workspace_sale';
   static readonly PLAN_KEY = 'workspace_plan';
+  /** The most the selling site's plan details may take, as JSON. */
+  static readonly DETAILS_MAX = 16384;
 
-  constructor(readonly sellerSiteId: string, readonly ownerUserId: string) {}
+  /**
+   * `ownerUserId` is the account that holds the workspace (its membership); `buyerUserId` is the selling
+   * site's own account that bought it, the one that site's plans and payments are kept under. They are one
+   * account unless the buyer's address also has a console account, which then holds the workspace.
+   */
+  constructor(readonly sellerSiteId: string, readonly ownerUserId: string, readonly buyerUserId: string = ownerUserId) {}
 
   /** The sale recorded for this workspace, or null for one nobody sold (made by hand, or a site). */
   static async read(db: any, workspaceId: string): Promise<WorkspaceSale | null> {
     const value = await WorkspaceSale.readJson(db, workspaceId, WorkspaceSale.SALE_KEY);
     const seller = CoercionUtils.toString(value?.sellerSiteId).trim();
     const owner = CoercionUtils.toString(value?.ownerUserId).trim();
-    return seller && owner ? new WorkspaceSale(seller, owner) : null;
+    const buyer = CoercionUtils.toString(value?.buyerUserId).trim();
+    return seller && owner ? new WorkspaceSale(seller, owner, buyer || owner) : null;
   }
 
   async write(db: any, workspaceId: string): Promise<void> {
-    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId });
+    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId, buyerUserId: this.buyerUserId });
   }
 
   /** The plan granted to this workspace, or null when its seller has granted none. */
@@ -39,7 +47,13 @@ export class WorkspaceSale {
       const number = Number(amount);
       if (key && Number.isFinite(number) && number >= 0) limits[key] = Math.floor(number);
     }
-    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl), attribution: CoercionUtils.toString(value?.attribution) };
+    return { plan: { slug, name: CoercionUtils.toString(value?.plan?.name) }, limits, upgradeUrl: CoercionUtils.toString(value?.upgradeUrl), attribution: CoercionUtils.toString(value?.attribution), details: WorkspaceSale.details(value?.details) };
+  }
+
+  /** The selling site's plan details as given, when they are an object small enough to keep; else none. */
+  static details(value: unknown): Record<string, unknown> {
+    const details = CoercionUtils.toObject(value);
+    return JSON.stringify(details).length <= WorkspaceSale.DETAILS_MAX ? details : {};
   }
 
   static async writePlan(db: any, workspaceId: string, grant: IWorkspacePlanGrant | null): Promise<void> {

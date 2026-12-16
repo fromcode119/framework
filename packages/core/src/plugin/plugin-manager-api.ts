@@ -49,8 +49,21 @@ export abstract class PluginManagerApi extends PluginManagerExtensions {
       await this.discoverPlugins();
       if (this.plugins.get(slug)?.state === PluginState.ACTIVE) return;
     }
-    return this.lifecycle.enable(slug, options);
+    const wasActive = this.plugins.get(slug)?.state === PluginState.ACTIVE;
+    await this.lifecycle.enable(slug, options);
+    if (!wasActive && this.plugins.get(slug)?.state === PluginState.ACTIVE) this.announceReady(slug);
   }
+  /**
+   * Says `plugins:ready` again, naming the plugin that just came on. Enabling runs `onEnable` only, so a
+   * plugin that registers with a peer from `onInit` + `plugins:ready` (PluginPeerRegistration) was never
+   * asked again: turning a payment provider off and on left it missing from its parent until a restart.
+   */
+  private announceReady(slug: string): void {
+    const active = [...this.plugins.values()].filter((plugin) => plugin.state === PluginState.ACTIVE).map((plugin) => plugin.manifest.slug);
+    this.hooks.emit(PluginManagerApi.PLUGINS_READY_EVENT, { plugins: active, enabled: slug });
+  }
+  /** The same event as `PluginManager.PLUGINS_READY_EVENT`; the manager extends this class, so it cannot be imported here. */
+  static readonly PLUGINS_READY_EVENT = 'plugins:ready';
   abstract discoverPlugins(): Promise<void>;
   /** New files ask for more than was approved: stop and hold the plugin for approval. True when held. */
   async holdIfUnapproved(slug: string, manifest: IPluginManifest): Promise<boolean> { return this.lifecycle.approval.holdIfUnapproved(slug, manifest); }

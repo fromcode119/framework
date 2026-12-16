@@ -1,0 +1,2 @@
+POST /logic/warm
+{"args":[{"config":{"activeTheme":{"slug":"warm","version":"1"},"plugins":[{"slug":"first","version":"1"},{"slug":"second","version":"1"}]}}]}

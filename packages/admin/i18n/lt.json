@@ -684,6 +684,7 @@
       "singleSite": "Šio diegimo aptarnaujama svetainė",
       "sites": "Svetainės",
       "addSite": "Pridėti svetainę",
+      "notHere": "Šioje konsolėje nėra paskyros puslapio.",
       "profile": "Peržiūrėti profilį",
       "certificates": "Sertifikatai",
       "systemSettings": "Sistemos nustatymai",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP vietovė",
       "geoLookupTitle": "Nustatyti lankytojų šalį ir miestą",
       "geoLookupDescription": "Laiko nemokamą DB-IP miestų duomenų bazę šiame serveryje ir leidžia įskiepiams (pavyzdžiui, analitikos) pagal adresą nustatyti šalį, regioną ir miestą. Didžiausias tikslumas – miestas; pagal adresą tiksliau nustatyti neįmanoma. Išjungus duomenų bazė pašalinama, todėl serveryje nelieka jokių vietovės duomenų.",
-      "geoDatabaseTitle": "Duomenų bazė",
+      "geoDatabaseTitle": "Miestų duomenų bazė",
+      "geoNetworkTitle": "Tinklų duomenų bazė",
       "geoDatabaseNone": "Neįdiegta",
       "geoDatabaseInstalled": "Leidimas {{edition}}, {{size}} MB, įdiegta {{installedAt}}",
       "geoLastChecked": "Paskutinį kartą tikrinta {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Išjungta — kol ši svetainė neturi savo pašto teikėjo, jos laiškai atmetami ir nesiunčiami.",
       "platformMailFallback": "Atsarginis platformos paštas",
       "usedOnlyWhileThisSite": "Naudojama tik tol, kol šiai svetainei aukščiau nesukonfigūruotas pašto teikėjas. Svetainės teikėjas visada turi pirmenybę.",
+      "platformSenderFrom": "Siuntėjas per platformos serverį",
+      "platformSenderFromHelp": "Ką gavėjai mato kaip šios svetainės laiškų siuntėją: Vardas <adresas> arba tik adresas. Tuščia: platformos siuntėjas. Pašto serveris turi leisti platformos pašto dėžutei siųsti iš šio adreso, kitaip jis atmeta laišką.",
+      "platformSenderFromLocked": "Nustato platforma šiai svetainei. Tuščia: platformos siuntėjas.",
+      "platformSenderFromPlaceholder": "Pavyzdinė parduotuvė <hello@example.com>",
       "platformSenderOnLocked": "Įjungta — tai pakeisti gali tik platformos administratorius, nes naudojamas platformos pašto serveris.",
       "platformSenderOffLocked": "Išjungta — tai pakeisti gali tik platformos administratorius, nes naudojamas platformos pašto serveris.",
       "isRequired": "{{label}} – privalomas laukas.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "slaptas raktas išsaugotas",
       "noProvidersYetHint": "Pridėkite teikėją, kad tai įjungtumėte.",
       "fileReadFailed": "Nepavyko nuskaityti {{name}}.",
+      "settingsFileFilled": "{{fields}} užpildyta iš {{name}}. Norėdami išsaugoti, spauskite Išsaugoti.",
+      "settingsFileMissing": "Faile {{name}} nerasta: {{fields}}.",
       "fileTypes": "{{types}} · nuskaitoma naršyklėje; išsaugomas tik šifruotas turinys.",
       "fileSavedChooseToReplace": "Failas saugiai išsaugotas. Naują pasirinkite tik norėdami jį pakeisti.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Siuntėjo vardas",
                   "placeholder": "Rodomas šalia adreso; numatytasis – platformos pavadinimas"
+                },
+                "sendLimit": {
+                  "label": "Siuntimo limitas: el. laiškai",
+                  "description": "Kiek el. laiškų pagal teikėjo planą ši paskyra gali išsiųsti per laikotarpį. Tuščia: limito nėra."
+                },
+                "sendLimitHours": {
+                  "label": "Siuntimo limitas: laikotarpis valandomis",
+                  "description": "Laikotarpis, kuriam taikomas limitas, pvz., 24 dienos limitui. Limitas galioja tik užpildžius abu laukus."
+                },
+                "sendReserved": {
+                  "label": "Siuntimo limitas: rezervuota svarbiems laiškams",
+                  "description": "Kiek šių laiškų rezervuota užsakymams, slaptažodžiams ir prisijungimui. Kampanijos ir priminimai sustoja jų nepanaudoję."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobiliųjų programėlių kliento ID",
                   "description": "Po vieną eilutėje. Prisijungimas iš jūsų iOS ar Android programėlės priimamas tik čia nurodytiems ID."
                 }
+              },
+              "settingsFile": {
+                "label": "„Google“ failas (užpildo Client ID ir Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privatusis raktas (.p8)",
-                  "description": "Visas .p8 failo turinys, kurį Apple leido vieną kartą atsisiųsti šiam raktui."
+                  "description": ".p8 failas, kurį „Apple“ leido vieną kartą atsisiųsti šiam raktui."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Sąrankos metu pasirinkta duomenų bazė talpina tik vieną svetainę, todėl čia svetainių pridėti negalima. Norėdami turėti kelias, sukurkite diegimą su PostgreSQL ir importuokite ten šios svetainės archyvą."
     },
     "signupWorkspace": "Registracija",
-    "signupWorkspaceText": "Kiekvienas, užsiregistravęs šioje svetainėje, taip pat gauna savo darbo erdvę iš šio šablono adresu <pavadinimas>.<domenas> ir tampa jos administratoriumi. Palikite abu tuščius ir registracija sukurs tik paskyrą.",
+    "signupWorkspaceText": "Kiekvienas, užsiregistravęs šioje svetainėje, taip pat gauna savo darbo erdvę iš šio šablono adresu <pavadinimas>.<domenas> ir tampa jos administratoriumi. Palikite abu tuščius ir registracija sukurs tik paskyrą. Svetainės klientų konsolė visada yra šio šablono išvaizdos, kad ir kokia būtų pačios svetainės konsolės išvaizda.",
     "signupWorkspaceNone": "Be erdvės — registracija sukuria tik paskyrą",
     "signupWorkspaceDomain": "Erdvių domenas, pvz. example.com",
     "siteId": "Svetainės ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Neišsiųsta: atsisakė gauti",
       "failed": "Nepavyko",
       "bounced": "Grąžintas",
-      "complained": "Pažymėtas kaip šlamštas"
+      "complained": "Pažymėtas kaip šlamštas",
+      "retrying": "Bus išsiųsta dar kartą"
     },
     "resend": {
       "button": "Siųsti dar kartą",
@@ -5309,6 +5333,13 @@
       "failed": "Nepavyko nuskaityti grąžintų laiškų pašto dėžutės: {{error}}",
       "lastRead": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Paskutinį kartą skaityta: {{date}}.",
       "notReadYet": "Grąžinti el. laiškai skaitomi iš grąžintų laiškų pašto dėžutės kas 15 minučių. Dar neskaityta."
+    },
+    "sending": {
+      "count": "Per pastarąsias {{hours}} val. išsiųsta el. laiškų: {{used}}.",
+      "ofLimit": "Per pastarąsias {{hours}} val. išsiųsta {{used}} iš {{limit}} el. laiškų.",
+      "left": "Kampanijoms ir priminimams liko {{left}}; {{reserved}} saugoma užsakymams ir slaptažodžiams.",
+      "held": "Kampanijos ir priminimai laukia, kol atsiras vietos.",
+      "settingsLink": "Nustatyti ribą"
     }
   },
   "circles": {

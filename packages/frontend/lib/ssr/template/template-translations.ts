@@ -1,9 +1,8 @@
+import { ThemeSsrGeneration, ISharedTemplateValue } from '@fromcode119/document-plan';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { FrameworkTranslations } from '@fromcode119/react/i18n/framework-translations';
 import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { ISharedTemplateValue } from '@/lib/ssr/template/interfaces/shared-template-value.interface';
 
 /**
  * The dictionary a template render reads, folded in the same layers as `ServerPluginContext` folds the

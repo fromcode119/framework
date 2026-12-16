@@ -6,6 +6,8 @@ import { StackStore } from '@cli/services/stack/stack-store';
 import { StackPlan } from '@cli/services/stack/stack-plan';
 import { StackRuntime } from '@cli/services/stack/stack-runtime';
 import { StackPluginBuild } from '@cli/services/stack/stack-plugin-build';
+import { StackNativeFront } from '@cli/services/stack/stack-native-front';
+import { StackNextBuild } from '@cli/services/stack/stack-next-build';
 import { StackThemeBuild } from '@cli/services/stack/stack-theme-build';
 import { StackCapacity } from '@cli/services/stack/stack-capacity';
 import { StackSourceApps } from '@cli/services/stack/stack-source-apps';
@@ -44,11 +46,16 @@ export class StackCommandService {
       .option('--no-pull', 'Run only on images already on this machine')
       .option('--port <port>', 'Port on 127.0.0.1', (value) => parseInt(value, 10))
       .option('--from <template>', 'Start from a captured template instead of the setup wizard')
+      .option('--built-storefront', 'Run the storefront as production does (built, under the privileged spawner) instead of the dev server. Required to verify any change to process, spawner or launcher code', false)
+      .option('--frontend-server <server>', 'Which server answers the built storefront: next or front (the native storefront server). Needs --built-storefront')
       .action(async (name: string, options: Record<string, unknown>) => {
         const service = new StackService();
         let request: IStackRequest | null = null;
 
         try {
+          const frontendServer = options.frontendServer ? String(options.frontendServer) : undefined;
+          if (frontendServer && !['next', 'front'].includes(frontendServer)) throw new Error('--frontend-server must be next or front');
+          if (frontendServer && options.builtStorefront !== true) throw new Error('--frontend-server needs --built-storefront');
           const runtime = await new StackRuntime().resolve({
             framework: options.framework ? String(options.framework) : undefined,
             directory: process.cwd(),
@@ -61,6 +68,8 @@ export class StackCommandService {
             ...runtime,
             plugins: (options.plugin as string[]).map((plugin) => path.resolve(plugin)),
             themes: (options.theme as string[]).map((theme) => path.resolve(theme)),
+            builtStorefront: options.builtStorefront === true,
+            frontendServer,
             port: new StackStore().claimPort(name, options.port as number | undefined),
           };
           const plan = new StackPlan(request);
@@ -68,6 +77,8 @@ export class StackCommandService {
           StackCommandService.reportDependencies(plan);
           await StackPluginBuild.all(plan.changedPlugins());
           await StackThemeBuild.all(request.themes);
+          if (request.builtStorefront) StackNextBuild.prepare(request.framework);
+          if (request.frontendServer === 'front') StackNativeFront.prepare(request.framework, `ghcr.io/fromcode119/framework-frontend:${request.version}`);
           await service.up(request, options.from ? String(options.from) : undefined);
 
           console.log(chalk.green(`\nStack "${name}" is up.`));

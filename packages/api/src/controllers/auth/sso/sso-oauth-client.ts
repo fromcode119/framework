@@ -1,4 +1,5 @@
 import * as jwt from 'jsonwebtoken';
+import { SsoProviderUtils } from '@fromcode119/core';
 import { SsoOauthProvider } from '@api/controllers/auth/sso/enums/sso-oauth-provider.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
 import { AppleClientSecret } from '@api/controllers/auth/sso/apple-client-secret';
@@ -21,6 +22,11 @@ export class SsoOauthClient {
   get configured(): boolean {
     if (this.provider === SsoOauthProvider.APPLE) return this.appleSecret.usable;
     return Boolean(this.clientId && this.clientSecret && SsoOauthClient.isHttpUrl(this.authorizeEndpoint) && SsoOauthClient.isHttpUrl(this.tokenEndpoint));
+  }
+
+  /** The operator asked for the provider to return to the site's api host. */
+  get returnsOnApiHost(): boolean {
+    return SsoProviderUtils.returnsOnApiHost(this.config);
   }
 
   authorizationUrl(redirectUri: string, state: string, challenge: string, nonce = ''): string {

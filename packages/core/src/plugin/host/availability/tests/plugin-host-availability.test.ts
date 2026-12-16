@@ -22,7 +22,7 @@ describe('a plugin while the extension-host is out of reach', () => {
       slug: 'restart-probe', stopping: false, restarting: false, restarts: 0,
       logger: { info() {}, warn: (line: string) => warnings.push(line), error() {} },
       manager: { disableWithError: async () => { disabled = true; } },
-      relaunch: async () => { relaunched += 1; },
+      relaunch: async () => { relaunched += 1; host.guest = { pid: 1 }; },
     });
 
     SpawnerClient.publish(null);

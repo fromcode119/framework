@@ -1,4 +1,5 @@
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+import { DocumentCacheKey } from '@fromcode119/document-plan';
 
 /**
  * Content negotiation for the islands document. Next compresses the responses IT renders (pages) but
@@ -11,16 +12,8 @@ export class DocumentCompression {
   /** Brotli text quality: 5 is the usual "dynamic content" setting — ~90 % of q11's ratio at a fraction of the time. */
   private static readonly BROTLI_QUALITY = 5;
 
-  /** Which encoding `encode` will use for this `Accept-Encoding`: `br`, `gzip` or '' (identity). */
-  static negotiate(acceptEncoding: string | null | undefined): string {
-    const accepts = String(acceptEncoding || '').toLowerCase();
-    if (/\bbr\b/.test(accepts)) return 'br';
-    if (/\bgzip\b/.test(accepts)) return 'gzip';
-    return '';
-  }
-
   static encode(html: string, acceptEncoding: string | null | undefined): { body: Uint8Array; encoding: string } {
-    const encoding = DocumentCompression.negotiate(acceptEncoding);
+    const encoding = DocumentCacheKey.encoding(acceptEncoding);
     const bytes = Buffer.from(html, 'utf8');
     if (encoding === 'br') {
       return {

@@ -1,5 +1,5 @@
+import { ProgramTranslationBudget } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
-import { ProgramTranslationBudget } from '@/lib/ssr/program/program-translation-budget';
 
 const MB = 1048576;
 const files = (max: number | string, current: number, inactive = 0) => (file: string): string | null => ({

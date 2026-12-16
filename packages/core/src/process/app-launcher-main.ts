@@ -1,6 +1,7 @@
 import { createRequire } from 'module';
 import path from 'path';
 import { SystemConstants } from '@core/constants/system.constants';
+import { InternalServiceSecret } from '@core/security/internal-service-secret';
 import { PrivilegeDrop } from '@core/process/privilege-drop';
 import { ProcessEntry } from '@core/process/process-entry';
 import { FrontendWarmup } from '@core/process/frontend-warmup';
@@ -22,6 +23,9 @@ import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
  * takes the public one — so a new container in a rolling deploy refuses visitors until its sites are
  * warm, the gateway sends them to the old one meanwhile, and the deploy, which waits for the public
  * port to answer, retires the old one only after that.
+ *
+ * With `FRONTEND_SERVER=front` the storefront is not this: the container runs `storefront-server`
+ * (`packages/storefront-server`), which starts this launcher only for the Next setting.
  */
 @ProcessEntry.start('app-launcher')
 export class AppLauncherMain {
@@ -32,6 +36,12 @@ export class AppLauncherMain {
     const port = Number(AppLauncherMain.flag(argv, '--port') || process.env.PORT || 3000);
     const hostname = AppLauncherMain.flag(argv, '--hostname') || '0.0.0.0';
 
+    // A container whose command still names this launcher would serve Next while `.env` says otherwise.
+    if (app === 'frontend' && String(process.env.FRONTEND_SERVER || '').trim().toLowerCase() === 'front') {
+      throw new Error(`FRONTEND_SERVER=front, but the container started the Next launcher. Its command must be ${path.join(dir, 'dist-direct', 'storefront-server')} (the image's own command).`);
+    }
+    // The shared secret, read while this process can still read whatever the api left (the file may be owner-only).
+    if (app === 'frontend') InternalServiceSecret.resolve();
     await PrivilegeDrop.perform({ runAs: SystemConstants.PROCESS_ISOLATION.RUN_AS_USER, withSpawner: app === 'frontend' });
 
     // Next's own `start` command, resolved from the APP's directory so it is the app's Next version.
@@ -45,30 +55,12 @@ export class AppLauncherMain {
     const warmUp = FrontendWarmup.listen(port, hostname);
     const privatePort = warmUp.port;
     ApplicationUrlUtils.recordOwnPorts([port, privatePort]);
-    const servers = await PublicServerHandover.capture(() => AppLauncherMain.startFrontend(warmUp, dir, nextStart));
+    const servers = await PublicServerHandover.capture(() => nextStart(warmUp, dir));
     const next = PublicServerHandover.listeningOn(servers, privatePort);
-    if (!next) throw new Error(`The frontend did not start on its private port ${privatePort}.`);
+    if (!next) throw new Error(`Next did not start on its private port ${privatePort}.`);
     await new FrontendWarmup(ApplicationUrlUtils.getServerApiBaseUrlCandidates()[0] || '', privatePort).run();
     await PublicServerHandover.open(next, port, hostname);
     console.log(`[app-launcher] frontend takes visitors on ${hostname}:${port}`);
-  }
-
-  /**
-   * The storefront's server: Next's, or the one that runs without it (`FRONTEND_SERVER=direct`, built by
-   * `build:frontend-direct`). The deployment names which; the default is Next until the direct server serves
-   * every route the storefront has.
-   */
-  private static async startFrontend(
-    listen: { port: number; hostname: string },
-    dir: string,
-    nextStart: (options: { port: number; hostname: string }, directory: string) => Promise<void>,
-  ): Promise<void> {
-    if (String(process.env.FRONTEND_SERVER || '').trim().toLowerCase() !== 'direct') return nextStart(listen, dir);
-    const bundle = path.join(dir, 'dist-direct', 'server.cjs');
-    const { DirectFrontend } = createRequire(path.join(dir, 'package.json'))(bundle) as {
-      DirectFrontend: { start: (options: { port: number; hostname: string }, appDirectory: string) => Promise<unknown> };
-    };
-    await DirectFrontend.start(listen, dir);
   }
 
   private static flag(argv: string[], name: string): string {

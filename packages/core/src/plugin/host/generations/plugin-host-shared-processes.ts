@@ -24,6 +24,10 @@ export abstract class PluginHostSharedProcesses extends PluginHostGenerations {
   /** True while new isolation limits make api 0 replace the process: the current one is not stuck. */
   protected declare awaitingReplacement: boolean;
 
+  private get isServing(): boolean {
+    return !!this.channel && !this.channel.isClosed;
+  }
+
   /** The plugin's process: this api's own when it starts them, otherwise the one process 0 started. */
   protected async acquire(excludePid: number | null = null): Promise<PluginGuestGeneration> {
     if (ApiWorkers.startsPluginProcesses()) return (await this.takeOver()) ?? this.launchGeneration();
@@ -70,11 +74,8 @@ export abstract class PluginHostSharedProcesses extends PluginHostGenerations {
     // Alive in an older one means a deploy is moving it: api 0 starts it in the new host and retires this one.
     const stuck = previous && !this.awaitingReplacement && previous.guest.launcher === SpawnerClient.current(this.pool) ? previous : null;
     if (stuck) stuck.guest.kill('SIGKILL');
-    const next = await this.waitForShared(stuck?.guest.pid ?? previous?.guest.pid ?? null);
-    if (!next) {
-      if (!this.stopping) this.logger.warn(`api process 0 has not replaced this plugin's process in ${PluginHostSharedProcesses.SHARED_WAIT_MS / 1000} s; it answers as unavailable here until it does`);
-      return;
-    }
+    const next = await this.waitForReplacement(stuck?.guest.pid ?? previous?.guest.pid ?? null);
+    if (!next) return;
     // The same switch a relaunch makes, with what the shared process registered in place of a fresh `onInit`.
     if (this.context) {
       this.registrations.resetForRestart(this.context);
@@ -88,6 +89,20 @@ export abstract class PluginHostSharedProcesses extends PluginHostGenerations {
     // Let go of the one it replaced; api 0 retires it once its own requests are done.
     if (previous && previous !== stuck) previous.channel.close();
     this.logger.info(`attached to process ${next.guest.pid}, which api process 0 started (${restoring.length} registrations)`);
+  }
+
+  /**
+   * The process api 0 starts in place of the one this api had. With none left serving here it waits for
+   * as long as it takes: giving up left the plugin down in this api until the api restarted. With one
+   * still serving (null), it keeps that one.
+   */
+  private async waitForReplacement(excludePid: number | null): Promise<PluginGuestGeneration | null> {
+    for (;;) {
+      const next = await this.waitForShared(excludePid);
+      if (next || this.stopping) return next;
+      this.logger.warn(`api process 0 has not replaced this plugin's process in ${PluginHostSharedProcesses.SHARED_WAIT_MS / 1000} s`);
+      if (this.isServing) return null;
+    }
   }
 
   private async flagged(flag: 'operatorRelaunch' | 'awaitingReplacement', work: () => Promise<void>): Promise<void> {

@@ -1,4 +1,5 @@
 import { NetworkAddressUtils } from '@fromcode119/core';
+import { InProcessApiTransport } from '@fromcode119/document-plan';
 import { AdminBootstrapRateLimitUtils } from '@api/utils/admin-bootstrap-rate-limit-utils';
 import { RateLimitSettingsUtils } from '@api/utils/rate-limit-settings-utils';
 import { IRateLimitRequest } from '@api/utils/interfaces/rate-limit-request.interface';
@@ -11,6 +12,7 @@ import { IRateLimitRequest } from '@api/utils/interfaces/rate-limit-request.inte
  *
  * The bucket order is deliberate — the earlier a rule matches, the more specific the bucket:
  *   1. admin bootstrap group (per ip + screen), 2. token bearer (per ip + token),
+ *   0. a call the api makes to itself while planning a storefront page (per visitor, see `inProcessKey`),
  *   3. internal service caller (per calling service address), 4. anonymous (per IP).
  *
  * Rule 3 is what stops the storefront throttling itself. Every server-side page render fetches this
@@ -22,6 +24,8 @@ import { IRateLimitRequest } from '@api/utils/interfaces/rate-limit-request.inte
 export class RateLimitBucketUtils {
   /** The limiter key this request counts against. */
   static resolveKey(requestLike: IRateLimitRequest, settingsCache?: Map<string, string>): string {
+    const inProcess = RateLimitBucketUtils.inProcessKey(requestLike);
+    if (inProcess) return inProcess;
     if (RateLimitBucketUtils.isInternalServiceRequest(requestLike, settingsCache)) {
       return `internal:${RateLimitBucketUtils.resolveClientAddress(requestLike, settingsCache)}`;
     }
@@ -30,6 +34,9 @@ export class RateLimitBucketUtils {
 
   /** The operator's configured budget for the bucket this request counts against. */
   static resolveLimit(requestLike: IRateLimitRequest, settingsCache?: Map<string, string>): number {
+    if (InProcessApiTransport.callerOf(requestLike) && !AdminBootstrapRateLimitUtils.hasAuthToken(requestLike)) {
+      return RateLimitSettingsUtils.resolveMaxRequestsInternal(settingsCache);
+    }
     if (RateLimitBucketUtils.isInternalServiceRequest(requestLike, settingsCache)) {
       return RateLimitSettingsUtils.resolveMaxRequestsInternal(settingsCache);
     }
@@ -37,6 +44,24 @@ export class RateLimitBucketUtils {
       AdminBootstrapRateLimitUtils.hasAuthToken(requestLike),
       settingsCache,
     );
+  }
+
+  /**
+   * The bucket of a call the api made to itself (`InProcessApiTransport`) while planning a page for a visitor: that
+   * visitor's own render bucket, with the renderer's budget (a token-bearing call keeps the token budget). Such a call has no socket peer, so by address alone every
+   * page of every site would count against ONE anonymous bucket; it is recognised by the transport's mark on its
+   * socket, which no request from the network can carry, and keyed by the visitor the plan is for — one busy visitor
+   * spends only their own budget. A call carrying a signed-in visitor's token keeps that visitor's token bucket.
+   * Null for any other request.
+   */
+  private static inProcessKey(requestLike: IRateLimitRequest): string | null {
+    const caller = InProcessApiTransport.callerOf(requestLike);
+    if (!caller) return null;
+    const visitor = NetworkAddressUtils.normalize(caller.visitorAddress) || 'unknown';
+    if (AdminBootstrapRateLimitUtils.hasAuthToken(requestLike)) {
+      return AdminBootstrapRateLimitUtils.resolveKey(Object.create(requestLike as object, { ip: { value: visitor } }));
+    }
+    return `render:${visitor}`;
   }
 
   /**

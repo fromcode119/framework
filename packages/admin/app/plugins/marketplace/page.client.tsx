@@ -2,13 +2,12 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { MouseEvent, ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { IPluginEntry } from '@fromcode119/core/client';
+import { IPluginEntry, VersionComparisonService } from '@fromcode119/core/client';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
 import { PluginBatchUpdateReport } from '@/lib/plugin-batch-update-report';
 import { PluginBatchUpdateWaitService } from '@/lib/plugin-batch-update-wait-service';
 import { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
-import { VersionComparisonService } from '@fromcode119/core/client';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -25,6 +24,7 @@ import { MarketplaceEmptyState } from '@/app/plugins/marketplace/components/view
 import { state } from '@fromcode119/react-class-components';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 import { MarketplacePluginCopy } from '@/app/plugins/marketplace/marketplace-plugin-copy';
 
@@ -137,6 +137,7 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
       notify(NotificationType.SUCCESS, isUpdate ? AdminI18n.t('plugins.list.updateComplete') : AdminI18n.t('plugins.list.installationComplete'), AdminI18n.t(isUpdate ? 'plugins.list.wasUpdated' : 'plugins.list.wasInstalled', { slug, targetVersion }));
       this.consentSlugs = [slug]; // whatever it asks for that nobody approved yet waits for this dialog
     } catch (err: any) {
+      if (isUpdate && (await PluginConsentRequest.pending(slug))) { this.consentSlugs = [slug]; return; }
       console.error('[Marketplace] Installation failed:', err);
       notify(NotificationType.ERROR, isUpdate ? AdminI18n.t('plugins.list.updateFailed') : AdminI18n.t('plugins.list.installationFailed'), err.message || AdminI18n.t(isUpdate ? 'plugins.list.failedToUpdate' : 'plugins.list.failedToInstall'));
     } finally {

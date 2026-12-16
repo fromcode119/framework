@@ -10,7 +10,7 @@ export class EmailStatusBadge extends PureReactor {
   private get tone(): string {
     if (this.status === 'sent') return 'success';
     if (this.status === 'failed' || this.status === 'bounced') return 'danger';
-    if (this.status === 'complained') return 'warning';
+    if (this.status === 'complained' || this.status === 'retrying') return 'warning';
     return 'default';
   }
 

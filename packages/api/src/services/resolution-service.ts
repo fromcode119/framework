@@ -117,7 +117,7 @@ export class ResolutionService {
     return { ...resolved, canonicalPath };
   }
 
-  private async resolveRedirect(slug: string): Promise<{ target: string; permanent: boolean } | null> {
+  private async resolveRedirect(slug: string): Promise<{ target: string; permanent: boolean; gone?: boolean } | null> {
     const rawSlug = String(slug || '').trim();
     const path = rawSlug.startsWith('/') ? rawSlug : `/${rawSlug.replace(/^\/+/, '')}`;
     return CoreServices.getInstance().redirectResolvers.resolve(path);

@@ -684,6 +684,7 @@
       "singleSite": "De site die deze installatie bedient",
       "sites": "Sites",
       "addSite": "Site toevoegen",
+      "notHere": "Deze console heeft geen accountpagina.",
       "profile": "Profiel bekijken",
       "certificates": "Certificaten",
       "systemSettings": "Systeeminstellingen",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-locatie",
       "geoLookupTitle": "Land en stad van bezoekers opzoeken",
       "geoLookupDescription": "Bewaart de gratis stadsdatabase van DB-IP op deze server, zodat plugins een adres kunnen omzetten in een land, regio en stad (bijvoorbeeld voor statistieken). Nauwkeuriger dan op stadsniveau kan niet op basis van een adres. Uitschakelen verwijdert de database, zodat er geen locatiegegevens op de server achterblijven.",
-      "geoDatabaseTitle": "Database",
+      "geoDatabaseTitle": "Stedendatabase",
+      "geoNetworkTitle": "Netwerkdatabase",
       "geoDatabaseNone": "Niet geïnstalleerd",
       "geoDatabaseInstalled": "Editie {{edition}}, {{size}} MB, geïnstalleerd op {{installedAt}}",
       "geoLastChecked": "Laatst gecontroleerd op {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Uit — zolang deze site geen eigen mailprovider heeft, worden berichten geweigerd in plaats van verzonden.",
       "platformMailFallback": "Terugvaloptie voor platformmail",
       "usedOnlyWhileThisSite": "Alleen gebruikt zolang voor deze site hierboven geen mailprovider is ingesteld. Een eigen provider heeft altijd voorrang.",
+      "platformSenderFrom": "Afzender via de server van het platform",
+      "platformSenderFromHelp": "Wat ontvangers zien als afzender van de e-mails van deze site: Naam <adres> of alleen het adres. Leeg: de afzender van het platform. De mailserver moet de mailbox van het platform toestaan vanaf dit adres te verzenden, anders weigert hij het bericht.",
+      "platformSenderFromLocked": "Ingesteld door het platform voor deze site. Leeg: de afzender van het platform.",
+      "platformSenderFromPlaceholder": "Voorbeeldwinkel <hello@example.com>",
       "platformSenderOnLocked": "Aan — alleen een platformbeheerder kan dit wijzigen, omdat de eigen mailserver van het platform wordt gebruikt.",
       "platformSenderOffLocked": "Uit — alleen een platformbeheerder kan dit wijzigen, omdat de eigen mailserver van het platform wordt gebruikt.",
       "isRequired": "{{label}} is verplicht.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "geheim opgeslagen",
       "noProvidersYetHint": "Voeg een provider toe om dit in te schakelen.",
       "fileReadFailed": "{{name}} kan niet worden gelezen.",
+      "settingsFileFilled": "{{fields}} ingevuld uit {{name}}. Klik op Opslaan om ze te bewaren.",
+      "settingsFileMissing": "{{fields}} niet gevonden in {{name}}.",
       "fileTypes": "{{types}} · wordt in uw browser gelezen; alleen de inhoud wordt versleuteld opgeslagen.",
       "fileSavedChooseToReplace": "Er is een bestand veilig opgeslagen. Kies alleen een nieuw bestand om het te vervangen.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Afzendernaam",
                   "placeholder": "Getoond naast het adres; standaard de platformnaam"
+                },
+                "sendLimit": {
+                  "label": "Verzendlimiet: e-mails",
+                  "description": "Hoeveel e-mails dit account volgens het abonnement van de provider in die periode mag verzenden. Leeg: geen limiet."
+                },
+                "sendLimitHours": {
+                  "label": "Verzendlimiet: periode in uren",
+                  "description": "De periode waarvoor de limiet geldt, bijv. 24 voor een daglimiet. De limiet geldt alleen als beide velden zijn ingevuld."
+                },
+                "sendReserved": {
+                  "label": "Verzendlimiet: gereserveerd voor belangrijke e-mails",
+                  "description": "Hoeveel van die e-mails zijn gereserveerd voor bestellingen, wachtwoorden en inloggen. Campagnes en herinneringen stoppen voordat ze deze gebruiken."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client-ID's van mobiele apps",
                   "description": "Eén per regel. Inloggen vanuit uw iOS- of Android-app wordt alleen geaccepteerd voor de hier vermelde ID's."
                 }
+              },
+              "settingsFile": {
+                "label": "Bestand van Google (vult Client ID en Client Secret in)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privésleutel (.p8)",
-                  "description": "De volledige inhoud van het .p8-bestand dat Apple u eenmalig liet downloaden voor die sleutel."
+                  "description": "Het .p8-bestand dat Apple je voor die sleutel eenmalig liet downloaden."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "De database die bij de installatie is gekozen, ondersteunt één site, dus hier kunnen geen sites worden toegevoegd. Wilt u er meerdere draaien, richt dan een installatie op PostgreSQL in en importeer daar het archief van deze site."
     },
     "signupWorkspace": "Registratie",
-    "signupWorkspaceText": "Wie zich op deze site registreert, krijgt ook een eigen werkruimte uit dit sjabloon op <naam>.<domein> en wordt daar beheerder van. Laat beide leeg en registratie maakt alleen een account aan.",
+    "signupWorkspaceText": "Wie zich op deze site registreert, krijgt ook een eigen werkruimte uit dit sjabloon op <naam>.<domein> en wordt daar beheerder van. Laat beide leeg en registratie maakt alleen een account aan. De console voor de klanten van de site heeft altijd het uiterlijk van dit sjabloon, ongeacht het uiterlijk van de eigen console van de site.",
     "signupWorkspaceNone": "Geen werkruimte — registratie maakt alleen een account aan",
     "signupWorkspaceDomain": "Domein voor de werkruimtes, bijv. example.com",
     "siteId": "Site-ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "Niet verstuurd: uitgeschreven",
       "failed": "Mislukt",
       "bounced": "Teruggekaatst",
-      "complained": "Gemarkeerd als spam"
+      "complained": "Gemarkeerd als spam",
+      "retrying": "Wordt opnieuw verzonden"
     },
     "resend": {
       "button": "Opnieuw versturen",
@@ -5309,6 +5333,13 @@
       "failed": "De postbus voor teruggekomen berichten kon niet worden gelezen: {{error}}",
       "lastRead": "Teruggekomen e-mails worden elke 15 minuten uit de postbus voor teruggekomen berichten gelezen. Laatst gelezen: {{date}}.",
       "notReadYet": "Teruggekomen e-mails worden elke 15 minuten uit de postbus voor teruggekomen berichten gelezen. Hij is nog niet gelezen."
+    },
+    "sending": {
+      "count": "{{used}} e-mails verzonden in de laatste {{hours}} uur.",
+      "ofLimit": "{{used}} van {{limit}} e-mails verzonden in de laatste {{hours}} uur.",
+      "left": "Nog {{left}} voor campagnes en herinneringen; {{reserved}} zijn gereserveerd voor bestellingen en wachtwoorden.",
+      "held": "Campagnes en herinneringen wachten tot er ruimte is.",
+      "settingsLink": "Limiet instellen"
     }
   },
   "circles": {

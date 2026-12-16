@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createElement, Fragment, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SiteBannersView } from '@/lib/document/site-banners-view';
+import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
 import { SitePreviewBannerView } from '@/lib/document/site-preview-banner-view';
 import { SiteEnvironmentBannerView } from '@/lib/document/site-environment-banner-view';
 
@@ -26,7 +27,7 @@ describe('SiteBannersView', () => {
   ];
 
   const markup = (list: readonly ReactNode[]): string =>
-    renderToStaticMarkup(createElement(Fragment, null, SiteBannersView.render({ bars: list })));
+    renderToStaticMarkup(createElement(Fragment, null, SiteBannersView.render({ bars: list, css: SitePreviewBannerStylesheet.css() })));
 
   it('renders NOTHING when no bar has anything to say', () => {
     // A hidden bar is null here. As CHILDREN the elements would always be present and only their

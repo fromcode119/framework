@@ -4,6 +4,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { promisify } from 'util';
 import { BuildToolchain } from '@extension-builder/deps/build-toolchain';
+import { BundleCommentText } from '@extension-builder/compile/bundle-comment-text';
 
 /**
  * Compiles a plugin's backend entry: `index.ts` -> `index.js`.
@@ -25,6 +26,7 @@ export class PluginBackendCompiler {
     await this.toolchain.installDependencies(sourceDir);
 
     const esbuild = this.toolchain.loadEsbuild();
+    const outfile = path.join(sourceDir, Core.PluginPackageLayout.SERVER_ENTRY);
 
     await esbuild.build({
       entryPoints: [entryTs],
@@ -42,7 +44,7 @@ export class PluginBackendCompiler {
           useDefineForClassFields: false,
         },
       },
-      outfile: path.join(sourceDir, Core.PluginPackageLayout.SERVER_ENTRY),
+      outfile,
       alias: this.toolchain.selfAlias(sourceDir),
       external: this.toolchain.nodeExternals(),
       plugins: [BuildToolchain.denyFrameworkInternals()],
@@ -50,6 +52,10 @@ export class PluginBackendCompiler {
       minify: false,
       logLevel: 'warning',
     });
+
+    const built = await fs.promises.readFile(outfile, 'utf8');
+    const plain = await BundleCommentText.plain(built, esbuild);
+    if (plain !== built) await fs.promises.writeFile(outfile, plain);
   }
 
   /**

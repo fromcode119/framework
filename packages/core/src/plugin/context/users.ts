@@ -2,6 +2,7 @@ import { AccountDirectory } from '@core/tenant/accounts/account-directory';
 import { randomBytes } from 'crypto';
 import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
+import { IPluginUserProfile } from '@core/plugin/interfaces/plugin-user-profile.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMembership } from '@core/tenant/tenant-membership';
@@ -172,18 +173,13 @@ export class UsersContextProxy {
       },
 
       /** List users (safe profiles, newest first) — for generic "any user" needs without raw table access. */
-      async list(options?: { limit?: number }): Promise<Array<{ id: any; email: string; username: string; firstName: string; lastName: string; roles: string[] }>> {
+      async list(options?: { limit?: number }): Promise<Array<IPluginUserProfile>> {
         const limit = Math.max(1, Math.min(500, options?.limit ?? 100));
         const members = await UsersContextProxy.siteMembers(manager);
         const rows = members
           ? await UsersContextProxy.membersPage(manager, members, limit)
           : await manager.db.find(SystemConstants.TABLE.USERS, { limit, orderBy: { created_at: 'desc' } });
-        const out: Array<{ id: any; email: string; username: string; firstName: string; lastName: string; roles: string[] }> = [];
-        for (const row of rows) {
-          const profile = UsersContextProxy.toProfileUser(row);
-          if (profile) out.push(profile);
-        }
-        return out;
+        return rows.map((row: any) => UsersContextProxy.toProfileUser(row)).filter((profile: IPluginUserProfile | null): profile is IPluginUserProfile => profile !== null);
       },
 
       /**
@@ -284,7 +280,7 @@ export class UsersContextProxy {
     };
   }
 
-  private static toProfileUser(row: any): { id: any; email: string; username: string; firstName: string; lastName: string; roles: string[] } | null {
+  private static toProfileUser(row: any): IPluginUserProfile | null {
     if (!row) return null;
     const email = String(row?.email ?? '').trim();
     if (!email.includes('@')) return null;
@@ -294,7 +290,8 @@ export class UsersContextProxy {
       username: String(row?.username ?? '').trim(),
       firstName: String(row?.firstName || row?.first_name || '').trim(),
       lastName: String(row?.lastName || row?.last_name || '').trim(),
-      roles: UsersContextProxy.normalizeRoles(row?.roles)
+      roles: UsersContextProxy.normalizeRoles(row?.roles),
+      createdAt: row.createdAt ? new Date(row.createdAt).toISOString() : null,
     };
   }
 }

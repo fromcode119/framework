@@ -1,15 +1,9 @@
-import { existsSync } from 'node:fs';
+import { ThemeRenderIdentities, ThemeRenderSettings, IThemeRenderRequest, IPluginProvisions, NativeRenderSocket, ThemeSsrGeneration, TemplateRenderHost, ProgramTranslation } from '@fromcode119/document-plan';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
 import { IGuestProcessHandle } from '@fromcode119/core/process';
-import { ThemeRenderIdentities } from '@/lib/ssr/host/theme-render-identities';
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
 import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
-import { NativeRenderSocket } from '@/lib/ssr/native-render-socket';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
-import { TemplateRenderHost } from '@/lib/ssr/template/template-render-host';
-import { ProgramTranslation } from '@/lib/ssr/program/program-translation';
 import { ProgramKeptArguments } from '@/lib/ssr/program/program-kept-arguments';
 
 /**
@@ -25,6 +19,12 @@ export class ProgramRenderHost {
   private static readonly SOCKET_MODE = '666';
   private static readonly READY_TIMEOUT_MS = 10_000;
   private static readonly ENTRY = 'page';
+  /**
+   * What each plugin provides, kept beside a program the native front translated without that index (it measured it
+   * with the program's `probe`); sent with every render, as the front sends it, so the program boots the same world.
+   */
+  private static readonly PROVISIONS = 'provisions.json';
+  private provisions: IPluginProvisions | null | undefined = undefined;
 
   private guest: IGuestProcessHandle | null = null;
   private socket = '';
@@ -49,6 +49,7 @@ export class ProgramRenderHost {
   }
 
   async start(program: string): Promise<boolean> {
+    this.provisions = ProgramRenderHost.keptProvisions(path.dirname(program));
     const uid = ThemeRenderIdentities.uidFor(`program:${this.generation.signature}`);
     const label = `program-host:${this.generation.themeSlug}`;
     const guest = await GuestProcessLaunchers.current().launchNative({
@@ -56,14 +57,17 @@ export class ProgramRenderHost {
       executable: path.join(this.frontendDir, TemplateRenderHost.PROGRAM),
       args: [
         // No templates: only the program is served.
-        'serve', path.join(path.dirname(program), 'no-templates'),
-        '--program', program,
+        'serve', '{hostDir}/no-templates',
+        '--program', `{hostDir}/${path.basename(program)}`,
         '--listen', `unix:{socketDir}/${ProgramRenderHost.SOCKET}`,
         // The renderer runs as its own user and the app connects as another: the socket must take a
         // connection from any user who can reach it, and only the app can enter its directory (0710).
         '--socket-mode', ProgramRenderHost.SOCKET_MODE,
         '--timeout', String(Math.max(1, this.settings.timeoutMs / 1000)),
       ],
+      // The program, its index and its data, copied into this guest's own directory: only its group can enter it, so another
+      // site's guest cannot read them (a world-readable path in /tmp would be readable by every guest that guessed it).
+      files: readdirSync(path.dirname(program)).filter((name) => name === path.basename(program) || name.startsWith(`${path.basename(program)}.`) || name === 'program.data').map((name) => ({ from: path.join(path.dirname(program), name), name })),
       cwd: this.frontendDir,
       identity: { uid, gid: uid },
       writableDirs: [],
@@ -99,7 +103,8 @@ export class ProgramRenderHost {
   async render(request: IThemeRenderRequest): Promise<IThemeSsrMarkupParts | null> {
     if (!this.alive || !this.kept) return null;
     try {
-      const answer = await this.kept.render(`/logic/${ProgramRenderHost.ENTRY}`, request, Date.now());
+      const sent = this.provisions === undefined || request.provisions !== undefined ? request : { ...request, provisions: this.provisions };
+      const answer = await this.kept.render(`/logic/${ProgramRenderHost.ENTRY}`, sent, Date.now());
       if (answer.status !== 200) {
         console.warn(`[program-host:${this.generation.themeSlug}] render failed (${answer.status}): ${answer.body.slice(0, 300)}`);
         return null;
@@ -109,6 +114,15 @@ export class ProgramRenderHost {
       console.warn(`[program-host:${this.generation.themeSlug}] render failed: ${error instanceof Error ? error.message : String(error)}`);
       this.stop();
       return null;
+    }
+  }
+
+  /** The provisions the native front kept beside the program, or undefined when it kept none (the program carries its own). */
+  private static keptProvisions(dir: string): IPluginProvisions | null | undefined {
+    try {
+      return JSON.parse(readFileSync(path.join(dir, ProgramRenderHost.PROVISIONS), 'utf8')) as IPluginProvisions | null;
+    } catch {
+      return undefined;
     }
   }
 

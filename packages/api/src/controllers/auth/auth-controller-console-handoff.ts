@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, TenantMembershipService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
+import { AccountDirectory, AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
@@ -13,7 +13,8 @@ import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-work
  *
  * `POST /auth/workspace-console` (signed in, on the selling site) answers the address to open: the
  * workspace's own host with a one-minute, single-use key, or `''` when this site sold this account no
- * workspace. `GET /auth/workspace-console/enter?token=…` (on the workspace's host) spends the key, signs
+ * workspace; and `console`, the site's customers' console, when it has one.
+ * `GET /auth/workspace-console/enter?token=…` (on the workspace's host) spends the key, signs
  * the account in there and opens the console. Every refusal lands on that host's sign-in page, so the
  * worst case is the second sign-in the person used to need anyway.
  *
@@ -23,6 +24,8 @@ import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-work
 export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
   /** The console's own sign-in keeps the readable user cookie as long as the session: seven days. */
   private static readonly USER_COOKIE_SECONDS = 7 * 24 * 60 * 60;
+  /** A section of the account, as the site's account page names it in its address. */
+  private static readonly SECTION = /^[a-z0-9-]{1,64}$/;
 
   async workspaceConsole(req: Request, res: Response) {
     res.setHeader('Cache-Control', 'no-store');
@@ -30,42 +33,71 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const userId = CoercionUtils.toString((req as any).user?.id).trim();
     // Only a person signed in in the browser: an API key must not turn into a console session.
     if ((req as any).user?.isApiKey) return res.status(403).json({ error: 'Forbidden' });
-    if (!site || !userId) return res.json({ url: '' });
-    let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+    if (!site || !userId) return res.json({ url: '', console: '' });
+    // A site with a customers' console keeps its whole account there: `console` is that address, so the
+    // site's own account pages can send everyone to it, with a workspace to open or without.
+    const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
+    const consoleHost = CoercionUtils.toString(seller?.customerConsoleHosts()[0]).trim().toLowerCase();
+    const consoleAddress = consoleHost ? SelfServeWorkspaceService.address(consoleHost, this.getRequestHostAndProto(req)) : '';
+    // The workspace belongs to the PERSON: a site account whose address also has a console account owns
+    // it through that console account (the one that holds roles), so that is whom the console opens for.
+    const person = await this.consoleAccountOf(userId);
+    let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
-      [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, userId);
+      [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
     }
-    if (!workspaceId) return res.json({ url: '' });
+    // The person's workspace is held by the console account with this address, which this sign-in may not
+    // open until the address is proved: the site asks for its sign-in again (a provider or the emailed
+    // link proves it) instead of leaving the person at a console sign-in they have no password for.
+    if (!workspaceId) return res.json({ url: '', console: consoleAddress, prove: person === userId && (await this.heldByConsoleAccount(site, userId)) });
     // The site's customers' console when it has one (one address for all its customers), else the
     // workspace's own host.
-    const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
-    const host = CoercionUtils.toString(seller?.customerConsoleHosts()[0] || workspace?.primaryHost).trim().toLowerCase();
-    if (!host) return res.json({ url: '' });
-    const token = await new WorkspaceConsoleHandoff(this.db).issue(userId, workspaceId, site);
+    const host = consoleHost || CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
+    if (!host) return res.json({ url: '', console: consoleAddress });
+    const token = await new WorkspaceConsoleHandoff(this.db).issue(person, workspaceId, site);
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
-    return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}` });
+    return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}`, console: consoleAddress });
   }
 
   /**
-   * An account made before the site sold workspaces, or one whose creation failed, still owes the person
-   * the workspace sign-up would have given them. It is created the same way sign-up creates it, once,
-   * and only for an account that administers nothing, with a proved email.
+   * The account the console opens for the person signed in with this site account: the console account
+   * with the same address, which holds the person's roles — but only once the person proved that address
+   * themselves (emailed link or a sign-in provider). An address merely typed in, or confirmed by a site's
+   * operator, never opens another account.
+   */
+  private async consoleAccountOf(userId: string): Promise<string> {
+    const user: any = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) }));
+    return user && (await this.isEmailProven(user.id, user.email)) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
+  }
+
+  /** Whether the console account with this account's address holds a workspace this site sold. */
+  private async heldByConsoleAccount(site: string, userId: string): Promise<boolean> {
+    const holder = await AccountDirectory.roleHolderOf(this.db, userId);
+    return holder !== userId && (await new WorkspacePlanGrants(this.db).soldTo(site, holder)).length > 0;
+  }
+
+  protected override openOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {
+    return this.settleOwedWorkspace(req, site, userId);
+  }
+
+  /**
+   * An account the site has no workspace for yet — one made before the site sold workspaces, one whose
+   * creation failed, or the site's own staff signing in like anyone else — gets the workspace sign-up
+   * would have given it. Created the same way sign-up creates it, once, with a proved email.
    */
   private async settleOwedWorkspace(req: Request, site: string, userId: string): Promise<boolean> {
     const owed = this.pendingWorkspaces;
     if (!owed || !(await owed.offerFor(site)).enabled) return false;
     const user: any = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) });
     if (!user) return false;
-    // An operator (of the platform or of any site) opening the account page is not buying anything.
-    const memberships = new TenantMembershipService(this.db);
-    if (await memberships.isPlatformAdminAccount(userId) || await memberships.administersAnyTenant(userId)) return false;
     // Same standard as a sign-in: an account with an unproved address is refused; a legacy one with no
     // record of it is treated as proved, exactly as `login` treats it.
     if (await this.requiresEmailVerification(user.id)) return false;
     if (await this.isAnonymousAccount(user.id) || !this.isValidEmail(this.normalizeEmail(user.email))) return false;
     // Once per account and site: a workspace that was sold and later left is not sold again.
-    if ((await new WorkspacePlanGrants(this.db).owners(site)).includes(userId)) return false;
+    const owners = await new WorkspacePlanGrants(this.db).owners(site);
+    if (owners.includes(userId) || owners.includes(await AccountDirectory.roleHolderOf(this.db, userId))) return false;
     const name = [user.firstName, user.lastName].map((part) => CoercionUtils.toString(part).trim()).filter(Boolean).join(' ') || CoercionUtils.toString(user.email).split('@')[0];
     // A row already owed (or being created by another request) is settled, never overwritten.
     if (!(await PendingSignupWorkspace.metaStore(this.db).get(PendingSignupWorkspace.key(userId)))) await owed.remember(userId, site, name);
@@ -91,7 +123,9 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     // whoever followed it in to somebody else's console. Our pages send their origin as the Referer.
     if (!(await this.cameFromSite(req, key.sellerSiteId))) return res.redirect(302, login);
 
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(key.userId) });
+    // The key names the account itself, and that may be the person's console account, which this site's
+    // view of accounts does not show.
+    const user = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(key.userId) }));
     if (!user || (await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return res.redirect(302, login);
     // The same gates as a password sign-in: the key stands in for none of them, so such an account
     // signs in here and is taken through the step it owes (second factor, new password, confirmed email).
@@ -117,7 +151,9 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
       httpOnly: false,
       domain: undefined,
     });
-    return res.redirect(302, '/');
+    // A customers' console also holds the person's account with its site: a link to one of its sections lands there.
+    const section = CoercionUtils.toString(req.query?.section).trim().toLowerCase();
+    return res.redirect(302, customerConsole && AuthControllerConsoleHandoff.SECTION.test(section) ? AccountRouteUtils.sectionPath(section) : '/');
   }
 
   /** Whether the navigation's Referer is one of the issuing site's own hosts. */

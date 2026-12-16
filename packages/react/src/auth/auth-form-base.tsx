@@ -3,6 +3,7 @@ import { Platform } from '@fromcode119/react-class-components';
 import { SdkClient, BrowserStateClient, LocalPathUtils, RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
+import { PasswordInput } from '@react/auth/password-input';
 
 /**
  * Shared base for the framework-default auth forms (login / register / forgot / reset). Owns the
@@ -113,7 +114,19 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
     return (
       <label className="fc-auth__field">
         <span className="fc-auth__label">{label}</span>
-        <input
+        {type === 'password' ? (
+          <PasswordInput
+            value={value}
+            onChange={onChange}
+            name={options.name}
+            autoComplete={options.autoComplete}
+            placeholder={options.placeholder}
+            inputClassName="fc-auth__input"
+            block="fc-auth__password"
+            showLabel={this.tr('auth.showPassword', 'Show password')}
+            hideLabel={this.tr('auth.hidePassword', 'Hide password')}
+          />
+        ) : <input
           type={type}
           name={options.name}
           value={value}
@@ -121,7 +134,7 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
           placeholder={options.placeholder}
           onChange={(event) => onChange(event.target.value)}
           className="fc-auth__input"
-        />
+        />}
       </label>
     );
   }

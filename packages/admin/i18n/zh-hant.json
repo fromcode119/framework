@@ -684,6 +684,7 @@
       "singleSite": "此部署所服務的網站",
       "sites": "網站",
       "addSite": "新增網站",
+      "notHere": "此主控台沒有帳戶頁面。",
       "profile": "檢視個人檔案",
       "certificates": "憑證",
       "systemSettings": "系統設定",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP 位置",
       "geoLookupTitle": "查詢訪客的國家與城市",
       "geoLookupDescription": "在此伺服器上保留 DB-IP 的免費城市資料庫，讓外掛（例如分析工具）能將位址轉換為國家、地區與城市。最多只能精確到城市，無法從位址取得更精細的位置。關閉時會移除資料庫，伺服器上不會留下任何位置資料。",
-      "geoDatabaseTitle": "資料庫",
+      "geoDatabaseTitle": "城市資料庫",
+      "geoNetworkTitle": "網路資料庫",
       "geoDatabaseNone": "未安裝",
       "geoDatabaseInstalled": "版本 {{edition}}，{{size}} MB，安裝於 {{installedAt}}",
       "geoLastChecked": "上次檢查：{{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "關閉 — 當此網站沒有自己的郵件服務供應商時，郵件將被拒絕而不會寄出。",
       "platformMailFallback": "平台郵件備援",
       "usedOnlyWhileThisSite": "僅在此網站未於上方設定郵件服務供應商時使用。網站自己的供應商一律優先。",
+      "platformSenderFrom": "透過平台伺服器的寄件者",
+      "platformSenderFromHelp": "收件者在此網站郵件中看到的寄件者：名稱 <地址> 或僅地址。留空：平台的寄件者。郵件伺服器必須允許平台信箱以此地址寄送，否則會拒絕郵件。",
+      "platformSenderFromLocked": "由平台為此網站設定。留空：平台的寄件者。",
+      "platformSenderFromPlaceholder": "範例商店 <hello@example.com>",
       "platformSenderOnLocked": "開啟 — 由於此功能使用平台自己的郵件伺服器，僅平台管理員可變更。",
       "platformSenderOffLocked": "關閉 — 由於此功能使用平台自己的郵件伺服器，僅平台管理員可變更。",
       "isRequired": "{{label}}為必填。",
@@ -2433,6 +2439,8 @@
       "secretSaved": "密鑰已儲存",
       "noProvidersYetHint": "新增供應商即可啟用此功能。",
       "fileReadFailed": "無法讀取 {{name}}。",
+      "settingsFileFilled": "已從 {{name}} 填入 {{fields}}。按「儲存」保留。",
+      "settingsFileMissing": "{{name}} 中找不到 {{fields}}。",
       "fileTypes": "{{types}} · 在您的瀏覽器中讀取；僅會加密儲存其內容。",
       "fileSavedChooseToReplace": "檔案已安全儲存。僅在需要替換時才選擇新檔案。",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "寄件者名稱",
                   "placeholder": "顯示於地址旁；預設為平台名稱"
+                },
+                "sendLimit": {
+                  "label": "傳送上限：郵件數",
+                  "description": "供應商方案允許此帳戶在該期間內傳送的郵件數。留空：不設上限。"
+                },
+                "sendLimitHours": {
+                  "label": "傳送上限：期間（小時）",
+                  "description": "上限適用的期間，例如每日上限為 24。兩個欄位都填寫時才會生效。"
+                },
+                "sendReserved": {
+                  "label": "傳送上限：保留給重要郵件",
+                  "description": "為訂單、密碼和登入保留的郵件數。行銷活動和提醒會在用到這部分之前停止。"
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "行動應用程式用戶端 ID",
                   "description": "每行一個。只有此處列出的 ID 才接受來自您 iOS 或 Android 應用程式的登入。"
                 }
+              },
+              "settingsFile": {
+                "label": "來自 Google 的檔案（填入 Client ID 和 Client Secret）"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "私密金鑰 (.p8)",
-                  "description": "Apple 讓您為該金鑰下載一次的 .p8 檔案的完整內容。"
+                  "description": "Apple 僅讓您為該金鑰下載一次的 .p8 檔案。"
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "安裝時選擇的資料庫僅能存放單一網站，因此無法在此新增網站。若要執行多個網站，請在 PostgreSQL 上建立新的安裝，並將此網站的封存檔匯入該處。"
     },
     "signupWorkspace": "註冊",
-    "signupWorkspaceText": "在本站註冊的每個人還會從此範本取得自己的工作區，位址為 <名稱>.<網域>，並成為其管理員。兩項都留空，則註冊只建立帳戶。",
+    "signupWorkspaceText": "在本站註冊的每個人還會從此範本取得自己的工作區，位址為 <名稱>.<網域>，並成為其管理員。兩項都留空，則註冊只建立帳戶。本站客戶的主控台一律使用此範本的外觀，不受本站自身主控台外觀影響。",
     "signupWorkspaceNone": "無工作區 — 註冊只建立帳戶",
     "signupWorkspaceDomain": "工作區的網域，例如 example.com",
     "siteId": "網站 ID",
@@ -5172,7 +5195,8 @@
       "suppressed": "未傳送：已取消訂閱",
       "failed": "失敗",
       "bounced": "被退回",
-      "complained": "已標記為垃圾郵件"
+      "complained": "已標記為垃圾郵件",
+      "retrying": "將重新寄出"
     },
     "resend": {
       "button": "再次傳送",
@@ -5309,6 +5333,13 @@
       "failed": "無法讀取退信信箱：{{error}}",
       "lastRead": "被退回的郵件每 15 分鐘從退信信箱讀取一次。上次讀取：{{date}}。",
       "notReadYet": "被退回的郵件每 15 分鐘從退信信箱讀取一次。尚未讀取過。"
+    },
+    "sending": {
+      "count": "過去 {{hours}} 小時已寄出 {{used}} 封郵件。",
+      "ofLimit": "過去 {{hours}} 小時已寄出 {{used}} 封郵件，上限 {{limit}} 封。",
+      "left": "行銷活動和提醒還可寄出 {{left}} 封；{{reserved}} 封保留給訂單和密碼。",
+      "held": "行銷活動和提醒會等到有餘額時再寄出。",
+      "settingsLink": "設定上限"
     }
   },
   "circles": {

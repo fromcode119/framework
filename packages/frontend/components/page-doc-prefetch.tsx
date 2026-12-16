@@ -1,6 +1,5 @@
+import { PageDocPrefetcher, PageDocPrefetchRequestCache } from '@fromcode119/document-plan';
 import { PagePrefetchScriptView } from '@/components/page-prefetch-script';
-import { PageDocPrefetcher } from '@/lib/theme/page-doc-prefetcher';
-import { PageDocPrefetchRequestCache } from '@/lib/theme/page-doc-prefetch-request-cache';
 
 /**
  * Server Component: prefetches the theme's page-scoped `ui.prefetchApis` entries

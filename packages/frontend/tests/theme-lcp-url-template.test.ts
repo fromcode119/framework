@@ -1,5 +1,5 @@
+import { ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ThemeDataPrefetcher } from '@/lib/theme/theme-data-prefetcher';
 
 /**
  * The LCP preload must name the exact URL the page then requests, or the browser fetches the image twice.

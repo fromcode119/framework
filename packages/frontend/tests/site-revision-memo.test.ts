@@ -1,10 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const config = { current: { contentRevision: 'r1', site: { id: 1 } } as Record<string, unknown> | null };
-vi.mock('@/lib/frontend-config-cache', () => ({ FrontendConfigCache: { read: async () => config.current } }));
+vi.mock('../../document-plan/src/resolution/frontend-config-cache', () => ({ FrontendConfigCache: { read: async () => config.current } }));
 
-const { RequestScope } = await import('@/lib/request-scope');
-const { SiteRevisionMemo } = await import('@/lib/site-revision-memo');
+const { RequestScope, SiteRevisionMemo } = await import('@fromcode119/document-plan');
 
 describe('SiteRevisionMemo', () => {
   beforeEach(() => {

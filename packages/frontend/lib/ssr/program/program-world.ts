@@ -1,13 +1,13 @@
+import { ThemeSsrRuntime, IThemeRenderRequest, IPluginProvisions } from '@fromcode119/document-plan';
 import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import * as FrameworkReact from '@fromcode119/react';
 import * as FrameworkCore from '@fromcode119/core/client';
-import { ThemeSsrRuntime } from '@/lib/ssr/theme-ssr-runtime';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
 import { ThemeWorldRenderer } from '@/lib/ssr/theme-world-renderer';
 import { ThemeWorldPlugins } from '@/lib/ssr/theme-world-plugins';
-import { IThemeRenderRequest } from '@/lib/ssr/host/interfaces/theme-render-request.interface';
+import { ThemeWorldProbe } from '@/lib/ssr/theme-world-probe';
 import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world-imports.interface';
 
 /**
@@ -16,16 +16,22 @@ import { IProgramWorldImports } from '@/lib/ssr/program/interfaces/program-world
  *
  * This file is not run by Node. It is translated, once per framework build, into the native renderer's
  * prelude (`packages/frontend/lyite/`), and each generation's program calls `render` with its own bundles.
- * The world is built by the first render and kept, as in a Node render host.
+ * The world is built once and kept, as in a Node render host: by the first render, or before it by `boot`, which the
+ * native front asks while the page's data is still being fetched.
+ *
+ * What each plugin provides (`IPluginProvisions`) lets the world load a plugin only when a page needs it. A program
+ * translated with that index carries it in its imports; one translated without it is told by the render request
+ * (`provisions`), which the native front measured with `probe` in a guest of its own that ended after answering.
  */
 export class ProgramWorld {
   private static runtime: ThemeSsrRuntime | null = null;
+  private static building: Promise<void> | null = null;
   private static plugins: ThemeWorldPlugins | null = null;
   private static signature = '';
   private static themeSlug = '';
 
   static async render(request: IThemeRenderRequest, imports: IProgramWorldImports): Promise<unknown> {
-    if (!ProgramWorld.runtime) await ProgramWorld.boot(request.config, imports);
+    await ProgramWorld.boot(request, imports);
     const markup = await ThemeWorldRenderer.renderOnDemand({
       runtime: ProgramWorld.runtime!,
       plugins: ProgramWorld.plugins!,
@@ -36,7 +42,42 @@ export class ProgramWorld {
     return markup ? markup.toParts() : null;
   }
 
-  private static async boot(config: Record<string, unknown>, imports: IProgramWorldImports): Promise<void> {
+  /**
+   * The world every page of the generation is drawn in, with no page drawn. Reads only the generation from `request`
+   * (the theme and the plugins its config names, and what the plugins provide). A world that could not be built is
+   * built again by the next call.
+   */
+  static async boot(request: Pick<IThemeRenderRequest, 'config' | 'provisions'>, imports: IProgramWorldImports): Promise<boolean> {
+    if (!ProgramWorld.runtime) {
+      ProgramWorld.building ??= ProgramWorld.build(request.config, { ...imports, provisions: imports.provisions ?? request.provisions ?? null });
+      try {
+        await ProgramWorld.building;
+      } finally {
+        ProgramWorld.building = null;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * What each of the generation's plugins provides, measured as `ThemeWorldBuilder.probe` measures it. A bundle
+   * registers only when it is first evaluated, so the program that answers this is not the one that renders.
+   */
+  static async probe(request: IThemeRenderRequest, imports: IProgramWorldImports): Promise<IPluginProvisions | null> {
+    const runtime = ThemeSsrRuntime.of(React, (element) => renderToString(element as React.ReactNode), FrameworkReact, FrameworkCore);
+    ThemeServerRegistry.install(runtime.contextBridge, new ServerApiBridge(''));
+    const { themeSlug, pluginSlugs } = ProgramWorld.generationOf(request.config);
+    const theme = ThemeServerRegistry.beginGeneration();
+    await imports.theme();
+    if (!theme.payloadFor(themeSlug)) {
+      ThemeServerRegistry.discardGeneration(theme);
+      return null;
+    }
+    const slugs = Object.keys(imports.plugins).filter((slug) => pluginSlugs.has(slug));
+    return ThemeWorldProbe.measure(runtime, slugs, (slug) => imports.plugins[slug].load().then(() => true, () => false));
+  }
+
+  private static async build(config: Record<string, unknown>, imports: IProgramWorldImports): Promise<void> {
     const runtime = ThemeSsrRuntime.of(React, (element) => renderToString(element as React.ReactNode),FrameworkReact, FrameworkCore);
     ThemeServerRegistry.install(runtime.contextBridge, new ServerApiBridge(''));
     const { themeSlug, signature, pluginSlugs } = ProgramWorld.generationOf(config);
@@ -60,6 +101,17 @@ export class ProgramWorld {
     ProgramWorld.runtime = runtime;
     ProgramWorld.signature = signature;
     ProgramWorld.themeSlug = themeSlug;
+  }
+
+  /**
+   * Runs what every world's first render runs before it loads a bundle (the runtime, the registry, reading and ordering
+   * the generation `request` names, a generation of its own), with nothing loaded, in the parent program guests are
+   * made from, so each guest shares what it made instead of making it again. The generation is discarded and a guest's
+   * world installs its own registry when it boots, so nothing here reaches a page.
+   */
+  static async warm(request: IThemeRenderRequest): Promise<boolean> {
+    await ProgramWorld.probe(request, { theme: async () => undefined, plugins: {}, provisions: null });
+    return true;
   }
 
   /** The generation the config names, as `ThemeSsrGeneration` reads it, without reading any file. */

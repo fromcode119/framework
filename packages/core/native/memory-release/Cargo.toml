@@ -1,0 +1,16 @@
+[package]
+name = "memory-release"
+version = "0.1.0"
+edition = "2021"
+description = "A Node addon of one function: give the C allocator's free memory back to the system."
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -684,6 +684,7 @@
       "singleSite": "A telepítés által kiszolgált webhely",
       "sites": "Webhelyek",
       "addSite": "Webhely hozzáadása",
+      "notHere": "Ennek a konzolnak nincs fiókoldala.",
       "profile": "Profil megtekintése",
       "certificates": "Tanúsítványok",
       "systemSettings": "Rendszerbeállítások",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP-alapú helymeghatározás",
       "geoLookupTitle": "Látogatók országának és városának meghatározása",
       "geoLookupDescription": "A DB-IP ingyenes városadatbázisát ezen a szerveren tárolja, így a bővítmények egy címből országot, régiót és várost határozhatnak meg (például analitikához). A pontosság legfeljebb városszintű; egy címből ennél pontosabb nem érhető el. Kikapcsoláskor az adatbázis törlődik, így nem marad helyadat a szerveren.",
-      "geoDatabaseTitle": "Adatbázis",
+      "geoDatabaseTitle": "Városadatbázis",
+      "geoNetworkTitle": "Hálózati adatbázis",
       "geoDatabaseNone": "Nincs telepítve",
       "geoDatabaseInstalled": "Kiadás: {{edition}}, {{size}} MB, telepítve: {{installedAt}}",
       "geoLastChecked": "Utolsó ellenőrzés: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Ki — amíg ennek a webhelynek nincs saját levelezési szolgáltatója, üzeneteit a rendszer elutasítja, nem küldi el.",
       "platformMailFallback": "Tartalék platformlevelezés",
       "usedOnlyWhileThisSite": "Csak akkor használatos, ha ehhez a webhelyhez nincs fent beállított levelezési szolgáltató. A saját szolgáltató mindig elsőbbséget élvez.",
+      "platformSenderFrom": "Feladó a platform szerverén keresztül",
+      "platformSenderFromHelp": "Amit a címzettek az oldal leveleinek feladójaként látnak: Név <cím> vagy csak a cím. Üres: a platform feladója. A levelezőszervernek engedélyeznie kell, hogy a platform postafiókja erről a címről küldjön, különben elutasítja az üzenetet.",
+      "platformSenderFromLocked": "A platform állítja be ehhez az oldalhoz. Üres: a platform feladója.",
+      "platformSenderFromPlaceholder": "Példabolt <hello@example.com>",
       "platformSenderOnLocked": "Be — ezt csak platformadminisztrátor módosíthatja, mert a platform saját levelezőszerverét használja.",
       "platformSenderOffLocked": "Ki — ezt csak platformadminisztrátor módosíthatja, mert a platform saját levelezőszerverét használja.",
       "isRequired": "A(z) {{label}} megadása kötelező.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "titkos adat mentve",
       "noProvidersYetHint": "A bekapcsoláshoz adjon hozzá egy szolgáltatót.",
       "fileReadFailed": "Nem sikerült beolvasni: {{name}}.",
+      "settingsFileFilled": "{{fields}} kitöltve innen: {{name}}. A megtartáshoz kattintson a Mentés gombra.",
+      "settingsFileMissing": "Nem található a(z) {{name}} fájlban: {{fields}}.",
       "fileTypes": "{{types}} · a böngészőben kerül beolvasásra; csak a tartalma mentődik, titkosítva.",
       "fileSavedChooseToReplace": "Egy fájl biztonságosan el van mentve. Csak akkor válasszon újat, ha le szeretné cserélni.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Feladó neve",
                   "placeholder": "A cím mellett jelenik meg; alapértelmezés szerint a platform neve"
+                },
+                "sendLimit": {
+                  "label": "Küldési korlát: e-mailek",
+                  "description": "Hány e-mailt küldhet ez a fiók az adott időszakban a szolgáltató csomagja szerint. Üres: nincs korlát."
+                },
+                "sendLimitHours": {
+                  "label": "Küldési korlát: időszak órában",
+                  "description": "Az időszak, amelyre a korlát vonatkozik, pl. napi korlátnál 24. Csak akkor érvényes, ha mindkét mező ki van töltve."
+                },
+                "sendReserved": {
+                  "label": "Küldési korlát: fontos e-mailekre fenntartva",
+                  "description": "Hány e-mail van fenntartva rendelésekre, jelszavakra és bejelentkezésre. A kampányok és emlékeztetők leállnak, mielőtt ezeket felhasználnák."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobilalkalmazás-kliensazonosítók",
                   "description": "Soronként egy. Az iOS- vagy Android-alkalmazásból történő bejelentkezés csak az itt felsorolt azonosítókkal fogadható el."
                 }
+              },
+              "settingsFile": {
+                "label": "A Google-től kapott fájl (kitölti a Client ID és Client Secret mezőt)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Privát kulcs (.p8)",
-                  "description": "A .p8 fájl teljes tartalma, amelyet az Apple egyszer engedett letölteni ehhez a kulcshoz."
+                  "description": "A .p8 fájl, amelyet az Apple egyszer engedett letölteni ehhez a kulcshoz."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "A telepítéskor választott adatbázis csak egy webhelyet tárol, ezért itt nem adhatók hozzá webhelyek. Több webhely futtatásához hozzon létre egy PostgreSQL-alapú telepítést, és importálja oda ennek a webhelynek az archívumát."
     },
     "signupWorkspace": "Regisztráció",
-    "signupWorkspaceText": "Aki regisztrál ezen az oldalon, saját munkaterületet is kap ebből a sablonból a <név>.<domain> címen, és annak adminisztrátora lesz. Hagyja mindkettőt üresen, és a regisztráció csak fiókot hoz létre.",
+    "signupWorkspaceText": "Aki regisztrál ezen az oldalon, saját munkaterületet is kap ebből a sablonból a <név>.<domain> címen, és annak adminisztrátora lesz. Hagyja mindkettőt üresen, és a regisztráció csak fiókot hoz létre. Az oldal ügyfeleinek konzolja mindig ennek a sablonnak a megjelenését viseli, bármilyen is az oldal saját konzolja.",
     "signupWorkspaceNone": "Nincs munkaterület — a regisztráció csak fiókot hoz létre",
     "signupWorkspaceDomain": "A munkaterületek domainje, pl. example.com",
     "siteId": "Webhely-azonosító",
@@ -5172,7 +5195,8 @@
       "suppressed": "Nem küldve: leiratkozott",
       "failed": "Sikertelen",
       "bounced": "Visszapattant",
-      "complained": "Spamnek jelölve"
+      "complained": "Spamnek jelölve",
+      "retrying": "Újra elküldjük"
     },
     "resend": {
       "button": "Küldés újra",
@@ -5309,6 +5333,13 @@
       "failed": "A visszapattanási postafiókot nem sikerült beolvasni: {{error}}",
       "lastRead": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Utolsó beolvasás: {{date}}.",
       "notReadYet": "A visszaküldött e-maileket 15 percenként olvassuk be a visszapattanási postafiókból. Még nem lett beolvasva."
+    },
+    "sending": {
+      "count": "{{used}} e-mail elküldve az elmúlt {{hours}} órában.",
+      "ofLimit": "{{used}} / {{limit}} e-mail elküldve az elmúlt {{hours}} órában.",
+      "left": "Kampányokra és emlékeztetőkre {{left}} maradt; {{reserved}} a rendeléseknek és jelszavaknak van fenntartva.",
+      "held": "A kampányok és emlékeztetők várnak, amíg lesz hely.",
+      "settingsLink": "Korlát megadása"
     }
   },
   "circles": {

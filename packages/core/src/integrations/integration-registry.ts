@@ -130,7 +130,7 @@ export class IntegrationRegistry {
       key: provider.key,
       label: provider.label,
       description: provider.description,
-      fields: provider.fields || [], setupAddresses: provider.setupAddresses || [],
+      fields: provider.fields || [], setupAddresses: provider.setupAddresses || [], settingsFile: provider.settingsFile,
       registeredBy: provider.registeredBy ?? '', dictionary: String(provider.dictionary || provider.registeredBy || '').trim(),
     }));
   }

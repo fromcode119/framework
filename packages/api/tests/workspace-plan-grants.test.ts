@@ -40,7 +40,7 @@ describe('WorkspacePlanGrants', () => {
     await new WorkspaceSale('another-site', '7').write(db, 'other-seller');
 
     expect(await new WorkspacePlanGrants(db).grant('seller', '7', PRO)).toBe(1);
-    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual(PRO);
+    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ ...PRO, details: {} });
     expect(await WorkspaceSale.readPlan(db, 'other-seller')).toBeNull();
     expect(await WorkspaceSale.readPlan(db, 'by-hand')).toBeNull();
   });
@@ -69,7 +69,19 @@ describe('WorkspacePlanGrants', () => {
       upgradeUrl: 'javascript:alert(1)',
       attribution: `  ${'x'.repeat(250)}  `,
     });
-    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '', attribution: 'x'.repeat(WorkspacePlanGrants.ATTRIBUTION_MAX) });
+    expect(await WorkspaceSale.readPlan(db, 'mine')).toEqual({ plan: { slug: 'free', name: 'Free' }, limits: { 'comment-replies:messagesPerMonth': 500 }, upgradeUrl: '', attribution: 'x'.repeat(WorkspacePlanGrants.ATTRIBUTION_MAX), details: {} });
+  });
+
+  it('hands the selling site\'s details on as given, and none that are not an object or too large', async () => {
+    const { db } = fakeDb([{ tenant_id: 'mine', user_id: '7' }]);
+    await new WorkspaceSale('seller', '7').write(db, 'mine');
+    const details = { offers: [{ slug: 'pro', price: 19 }], billing: { url: 'https://seller.example/account' } };
+    await new WorkspacePlanGrants(db).grant('seller', '7', { ...PRO, details });
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.details).toEqual(details);
+    await new WorkspacePlanGrants(db).grant('seller', '7', { ...PRO, details: ['not', 'an', 'object'] as never });
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.details).toEqual({});
+    await new WorkspacePlanGrants(db).grant('seller', '7', { ...PRO, details: { note: 'x'.repeat(WorkspaceSale.DETAILS_MAX) } });
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.details).toEqual({});
   });
 
   it('lists each account this site sold a workspace to, once, and none another site sold', async () => {
@@ -80,5 +92,31 @@ describe('WorkspacePlanGrants', () => {
     await new WorkspaceSale('another-site', '9').write(db, 'd');
     expect((await new WorkspacePlanGrants(db).owners('seller')).sort()).toEqual(['7', '8']);
     expect(await new WorkspacePlanGrants(db).owners('')).toEqual([]);
+  });
+
+  it('reaches the workspace through the site account that bought it when a console account holds it', async () => {
+    // The buyer's address had a console account, so the membership (and the sale's owner) is the console account 2,
+    // while the selling site keeps the subscription under its own account 763.
+    const { db } = fakeDb([{ tenant_id: 'mine', user_id: '2' }]);
+    await new WorkspaceSale('seller', '2', '763').write(db, 'mine');
+    expect(await new WorkspacePlanGrants(db).owners('seller')).toEqual(['763']);
+    expect(await new WorkspacePlanGrants(db).grant('seller', '2', PRO)).toBe(0);
+    expect(await new WorkspacePlanGrants(db).grant('seller', '763', PRO)).toBe(1);
+    expect((await WorkspaceSale.readPlan(db, 'mine'))?.plan.slug).toBe('pro');
+    // The console still finds it for the account that holds it.
+    expect(await new WorkspacePlanGrants(db).soldTo('seller', '2')).toEqual(['mine']);
+  });
+
+  it('reaches nothing once the holder left the workspace', async () => {
+    const { db } = fakeDb([]);
+    await new WorkspaceSale('seller', '2', '763').write(db, 'mine');
+    expect(await new WorkspacePlanGrants(db).grant('seller', '763', PRO)).toBe(0);
+  });
+
+  it('reads a sale recorded without a buyer as bought by its owner', async () => {
+    const { db, meta } = fakeDb([{ tenant_id: 'mine', user_id: '7' }]);
+    meta.set('mine/workspace_sale', JSON.stringify({ sellerSiteId: 'seller', ownerUserId: '7' }));
+    expect((await WorkspaceSale.read(db, 'mine'))?.buyerUserId).toBe('7');
+    expect(await new WorkspacePlanGrants(db).grant('seller', '7', PRO)).toBe(1);
   });
 });

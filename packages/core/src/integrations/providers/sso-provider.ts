@@ -51,13 +51,21 @@ export class SsoIntegrationDefinition {
     description: 'One per line. Sign-in from your iOS or Android app is accepted only for the IDs listed here.',
   };
 
+  /** Which of the site's hosts the provider sends the visitor back to after signing in. */
+  private static readonly apiHostField: IIntegrationConfigField = {
+    name: SsoProviderUtils.RETURN_ON_API_HOST,
+    label: 'Return to the API address',
+    type: IntegrationConfigFieldType.BOOLEAN,
+    description: 'On: the redirect address below is on this site\'s API host, for example api.example.com. Off, or with no API host on the site: it is on the website itself. Register whichever address is shown.',
+  };
+
   /** One provider entry; the redirect providers differ only by key/label/description and field list. */
   private static provider(key: string, label: string, description: string, extraFields: IIntegrationConfigField[] = []) {
     return {
       key,
       label,
       description,
-      fields: [...SsoIntegrationDefinition.commonOauthFields, ...extraFields],
+      fields: [...SsoIntegrationDefinition.commonOauthFields, ...extraFields, SsoIntegrationDefinition.apiHostField],
       // The storefront's "Continue with …" button returns here; the provider refuses any redirect it
       // was not told about.
       setupAddresses: [SsoIntegrationDefinition.redirectAddress(
@@ -79,6 +87,7 @@ export class SsoIntegrationDefinition {
       label,
       path: ApiPathUtils.versioned(ApiPathUtils.fillPath(SystemApiPaths.ALL.AUTH.SSO_CALLBACK, { provider: key })),
       description,
+      apiHostField: SsoProviderUtils.RETURN_ON_API_HOST,
     };
   }
 
@@ -123,7 +132,14 @@ export class SsoIntegrationDefinition {
         name: 'privateKey',
         label: 'Private key (.p8)',
         type: IntegrationConfigFieldType.PASSWORD,
-        description: 'The whole contents of the .p8 file Apple let you download once for that key.',
+        description: 'The .p8 file Apple let you download once for that key.',
+        acceptFile: ['.p8'],
+      },
+      {
+        name: SsoProviderUtils.RETURN_ON_API_HOST,
+        label: 'Return to the API address',
+        type: IntegrationConfigFieldType.BOOLEAN,
+        description: 'On: the Return URL below is on this site\'s API host. Off, or with no API host on the site: it is on the website itself.',
       },
     ],
     setupAddresses: [SsoIntegrationDefinition.redirectAddress(
@@ -138,6 +154,16 @@ export class SsoIntegrationDefinition {
     }),
   };
 
+  /** Google hands the web client out as a JSON file; reading it saves copying two long values by hand. */
+  private static readonly google = {
+    ...SsoIntegrationDefinition.provider('google', 'Google OAuth', 'Sign in with Google accounts.', [SsoIntegrationDefinition.appClientIdsField]),
+    settingsFile: {
+      label: 'File from Google (fills Client ID and Client Secret)',
+      accept: ['.json'],
+      values: { clientId: 'web.client_id', clientSecret: 'web.client_secret' },
+    },
+  };
+
   static readonly definition: IIntegrationTypeDefinition<Record<string, unknown>> = {
     key: 'sso',
     label: 'Federated Login (SSO)',
@@ -148,7 +174,7 @@ export class SsoIntegrationDefinition {
     allowMultipleActiveProviders: true,
     resolveFromEnv: SsoProviderUtils.resolveSsoFromEnv,
     providers: [
-      SsoIntegrationDefinition.provider('google', 'Google OAuth', 'Sign in with Google accounts.', [SsoIntegrationDefinition.appClientIdsField]),
+      SsoIntegrationDefinition.google,
       SsoIntegrationDefinition.apple,
       SsoIntegrationDefinition.provider('microsoft', 'Microsoft OAuth', 'Sign in with Microsoft/Azure AD accounts.'),
       SsoIntegrationDefinition.provider('github', 'GitHub OAuth', 'Sign in with GitHub accounts.'),

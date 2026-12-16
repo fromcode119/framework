@@ -684,6 +684,7 @@
       "singleSite": "Spletno mesto, ki ga streže ta namestitev",
       "sites": "Spletna mesta",
       "addSite": "Dodaj spletno mesto",
+      "notHere": "Ta konzola nima strani računa.",
       "profile": "Ogled profila",
       "certificates": "Potrdila",
       "systemSettings": "Sistemske nastavitve",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Lokacija IP",
       "geoLookupTitle": "Ugotavljanje države in mesta obiskovalcev",
       "geoLookupDescription": "Na tem strežniku hrani brezplačno bazo mest DB-IP in vtičnikom (na primer za analitiko) omogoča, da iz naslova ugotovijo državo, regijo in mesto. Natančnost je največ na ravni mesta; iz naslova natančneje ni mogoče. Izklop izbriše bazo, zato na strežniku ne ostanejo nobeni podatki o lokaciji.",
-      "geoDatabaseTitle": "Baza podatkov",
+      "geoDatabaseTitle": "Baza podatkov mest",
+      "geoNetworkTitle": "Baza podatkov omrežij",
       "geoDatabaseNone": "Ni nameščena",
       "geoDatabaseInstalled": "Izdaja {{edition}}, {{size}} MB, nameščena {{installedAt}}",
       "geoLastChecked": "Nazadnje preverjeno {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Izklopljeno — dokler to spletno mesto nima lastnega ponudnika pošte, so njegova sporočila zavrnjena in ne poslana.",
       "platformMailFallback": "Nadomestna pošta platforme",
       "usedOnlyWhileThisSite": "Uporablja se le, dokler to spletno mesto nima zgoraj nastavljenega ponudnika pošte. Lastni ponudnik ima vedno prednost.",
+      "platformSenderFrom": "Pošiljatelj prek strežnika platforme",
+      "platformSenderFromHelp": "Kaj prejemniki vidijo kot pošiljatelja e-pošte te strani: Ime <naslov> ali samo naslov. Prazno: pošiljatelj platforme. Poštni strežnik mora nabiralniku platforme dovoliti pošiljanje s tega naslova, sicer sporočilo zavrne.",
+      "platformSenderFromLocked": "Nastavi platforma za to stran. Prazno: pošiljatelj platforme.",
+      "platformSenderFromPlaceholder": "Primer trgovine <hello@example.com>",
       "platformSenderOnLocked": "Vklopljeno — to lahko spremeni le skrbnik platforme, ker uporablja poštni strežnik platforme.",
       "platformSenderOffLocked": "Izklopljeno — to lahko spremeni le skrbnik platforme, ker uporablja poštni strežnik platforme.",
       "isRequired": "{{label}} je obvezno.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "skrivnost shranjena",
       "noProvidersYetHint": "Za vklop dodajte ponudnika.",
       "fileReadFailed": "Datoteke {{name}} ni bilo mogoče prebrati.",
+      "settingsFileFilled": "{{fields}} izpolnjeno iz datoteke {{name}}. Za shranjevanje pritisnite Shrani.",
+      "settingsFileMissing": "V datoteki {{name}} ni: {{fields}}.",
       "fileTypes": "{{types}} · prebrano v vašem brskalniku; shrani se le vsebina, šifrirana.",
       "fileSavedChooseToReplace": "Datoteka je varno shranjena. Novo izberite le, če jo želite zamenjati.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Ime pošiljatelja",
                   "placeholder": "Prikazano poleg naslova; privzeto ime platforme"
+                },
+                "sendLimit": {
+                  "label": "Omejitev pošiljanja: e-pošta",
+                  "description": "Koliko e-poštnih sporočil paket ponudnika temu računu dovoli poslati v tem obdobju. Prazno: brez omejitve."
+                },
+                "sendLimitHours": {
+                  "label": "Omejitev pošiljanja: obdobje v urah",
+                  "description": "Obdobje, za katero velja omejitev, npr. 24 za dnevno omejitev. Velja le, ko sta izpolnjeni obe polji."
+                },
+                "sendReserved": {
+                  "label": "Omejitev pošiljanja: prihranjeno za pomembna sporočila",
+                  "description": "Koliko teh sporočil je prihranjenih za naročila, gesla in prijavo. Kampanje in opomniki se ustavijo, preden jih porabijo."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "ID-ji odjemalcev mobilnih aplikacij",
                   "description": "En na vrstico. Prijava iz vaše aplikacije za iOS ali Android je sprejeta samo za tukaj navedene ID-je."
                 }
+              },
+              "settingsFile": {
+                "label": "Datoteka od Googla (izpolni Client ID in Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Zasebni ključ (.p8)",
-                  "description": "Celotna vsebina datoteke .p8, ki vam jo je Apple dovolil prenesti enkrat za ta ključ."
+                  "description": "Datoteka .p8, ki vam jo je Apple za ta ključ dovolil enkrat prenesti."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Njena podatkovna baza, izbrana med namestitvijo, hrani eno samo spletno mesto, zato tukaj ni mogoče dodajati spletnih mest. Za več spletnih mest pripravite namestitev na PostgreSQL in tja uvozite arhiv tega spletnega mesta."
     },
     "signupWorkspace": "Registracija",
-    "signupWorkspaceText": "Vsak, ki se registrira na tem spletnem mestu, dobi tudi svoj delovni prostor iz te predloge na naslovu <ime>.<domena> in postane njegov skrbnik. Pustite obe polji prazni in registracija ustvari samo račun.",
+    "signupWorkspaceText": "Vsak, ki se registrira na tem spletnem mestu, dobi tudi svoj delovni prostor iz te predloge na naslovu <ime>.<domena> in postane njegov skrbnik. Pustite obe polji prazni in registracija ustvari samo račun. Konzola za stranke spletnega mesta ima vedno videz te predloge, ne glede na videz lastne konzole spletnega mesta.",
     "signupWorkspaceNone": "Brez prostora — registracija ustvari samo račun",
     "signupWorkspaceDomain": "Domena prostorov, npr. example.com",
     "siteId": "ID spletnega mesta",
@@ -5172,7 +5195,8 @@
       "suppressed": "Ni poslano: odjavljen",
       "failed": "Ni uspelo",
       "bounced": "Vrnjeno",
-      "complained": "Označeno kot vsiljena pošta"
+      "complained": "Označeno kot vsiljena pošta",
+      "retrying": "Poslano bo znova"
     },
     "resend": {
       "button": "Pošlji znova",
@@ -5309,6 +5333,13 @@
       "failed": "Nabiralnika za vrnjeno pošto ni bilo mogoče prebrati: {{error}}",
       "lastRead": "Vrnjena e-sporočila se iz nabiralnika za vrnjeno pošto berejo vsakih 15 minut. Zadnje branje: {{date}}.",
       "notReadYet": "Vrnjena e-sporočila se iz nabiralnika za vrnjeno pošto berejo vsakih 15 minut. Še ni bil prebran."
+    },
+    "sending": {
+      "count": "Poslana e-sporočila v zadnjih {{hours}} urah: {{used}}.",
+      "ofLimit": "Poslanih {{used}} od {{limit}} e-sporočil v zadnjih {{hours}} urah.",
+      "left": "Za kampanje in opomnike ostane {{left}}, {{reserved}} pa je prihranjenih za naročila in gesla.",
+      "held": "Kampanje in opomniki čakajo, da se sprosti prostor.",
+      "settingsLink": "Nastavi omejitev"
     }
   },
   "circles": {

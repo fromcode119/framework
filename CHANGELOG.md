@@ -6,6 +6,495 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.835] - 2026-12-16
+
+### Fixed
+
+- **admin**: open a draft from the list, and show a person's roles on this site ([#2094](https://github.com/fromcode119/framework/pull/2094))
+
+## [0.2.834] - 2026-12-16
+
+### Performance
+
+- **plugins**: a plugin nobody uses keeps its memory on disk, not in RAM ([#2092](https://github.com/fromcode119/framework/pull/2092))
+
+## [0.2.833] - 2026-12-16
+
+### Fixed
+
+- **admin**: word the email sending limit in every console language ([#2089](https://github.com/fromcode119/framework/pull/2089))
+
+## [0.2.832] - 2026-12-16
+
+### Performance
+
+- **plugins**: a plugin's process starts from one file instead of some 680 ([#2088](https://github.com/fromcode119/framework/pull/2088))
+
+## [0.2.831] - 2026-12-16
+
+### Added
+
+- **email**: a sending limit per mail provider, with room kept for essential mail and retries ([#2086](https://github.com/fromcode119/framework/pull/2086))
+
+## [0.2.830] - 2026-12-16
+
+### Performance
+
+- **plugins**: a plugin's process returns the empty space a busy minute left behind ([#2084](https://github.com/fromcode119/framework/pull/2084))
+
+## [0.2.829] - 2026-12-15
+
+### Fixed
+
+- **plugins**: a short burst of work no longer leaves a plugin's process large ([#2082](https://github.com/fromcode119/framework/pull/2082))
+
+## [0.2.828] - 2026-12-15
+
+### Performance
+
+- **plugins**: a plugin's process gives back the memory it no longer uses ([#2080](https://github.com/fromcode119/framework/pull/2080))
+
+## [0.2.827] - 2026-12-15
+
+### Performance
+
+- **storefront**: a site's program starts while its first page's data is fetched ([#2078](https://github.com/fromcode119/framework/pull/2078))
+
+## [0.2.826] - 2026-12-15
+
+### Performance
+
+- **storefront**: a site answers its first visit after a pause sooner ([#2076](https://github.com/fromcode119/framework/pull/2076))
+
+## [0.2.825] - 2026-12-15
+
+### Added
+
+- **geo**: name the network an address belongs to ([#2074](https://github.com/fromcode119/framework/pull/2074))
+
+## [0.2.824] - 2026-12-15
+
+### Performance
+
+- **storefront**: hiding contact details no longer slows a large page down ([#2072](https://github.com/fromcode119/framework/pull/2072))
+
+## [0.2.823] - 2026-12-15
+
+### Performance
+
+- **storefront**: less memory for a large site, and no program files left behind ([#2070](https://github.com/fromcode119/framework/pull/2070))
+
+## [0.2.822] - 2026-12-15
+
+### Added
+
+- **email**: offer each outgoing message to the email.tracking provider ([#1972](https://github.com/fromcode119/framework/pull/1972))
+
+### Fixed
+
+- **tenants**: a customers' console keeps the look the site sells ([#2068](https://github.com/fromcode119/framework/pull/2068))
+
+## [0.2.821] - 2026-12-15
+
+### Performance
+
+- **storefront**: a site's render process holds less at rest, and keeps what it caches per language ([#2066](https://github.com/fromcode119/framework/pull/2066))
+
+## [0.2.820] - 2026-12-14
+
+### Fixed
+
+- **storefront**: native pages that read process.env render from the render parent ([#2064](https://github.com/fromcode119/framework/pull/2064))
+
+## [0.2.819] - 2026-12-14
+
+### Fixed
+
+- **auth**: a password reset confirms the email; show/hide password ([#2062](https://github.com/fromcode119/framework/pull/2062))
+
+### Performance
+
+- **storefront**: warm the render parent on a whole page document ([#2061](https://github.com/fromcode119/framework/pull/2061))
+
+## [0.2.818] - 2026-12-14
+
+### Performance
+
+- **storefront**: the render parent runs a world's boot before it makes any guest ([#2059](https://github.com/fromcode119/framework/pull/2059))
+
+## [0.2.817] - 2026-12-14
+
+### Fixed
+
+- **api**: keep the console navigation out of storefront pages ([#2057](https://github.com/fromcode119/framework/pull/2057))
+
+## [0.2.816] - 2026-12-14
+
+### Fixed
+
+- **core**: a platform route an update adds is not hidden by the plugin's catch-all ([#2055](https://github.com/fromcode119/framework/pull/2055))
+
+## [0.2.815] - 2026-12-14
+
+### Fixed
+
+- **admin**: saving plugin settings keeps the secrets left blank ([#2053](https://github.com/fromcode119/framework/pull/2053))
+- **storefront**: measure a program guest whenever it rests, against the least its generation held at rest ([#2051](https://github.com/fromcode119/framework/pull/2051))
+
+## [0.2.814] - 2026-12-14
+
+### Fixed
+
+- **admin**: a locked related record is drawn as a locked field ([#2050](https://github.com/fromcode119/framework/pull/2050))
+
+## [0.2.813] - 2026-12-14
+
+### Fixed
+
+- **admin**: an update that needs approval opens the approval dialog ([#2047](https://github.com/fromcode119/framework/pull/2047))
+
+### Performance
+
+- **storefront**: renew a program guest that rests holding much more than at its first rest ([#2048](https://github.com/fromcode119/framework/pull/2048))
+
+## [0.2.812] - 2026-12-14
+
+### Fixed
+
+- **core**: a peer's provider survives its parent's restart and a re-enable ([#2045](https://github.com/fromcode119/framework/pull/2045))
+
+## [0.2.811] - 2026-12-14
+
+### Performance
+
+- **storefront**: a program guest keeps at most 256 KiB of a site's shared parts ([#2043](https://github.com/fromcode119/framework/pull/2043))
+
+## [0.2.810] - 2026-12-14
+
+### Fixed
+
+- **storefront**: build the renderer that adds a site's program to the render parent's ([#2041](https://github.com/fromcode119/framework/pull/2041))
+
+## [0.2.809] - 2026-12-14
+
+### Added
+
+- **storefront**: make program guests from one render parent ([#2039](https://github.com/fromcode119/framework/pull/2039))
+
+## [0.2.808] - 2026-12-14
+
+### Fixed
+
+- **tenants**: a plan bought on the selling site reaches the workspace a console account holds ([#2037](https://github.com/fromcode119/framework/pull/2037))
+- **core**: toCamelCaseKeysDeep keeps dates and other non-plain values ([#2036](https://github.com/fromcode119/framework/pull/2036))
+
+## [0.2.807] - 2026-12-13
+
+### Fixed
+
+- **account**: ask for the site's sign-in again instead of a console sign-in nobody can pass ([#2034](https://github.com/fromcode119/framework/pull/2034))
+
+## [0.2.806] - 2026-12-13
+
+### Fixed
+
+- **auth**: a sold workspace opens for its owner whichever account they signed in with ([#2032](https://github.com/fromcode119/framework/pull/2032))
+
+## [0.2.805] - 2026-12-13
+
+### Fixed
+
+- **auth**: signing in to a customers' console always lands inside it ([#2030](https://github.com/fromcode119/framework/pull/2030))
+
+## [0.2.804] - 2026-12-13
+
+### Added
+
+- **admin**: the person's account inside a site's customers' console ([#2028](https://github.com/fromcode119/framework/pull/2028))
+
+## [0.2.803] - 2026-12-13
+
+### Fixed
+
+- **auth**: a site with a customers' console has no account pages of its own ([#2026](https://github.com/fromcode119/framework/pull/2026))
+
+## [0.2.802] - 2026-12-13
+
+### Fixed
+
+- **auth**: sign up with a provider where sign-up also makes a workspace ([#2024](https://github.com/fromcode119/framework/pull/2024))
+
+## [0.2.801] - 2026-12-13
+
+_No user-facing changes._
+
+## [0.2.800] - 2026-12-13
+
+### Fixed
+
+- **dev**: mount document-plan into the api container ([#2019](https://github.com/fromcode119/framework/pull/2019))
+
+### Performance
+
+- **storefront**: stop a site's program guest once no page needs it ([#2021](https://github.com/fromcode119/framework/pull/2021))
+
+## [0.2.799] - 2026-12-12
+
+### Added
+
+- **email**: a site sending through the platform's mail server can name its own From ([#2018](https://github.com/fromcode119/framework/pull/2018))
+
+## [0.2.798] - 2026-12-12
+
+### Added
+
+- **admin**: appearances can draw the forgot and reset password screens ([#2014](https://github.com/fromcode119/framework/pull/2014))
+
+### Fixed
+
+- **storefront**: set side-by-side labels apart and leave forms out of AI text ([#2015](https://github.com/fromcode119/framework/pull/2015))
+
+## [0.2.797] - 2026-12-12
+
+### Fixed
+
+- **auth**: security emails name the device instead of the raw User-Agent ([#2012](https://github.com/fromcode119/framework/pull/2012))
+- **tenants**: links a sold workspace sends work, on its seller's domain ([#2011](https://github.com/fromcode119/framework/pull/2011))
+
+## [0.2.796] - 2026-12-12
+
+### Added
+
+- **core**: a capability provider may declare its label for exactly one ([#2009](https://github.com/fromcode119/framework/pull/2009))
+
+## [0.2.795] - 2026-12-12
+
+### Added
+
+- **storefront**: lead an AI agent's text with the page's own facts ([#2007](https://github.com/fromcode119/framework/pull/2007))
+
+## [0.2.794] - 2026-12-12
+
+### Added
+
+- **storefront**: send AI crawlers the page as text ([#2005](https://github.com/fromcode119/framework/pull/2005))
+
+## [0.2.793] - 2026-12-12
+
+### Added
+
+- **storefront**: answer a page as Markdown to a client that asks for it ([#2003](https://github.com/fromcode119/framework/pull/2003))
+
+## [0.2.792] - 2026-12-11
+
+### Added
+
+- **storefront**: the document says before first paint whether a session exists ([#2001](https://github.com/fromcode119/framework/pull/2001))
+
+### Fixed
+
+- **auth**: an ended session removes the domain-wide signed-in marker ([#2000](https://github.com/fromcode119/framework/pull/2000))
+
+## [0.2.791] - 2026-12-11
+
+### Added
+
+- **integrations**: fill sign-in credentials from the provider's own file ([#1998](https://github.com/fromcode119/framework/pull/1998))
+
+## [0.2.790] - 2026-12-11
+
+### Added
+
+- **auth**: social sign-in buttons for extensions, and an api-host return address ([#1995](https://github.com/fromcode119/framework/pull/1995))
+
+## [0.2.789] - 2026-12-11
+
+### Fixed
+
+- **admin**: start the record's side column level with the main one ([#1994](https://github.com/fromcode119/framework/pull/1994))
+- **admin**: a list setting's multi-line field is a text area, and Add stays inside the card ([#1993](https://github.com/fromcode119/framework/pull/1993))
+
+## [0.2.788] - 2026-12-10
+
+### Fixed
+
+- **tenants**: the person who signs up becomes the owner of their new workspace ([#1991](https://github.com/fromcode119/framework/pull/1991))
+
+## [0.2.787] - 2026-12-10
+
+### Fixed
+
+- **frontend**: put plugin default sheets ahead of the theme stylesheet ([#1989](https://github.com/fromcode119/framework/pull/1989))
+- **core**: a plugin update no longer kills the new process with the old one ([#1987](https://github.com/fromcode119/framework/pull/1987))
+
+## [0.2.786] - 2026-12-10
+
+### Fixed
+
+- **storefront**: stop the render host of a generation no site is drawn by ([#1985](https://github.com/fromcode119/framework/pull/1985))
+- **core**: updating an extension no longer kills its new process ([#1986](https://github.com/fromcode119/framework/pull/1986))
+
+## [0.2.785] - 2026-12-10
+
+### Fixed
+
+- **storefront**: the front stops holding memory it is not using ([#1983](https://github.com/fromcode119/framework/pull/1983))
+
+## [0.2.784] - 2026-12-10
+
+### Added
+
+- **storefront**: the front mode container runs no Node server ([#1980](https://github.com/fromcode119/framework/pull/1980))
+
+### Performance
+
+- **storefront**: the front keeps its api connections and stops copying the plan for every page ([#1981](https://github.com/fromcode119/framework/pull/1981))
+
+## [0.2.783] - 2026-12-10
+
+### Added
+
+- **tenants**: a workspace plan grant carries the selling site's own details ([#1978](https://github.com/fromcode119/framework/pull/1978))
+- **storefront**: the native front starts a Node render host only when a page needs one ([#1977](https://github.com/fromcode119/framework/pull/1977))
+- **storefront**: the native front answers the internal restart and status endpoints itself ([#1976](https://github.com/fromcode119/framework/pull/1976))
+
+## [0.2.782] - 2026-12-10
+
+### Added
+
+- **storefront**: the native front answers every other page request as the storefront does ([#1974](https://github.com/fromcode119/framework/pull/1974))
+- **storefront**: the api answers the site's root files and the front passes /api to the api ([#1973](https://github.com/fromcode119/framework/pull/1973))
+
+## [0.2.781] - 2026-12-10
+
+### Added
+
+- **storefront**: the native front translates, measures and warms its programs itself ([#1970](https://github.com/fromcode119/framework/pull/1970))
+
+## [0.2.780] - 2026-12-10
+
+### Added
+
+- **storefront**: the pages an emailed link opens are drawn by every storefront host ([#1968](https://github.com/fromcode119/framework/pull/1968))
+
+## [0.2.779] - 2026-12-10
+
+### Added
+
+- **storefront**: the api answers every page address the native front is asked for ([#1964](https://github.com/fromcode119/framework/pull/1964))
+
+### Fixed
+
+- **frontend**: the document route configures the server api host again ([#1965](https://github.com/fromcode119/framework/pull/1965))
+
+### Performance
+
+- **storefront**: a page the native front draws costs what it costs under Next ([#1966](https://github.com/fromcode119/framework/pull/1966))
+
+## [0.2.778] - 2026-12-10
+
+### Added
+
+- **storefront**: the native front asks the api for a page's plan first ([#1962](https://github.com/fromcode119/framework/pull/1962))
+- **api**: answer a storefront page's plan from the api, in process ([#1961](https://github.com/fromcode119/framework/pull/1961))
+
+## [0.2.777] - 2026-12-10
+
+### Added
+
+- **frontend**: the native front lays the build's document assets over every plan ([#1959](https://github.com/fromcode119/framework/pull/1959))
+- **frontend**: the native front decides itself whether a program can be served ([#1958](https://github.com/fromcode119/framework/pull/1958))
+
+## [0.2.776] - 2026-12-10
+
+### Fixed
+
+- **frontend**: server render formats with the same plugin APIs as the browser ([#1956](https://github.com/fromcode119/framework/pull/1956))
+
+## [0.2.775] - 2026-12-10
+
+### Fixed
+
+- **frontend**: send the site's security headers with natively drawn pages ([#1954](https://github.com/fromcode119/framework/pull/1954))
+
+## [0.2.774] - 2026-12-10
+
+### Fixed
+
+- **frontend**: the native prelude resolves the document-plan package to source ([#1952](https://github.com/fromcode119/framework/pull/1952))
+
+## [0.2.773] - 2026-12-10
+
+### Added
+
+- **document-plan**: an in-process api transport ([#1949](https://github.com/fromcode119/framework/pull/1949))
+
+## [0.2.772] - 2026-12-09
+
+### Added
+
+- **frontend**: native storefront front, stage A of the no-Node storefront (FRONTEND_SERVER=front) ([#1923](https://github.com/fromcode119/framework/pull/1923))
+- **cli**: --frontend-server front builds the native front and the prelude it mounts ([#1939](https://github.com/fromcode119/framework/pull/1939))
+
+### Fixed
+
+- **api**: a redirect rule that says a path is gone reaches the storefront, so it answers 410 ([#1942](https://github.com/fromcode119/framework/pull/1942))
+
+## [0.2.771] - 2026-12-09
+
+### Added
+
+- **cli**: a built-storefront stack mounts each mounted package's manifest and takes --frontend-server ([#1938](https://github.com/fromcode119/framework/pull/1938))
+
+### Fixed
+
+- **frontend**: a new storefront warms its native sites, largest first, once the api is up ([#1940](https://github.com/fromcode119/framework/pull/1940))
+
+## [0.2.770] - 2026-12-09
+
+### Fixed
+
+- **core**: a native guest reads its program from its own directory; shared dirs back to 1770 ([#1936](https://github.com/fromcode119/framework/pull/1936))
+
+## [0.2.769] - 2026-12-09
+
+### Fixed
+
+- **frontend**: retire a native site's fallback Node world after ten idle minutes ([#1933](https://github.com/fromcode119/framework/pull/1933))
+- **core**: the privileged spawner checks what an order names ([#1930](https://github.com/fromcode119/framework/pull/1930))
+- **cli**: stack up --built-storefront runs the storefront as production does ([#1932](https://github.com/fromcode119/framework/pull/1932))
+
+## [0.2.768] - 2026-12-09
+
+### Fixed
+
+- **core**: shared temp dirs stay passable for guests (1771) — release 0.2.768 ([#1931](https://github.com/fromcode119/framework/pull/1931))
+
+## [0.2.767] - 2026-12-09
+
+### Fixed
+
+- **core**: guest spawner follows no link, counts directories, meters CPU of exited workers ([#1924](https://github.com/fromcode119/framework/pull/1924))
+
+### Performance
+
+- **frontend**: translate a native site's program before its Node world starts ([#1928](https://github.com/fromcode119/framework/pull/1928))
+
+## [0.2.766] - 2026-12-09
+
+_No user-facing changes._
+
+## [0.2.765] - 2026-12-09
+
+### Added
+
+- **admin**: a field that keeps its own record saves with the edit sheet ([#1921](https://github.com/fromcode119/framework/pull/1921))
+- **frontend**: a site with no ssr_renderer value is drawn by the native renderer ([#1917](https://github.com/fromcode119/framework/pull/1917))
+
+### Fixed
+
+- **core**: a stored ssr_renderer of node becomes native, once ([#1919](https://github.com/fromcode119/framework/pull/1919))
+
 ## [0.2.764] - 2026-12-09
 
 ### Fixed
@@ -17,6 +506,11 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - **frontend**: start the launcher directly, not under npm run start ([#1913](https://github.com/fromcode119/framework/pull/1913))
 - **frontend**: merge a server render's translations once per change ([#1911](https://github.com/fromcode119/framework/pull/1911))
+
+## [0.2.763] - 2026-12-09
+
+### Performance
+
 - **frontend**: translate site programs with the native renderer binary ([#1910](https://github.com/fromcode119/framework/pull/1910))
 
 ## [0.2.762] - 2026-12-09

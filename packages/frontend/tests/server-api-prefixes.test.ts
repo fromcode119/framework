@@ -1,8 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ServerApiPaths } from '@/lib/server-api/server-api-paths';
+import { ServerApiPaths, ServerFetchOutcome, ServerApiUnreachableError } from '@fromcode119/document-plan';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
-import { ServerFetchOutcome } from '@/lib/server-fetch-outcome';
-import { ServerApiUnreachableError } from '@/lib/server-api-unreachable-error';
 
 /**
  * Guards the root cause of the intermittent hard 404s on published pages: the BROWSER-facing

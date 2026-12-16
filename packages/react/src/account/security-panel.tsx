@@ -7,6 +7,7 @@ import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountClass } from '@react/account/account-class';
 import { AccountDeletionCard } from '@react/account/account-deletion-card';
+import { PasswordInput } from '@react/auth/password-input';
 
 /** Plugin-owned default Security section for the framework AccountShell. Lets the signed-in user
  * change their password via the framework auth API (CSRF-protected). Registered into `account.panels`. */
@@ -56,12 +57,14 @@ export class AccountSecurityPanel extends PluginComponent {
     return (
       <label className={AccountClass.of('field')}>
         {this.t(labelKey)}
-        <input
-          className={AccountClass.of('input')}
-          type="password"
+        <PasswordInput
+          inputClassName={AccountClass.of('input')}
+          block={AccountClass.of('password')}
           autoComplete={key === PasswordFieldName.NEW_PASSWORD ? 'new-password' : 'current-password'}
           value={(this.state as any)[key.value]}
-          onChange={(e) => this.setState({ [key.value]: e.target.value } as any)}
+          onChange={(value: string) => this.setState({ [key.value]: value } as any)}
+          showLabel={this.t('account.security.showPassword')}
+          hideLabel={this.t('account.security.hidePassword')}
         />
       </label>
     );

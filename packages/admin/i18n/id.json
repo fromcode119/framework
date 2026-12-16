@@ -684,6 +684,7 @@
       "singleSite": "Situs yang dilayani deployment ini",
       "sites": "Situs",
       "addSite": "Tambah situs",
+      "notHere": "Konsol ini tidak memiliki halaman akun.",
       "profile": "Lihat profil",
       "certificates": "Sertifikat",
       "systemSettings": "Pengaturan sistem",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Lokasi IP",
       "geoLookupTitle": "Cari negara dan kota pengunjung",
       "geoLookupDescription": "Menyimpan database kota gratis dari DB-IP di server ini dan memungkinkan plugin mengubah alamat menjadi negara, wilayah, dan kota (misalnya untuk analitik). Ketepatan maksimal hingga tingkat kota; tidak mungkin lebih rinci dari sebuah alamat. Jika dinonaktifkan, database dihapus sehingga tidak ada data lokasi yang tersimpan di server.",
-      "geoDatabaseTitle": "Database",
+      "geoDatabaseTitle": "Database kota",
+      "geoNetworkTitle": "Database jaringan",
       "geoDatabaseNone": "Belum terpasang",
       "geoDatabaseInstalled": "Edisi {{edition}}, {{size}} MB, dipasang {{installedAt}}",
       "geoLastChecked": "Terakhir diperiksa {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Nonaktif — selama situs ini tidak memiliki penyedia email sendiri, pesannya ditolak dan tidak dikirim.",
       "platformMailFallback": "Cadangan email platform",
       "usedOnlyWhileThisSite": "Hanya digunakan selama situs ini belum memiliki penyedia email yang dikonfigurasi di atas. Penyedia milik situs sendiri selalu diutamakan.",
+      "platformSenderFrom": "Pengirim melalui server platform",
+      "platformSenderFromHelp": "Yang dilihat penerima sebagai pengirim email situs ini: Nama <alamat> atau alamat saja. Kosong: pengirim platform. Server email harus mengizinkan kotak surat platform mengirim dari alamat ini, jika tidak pesan ditolak.",
+      "platformSenderFromLocked": "Ditetapkan oleh platform untuk situs ini. Kosong: pengirim platform.",
+      "platformSenderFromPlaceholder": "Toko Contoh <hello@example.com>",
       "platformSenderOnLocked": "Aktif — hanya administrator platform yang dapat mengubahnya, karena menggunakan server email milik platform.",
       "platformSenderOffLocked": "Nonaktif — hanya administrator platform yang dapat mengubahnya, karena menggunakan server email milik platform.",
       "isRequired": "{{label}} wajib diisi.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "rahasia tersimpan",
       "noProvidersYetHint": "Tambahkan penyedia untuk mengaktifkan fitur ini.",
       "fileReadFailed": "Tidak dapat membaca {{name}}.",
+      "settingsFileFilled": "{{fields}} diisi dari {{name}}. Tekan Simpan untuk menyimpannya.",
+      "settingsFileMissing": "{{fields}} tidak ditemukan di {{name}}.",
       "fileTypes": "{{types}} · dibaca di browser Anda; hanya isinya yang disimpan, dalam bentuk terenkripsi.",
       "fileSavedChooseToReplace": "Sebuah file telah disimpan dengan aman. Pilih file baru hanya jika ingin menggantinya.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Nama Pengirim",
                   "placeholder": "Ditampilkan di samping alamat; bawaannya nama platform"
+                },
+                "sendLimit": {
+                  "label": "Batas pengiriman: email",
+                  "description": "Berapa banyak email yang boleh dikirim akun ini dalam periode tersebut menurut paket penyedia. Kosong: tanpa batas."
+                },
+                "sendLimitHours": {
+                  "label": "Batas pengiriman: periode dalam jam",
+                  "description": "Periode berlakunya batas, mis. 24 untuk batas harian. Batas hanya berlaku bila keduanya diisi."
+                },
+                "sendReserved": {
+                  "label": "Batas pengiriman: disimpan untuk email penting",
+                  "description": "Berapa banyak email yang disimpan untuk pesanan, kata sandi, dan masuk. Kampanye dan pengingat berhenti sebelum memakainya."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client ID aplikasi seluler",
                   "description": "Satu per baris. Login dari aplikasi iOS atau Android Anda hanya diterima untuk ID yang tercantum di sini."
                 }
+              },
+              "settingsFile": {
+                "label": "File dari Google (mengisi Client ID dan Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Kunci privat (.p8)",
-                  "description": "Seluruh isi file .p8 yang diizinkan Apple untuk Anda unduh satu kali untuk kunci tersebut."
+                  "description": "File .p8 yang diizinkan Apple untuk Anda unduh sekali untuk kunci tersebut."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Basis datanya, yang dipilih saat penyiapan, hanya menyimpan satu situs, sehingga situs tidak dapat ditambahkan di sini. Untuk menjalankan beberapa situs, siapkan instalasi di PostgreSQL lalu impor arsip situs ini ke sana."
     },
     "signupWorkspace": "Pendaftaran",
-    "signupWorkspaceText": "Setiap orang yang mendaftar di situs ini juga mendapat ruang kerja sendiri dari templat ini di <nama>.<domain> dan menjadi administratornya. Biarkan keduanya kosong dan pendaftaran hanya membuat akun.",
+    "signupWorkspaceText": "Setiap orang yang mendaftar di situs ini juga mendapat ruang kerja sendiri dari templat ini di <nama>.<domain> dan menjadi administratornya. Biarkan keduanya kosong dan pendaftaran hanya membuat akun. Konsol untuk pelanggan situs selalu memakai tampilan templat ini, apa pun tampilan konsol situs itu sendiri.",
     "signupWorkspaceNone": "Tanpa ruang kerja — pendaftaran hanya membuat akun",
     "signupWorkspaceDomain": "Domain untuk ruang kerja, mis. example.com",
     "siteId": "ID situs",
@@ -5172,7 +5195,8 @@
       "suppressed": "Tidak dikirim: berhenti berlangganan",
       "failed": "Gagal",
       "bounced": "Terpental",
-      "complained": "Ditandai sebagai spam"
+      "complained": "Ditandai sebagai spam",
+      "retrying": "Akan dikirim lagi"
     },
     "resend": {
       "button": "Kirim lagi",
@@ -5309,6 +5333,13 @@
       "failed": "Kotak surat email terpental tidak dapat dibaca: {{error}}",
       "lastRead": "Email yang dikembalikan dibaca dari kotak surat email terpental setiap 15 menit. Terakhir dibaca: {{date}}.",
       "notReadYet": "Email yang dikembalikan dibaca dari kotak surat email terpental setiap 15 menit. Belum pernah dibaca."
+    },
+    "sending": {
+      "count": "{{used}} email terkirim dalam {{hours}} jam terakhir.",
+      "ofLimit": "{{used}} dari {{limit}} email terkirim dalam {{hours}} jam terakhir.",
+      "left": "Tersisa {{left}} untuk kampanye dan pengingat; {{reserved}} disimpan untuk pesanan dan kata sandi.",
+      "held": "Kampanye dan pengingat menunggu sampai ada ruang.",
+      "settingsLink": "Atur batas"
     }
   },
   "circles": {

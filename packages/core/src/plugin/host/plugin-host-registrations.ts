@@ -12,6 +12,7 @@ import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-gu
 import { IRequestStore } from '@core/context/interfaces/request-store.interface';
 import { PluginContext } from '@core/plugin/plugin-context';
 import { PluginGuestRegistrationKind } from '@core/plugin/host/enums/plugin-guest-registration-kind.enum';
+import { PluginInvocationKind } from '@core/plugin/host/enums/plugin-invocation-kind.enum';
 import { PluginHostState } from '@core/plugin/host/plugin-host-state';
 import { TenantPluginRuntimePolicy } from '@core/plugin/tenant/tenant-plugin-runtime-policy';
 import { SitePluginHookDelivery } from '@core/plugin/tenant/site-plugin-hook-delivery';
@@ -204,7 +205,7 @@ export class PluginHostRegistrations {
   private async tenantsForEach(registration: IPluginGuestRegistration, invoke: (kind: string, handlerId: string, args: unknown[], store: IRequestStore | undefined) => Promise<unknown>): Promise<number> {
     const id = String(registration.handlerId);
     return PluginSitesForEach.run(this.slug, this.db, `guest:${id}:tenants.forEach`, async () => {
-      await invoke('tenants', id, [], RequestContextUtils.storage.getStore());
+      await invoke(String(PluginInvocationKind.TENANTS.value), id, [], RequestContextUtils.storage.getStore());
     });
   }
 

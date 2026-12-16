@@ -7,6 +7,7 @@ import { FieldRendererFooter } from '@/components/collection/field-renderer-foot
 import { FieldRendererViewLocale } from '@/components/collection/field-renderer-view-locale';
 import { FieldBooleanRow } from '@/components/collection/field-boolean-row';
 import { FieldLockedRow } from '@/components/collection/view/field-locked-row.client';
+import { RelationshipSelectLocal } from '@/components/collection/view/relationship-select-local.client';
 import { FieldHelpButton } from '@/components/collection/view/field-help-button.client';
 import { ReadOnlyFieldValue } from '@/components/collection/view/read-only-field-value.client';
 import { FieldSummary } from '@/components/collection/view/field-summary.client';
@@ -57,7 +58,14 @@ export class FieldRendererView extends FieldRendererViewLocale {
 
   /** A locked value with no control of its own, drawn as one row — see `FieldLockedRow`. */
   private get isLockedValue(): boolean {
-    return this.showsProvenanceInline && !this.field.admin?.component && String(this.field.type) !== 'richText';
+    return (this.showsProvenanceInline && !this.field.admin?.component && String(this.field.type) !== 'richText') || this.isLockedRelation;
+  }
+
+  /** A locked single related record (not a media file): its title in the same box as every other locked value. */
+  private get isLockedRelation(): boolean {
+    const field = this.field;
+    return this.isFieldReadOnly && field.type === 'relationship' && !field.hasMany && field.relationTo !== 'media'
+      && !field.admin?.component && !this.isLocalizedField;
   }
 
   private lockedText(currentValue: unknown, resolvedCurrentText: string): string {
@@ -130,6 +138,7 @@ export class FieldRendererView extends FieldRendererViewLocale {
           <FieldLockedRow
             label={label}
             value={this.lockedText(currentValue, resolvedCurrentText)}
+            content={this.isLockedRelation ? <RelationshipSelectLocal field={this.field} value={currentValue} onChange={this.updateValue} themeMode={this.theme} asText /> : undefined}
             description={this.inlineDescription && !this.isLongDescription(resolvedFieldDescription) ? '' : resolvedFieldDescription}
             summary={this.summaryOf(resolvedFieldDescription)}
             hideLabel={Boolean(this.field.admin?.hideLabel)}

@@ -5,6 +5,8 @@ import '@/app/admin.css';
 import '@/app/settings.css';
 import '@/app/emails/emails.css';
 import '@/app/login/login.css';
+import '@fromcode119/react/account/account-shell.css';
+import '@/app/account/console-account.css';
 import { ClientLayout } from '@/app/components/view/client-layout.client';
 import { PwaRegister } from '@/app/components/view/pwa-register.client';
 import { AuthProvider } from '@/components/view/auth-context.client';

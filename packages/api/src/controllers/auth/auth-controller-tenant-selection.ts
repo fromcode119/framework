@@ -181,7 +181,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
       locked: workspace !== null || (sold !== null && tenants.length <= 1),
       mode: String(user?.workspaceMode || '') || null,
       platformChosen: user?.[AuthControllerTenantSelection.PLATFORM_CHOSEN_CLAIM] === true,
-      storefrontUrl,
+      storefrontUrl, apiHostUrl: current ? await SiteBaseUrl.apiHostUrl(current) : '',
       ...(await this.boundLook(current ? tenants.find((tenant) => tenant.id === current) : undefined)),
       tenants,
       siteOwnedWrites: SiteOwnedWrites.possible(req),
@@ -194,14 +194,14 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
    * Nothing here that the domain itself does not already tell; `platformName` is '' when cleared.
    */
   async hostInfo(req: Request, res: Response) {
-    const workspace = WorkspaceHostService.of(req) ?? WorkspaceHostService.customerConsoleOf(req);
-    const appearance = workspace ? await this.boundAppearance({ id: workspace.id, kind: workspace.kind.value, appearance: workspace.appearance }) : ''; // a site keeps it in its own setting
+    const own = WorkspaceHostService.of(req), customerConsole = own ? null : WorkspaceHostService.customerConsoleOf(req), workspace = own ?? customerConsole;
+    const appearance = customerConsole ? await this.customerConsoleAppearance(customerConsole, (req as any).tenant ?? null) : own ? await this.boundAppearance({ id: own.id, kind: own.kind.value, appearance: own.appearance }) : '';
     const brand = this.boundBrand(appearance);
     return res.json({
       multiTenant: TenantMode.isEnabled(),
-      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (!WorkspaceHostService.of(req) && brand?.name) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand
-      // Whether crawlers may index this console. Read before sign-in because `robots.txt` and the
-      // `X-Robots-Tag` are served to requests with no session; it reveals nothing robots.txt would not.
+      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (customerConsole && brand?.name) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand
+      accountHost: Boolean(customerConsole), // holds the person's account with its site
+      // Whether crawlers may index this console: read before sign-in (robots.txt, X-Robots-Tag); reveals nothing robots.txt would not.
       searchIndexing: await PlatformSettingsService.readFlag(SystemConstants.META_KEY.ADMIN_SEARCH_INDEXING),
       platformName: await this.readOwnerMetaValue(SystemConstants.META_KEY.PLATFORM_NAME, workspace?.id ?? null),
     });

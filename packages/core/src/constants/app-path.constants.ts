@@ -36,12 +36,16 @@ export class AppPathConstants {
   /** Frontend (storefront) app routes referenced from other apps (e.g. admin linking to self-service). */
   static readonly FRONTEND = {
     ACCOUNT: '/account',
+    /** The email preferences page every message links to; the signed token in its query names the address. */
+    EMAIL_PREFERENCES: '/unsubscribe',
   } as const;
 
   static readonly ADMIN = {
     ROOT: '/',
     MINIMAL: '/atlantis',
     ACTIVITY: '/activity',
+    /** The person's own account with the site whose customers' console this is (`accountHost`). */
+    ACCOUNT: '/account',
     JOBS: '/jobs',
     EMAILS: '/emails',
     EMAILS_CATALOG: '/emails/catalog',

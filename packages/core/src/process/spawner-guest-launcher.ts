@@ -103,8 +103,9 @@ export class SpawnerGuestLauncher extends GuestProcessLauncher {
       writableDirs: spec.writableDirs,
     });
     for (const warning of prepared.warnings) console.warn(`[spawner] ${spec.id}: ${warning}`);
+    GuestProcessLauncher.installFiles(spec, prepared.hostDir);
     this.spawner.forget(spec.id);
-    const resolved: INativeGuestSpec = { ...spec, args: GuestProcessLauncher.nativeArgsFor(spec, prepared.guestDir) };
+    const resolved: INativeGuestSpec = { ...spec, args: GuestProcessLauncher.nativeArgsFor(spec, prepared.guestDir, prepared.hostDir) };
     const { pid } = await this.spawner.spawnNative(resolved);
     return new SpawnedGuestHandle(this.spawner, spec.id, pid, prepared.guestDir);
   }

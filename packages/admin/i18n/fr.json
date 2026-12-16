@@ -684,6 +684,7 @@
       "singleSite": "Le site servi par ce déploiement",
       "sites": "Sites",
       "addSite": "Ajouter un site",
+      "notHere": "Cette console n’a pas de page de compte.",
       "profile": "Voir le profil",
       "certificates": "Certificats",
       "systemSettings": "Paramètres système",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Localisation IP",
       "geoLookupTitle": "Déterminer le pays et la ville des visiteurs",
       "geoLookupDescription": "Conserve sur ce serveur la base de données gratuite des villes de DB-IP et permet aux plugins de convertir une adresse en pays, région et ville (par exemple pour les statistiques). La précision maximale est la ville ; une adresse ne permet rien de plus fin. La désactivation supprime la base de données : aucune donnée de localisation ne reste sur le serveur.",
-      "geoDatabaseTitle": "Base de données",
+      "geoDatabaseTitle": "Base de données des villes",
+      "geoNetworkTitle": "Base de données des réseaux",
       "geoDatabaseNone": "Non installée",
       "geoDatabaseInstalled": "Édition {{edition}}, {{size}} Mo, installée le {{installedAt}}",
       "geoLastChecked": "Dernière vérification : {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Désactivé — tant que ce site n'a pas son propre fournisseur de messagerie, ses messages sont refusés au lieu d'être envoyés.",
       "platformMailFallback": "Messagerie de secours de la plateforme",
       "usedOnlyWhileThisSite": "Utilisé uniquement tant qu'aucun fournisseur de messagerie n'est configuré ci-dessus pour ce site. Son propre fournisseur est toujours prioritaire.",
+      "platformSenderFrom": "Expéditeur via le serveur de la plateforme",
+      "platformSenderFromHelp": "Ce que les destinataires voient comme expéditeur des e-mails de ce site : Nom <adresse> ou l'adresse seule. Vide : l'expéditeur de la plateforme. Le serveur de messagerie doit autoriser la boîte de la plateforme à envoyer depuis cette adresse, sinon il refuse le message.",
+      "platformSenderFromLocked": "Défini par la plateforme pour ce site. Vide : l'expéditeur de la plateforme.",
+      "platformSenderFromPlaceholder": "Boutique exemple <hello@example.com>",
       "platformSenderOnLocked": "Activé — seul un administrateur de la plateforme peut modifier ce réglage, car il utilise le serveur de messagerie de la plateforme.",
       "platformSenderOffLocked": "Désactivé — seul un administrateur de la plateforme peut modifier ce réglage, car il utilise le serveur de messagerie de la plateforme.",
       "isRequired": "{{label}} est requis.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "secret enregistré",
       "noProvidersYetHint": "Ajoutez un fournisseur pour activer cette fonction.",
       "fileReadFailed": "Impossible de lire {{name}}.",
+      "settingsFileFilled": "{{fields}} remplis depuis {{name}}. Cliquez sur Enregistrer pour les conserver.",
+      "settingsFileMissing": "{{fields}} introuvables dans {{name}}.",
       "fileTypes": "{{types}} · lu dans votre navigateur ; seul son contenu est enregistré, chiffré.",
       "fileSavedChooseToReplace": "Un fichier est enregistré de façon sécurisée. N'en choisissez un nouveau que pour le remplacer.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Nom d'expéditeur",
                   "placeholder": "Affiché à côté de l'adresse ; par défaut, le nom de la plateforme"
+                },
+                "sendLimit": {
+                  "label": "Limite d’envoi : e-mails",
+                  "description": "Nombre d’e-mails que le forfait du fournisseur permet à ce compte d’envoyer sur la période. Vide : aucune limite."
+                },
+                "sendLimitHours": {
+                  "label": "Limite d’envoi : période en heures",
+                  "description": "La période concernée par la limite, p. ex. 24 pour une limite quotidienne. Elle ne s’applique que si les deux champs sont remplis."
+                },
+                "sendReserved": {
+                  "label": "Limite d’envoi : réservés aux e-mails importants",
+                  "description": "Nombre de ces e-mails réservés aux commandes, aux mots de passe et à la connexion. Les campagnes et les rappels s’arrêtent avant de les utiliser."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Client IDs des applications mobiles",
                   "description": "Un par ligne. La connexion depuis votre application iOS ou Android n’est acceptée que pour les ID indiqués ici."
                 }
+              },
+              "settingsFile": {
+                "label": "Fichier de Google (remplit Client ID et Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Clé privée (.p8)",
-                  "description": "Tout le contenu du fichier .p8 qu'Apple vous a permis de télécharger une seule fois pour cette clé."
+                  "description": "Le fichier .p8 qu'Apple vous a laissé télécharger une seule fois pour cette clé."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Sa base de données, choisie lors de la configuration, ne gère qu’un seul site : il est donc impossible d’en ajouter ici. Pour en exploiter plusieurs, créez une installation sur PostgreSQL et importez-y l’archive de ce site."
     },
     "signupWorkspace": "Inscription",
-    "signupWorkspaceText": "Chaque personne qui s’inscrit sur ce site reçoit aussi son propre espace de travail à partir de ce modèle, à l’adresse <nom>.<domaine>, et en devient l’administrateur. Laissez les deux vides et l’inscription crée seulement un compte.",
+    "signupWorkspaceText": "Chaque personne qui s’inscrit sur ce site reçoit aussi son propre espace de travail à partir de ce modèle, à l’adresse <nom>.<domaine>, et en devient l’administrateur. Laissez les deux vides et l’inscription crée seulement un compte. La console destinée aux clients du site porte toujours l’apparence de ce modèle, quelle que soit celle de la console du site lui-même.",
     "signupWorkspaceNone": "Aucun espace — l’inscription crée seulement un compte",
     "signupWorkspaceDomain": "Domaine des espaces, ex. example.com",
     "siteId": "ID du site",
@@ -5172,7 +5195,8 @@
       "suppressed": "Non envoyé : désinscrit",
       "failed": "Échec",
       "bounced": "Rejeté",
-      "complained": "Marqué comme spam"
+      "complained": "Marqué comme spam",
+      "retrying": "Sera renvoyé"
     },
     "resend": {
       "button": "Renvoyer",
@@ -5309,6 +5333,13 @@
       "failed": "La boîte des retours n'a pas pu être lue : {{error}}",
       "lastRead": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Dernière lecture : {{date}}.",
       "notReadYet": "Les e-mails retournés sont lus dans la boîte des retours toutes les 15 minutes. Elle n'a pas encore été lue."
+    },
+    "sending": {
+      "count": "{{used}} e-mails envoyés au cours des {{hours}} dernières heures.",
+      "ofLimit": "{{used}} e-mails sur {{limit}} envoyés au cours des {{hours}} dernières heures.",
+      "left": "Il en reste {{left}} pour les campagnes et les rappels ; {{reserved}} sont réservés aux commandes et aux mots de passe.",
+      "held": "Les campagnes et les rappels attendent qu'une place se libère.",
+      "settingsLink": "Définir la limite"
     }
   },
   "circles": {

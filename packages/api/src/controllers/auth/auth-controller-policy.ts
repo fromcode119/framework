@@ -111,7 +111,12 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     const customerConsole = workspace ? null : WorkspaceHostService.customerConsoleOf(req);
     let soldWorkspaceId: string | undefined;
     if (customerConsole) {
-      const sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      let sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      // One of the site's own people with no workspace yet gets the one its sign-up would have given.
+      if (!sold.length && await memberships.hasAccess(String(user.id), customerConsole.id)
+        && await this.openOwedWorkspace(req, customerConsole.id, String(user.id))) {
+        sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      }
       if (!sold.length) throw new WorkspaceAccessDeniedError(customerConsole.slug);
       soldWorkspaceId = sold.includes(preferredTenantId) ? preferredTenantId : sold[0];
     }
@@ -162,5 +167,10 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
 
     // The token above carries the real roles; the admin is told what an inspector may SEE.
     return { token, user: InspectorAccess.presentToAdmin(userResponse), availableTenants };
+  }
+
+  /** Creates the workspace a site owes this person, where the controller can (AuthControllerConsoleHandoff). */
+  protected openOwedWorkspace(_req: Request, _site: string, _userId: string): Promise<boolean> {
+    return Promise.resolve(false);
   }
 }

@@ -684,6 +684,7 @@
       "singleSite": "Ang site na pinagsisilbihan ng deployment na ito",
       "sites": "Mga Site",
       "addSite": "Magdagdag ng site",
+      "notHere": "Walang account page ang console na ito.",
       "profile": "Tingnan ang profile",
       "certificates": "Mga Certificate",
       "systemSettings": "Mga setting ng system",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Lokasyon ng IP",
       "geoLookupTitle": "Alamin ang bansa at lungsod ng mga bisita",
       "geoLookupDescription": "Itinatago ang libreng city database ng DB-IP sa server na ito at hinahayaan ang mga plugin na gawing bansa, rehiyon at lungsod ang isang address (halimbawa, para sa analytics). Hanggang lungsod lang ang pinakatumpak; wala nang mas detalyado mula sa isang address. Kapag naka-off, aalisin ang database kaya walang matitirang data ng lokasyon sa server.",
-      "geoDatabaseTitle": "Database",
+      "geoDatabaseTitle": "Database ng mga lungsod",
+      "geoNetworkTitle": "Database ng mga network",
       "geoDatabaseNone": "Hindi naka-install",
       "geoDatabaseInstalled": "Edisyon {{edition}}, {{size}} MB, na-install noong {{installedAt}}",
       "geoLastChecked": "Huling sinuri noong {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Naka-off — habang walang sariling mail provider ang site na ito, tinatanggihan ang mga mensahe nito sa halip na ipadala.",
       "platformMailFallback": "Fallback na mail ng platform",
       "usedOnlyWhileThisSite": "Ginagamit lang habang walang naka-configure na mail provider sa itaas ang site na ito. Laging inuuna ang sariling provider nito.",
+      "platformSenderFrom": "Nagpadala sa server ng platform",
+      "platformSenderFromHelp": "Ang makikita ng mga tatanggap bilang nagpadala ng mga email ng site na ito: Pangalan <address> o address lang. Walang laman: ang nagpadala ng platform. Dapat payagan ng mail server ang mailbox ng platform na magpadala mula sa address na ito, kung hindi ay tatanggihan nito ang mensahe.",
+      "platformSenderFromLocked": "Itinakda ng platform para sa site na ito. Walang laman: ang nagpadala ng platform.",
+      "platformSenderFromPlaceholder": "Halimbawang Tindahan <hello@example.com>",
       "platformSenderOnLocked": "Naka-on — platform administrator lang ang makakapagpalit nito, dahil gumagamit ito ng sariling mail server ng platform.",
       "platformSenderOffLocked": "Naka-off — platform administrator lang ang makakapagpalit nito, dahil gumagamit ito ng sariling mail server ng platform.",
       "isRequired": "Kailangan ang {{label}}.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "naka-save ang secret",
       "noProvidersYetHint": "Magdagdag ng provider para i-on ito.",
       "fileReadFailed": "Hindi mabasa ang {{name}}.",
+      "settingsFileFilled": "Napunan ang {{fields}} mula sa {{name}}. Pindutin ang I-save para itago.",
+      "settingsFileMissing": "Walang {{fields}} sa {{name}}.",
       "fileTypes": "{{types}} · binabasa sa iyong browser; ang nilalaman lang nito ang sine-save, naka-encrypt.",
       "fileSavedChooseToReplace": "May file na ligtas na naka-save. Pumili lang ng bago kung papalitan ito.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Pangalan ng Nagpadala",
                   "placeholder": "Ipinapakita sa tabi ng address; default ang pangalan ng platform"
+                },
+                "sendLimit": {
+                  "label": "Limitasyon sa pagpapadala: mga email",
+                  "description": "Ilang email ang pinapayagan ng plan ng provider na ipadala ng account na ito sa panahong iyon. Blangko: walang limitasyon."
+                },
+                "sendLimitHours": {
+                  "label": "Limitasyon sa pagpapadala: panahon sa oras",
+                  "description": "Ang panahong sakop ng limitasyon, hal. 24 para sa araw-araw. Gumagana lang kapag parehong napunan."
+                },
+                "sendReserved": {
+                  "label": "Limitasyon sa pagpapadala: nakalaan sa mahahalagang email",
+                  "description": "Ilan sa mga email na iyon ang nakalaan sa mga order, password at pag-sign in. Humihinto ang mga campaign at paalala bago magamit ang mga ito."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mga client ID ng mobile app",
                   "description": "Isa bawat linya. Tinatanggap lang ang pag-sign in mula sa iyong iOS o Android app para sa mga ID na nakalista rito."
                 }
+              },
+              "settingsFile": {
+                "label": "File mula sa Google (pinupunan ang Client ID at Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Private key (.p8)",
-                  "description": "Ang buong nilalaman ng .p8 file na pinayagan kang i-download ng Apple nang isang beses para sa key na iyon."
+                  "description": "Ang .p8 file na minsan mong na-download mula sa Apple para sa key na iyon."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Iisang site lang ang kayang hawakan ng database nito na pinili sa setup, kaya hindi makakapagdagdag ng site dito. Para magpatakbo ng marami, mag-set up ng installation sa PostgreSQL at i-import doon ang archive ng site na ito."
     },
     "signupWorkspace": "Pag-sign up",
-    "signupWorkspaceText": "Ang bawat mag-sign up sa site na ito ay makakakuha rin ng sariling workspace mula sa template na ito sa <pangalan>.<domain> at magiging administrator nito. Iwanang blangko ang dalawa at account lang ang gagawin ng pag-sign up.",
+    "signupWorkspaceText": "Ang bawat mag-sign up sa site na ito ay makakakuha rin ng sariling workspace mula sa template na ito sa <pangalan>.<domain> at magiging administrator nito. Iwanang blangko ang dalawa at account lang ang gagawin ng pag-sign up. Laging suot ng console para sa mga customer ng site ang itsura ng template na ito, anuman ang itsura ng sariling console ng site.",
     "signupWorkspaceNone": "Walang workspace — account lang ang ginagawa ng pag-sign up",
     "signupWorkspaceDomain": "Domain para sa mga workspace, hal. example.com",
     "siteId": "ID ng site",
@@ -5172,7 +5195,8 @@
       "suppressed": "Hindi naipadala: nag-opt out",
       "failed": "Nabigo",
       "bounced": "Bumalik",
-      "complained": "Minarkahang spam"
+      "complained": "Minarkahang spam",
+      "retrying": "Ipapadala muli"
     },
     "resend": {
       "button": "Ipadala muli",
@@ -5309,6 +5333,13 @@
       "failed": "Hindi mabasa ang bounce mailbox: {{error}}",
       "lastRead": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Huling nabasa: {{date}}.",
       "notReadYet": "Binabasa ang mga ibinalik na email mula sa bounce mailbox kada 15 minuto. Hindi pa ito nababasa."
+    },
+    "sending": {
+      "count": "{{used}} email ang naipadala sa huling {{hours}} oras.",
+      "ofLimit": "{{used}} sa {{limit}} email ang naipadala sa huling {{hours}} oras.",
+      "left": "{{left}} ang natitira para sa mga kampanya at paalala; {{reserved}} ang nakalaan para sa mga order at password.",
+      "held": "Naghihintay ang mga kampanya at paalala hanggang magkaroon ng puwang.",
+      "settingsLink": "Itakda ang limitasyon"
     }
   },
   "circles": {

@@ -1,20 +1,16 @@
-import { LocaleUrlStrategy } from '@fromcode119/core/client';
+import { FrontendLocaleService, ResolvedContentMetadata } from '@fromcode119/document-plan';
+import { LocaleUrlStrategy, StorefrontPageKind } from '@fromcode119/core/client';
 import { DynamicContentClient } from '@/app/components/view/dynamic-content-client.client';
 import { PageDocPrefetchView } from '@/components/page-doc-prefetch';
 import { ThemeSsrHeadView } from '@/components/theme-ssr-head';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 
 /**
  * One resolved content document → the page tree, with the theme rendered on the server.
  *
- * Every App Router page that shows a themed content document goes through here: the catch-all content
- * route and the native routes that brand themselves with a seeded page (`/unsubscribe`, `/files/<token>`).
- * Those two used to hand the document straight to `DynamicContentClient` without a server render, so they
- * shipped an empty body and painted only once the browser had booted the theme.
+ * Every App Router page that shows a themed content document goes through here (the catch-all content
+ * route), so the theme is rendered on the server instead of painting only once the browser booted it.
  */
 export class ResolvedContentPage {
   static async render(args: {

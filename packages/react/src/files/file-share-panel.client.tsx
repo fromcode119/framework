@@ -5,6 +5,7 @@ import { ApiVersionUtils, ApplicationUrlUtils, FileRoutePaths } from '@fromcode1
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import { FileShareTranslations } from '@react/files/file-share-translations';
+import { FileShareShell } from '@react/files/file-share-shell.client';
 
 /**
  * What a recipient sees when they open a share link.
@@ -17,6 +18,8 @@ import { FileShareTranslations } from '@react/files/file-share-translations';
  * where `window` does not exist, and a field initialised then would be frozen empty into the markup.
  */
 export class FileSharePanel extends PluginComponent {
+  protected static readonly registeredAsDefault = FileShareShell.implementation.provideDefault(FileSharePanel);
+
   /**
    * The document locale, passed by the route that renders this on the server. Without it the server
    * painted the framework copy in English while the browser read `<html lang>`, so the first client

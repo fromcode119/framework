@@ -1,6 +1,5 @@
+import { ResolvedContentMetadata, HeadSiteTags } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
-import { HeadSiteTags } from '@/lib/head-site-tags';
 
 describe('HeadSiteTags', () => {
   it('adds nothing when the provider states none of them', () => {

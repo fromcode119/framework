@@ -74,7 +74,6 @@ export { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-
 export { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';
 export { StorefrontNoticeParam } from '@core/storefront-notice/storefront-notice-param';
 export { RealtimeRoomClient } from '@core/realtime/realtime-room-client';
-
 // Capability Registry
 export { CapabilityRegistry } from '@core/capabilities';
 
@@ -124,6 +123,7 @@ export { CoercionUtils } from '@core/utils/coercion-utils';
 export { ContentPreviewAccessUtils } from '@core/utils/content-preview-access-utils';
 export { EditorSessionParams } from '@core/editor-session-params';
 export { StringUtils } from '@core/utils/string-utils';
+export { UserAgentDeviceUtils } from '@core/utils/user-agent-device-utils';
 export { PermissionGrants } from '@core/utils/permission-grants';
 export { PermissionNames } from '@core/utils/permission-names';
 export { CollectionLabelUtils } from '@core/collections/collection-label-utils';
@@ -223,6 +223,7 @@ export { TenantRoute } from '@core/tenant/tenant-route';
 export { WorkspaceConsoleAddresses } from '@core/tenant/workspace-console-addresses';
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
+export { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 export { EdgeProtection } from '@core/security/edge/edge-protection';
 export { EdgeStop } from '@core/security/edge/edge-stop';
 export { EdgeRuleSnapshot } from '@core/security/edge/edge-rule-snapshot';
@@ -237,6 +238,7 @@ export { EdgeIdentity } from '@core/security/edge/identity/edge-identity';
 export { EdgeControlEndpoint } from '@core/security/edge/identity/edge-control-endpoint';
 export { EdgeControlPaths } from '@core/security/edge/identity/edge-control-paths';
 export { EdgeProtectionReader } from '@core/security/edge/edge-protection-reader';
+export { TenantRendererReader } from '@core/tenant/tenant-renderer-reader';
 export { EdgeSiteRules } from '@core/security/edge/edge-site-rules';
 export { HostPermission } from '@core/tenant/host-permission';
 export { CertificateBundle } from '@core/certificates/certificate-bundle';

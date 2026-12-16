@@ -11,7 +11,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class RelationshipSelectLocal extends AdminComponent {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<RelationshipSelectLocal, 'field' | 'value' | 'onChange' | 'themeMode' | 'onPatch' | 'disabled'>;
+  declare props: Pick<RelationshipSelectLocal, 'field' | 'value' | 'onChange' | 'themeMode' | 'onPatch' | 'disabled' | 'asText'>;
 
   @prop declare field: any;
   @prop declare value: any;
@@ -21,6 +21,12 @@ export class RelationshipSelectLocal extends AdminComponent {
   @prop declare onPatch?: (partial: Record<string, any>) => void;
   /** A locked (read-only) field shows the related record but cannot be repointed until it is unlocked. */
   @prop declare disabled?: boolean;
+  /**
+   * Only the related record's title, as the text of a locked field's box (`FieldLockedRow`). Drawn as a
+   * disabled menu instead, a locked related record was the one locked field with greyed text, a chevron
+   * and its lock above the box, beside locked fields that all share one shape.
+   */
+  @prop declare asText?: boolean;
 
   @state private search = '';
   @state private options: SelectOption[] = [];
@@ -139,6 +145,10 @@ export class RelationshipSelectLocal extends AdminComponent {
     const { field, onChange, themeMode, options } = this;
     const isMultiSource = this.isMultiSource();
     const currentSelectValue = this.getCurrentSelectValue();
+    if (this.asText) {
+      const title = currentSelectValue ? String(options.find((option) => option.value === currentSelectValue)?.label ?? '') : '';
+      return <span className={`fc-locked-value__text${title ? '' : ' fc-locked-value__text--empty'}`} title={title || undefined}>{title || AdminI18n.t('ui.field.notSet')}</span>;
+    }
 
     return (
       <Select

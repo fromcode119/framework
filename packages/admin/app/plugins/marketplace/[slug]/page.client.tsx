@@ -23,6 +23,7 @@ import { state } from '@fromcode119/react-class-components';
 import { IPluginEntry } from '@fromcode119/core/client';
 import { Screenshot } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 
 export class MarketplaceDetailPage extends RouteParamsPage<{ slug: string }> {
@@ -112,6 +113,7 @@ export class MarketplaceDetailPage extends RouteParamsPage<{ slug: string }> {
       notify(NotificationType.SUCCESS, isUpdate ? AdminI18n.t('plugins.list.updateComplete') : AdminI18n.t('plugins.list.installationComplete'), AdminI18n.t(isUpdate ? 'plugins.list.wasUpdated' : 'plugins.list.wasInstalled', { slug: pluginSlug, targetVersion: plugin.version }));
       this.consentSlugs = [pluginSlug]; // whatever it asks for that nobody approved yet waits for this dialog
     } catch (err: any) {
+      if (installedPlugin && (await PluginConsentRequest.pending(pluginSlug))) { this.consentSlugs = [pluginSlug]; return; }
       notify(NotificationType.ERROR, AdminI18n.t('plugins.list.installationFailed'), err.message || AdminI18n.t('plugins.list.failedToInstallPlugin'));
     }
     finally {

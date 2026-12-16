@@ -8,6 +8,8 @@ export interface IGeoDatabaseStatus {
   installedAt: string;
   /** Size of the installed file in bytes, or 0. */
   sizeBytes: number;
+  /** The same three facts about the network database. */
+  network: { edition: string; installedAt: string; sizeBytes: number };
   /** The last update attempt (ISO), or empty. */
   lastCheckedAt: string;
   /** Why the last update failed, or empty when it did not. */

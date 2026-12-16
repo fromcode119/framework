@@ -684,6 +684,7 @@
       "singleSite": "Site-ul deservit de această instalare",
       "sites": "Site-uri",
       "addSite": "Adăugați un site",
+      "notHere": "Această consolă nu are o pagină de cont.",
       "profile": "Vedeți profilul",
       "certificates": "Certificate",
       "systemSettings": "Setări de sistem",
@@ -2232,7 +2233,8 @@
       "geoLocation": "Localizare IP",
       "geoLookupTitle": "Determină țara și orașul vizitatorilor",
       "geoLookupDescription": "Păstrează pe acest server baza de date gratuită de orașe DB-IP și permite pluginurilor să transforme o adresă în țară, regiune și oraș (de exemplu, pentru statistici). Precizia este cel mult la nivel de oraș; mai mult nu se poate afla dintr-o adresă. Dezactivarea elimină baza de date, astfel încât pe server nu rămân date de localizare.",
-      "geoDatabaseTitle": "Bază de date",
+      "geoDatabaseTitle": "Bază de date cu orașe",
+      "geoNetworkTitle": "Bază de date cu rețele",
       "geoDatabaseNone": "Neinstalată",
       "geoDatabaseInstalled": "Ediția {{edition}}, {{size}} MB, instalată {{installedAt}}",
       "geoLastChecked": "Ultima verificare: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Dezactivat — cât timp acest site nu are propriul furnizor de e-mail, mesajele sale sunt refuzate în loc să fie trimise.",
       "platformMailFallback": "E-mail de rezervă al platformei",
       "usedOnlyWhileThisSite": "Folosit doar cât timp acest site nu are configurat mai sus un furnizor de e-mail. Propriul furnizor are întotdeauna prioritate.",
+      "platformSenderFrom": "Expeditor prin serverul platformei",
+      "platformSenderFromHelp": "Ce văd destinatarii ca expeditor al e-mailurilor acestui site: Nume <adresă> sau doar adresa. Gol: expeditorul platformei. Serverul de e-mail trebuie să permită căsuței platformei să trimită de la această adresă, altfel respinge mesajul.",
+      "platformSenderFromLocked": "Setat de platformă pentru acest site. Gol: expeditorul platformei.",
+      "platformSenderFromPlaceholder": "Magazin exemplu <hello@example.com>",
       "platformSenderOnLocked": "Activat — doar un administrator al platformei poate modifica această opțiune, deoarece folosește serverul de e-mail al platformei.",
       "platformSenderOffLocked": "Dezactivat — doar un administrator al platformei poate modifica această opțiune, deoarece folosește serverul de e-mail al platformei.",
       "isRequired": "{{label}} este obligatoriu.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "secret salvat",
       "noProvidersYetHint": "Adăugați un furnizor pentru a activa această funcție.",
       "fileReadFailed": "{{name}} nu a putut fi citit.",
+      "settingsFileFilled": "{{fields}} completate din {{name}}. Apăsați Salvare pentru a le păstra.",
+      "settingsFileMissing": "{{fields}} nu au fost găsite în {{name}}.",
       "fileTypes": "{{types}} · citit în browser; se salvează doar conținutul, criptat.",
       "fileSavedChooseToReplace": "Un fișier este salvat în siguranță. Alegeți unul nou doar pentru a-l înlocui.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Numele expeditorului",
                   "placeholder": "Afișat lângă adresă; implicit, numele platformei"
+                },
+                "sendLimit": {
+                  "label": "Limită de trimitere: e-mailuri",
+                  "description": "Câte e-mailuri permite planul furnizorului să trimită acest cont în perioada respectivă. Gol: fără limită."
+                },
+                "sendLimitHours": {
+                  "label": "Limită de trimitere: perioada în ore",
+                  "description": "Perioada pentru care se aplică limita, de ex. 24 pentru o limită zilnică. Se aplică doar când ambele câmpuri sunt completate."
+                },
+                "sendReserved": {
+                  "label": "Limită de trimitere: rezervate pentru e-mailuri importante",
+                  "description": "Câte dintre aceste e-mailuri sunt rezervate pentru comenzi, parole și autentificare. Campaniile și mementourile se opresc înainte de a le folosi."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "ID-uri client ale aplicației mobile",
                   "description": "Câte unul pe linie. Autentificarea din aplicația iOS sau Android este acceptată doar pentru ID-urile listate aici."
                 }
+              },
+              "settingsFile": {
+                "label": "Fișier de la Google (completează Client ID și Client Secret)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Cheie privată (.p8)",
-                  "description": "Tot conținutul fișierului .p8 pe care Apple ți-a permis să îl descarci o singură dată pentru acea cheie."
+                  "description": "Fișierul .p8 pe care Apple v-a permis să îl descărcați o singură dată pentru acea cheie."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Baza sa de date, aleasă la configurare, păstrează un singur site, așa că nu se pot adăuga site-uri aici. Pentru a rula mai multe, configurați o instalare pe PostgreSQL și importați acolo arhiva acestui site."
     },
     "signupWorkspace": "Înregistrare",
-    "signupWorkspaceText": "Oricine se înregistrează pe acest site primește și propriul spațiu de lucru din acest șablon, la <nume>.<domeniu>, și devine administratorul lui. Lăsați ambele goale și înregistrarea creează doar un cont.",
+    "signupWorkspaceText": "Oricine se înregistrează pe acest site primește și propriul spațiu de lucru din acest șablon, la <nume>.<domeniu>, și devine administratorul lui. Lăsați ambele goale și înregistrarea creează doar un cont. Consola pentru clienții site-ului are întotdeauna aspectul acestui șablon, oricare ar fi aspectul consolei proprii a site-ului.",
     "signupWorkspaceNone": "Fără spațiu — înregistrarea creează doar un cont",
     "signupWorkspaceDomain": "Domeniul spațiilor, ex. example.com",
     "siteId": "ID-ul site-ului",
@@ -5172,7 +5195,8 @@
       "suppressed": "Netrimis: dezabonat",
       "failed": "Eșuat",
       "bounced": "Returnat",
-      "complained": "Marcat ca spam"
+      "complained": "Marcat ca spam",
+      "retrying": "Va fi trimis din nou"
     },
     "resend": {
       "button": "Trimite din nou",
@@ -5309,6 +5333,13 @@
       "failed": "Căsuța pentru mesaje returnate nu a putut fi citită: {{error}}",
       "lastRead": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Ultima citire: {{date}}.",
       "notReadYet": "E-mailurile returnate sunt citite din căsuța pentru mesaje returnate la fiecare 15 minute. Nu a fost citită încă."
+    },
+    "sending": {
+      "count": "{{used}} e-mailuri trimise în ultimele {{hours}} ore.",
+      "ofLimit": "{{used}} din {{limit}} e-mailuri trimise în ultimele {{hours}} ore.",
+      "left": "Rămân {{left}} pentru campanii și mementouri; {{reserved}} sunt păstrate pentru comenzi și parole.",
+      "held": "Campaniile și mementourile așteaptă până se eliberează loc.",
+      "settingsLink": "Setează limita"
     }
   },
   "circles": {

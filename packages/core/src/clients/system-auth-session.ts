@@ -88,7 +88,7 @@ export class SystemAuthSession {
   }
 
   clearSession(): void {
-    this.browserState.clearCookie(CookieConstants.CLIENT_SESSION_MARKER);
+    this.clearSessionMarker();
     // Also clear the legacy client-written token copy, so a browser carrying one from before this
     // change stops exposing a live JWT to scripts the moment the user signs out.
     this.browserState.clearCookie(CookieConstants.CLIENT_AUTH_TOKEN);
@@ -99,6 +99,20 @@ export class SystemAuthSession {
 
     this.browserState.removeLocalValue(SystemAuthSession.USER_CACHE_KEY);
     this.dispatchAuthStateChanged();
+  }
+
+  /**
+   * The browser's own copy of the marker is for this host; the server's is for the whole domain
+   * (`COOKIE_DOMAIN`), and only an expiry naming that domain removes it. The page is not told which parent
+   * it is, so each is tried until the marker is gone.
+   */
+  private clearSessionMarker(): void {
+    this.browserState.clearCookie(CookieConstants.CLIENT_SESSION_MARKER);
+    if (EnvUtils.isServer()) return;
+    const labels = window.location.hostname.split('.');
+    for (let from = 0; from < labels.length - 1 && this.hasStoredSession(); from += 1) {
+      this.browserState.clearCookie(CookieConstants.CLIENT_SESSION_MARKER, { domain: `.${labels.slice(from).join('.')}` });
+    }
   }
 
   readStoredUser(): any | null {

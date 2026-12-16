@@ -1,5 +1,5 @@
+import { ResolvedContentMetadata } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 
 /**
  * The record fields a head-data provider asks for are forwarded on its query. A picked image is a

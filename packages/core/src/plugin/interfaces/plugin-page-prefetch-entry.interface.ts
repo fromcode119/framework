@@ -8,13 +8,16 @@
  * `{ query, data }` — `query` being exactly what was asked, so the component uses the payload only when it
  * would ask the same.
  *
- * An entry applies to pages of one `recipe`, to pages whose content holds one `block`, or to the pages of the plugin's OWN `collection` — a
+ * An entry applies to every page (`everyPage`: a small payload the plugin's components need wherever they render,
+ * such as how it formats a value), to pages of one `recipe`, to pages whose content holds one `block`, or to the pages of the plugin's OWN `collection` — a
  * record the site resolved at an address (a product at its permalink). A record page's route may name the
  * record's own fields as `:field` segments (`products/:slug`), filled from the resolved record.
  *
  * Only anonymous-safe routes belong here: the fetch is unauthenticated and the payload lands in shared HTML.
  */
 export interface IPluginPagePrefetchEntry {
+  /** The entry applies to every page the site renders. Keep its payload small: it is in every page's HTML. */
+  everyPage?: boolean;
   /** The page recipe this applies to (the resolved document's `recipe`). */
   recipe?: string;
   /**

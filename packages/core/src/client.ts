@@ -58,6 +58,9 @@ export { RuntimeHostModule } from '@core/constants/runtime-host-module.constants
 export { RuntimeImportMapReadiness } from '@core/runtime-import-map-readiness';
 export { RouteConstants } from '@core/constants/route.constants';
 export { AccountRouteUtils } from '@core/utils/account-route-utils';
+export { ResolvedContentShape } from '@core/utils/resolved-content-shape';
+export { RouteSegmentUtils } from '@core/utils/route-segment-utils';
+export { FrontendAssetVersionUrlService } from '@core/utils/frontend-asset-version-url-service';
 export { RenderLocationUtils } from '@core/utils/render-location-utils';
 export { RenderRegistrationTrace } from '@core/render/render-registration-trace';
 export { PagePrefetch } from '@core/page-prefetch';
@@ -69,6 +72,7 @@ export { EnvUtils } from '@core/utils/env-utils';
 export { CoercionUtils } from '@core/utils/coercion-utils';
 export { EditorSessionParams } from '@core/editor-session-params';
 export { StringUtils } from '@core/utils/string-utils';
+export { UserAgentDeviceUtils } from '@core/utils/user-agent-device-utils';
 export { NumberUtils } from '@core/utils/number-utils';
 export { MeasurementSystemUtils } from '@core/utils/measurement-system-utils';
 export { TimeFormatUtils } from '@core/utils/time-format-utils';

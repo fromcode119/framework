@@ -1,14 +1,11 @@
+import { StorefrontPageKind } from '@fromcode119/core/client';
+import { HomePageResolver, DynamicPageResolver, FrontendLocaleService, ResolvedContentMetadata } from '@fromcode119/document-plan';
 import { unstable_noStore as noStore } from 'next/cache';
 import { HomeClient } from '@/app/components/view/home-client.client';
 import { PageDocPrefetchView } from '@/components/page-doc-prefetch';
 import { ThemeSsrHeadView } from '@/components/theme-ssr-head';
-import { HomePageResolver } from '@/app/home-page-resolver';
-import { DynamicPageResolver } from '@/lib/dynamic-page-resolver';
-import { FrontendLocaleService } from '@/lib/frontend-locale-service';
-import { ResolvedContentMetadata } from '@/lib/resolved-content-metadata';
 import { StructuredDataScriptsView } from '@/components/structured-data-scripts';
 import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
-import { StorefrontPageKind } from '@/runtime/storefront-page-kind';
 import { IHomePageProps } from '@/app/interfaces/home-page-props.interface';
 
 export class HomePageRoute {

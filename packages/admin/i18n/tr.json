@@ -684,6 +684,7 @@
       "singleSite": "Bu kurulumun hizmet verdiği site",
       "sites": "Siteler",
       "addSite": "Site ekle",
+      "notHere": "Bu konsolun hesap sayfası yok.",
       "profile": "Profili görüntüle",
       "certificates": "Sertifikalar",
       "systemSettings": "Sistem ayarları",
@@ -2232,7 +2233,8 @@
       "geoLocation": "IP konumu",
       "geoLookupTitle": "Ziyaretçilerin ülkesini ve şehrini belirle",
       "geoLookupDescription": "DB-IP'nin ücretsiz şehir veritabanını bu sunucuda tutar ve eklentilerin bir adresi ülke, bölge ve şehre dönüştürmesine olanak tanır (örneğin analiz için). En fazla şehir düzeyinde hassasiyet sağlanır; bir adresten daha ayrıntılı bilgi elde edilemez. Kapatıldığında veritabanı kaldırılır ve sunucuda hiçbir konum verisi kalmaz.",
-      "geoDatabaseTitle": "Veritabanı",
+      "geoDatabaseTitle": "Şehir veritabanı",
+      "geoNetworkTitle": "Ağ veritabanı",
       "geoDatabaseNone": "Yüklü değil",
       "geoDatabaseInstalled": "Sürüm {{edition}}, {{size}} MB, yükleme tarihi {{installedAt}}",
       "geoLastChecked": "Son denetim: {{lastCheckedAt}}",
@@ -2385,6 +2387,10 @@
       "offWhileThisSiteHas": "Kapalı — bu sitenin kendi posta sağlayıcısı olmadığı sürece iletileri gönderilmez, reddedilir.",
       "platformMailFallback": "Platform posta yedeği",
       "usedOnlyWhileThisSite": "Yalnızca bu site için yukarıda bir posta sağlayıcısı yapılandırılmamışsa kullanılır. Sitenin kendi sağlayıcısı her zaman önceliklidir.",
+      "platformSenderFrom": "Platform sunucusu üzerinden gönderen",
+      "platformSenderFromHelp": "Alıcıların bu sitenin e-postalarında gönderen olarak gördüğü: Ad <adres> veya yalnızca adres. Boş: platformun göndereni. Posta sunucusu platformun posta kutusunun bu adresten göndermesine izin vermeli, aksi halde iletiyi reddeder.",
+      "platformSenderFromLocked": "Bu site için platform tarafından belirlenir. Boş: platformun göndereni.",
+      "platformSenderFromPlaceholder": "Örnek Mağaza <hello@example.com>",
       "platformSenderOnLocked": "Açık — platformun kendi posta sunucusunu kullandığından bunu yalnızca bir platform yöneticisi değiştirebilir.",
       "platformSenderOffLocked": "Kapalı — platformun kendi posta sunucusunu kullandığından bunu yalnızca bir platform yöneticisi değiştirebilir.",
       "isRequired": "{{label}} gereklidir.",
@@ -2433,6 +2439,8 @@
       "secretSaved": "gizli bilgi kaydedildi",
       "noProvidersYetHint": "Bunu açmak için bir sağlayıcı ekleyin.",
       "fileReadFailed": "{{name}} okunamadı.",
+      "settingsFileFilled": "{{fields}}, {{name}} dosyasından dolduruldu. Saklamak için Kaydet'e basın.",
+      "settingsFileMissing": "{{name}} dosyasında {{fields}} bulunamadı.",
       "fileTypes": "{{types}} · tarayıcınızda okunur; yalnızca içeriği şifrelenerek kaydedilir.",
       "fileSavedChooseToReplace": "Bir dosya güvenli şekilde kaydedildi. Yalnızca değiştirmek için yeni bir dosya seçin.",
       "types": {
@@ -2469,6 +2477,18 @@
                 "fromName": {
                   "label": "Gönderen Adı",
                   "placeholder": "Adresin yanında gösterilir; varsayılan olarak platform adıdır"
+                },
+                "sendLimit": {
+                  "label": "Gönderim sınırı: e-postalar",
+                  "description": "Sağlayıcı planının bu hesabın o sürede göndermesine izin verdiği e-posta sayısı. Boş: sınır yok."
+                },
+                "sendLimitHours": {
+                  "label": "Gönderim sınırı: saat olarak süre",
+                  "description": "Sınırın geçerli olduğu süre, ör. günlük sınır için 24. Sınır yalnızca iki alan da doluyken uygulanır."
+                },
+                "sendReserved": {
+                  "label": "Gönderim sınırı: önemli e-postalar için ayrılan",
+                  "description": "Bu e-postaların kaçının siparişler, parolalar ve giriş için ayrıldığı. Kampanyalar ve hatırlatmalar bunları kullanmadan durur."
                 }
               }
             }
@@ -2589,6 +2609,9 @@
                   "label": "Mobil uygulama istemci kimlikleri",
                   "description": "Her satıra bir tane. iOS veya Android uygulamanızdan oturum açma yalnızca burada listelenen kimlikler için kabul edilir."
                 }
+              },
+              "settingsFile": {
+                "label": "Google dosyası (Client ID ve Client Secret alanlarını doldurur)"
               }
             },
             "apple": {
@@ -2617,7 +2640,7 @@
                 },
                 "privateKey": {
                   "label": "Özel anahtar (.p8)",
-                  "description": "Apple'ın o anahtar için bir kez indirmenize izin verdiği .p8 dosyasının tüm içeriği."
+                  "description": "Apple'ın bu anahtar için bir kez indirmenize izin verdiği .p8 dosyası."
                 }
               }
             },
@@ -4306,7 +4329,7 @@
       "explained": "Kurulumda seçilen veritabanı tek bir site barındırır, bu nedenle buraya site eklenemez. Birden fazla site çalıştırmak için PostgreSQL üzerinde bir kurulum yapıp bu sitenin arşivini oraya içe aktarın."
     },
     "signupWorkspace": "Kayıt",
-    "signupWorkspaceText": "Bu sitede kaydolan herkes bu şablondan <ad>.<alan-adı> adresinde kendi çalışma alanını da alır ve yöneticisi olur. İkisini de boş bırakırsanız kayıt yalnızca bir hesap oluşturur.",
+    "signupWorkspaceText": "Bu sitede kaydolan herkes bu şablondan <ad>.<alan-adı> adresinde kendi çalışma alanını da alır ve yöneticisi olur. İkisini de boş bırakırsanız kayıt yalnızca bir hesap oluşturur. Sitenin müşterilerine yönelik konsol, sitenin kendi konsolunun görünümü ne olursa olsun her zaman bu şablonun görünümünü taşır.",
     "signupWorkspaceNone": "Çalışma alanı yok — kayıt yalnızca hesap oluşturur",
     "signupWorkspaceDomain": "Çalışma alanlarının alan adı, ör. example.com",
     "siteId": "Site kimliği",
@@ -5172,7 +5195,8 @@
       "suppressed": "Gönderilmedi: abonelikten çıkmış",
       "failed": "Başarısız",
       "bounced": "Geri döndü",
-      "complained": "Spam olarak işaretlendi"
+      "complained": "Spam olarak işaretlendi",
+      "retrying": "Yeniden gönderilecek"
     },
     "resend": {
       "button": "Yeniden gönder",
@@ -5309,6 +5333,13 @@
       "failed": "Geri dönenler posta kutusu okunamadı: {{error}}",
       "lastRead": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Son okuma: {{date}}.",
       "notReadYet": "Geri dönen e-postalar geri dönenler posta kutusundan her 15 dakikada bir okunur. Henüz okunmadı."
+    },
+    "sending": {
+      "count": "Son {{hours}} saatte {{used}} e-posta gönderildi.",
+      "ofLimit": "Son {{hours}} saatte {{limit}} e-postadan {{used}} tanesi gönderildi.",
+      "left": "Kampanyalar ve hatırlatmalar için {{left}} kaldı; {{reserved}} tanesi siparişler ve şifreler için ayrıldı.",
+      "held": "Kampanyalar ve hatırlatmalar yer açılana kadar bekliyor.",
+      "settingsLink": "Sınırı belirle"
     }
   },
   "circles": {

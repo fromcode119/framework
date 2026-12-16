@@ -28,6 +28,11 @@ export interface IEmailOptions {
    * email log then keeps who, when and the subject, never the content.
    */
   sensitive?: boolean;
+  /**
+   * Set by the platform on an alert to the administrators: it has a stream, so it can be switched off, but
+   * it is not optional mail and the sending limit never holds it back. Not taken from a plugin.
+   */
+  essential?: boolean;
   /** The declared email template this message was rendered from, for the email log and the catalog. */
   template?: string;
 }

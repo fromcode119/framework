@@ -10,4 +10,8 @@ describe('GuestEnvironment', () => {
   it('is empty when the host has no allocator setting', () => {
     expect(GuestEnvironment.build({ DATABASE_URL: 'postgres://secret' } as NodeJS.ProcessEnv)).toEqual({});
   });
+
+  it('points the guest at its own temp directory when it has one', () => {
+    expect(GuestEnvironment.build({} as NodeJS.ProcessEnv, '/run/x/1/guest/tmp')).toEqual({ TMPDIR: '/run/x/1/guest/tmp' });
+  });
 });

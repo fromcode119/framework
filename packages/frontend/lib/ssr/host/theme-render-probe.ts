@@ -1,8 +1,6 @@
+import { ThemeRenderSettings, ThemeSsrGeneration, IPluginProvisions } from '@fromcode119/document-plan';
 import { ThemeRenderHost } from '@/lib/ssr/host/theme-render-host';
-import { ThemeRenderSettings } from '@/lib/ssr/host/theme-render-settings';
-import { ThemeSsrGeneration } from '@/lib/ssr/theme-ssr-generation';
 import { IThemeRenderBoot } from '@/lib/ssr/host/interfaces/theme-render-boot.interface';
-import { IPluginProvisions } from '@/lib/ssr/interfaces/plugin-provisions.interface';
 
 /**
  * Each generation's index of what its plugins provide, made once per storefront process by a render host

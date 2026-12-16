@@ -81,7 +81,8 @@ export class TenantAdminService extends TenantIdAdmin {
     return this.summarize(tenant);
   }
 
-  async create(input: Record<string, unknown>, actor: Record<string, unknown>): Promise<TenantSummary> {
+  /** `ownerAccountId`: the account `adminEmail` means, when the caller already knows it (a sign-up). Never taken from a request body. */
+  async create(input: Record<string, unknown>, actor: Record<string, unknown>, ownerAccountId = ''): Promise<TenantSummary> {
     SiteSupport.assert();
     // A workspace may start from a preset an installed appearance declares (its plugins, locked to that
     // appearance); anything passed explicitly wins over the preset. Validated BEFORE the row exists.
@@ -97,7 +98,9 @@ export class TenantAdminService extends TenantIdAdmin {
     if (identity.kind.isWorkspace && theme) throw new Error('A workspace has no storefront, so it takes no theme.');
     const adminEmail = CoercionUtils.toKey(input.adminEmail);
     // Checked before the row exists: a refusal after it left a half-made site that blocked its own slug.
-    if (adminEmail && !(await AccountDirectory.findByEmail(this.db, adminEmail))) {
+    // A caller that names the account already holds it (a sign-up), and a site's own account is not found
+    // by its address outside that site.
+    if (adminEmail && !ownerAccountId && !(await AccountDirectory.findByEmail(this.db, adminEmail))) {
       throw new Error(`No account with email "${adminEmail}" exists on this platform. Create the account first.`);
     }
 
@@ -105,7 +108,7 @@ export class TenantAdminService extends TenantIdAdmin {
     const pluginState = new PluginTenantStateService(this.db);
     for (const slug of plugins) await pluginState.enable(tenant.id, slug);
     if (theme) await new TenantThemeStateService(this.db).activate(tenant.id, theme);
-    if (adminEmail) await this.addMember(tenant.id, adminEmail, ['admin']);
+    if (adminEmail) await this.addMember(tenant.id, adminEmail, ['admin'], ownerAccountId);
     // A NEW site gets the theme's initial content, its plugins' seed data and their default pages; a
     // workspace (its domain serves the console) gets the seed data only. Later rebuilds only add what is missing.
     const pagesOutcome = await this.materializePages(tenant.id, { seedTheme: true });

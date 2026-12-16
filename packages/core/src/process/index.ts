@@ -10,6 +10,7 @@ export { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
 export { ForkGuestLauncher } from '@core/process/fork-guest-launcher';
 export { SpawnerGuestLauncher } from '@core/process/spawner-guest-launcher';
 export { SpawnerClient } from '@core/process/spawner-client';
+export { NativeProgramRoot } from '@core/process/native-program-root';
 export { PrivilegeDrop } from '@core/process/privilege-drop';
 export { ExtensionHostSocket } from '@core/process/extension-host/extension-host-socket';
 export { ProcessEntry } from '@core/process/process-entry';
