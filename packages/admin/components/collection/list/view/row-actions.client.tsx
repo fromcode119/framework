@@ -12,6 +12,10 @@ import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant
 import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { SitePreviewLauncher } from '@/lib/tenants/site-preview-launcher';
+import { NotificationContextStore } from '@/components/view/notification-context-store.client';
+import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { NotificationType } from '@/components/enums/notification-type.enum';
 
 /**
  * A record's actions, each in exactly one place: a plugin's own row actions ("Payment received") in view,
@@ -47,6 +51,9 @@ export class CollectionListRowActions extends PureReactor {
   /** The card: the plugin's row actions, quick edit, edit and the menu — open-on-site and duplicate move into the menu. */
   @prop declare compact?: boolean;
 
+  static contextType = NotificationContextStore.context;
+  declare context: INotificationContextType | undefined;
+
   private static readonly ICON = 'inline-flex items-center justify-center w-9 h-9 rounded-lg transition-colors fc-tone-muted fc-tone-hover-brand-soft fc-tone-hover-brand';
 
   private get rowId(): string {
@@ -69,7 +76,7 @@ export class CollectionListRowActions extends PureReactor {
       const expanded = this.quickEditExpandedId === this.rowId;
       items.push({ label: AdminI18n.t(expanded ? 'collection.list.quickEditClose' : 'collection.list.quickEditOpen'), icon: <SlidersHorizontal size={15} />, onClick: () => this.onQuickEditOpen(this.row) });
     }
-    if (previewUrl) items.push({ label: AdminI18n.t('collection.list.openOnSite'), icon: <FrameworkIcons.ExternalLink size={15} />, onClick: () => window.open(previewUrl, '_blank', 'noopener') });
+    if (previewUrl) items.push({ label: AdminI18n.t('collection.list.openOnSite'), icon: <FrameworkIcons.ExternalLink size={15} />, onClick: this.openOnSite });
     if (this.access.canCreate) items.push({ label: AdminI18n.t('collection.list.duplicate'), icon: <Copy size={15} />, onClick: () => this.onNavigate(this.duplicateHref) });
     if (this.access.canUpdate && this.onArchive) {
       const archived = CollectionArchive.isArchived(this.row);
@@ -83,6 +90,15 @@ export class CollectionListRowActions extends PureReactor {
       items.push({ label: AdminI18n.t('collection.list.delete'), icon: <FrameworkIcons.Trash size={15} />, variant: DropdownItemVariant.DANGER, onClick: () => this.onDelete(this.rowId) });
     }
     return items;
+  }
+
+  /** Through the site's preview link, as the record page's Preview does: a draft's plain address answers 404. */
+  @bound private async openOnSite(): Promise<void> {
+    try {
+      await SitePreviewLauncher.openRecord(this.previewUrl);
+    } catch (error: any) {
+      this.context?.notify(NotificationType.ERROR, error?.message || AdminI18n.t('common.unknownError'), '');
+    }
   }
 
   @bound private stop(event: MouseEvent): void {

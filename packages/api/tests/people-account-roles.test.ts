@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { RequestContextUtils, RoleCatalog, TenantMode } from '@fromcode119/core';
 import { PeopleManagementService } from '@api/services/people-management-service';
 
 /**
@@ -51,5 +52,29 @@ describe('PeopleManagementService.getPeople, the account a person has', () => {
     const found = await failing.getPeople({});
     expect(found).toHaveLength(3);
     expect(found[0]).not.toHaveProperty('accountRoles');
+  });
+});
+
+describe('PeopleManagementService on a site', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("shows the roles a person holds on this site, not the account's own", async () => {
+    vi.spyOn(TenantMode, 'isEnabled').mockReturnValue(true);
+    vi.spyOn(RoleCatalog.prototype, 'list').mockResolvedValue([{ slug: 'admin' }, { slug: 'customer' }] as any);
+    const onSite = new PeopleManagementService({
+      find: async (table: string) => {
+        if (table === 'users') return [{ id: 10, roles: ['customer'] }, { id: 11, roles: ['admin'] }];
+        if (table === '_system_tenant_memberships') {
+          return [
+            { user_id: '10', tenant_id: 'acme', roles: ['admin'], state: 'active' },
+            { user_id: '11', tenant_id: 'acme', roles: ['customer'], state: 'active' },
+          ];
+        }
+        return people;
+      },
+    } as any, {} as any);
+    const found = await RequestContextUtils.storage.run({ tenantId: 'acme' } as any, () => onSite.getPeople({}));
+    expect(found.find((person: any) => person.id === 1)?.accountRoles).toEqual(['admin']);
+    expect(found.find((person: any) => person.id === 3)?.accountRoles).toEqual(['customer']);
   });
 });
