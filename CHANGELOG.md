@@ -12,6 +12,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - **email**: a sending limit per mail provider, with room kept for essential mail and retries ([#2086](https://github.com/fromcode119/framework/pull/2086))
 
+## [0.2.830] - 2026-12-16
+
 ### Performance
 
 - **plugins**: a plugin's process returns the empty space a busy minute left behind ([#2084](https://github.com/fromcode119/framework/pull/2084))
