@@ -10,7 +10,7 @@ import { PluginGuestFreeMemory } from '@core/plugin/host/memory/plugin-guest-fre
  *
  * Use is somebody waiting for an answer: a request, or a call from the platform or another plugin (`used`). A
  * plugin's own scheduled work is not, and runs all the same. A plugin that takes part in the sites' pages is never
- * set aside: a page that needed several at once waited 0.2 s for them. Any other is left alone for hours after use.
+ * set aside: no page waits for a disk. Any other is left alone for hours after use.
  */
 export class PluginGuestUnusedMemory {
   static readonly CHECK_MS = 10_000;
