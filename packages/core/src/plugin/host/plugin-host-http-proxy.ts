@@ -14,7 +14,8 @@ import { ResponseCompressionPolicy } from '@core/security/response-compression-p
  * Forwards one Express request to the guest's Unix socket and streams the answer back.
  *
  * The request the host already parsed is re-sent as JSON; anything it did not parse (multipart, raw
- * bodies) is piped through untouched so a plugin's own multer keeps working. The host's established
+ * bodies) is piped through untouched so a plugin's own multer keeps working — except to a middleware,
+ * which never receives an unparsed body (the route after it needs it). The host's established
  * user and the invocation token travel as private `x-fc-*` headers that the guest strips. A guest that
  * does not answer within the timeout gets a 504 here and is reported to the host, which restarts it.
  */
@@ -68,6 +69,10 @@ export class PluginHostHttpProxy {
       res.setHeader('Content-Encoding', 'gzip');
       res.end(zlib.gzipSync(body));
     });
+  }
+
+  private static isMiddleware(targetPath: string | undefined): boolean {
+    return Boolean(targetPath?.startsWith(`${PluginGuestHttp.MIDDLEWARE_PATH}/`));
   }
 
   inFlight(socketPath: string): number {
@@ -196,6 +201,10 @@ export class PluginHostHttpProxy {
 
       if (serialized) {
         upstream.end(serialized);
+      } else if (PluginHostHttpProxy.isMiddleware(envelope.targetPath)) {
+        // A middleware decides and usually steps aside, and the route after it must still find the body:
+        // a file being uploaded can be read once, and piping it here left that route with nothing.
+        upstream.end();
       } else if (req.readable && !(req as any)._readableState?.ended) {
         req.pipe(upstream);
       } else {
