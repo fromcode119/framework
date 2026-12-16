@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Tên người gửi",
                   "placeholder": "Hiển thị cạnh địa chỉ; mặc định là tên nền tảng"
+                },
+                "sendLimit": {
+                  "label": "Giới hạn gửi: số email",
+                  "description": "Số email mà gói của nhà cung cấp cho phép tài khoản này gửi trong khoảng thời gian đó. Để trống: không giới hạn."
+                },
+                "sendLimitHours": {
+                  "label": "Giới hạn gửi: khoảng thời gian tính bằng giờ",
+                  "description": "Khoảng thời gian áp dụng giới hạn, ví dụ 24 cho giới hạn hằng ngày. Chỉ áp dụng khi điền cả hai ô."
+                },
+                "sendReserved": {
+                  "label": "Giới hạn gửi: dành cho email quan trọng",
+                  "description": "Số email được dành cho đơn hàng, mật khẩu và đăng nhập. Chiến dịch và lời nhắc dừng lại trước khi dùng đến phần này."
                 }
               }
             }

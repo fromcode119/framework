@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Sūtītāja vārds",
                   "placeholder": "Tiek rādīts blakus adresei; pēc noklusējuma — platformas nosaukums"
+                },
+                "sendLimit": {
+                  "label": "Sūtīšanas limits: e-pasti",
+                  "description": "Cik e-pastu pakalpojuma plāns ļauj šim kontam nosūtīt periodā. Tukšs: limita nav."
+                },
+                "sendLimitHours": {
+                  "label": "Sūtīšanas limits: periods stundās",
+                  "description": "Periods, uz kuru attiecas limits, piem., 24 dienas limitam. Limits darbojas tikai tad, ja aizpildīti abi lauki."
+                },
+                "sendReserved": {
+                  "label": "Sūtīšanas limits: rezervēts svarīgiem e-pastiem",
+                  "description": "Cik no šiem e-pastiem ir rezervēti pasūtījumiem, parolēm un pieteikšanās vajadzībām. Kampaņas un atgādinājumi apstājas, pirms tos izmanto."
                 }
               }
             }

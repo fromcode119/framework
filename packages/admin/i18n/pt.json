@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Nome do remetente",
                   "placeholder": "Exibido ao lado do endereço; por padrão, o nome da plataforma"
+                },
+                "sendLimit": {
+                  "label": "Limite de envio: e-mails",
+                  "description": "Quantos e-mails o plano do fornecedor permite que esta conta envie nesse período. Vazio: sem limite."
+                },
+                "sendLimitHours": {
+                  "label": "Limite de envio: período em horas",
+                  "description": "O período a que o limite se aplica, p. ex. 24 para um limite diário. Só se aplica quando ambos os campos estão preenchidos."
+                },
+                "sendReserved": {
+                  "label": "Limite de envio: reservados para e-mails importantes",
+                  "description": "Quantos desses e-mails ficam reservados para encomendas, palavras-passe e início de sessão. As campanhas e os lembretes param antes de os usar."
                 }
               }
             }

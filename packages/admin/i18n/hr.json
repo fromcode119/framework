@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Ime pošiljatelja",
                   "placeholder": "Prikazuje se uz adresu; zadano je naziv platforme"
+                },
+                "sendLimit": {
+                  "label": "Ograničenje slanja: e-poruke",
+                  "description": "Koliko e-poruka plan pružatelja dopušta ovom računu poslati u tom razdoblju. Prazno: nema ograničenja."
+                },
+                "sendLimitHours": {
+                  "label": "Ograničenje slanja: razdoblje u satima",
+                  "description": "Razdoblje na koje se ograničenje odnosi, npr. 24 za dnevno ograničenje. Vrijedi samo kad su oba polja ispunjena."
+                },
+                "sendReserved": {
+                  "label": "Ograničenje slanja: rezervirano za važne e-poruke",
+                  "description": "Koliko je tih e-poruka rezervirano za narudžbe, lozinke i prijavu. Kampanje i podsjetnici staju prije nego što ih iskoriste."
                 }
               }
             }

@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Avsändarnamn",
                   "placeholder": "Visas bredvid adressen; standard är plattformens namn"
+                },
+                "sendLimit": {
+                  "label": "Sändningsgräns: e-postmeddelanden",
+                  "description": "Hur många e-postmeddelanden leverantörens plan låter det här kontot skicka under perioden. Tomt: ingen gräns."
+                },
+                "sendLimitHours": {
+                  "label": "Sändningsgräns: period i timmar",
+                  "description": "Perioden som gränsen gäller, t.ex. 24 för en daglig gräns. Gränsen gäller bara när båda fälten är ifyllda."
+                },
+                "sendReserved": {
+                  "label": "Sändningsgräns: reserverade för viktiga meddelanden",
+                  "description": "Hur många av dessa meddelanden som reserveras för beställningar, lösenord och inloggning. Kampanjer och påminnelser stannar innan de använder dem."
                 }
               }
             }

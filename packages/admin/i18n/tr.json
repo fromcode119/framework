@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Gönderen Adı",
                   "placeholder": "Adresin yanında gösterilir; varsayılan olarak platform adıdır"
+                },
+                "sendLimit": {
+                  "label": "Gönderim sınırı: e-postalar",
+                  "description": "Sağlayıcı planının bu hesabın o sürede göndermesine izin verdiği e-posta sayısı. Boş: sınır yok."
+                },
+                "sendLimitHours": {
+                  "label": "Gönderim sınırı: saat olarak süre",
+                  "description": "Sınırın geçerli olduğu süre, ör. günlük sınır için 24. Sınır yalnızca iki alan da doluyken uygulanır."
+                },
+                "sendReserved": {
+                  "label": "Gönderim sınırı: önemli e-postalar için ayrılan",
+                  "description": "Bu e-postaların kaçının siparişler, parolalar ve giriş için ayrıldığı. Kampanyalar ve hatırlatmalar bunları kullanmadan durur."
                 }
               }
             }

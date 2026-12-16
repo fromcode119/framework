@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "From Name",
                   "placeholder": "Shown beside the address; defaults to the platform name"
+                },
+                "sendLimit": {
+                  "label": "Sending limit: emails",
+                  "description": "How many emails your provider's plan lets this account send in that period. Empty: no limit is applied."
+                },
+                "sendLimitHours": {
+                  "label": "Sending limit: period in hours",
+                  "description": "The period the limit is for, e.g. 24 for a daily limit. The limit applies only when both are filled."
+                },
+                "sendReserved": {
+                  "label": "Sending limit: kept for essential emails",
+                  "description": "How many of those emails are kept for orders, passwords and sign-in. Campaigns and reminders stop before they use them."
                 }
               }
             }

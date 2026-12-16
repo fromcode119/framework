@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Afsendernavn",
                   "placeholder": "Vises ved siden af adressen; som standard platformens navn"
+                },
+                "sendLimit": {
+                  "label": "Afsendelsesgrænse: e-mails",
+                  "description": "Hvor mange e-mails udbyderens abonnement lader denne konto sende i perioden. Tomt: ingen grænse."
+                },
+                "sendLimitHours": {
+                  "label": "Afsendelsesgrænse: periode i timer",
+                  "description": "Perioden grænsen gælder for, f.eks. 24 for en daglig grænse. Grænsen gælder kun, når begge felter er udfyldt."
+                },
+                "sendReserved": {
+                  "label": "Afsendelsesgrænse: reserveret til vigtige e-mails",
+                  "description": "Hvor mange af disse e-mails der er reserveret til ordrer, adgangskoder og login. Kampagner og påmindelser stopper, før de bruger dem."
                 }
               }
             }

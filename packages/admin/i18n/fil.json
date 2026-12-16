@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Pangalan ng Nagpadala",
                   "placeholder": "Ipinapakita sa tabi ng address; default ang pangalan ng platform"
+                },
+                "sendLimit": {
+                  "label": "Limitasyon sa pagpapadala: mga email",
+                  "description": "Ilang email ang pinapayagan ng plan ng provider na ipadala ng account na ito sa panahong iyon. Blangko: walang limitasyon."
+                },
+                "sendLimitHours": {
+                  "label": "Limitasyon sa pagpapadala: panahon sa oras",
+                  "description": "Ang panahong sakop ng limitasyon, hal. 24 para sa araw-araw. Gumagana lang kapag parehong napunan."
+                },
+                "sendReserved": {
+                  "label": "Limitasyon sa pagpapadala: nakalaan sa mahahalagang email",
+                  "description": "Ilan sa mga email na iyon ang nakalaan sa mga order, password at pag-sign in. Humihinto ang mga campaign at paalala bago magamit ang mga ito."
                 }
               }
             }

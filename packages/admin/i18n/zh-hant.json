@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "寄件者名稱",
                   "placeholder": "顯示於地址旁；預設為平台名稱"
+                },
+                "sendLimit": {
+                  "label": "傳送上限：郵件數",
+                  "description": "供應商方案允許此帳戶在該期間內傳送的郵件數。留空：不設上限。"
+                },
+                "sendLimitHours": {
+                  "label": "傳送上限：期間（小時）",
+                  "description": "上限適用的期間，例如每日上限為 24。兩個欄位都填寫時才會生效。"
+                },
+                "sendReserved": {
+                  "label": "傳送上限：保留給重要郵件",
+                  "description": "為訂單、密碼和登入保留的郵件數。行銷活動和提醒會在用到這部分之前停止。"
                 }
               }
             }

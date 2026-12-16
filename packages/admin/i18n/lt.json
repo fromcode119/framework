@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Siuntėjo vardas",
                   "placeholder": "Rodomas šalia adreso; numatytasis – platformos pavadinimas"
+                },
+                "sendLimit": {
+                  "label": "Siuntimo limitas: el. laiškai",
+                  "description": "Kiek el. laiškų pagal teikėjo planą ši paskyra gali išsiųsti per laikotarpį. Tuščia: limito nėra."
+                },
+                "sendLimitHours": {
+                  "label": "Siuntimo limitas: laikotarpis valandomis",
+                  "description": "Laikotarpis, kuriam taikomas limitas, pvz., 24 dienos limitui. Limitas galioja tik užpildžius abu laukus."
+                },
+                "sendReserved": {
+                  "label": "Siuntimo limitas: rezervuota svarbiems laiškams",
+                  "description": "Kiek šių laiškų rezervuota užsakymams, slaptažodžiams ir prisijungimui. Kampanijos ir priminimai sustoja jų nepanaudoję."
                 }
               }
             }

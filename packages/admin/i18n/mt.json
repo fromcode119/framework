@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Isem tal-mittent",
                   "placeholder": "Jidher ħdejn l-indirizz; b'mod default huwa l-isem tal-pjattaforma"
+                },
+                "sendLimit": {
+                  "label": "Limitu tal-bgħit: emails",
+                  "description": "Kemm-il email il-pjan tal-fornitur iħalli lil dan il-kont jibgħat f’dak il-perjodu. Vojt: l-ebda limitu."
+                },
+                "sendLimitHours": {
+                  "label": "Limitu tal-bgħit: perjodu f’sigħat",
+                  "description": "Il-perjodu li għalih japplika l-limitu, eż. 24 għal limitu ta’ kuljum. Japplika biss meta jimtlew iż-żewġ oqsma."
+                },
+                "sendReserved": {
+                  "label": "Limitu tal-bgħit: miżmuma għal emails importanti",
+                  "description": "Kemm minn dawk l-emails jinżammu għall-ordnijiet, il-passwords u d-dħul. Il-kampanji u t-tfakkiriet jieqfu qabel ma jużawhom."
                 }
               }
             }

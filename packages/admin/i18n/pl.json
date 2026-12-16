@@ -2477,6 +2477,18 @@
                 "fromName": {
                   "label": "Nazwa nadawcy",
                   "placeholder": "Wyświetlana obok adresu; domyślnie nazwa platformy"
+                },
+                "sendLimit": {
+                  "label": "Limit wysyłki: e-maile",
+                  "description": "Ile e-maili plan dostawcy pozwala wysłać z tego konta w danym okresie. Puste: brak limitu."
+                },
+                "sendLimitHours": {
+                  "label": "Limit wysyłki: okres w godzinach",
+                  "description": "Okres, którego dotyczy limit, np. 24 dla limitu dziennego. Limit działa tylko po wypełnieniu obu pól."
+                },
+                "sendReserved": {
+                  "label": "Limit wysyłki: zarezerwowane dla ważnych e-maili",
+                  "description": "Ile z tych e-maili jest zarezerwowanych na zamówienia, hasła i logowanie. Kampanie i przypomnienia zatrzymują się, zanim je wykorzystają."
                 }
               }
             }
