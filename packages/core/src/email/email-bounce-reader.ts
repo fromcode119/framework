@@ -13,12 +13,18 @@ import { Logger } from '@core/logging';
  * puts the address on the site's do-not-email list (source `bounce` / `complaint`), so the platform
  * stops mailing an address that does not exist or does not want it.
  *
+ * A temporary failure the mail server gave up on (a full inbox) stops nothing the first time. After
+ * REPEAT_LIMIT of them within REPEAT_DAYS, the stream that keeps coming back is stopped for that
+ * address; mail with no category (orders, passwords) still goes out.
+ *
  * Runs once per site (and once for the platform's own mail). Where it got to is kept per site and
  * shown on the Emails page; a site with no bounce mailbox is skipped and the page says that too.
  */
 export class EmailBounceReader {
   static readonly NAME = 'system-email-bounce-reader';
   static readonly SCHEDULE = '*/15 * * * *';
+  private static readonly REPEAT_LIMIT = 3;
+  private static readonly REPEAT_DAYS = 30;
   private static readonly logger = new Logger({ namespace: 'email-bounces' });
 
   constructor(
@@ -82,12 +88,26 @@ export class EmailBounceReader {
         updated_at: new Date(),
       });
       changed += 1;
-      // Only a PERMANENT failure (5.x.x) or a complaint stops future mail; a temporary one does not.
+      // A PERMANENT failure (5.x.x) or a complaint stops all mail; a temporary one only when it repeats.
       if (complaint || recipient.status.startsWith('5')) {
         await EmailSuppressionService.suppress(this.db, recipient.address, EmailSuppressionService.ALL, complaint ? 'complaint' : 'bounce');
+      } else {
+        await this.stopRepeatedlyReturned(recipient.address, String(row.category ?? '').trim());
       }
     }
     return changed;
+  }
+
+  /** The operator's own alerts are never stopped this way: a silent monitor is worse than a bounce. */
+  private async stopRepeatedlyReturned(address: string, category: string): Promise<void> {
+    if (!category || category.startsWith('admin-')) return;
+    const since = new Date(Date.now() - EmailBounceReader.REPEAT_DAYS * 24 * 60 * 60 * 1000);
+    const returned: any[] = await this.db.find(SystemConstants.TABLE.EMAIL_LOG, {
+      where: { to_address: address, status: EmailLogStatus.BOUNCED.value, created_at: { gte: since } },
+      limit: EmailBounceReader.REPEAT_LIMIT,
+    });
+    if (returned.length < EmailBounceReader.REPEAT_LIMIT) return;
+    await EmailSuppressionService.suppress(this.db, address, category, 'repeated-bounce');
   }
 
   private async readCursor(): Promise<{ uidValidity: string; lastUid: number; applied?: number; readAt?: string; error?: string | null }> {
