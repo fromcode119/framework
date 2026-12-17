@@ -13,7 +13,7 @@ import { CollectionListPageProps } from '@/components/collection/list/page-clien
 import { CollectionListPageService } from '@/components/collection/list/page-service';
 import { CollectionListPageLifecycle } from '@/components/collection/list/view/collection-list-page-lifecycle.client';
 import { CollectionListPageViewModelBuilder } from '@/components/collection/list/view/collection-list-page-view-model.client';
-import { CollectionListUtils } from '@/components/collection/list/utils';
+import { ListUrlState } from '@/components/collection/list/list-url-state';
 import { RecordOperations } from '@/components/collection/list/record-operations';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -47,22 +47,21 @@ export class CollectionListPageView extends Reactor {
   @state loading = true;
   /** Set when the list could not be loaded, so an empty table is never passed off as "no records". */
   @state loadError = '';
-  /** `?search=` opens the list already searched — "this customer's other orders" is a link, not a hint. */
-  @state search = CollectionListPageView.searchFromUrl();
-  @state debouncedSearch = CollectionListPageView.searchFromUrl();
-  private static searchFromUrl(): string {
-    return Platform.hasWindow ? String(new URLSearchParams(window.location.search).get('search') || '').trim() : '';
+  /** What the address narrows the list to, read once: it opens that way (a link, Back, a reload). */
+  private static opened() {
+    return ListUrlState.read(new URLSearchParams(Platform.hasWindow ? window.location.search : ''));
   }
 
-  @state page = !Platform.hasWindow
-    ? 1
-    : CollectionListUtils.parsePageQueryValue(new URLSearchParams(window.location.search).get('page'));
+  /** `?search=` opens the list already searched — "this customer's other orders" is a link, not a hint. */
+  @state search = CollectionListPageView.opened().search;
+  @state debouncedSearch = CollectionListPageView.opened().search;
+  @state page = CollectionListPageView.opened().page;
   @state sort = '-createdAt';
   @state selectedIds: string[] = [];
-  @state statusFilter = 'all';
+  @state statusFilter = CollectionListPageView.opened().statusFilter;
   @state fieldFilters: Record<string, string> = {};
   /** The Archived view of an archivable collection: only archived records, each with Restore. */
-  @state showArchived = false;
+  @state showArchived = CollectionListPageView.opened().showArchived;
   @state visibleColumnIds: string[] = [];
   @state stickyColumnIds: string[] = [];
   @state quickEditExpandedId: string | null = null;
@@ -93,6 +92,8 @@ export class CollectionListPageView extends Reactor {
   }
 
   private searchTimer: any = null;
+  /** Addresses written and not yet handed back by the router. */
+  writtenQueries: string[] = [];
 
   componentDidMount(): void {
     CollectionListPageLifecycle.onMount(this);

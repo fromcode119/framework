@@ -9,6 +9,7 @@ import { ICollectionListPageViewProps } from '@/components/collection/list/inter
 import { ICollectionListPageViewState } from '@/components/collection/list/interfaces/collection-list-page-view-state.interface';
 import { RecordOperations } from '@/components/collection/list/record-operations';
 import { CollectionListLayout } from '@/components/collection/list/collection-list-layout';
+import { ListUrlState } from '@/components/collection/list/list-url-state';
 
 /**
  * Imperative lifecycle/effect logic for the collection list page, extracted from the former
@@ -27,7 +28,7 @@ export class CollectionListPageLifecycle {
     CollectionListPageLifecycle.loadPluginSettings(self);
     self.loadGroups();
     SiteStorefrontClient.current().then((siteStorefrontUrl) => self.setState({ siteStorefrontUrl }));
-    CollectionListPageLifecycle.syncPageToUrl(self);
+    CollectionListPageLifecycle.syncStateToUrl(self);
     // A sort about to change fetches on that change (maybeFetch); fetching now as well sent a first,
     // unsorted request whose answer could arrive last.
     if (!sortChanges) self.fetchData(self.state.page);
@@ -49,9 +50,11 @@ export class CollectionListPageLifecycle {
       self.loadGroups();
     }
 
-    const searchParamsChanged = prevProps.searchParams.toString() !== self.props.searchParams.toString();
-    if (searchParamsChanged) CollectionListPageLifecycle.syncPageFromUrl(self);
-    if (searchParamsChanged || prevState.page !== self.state.page) CollectionListPageLifecycle.syncPageToUrl(self);
+    const query = self.props.searchParams.toString();
+    // An address this list did not write itself (a link, Back, the menu) says what the list now shows.
+    const openedElsewhere = prevProps.searchParams.toString() !== query && !CollectionListPageLifecycle.wasWritten(self, query);
+    if (openedElsewhere) CollectionListPageLifecycle.syncStateFromUrl(self);
+    else if (CollectionListPageLifecycle.narrowingChanged(self, prevState)) CollectionListPageLifecycle.syncStateToUrl(self);
     // Another list view is another list: it opens on its first page, with its own records.
     if (CollectionListPageLifecycle.viewOf(prevProps) !== CollectionListPageLifecycle.viewOf(self.props)) {
       self.updateState('fieldFilters', Object.fromEntries(Object.keys(self.state.fieldFilters || {}).map((name) => [name, 'all'])));
@@ -125,7 +128,8 @@ export class CollectionListPageLifecycle {
   private static syncFieldFilters(self: any): void {
     const collection = CollectionListPageLifecycle.collectionOf(self);
     const selectFilterFields = CollectionListPageService.resolveSelectFilterFields(collection);
-    const next = selectFilterFields.length ? Object.fromEntries(selectFilterFields.map((field: any) => [field.name, 'all'])) : {};
+    const fromUrl = ListUrlState.read(self.props.searchParams).fieldFilters;
+    const next = Object.fromEntries(selectFilterFields.map((field: any) => [field.name, fromUrl[field.name] || 'all']));
     if (!CollectionListUtils.areStringRecordMapsEqual(self.state.fieldFilters, next)) self.updateState('fieldFilters', next);
   }
 
@@ -139,21 +143,51 @@ export class CollectionListPageLifecycle {
       .catch((error) => console.error('Failed to load plugin settings:', error));
   }
 
-  private static syncPageFromUrl(self: any): void {
-    const pageFromUrl = CollectionListUtils.parsePageQueryValue(self.props.searchParams.get('page'));
-    if (self.state.page !== pageFromUrl) self.updateState('page', pageFromUrl);
+  private static syncStateFromUrl(self: any): void {
+    const next = ListUrlState.read(self.props.searchParams);
+    if (self.state.page !== next.page) self.updateState('page', next.page);
+    if (self.state.debouncedSearch !== next.search) {
+      self.updateState('search', next.search);
+      self.updateState('debouncedSearch', next.search);
+    }
+    if (self.state.statusFilter !== next.statusFilter) self.updateState('statusFilter', next.statusFilter);
+    if (self.state.showArchived !== next.showArchived) self.updateState('showArchived', next.showArchived);
+    CollectionListPageLifecycle.syncFieldFilters(self);
   }
 
-  private static syncPageToUrl(self: any): void {
+  private static narrowingChanged(self: any, prevState: any): boolean {
+    return prevState.page !== self.state.page ||
+      prevState.debouncedSearch !== self.state.debouncedSearch ||
+      prevState.statusFilter !== self.state.statusFilter ||
+      prevState.showArchived !== self.state.showArchived ||
+      !CollectionListUtils.areStringRecordMapsEqual(prevState.fieldFilters, self.state.fieldFilters);
+  }
+
+  /** True for an address this list wrote and the router has only now handed back. */
+  private static wasWritten(self: any, query: string): boolean {
+    const index = self.writtenQueries.indexOf(query);
+    if (index < 0) return false;
+    self.writtenQueries.splice(0, index + 1);
+    return true;
+  }
+
+  private static syncStateToUrl(self: any): void {
     const current = self.props.searchParams.toString();
-    const nextParams = new URLSearchParams(current);
-    if (self.state.page <= 1) nextParams.delete('page');
-    else nextParams.set('page', String(self.state.page));
-    const nextQuery = nextParams.toString();
+    const nextQuery = ListUrlState.write(self.props.searchParams, {
+      page: self.state.page,
+      search: self.state.debouncedSearch,
+      statusFilter: self.state.statusFilter,
+      showArchived: self.state.showArchived,
+      // Before the collection is known there are no filters to write, only the ones already there.
+      fieldFilters: { ...ListUrlState.read(self.props.searchParams).fieldFilters, ...self.state.fieldFilters },
+    });
     const href = nextQuery ? `${self.props.pathname}?${nextQuery}` : self.props.pathname;
-    // Remembered for this tab, so the edit screen's way back returns to this page of the list.
+    // Remembered for this tab, so the edit screen's way back returns to the list as it was.
     AdminServices.getInstance().uiPreference.writeCollectionListHref(self.props.pluginSlug, self.props.slug, href);
-    if (nextQuery !== current) self.props.router.replace(href, { scroll: false });
+    // Against the address on its way, not the one still on screen: a filter undone before it lands must be written too.
+    if (nextQuery === (self.writtenQueries[self.writtenQueries.length - 1] ?? current)) return;
+    self.writtenQueries.push(nextQuery);
+    self.props.router.replace(href, { scroll: false });
   }
 
   private static scheduleSearchDebounce(self: any): void {
