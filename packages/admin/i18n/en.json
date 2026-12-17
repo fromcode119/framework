@@ -5215,8 +5215,8 @@
       "none": "No emails have been sent to this person.",
       "noAddress": "This person has no email address.",
       "allMail": "All email",
-      "optedOut": "This person asked not to receive some email.",
-      "optOutsHint": "Only the person can lift an opt-out, from their email preferences page."
+      "optedOut": "Some email to this address is stopped.",
+      "optOutsHint": "An opt-out is lifted by the person, from their email preferences page. An address is also stopped here after 3 returned emails in 30 days."
     },
     "catalog": {
       "open": "Email catalog",
