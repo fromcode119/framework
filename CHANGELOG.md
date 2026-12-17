@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.836] - 2026-12-17
+
+### Added
+
+- **integrations**: add a colour field type for provider settings ([#2096](https://github.com/fromcode119/framework/pull/2096))
+
+### Fixed
+
+- **email**: stop a stream to an address whose mail keeps coming back ([#2098](https://github.com/fromcode119/framework/pull/2098))
+- **plugins**: a file upload keeps its body when a plugin's middleware lets it through ([#2097](https://github.com/fromcode119/framework/pull/2097))
+
 ## [0.2.835] - 2026-12-16
 
 ### Fixed
