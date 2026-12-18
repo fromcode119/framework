@@ -37,6 +37,11 @@ export class HostInfoClient {
     return (await HostInfoClient.fetch())?.accountHost === true;
   }
 
+  /** Where this host's people sign in instead, when it is a site's customers' console: that site's sign-in. '' otherwise. */
+  static async signIn(): Promise<string> {
+    return String((await HostInfoClient.fetch())?.signIn ?? '').trim();
+  }
+
   /** Settings → General → Platform name, or '' when the operator left it empty. */
   static async platformName(): Promise<string> {
     const response = await HostInfoClient.fetch();

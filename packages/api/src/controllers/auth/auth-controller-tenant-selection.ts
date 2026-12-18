@@ -200,7 +200,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     return res.json({
       multiTenant: TenantMode.isEnabled(),
       workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (customerConsole && brand?.name) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand
-      accountHost: Boolean(customerConsole), // holds the person's account with its site
+      accountHost: Boolean(customerConsole), signIn: customerConsole ? await WorkspaceHostService.signInOf(customerConsole.id) : '', // its people sign in on the selling site
       // Whether crawlers may index this console: read before sign-in (robots.txt, X-Robots-Tag); reveals nothing robots.txt would not.
       searchIndexing: await PlatformSettingsService.readFlag(SystemConstants.META_KEY.ADMIN_SEARCH_INDEXING),
       platformName: await this.readOwnerMetaValue(SystemConstants.META_KEY.PLATFORM_NAME, workspace?.id ?? null),
