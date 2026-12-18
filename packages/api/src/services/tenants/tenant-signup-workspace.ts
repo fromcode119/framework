@@ -1,10 +1,11 @@
 import { IDatabaseManager } from '@fromcode119/database';
-import { CoercionUtils, SystemConstants, TenantIdentity, TenantKindPresets } from '@fromcode119/core';
+import { CoercionUtils, SystemConstants, TenantHostRole, TenantIdentity, TenantKindPresets } from '@fromcode119/core';
 import { TenantKindPreset } from '@fromcode119/core';
 
 /**
  * Whether sign-up on a SITE also creates the new account its own workspace — and from which preset,
- * under which domain.
+ * under which domain, if any. With no domain the workspace gets no address of its own and is opened only
+ * in the site's console for its customers, which the site must then have.
  *
  * Two site-scoped settings, read and written here on the site's own scope (`withTenant`), the same way
  * the site's appearance is: a tenant-bound request may read them, but only the platform writes them,
@@ -20,15 +21,21 @@ export class TenantSignupWorkspace {
     return new TenantSignupWorkspace('', '');
   }
 
-  /** On only when BOTH are set: a preset with nowhere to address its workspaces creates nothing. */
+  /** On when a preset is chosen. The domain is optional: without one the workspaces have no address of their own. */
   get enabled(): boolean {
-    return Boolean(this.preset && this.domain);
+    return Boolean(this.preset);
+  }
+
+  /** Workspaces opened only in the site's console for its customers: no address of their own. */
+  get withoutOwnHost(): boolean {
+    return this.enabled && !this.domain;
   }
 
   /**
-   * The operator's choice, validated: the preset must be one an installed appearance offers, the domain
-   * a bare hostname. Both blank turns it off. One without the other is refused rather than stored as a
-   * half-setting that silently does nothing.
+   * The operator's choice, validated: the preset must be one an installed appearance offers, the domain,
+   * when given, a bare hostname. Both blank turns it off; a domain with no preset is refused rather than
+   * stored as a half-setting that silently does nothing. Whether a preset without a domain has a console
+   * to be opened in is the site's to answer, so `TenantAdminService` checks it against the site's hosts.
    */
   static parse(value: unknown, presets: readonly TenantKindPreset[]): TenantSignupWorkspace {
     const input = CoercionUtils.toObject(value);
@@ -36,9 +43,21 @@ export class TenantSignupWorkspace {
     const domainRaw = CoercionUtils.toKey(input.domain);
     if (!preset && !domainRaw) return TenantSignupWorkspace.none();
     if (!preset) throw new Error('Choose the workspace preset sign-ups get, or clear the domain too.');
-    if (!domainRaw) throw new Error('Enter the domain the sign-up workspaces are addressed under, or clear the preset too.');
     if (!TenantKindPresets.find(presets, preset)) throw new Error(`Unknown workspace preset "${preset}".`);
-    return new TenantSignupWorkspace(preset, TenantIdentity.host(domainRaw, 'sign-up workspace domain'));
+    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '');
+  }
+
+  /**
+   * Refuses a site whose sign-up workspaces would have nowhere to be opened: no address of their own
+   * (no domain) and no console for the site's customers on any of its hosts. Checked against the site
+   * as the same save leaves it, so taking the console away while it is needed is refused too.
+   */
+  assertOpenableOn(site: TenantIdentity): void {
+    if (!this.withoutOwnHost) return;
+    const console = site.hostAliases.some((host) => site.hostRoles[host] === TenantHostRole.CUSTOMER_CONSOLE.value);
+    if (!console) {
+      throw new Error('Sign-up workspaces with no domain are opened in this site\'s console for its customers, and the site has none: give one of its hosts that role, or enter a domain.');
+    }
   }
 
   static async read(db: IDatabaseManager, tenantId: string): Promise<TenantSignupWorkspace> {

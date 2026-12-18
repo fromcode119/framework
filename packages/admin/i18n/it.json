@@ -877,6 +877,7 @@
     "noSchedules": "Nessuna attività pianificata registrata.",
     "nextScheduled": "Prossime pianificate",
     "sites": {
+      "noOwnHost": "workspace — senza indirizzo proprio",
       "private": "privato: i visitatori vedono una pagina di attesa",
       "unlisted": "non elencato: raggiungibile, non indicizzato",
       "noTheme": "nessun tema: serve un documento vuoto"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "nessun tema",
     "never": "mai",
     "deleteShort": "Elimina",
+    "tabSites": "Siti",
+    "tabWorkspaces": "Workspace dei clienti",
+    "noWorkspacesYet": "Nessun workspace dei clienti.",
+    "opensAt": "Senza indirizzo proprio · si apre su {{host}}",
+    "noOwnHost": "Senza indirizzo proprio",
     "kindWorkspace": "workspace",
     "kindSite": "sito",
     "visibilityValue": {

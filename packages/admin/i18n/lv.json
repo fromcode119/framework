@@ -877,6 +877,7 @@
     "noSchedules": "Nav reģistrētu ieplānoto uzdevumu.",
     "nextScheduled": "Nākamais ieplānotais",
     "sites": {
+      "noOwnHost": "darbvieta — bez savas adreses",
       "private": "privāta — apmeklētāji redz pagaidu lapu",
       "unlisted": "nepublicēta sarakstā — pieejama, bet netiek indeksēta",
       "noTheme": "nav motīva — tiek atgriezts tukšs dokuments"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "nav motīva",
     "never": "nekad",
     "deleteShort": "Dzēst",
+    "tabSites": "Vietnes",
+    "tabWorkspaces": "Klientu darbvietas",
+    "noWorkspacesYet": "Vēl nav nevienas klienta darbvietas.",
+    "opensAt": "Bez savas adreses · atveras adresē {{host}}",
+    "noOwnHost": "Bez savas adreses",
     "kindWorkspace": "darbvieta",
     "kindSite": "vietne",
     "visibilityValue": {

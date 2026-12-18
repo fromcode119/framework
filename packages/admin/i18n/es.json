@@ -877,6 +877,7 @@
     "noSchedules": "No hay tareas programadas registradas.",
     "nextScheduled": "Próximas programadas",
     "sites": {
+      "noOwnHost": "espacio de trabajo — sin dirección propia",
       "private": "privado: los visitantes ven una página de espera",
       "unlisted": "no listado: accesible, pero no indexado",
       "noTheme": "sin tema: sirve un documento vacío"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "sin tema",
     "never": "nunca",
     "deleteShort": "Eliminar",
+    "tabSites": "Sitios",
+    "tabWorkspaces": "Espacios de clientes",
+    "noWorkspacesYet": "Todavía no hay espacios de trabajo de clientes.",
+    "opensAt": "Sin dirección propia · se abre en {{host}}",
+    "noOwnHost": "Sin dirección propia",
     "kindWorkspace": "espacio de trabajo",
     "kindSite": "sitio",
     "visibilityValue": {

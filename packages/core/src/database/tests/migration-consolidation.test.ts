@@ -54,6 +54,8 @@ import { WorkspaceOwnerAccountsVisibleMigration } from '@core/database/migration
 import { WorkspaceSaleOwnerIsRoleHolderMigration } from '@core/database/migrations/089_workspace_sale_owner_is_role_holder';
 import { WorkspaceSaleBuyerMigration } from '@core/database/migrations/090_workspace_sale_buyer';
 import { EmailRetryMigration } from '@core/database/migrations/091_email_retry';
+import { WorkspaceWithoutOwnHostMigration } from '@core/database/migrations/092_workspace_without_own_host';
+import { WorkspaceSaleOwnerRecordedMigration } from '@core/database/migrations/093_workspace_sale_owner_recorded';
 
 /** `MigrationLoader` requires compiled files at runtime; under vitest the set is handed over directly. */
 const MIGRATIONS = [
@@ -95,10 +97,11 @@ const MIGRATIONS = [
   new SiteReferencesFollowIdChangesMigration(),
   new TenantHostPluginsMigration(),
   new SsrRendererNodeToNativeMigration(), new WorkspaceOwnerAccountsVisibleMigration(), new WorkspaceSaleOwnerIsRoleHolderMigration(), new WorkspaceSaleBuyerMigration(), new EmailRetryMigration(),
+  new WorkspaceWithoutOwnHostMigration(), new WorkspaceSaleOwnerRecordedMigration(),
 ];
 
 /** The consolidated nine, then everything written after the consolidation. */
-const VERSIONS = [1, 9, 11, 15, 19, 31, 39, 40, 45, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91];
+const VERSIONS = [1, 9, 11, 15, 19, 31, 39, 40, 45, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93];
 
 /**
  * Framework migrations 1–52 were consolidated into nine. Each keeps the number of one version it
@@ -169,7 +172,7 @@ describe('consolidated framework migrations', () => {
     // Only what came after the consolidation runs; nothing consolidated re-creates a table.
     expect(await db.tableExists('_system_plugins')).toBe(false);
     const recorded = await db.find('_system_migrations', {});
-    expect(recorded.map((row: any) => Number(row.version)).filter((version: number) => version > 52)).toEqual([53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]);
+    expect(recorded.map((row: any) => Number(row.version)).filter((version: number) => version > 52)).toEqual([53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]);
   });
 
   it('refuses a database that stopped part-way, before running anything', async () => {

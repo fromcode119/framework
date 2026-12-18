@@ -877,6 +877,7 @@
     "noSchedules": "Nejsou registrovány žádné naplánované úlohy.",
     "nextScheduled": "Další naplánované",
     "sites": {
+      "noOwnHost": "pracovní prostor — bez vlastní adresy",
       "private": "soukromý — návštěvníci vidí zástupnou stránku",
       "unlisted": "neveřejný — dostupný, ale neindexovaný",
       "noTheme": "bez šablony — zobrazuje prázdný dokument"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "bez šablony",
     "never": "nikdy",
     "deleteShort": "Smazat",
+    "tabSites": "Weby",
+    "tabWorkspaces": "Pracovní prostory zákazníků",
+    "noWorkspacesYet": "Zatím žádné pracovní prostory zákazníků.",
+    "opensAt": "Bez vlastní adresy · otevírá se na {{host}}",
+    "noOwnHost": "Bez vlastní adresy",
     "kindWorkspace": "pracovní prostor",
     "kindSite": "web",
     "visibilityValue": {

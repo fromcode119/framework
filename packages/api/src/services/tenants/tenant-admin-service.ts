@@ -177,6 +177,12 @@ export class TenantAdminService extends TenantIdAdmin {
     }
     if (plugins !== undefined) this.assertPluginsInstalled(TenantAdminService.slugs(plugins));
 
+    // Checked against the tenant as this save leaves it, before anything is written: a site's sign-up
+    // workspaces, and a workspace itself, must each still have somewhere to be opened. Only a change
+    // of addresses, their roles or the sign-up setting can take that away.
+    if (signup || row.primaryHost !== undefined || row.hostAliases !== undefined || row.hostRoles !== undefined) {
+      await this.assertStillOpenable(current, row, signup);
+    }
     const tenant = await this.registry.update(id, row);
     if (plugins !== undefined) await this.applyPlugins(tenant.id, TenantAdminService.slugs(plugins));
     if (theme !== undefined) await this.applyTheme(tenant.id, CoercionUtils.toString(theme));
@@ -226,4 +232,12 @@ export class TenantAdminService extends TenantIdAdmin {
   }
 
   /** Writes `backups/tenants/tenant-<slug>-<ts>.tar.gz` and returns the catalog entry the Backups page shows. */
+
+  private async assertStillOpenable(current: TenantRecord, row: Record<string, unknown>, signup: TenantSignupWorkspace | null | undefined): Promise<void> {
+    const after = TenantRegistryService.identityAfter(current, row);
+    if (!current.isWorkspace) (signup ?? await TenantSignupWorkspace.read(this.db, current.id)).assertOpenableOn(after);
+    if (current.isWorkspace && !after.hosts.length && !(await TenantSummary.sellerConsoleOf(this.db, this.registry, current.id))) {
+      throw new Error('This workspace would have no address and no console to be opened in: only one sold by a site with a console for its customers may go without one.');
+    }
+  }
 }

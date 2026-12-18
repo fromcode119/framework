@@ -40,7 +40,13 @@ export class SelfServeWorkspaceService {
     if (!offer.enabled) return null;
     const taken = await this.takenNames();
     const slug = SelfServeWorkspaceService.freeLabel(SelfServeWorkspaceService.baseLabel(input.name, input.email), offer.domain, taken);
-    const host = `${slug}.${offer.domain}`;
+    // No domain: the workspace has no address of its own and is opened in the site's console for its customers.
+    const host = offer.domain ? `${slug}.${offer.domain}` : '';
+    // Where the person opens it: the site's one console for its customers when it has one. Known before
+    // anything is created, so a workspace that could be opened nowhere is never made.
+    const seller = await this.registry.get(input.siteId);
+    const opensAt = seller?.customerConsoleHosts()[0] || host;
+    if (!opensAt) throw new Error('This site gives sign-up workspaces no address and has no console for its customers to open them in.');
     const created = await this.tenants.create(
       { slug, primaryHost: host, kind: 'workspace', preset: offer.preset, adminEmail: input.email },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
@@ -49,15 +55,14 @@ export class SelfServeWorkspaceService {
     // Who sold it and to whom: what lets the selling site set this workspace's plan later. The owner is the
     // account the membership went to — the person's console account when the address has one.
     await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId).write(this.db, created.tenant.id);
-    // Where the person opens it: the site's one console for its customers when it has one.
-    const seller = await this.registry.get(input.siteId);
-    return { slug, host: seller?.customerConsoleHosts()[0] || host };
+    return { slug, host: opensAt };
   }
 
   /** The account the new workspace's membership went to — read from the membership itself, never guessed. */
   private async ownerOf(workspaceId: string, buyerId: string): Promise<string> {
     const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { tenant_id: workspaceId } }));
-    const members = (Array.isArray(rows) ? rows : []).map((row: any) => CoercionUtils.toString(row?.userId));
+    // A raw read: the platform's own rows come back with their column names, as `TenantMembership.from` reads them.
+    const members = (Array.isArray(rows) ? rows : []).map((row: any) => CoercionUtils.toString(row?.user_id)).filter(Boolean);
     return members.includes(buyerId) || members.length !== 1 ? buyerId : members[0];
   }
 
@@ -79,12 +84,12 @@ export class SelfServeWorkspaceService {
     return label || 'workspace';
   }
 
-  /** The first of `label`, `label-2`, `label-3`… that no tenant uses as a slug or a host. */
+  /** The first of `label`, `label-2`, `label-3`… that no tenant uses as a slug or, under a domain, as a host. */
   static freeLabel(label: string, domain: string, taken: { slugs: Set<string>; hosts: Set<string> }): string {
     for (let n = 1; n < 10_000; n++) {
       const candidate = n === 1 ? label : `${label}-${n}`;
       if (SelfServeWorkspaceService.RESERVED.has(candidate)) continue;
-      if (taken.slugs.has(candidate) || taken.hosts.has(`${candidate}.${domain}`)) continue;
+      if (taken.slugs.has(candidate) || (domain && taken.hosts.has(`${candidate}.${domain}`))) continue;
       return candidate;
     }
     throw new Error('No free workspace address was found for this name.');

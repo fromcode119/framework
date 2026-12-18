@@ -877,6 +877,7 @@
     "noSchedules": "Níl aon tascanna sceidealaithe cláraithe.",
     "nextScheduled": "An chéad cheann eile sceidealaithe",
     "sites": {
+      "noOwnHost": "spás oibre — gan seoladh dá chuid féin",
       "private": "príobháideach — feiceann cuairteoirí leathanach sealadach",
       "unlisted": "neamhliostaithe — inrochtana, gan innéacsú",
       "noTheme": "gan téama — freastalaíonn sé doiciméad folamh"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "gan téama",
     "never": "riamh",
     "deleteShort": "Scrios",
+    "tabSites": "Suíomhanna",
+    "tabWorkspaces": "Spásanna oibre custaiméirí",
+    "noWorkspacesYet": "Níl aon spás oibre custaiméara ann fós.",
+    "opensAt": "Gan seoladh dá chuid féin · osclaítear ar {{host}}",
+    "noOwnHost": "Gan seoladh dá chuid féin",
     "kindWorkspace": "spás oibre",
     "kindSite": "suíomh",
     "visibilityValue": {

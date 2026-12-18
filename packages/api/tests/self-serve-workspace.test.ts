@@ -1,4 +1,4 @@
-import { SystemConstants, TenantKindPreset } from '@fromcode119/core';
+import { SystemConstants, TenantIdentity, TenantKindPreset, TenantRegistryService, WorkspaceSale } from '@fromcode119/core';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
@@ -7,8 +7,8 @@ import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-wor
  * Sign-up that also creates the person their own workspace.
  *
  * Pinned here: what address a workspace gets from the words a person typed, that it never takes an
- * address another tenant answers on, and that the operator's setting is either fully on or fully off —
- * a preset with no domain would switch on a sign-up that creates nothing.
+ * address another tenant answers on, that a preset with no domain makes workspaces with no address of
+ * their own, and that such a setting is refused on a site with no console to open them in.
  */
 
 const PRESETS = [new TenantKindPreset('acme', 'Acme', '', ['acme-plugin'], 'acme')];
@@ -25,9 +25,23 @@ describe('TenantSignupWorkspace.parse', () => {
     expect(value.enabled).toBe(true);
   });
 
-  it('refuses half a setting', () => {
-    expect(() => TenantSignupWorkspace.parse({ preset: 'acme', domain: '' }, PRESETS)).toThrow(/domain/);
+  it('refuses a domain with no preset', () => {
     expect(() => TenantSignupWorkspace.parse({ preset: '', domain: 'example.com' }, PRESETS)).toThrow(/preset/);
+  });
+
+  it('turns a preset with no domain into workspaces with no address of their own', () => {
+    const value = TenantSignupWorkspace.parse({ preset: 'acme', domain: '' }, PRESETS);
+    expect(value.enabled).toBe(true);
+    expect(value.withoutOwnHost).toBe(true);
+    expect(TenantSignupWorkspace.parse({ preset: 'acme', domain: 'example.com' }, PRESETS).withoutOwnHost).toBe(false);
+  });
+
+  it('needs a console for customers on the site when the workspaces have no address', () => {
+    const site = (roles: Record<string, string>) => TenantIdentity.from({ slug: 'shop', primaryHost: 'shop.example.com', hostAliases: ['app.shop.example.com'], kind: 'site', hostRoles: roles });
+    const noDomain = TenantSignupWorkspace.parse({ preset: 'acme', domain: '' }, PRESETS);
+    expect(() => noDomain.assertOpenableOn(site({}))).toThrow(/console for its customers/);
+    expect(() => noDomain.assertOpenableOn(site({ 'app.shop.example.com': 'customer-console' }))).not.toThrow();
+    expect(() => TenantSignupWorkspace.parse({ preset: 'acme', domain: 'example.com' }, PRESETS).assertOpenableOn(site({}))).not.toThrow();
   });
 
   it('refuses a preset nothing installed declares, and a domain with a scheme', () => {
@@ -52,6 +66,40 @@ describe('TenantSignupWorkspace.parse', () => {
   });
 });
 
+describe('SelfServeWorkspaceService.provision', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  function service(domain: string, consoleHosts: string[]) {
+    vi.spyOn(TenantSignupWorkspace, 'read').mockResolvedValue(TenantSignupWorkspace.parse({ preset: 'acme', domain }, PRESETS));
+    vi.spyOn(TenantRegistryService.prototype, 'list').mockResolvedValue([]);
+    vi.spyOn(TenantRegistryService.prototype, 'get').mockResolvedValue({ customerConsoleHosts: () => consoleHosts } as any);
+    const sales: WorkspaceSale[] = [];
+    vi.spyOn(WorkspaceSale.prototype, 'write').mockImplementation(async function (this: WorkspaceSale) { sales.push(this); });
+    // The platform's own rows, read raw: column names, as the membership table stores them.
+    const db: any = { withPlatformAdmin: (fn: () => unknown) => fn(), find: async () => [{ tenant_id: 'acme', user_id: '41' }] };
+    const tenants: any = { create: vi.fn(async (input: any) => ({ tenant: { id: input.slug } })) };
+    return { workspaces: new SelfServeWorkspaceService(tenants, { db } as any), tenants, sales };
+  }
+
+  it('records the account that holds the new workspace as its owner', async () => {
+    const { workspaces, sales } = service('', ['app.shop.test']);
+    await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' });
+    expect(sales.map((sale) => [sale.sellerSiteId, sale.ownerUserId, sale.buyerUserId])).toEqual([['shop', '41', '7']]);
+  });
+
+  it('gives a workspace with no domain no address and opens it in the console for customers', async () => {
+    const { workspaces, tenants } = service('', ['app.shop.test']);
+    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme', host: 'app.shop.test' });
+    expect(tenants.create.mock.calls[0][0].primaryHost).toBe('');
+  });
+
+  it('creates nothing when the workspace could be opened nowhere', async () => {
+    const { workspaces, tenants } = service('', []);
+    await expect(workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' })).rejects.toThrow(/no console/);
+    expect(tenants.create).not.toHaveBeenCalled();
+  });
+});
+
 describe('SelfServeWorkspaceService labels', () => {
   const none = { slugs: new Set<string>(), hosts: new Set<string>() };
 
@@ -65,6 +113,11 @@ describe('SelfServeWorkspaceService labels', () => {
 
   it('never yields an empty label', () => {
     expect(SelfServeWorkspaceService.baseLabel('!!!', '@@@')).toBe('workspace');
+  });
+
+  it('with no domain, checks the label only against slugs', () => {
+    const taken = { slugs: new Set(['acme']), hosts: new Set(['acme-2.example.com']) };
+    expect(SelfServeWorkspaceService.freeLabel('acme', '', taken)).toBe('acme-2');
   });
 
   it('skips a label another tenant uses as a slug or a host, and reserved names', () => {

@@ -47,6 +47,8 @@ export class DashboardSitesPanel extends AdminComponent {
   /** What is WRONG, in the fewest words — or what is serving, when nothing is. */
   private statusText(site: Record<string, any>): string {
     const errors = Number(site.errors24h || 0);
+    // A workspace with no address of its own has no visitors and no holding page: it is opened in its seller's console.
+    if (site.kind === 'workspace' && !site.host) return AdminI18n.t('dashboard.sites.noOwnHost');
     if (site.visibility === 'private') return AdminI18n.t('dashboard.sites.private');
     if (site.visibility === 'unlisted') return AdminI18n.t('dashboard.sites.unlisted');
     if (errors > 0) return `${errors} ${errors === 1 ? 'error' : 'errors'} today`;

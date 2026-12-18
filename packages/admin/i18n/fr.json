@@ -877,6 +877,7 @@
     "noSchedules": "Aucune tâche planifiée enregistrée.",
     "nextScheduled": "Prochaines tâches planifiées",
     "sites": {
+      "noOwnHost": "espace de travail — sans adresse propre",
       "private": "privé — les visiteurs voient une page d'attente",
       "unlisted": "non répertorié — accessible, non indexé",
       "noTheme": "aucun thème — sert un document vide"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "aucun thème",
     "never": "jamais",
     "deleteShort": "Supprimer",
+    "tabSites": "Sites",
+    "tabWorkspaces": "Espaces clients",
+    "noWorkspacesYet": "Aucun espace de travail client pour l’instant.",
+    "opensAt": "Sans adresse propre · ouvert sur {{host}}",
+    "noOwnHost": "Sans adresse propre",
     "kindWorkspace": "espace de travail",
     "kindSite": "site",
     "visibilityValue": {

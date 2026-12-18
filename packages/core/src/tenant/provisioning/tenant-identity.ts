@@ -55,9 +55,19 @@ export class TenantIdentity {
     readonly consolePath: string,
   ) {}
 
-  /** Every host this tenant answers on, primary first, deduped. */
+  /** Every host this tenant answers on, primary first, deduped. A workspace with no address of its own has none. */
   get hosts(): string[] {
-    return [...new Set([this.primaryHost, ...this.hostAliases])];
+    return [...new Set([this.primaryHost, ...this.hostAliases].filter(Boolean))];
+  }
+
+  /**
+   * A site is reached at its hosts, so it must have one. A workspace need not: one sold by a site that
+   * has a console for all its customers is opened there, through the person's session, and an address
+   * of its own would only be a second, unused door. '' is that workspace: no address at all.
+   */
+  static primaryHostFor(kind: TenantKind, value: unknown): string {
+    if (kind.isWorkspace && !CoercionUtils.toKey(value)) return '';
+    return TenantIdentity.host(value, 'primary host');
   }
 
   /** A valid tenant id, or an error saying why not. The id is a path segment, so it is confined to `[A-Za-z0-9_-]`. */
@@ -75,16 +85,16 @@ export class TenantIdentity {
       throw new Error(`Tenant slug "${slug}" must be lowercase letters, digits and dashes, starting with a letter or digit.`);
     }
     const id = TenantIdentity.id(CoercionUtils.toString(input.id) || slug);
-    const primaryHost = TenantIdentity.host(input.primaryHost, 'primary host');
+    // The kind is REQUIRED: a site and a workspace route, log in and look different, so a tenant
+    // without one is not a tenant the platform can serve. (The migration stamps existing rows.)
+    const kind = TenantKind.parse(input.kind);
+    if (!kind) throw new Error(`Tenant kind "${CoercionUtils.toString(input.kind)}" must be "site" or "workspace".`);
+    const primaryHost = TenantIdentity.primaryHostFor(kind, input.primaryHost);
     const aliases = TenantIdentity.aliases(input.hostAliases).filter((alias) => alias !== primaryHost);
     const state = CoercionUtils.toString(input.state) || 'active';
     if (!(TenantIdentity.STATES as readonly string[]).includes(state)) {
       throw new Error(`Tenant state "${state}" is not one of: ${TenantIdentity.STATES.join(', ')}.`);
     }
-    // The kind is REQUIRED: a site and a workspace route, log in and look different, so a tenant
-    // without one is not a tenant the platform can serve. (The migration stamps existing rows.)
-    const kind = TenantKind.parse(input.kind);
-    if (!kind) throw new Error(`Tenant kind "${CoercionUtils.toString(input.kind)}" must be "site" or "workspace".`);
     // A site is PRIVATE unless it says otherwise. This is the one place the rule lives: a caller
     // that names no visibility gets the closed answer, so a site created by any path — the admin, an
     // import, a script — arrives shut and is opened deliberately. Unlike `kind` this is not required,
@@ -99,7 +109,7 @@ export class TenantIdentity {
     // `non-production` explicitly rather than relying on a default.
     const environment = TenantEnvironment.find(input.environment) ?? TenantEnvironment.PRODUCTION;
     const appearance = TenantIdentity.appearanceFor(kind, input.appearance);
-    const hostRoles = TenantIdentity.rolesFor([primaryHost, ...aliases], input.hostRoles);
+    const hostRoles = TenantIdentity.rolesFor([primaryHost, ...aliases].filter(Boolean), input.hostRoles);
     const hostPlugins = TenantIdentity.pluginsFor(hostRoles, input.hostPlugins);
     const consolePath = TenantIdentity.consolePathFor(input.consolePath);
     // A workspace's hosts already ARE its console; a path on them would name nothing.

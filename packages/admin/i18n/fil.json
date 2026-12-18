@@ -877,6 +877,7 @@
     "noSchedules": "Walang nakarehistrong naka-iskedyul na gawain.",
     "nextScheduled": "Susunod na naka-iskedyul",
     "sites": {
+      "noOwnHost": "workspace — walang sariling address",
       "private": "pribado — holding page ang nakikita ng mga bisita",
       "unlisted": "unlisted — naaabot, pero hindi naka-index",
       "noTheme": "walang theme — blangkong dokumento ang inihahain"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "walang theme",
     "never": "hindi pa kailanman",
     "deleteShort": "Burahin",
+    "tabSites": "Mga Site",
+    "tabWorkspaces": "Mga workspace ng customer",
+    "noWorkspacesYet": "Wala pang workspace ng customer.",
+    "opensAt": "Walang sariling address · binubuksan sa {{host}}",
+    "noOwnHost": "Walang sariling address",
     "kindWorkspace": "workspace",
     "kindSite": "site",
     "visibilityValue": {

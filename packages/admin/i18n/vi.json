@@ -877,6 +877,7 @@
     "noSchedules": "Chưa có tác vụ theo lịch nào được đăng ký.",
     "nextScheduled": "Lịch tiếp theo",
     "sites": {
+      "noOwnHost": "không gian làm việc — không có địa chỉ riêng",
       "private": "riêng tư — khách truy cập thấy trang tạm",
       "unlisted": "không công khai — truy cập được, không được lập chỉ mục",
       "noTheme": "không có giao diện — trả về tài liệu trống"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "không có giao diện",
     "never": "chưa bao giờ",
     "deleteShort": "Xóa",
+    "tabSites": "Trang web",
+    "tabWorkspaces": "Không gian của khách hàng",
+    "noWorkspacesYet": "Chưa có không gian làm việc nào của khách hàng.",
+    "opensAt": "Không có địa chỉ riêng · mở tại {{host}}",
+    "noOwnHost": "Không có địa chỉ riêng",
     "kindWorkspace": "không gian làm việc",
     "kindSite": "trang",
     "visibilityValue": {

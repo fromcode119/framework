@@ -877,6 +877,7 @@
     "noSchedules": "Tiada tugas berjadual didaftarkan.",
     "nextScheduled": "Jadual seterusnya",
     "sites": {
+      "noOwnHost": "ruang kerja — tiada alamat sendiri",
       "private": "peribadi — pelawat melihat halaman sementara",
       "unlisted": "tidak tersenarai — boleh dicapai, tidak diindeks",
       "noTheme": "tiada tema — menyajikan dokumen kosong"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "tiada tema",
     "never": "tidak pernah",
     "deleteShort": "Padam",
+    "tabSites": "Tapak",
+    "tabWorkspaces": "Ruang kerja pelanggan",
+    "noWorkspacesYet": "Belum ada ruang kerja pelanggan.",
+    "opensAt": "Tiada alamat sendiri · dibuka di {{host}}",
+    "noOwnHost": "Tiada alamat sendiri",
     "kindWorkspace": "ruang kerja",
     "kindSite": "tapak",
     "visibilityValue": {

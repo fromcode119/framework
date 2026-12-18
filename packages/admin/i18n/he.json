@@ -877,6 +877,7 @@
     "noSchedules": "לא נרשמו משימות מתוזמנות.",
     "nextScheduled": "התזמון הבא",
     "sites": {
+      "noOwnHost": "סביבת עבודה — ללא כתובת משלה",
       "private": "פרטי — מבקרים רואים דף המתנה",
       "unlisted": "לא רשום — נגיש, אך לא מאונדקס",
       "noTheme": "אין ערכת עיצוב — מוגש מסמך ריק"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "ללא ערכת עיצוב",
     "never": "אף פעם",
     "deleteShort": "מחיקה",
+    "tabSites": "אתרים",
+    "tabWorkspaces": "סביבות עבודה של לקוחות",
+    "noWorkspacesYet": "אין עדיין סביבות עבודה של לקוחות.",
+    "opensAt": "ללא כתובת משלה · נפתחת ב-{{host}}",
+    "noOwnHost": "ללא כתובת משלה",
     "kindWorkspace": "סביבת עבודה",
     "kindSite": "אתר",
     "visibilityValue": {

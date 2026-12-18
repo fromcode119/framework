@@ -199,7 +199,7 @@ export class SiteDetailPageClient extends AdminComponent {
           theme={this.theme}
           icon={<FrameworkIcons.Globe size={18} strokeWidth={2} />}
           title={site ? site.slug : AdminI18n.t('sites.site')}
-          subtitle={site ? site.primaryHost : ''}
+          subtitle={site ? site.addressLabel : ''}
           backHref={AdminConstants.ROUTES.SITES.ROOT}
           actions={site ? (
             <SiteActionBar

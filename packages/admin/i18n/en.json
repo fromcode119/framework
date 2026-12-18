@@ -877,6 +877,7 @@
     "noSchedules": "No scheduled tasks registered.",
     "nextScheduled": "Next scheduled",
     "sites": {
+      "noOwnHost": "workspace — no address of its own",
       "private": "private — visitors see a holding page",
       "unlisted": "unlisted — reachable, not indexed",
       "noTheme": "no theme — serves an empty document"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "no theme",
     "never": "never",
     "deleteShort": "Delete",
+    "tabSites": "Sites",
+    "tabWorkspaces": "Customer workspaces",
+    "noWorkspacesYet": "No customer workspaces yet. A site whose sign-up creates workspaces adds one here for every person who signs up.",
+    "opensAt": "No address of its own · opened at {{host}}",
+    "noOwnHost": "No address of its own",
     "kindWorkspace": "workspace",
     "kindSite": "site",
     "visibilityValue": {
@@ -4329,9 +4335,9 @@
       "explained": "Its database, chosen in setup, keeps a single site, so sites cannot be added here. To run several, set up an installation on PostgreSQL and import this site’s archive there."
     },
     "signupWorkspace": "Sign-up",
-    "signupWorkspaceText": "Everyone who signs up on this site also gets their own workspace from this preset, at <name>.<domain>, and becomes its administrator. Leave both empty and sign-up creates an account only. The console for this site's customers always wears this preset's look, whatever the site's own console wears.",
+    "signupWorkspaceText": "Everyone who signs up on this site also gets their own workspace from this preset and becomes its administrator. With a domain, the workspace is also at <name>.<domain>; leave the domain empty and it has no address of its own and is opened only in this site's console for its customers (a host with that role is then required). Leave the preset empty and sign-up creates an account only. The console for this site's customers always wears this preset's look, whatever the site's own console wears.",
     "signupWorkspaceNone": "No workspace — sign-up creates an account only",
-    "signupWorkspaceDomain": "Domain for the workspaces, e.g. example.com",
+    "signupWorkspaceDomain": "Domain for the workspaces (optional), e.g. example.com",
     "siteId": "Site ID",
     "siteIdExplained": "This site's id is <strong>{{id}}</strong>. Every row and every folder of the site is filed under it. Changing it moves all of them at once; an export is written to Backups → Sites first, and everyone signed in to this site signs in again.",
     "changeId": "Change ID…",

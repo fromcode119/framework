@@ -877,6 +877,7 @@
     "noSchedules": "L-ebda kompitu skedat irreġistrat.",
     "nextScheduled": "Li jmiss skedat",
     "sites": {
+      "noOwnHost": "spazju tax-xogħol — mingħajr indirizz tiegħu",
       "private": "privat — il-viżitaturi jaraw paġna temporanja",
       "unlisted": "mhux elenkat — aċċessibbli, mhux indiċjat",
       "noTheme": "l-ebda tema — jaqdi dokument vojt"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "l-ebda tema",
     "never": "qatt",
     "deleteShort": "Ħassar",
+    "tabSites": "Siti",
+    "tabWorkspaces": "Spazji tax-xogħol tal-klijenti",
+    "noWorkspacesYet": "Għad m’hemmx spazji tax-xogħol tal-klijenti.",
+    "opensAt": "Mingħajr indirizz tiegħu · jinfetaħ fuq {{host}}",
+    "noOwnHost": "Mingħajr indirizz tiegħu",
     "kindWorkspace": "spazju tax-xogħol",
     "kindSite": "sit",
     "visibilityValue": {

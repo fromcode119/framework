@@ -877,6 +877,7 @@
     "noSchedules": "Brak zarejestrowanych zaplanowanych zadań.",
     "nextScheduled": "Najbliższe zaplanowane",
     "sites": {
+      "noOwnHost": "obszar roboczy — bez własnego adresu",
       "private": "prywatna — odwiedzający widzą stronę zastępczą",
       "unlisted": "niepubliczna — dostępna, ale nieindeksowana",
       "noTheme": "brak motywu — zwraca pusty dokument"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "brak motywu",
     "never": "nigdy",
     "deleteShort": "Usuń",
+    "tabSites": "Witryny",
+    "tabWorkspaces": "Obszary robocze klientów",
+    "noWorkspacesYet": "Brak obszarów roboczych klientów.",
+    "opensAt": "Bez własnego adresu · otwierany pod {{host}}",
+    "noOwnHost": "Bez własnego adresu",
     "kindWorkspace": "obszar roboczy",
     "kindSite": "witryna",
     "visibilityValue": {

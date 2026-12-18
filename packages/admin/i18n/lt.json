@@ -877,6 +877,7 @@
     "noSchedules": "Suplanuotų užduočių neužregistruota.",
     "nextScheduled": "Kitos suplanuotos",
     "sites": {
+      "noOwnHost": "darbo sritis — be savo adreso",
       "private": "privati — lankytojai mato laikiną puslapį",
       "unlisted": "neįtraukta į sąrašus — pasiekiama, bet neindeksuojama",
       "noTheme": "nėra temos — pateikiamas tuščias dokumentas"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "be temos",
     "never": "niekada",
     "deleteShort": "Ištrinti",
+    "tabSites": "Svetainės",
+    "tabWorkspaces": "Klientų darbo sritys",
+    "noWorkspacesYet": "Klientų darbo sričių dar nėra.",
+    "opensAt": "Be savo adreso · atidaroma adresu {{host}}",
+    "noOwnHost": "Be savo adreso",
     "kindWorkspace": "darbo sritis",
     "kindSite": "svetainė",
     "visibilityValue": {

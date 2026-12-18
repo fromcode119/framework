@@ -877,6 +877,7 @@
     "noSchedules": "Ajastatud ülesandeid pole registreeritud.",
     "nextScheduled": "Järgmine ajastatud",
     "sites": {
+      "noOwnHost": "tööruum — oma aadressita",
       "private": "privaatne — külastajad näevad ootelehte",
       "unlisted": "loendist väljas — ligipääsetav, kuid indekseerimata",
       "noTheme": "teema puudub — kuvatakse tühi dokument"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "teema puudub",
     "never": "mitte kunagi",
     "deleteShort": "Kustuta",
+    "tabSites": "Saidid",
+    "tabWorkspaces": "Klientide tööruumid",
+    "noWorkspacesYet": "Klientide tööruume veel pole.",
+    "opensAt": "Oma aadressita · avaneb aadressil {{host}}",
+    "noOwnHost": "Oma aadressita",
     "kindWorkspace": "tööruum",
     "kindSite": "sait",
     "visibilityValue": {

@@ -877,6 +877,7 @@
     "noSchedules": "登録されたスケジュールタスクはありません。",
     "nextScheduled": "次回の予定",
     "sites": {
+      "noOwnHost": "ワークスペース — 独自のアドレスなし",
       "private": "非公開 — 訪問者には待機ページが表示されます",
       "unlisted": "限定公開 — アクセス可能、インデックスされません",
       "noTheme": "テーマなし — 空のドキュメントを配信します"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "テーマなし",
     "never": "なし",
     "deleteShort": "削除",
+    "tabSites": "サイト",
+    "tabWorkspaces": "顧客のワークスペース",
+    "noWorkspacesYet": "顧客のワークスペースはまだありません。",
+    "opensAt": "独自のアドレスなし · {{host}} で開きます",
+    "noOwnHost": "独自のアドレスなし",
     "kindWorkspace": "ワークスペース",
     "kindSite": "サイト",
     "visibilityValue": {
