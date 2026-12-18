@@ -6,10 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.843] - 2026-12-18
+
+### Fixed
+
+- **tenants**: one sign-in for a site's customers' console ([#2113](https://github.com/fromcode119/framework/pull/2113))
+
 ## [0.2.842] - 2026-12-18
 
 ### Fixed
 
+- **core**: publish scheduled content once per site ([#2111](https://github.com/fromcode119/framework/pull/2111))
 - **tenants**: find a workspace with no address by id; end an erased site's sessions; faster console start ([#2110](https://github.com/fromcode119/framework/pull/2110))
 
 ## [0.2.841] - 2026-12-18
