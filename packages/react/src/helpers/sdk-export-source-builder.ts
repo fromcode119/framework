@@ -50,6 +50,9 @@ export class SdkExportSourceBuilder {
     'RuntimeLocationUtils',
     'RenderLocationUtils',
     'PagePrefetch',
+    // The marker a server-rendered loading state carries to boot the storefront at once. It was added to
+    // the bridge alone, so a bundle importing it failed to load with "does not provide an export named …".
+    'RuntimeBootHintConstants',
     'PublicListing',
     'PublicListingSurface',
     'PublicAssetUrlUtils',
