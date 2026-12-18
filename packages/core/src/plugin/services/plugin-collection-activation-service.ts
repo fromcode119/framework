@@ -60,6 +60,10 @@ export class PluginCollectionActivationService {
       } catch (err: any) {
         this.logger.error(`Failed to run seeds for plugin "${slug}": ${err.message}`);
       }
+    } else {
+      // Said out loud: a packed plugin once shipped without its seed, and every new site went without
+      // the plugin's starting data while nothing anywhere mentioned it.
+      this.logger.warn(`Plugin "${slug}" declares seeds "${plugin.manifest.seeds}", but the package has no such file. Nothing was seeded.`);
     }
   }
 
