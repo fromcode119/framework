@@ -102,10 +102,7 @@ export class QueryHelper {
       if (relationshipMatches) {
         for (const [fieldName, ids] of Object.entries(relationshipMatches)) {
           if (!Array.isArray(ids) || ids.length === 0) continue;
-          const physicalColumn = Sql.identifier(NamingStrategy.toSnakeCase(fieldName));
-          const spellings = RelationshipIdSpellings.of(ids);
-          const list = Sql.join(spellings.map((value) => Sql.query`${value}`), Sql.query`, `);
-          searchClauses.push(Sql.query`CAST(${physicalColumn} AS TEXT) IN (${list})`);
+          searchClauses.push(QueryHelper.relationshipIn(Sql.identifier(NamingStrategy.toSnakeCase(fieldName)), ids));
         }
       }
       if (searchClauses.length > 0) {
@@ -114,9 +111,16 @@ export class QueryHelper {
     }
 
     // Handle Filters
+    const relationships = new Set(collection.fields
+      .filter((field) => FieldType.resolve(field.type).value === 'relationship')
+      .map((field) => field.name));
     Object.entries(filters).forEach(([key, value]) => {
       const column = table[key];
-      if (column) {
+      if (column && relationships.has(key)) {
+         // `?authorId=3` on a relationship: the jsonb column holds 3 or "3", never the text '3' an
+         // equality compares it with, so a plain `eq` matched no row at all.
+         whereChunks.push(QueryHelper.relationshipIn(column, [value]));
+      } else if (column) {
          whereChunks.push(db.eq(column, value));
       } else if (key === 'created_at' && table['createdAt']) {
          whereChunks.push(db.eq(table['createdAt'], value));
@@ -126,6 +130,15 @@ export class QueryHelper {
     });
 
     return whereChunks.length > 0 ? db.and(...whereChunks) : undefined;
+  }
+
+  /**
+   * A jsonb relationship column holding one of these ids. Never cast to a number: Postgres refuses
+   * `CAST(jsonb AS REAL)` on a string id. Compared as text against every spelling the id can have.
+   */
+  private static relationshipIn(column: any, ids: unknown[]) {
+    const list = Sql.join(RelationshipIdSpellings.of(ids).map((value) => Sql.query`${value}`), Sql.query`, `);
+    return Sql.query`CAST(${column} AS TEXT) IN (${list})`;
   }
 
   /** Text, number and select fields always; a `json` field only when it says `admin.searchable`. */
