@@ -67,13 +67,21 @@ describe('workspaceConsole', () => {
     // The workspace's member: the console account with the site account's address when there is one.
     const owner = String(accounts.find((a) => a.account_scope === 'console')?.id ?? '9');
     let issue: any;
-    return { c, json, issued: () => issue.mock.calls[0]?.[0], run: async () => {
+    const mock = () => {
       vi.spyOn(TenantResolverService.prototype, 'resolveById').mockImplementation(async (id: string) => (id === 'site-1' ? site(consoleHost) : { primaryHost: 'ws.example.test', customerConsoleHosts: () => [] }) as any);
       vi.spyOn(WorkspacePlanGrants.prototype, 'soldTo').mockImplementation(async (_site: string, person: string) => (soldWorkspace && person === owner ? [soldWorkspace] : []));
       issue = vi.spyOn(WorkspaceConsoleHandoff.prototype, 'issue').mockResolvedValue('k');
       vi.spyOn(RequestContextUtils, 'getTenantId').mockReturnValue('site-1' as any);
+    };
+    return { c, json, issued: () => issue.mock.calls[0]?.[0], run: async () => {
+      mock();
       await c.workspaceConsole({ user: { id: '9' } }, { setHeader: () => undefined, json, status: () => ({ json }) });
       return json.mock.calls[0][0];
+    }, open: async (user: any = { id: '9' }) => {
+      mock();
+      const redirect = vi.fn();
+      await c.openWorkspaceConsole({ user }, { setHeader: () => undefined, redirect });
+      return redirect.mock.calls[0];
     } };
   }
   afterEach(() => vi.restoreAllMocks());
@@ -106,6 +114,29 @@ describe('workspaceConsole', () => {
     // Asked to sign in again, which proves the address, instead of being left at the console's sign-in.
     expect(result.prove).toBe(true);
     expect(run.issued()).toBeUndefined();
+  });
+
+  it('goes straight into the console when the site link is followed', async () => {
+    const [status, to] = await answer('app.example.test', 'ws-1').open();
+    expect(status).toBe(302);
+    expect(to).toMatch(/^https:\/\/app\.example\.test\/.*workspace-console\/enter\?token=k$/);
+    // No workspace to open: the console's own address.
+    expect(await answer('app.example.test', '').open()).toEqual([302, 'https://app.example.test/']);
+    // A site with no customers' console opens the sold workspace on its own host.
+    expect((await answer('', 'ws-1').open())[1]).toMatch(/^https:\/\/ws\.example\.test\//);
+  });
+
+  it('leaves to the account page whatever it still decides: a guest, an address to prove, no console at all', async () => {
+    expect(await answer('app.example.test', 'ws-1').open(null)).toEqual([302, '/account']);
+    expect(await answer('app.example.test', 'ws-1').open({ id: '9', isApiKey: true })).toEqual([302, '/account']);
+    const accounts = [
+      { id: 9, email: 'p@x.test', accountScope: 'site:site-1', account_scope: 'site:site-1' },
+      { id: 2, email: 'p@x.test', accountScope: 'console', account_scope: 'console' },
+    ];
+    const unproved = answer('app.example.test', 'ws-1', accounts, false);
+    expect(await unproved.open()).toEqual([302, '/account']);
+    expect(unproved.issued()).toBeUndefined();
+    expect(await answer('', '').open()).toEqual([302, '/account']);
   });
 
   it('names no console on a site without one', async () => {

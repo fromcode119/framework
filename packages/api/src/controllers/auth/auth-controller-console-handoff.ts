@@ -29,11 +29,30 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
 
   async workspaceConsole(req: Request, res: Response) {
     res.setHeader('Cache-Control', 'no-store');
-    const site = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
-    const userId = CoercionUtils.toString((req as any).user?.id).trim();
     // Only a person signed in in the browser: an API key must not turn into a console session.
     if ((req as any).user?.isApiKey) return res.status(403).json({ error: 'Forbidden' });
-    if (!site || !userId) return res.json({ url: '', console: '' });
+    return res.json(await this.consoleAnswer(req));
+  }
+
+  /**
+   * `GET /auth/workspace-console/open`: the same answer, followed as a navigation. A link on the selling site
+   * lands straight in the console, with no account page painted on the way and no page left in the history
+   * that would send Back forward again. Whatever the account page still decides (a guest, an address to
+   * prove, an account with no console) is sent to that page.
+   */
+  async openWorkspaceConsole(req: Request, res: Response) {
+    res.setHeader('Cache-Control', 'no-store');
+    const account = AccountRouteUtils.base();
+    if ((req as any).user?.isApiKey) return res.redirect(302, account);
+    const answer = await this.consoleAnswer(req);
+    return res.redirect(302, (!answer.prove && (answer.url || answer.console)) || account);
+  }
+
+  /** Where the signed-in person's console is: a one-time entry into their workspace, the console's address, or neither. */
+  private async consoleAnswer(req: Request): Promise<{ url: string; console: string; prove?: boolean }> {
+    const site = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
+    const userId = CoercionUtils.toString((req as any).user?.id).trim();
+    if (!site || !userId) return { url: '', console: '' };
     // A site with a customers' console keeps its whole account there: `console` is that address, so the
     // site's own account pages can send everyone to it, with a workspace to open or without.
     const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
@@ -49,15 +68,15 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     // The person's workspace is held by the console account with this address, which this sign-in may not
     // open until the address is proved: the site asks for its sign-in again (a provider or the emailed
     // link proves it) instead of leaving the person at a console sign-in they have no password for.
-    if (!workspaceId) return res.json({ url: '', console: consoleAddress, prove: person === userId && (await this.heldByConsoleAccount(site, userId)) });
+    if (!workspaceId) return { url: '', console: consoleAddress, prove: person === userId && (await this.heldByConsoleAccount(site, userId)) };
     // The site's customers' console when it has one (one address for all its customers), else the
     // workspace's own host.
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
     const host = consoleHost || CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
-    if (!host) return res.json({ url: '', console: consoleAddress });
+    if (!host) return { url: '', console: consoleAddress };
     const token = await new WorkspaceConsoleHandoff(this.db).issue(person, workspaceId, site);
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
-    return res.json({ url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}`, console: consoleAddress });
+    return { url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}`, console: consoleAddress };
   }
 
   /**

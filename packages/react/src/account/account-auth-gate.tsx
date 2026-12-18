@@ -106,7 +106,9 @@ export class AccountAuthGate extends PluginComponent {
       ? (answer.url ? `${answer.url}${section ? `&section=${encodeURIComponent(section)}` : ''}` : answer.console)
       : (AccountAuthGate.isFrontPage(window.location.pathname) ? answer.url : '');
     if (!target || !this.mounted) return false;
-    window.location.assign(target);
+    // Replaced, not pushed: this page only passes the person on, and kept in the history it would be where
+    // Back lands — a page that has already decided, showing its placeholder for good.
+    window.location.replace(target);
     return true;
   }
 

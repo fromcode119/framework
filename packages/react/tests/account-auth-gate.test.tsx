@@ -62,7 +62,7 @@ describe('AccountAuthGate across the runtime remount', () => {
     const url = 'https://mine.example.test/api/v1/auth/workspace-console/enter?token=k';
     const api = { get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url })) };
     render(inRuntime(api));
-    await waitFor(() => expect(assign).toHaveBeenCalledWith(url));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(url));
     expect(screen.queryByText('Orders')).toBeNull();
   });
 
@@ -71,12 +71,12 @@ describe('AccountAuthGate across the runtime remount', () => {
     vi.stubGlobal('location', { ...window.location, pathname: '/account', search: '', replace, assign });
     render(inRuntime({ get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url: '' })) }));
     await screen.findByText('Orders');
-    expect(assign).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
     vi.stubGlobal('location', { ...window.location, pathname: '/account/subscription', search: '', replace, assign });
     const api = { get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url: 'https://x.test/enter' })) };
     render(inRuntime(api));
     await screen.findByText('Orders');
-    expect(assign).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
   });
 
   it('has no account pages on a site whose account lives in its customers\' console', async () => {
@@ -85,12 +85,12 @@ describe('AccountAuthGate across the runtime remount', () => {
     vi.stubGlobal('location', { ...window.location, pathname: '/account/subscription', search: '', replace, assign });
     const url = 'https://app.example.test/api/v1/auth/workspace-console/enter?token=k';
     const { unmount } = render(inRuntime({ get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url, console })) }));
-    await waitFor(() => expect(assign).toHaveBeenCalledWith(`${url}&section=subscription`));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(`${url}&section=subscription`));
     expect(screen.queryByText('Orders')).toBeNull();
     unmount();
     // No workspace to open (an operator, say): the console's own address, never the account here.
     render(inRuntime({ get: vi.fn(async () => ({ person: { id: 7 } })), post: vi.fn(async () => ({ url: '', console })) }));
-    await waitFor(() => expect(assign).toHaveBeenCalledWith(console));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(console));
     expect(screen.queryByText('Orders')).toBeNull();
   });
 
