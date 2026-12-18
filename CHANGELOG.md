@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.838] - 2026-12-18
+
+### Fixed
+
+- **sdk**: the browser SDK exports RuntimeBootHintConstants ([#2102](https://github.com/fromcode119/framework/pull/2102))
+
 ## [0.2.837] - 2026-12-17
 
 ### Fixed
