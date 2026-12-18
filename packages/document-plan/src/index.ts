@@ -97,6 +97,8 @@ export { PageDocPrefetcher } from './plan/theme/page-doc-prefetcher';
 export { PluginPagePrefetcher } from './plan/theme/plugin-page-prefetcher';
 export { ThemeCssUrlRewriter } from './plan/theme/theme-css-url-rewriter';
 export { ThemeDataPrefetcher } from './plan/theme/theme-data-prefetcher';
+export { ThemeFilePrefetcher } from './plan/theme/theme-file-prefetcher';
+export { ThemePrefetchFileEntry } from './plan/theme/theme-prefetch-file-entry';
 export { ThemePrefetchApiEntry } from './plan/theme/theme-prefetch-api-entry';
 export { ThemePrefetchFromPageConfig } from './plan/theme/theme-prefetch-from-page-config';
 export { ThemePrefetchRequestCache } from './plan/theme/theme-prefetch-request-cache';
