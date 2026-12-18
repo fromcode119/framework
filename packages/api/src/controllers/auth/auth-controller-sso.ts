@@ -4,6 +4,7 @@ import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason
 import { Request, Response } from 'express';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { NetworkAddressUtils, SystemConstants, AccountDirectory, AccountScope } from '@fromcode119/core';
+import { SignInSite } from '@api/services/request/sign-in-site';
 import { randomBytes } from 'crypto';
 import { AuthControllerRegistration } from '@api/controllers/auth/auth-controller-registration';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
@@ -111,12 +112,10 @@ export class AuthControllerSso extends AuthControllerRegistration {
       const targetEmail = this.normalizeEmail(user.email);
       if (!targetEmail) return res.status(400).json({ error: 'User has no email address' });
 
-      const issued = await this.issuePasswordResetToken(user.id, targetEmail);
-      const resetUrl = await this.buildPasswordResetUrl(req, issued.token, 'frontend');
-      const emailSent = await this.sendPasswordResetEmail({
-        to: targetEmail,
-        resetUrl,
-        firstName: this.readUserFirstName(user)
+      const emailSent = await SignInSite.run(req, this.db, async () => {
+        const issued = await this.issuePasswordResetToken(user.id, targetEmail);
+        const resetUrl = await this.buildPasswordResetUrl(req, issued.token, 'frontend');
+        return this.sendPasswordResetEmail({ to: targetEmail, resetUrl, firstName: this.readUserFirstName(user) });
       });
 
       await this.manager.writeLog(
