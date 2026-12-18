@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.845] - 2026-12-18
+
+### Added
+
+- **integrations**: a sold workspace uses its seller's AI ([#2119](https://github.com/fromcode119/framework/pull/2119))
+
+### Fixed
+
+- **extension-builder**: a packed plugin keeps its seed ([#2121](https://github.com/fromcode119/framework/pull/2121))
+- **arch-guard**: let a script for a sandboxed frame give that frame storage ([#2118](https://github.com/fromcode119/framework/pull/2118))
+
 ## [0.2.844] - 2026-12-18
 
 ### Fixed
