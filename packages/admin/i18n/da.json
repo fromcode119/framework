@@ -877,6 +877,7 @@
     "noSchedules": "Der er ingen planlagte opgaver registreret.",
     "nextScheduled": "Næste planlagte",
     "sites": {
+      "noOwnHost": "arbejdsområde — ingen egen adresse",
       "private": "privat — besøgende ser en midlertidig side",
       "unlisted": "ikke listet — tilgængeligt, men ikke indekseret",
       "noTheme": "intet tema — leverer et tomt dokument"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "intet tema",
     "never": "aldrig",
     "deleteShort": "Slet",
+    "tabSites": "Websteder",
+    "tabWorkspaces": "Kundernes arbejdsområder",
+    "noWorkspacesYet": "Ingen kunders arbejdsområder endnu.",
+    "opensAt": "Ingen egen adresse · åbnes på {{host}}",
+    "noOwnHost": "Ingen egen adresse",
     "kindWorkspace": "arbejdsområde",
     "kindSite": "site",
     "visibilityValue": {

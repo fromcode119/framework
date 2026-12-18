@@ -877,6 +877,7 @@
     "noSchedules": "尚未註冊任何排程工作。",
     "nextScheduled": "下次排程",
     "sites": {
+      "noOwnHost": "工作區 — 沒有自己的位址",
       "private": "私人 — 訪客會看到暫停頁面",
       "unlisted": "不公開列出 — 可存取,但不會被索引",
       "noTheme": "無佈景主題 — 提供空白文件"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "無佈景主題",
     "never": "從未",
     "deleteShort": "刪除",
+    "tabSites": "網站",
+    "tabWorkspaces": "客戶工作區",
+    "noWorkspacesYet": "尚無客戶工作區。",
+    "opensAt": "沒有自己的位址 · 在 {{host}} 開啟",
+    "noOwnHost": "沒有自己的位址",
     "kindWorkspace": "工作區",
     "kindSite": "網站",
     "visibilityValue": {

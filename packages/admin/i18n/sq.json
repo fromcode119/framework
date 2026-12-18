@@ -877,6 +877,7 @@
     "noSchedules": "Nuk ka detyra të planifikuara të regjistruara.",
     "nextScheduled": "Të planifikuarat në vijim",
     "sites": {
+      "noOwnHost": "hapësirë pune — pa adresë të vetën",
       "private": "privat — vizitorët shohin një faqe pritjeje",
       "unlisted": "i palistuar — i arritshëm, por i paindeksuar",
       "noTheme": "pa temë — shërben një dokument bosh"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "pa temë",
     "never": "asnjëherë",
     "deleteShort": "Fshi",
+    "tabSites": "Sajtet",
+    "tabWorkspaces": "Hapësirat e klientëve",
+    "noWorkspacesYet": "Ende nuk ka hapësira pune të klientëve.",
+    "opensAt": "Pa adresë të vetën · hapet në {{host}}",
+    "noOwnHost": "Pa adresë të vetën",
     "kindWorkspace": "hapësirë pune",
     "kindSite": "sajt",
     "visibilityValue": {

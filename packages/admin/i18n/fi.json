@@ -877,6 +877,7 @@
     "noSchedules": "Ajastettuja tehtäviä ei ole rekisteröity.",
     "nextScheduled": "Seuraavat ajastetut",
     "sites": {
+      "noOwnHost": "työtila — ei omaa osoitetta",
       "private": "yksityinen – vierailijat näkevät odotussivun",
       "unlisted": "listaamaton – saavutettavissa, ei indeksoida",
       "noTheme": "ei teemaa – palauttaa tyhjän dokumentin"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "ei teemaa",
     "never": "ei koskaan",
     "deleteShort": "Poista",
+    "tabSites": "Sivustot",
+    "tabWorkspaces": "Asiakkaiden työtilat",
+    "noWorkspacesYet": "Ei vielä asiakkaiden työtiloja.",
+    "opensAt": "Ei omaa osoitetta · avautuu osoitteessa {{host}}",
+    "noOwnHost": "Ei omaa osoitetta",
     "kindWorkspace": "työtila",
     "kindSite": "sivusto",
     "visibilityValue": {

@@ -877,6 +877,7 @@
     "noSchedules": "Inga schemalagda uppgifter har registrerats.",
     "nextScheduled": "Nästa schemalagda",
     "sites": {
+      "noOwnHost": "arbetsyta — ingen egen adress",
       "private": "privat – besökare ser en väntesida",
       "unlisted": "olistad – nåbar men indexeras inte",
       "noTheme": "inget tema – visar ett tomt dokument"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "inget tema",
     "never": "aldrig",
     "deleteShort": "Ta bort",
+    "tabSites": "Webbplatser",
+    "tabWorkspaces": "Kunders arbetsytor",
+    "noWorkspacesYet": "Inga kunders arbetsytor ännu.",
+    "opensAt": "Ingen egen adress · öppnas på {{host}}",
+    "noOwnHost": "Ingen egen adress",
     "kindWorkspace": "arbetsyta",
     "kindSite": "webbplats",
     "visibilityValue": {

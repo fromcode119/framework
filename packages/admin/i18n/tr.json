@@ -877,6 +877,7 @@
     "noSchedules": "Kayıtlı zamanlanmış görev yok.",
     "nextScheduled": "Sıradaki zamanlanmış",
     "sites": {
+      "noOwnHost": "çalışma alanı — kendi adresi yok",
       "private": "özel — ziyaretçiler bekleme sayfası görür",
       "unlisted": "listelenmemiş — erişilebilir, dizine eklenmez",
       "noTheme": "tema yok — boş bir belge sunar"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "tema yok",
     "never": "hiçbir zaman",
     "deleteShort": "Sil",
+    "tabSites": "Siteler",
+    "tabWorkspaces": "Müşteri çalışma alanları",
+    "noWorkspacesYet": "Henüz müşteri çalışma alanı yok.",
+    "opensAt": "Kendi adresi yok · {{host}} üzerinde açılır",
+    "noOwnHost": "Kendi adresi yok",
     "kindWorkspace": "çalışma alanı",
     "kindSite": "site",
     "visibilityValue": {

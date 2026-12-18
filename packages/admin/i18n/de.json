@@ -877,6 +877,7 @@
     "noSchedules": "Keine geplanten Aufgaben registriert.",
     "nextScheduled": "Als Nächstes geplant",
     "sites": {
+      "noOwnHost": "Workspace — keine eigene Adresse",
       "private": "privat – Besucher sehen eine Platzhalterseite",
       "unlisted": "nicht gelistet – erreichbar, aber nicht indexiert",
       "noTheme": "kein Theme – liefert ein leeres Dokument aus"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "kein Theme",
     "never": "nie",
     "deleteShort": "Löschen",
+    "tabSites": "Websites",
+    "tabWorkspaces": "Kunden-Workspaces",
+    "noWorkspacesYet": "Noch keine Kunden-Workspaces.",
+    "opensAt": "Keine eigene Adresse · geöffnet auf {{host}}",
+    "noOwnHost": "Keine eigene Adresse",
     "kindWorkspace": "Workspace",
     "kindSite": "Site",
     "visibilityValue": {

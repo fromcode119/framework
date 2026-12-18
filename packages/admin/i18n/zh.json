@@ -877,6 +877,7 @@
     "noSchedules": "尚未注册计划任务。",
     "nextScheduled": "下一个计划任务",
     "sites": {
+      "noOwnHost": "工作区 — 没有自己的地址",
       "private": "私有 — 访客将看到占位页面",
       "unlisted": "不公开列出 — 可访问，但不会被索引",
       "noTheme": "无主题 — 将返回空白文档"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "无主题",
     "never": "从未",
     "deleteShort": "删除",
+    "tabSites": "网站",
+    "tabWorkspaces": "客户工作区",
+    "noWorkspacesYet": "暂无客户工作区。",
+    "opensAt": "没有自己的地址 · 在 {{host}} 打开",
+    "noOwnHost": "没有自己的地址",
     "kindWorkspace": "工作区",
     "kindSite": "站点",
     "visibilityValue": {

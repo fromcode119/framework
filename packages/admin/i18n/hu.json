@@ -877,6 +877,7 @@
     "noSchedules": "Nincs regisztrált ütemezett feladat.",
     "nextScheduled": "Következő ütemezett",
     "sites": {
+      "noOwnHost": "munkaterület — nincs saját címe",
       "private": "privát – a látogatók egy várakozó oldalt látnak",
       "unlisted": "nem listázott – elérhető, de nincs indexelve",
       "noTheme": "nincs téma – üres dokumentumot szolgál ki"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "nincs téma",
     "never": "soha",
     "deleteShort": "Törlés",
+    "tabSites": "Webhelyek",
+    "tabWorkspaces": "Ügyfelek munkaterületei",
+    "noWorkspacesYet": "Még nincsenek ügyfél-munkaterületek.",
+    "opensAt": "Nincs saját címe · itt nyílik meg: {{host}}",
+    "noOwnHost": "Nincs saját címe",
     "kindWorkspace": "munkaterület",
     "kindSite": "webhely",
     "visibilityValue": {

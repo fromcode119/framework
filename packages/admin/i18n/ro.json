@@ -877,6 +877,7 @@
     "noSchedules": "Nicio sarcină programată înregistrată.",
     "nextScheduled": "Următoarea programată",
     "sites": {
+      "noOwnHost": "spațiu de lucru — fără adresă proprie",
       "private": "privat — vizitatorii văd o pagină de așteptare",
       "unlisted": "nelistat — accesibil, neindexat",
       "noTheme": "fără temă — servește un document gol"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "fără temă",
     "never": "niciodată",
     "deleteShort": "Șterge",
+    "tabSites": "Site-uri",
+    "tabWorkspaces": "Spațiile clienților",
+    "noWorkspacesYet": "Nu există încă spații de lucru ale clienților.",
+    "opensAt": "Fără adresă proprie · se deschide la {{host}}",
+    "noOwnHost": "Fără adresă proprie",
     "kindWorkspace": "spațiu de lucru",
     "kindSite": "site",
     "visibilityValue": {

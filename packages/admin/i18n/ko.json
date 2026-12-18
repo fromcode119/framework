@@ -877,6 +877,7 @@
     "noSchedules": "등록된 예약 작업이 없습니다.",
     "nextScheduled": "다음 예약",
     "sites": {
+      "noOwnHost": "워크스페이스 — 자체 주소 없음",
       "private": "비공개 — 방문자에게 대기 페이지가 표시됩니다",
       "unlisted": "목록 제외 — 접근은 가능하나 색인되지 않습니다",
       "noTheme": "테마 없음 — 빈 문서를 제공합니다"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "테마 없음",
     "never": "안 함",
     "deleteShort": "삭제",
+    "tabSites": "사이트",
+    "tabWorkspaces": "고객 워크스페이스",
+    "noWorkspacesYet": "아직 고객 워크스페이스가 없습니다.",
+    "opensAt": "자체 주소 없음 · {{host}}에서 열림",
+    "noOwnHost": "자체 주소 없음",
     "kindWorkspace": "워크스페이스",
     "kindSite": "사이트",
     "visibilityValue": {

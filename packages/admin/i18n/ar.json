@@ -877,6 +877,7 @@
     "noSchedules": "لا توجد مهام مجدولة مسجلة.",
     "nextScheduled": "المجدولة التالية",
     "sites": {
+      "noOwnHost": "مساحة عمل — بلا عنوان خاص",
       "private": "خاص — يرى الزوار صفحة انتظار",
       "unlisted": "غير مدرج — يمكن الوصول إليه دون فهرسة",
       "noTheme": "بلا قالب — يقدّم مستندًا فارغًا"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "بلا قالب",
     "never": "أبدًا",
     "deleteShort": "حذف",
+    "tabSites": "المواقع",
+    "tabWorkspaces": "مساحات عمل العملاء",
+    "noWorkspacesYet": "لا توجد مساحات عمل للعملاء بعد.",
+    "opensAt": "بلا عنوان خاص · تُفتح على {{host}}",
+    "noOwnHost": "بلا عنوان خاص",
     "kindWorkspace": "مساحة عمل",
     "kindSite": "موقع",
     "visibilityValue": {

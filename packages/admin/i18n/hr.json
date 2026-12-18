@@ -877,6 +877,7 @@
     "noSchedules": "Nema registriranih zakazanih zadataka.",
     "nextScheduled": "Sljedeće zakazano",
     "sites": {
+      "noOwnHost": "radni prostor — bez vlastite adrese",
       "private": "privatno – posjetitelji vide privremenu stranicu",
       "unlisted": "neizlistano – dostupno, ali se ne indeksira",
       "noTheme": "nema teme – poslužuje prazan dokument"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "bez teme",
     "never": "nikad",
     "deleteShort": "Izbriši",
+    "tabSites": "Stranice",
+    "tabWorkspaces": "Radni prostori kupaca",
+    "noWorkspacesYet": "Još nema radnih prostora kupaca.",
+    "opensAt": "Bez vlastite adrese · otvara se na {{host}}",
+    "noOwnHost": "Bez vlastite adrese",
     "kindWorkspace": "radni prostor",
     "kindSite": "web-mjesto",
     "visibilityValue": {

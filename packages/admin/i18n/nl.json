@@ -877,6 +877,7 @@
     "noSchedules": "Geen geplande taken geregistreerd.",
     "nextScheduled": "Volgende gepland",
     "sites": {
+      "noOwnHost": "werkruimte — geen eigen adres",
       "private": "privé — bezoekers zien een tijdelijke pagina",
       "unlisted": "niet vermeld — bereikbaar, niet geïndexeerd",
       "noTheme": "geen thema — levert een leeg document"
@@ -4302,6 +4303,11 @@
     "noThemeShort": "geen thema",
     "never": "nooit",
     "deleteShort": "Verwijderen",
+    "tabSites": "Sites",
+    "tabWorkspaces": "Werkruimtes van klanten",
+    "noWorkspacesYet": "Nog geen werkruimtes van klanten.",
+    "opensAt": "Geen eigen adres · geopend op {{host}}",
+    "noOwnHost": "Geen eigen adres",
     "kindWorkspace": "werkruimte",
     "kindSite": "site",
     "visibilityValue": {
