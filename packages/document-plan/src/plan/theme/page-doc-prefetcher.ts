@@ -4,6 +4,7 @@ import { ServerApiPaths } from '../../server-api/server-api-paths';
 import { ServerApi } from '../../server-api/server-api';
 import { ThemeDataPrefetcher } from './theme-data-prefetcher';
 import { PluginPagePrefetcher } from './plugin-page-prefetcher';
+import { ThemeFilePrefetcher } from './theme-file-prefetcher';
 import { ThemePrefetchApiEntry } from './theme-prefetch-api-entry';
 import { ThemePrefetchFromPageConfig } from './theme-prefetch-from-page-config';
 import { IResolvedDocOrigin } from '../../interfaces/resolved-doc-origin.interface';
@@ -74,6 +75,7 @@ export class PageDocPrefetcher {
     await Promise.all([
       PageDocPrefetcher.prefetchDatasourceBlocks(doc, internalBase, results, locale),
       PluginPagePrefetcher.prefetch(doc, plugins, requestSearch, internalBase, results, origin, locale, embeds),
+      ThemeFilePrefetcher.prefetch(doc, theme, internalBase, results),
     ]);
     return results;
   }

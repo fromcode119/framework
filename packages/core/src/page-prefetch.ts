@@ -22,6 +22,16 @@ export class PagePrefetch {
     return PagePrefetch.all()[key] ?? null;
   }
 
+  /**
+   * The key a theme file's text is published under when the theme declares it in `ui.prefetchFiles`: the
+   * path as the block names it (`files/a.txt`).
+   */
+  static fileKey(path: string): string {
+    return `${PagePrefetch.FILE_KEY_PREFIX}${String(path || '').trim().replace(/^\/+/, '')}`;
+  }
+
+  static readonly FILE_KEY_PREFIX = 'file:';
+
   /** Every prefetched value of the page, read-only. */
   static all(): Readonly<Record<string, unknown>> {
     if (EnvUtils.isServer()) return PagePrefetch.serverPayload || {};
