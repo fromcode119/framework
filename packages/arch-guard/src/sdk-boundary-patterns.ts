@@ -47,6 +47,15 @@ export class SdkBoundaryPatterns {
    */
   static readonly SEED_FILE_PATTERN = /\/seeds\//;
 
+  /**
+   * Scripts written for the window of a SANDBOXED FRAME (scripts allowed, no same origin), kept in a
+   * `sandbox/` folder. Such a script never runs in the page: it is text the page puts into the frame,
+   * which has an opaque origin and no page storage at all. Giving that frame a storage of its own is
+   * not the page reaching for browser state, so only the BROWSER-STATE patterns are waived here; every
+   * other pattern, and every import rule, still applies to the file.
+   */
+  static readonly SANDBOX_FRAME_FILE_PATTERN = /\/sandbox\//;
+
   static readonly IMPORT_PATTERN = /@fromcode119\/(?!sdk(?:\/|['"\s]|$))[A-Za-z0-9._/-]+/g;
   static readonly STRING_PATTERNS: Array<{ regex: RegExp; label: string; skipInAbsoluteUrl?: boolean }> = [
     // `skipInAbsoluteUrl`: a versioned segment inside an absolute third-party URL is that service's

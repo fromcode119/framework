@@ -146,6 +146,7 @@ export class SdkBoundaryGuard {
       }
 
       const isSeedFile = SdkBoundaryPatterns.SEED_FILE_PATTERN.test(filePath);
+      const isSandboxFrameFile = SdkBoundaryPatterns.SANDBOX_FRAME_FILE_PATTERN.test(filePath);
       for (const candidate of isSeedFile ? [] : SdkBoundaryPatterns.STRING_PATTERNS) {
         for (const match of lineText.matchAll(candidate.regex)) {
           // A match that directly continues an absolute `https?://…` token sits inside a
@@ -177,7 +178,7 @@ export class SdkBoundaryGuard {
         }
       }
 
-      for (const candidate of SdkBoundaryPatterns.BROWSER_STATE_PATTERNS) {
+      for (const candidate of isSandboxFrameFile ? [] : SdkBoundaryPatterns.BROWSER_STATE_PATTERNS) {
         for (const match of lineText.matchAll(candidate.regex)) {
           violations.push({
             filePath,
