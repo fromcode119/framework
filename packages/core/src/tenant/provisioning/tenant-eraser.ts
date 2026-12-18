@@ -58,6 +58,12 @@ export class TenantEraser {
           deleted[table.name] = Number(before[0]?.count ?? 0);
         }
         accounts = await own.remove(accountIds);
+        // Sessions are not tenant data (no export carries them), but one bound to an erased site would
+        // keep its holder in a console with nothing behind it. They end with the site.
+        const sessions = SystemConstants.TABLE.SESSIONS;
+        const live = await this.db.queryRaw(`SELECT count(*) AS count FROM ${TenantSql.identifier(sessions)} WHERE tenant_id = $1`, [tenant.id]);
+        await this.db.queryRaw(`DELETE FROM ${TenantSql.identifier(sessions)} WHERE tenant_id = $1`, [tenant.id]);
+        deleted[sessions] = Number(live[0]?.count ?? 0);
         await this.db.queryRaw('COMMIT');
       } catch (error) {
         await this.db.queryRaw('ROLLBACK').catch(() => undefined);
