@@ -6,6 +6,8 @@ export interface IIntegrationTypeDefinition<TInstance = any> {
   label: string;
   description?: string;
   defaultProvider: string;
+  /** A workspace a site sold, with none of its own, uses the site's configuration (the core definition explains). */
+  soldWorkspacesUseSeller?: boolean;
   providers?: IIntegrationProviderDefinition<TInstance>[];
   resolveFromEnv?(): { provider?: string; config?: Record<string, any> } | null;
 }

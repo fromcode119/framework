@@ -118,6 +118,7 @@ export class IntegrationRegistry {
       description: runtime.definition.description,
       defaultProvider: this.normalize(runtime.definition.defaultProvider),
       platformOnly: Boolean(runtime.definition.platformOnly),
+      soldWorkspacesUseSeller: Boolean(runtime.definition.soldWorkspacesUseSeller),
       allowMultipleActiveProviders: Boolean(runtime.definition.allowMultipleActiveProviders),
       owner: { ...runtime.owner },
       providers: this.providerSummaries(runtime),

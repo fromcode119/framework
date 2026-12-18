@@ -9,6 +9,8 @@ export interface IIntegrationTypeSummary {
   defaultProvider: string;
   /** See `IIntegrationTypeDefinition.platformOnly`. */
   platformOnly: boolean;
+  /** See `IIntegrationTypeDefinition.soldWorkspacesUseSeller`. */
+  soldWorkspacesUseSeller: boolean;
   /** See `IIntegrationTypeDefinition.allowMultipleActiveProviders`: false means choosing a provider replaces the active one. */
   allowMultipleActiveProviders: boolean;
   /** Who registered the type: a plugin's slug and name, or empty strings for the framework. */
