@@ -147,8 +147,9 @@ export class IntegrationManager {
 
     const context = { projectRoot: this.projectRoot, logger: this.logger };
     try {
-      const instance = (await this.sellerFallback.instance<T>(normalized, preferStored, context))
-        ?? (await this.registry.instantiate<T>(normalized, { preferStored, context })).instance;
+      const seller = await this.sellerFallback.instance<T>(normalized, preferStored, context);
+      if (seller) return seller; // never kept: see SoldWorkspaceSellerIntegration
+      const { instance } = await this.registry.instantiate<T>(normalized, { preferStored, context });
       this.instances.set(instanceKey, instance);
       return instance;
     } catch (error: any) {
@@ -161,7 +162,6 @@ export class IntegrationManager {
       throw error;
     }
   }
-
 
   /** Cache key for a resolved instance: the request's tenant (empty for platform-level work) plus the type. */
   private instanceKey(normalizedType: string): string {

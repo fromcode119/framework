@@ -26,8 +26,11 @@ describe('SoldWorkspaceSellerIntegration', () => {
   };
   const inWorkspace = <T>(work: () => Promise<T>) => RequestContextUtils.storage.run({ tenantId: 'lena' }, work);
 
+  const granted = () => vi.spyOn(WorkspaceSale, 'readPlan').mockResolvedValue({ plan: { slug: 'pro', name: 'Pro' }, limits: {}, upgradeUrl: '', attribution: '', details: {} });
+
   it('gives a sold workspace with none of its own the selling site’s instance, made in that site’s scope', async () => {
     vi.spyOn(WorkspaceSale, 'read').mockResolvedValue(new WorkspaceSale('shop', '1'));
+    granted();
     const { seen, fallback } = setup(true, { shop: true });
     expect(await inWorkspace(() => fallback.instance('ai', true, {}))).toEqual({ site: 'shop' });
     expect(seen).toEqual(['shop']);
@@ -35,10 +38,17 @@ describe('SoldWorkspaceSellerIntegration', () => {
 
   it('leaves the workspace’s own configuration, an unsold workspace and other types alone', async () => {
     vi.spyOn(WorkspaceSale, 'read').mockResolvedValue(new WorkspaceSale('shop', '1'));
+    granted();
     expect(await inWorkspace(() => setup(true, { lena: true, shop: true }).fallback.instance('ai', true, {}))).toBeNull();
     expect(await inWorkspace(() => setup(false, { shop: true }).fallback.instance('payments', true, {}))).toBeNull();
     expect(await inWorkspace(() => setup(true, {}).fallback.instance('ai', true, {}))).toBeNull();
     vi.spyOn(WorkspaceSale, 'read').mockResolvedValue(null);
+    expect(await inWorkspace(() => setup(true, { shop: true }).fallback.instance('ai', true, {}))).toBeNull();
+  });
+
+  it('gives nothing to a sold workspace that holds no plan from the site', async () => {
+    vi.spyOn(WorkspaceSale, 'read').mockResolvedValue(new WorkspaceSale('shop', '1'));
+    vi.spyOn(WorkspaceSale, 'readPlan').mockResolvedValue(null);
     expect(await inWorkspace(() => setup(true, { shop: true }).fallback.instance('ai', true, {}))).toBeNull();
   });
 });
