@@ -27,10 +27,18 @@ export class AppearanceBundleLoaderService {
     const link = document.createElement('link');
     link.id = linkId;
     link.rel = 'stylesheet';
-    // Cache-bust per full page load so a rebuilt appearance CSS is always fetched fresh (never stale).
-    link.href = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_STYLESHEET(id))}?v=${Date.now()}`;
+    // No query: the server answers `no-cache` with an ETag, so a rebuilt stylesheet is still seen at
+    // once and an unchanged one is a 304 instead of the whole file again.
+    link.href = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_STYLESHEET(id))}`;
     document.head.appendChild(link);
   }
+
+  /** The bundle's address. Stable, so the browser cache serves it; a retry asks past any cached copy. */
+  private static bundleUrl(origin: string, id: string, retry: number): string {
+    const url = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_BUNDLE(id))}`;
+    return retry ? `${url}?retry=${Date.now()}` : url;
+  }
+
 
   /**
    * Loads (and self-registers) the appearance bundle. Retries a couple of times with a short backoff so a
@@ -50,7 +58,7 @@ export class AppearanceBundleLoaderService {
     const attempts = 2;
     for (let attempt = 1; attempt <= attempts; attempt++) {
       // A console served on a site's path reaches its appearance files under that path too.
-      const url = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_BUNDLE(desired))}?v=${Date.now()}-${attempt}`;
+      const url = AppearanceBundleLoaderService.bundleUrl(origin, desired, attempt - 1);
       try {
         await import(/* webpackIgnore: true */ url);
       } catch (error) {

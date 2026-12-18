@@ -2,6 +2,7 @@ import { ReactElement, ReactNode } from 'react';
 import { Platform, Reactor, prop, state, bound } from '@fromcode119/react-class-components';
 import { AppEnv } from '@/lib/env';
 import { AppearanceBundleLoaderService } from '@/app/services/appearance-bundle-loader-service';
+import { InitializationStatusCache } from '@/app/services/initialization-status-cache';
 import { ActiveAdminAppearanceService } from '@/lib/appearance/active-admin-appearance-service';
 import { SurfaceElevationService } from '@/lib/theme/surface-elevation-service';
 import { NavLayoutService } from '@/lib/theme/nav-layout-service';
@@ -63,6 +64,12 @@ export class AppearanceRuntimeLoader extends Reactor {
         !Platform.isBrowser ? '' : AdminPathUtils.fromBrowserPath(window.location.pathname || ''),
       );
 
+      // Everything below used to be asked one after another. These two need nothing from the rest, so
+      // they start now and are read where they are needed; the status is the one the signed-in shell
+      // asks next, kept by its own cache.
+      const frontend = AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.FRONTEND).catch(() => null);
+      if (!isAuthRoute) void InitializationStatusCache.get().catch(() => undefined);
+
       const deploymentDefault = String(AppEnv.ADMIN_APPEARANCE || '').trim();
       let desired = ActiveAdminAppearanceService.firstPaintHint();
       // Elevation is stamped from the first-paint hint straight away so the login screen (which never
@@ -114,7 +121,7 @@ export class AppearanceRuntimeLoader extends Reactor {
         }
       }
       try {
-        BrandTokenStyleService.install((await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.FRONTEND) as Record<string, unknown>)?.cssVariables);
+        BrandTokenStyleService.install((await frontend as Record<string, unknown> | null)?.cssVariables);
       } catch {
         /* The default token contract remains available when public theme metadata is unreachable. */
       }

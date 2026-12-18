@@ -71,4 +71,17 @@ describe('deleting a site', () => {
     expect(statements.some((sql) => sql.includes('DELETE FROM "users"'))).toBe(false);
     expect(outcome.accounts).toBe(0);
   });
+
+  it('ends the sessions bound to the site in the same transaction, so nobody is left in a console with nothing behind it', async () => {
+    const { eraser, statements, archive } = eraserWith([]);
+
+    const outcome = await eraser.erase({ id: 'shop', slug: 'shop' } as any, archive);
+
+    const at = (text: string) => statements.findIndex((sql) => sql.includes(text));
+    const removal = statements.find((sql) => sql.startsWith('DELETE FROM "_system_sessions"'));
+    expect(removal).toContain('WHERE tenant_id = $1');
+    expect(at('BEGIN')).toBeLessThan(at('DELETE FROM "_system_sessions"'));
+    expect(at('DELETE FROM "_system_sessions"')).toBeLessThan(at('COMMIT'));
+    expect(outcome.deleted._system_sessions).toBe(1);
+  });
 });
