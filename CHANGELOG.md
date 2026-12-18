@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.844] - 2026-12-18
+
+### Fixed
+
+- **auth**: a set-password email sent from a customers' console comes from the selling site ([#2117](https://github.com/fromcode119/framework/pull/2117))
+- **api**: a list filtered by a relationship field matches the related id ([#2115](https://github.com/fromcode119/framework/pull/2115))
+
 ## [0.2.843] - 2026-12-18
 
 ### Fixed
