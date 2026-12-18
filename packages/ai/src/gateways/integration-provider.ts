@@ -100,6 +100,8 @@ export class ProviderCapabilitiesUtils {
     label: 'AI Assistant',
     description: 'LLM provider used by admin automation and AI-assisted content operations.',
     defaultProvider: 'openai',
+    // A site that sells workspaces provides its AI with the plan; the plan's limits meter it.
+    soldWorkspacesUseSeller: true,
     resolveFromEnv: ProviderCapabilitiesUtils.resolveAiFromEnv,
     providers: [
       {

@@ -15,6 +15,7 @@ import { IntegrationInstanceInvalidator } from '@core/integrations/integration-i
 import { SettingChangeInvalidators } from '@core/settings/setting-change-invalidators';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantScopedIntegrationFactory } from '@core/integrations/tenant-scoped-integration-factory';
+import { SoldWorkspaceSellerIntegration } from '@core/integrations/sold-workspace-seller-integration';
 import { CoreServices } from '@core/services';
 import { IntegrationConfigReadService } from '@core/integrations/integration-config-read-service';
 import { IntegrationConfigWriteService } from '@core/integrations/integration-config-write-service';
@@ -30,6 +31,7 @@ export class IntegrationManager {
   private tenantResolver!: IntegrationTenantResolver;
   /** Builds the tenant-scoped wrappers; knows which method names must stay synchronous. */
   private scopedFactory!: TenantScopedIntegrationFactory;
+  private sellerFallback: SoldWorkspaceSellerIntegration;
   private coreRefresh: IntegrationCoreRefreshService;
   private logger: Logger;
   private projectRoot: string;
@@ -65,6 +67,7 @@ export class IntegrationManager {
     this.projectRoot = projectRoot;
     this.logger = logger || new Logger({ namespace: 'integration-manager' });
     this.registry = new IntegrationRegistry(db, this.logger);
+    this.sellerFallback = new SoldWorkspaceSellerIntegration(db, this.registry);
     this.configReader = new IntegrationConfigReadService(this.registry, (type: string) => this.normalizeKey(type),
       (type: string, source: unknown) => this.tenantResolver.routeFor(type, source));
     this.configWriter = new IntegrationConfigWriteService(
@@ -128,9 +131,7 @@ export class IntegrationManager {
     await this.refreshAll(true);
   }
 
-  /**
-   * Get an instantiated integration by its type key
-   */
+  /** An instantiated integration by its type key; a sold workspace with none may get its seller's (see `SoldWorkspaceSellerIntegration`). */
   async get<T = any>(typeKey: string, preferStored: boolean = true): Promise<T> {
     const normalized = this.normalizeKey(typeKey);
     // Fast path for core integrations
@@ -144,11 +145,11 @@ export class IntegrationManager {
       return this.instances.get(instanceKey);
     }
 
+    const context = { projectRoot: this.projectRoot, logger: this.logger };
     try {
-      const { instance } = await this.registry.instantiate<T>(normalized, { 
-        preferStored,
-        context: { projectRoot: this.projectRoot, logger: this.logger }
-      });
+      const seller = await this.sellerFallback.instance<T>(normalized, preferStored, context);
+      if (seller) return seller; // never kept: see SoldWorkspaceSellerIntegration
+      const { instance } = await this.registry.instantiate<T>(normalized, { preferStored, context });
       this.instances.set(instanceKey, instance);
       return instance;
     } catch (error: any) {
@@ -161,7 +162,6 @@ export class IntegrationManager {
       throw error;
     }
   }
-
 
   /** Cache key for a resolved instance: the request's tenant (empty for platform-level work) plus the type. */
   private instanceKey(normalizedType: string): string {

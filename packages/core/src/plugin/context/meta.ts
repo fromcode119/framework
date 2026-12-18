@@ -2,9 +2,21 @@ import { Logger } from '@core/logging';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
+import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
 export class MetaContextProxy {
   private static readonly logger = new Logger({ namespace: 'plugin-tenancy' });
+  /**
+   * Rows only the platform writes: who sold a workspace and the plan it granted. Other sites' services are
+   * handed to a workspace on the strength of them, so a plugin running in that workspace must not be able
+   * to write them.
+   */
+  private static readonly PLATFORM_KEYS = new Set([WorkspaceSale.SALE_KEY, WorkspaceSale.PLAN_KEY]);
+
+  private static writable(key: string): string {
+    if (MetaContextProxy.PLATFORM_KEYS.has(key)) throw new Error(`context.meta cannot write "${key}": only the platform writes it`);
+    return key;
+  }
 
   /**
    * Creates a read-only meta store proxy for plugins.
@@ -23,7 +35,7 @@ export class MetaContextProxy {
        * the only access to the system table. Value is coerced to a string (the column is text).
        */
       async set(key: string, value: unknown): Promise<void> {
-        const normalizedKey = String(key);
+        const normalizedKey = MetaContextProxy.writable(String(key));
         const normalizedValue = value == null ? '' : String(value);
         const write = async (): Promise<void> => {
           const existing = await manager.db.findOne(SystemConstants.TABLE.META, { key: normalizedKey });
@@ -73,7 +85,7 @@ export class MetaContextProxy {
        * the `_system_meta` write; plugins must not implement this against the raw table.
        */
       async advanceCounter(key: string, startFloor = 0, maxAttempts = 6): Promise<number> {
-        const normalizedKey = String(key);
+        const normalizedKey = MetaContextProxy.writable(String(key));
         for (let attempt = 0; attempt < maxAttempts; attempt++) {
           const existing = await manager.db.findOne(SystemConstants.TABLE.META, { key: normalizedKey });
           if (!existing) {
