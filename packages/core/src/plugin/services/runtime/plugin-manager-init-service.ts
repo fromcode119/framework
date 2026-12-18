@@ -85,9 +85,15 @@ export class PluginManagerInitService {
       await manager.scheduler.runHandler(taskName);
     });
 
-    // Register global content workflow task - MUST happen after migrations
+    // Publishes content whose scheduled time has come - MUST happen after migrations. Once per site:
+    // the rows are tenant-owned, so an untenanted pass reads nothing under row-level security and a
+    // post scheduled in the admin never went out, while the timer ran every two minutes.
     await manager.scheduler.register('content-workflows', '2m', async () => {
-      await this.workflow.processScheduledContent(manager.getCollections());
+      await PerTenantRun.forEach({
+        label: 'content-workflows',
+        db: manager.db,
+        work: () => this.workflow.processScheduledContent(manager.getCollections()),
+      });
     });
     await manager.scheduler.register('system-email-telemetry-weekly', '0 9 * * 1', async () => {
       await manager.sendWeeklyEmailTelemetryDigest();
