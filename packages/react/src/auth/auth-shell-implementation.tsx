@@ -56,8 +56,14 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     if (Platform.isBrowser) {
       this.boundPopState = () => this.setState({ mode: this.props.mode || AuthShellImplementation.readModeFromUrl() });
       window.addEventListener('popstate', this.boundPopState);
+      window.addEventListener('authStateChanged', this.boundAuthChanged);
     }
   }
+
+  /** Signed out elsewhere (another tab, the console): the "you're signed in" card gives way to the form. */
+  private boundAuthChanged = (): void => {
+    if (this.state.signedInUser && !this.session.hasStoredSession()) this.setState({ signedInUser: null });
+  };
 
   /**
    * The stored user is only a cache — the session behind it may have expired. Trusting it alone showed
@@ -85,6 +91,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     if (Platform.isBrowser && this.boundPopState) {
       window.removeEventListener('popstate', this.boundPopState);
     }
+    if (Platform.isBrowser) window.removeEventListener('authStateChanged', this.boundAuthChanged);
   }
 
   private switchMode(mode: AuthMode): void {
@@ -94,6 +101,21 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
       window.history.pushState({}, '', next ? `${mode.path}?next=${encodeURIComponent(next)}` : mode.path);
     }
     if (mode !== this.state.mode) this.setState({ mode });
+  }
+
+  /**
+   * Ends this site's session and shows the form. Without it, a person who signed out of the place that sent
+   * them here (`?next=`) found only a button leading straight back in.
+   */
+  private async signOutHere(): Promise<void> {
+    try {
+      await new SdkClient(this.api).getAuth().post(RouteConstants.SEGMENTS.LOGOUT, {}, { silent: true });
+    } catch (error: unknown) {
+      console.warn('[auth] sign out failed:', String((error as Error)?.message || error));
+      return;
+    }
+    this.session.clearSession();
+    this.setState({ signedInUser: null });
   }
 
   private renderSignedIn(): ReactNode {
@@ -107,9 +129,12 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
             ? this.tr('auth.signedIn.bodyNamed', 'Signed in as {{name}}.', { name })
             : this.tr('auth.signedIn.body', 'You are already signed in.')}
         </p>
-        <a href={RouteConstants.SEGMENTS.ACCOUNT} className="fc-auth__button">
-          {this.tr('auth.signedIn.toAccount', 'Go to my account')}
+        <a href={this.afterAuthPath} className="fc-auth__button">
+          {this.requestedNext ? this.tr('auth.signedIn.continue', 'Continue') : this.tr('auth.signedIn.toAccount', 'Go to my account')}
         </a>
+        <button type="button" className="fc-auth__link" onClick={() => void this.signOutHere()}>
+          {this.tr('auth.signedIn.signOut', 'Sign in with another account')}
+        </button>
       </div>
     );
   }

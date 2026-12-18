@@ -1,4 +1,4 @@
-import { RequestSurfaceUtils, TenantHostRole, WorkspacePlanGrants } from '@fromcode119/core';
+import { ApiPathUtils, ApplicationUrlUtils, RequestSurfaceUtils, RouteConstants, SiteBaseUrl, SystemConstants, TenantHostRole, WorkspacePlanGrants } from '@fromcode119/core';
 import { TenantRecord, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
@@ -51,6 +51,19 @@ export class WorkspaceHostService {
       return tenant.roleFor(host) === TenantHostRole.CUSTOMER_CONSOLE ? tenant : null;
     }
     return null;
+  }
+
+  /**
+   * Where a site's customers' console sends a person to sign in: the selling site's own sign-in. The
+   * console's people are that site's customers, so they sign in there, once, and the site opens the console
+   * for them (WorkspaceConsoleHandoff). Two sign-in pages for the same accounts, with different ways in, was
+   * the defect this replaces. '' when the site has no address to send them to: the console's own form stays.
+   */
+  static async signInOf(siteId: string): Promise<string> {
+    const site = await SiteBaseUrl.forSite(siteId, ApplicationUrlUtils.FRONTEND_APP);
+    if (!site) return '';
+    const next = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_OPEN);
+    return `${ApplicationUrlUtils.joinApiPath(site, RouteConstants.SEGMENTS.LOGIN)}?next=${encodeURIComponent(next)}`;
   }
 
   /** What the resolver published on the request, for controllers that must answer differently on a workspace host. */

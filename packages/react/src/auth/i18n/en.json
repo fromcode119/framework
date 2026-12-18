@@ -4,7 +4,9 @@
       "title": "You're signed in",
       "bodyNamed": "Signed in as {{name}}.",
       "body": "You are already signed in.",
-      "toAccount": "Go to my account"
+      "toAccount": "Go to my account",
+      "continue": "Continue",
+      "signOut": "Sign in with another account"
     },
     "login": {
       "invalidEmail": "Please enter a valid email address.",

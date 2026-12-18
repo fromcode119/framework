@@ -43,6 +43,9 @@ export class LoginPage extends AdminComponent {
 
   async componentDidMount(): Promise<void> {
     this.mounted = true;
+    // A customers' console signs its people in on the selling site; the form never paints here.
+    const elsewhere = await HostInfoClient.signIn();
+    if (elsewhere) return window.location.replace(elsewhere);
     void HostInfoClient.workspace().then((workspace) => { if (this.mounted) this.workspace = workspace; });
     void HostInfoClient.platformName().then((name) => { if (this.mounted) this.platformName = name; });
     const searchParams = this.searchParams ? await this.searchParams : undefined;

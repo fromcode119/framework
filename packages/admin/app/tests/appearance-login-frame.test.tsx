@@ -18,7 +18,7 @@ vi.mock('@/lib/api', () => ({
 
 const workspace = { id: 'chi-app', slug: 'chi-app', name: 'chi-app', appearance: 'chi' };
 vi.mock('@/lib/tenants/host-info-client', () => ({
-  HostInfoClient: { workspace: () => Promise.resolve(workspace), platformName: () => Promise.resolve('') },
+  HostInfoClient: { workspace: () => Promise.resolve(workspace), platformName: () => Promise.resolve(''), signIn: () => Promise.resolve('') },
 }));
 
 import { LoginPage } from '@/app/login/page.client';
