@@ -20,6 +20,7 @@ import { PackCleaner } from '@extension-builder/pack/pack-cleaner';
 import { ThemeSsrDependencyCollector } from '@extension-builder/pack/theme-ssr-dependency-collector';
 import { IntegrityStamper } from '@extension-builder/pack/integrity-stamper';
 import { PluginEnginesStamper } from '@extension-builder/pack/plugin-engines-stamper';
+import { PluginSeedStager } from '@extension-builder/pack/plugin-seed-stager';
 import { ArchiveWriter } from '@extension-builder/pack/archive-writer';
 import { AppearanceCompiler } from '@extension-builder/compile/appearance-compiler';
 import { IBuildPipelineInput } from '@extension-builder/interfaces/build-pipeline-input.interface';
@@ -82,6 +83,8 @@ export class ExtensionBuildPipeline {
       results.push(ExtensionBuildPipeline.stageThemeSeed(packDir, ExtensionBuildPipeline.seedOutputPath(workspace, input.slug)));
       results.push(ExtensionBuildPipeline.stageThemeOverrides(packDir, ExtensionBuildPipeline.overridesOutputPath(workspace, input.slug)));
     }
+    // A plugin's seed is source too, and cleaning would strip it: compiled first, the manifest pointed at it.
+    if (input.kind === ExtensionKind.PLUGIN && !record(await PluginSeedStager.stage(packDir))) return results;
 
     PackCleaner.clean(packDir);
     results.push(BuildStepResult.ok('pack-cleaner'));
