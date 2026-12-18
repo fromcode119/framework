@@ -3477,6 +3477,13 @@ a.fc-parts__label:hover { text-decoration: underline; }
 .fc-loader-block { display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
 .fc-loader-page { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--fc-surface) 70%, transparent); }
 @keyframes fc-loader-spin { to { transform: rotate(360deg); } }
+/*
+ * The console checking who is signed in, or passing a guest on to sign-in: usually well under a second, and a
+ * person reads anything under a second as instant. A line that flashes for half of one only makes the console
+ * look slow, so it fades in only when the wait has really grown past that.
+ */
+.fc-loader--late { animation: fc-loader-late .2s ease-out 1s backwards; }
+@keyframes fc-loader-late { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fc-loader__ring { animation-duration: 2s; } }
 
 /* ---------- Calendar: the time row and the foot ---------- */

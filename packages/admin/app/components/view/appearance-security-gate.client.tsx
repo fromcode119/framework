@@ -28,7 +28,7 @@ export class AppearanceSecurityGate extends Bridge<IAppearanceSecurityGateValues
   protected present({ authState }: IAppearanceSecurityGateValues): ReactNode {
     const { Shell, nav, user, children } = this.props;
     if (authState.isInitialized === null || (authState.isAuthLoading && !authState.isAuthPage)) {
-      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader label={AdminI18n.t('shell.auth.signingIn')} /></div>;
+      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.signingIn')} /></div>;
     }
 
     // A WORKSPACE domain reaches the console through THIS gate, not `ClientLayoutShell` — its tenant
@@ -40,7 +40,7 @@ export class AppearanceSecurityGate extends Bridge<IAppearanceSecurityGateValues
     }
 
     if (!authState.user && !authState.isAuthPage) {
-      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader label={AdminI18n.t('shell.auth.forwarding')} /></div>;
+      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.forwarding')} /></div>;
     }
 
     // Reached only after every branch above, so a visitor with a session, one this workspace refuses,

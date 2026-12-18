@@ -98,7 +98,7 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
     }
 
     if (authState.isInitialized === null || (authState.isAuthLoading && !authState.isAuthPage)) {
-      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader label={AdminI18n.t('shell.auth.signingIn')} /></div>;
+      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.signingIn')} /></div>;
     }
 
     // Signed in, but this workspace domain refuses the account — say so. Ahead of the login forward
@@ -109,7 +109,7 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
     }
 
     if (!authState.user && !authState.isAuthPage) {
-      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader label={AdminI18n.t('shell.auth.forwarding')} /></div>;
+      return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.forwarding')} /></div>;
     }
 
     if (authState.isAuthPage) {
