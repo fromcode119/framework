@@ -1,5 +1,6 @@
 import { CoercionUtils } from '@fromcode119/core/client';
 import { SiteMember } from '@/lib/tenants/site-member';
+import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** One site (tenant) as `/system/admin/tenants` describes it. */
 export class SiteRecord {
@@ -33,11 +34,24 @@ export class SiteRecord {
     readonly exports: Array<{ id: string; filename: string; sizeBytes: number; modifiedAt: string }>,
     /** Where the site's console also answers on its own storefront hosts (`/admin`); `''` for nowhere. */
     readonly consolePath: string,
-    /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>`. Both blank: off. */
+    /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>` or, with no domain, with no address of its own. No preset: off. */
     readonly signupWorkspace: { preset: string; domain: string } = { preset: '', domain: '' },
     /** Host -> the extension that api host answers at its root, where the operator bound one. */
     readonly hostPlugins: Record<string, string> = {},
+    /** Where a workspace with no address of its own is opened: the console of the site that sold it. */
+    readonly opensAt: string = '',
   ) {}
+
+  /** A workspace opened only in its seller's console for customers, with no address of its own. */
+  get hasOwnHost(): boolean {
+    return Boolean(this.primaryHost);
+  }
+
+  /** The address to show: its own host, or where a workspace without one is opened. */
+  get addressLabel(): string {
+    if (this.hasOwnHost) return this.primaryHost;
+    return this.opensAt ? AdminI18n.t('sites.opensAt', { host: this.opensAt }) : AdminI18n.t('sites.noOwnHost');
+  }
 
   get isWorkspace(): boolean {
     return this.kind === 'workspace';
@@ -58,7 +72,7 @@ export class SiteRecord {
   }
 
   get hosts(): string[] {
-    return [this.primaryHost, ...this.hostAliases];
+    return [this.primaryHost, ...this.hostAliases].filter(Boolean);
   }
 
   /** The site's storefront, for an "open" link. `http` in local development is the operator's business elsewhere — this only names the host. */
@@ -100,6 +114,7 @@ export class SiteRecord {
         domain: CoercionUtils.toString(input.signupWorkspace?.domain),
       },
       SiteRecord.roles(input.hostPlugins),
+      CoercionUtils.toString(input.opensAt),
     );
   }
 

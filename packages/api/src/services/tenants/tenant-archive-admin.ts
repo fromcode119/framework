@@ -215,7 +215,7 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     // A workspace serves a console, not a storefront, so counting pages for one would be noise.
     const pageCount = tenant.isWorkspace ? 0 : await this.pagesService.countPagesFor(tenant.id);
     const signup = tenant.isWorkspace ? TenantSignupWorkspace.none() : await TenantSignupWorkspace.read(this.db, tenant.id);
-    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup);
+    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant));
   }
 
   /**

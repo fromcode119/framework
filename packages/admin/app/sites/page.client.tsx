@@ -1,4 +1,3 @@
-import { ListShell } from '@/components/ui/view/list-shell.client';
 import { ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -17,7 +16,7 @@ import { SitesClient } from '@/lib/tenants/sites-client';
 import { RestoreSiteCard } from '@/app/sites/components/view/restore-site-card.client';
 import { AdoptSiteCard } from '@/app/sites/components/view/adopt-site-card.client';
 import { Card } from '@/components/ui/view/card.client';
-import { SitesTable } from '@/app/sites/components/view/sites-table.client';
+import { SitesList } from '@/app/sites/components/view/sites-list.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';
@@ -182,17 +181,15 @@ export class SitesPageClient extends AdminComponent {
         {this.canManagePlatform && !this.loading && !this.error && !this.multiTenant && this.sitesSupported ? <AdoptSiteCard /> : null}
 
         {this.canManagePlatform && !this.loading && !this.error && this.multiTenant ? (
-          <ListShell>
-            <SitesTable
-              theme={theme}
-              sites={this.sites}
-              busyId={this.busyId}
-              onOpen={this.openSite}
-              onExport={this.exportSite}
-              onToggleState={this.toggleState}
-              onDelete={this.askDelete}
-            />
-          </ListShell>
+          <SitesList
+            theme={theme}
+            sites={this.sites}
+            busyId={this.busyId}
+            onOpen={this.openSite}
+            onExport={this.exportSite}
+            onToggleState={this.toggleState}
+            onDelete={this.askDelete}
+          />
         ) : null}
         </div>
 
@@ -201,7 +198,7 @@ export class SitesPageClient extends AdminComponent {
           onClose={this.closeDelete}
           onConfirm={this.confirmDelete}
           title={this.deleting ? AdminI18n.t('sites.delete', { slug: this.deleting.slug }) : AdminI18n.t('sites.deleteSite')}
-          description={this.deleting ? AdminI18n.t('sites.everyRowAndFileOf', { primaryHost: this.deleting.primaryHost, slug: this.deleting.slug }) : ''}
+          description={this.deleting ? AdminI18n.t('sites.everyRowAndFileOf', { primaryHost: this.deleting.primaryHost || this.deleting.slug, slug: this.deleting.slug }) : ''}
           placeholder={this.deleting?.slug}
           confirmLabel={AdminI18n.t('sites.exportAndDelete')}
           isLoading={this.busyId !== null && this.deleting !== null}

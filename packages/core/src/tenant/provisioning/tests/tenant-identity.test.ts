@@ -17,6 +17,13 @@ describe('TenantIdentity', () => {
     expect(() => TenantIdentity.from({ kind: 'site', slug: 'a', primaryHost: 'acme.com:8080' })).toThrow(/bare hostname/);
   });
 
+  it('lets a workspace go without an address of its own, never a site', () => {
+    const workspace = TenantIdentity.from({ kind: 'workspace', slug: 'acme', primaryHost: '' });
+    expect(workspace.primaryHost).toBe('');
+    expect(workspace.hosts).toEqual([]);
+    expect(() => TenantIdentity.from({ kind: 'site', slug: 'acme', primaryHost: '' })).toThrow(/primary host/);
+  });
+
   it('refuses an id that could not be a path segment', () => {
     expect(() => TenantIdentity.from({ kind: 'site', id: '../x', slug: 'a', primaryHost: 'a.test' })).toThrow(/path segment/);
   });

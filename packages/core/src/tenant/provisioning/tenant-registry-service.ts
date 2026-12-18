@@ -53,7 +53,8 @@ export class TenantRegistryService {
     await this.db.insert(SystemConstants.TABLE.TENANTS, {
       id: identity.id,
       slug: identity.slug,
-      primary_host: identity.primaryHost,
+      // NULL for a workspace with no address: the column is UNIQUE, and NULLs never collide.
+      primary_host: identity.primaryHost || null,
       host_aliases: JSON.stringify(identity.hostAliases),
       host_roles: JSON.stringify(identity.hostRoles),
       host_plugins: Object.keys(identity.hostPlugins).length ? JSON.stringify(identity.hostPlugins) : null,
@@ -72,11 +73,12 @@ export class TenantRegistryService {
     return created;
   }
 
-  /** The kind never changes after creation (it decides routing and login); the appearance of a workspace may. */
-  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): Promise<TenantRecord> {
-    const current = await this.get(id);
-    if (!current) throw new Error(`Tenant "${id}" does not exist.`);
-    const identity = TenantIdentity.from({
+  /**
+   * The identity a tenant would have after this patch, validated, without writing anything: what
+   * `update` writes, and what a caller checks a rule against before any of its own writes.
+   */
+  static identityAfter(current: TenantRecord, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): TenantIdentity {
+    return TenantIdentity.from({
       id: current.id,
       slug: patch.slug ?? current.slug,
       primaryHost: patch.primaryHost ?? current.primaryHost,
@@ -96,10 +98,18 @@ export class TenantRegistryService {
       // Unstated means UNCHANGED; an explicit '' clears it.
       consolePath: patch.consolePath ?? current.consolePath,
     });
+  }
+
+  /** The kind never changes after creation (it decides routing and login); the appearance of a workspace may. */
+  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): Promise<TenantRecord> {
+    const current = await this.get(id);
+    if (!current) throw new Error(`Tenant "${id}" does not exist.`);
+    const identity = TenantRegistryService.identityAfter(current, patch);
     await this.assertAvailable(identity, current.id);
     await this.db.update(SystemConstants.TABLE.TENANTS, { id: current.id }, {
       slug: identity.slug,
-      primary_host: identity.primaryHost,
+      // NULL for a workspace with no address: the column is UNIQUE, and NULLs never collide.
+      primary_host: identity.primaryHost || null,
       host_aliases: JSON.stringify(identity.hostAliases),
       // Written, like every other resolved field — see the note below about `visibility`, which was
       // carried this far and dropped, leaving its control dead for months.

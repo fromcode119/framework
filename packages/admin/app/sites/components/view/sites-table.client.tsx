@@ -21,6 +21,7 @@ export class SitesTable extends PureReactor {
   @prop declare onExport: (site: SiteRecord) => void;
   @prop declare onToggleState: (site: SiteRecord) => void;
   @prop declare onDelete: (site: SiteRecord) => void;
+  @prop declare emptyMessage: string;
 
   private get columns(): Column<SiteRecord>[] {
     return [
@@ -32,7 +33,9 @@ export class SitesTable extends PureReactor {
       ) },
       { id: 'hosts', header: AdminI18n.t('sites.hosts'), accessor: (site) => (
         <div className="fc-sites__hosts">
-          <span className="fc-sites__host fc-sites__host--primary">{site.primaryHost}</span>
+          {site.hasOwnHost
+            ? <span className="fc-sites__host fc-sites__host--primary">{site.primaryHost}</span>
+            : <span className="fc-sites__none">{site.addressLabel}</span>}
           {site.hostAliases.map((alias) => <span key={alias} className="fc-sites__host">{alias}</span>)}
         </div>
       ) },
@@ -91,7 +94,7 @@ export class SitesTable extends PureReactor {
         actions={(site: SiteRecord) => this.renderActions(site)}
         stickyActions={false}
         onRowClick={this.onOpen}
-        emptyMessage={AdminI18n.t('sites.noSitesYetCreateOne')}
+        emptyMessage={this.emptyMessage}
       />
     );
   }

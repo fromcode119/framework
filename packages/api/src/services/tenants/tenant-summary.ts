@@ -1,4 +1,4 @@
-import { CoercionUtils, TenantRecord } from '@fromcode119/core';
+import { CoercionUtils, TenantRecord, TenantRegistryService, WorkspaceSale } from '@fromcode119/core';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /** One tenant as the Sites admin sees it: the registry row plus what is attached to it. */
@@ -29,7 +29,21 @@ export class TenantSummary {
     readonly appearance: string = tenant.appearance,
     /** Whether sign-up on this site also creates workspaces, and how (sites only). */
     readonly signupWorkspace: TenantSignupWorkspace = TenantSignupWorkspace.none(),
+    /** Where a workspace with no address of its own is opened: its seller's console for customers; '' otherwise. */
+    readonly opensAt: string = '',
   ) {}
+
+  /** The host a workspace with no address of its own is opened at, read from the site that sold it. */
+  static async opensAtFor(db: any, registry: TenantRegistryService, tenant: TenantRecord): Promise<string> {
+    return tenant.isWorkspace && !tenant.primaryHost ? TenantSummary.sellerConsoleOf(db, registry, tenant.id) : '';
+  }
+
+  /** The console for customers of the site that sold this workspace; '' when it was not sold or that site has none. */
+  static async sellerConsoleOf(db: any, registry: TenantRegistryService, workspaceId: string): Promise<string> {
+    const sale = await WorkspaceSale.read(db, workspaceId);
+    const seller = sale ? await registry.get(sale.sellerSiteId) : null;
+    return seller?.customerConsoleHosts()[0] ?? '';
+  }
 
   /**
    * What creating the site did with its theme's initial content. Only a create answer carries it: it
@@ -54,6 +68,7 @@ export class TenantSummary {
       lastExport: this.lastExport,
       appearance: this.appearance,
       signupWorkspace: this.signupWorkspace.toJSON(),
+      opensAt: this.opensAt,
     };
   }
 
