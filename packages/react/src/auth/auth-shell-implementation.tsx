@@ -56,8 +56,14 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     if (Platform.isBrowser) {
       this.boundPopState = () => this.setState({ mode: this.props.mode || AuthShellImplementation.readModeFromUrl() });
       window.addEventListener('popstate', this.boundPopState);
+      window.addEventListener('authStateChanged', this.boundAuthChanged);
     }
   }
+
+  /** Signed out elsewhere (another tab, the console): the "you're signed in" card gives way to the form. */
+  private boundAuthChanged = (): void => {
+    if (this.state.signedInUser && !this.session.hasStoredSession()) this.setState({ signedInUser: null });
+  };
 
   /**
    * The stored user is only a cache — the session behind it may have expired. Trusting it alone showed
@@ -85,6 +91,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     if (Platform.isBrowser && this.boundPopState) {
       window.removeEventListener('popstate', this.boundPopState);
     }
+    if (Platform.isBrowser) window.removeEventListener('authStateChanged', this.boundAuthChanged);
   }
 
   private switchMode(mode: AuthMode): void {

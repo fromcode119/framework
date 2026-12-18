@@ -8,9 +8,38 @@ export class SystemAuthSession {
   private static readonly CLIENT_TOKEN_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
   private readonly browserState = new BrowserStateClient();
 
+  /** What the marker said when this page last looked; undefined until the page starts watching. */
+  private static seen: boolean | undefined;
+  private static readonly RECHECK_MS = 2_000;
+
   constructor() {
     this.migrateLegacyClientToken();
     this.adoptSsoHandoff();
+    this.watchOtherTabs();
+  }
+
+  /**
+   * A sign-in or sign-out made in ANOTHER tab or on another host of the site (the console signs out on its
+   * own address) changes the domain-wide marker but tells this page nothing: its header kept saying
+   * "signed in" until a reload. So when the page comes back into view, and every few seconds while it is in
+   * view, it looks at the marker again and, when it changed, says so the way a sign-in or sign-out here does.
+   */
+  private watchOtherTabs(): void {
+    if (EnvUtils.isServer() || SystemAuthSession.seen !== undefined) return;
+    SystemAuthSession.seen = this.hasStoredSession();
+    const recheck = () => {
+      const now = this.hasStoredSession();
+      if (now === SystemAuthSession.seen) return;
+      SystemAuthSession.seen = now;
+      if (!now) this.browserState.removeLocalValue(SystemAuthSession.USER_CACHE_KEY);
+      this.dispatchAuthStateChanged();
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
+    window.addEventListener('focus', recheck);
+    window.addEventListener('pageshow', recheck);
+    // Two windows side by side are both visible, and neither is ever "shown" again: a glance at the cookie
+    // every couple of seconds (no request) covers them.
+    window.setInterval(() => { if (document.visibilityState === 'visible') recheck(); }, SystemAuthSession.RECHECK_MS);
   }
 
   /**
@@ -147,6 +176,7 @@ export class SystemAuthSession {
     if (EnvUtils.isServer()) {
       return;
     }
+    SystemAuthSession.seen = this.hasStoredSession();
 
     window.dispatchEvent(new CustomEvent(SystemAuthSession.AUTH_STATE_EVENT));
   }
