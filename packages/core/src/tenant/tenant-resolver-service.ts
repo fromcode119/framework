@@ -17,7 +17,7 @@ import { TenantRecord } from '@core/tenant/tenant-record';
 export class TenantResolverService {
   private static instance: TenantResolverService | null = null;
 
-  private cache: Map<string, TenantRecord> | null = null;
+  private cache: { byHost: Map<string, TenantRecord>; byId: Map<string, TenantRecord> } | null = null;
 
   constructor(private readonly db: any) {}
 
@@ -46,19 +46,14 @@ export class TenantResolverService {
   async resolveByHost(host: string): Promise<TenantRecord | null> {
     const needle = String(host ?? '').trim().toLowerCase();
     if (!needle) return null;
-    const map = await this.hostMap();
-    return map.get(needle) ?? null;
+    return (await this.tenants()).byHost.get(needle) ?? null;
   }
 
   /** The tenant with this id, or null. Used by the admin surface, which resolves by id not host. */
   async resolveById(tenantId: string): Promise<TenantRecord | null> {
     const needle = String(tenantId ?? '').trim();
     if (!needle) return null;
-    const map = await this.hostMap();
-    for (const tenant of map.values()) {
-      if (tenant.id === needle) return tenant;
-    }
-    return null;
+    return (await this.tenants()).byId.get(needle) ?? null;
   }
 
   /**
@@ -70,12 +65,7 @@ export class TenantResolverService {
    * refused, but nothing should be running work on their behalf.
    */
   async listActive(): Promise<TenantRecord[]> {
-    const map = await this.hostMap();
-    const byId = new Map<string, TenantRecord>();
-    for (const tenant of map.values()) {
-      if (tenant.isActive) byId.set(tenant.id, tenant);
-    }
-    return [...byId.values()];
+    return [...(await this.tenants()).byId.values()].filter((tenant) => tenant.isActive);
   }
 
   /** Call after any write to `_system_tenants`. Every api process routes by its own copy, so all of them forget it. */
@@ -88,17 +78,24 @@ export class TenantResolverService {
     if (TenantResolverService.instance) TenantResolverService.instance.cache = null;
   });
 
-  private async hostMap(): Promise<Map<string, TenantRecord>> {
+  /**
+   * Every tenant, by host and by id. A workspace with no address of its own is in `byId` only: it is
+   * opened through a session bound to it, never by a Host header, and keying tenants by host alone
+   * made it unreachable by id as well.
+   */
+  private async tenants(): Promise<{ byHost: Map<string, TenantRecord>; byId: Map<string, TenantRecord> }> {
     if (this.cache) return this.cache;
     const rows: Array<Record<string, unknown>> = await this.db.find(SystemConstants.TABLE.TENANTS, {});
-    const map = new Map<string, TenantRecord>();
+    const byHost = new Map<string, TenantRecord>();
+    const byId = new Map<string, TenantRecord>();
     for (const row of rows ?? []) {
       const tenant = TenantRecord.from(row);
+      byId.set(tenant.id, tenant);
       for (const host of tenant.hosts()) {
-        map.set(host, tenant);
+        byHost.set(host, tenant);
       }
     }
-    this.cache = map;
-    return map;
+    this.cache = { byHost, byId };
+    return this.cache;
   }
 }
