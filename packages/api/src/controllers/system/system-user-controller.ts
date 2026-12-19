@@ -8,6 +8,7 @@ import { AccountEmailConfirmation } from '@api/services/account-email-confirmati
 import { RoleGrantError } from '@api/services/role-grant-error';
 import { RoleScopeError } from '@api/services/role-scope-error';
 import { SiteMemberInvitation } from '@api/services/site-member-invitation';
+import { SiteMemberInvitationError } from '@api/services/site-member-invitation-error';
 import { PlatformAccessResolver } from '@api/services/request/platform-access-resolver';
 import { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 
@@ -120,6 +121,10 @@ export class SystemUserController {
       }
       res.json({ success: true, id: await this.runtime.users.saveUser(id, req.body, { identity }) });
     } catch (error: any) {
+      if (error instanceof SiteMemberInvitationError) {
+        res.status(409).json({ error: error.code, message: error.message });
+        return;
+      }
       res.status(500).json({ error: error.message });
     }
   }

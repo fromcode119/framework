@@ -1,4 +1,5 @@
-import { AccountScope, ConsoleRoles, CoercionUtils, RequestContextUtils, SystemConstants, TenantMembershipService } from '@fromcode119/core';
+import { AccountScope, ConsoleRoles, CoercionUtils, RequestContextUtils, SystemConstants, TenantMembership, TenantMembershipService } from '@fromcode119/core';
+import { SiteMemberInvitationError } from '@api/services/site-member-invitation-error';
 
 /**
  * Adding a person to the site in scope from its Users (Team) page: a new account for a new address,
@@ -29,6 +30,7 @@ export class SiteMemberInvitation {
       ? await this.consoleAccount(CoercionUtils.toString(body?.email))
       : null;
     if (existing) {
+      await this.ensureMayLink(existing, tenantId);
       await memberships.grant(existing, tenantId, roles);
       return { id: Number(existing), joined: true };
     }
@@ -56,6 +58,25 @@ export class SiteMemberInvitation {
     if (!address) return null;
     const row = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { email: address, account_scope: AccountScope.CONSOLE }));
     return row?.id !== undefined && row?.id !== null ? CoercionUtils.toString(row.id) : null;
+  }
+
+  /**
+   * The create path only ADDS a person. Someone already on the team is changed from the list, where the
+   * owner's protection and the role rules apply — otherwise re-inviting an address would rewrite an
+   * existing member's roles, the owner's included. And an account that, once added, would count as
+   * this site's own (no other site, not the platform's) is not linked: a site may change the email and
+   * password of an account it alone holds, so linking it would hand the site an account it never made.
+   */
+  private async ensureMayLink(userId: string, tenantId: string): Promise<void> {
+    const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: userId } })) ?? [];
+    const memberships = rows.map((row: Record<string, unknown>) => TenantMembership.from(row));
+    if (memberships.some((membership: TenantMembership) => membership.tenantId === tenantId && membership.isActive)) {
+      throw SiteMemberInvitationError.alreadyMember();
+    }
+    const platformAdmin = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId), is_platform_admin: true }));
+    if (platformAdmin || !memberships.some((membership: TenantMembership) => membership.tenantId !== tenantId)) {
+      throw SiteMemberInvitationError.notShared();
+    }
   }
 
   /** Removes an account this request made and could not give the role, so a refusal leaves nothing behind. */
