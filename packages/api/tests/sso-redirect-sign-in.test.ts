@@ -156,6 +156,37 @@ describe('the account a provider identity signs into', () => {
     expect(join).toHaveBeenCalledWith(expect.anything(), 7);
   });
 
+  it("signs in the console account of someone on the team of a workspace this site sold, creating nothing and joining nothing", async () => {
+    const vera = { id: 9, email: 'vera@example.com', account_scope: 'console' };
+    const { self, db } = controller();
+    vi.spyOn(self, 'isFrontendRegistrationEnabledForRequest').mockResolvedValue(false);
+    const team = vi.spyOn(self, 'soldWorkspaceTeamAccount').mockResolvedValue(vera);
+    const join = vi.spyOn(self, 'joinStorefrontSite').mockResolvedValue(undefined);
+    vi.spyOn(self, 'setEmailProven').mockResolvedValue(undefined);
+
+    expect(await self.resolveSsoAccount(request(), new SsoIdentity('vera@example.com', true), 'google')).toBe(vera);
+    expect(team).toHaveBeenCalledWith(expect.anything(), 'vera@example.com');
+    expect(db.inserted).toHaveLength(0);
+    expect(join).not.toHaveBeenCalled();
+  });
+
+  it('keeps a team account that is not active out', async () => {
+    const { self, db } = controller();
+    vi.spyOn(self, 'soldWorkspaceTeamAccount').mockResolvedValue({ id: 9, email: 'vera@example.com' });
+    vi.spyOn(self, 'getUserAccountStatus').mockResolvedValue(AccountStatus.SUSPENDED);
+    expect(await self.resolveSsoAccount(request(), new SsoIdentity('vera@example.com', true), 'google')).toBe(SsoSignInError.ACCOUNT_INACTIVE);
+    expect(db.inserted).toHaveLength(0);
+  });
+
+  it("does not look for a team account when the site's own account exists", async () => {
+    const { self } = controller(new DatabaseStub([existing]));
+    const team = vi.spyOn(self, 'soldWorkspaceTeamAccount');
+    vi.spyOn(self, 'belongsToStorefrontSite').mockResolvedValue(true);
+    vi.spyOn(self, 'joinStorefrontSite').mockResolvedValue(undefined);
+    expect(await self.resolveSsoAccount(request(), new SsoIdentity('owner@example.com', true), 'google')).toBe(existing);
+    expect(team).not.toHaveBeenCalled();
+  });
+
   it('treats a missing emailVerified in a hook answer as NOT verified', () => {
     expect(SsoIdentity.from({ email: 'a@example.com' }).emailVerified).toBe(false);
     expect(SsoIdentity.from({ email: 'a@example.com', emailVerified: true }).emailVerified).toBe(true);

@@ -253,6 +253,7 @@ export class AuthControllerSso extends AuthControllerRegistration {
     if (!identity.emailVerified || !identity.email || !this.isValidEmail(identity.email)) return SsoSignInError.UNVERIFIED_EMAIL;
 
     let user = await AccountDirectory.findByEmail(this.db, identity.email);
+    if (!user) { const team = await this.provenTeamAccount(req, identity.email); if (team) return team; }
     if (!user) {
       if (!(await this.isFrontendRegistrationEnabledForRequest(req))) return SsoSignInError.REGISTRATION_CLOSED;
       const hashedPassword = await this.auth.hashPassword(randomBytes(24).toString('hex'));
