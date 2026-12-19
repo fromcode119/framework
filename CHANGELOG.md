@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.853] - 2026-12-19
+
+### Added
+
+- **backup**: configurable number of kept archives and a disk check before the archive ([#2137](https://github.com/fromcode119/framework/pull/2137))
+
+### Fixed
+
+- **backup**: a system archive without the database is a failed backup ([#2136](https://github.com/fromcode119/framework/pull/2136))
+- **backup**: leave plugin .npm-cache folders out of the system archive ([#2138](https://github.com/fromcode119/framework/pull/2138))
+
 ## [0.2.852] - 2026-12-19
 
 ### Fixed
