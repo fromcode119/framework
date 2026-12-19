@@ -60,7 +60,8 @@ export class SystemBackupHelper {
     try {
       await tar.create(
         {
-          filter: (entryPath, stat) => !BackupArchivePathService.isArchivePathExcluded(String(entryPath || ''), excludePaths)
+          filter: (entryPath, stat) => !SystemBackupHelper.isPackageCache(String(entryPath || ''))
+            && !BackupArchivePathService.isArchivePathExcluded(String(entryPath || ''), excludePaths)
             && SystemBackupHelper.isReadableEntry(rootDir, String(entryPath || ''), stat as fs.Stats, unreadable),
           gzip: true,
           file: backupPath,
@@ -73,6 +74,24 @@ export class SystemBackupHelper {
       throw error;
     }
     return unreadable;
+  }
+
+  /** An npm download cache inside a plugin or theme: rebuilt on install, and gigabytes of it are not data. */
+  static isPackageCache(entryPath: string): boolean {
+    return entryPath.replace(/\\/g, '/').split('/').includes('.npm-cache');
+  }
+
+  /** A warning when the disk holding `dir` is nearly full, so the next backup does not stop on ENOSPC. */
+  static lowDiskWarning(dir: string, minFreeFraction: number = 0.15): string[] {
+    try {
+      const stats = fs.statfsSync(dir);
+      const total = Number(stats.blocks) * Number(stats.bsize);
+      const free = Number(stats.bavail) * Number(stats.bsize);
+      if (!total || free / total >= minFreeFraction) return [];
+      return [`The disk is ${Math.round((1 - free / total) * 100)}% full (${(free / 1024 ** 3).toFixed(1)} GB free). The next backup may stop for lack of space; remove old backups or free space.`];
+    } catch {
+      return [];
+    }
   }
 
   /**

@@ -1,4 +1,6 @@
 import fs from 'fs';
+import zlib from 'zlib';
+import readline from 'readline';
 import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
@@ -18,6 +20,11 @@ import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-b
  *   lot. Such relations are left out and each one is named in a warning.
  * - **The dump is written compressed** (`.sql.gz`, plain SQL inside). Uncompressed it was ten times the
  *   size, and five kept copies took as much disk as the rest of the server.
+ * - **Row-level security never thins the dump silently.** `--enable-row-security` would make `pg_dump`
+ *   succeed while writing only the rows the role may see. Instead the role is asked first: when RLS
+ *   applies to it on any table, no dump is attempted and the backup fails naming the role and tables.
+ * - **A written dump is read back.** It must be gzip-complete, end with pg_dump's closing marker and
+ *   hold a `CREATE TABLE` for every table the server has (bar the ones reported as left out).
  * - **A dump that still fails says why.** The first line `pg_dump` wrote is reported, so the backup
  *   screen shows the cause instead of "no snapshot available".
  */
@@ -33,6 +40,24 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
       AND NOT has_table_privilege(c.oid, 'SELECT')
     ORDER BY 1`;
 
+  /** Tables the connecting role would see only in part: RLS is on and neither bypass nor ownership lifts it. */
+  private static readonly RLS_SQL = `
+    SELECT format('%I.%I', n.nspname, c.relname)
+    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relkind IN ('r', 'p') AND c.relrowsecurity
+      AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg\\_%'
+      AND NOT COALESCE((SELECT r.rolsuper OR r.rolbypassrls FROM pg_roles r WHERE r.rolname = current_user), false)
+      AND (c.relforcerowsecurity OR NOT pg_has_role(current_user, c.relowner, 'MEMBER'))
+    ORDER BY 1`;
+
+  /** Every table a complete dump must create. */
+  private static readonly TABLES_SQL = `
+    SELECT format('%I.%I', n.nspname, c.relname)
+    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relkind IN ('r', 'p') AND NOT c.relispartition
+      AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg\\_%'
+    ORDER BY 1`;
+
   readonly dialect = 'postgres';
 
   async createBackup(dbUrl: string, context: IDatabaseBackupContext): Promise<string | null> {
@@ -46,6 +71,14 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
     const dumpPath = path.join(context.backupsPath, `db-dump-${context.timestamp}.sql.gz`);
     const options = { env: { ...process.env, PGPASSWORD: target.password }, maxBuffer: 1024 * 1024 * 64 };
     const unreadable = await PostgresDatabaseBackupHandler.unreadableRelations(target.connection, options);
+
+    const restricted = await PostgresDatabaseBackupHandler.query(target.connection, PostgresDatabaseBackupHandler.RLS_SQL, options);
+    if (restricted.length) {
+      const reason = `row-level security applies to the backup role on ${restricted.length} table${restricted.length === 1 ? '' : 's'} (${restricted.slice(0, 5).join(', ')}${restricted.length > 5 ? ', …' : ''}), so a dump would be incomplete. Run the backup as a role that bypasses it: set DATABASE_MIGRATION_URL to the schema owner without FORCE, or to a role with BYPASSRLS.`;
+      console.error(`[BackupService] PostgreSQL dump failed: ${reason}`);
+      context.warnings?.push(`The database was not backed up: ${reason}`);
+      return null;
+    }
 
     try {
       await PostgresDatabaseBackupHandler.execFileAsync('pg_dump', [
@@ -64,12 +97,53 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
       return null;
     }
 
+    const expected = (await PostgresDatabaseBackupHandler.query(target.connection, PostgresDatabaseBackupHandler.TABLES_SQL, options))
+      .filter((table) => !unreadable.includes(table));
+    const problem = await PostgresDatabaseBackupHandler.verify(dumpPath, expected);
+    if (problem) {
+      fs.rmSync(dumpPath, { force: true });
+      console.error(`[BackupService] PostgreSQL dump failed verification: ${problem}`);
+      context.warnings?.push(`The database was not backed up: the dump failed its check (${problem}).`);
+      return null;
+    }
+
     if (unreadable.length) {
       const message = `The database backup leaves out ${unreadable.length === 1 ? 'a table' : 'tables'} the application's database role cannot read: ${unreadable.join(', ')}.`;
       console.warn(`[BackupService] ${message}`);
       context.warnings?.push(message);
     }
     return dumpPath;
+  }
+
+  /** One column of rows from the server. An unanswerable question gives an empty list. */
+  private static async query(connection: string, sql: string, options: Record<string, unknown>): Promise<string[]> {
+    try {
+      const { stdout } = await PostgresDatabaseBackupHandler.execFileAsync('psql', [
+        `--dbname=${connection}`, '--no-psqlrc', '--tuples-only', '--no-align', '--set=ON_ERROR_STOP=1', `--command=${sql}`,
+      ], options);
+      return String(stdout || '').split('\n').map((line) => line.trim()).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  /** Reads the dump back. Answers what is wrong with it, or null when it holds every expected table. */
+  private static async verify(dumpPath: string, expected: string[]): Promise<string | null> {
+    const created = new Set<string>();
+    let complete = false;
+    try {
+      const lines = readline.createInterface({ input: fs.createReadStream(dumpPath).pipe(zlib.createGunzip()), crlfDelay: Infinity });
+      for await (const line of lines) {
+        if (line.startsWith('CREATE TABLE ')) created.add(line.slice(13).replace(/ \($/, '').replace(/"/g, '').trim());
+        else if (line.startsWith('-- PostgreSQL database dump complete')) complete = true;
+      }
+    } catch (error: any) {
+      return `it could not be read back: ${String(error?.message || error)}`;
+    }
+    if (!complete) return 'it does not end with pg_dump\'s completion marker';
+    const normalised = new Set(Array.from(created).map((name) => name.toLowerCase()));
+    const missing = expected.filter((table) => !normalised.has(table.replace(/"/g, '').toLowerCase()));
+    return missing.length ? `${missing.length} table${missing.length === 1 ? ' is' : 's are'} missing: ${missing.slice(0, 5).join(', ')}` : null;
   }
 
   /** Asked of the server before the dump. If it cannot be asked, the dump runs with nothing left out. */

@@ -6,6 +6,7 @@ import * as tar from 'tar';
 import { ProjectPaths } from '@core/config/paths';
 import { BackupService } from '@core/management/backup-service';
 import { BackupSectionKey } from '@core/management/enums/backup-section-key.enum';
+import { SystemBackupHelper } from '@core/management/helpers/system-backup-helper';
 import { FrameworkRootLocator } from '@core/config/framework-root-locator';
 
 describe('BackupService', () => {
@@ -14,6 +15,7 @@ describe('BackupService', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     delete process.env.DATABASE_URL;
+    delete process.env.DATABASE_MIGRATION_URL;
     delete process.env.DB_DIALECT;
     delete process.env.FROMCODE_PROJECT_ROOT;
     FrameworkRootLocator.forget();
@@ -93,6 +95,7 @@ describe('BackupService', () => {
     fs.writeFileSync(path.join(locked, 'index.js'), 'analytics', 'utf8');
     fs.chmodSync(locked, 0o000);
 
+    vi.spyOn(SystemBackupHelper, 'lowDiskWarning').mockReturnValue([]);
     try {
       const result = await BackupService.createSystemBackupBundle({ sections: [BackupSectionKey.PLUGINS] });
 
@@ -114,6 +117,7 @@ describe('BackupService', () => {
     const dumpPath = path.join(BackupService.getBackupsDirectory('database'), 'db-dump-2026-11-20.sql');
     fs.mkdirSync(path.dirname(dumpPath), { recursive: true });
     fs.writeFileSync(dumpPath, 'dump', 'utf8');
+    vi.spyOn(SystemBackupHelper, 'lowDiskWarning').mockReturnValue([]);
     vi.spyOn(BackupService, 'backupDatabase').mockResolvedValue(dumpPath);
     const copies = vi.spyOn(fs, 'copyFileSync');
 
@@ -126,5 +130,46 @@ describe('BackupService', () => {
     await tar.list({ file: result.backupPath, onentry: (entry) => { archived.push(entry.path); } });
     expect(archived).toContain(path.relative(sandbox, dumpPath).split(path.sep).join('/'));
     expect(fs.existsSync(dumpPath)).toBe(true);
+  });
+
+  it('fails the whole backup, and leaves no archive, when the database was there and was not dumped', async () => {
+    const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'backup-service-db-failed-'));
+    temporaryDirectories.push(sandbox);
+    process.env.FROMCODE_PROJECT_ROOT = sandbox;
+    process.env.DATABASE_URL = 'postgresql://app@db:5432/fromcode';
+    fs.writeFileSync(path.join(sandbox, 'package.json'), JSON.stringify({ name: '@fromcode119/framework' }), 'utf8');
+    vi.spyOn(BackupService, 'backupDatabase').mockImplementation(async (warnings: string[] = []) => {
+      warnings.push('The database was not backed up: pg_dump: error: query would be affected by row-level security policy for table "users"');
+      return null;
+    });
+
+    await expect(BackupService.createSystemBackupBundle({ sections: [BackupSectionKey.CORE, BackupSectionKey.DATABASE] }))
+      .rejects.toThrow('row-level security policy for table "users"');
+    const systemDir = BackupService.getBackupsDirectory('system');
+    expect(fs.existsSync(systemDir) ? fs.readdirSync(systemDir) : []).toEqual([]);
+  });
+
+  it('leaves a plugin\'s npm download cache out of the archive', async () => {
+    const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'backup-service-npm-cache-'));
+    temporaryDirectories.push(sandbox);
+    process.env.FROMCODE_PROJECT_ROOT = sandbox;
+    fs.writeFileSync(path.join(sandbox, 'package.json'), JSON.stringify({ name: '@fromcode119/framework' }), 'utf8');
+    fs.mkdirSync(path.join(sandbox, 'plugins', 'shop', '.npm-cache', '_cacache'), { recursive: true });
+    fs.writeFileSync(path.join(sandbox, 'plugins', 'shop', '.npm-cache', '_cacache', 'blob'), 'cache', 'utf8');
+    fs.writeFileSync(path.join(sandbox, 'plugins', 'shop', 'index.js'), 'shop', 'utf8');
+    vi.spyOn(SystemBackupHelper, 'lowDiskWarning').mockReturnValue([]);
+
+    const result = await BackupService.createSystemBackupBundle({ sections: [BackupSectionKey.PLUGINS] });
+
+    const archived: string[] = [];
+    await tar.list({ file: result.backupPath, onentry: (entry) => { archived.push(entry.path); } });
+    expect(archived).toContain('plugins/shop/index.js');
+    expect(archived.some((entry) => entry.includes('.npm-cache'))).toBe(false);
+  });
+
+  it('warns when the disk is nearly full', () => {
+    vi.spyOn(fs, 'statfsSync').mockReturnValue({ blocks: 100, bsize: 1024 ** 3, bavail: 5 } as any);
+
+    expect(SystemBackupHelper.lowDiskWarning('/x')[0]).toContain('95% full');
   });
 });
