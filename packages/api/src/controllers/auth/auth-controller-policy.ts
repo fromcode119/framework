@@ -47,6 +47,19 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     return Boolean(await this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: String(userId), tenant_id: storefrontId }));
   }
 
+  /**
+   * On a site's storefront, the console account of someone on the team of a workspace that site sold, or
+   * null. The storefront finds only its own people, and such a person is not one of them (they hold no
+   * membership on the site, so their account stays the workspace's), yet this is where they sign in.
+   */
+  protected async soldWorkspaceTeamAccount(req: Request, email: string): Promise<any> {
+    const siteId = AuthControllerPolicy.storefrontSiteId(req);
+    if (!TenantMode.isEnabled() || !siteId || !email) return null;
+    const account = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { email, account_scope: AccountScope.CONSOLE }));
+    if (!account) return null;
+    return (await new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, String(account.id))).length > 0 ? account : null;
+  }
+
   protected static storefrontSiteId(req: Request): string {
     return (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE ? String((req as any).tenant?.id ?? '') : '';
   }
@@ -124,15 +137,23 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     const storefrontId: string | null = (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE
       ? ((req as any).tenant?.id ?? null)
       : null;
+    const memberOfStorefront = storefrontId ? await memberships.hasAccess(String(user.id), storefrontId) : false;
+    // A person on the team of a workspace this site sold signs in here as its buyer does, so the site can
+    // open their console — but holds nothing on the site: no membership is written (the account stays the
+    // workspace's own), and the session carries no roles, so global ones never act here.
+    const teamOfSoldWorkspace = Boolean(storefrontId) && !memberOfStorefront
+      && (await new WorkspacePlanGrants(this.db).memberOfSoldBy(String(storefrontId), String(user.id))).length > 0;
     const selectedTenantId = LoginTenantChoice.choose({
       workspaceId: workspace?.id ?? soldWorkspaceId,
       storefrontId,
-      mayEnterStorefront: storefrontId ? await memberships.hasAccess(String(user.id), storefrontId) : false,
+      mayEnterStorefront: memberOfStorefront || teamOfSoldWorkspace,
       administeredIds: availableTenants.map((tenant) => tenant.id),
     });
 
     // Entering a site at login is entering it scoped — same rule as switching site later.
-    const scoped = await this.scopeSessionToTenant(String(user.id), selectedTenantId, { roles, permissions });
+    const scoped = teamOfSoldWorkspace && selectedTenantId === storefrontId
+      ? { roles: [] as string[], permissions: [] as string[] }
+      : await this.scopeSessionToTenant(String(user.id), selectedTenantId, { roles, permissions });
     userResponse.roles = scoped.roles;
     userResponse.permissions = scoped.permissions;
     const token = await this.auth.generateToken(userResponse, {
