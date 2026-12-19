@@ -56,8 +56,16 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     const siteId = AuthControllerPolicy.storefrontSiteId(req);
     if (!TenantMode.isEnabled() || !siteId || !email) return null;
     const account = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { email, account_scope: AccountScope.CONSOLE }));
-    if (!account) return null;
-    return (await new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, String(account.id))).length > 0 ? account : null;
+    return account && await this.onlyOnTeamOfSoldWorkspace(siteId, String(account.id)) ? account : null;
+  }
+
+  /**
+   * On the team of a workspace this site sold, and holding no membership row on the site in any state.
+   * A row of any state keeps the site's own rules: one the site suspended stays shut out.
+   */
+  private async onlyOnTeamOfSoldWorkspace(siteId: string, userId: string): Promise<boolean> {
+    const row = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: userId, tenant_id: siteId }));
+    return !row && (await new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, userId)).length > 0;
   }
 
   protected static storefrontSiteId(req: Request): string {
@@ -142,7 +150,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     // open their console — but holds nothing on the site: no membership is written (the account stays the
     // workspace's own), and the session carries no roles, so global ones never act here.
     const teamOfSoldWorkspace = Boolean(storefrontId) && !memberOfStorefront
-      && (await new WorkspacePlanGrants(this.db).memberOfSoldBy(String(storefrontId), String(user.id))).length > 0;
+      && await this.onlyOnTeamOfSoldWorkspace(String(storefrontId), String(user.id));
     const selectedTenantId = LoginTenantChoice.choose({
       workspaceId: workspace?.id ?? soldWorkspaceId,
       storefrontId,

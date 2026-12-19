@@ -138,4 +138,15 @@ describe('a customer signing in on a storefront', () => {
     expect(await probe(db).teamAccount({ ...storefrontRequest('shop'), tenantSurface: 'admin' }, 'vera@example.com')).toBeNull();
     vi.restoreAllMocks();
   });
+
+  it('keeps a person the site suspended out, even when they are on the team of a workspace it sold', async () => {
+    vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockResolvedValue(['ws-anna']);
+    const db = new DatabaseStub([{ user_id: '9', tenant_id: 'shop', roles: '["customer"]', state: 'suspended' }]);
+    const { token } = await probe(db).issue(storefrontRequest('shop'), response(), { id: 9, email: 'vera@example.com', roles: [] });
+
+    expect((jwt.verify(token, SECRET) as any).tenantId).toBeUndefined();
+    db.findOne = async (table: string, where: any) => (table === SystemConstants.TABLE.USERS ? { id: 9 } : (where.tenant_id === 'shop' ? { state: 'suspended' } : null));
+    expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBeNull();
+    vi.restoreAllMocks();
+  });
 });
