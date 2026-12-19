@@ -6,6 +6,7 @@ import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route';
 import { PluginPlatformClaims } from '@core/plugin/platform/plugin-platform-claims';
+import { PluginPlatformKeyCounters } from '@core/plugin/platform/plugin-platform-key-counters';
 import { PluginPlatformDelivery } from '@core/plugin/platform/plugin-platform-delivery';
 import { PluginPlatformHandoffs } from '@core/plugin/platform/plugin-platform-handoffs';
 import { PluginPlatformReceivers } from '@core/plugin/platform/plugin-platform-receivers';
@@ -39,6 +40,7 @@ export class PlatformContextProxy {
     const delivery = new PluginPlatformDelivery(manager.db);
     const handoffs = new PluginPlatformHandoffs(manager.db);
     const settings = new PluginPlatformSettings(manager.db);
+    const counters = new PluginPlatformKeyCounters(manager.db);
 
     const requirePlatformPlugin = (): void => {
       if (plugin.manifest.platform !== true) throw new Error(`${PluginPlatformRoute.NOT_PLATFORM}: plugin "${slug}" does not declare a platform part`);
@@ -53,6 +55,15 @@ export class PlatformContextProxy {
       const tenantId = currentTenant();
       if (TenantMode.isEnabled() && !tenantId) throw new Error(`${PluginPlatformRoute.NEEDS_TENANT}: ${what} needs a site or workspace`);
       return tenantId;
+    };
+
+    /** The key, when the current site or workspace holds it: a count on a key is only its holder's. */
+    const ownKey = async (key: unknown, what: string): Promise<string> => {
+      const tenantId = requireTenantScope(what);
+      const wanted = String(key ?? '').trim();
+      const owner = wanted ? await claims.ownerOf(slug, wanted) : null;
+      if (!owner || owner.tenantId !== tenantId) throw new Error(`${PluginPlatformRoute.NOT_OWNER}: ${what} needs a key this site or workspace holds`);
+      return wanted;
     };
 
     return {
@@ -137,6 +148,10 @@ export class PlatformContextProxy {
       claims: async () => claims.keysOf(slug, requireTenantScope('listing claims')),
 
       release: async (keys) => claims.release(slug, requireTenantScope('releasing claims'), keys),
+
+      keyCounter: async (key, name) => counters.read(slug, await ownKey(key, 'reading a key counter'), String(name ?? '').trim()),
+
+      advanceKeyCounter: async (key, name) => counters.advance(slug, await ownKey(key, 'advancing a key counter'), String(name ?? '').trim()),
 
       onDelivery: (handler) => {
         requirePlatformPlugin();

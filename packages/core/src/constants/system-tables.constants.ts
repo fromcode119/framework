@@ -119,6 +119,7 @@ export class SystemTables {
     PLUGIN_PLATFORM_SETTINGS: '_system_plugin_platform_settings',
     PLUGIN_CLAIMS: '_system_plugin_claims',
     PLUGIN_PLATFORM_HANDOFFS: '_system_plugin_platform_handoffs',
+    PLUGIN_KEY_COUNTERS: '_system_plugin_key_counters',
     USERS_ROLES: '_system_users_roles',
     MIGRATIONS: '_system_migrations',
     PEOPLE: 'people',
