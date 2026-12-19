@@ -33,6 +33,11 @@ export class WorkspaceSale {
     return seller && owner ? new WorkspaceSale(seller, owner, buyer || owner) : null;
   }
 
+  /** Whether `siteId` is the site that sold this workspace. */
+  static async soldBy(db: any, workspaceId: string, siteId: string): Promise<boolean> {
+    return Boolean(siteId) && (await WorkspaceSale.read(db, workspaceId))?.sellerSiteId === siteId;
+  }
+
   async write(db: any, workspaceId: string): Promise<void> {
     await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId, buyerUserId: this.buyerUserId });
   }
