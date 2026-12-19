@@ -255,7 +255,8 @@ export class PluginGuestHttp {
         const roles: string[] = Array.isArray(req.user.roles) ? req.user.roles.map(String) : [];
         const permissions = (await this.remote.call('context', [{ name: 'auth' }, { name: 'getPermissionsForRoles', args: [roles] }])) as string[];
         const granted = Array.isArray(permissions) ? permissions.map(String) : [];
-        if (required.every((entry) => PermissionGrants.covers(granted, entry))) {
+        // Any ONE of the listed permissions opens the route, as the host's own guard decides.
+        if (required.some((entry) => PermissionGrants.covers(granted, entry))) {
           next();
           return;
         }
