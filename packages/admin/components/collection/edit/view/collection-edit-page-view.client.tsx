@@ -185,7 +185,7 @@ export class CollectionEditPageView extends Reactor {
     );
     if (AppearanceEditor) {
       // The appearance lays the record out; saving, deleting and its confirmation stay this page's.
-      const controller = CollectionEditControllerBuilder.build(edit, { listHref: `/${pluginSlug}/${slug}`, canSave, canDelete: access.canDelete });
+      const controller = CollectionEditControllerBuilder.build(edit, { listHref: `/${pluginSlug}/${slug}`, recordHref: `/${pluginSlug}/${slug}/${this.id}`, canSave, canDelete: access.canDelete });
       return <>{<AppearanceEditor edit={controller} />}{dialogs}</>;
     }
 

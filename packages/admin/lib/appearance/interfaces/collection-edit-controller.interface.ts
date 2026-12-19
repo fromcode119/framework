@@ -21,6 +21,14 @@ export interface ICollectionEditController {
   listHref: string;
   /** Main sections first, then the ones the standard editor shows in its sidebar. */
   sections: ICollectionEditSection[];
+  /**
+   * What else the record holds and `sections` does not draw yet: one row per section with fields above the
+   * everyday level (`admin.level`), its title and how many fields it adds. Empty for a record not yet saved.
+   * An editor that offers none of these leaves those fields out of reach, so each row needs a way in.
+   */
+  more: Array<{ key: string; title: string; count: number }>;
+  /** Opens one `more` section: it then arrives in `sections` with all its fields, and the address keeps it open. */
+  openMore: (key: string) => void;
   /** Draws one field from `sections` through the admin's own renderer, bound to this record. */
   renderField: (field: ICollectionEditSection['fields'][number]) => ReactNode;
   /** The record's values as they stand in the form, saved or not; what a preview of the record is drawn from. */
