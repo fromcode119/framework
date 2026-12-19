@@ -47,7 +47,8 @@ export class SiteMemberInvitation {
     }
     // Only an account whose owner sets the password (from the emailed link, which proves the address) is let
     // in on the seller's site: one the inviter gave a password would sign the inviter in there under its name.
-    if (!CoercionUtils.toString(body.password).trim()) await this.letInThroughSeller(CoercionUtils.toString(created), tenantId);
+    // The same test the account is made with (`password || generated`), so no value slips between the two.
+    if (!body.password) await this.letInThroughSeller(CoercionUtils.toString(created), tenantId);
     return { id: created, joined: false };
   }
 

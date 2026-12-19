@@ -132,8 +132,10 @@ describe('SiteMemberInvitation', () => {
     vi.spyOn(TenantMembershipService.prototype, 'rolesForMembership').mockResolvedValue(null);
 
     await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'p@test.localhost', password: 'chosen-by-inviter', roles: ['manager'] });
+    await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'q@test.localhost', password: '   ', roles: ['manager'] });
+    await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'r@test.localhost', password: ['x'], roles: ['manager'] });
 
-    expect(grant).toHaveBeenCalledTimes(1);
+    expect(grant).toHaveBeenCalledTimes(3);
     expect(grant).toHaveBeenCalledWith('13', 'ws-a', ['manager']);
   });
 });
