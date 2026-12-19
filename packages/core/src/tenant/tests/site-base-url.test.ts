@@ -287,6 +287,31 @@ describe('the console an operator reports being on', () => {
   });
 });
 
+describe('the customers\' console of the site that sold a workspace', () => {
+  const seller = { id: 'product', isWorkspace: false, roleFor: (host: string) => (host === 'app.product.example' ? TenantHostRole.CUSTOMER_CONSOLE : TenantHostRole.STOREFRONT) };
+  const wireSeller = () => {
+    SiteBaseUrl.registerDatabase({} as never);
+    vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveByHost: async (host: string) => (host.endsWith('product.example') ? seller : null) } as never);
+    vi.spyOn(WorkspaceSale, 'read').mockImplementation(async (_db, id) => (id === 'ws-ana' ? new WorkspaceSale('product', '7') : id === 'ws-other' ? new WorkspaceSale('another-seller', '8') : null));
+  };
+
+  it('is kept for a workspace that site sold, so a connection comes back to the console it started on', async () => {
+    multiTenant();
+    urls[ApplicationUrlUtils.ADMIN_APP] = 'https://console.platform.example';
+    wireSeller();
+    expect(await SiteBaseUrl.consoleOrigin('https://app.product.example', 'ws-ana')).toBe('https://app.product.example');
+  });
+
+  it('is refused for a workspace another site sold, an unsold one, or the seller\'s storefront host', async () => {
+    multiTenant();
+    urls[ApplicationUrlUtils.ADMIN_APP] = 'https://console.platform.example';
+    wireSeller();
+    expect(await SiteBaseUrl.consoleOrigin('https://app.product.example', 'ws-other')).toBe('');
+    expect(await SiteBaseUrl.consoleOrigin('https://app.product.example', 'ws-none')).toBe('');
+    expect(await SiteBaseUrl.consoleOrigin('https://shop.product.example', 'ws-ana')).toBe('');
+  });
+});
+
 describe('the console path a site serves its console on', () => {
   const site = (consolePath: string, storefrontHosts: string[]) => ({
     id: 'my-site',

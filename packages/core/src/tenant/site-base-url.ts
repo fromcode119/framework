@@ -7,6 +7,7 @@ import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
 import { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
+import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
 /**
  * The absolute base URL of the SITE this code is running for.
@@ -177,10 +178,10 @@ export class SiteBaseUrl {
   /**
    * `origin` when it is a console of THIS deployment the site may be operated from, otherwise ''.
    *
-   * The browser reports which console an operator is on, and a round trip that leaves the console
-   * (an OAuth dialog) returns there. A header is the caller's to write, so it is only believed when it
-   * names a console the platform itself declares: the platform's own console address, a host of the
-   * site, or a host of a workspace. Anything else would make the return leg an open redirect.
+   * The browser reports which console an operator is on, and a round trip that leaves the console (an
+   * OAuth dialog) returns there. A header is the caller's to write, so it is only believed when it names a
+   * console the platform declares: its own, a host of the site or of a workspace, or the customers' console
+   * of the site that sold this workspace (which has none of its own). Anything else is an open redirect.
    */
   static async consoleOrigin(origin: string, tenantId: string): Promise<string> {
     let url: URL;
@@ -195,7 +196,8 @@ export class SiteBaseUrl {
     try {
       const resolver = TenantResolverService.shared(SiteBaseUrl.database);
       const owner = await resolver.resolveByHost(url.host) ?? await resolver.resolveByHost(url.hostname);
-      return owner && (owner.id === id || owner.isWorkspace) ? url.origin : '';
+      if (owner && (owner.id === id || owner.isWorkspace)) return url.origin;
+      return owner?.roleFor(url.hostname) === TenantHostRole.CUSTOMER_CONSOLE && await WorkspaceSale.soldBy(SiteBaseUrl.database, id, owner.id) ? url.origin : '';
     } catch (error: unknown) {
       SiteBaseUrl.logger.warn(`Could not check the console origin for site "${id}". ${error instanceof Error ? error.message : String(error)}`);
       return '';
@@ -270,10 +272,8 @@ export class SiteBaseUrl {
 
   /**
    * `:8200` when the address this deployment declares for the app carries a port and the site's host does not.
-   *
-   * A tenant record holds hosts, never a port, and a deployment reached on a port of its own (a stack, a
-   * development machine) is reached on that port by every site it serves: a link without it opens nothing.
-   * A deployment on the default port declares none, so nothing is added there.
+   * A tenant record holds hosts, never a port: a deployment reached on a port of its own (a stack, a dev
+   * machine) is reached on it by every site, and a link without it opens nothing. The default port adds none.
    */
   private static declaredPort(app: string, host: string): string {
     if (/:\d+$/.test(host)) return '';
