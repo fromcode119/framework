@@ -61,9 +61,12 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     // The workspace belongs to the PERSON: a site account whose address also has a console account owns
     // it through that console account (the one that holds roles), so that is whom the console opens for.
     const person = await this.consoleAccountOf(userId);
-    let [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
+    const grants = new WorkspacePlanGrants(this.db);
+    // Their own workspace first; else one its buyer invited them into, which is theirs to open as well.
+    let [workspaceId] = await grants.soldTo(site, person);
+    if (!workspaceId) [workspaceId] = await grants.memberOfSoldBy(site, person);
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
-      [workspaceId] = await new WorkspacePlanGrants(this.db).soldTo(site, person);
+      [workspaceId] = await grants.soldTo(site, person);
     }
     // The person's workspace is held by the console account with this address, which this sign-in may not
     // open until the address is proved: the site asks for its sign-in again (a provider or the emailed

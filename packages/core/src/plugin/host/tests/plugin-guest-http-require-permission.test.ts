@@ -8,7 +8,7 @@ import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
  * was refused, and a `<prefix>:*` grant never matched.
  */
 describe('PluginGuestHttp.requirePermission', () => {
-  const run = async (user: Record<string, unknown>, required: string, rolePermissions: Record<string, string[]>) => {
+  const run = async (user: Record<string, unknown>, required: string | string[], rolePermissions: Record<string, string[]>) => {
     const calls: unknown[] = [];
     const http = Object.create(PluginGuestHttp.prototype) as any;
     http.remote = {
@@ -39,5 +39,10 @@ describe('PluginGuestHttp.requirePermission', () => {
     const result = await run({ id: 7, roles: ['customer'] }, 'shop:own', { customer: [] });
     expect(result.passed).toBe(false);
     expect(result.status).toBe(403);
+  });
+
+  it('a list opens the route for any one of its permissions, as the host guard does', async () => {
+    expect((await run({ id: 7, roles: ['viewer'] }, ['shop:manage', 'shop:view'], { viewer: ['shop:view'] })).passed).toBe(true);
+    expect((await run({ id: 7, roles: ['customer'] }, ['shop:manage', 'shop:view'], { customer: [] })).passed).toBe(false);
   });
 });

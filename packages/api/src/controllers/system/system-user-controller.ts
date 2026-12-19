@@ -7,6 +7,8 @@ import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
 import { RoleGrantError } from '@api/services/role-grant-error';
 import { RoleScopeError } from '@api/services/role-scope-error';
+import { SiteMemberInvitation } from '@api/services/site-member-invitation';
+import { SiteMemberInvitationError } from '@api/services/site-member-invitation-error';
 import { PlatformAccessResolver } from '@api/services/request/platform-access-resolver';
 import { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 
@@ -111,10 +113,18 @@ export class SystemUserController {
       if (id !== null && (await this.denyOutsideScope(req, res, id) || await this.denyOwner(req, res, id))) return;
       const identity = id === null || (await this.scope(req)).mayEditIdentity(id);
       if (!identity && await this.refuseIdentityChange(req, res, id as number)) return;
-      const saved = await this.runtime.users.saveUser(id, req.body, { identity });
-      if (id === null) await this.attachToCurrentSite(saved, req.body?.roles);
-      res.json({ success: true, id: saved });
+      if (id === null) {
+        // A new person, or one who already has an account: see SiteMemberInvitation.
+        const added = await new SiteMemberInvitation(this.runtime.db, this.runtime.users).add(req.body ?? {});
+        res.json({ success: true, id: added.id, joined: added.joined });
+        return;
+      }
+      res.json({ success: true, id: await this.runtime.users.saveUser(id, req.body, { identity }) });
     } catch (error: any) {
+      if (error instanceof SiteMemberInvitationError) {
+        res.status(409).json({ error: error.code, code: error.code, message: error.message });
+        return;
+      }
       res.status(500).json({ error: error.message });
     }
   }
@@ -141,29 +151,6 @@ export class SystemUserController {
         + 'cannot be changed here. You can still change their roles and status on this site.',
     });
     return true;
-  }
-
-  /**
-   * A new account created while a site is selected BELONGS to that site.
-   *
-   * A site's users ARE its members — that is what `TenantUserScope` filters by — so an account
-   * created here without a membership was attached to nothing: it did not appear on the Users page
-   * that had just created it, and a site administrator could neither see nor edit it, because the
-   * scope it is judged by is exactly the membership it was never given. Only a platform admin, whose
-   * scope is unrestricted, could see it at all, which is why creating a user LOOKED like it worked.
-   *
-   * With no site in scope there is nothing to attach to, and that is a real answer rather than a
-   * missing one: an account created in the platform scope is a platform-level account.
-   *
-   * The roles are the ones the operator just chose. `grant` upserts, so this cannot duplicate a
-   * membership, and it never widens one that already exists beyond what was asked for.
-   */
-  private async attachToCurrentSite(userId: unknown, roles: unknown): Promise<void> {
-    const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();
-    const id = CoercionUtils.toString(userId);
-    if (!tenantId || !id) return;
-    const granted = Array.isArray(roles) ? roles.map((role) => CoercionUtils.toString(role)).filter(Boolean) : [];
-    await new TenantMembershipService(this.runtime.db as never).grant(id, tenantId, granted);
   }
 
   async getUser(req: Request, res: Response) {

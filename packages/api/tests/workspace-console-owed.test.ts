@@ -54,7 +54,7 @@ describe('settleOwedWorkspace', () => {
 
 describe('workspaceConsole', () => {
   const site = (consoleHost: string) => ({ customerConsoleHosts: () => (consoleHost ? [consoleHost] : []), primaryHost: 'shop.example.test' });
-  function answer(consoleHost: string, soldWorkspace: string, accounts: any[] = [], proven = true) {
+  function answer(consoleHost: string, soldWorkspace: string, accounts: any[] = [], proven = true, invitedInto = '') {
     const c: any = Object.create(AuthControllerConsoleHandoff.prototype);
     c.getRequestHostAndProto = () => ({ host: 'shop.example.test:443', proto: 'https' });
     c.settleOwedWorkspace = async () => false;
@@ -70,6 +70,7 @@ describe('workspaceConsole', () => {
     const mock = () => {
       vi.spyOn(TenantResolverService.prototype, 'resolveById').mockImplementation(async (id: string) => (id === 'site-1' ? site(consoleHost) : { primaryHost: 'ws.example.test', customerConsoleHosts: () => [] }) as any);
       vi.spyOn(WorkspacePlanGrants.prototype, 'soldTo').mockImplementation(async (_site: string, person: string) => (soldWorkspace && person === owner ? [soldWorkspace] : []));
+      vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockImplementation(async (_site: string, person: string) => (invitedInto && person === owner ? [invitedInto] : []));
       issue = vi.spyOn(WorkspaceConsoleHandoff.prototype, 'issue').mockResolvedValue('k');
       vi.spyOn(RequestContextUtils, 'getTenantId').mockReturnValue('site-1' as any);
     };
@@ -114,6 +115,12 @@ describe('workspaceConsole', () => {
     // Asked to sign in again, which proves the address, instead of being left at the console's sign-in.
     expect(result.prove).toBe(true);
     expect(run.issued()).toBeUndefined();
+  });
+
+  it('opens a workspace the person was invited into when they bought none', async () => {
+    const run = answer('app.example.test', '', [], true, 'ws-invited');
+    expect((await run.run()).url).toMatch(/workspace-console\/enter\?token=k$/);
+    expect(WorkspaceConsoleHandoff.prototype.issue).toHaveBeenCalledWith('9', 'ws-invited', 'site-1');
   });
 
   it('goes straight into the console when the site link is followed', async () => {

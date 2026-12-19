@@ -18,6 +18,7 @@ describe('creating a user attaches it to the selected site', () => {
     const runtime: any = {
       users: { saveUser: vi.fn(async () => 286) },
       db: {
+        withPlatformAdmin: vi.fn(async (fn: () => unknown) => fn()),
         findOne: vi.fn(async () => null),
         find: vi.fn(async () => []),
         insert: vi.fn(async (table: string, data: any) => { rows.push({ table, data }); return data; }),
