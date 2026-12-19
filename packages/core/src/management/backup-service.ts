@@ -198,6 +198,9 @@ export class BackupService {
       return await this.createDatabaseOnlyBackup(requestedSections);
     }
 
+    const newest = this.listBackups('system', 'system')[0];
+    SystemBackupHelper.assertDiskFits(backupsPath, newest ? fs.statSync(newest.file).size : 0);
+
     const rootEntries = SystemBackupHelper.collectSystemEntries(rootDir, requestedSections, options.excludePaths);
     const databaseEntry = await this.prepareDatabaseEntry(rootDir, requestedSections, timestamp);
     const toBackup = databaseEntry.tempDbFile ? [...rootEntries, databaseEntry.tempDbFile] : rootEntries;
@@ -214,7 +217,7 @@ export class BackupService {
       SystemBackupHelper.cleanupTemporaryDatabaseEntry(rootDir, databaseEntry.tempDbFile);
     }
 
-    this.cleanupOld('system', 'system', 5);
+    this.cleanupOld('system', 'system', SystemBackupHelper.keepCount());
 
     return {
       backupPath,
@@ -231,7 +234,7 @@ export class BackupService {
       throw new Error(warnings[0] || 'Database backup was requested, but no database snapshot is available in this environment.');
     }
 
-    SystemBackupHelper.cleanupDatabaseOld(this.getBackupsDirectory('database'), 5);
+    SystemBackupHelper.cleanupDatabaseOld(this.getBackupsDirectory('database'), SystemBackupHelper.keepCount());
 
     return {
       backupPath,
@@ -262,7 +265,7 @@ export class BackupService {
     }
 
     const tempDbFile = SystemBackupHelper.databaseArchiveEntry(rootDir, dbDumpPath, timestamp);
-    SystemBackupHelper.cleanupDatabaseOld(this.getBackupsDirectory('database'), 5);
+    SystemBackupHelper.cleanupDatabaseOld(this.getBackupsDirectory('database'), SystemBackupHelper.keepCount());
     return { tempDbFile, warnings };
   }
 

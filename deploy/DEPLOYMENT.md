@@ -336,6 +336,7 @@ existing deployment keeps behaving exactly as it did:
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `postgres` / generated / `fromcode` | The superuser, spent once at boot to create the other two roles. The password is generated into a file the application cannot read. |
 | `DATABASE_MIGRATION_URL` | written by the wizard | Schema owner — runs migrations. |
 | `DATABASE_URL` | written by the wizard | Non-owner runtime login — what actually serves requests. Set BOTH or neither: one role for both jobs disables row-level security silently. |
+| `BACKUP_KEEP_COUNT` | `5` | How many system archives and database dumps are kept. A system backup also refuses to start when the free disk is smaller than the last archive. |
 | `JWT_SECRET` | generated into `data/secrets.json` | 32+ characters. Changing a live one signs every session out. |
 | `INTEGRATION_SECRET_KEY` | generated into `data/secrets.json` | 32+ characters. Changing a live one makes every stored credential undecryptable. |
 

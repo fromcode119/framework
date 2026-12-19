@@ -172,4 +172,20 @@ describe('BackupService', () => {
 
     expect(SystemBackupHelper.lowDiskWarning('/x')[0]).toContain('95% full');
   });
+
+  it('keeps the configured number of archives, 5 when unset or invalid', () => {
+    process.env.BACKUP_KEEP_COUNT = '12';
+    expect(SystemBackupHelper.keepCount()).toBe(12);
+    process.env.BACKUP_KEEP_COUNT = '0';
+    expect(SystemBackupHelper.keepCount()).toBe(5);
+    delete process.env.BACKUP_KEEP_COUNT;
+    expect(SystemBackupHelper.keepCount()).toBe(5);
+  });
+
+  it('refuses an archive the free disk cannot hold, before writing anything', () => {
+    vi.spyOn(fs, 'statfsSync').mockReturnValue({ blocks: 100, bsize: 1024 ** 3, bavail: 1 } as any);
+
+    expect(() => SystemBackupHelper.assertDiskFits('/x', 1.5 * 1024 ** 3)).toThrow('Not enough free disk space');
+    expect(() => SystemBackupHelper.assertDiskFits('/x', 0)).not.toThrow();
+  });
 });

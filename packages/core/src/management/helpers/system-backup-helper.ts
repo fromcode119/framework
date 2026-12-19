@@ -81,6 +81,33 @@ export class SystemBackupHelper {
     return entryPath.replace(/\\/g, '/').split('/').includes('.npm-cache');
   }
 
+  /**
+   * How many system archives (and database dumps) are kept. Declared as `BACKUP_KEEP_COUNT` in the
+   * deployment environment (see deploy/DEPLOYMENT.md); 5 when it is unset or not a positive whole number.
+   */
+  static keepCount(): number {
+    const parsed = Number.parseInt(String(process.env.BACKUP_KEEP_COUNT ?? '').trim(), 10);
+    return Number.isInteger(parsed) && parsed >= 1 ? parsed : 5;
+  }
+
+  /**
+   * Refuses to start an archive the disk cannot hold. The newest archive already kept is the best
+   * estimate of the next one; with none yet there is nothing to compare, so nothing is refused.
+   */
+  static assertDiskFits(dir: string, newestArchiveBytes: number): void {
+    if (!newestArchiveBytes) return;
+    let free: number;
+    try {
+      const stats = fs.statfsSync(dir);
+      free = Number(stats.bavail) * Number(stats.bsize);
+    } catch {
+      return;
+    }
+    if (free < newestArchiveBytes * 1.1) {
+      throw new Error(`Not enough free disk space for a system backup: ${(free / 1024 ** 3).toFixed(1)} GB free, the last archive was ${(newestArchiveBytes / 1024 ** 3).toFixed(1)} GB. Free space or lower BACKUP_KEEP_COUNT, then try again.`);
+    }
+  }
+
   /** A warning when the disk holding `dir` is nearly full, so the next backup does not stop on ENOSPC. */
   static lowDiskWarning(dir: string, minFreeFraction: number = 0.15): string[] {
     try {
