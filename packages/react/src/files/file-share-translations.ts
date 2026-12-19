@@ -1,7 +1,6 @@
 import { ContextBridge } from '@react/context-bridge';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import EN from '@react/files/i18n/en.json';
-import BG from '@react/files/i18n/bg.json';
 
 /**
  * The share page's words, registered twice on purpose.
@@ -16,11 +15,11 @@ export class FileShareTranslations {
 
   static register(): void {
     // Framework-level: synchronous, no bridge, cannot fail.
-    FrameworkTranslations.registerAll({ en: EN as any, bg: BG as any });
+    FrameworkTranslations.registerAll({ en: EN as any });
 
     if (FileShareTranslations.bridged) return;
     try {
-      ContextBridge.registerTranslations({ en: EN, bg: BG });
+      ContextBridge.registerTranslations({ en: EN });
       FileShareTranslations.bridged = true;
     } catch {
       // Bridge not ready — the framework copy above already covers the page, so this is not a failure.

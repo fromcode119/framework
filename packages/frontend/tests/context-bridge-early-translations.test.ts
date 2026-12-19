@@ -51,12 +51,14 @@ describe('ContextBridge.registerTranslations before the bridge is installed', ()
     EarlyTranslationsFixture.reset();
     await import('@fromcode119/react/account/account-translations');
     const { PreBootRegistrationSeed } = await import('@fromcode119/react/context/pre-boot-registration-seed');
-    const BG = (await import('@fromcode119/react/account/i18n/bg.json')).default as Record<string, any>;
+    const EN = (await import('@fromcode119/react/account/i18n/en.json')).default as Record<string, any>;
 
     expect(await EarlyTranslationsFixture.queue()).toHaveLength(1);
     const seed = PreBootRegistrationSeed.consume();
 
-    expect(seed.registeredTranslations.bg?.account?.emailPreferences).toEqual(BG.account.emailPreferences);
+    expect(seed.registeredTranslations.en?.account?.emailPreferences).toEqual(EN.account.emailPreferences);
+    // English only: every other language comes from the locale packs or, in a browser, from the document.
+    expect(seed.registeredTranslations.bg).toBeUndefined();
     expect(await EarlyTranslationsFixture.queue()).toEqual([]);
   });
 

@@ -2,6 +2,7 @@ import { ThemeSsrGeneration, ISharedTemplateValue } from '@fromcode119/document-
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { FrameworkTranslations } from '@fromcode119/react/i18n/framework-translations';
+import { FrameworkLocalePacks } from '@fromcode119/react/i18n/framework-locale-packs';
 import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
 
 /**
@@ -49,6 +50,8 @@ export class TemplateTranslations {
     const { generation, themesDir, pluginsDir, serverTranslations, locale } = args;
     const only = FrontendI18nService.localesFor(locale);
     const plugins = TemplateTranslations.layer(`plugins|${generation.signature}|${locale}`, () => {
+      // Every language of the framework copy: the barrel carries English only (the browser runtime ships it).
+      FrameworkLocalePacks.register();
       let folded = FrontendI18nService.foldRegistration({}, FrameworkTranslations.packs(), only);
       for (const slug of generation.pluginSlugs) {
         folded = FrontendI18nService.foldRegistration(folded, TemplateTranslations.payload(path.join(pluginsDir, slug), only), only);

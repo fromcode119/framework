@@ -5,6 +5,8 @@ import { SiteBannersView } from '@/lib/document/site-banners-view';
 import { SitePreviewBannerStylesheet } from '@/lib/document/site-preview-banner-stylesheet';
 import { SitePreviewBannerView } from '@/lib/document/site-preview-banner-view';
 import { SiteEnvironmentBannerView } from '@/lib/document/site-environment-banner-view';
+// Every language but English is registered by the server render (`FrontendCopyLocales`).
+import '@/lib/i18n/frontend-copy-locales';
 
 /**
  * Both status bars can be true at once, and they used to be laid out on top of each other.

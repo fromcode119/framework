@@ -144,7 +144,7 @@ export class StackPlan {
     return [...this.packages.mounts(), ...this.extensionMounts()];
   }
   /** A Next app serves its build, so these are what a worktree has to supply for one. */
-  private static readonly APP_OUTPUTS = ['.next', 'public', 'dist-direct', path.join('dist-host', 'lyite-prelude'), path.join('dist-host', 'theme-render-serve.cjs')];
+  private static readonly APP_OUTPUTS = ['.next', 'public', 'dist-direct', path.join('dist-host', 'lyite-prelude'), path.join('dist-host', 'lyite-document'), path.join('dist-host', 'theme-render-serve.cjs')];
 
   /**
    * The storefront image's own command for the native server. Said here because a released image from before that

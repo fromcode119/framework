@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { SiteRevisionMemo, DocumentRenderTiming, DocumentPlanAnswer, DocumentPlanGatherer, DocumentRoute, HoldingPage, StorefrontDocumentRequest, StorefrontDocumentRouting } from '@fromcode119/document-plan';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
+import { FrontendCopyLocales } from '@/lib/i18n/frontend-copy-locales';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { StorefrontDocumentPlan } from '@/lib/document/storefront-document-plan';
 import { StorefrontDocumentAssets } from '@/lib/document/storefront-document-assets';
@@ -17,6 +18,8 @@ import { ThemeServerRenderer } from '@/lib/ssr/theme-server-renderer';
 export class StorefrontDocumentRenderer {
   static async render(request: StorefrontDocumentRequest): Promise<Response> {
     const timing = new DocumentRenderTiming();
+    // Every language of the storefront copy: the browser runtime carries English only.
+    FrontendCopyLocales.register();
     const route = await StorefrontDocumentRouting.decide(request, FrontendCopy, timing);
     if (route.isHolding) return HoldingPage.response();
     return StorefrontDocumentRenderer.document(route, request, timing);

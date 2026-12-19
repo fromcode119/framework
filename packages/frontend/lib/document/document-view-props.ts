@@ -1,6 +1,8 @@
 import { IDocumentPlan, ThemeHeadModel } from '@fromcode119/document-plan';
 import { InjectionElements } from '@/lib/injection-elements';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
+import { FrameworkLocalePacks } from '@fromcode119/react/i18n/framework-locale-packs';
+import { FrontendCopyLocales } from '@/lib/i18n/frontend-copy-locales';
 
 /**
  * What `DocumentView` takes, built from a plan and the server-rendered theme. It reads nothing but those two,
@@ -23,6 +25,10 @@ export class DocumentViewProps {
       notFoundPath: plan.notFoundPath,
       frontend: plan.frontend,
       ...DocumentViewProps.inlineTranslations(plan.translations, markup?.translationPaths),
+      // The framework's own copy in THIS page's language only (empty for English, which the runtime
+      // carries): the runtime bundle ships no other language, and registers this one before hydrating.
+      frameworkCopy: FrameworkLocalePacks.forLocale(plan.locale),
+      frontendCopy: FrontendCopyLocales.forLocale(plan.locale),
     };
     return {
       lang: plan.locale, page: plan.page, site: plan.site, theme: plan.theme ? ThemeHeadModel.fromData(plan.theme) : null, markup,

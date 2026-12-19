@@ -4,6 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { DocumentContactProtection } from '@/lib/contact/document-contact-protection';
 import { DocumentView } from '@/lib/document/document-view';
 import { DocumentViewProps } from '@/lib/document/document-view-props';
+import { FrontendCopyLocales } from '@/lib/i18n/frontend-copy-locales';
 import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
 import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-parts.interface';
 
@@ -14,6 +15,8 @@ import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-part
  */
 export class ProgramDocument {
   static render(request: { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null }): string {
+    // Every language of the storefront copy: the browser runtime carries English only.
+    FrontendCopyLocales.register();
     const markup = request.markup ? ThemeSsrMarkup.fromParts(request.markup) : null;
     const html = ProgramDocument.hoistedInsideHead(renderToString(createElement(DocumentView.render as never, DocumentViewProps.of(request.plan, markup) as never)));
     return `<!DOCTYPE html>${request.plan.protectContacts ? DocumentContactProtection.protect(html) : html}`;

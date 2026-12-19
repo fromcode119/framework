@@ -3,6 +3,8 @@ import { afterEach, vi } from 'vitest';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
 import { AuthTranslations } from '@react/auth/auth-translations';
 import { AuthEmailChangeForm } from '@react/auth/auth-email-change-form';
+// Every language but English lives in the locale packs, which the server render and a document's runtime register.
+import '@fromcode119/react/i18n/framework-locale-packs';
 
 /**
  * The link sent to a new address confirms it on arrival, once per page load: a second post of the same token is

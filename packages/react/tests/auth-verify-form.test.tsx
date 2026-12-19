@@ -3,6 +3,8 @@ import { afterEach, vi } from 'vitest';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
 import { AuthTranslations } from '@react/auth/auth-translations';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
+// Every language but English lives in the locale packs, which the server render and a document's runtime register.
+import '@fromcode119/react/i18n/framework-locale-packs';
 
 /**
  * The confirmation page used to show a raw token field, and kept offering "Did not get the email?"

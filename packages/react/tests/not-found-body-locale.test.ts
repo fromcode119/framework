@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { NotFoundBody } from '@react/view/not-found-body';
+// Every language but English lives in the locale packs, which the server render and a document's runtime register.
+import '@fromcode119/react/i18n/framework-locale-packs';
 
 /**
  * The 404 body renders on the server (no `<html lang>` to read) and hydrates in the browser, so the

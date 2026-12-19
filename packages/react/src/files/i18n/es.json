@@ -1,0 +1,14 @@
+{
+  "files": {
+    "share": {
+      "title": "Archivos compartidos contigo",
+      "loading": "Cargando…",
+      "unavailable": "Este enlace ya no está disponible.",
+      "loadFailed": "No se ha podido abrir este enlace en este momento.",
+      "remaining": "{{count}} descarga(s) restante(s)",
+      "download": "Descargar",
+      "expiresOn": "Disponible hasta el {{date}}",
+      "privateNote": "Este enlace se te envió personalmente. Por favor, no lo reenvíes."
+    }
+  }
+}

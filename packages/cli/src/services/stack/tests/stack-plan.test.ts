@@ -71,6 +71,7 @@ describe('StackPlan', () => {
     fs.writeFileSync(path.join(framework, 'docker-compose.sources.yml'), ['services:', '  frontend:', '    command: ["npm", "run", "dev"]', ''].join('\n'));
     fs.mkdirSync(path.join(framework, 'modules', 'frontend', 'dist-direct'), { recursive: true });
     fs.mkdirSync(path.join(framework, 'modules', 'frontend', 'dist-host', 'lyite-prelude'), { recursive: true });
+    fs.mkdirSync(path.join(framework, 'modules', 'frontend', 'dist-host', 'lyite-document'), { recursive: true });
     fs.mkdirSync(path.join(framework, 'modules', 'core', 'dist'), { recursive: true });
     const overlay = new StackPlan({ ...request, builtStorefront: true, frontendServer: 'front' }).overlay();
     expect(overlay).toMatch(/frontend:\n    command: .*\n    environment:\n      - FRONTEND_SERVER=front/);
@@ -78,6 +79,7 @@ describe('StackPlan', () => {
     expect(new StackPlan({ ...request, builtStorefront: true, frontendServer: 'next' }).overlay()).not.toContain('storefront-server');
     expect(overlay).toContain('modules/frontend/dist-direct:/srv/modules/frontend/dist-direct');
     expect(overlay).toContain('modules/frontend/dist-host/lyite-prelude:/srv/modules/frontend/dist-host/lyite-prelude');
+    expect(overlay).toContain('modules/frontend/dist-host/lyite-document:/srv/modules/frontend/dist-host/lyite-document');
     expect(new StackPlan({ ...request, builtStorefront: true }).overlay()).not.toContain('FRONTEND_SERVER');
   });
 

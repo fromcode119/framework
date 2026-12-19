@@ -84,7 +84,7 @@ export class FrameworkTranslations {
   }
 
   /** `bg-BG` and `bg` are the same pack; nothing here is region-specific. */
-  private static normalizeLocale(locale: string): string {
+  static normalizeLocale(locale: string): string {
     return String(locale || 'en').trim().toLowerCase().split('-')[0] || 'en';
   }
 

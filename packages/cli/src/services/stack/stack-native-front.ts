@@ -17,11 +17,16 @@ import { StackPackageMounts } from '@cli/services/stack/stack-package-mounts';
 export class StackNativeFront {
   static readonly BINARY = path.join('packages', 'frontend', 'dist-direct', 'storefront-server');
   static readonly PRELUDE = path.join('packages', 'frontend', 'dist-host', 'lyite-prelude');
+  /**
+   * The document program, translated together with the prelude: it names the prelude's parts by their place in the
+   * source, so the image's own copy stops matching a prelude translated from a worktree that moved one.
+   */
+  static readonly DOCUMENT = path.join('packages', 'frontend', 'dist-host', 'lyite-document');
   /** The Node render host the front starts when a page needs Node, relative to the storefront app. */
   static readonly NODE_HOST = path.join('dist-host', 'theme-render-serve.cjs');
   /** The worktree's sources the prelude is translated from, relative to `packages/`. */
   private static readonly PRELUDE_SOURCES = [
-    path.join('frontend', 'lib'), path.join('frontend', 'components'), path.join('frontend', 'lyite'),
+    path.join('frontend', 'lib'), path.join('frontend', 'components'), path.join('frontend', 'lyite'), path.join('frontend', 'i18n'),
     path.join('document-plan', 'src'), path.join('core', 'src'), path.join('react', 'src'), path.join('sdk', 'src'),
   ];
   private static readonly PLATFORM = 'linux/amd64';
@@ -102,19 +107,25 @@ export class StackNativeFront {
 
   private static prelude(framework: string, image: string): void {
     const out = path.join(framework, StackNativeFront.PRELUDE);
+    const document = path.join(framework, StackNativeFront.DOCUMENT);
     const packages = path.join(framework, 'packages');
     const sources = StackNativeFront.PRELUDE_SOURCES.map((source) => path.join(packages, source));
-    const marker = path.join(out, 'prelude.json');
-    if (fs.existsSync(marker) && Math.max(...sources.map((dir) => StackNativeFront.newest(dir))) <= fs.statSync(marker).mtimeMs) return;
-    console.log(chalk.blue('  Translating the prelude (the image\'s template-renderer over this worktree)'));
-    fs.rmSync(out, { recursive: true, force: true });
-    fs.mkdirSync(out, { recursive: true });
-    const app = '/app/packages/frontend';
-    const script = `cd /app && ${app}/dist-host/template-renderer build ${app}/lyite/prelude.build.json --allow-problems >&2 && ${app}/dist-host/template-renderer image ${app}/dist-host/lyite-prelude/prelude.json >&2`;
+    const markers = [path.join(out, 'prelude.json'), path.join(document, 'program.json')];
+    const newest = Math.max(...sources.map((dir) => StackNativeFront.newest(dir)));
+    if (markers.every((marker) => fs.existsSync(marker) && newest <= fs.statSync(marker).mtimeMs)) return;
+    console.log(chalk.blue('  Translating the prelude and the document program (the image\'s template-renderer over this worktree)'));
+    for (const dir of [out, document]) {
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    // The worktree's own script, so the steps and the document entry it writes are the ones the image is built with.
     execFileSync('docker', [
       'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'sh',
       ...sources.flatMap((source, index) => ['-v', `${source}:/app/packages/${StackNativeFront.PRELUDE_SOURCES[index].split(path.sep).join('/')}:ro`]),
-      '-v', `${out}:${app}/dist-host/lyite-prelude`, image, '-c', script,
+      '-v', `${path.join(framework, 'package.json')}:/app/package.json:ro`,
+      '-v', `${out}:/app/${StackNativeFront.PRELUDE.split(path.sep).join('/')}`,
+      '-v', `${document}:/app/${StackNativeFront.DOCUMENT.split(path.sep).join('/')}`,
+      image, '-c', 'cd /app && npm run -s build:frontend-lyite >&2',
     ], { stdio: ['ignore', 'inherit', 'inherit'] });
   }
 

@@ -14,6 +14,10 @@ export interface ICapabilityProvider {
   unit?: string;
   /** The label for exactly one of what an amount counts ("Connected account"), when it differs from `label`. */
   labelOne?: string;
+  /** `label` in each language the provider speaks (`{ de: '…' }`); a reader picks the request's language. */
+  labels?: Record<string, string>;
+  /** `labelOne` in each language the provider speaks. */
+  labelsOne?: Record<string, string>;
   /**
    * A weak ordering HINT (clamped to 0–100), not a decision: it may order a list, but it must never be
    * trusted to pick the active provider of a sensitive capability — a plugin could set a high priority to
