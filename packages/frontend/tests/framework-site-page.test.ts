@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FrameworkPageRecipe } from '@fromcode119/core/client';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
+// The server registers every language of the storefront copy; English alone is built in.
+import '@/lib/i18n/frontend-copy-locales';
 
 /**
  * A site whose theme seeds no sign-in or account page still has them: the storefront gives the path a

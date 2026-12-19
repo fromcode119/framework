@@ -3,6 +3,8 @@ import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { FrameworkTranslations } from '@fromcode119/react/i18n/framework-translations';
 import { AuthTranslations } from '@fromcode119/react/auth/auth-translations';
+// Every language but English lives in the locale packs, which the server render and the console load.
+import '@fromcode119/react/i18n/framework-locale-packs';
 import EN from '@fromcode119/react/auth/i18n/en.json';
 import BG from '@fromcode119/react/auth/i18n/bg.json';
 

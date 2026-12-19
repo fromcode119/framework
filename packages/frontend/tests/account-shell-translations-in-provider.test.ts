@@ -10,6 +10,8 @@ import { PluginsProvider } from '@fromcode119/react/context/view/plugins-provide
 import { ContextBridge } from '@fromcode119/react/context-bridge';
 import { AccountShellDefault } from '@fromcode119/react/account/account-shell-default';
 import { AccountTranslations } from '@fromcode119/react/account/account-translations';
+// Bulgarian lives in the locale packs (a storefront document carries it; here it is registered directly).
+import '@fromcode119/react/i18n/framework-locale-packs';
 import BG from '@fromcode119/react/account/i18n/bg.json';
 
 /**

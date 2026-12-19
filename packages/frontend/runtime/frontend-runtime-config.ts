@@ -47,6 +47,12 @@ export class FrontendRuntimeConfig {
   /** False when `translations` holds only the namespaces the server render read. */
   readonly translationsComplete: boolean;
 
+  /** The framework's own visitor copy in the document's language (`FrameworkLocalePacks`); empty for English. */
+  readonly frameworkCopy: Record<string, unknown>;
+
+  /** The storefront's own copy in the document's language (`FrontendCopyLocales`); empty for English. */
+  readonly frontendCopy: Record<string, unknown>;
+
   private constructor(raw: Record<string, unknown>) {
     this.apiUrl = CoercionUtils.toString(raw.apiUrl);
     this.locale = CoercionUtils.toString(raw.locale);
@@ -58,6 +64,8 @@ export class FrontendRuntimeConfig {
     this.frontend = raw.frontend && typeof raw.frontend === 'object' ? (raw.frontend as Record<string, any>) : {};
     this.translations = raw.translations && typeof raw.translations === 'object' ? (raw.translations as Record<string, unknown>) : {};
     this.translationsComplete = CoercionUtils.toBoolean(raw.translationsComplete, true);
+    this.frameworkCopy = raw.frameworkCopy && typeof raw.frameworkCopy === 'object' ? (raw.frameworkCopy as Record<string, unknown>) : {};
+    this.frontendCopy = raw.frontendCopy && typeof raw.frontendCopy === 'object' ? (raw.frontendCopy as Record<string, unknown>) : {};
     this.usedPlugins = Array.isArray(raw.usedPlugins) ? raw.usedPlugins.map((slug) => CoercionUtils.toString(slug)).filter(Boolean) : [];
   }
 

@@ -3,6 +3,8 @@ import { ClientType } from '@fromcode119/core/client';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import * as ReactorRuntime from '@fromcode119/react-class-components';
 import { PluginsProvider } from '@fromcode119/react';
+// The framework's visitor copy in every language (the barrel carries English only); the console follows its reader's language.
+import '@fromcode119/react/i18n/framework-locale-packs';
 import { AdminLocaleSync } from '@/app/components/view/admin-locale-sync.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { ThemeProvider } from '@/components/view/theme-context.client';

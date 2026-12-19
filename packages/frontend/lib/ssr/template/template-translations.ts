@@ -2,6 +2,8 @@ import { ThemeSsrGeneration, ISharedTemplateValue } from '@fromcode119/document-
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { FrameworkTranslations } from '@fromcode119/react/i18n/framework-translations';
+// Every language of the framework copy, registered before `packs()` is read (the runtime bundle carries English only).
+import '@fromcode119/react/i18n/framework-locale-packs';
 import { FrontendI18nService } from '@fromcode119/react/context/frontend-i18n-service';
 
 /**

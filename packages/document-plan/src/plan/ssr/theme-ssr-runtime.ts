@@ -121,6 +121,9 @@ export class ThemeSsrRuntime {
     const react = frameworkRequire('react');
     const reactDomServer = frameworkRequire('react-dom/server');
     const frameworkReact = appRequire('@fromcode119/react');
+    // Every language of the framework's own copy: the barrel carries English only, because the storefront
+    // runtime ships the barrel and a visitor needs just the page's language (the document carries it).
+    appRequire('@fromcode119/react/i18n/framework-locale-packs');
     const frameworkCore = frameworkRequire('@fromcode119/core/client');
 
     return ThemeSsrRuntime.of(react, reactDomServer.renderToString, frameworkReact, frameworkCore);

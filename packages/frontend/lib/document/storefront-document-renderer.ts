@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { SiteRevisionMemo, DocumentRenderTiming, DocumentPlanAnswer, DocumentPlanGatherer, DocumentRoute, HoldingPage, StorefrontDocumentRequest, StorefrontDocumentRouting } from '@fromcode119/document-plan';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
+// Every language of the storefront copy, registered for the server render (the runtime bundle carries English only).
+import '@/lib/i18n/frontend-copy-locales';
 import { DocumentCompression } from '@/lib/document/document-compression';
 import { StorefrontDocumentPlan } from '@/lib/document/storefront-document-plan';
 import { StorefrontDocumentAssets } from '@/lib/document/storefront-document-assets';

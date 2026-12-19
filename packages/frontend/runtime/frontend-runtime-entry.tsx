@@ -9,6 +9,7 @@ import { FrontendRuntimeScheduler } from '@/app/frontend-runtime-scheduler';
 import { PluginLoaderMountService } from '@/app/plugin-loader-mount-service';
 import { FrontendApiBaseUrl } from '@/lib/api-base-url';
 import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
+import { DocumentLocaleCopy } from '@/runtime/document-locale-copy';
 import { StorefrontBundleLoader } from '@/runtime/storefront-bundle-loader';
 import { LucideIconWarmup } from '@/runtime/lucide-icon-warmup';
 import { OverrideLoaderWarmup } from '@/runtime/override-loader-warmup';
@@ -77,6 +78,7 @@ class FrontendRuntimeEntry {
       return;
     }
 
+    DocumentLocaleCopy.adopt(config);
     FrontendRuntimeEntry.mountAssets(config, apiUrl);
     const preloaded = await StorefrontBundleLoader.loadEager(config.activeTheme, config.plugins, apiUrl, config.usedPlugins);
     const registrations = PreBootRegistrationSeed.consume();
