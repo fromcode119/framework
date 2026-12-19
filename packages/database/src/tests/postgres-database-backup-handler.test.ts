@@ -12,14 +12,20 @@ describe('PostgresDatabaseBackupHandler', () => {
     vi.restoreAllMocks();
   });
 
-  const runWith = async (dbUrl: string, behaviour: { unreadable?: string; dumpError?: any } = {}) => {
+  const runWith = async (dbUrl: string, behaviour: { unreadable?: string; dumpError?: any; rls?: string; verifyProblem?: string | null } = {}) => {
     const calls: Array<{ file: string; args: string[]; options: any }> = [];
     (PostgresDatabaseBackupHandler as any).execFileAsync = async (file: string, args: string[], options: any) => {
       calls.push({ file, args, options });
-      if (file === 'psql') return { stdout: behaviour.unreadable ?? '', stderr: '' };
+      if (file === 'psql') {
+        const sql = args.find((arg) => arg.startsWith('--command=')) || '';
+        if (sql.includes('relrowsecurity')) return { stdout: behaviour.rls ?? '', stderr: '' };
+        if (sql.includes('NOT c.relispartition')) return { stdout: '', stderr: '' };
+        return { stdout: behaviour.unreadable ?? '', stderr: '' };
+      }
       if (behaviour.dumpError) throw behaviour.dumpError;
       return { stdout: '', stderr: '' };
     };
+    (PostgresDatabaseBackupHandler as any).verify = async () => behaviour.verifyProblem ?? null;
     const warnings: string[] = [];
     const logged: string[] = [];
     vi.spyOn(console, 'error').mockImplementation((line: unknown) => { logged.push(String(line)); });
@@ -64,5 +70,28 @@ describe('PostgresDatabaseBackupHandler', () => {
 
     expect(dump?.args.some((arg) => arg.startsWith('--exclude-table'))).toBe(false);
     expect(warnings).toEqual([]);
+  });
+
+  it('refuses to dump, and names the tables, when row-level security would thin the dump', async () => {
+    const { result, dump, warnings } = await runWith(url, { rls: 'public.users\npublic.orders\n' });
+
+    expect(result).toBeNull();
+    expect(dump).toBeUndefined();
+    expect(dump?.args).toBeUndefined();
+    expect(warnings[0]).toContain('row-level security applies to the backup role on 2 tables (public.users, public.orders)');
+    expect(warnings[0]).toContain('DATABASE_MIGRATION_URL');
+  });
+
+  it('never asks pg_dump to apply row-level security quietly', async () => {
+    const { dump } = await runWith(url);
+
+    expect(dump?.args).not.toContain('--enable-row-security');
+  });
+
+  it('reports a failed backup, and keeps no file, when the dump does not pass its check', async () => {
+    const { result, warnings } = await runWith(url, { verifyProblem: '2 tables are missing: public.orders, public.users' });
+
+    expect(result).toBeNull();
+    expect(warnings).toEqual(['The database was not backed up: the dump failed its check (2 tables are missing: public.orders, public.users).']);
   });
 });

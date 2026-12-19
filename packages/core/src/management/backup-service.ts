@@ -3,7 +3,7 @@ import { DownloadedArchiveFormat } from '@core/management/downloaded-archive-for
 import fs from 'fs';
 import path from 'path';
 import * as tar from 'tar';
-import { DatabaseFactory } from '@fromcode119/database';
+import { DatabaseFactory, DatabaseConnectionUrls } from '@fromcode119/database';
 import { ProjectPaths } from '@core/config/paths';
 import { SafeArchive } from '@core/security/safe-archive';
 import { ICreateSystemBackupOptions } from '@core/management/interfaces/create-system-backup-options.interface';
@@ -159,7 +159,9 @@ export class BackupService {
    * @returns Path to the dump file
    */
   static async backupDatabase(warnings: string[] = []): Promise<string | null> {
-    const dbUrl = process.env.DATABASE_URL;
+    // The schema owner when the deployment has one: the request role is under row-level security, and a
+    // dump taken as it would hold only the rows it may see (or, as pg_dump does, refuse outright).
+    const dbUrl = DatabaseConnectionUrls.migration();
     if (!dbUrl) return null;
 
     const backupsPath = this.ensureBackupsDir('database');
@@ -218,7 +220,7 @@ export class BackupService {
       backupPath,
       requestedSections,
       includedSections,
-      warnings: [...databaseEntry.warnings, ...SystemBackupHelper.unreadableWarnings(unreadable)],
+      warnings: [...databaseEntry.warnings, ...SystemBackupHelper.unreadableWarnings(unreadable), ...SystemBackupHelper.lowDiskWarning(backupsPath)],
     };
   }
 
@@ -248,27 +250,20 @@ export class BackupService {
       return { tempDbFile: null, warnings: [] };
     }
 
-    try {
-      const warnings: string[] = [];
-      const dbDumpPath = await this.backupDatabase(warnings);
-      if (!dbDumpPath || !fs.existsSync(dbDumpPath)) {
-        return {
-          tempDbFile: null,
-          warnings: warnings.length ? warnings : ['Database backup was requested, but no database snapshot was available in this environment.'],
-        };
+    const warnings: string[] = [];
+    const dbDumpPath = await this.backupDatabase(warnings);
+    if (!dbDumpPath || !fs.existsSync(dbDumpPath)) {
+      // No database configured is a backup of files only. A database that was there and not dumped is a
+      // failed backup: an archive without it must never be reported as successful.
+      if (!DatabaseConnectionUrls.migration()) {
+        return { tempDbFile: null, warnings: ['Database backup was requested, but no database is configured in this environment.'] };
       }
-
-      const tempDbFile = SystemBackupHelper.databaseArchiveEntry(rootDir, dbDumpPath, timestamp);
-      SystemBackupHelper.cleanupDatabaseOld(this.getBackupsDirectory('database'), 5);
-      return { tempDbFile, warnings };
-    } catch (error: any) {
-      const reason = String(error?.message || error);
-      console.warn(`[BackupService] The database dump could not be added to the archive: ${reason}`);
-      return {
-        tempDbFile: null,
-        warnings: [`The archive contains files only: the database dump could not be added to it (${reason}).`],
-      };
+      throw new Error(warnings[0] || 'The database was not backed up: no dump was written.');
     }
+
+    const tempDbFile = SystemBackupHelper.databaseArchiveEntry(rootDir, dbDumpPath, timestamp);
+    SystemBackupHelper.cleanupDatabaseOld(this.getBackupsDirectory('database'), 5);
+    return { tempDbFile, warnings };
   }
 
   /**
