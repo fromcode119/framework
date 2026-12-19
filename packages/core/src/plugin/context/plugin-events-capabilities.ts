@@ -89,7 +89,7 @@ export class PluginEventsCapabilities {
     // stamped here, so it cannot register as another); `all`/`one` return the providers, which the
     // consumer calls through `context.plugins` — the end of `plugins.optional('org.fromcode:finance')`.
     const capabilities = {
-      provide: (capability: string, meta: { id?: string; label?: string; unit?: string; labelOne?: string; priority?: number } = {}) => {
+      provide: (capability: string, meta: { id?: string; label?: string; unit?: string; labelOne?: string; labels?: Record<string, string>; labelsOne?: Record<string, string>; priority?: number } = {}) => {
         if (!security.hasCapability('plugins:interact')) security.handleViolation('plugins:interact');
         // A site-owned plugin must not register in the process-global registry: its provider would
         // be visible to, and callable by, every other site. Only platform plugins provide globally.
@@ -98,7 +98,8 @@ export class PluginEventsCapabilities {
         if (PluginOwners.ownerOf(slug)) return;
         CapabilityProviderRegistry.provide({
           capability, slug, namespace: plugin.manifest.namespace,
-          id: meta.id, label: meta.label, ...(meta.unit ? { unit: meta.unit } : {}), ...(meta.labelOne ? { labelOne: meta.labelOne } : {}), priority: meta.priority,
+          id: meta.id, label: meta.label, ...(meta.unit ? { unit: meta.unit } : {}), ...(meta.labelOne ? { labelOne: meta.labelOne } : {}),
+          ...PluginEventsCapabilities.words('labels', meta.labels), ...PluginEventsCapabilities.words('labelsOne', meta.labelsOne), priority: meta.priority,
         });
       },
       all: (capability: string) => PluginEventsCapabilities.forCurrentSite(CapabilityProviderRegistry.providersOf(capability)),
@@ -116,6 +117,15 @@ export class PluginEventsCapabilities {
    * editor and on its pricing page. Work with no site (boot, the platform) still sees all of them, as
    * `PluginEventDelivery.forPluginEvent` does for events.
    */
+  /** A provider's words by language (`{ de: '…' }`), kept only as text per language code; absent when it gives none. */
+  static words(key: 'labels' | 'labelsOne', value: unknown): Record<string, Record<string, string>> {
+    if (!value || typeof value !== 'object') return {};
+    const words = Object.fromEntries(Object.entries(value as Record<string, unknown>)
+      .filter(([locale, text]) => /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(locale) && typeof text === 'string' && text.trim())
+      .map(([locale, text]) => [locale, (text as string).trim()]));
+    return Object.keys(words).length ? { [key]: words } : {};
+  }
+
   static forCurrentSite(providers: ICapabilityProvider[]): ICapabilityProvider[] {
     if (!RequestContextUtils.getTenantId()) return providers;
     return providers.filter((provider) => PluginTenantAccess.isBundledSlug(provider.slug) || PluginTenantAccess.isEnabledForCurrentTenant(provider.slug));

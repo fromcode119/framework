@@ -56,4 +56,16 @@ describe('PluginEventsCapabilities.build — provide', () => {
     expect(provided.find((p) => p.id === 'seats')).toMatchObject({ label: 'Seats', labelOne: 'Seat' });
     expect(provided.find((p) => p.id === 'rooms')).not.toHaveProperty('labelOne');
   });
+
+  it('keeps the words a provider gives in each language, and drops what is not text under a language code', () => {
+    const plugin = { manifest: { slug: 'sample-words-provider', namespace: 'org.sample' } } as any;
+    const security = { hasCapability: () => true, handleViolation: () => undefined };
+    const { capabilities } = PluginEventsCapabilities.build(plugin, {} as any, security, { warn: () => undefined } as any, () => undefined, () => undefined);
+    capabilities.provide('sample.words-limit', { id: 'seats', label: 'Seats', labels: { en: 'Seats', de: 'Plätze', 'not a code': 'x', fr: 7 } as any, labelsOne: { de: 'Platz' } });
+    capabilities.provide('sample.words-limit', { id: 'rooms', label: 'Rooms', labels: {} });
+    const provided = CapabilityProviderRegistry.providersOf('sample.words-limit');
+    expect(provided.find((p) => p.id === 'seats')).toMatchObject({ labels: { en: 'Seats', de: 'Plätze' }, labelsOne: { de: 'Platz' } });
+    expect(provided.find((p) => p.id === 'seats')?.labels).not.toHaveProperty('fr');
+    expect(provided.find((p) => p.id === 'rooms')).not.toHaveProperty('labels');
+  });
 });
