@@ -122,7 +122,7 @@ export class SystemUserController {
       res.json({ success: true, id: await this.runtime.users.saveUser(id, req.body, { identity }) });
     } catch (error: any) {
       if (error instanceof SiteMemberInvitationError) {
-        res.status(409).json({ error: error.code, message: error.message });
+        res.status(409).json({ error: error.code, code: error.code, message: error.message });
         return;
       }
       res.status(500).json({ error: error.message });
