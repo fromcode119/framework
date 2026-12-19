@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ConsoleRoles, RequestContextUtils, SoldWorkspaceShortAddress, TenantMembershipService, TenantResolverService } from '@fromcode119/core';
+import { ConsoleRoles, RequestContextUtils, TenantMembershipService } from '@fromcode119/core';
 import { SiteMemberInvitation } from '@api/services/site-member-invitation';
 import { SiteMemberInvitationError } from '@api/services/site-member-invitation-error';
 
@@ -17,11 +17,9 @@ function dbWith(consoleAccount: Record<string, unknown> | null, memberships: Rec
   };
 }
 
-function inSite(tenantId: string, opensConsole = true, seller: string | null = null) {
+function inSite(tenantId: string, opensConsole = true) {
   vi.spyOn(RequestContextUtils, 'getTenantId').mockReturnValue(tenantId);
   vi.spyOn(ConsoleRoles.prototype, 'open').mockResolvedValue(opensConsole);
-  vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveById: vi.fn(async () => ({ id: tenantId })) } as never);
-  vi.spyOn(SoldWorkspaceShortAddress, 'sellerOf').mockResolvedValue((seller ? { id: seller } : null) as never);
 }
 
 afterEach(() => vi.restoreAllMocks());
@@ -105,37 +103,13 @@ describe('SiteMemberInvitation', () => {
     expect(grant).not.toHaveBeenCalled();
   });
 
-  it('on a workspace sold through its seller\'s console, makes the person a customer of the seller so they can sign in there', async () => {
-    inSite('ws-a', true, 'shop');
+  it('gives the person only the role here: nothing on any other site, so this site keeps their account to itself', async () => {
+    inSite('ws-a');
     const grant = vi.spyOn(TenantMembershipService.prototype, 'grant').mockResolvedValue(undefined);
-    vi.spyOn(TenantMembershipService.prototype, 'rolesForMembership').mockResolvedValue(null);
 
     await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 12) }).add({ email: 'new@test.localhost', roles: ['manager'] });
-
-    expect(grant).toHaveBeenCalledWith('12', 'ws-a', ['manager']);
-    expect(grant).toHaveBeenCalledWith('12', 'shop', [SiteMemberInvitation.SELLER_ROLE]);
-  });
-
-  it('leaves a membership the person already holds on the seller as it is', async () => {
-    inSite('ws-a', true, 'shop');
-    const grant = vi.spyOn(TenantMembershipService.prototype, 'grant').mockResolvedValue(undefined);
-    vi.spyOn(TenantMembershipService.prototype, 'rolesForMembership').mockResolvedValue(['admin']);
-
     await new SiteMemberInvitation(dbWith({ id: 3 }), { saveUser: vi.fn() }).add({ email: 'b@test.localhost', roles: ['manager'] });
 
-    expect(grant).toHaveBeenCalledTimes(1);
-  });
-
-  it('never lets in on the seller an account the inviter gave a password', async () => {
-    inSite('ws-a', true, 'shop');
-    const grant = vi.spyOn(TenantMembershipService.prototype, 'grant').mockResolvedValue(undefined);
-    vi.spyOn(TenantMembershipService.prototype, 'rolesForMembership').mockResolvedValue(null);
-
-    await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'p@test.localhost', password: 'chosen-by-inviter', roles: ['manager'] });
-    await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'q@test.localhost', password: '   ', roles: ['manager'] });
-    await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'r@test.localhost', password: ['x'], roles: ['manager'] });
-
-    expect(grant).toHaveBeenCalledTimes(3);
-    expect(grant).toHaveBeenCalledWith('13', 'ws-a', ['manager']);
+    expect(grant.mock.calls).toEqual([['12', 'ws-a', ['manager']], ['3', 'ws-a', ['manager']]]);
   });
 });

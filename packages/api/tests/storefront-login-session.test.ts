@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import jwt from 'jsonwebtoken';
-import { CookieConstants, SystemConstants, TenantMode } from '@fromcode119/core';
+import { CookieConstants, SystemConstants, TenantMode, WorkspacePlanGrants } from '@fromcode119/core';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 /**
@@ -47,6 +47,10 @@ class DatabaseStub {
 class SessionProbe extends AuthControllerPolicy {
   issue(req: any, res: any, user: any) {
     return this.issueLoginSession(req, res, user);
+  }
+
+  teamAccount(req: any, email: string) {
+    return this.soldWorkspaceTeamAccount(req, email);
   }
 }
 
@@ -106,5 +110,43 @@ describe('a customer signing in on a storefront', () => {
     expect(session?.[2]).toMatchObject({ httpOnly: true });
     expect(marker?.[1]).toBe('1');
     expect(marker?.[2]).toEqual({ ...session?.[2], httpOnly: false });
+  });
+
+  it('enters the site for someone on the team of a workspace it sold, holding no role and no membership there', async () => {
+    vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockResolvedValue(['ws-anna']);
+    const db = new DatabaseStub([{ user_id: '9', tenant_id: 'ws-anna', roles: '["comment-replies-viewer"]', state: 'active' }]);
+    const { token } = await probe(db).issue(storefrontRequest('shop'), response(), { id: 9, email: 'vera@example.com', roles: ['admin'] });
+
+    const claims = jwt.verify(token, SECRET) as any;
+    expect(claims.tenantId).toBe('shop');
+    expect(claims.roles).toEqual([]);
+    expect(claims.permissions).toEqual([]);
+    expect(db.inserted.some(({ table }) => table === SystemConstants.TABLE.TENANT_MEMBERSHIPS)).toBe(false);
+    vi.restoreAllMocks();
+  });
+
+  it("finds the console account of a sold workspace's team on the seller's sign-in, and no one else", async () => {
+    const vera = { id: 9, email: 'vera@example.com', account_scope: 'console' };
+    const db = new DatabaseStub([]);
+    db.findOne = async (table: string) => (table === SystemConstants.TABLE.USERS ? vera : null);
+    const sold = vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockResolvedValue(['ws-anna']);
+
+    expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBe(vera);
+    expect(sold).toHaveBeenCalledWith('shop', '9');
+    sold.mockResolvedValue([]);
+    expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBeNull();
+    expect(await probe(db).teamAccount({ ...storefrontRequest('shop'), tenantSurface: 'admin' }, 'vera@example.com')).toBeNull();
+    vi.restoreAllMocks();
+  });
+
+  it('keeps a person the site suspended out, even when they are on the team of a workspace it sold', async () => {
+    vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockResolvedValue(['ws-anna']);
+    const db = new DatabaseStub([{ user_id: '9', tenant_id: 'shop', roles: '["customer"]', state: 'suspended' }]);
+    const { token } = await probe(db).issue(storefrontRequest('shop'), response(), { id: 9, email: 'vera@example.com', roles: [] });
+
+    expect((jwt.verify(token, SECRET) as any).tenantId).toBeUndefined();
+    db.findOne = async (table: string, where: any) => (table === SystemConstants.TABLE.USERS ? { id: 9 } : (where.tenant_id === 'shop' ? { state: 'suspended' } : null));
+    expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBeNull();
+    vi.restoreAllMocks();
   });
 });

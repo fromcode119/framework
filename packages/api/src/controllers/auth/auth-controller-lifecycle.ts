@@ -85,7 +85,8 @@ export class AuthControllerLifecycle extends AuthControllerSetup {
       }
 
       const user = await AccountDirectory.findByEmail(this.db, email)
-        ?? await AccountDirectory.findOnSite(this.db, email, WorkspaceHostService.customerConsoleOf(req));
+        ?? await AccountDirectory.findOnSite(this.db, email, WorkspaceHostService.customerConsoleOf(req))
+        ?? await this.soldWorkspaceTeamAccount(req, email);
 
       if (user) {
         const status = await this.getUserAccountStatus(user.id);
