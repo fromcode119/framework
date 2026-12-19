@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Erreur 404",
+      "title": "Page introuvable",
+      "body": "L’adresse que vous avez ouverte ne correspond à aucune page publiée.",
+      "home": "Retour à l’accueil"
+    },
+    "recordsHub": {
+      "loading": "Chargement des enregistrements…",
+      "empty": "Aucun enregistrement pour cette personne pour le moment.",
+      "loadFailed": "Impossible de charger les enregistrements",
+      "partial": "Certaines sources n’ont pas pu être chargées : {{providers}}",
+      "download": "Télécharger",
+      "downloadItem": "Télécharger {{title}}",
+      "open": "Ouvrir",
+      "openItem": "Ouvrir {{title}}",
+      "all": "Tout"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Kontoeinstellungen",
+      "manageYourProfileSecurityAnd": "Verwalte dein Profil, deine Sicherheit und deine Sitzungen."
+    },
+    "profileCard": {
+      "profile": "Profil",
+      "name": "Name:",
+      "email": "E-Mail:"
+    },
+    "securityCard": {
+      "security": "Sicherheit",
+      "manageYourPasswordAndAccount": "Verwalte dein Passwort und die Sicherheit deines Kontos."
+    },
+    "sessionCard": {
+      "activeSessions": "Aktive Sitzungen",
+      "unknownDevice": "Unbekanntes Gerät",
+      "noActiveSessions": "Keine aktiven Sitzungen."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Zwei-Faktor-Authentifizierung",
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert"
+    },
+    "dashboard": {
+      "myAccount": "Mein Konto"
+    },
+    "dashboardHero": {
+      "myAccount": "Mein Konto"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Systemwartung",
+      "weAreCurrentlyPerformingScheduled": "Wir führen gerade geplante Wartungsarbeiten durch, um unsere Dienste zu verbessern. Das Portal ist in Kürze wieder online."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "kommt dir nicht in die Quere",
+      "atlantisIsTheOpenSource": "Fromcode Framework ist die Open-Source-Full-Stack-Plattform für Teams, die produktionsreife Anwendungen entwickeln möchten – schnell, modular und nach ihren eigenen Regeln.",
+      "openAdmin": "Admin öffnen →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Das Framework, das",
+      "builtBy": "Entwickelt von",
+      "publishHomepageContent": "– Veröffentliche Inhalte der Startseite im Admin-Bereich, um diese Seite zu ersetzen."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Full-Stack in einem Repository",
+      "adminPanelRestApiAnd": "Admin-Bereich, REST-API und Frontend werden zusammen ausgeliefert. Kein Verbindungscode, kein Aufwand – nur dein Produkt.",
+      "isolatedPluginSystem": "Isoliertes Plugin-System",
+      "everyPluginIsASealed": "Jedes Plugin ist ein abgeschlossenes Modul. Die Plugins kommunizieren über einen typisierten Event-Bus, ohne sich gegenseitig zu berühren.",
+      "themeSwappableUi": "Austauschbare Oberfläche per Theme",
+      "replaceTheEntireVisualLayer": "Tausche die gesamte visuelle Ebene zur Laufzeit aus. Layouts, Stile und Komponenten – alles gehört zum Theme."
+    },
+    "siteBanner": {
+      "previewTitle": "Nicht veröffentlicht – nur du kannst das sehen.",
+      "previewNote": "Besucher sehen eine Platzhalterseite.",
+      "contentPreviewTitle": "Vorschau – du siehst diese Seite als Administrator.",
+      "contentPreviewNote": "Besucher sehen sie unter dieser Adresse möglicherweise nicht.",
+      "nonProductionTitle": "Website außerhalb des Live-Betriebs – nichts verlässt sie.",
+      "nonProductionNote": "Es werden keine E-Mails, Zahlungen, Sendungen oder geplanten Aufgaben ausgelöst."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Anmelden"
+      },
+      "register": {
+        "title": "Konto erstellen"
+      },
+      "forgotPassword": {
+        "title": "Passwort vergessen"
+      },
+      "resetPassword": {
+        "title": "Neues Passwort"
+      },
+      "verifyEmail": {
+        "title": "E-Mail bestätigen"
+      },
+      "account": {
+        "title": "Mein Konto"
+      },
+      "verifyEmailChange": {
+        "title": "E-Mail-Änderung bestätigen"
+      },
+      "emailPreferences": {
+        "title": "E-Mail-Einstellungen"
+      },
+      "fileShare": {
+        "title": "Freigegebene Dateien"
+      }
+    }
+  }
+}

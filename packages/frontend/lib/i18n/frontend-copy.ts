@@ -1,6 +1,11 @@
 import { LocalizationUtils } from '@fromcode119/core/client';
 import bg from '@/i18n/bg.json';
 import en from '@/i18n/en.json';
+import es from '@/i18n/es.json';
+import pt from '@/i18n/pt.json';
+import de from '@/i18n/de.json';
+import fr from '@/i18n/fr.json';
+import it from '@/i18n/it.json';
 
 /**
  * The storefront framework's own words — the banners, the sign-in fallbacks, the account cards, the
@@ -12,7 +17,7 @@ import en from '@/i18n/en.json';
  * views pass {@link documentLocale}. A language is added by adding its JSON file to {@link PACKS}.
  */
 export class FrontendCopy {
-  private static readonly PACKS: Record<string, Record<string, unknown>> = { en, bg };
+  private static readonly PACKS: Record<string, Record<string, unknown>> = { en, bg, es, pt, de, fr, it };
 
   /** `key` in `locale`, falling back to English and then to the key; `{{name}}` placeholders filled from `vars`. */
   static t(locale: string | undefined, key: string, vars?: Record<string, unknown>): string {

@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Erro 404",
+      "title": "Página não encontrada",
+      "body": "O endereço que você abriu não corresponde a nenhuma rota publicada.",
+      "home": "Voltar ao início"
+    },
+    "recordsHub": {
+      "loading": "Carregando registros…",
+      "empty": "Ainda não há registros para esta pessoa.",
+      "loadFailed": "Falha ao carregar os registros",
+      "partial": "Algumas fontes não puderam ser carregadas: {{providers}}",
+      "download": "Baixar",
+      "downloadItem": "Baixar {{title}}",
+      "open": "Abrir",
+      "openItem": "Abrir {{title}}",
+      "all": "Todos"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Error 404",
+      "title": "Página no encontrada",
+      "body": "La URL que has abierto no coincide con ninguna ruta publicada.",
+      "home": "Volver al inicio"
+    },
+    "recordsHub": {
+      "loading": "Cargando registros…",
+      "empty": "Aún no hay registros para esta persona.",
+      "loadFailed": "No se han podido cargar los registros",
+      "partial": "No se han podido cargar algunas fuentes: {{providers}}",
+      "download": "Descargar",
+      "downloadItem": "Descargar {{title}}",
+      "open": "Abrir",
+      "openItem": "Abrir {{title}}",
+      "all": "Todos"
+    }
+  }
+}

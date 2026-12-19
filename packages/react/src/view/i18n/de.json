@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Fehler 404",
+      "title": "Seite nicht gefunden",
+      "body": "Die geöffnete URL passt zu keiner veröffentlichten Seite.",
+      "home": "Zur Startseite"
+    },
+    "recordsHub": {
+      "loading": "Einträge werden geladen …",
+      "empty": "Für diese Person gibt es noch keine Einträge.",
+      "loadFailed": "Einträge konnten nicht geladen werden",
+      "partial": "Einige Quellen konnten nicht geladen werden: {{providers}}",
+      "download": "Herunterladen",
+      "downloadItem": "{{title}} herunterladen",
+      "open": "Öffnen",
+      "openItem": "{{title}} öffnen",
+      "all": "Alle"
+    }
+  }
+}

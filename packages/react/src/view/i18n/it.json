@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Errore 404",
+      "title": "Pagina non trovata",
+      "body": "L'URL che hai aperto non corrisponde a nessun percorso pubblicato.",
+      "home": "Torna alla home"
+    },
+    "recordsHub": {
+      "loading": "Caricamento dei record…",
+      "empty": "Ancora nessun record per questa persona.",
+      "loadFailed": "Impossibile caricare i record",
+      "partial": "Alcune fonti non sono state caricate: {{providers}}",
+      "download": "Scarica",
+      "downloadItem": "Scarica {{title}}",
+      "open": "Apri",
+      "openItem": "Apri {{title}}",
+      "all": "Tutti"
+    }
+  }
+}

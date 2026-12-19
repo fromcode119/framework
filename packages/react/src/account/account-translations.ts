@@ -2,6 +2,11 @@ import { ContextBridge } from '@react/context-bridge';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import EN from '@react/account/i18n/en.json';
 import BG from '@react/account/i18n/bg.json';
+import ES from '@react/account/i18n/es.json';
+import PT from '@react/account/i18n/pt.json';
+import DE from '@react/account/i18n/de.json';
+import FR from '@react/account/i18n/fr.json';
+import IT from '@react/account/i18n/it.json';
 
 /**
  * Registers the framework-default AccountShell copy so the shell renders complete on any install
@@ -27,8 +32,8 @@ export class AccountTranslations {
     if (AccountTranslations.registered) return;
     // The provider-free floor, synchronous on the server as in the browser: a surface that renders on
     // the server (the standalone /unsubscribe panel) resolves its words from here in the document's locale.
-    FrameworkTranslations.registerAll({ en: EN as any, bg: BG as any });
-    ContextBridge.registerTranslations({ en: EN, bg: BG });
+    FrameworkTranslations.registerAll({ en: EN as any, bg: BG as any, es: ES as any, pt: PT as any, de: DE as any, fr: FR as any, it: IT as any });
+    ContextBridge.registerTranslations({ en: EN, bg: BG, es: ES, pt: PT, de: DE, fr: FR, it: IT });
     AccountTranslations.registered = true;
   }
 
