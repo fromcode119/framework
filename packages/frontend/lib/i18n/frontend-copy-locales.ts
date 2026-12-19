@@ -23,7 +23,16 @@ export class FrontendCopyLocales {
     return (short && FrontendCopyLocales.PACKS[short]) || {};
   }
 
-  static {
+  private static registered = false;
+
+  /** Every non-English language into `FrontendCopy`. Idempotent; the server calls it before rendering. */
+  static register(): void {
+    if (FrontendCopyLocales.registered) return;
     Object.entries(FrontendCopyLocales.PACKS).forEach(([locale, pack]) => FrontendCopy.register(locale, pack));
+    FrontendCopyLocales.registered = true;
+  }
+
+  static {
+    FrontendCopyLocales.register();
   }
 }

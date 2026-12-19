@@ -2,6 +2,7 @@ import { ThemeSsrRuntime, IThemeRenderRequest, IPluginProvisions } from '@fromco
 import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import * as FrameworkReact from '@fromcode119/react';
+import { FrameworkLocalePacks } from '@fromcode119/react/i18n/framework-locale-packs';
 import * as FrameworkCore from '@fromcode119/core/client';
 import { ThemeServerRegistry } from '@/lib/ssr/theme-server-registry';
 import { ServerApiBridge } from '@/lib/ssr/server-api-bridge';
@@ -78,6 +79,8 @@ export class ProgramWorld {
   }
 
   private static async build(config: Record<string, unknown>, imports: IProgramWorldImports): Promise<void> {
+    // Every language of the framework's own copy: the barrel carries English only (the browser runtime ships it).
+    FrameworkLocalePacks.register();
     const runtime = ThemeSsrRuntime.of(React, (element) => renderToString(element as React.ReactNode),FrameworkReact, FrameworkCore);
     ThemeServerRegistry.install(runtime.contextBridge, new ServerApiBridge(''));
     const { themeSlug, signature, pluginSlugs } = ProgramWorld.generationOf(config);
