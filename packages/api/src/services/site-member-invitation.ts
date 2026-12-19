@@ -45,7 +45,9 @@ export class SiteMemberInvitation {
       await this.discard(created, tenantId);
       throw error;
     }
-    await this.letInThroughSeller(CoercionUtils.toString(created), tenantId);
+    // Only an account whose owner sets the password (from the emailed link, which proves the address) is let
+    // in on the seller's site: one the inviter gave a password would sign the inviter in there under its name.
+    if (!CoercionUtils.toString(body.password).trim()) await this.letInThroughSeller(CoercionUtils.toString(created), tenantId);
     return { id: created, joined: false };
   }
 
@@ -88,8 +90,8 @@ export class SiteMemberInvitation {
    * A workspace sold through its seller's customers' console has no sign-in of its own: its people sign in
    * on the seller's site, which then opens the console for them. That sign-in only finds the seller's own
    * people, so someone added here who is not yet one of them could never get in. They are made one, as the
-   * seller's sign-up makes its buyers: a customer of the seller, which opens nothing in its console. A
-   * membership they already hold there is left as it is.
+   * seller's sign-up makes its buyers: a customer of the seller, which opens nothing in its console. Any
+   * membership they already hold there, in any state, is left as it is: one the seller suspended stays so.
    */
   private async letInThroughSeller(userId: string, tenantId: string): Promise<void> {
     const resolver = TenantResolverService.shared(this.db);

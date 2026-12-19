@@ -125,4 +125,15 @@ describe('SiteMemberInvitation', () => {
 
     expect(grant).toHaveBeenCalledTimes(1);
   });
+
+  it('never lets in on the seller an account the inviter gave a password', async () => {
+    inSite('ws-a', true, 'shop');
+    const grant = vi.spyOn(TenantMembershipService.prototype, 'grant').mockResolvedValue(undefined);
+    vi.spyOn(TenantMembershipService.prototype, 'rolesForMembership').mockResolvedValue(null);
+
+    await new SiteMemberInvitation(dbWith(null), { saveUser: vi.fn(async () => 13) }).add({ email: 'p@test.localhost', password: 'chosen-by-inviter', roles: ['manager'] });
+
+    expect(grant).toHaveBeenCalledTimes(1);
+    expect(grant).toHaveBeenCalledWith('13', 'ws-a', ['manager']);
+  });
 });
