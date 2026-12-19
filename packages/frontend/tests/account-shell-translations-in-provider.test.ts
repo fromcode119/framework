@@ -10,8 +10,9 @@ import { PluginsProvider } from '@fromcode119/react/context/view/plugins-provide
 import { ContextBridge } from '@fromcode119/react/context-bridge';
 import { AccountShellDefault } from '@fromcode119/react/account/account-shell-default';
 import { AccountTranslations } from '@fromcode119/react/account/account-translations';
-// Bulgarian lives in the locale packs (a storefront document carries it; here it is registered directly).
-import '@fromcode119/react/i18n/framework-locale-packs';
+// Bulgarian lives in the locale packs: a storefront document carries its own language, which the runtime
+// registers before any bundle evaluates (`DocumentLocaleCopy`); the fixture does the same.
+import { FrameworkLocalePacks } from '@fromcode119/react/i18n/framework-locale-packs';
 import BG from '@fromcode119/react/account/i18n/bg.json';
 
 /**
@@ -49,6 +50,7 @@ class AccountShellInProviderFixture {
     (PreBootRegistrationSeed.holder as any)._fromcodeQueue = [];
     (AccountTranslations as any).registered = false;
     AccountTranslations.register();
+    ContextBridge.registerTranslations({ bg: FrameworkLocalePacks.forLocale('bg') });
   }
 
   static async mount(seed: PluginsProviderSeed): Promise<HTMLElement> {
