@@ -9,6 +9,8 @@ export class BackupArchivePathService {
 
   static isArchivePathExcluded(entryPath: string, excludePaths?: string[]): boolean {
     const normalizedEntryPath = this.normalizePath(entryPath);
+    // A package manager's download cache is rebuilt on demand, and per plugin it filled the disk during an archive.
+    if (normalizedEntryPath.split('/').includes('.npm-cache')) return true;
     return this.normalizeExcludePaths(excludePaths).some((excludePath) => {
       return normalizedEntryPath === excludePath || normalizedEntryPath.startsWith(`${excludePath}/`);
     });
