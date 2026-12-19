@@ -1,0 +1,70 @@
+import { AccountScope, ConsoleRoles, CoercionUtils, RequestContextUtils, SystemConstants, TenantMembershipService } from '@fromcode119/core';
+
+/**
+ * Adding a person to the site in scope from its Users (Team) page: a new account for a new address,
+ * or the person's own console account when they already have one.
+ *
+ * One address is one person, and a role on a console is always held by their console account
+ * (`MembershipAccountScope`). The page used to make a second account for the address first and only
+ * then find out: the role was refused (inside the site the person's console account cannot even be
+ * seen, so the refusal came from the database as a raw unique-key error), the person never got in,
+ * and the site was left holding an orphan account with that address and a membership of its own.
+ *
+ * An account created in the platform scope (no site selected) is a platform-level account, and is
+ * made as before.
+ */
+export class SiteMemberInvitation {
+  constructor(
+    private readonly db: any,
+    private readonly users: { saveUser(id: number | null, data: any, options?: { identity?: boolean }): Promise<unknown> },
+  ) {}
+
+  /** `joined` is true when the person already had an account and was given the role on it. */
+  async add(body: Record<string, unknown>): Promise<{ id: unknown; joined: boolean }> {
+    const tenantId = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
+    if (!tenantId) return { id: await this.users.saveUser(null, body), joined: false };
+    const roles = SiteMemberInvitation.rolesOf(body?.roles);
+    const memberships = new TenantMembershipService(this.db);
+    const existing = await new ConsoleRoles(this.db).open(tenantId, roles)
+      ? await this.consoleAccount(CoercionUtils.toString(body?.email))
+      : null;
+    if (existing) {
+      await memberships.grant(existing, tenantId, roles);
+      return { id: Number(existing), joined: true };
+    }
+    const created = await this.users.saveUser(null, body);
+    try {
+      await memberships.grant(CoercionUtils.toString(created), tenantId, roles);
+    } catch (error) {
+      await this.discard(created, tenantId);
+      throw error;
+    }
+    return { id: created, joined: false };
+  }
+
+  static rolesOf(value: unknown): string[] {
+    return Array.isArray(value) ? value.map((role) => CoercionUtils.toString(role).trim()).filter(Boolean) : [];
+  }
+
+  /**
+   * The console account answering to this address. Read past the site's row security on purpose: a
+   * site sees only its own accounts and the console accounts already working there, and the person
+   * being invited is, by definition, not one of those yet. Only the id leaves this method.
+   */
+  private async consoleAccount(email: string): Promise<string | null> {
+    const address = email.trim();
+    if (!address) return null;
+    const row = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { email: address, account_scope: AccountScope.CONSOLE }));
+    return row?.id !== undefined && row?.id !== null ? CoercionUtils.toString(row.id) : null;
+  }
+
+  /** Removes an account this request made and could not give the role, so a refusal leaves nothing behind. */
+  private async discard(created: unknown, tenantId: string): Promise<void> {
+    const id = CoercionUtils.toRelationId(created);
+    if (id === null) return;
+    await this.db.withPlatformAdmin(async () => {
+      await this.db.delete(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: CoercionUtils.toString(id), tenant_id: tenantId });
+      await this.db.delete(SystemConstants.TABLE.USERS, { id });
+    });
+  }
+}
