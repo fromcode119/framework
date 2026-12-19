@@ -2,6 +2,7 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { FieldRenderer } from '@/components/collection/view/field-renderer.client';
 import { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
 import { ICollectionEditController } from '@/lib/appearance/interfaces/collection-edit-controller.interface';
+import { CollectionEditRecordMore } from '@/components/collection/edit/view/collection-edit-record-more.client';
 
 /**
  * Projects the edit page's view model onto the narrow {@link ICollectionEditController} an appearance's
@@ -11,7 +12,7 @@ import { ICollectionEditController } from '@/lib/appearance/interfaces/collectio
 export class CollectionEditControllerBuilder {
   static build(
     edit: ICollectionEditPageViewModel,
-    route: { listHref: string; canSave: boolean; canDelete: boolean },
+    route: { listHref: string; recordHref: string; canSave: boolean; canDelete: boolean },
   ): ICollectionEditController {
     const status = edit.status;
     return {
@@ -19,7 +20,14 @@ export class CollectionEditControllerBuilder {
       title: edit.resolvedTitleValue,
       isNew: edit.isNew,
       listHref: route.listHref,
-      sections: [...edit.standardMainFieldSections, ...edit.fullWidthMainFieldSections, ...edit.sidebarFieldSections.map((section) => ({ key: `sidebar-${section.title}`, title: section.title, fields: section.fields }))],
+      // A section opened from `more` comes last, after the ones the record draws by itself.
+      sections: [
+        ...edit.standardMainFieldSections, ...edit.fullWidthMainFieldSections,
+        ...edit.sidebarFieldSections.map((section) => ({ key: `sidebar-${section.title}`, title: section.title, fields: section.fields })),
+        ...(edit.isNew ? [] : edit.footSections || []),
+      ],
+      more: edit.isNew ? [] : edit.moreSections || [],
+      openMore: (key) => edit.router?.replace(CollectionEditRecordMore.hrefOpening(route.recordHref, edit.openedSections || [], key), { scroll: false }),
       renderField: (field) => (
         <FieldRenderer
           key={field.name}

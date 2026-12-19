@@ -36,9 +36,21 @@ const viewModel = (overrides: Record<string, unknown> = {}): any => ({
   slugManuallyEdited: false,
   ...overrides,
 });
-const route = { listHref: '/comment-replies/rules', canSave: true, canDelete: true };
+const route = { listHref: '/comment-replies/rules', recordHref: '/comment-replies/rules/7', canSave: true, canDelete: true };
 
 describe('CollectionEditControllerBuilder', () => {
+  it('offers the sections the record holds back, and draws one once it is opened', () => {
+    const replace = vi.fn();
+    const held = viewModel({ moreSections: [{ key: 'account', title: 'Account', count: 1 }], openedSections: ['notes'], router: { replace } });
+    const edit = CollectionEditControllerBuilder.build(held, route);
+    expect(edit.more).toEqual([{ key: 'account', title: 'Account', count: 1 }]);
+    edit.openMore('account');
+    expect(replace).toHaveBeenCalledWith('/comment-replies/rules/7?section=notes,account', { scroll: false });
+    const opened = CollectionEditControllerBuilder.build(viewModel({ footSections: [{ key: 'account', title: 'Account', fields: [{ name: 'userId' }] }] }), route);
+    expect(opened.sections.map((section) => section.fields[0].name)).toEqual(['name', 'message', 'active', 'userId']);
+    expect(CollectionEditControllerBuilder.build(viewModel({ isNew: true, moreSections: [{ key: 'account', title: 'Account', count: 1 }] }), route).more).toEqual([]);
+  });
+
   it('hands over every field section, main first and sidebar last', () => {
     const edit = CollectionEditControllerBuilder.build(viewModel(), route);
     expect(edit.sections.map((section) => section.fields[0].name)).toEqual(['name', 'message', 'active']);
