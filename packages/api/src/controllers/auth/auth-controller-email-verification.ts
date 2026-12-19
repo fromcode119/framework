@@ -5,6 +5,8 @@ import { Request, Response } from 'express';
 import { randomBytes } from 'crypto';
 import { NetworkAddressUtils, SystemConstants, SecretService } from '@fromcode119/core';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
+import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
+import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { CoercionUtils } from '@fromcode119/core';
 
 /**
@@ -247,5 +249,19 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
       { userId: user.id, email: user.email, ip: NetworkAddressUtils.resolveClientIp(req), method }
     ).catch(() => {});
     return true;
+  }
+
+  /**
+   * The console account of someone on the team of a workspace this site sold, for an address a provider
+   * proved, or null. They sign in with it as with a password, never with a second customer account and a
+   * workspace of its own; they hold nothing on the site, so its registration setting and joining do not apply.
+   */
+  protected async provenTeamAccount(req: Request, email: string): Promise<any | SsoSignInError | null> {
+    const account = await this.soldWorkspaceTeamAccount(req, email);
+    if (!account) return null;
+    if ((await this.getUserAccountStatus(account.id)) !== AccountStatus.ACTIVE) return SsoSignInError.ACCOUNT_INACTIVE;
+    await this.setEmailVerified(account.id, true);
+    await this.setEmailProven(account.id, email);
+    return account;
   }
 }
