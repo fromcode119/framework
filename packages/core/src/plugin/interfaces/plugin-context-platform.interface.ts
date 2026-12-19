@@ -64,6 +64,16 @@ export interface IPluginContextPlatform {
   /** TENANT part: gives up `keys` (all of them when omitted). Returns how many were released. */
   release(keys?: string[]): Promise<number>;
 
+  /**
+   * TENANT part: a counter kept on `key`, not on this site — it follows the key to whichever site holds it
+   * next, so what a plugin allows per key cannot be renewed by connecting the key again elsewhere. 0 when
+   * never advanced. Refused for a key this site or workspace does not hold.
+   */
+  keyCounter(key: string, name: string): Promise<number>;
+
+  /** TENANT part: adds one to the counter on `key` (see {@link keyCounter}) and returns the new value. */
+  advanceKeyCounter(key: string, name: string): Promise<number>;
+
   /** TENANT part: receives what the platform part delivers. Runs with the owner's tenant bound. */
   onDelivery(handler: (payload: unknown) => unknown): void;
 }
