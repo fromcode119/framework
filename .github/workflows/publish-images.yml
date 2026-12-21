@@ -45,8 +45,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
+  # One build per platform, each on a runner of that architecture: an arm64 build under QEMU on an
+  # amd64 runner takes several times as long, and native arm64 runners are free for public
+  # repositories like the minutes above. The two run side by side, so a release is not slower than
+  # the amd64-only build it replaced. Each pushes `<version>-<arch>`; `manifest` joins them.
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-latest
+          - platform: linux/arm64
+            arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    outputs:
+      version: ${{ steps.v.outputs.VERSION }}
     steps:
       - uses: actions/checkout@v7
 
@@ -59,7 +75,7 @@ jobs:
             VERSION="${GITHUB_REF_NAME}"
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "Building $VERSION"
+          echo "Building $VERSION for ${{ matrix.platform }}"
 
       - uses: docker/setup-buildx-action@v4
 
@@ -84,6 +100,8 @@ jobs:
           push: true
         env:
           VERSION: ${{ steps.v.outputs.VERSION }}
+          PLATFORM: ${{ matrix.platform }}
+          TAG_SUFFIX: -${{ matrix.arch }}
 
       - name: Pause before retrying
         if: steps.bake.outcome == 'failure'
@@ -103,15 +121,48 @@ jobs:
             *.args.NODE_BASE_IMAGE=docker.io/library/node:22-bookworm-slim
         env:
           VERSION: ${{ steps.v.outputs.VERSION }}
+          PLATFORM: ${{ matrix.platform }}
+          TAG_SUFFIX: -${{ matrix.arch }}
+
+  # Joins the two platform images under the tags a deployment pulls: `<version>` and `latest`. Docker
+  # then picks the right one for the machine it runs on. Only this job moves `latest`, and only once
+  # BOTH platforms are built, so `latest` never points at a version one architecture cannot run.
+  manifest:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Join platforms
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          for i in api admin frontend gateway; do
+            image="ghcr.io/fromcode119/framework-$i"
+            docker buildx imagetools create \
+              -t "$image:$VERSION" -t "$image:latest" \
+              "$image:$VERSION-amd64" "$image:$VERSION-arm64"
+            docker buildx imagetools inspect "$image:$VERSION" --format '{{json .Manifest}}' \
+              | jq -r '[.manifests[].platform | "\(.os)/\(.architecture)"] | join(", ")' \
+              | sed "s|^|$image:$VERSION -> |"
+          done
 
       - name: Summary
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           {
-            echo "### Published \`${{ steps.v.outputs.VERSION }}\`"
+            echo "### Published \`$VERSION\` for linux/amd64 and linux/arm64"
             echo
             for i in api admin frontend gateway; do
-              echo "- \`ghcr.io/fromcode119/framework-$i:${{ steps.v.outputs.VERSION }}\`"
+              echo "- \`ghcr.io/fromcode119/framework-$i:$VERSION\`"
             done
             echo
-            echo "Deploy: \`VERSION=${{ steps.v.outputs.VERSION }} docker compose pull && docker compose up -d\`"
+            echo "Deploy: \`VERSION=$VERSION docker compose pull && docker compose up -d\`"
           } >> "$GITHUB_STEP_SUMMARY"
