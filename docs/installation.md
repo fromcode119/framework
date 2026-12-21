@@ -15,6 +15,18 @@ one-command local Docker stack to a production server with zero checkout.
 - **Git**
 - **Docker + Docker Compose** *(optional)*: for containerized deployment, and for PostgreSQL in local dev
 
+## The shortest path: `npm create`
+
+```bash
+npm create @fromcode119@latest my-site
+cd my-site && docker compose up -d
+```
+
+[`@fromcode119/create`](./modules/packages/create.md) writes the same files as Option 1 below — the
+release's compose files and a ready `.env`, pinned to the version it was published with — into a new
+folder. Docker is the only requirement; open `http://localhost` for the setup wizard. The images are
+linux/amd64 and linux/arm64 from v0.2.858 on (linux/amd64 only up to v0.2.857).
+
 ## Option 1: Install on your server — the normal way to run it in production
 
 No checkout, no Node, no build. Two compose files and a database password.

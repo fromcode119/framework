@@ -9,13 +9,21 @@ All services run behind a single reverse proxy — one browser tab, one URL:
 
 ## Quick start (inside the framework monorepo)
 
-This starter lives at `starters/local/` inside the Fromcode Framework repository.
-Until `@fromcode119/*` packages are published to npm, the scripts run the
-framework packages directly using `npm run --prefix`.
+This starter lives at `starters/local/` inside the Fromcode Framework repository and is
+for working on the framework itself: its scripts run the framework packages of this checkout
+directly, using `npm run --prefix`.
+
+To start a new project instead, use the published scaffolder — Docker is the only requirement:
 
 ```bash
-# 1. From the framework root, install all workspace dependencies
+npm create @fromcode119@latest my-site
+cd my-site && docker compose up -d
+```
+
+```bash
+# 1. From the framework root, install all workspace dependencies and build the shared packages
 npm install
+npm run build:packages
 
 # 2. Configure your local environment
 cp .env.example .env               # at the framework root
@@ -31,19 +39,11 @@ Open `http://localhost:3000/admin/setup` → create your admin account → done.
 
 ---
 
-## After @fromcode119/* packages are published
+## A project wired to this checkout
 
-```bash
-# Scaffold a new project (coming soon)
-npx @fromcode119/create my-app
-cd my-app
-npm install
-npm run dev:api-admin
-```
-
-The `package.json` `dependencies` block already shows the intended package
-names (`@fromcode119/api`, `@fromcode119/admin`, …) — only the script internals change
-(the `--prefix ../../packages/…` paths become installed binary calls).
+`npm create @fromcode119@latest my-app -- --local` writes an app like this one into its own folder,
+wired to the framework checkout on this machine (`FROMCODE_WORKSPACE_ROOT`, or the checkout the
+scaffolder is part of). See [`@fromcode119/create`](../../docs/modules/packages/create.md).
 
 ---
 
