@@ -39,8 +39,7 @@ export class NightlyBackupFiles {
         } else if (file.linkFrom && await NightlyBackupFiles.tryLink(file.linkFrom, target)) {
           continue;
         } else {
-          if (!await NightlyBackupFiles.inside(file.source, file.root)) continue;
-          await NightlyBackupFiles.copyRegular(file.source, target, file.mtimeMs, { dev: file.dev, ino: file.ino });
+          await NightlyBackupFiles.copyRegular(file.source, target, file.mtimeMs, { dev: file.dev, ino: file.ino, root: file.root });
         }
       } catch (error: any) {
         // Gone since the plan, or turned into a link: left out, as the copy only takes what was planned.
@@ -57,12 +56,16 @@ export class NightlyBackupFiles {
    * anything else is left out. The target is created exclusively, never through a link that appeared in
    * its place. Mode bits beyond permissions — setuid, setgid, sticky — are dropped.
    */
-  static async copyRegular(source: string, target: string, mtimeMs: number, expected: { dev: number; ino: number } | null = null): Promise<void> {
+  static async copyRegular(source: string, target: string, mtimeMs: number, expected: { dev: number; ino: number; root: string } | null = null): Promise<void> {
+    if (expected && !await NightlyBackupFiles.inside(source, expected.root)) return;
     const input = await fs.promises.open(source, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
     try {
       const stat = await input.stat();
       if (!stat.isFile()) return;
       if (expected && (stat.dev !== expected.dev || stat.ino !== expected.ino)) return;
+      // Where the OPEN handle really is (Linux): a check of the path could be raced, this one cannot.
+      const opened = await fs.promises.readlink(`/proc/self/fd/${input.fd}`).catch(() => null);
+      if (expected && opened !== null && !NightlyBackupFiles.within(opened, expected.root)) return;
       const output = await fs.promises.open(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, stat.mode & 0o777);
       try {
         const buffer = Buffer.allocUnsafe(1024 * 1024);
@@ -114,7 +117,10 @@ export class NightlyBackupFiles {
 
   /** True while `file`'s real path is inside `root`: no folder on its path has become a link out of it. */
   private static async inside(file: string, root: string): Promise<boolean> {
-    const real = await fs.promises.realpath(path.dirname(file)).catch(() => '');
+    return NightlyBackupFiles.within(await fs.promises.realpath(path.dirname(file)).catch(() => ''), root);
+  }
+
+  private static within(real: string, root: string): boolean {
     return real === root || real.startsWith(`${root}${path.sep}`);
   }
 
