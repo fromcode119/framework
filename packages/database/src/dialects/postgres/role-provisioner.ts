@@ -121,9 +121,13 @@ export class PostgresRoleProvisioner {
     );
   }
 
-  /** SELECT for this owner's backup login, when the database has one, on what this owner owns, and will. */
+  /**
+   * SELECT for this owner's backup login, when the database has one, on what this owner owns, and will.
+   * Only a login with BYPASSRLS counts: only a superuser can set that, so a same-named role someone else
+   * made never receives the grant.
+   */
   private async grantBackupReads(): Promise<void> {
-    const found = await this.run(`SELECT rolname AS name FROM pg_roles WHERE rolname = CURRENT_USER || '${DatabaseBackupRole.SUFFIX}'`);
+    const found = await this.run(`SELECT rolname AS name FROM pg_roles WHERE rolname = CURRENT_USER || '${DatabaseBackupRole.SUFFIX}' AND rolbypassrls AND NOT rolsuper`);
     const backup = found?.[0]?.name ? String(found[0].name) : '';
     if (!backup) return;
     await this.grantOnOwned(backup, PostgresRoleProvisioner.TABLE_KINDS, 'GRANT SELECT ON TABLE %s TO %I');
