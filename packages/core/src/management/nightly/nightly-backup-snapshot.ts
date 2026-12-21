@@ -25,6 +25,7 @@ export class NightlyBackupSnapshot {
   static async create(store: NightlyBackupStore, date: string): Promise<INightlyBackupSnapshotInfo> {
     const previous = store.list()[0] ?? null;
     const partial = store.partialPath(date);
+    store.ensureDirectory();
     await fs.promises.rm(partial, { recursive: true, force: true });
     await fs.promises.mkdir(path.join(partial, NightlyBackupStore.FILES), { recursive: true });
     try {
@@ -87,7 +88,6 @@ export class NightlyBackupSnapshot {
     let free = 0;
     let total = 0;
     try {
-      fs.mkdirSync(directory, { recursive: true });
       const stats = fs.statfsSync(directory);
       free = Number(stats.bavail) * Number(stats.bsize);
       total = Number(stats.blocks) * Number(stats.bsize);

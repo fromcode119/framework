@@ -39,13 +39,39 @@ export class NightlyBackupFiles {
         } else if (file.linkFrom && await NightlyBackupFiles.tryLink(file.linkFrom, target)) {
           continue;
         } else {
-          await fs.promises.copyFile(file.source, target);
-          await fs.promises.chmod(target, file.mode & 0o7777);
-          await fs.promises.utimes(target, file.mtimeMs / 1000, file.mtimeMs / 1000);
+          await NightlyBackupFiles.copyRegular(file.source, target, file.mtimeMs);
         }
       } catch (error: any) {
         if (error?.code !== 'ENOENT') throw error;
       }
+    }
+  }
+
+  /**
+   * Copies one regular file without following a link: the folders are written by plugins and sites, so
+   * an entry planned as a file may be a symlink to a server secret by the time it is copied. The source is
+   * opened with `O_NOFOLLOW` and copied from that handle; the target is created exclusively (never through
+   * a link that appeared in its place). Mode bits beyond permissions — setuid, setgid, sticky — are dropped.
+   */
+  static async copyRegular(source: string, target: string, mtimeMs: number): Promise<void> {
+    const input = await fs.promises.open(source, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
+    try {
+      const stat = await input.stat();
+      if (!stat.isFile()) return;
+      const output = await fs.promises.open(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, stat.mode & 0o777);
+      try {
+        const buffer = Buffer.allocUnsafe(1024 * 1024);
+        for (let read = 1; read > 0;) {
+          ({ bytesRead: read } = await input.read(buffer, 0, buffer.length, null));
+          if (read > 0) await output.write(buffer, 0, read);
+        }
+        await output.chmod(stat.mode & 0o777);
+        await output.utimes(mtimeMs / 1000, mtimeMs / 1000);
+      } finally {
+        await output.close();
+      }
+    } finally {
+      await input.close();
     }
   }
 
@@ -64,7 +90,7 @@ export class NightlyBackupFiles {
       } else {
         await fs.promises.rm(target, { recursive: true, force: true });
         if (entry.isSymbolicLink()) await fs.promises.symlink(await fs.promises.readlink(source), target);
-        else await fs.promises.cp(source, target, { preserveTimestamps: true });
+        else await NightlyBackupFiles.copyRegular(source, target, (await fs.promises.lstat(source)).mtimeMs);
       }
     }
     for (const name of await fs.promises.readdir(targetDir)) {

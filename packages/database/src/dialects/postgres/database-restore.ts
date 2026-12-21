@@ -20,7 +20,10 @@ export class PostgresDatabaseRestore {
       child.stderr.on('data', (chunk) => { if (said.length < 4000) said += String(chunk); });
       const input = fs.createReadStream(dumpPath);
       const stream = dumpPath.endsWith('.gz') ? input.pipe(zlib.createGunzip()) : input;
-      stream.on('error', (error) => child.kill() && reject(error));
+      stream.on('error', (error: Error) => {
+        child.kill();
+        reject(error);
+      });
       child.stdin.on('error', () => undefined);
       stream.pipe(child.stdin);
       child.on('error', reject);

@@ -81,7 +81,19 @@ describe('NightlyBackupRun', () => {
     expect(fs.readFileSync(copied(today, 'data', 'notes.txt'), 'utf8')).toBe('notes-2, longer');
   });
 
-  it('deletes the copies the keep numbers no longer hold', async () => {
+  it('drops setuid bits, keeps a symlink as a link without reading through it, and locks the copies folder', async () => {
+    fs.writeFileSync(live('plugins', 'shop', 'tool'), 'x');
+    fs.chmodSync(live('plugins', 'shop', 'tool'), 0o4755);
+    fs.writeFileSync(live('secret.txt'), 'server secret');
+    fs.symlinkSync(live('secret.txt'), live('public', 'uploads', 'link.jpg'));
+    expect(await run().runIfDue(new Date(2026, 11, 21, 4, 0))).toBe(true);
+    const [copy] = new NightlyBackupStore().list();
+    expect(fs.statSync(path.join(copy.path, 'files', 'plugins', 'shop', 'tool')).mode & 0o7777).toBe(0o755);
+    expect(fs.readlinkSync(path.join(copy.path, 'files', 'uploads', 'link.jpg'))).toBe(live('secret.txt'));
+    expect(fs.statSync(path.join(root, 'backups', 'nightly')).mode & 0o777).toBe(0o700);
+  });
+
+    it('deletes the copies the keep numbers no longer hold', async () => {
     settings.set('backup_keep_daily', '1');
     settings.set('backup_keep_weekly', '0');
     settings.set('backup_keep_monthly', '0');

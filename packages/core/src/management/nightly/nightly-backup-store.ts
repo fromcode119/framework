@@ -78,8 +78,17 @@ export class NightlyBackupStore {
     }
   }
 
+  /**
+   * The copies folder, readable by the server's own user only: a copy holds the database dump and the
+   * private files of every site.
+   */
+  ensureDirectory(): void {
+    fs.mkdirSync(this.directory, { recursive: true, mode: 0o700 });
+    fs.chmodSync(this.directory, 0o700);
+  }
+
   writeStatus(status: INightlyBackupStatus): void {
-    fs.mkdirSync(this.directory, { recursive: true });
+    this.ensureDirectory();
     const target = path.join(this.directory, NightlyBackupStore.STATUS);
     const temporary = `${target}.${process.pid}.tmp`;
     fs.writeFileSync(temporary, `${JSON.stringify(status, null, 2)}\n`);
