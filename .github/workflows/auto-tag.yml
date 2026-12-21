@@ -132,4 +132,8 @@ jobs:
           npm ci --ignore-scripts
           npm run build -w @fromcode119/create
           npm version "$VERSION" -w @fromcode119/create --no-git-tag-version --allow-same-version
-          npm publish -w @fromcode119/create --provenance --access public
+          # The repository's .npmrc routes the whole @fromcode119 scope to GitHub Packages (where the
+          # private framework packages live), and a scope's registry outranks --registry and
+          # publishConfig.registry alike. Only overriding the scope's own setting sends this one to npm.
+          npm publish -w @fromcode119/create --provenance --access public \
+            --@fromcode119:registry=https://registry.npmjs.org/
