@@ -6,6 +6,9 @@ export interface INightlyBackupFilePlan {
   readonly size: number;
   readonly mtimeMs: number;
   readonly mode: number;
+  /** The file as planned: a copy is made only from a handle that is still this file. */
+  readonly dev: number;
+  readonly ino: number;
   /** The same file in the previous copy, when it is unchanged and can be linked instead of copied. */
   readonly linkFrom: string | null;
   readonly symlink: string | null;

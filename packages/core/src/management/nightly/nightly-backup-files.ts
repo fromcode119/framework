@@ -39,25 +39,29 @@ export class NightlyBackupFiles {
         } else if (file.linkFrom && await NightlyBackupFiles.tryLink(file.linkFrom, target)) {
           continue;
         } else {
-          await NightlyBackupFiles.copyRegular(file.source, target, file.mtimeMs);
+          await NightlyBackupFiles.copyRegular(file.source, target, file.mtimeMs, { dev: file.dev, ino: file.ino });
         }
       } catch (error: any) {
-        if (error?.code !== 'ENOENT') throw error;
+        // Gone since the plan, or turned into a link: left out, as the copy only takes what was planned.
+        if (error?.code !== 'ENOENT' && error?.code !== 'ELOOP') throw error;
       }
     }
   }
 
   /**
    * Copies one regular file without following a link: the folders are written by plugins and sites, so
-   * an entry planned as a file may be a symlink to a server secret by the time it is copied. The source is
-   * opened with `O_NOFOLLOW` and copied from that handle; the target is created exclusively (never through
-   * a link that appeared in its place). Mode bits beyond permissions — setuid, setgid, sticky — are dropped.
+   * an entry planned as a file may be a link to a server secret by the time it is copied — or a folder on
+   * its path may be. The source is opened with `O_NOFOLLOW` (and `O_NONBLOCK`, so a FIFO put in its place
+   * cannot hang the run), and copied only when the handle is still the planned file (`expected` dev/inode);
+   * anything else is left out. The target is created exclusively, never through a link that appeared in
+   * its place. Mode bits beyond permissions — setuid, setgid, sticky — are dropped.
    */
-  static async copyRegular(source: string, target: string, mtimeMs: number): Promise<void> {
-    const input = await fs.promises.open(source, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
+  static async copyRegular(source: string, target: string, mtimeMs: number, expected: { dev: number; ino: number } | null = null): Promise<void> {
+    const input = await fs.promises.open(source, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
     try {
       const stat = await input.stat();
       if (!stat.isFile()) return;
+      if (expected && (stat.dev !== expected.dev || stat.ino !== expected.ino)) return;
       const output = await fs.promises.open(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, stat.mode & 0o777);
       try {
         const buffer = Buffer.allocUnsafe(1024 * 1024);
@@ -127,7 +131,7 @@ export class NightlyBackupFiles {
       const stat = await fs.promises.lstat(source).catch(() => null);
       if (!stat) continue;
       if (entry.isSymbolicLink()) {
-        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, linkFrom: null, symlink: await fs.promises.readlink(source) });
+        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, linkFrom: null, symlink: await fs.promises.readlink(source) });
         continue;
       }
       const readable = await fs.promises.access(source, fs.constants.R_OK).then(() => true, () => false);
@@ -135,7 +139,7 @@ export class NightlyBackupFiles {
         unreadable.push(child);
         continue;
       }
-      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null });
+      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null });
     }
   }
 
