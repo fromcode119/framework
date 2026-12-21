@@ -22,6 +22,7 @@ export class SystemBackupPageUtils {
         canRestore: false,
       },
       keepReceipt: null,
+      nightlyStatus: null,
     };
   }
 
@@ -99,7 +100,7 @@ export class SystemBackupPageUtils {
 
   static canRestore(item: IBackupCatalogItemView): boolean {
     const group = this.groupOf(item);
-    return group === BackupCatalogGroupKey.SYSTEM || group === BackupCatalogGroupKey.PLUGINS || group === BackupCatalogGroupKey.THEMES;
+    return group === BackupCatalogGroupKey.SYSTEM || group === BackupCatalogGroupKey.NIGHTLY || group === BackupCatalogGroupKey.PLUGINS || group === BackupCatalogGroupKey.THEMES;
   }
 
   static canDelete(item: IBackupCatalogItemView): boolean {
@@ -149,6 +150,8 @@ export class SystemBackupPageUtils {
     if (group === BackupCatalogGroupKey.PLUGINS) return AdminI18n.t('settings.components.pluginSpecificArchivesCreatedDuring');
     if (group === BackupCatalogGroupKey.THEMES) return AdminI18n.t('settings.components.themeSnapshotsCapturedBeforeOverwrite');
     if (group === BackupCatalogGroupKey.DATABASE) return AdminI18n.t('settings.components.databaseOnlyDumpsRetainedSeparately');
+    if (group === BackupCatalogGroupKey.NIGHTLY) return AdminI18n.t('settings.components.backupGroupNightlyDescription');
+    if (group === BackupCatalogGroupKey.TENANTS) return AdminI18n.t('settings.components.backupGroupSitesDescription');
     return AdminI18n.t('settings.components.siteTransferBundlesAndRelated');
   }
 
@@ -159,6 +162,7 @@ export class SystemBackupPageUtils {
     if (group === BackupCatalogGroupKey.DATABASE) return AdminI18n.t('settings.components.database');
     if (group === BackupCatalogGroupKey.TRANSFER) return AdminI18n.t('settings.components.siteTransfer');
     if (group === BackupCatalogGroupKey.TENANTS) return AdminI18n.t('settings.components.sites');
+    if (group === BackupCatalogGroupKey.NIGHTLY) return AdminI18n.t('settings.components.backupGroupNightly');
     return AdminI18n.t('settings.components.system');
   }
 

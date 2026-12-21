@@ -1,0 +1,12 @@
+/** One file of the next copy: taken over from the copy before it (a hard link) or copied anew. */
+export interface INightlyBackupFilePlan {
+  /** Path inside the copy's `files/` folder. */
+  readonly relative: string;
+  readonly source: string;
+  readonly size: number;
+  readonly mtimeMs: number;
+  readonly mode: number;
+  /** The same file in the previous copy, when it is unchanged and can be linked instead of copied. */
+  readonly linkFrom: string | null;
+  readonly symlink: string | null;
+}

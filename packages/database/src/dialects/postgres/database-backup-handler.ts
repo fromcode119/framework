@@ -6,6 +6,7 @@ import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
 import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
+import { PostgresDatabaseRestore } from '@database/dialects/postgres/database-restore';
 
 /**
  * A PostgreSQL backup through the server's own `pg_dump`.
@@ -86,6 +87,10 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
         `--file=${dumpPath}`,
         // Plain SQL, gzip-compressed: a tenth of the size, and still restored with `gunzip -c | psql`.
         '--compress=6',
+        // Each object is dropped before it is created again, so the dump restores onto the database it
+        // came from (in one transaction, see `restoreBackup`) and not only onto an empty one.
+        '--clean',
+        '--if-exists',
         ...unreadable.map((relation) => `--exclude-table=${relation}`),
       ], options);
     } catch (error: any) {
@@ -113,6 +118,12 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
       context.warnings?.push(message);
     }
     return dumpPath;
+  }
+
+  async restoreBackup(dbUrl: string, dumpPath: string): Promise<void> {
+    const target = PostgresDatabaseBackupHandler.parse(dbUrl);
+    if (!target) throw new Error('The database was not restored: its connection string could not be read.');
+    await PostgresDatabaseRestore.run(target.connection, target.password, dumpPath);
   }
 
   /** One column of rows from the server. An unanswerable question gives an empty list. */

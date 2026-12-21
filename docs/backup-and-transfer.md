@@ -64,12 +64,35 @@ docker compose exec api node packages/api/dist/cli/erasure-backfill.js --out /ap
 
 It reads the database and writes only that file. Apply it with `erasure-replay --ledger` as above.
 
-## How Many Server Backup Copies Are Kept
+## Nightly Copies Of The Server
 
-The server's nightly backup is a program on the server, outside the platform. How many copies it keeps
-is set in the console, Settings → Backups, card "Server backup copies": daily, weekly and monthly (the
-shipped values are 14, 8 and 3). The platform cannot reach into that program, so the two meet in two
-small files in the `data/` folder:
+Settings → Backups, card "Nightly server copies", says who makes them. There are three answers, and the
+card states plainly what each one means:
+
+- **The platform** (the shipped value). Every night after the set time (03:30 by the server's clock as
+  shipped) the api copies the database and the folders a site writes — `data/`, `plugins/`, `themes/`,
+  `appearance/`, the uploads and the private files — into `backups/nightly/<YYYY-MM-DD>/`. A file that
+  did not change since the copy before is a hard link to it, so each night adds only the database dump
+  and what changed. The task runs every five minutes and makes the day's copy once it is due, so a server
+  that was down at that hour makes it when it is back. A copy that would leave less than 5% of the disk
+  free (at most 2 GB) is refused and the card says why. The copies are on the same disk as the site:
+  download one from the list to keep it elsewhere.
+- **A program on the server** (Borg, say). The platform makes no copies of its own. See below for how
+  the keep numbers reach that program; until it reports a copy, the card says to assume there are none.
+- **Nobody.** No automatic copies are made, and the card says so.
+
+How many are kept: daily, weekly and monthly (14, 8 and 3 as shipped), by Borg's `prune` rule — the newest
+copy of each of the newest N days, then of each of N earlier weeks, then of N earlier months. The platform
+applies them itself after each copy; a program on the server reads them as described below.
+
+A nightly copy is restored from the list (Restore, with the typed confirmation): the database is replaced
+in one transaction — a dump that does not apply changes nothing — and then the folders are made equal to
+the copy. A safety snapshot is taken first, the erasure ledger is kept, and the platform restarts when it
+is done. Download sends the copy as a `.tar.gz`.
+
+### When a program on the server makes the copies
+
+The program cannot ask the database, so the platform and it meet in two small files in `data/`:
 
 - `data/backup-retention.json`, written by the platform whenever one of the three settings changes and
   at every start:
@@ -79,16 +102,15 @@ small files in the `data/` folder:
 ```
 
 - `data/backup-retention-read.json`, written by the backup program after each run, with the numbers it
-  actually used. The screen shows it under the fields; with no such file it says that nothing has
-  reported applying the numbers.
+  actually used. The card shows it; with no such file it says that nothing has reported making a copy.
 
 ```json
 { "readAt": "2026-12-02T03:30:20Z", "keepDaily": 14, "keepWeekly": 8, "keepMonthly": 3 }
 ```
 
 The program reads `backup-retention.json` before it prunes, passes the three numbers to its pruning
-command, and writes the second file. Until it does, the settings change nothing on the server. The
-monthly number is the longest a deleted account can still be inside a copy.
+command, and writes the second file. The monthly number is the longest a deleted account can still be
+inside a copy.
 
 ## Backup Permissions
 

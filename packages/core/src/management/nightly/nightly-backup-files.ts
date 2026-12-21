@@ -1,0 +1,123 @@
+import fs from 'fs';
+import path from 'path';
+import { NightlyBackupFolders } from '@core/management/nightly/nightly-backup-folders';
+import { INightlyBackupFilePlan } from '@core/management/nightly/interfaces/nightly-backup-file-plan.interface';
+
+/**
+ * Copies a folder into a nightly copy so that only what changed takes new space.
+ *
+ * A file whose size and modification time match the same file in the previous copy is a HARD LINK to
+ * it: both copies show the whole file, the disk holds it once, and deleting one copy frees nothing the
+ * other still uses. Everything else is copied, keeping its mode and modification time, so tomorrow's
+ * run can recognise it. A file in a copy is never written to again — that would change every copy that
+ * links it.
+ *
+ * The walk is planned before anything is written, so the run knows how many bytes it is about to add
+ * and can refuse before it fills the disk.
+ */
+export class NightlyBackupFiles {
+  /** What copying `dir` as `files/<key>` would do; `previousFiles` is the last copy's `files` folder. */
+  static async plan(dir: string, key: string, previousFiles: string | null, unreadable: string[]): Promise<INightlyBackupFilePlan[]> {
+    const plan: INightlyBackupFilePlan[] = [];
+    if (fs.existsSync(dir)) await NightlyBackupFiles.walk(dir, key, previousFiles, plan, unreadable);
+    return plan;
+  }
+
+  /** Bytes the plan copies anew (not linked). */
+  static addedBytes(plan: INightlyBackupFilePlan[]): number {
+    return plan.reduce((total, file) => total + (file.linkFrom || file.symlink !== null ? 0 : file.size), 0);
+  }
+
+  /** Writes the plan under `targetFiles`. A file that vanished since the plan was made is left out. */
+  static async write(plan: INightlyBackupFilePlan[], targetFiles: string): Promise<void> {
+    for (const file of plan) {
+      const target = path.join(targetFiles, file.relative);
+      await fs.promises.mkdir(path.dirname(target), { recursive: true });
+      try {
+        if (file.symlink !== null) {
+          await fs.promises.symlink(file.symlink, target);
+        } else if (file.linkFrom && await NightlyBackupFiles.tryLink(file.linkFrom, target)) {
+          continue;
+        } else {
+          await fs.promises.copyFile(file.source, target);
+          await fs.promises.chmod(target, file.mode & 0o7777);
+          await fs.promises.utimes(target, file.mtimeMs / 1000, file.mtimeMs / 1000);
+        }
+      } catch (error: any) {
+        if (error?.code !== 'ENOENT') throw error;
+      }
+    }
+  }
+
+  /** Puts `sourceDir` (a copy's `files/<key>`) back over `targetDir`, removing what the copy does not hold. */
+  static async restore(sourceDir: string, targetDir: string): Promise<void> {
+    await fs.promises.mkdir(targetDir, { recursive: true });
+    const keep = new Set<string>();
+    for (const entry of fs.existsSync(sourceDir) ? await fs.promises.readdir(sourceDir, { withFileTypes: true }) : []) {
+      keep.add(entry.name);
+      const source = path.join(sourceDir, entry.name);
+      const target = path.join(targetDir, entry.name);
+      if (entry.isDirectory()) {
+        const existing = await fs.promises.lstat(target).catch(() => null);
+        if (existing && !existing.isDirectory()) await fs.promises.rm(target, { recursive: true, force: true });
+        await NightlyBackupFiles.restore(source, target);
+      } else {
+        await fs.promises.rm(target, { recursive: true, force: true });
+        if (entry.isSymbolicLink()) await fs.promises.symlink(await fs.promises.readlink(source), target);
+        else await fs.promises.cp(source, target, { preserveTimestamps: true });
+      }
+    }
+    for (const name of await fs.promises.readdir(targetDir)) {
+      if (!keep.has(name) && !NightlyBackupFolders.isSkipped(name)) await fs.promises.rm(path.join(targetDir, name), { recursive: true, force: true });
+    }
+  }
+
+  private static async tryLink(from: string, to: string): Promise<boolean> {
+    try {
+      await fs.promises.link(from, to);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private static async walk(dir: string, relative: string, previousFiles: string | null, plan: INightlyBackupFilePlan[], unreadable: string[]): Promise<void> {
+    let entries: fs.Dirent[];
+    try {
+      entries = await fs.promises.readdir(dir, { withFileTypes: true });
+    } catch (error: any) {
+      unreadable.push(relative);
+      return;
+    }
+    for (const entry of entries) {
+      if (NightlyBackupFolders.isSkipped(entry.name)) continue;
+      const source = path.join(dir, entry.name);
+      const child = path.join(relative, entry.name);
+      if (entry.isDirectory()) {
+        await NightlyBackupFiles.walk(source, child, previousFiles, plan, unreadable);
+        continue;
+      }
+      if (!entry.isFile() && !entry.isSymbolicLink()) continue;
+      const stat = await fs.promises.lstat(source).catch(() => null);
+      if (!stat) continue;
+      if (entry.isSymbolicLink()) {
+        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, linkFrom: null, symlink: await fs.promises.readlink(source) });
+        continue;
+      }
+      const readable = await fs.promises.access(source, fs.constants.R_OK).then(() => true, () => false);
+      if (!readable) {
+        unreadable.push(child);
+        continue;
+      }
+      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null });
+    }
+  }
+
+  /** The previous copy of `child`, when it has the same size and modification time; otherwise `null`. */
+  private static async unchanged(previousFiles: string | null, child: string, stat: fs.Stats): Promise<string | null> {
+    if (!previousFiles) return null;
+    const previous = path.join(previousFiles, child);
+    const before = await fs.promises.lstat(previous).catch(() => null);
+    return before && before.isFile() && before.size === stat.size && Math.trunc(before.mtimeMs) === Math.trunc(stat.mtimeMs) ? previous : null;
+  }
+}

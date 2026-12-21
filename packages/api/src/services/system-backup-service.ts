@@ -2,6 +2,7 @@ import { SnapshotType } from '@fromcode119/core';
 import { AuditOutcome } from '@fromcode119/core';
 import { BackupCatalogRootKind } from '@fromcode119/core';
 import fs from 'fs';
+import path from 'path';
 import {
   BackupCatalogService,
   BackupKeepFile,
@@ -9,6 +10,8 @@ import {
   BackupRestoreGuardService,
   BackupService,
   IBackupCatalogItem,
+  BackupCatalogGroupKey,
+  NightlyBackupStore,
 } from '@fromcode119/core';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
 import { IBackupImportChunkResponse } from '@api/services/interfaces/backup-import-chunk-response.interface';
@@ -34,6 +37,7 @@ export class SystemBackupService {
       groups: await this.catalog.listBackupGroups(),
       capabilities,
       keepReceipt: SystemBackupService.keepReceipt(),
+      nightlyStatus: new NightlyBackupStore().readStatus(),
     };
   }
 
@@ -129,7 +133,8 @@ export class SystemBackupService {
     };
   }
 
-  async resolveDownload(id: string, actor: Record<string, unknown>): Promise<{ filePath: string; filename: string }> {
+  /** `directory`: a nightly copy is a folder, and is sent as a `.tar.gz` made while it downloads. */
+  async resolveDownload(id: string, actor: Record<string, unknown>): Promise<{ filePath: string; filename: string; directory: boolean }> {
     const backup = await this.catalog.resolveById(id);
     await this.repository.recordOperation({
       action: 'backup.download',
@@ -137,7 +142,7 @@ export class SystemBackupService {
       status: AuditOutcome.ALLOWED,
       metadata: actor,
     });
-    return { filePath: backup.absolutePath, filename: backup.filename };
+    return { filePath: backup.absolutePath, filename: backup.filename, directory: backup.group === BackupCatalogGroupKey.NIGHTLY };
   }
 
   async deleteBackup(id: string, actor: Record<string, unknown>): Promise<ISystemBackupMutationResponse> {
@@ -147,7 +152,8 @@ export class SystemBackupService {
       error.statusCode = 403;
       throw error;
     }
-    fs.unlinkSync(backup.absolutePath);
+    if (backup.group === BackupCatalogGroupKey.NIGHTLY) await new NightlyBackupStore().remove(path.basename(backup.absolutePath));
+    else fs.unlinkSync(backup.absolutePath);
     await this.repository.recordOperation({
       action: 'backup.delete',
       resource: backup.filename,

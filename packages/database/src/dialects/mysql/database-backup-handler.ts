@@ -1,5 +1,6 @@
+import fs from 'fs';
 import path from 'path';
-import { execFile } from 'child_process';
+import { execFile, spawn } from 'child_process';
 import { promisify } from 'util';
 import { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
 import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
@@ -62,6 +63,24 @@ export class MysqlDatabaseBackupHandler implements IDatabaseBackupHandler {
       console.error(`[BackupService] MySQL dump failed: ${error?.message ?? error}`);
       return null;
     }
+  }
+
+  /** Plays the dump back with the `mysql` client; `mysqldump` drops each table before it creates it again. */
+  async restoreBackup(dbUrl: string, dumpPath: string): Promise<void> {
+    const target = MysqlDatabaseBackupHandler.parse(dbUrl);
+    if (!target) throw new Error('The database was not restored: its connection string names no database.');
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn('mysql', [`--host=${target.host}`, `--port=${target.port}`, `--user=${target.user}`, target.database], {
+        env: { ...process.env, MYSQL_PWD: target.password },
+        stdio: ['pipe', 'ignore', 'pipe'],
+      });
+      let said = '';
+      child.stderr.on('data', (chunk) => { if (said.length < 4000) said += String(chunk); });
+      child.stdin.on('error', () => undefined);
+      fs.createReadStream(dumpPath).on('error', reject).pipe(child.stdin);
+      child.on('error', reject);
+      child.on('close', (code) => code === 0 ? resolve() : reject(new Error(`The database was not restored: ${said.split('\n').find(Boolean) || 'mysql stopped without saying why'}`)));
+    });
   }
 
   /** The parts `mysqldump` needs, or null when the URL names no database to dump. */

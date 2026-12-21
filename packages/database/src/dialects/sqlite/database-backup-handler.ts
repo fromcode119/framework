@@ -17,6 +17,11 @@ export class SqliteDatabaseBackupHandler implements IDatabaseBackupHandler {
     return dumpPath;
   }
 
+  /** Puts the copied file back in place of the database file. */
+  async restoreBackup(dbUrl: string, dumpPath: string, projectRoot: string): Promise<void> {
+    fs.copyFileSync(dumpPath, this.resolveSqlitePath(dbUrl, projectRoot));
+  }
+
   private resolveSqlitePath(dbUrl: string, projectRoot: string): string {
     const normalizedUrl = String(dbUrl || '').trim();
 

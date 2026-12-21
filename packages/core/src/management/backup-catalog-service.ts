@@ -9,6 +9,7 @@ import { BackupCatalogGroupKey } from '@core/management/enums/backup-catalog-gro
 import { IBackupCatalogItem } from '@core/management/interfaces/backup-catalog-item.interface';
 import { IBackupCatalogResolvedItem } from '@core/management/interfaces/backup-catalog-resolved-item.interface';
 import { IBackupCatalogGroup } from '@core/management/interfaces/backup-catalog-group.interface';
+import { NightlyBackupStore } from '@core/management/nightly/nightly-backup-store';
 
 export class BackupCatalogService {
   private static readonly GROUP_LABELS: Record<string, string> = {
@@ -18,6 +19,7 @@ export class BackupCatalogService {
     database: 'Database',
     transfer: 'Site Transfer',
     tenants: 'Sites',
+    nightly: 'Nightly copies',
   };
 
   async listBackupGroups(includeTransferArtifacts: boolean = false): Promise<IBackupCatalogGroup[]> {
@@ -50,6 +52,8 @@ export class BackupCatalogService {
     const relativePath = decodedValue.slice(separatorIndex + 1);
     const baseDirectory = this.getRootDirectory(rootKind);
     const absolutePath = this.resolveSafePath(baseDirectory, relativePath);
+    const nightly = rootKind === BackupCatalogRootKind.BACKUPS ? this.nightlyItem(relativePath) : null;
+    if (nightly) return nightly;
     if (!fs.existsSync(absolutePath) || !fs.statSync(absolutePath).isFile()) {
       throw new BackupOperationError(404, 'Backup archive was not found.');
     }
@@ -69,7 +73,11 @@ export class BackupCatalogService {
       ? this.collectItems(this.getRootDirectory(BackupCatalogRootKind.SITE_TRANSFER), BackupCatalogRootKind.SITE_TRANSFER)
       : [];
 
-    return [...backupItems, ...transferItems].sort((left, right) => right.modifiedAt.localeCompare(left.modifiedAt));
+    const nightlyItems = new NightlyBackupStore().list()
+      .map((snapshot) => this.nightlyItem(`${NightlyBackupStore.SUBDIR}/${snapshot.name}`))
+      .filter((item): item is IBackupCatalogResolvedItem => item !== null);
+
+    return [...backupItems, ...nightlyItems, ...transferItems].sort((left, right) => right.modifiedAt.localeCompare(left.modifiedAt));
   }
 
   private collectItems(baseDirectory: string, rootKind: BackupCatalogRootKind): IBackupCatalogResolvedItem[] {
@@ -83,6 +91,29 @@ export class BackupCatalogService {
     return filePaths
       .filter((filePath) => this.isSupportedBackupFile(filePath, rootKind))
       .map((filePath) => this.createResolvedItem(rootKind, baseDirectory, filePath));
+  }
+
+  /**
+   * A finished nightly copy as a catalog entry, or `null` when `relativePath` is not one. Its size is
+   * everything it holds; on disk it takes less, as unchanged files are shared with the copy before.
+   */
+  private nightlyItem(relativePath: string): IBackupCatalogResolvedItem | null {
+    const [subdir, name, ...rest] = relativePath.replace(/\\/g, '/').split('/');
+    if (subdir !== NightlyBackupStore.SUBDIR || !name || rest.length) return null;
+    const snapshot = new NightlyBackupStore().read(name);
+    if (!snapshot) return null;
+    return {
+      id: this.encodeId(BackupCatalogRootKind.BACKUPS, `${NightlyBackupStore.SUBDIR}/${name}`),
+      filename: `nightly-${name}.tar.gz`,
+      displayName: `Nightly copy ${name}`,
+      group: BackupCatalogGroupKey.NIGHTLY,
+      rootKind: BackupCatalogRootKind.BACKUPS,
+      scopeSlug: null,
+      sizeBytes: snapshot.manifest.totalBytes,
+      modifiedAt: snapshot.manifest.createdAt,
+      absolutePath: snapshot.path,
+      relativePath: `${NightlyBackupStore.SUBDIR}/${name}`,
+    };
   }
 
   private createResolvedItem(
@@ -169,6 +200,8 @@ export class BackupCatalogService {
     const entries = fs.readdirSync(directoryPath, { withFileTypes: true });
     for (const entry of entries) {
       const entryPath = path.join(directoryPath, entry.name);
+      // The nightly copies are folders of a site's own files, listed one entry per copy (`nightlyItem`).
+      if (entry.isDirectory() && entryPath === path.join(BackupService.getBackupsDirectory(), NightlyBackupStore.SUBDIR)) continue;
       if (entry.isDirectory()) {
         this.walkDirectory(entryPath, results);
         continue;
@@ -217,6 +250,6 @@ export class BackupCatalogService {
   }
 
   private groupPriority(key: BackupCatalogGroupKey): number {
-    return ['system', 'tenants', 'plugins', 'themes', 'database', 'transfer'].indexOf(key.value);
+    return ['nightly', 'system', 'tenants', 'plugins', 'themes', 'database', 'transfer'].indexOf(key.value);
   }
 }
