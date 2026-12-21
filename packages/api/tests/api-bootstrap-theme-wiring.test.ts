@@ -80,6 +80,8 @@ vi.mock('@fromcode119/core', () => ({
   SystemConstants: { TABLE: { META: '_system_meta' }, META_KEY: { DEFAULT_LOCALE: 'default_locale' } },
   SystemRedirectService: { register: () => {} },
   SystemUpdateService: { applyArchive: async () => {} },
+  // The nightly copy task is registered at boot like the other scheduled tasks.
+  NightlyBackupRun: class { async runIfDue() { return false; } },
   ThemeManager: class { constructor() { return themeManagerInstance; } },
 }));
 
