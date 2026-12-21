@@ -90,6 +90,12 @@ in one transaction — a dump that does not apply changes nothing — and then t
 the copy. A safety snapshot is taken first, the erasure ledger is kept, and the platform restarts when it
 is done. Download sends the copy as a `.tar.gz`.
 
+The database is read through its own login, `<owner>_backup`: read-only (`pg_read_all_data`) and past
+row-level security, because the tables that force it hide rows even from the schema owner, and a dump
+missing rows is not a backup. `fromcode db bootstrap-roles` creates it at start, from the privileged
+connection the app never holds; its password is derived from the owner's, so nothing new is stored. On a
+database whose roles the operator manages, create that login yourself, or the copy fails and says why.
+
 ### When a program on the server makes the copies
 
 The program cannot ask the database, so the platform and it meet in two small files in `data/`:
