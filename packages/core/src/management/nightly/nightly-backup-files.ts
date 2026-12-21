@@ -25,13 +25,17 @@ export class NightlyBackupFiles {
 
   /** Bytes the plan copies anew (not linked). */
   static addedBytes(plan: INightlyBackupFilePlan[]): number {
-    return plan.reduce((total, file) => total + (file.linkFrom || file.symlink !== null ? 0 : file.size), 0);
+    return plan.reduce((total, file) => total + (file.linkFrom || file.symlink !== null || file.directory ? 0 : file.size), 0);
   }
 
   /** Writes the plan under `targetFiles`. A file that vanished since the plan was made is left out. */
   static async write(plan: INightlyBackupFilePlan[], targetFiles: string): Promise<void> {
     for (const file of plan) {
       const target = path.join(targetFiles, file.relative);
+      if (file.directory) {
+        await fs.promises.mkdir(target, { recursive: true });
+        continue;
+      }
       await fs.promises.mkdir(path.dirname(target), { recursive: true });
       try {
         if (file.symlink !== null) {
@@ -137,6 +141,9 @@ export class NightlyBackupFiles {
       const source = path.join(dir, entry.name);
       const child = path.join(relative, entry.name);
       if (entry.isDirectory()) {
+        const folder = await fs.promises.lstat(source).catch(() => null);
+        if (!folder || !folder.isDirectory()) continue;
+        plan.push({ relative: child, source, size: 0, mtimeMs: folder.mtimeMs, mode: folder.mode, dev: folder.dev, ino: folder.ino, root, linkFrom: null, symlink: null, directory: true });
         await NightlyBackupFiles.walk(source, child, previousFiles, plan, unreadable, root);
         continue;
       }
@@ -144,7 +151,7 @@ export class NightlyBackupFiles {
       const stat = await fs.promises.lstat(source).catch(() => null);
       if (!stat || !await NightlyBackupFiles.inside(source, root)) continue;
       if (entry.isSymbolicLink()) {
-        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, root, linkFrom: null, symlink: await fs.promises.readlink(source) });
+        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, root, linkFrom: null, symlink: await fs.promises.readlink(source), directory: false });
         continue;
       }
       const readable = await fs.promises.access(source, fs.constants.R_OK).then(() => true, () => false);
@@ -152,7 +159,7 @@ export class NightlyBackupFiles {
         unreadable.push(child);
         continue;
       }
-      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, root, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null });
+      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, root, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null, directory: false });
     }
   }
 

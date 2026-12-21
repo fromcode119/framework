@@ -27,7 +27,7 @@ describe('NightlyBackupRun', () => {
     delete process.env.DATABASE_MIGRATION_URL;
     fs.writeFileSync(live('package.json'), JSON.stringify({ name: '@fromcode119/framework' }));
     fs.mkdirSync(live('public', 'uploads'), { recursive: true });
-    fs.mkdirSync(live('data'), { recursive: true });
+    fs.mkdirSync(live('data', 'plugins', 'empty'), { recursive: true });
     fs.mkdirSync(live('plugins', 'shop', '.npm-cache'), { recursive: true });
     fs.writeFileSync(live('public', 'uploads', 'photo.jpg'), 'photo-1');
     fs.writeFileSync(live('data', 'notes.txt'), 'notes-1');
@@ -77,6 +77,7 @@ describe('NightlyBackupRun', () => {
     expect(fs.readFileSync(live('data', 'notes.txt'), 'utf8')).toBe('notes-1');
     expect(fs.existsSync(live('public', 'uploads', 'added-later.jpg'))).toBe(false);
     expect(fs.readFileSync(live('plugins', 'shop', '.npm-cache', 'blob'), 'utf8')).toBe('cache');
+    expect(fs.statSync(live('data', 'plugins', 'empty')).isDirectory()).toBe(true);
     // The copy itself is untouched by the restore: its files are never written to.
     expect(fs.readFileSync(copied(today, 'data', 'notes.txt'), 'utf8')).toBe('notes-2, longer');
   });

@@ -14,4 +14,6 @@ export interface INightlyBackupFilePlan {
   /** The same file in the previous copy, when it is unchanged and can be linked instead of copied. */
   readonly linkFrom: string | null;
   readonly symlink: string | null;
+  /** A folder: made in the copy even when empty, so a restore brings back the folders that existed. */
+  readonly directory: boolean;
 }

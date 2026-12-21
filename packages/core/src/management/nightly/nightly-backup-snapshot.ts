@@ -45,7 +45,7 @@ export class NightlyBackupSnapshot {
       if (unreadable.length) warnings.push(`Left out because the server's user may not read them: ${unreadable.slice(0, 10).join(', ')}${unreadable.length > 10 ? `, and ${unreadable.length - 10} more` : ''}.`);
 
       const dumpBytes = database ? NightlyBackupSnapshot.size(path.join(partial, database)) : 0;
-      const folders = plans.map((entry) => ({ key: entry.key, files: entry.plan.length, bytes: entry.plan.reduce((total, file) => total + file.size, 0) }));
+      const folders = plans.map((entry) => ({ key: entry.key, files: entry.plan.filter((file) => !file.directory).length, bytes: entry.plan.reduce((total, file) => total + file.size, 0) }));
       const manifest: INightlyBackupManifest = {
         createdAt: new Date().toISOString(),
         date,
