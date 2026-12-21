@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Media domain utilities for file metadata and media collection integration.
+`MediaManager` and the storage drivers (local, S3, Cloudflare R2), image optimisation, SVG sanitising, file-type validation and the media collection.
 
 ## Workspace Commands
 

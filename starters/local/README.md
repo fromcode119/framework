@@ -55,6 +55,7 @@ scaffolder is part of). See [`@fromcode119/create`](../../docs/modules/packages/
 | `npm run dev` | `:3000` | proxy → api `:4000` + admin `:3001` + frontend `:3002` |
 | `npm run dev:api` | `:4000` | API only |
 | `npm run start:api-admin` | `:3000` | production build + proxy |
+| `npm run start` | `:3000` | production build: proxy → api + admin + frontend |
 | `npm run start:api` | `:4000` | production API only |
 
 Path routing through the proxy:
@@ -90,7 +91,7 @@ Keep `.env` local-only. Do not commit `.env`, `.env.backup`, or token values; us
 2. Restart the API — it auto-discovers plugins on startup  
 
 See `plugins/hello-world/` for a minimal example.  
-Test: `GET http://localhost:3000/api/hello-world/hello`
+Test: `GET http://localhost:3000/api/plugins/hello-world/hello`
 
 ## Adding a theme
 

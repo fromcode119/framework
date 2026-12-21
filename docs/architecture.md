@@ -30,6 +30,7 @@ graph TB
     PKGS --> KERNEL
     P -->|registers into| PM
     T -->|rendered by| FRONTEND
+    T -->|or by| SFS["storefront-server + lyite.js"]
     KERNEL --> RUNTIME
     PM --> SEC
     PM --> DB
@@ -42,18 +43,22 @@ graph TB
 Browser / API Client
         │
         ▼
-  Reverse Proxy (Coolify/Traefik/Nginx) — TLS only
+  Reverse proxy or relay — optional; the gateway can hold the certificates itself
         │
         ▼
-  Platform Gateway (packages/cli — routes by HOST from the site table)
+  Edge (`fromcode system edge` — holds :80/:443, spreads TCP across gateways, PROXY protocol)
         │
-   ┌────┼────────────────────┬──────────────────┐
-   │    │                    │                  │
-   ▼    ▼                    ▼                  ▼
-API Server               Admin (Next.js)    Frontend (Next.js)
-(packages/api)           (packages/admin)   (packages/frontend)
-   │                         │
-   └────────────┬────────────┘
+        ▼
+  Platform Gateway (packages/cli — screens requests, routes by HOST from the site table,
+                    can terminate TLS via GATEWAY_TLS_PORT)
+        │
+   ┌────┴─────────────────────┬──────────────────────┐
+   ▼                          ▼                      ▼
+API Server                 Admin (Next.js)        Storefront
+(packages/api —            (packages/admin)       FRONTEND_SERVER=next (default): packages/frontend
+ REST, GraphQL, /api/mcp)                         FRONTEND_SERVER=front (optional): packages/storefront-server
+   │                          │                   themes with ui-templates/ render through lyite.js
+   └────────────┬─────────────┘
                 │
                 ▼
          Kernel Core
@@ -67,9 +72,15 @@ API Server               Admin (Next.js)    Frontend (Next.js)
     │                       │
     ▼                       ▼
 Domain Plugins          SQL layer
-(content, commerce,     (SQLite / PostgreSQL)
- billing, ...)
+(extension-host /       (PostgreSQL / SQLite / MySQL)
+ site-extension-host)
 ```
+
+The `edge` and `gateway` run under the `single-domain` compose profile. Plugin processes live in the
+`extension-host` container, and plugins a site uploads run in `site-extension-host`. The `updater`
+container installs new releases from **Settings → Updates**. The storefront renderer
+[lyite.js](https://lyitejs.com/) (MIT or Apache-2.0) is built into the images by the Dockerfile's
+`template-renderer` stage; the native storefront server is built by its `storefront-front` stage.
 
 ## Security & Identity
 
@@ -79,9 +90,9 @@ RBAC, MFA, sandboxing and audit logs are kernel features, not a plugin:
 |---------|-------------|
 | **Users, Roles, Permissions** | Full RBAC system. Define granular permissions and assign them to roles, roles to users. |
 | **Built-in MFA (TOTP)** | Native Time-based OTP with recovery code generation and encrypted secret storage. Works with any authenticator app. |
-| **Security Monitor** | Real-time threat detection loop that monitors for anomaly spikes, brute-force attempts, and suspicious patterns. |
-| **Plugin Process Isolation** | An isolated plugin is a separate OS process (own unprivileged user, heap ceiling, per-call deadline, read-only code dir) speaking a message contract; capabilities are declared in the manifest and a drift is HELD until a platform admin re-approves it. |
-| **Cryptographic Signing** | Plugin signature verification on load. Unsigned or tampered plugins are rejected. |
+| **Security Monitor** | A periodic scan of the audit log for denial spikes and capability violations; it can disable the offending plugin. |
+| **Plugin Process Isolation** | An isolated plugin is a separate OS process (own unprivileged user, heap ceiling, per-call deadline, read-only code dir) speaking a message contract; capabilities are declared in the manifest and a drift is HELD until a platform admin re-approves it. The processes run in the `extension-host` container; plugins a site uploads run in `site-extension-host`, a container with no network that can use a sandboxing runtime such as gVisor. |
+| **Integrity & Signing** | Every packed plugin carries an integrity checksum, enforced in production (`ENFORCE_PLUGIN_INTEGRITY`). Signature verification against `PLUGIN_SIGNING_PUBLIC_KEY` is enforced when `ENFORCE_PLUGIN_SIGNATURES` is set. |
 | **TLS Certificates** | One record per host in `_system_certificates`. The chain is stored in the clear (every visitor is handed it); the private key is encrypted at rest with `SecretService` and leaves the store through exactly one method, reached only by a secret-gated internal endpoint that must never be published through the edge. Uploads are platform-admin only and validated — key/certificate pair, host coverage, expiry — before anything is written. See [Certificates and TLS](./certificates-and-tls.md). |
 | **Audit Logging** | Comprehensive audit trail via `AuditManager` (`_system_audit_logs`) covering admin collection mutations, MCP tool calls, plugin database writes, capability violations, and rate-limit denials. |
 | **Record Version History** | Every create/update through the admin/REST surface snapshots the record to `_system_record_versions` — for every collection of every plugin, not just content. Version History UI with one-click restore; also exposed over MCP (`content.versions_list` / `version_get` / `version_restore`). |
@@ -112,10 +123,10 @@ The kernel manages all shared infrastructure so plugins share resources without 
 
 | Service | Providers | How It Works |
 |---------|-----------|--------------|
-| **Cache** | Redis, Memcached, In-Memory | Single `CacheManager` instance shared across all plugins. Configure driver once in `.env`. |
+| **Cache** | Redis, In-Memory | Single `CacheManager` instance shared across all plugins. Configure driver once in `.env`. |
 | **Queue** | BullMQ (Redis), Local polling | `QueueManager` handles background job processing. Redis for distributed, local for dev. |
-| **Storage** | Local, S3, Cloudinary | `StorageManager` abstracts file I/O. Swap providers without changing plugin code. |
-| **Email** | SMTP, SendGrid, Mailgun, Mock | `EmailManager` unified interface. Mock provider for local dev, real providers for production. |
+| **Storage** | Local, S3, Cloudflare R2 | `MediaManager` and `StorageFactory` abstract file I/O. Swap providers without changing plugin code. |
+| **Email** | SMTP, Mock | `EmailManager` unified interface. Mock provider for local dev, SMTP for production. |
 | **WebSockets** | Native WS | `WebSocketManager` enables real-time events between server and themes/admin. |
 | **Webhooks** | Outbound HTTP | `WebhookService` dispatches events to external systems on any kernel hook. |
 
@@ -128,8 +139,9 @@ Not locked to any ORM or driver:
 | **Driver Abstraction** | Database connections managed by the kernel. Plugins receive a typed `context.db` — never manage connections directly. |
 | **PostgreSQL (default)** | The database for every environment, local included. Per-site isolation is a row-level-security policy the database enforces; the app connects as a plain role, never as the owner or a superuser. |
 | **SQLite** | Single-site installs only (`DB_DIALECT=sqlite`): zero setup, no row-level security, so no multi-site mode. |
+| **MySQL** | Single-site installs only (`DB_DIALECT=mysql`): real roles and backups, no row-level security. |
 | **Own SQL layer** | Typed tables and one query builder shared by every dialect; statements are parameterised and rendered per dialect. |
-| **7-Phase Migrations** | Atomic migration orchestration across core and all active plugins simultaneously. Schema changes are coordinated, not scattered. |
+| **Coordinated Migrations** | Core and every active plugin's migrations run through one migration manager, in order; schema changes are coordinated, not scattered. |
 
 ## Multi-site Tenancy
 
@@ -143,7 +155,7 @@ Sites, workspaces, isolation, provisioning:
 | **Memberships & platform admin** | Users are members of sites with per-site roles; an admin of one site never sees another. The platform admin (`users.is_platform_admin`) runs every site from one admin with a site switcher, and is the only one who may install or platform-enable plugins, change platform keys or mint all-sites tokens. |
 | **Per-site plugins, themes, settings** | Each site enables its own subset of the installed plugins (shared processes, never shared data), activates its own theme, and keeps its own plugin and system settings. New sites get their theme's initial pages seeded and their plugins' default pages materialized. |
 | **Provisioning** | Sites page: create (kind, hosts, plugins, theme, or appearance + a preset the appearance declares), members, export to a portable archive, import with a preview, adopt an existing single-site deployment. A single-site install is migrated with the read-only `tenant-export` CLI. |
-| **Platform gateway** | `fromcode system gateway`: routes every host from the site table, refreshed on a TTL and pushed on every change; `/healthz` reports the map age. Storefront hosts → frontend, workspace hosts → admin, `api.` aliases → api, unknown hosts → 404. Creating a site on the Sites page is live within a second — no proxy rules, no generated files. Your reverse proxy only needs to terminate TLS — or the gateway can do that too, via `GATEWAY_TLS_PORT` (see [Configuration](./configuration.md)). |
+| **Platform gateway** | `fromcode system gateway`: routes every host from the site table, refreshed on a TTL and pushed on every change; `/healthz` answers `ok`, and gives the map age to callers holding the internal secret. Storefront hosts → frontend, workspace hosts → admin, `api.` aliases → api, unknown hosts → 404. Creating a site on the Sites page is live within a second — no proxy rules, no generated files. Your reverse proxy only needs to terminate TLS — or the gateway can do that too, via `GATEWAY_TLS_PORT` (see [Configuration](./configuration.md)). |
 
 ## Admin Appearances
 
@@ -205,15 +217,17 @@ This means every class is independently instantiable, mockable, and replaceable 
 │   ├── core/               # Kernel — plugin lifecycle, RBAC, security, migrations, i18n, versioning
 │   ├── api/                # Express API server — REST controllers, routes, middleware, bootstrap
 │   ├── admin/              # Next.js Admin panel — plugin-aware UI
-│   ├── frontend/           # Next.js Frontend — theme rendering engine
+│   ├── frontend/           # Next.js storefront — theme rendering engine (FRONTEND_SERVER=next, the default)
+│   ├── storefront-server/  # Native storefront server (Rust) — FRONTEND_SERVER=front, optional
+│   ├── document-plan/      # Storefront document planning — routing, redirects, the page plan a renderer draws
 │   ├── sdk/                # Public contract for plugins/themes — the ONLY import surface they may use
 │   │  # Infrastructure providers (kernel-managed, swappable)
-│   ├── auth/               # JWT sessions, refresh rotation, MFA/TOTP, API keys, SSO extensions
-│   ├── database/           # Driver abstraction (SQLite/PostgreSQL), SQL layer, proxies
-│   ├── cache/               # CacheManager — Redis / Memcached / in-memory
-│   ├── email/               # EmailManager — SMTP / SendGrid / Mailgun / mock
-│   ├── media/               # StorageManager + media pipeline — local / S3 / Cloudinary
-│   ├── scheduler/           # Scheduled/background job execution
+│   ├── auth/               # AuthManager — JWT sessions, tokens, permission checks
+│   ├── database/           # Driver abstraction (PostgreSQL/SQLite/MySQL), SQL layer, proxies
+│   ├── cache/              # CacheManager — Redis / in-memory
+│   ├── email/              # EmailManager — SMTP / mock
+│   ├── media/              # MediaManager + media pipeline — local / S3 / R2
+│   ├── scheduler/          # Scheduled/background job execution
 │   │  # AI & MCP
 │   ├── ai/                 # Admin Assistant runtime — LLM clients, classifier, MCP tool packs
 │   ├── mcp/                # MCP schema/registry/bridge primitives (shared by server + clients)
@@ -226,17 +240,18 @@ This means every class is independently instantiable, mockable, and replaceable 
 │   │  # Distribution & tooling
 │   ├── marketplace-client/ # Client for plugin/theme marketplace installs and updates
 │   ├── plugins/            # Plugin loading/packaging support
-│   ├── react/              # Legacy React bridge (being absorbed by react-class-components)
+│   ├── react/              # Shared React runtime for admin, storefront and plugin UIs — slots, plugin context
+│   ├── sources/            # Git build sources — builds extensions from a repository and checks for updates
 │   ├── extension-builder/  # Packs plugins and themes — build pipeline, SSR dep closure, integrity stamping
 │   ├── queue/              # Background job queue — BullMQ or in-process, one API for both
 │   ├── next/               # Shared Next.js glue
 │   ├── create/             # `npm create` scaffolder for new Fromcode Framework apps
-│   └── cli/                # Fromcode Framework CLI tool
-├── plugins/           # 🔌 Domain plugins (each its own repository)
-├── themes/            # 🎨 UI themes and layout bundles
-├── appearance/        # 🎛️ Admin appearances — product consoles (each its own repository)
-├── deploy/            # Production compose files and the container entrypoint
-├── starters/          # Local dev proxy and startup scripts
+│   └── cli/                # The `fromcode` CLI, plus the platform gateway, edge and updater processes
+├── plugins/, themes/  # Install directories (gitignored) — each plugin and theme is its own repository
+├── config/            # Shared Next config and the storefront header rules
+├── deploy/            # Production compose files, the container entrypoint, edge configs, DEPLOYMENT.md
+├── starters/          # local/ (no-Docker dev starter) and minimal/
+├── tools/benchmark/   # The benchmark runner behind docs/benchmarks.md
 ├── docker-compose.yml
 ├── Dockerfile
 ├── .env.example

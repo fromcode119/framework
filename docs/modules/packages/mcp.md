@@ -8,8 +8,8 @@ MCP schema, registry and bridge primitives, shared by the MCP server and by ever
 
 ## Workspace Commands
 
-- `npm run build
-dev --workspace=@fromcode119/mcp`
+- `npm run build --workspace=@fromcode119/mcp`
+- `npm run dev --workspace=@fromcode119/mcp`
 
 ## Integration Notes
 

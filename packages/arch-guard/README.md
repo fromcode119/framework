@@ -1,6 +1,6 @@
 # @fromcode119/arch-guard
 
-Architecture boundary enforcement, standalone like `reactor` / `next-build-codegen` / `typescript-multiple-inheritance`.
+Architecture boundary enforcement. Internal to this project — unlike `react-class-components`, `next-build-codegen` and `typescript-multiple-inheritance`, its rules are this platform's own.
 
 Where the others own a technology — React, Next, TypeScript — arch-guard owns the **rules between the parts**:
 
@@ -10,8 +10,8 @@ Where the others own a technology — React, Next, TypeScript — arch-guard own
 - layer order: route → controller → service → repository, with file-size limits
 - a theme override may not reach outside the theme; an appearance may not reach into plugin internals
 
-These are policy, not types — which is why they are not typescript-multiple-inheritance's. Each rule is a class; the `arch-guard-*.mjs`
-files are thin CLIs over them.
+These are policy, not types — which is why they are not typescript-multiple-inheritance's. Each rule is a class; `src/cli/` holds
+one command per guard behind the single `arch-guard` binary, and `arch-guard ci --scope <area>` runs them all.
 
 ## Note on `noImplicitAny`
 
