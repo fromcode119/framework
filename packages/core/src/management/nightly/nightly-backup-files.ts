@@ -19,7 +19,7 @@ export class NightlyBackupFiles {
   /** What copying `dir` as `files/<key>` would do; `previousFiles` is the last copy's `files` folder. */
   static async plan(dir: string, key: string, previousFiles: string | null, unreadable: string[]): Promise<INightlyBackupFilePlan[]> {
     const plan: INightlyBackupFilePlan[] = [];
-    if (fs.existsSync(dir)) await NightlyBackupFiles.walk(dir, key, previousFiles, plan, unreadable);
+    if (fs.existsSync(dir)) await NightlyBackupFiles.walk(dir, key, previousFiles, plan, unreadable, await fs.promises.realpath(dir));
     return plan;
   }
 
@@ -39,6 +39,7 @@ export class NightlyBackupFiles {
         } else if (file.linkFrom && await NightlyBackupFiles.tryLink(file.linkFrom, target)) {
           continue;
         } else {
+          if (!await NightlyBackupFiles.inside(file.source, file.root)) continue;
           await NightlyBackupFiles.copyRegular(file.source, target, file.mtimeMs, { dev: file.dev, ino: file.ino });
         }
       } catch (error: any) {
@@ -111,7 +112,13 @@ export class NightlyBackupFiles {
     }
   }
 
-  private static async walk(dir: string, relative: string, previousFiles: string | null, plan: INightlyBackupFilePlan[], unreadable: string[]): Promise<void> {
+  /** True while `file`'s real path is inside `root`: no folder on its path has become a link out of it. */
+  private static async inside(file: string, root: string): Promise<boolean> {
+    const real = await fs.promises.realpath(path.dirname(file)).catch(() => '');
+    return real === root || real.startsWith(`${root}${path.sep}`);
+  }
+
+  private static async walk(dir: string, relative: string, previousFiles: string | null, plan: INightlyBackupFilePlan[], unreadable: string[], root: string): Promise<void> {
     let entries: fs.Dirent[];
     try {
       entries = await fs.promises.readdir(dir, { withFileTypes: true });
@@ -124,14 +131,14 @@ export class NightlyBackupFiles {
       const source = path.join(dir, entry.name);
       const child = path.join(relative, entry.name);
       if (entry.isDirectory()) {
-        await NightlyBackupFiles.walk(source, child, previousFiles, plan, unreadable);
+        await NightlyBackupFiles.walk(source, child, previousFiles, plan, unreadable, root);
         continue;
       }
       if (!entry.isFile() && !entry.isSymbolicLink()) continue;
       const stat = await fs.promises.lstat(source).catch(() => null);
-      if (!stat) continue;
+      if (!stat || !await NightlyBackupFiles.inside(source, root)) continue;
       if (entry.isSymbolicLink()) {
-        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, linkFrom: null, symlink: await fs.promises.readlink(source) });
+        plan.push({ relative: child, source, size: 0, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, root, linkFrom: null, symlink: await fs.promises.readlink(source) });
         continue;
       }
       const readable = await fs.promises.access(source, fs.constants.R_OK).then(() => true, () => false);
@@ -139,7 +146,7 @@ export class NightlyBackupFiles {
         unreadable.push(child);
         continue;
       }
-      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null });
+      plan.push({ relative: child, source, size: stat.size, mtimeMs: stat.mtimeMs, mode: stat.mode, dev: stat.dev, ino: stat.ino, root, linkFrom: await NightlyBackupFiles.unchanged(previousFiles, child, stat), symlink: null });
     }
   }
 

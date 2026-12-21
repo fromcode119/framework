@@ -9,6 +9,8 @@ export interface INightlyBackupFilePlan {
   /** The file as planned: a copy is made only from a handle that is still this file. */
   readonly dev: number;
   readonly ino: number;
+  /** The real path of the folder being copied: a file whose real path leaves it is never copied. */
+  readonly root: string;
   /** The same file in the previous copy, when it is unchanged and can be linked instead of copied. */
   readonly linkFrom: string | null;
   readonly symlink: string | null;
