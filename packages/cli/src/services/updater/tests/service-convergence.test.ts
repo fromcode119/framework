@@ -86,32 +86,32 @@ describe('ServiceConvergence — the services an update does not roll', () => {
     expect(deployment.engine.containers.has(old)).toBe(true);
   });
 
-  it('applies the edge\'s settings but keeps the version it runs, and only under its profile', async () => {
+  it('moves the edge to the release\'s version with its settings, and only under its profile', async () => {
     const off = new Deployment();
     off.engine.add('edge', `${REG}gateway:v0.2.392`);
     await off.converge();
     expect(off.engine.created.some((c) => c.name.startsWith('site-edge'))).toBe(false);
 
     const on = new Deployment('COMPOSE_PROFILES=single-domain\n');
+    on.engine.published.add(`${REG}gateway:v0.2.400`);
     on.engine.add('edge', `${REG}gateway:v0.2.392`);
     expect(await on.converge()).toEqual([]);
 
     const [edge] = on.running('edge');
-    expect(edge.image).toBe(`${REG}gateway:v0.2.392`);
+    expect(edge.image).toBe(`${REG}gateway:v0.2.400`);
     expect(edge.body!.HostConfig.LogConfig.Type).toBe('journald');
+    expect([...on.engine.containers.values()].filter((c) => c.labels['com.docker.compose.service'] === 'edge')).toHaveLength(1);
   });
 
-  it('holds the edge\'s command back with its image, so a release\'s command never runs on an image without it', async () => {
-    const deployment = new Deployment('COMPOSE_PROFILES=single-domain\n');
-    const old = deployment.engine.add('edge', `${REG}gateway:v0.2.392`);
-    deployment.engine.containers.get(old)!.cmd = ['./node_modules/.bin/tsx', 'packages/cli/src/bin.ts', 'system', 'edge'];
+  it('removes a one-shot that already ran on an older image, so that image can go', async () => {
+    const deployment = new Deployment();
+    const old = deployment.engine.add('db-secrets', `${REG}api:v0.2.392`);
+    deployment.engine.containers.get(old)!.running = false;
 
     expect(await deployment.converge()).toEqual([]);
 
-    const [edge] = deployment.running('edge');
-    expect(edge.image).toBe(`${REG}gateway:v0.2.392`);
-    expect(edge.body!.Cmd).toEqual(['./node_modules/.bin/tsx', 'packages/cli/src/bin.ts', 'system', 'edge']);
-    expect(edge.body!.HostConfig.LogConfig.Type).toBe('journald');
+    expect(deployment.engine.containers.has(old)).toBe(false);
+    expect(deployment.steps).toContain(`Removing db-secrets, which already ran on ${REG}api:v0.2.392`);
   });
 
   it('puts back a service whose new container crash-loops, though Docker reports it running between restarts', async () => {

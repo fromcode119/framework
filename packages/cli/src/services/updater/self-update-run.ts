@@ -150,8 +150,7 @@ export class SelfUpdateRun {
 
     this.onStep('Removing what the update replaced');
     for (const done of replaced) await this.replacement.discard(done).catch(() => undefined);
-    await this.prune(tag);
-    return this.converged(release);
+    return this.converged(tag, release);
   }
 
   /**
@@ -170,8 +169,7 @@ export class SelfUpdateRun {
       return { state: UpdaterState.ROLLED_BACK.value, error: restored ? `${why}; ${replacedTag} is serving again.` : `${why}, and putting ${replacedTag} back did not finish — the stack needs a person.` };
     }
     this.onStep('Removing what the update replaced');
-    await this.prune(tag);
-    return this.converged(sources.release);
+    return this.converged(tag, sources.release);
   }
 
   /**
@@ -202,8 +200,11 @@ export class SelfUpdateRun {
    * release's definitions. The new version already serves, so a service that cannot follow is reported
    * and keeps running as it was rather than undoing the update.
    */
-  private async converged(release: ComposeContainerBody): Promise<IUpdateOutcome> {
+  private async converged(tag: string, release: ComposeContainerBody): Promise<IUpdateOutcome> {
     const problems = await new ServiceConvergence(this.engine, release, [...SelfUpdateRun.SERVICES, SelfUpdateRun.UPDATER], (step) => this.onStep(step), this.pause).run();
+    // Only now: the edge and any one-shot have just left the older images, which Docker would not
+    // have removed while a container still used them.
+    await this.prune(tag);
     return { state: UpdaterState.SUCCEEDED.value, error: problems.length ? `Updated, but not brought to the release's compose files: ${problems.join('; ')}` : '' };
   }
 

@@ -1,8 +1,6 @@
 import { ContainerDrift } from '@cli/services/updater/container-drift';
 import { ContainerReplacement } from '@cli/services/updater/container-replacement';
 import { ComposeContainerBody } from '@cli/services/updater/compose/compose-container-body';
-import { PinnedImageBody } from '@cli/services/updater/pinned-image-body';
-import { IContainerBodySource } from '@cli/services/updater/interfaces/container-body-source.interface';
 import { IContainerSummary } from '@cli/services/updater/interfaces/container-summary.interface';
 import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.interface';
 
@@ -14,11 +12,16 @@ import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.in
  * - A running service whose settings differ from its definition — the database's log driver, the edge's
  *   memory limit, redis's command — is recreated, and ONLY then. Its data is in named volumes, which
  *   the new container mounts again. It is kept aside until the new one stays up, and put back if not.
- * - A one-shot (`restart: "no"`, the database secret) that already ran is left alone.
+ * - A one-shot (`restart: "no"`, the database secret) that already ran on this release's image is left
+ *   alone. One that ran on an older image is removed: it has done its work, and a stopped container is
+ *   what kept that version's ~3 GB on the disk long after every app had moved on. A later `docker
+ *   compose up` runs it again, which a one-shot is written to survive.
  *
- * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It keeps
- * the image it runs (see `PinnedImageBody`): only its settings follow the release. A service
- * that cannot be converged is reported and keeps serving as it was; the update itself stands.
+ * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It
+ * follows the release like every other service — held on the version it was first started with, it
+ * kept a whole old image on every deployment for as long as the deployment lived. Moving it is a gap
+ * of seconds at the front door, once per update. A service that cannot be converged is reported and
+ * keeps serving as it was; the update itself stands.
  */
 export class ServiceConvergence {
   private static readonly SERVICE_LABEL = 'com.docker.compose.service';
@@ -67,22 +70,28 @@ export class ServiceConvergence {
     const current = containers.filter((container) => ServiceConvergence.serviceOf(container) === service
       && !container.Names.some((name) => name.endsWith(ContainerReplacement.ASIDE_SUFFIX)))[0];
     if (!current) return this.add(service, containers, oneShot);
-    if (oneShot) return;
-
     const running = await this.engine.inspect(current.Id);
-    const source: IContainerBodySource = service === ServiceConvergence.LAST ? new PinnedImageBody(this.source, String(running.Config.Image)) : this.source;
-    const { body } = await source.build(service, running.Name.replace(/^\//, ''), 1, running);
+    const { body } = await this.source.build(service, running.Name.replace(/^\//, ''), 1, running);
+    if (oneShot) return this.retire(service, current, String(body.Image));
+
     await this.ensureImage(String(body.Image));
     const drift = ContainerDrift.differences(body, running, await this.engine.imageDefaults(String(body.Image)));
     if (!drift.length) return;
 
     this.onStep(`Recreating ${service} for its changed ${drift.join(', ')}`);
-    const replaced = await this.replacement.replace(service, current.Id, source);
+    const replaced = await this.replacement.replace(service, current.Id, this.source);
     if (!(await this.settled(replaced.replacementId))) {
       await this.replacement.restore(replaced);
       throw new Error('the new container did not stay up, so the previous one is serving again');
     }
     await this.replacement.discard(replaced);
+  }
+
+  /** A one-shot that ran on an older image, removed so that image can go; one still running is left to finish. */
+  private async retire(service: string, current: IContainerSummary, image: string): Promise<void> {
+    if (current.State === 'running' || current.Image === image) return;
+    this.onStep(`Removing ${service}, which already ran on ${current.Image}`);
+    await this.engine.remove(current.Id);
   }
 
   /** A service the deployment did not run before: started under compose's own labels, as `up` would. */
