@@ -59,3 +59,77 @@ jobs:
     uses: ./.github/workflows/publish-images.yml
     with:
       version: v${{ needs.tag.outputs.version }}
+
+  # A GitHub Release for the tag, once its images can be pulled for both platforms. The release page is
+  # what a visitor and a package index read: the changes (from the merged pull requests), how to
+  # install it, and the counts GitHub keeps for it. Installations still discover versions from TAGS
+  # (framework-release-source.ts), so this is for people, not for the update check.
+  release:
+    needs: [tag, publish]
+    if: needs.tag.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: v${{ needs.tag.outputs.version }}
+          NPM_PUBLISH: ${{ vars.NPM_PUBLISH }}
+        run: |
+          {
+            echo "## Install"
+            echo
+            # The scaffolder line only once the npm job below publishes it: a release page must not
+            # offer a command that fails.
+            if [ "$NPM_PUBLISH" = "true" ]; then
+              echo '```bash'
+              echo 'npm create @fromcode119@latest my-site'
+              echo 'cd my-site && docker compose up -d'
+              echo '```'
+              echo
+              echo "or pull the images directly (linux/amd64 and linux/arm64):"
+            else
+              echo "Images for linux/amd64 and linux/arm64:"
+            fi
+            echo
+            echo '```bash'
+            echo "docker pull ghcr.io/fromcode119/framework-api:$TAG"
+            echo '```'
+            echo
+            echo "[Installation guide](https://github.com/${{ github.repository }}/blob/$TAG/docs/installation.md)"
+          } > notes.md
+          gh release create "$TAG" --repo "${{ github.repository }}" --verify-tag --latest \
+            --title "$TAG" --notes-file notes.md --generate-notes
+
+  # Publishes the `npm create @fromcode119` scaffolder at the framework's own version, so the project it
+  # writes pins images that exist. npm trusted publishing: no token is stored — npm accepts this
+  # workflow's OIDC identity once the package's settings on npmjs.com name this repository and file.
+  # That can only be set up after the package's first publish, so the job runs only when the
+  # repository variable NPM_PUBLISH is `true` (Settings → Secrets and variables → Actions → Variables).
+  npm:
+    needs: [tag, publish]
+    if: needs.tag.outputs.created == 'true' && vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: v${{ needs.tag.outputs.version }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Build and publish @fromcode119/create
+        env:
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: |
+          npm install -g npm@latest            # trusted publishing needs npm 11.5.1 or newer
+          npm ci --ignore-scripts
+          npm run build -w @fromcode119/create
+          npm version "$VERSION" -w @fromcode119/create --no-git-tag-version --allow-same-version
+          npm publish -w @fromcode119/create --provenance --access public

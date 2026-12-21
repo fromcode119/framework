@@ -28,18 +28,34 @@ variable "VERSION" { default = "dev" }
 // rather than inherited from history.
 variable "SOURCE" { default = "https://github.com/fromcode119/framework" }
 
+// One platform per build. CI runs one job per platform, each on a runner of that architecture (no
+// emulation), and pushes `<version>-<arch>`; a last job joins them under `<version>` and `latest`.
+// A local build stays on this machine's own platform when PLATFORM is left empty.
+variable "PLATFORM" { default = "" }
+
+// `-amd64` / `-arm64` in CI, so the per-platform images never take the shared tag the merge job
+// writes. Empty locally, where the build is tagged `<version>` and `latest` as before.
+variable "TAG_SUFFIX" { default = "" }
+
+function "image_tags" {
+  params = [name]
+  result = TAG_SUFFIX == "" ? ["${REGISTRY}/${name}:${VERSION}", "${REGISTRY}/${name}:latest"] : ["${REGISTRY}/${name}:${VERSION}${TAG_SUFFIX}"]
+}
+
 group "default" {
   targets = ["api", "admin", "frontend", "gateway"]
 }
 
-// Shared by every target. `linux/amd64` only, deliberately: both servers are amd64 and adding arm64
-// would double build time to produce an image nothing here can run.
+// Shared by every target. Built for linux/amd64 AND linux/arm64: the images are the documented way
+// to install the framework, and an amd64-only image refuses to pull on an Apple-silicon Mac or an
+// ARM server ("no matching manifest for linux/arm64/v8"). The cache is kept per platform, so the
+// two builds never evict each other's layers.
 target "_common" {
   context    = "."
   dockerfile = "Dockerfile"
-  platforms  = ["linux/amd64"]
-  cache-from = ["type=gha"]
-  cache-to   = ["type=gha,mode=max"]
+  platforms  = PLATFORM == "" ? [] : [PLATFORM]
+  cache-from = ["type=gha,scope=images${TAG_SUFFIX}"]
+  cache-to   = ["type=gha,mode=max,scope=images${TAG_SUFFIX}"]
   labels     = {
     "org.opencontainers.image.source"  = SOURCE
     "org.opencontainers.image.version" = VERSION
@@ -49,19 +65,19 @@ target "_common" {
 target "api" {
   inherits = ["_common"]
   target   = "api-only"
-  tags     = ["${REGISTRY}/framework-api:${VERSION}", "${REGISTRY}/framework-api:latest"]
+  tags     = image_tags("framework-api")
 }
 
 target "admin" {
   inherits = ["_common"]
   target   = "admin-only"
-  tags     = ["${REGISTRY}/framework-admin:${VERSION}", "${REGISTRY}/framework-admin:latest"]
+  tags     = image_tags("framework-admin")
 }
 
 target "frontend" {
   inherits = ["_common"]
   target   = "frontend-only"
-  tags     = ["${REGISTRY}/framework-frontend:${VERSION}", "${REGISTRY}/framework-frontend:latest"]
+  tags     = image_tags("framework-frontend")
 }
 
 // Only needed for single-domain deployments, where the gateway is the ingress. A host that puts
@@ -69,5 +85,5 @@ target "frontend" {
 target "gateway" {
   inherits = ["_common"]
   target   = "gateway-only"
-  tags     = ["${REGISTRY}/framework-gateway:${VERSION}", "${REGISTRY}/framework-gateway:latest"]
+  tags     = image_tags("framework-gateway")
 }

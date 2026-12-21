@@ -1,29 +1,48 @@
 {
   "name": "@fromcode119/create",
   "version": "0.2.5",
-  "description": "Create a new Fromcode Framework app",
+  "description": "Create a new Fromcode Framework project: npm create @fromcode119@latest my-site",
+  "keywords": [
+    "fromcode",
+    "fromcode-framework",
+    "create",
+    "scaffolder",
+    "cms",
+    "headless-cms",
+    "framework",
+    "typescript",
+    "self-hosted",
+    "docker"
+  ],
+  "homepage": "https://github.com/fromcode119/framework#readme",
+  "bugs": {
+    "url": "https://github.com/fromcode119/framework/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fromcode119/framework.git",
+    "directory": "packages/create"
+  },
+  "license": "MIT",
   "bin": {
     "create-fromcode": "dist/index.js",
     "create-atlantis": "dist/index.js"
   },
   "files": [
     "dist",
-    "template"
+    "template",
+    "server"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "build": "npm run build:index && npm run build:proxy",
+    "build": "npm run build:index && npm run build:proxy && npm run build:server",
     "build:index": "../../node_modules/.bin/esbuild src/create-app.ts --bundle --format=cjs --platform=node --charset=utf8 --tsconfig-raw='{\"compilerOptions\":{\"experimentalDecorators\":true,\"useDefineForClassFields\":false}}' --outfile=dist/index.js",
-    "build:proxy": "../../node_modules/.bin/esbuild src/proxy.ts --bundle --external:http-proxy --format=cjs --platform=node --charset=utf8 --tsconfig-raw='{\"compilerOptions\":{\"experimentalDecorators\":true,\"useDefineForClassFields\":false}}' --outfile=template/proxy.js"
+    "build:proxy": "../../node_modules/.bin/esbuild src/proxy.ts --bundle --external:http-proxy --format=cjs --platform=node --charset=utf8 --tsconfig-raw='{\"compilerOptions\":{\"experimentalDecorators\":true,\"useDefineForClassFields\":false}}' --outfile=template/proxy.js",
+    "build:server": "mkdir -p server && cp ../../deploy/docker-compose.full-stack.yml ../../deploy/docker-compose.images.yml server/ && cp ../../deploy/.env.example server/env.example"
   },
   "publishConfig": {
-    "access": "public",
-    "registry": "https://npm.pkg.github.com"
-  },
-  "keywords": [
-    "fromcode",
-    "create",
-    "scaffolder",
-    "cms"
-  ],
-  "license": "MIT"
+    "access": "public"
+  }
 }

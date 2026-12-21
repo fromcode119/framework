@@ -22,10 +22,10 @@ export class FrameworkReleaseSource {
   /**
    * TAGS, not releases.
    *
-   * The release pipeline tags each version and publishes images; it does not create GitHub Release
-   * objects, so `/releases/latest` answers 404 and a check built on it reports "unknown" forever —
-   * which is the exact failure this class exists to remove. Tags are what this project actually
-   * publishes, so tags are what it reads.
+   * The release pipeline tags each version first and creates its GitHub Release only after the images
+   * are published, and older versions have no Release at all, so a check built on
+   * `/releases/latest` would miss versions — and reported "unknown" forever before Releases existed,
+   * the exact failure this class exists to remove. Every version has a tag, so tags are what it reads.
    */
   private static readonly TAGS_API = 'https://api.github.com/repos';
 
