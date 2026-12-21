@@ -9,6 +9,8 @@ export class BackupCatalogGroupKey extends Enum {
   static readonly TRANSFER = new BackupCatalogGroupKey('transfer');
   /** Tenant archives: one site's rows, files and members (T4). */
   static readonly TENANTS = new BackupCatalogGroupKey('tenants');
+  /** The platform's nightly copies: a folder each (`backups/nightly/<date>`), not an archive. */
+  static readonly NIGHTLY = new BackupCatalogGroupKey('nightly');
 
   private constructor(value: string) {
     super(value);

@@ -16,6 +16,9 @@ import { IRestorePreviewInput } from '@core/management/interfaces/restore-previe
 import { IRestoreTargetResolution } from '@core/management/interfaces/restore-target-resolution.interface';
 import { RestoreTarget } from '@core/management/restore-target';
 import { RestoreTargetKind } from '@core/management/enums/restore-target-kind.enum';
+import { NightlyBackupRestore } from '@core/management/nightly/nightly-backup-restore';
+import { NightlyBackupStore } from '@core/management/nightly/nightly-backup-store';
+import { ProcessRestartService } from '@core/management/process-restart-service';
 
 export class BackupRestoreGuardService {
   constructor(
@@ -53,7 +56,11 @@ export class BackupRestoreGuardService {
     });
 
     const rollbackSnapshotPath = await this.createSafetySnapshot(preview.targetKind, preview.targetPath);
-    await BackupService.restore(preview.backup.absolutePath, preview.targetPath);
+    if (preview.backup.group === BackupCatalogGroupKey.NIGHTLY) {
+      await this.restoreNightly(preview.backup);
+    } else {
+      await BackupService.restore(preview.backup.absolutePath, preview.targetPath);
+    }
 
     return {
       backup: preview.backup,
@@ -63,8 +70,19 @@ export class BackupRestoreGuardService {
     };
   }
 
+  /**
+   * A nightly copy replaces the database as well as the files, so every cache and every plugin process
+   * of this api holds data the database no longer has: it restarts once the answer has gone out.
+   */
+  private async restoreNightly(backup: IBackupCatalogResolvedItem): Promise<void> {
+    const snapshot = new NightlyBackupStore().read(path.basename(backup.absolutePath));
+    if (!snapshot) throw new BackupOperationError(404, 'The nightly copy was not found.');
+    await NightlyBackupRestore.restore(snapshot);
+    ProcessRestartService.scheduleExit(`nightly copy ${snapshot.name} restored`);
+  }
+
   private ensureTargetCompatibility(backup: IBackupCatalogResolvedItem, target: RestoreTarget): void {
-    if (backup.group === BackupCatalogGroupKey.SYSTEM) {
+    if (backup.group === BackupCatalogGroupKey.SYSTEM || backup.group === BackupCatalogGroupKey.NIGHTLY) {
       if (target.kind !== RestoreTargetKind.SYSTEM) {
         throw new BackupOperationError(400, 'Invalid restore target for system backup. System backups can only restore to system.');
       }
@@ -103,7 +121,9 @@ export class BackupRestoreGuardService {
       targetKind: targetResolution.targetKind,
       targetLabel: targetResolution.targetLabel,
       targetPath: targetResolution.targetPath,
-      warnings: this.createWarnings(targetResolution.targetKind, backup.filename),
+      warnings: backup.group === BackupCatalogGroupKey.NIGHTLY
+        ? this.createNightlyWarnings(backup)
+        : this.createWarnings(targetResolution.targetKind, backup.filename),
       snapshotType: targetResolution.snapshotType,
     };
   }
@@ -146,6 +166,16 @@ export class BackupRestoreGuardService {
     }
     warnings.push('A pre-restore safety snapshot will be created before extraction begins.');
     return warnings;
+  }
+
+  private createNightlyWarnings(backup: IBackupCatalogResolvedItem): string[] {
+    const name = path.basename(backup.absolutePath);
+    return [
+      `The database is replaced with its copy from ${name}: everything saved after that copy is lost.`,
+      `Uploads, plugins, themes and the data folder are made equal to that copy; files added since are removed.`,
+      'A pre-restore safety snapshot of the files and the database is created first.',
+      'The platform restarts when the restore is done.',
+    ];
   }
 
   private async createSafetySnapshot(target: RestoreTarget, targetPath: string): Promise<string> {

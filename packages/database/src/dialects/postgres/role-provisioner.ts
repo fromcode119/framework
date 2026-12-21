@@ -1,5 +1,6 @@
 import { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
 import { DatabaseRolePlan } from '@database/roles/database-role-plan';
+import { DatabaseBackupRole } from '@database/roles/database-backup-role';
 
 /**
  * Creating and realigning the deployment's PostgreSQL logins, and granting the runtime role its
@@ -54,7 +55,30 @@ export class PostgresRoleProvisioner {
     // Table and sequence privileges are deliberately NOT set here: they belong to whoever owns the
     // tables, which is the migration role, and they must be reapplied after every migration rather than
     // once at provisioning time. AppRoleGrantService does that on the owner connection each boot.
-    return DatabaseRoleOutcome.applied(roles.map(role => role.name));
+    const backup = await this.provisionBackupRole(plan);
+    return DatabaseRoleOutcome.applied([...roles.map(role => role.name), ...(backup ? [backup] : [])]);
+  }
+
+  /**
+   * The login backups dump as ({@link DatabaseBackupRole}): BYPASSRLS so a dump holds every row, and only
+   * USAGE on `public` here — what it may read is granted by the owner, table by table, in
+   * {@link grantRuntimePrivileges}: SELECT on what the owner owns, never `pg_read_all_data`, which would
+   * reach every database of a shared server. Realigned on every boot like the others.
+   */
+  private async provisionBackupRole(plan: DatabaseRolePlan): Promise<string | null> {
+    if (!plan.owner.password) return null;
+    const role = DatabaseBackupRole.of(plan.owner);
+    await this.runFormatted(
+      'CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT BYPASSRLS',
+      [role.name, role.password],
+      'NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $1)',
+    );
+    await this.runFormatted('ALTER ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT BYPASSRLS', [role.name, role.password]);
+    await this.runFormatted('GRANT CONNECT ON DATABASE %I TO %I', [plan.database, role.name]);
+    await this.runFormatted('GRANT USAGE ON SCHEMA public TO %I', [role.name]);
+    // An earlier build granted the server-wide reader; nothing may keep it.
+    await this.runFormatted('REVOKE pg_read_all_data FROM %I', [role.name], "EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pg_read_all_data')");
+    return role.name;
   }
 
 
@@ -89,11 +113,27 @@ export class PostgresRoleProvisioner {
        ORDER BY c.relname`,
       [[...PostgresRoleProvisioner.TABLE_KINDS, ...PostgresRoleProvisioner.SEQUENCE_KINDS]],
     );
+    await this.grantBackupReads();
     const names = foreign.map((row) => String(row.name));
     return DatabaseRoleOutcome.applied(
       [role],
       names.length ? `Left out ${names.length} object(s) another role owns, so this one cannot grant on them: ${names.join(', ')}.` : '',
     );
+  }
+
+  /**
+   * SELECT for this owner's backup login, when the database has one, on what this owner owns, and will.
+   * Only a login with BYPASSRLS counts: only a superuser can set that, so a same-named role someone else
+   * made never receives the grant.
+   */
+  private async grantBackupReads(): Promise<void> {
+    const found = await this.run(`SELECT rolname AS name FROM pg_roles WHERE rolname = CURRENT_USER || '${DatabaseBackupRole.SUFFIX}' AND rolbypassrls AND NOT rolsuper`);
+    const backup = found?.[0]?.name ? String(found[0].name) : '';
+    if (!backup) return;
+    await this.grantOnOwned(backup, PostgresRoleProvisioner.TABLE_KINDS, 'GRANT SELECT ON TABLE %s TO %I');
+    await this.grantOnOwned(backup, PostgresRoleProvisioner.SEQUENCE_KINDS, 'GRANT SELECT ON SEQUENCE %s TO %I');
+    await this.runFormattedWithCurrentUser('ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT SELECT ON TABLES TO %I', backup);
+    await this.runFormattedWithCurrentUser('ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT SELECT ON SEQUENCES TO %I', backup);
   }
 
   private static readonly TABLE_KINDS = ['r', 'p', 'v', 'm', 'f'];

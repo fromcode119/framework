@@ -6,6 +6,8 @@ import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { IDatabaseBackupContext } from '@database/dialects/interfaces/database-backup-context.interface';
 import { IDatabaseBackupHandler } from '@database/dialects/interfaces/database-backup-handler.interface';
+import { PostgresDatabaseRestore } from '@database/dialects/postgres/database-restore';
+import { DatabaseBackupRole } from '@database/roles/database-backup-role';
 
 /**
  * A PostgreSQL backup through the server's own `pg_dump`.
@@ -61,7 +63,7 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
   readonly dialect = 'postgres';
 
   async createBackup(dbUrl: string, context: IDatabaseBackupContext): Promise<string | null> {
-    const target = PostgresDatabaseBackupHandler.parse(dbUrl);
+    const target = PostgresDatabaseBackupHandler.parse(await PostgresDatabaseBackupHandler.dumpUrl(dbUrl));
     if (!target) {
       console.error('[BackupService] PostgreSQL dump skipped: the connection string could not be read.');
       context.warnings?.push('The database was not backed up: its connection string could not be read.');
@@ -74,7 +76,7 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
 
     const restricted = await PostgresDatabaseBackupHandler.query(target.connection, PostgresDatabaseBackupHandler.RLS_SQL, options);
     if (restricted.length) {
-      const reason = `row-level security applies to the backup role on ${restricted.length} table${restricted.length === 1 ? '' : 's'} (${restricted.slice(0, 5).join(', ')}${restricted.length > 5 ? ', …' : ''}), so a dump would be incomplete. Run the backup as a role that bypasses it: set DATABASE_MIGRATION_URL to the schema owner without FORCE, or to a role with BYPASSRLS.`;
+      const reason = `row-level security applies to the backup role on ${restricted.length} table${restricted.length === 1 ? '' : 's'} (${restricted.slice(0, 5).join(', ')}${restricted.length > 5 ? ', …' : ''}), so a dump would be incomplete. Backups read through the deployment's backup role, which "fromcode db bootstrap-roles" creates from a privileged connection at start; this database has none. Create it that way, or set DATABASE_MIGRATION_URL to a role with BYPASSRLS.`;
       console.error(`[BackupService] PostgreSQL dump failed: ${reason}`);
       context.warnings?.push(`The database was not backed up: ${reason}`);
       return null;
@@ -86,6 +88,10 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
         `--file=${dumpPath}`,
         // Plain SQL, gzip-compressed: a tenth of the size, and still restored with `gunzip -c | psql`.
         '--compress=6',
+        // Each object is dropped before it is created again, so the dump restores onto the database it
+        // came from (in one transaction, see `restoreBackup`) and not only onto an empty one.
+        '--clean',
+        '--if-exists',
         ...unreadable.map((relation) => `--exclude-table=${relation}`),
       ], options);
     } catch (error: any) {
@@ -113,6 +119,26 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
       context.warnings?.push(message);
     }
     return dumpPath;
+  }
+
+  /**
+   * The connection the dump reads through: the deployment's backup role ({@link DatabaseBackupRole}) when
+   * the database has one, so row-level security cannot thin the dump; otherwise `dbUrl` itself, whose
+   * limits the RLS check below then states.
+   */
+  private static async dumpUrl(dbUrl: string): Promise<string> {
+    const backupUrl = DatabaseBackupRole.url(dbUrl);
+    const owner = PostgresDatabaseBackupHandler.parse(dbUrl);
+    if (!backupUrl || !owner) return dbUrl;
+    const name = decodeURIComponent(new URL(backupUrl).username);
+    const found = await PostgresDatabaseBackupHandler.query(owner.connection, `SELECT 1 FROM pg_roles WHERE rolname = '${name.replace(/'/g, "''")}' AND rolbypassrls`, { env: { ...process.env, PGPASSWORD: owner.password } });
+    return found.length ? backupUrl : dbUrl;
+  }
+
+  async restoreBackup(dbUrl: string, dumpPath: string): Promise<void> {
+    const target = PostgresDatabaseBackupHandler.parse(dbUrl);
+    if (!target) throw new Error('The database was not restored: its connection string could not be read.');
+    await PostgresDatabaseRestore.run(target.connection, target.password, dumpPath);
   }
 
   /** One column of rows from the server. An unanswerable question gives an empty list. */

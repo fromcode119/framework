@@ -44,6 +44,8 @@ export class BackupsPageClientView extends PureReactor {
 
           <BackupSummaryCard groups={controller.backupState.groups} capabilities={controller.backupState.capabilities} />
 
+          <BackupKeepCard receipt={controller.backupState.keepReceipt} nightlyStatus={controller.backupState.nightlyStatus} />
+
           <BackupCreateCard
             capabilities={controller.backupState.capabilities}
             createSections={controller.createSections}
@@ -69,8 +71,6 @@ export class BackupsPageClientView extends PureReactor {
             onRequestDelete={controller.handleRequestDelete}
             onRequestRestore={controller.handleRequestRestore}
           />
-
-          <BackupKeepCard receipt={controller.backupState.keepReceipt} />
 
           <BackupOperatorNotesCard />
         </div>

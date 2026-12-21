@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PostgresDatabaseBackupHandler } from '@database/dialects/postgres/database-backup-handler';
+import { DatabaseBackupRole } from '@database/roles/database-backup-role';
+import { DatabaseRole } from '@database/roles/database-role';
 
 /**
  * The PostgreSQL backup, and what it must hold to besides producing a file: the password stays out of
@@ -12,12 +14,13 @@ describe('PostgresDatabaseBackupHandler', () => {
     vi.restoreAllMocks();
   });
 
-  const runWith = async (dbUrl: string, behaviour: { unreadable?: string; dumpError?: any; rls?: string; verifyProblem?: string | null } = {}) => {
+  const runWith = async (dbUrl: string, behaviour: { unreadable?: string; dumpError?: any; rls?: string; verifyProblem?: string | null; backupRole?: boolean } = {}) => {
     const calls: Array<{ file: string; args: string[]; options: any }> = [];
     (PostgresDatabaseBackupHandler as any).execFileAsync = async (file: string, args: string[], options: any) => {
       calls.push({ file, args, options });
       if (file === 'psql') {
         const sql = args.find((arg) => arg.startsWith('--command=')) || '';
+        if (sql.includes("rolname = '")) return { stdout: behaviour.backupRole ? '1' : '', stderr: '' };
         if (sql.includes('relrowsecurity')) return { stdout: behaviour.rls ?? '', stderr: '' };
         if (sql.includes('NOT c.relispartition')) return { stdout: '', stderr: '' };
         return { stdout: behaviour.unreadable ?? '', stderr: '' };
@@ -43,6 +46,15 @@ describe('PostgresDatabaseBackupHandler', () => {
     expect(dump?.options.shell).toBeUndefined();
     expect(dump?.args).toContain('--compress=6');
     expect(dump?.args).toContain('--dbname=postgresql://app@db:5432/fromcode?sslmode=require');
+  });
+
+  it('dumps through the backup login when the database has one, never with the owner password', async () => {
+    const { dump } = await runWith(url, { backupRole: true });
+    const backup = DatabaseBackupRole.of(new DatabaseRole('app', 's3cr3t'));
+
+    expect(dump?.args).toContain('--dbname=postgresql://app_backup@db:5432/fromcode?sslmode=require');
+    expect(dump?.options.env.PGPASSWORD).toBe(backup.password);
+    expect(backup.password).not.toContain('s3cr3t');
   });
 
   it('never prints the password when the dump fails, and says why it failed', async () => {

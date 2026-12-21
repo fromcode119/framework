@@ -9,6 +9,7 @@ import { PluginsChangedSignal } from '@api/services/plugins-changed-signal';
 import { PluginApiHost } from '@api/server/plugin-api-host';
 import { PendingSiteSeedsBoot } from '@api/services/tenants/pending-site-seeds-boot';
 import { ErasureReplayTask } from '@api/services/erasure-replay-task';
+import { NightlyBackupTask } from '@api/services/nightly-backup-task';
 
 export class ApiBootstrapService {
   private logger = new Logger({ namespace: 'api-bootstrap-service' });
@@ -261,6 +262,7 @@ export class ApiBootstrapService {
     }
 
     await ErasureReplayTask.register(manager, auth); // after the plugins: they erase their own datasets
+    await NightlyBackupTask.register(manager);
     // Framework owns the /account route tree (built-in AccountShell), independent of any plugin.
     FrameworkAccountPageContractService.register();
 

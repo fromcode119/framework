@@ -399,6 +399,8 @@ export { BackupService } from '@core/management/backup-service';
 export { BackupKeepFile } from '@core/management/backup-keep-file';
 export { BackupKeepValues } from '@core/management/backup-keep-values';
 export { BackupKeepReceipt } from '@core/management/backup-keep-receipt';
+export { NightlyBackupRun } from '@core/management/nightly/nightly-backup-run';
+export { NightlyBackupStore } from '@core/management/nightly/nightly-backup-store';
 export { HostResourceService } from '@core/management/host-resource-service';
 export { AttentionItem } from '@core/services/attention/attention-item';
 export { RecentEditsService } from '@core/services/recent-edits/recent-edits-service';

@@ -1,6 +1,7 @@
 import { BackupSectionKey } from '@fromcode119/core';
 import { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
 import { IBackupKeepReceiptView } from '@/components/settings/backups/interfaces/backup-keep-receipt-view.interface';
+import { INightlyBackupStatusView } from '@/components/settings/backups/interfaces/nightly-backup-status-view.interface';
 import { ISystemBackupCapabilities } from '@/components/settings/backups/interfaces/system-backup-capabilities.interface';
 import { ISystemBackupListResponseView } from '@/components/settings/backups/interfaces/system-backup-list-response-view.interface';
 import { ISystemBackupMutationResponseView } from '@/components/settings/backups/interfaces/system-backup-mutation-response-view.interface';
@@ -13,6 +14,7 @@ export interface ISystemBackupHookState {
   groups: IBackupCatalogGroupView[];
   capabilities: ISystemBackupCapabilities;
   keepReceipt: IBackupKeepReceiptView | null;
+  nightlyStatus: INightlyBackupStatusView | null;
   errorMessage: string;
   isLoading: boolean;
   isRefreshing: boolean;

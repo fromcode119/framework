@@ -19,6 +19,7 @@ export class SystemBackupHooks {
     const [groups, setGroups] = React.useState<ISystemBackupListResponseView['groups']>([]);
     const [capabilities, setCapabilities] = React.useState(SystemBackupPageUtils.createEmptyListResponse().capabilities);
     const [keepReceipt, setKeepReceipt] = React.useState<ISystemBackupListResponseView['keepReceipt']>(null);
+    const [nightlyStatus, setNightlyStatus] = React.useState<ISystemBackupListResponseView['nightlyStatus']>(null);
     const [errorMessage, setErrorMessage] = React.useState('');
     const [isLoading, setIsLoading] = React.useState(true);
     const [isRefreshing, setIsRefreshing] = React.useState(false);
@@ -34,17 +35,15 @@ export class SystemBackupHooks {
     const refreshBackups = React.useCallback(async (options?: { initial?: boolean }): Promise<ISystemBackupListResponseView> => {
       const initial = options?.initial === true;
 
-      if (initial) {
-        setIsLoading(true);
-      } else {
-        setIsRefreshing(true);
-      }
+      if (initial) setIsLoading(true);
+      else setIsRefreshing(true);
 
       try {
         const response = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.BACKUPS, { noDedupe: true }) as ISystemBackupListResponseView;
         setGroups(SystemBackupPageUtils.hydrateGroups(response?.groups));
         setCapabilities(response?.capabilities || SystemBackupPageUtils.createEmptyListResponse().capabilities);
         setKeepReceipt(response?.keepReceipt ?? null);
+        setNightlyStatus(response?.nightlyStatus ?? null);
         setErrorMessage('');
         return response;
       } catch (error) {
@@ -277,6 +276,7 @@ export class SystemBackupHooks {
       groups,
       capabilities,
       keepReceipt,
+      nightlyStatus,
       errorMessage,
       isLoading,
       isRefreshing,

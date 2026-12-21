@@ -1,5 +1,6 @@
 import { BackupSectionKey } from '@fromcode119/core';
 import { Request, Response } from 'express';
+import { NightlyBackupStore } from '@fromcode119/core';
 import { BaseController } from '@fromcode119/core';
 import { SystemBackupService } from '@api/services/system-backup-service';
 import { CoercionUtils } from '@fromcode119/core';
@@ -67,7 +68,15 @@ export class SystemBackupController extends BaseController {
   async downloadBackup(req: Request, res: Response): Promise<void> {
     try {
       const result = await this.service.resolveDownload(CoercionUtils.toString(req.params.id), this.resolveActor(req));
-      res.download(result.filePath, result.filename);
+      if (!result.directory) {
+        res.download(result.filePath, result.filename);
+        return;
+      }
+      res.attachment(result.filename);
+      res.type('application/gzip');
+      const archive = NightlyBackupStore.archive(result.filePath);
+      archive.on('error', () => res.destroy());
+      archive.pipe(res);
     } catch (error) {
       this.handleError(res, error);
     }
