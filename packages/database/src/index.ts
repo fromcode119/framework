@@ -39,6 +39,7 @@ export { PostgresTenantSession } from '@database/dialects/postgres/tenant/tenant
 export { DatabaseConnectionUrls } from '@database/tenant/database-connection-urls';
 export { DatabaseRole } from '@database/roles/database-role';
 export { DatabaseRolePlan } from '@database/roles/database-role-plan';
+export { DatabaseBackupRole } from '@database/roles/database-backup-role';
 export { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
 export * from '@database/naming-strategy';
 export { DatabaseFactory } from '@database/database-factory';

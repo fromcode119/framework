@@ -1,5 +1,6 @@
 import { DatabaseRoleOutcome } from '@database/roles/database-role-outcome';
 import { DatabaseRolePlan } from '@database/roles/database-role-plan';
+import { DatabaseBackupRole } from '@database/roles/database-backup-role';
 
 /**
  * Creating and realigning the deployment's PostgreSQL logins, and granting the runtime role its
@@ -54,7 +55,29 @@ export class PostgresRoleProvisioner {
     // Table and sequence privileges are deliberately NOT set here: they belong to whoever owns the
     // tables, which is the migration role, and they must be reapplied after every migration rather than
     // once at provisioning time. AppRoleGrantService does that on the owner connection each boot.
-    return DatabaseRoleOutcome.applied(roles.map(role => role.name));
+    const backup = await this.provisionBackupRole(plan);
+    return DatabaseRoleOutcome.applied([...roles.map(role => role.name), ...(backup ? [backup] : [])]);
+  }
+
+  /**
+   * The read-only login backups dump as ({@link DatabaseBackupRole}): BYPASSRLS so a dump holds every row,
+   * `pg_read_all_data` so it can read and nothing more, realigned on every boot like the others. Needs
+   * PostgreSQL 14 (`pg_read_all_data`); before that no such role is made and backups say what they miss.
+   */
+  private async provisionBackupRole(plan: DatabaseRolePlan): Promise<string | null> {
+    if (!plan.owner.password) return null;
+    const version = Number((await this.run("SELECT current_setting('server_version_num')::int AS version"))?.[0]?.version ?? 0);
+    if (version < 140000) return null;
+    const role = DatabaseBackupRole.of(plan.owner);
+    await this.runFormatted(
+      'CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT BYPASSRLS',
+      [role.name, role.password],
+      'NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $1)',
+    );
+    await this.runFormatted('ALTER ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT BYPASSRLS', [role.name, role.password]);
+    await this.runFormatted('GRANT CONNECT ON DATABASE %I TO %I', [plan.database, role.name]);
+    await this.runFormatted('GRANT pg_read_all_data TO %I', [role.name]);
+    return role.name;
   }
 
 
