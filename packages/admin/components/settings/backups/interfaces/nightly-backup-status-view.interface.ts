@@ -4,4 +4,6 @@ export interface INightlyBackupStatusView {
   lastSuccessAt: string | null;
   lastSnapshot: string | null;
   lastError: string | null;
+  /** What the last copy does not hold, and why. Absent in a status written before it was recorded. */
+  lastWarnings?: string[];
 }

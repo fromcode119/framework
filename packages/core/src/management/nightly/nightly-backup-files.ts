@@ -98,6 +98,8 @@ export class NightlyBackupFiles {
       if (entry.isDirectory()) {
         const existing = await fs.promises.lstat(target).catch(() => null);
         if (existing && !existing.isDirectory()) await fs.promises.rm(target, { recursive: true, force: true });
+        // A folder the platform may not read was not copied either (the copy names it): left as it is.
+        else if (existing && !await NightlyBackupFiles.readable(target, existing)) continue;
         await NightlyBackupFiles.restore(source, target);
       } else {
         await fs.promises.rm(target, { recursive: true, force: true });
@@ -106,8 +108,21 @@ export class NightlyBackupFiles {
       }
     }
     for (const name of await fs.promises.readdir(targetDir)) {
-      if (!keep.has(name) && !NightlyBackupFolders.isSkipped(name)) await fs.promises.rm(path.join(targetDir, name), { recursive: true, force: true });
+      if (keep.has(name) || NightlyBackupFolders.isSkipped(name)) continue;
+      // What the platform may not read was never copied (the copy names it), so it is not removed either:
+      // a plugin's own private folder stays as it is.
+      const target = path.join(targetDir, name);
+      const stat = await fs.promises.lstat(target).catch(() => null);
+      if (!stat || !await NightlyBackupFiles.readable(target, stat)) continue;
+      await fs.promises.rm(target, { recursive: true, force: true });
     }
+  }
+
+  /** Whether the platform may read `target` (a link counts as readable: it is the link that is copied). */
+  private static async readable(target: string, stat: fs.Stats): Promise<boolean> {
+    if (stat.isSymbolicLink()) return true;
+    const access = stat.isDirectory() ? fs.constants.R_OK | fs.constants.X_OK : fs.constants.R_OK;
+    return fs.promises.access(target, access).then(() => true, () => false);
   }
 
   private static async tryLink(from: string, to: string): Promise<boolean> {
@@ -134,6 +149,8 @@ export class NightlyBackupFiles {
       entries = await fs.promises.readdir(dir, { withFileTypes: true });
     } catch (error: any) {
       unreadable.push(relative);
+      // Not even as an empty folder: the copy says it could not read it, and a restore leaves it alone.
+      if (plan.length && plan[plan.length - 1].relative === relative && plan[plan.length - 1].directory) plan.pop();
       return;
     }
     for (const entry of entries) {

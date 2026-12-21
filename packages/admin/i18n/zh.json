@@ -3463,6 +3463,7 @@
       "backupNightlyAtDescription": "每晚的这个时间,按服务器时钟。",
       "backupNightlyAtInvalid": "时间不是 HH:MM 格式,因此不会创建副本。",
       "backupNightlyLast": "最近一次副本:{{when}}。",
+      "backupNightlyLeftOut": "此副本不包含:",
       "backupNightlyNone": "还没有副本。第一份将在服务器时间 {{at}} 之后创建。",
       "backupNightlyFailed": "{{when}} 的副本未能创建:{{reason}}",
       "backupNightlySameDisk": "副本保存在本服务器自己的磁盘上:磁盘损坏时,副本也会一起丢失。要在别处保存一份,请从列表中下载。",
