@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.858] - 2026-12-21
+
+### Added
+
+- **tenants**: add a second site to a single-site installation in one click ([#2150](https://github.com/fromcode119/framework/pull/2150))
+- **release**: multi-arch images, GitHub Releases and a Docker-first create scaffolder ([#2148](https://github.com/fromcode119/framework/pull/2148))
+
+### Fixed
+
+- **release**: publish the create scaffolder to npm, not GitHub Packages ([#2149](https://github.com/fromcode119/framework/pull/2149))
+
 ## [0.2.857] - 2026-12-21
 
 ### Fixed
