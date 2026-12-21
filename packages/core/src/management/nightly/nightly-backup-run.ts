@@ -60,9 +60,9 @@ export class NightlyBackupRun {
   private async make(date: string, keep: BackupKeepValues, now: Date): Promise<boolean> {
     NightlyBackupRun.running = true;
     try {
-      await NightlyBackupSnapshot.create(this.store, date);
+      const snapshot = await NightlyBackupSnapshot.create(this.store, date);
       await this.prune(keep);
-      this.store.writeStatus({ lastAttemptAt: now.toISOString(), lastSuccessAt: new Date().toISOString(), lastSnapshot: date, lastError: null });
+      this.store.writeStatus({ lastAttemptAt: now.toISOString(), lastSuccessAt: new Date().toISOString(), lastSnapshot: date, lastError: null, lastWarnings: snapshot.manifest.warnings });
       return true;
     } catch (error) {
       const previous = this.store.readStatus();
@@ -71,6 +71,7 @@ export class NightlyBackupRun {
         lastSuccessAt: previous?.lastSuccessAt ?? null,
         lastSnapshot: previous?.lastSnapshot ?? null,
         lastError: String((error as Error)?.message || error),
+        lastWarnings: previous?.lastWarnings ?? [],
       });
       return false;
     } finally {

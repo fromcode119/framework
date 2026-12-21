@@ -3463,6 +3463,7 @@
       "backupNightlyAtDescription": "हर रात इसी समय, सर्वर की घड़ी के अनुसार।",
       "backupNightlyAtInvalid": "समय HH:MM रूप में नहीं है, इसलिए प्रति नहीं बनती।",
       "backupNightlyLast": "अंतिम प्रति: {{when}}।",
+      "backupNightlyLeftOut": "इस प्रति में शामिल नहीं है:",
       "backupNightlyNone": "अभी कोई प्रति नहीं है। पहली सर्वर समय के अनुसार {{at}} के बाद बनेगी।",
       "backupNightlyFailed": "{{when}} की प्रति नहीं बनी: {{reason}}",
       "backupNightlySameDisk": "प्रतियाँ इसी सर्वर की डिस्क पर हैं: डिस्क खराब होने पर वे भी चली जाती हैं। किसी प्रति को कहीं और रखने के लिए उसे सूची से डाउनलोड करें।",

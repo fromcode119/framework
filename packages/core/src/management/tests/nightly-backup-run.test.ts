@@ -82,6 +82,24 @@ describe('NightlyBackupRun', () => {
     expect(fs.readFileSync(copied(today, 'data', 'notes.txt'), 'utf8')).toBe('notes-2, longer');
   });
 
+  it('names what it could not read, and a restore leaves that alone', async () => {
+    const locked = live('data', 'plugins', 'shop');
+    fs.mkdirSync(locked, { recursive: true });
+    fs.writeFileSync(path.join(locked, 'state.json'), 'private');
+    fs.chmodSync(locked, 0o000);
+    try {
+      expect(await run().runIfDue(new Date(2026, 11, 21, 3, 31))).toBe(true);
+      const status = new NightlyBackupStore().readStatus();
+      expect(status?.lastWarnings.join(' ')).toContain(path.join('data', 'plugins', 'shop'));
+
+      await NightlyBackupRestore.restore(new NightlyBackupStore().list()[0]);
+      fs.chmodSync(locked, 0o700);
+      expect(fs.readFileSync(path.join(locked, 'state.json'), 'utf8')).toBe('private');
+    } finally {
+      fs.chmodSync(locked, 0o700);
+    }
+  });
+
   it('drops setuid bits, keeps a symlink as a link without reading through it, and locks the copies folder', async () => {
     fs.writeFileSync(live('plugins', 'shop', 'tool'), 'x');
     fs.chmodSync(live('plugins', 'shop', 'tool'), 0o4755);

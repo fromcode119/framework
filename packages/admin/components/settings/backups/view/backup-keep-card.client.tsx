@@ -121,8 +121,11 @@ export class BackupKeepCard extends AdminComponent {
     const lines: string[] = [];
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(this.at)) lines.push(AdminI18n.t('settings.components.backupNightlyAtInvalid'));
     if (status?.lastError && status.lastAttemptAt) lines.push(AdminI18n.t('settings.components.backupNightlyFailed', { when: BackupKeepCard.when(status.lastAttemptAt), reason: status.lastError }));
-    if (status?.lastSuccessAt) lines.push(AdminI18n.t('settings.components.backupNightlyLast', { when: BackupKeepCard.when(status.lastSuccessAt) }));
-    else lines.push(AdminI18n.t('settings.components.backupNightlyNone', { at: this.at }));
+    if (status?.lastSuccessAt) {
+      lines.push(AdminI18n.t('settings.components.backupNightlyLast', { when: BackupKeepCard.when(status.lastSuccessAt) }));
+      const leftOut = status.lastWarnings ?? [];
+      if (leftOut.length) lines.push(AdminI18n.t('settings.components.backupNightlyLeftOut'), ...leftOut);
+    } else lines.push(AdminI18n.t('settings.components.backupNightlyNone', { at: this.at }));
     lines.push(AdminI18n.t('settings.components.backupNightlySameDisk'));
     return lines;
   }

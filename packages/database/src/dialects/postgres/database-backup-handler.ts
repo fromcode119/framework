@@ -114,7 +114,7 @@ export class PostgresDatabaseBackupHandler implements IDatabaseBackupHandler {
     }
 
     if (unreadable.length) {
-      const message = `The database backup leaves out ${unreadable.length === 1 ? 'a table' : 'tables'} the application's database role cannot read: ${unreadable.join(', ')}.`;
+      const message = `The database backup leaves out ${unreadable.length === 1 ? 'a table' : 'tables'} the backup's database login may not read (another role owns them): ${unreadable.join(', ')}.`;
       console.warn(`[BackupService] ${message}`);
       context.warnings?.push(message);
     }

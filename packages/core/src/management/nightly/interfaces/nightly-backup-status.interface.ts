@@ -6,4 +6,6 @@ export interface INightlyBackupStatus {
   readonly lastSnapshot: string | null;
   /** Why the last run made no copy, or `null` when it made one. */
   readonly lastError: string | null;
+  /** What that copy does not hold, and why (a table or folder the platform may not read). */
+  readonly lastWarnings: string[];
 }

@@ -74,7 +74,7 @@ describe('PostgresDatabaseBackupHandler', () => {
     expect(result).toBe('/tmp/backups/db-dump-2026-11-19.sql.gz');
     expect(dump?.args).toContain('--exclude-table=public._bak_sale_doc');
     expect(dump?.args).toContain('--exclude-table=public."Odd Name"');
-    expect(warnings).toEqual(["The database backup leaves out tables the application's database role cannot read: public._bak_sale_doc, public.\"Odd Name\"."]);
+    expect(warnings).toEqual(["The database backup leaves out tables the backup's database login may not read (another role owns them): public._bak_sale_doc, public.\"Odd Name\"."]);
   });
 
   it('dumps everything, with no warning, when every table is readable', async () => {

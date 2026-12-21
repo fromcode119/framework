@@ -3463,6 +3463,7 @@
       "backupNightlyAtDescription": "ทุกคืนในเวลานี้ ตามนาฬิกาของเซิร์ฟเวอร์",
       "backupNightlyAtInvalid": "เวลาไม่อยู่ในรูปแบบ HH:MM จึงไม่มีการทำสำเนา",
       "backupNightlyLast": "สำเนาล่าสุด: {{when}}",
+      "backupNightlyLeftOut": "สำเนานี้ไม่มี:",
       "backupNightlyNone": "ยังไม่มีสำเนา สำเนาแรกจะทำหลัง {{at}} ตามเวลาของเซิร์ฟเวอร์",
       "backupNightlyFailed": "สำเนาของ {{when}} ไม่ได้ถูกทำ: {{reason}}",
       "backupNightlySameDisk": "สำเนาอยู่บนดิสก์ของเซิร์ฟเวอร์นี้: หากดิสก์เสีย สำเนาจะหายไปด้วย หากต้องการเก็บไว้ที่อื่น ให้ดาวน์โหลดจากรายการ",

@@ -3463,6 +3463,7 @@
       "backupNightlyAtDescription": "毎晩この時刻に、サーバーの時計で作成します。",
       "backupNightlyAtInvalid": "時刻が HH:MM 形式ではないため、コピーは作成されません。",
       "backupNightlyLast": "最新のコピー:{{when}}。",
+      "backupNightlyLeftOut": "このコピーに含まれないもの:",
       "backupNightlyNone": "まだコピーはありません。最初のコピーはサーバー時刻の {{at}} 以降に作成されます。",
       "backupNightlyFailed": "{{when}} のコピーは作成されませんでした:{{reason}}",
       "backupNightlySameDisk": "コピーはこのサーバー自身のディスク上にあります。ディスクが故障するとコピーも失われます。別の場所に保管するには、一覧からダウンロードしてください。",
