@@ -32,7 +32,8 @@ It does the two commands above and the three things doing them by hand does not:
 touching `.env`, so an unpublished version changes nothing; it waits for the api to report **that
 version** — asked inside the container, since a crash-looping image leaves the previous one
 answering 200 — and rolls back automatically when it does not; and on success it removes our
-published images except the live one and the rollback target. Nine releases in one day took a
+published images except the live one — the replaced version too, so the next update never holds
+three versions at once (an older one can always be pulled again). Nine releases in one day took a
 staging disk from 16G to 25G before it existed.
 
 The host can be given directly — `fromcode deploy v2.0.0 --host deploy@example.com --dir /srv/fromcode/deploy`

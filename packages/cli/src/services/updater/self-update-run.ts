@@ -26,7 +26,7 @@ import { IUpdateOutcome } from '@cli/services/updater/interfaces/update-outcome.
  * the version are written to the deployment folder before the swap, and every new container is built
  * from them, so the machine runs what the release declares and a later `docker compose up` agrees; the api must report the
  * NEW version (a crash-looping image leaves nothing else to tell by); anything short of that puts every
- * replaced container back; old images are removed only after success, keeping the one replaced.
+ * replaced container back; old images are removed only after success, the replaced one with them.
  *
  * And it rolls the way the deploy command does — `DeployStrategy` decides, `RollingDeploy` swaps, over
  * the same Engine API — so an update starts each new app beside the old one and stops the old one only
@@ -106,11 +106,11 @@ export class SelfUpdateRun {
     this.plan = { mode: plan.mode.value, reason: plan.reason };
     this.onStep(`Deploy mode: ${plan.mode.value} — ${plan.reason}`);
     if (plan.mode === DeployMode.ROLLING) return this.roll(tag, replacedTag, sources);
-    return this.restart(tag, from, replacedTag, targets, sources.release);
+    return this.restart(tag, from, targets, sources.release);
   }
 
   /** Each app replaced in place — the gap rolling avoids, taken only where the deploy command takes it too. */
-  private async restart(tag: string, from: string, replacedTag: string, targets: IContainerSummary[], release: ComposeContainerBody): Promise<IUpdateOutcome> {
+  private async restart(tag: string, from: string, targets: IContainerSummary[], release: ComposeContainerBody): Promise<IUpdateOutcome> {
     // The gateway terminates TLS with certificates it fetches from the api. A new gateway started while
     // the new api still boots has none, and refuses every handshake until it does: so it is replaced
     // only once the api reports the new version, and the old gateway keeps serving until then.
@@ -150,9 +150,7 @@ export class SelfUpdateRun {
 
     this.onStep('Removing what the update replaced');
     for (const done of replaced) await this.replacement.discard(done).catch(() => undefined);
-    // The image a rollback would start is the one the replaced containers ran — on an unpinned install
-    // that is `latest`, not the version tag, and pruning it would leave nothing to go back to.
-    await this.prune(tag, replacedTag);
+    await this.prune(tag);
     return this.converged(release);
   }
 
@@ -172,7 +170,7 @@ export class SelfUpdateRun {
       return { state: UpdaterState.ROLLED_BACK.value, error: restored ? `${why}; ${replacedTag} is serving again.` : `${why}, and putting ${replacedTag} back did not finish — the stack needs a person.` };
     }
     this.onStep('Removing what the update replaced');
-    await this.prune(tag, replacedTag);
+    await this.prune(tag);
     return this.converged(sources.release);
   }
 
@@ -217,8 +215,9 @@ export class SelfUpdateRun {
     return target.Labels[SelfUpdateRun.SERVICE_LABEL] ?? '';
   }
 
-  private async prune(deployed: string, replacedTag: string): Promise<void> {
-    const removable = ImageRetention.prunable(await this.engine.listImages(), ImageRetention.keepSet(deployed, replacedTag));
+  /** Only once the new version serves: until then the replaced one is what a rollback starts. */
+  private async prune(deployed: string): Promise<void> {
+    const removable = ImageRetention.prunable(await this.engine.listImages(), deployed);
     for (const image of removable) await this.engine.removeImage(image).catch(() => undefined);
   }
 

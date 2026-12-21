@@ -1,28 +1,25 @@
 /**
- * Which published images to keep after a successful deploy.
+ * Which published images to remove after a successful deploy.
  *
  * Nine releases in one day took a staging disk from 16G to 25G, because nothing ever removed what a
- * release replaced. Two are kept: the one now serving, and the one it replaced — the rollback
- * target. Everything else is superseded twice over and can be pulled again.
+ * release replaced. Keeping the replaced version too was no better: the next update downloads a third
+ * version beside those two, and at ~3.5 GB each that filled a 38 GB disk and stopped the database in
+ * the middle of an update. So once the new version serves, only it is kept. A rollback while an update
+ * is under way still has its images — nothing is removed until the new version has proved itself — and
+ * any older version can be pulled again.
  */
 export class ImageRetention {
   static readonly REGISTRY_PREFIX = 'ghcr.io/fromcode119/framework-';
 
   /**
-   * Re-deploying the SAME version is the case that needs care: the version being replaced is then
-   * the version being deployed, and a keep-set built from those two collapses to one — which would
-   * delete the only image a rollback could use. The caller passes the last version actually
-   * replaced, remembered across runs, rather than whatever `.env` happened to hold.
+   * Only OUR images are candidates — postgres, redis and traefik are never touched — and never the
+   * version now serving. An image a container still runs (an edge on its own version) is refused by
+   * Docker itself and stays.
    */
-  static keepSet(deployed: string, rollback: string): Set<string> {
-    return new Set([deployed, rollback].filter((version) => version !== ''));
-  }
-
-  /** Only OUR images are candidates — postgres, redis and traefik are never touched. */
-  static prunable(images: string[], keep: Set<string>): string[] {
+  static prunable(images: string[], deployed: string): string[] {
     return images
       .map((line) => line.trim())
       .filter((line) => line.startsWith(ImageRetention.REGISTRY_PREFIX))
-      .filter((line) => !keep.has(line.slice(line.lastIndexOf(':') + 1)));
+      .filter((line) => line.slice(line.lastIndexOf(':') + 1) !== deployed);
   }
 }
