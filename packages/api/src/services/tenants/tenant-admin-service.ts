@@ -30,6 +30,9 @@ import { TenantMembersService } from '@api/services/tenants/tenant-members-servi
 import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
 import { TenantIdAdmin } from '@api/services/tenants/tenant-id-admin';
 import { CurrentDeploymentSite } from '@api/services/tenants/current-deployment-site';
+import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
+import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
+import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 
 export class TenantAdminService extends TenantIdAdmin {
 
@@ -130,10 +133,22 @@ export class TenantAdminService extends TenantIdAdmin {
    * or null when there is nothing to keep (sites are already on, or the deployment holds no content).
    */
   async currentDeployment(prepare = false): Promise<Record<string, unknown> | null> {
-    if (!SiteSupport.supported || (await this.registry.count()) > 0) return null;
+    if (!SiteSupport.supported || TenantMode.isEnabled() || (await this.registry.count()) > 0) return null;
     // Only the request that adopts adds a missing site column; asking what would happen changes nothing.
     const tables = prepare ? await this.siteTables() : await this.tenantTableCatalog().byColumn();
     return new CurrentDeploymentSite(this.db).identity(tables);
+  }
+
+  /** Adopting also binds the deployment's API tokens: they meant this site, the only one, and unbound they are refused. */
+  async adopt(identityInput: Record<string, unknown>, actor: Record<string, unknown>): Promise<unknown> {
+    const outcome = (await super.adopt(identityInput, actor)) as { tenant: { id: string } };
+    await new McpTokenService(new McpTokenStore(this.db)).bindUnboundTo(outcome.tenant.id);
+    return outcome;
+  }
+
+  /** The tables a site's rows live in before sites are on: those carrying the site column. */
+  private siteTables() {
+    return TenantSiteTables.byColumn(this.db, this.manager.systemCollectionTables(), this.tenantTableCatalog());
   }
 
   private async adoptCurrentDeployment(next: TenantIdentity, actor: Record<string, unknown>): Promise<{ slug: string; primaryHost: string } | null> {

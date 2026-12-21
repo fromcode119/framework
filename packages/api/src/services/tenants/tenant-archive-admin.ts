@@ -9,8 +9,6 @@ import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
-import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
-import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
 
 /**
@@ -90,17 +88,11 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
   async adopt(identityInput: Record<string, unknown>, actor: Record<string, unknown>): Promise<unknown> {
     SiteSupport.assert();
     const identity = TenantIdentity.from(identityInput);
-    const outcome = await new TenantAdoptionService(this.db, this.registry, await this.siteTables()).adopt(identity);
-    // Its tokens meant this site, the only one; left unbound they turn into all-sites tokens and are refused.
-    await new McpTokenService(new McpTokenStore(this.db)).bindUnboundTo(outcome.tenant.id);
+    const tables = await TenantSiteTables.byColumn(this.db, this.manager.systemCollectionTables(), this.tenantTableCatalog());
+    const outcome = await new TenantAdoptionService(this.db, this.registry, tables).adopt(identity);
     await this.record('tenant.adopt', identity.slug, actor, { id: identity.id, stamped: outcome.stamped, members: outcome.members, unassigned: outcome.unassigned });
     await this.gateway.notify();
     return { ...outcome, tenant: TenantSummary.tenantJson(outcome.tenant) };
-  }
-
-  /** The tables a site's rows live in before sites are on: those carrying the site column. */
-  protected siteTables() {
-    return TenantSiteTables.byColumn(this.db, this.manager.systemCollectionTables(), this.tenantTableCatalog());
   }
 
   /** Installed inventory the import planner compares the archive against, and the create form offers. */
