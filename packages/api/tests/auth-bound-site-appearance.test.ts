@@ -44,7 +44,9 @@ const KEY = SystemConstants.META_KEY.ADMIN_APPEARANCE;
 const SHADOWS = SystemConstants.META_KEY.ADMIN_SHADOWS;
 const SOLD = SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET;
 const db = new MetaStub({ platform: { [KEY]: 'platform-brand', [SHADOWS]: 'false' }, rb: { [KEY]: 'acme', [SHADOWS]: 'false' }, bare: {},
-  'seller-off': { [KEY]: '', [SOLD]: 'acme' }, 'seller-other': { [KEY]: 'other', [SOLD]: 'acme' } });
+  'seller-off': { [KEY]: '', [SOLD]: 'acme' }, 'seller-other': { [KEY]: 'other', [SOLD]: 'acme' },
+  ws: { workspace_sale: JSON.stringify({ sellerSiteId: 'seller-off', ownerUserId: '7' }) },
+  'sold-site': { [KEY]: 'pro', workspace_sale: JSON.stringify({ sellerSiteId: 'seller-off', ownerUserId: '7' }) } });
 const probe = new AppearanceProbe({ db, hooks: { call: vi.fn() } } as any, {} as any);
 
 describe('the appearance of the bound scope', () => {
@@ -104,7 +106,19 @@ describe('the login on a console host', () => {
   it("wears the signed-in customer's own workspace on the customers' console", async () => {
     installed([{ slug: 'acme', name: 'Acme', builtIn: false, workspace: { plugins: [] } }, { slug: 'pro', name: 'Pro', builtIn: false }]);
     const site = { id: 'seller-off', slug: 'seller-off', kind: { value: 'site' }, appearance: '' };
-    expect(await hostInfo(site, 'customerConsoleSite', { id: 'ws', isWorkspace: true, appearance: 'pro' })).toMatchObject({ name: 'Pro', appearance: 'pro' });
+    expect(await hostInfo(site, 'customerConsoleSite', { id: 'ws', kind: { value: 'workspace' }, appearance: 'pro' })).toMatchObject({ name: 'Pro', appearance: 'pro' });
+  });
+
+  it("wears the signed-in customer's own SITE on the customers' console: its own admin_appearance, set when it was sold", async () => {
+    installed([{ slug: 'acme', name: 'Acme', builtIn: false, workspace: { plugins: [] } }, { slug: 'pro', name: 'Pro', builtIn: false }]);
+    const site = { id: 'seller-off', slug: 'seller-off', kind: { value: 'site' }, appearance: '' };
+    expect(await hostInfo(site, 'customerConsoleSite', { id: 'sold-site', kind: { value: 'site' }, appearance: '' })).toMatchObject({ name: 'Pro', appearance: 'pro' });
+  });
+
+  it("does not mistake the selling site's own session for a sold one: it keeps the look its sign-up sells", async () => {
+    installed([{ slug: 'acme', name: 'Acme', builtIn: false, workspace: { plugins: [] } }]);
+    const site = { id: 'seller-off', slug: 'seller-off', kind: { value: 'site' }, appearance: '' };
+    expect(await hostInfo(site, 'customerConsoleSite', { id: 'seller-off', kind: { value: 'site' }, appearance: '' })).toMatchObject({ appearance: 'acme' });
   });
 
   it("leaves the site's own console on the site's own setting, though its sign-up sells another look", async () => {

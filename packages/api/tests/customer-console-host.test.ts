@@ -24,9 +24,9 @@ const hostService = (record: TenantRecord) => new WorkspaceHostService({
 
 const request = (host: string, cookie = '') => ({ headers: { host, cookie, 'x-framework-client': 'admin-ui' }, cookies: {}, get: () => undefined }) as any;
 
-const resolver = (record: TenantRecord, claim: Record<string, unknown>, sold: string[]) => new AdminTenantResolver(
+const resolver = (record: TenantRecord, claim: Record<string, unknown>, sold: string[], soldKind = 'workspace') => new AdminTenantResolver(
   { verifyToken: async () => claim } as never,
-  { resolveById: async (id: string) => TenantRecord.from({ id, slug: id, primary_host: `${id}.example`, state: 'active', kind: 'workspace' }) } as never,
+  { resolveById: async (id: string) => TenantRecord.from({ id, slug: id, primary_host: `${id}.example`, state: 'active', kind: soldKind }) } as never,
   { hasAccess: async () => true } as never,
   hostService(record),
   async (siteId) => (siteId === record.id ? sold : []),
@@ -97,6 +97,26 @@ describe('A site\'s customers\' console', () => {
     expect(HostPermission.decide('own.product.example', [product, sold, byHand], {}, consoles)).toBe(HostPermissionVerdict.PERMITTED);
     expect(map.resolve('own.product.example')?.redirectHost).toBe('');
     expect(map.resolve('own.product.example')?.target).toBe(GatewayTarget.ADMIN);
+  });
+
+  it('opens a SITE this site sold the same way, and the sold site keeps serving its storefront on its own host', async () => {
+    const product = site();
+    const req = request('app.product.example', 'fc_token=t');
+    const result = await resolver(product, { id: '7', tenantId: 'site-ana' }, ['site-ana'], 'site').resolve(req);
+    expect(result.tenant?.id).toBe('site-ana');
+    expect(result.tenant?.kind.isSite).toBe(true);
+    expect(WorkspaceHostService.customerConsoleOf(req)?.id).toBe('product');
+
+    const soldSite = TenantRecord.from({ id: 'site-ana', slug: 'ana', primary_host: 'ana.product.example', state: 'active', kind: 'site' });
+    const read = vi.spyOn(WorkspaceSale, 'read').mockImplementation(async (_db, id) => (id === 'site-ana' ? new WorkspaceSale('product', '7') : null));
+    const consoles = await WorkspaceConsoleAddresses.of({}, [product, soldSite]);
+    read.mockRestore();
+    // No console address for it: that is what turns a workspace's host into a short-links-only one.
+    expect(consoles.size).toBe(0);
+    const map = TenantRouteMap.build([product, soldSite], { admin: 'https://console.example' }, false, consoles);
+    expect(map.resolve('ana.product.example')?.target).toBe(GatewayTarget.FRONTEND);
+    expect(map.resolve('ana.product.example')?.shortPathsOnly).toBe(false);
+    expect(HostPermission.decide('ana.product.example', [product, soldSite], {}, consoles)).toBe(HostPermissionVerdict.PERMITTED);
   });
 
   it('reads no sale at all when no site has a customers\' console', async () => {

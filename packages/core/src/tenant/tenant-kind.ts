@@ -25,4 +25,8 @@ export class TenantKind extends Enum {
   get isWorkspace(): boolean {
     return this === TenantKind.WORKSPACE;
   }
+
+  get isSite(): boolean {
+    return this === TenantKind.SITE;
+  }
 }

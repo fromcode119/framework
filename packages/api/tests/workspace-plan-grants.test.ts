@@ -45,6 +45,22 @@ describe('WorkspacePlanGrants', () => {
     expect(await WorkspaceSale.readPlan(db, 'by-hand')).toBeNull();
   });
 
+  it('reaches a site this site sold, decided by the sale and not by the kind', async () => {
+    const { db } = fakeDb([{ tenant_id: 'sold-site', user_id: '7' }, { tenant_id: 'seller', user_id: '7' }]);
+    await new WorkspaceSale('seller', '7').write(db, 'sold-site');
+
+    const grants = new WorkspacePlanGrants(db);
+    expect(await grants.soldTo('seller', '7')).toEqual(['sold-site']);
+    expect(await grants.memberOfSoldBy('seller', '7')).toEqual(['sold-site']);
+    expect(await grants.owners('seller')).toEqual(['7']);
+    expect(await grants.grant('seller', '7', PRO)).toBe(1);
+    expect(await WorkspaceSale.readPlan(db, 'sold-site')).toEqual({ ...PRO, details: {} });
+    // The seller itself is never a sold tenant of its own, even with a sale row naming itself.
+    await new WorkspaceSale('seller', '7').write(db, 'seller');
+    expect(await grants.grant('seller', '7', PRO)).toBe(1);
+    expect(await WorkspaceSale.readPlan(db, 'seller')).toBeNull();
+  });
+
   it('never reaches a workspace sold to someone else, even when the account is a member', async () => {
     const { db } = fakeDb([{ tenant_id: 'theirs', user_id: '7' }]);
     await new WorkspaceSale('seller', '9').write(db, 'theirs');

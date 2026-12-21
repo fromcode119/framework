@@ -47,8 +47,8 @@ export class AppearanceManager {
               icon: String(m.icon || '').trim() || undefined,
               workspace: AppearanceWorkspaceDeclarationReader.read(m),
             });
-          } catch {
-            /* skip unreadable manifest */
+          } catch (e) {
+            this.logger.warn(`Skipping appearance "${child}": its appearance.json is unreadable or invalid. ${(e as Error).message}`);
           }
         }
       }

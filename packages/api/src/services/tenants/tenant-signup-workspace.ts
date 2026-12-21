@@ -34,7 +34,8 @@ export class TenantSignupWorkspace {
   /**
    * The operator's choice, validated: the preset must be one an installed appearance offers, the domain,
    * when given, a bare hostname. Both blank turns it off; a domain with no preset is refused rather than
-   * stored as a half-setting that silently does nothing. Whether a preset without a domain has a console
+   * stored as a half-setting that silently does nothing. A preset that sells sites needs the domain too.
+   * Whether a preset without a domain has a console
    * to be opened in is the site's to answer, so `TenantAdminService` checks it against the site's hosts.
    */
   static parse(value: unknown, presets: readonly TenantKindPreset[]): TenantSignupWorkspace {
@@ -43,7 +44,10 @@ export class TenantSignupWorkspace {
     const domainRaw = CoercionUtils.toKey(input.domain);
     if (!preset && !domainRaw) return TenantSignupWorkspace.none();
     if (!preset) throw new Error('Choose the workspace preset sign-ups get, or clear the domain too.');
-    if (!TenantKindPresets.find(presets, preset)) throw new Error(`Unknown workspace preset "${preset}".`);
+    const chosen = TenantKindPresets.find(presets, preset);
+    if (!chosen) throw new Error(`Unknown workspace preset "${preset}".`);
+    // A sold site is reached on a public address of its own, which the domain gives it; without one it would have no host at all.
+    if (chosen.kind.isSite && !domainRaw) throw new Error(`The "${preset}" preset sells each customer a site, so it needs a domain for their addresses.`);
     return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '');
   }
 

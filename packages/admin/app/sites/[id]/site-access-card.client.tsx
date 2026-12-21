@@ -106,6 +106,22 @@ export class SiteAccessCard extends AdminComponent {
     this.onChange(this.values.with({ signupDomain: e.target.value }));
   }
 
+  /**
+   * What each sign-up creates from the chosen preset, in words: the site with its theme and address, or
+   * the workspace and where it is opened. Read from the preset the operator sees chosen, so the effect of
+   * the choice is never something to discover after the first customer signs up.
+   */
+  private get signupEffect(): string {
+    const preset = this.inventory?.presets.find((entry) => entry.id === this.values.signupPreset);
+    if (!preset) return '';
+    const domain = this.values.signupDomain.trim();
+    if (preset.kind === 'site') {
+      const theme = this.inventory?.themes.find((entry) => entry.slug === preset.theme)?.name || preset.theme;
+      return domain ? AdminI18n.t('sites.signupCreatesSite', { theme, domain }) : AdminI18n.t('sites.signupSiteNeedsDomain');
+    }
+    return domain ? AdminI18n.t('sites.signupCreatesWorkspaceAt', { domain }) : AdminI18n.t('sites.signupCreatesWorkspaceInConsole');
+  }
+
   /** Why a plugin cannot be run by any site, in the operator's terms. */
   private static stateLabel(plugin: { state?: string; heldReason?: string }): string {
     if (plugin.heldReason) return `held — ${plugin.heldReason.replace(/_/g, ' ')}; re-approve`;
@@ -170,6 +186,7 @@ export class SiteAccessCard extends AdminComponent {
               />
               <Input value={this.values.signupDomain} onChange={this.onSignupDomain} placeholder={AdminI18n.t('sites.signupWorkspaceDomain')} />
             </div>
+            {this.signupEffect ? <p className="fc-sites__text">{this.signupEffect}</p> : null}
           </Card>
         )}
 
