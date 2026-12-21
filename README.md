@@ -7,6 +7,14 @@
 
 **Fromcode Framework** — the open-source application framework by Fromcode · codename **Atlantis**
 
+**[fromcodeframework.com](https://fromcodeframework.com/)** · [Documentation](docs/README.md) · [Releases](https://github.com/fromcode119/framework/releases) · [Discussions](https://github.com/fromcode119/framework/discussions)
+
+```bash
+npm create @fromcode119@latest my-site
+```
+
+[![Latest release](https://img.shields.io/github/v/release/fromcode119/framework?style=for-the-badge&logo=github&label=release)](https://github.com/fromcode119/framework/releases/latest)
+[![npm](https://img.shields.io/npm/v/@fromcode119/create?style=for-the-badge&logo=npm&label=npm%20create)](https://www.npmjs.com/package/@fromcode119/create)
 [![GitHub Stars](https://img.shields.io/github/stars/fromcode119/framework?style=for-the-badge&logo=github&color=gold)](https://github.com/fromcode119/framework)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative)](https://opensource.org/licenses/MIT)
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22+-green?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -29,9 +37,13 @@ completely modular and provider-agnostic at every layer. You build a SaaS produc
 platform, a marketplace, or all of the above, without re-architecting between them.
 
 **The framework in this repository is free and MIT-licensed.** Domain plugins — content, commerce,
-billing, shipping, courses and the rest — are separate commercial products, distributed through the
-marketplace and not included here. Fromcode Framework gives you the kernel and the plugin contract; what you
-build on it is yours, and nothing obliges you to use our plugins at all.
+billing, shipping, courses and the rest — are separate commercial products and are coming soon
+through the marketplace; they are not included here. Fromcode Framework gives you the kernel and the
+plugin contract; what you build on it is yours, and nothing obliges you to use our plugins at all.
+
+The images ship with **[lyite.js](https://lyitejs.com/)**, our own open-source renderer (MIT or
+Apache-2.0) — see [Rendering](#-rendering-lyitejs). More on the product and the latest release:
+**[fromcodeframework.com](https://fromcodeframework.com/)**.
 
 ## 🆚 Why Fromcode Framework?
 
@@ -96,6 +108,26 @@ own load before you choose.
 ---
 
 ## 🚀 Quick Start
+
+### Create a project — Docker is the only requirement
+
+```bash
+npm create @fromcode119@latest my-site
+cd my-site && docker compose up -d
+```
+
+The scaffolder ([`@fromcode119/create`](https://www.npmjs.com/package/@fromcode119/create)) writes a
+project that runs the framework from its published images, pinned to the release it was published
+with: `compose.yaml`, the release's own compose files under `deploy/`, and a ready `.env`. Nothing to
+install or build. Open **`http://localhost`** and the first-run wizard asks for the database, your
+language and an administrator account.
+
+The images are on GitHub Container Registry (`ghcr.io/fromcode119/framework-*`), one tag per
+[release](https://github.com/fromcode119/framework/releases). They are multi-arch — **linux/amd64 and
+linux/arm64** — from v0.2.858 on, so an Apple Silicon Mac or an ARM server runs them natively;
+v0.2.857 and earlier are linux/amd64 only.
+
+### Run from source — for working on the framework itself
 
 Requires **Node.js 22+**, **npm 10+** and **Git**. Zero Docker, zero Postgres, zero Redis.
 
@@ -228,6 +260,32 @@ What stays your job, on any deployment:
 
 The full guide — every protection, every limit, and what no platform can do for you — is
 [Running Plugins You Don't Fully Trust](docs/untrusted-plugins.md).
+
+---
+
+## 🎨 Rendering: lyite.js
+
+[lyite.js](https://lyitejs.com/) is our own renderer, open source under MIT or Apache-2.0. It is a
+native program that renders a theme's `ui-templates/` to the same HTML the component render writes,
+with no JavaScript runtime in the process. The `template-renderer` stage of the [Dockerfile](Dockerfile)
+builds it from a pinned commit into the images, so there is nothing extra to install.
+
+The storefront server is chosen with `FRONTEND_SERVER` ([Configuration](docs/configuration.md)):
+
+- **`next`** — the default.
+- **`front`** — optional: the native storefront server (`packages/storefront-server`). It serves the
+  files, asks the api for each page's plan and draws the page itself, with no Node process unless a
+  site needs a Node render host.
+
+---
+
+## 🧩 Plugins and the marketplace
+
+The kernel, the admin, the storefront and the plugin contract are all in this repository. Domain
+plugins — content, commerce, billing, shipping, courses and more — are coming soon through the
+marketplace, installable from the admin and upgradable in place. You can write your own today: see
+the [Plugin Development guide](docs/plugin-development-guide.md) and the minimal example in
+[`starters/local/plugins/hello-world`](starters/local/plugins/hello-world).
 
 ---
 
