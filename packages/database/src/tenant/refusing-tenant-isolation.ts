@@ -1,4 +1,5 @@
 import { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
+import { ITenantUniqueCollision } from '@database/interfaces/tenant-unique-collision.interface';
 import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
 
@@ -80,6 +81,10 @@ export class RefusingTenantIsolation implements ITenantIsolation {
 
   async assignUnassigned(table: string): Promise<number> {
     return this.refuse('assign unassigned rows in', table);
+  }
+
+  async unassignedCollisions(table: string): Promise<ITenantUniqueCollision[]> {
+    return this.refuse('look for colliding unassigned rows in', table);
   }
 
   async writeAcrossSites<T>(table: string): Promise<T> {

@@ -68,6 +68,34 @@ export class McpTokenService {
     return this.revoke(String(entry.tokenId), new McpTokenView(null, true));
   }
 
+  /**
+   * A single-site deployment became its own first site: every token it had meant THAT site, because
+   * there was no other. Left without a site they would become all-sites tokens, and every call they
+   * make without naming a site would be refused — the machine clients of the shop stop on the restart.
+   * So each gets the adopted site, and the copies adoption made of them in the site's partition (the
+   * settings are copied there) are dropped, or each token would be listed twice. Returns how many.
+   */
+  async bindUnboundTo(tenantId: string): Promise<number> {
+    const rows = await this.store.readUnownedRows();
+    const index = rows.find((row) => row.key === McpTokenStore.INDEX_KEY);
+    let bound = 0;
+    for (const row of rows) {
+      if (row.key === McpTokenStore.INDEX_KEY) continue;
+      let payload: Record<string, unknown> | null = null;
+      try { payload = JSON.parse(row.value); } catch { payload = null; }
+      if (!payload || McpTokenService.tenantOf(payload)) continue;
+      await this.store.writeUnownedRow(row.key, JSON.stringify({ ...payload, tenantId }));
+      bound += 1;
+    }
+    if (index) {
+      let entries: any[] = [];
+      try { const parsed = JSON.parse(index.value); entries = Array.isArray(parsed) ? parsed : []; } catch { entries = []; }
+      await this.store.writeUnownedRow(index.key, JSON.stringify(entries.map((entry) => (McpTokenService.tenantOf(entry) ? entry : { ...entry, tenantId }))));
+    }
+    if (rows.length) await this.store.deleteSiteCopies(tenantId, rows.map((row) => row.key));
+    return bound;
+  }
+
   /** The tokens `view` may see: platform-partition tokens it is allowed to, plus its site's legacy tokens. */
   async list(view: McpTokenView): Promise<IMcpTokenSummary[]> {
     const platform = (await this.store.readPlatformIndex())

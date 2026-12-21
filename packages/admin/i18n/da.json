@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Genstart API'et for at slå multi-tenancy til",
     "thisDeploymentIsNotMulti": "Denne installation er endnu ikke multi-tenant",
     "adoptAsTheFirstSite": "Overtag som første websted",
+    "currentBecomesFirstTitle": "Denne butik bliver det første site",
+    "currentBecomesFirst": "<strong>{{host}}</strong> er denne installations egen butik. Når du opretter et site, bliver den først til sitet <code>{{slug}}</code> på stedet: indhold, ordrer, personer, plugins og tema forbliver som de er, og den forbliver åben præcis som nu. Det nye site tilføjes ved siden af. Konsollen bliver på sin adresse og får en site-vælger. API'et genstarter én gang.",
     "hosts": "Værter",
     "kind": "Type",
     "defaultConsole2": "standardkonsol",

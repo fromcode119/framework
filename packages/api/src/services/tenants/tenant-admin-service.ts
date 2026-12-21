@@ -29,6 +29,10 @@ import { TenantLookup } from '@api/services/tenants/tenant-lookup';
 import { TenantMembersService } from '@api/services/tenants/tenant-members-service';
 import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
 import { TenantIdAdmin } from '@api/services/tenants/tenant-id-admin';
+import { CurrentDeploymentSite } from '@api/services/tenants/current-deployment-site';
+import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
+import { McpTokenService } from '@api/controllers/mcp/mcp-token-service';
+import { McpTokenStore } from '@api/controllers/mcp/mcp-token-store';
 
 export class TenantAdminService extends TenantIdAdmin {
 
@@ -104,6 +108,10 @@ export class TenantAdminService extends TenantIdAdmin {
       throw new Error(`No account with email "${adminEmail}" exists on this platform. Create the account first.`);
     }
 
+    // A single-site deployment becomes its own first site in the same click — otherwise its content,
+    // owned by nobody, would vanish the moment sites turn on. See CurrentDeploymentSite.
+    const adopted = await this.adoptCurrentDeployment(identity, actor);
+
     const tenant = await this.registry.create(identity);
     const pluginState = new PluginTenantStateService(this.db);
     for (const slug of plugins) await pluginState.enable(tenant.id, slug);
@@ -117,7 +125,45 @@ export class TenantAdminService extends TenantIdAdmin {
     const summary = await this.summarize(tenant);
     // The seed's outcome rides on the answer: a failed or skipped seed used to leave a site with no home
     // page and nothing anywhere saying why.
-    return summary.withCreation(pagesOutcome);
+    return summary.withCreation(pagesOutcome, adopted);
+  }
+
+  /**
+   * What the next "New site" will do first, for the form to say so: the site this deployment becomes,
+   * or null when there is nothing to keep (sites are already on, or the deployment holds no content).
+   */
+  async currentDeployment(prepare = false): Promise<Record<string, unknown> | null> {
+    if (!SiteSupport.supported || TenantMode.isEnabled() || (await this.registry.count()) > 0) return null;
+    // Only the request that adopts adds a missing site column; asking what would happen changes nothing.
+    const tables = prepare ? await this.siteTables() : await this.tenantTableCatalog().byColumn();
+    return new CurrentDeploymentSite(this.db).identity(tables);
+  }
+
+  /** Adopting also binds the deployment's API tokens: they meant this site, the only one, and unbound they are refused. */
+  async adopt(identityInput: Record<string, unknown>, actor: Record<string, unknown>): Promise<unknown> {
+    const outcome = (await super.adopt(identityInput, actor)) as { tenant: { id: string } };
+    await new McpTokenService(new McpTokenStore(this.db)).bindUnboundTo(outcome.tenant.id);
+    return outcome;
+  }
+
+  /** The tables a site's rows live in before sites are on: those carrying the site column. */
+  private siteTables() {
+    return TenantSiteTables.byColumn(this.db, this.manager.systemCollectionTables(), this.tenantTableCatalog());
+  }
+
+  private async adoptCurrentDeployment(next: TenantIdentity, actor: Record<string, unknown>): Promise<{ slug: string; primaryHost: string } | null> {
+    if (next.kind.isWorkspace) return null;
+    const current = await this.currentDeployment(true);
+    if (!current) return null;
+    const identity = TenantIdentity.from(current);
+    if (identity.hosts.some((host) => next.hosts.includes(host))) {
+      throw new Error(`"${identity.primaryHost}" is this deployment's own storefront and becomes its first site, so the new site must use other hosts.`);
+    }
+    if (identity.slug === next.slug || identity.id === next.id) {
+      throw new Error(`"${identity.slug}" is taken by this deployment's own storefront, which becomes its first site. Choose another name for the new site.`);
+    }
+    await this.adopt(current, actor);
+    return { slug: identity.slug, primaryHost: identity.primaryHost };
   }
 
   /** The workspace presets on offer: one per installed appearance that declares a `workspace` block. */

@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Atosaigh an API chun ilthionóntacht a chur ar siúl",
     "thisDeploymentIsNotMulti": "Níl an t-imscaradh seo ilthionóntach fós",
     "adoptAsTheFirstSite": "Glac leis mar an chéad suíomh",
+    "currentBecomesFirstTitle": "Beidh an siopa seo ina chéad suíomh",
+    "currentBecomesFirst": "Is é <strong>{{host}}</strong> siopa féin na suiteála seo. Nuair a chruthaítear suíomh, déantar suíomh <code>{{slug}}</code> de ar dtús san áit a bhfuil sé: fanann a ábhar, a orduithe, a dhaoine, a bhreiseáin agus a théama mar atá, agus fanann sé oscailte díreach mar atá anois. Cuirtear an suíomh nua lena thaobh. Fanann an consól ag a sheoladh agus faigheann sé malartóir suíomhanna. Atosaíonn an API uair amháin.",
     "hosts": "Óstaigh",
     "kind": "Cineál",
     "defaultConsole2": "consól réamhshocraithe",

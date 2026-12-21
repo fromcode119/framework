@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Redémarrez l’API pour activer le multi-tenant",
     "thisDeploymentIsNotMulti": "Ce déploiement n’est pas encore multi-tenant",
     "adoptAsTheFirstSite": "Adopter comme premier site",
+    "currentBecomesFirstTitle": "Cette boutique devient le premier site",
+    "currentBecomesFirst": "<strong>{{host}}</strong> est la boutique propre à cette installation. Créer un site la transforme d'abord, sur place, en site <code>{{slug}}</code> : son contenu, ses commandes, ses personnes, ses extensions et son thème restent tels quels, et elle reste ouverte exactement comme maintenant. Le nouveau site est ajouté à côté. La console reste à son adresse et reçoit un sélecteur de sites. L'API redémarre une fois.",
     "hosts": "Hôtes",
     "kind": "Type",
     "defaultConsole2": "console par défaut",

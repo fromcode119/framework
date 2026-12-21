@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Mitme rentniku režiimi sisselülitamiseks taaskäivitage API",
     "thisDeploymentIsNotMulti": "See juurutus pole veel mitme rentnikuga",
     "adoptAsTheFirstSite": "Võta üle esimese saidina",
+    "currentBecomesFirstTitle": "Sellest poest saab esimene sait",
+    "currentBecomesFirst": "<strong>{{host}}</strong> on selle paigalduse oma pood. Saidi loomine muudab selle esmalt kohapeal saidiks <code>{{slug}}</code>: selle sisu, tellimused, inimesed, pluginad ja teema jäävad samaks ning see jääb avatuks täpselt nagu praegu. Uus sait lisatakse selle kõrvale. Konsool jääb oma aadressile ja saab saidivahetaja. API taaskäivitub üks kord.",
     "hosts": "Hostid",
     "kind": "Tüüp",
     "defaultConsole2": "vaikekonsool",

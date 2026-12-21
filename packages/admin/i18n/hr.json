@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Ponovno pokrenite API kako biste uključili višestanarski način",
     "thisDeploymentIsNotMulti": "Ova implementacija još nije višestanarska",
     "adoptAsTheFirstSite": "Preuzmi kao prvo web-mjesto",
+    "currentBecomesFirstTitle": "Ova trgovina postaje prva stranica",
+    "currentBecomesFirst": "<strong>{{host}}</strong> je vlastita trgovina ove instalacije. Stvaranje stranice najprije je na mjestu pretvara u stranicu <code>{{slug}}</code>: njezin sadržaj, narudžbe, ljudi, dodaci i tema ostaju kakvi jesu, a ostaje otvorena točno kao sada. Nova stranica dodaje se pokraj nje. Konzola ostaje na svojoj adresi i dobiva izbornik stranica. API se ponovno pokreće jednom.",
     "hosts": "Hostovi",
     "kind": "Vrsta",
     "defaultConsole2": "zadana konzola",

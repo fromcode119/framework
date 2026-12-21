@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Uruchom ponownie API, aby włączyć wielodostępność",
     "thisDeploymentIsNotMulti": "To wdrożenie nie jest jeszcze wielodostępne",
     "adoptAsTheFirstSite": "Przejmij jako pierwszą witrynę",
+    "currentBecomesFirstTitle": "Ten sklep staje się pierwszą witryną",
+    "currentBecomesFirst": "<strong>{{host}}</strong> to własny sklep tej instalacji. Utworzenie witryny najpierw zamienia go na miejscu w witrynę <code>{{slug}}</code>: jego treści, zamówienia, osoby, wtyczki i motyw zostają bez zmian, a sklep pozostaje otwarty dokładnie tak jak teraz. Nowa witryna zostaje dodana obok. Konsola zostaje pod swoim adresem i dostaje przełącznik witryn. API uruchamia się ponownie raz.",
     "hosts": "Hosty",
     "kind": "Rodzaj",
     "defaultConsole2": "domyślna konsola",

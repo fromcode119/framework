@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Mulakan semula API untuk menghidupkan penyewaan",
     "thisDeploymentIsNotMulti": "Penggunaan ini belum lagi berbilang penyewa",
     "adoptAsTheFirstSite": "Ambil alih sebagai tapak pertama",
+    "currentBecomesFirstTitle": "Kedai ini menjadi tapak pertama",
+    "currentBecomesFirst": "<strong>{{host}}</strong> ialah kedai milik pemasangan ini. Mencipta tapak terlebih dahulu menjadikannya tapak <code>{{slug}}</code> di tempatnya: kandungan, pesanan, orang, pemalam dan temanya kekal seperti sedia ada, dan ia kekal terbuka sama seperti sekarang. Tapak baharu ditambah di sebelahnya. Konsol kekal di alamatnya dan mendapat penukar tapak. API dimulakan semula sekali.",
     "hosts": "Hos",
     "kind": "Jenis",
     "defaultConsole2": "konsol lalai",

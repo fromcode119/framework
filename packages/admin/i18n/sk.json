@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Reštartujte API na zapnutie viacnájomníckeho režimu",
     "thisDeploymentIsNotMulti": "Toto nasadenie zatiaľ nie je viacnájomnícke",
     "adoptAsTheFirstSite": "Prevziať ako prvú lokalitu",
+    "currentBecomesFirstTitle": "Tento obchod sa stane prvou stránkou",
+    "currentBecomesFirst": "<strong>{{host}}</strong> je vlastný obchod tejto inštalácie. Vytvorenie stránky z neho najprv na mieste urobí stránku <code>{{slug}}</code>: jeho obsah, objednávky, ľudia, pluginy a téma zostanú, ako sú, a zostane otvorený presne ako teraz. Nová stránka sa pridá vedľa neho. Konzola zostane na svojej adrese a dostane prepínač stránok. API sa raz reštartuje.",
     "hosts": "Hostitelia",
     "kind": "Druh",
     "defaultConsole2": "predvolená konzola",

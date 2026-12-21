@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Start API-et på nytt for å slå på flerleiermodus",
     "thisDeploymentIsNotMulti": "Denne distribusjonen har ikke flerleiermodus ennå",
     "adoptAsTheFirstSite": "Overta som første nettsted",
+    "currentBecomesFirstTitle": "Denne butikken blir det første nettstedet",
+    "currentBecomesFirst": "<strong>{{host}}</strong> er denne installasjonens egen butikk. Når du oppretter et nettsted, blir den først til nettstedet <code>{{slug}}</code> der den står: innhold, bestillinger, personer, programtillegg og tema forblir som de er, og den forblir åpen akkurat som nå. Det nye nettstedet legges til ved siden av. Konsollen blir på adressen sin og får en nettstedvelger. API-et starter på nytt én gang.",
     "hosts": "Verter",
     "kind": "Type",
     "defaultConsole2": "standardkonsoll",

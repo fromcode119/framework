@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Khởi động lại API để bật chế độ đa tenant",
     "thisDeploymentIsNotMulti": "Bản triển khai này chưa ở chế độ đa tenant",
     "adoptAsTheFirstSite": "Tiếp nhận làm trang web đầu tiên",
+    "currentBecomesFirstTitle": "Cửa hàng này trở thành trang đầu tiên",
+    "currentBecomesFirst": "<strong>{{host}}</strong> là cửa hàng riêng của bản cài đặt này. Tạo một trang sẽ trước tiên biến nó tại chỗ thành trang <code>{{slug}}</code>: nội dung, đơn hàng, người dùng, plugin và giao diện của nó giữ nguyên, và nó vẫn mở đúng như hiện tại. Trang mới được thêm bên cạnh. Bảng điều khiển vẫn ở địa chỉ của nó và có thêm bộ chuyển trang. API khởi động lại một lần.",
     "hosts": "Máy chủ",
     "kind": "Loại",
     "defaultConsole2": "bảng điều khiển mặc định",

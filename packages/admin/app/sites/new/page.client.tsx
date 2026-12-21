@@ -14,6 +14,7 @@ import { SiteFormValues } from '@/app/sites/site-form-values';
 import { SiteForm } from '@/app/sites/components/view/site-form.client';
 import { SitesTurningOnCard } from '@/app/sites/components/view/sites-turning-on-card.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 
 /** Create a site: identity, hosts, first admin, the plugins it runs, the theme it renders with. */
 export class NewSitePageClient extends AdminComponent {
@@ -21,10 +22,14 @@ export class NewSitePageClient extends AdminComponent {
   @state inventory: SiteInventory | null = null;
   @state saving = false;
   @state firstSite: { id: string; restarting: boolean } | null = null;
+  /** The site this installation becomes in the same click, on a single-site installation. */
+  @state currentSite: { slug: string; primaryHost: string } | null = null;
 
   async componentDidMount(): Promise<void> {
     try {
-      this.inventory = (await SitesClient.list()).inventory;
+      const listed = await SitesClient.list();
+      this.inventory = listed.inventory;
+      this.currentSite = listed.currentSite;
     } catch {
       this.inventory = SiteInventory.empty();
     }
@@ -69,9 +74,18 @@ export class NewSitePageClient extends AdminComponent {
         {this.firstSite ? (
           <SitesTurningOnCard tenantId={this.firstSite.id} restarting={this.firstSite.restarting} fallbackHref={AdminConstants.ROUTES.SITES.DETAIL(this.firstSite.id)} />
         ) : (
+          <>
+          {this.currentSite ? (
+            <Card title={AdminI18n.t('sites.currentBecomesFirstTitle')} icon={<FrameworkIcons.Info size={16} />}>
+              <p className="fc-sites__text">
+                <AdminRichText k="sites.currentBecomesFirst" vars={{ host: this.currentSite.primaryHost, slug: this.currentSite.slug }} />
+              </p>
+            </Card>
+          ) : null}
           <Card title={AdminI18n.t('sites.identityAndInventory')}>
             {this.inventory ? <SiteForm theme={this.theme} values={this.values} onChange={this.onChange} inventory={this.inventory} isNew /> : <Loader label={AdminI18n.t('sites.loadingInstalledPluginsAndThemes')} />}
           </Card>
+          </>
         )}
         </div>
       </div>

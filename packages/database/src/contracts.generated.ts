@@ -48,3 +48,4 @@ export * from '@database/interfaces/tenant-blind-unique-rule.interface';
 export * from '@database/interfaces/tenant-isolation.interface';
 export * from '@database/interfaces/tenant-policy-renderer.interface';
 export * from '@database/interfaces/tenant-scope-lease.interface';
+export * from '@database/interfaces/tenant-unique-collision.interface';

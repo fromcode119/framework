@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Çoklu kiracılığı açmak için API'yi yeniden başlatın",
     "thisDeploymentIsNotMulti": "Bu dağıtım henüz çoklu kiracılı değil",
     "adoptAsTheFirstSite": "İlk site olarak benimse",
+    "currentBecomesFirstTitle": "Bu mağaza ilk site olur",
+    "currentBecomesFirst": "<strong>{{host}}</strong> bu kurulumun kendi mağazasıdır. Bir site oluşturmak önce onu yerinde <code>{{slug}}</code> sitesine dönüştürür: içeriği, siparişleri, kişileri, eklentileri ve teması olduğu gibi kalır ve tam şimdiki gibi açık kalır. Yeni site yanına eklenir. Konsol adresinde kalır ve bir site değiştirici kazanır. API bir kez yeniden başlar.",
     "hosts": "Ana bilgisayarlar",
     "kind": "Tür",
     "defaultConsole2": "varsayılan konsol",

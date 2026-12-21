@@ -24,9 +24,26 @@ describe('TenantRouteMap — the platform console on a path of the frontend host
     expect(read.resolve('shop.example')?.consolePath).toBe('/admin');
   });
 
-  it("never mounts the platform console on a site's own host", () => {
-    const site = TenantRecord.from({ id: 'other', slug: 'other', primary_host: 'shop.example', state: 'active', visibility: 'public', kind: 'site' });
+  // A single-site deployment that became its own first site: the site takes the host, and the console
+  // its Admin URL names must stay there — it is the console that lists every other site. Dropping it
+  // made the console vanish behind the storefront with nothing in settings saying so.
+  it('keeps the console the Admin URL names on a site that took the platform storefront host', () => {
+    const site = TenantRecord.from({ id: 'shop', slug: 'shop', primary_host: 'shop.example', state: 'active', visibility: 'public', kind: 'site' });
     const route = TenantRouteMap.build([site], { admin: 'https://shop.example/admin', frontend: 'https://shop.example' }).resolve('shop.example');
+    expect(route?.tenantId).toBe('shop');
+    expect(route?.target).toBe(GatewayTarget.FRONTEND);
+    expect(route?.consolePath).toBe('/admin');
+  });
+
+  it("lets the site's own console path win over the platform's", () => {
+    const site = TenantRecord.from({ id: 'shop', slug: 'shop', primary_host: 'shop.example', state: 'active', visibility: 'public', kind: 'site', console_path: '/team' });
+    const route = TenantRouteMap.build([site], { admin: 'https://shop.example/admin', frontend: 'https://shop.example' }).resolve('shop.example');
+    expect(route?.consolePath).toBe('/team');
+  });
+
+  it("never mounts the platform console on a site host the Admin URL does not name", () => {
+    const site = TenantRecord.from({ id: 'other', slug: 'other', primary_host: 'other.example', state: 'active', visibility: 'public', kind: 'site' });
+    const route = TenantRouteMap.build([site], { admin: 'https://shop.example/admin', frontend: 'https://shop.example' }).resolve('other.example');
     expect(route?.tenantId).toBe('other');
     expect(route?.consolePath).toBe('');
   });

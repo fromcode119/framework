@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Erġa' ibda l-API biex tixgħel it-tenancy",
     "thisDeploymentIsNotMulti": "Dan id-deployment għadu mhux multi-tenant",
     "adoptAsTheFirstSite": "Adotta bħala l-ewwel sit",
+    "currentBecomesFirstTitle": "Dan il-ħanut isir l-ewwel sit",
+    "currentBecomesFirst": "<strong>{{host}}</strong> huwa l-ħanut proprju ta' din l-installazzjoni. Il-ħolqien ta' sit l-ewwel jibdlu f'postu fis-sit <code>{{slug}}</code>: il-kontenut, l-ordnijiet, in-nies, il-plugins u t-tema tiegħu jibqgħu kif inhuma, u jibqa' miftuħ eżatt bħalissa. Is-sit il-ġdid jiżdied ħdejh. Il-console tibqa' fl-indirizz tagħha u jkollha selettur tas-siti. L-API terġa' tibda darba.",
     "hosts": "Hosts",
     "kind": "Tip",
     "defaultConsole2": "console awtomatiku",

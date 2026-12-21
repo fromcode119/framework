@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Rinisni API-në për të aktivizuar shumë-qiramarrjen",
     "thisDeploymentIsNotMulti": "Kjo vendosje nuk është ende shumë-qiramarrëse",
     "adoptAsTheFirstSite": "Adoptoje si sajtin e parë",
+    "currentBecomesFirstTitle": "Ky dyqan bëhet faqja e parë",
+    "currentBecomesFirst": "<strong>{{host}}</strong> është dyqani i vetë këtij instalimi. Krijimi i një faqeje fillimisht e kthen atë në vend në faqen <code>{{slug}}</code>: përmbajtja, porositë, njerëzit, shtojcat dhe tema e tij mbeten siç janë, dhe mbetet i hapur saktësisht si tani. Faqja e re shtohet pranë tij. Konzola mbetet në adresën e saj dhe merr një ndërrues faqesh. API rinis një herë.",
     "hosts": "Hostet",
     "kind": "Lloji",
     "defaultConsole2": "konsola e parazgjedhur",

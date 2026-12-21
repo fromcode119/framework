@@ -1,5 +1,6 @@
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
 import { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
+import { ITenantUniqueCollision } from '@database/interfaces/tenant-unique-collision.interface';
 
 /**
  * Tenant isolation, as a capability of the driver that implements it.
@@ -126,6 +127,13 @@ export interface ITenantIsolation {
 
   /** Assigns those rows to `tenantId`. Never invents one — the caller names the tenant. */
   assignUnassigned(table: string, tenantId: string): Promise<number>;
+
+  /**
+   * Unowned rows that {@link assignUnassigned} could not give one owner, because a per-site UNIQUE rule
+   * would then refuse them. Asked before assigning, so the operator is told which rows, not a raw
+   * constraint error half a minute in. At most `limit` groups per rule.
+   */
+  unassignedCollisions(table: string, limit?: number): Promise<ITenantUniqueCollision[]>;
 
   /**
    * Runs `write` while the owner may move rows of `table` from one site to another, for giving a site a

@@ -42,6 +42,7 @@ export class TenantAdoptionService {
     if ((await this.registry.count()) > 0) {
       throw new Error('Adoption is only for a deployment with NO tenants. This one already has tenants; import a site instead.');
     }
+    await this.refuseCollisions();
     const tenant = await this.registry.create(identity);
     const stamped: Record<string, number> = {};
     try {
@@ -67,6 +68,29 @@ export class TenantAdoptionService {
     const unassigned = await this.unassigned();
     this.logger.warn(`Deployment adopted as tenant "${tenant.slug}" (${tenant.id}); ${members} members. Tenancy takes effect when the api next starts.`);
     return { tenant, stamped, members, unassigned, restartRequired: true };
+  }
+
+  /**
+   * Refuses, naming the rows, when stamping would break a per-site UNIQUE rule. With no sites those
+   * rules are not enforced (every owner is NULL, and NULLs never match), so a single-site deployment can
+   * hold two products with one SKU; giving both one owner fails at that table after every table before
+   * it was stamped, and the operator saw a raw constraint error half a minute later. Asked first, the
+   * answer is the list of rows to fix, and nothing has been changed.
+   */
+  private async refuseCollisions(): Promise<void> {
+    const lines: string[] = [];
+    for (const table of this.tables) {
+      if (!table.hasTenantColumn) continue;
+      if (table.name === SystemConstants.TABLE.META || table.name === SystemConstants.TABLE.PLUGIN_SETTINGS) continue;
+      for (const found of await this.db.tenantIsolation.unassignedCollisions(table.name)) {
+        const value = found.columns.map((column, at) => `${column} = "${found.values[at] ?? ''}"`).join(', ');
+        lines.push(`${table.name}: ${value}${found.ids.length ? ` (id ${found.ids.join(', ')})` : ''}`);
+      }
+    }
+    if (!lines.length) return;
+    const error = new Error(`These rows share a value that must be unique within a site, so the deployment cannot become a site yet. Change or remove one row of each pair, then try again. Nothing was changed.\n${lines.join('\n')}`);
+    (error as Error & { statusCode?: number }).statusCode = 409;
+    throw error;
   }
 
   /** Settings tables are copied (platform rows stay); everything else is stamped. */

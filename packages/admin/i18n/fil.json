@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "I-restart ang API upang i-on ang tenancy",
     "thisDeploymentIsNotMulti": "Hindi pa multi-tenant ang deployment na ito",
     "adoptAsTheFirstSite": "I-adopt bilang unang site",
+    "currentBecomesFirstTitle": "Ang tindahang ito ang magiging unang site",
+    "currentBecomesFirst": "Ang <strong>{{host}}</strong> ang sariling tindahan ng installation na ito. Ang paggawa ng site ay gagawin muna itong site na <code>{{slug}}</code> sa mismong lugar: mananatili ang nilalaman, mga order, mga tao, mga plugin at tema nito, at mananatili itong bukas gaya ngayon. Idaragdag ang bagong site sa tabi nito. Mananatili ang console sa address nito at magkakaroon ng pampalit ng site. Magre-restart ang API nang isang beses.",
     "hosts": "Mga Host",
     "kind": "Uri",
     "defaultConsole2": "default na console",

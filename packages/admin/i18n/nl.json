@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Herstart de API om multi-tenancy in te schakelen",
     "thisDeploymentIsNotMulti": "Deze deployment is nog niet multi-tenant",
     "adoptAsTheFirstSite": "Overnemen als eerste site",
+    "currentBecomesFirstTitle": "Deze winkel wordt de eerste site",
+    "currentBecomesFirst": "<strong>{{host}}</strong> is de eigen winkel van deze installatie. Een site aanmaken maakt er eerst ter plekke site <code>{{slug}}</code> van: inhoud, bestellingen, mensen, plug-ins en thema blijven zoals ze zijn, en hij blijft precies zo open als nu. De nieuwe site komt ernaast. De console blijft op zijn adres en krijgt een siteschakelaar. De API start één keer opnieuw.",
     "hosts": "Hosts",
     "kind": "Soort",
     "defaultConsole2": "standaardconsole",
