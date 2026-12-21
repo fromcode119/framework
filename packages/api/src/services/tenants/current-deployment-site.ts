@@ -37,7 +37,7 @@ export class CurrentDeploymentSite {
     const frontend = ApplicationDomainSettingsUtils.normalizeHostname(await PlatformSettingsService.getSetting(SystemConstants.META_KEY.FRONTEND_URL));
     if (!frontend) return null;
     if (!(await this.holdsRows(tables))) return null;
-    const aliases = ApplicationDomainSettingsUtils.parseDomainAliases(await PlatformSettingsService.getSetting(SystemConstants.META_KEY.DOMAIN_ALIASES))
+    const aliases = ApplicationDomainSettingsUtils.parseDomainAliases(await this.unownedSetting(SystemConstants.META_KEY.DOMAIN_ALIASES))
       .filter((alias) => alias && alias !== frontend);
     const slug = CurrentDeploymentSite.slugOf(frontend);
     return {
@@ -56,6 +56,16 @@ export class CurrentDeploymentSite {
     const labels = host.replace(/^www\./, '').split('.').filter(Boolean);
     const named = labels.length > 1 ? labels.slice(0, -1) : labels;
     return StringUtils.slugify(named.join('-'), 'site');
+  }
+
+  /**
+   * A SITE-scoped setting of a deployment that has no sites yet: its value is the row with no owner,
+   * which becomes the first site's own copy on adoption. The platform reader refuses site keys.
+   */
+  private async unownedSetting(key: string): Promise<string | null> {
+    const rows = await this.db.queryRaw(`SELECT value FROM "${SystemConstants.TABLE.META}" WHERE key = $1 AND tenant_id IS NULL LIMIT 1`, [key]);
+    const value = rows?.[0]?.value;
+    return value === undefined || value === null ? null : String(value);
   }
 
   /** Whether any site table holds a row with no owner — the content a site must take over. Settings do not count. */

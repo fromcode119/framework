@@ -185,30 +185,38 @@ describe('McpTokenLookupService.find', () => {
 });
 
 describe('McpTokenService.bindUnboundTo — a single-site deployment becomes its own first site', () => {
-  it('gives every site-less token the adopted site, so it is not refused as an all-sites token', async () => {
-    const db = buildDb();
-    const { rawKey } = await service(db).issue(1, 'shop bot', [], null, null);
-    // Adoption copies the settings, these rows included, into the new site's partition.
-    const copied = new Map(db.partitions.get('platform')!);
-    db.partitions.set('shop', copied);
+  /** `_system_meta` as rows with an owner column, answering the three statements adoption sends. */
+  const metaTable = (rows: Array<{ key: string; value: string; tenant: string | null }>) => ({
+    rows,
+    queryRaw: vi.fn(async (sql: string, params: any[]) => {
+      if (sql.startsWith('SELECT')) return rows.filter((r) => r.tenant === null && (r.key === params[0] || r.key.startsWith(String(params[1]).replace('%', ''))));
+      if (sql.startsWith('UPDATE')) { rows.filter((r) => r.tenant === null && r.key === params[0]).forEach((r) => { r.value = params[1]; }); return []; }
+      if (sql.startsWith('DELETE')) { for (let i = rows.length - 1; i >= 0; i--) if (rows[i].tenant === params[0] && params[1].includes(rows[i].key)) rows.splice(i, 1); return []; }
+      return [];
+    }),
+  });
+  const token = (hash: string, tenantId: string | null) => JSON.stringify({ userId: 1, tokenId: hash, tenantId });
 
-    expect(await service(db).bindUnboundTo('shop')).toBe(1);
+  it('gives every site-less token the adopted site, drops only the site copies, keeps the platform rows', async () => {
+    const meta = metaTable([
+      { key: McpTokenStore.keyFor('a'), value: token('a', null), tenant: null },
+      { key: McpTokenStore.INDEX_KEY, value: JSON.stringify([{ tokenId: 'a', keyHash: 'a', tenantId: null }]), tenant: null },
+      // Adoption copied the settings, these rows included, into the new site's partition.
+      { key: McpTokenStore.keyFor('a'), value: token('a', null), tenant: 'shop' },
+      { key: McpTokenStore.INDEX_KEY, value: '[]', tenant: 'shop' },
+    ]);
 
-    const row = db.partitions.get('platform')!.get(McpTokenStore.keyFor(hashOf(rawKey)));
-    expect(JSON.parse(row.value).tenantId).toBe('shop');
-    const index = JSON.parse(db.partitions.get('platform')!.get(McpTokenStore.INDEX_KEY).value);
-    expect(index[0].tenantId).toBe('shop');
-    // The copies are gone, so the site does not list each token twice.
-    expect(db.partitions.get('shop')!.size).toBe(0);
+    expect(await service(meta).bindUnboundTo('shop')).toBe(1);
+
+    expect(meta.rows.every((row) => row.tenant === null)).toBe(true);
+    expect(meta.rows).toHaveLength(2);
+    expect(JSON.parse(meta.rows[0].value).tenantId).toBe('shop');
+    expect(JSON.parse(meta.rows[1].value)[0].tenantId).toBe('shop');
   });
 
   it('leaves a token that already names a site alone', async () => {
-    const db = buildDb();
-    await service(db).issue(1, 'other', [], null, 'elsewhere');
-
-    expect(await service(db).bindUnboundTo('shop')).toBe(0);
-
-    const index = JSON.parse(db.partitions.get('platform')!.get(McpTokenStore.INDEX_KEY).value);
-    expect(index[0].tenantId).toBe('elsewhere');
+    const meta = metaTable([{ key: McpTokenStore.keyFor('b'), value: token('b', 'elsewhere'), tenant: null }]);
+    expect(await service(meta).bindUnboundTo('shop')).toBe(0);
+    expect(JSON.parse(meta.rows[0].value).tenantId).toBe('elsewhere');
   });
 });

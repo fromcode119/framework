@@ -71,17 +71,24 @@ export class McpTokenStore {
     return this.db.withTenant(tenantId, () => this.db.findOne(SystemConstants.TABLE.META, { key: McpTokenStore.keyFor(hash) }));
   }
 
-  /** Deletes `tenantId`'s copy of a token row and its list: what adopting a deployment copied from the platform partition. */
-  async deleteTenantCopies(tenantId: string, hashes: string[]): Promise<void> {
-    await this.db.withTenant(tenantId, async () => {
-      for (const hash of hashes) await this.db.delete(SystemConstants.TABLE.META, { key: McpTokenStore.keyFor(hash) });
-      await this.db.delete(SystemConstants.TABLE.META, { key: McpTokenStore.INDEX_KEY });
-    });
+  // ---- adopting a deployment: no site is bound and none is enforced yet, so the partitions are named in SQL ----
+
+  /** The platform rows of the tokens and of their list, `tenant_id IS NULL` stated rather than left to a binding. */
+  async readUnownedRows(): Promise<Array<{ key: string; value: string }>> {
+    const rows = await this.db.queryRaw(
+      `SELECT key, value FROM "${SystemConstants.TABLE.META}" WHERE tenant_id IS NULL AND (key = $1 OR key LIKE $2)`,
+      [McpTokenStore.INDEX_KEY, `${McpTokenStore.TOKEN_PREFIX}%`],
+    );
+    return (rows ?? []).map((row: any) => ({ key: String(row.key), value: String(row.value ?? '') }));
   }
 
-  /** Rewrites a platform token row in place. */
-  replacePlatformRow(hash: string, value: Record<string, unknown>): Promise<unknown> {
-    return this.db.withPlatformAdmin(() => this.db.update(SystemConstants.TABLE.META, { key: McpTokenStore.keyFor(hash) }, { value: JSON.stringify(value) }));
+  writeUnownedRow(key: string, value: string): Promise<unknown> {
+    return this.db.queryRaw(`UPDATE "${SystemConstants.TABLE.META}" SET value = $2 WHERE tenant_id IS NULL AND key = $1`, [key, value]);
+  }
+
+  /** Deletes `tenantId`'s copies of `keys` — and only those: the platform rows are named out. */
+  deleteSiteCopies(tenantId: string, keys: string[]): Promise<unknown> {
+    return this.db.queryRaw(`DELETE FROM "${SystemConstants.TABLE.META}" WHERE tenant_id = $1 AND key = ANY($2)`, [tenantId, keys]);
   }
 
   // ---- a list row in the partition that holds a token (recording when the token was last used) ----

@@ -7,7 +7,7 @@ import { CurrentDeploymentSite } from '@api/services/tenants/current-deployment-
 const settings = (values: Record<string, string | null>) =>
   vi.spyOn(PlatformSettingsService, 'getSetting').mockImplementation(async (key: string) => values[key] ?? null);
 const table = (name: string) => ({ name, hasTenantColumn: true } as any);
-const db = (unassigned: Record<string, number>) => ({ tenantIsolation: { countUnassigned: vi.fn(async (name: string) => unassigned[name] ?? 0) } } as any);
+const db = (unassigned: Record<string, number>, aliases: string | null = null) => ({ queryRaw: vi.fn(async () => (aliases === null ? [] : [{ value: aliases }])), tenantIsolation: { countUnassigned: vi.fn(async (name: string) => unassigned[name] ?? 0) } } as any);
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -15,11 +15,10 @@ describe('CurrentDeploymentSite', () => {
   it('takes the storefront host, keeps the aliases, stays open and keeps sending', async () => {
     settings({
       [SystemConstants.META_KEY.FRONTEND_URL]: 'https://shop.example.com',
-      [SystemConstants.META_KEY.DOMAIN_ALIASES]: '["shop.example.com","www.shop.example.com"]',
       [SystemConstants.META_KEY.SITE_ENVIRONMENT]: 'production',
       [SystemConstants.META_KEY.SITE_SEARCH_INDEXING]: 'true',
     });
-    const identity = await new CurrentDeploymentSite(db({ products: 3 })).identity([table('products')]);
+    const identity = await new CurrentDeploymentSite(db({ products: 3 }, '["shop.example.com","www.shop.example.com"]')).identity([table('products')]);
     expect(identity).toMatchObject({
       slug: 'shop-example', primaryHost: 'shop.example.com', hostAliases: ['www.shop.example.com'],
       visibility: 'public', environment: 'production', consolePath: '', kind: 'site',

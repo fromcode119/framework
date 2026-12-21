@@ -76,19 +76,24 @@ export class McpTokenService {
    * settings are copied there) are dropped, or each token would be listed twice. Returns how many.
    */
   async bindUnboundTo(tenantId: string): Promise<number> {
-    const index = await this.store.readPlatformIndex();
-    const unbound = index.filter((entry) => !McpTokenService.tenantOf(entry) && CoercionUtils.toString(entry?.keyHash));
-    for (const entry of unbound) {
-      const hash = String(entry.keyHash);
-      const row = await this.store.readPlatformRow(hash);
+    const rows = await this.store.readUnownedRows();
+    const index = rows.find((row) => row.key === McpTokenStore.INDEX_KEY);
+    let bound = 0;
+    for (const row of rows) {
+      if (row.key === McpTokenStore.INDEX_KEY) continue;
       let payload: Record<string, unknown> | null = null;
-      try { payload = row?.value ? JSON.parse(String(row.value)) : null; } catch { payload = null; }
-      if (payload) await this.store.replacePlatformRow(hash, { ...payload, tenantId });
+      try { payload = JSON.parse(row.value); } catch { payload = null; }
+      if (!payload || McpTokenService.tenantOf(payload)) continue;
+      await this.store.writeUnownedRow(row.key, JSON.stringify({ ...payload, tenantId }));
+      bound += 1;
     }
-    if (!unbound.length) return 0;
-    await this.store.writePlatformIndex(index.map((entry) => (unbound.includes(entry) ? { ...entry, tenantId } : entry)));
-    await this.store.deleteTenantCopies(tenantId, index.map((entry) => String(entry?.keyHash || '')).filter(Boolean));
-    return unbound.length;
+    if (index) {
+      let entries: any[] = [];
+      try { const parsed = JSON.parse(index.value); entries = Array.isArray(parsed) ? parsed : []; } catch { entries = []; }
+      await this.store.writeUnownedRow(index.key, JSON.stringify(entries.map((entry) => (McpTokenService.tenantOf(entry) ? entry : { ...entry, tenantId }))));
+    }
+    if (rows.length) await this.store.deleteSiteCopies(tenantId, rows.map((row) => row.key));
+    return bound;
   }
 
   /** The tokens `view` may see: platform-partition tokens it is allowed to, plus its site's legacy tokens. */
