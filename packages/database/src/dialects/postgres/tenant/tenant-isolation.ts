@@ -6,6 +6,7 @@ import { TenantColumn } from '@database/tenant/tenant-column';
 import { IScopedUniqueRules } from '@database/interfaces/scoped-unique-rules.interface';
 import { ITenantBlindUniqueRule } from '@database/interfaces/tenant-blind-unique-rule.interface';
 import { ITenantIsolation } from '@database/interfaces/tenant-isolation.interface';
+import { ITenantUniqueCollision } from '@database/interfaces/tenant-unique-collision.interface';
 import { TenantPolicySpec } from '@database/tenant/policies/tenant-policy-spec';
 import { ISqlRunner } from '@database/interfaces/sql-runner.interface';
 import { PostgresTenantPolicyRenderer } from '@database/dialects/postgres/tenant/postgres-tenant-policy-renderer';
@@ -181,6 +182,23 @@ export class PostgresTenantIsolation implements ITenantIsolation {
     const unassigned = await this.countUnassigned(table);
     await this.run(TenantIsolationSql.backfillStatement(table), [tenantId]);
     return unassigned;
+  }
+
+  async unassignedCollisions(table: string, limit = 5): Promise<ITenantUniqueCollision[]> {
+    const keys = PostgresTenantIsolation.rulesOf(await this.run(TenantIsolationSql.tenantScopedUniqueKeysStatement(), [table, TenantColumn.NAME]));
+    const found: ITenantUniqueCollision[] = [];
+    for (const key of keys) {
+      const groups = await this.run(TenantIsolationSql.unassignedCollisionsStatement(table, key.columns, key.predicate, limit));
+      for (const group of groups ?? []) {
+        found.push({
+          key: key.name,
+          columns: key.columns,
+          values: PostgresTenantIsolation.columnList(group?.values),
+          ids: PostgresTenantIsolation.columnList(group?.ids).filter((id) => id && id !== 'NULL'),
+        });
+      }
+    }
+    return found;
   }
 
   /**

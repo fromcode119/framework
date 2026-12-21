@@ -50,15 +50,19 @@ export class TenantSummary {
    * is an outcome of that one request, not a property the site keeps — a later read has nothing to say.
    */
   private creation: { themeSeeded: boolean; themeSeedReason: string | null; warnings: string[] } | null = null;
+  private adopted: { slug: string; primaryHost: string } | null = null;
 
-  withCreation(outcome: { themeSeeded: boolean; themeSeedReason: string | null; warnings: string[] }): this {
+  /** `adopted`: the site this deployment itself became in the same request, when it was a single site. */
+  withCreation(outcome: { themeSeeded: boolean; themeSeedReason: string | null; warnings: string[] }, adopted: { slug: string; primaryHost: string } | null = null): this {
     this.creation = outcome;
+    this.adopted = adopted;
     return this;
   }
 
   toJSON(): Record<string, unknown> {
     return {
       ...(this.creation ? { themeSeeded: this.creation.themeSeeded, themeSeedReason: this.creation.themeSeedReason, warnings: this.creation.warnings } : {}),
+      ...(this.adopted ? { adopted: { ...this.adopted } } : {}),
       ...TenantSummary.tenantJson(this.tenant),
       memberCount: this.memberCount,
       pageCount: this.pageCount,

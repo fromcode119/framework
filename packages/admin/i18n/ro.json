@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Reporniți API-ul pentru a activa multi-tenancy",
     "thisDeploymentIsNotMulti": "Această implementare nu este încă multi-tenant",
     "adoptAsTheFirstSite": "Adoptă ca prim site",
+    "currentBecomesFirstTitle": "Acest magazin devine primul site",
+    "currentBecomesFirst": "<strong>{{host}}</strong> este magazinul propriu al acestei instalări. Crearea unui site îl transformă mai întâi, pe loc, în site-ul <code>{{slug}}</code>: conținutul, comenzile, persoanele, pluginurile și tema lui rămân la fel, iar el rămâne deschis exact ca acum. Noul site se adaugă alături. Consola rămâne la adresa ei și primește un comutator de site-uri. API-ul repornește o dată.",
     "hosts": "Gazde",
     "kind": "Tip",
     "defaultConsole2": "consolă implicită",

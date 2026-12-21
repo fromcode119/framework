@@ -226,6 +226,37 @@ export class TenantIsolationSql {
     return `UPDATE "${name}" SET "${TenantColumn.NAME}" = $1 WHERE "${TenantColumn.NAME}" IS NULL`;
   }
 
+  /**
+   * UNIQUE constraints and indexes on `table` ($1) that include the tenant column ($2): the per-site
+   * rules. Expression indexes are left out — their columns cannot be grouped by name.
+   */
+  static tenantScopedUniqueKeysStatement(): string {
+    return 'SELECT COALESCE(c.conname, i.relname) AS "name", '
+      + '(SELECT array_agg(a.attname ORDER BY k.ord) FROM unnest(x.indkey::int2[]) WITH ORDINALITY k(attnum, ord) '
+      + ' JOIN pg_attribute a ON a.attrelid = x.indrelid AND a.attnum = k.attnum WHERE a.attname <> $2) AS "columns", '
+      + 'pg_get_expr(x.indpred, x.indrelid) AS "predicate" '
+      + 'FROM pg_index x JOIN pg_class i ON i.oid = x.indexrelid '
+      + 'LEFT JOIN pg_constraint c ON c.conindid = x.indexrelid AND c.contype = \'u\' '
+      + 'WHERE x.indrelid = quote_ident($1)::regclass AND x.indisunique AND NOT x.indisprimary AND x.indexprs IS NULL '
+      + 'AND EXISTS (SELECT 1 FROM unnest(x.indkey::int2[]) k JOIN pg_attribute a ON a.attrelid = x.indrelid AND a.attnum = k WHERE a.attname = $2)';
+  }
+
+  /**
+   * Groups of UNOWNED rows that share every column of one per-site rule. A row with a NULL in any of
+   * them is left out: NULLs stay distinct once the row has an owner too, so it collides with nothing.
+   * A partial index keeps its predicate (the catalog's own rendering, never caller text).
+   */
+  static unassignedCollisionsStatement(table: string, columns: string[], predicate: string | undefined, limit: number): string {
+    const name = SqlIdentifier.assert(table, 'TenantIsolationSql');
+    const cols = columns.map((column) => `"${SqlIdentifier.assert(column, 'TenantIsolationSql')}"`);
+    const where = [`t."${TenantColumn.NAME}" IS NULL`, ...cols.map((col) => `t.${col} IS NOT NULL`), ...(predicate ? [`(${predicate})`] : [])];
+    const rows = Math.max(1, Math.floor(limit));
+    return `SELECT ARRAY[${cols.map((col) => `t.${col}::text`).join(', ')}] AS "values", `
+      + `array_agg(to_jsonb(t) ->> 'id') AS "ids" `
+      + `FROM "${name}" t WHERE ${where.join(' AND ')} `
+      + `GROUP BY ${cols.map((col) => `t.${col}`).join(', ')} HAVING count(*) > 1 LIMIT ${rows}`;
+  }
+
   /** Counts rows that predate tenancy and are therefore invisible to every tenant. */
   static unassignedCountStatement(table: string): string {
     const name = SqlIdentifier.assert(table, 'TenantIsolationSql');

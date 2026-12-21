@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Restart API untuk mengaktifkan multi-tenant",
     "thisDeploymentIsNotMulti": "Deployment ini belum multi-tenant",
     "adoptAsTheFirstSite": "Adopsi sebagai situs pertama",
+    "currentBecomesFirstTitle": "Toko ini menjadi situs pertama",
+    "currentBecomesFirst": "<strong>{{host}}</strong> adalah toko milik instalasi ini. Membuat situs terlebih dahulu mengubahnya di tempat menjadi situs <code>{{slug}}</code>: konten, pesanan, orang, plugin, dan temanya tetap seperti semula, dan tetap terbuka persis seperti sekarang. Situs baru ditambahkan di sebelahnya. Konsol tetap di alamatnya dan mendapat pengalih situs. API dimulai ulang satu kali.",
     "hosts": "Host",
     "kind": "Jenis",
     "defaultConsole2": "konsol default",

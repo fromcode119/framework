@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Starten Sie die API neu, um die Mandantenfähigkeit zu aktivieren",
     "thisDeploymentIsNotMulti": "Dieses Deployment ist noch nicht mandantenfähig",
     "adoptAsTheFirstSite": "Als erste Website übernehmen",
+    "currentBecomesFirstTitle": "Dieser Shop wird die erste Website",
+    "currentBecomesFirst": "<strong>{{host}}</strong> ist der eigene Shop dieser Installation. Beim Anlegen einer Website wird er zuerst an Ort und Stelle zur Website <code>{{slug}}</code>: Inhalte, Bestellungen, Personen, Plugins und Theme bleiben, wie sie sind, und er bleibt genau so geöffnet wie jetzt. Die neue Website kommt daneben hinzu. Die Konsole bleibt unter ihrer Adresse und erhält einen Website-Umschalter. Die API startet einmal neu.",
     "hosts": "Hosts",
     "kind": "Art",
     "defaultConsole2": "Standardkonsole",

@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Restartējiet API, lai ieslēgtu vairāku nomnieku režīmu",
     "thisDeploymentIsNotMulti": "Šī izvietošana vēl nav vairāku nomnieku režīmā",
     "adoptAsTheFirstSite": "Pārņemt kā pirmo vietni",
+    "currentBecomesFirstTitle": "Šis veikals kļūst par pirmo vietni",
+    "currentBecomesFirst": "<strong>{{host}}</strong> ir šīs instalācijas pašas veikals. Izveidojot vietni, tas vispirms uz vietas kļūst par vietni <code>{{slug}}</code>: tā saturs, pasūtījumi, cilvēki, spraudņi un motīvs paliek nemainīgi, un tas paliek atvērts tieši tāpat kā tagad. Jaunā vietne tiek pievienota blakus. Konsole paliek savā adresē un iegūst vietņu pārslēdzēju. API tiek restartēts vienreiz.",
     "hosts": "Resursdatori",
     "kind": "Veids",
     "defaultConsole2": "noklusējuma konsole",

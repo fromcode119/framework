@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Restart the API to turn tenancy on",
     "thisDeploymentIsNotMulti": "This deployment is not multi-tenant yet",
     "adoptAsTheFirstSite": "Adopt as the first site",
+    "currentBecomesFirstTitle": "This storefront becomes the first site",
+    "currentBecomesFirst": "<strong>{{host}}</strong> is this installation's own storefront. Creating a site first turns it into site <code>{{slug}}</code> in place: its content, orders, people, plugins and theme stay as they are, and it stays open exactly as now. The new site is added beside it. The console stays at its address and gets a site switcher. The API restarts once.",
     "hosts": "Hosts",
     "kind": "Kind",
     "defaultConsole2": "default console",

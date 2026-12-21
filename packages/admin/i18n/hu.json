@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "A többbérlős mód bekapcsolásához indítsa újra az API-t",
     "thisDeploymentIsNotMulti": "Ez a telepítés még nem többbérlős",
     "adoptAsTheFirstSite": "Átvétel első webhelyként",
+    "currentBecomesFirstTitle": "Ez az áruház lesz az első webhely",
+    "currentBecomesFirst": "A(z) <strong>{{host}}</strong> ennek a telepítésnek a saját áruháza. Webhely létrehozásakor előbb helyben a(z) <code>{{slug}}</code> webhellyé válik: tartalma, rendelései, emberei, bővítményei és témája változatlan marad, és pontosan úgy marad nyitva, mint most. Az új webhely mellé kerül. A konzol a címén marad, és webhelyváltót kap. Az API egyszer újraindul.",
     "hosts": "Hosztok",
     "kind": "Típus",
     "defaultConsole2": "alapértelmezett konzol",

@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "테넌시를 켜려면 API를 다시 시작하세요",
     "thisDeploymentIsNotMulti": "이 배포는 아직 멀티 테넌트가 아닙니다",
     "adoptAsTheFirstSite": "첫 번째 사이트로 채택",
+    "currentBecomesFirstTitle": "이 스토어가 첫 번째 사이트가 됩니다",
+    "currentBecomesFirst": "<strong>{{host}}</strong>는 이 설치의 자체 스토어입니다. 사이트를 만들면 먼저 이 스토어가 그 자리에서 사이트 <code>{{slug}}</code>가 됩니다. 콘텐츠, 주문, 사람, 플러그인, 테마는 그대로 유지되며 지금과 똑같이 공개된 상태로 남습니다. 새 사이트는 그 옆에 추가됩니다. 콘솔은 현재 주소에 그대로 있고 사이트 전환기가 생깁니다. API는 한 번 다시 시작됩니다.",
     "hosts": "호스트",
     "kind": "유형",
     "defaultConsole2": "기본 콘솔",

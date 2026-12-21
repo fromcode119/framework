@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Reinicie a API para ativar o multilocatário",
     "thisDeploymentIsNotMulti": "Esta implantação ainda não é multilocatário",
     "adoptAsTheFirstSite": "Adotar como primeiro site",
+    "currentBecomesFirstTitle": "Esta loja passa a ser o primeiro site",
+    "currentBecomesFirst": "<strong>{{host}}</strong> é a loja própria desta instalação. Criar um site primeiro transforma-a, no mesmo lugar, no site <code>{{slug}}</code>: o conteúdo, as encomendas, as pessoas, os plugins e o tema ficam como estão, e ela continua aberta exatamente como agora. O novo site é adicionado ao lado. A consola mantém o seu endereço e recebe um seletor de sites. A API reinicia uma vez.",
     "hosts": "Hosts",
     "kind": "Tipo",
     "defaultConsole2": "console padrão",

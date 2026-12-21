@@ -13,13 +13,16 @@ export class SitesClient {
   private static readonly CHUNK_SIZE_BYTES = 4 * 1024 * 1024;
 
   /** `sitesSupported`: whether this database keeps sites apart — false on a single-site install. */
-  static async list(): Promise<{ multiTenant: boolean; sitesSupported: boolean; sites: SiteRecord[]; inventory: SiteInventory }> {
+  /** `currentSite`: the site this installation itself becomes when the next site is created, or null. */
+  static async list(): Promise<{ multiTenant: boolean; sitesSupported: boolean; sites: SiteRecord[]; inventory: SiteInventory; currentSite: { slug: string; primaryHost: string } | null }> {
     const response = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.TENANTS, { noDedupe: true });
+    const current = response?.currentSite;
     return {
       multiTenant: response?.multiTenant === true,
       sitesSupported: response?.sitesSupported === true,
       sites: SiteRecord.fromList(response?.tenants),
       inventory: SiteInventory.from(response?.installed),
+      currentSite: current?.slug ? { slug: CoercionUtils.toString(current.slug), primaryHost: CoercionUtils.toString(current.primaryHost) } : null,
     };
   }
 

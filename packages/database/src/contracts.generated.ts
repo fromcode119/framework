@@ -46,5 +46,6 @@ export * from '@database/interfaces/table-name-resolver.interface';
 export * from '@database/interfaces/table-read-parts.interface';
 export * from '@database/interfaces/tenant-blind-unique-rule.interface';
 export * from '@database/interfaces/tenant-isolation.interface';
+export * from '@database/interfaces/tenant-unique-collision.interface';
 export * from '@database/interfaces/tenant-policy-renderer.interface';
 export * from '@database/interfaces/tenant-scope-lease.interface';

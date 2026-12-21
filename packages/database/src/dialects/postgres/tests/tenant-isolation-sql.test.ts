@@ -140,4 +140,16 @@ describe('TenantIsolationSql — taking a tenant-less deployment back out of iso
     expect(() => TenantIsolationSql.scopeUniqueConstraintStatement('pages', 'x"; DROP TABLE pages; --', ['slug'])).toThrow();
     expect(() => TenantIsolationSql.scopeUniqueIndexStatements('pages', 'idx', ['slug"; --'])).toThrow();
   });
+
+  it('finds unowned rows that would collide once they share one owner, skipping NULLs and keeping a partial predicate', () => {
+    const sql = TenantIsolationSql.unassignedCollisionsStatement('fcp_products', ['sku'], "(status <> 'draft'::text)", 5);
+    expect(sql).toContain('t."tenant_id" IS NULL');
+    expect(sql).toContain('t."sku" IS NOT NULL');
+    expect(sql).toContain("((status <> 'draft'::text))");
+    expect(sql).toContain('GROUP BY t."sku" HAVING count(*) > 1 LIMIT 5');
+  });
+
+  it('refuses a column name that is not an identifier', () => {
+    expect(() => TenantIsolationSql.unassignedCollisionsStatement('pages', ['slug"; drop'], undefined, 5)).toThrow();
+  });
 });

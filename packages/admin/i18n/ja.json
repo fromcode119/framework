@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "API を再起動してマルチテナンシーを有効にしてください",
     "thisDeploymentIsNotMulti": "このデプロイメントはまだマルチテナントではありません",
     "adoptAsTheFirstSite": "最初のサイトとして取り込む",
+    "currentBecomesFirstTitle": "このストアが最初のサイトになります",
+    "currentBecomesFirst": "<strong>{{host}}</strong> はこのインストール自身のストアです。サイトを作成すると、まずこのストアがその場でサイト <code>{{slug}}</code> になります。コンテンツ、注文、ユーザー、プラグイン、テーマはそのまま残り、今とまったく同じように公開されたままです。新しいサイトはその隣に追加されます。コンソールは今のアドレスのままで、サイト切り替えが付きます。API は一度再起動します。",
     "hosts": "ホスト",
     "kind": "種類",
     "defaultConsole2": "デフォルトのコンソール",

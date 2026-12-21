@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Reinicie la API para activar el modo multiinquilino",
     "thisDeploymentIsNotMulti": "Esta implementación aún no es multiinquilino",
     "adoptAsTheFirstSite": "Adoptar como primer sitio",
+    "currentBecomesFirstTitle": "Esta tienda se convierte en el primer sitio",
+    "currentBecomesFirst": "<strong>{{host}}</strong> es la tienda propia de esta instalación. Crear un sitio primero la convierte en el sitio <code>{{slug}}</code> en su lugar: su contenido, pedidos, personas, plugins y tema siguen igual, y sigue abierta exactamente como ahora. El nuevo sitio se añade a su lado. La consola sigue en su dirección y recibe un selector de sitios. La API se reinicia una vez.",
     "hosts": "Hosts",
     "kind": "Tipo",
     "defaultConsole2": "consola predeterminada",

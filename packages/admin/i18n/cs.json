@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Pro zapnutí víceklientského režimu restartujte API",
     "thisDeploymentIsNotMulti": "Toto nasazení zatím není víceklientské",
     "adoptAsTheFirstSite": "Převzít jako první web",
+    "currentBecomesFirstTitle": "Tento obchod se stane prvním webem",
+    "currentBecomesFirst": "<strong>{{host}}</strong> je vlastní obchod této instalace. Vytvoření webu z něj nejprve na místě udělá web <code>{{slug}}</code>: jeho obsah, objednávky, lidé, pluginy a šablona zůstanou, jak jsou, a zůstane otevřený přesně jako teď. Nový web se přidá vedle něj. Konzole zůstane na své adrese a dostane přepínač webů. API se jednou restartuje.",
     "hosts": "Hostitelé",
     "kind": "Typ",
     "defaultConsole2": "výchozí konzole",

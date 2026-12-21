@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Ota monivuokraus käyttöön käynnistämällä API uudelleen",
     "thisDeploymentIsNotMulti": "Tämä käyttöönotto ei ole vielä monivuokrainen",
     "adoptAsTheFirstSite": "Ota ensimmäiseksi sivustoksi",
+    "currentBecomesFirstTitle": "Tästä kaupasta tulee ensimmäinen sivusto",
+    "currentBecomesFirst": "<strong>{{host}}</strong> on tämän asennuksen oma kauppa. Sivuston luominen tekee siitä ensin paikallaan sivuston <code>{{slug}}</code>: sen sisältö, tilaukset, ihmiset, lisäosat ja teema pysyvät ennallaan, ja se pysyy avoinna täsmälleen kuten nyt. Uusi sivusto lisätään sen rinnalle. Konsoli pysyy osoitteessaan ja saa sivustovalitsimen. API käynnistyy uudelleen kerran.",
     "hosts": "Isännät",
     "kind": "Tyyppi",
     "defaultConsole2": "oletuskonsoli",

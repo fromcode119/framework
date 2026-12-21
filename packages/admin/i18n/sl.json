@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Za vklop večnajemniškega načina znova zaženite API",
     "thisDeploymentIsNotMulti": "Ta namestitev še ni večnajemniška",
     "adoptAsTheFirstSite": "Prevzemi kot prvo spletno mesto",
+    "currentBecomesFirstTitle": "Ta trgovina postane prvo spletno mesto",
+    "currentBecomesFirst": "<strong>{{host}}</strong> je lastna trgovina te namestitve. Ustvarjanje spletnega mesta jo najprej na mestu spremeni v spletno mesto <code>{{slug}}</code>: njena vsebina, naročila, ljudje, vtičniki in tema ostanejo, kot so, in ostane odprta natanko kot zdaj. Novo spletno mesto se doda poleg nje. Konzola ostane na svojem naslovu in dobi preklopnik spletnih mest. API se enkrat znova zažene.",
     "hosts": "Gostitelji",
     "kind": "Vrsta",
     "defaultConsole2": "privzeta konzola",

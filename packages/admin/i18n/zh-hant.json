@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "請重新啟動 API 以開啟多租戶功能",
     "thisDeploymentIsNotMulti": "此部署尚未啟用多租戶",
     "adoptAsTheFirstSite": "接管為第一個網站",
+    "currentBecomesFirstTitle": "此商店將成為第一個網站",
+    "currentBecomesFirst": "<strong>{{host}}</strong> 是此安裝自身的商店。建立網站時，會先就地將其變為網站 <code>{{slug}}</code>：其內容、訂單、人員、外掛和主題保持不變，並且維持與現在完全相同的開放狀態。新網站加在它旁邊。控制台保留在原位址，並增加網站切換器。API 會重新啟動一次。",
     "hosts": "主機",
     "kind": "類型",
     "defaultConsole2": "預設主控台",

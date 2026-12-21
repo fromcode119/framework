@@ -122,11 +122,17 @@ export class TenantRouteMap {
           continue;
         }
         const target = TenantRouteMap.targetFor(role);
-        // A storefront host may also carry the tenant's console on a path the operator chose.
-        const consolePath = target === GatewayTarget.FRONTEND ? tenant.consolePath : '';
+        // A storefront host may also carry the tenant's console on a path the operator chose. A site
+        // that took over the PLATFORM's storefront host (a single-site deployment that became its own
+        // first site) keeps the platform console on the path it had: that route replaces the platform's
+        // own route for the host, and without this the console vanished behind the storefront — the
+        // console that lists the other sites. It opens as the platform console, with the site switcher,
+        // because the site itself names no console path (`WorkspaceHostService` pins only those).
+        const platformConsole = host === adminHost ? consolePath : '';
+        const siteConsolePath = target === GatewayTarget.FRONTEND ? (tenant.consolePath || platformConsole) : '';
         // An api host may answer one extension at its root, where the operator bound one.
         const rootPlugin = target === GatewayTarget.API ? tenant.rootPluginFor(host) : '';
-        routes.push(new TenantRoute(host, target, tenant.id, consolePath, '', rootPlugin));
+        routes.push(new TenantRoute(host, target, tenant.id, siteConsolePath, '', rootPlugin));
       }
     }
     return new TenantRouteMap(routes, setup);

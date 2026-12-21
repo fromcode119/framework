@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Paleiskite API iš naujo, kad įjungtumėte kelių nuomininkų režimą",
     "thisDeploymentIsNotMulti": "Šis diegimas dar nėra kelių nuomininkų",
     "adoptAsTheFirstSite": "Perimti kaip pirmąją svetainę",
+    "currentBecomesFirstTitle": "Ši parduotuvė tampa pirmąja svetaine",
+    "currentBecomesFirst": "<strong>{{host}}</strong> yra šio diegimo parduotuvė. Sukūrus svetainę, ji pirmiausia vietoje paverčiama svetaine <code>{{slug}}</code>: jos turinys, užsakymai, žmonės, papildiniai ir tema lieka tokie, kokie yra, ir ji lieka atvira lygiai kaip dabar. Nauja svetainė pridedama šalia. Konsolė lieka savo adresu ir gauna svetainių perjungiklį. API paleidžiama iš naujo vieną kartą.",
     "hosts": "Serveriai",
     "kind": "Tipas",
     "defaultConsole2": "numatytoji konsolė",

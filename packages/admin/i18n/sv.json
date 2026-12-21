@@ -4097,6 +4097,8 @@
     "restartTheApiToTurn": "Starta om API:et för att aktivera flera klienter",
     "thisDeploymentIsNotMulti": "Den här driftsättningen stöder inte flera klienter ännu",
     "adoptAsTheFirstSite": "Överta som första webbplats",
+    "currentBecomesFirstTitle": "Den här butiken blir den första webbplatsen",
+    "currentBecomesFirst": "<strong>{{host}}</strong> är den här installationens egen butik. När du skapar en webbplats blir den först, på plats, webbplatsen <code>{{slug}}</code>: innehåll, beställningar, personer, tillägg och tema förblir som de är, och den förblir öppen precis som nu. Den nya webbplatsen läggs till bredvid. Konsolen stannar på sin adress och får en webbplatsväxlare. API:et startas om en gång.",
     "hosts": "Värdar",
     "kind": "Typ",
     "defaultConsole2": "standardkonsol",

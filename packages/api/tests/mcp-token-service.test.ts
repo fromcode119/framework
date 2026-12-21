@@ -183,3 +183,32 @@ describe('McpTokenLookupService.find', () => {
     expect(await lookup.find('')).toBeNull();
   });
 });
+
+describe('McpTokenService.bindUnboundTo — a single-site deployment becomes its own first site', () => {
+  it('gives every site-less token the adopted site, so it is not refused as an all-sites token', async () => {
+    const db = buildDb();
+    const { rawKey } = await service(db).issue(1, 'shop bot', [], null, null);
+    // Adoption copies the settings, these rows included, into the new site's partition.
+    const copied = new Map(db.partitions.get('platform')!);
+    db.partitions.set('shop', copied);
+
+    expect(await service(db).bindUnboundTo('shop')).toBe(1);
+
+    const row = db.partitions.get('platform')!.get(McpTokenStore.keyFor(hashOf(rawKey)));
+    expect(JSON.parse(row.value).tenantId).toBe('shop');
+    const index = JSON.parse(db.partitions.get('platform')!.get(McpTokenStore.INDEX_KEY).value);
+    expect(index[0].tenantId).toBe('shop');
+    // The copies are gone, so the site does not list each token twice.
+    expect(db.partitions.get('shop')!.size).toBe(0);
+  });
+
+  it('leaves a token that already names a site alone', async () => {
+    const db = buildDb();
+    await service(db).issue(1, 'other', [], null, 'elsewhere');
+
+    expect(await service(db).bindUnboundTo('shop')).toBe(0);
+
+    const index = JSON.parse(db.partitions.get('platform')!.get(McpTokenStore.INDEX_KEY).value);
+    expect(index[0].tenantId).toBe('elsewhere');
+  });
+});

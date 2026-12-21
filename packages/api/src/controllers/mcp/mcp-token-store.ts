@@ -71,6 +71,19 @@ export class McpTokenStore {
     return this.db.withTenant(tenantId, () => this.db.findOne(SystemConstants.TABLE.META, { key: McpTokenStore.keyFor(hash) }));
   }
 
+  /** Deletes `tenantId`'s copy of a token row and its list: what adopting a deployment copied from the platform partition. */
+  async deleteTenantCopies(tenantId: string, hashes: string[]): Promise<void> {
+    await this.db.withTenant(tenantId, async () => {
+      for (const hash of hashes) await this.db.delete(SystemConstants.TABLE.META, { key: McpTokenStore.keyFor(hash) });
+      await this.db.delete(SystemConstants.TABLE.META, { key: McpTokenStore.INDEX_KEY });
+    });
+  }
+
+  /** Rewrites a platform token row in place. */
+  replacePlatformRow(hash: string, value: Record<string, unknown>): Promise<unknown> {
+    return this.db.withPlatformAdmin(() => this.db.update(SystemConstants.TABLE.META, { key: McpTokenStore.keyFor(hash) }, { value: JSON.stringify(value) }));
+  }
+
   // ---- a list row in the partition that holds a token (recording when the token was last used) ----
 
   /** The raw stored value of `key` in `tenantId`'s partition, or the platform partition for `null`. */

@@ -68,6 +68,29 @@ export class McpTokenService {
     return this.revoke(String(entry.tokenId), new McpTokenView(null, true));
   }
 
+  /**
+   * A single-site deployment became its own first site: every token it had meant THAT site, because
+   * there was no other. Left without a site they would become all-sites tokens, and every call they
+   * make without naming a site would be refused — the machine clients of the shop stop on the restart.
+   * So each gets the adopted site, and the copies adoption made of them in the site's partition (the
+   * settings are copied there) are dropped, or each token would be listed twice. Returns how many.
+   */
+  async bindUnboundTo(tenantId: string): Promise<number> {
+    const index = await this.store.readPlatformIndex();
+    const unbound = index.filter((entry) => !McpTokenService.tenantOf(entry) && CoercionUtils.toString(entry?.keyHash));
+    for (const entry of unbound) {
+      const hash = String(entry.keyHash);
+      const row = await this.store.readPlatformRow(hash);
+      let payload: Record<string, unknown> | null = null;
+      try { payload = row?.value ? JSON.parse(String(row.value)) : null; } catch { payload = null; }
+      if (payload) await this.store.replacePlatformRow(hash, { ...payload, tenantId });
+    }
+    if (!unbound.length) return 0;
+    await this.store.writePlatformIndex(index.map((entry) => (unbound.includes(entry) ? { ...entry, tenantId } : entry)));
+    await this.store.deleteTenantCopies(tenantId, index.map((entry) => String(entry?.keyHash || '')).filter(Boolean));
+    return unbound.length;
+  }
+
   /** The tokens `view` may see: platform-partition tokens it is allowed to, plus its site's legacy tokens. */
   async list(view: McpTokenView): Promise<IMcpTokenSummary[]> {
     const platform = (await this.store.readPlatformIndex())
