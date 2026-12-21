@@ -106,7 +106,11 @@ export class InMemoryDockerEngine implements IDockerEngine {
   async rename(id: string, name: string): Promise<void> { this.containers.get(id)!.name = name; }
   async remove(id: string): Promise<void> { this.containers.delete(id); }
   async listImages(): Promise<string[]> { return [...this.images]; }
-  async removeImage(reference: string): Promise<void> { this.images.delete(reference); }
+  /** Docker refuses to remove an image a container still uses, running or not. */
+  async removeImage(reference: string): Promise<void> {
+    if ([...this.containers.values()].some((container) => container.image === reference)) throw new Error(`conflict: ${reference} is in use`);
+    this.images.delete(reference);
+  }
 
   /** The api answers its health with the version of its image; a Next app answers 200; the db answers `psql`. */
   async exec(id: string, cmd: string[]): Promise<{ code: number; stdout: string }> {

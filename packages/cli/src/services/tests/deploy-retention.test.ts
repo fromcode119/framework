@@ -12,27 +12,15 @@ describe('ImageRetention', () => {
     'traefik:v3.3',
   ];
 
-  it('keeps the live version and the rollback target', () => {
-    const prunable = ImageRetention.prunable(images, ImageRetention.keepSet('v0.2.13', 'v0.2.12'));
-    expect(prunable).toEqual(['ghcr.io/fromcode119/framework-api:v0.2.8']);
+  it('keeps only the live version once it serves, the replaced one included in what goes', () => {
+    const prunable = ImageRetention.prunable(images, 'v0.2.13');
+    expect(prunable).toEqual(['ghcr.io/fromcode119/framework-api:v0.2.12', 'ghcr.io/fromcode119/framework-api:v0.2.8']);
   });
 
   it('never touches images that are not ours', () => {
-    const prunable = ImageRetention.prunable(images, ImageRetention.keepSet('v0.2.13', ''));
+    const prunable = ImageRetention.prunable(images, 'v0.2.13');
     expect(prunable).not.toContain('postgres:15-alpine');
     expect(prunable).not.toContain('traefik:v3.3');
-  });
-
-  /**
-   * Re-deploying the same version must not collapse the keep-set to one entry and delete the only
-   * image a rollback could use.
-   */
-  it('keeps the remembered rollback target when the same version is deployed again', () => {
-    const prunable = ImageRetention.prunable(images, ImageRetention.keepSet('v0.2.13', 'v0.2.13'));
-    expect(prunable).toContain('ghcr.io/fromcode119/framework-api:v0.2.12');
-
-    const remembered = ImageRetention.prunable(images, ImageRetention.keepSet('v0.2.13', 'v0.2.12'));
-    expect(remembered).not.toContain('ghcr.io/fromcode119/framework-api:v0.2.12');
   });
 });
 

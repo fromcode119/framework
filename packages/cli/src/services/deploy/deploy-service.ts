@@ -17,7 +17,7 @@ import { RemoteDeploymentLock } from '@cli/services/deploy/remote-deployment-loc
  * The order matters and each step exists because its absence cost something: pull BEFORE `.env` is
  * touched (an unpublished version must change nothing), require the api to report the version just
  * deployed (a crash-looping image leaves the old container answering), roll back when it does not,
- * and prune only after success (the rollback target has to survive).
+ * and prune only after success (until then the replaced version is the rollback target).
  */
 export class DeployService {
   constructor(
@@ -101,7 +101,6 @@ export class DeployService {
     console.log(chalk.green(`${version} is serving.`));
     // The box's own updater moves with it, or it keeps refusing what it was never taught.
     if (await this.stack.refreshUpdater() !== 0) console.error(chalk.yellow('The updater could not be moved to this version; it keeps running its old one.'));
-    await this.versions.rememberReplaced(replaced !== version ? replaced : '');
     await this.prune(version);
     return true;
   }
@@ -151,16 +150,15 @@ export class DeployService {
   }
 
   private async prune(version: string): Promise<void> {
-    const rollback = await this.versions.rollbackTarget();
     const listed = await this.shell.runOrThrow("docker images --format '{{.Repository}}:{{.Tag}}'");
-    const removable = ImageRetention.prunable(listed.split('\n'), ImageRetention.keepSet(version, rollback));
+    const removable = ImageRetention.prunable(listed.split('\n'), version);
 
     if (removable.length === 0) {
       console.log(chalk.gray('Nothing to reclaim.'));
       return;
     }
 
-    console.log(chalk.gray(`Keeping ${version}${rollback ? ` and ${rollback}` : ''}; removing ${removable.length} images.`));
+    console.log(chalk.gray(`Keeping ${version}; removing ${removable.length} images.`));
     // One call: a round trip per image is minutes of ssh handshakes on a box with thirty of them.
     await this.shell.run(`docker rmi ${removable.join(' ')} > /dev/null 2>&1 || true`);
     const disk = await this.shell.run('df -h / | tail -1');

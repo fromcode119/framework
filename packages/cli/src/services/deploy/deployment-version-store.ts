@@ -1,14 +1,7 @@
 import { RemoteShell } from '@cli/services/deploy/remote-shell';
 
-/**
- * The version `.env` names, and the last version actually replaced.
- *
- * The second is kept in its own file because `.env` only ever holds the current one: after a deploy
- * it says what is running, so it cannot also answer "what would I roll back to" — and on a repeated
- * deploy of the same version it would answer that with the version being deployed.
- */
+/** The version `.env` names, and whose deployer updates the box. */
 export class DeploymentVersionStore {
-  private static readonly ROLLBACK_FILE = '.previous-version';
   /** The `.env` switch the updater service reads (`docker-compose.images.yml`). */
   static readonly UPDATER_KEY = 'FROMCODE_UPDATER';
   /** The release-named spelling of the same switch, still honoured where an existing `.env` sets it. */
@@ -47,13 +40,4 @@ export class DeploymentVersionStore {
     );
   }
 
-  async rollbackTarget(): Promise<string> {
-    const out = await this.shell.run(`cat ${DeploymentVersionStore.ROLLBACK_FILE} 2>/dev/null`);
-    return out.stdout.trim();
-  }
-
-  async rememberReplaced(version: string): Promise<void> {
-    if (!version) return;
-    await this.shell.runOrThrow(`printf '%s\\n' '${version}' > ${DeploymentVersionStore.ROLLBACK_FILE}`);
-  }
 }

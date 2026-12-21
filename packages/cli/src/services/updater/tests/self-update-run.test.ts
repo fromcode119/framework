@@ -390,16 +390,28 @@ describe('SelfUpdateRun', () => {
     expect(stack.steps.some((step) => step.includes('admin:'))).toBe(false);
   });
 
-  it('removes images older than the one it replaced, never another project\'s images', async () => {
+  it('once the new version serves, removes every older image, the replaced one included, never another project\'s', async () => {
     const stack = new Stack();
     stack.engine.images.add(`${REG}api:v0.2.300`);
     stack.engine.images.add('redis:7');
 
-    await stack.run();
+    const outcome = await stack.run();
 
+    expect(outcome.state).toBe('succeeded');
     expect(stack.engine.images.has(`${REG}api:v0.2.300`)).toBe(false);
-    expect(stack.engine.images.has(`${REG}api:v0.2.392`)).toBe(true);
+    expect(stack.engine.images.has(`${REG}api:v0.2.392`)).toBe(false);
+    expect(stack.engine.images.has(`${REG}api:v0.2.400`)).toBe(true);
     expect(stack.engine.images.has('redis:7')).toBe(true);
+  });
+
+  it('keeps the replaced version\'s images when the update rolls back', async () => {
+    const stack = new Stack();
+    stack.healthy = false;
+
+    const outcome = await stack.run();
+
+    expect(outcome.state).toBe('rolledBack');
+    expect(stack.engine.images.has(`${REG}api:v0.2.392`)).toBe(true);
   });
 
   it('updates an install whose .env names no version and so runs every service on latest', async () => {
@@ -411,7 +423,9 @@ describe('SelfUpdateRun', () => {
     for (const service of ['api', 'extension-host', 'admin', 'frontend', 'gateway']) expect(stack.imageOf(service)).toMatch(/:v0\.2\.400$/);
     expect(stack.imageOf('edge')).toMatch(/:latest$/);
     expect(stack.version).toBe('v0.2.400');
-    expect(stack.engine.images.has(`${REG}api:latest`)).toBe(true);
+    // What served before goes once the new version serves; the edge, still on latest, keeps its image.
+    expect(stack.engine.images.has(`${REG}api:latest`)).toBe(false);
+    expect(stack.engine.images.has(`${REG}gateway:latest`)).toBe(true);
   });
 
   it('leaves an unpinned install unpinned when it has to roll back', async () => {
