@@ -10,7 +10,7 @@ one-command local Docker stack to a production server with zero checkout.
 
 ## Prerequisites
 
-- **Node.js**: v22 or higher (required for `isolated-vm` plugin sandboxing)
+- **Node.js**: v22 or higher (for running from source; the published images need only Docker)
 - **npm**: v10 or higher (or pnpm)
 - **Git**
 - **Docker + Docker Compose** *(optional)*: for containerized deployment, and for PostgreSQL in local dev

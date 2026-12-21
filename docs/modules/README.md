@@ -20,6 +20,7 @@ This index tracks framework-owned module documentation only — the packages und
 | `@fromcode119/email` | [packages/email.md](packages/email.md) |
 | `@fromcode119/extension-builder` | [packages/extension-builder.md](packages/extension-builder.md) |
 | `@fromcode119/frontend` | [packages/frontend.md](packages/frontend.md) |
+| `storefront-server` (Rust, not on npm) | [packages/storefront-server.md](packages/storefront-server.md) |
 | `@fromcode119/marketplace-client` | [packages/marketplace-client.md](packages/marketplace-client.md) |
 | `@fromcode119/mcp` | [packages/mcp.md](packages/mcp.md) |
 | `@fromcode119/mcp-server` | [packages/mcp-server.md](packages/mcp-server.md) |

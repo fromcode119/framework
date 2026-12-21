@@ -8,8 +8,8 @@ Background job queue — BullMQ or an in-process adapter behind one API, chosen 
 
 ## Workspace Commands
 
-- `npm run build
-dev --workspace=@fromcode119/queue`
+- `npm run build --workspace=@fromcode119/queue`
+- `npm run dev --workspace=@fromcode119/queue`
 
 ## Integration Notes
 

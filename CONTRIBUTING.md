@@ -23,7 +23,7 @@ this package's `package.json`; run them from the repository root.
 
 | You changed | Run |
 |---|---|
-| Anything | `npm run build` — the full build pipeline (typecheck, all architecture guards, admin + frontend builds) |
+| Anything | The CI checks below, and `npm run build` — the typecheck plus the admin and frontend builds |
 | Plugin/theme code that talks to `context.db` | `npm run check:db-find-where` |
 | Plugin/theme imports | `npm run check:sdk-boundary` and `npm run audit:core-boundary` |
 | Plugin admin UI components | `npm run check:plugin-ui-hookfree` and `npm run check:plugin-ui-types` |
@@ -32,8 +32,9 @@ this package's `package.json`; run them from the repository root.
 | Admin or frontend (`packages/admin`, `packages/frontend`) | `npm run check:app-typecheck` and `npm run build:admin` / `npm run build:frontend` — **`next build` does not type-check**, `check:app-typecheck` is the real type gate |
 | Plugin/theme logic | `node_modules/.bin/vitest run --config vitest.plugins.config.ts` (also `npm run test:framework`) |
 
-`npm run build` is the authoritative gate — it chains the typecheck, every architecture guard, and
-both Next.js app builds in the order CI expects. A PR that doesn't pass it won't be merged.
+CI runs every architecture guard with `node packages/arch-guard/dist/arch-guard-cli.cjs ci --scope framework`
+(after `npm run build:packages` and `npm run build --workspace=@fromcode119/arch-guard`) and the test
+suite with `npm run test:framework`. Run both before opening a PR. A PR that doesn't pass them won't be merged.
 
 ## Branch naming
 

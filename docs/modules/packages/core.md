@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Kernel runtime (plugin manager, sandbox execution, hooks lifecycle, extension loading).
+Kernel runtime (plugin manager, plugin process isolation, hooks lifecycle, extension loading).
 
 ## Workspace Commands
 

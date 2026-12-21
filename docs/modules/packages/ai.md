@@ -10,9 +10,9 @@ The assistant is a framework capability rather than a plugin: it answers about w
 
 ## Workspace Commands
 
-- `npm run build
-dev
-test --workspace=@fromcode119/ai`
+- `npm run build --workspace=@fromcode119/ai`
+- `npm run dev --workspace=@fromcode119/ai`
+- `npm run test --workspace=@fromcode119/ai`
 
 ## Integration Notes
 

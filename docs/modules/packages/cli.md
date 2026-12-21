@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Framework CLI package used for local tooling and automation commands.
+The `fromcode` CLI (install, build, pack, deploy, throwaway stacks), and the platform gateway, edge and updater processes the production images run.
 
 ## Workspace Commands
 
