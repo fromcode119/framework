@@ -46,6 +46,15 @@ describe('TenantColumnPreparer — giving scoped tables their column before adop
     expect(db.tenantIsolation.addTenantColumn).not.toHaveBeenCalled();
   });
 
+  it('prepares the framework journals too, so what the deployment logged and mailed becomes its own', async () => {
+    const { db, prepared } = dbWith(['_system_email_log', '_system_notifications', '_system_sessions', '_system_email_suppressions']);
+
+    expect(await new TenantColumnPreparer(db).ensureColumns()).toBe(2);
+    // Sessions are read before any site is bound, and an unowned suppression must keep applying on
+    // every site, so neither is a journal and neither is prepared.
+    expect(prepared).toEqual(['_system_email_log', '_system_notifications']);
+  });
+
   it('honours a collection declared system, whatever its table is called', async () => {
     const { db } = dbWith(['settings']);
 

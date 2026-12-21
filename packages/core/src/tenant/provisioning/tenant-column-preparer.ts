@@ -1,5 +1,6 @@
 
 import { Logger } from '@core/logging';
+import { TenantBespokePolicies } from '@core/database/tenant-bespoke-policies';
 import { TenantScopedTables } from '@core/database/tenant-scoped-tables';
 
 /**
@@ -30,14 +31,20 @@ export class TenantColumnPreparer {
    * `system` is the set of table names the caller knows to be framework collections marked
    * `system: true` — the same signal `TenantScopedTables` uses to leave platform configuration
    * alone. A table it refuses to scope is left untouched here too, so the two cannot disagree.
+   *
+   * The framework's JOURNALS are prepared as well, though their policy is a bespoke one: what a
+   * single-site deployment logged and mailed is that site's, and a journal row adoption cannot stamp
+   * stays with the platform for good. Measured on a real adoption: every email the shop had ever sent
+   * — the email log had no column yet — was left in the platform scope, out of the shop's own console.
    */
   async ensureColumns(systemTables: Set<string> = new Set()): Promise<number> {
     const tables: string[] = await this.db.getTables();
+    const journals = new Set(TenantBespokePolicies.journalTables());
     let prepared = 0;
 
     for (const table of tables ?? []) {
       const name = String(table ?? '');
-      if (!TenantScopedTables.isTenantScoped(name, { system: systemTables.has(name.toLowerCase()) })) continue;
+      if (!TenantScopedTables.isTenantScoped(name, { system: systemTables.has(name.toLowerCase()) }) && !journals.has(name)) continue;
 
       await this.db.tenantIsolation.addTenantColumn(name);
       prepared += 1;
