@@ -144,9 +144,9 @@ export class SiteForm extends PureReactor {
             onChange={this.onPreset}
             placeholder={AdminI18n.t('sites.noPresetChooseTheAppearance')}
             clearable
-            options={inventory.presets.map((preset) => ({ value: preset.id, label: preset.label }))}
+            options={inventory.workspacePresets.map((preset) => ({ value: preset.id, label: preset.label }))}
           />
-          {values.preset ? <span className="fc-site-form__hint">{inventory.presets.find((preset) => preset.id === values.preset)?.description}</span> : null}
+          {values.preset ? <span className="fc-site-form__hint">{inventory.workspacePresets.find((preset) => preset.id === values.preset)?.description}</span> : null}
         </div>
         <div className="fc-site-form__block">
           <span className="fc-site-form__label">{AdminI18n.t('sites.consoleAppearanceLockedForThis')}</span>

@@ -19,13 +19,14 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
   };
 
   /**
-   * Whether sign-up here also creates the person their own workspace — the site's platform record says
-   * so (`signup_workspace_preset` + `signup_workspace_domain`). The form then asks for its name.
+   * Whether sign-up here also creates the person their own workspace or site — the site's platform record
+   * says so (`signup_workspace_preset`). The form then asks for its name: the API requires it whenever a
+   * preset is set, whether or not the offer also has a domain, so tying the field to the domain made every
+   * sign-up on an offer without one refuse.
    */
   private get createsWorkspace(): boolean {
     const system = (this.globalSettings[SystemConstants.PUBLIC_SETTINGS_NAMESPACE] || {}) as Record<string, unknown>;
-    return Boolean(String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET] ?? '').trim()
-      && String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN] ?? '').trim());
+    return Boolean(String(system[SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET] ?? '').trim());
   }
 
   /** A provider sign-up that makes a workspace needs its name first, exactly as the form does. */

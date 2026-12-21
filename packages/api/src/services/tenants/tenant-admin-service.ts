@@ -6,7 +6,7 @@ import {
   TenantAdoptionService, TenantArchiveLayout, TenantColumnPreparer, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEnvironment, TenantEraser, TenantIdentity,
   TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantMembershipService, TenantMode, TenantRecord,
   TenantRegistryService, TenantResolverService, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess, TenantThemeStateService, ThemeManager,
-  PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection,
+  PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKind, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection,
   AccountDirectory,
 } from '@fromcode119/core';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
@@ -88,17 +88,21 @@ export class TenantAdminService extends TenantIdAdmin {
   /** `ownerAccountId`: the account `adminEmail` means, when the caller already knows it (a sign-up). Never taken from a request body. */
   async create(input: Record<string, unknown>, actor: Record<string, unknown>, ownerAccountId = ''): Promise<TenantSummary> {
     SiteSupport.assert();
-    // A workspace may start from a preset an installed appearance declares (its plugins, locked to that
-    // appearance); anything passed explicitly wins over the preset. Validated BEFORE the row exists.
+    // A tenant may start from a preset an installed appearance declares (its plugins, locked to that
+    // appearance; a sold site also its theme); anything passed explicitly wins. Validated BEFORE the row exists.
     const presetId = CoercionUtils.toString(input.preset);
     const preset = presetId ? TenantKindPresets.find(this.presets(), presetId) : undefined;
     if (presetId && !preset) throw new Error(`Unknown workspace preset "${presetId}".`);
-    const identity = TenantIdentity.from({ ...input, appearance: input.appearance ?? preset?.appearance });
+    const kind = TenantKind.parse(input.kind);
+    if (preset && kind && preset.kind !== kind) throw new Error(`The "${preset.id}" preset creates a ${preset.kind.value}, not a ${kind.value}.`);
+    // A workspace's appearance goes on the row (its kind lock); a site's is the per-site setting written below.
+    const identity = TenantIdentity.from({ ...input, appearance: input.appearance ?? (preset?.kind.isWorkspace ? preset.appearance : undefined) });
     if (identity.kind.isWorkspace) this.assertAppearanceInstalled(identity.appearance);
     const requested = TenantAdminService.slugs(input.plugins);
     const plugins = requested.length ? requested : [...(preset?.plugins ?? [])];
     this.assertPluginsInstalled(plugins);
-    const theme = CoercionUtils.toString(input.theme);
+    const theme = CoercionUtils.toString(input.theme) || (preset?.theme ?? '');
+    if (preset?.theme && !this.installed().themes.some((entry) => entry.slug === theme)) throw new Error(`Theme "${theme}" of the "${preset.id}" preset is not installed on this platform.`);
     if (identity.kind.isWorkspace && theme) throw new Error('A workspace has no storefront, so it takes no theme.');
     const adminEmail = CoercionUtils.toKey(input.adminEmail);
     // Checked before the row exists: a refusal after it left a half-made site that blocked its own slug.
@@ -117,6 +121,8 @@ export class TenantAdminService extends TenantIdAdmin {
     for (const slug of plugins) await pluginState.enable(tenant.id, slug);
     if (theme) await new TenantThemeStateService(this.db).activate(tenant.id, theme);
     if (adminEmail) await this.addMember(tenant.id, adminEmail, ['admin'], ownerAccountId);
+    // A site made from a preset wears that preset's console, set the way the platform sets a site's look.
+    if (preset?.kind.isSite) await this.applySiteAppearance(tenant.id, preset.appearance);
     // A NEW site gets the theme's initial content, its plugins' seed data and their default pages; a
     // workspace (its domain serves the console) gets the seed data only. Later rebuilds only add what is missing.
     const pagesOutcome = await this.materializePages(tenant.id, { seedTheme: true });
@@ -164,6 +170,11 @@ export class TenantAdminService extends TenantIdAdmin {
     }
     await this.adopt(current, actor);
     return { slug: identity.slug, primaryHost: identity.primaryHost };
+  }
+
+  /** The preset an installed appearance declares under this id, or undefined. */
+  preset(id: string): TenantKindPreset | undefined {
+    return TenantKindPresets.find(this.presets(), id);
   }
 
   /** The workspace presets on offer: one per installed appearance that declares a `workspace` block. */

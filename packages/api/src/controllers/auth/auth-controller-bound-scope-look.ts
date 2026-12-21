@@ -1,5 +1,5 @@
 import { AuthControllerLoginThrottle } from '@api/controllers/auth/auth-controller-login-throttle';
-import { AppearanceManager, AppPathConstants, Logger, SystemConstants, TenantKind, TenantKindPresets, TenantRecord } from '@fromcode119/core';
+import { AppearanceManager, AppPathConstants, Logger, SystemConstants, TenantKind, TenantKindPresets, TenantRecord, WorkspaceSale } from '@fromcode119/core';
 import { IAppearanceBrand } from '@fromcode119/core';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
@@ -34,15 +34,17 @@ export class AuthControllerBoundScopeLook extends AuthControllerLoginThrottle {
 
   /**
    * What a site's CUSTOMERS' console wears: never the site's own console choice when the site says what
-   * it sells. Signed in, it is the kind lock of the workspace the session opened. Before sign-in it is
-   * the appearance of the workspace preset the site's sign-up creates.
+   * it sells. Signed in, it is the look of the tenant the session opened: a workspace's kind lock, or a
+   * sold site's own `admin_appearance` (the preset's appearance, set when it was created). Before sign-in
+   * it is the appearance of the preset the site's sign-up creates.
    *
    * It used to be the site's `admin_appearance`, so an operator who switched their OWN console to the
    * built-in one took the product's console away from every customer at the same moment. That setting
    * still answers for a site whose sign-up creates no workspace: nothing else there names a look.
    */
   protected async customerConsoleAppearance(site: TenantRecord, session: TenantRecord | null): Promise<string> {
-    if (session?.isWorkspace) return session.appearance;
+    // Decided by the sale, not the kind: the session may be on the site itself (its own staff), which sold nothing to itself.
+    if (session && await WorkspaceSale.soldBy(this.db, session.id, site.id)) return this.boundAppearance({ id: session.id, kind: String(session.kind.value), appearance: session.appearance });
     const { preset } = await TenantSignupWorkspace.read(this.db, site.id);
     const sold = preset ? TenantKindPresets.find(TenantKindPresets.fromAppearances(this.installedAppearances()), preset) : undefined;
     return sold?.appearance ?? this.boundAppearance({ id: site.id, kind: String(site.kind.value), appearance: site.appearance });

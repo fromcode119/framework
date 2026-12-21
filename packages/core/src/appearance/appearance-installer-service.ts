@@ -7,6 +7,7 @@ import { BackupService } from '@core/management/backup-service';
 import { SafeArchive } from '@core/security/safe-archive';
 import { MarketplaceClient, MarketplaceUrlService } from '@fromcode119/marketplace-client';
 import { IAppearanceManifest } from '@core/appearance/interfaces/appearance-manifest.interface';
+import { AppearanceWorkspaceDeclarationReader } from '@core/appearance/appearance-workspace-declaration-reader';
 import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';
 
 /**
@@ -95,6 +96,9 @@ export class AppearanceInstallerService {
     const manifest: IAppearanceManifest = JSON.parse(fs.readFileSync(path.join(contentDir, 'appearance.json'), 'utf8'));
     const slug = String(manifest?.slug || expectedSlug || '').trim();
     if (!slug) throw new Error('Invalid appearance: missing "slug" in appearance.json.');
+    // Refused here, before anything is written: a `workspace` block that contradicts itself would otherwise
+    // install and then hide the whole appearance from the list.
+    AppearanceWorkspaceDeclarationReader.read(manifest);
     const targetDir = path.join(this.appearancesRoot, slug);
     ExtensionVendorGuard.refuse(targetDir, 'appearance.json', { slug, namespace: manifest.namespace }, 'appearance');
     // Swapped in whole: a console loading this appearance never meets it half-written.
