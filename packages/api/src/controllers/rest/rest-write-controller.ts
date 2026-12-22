@@ -1,3 +1,4 @@
+import { NamingStrategy } from '@fromcode119/database';
 import { EntityParseMode, VersionChangeSummary } from '@fromcode119/core';
 import { Response } from 'express';
 import { ICollection, CoreServices, HookEventUtils } from '@fromcode119/core';
@@ -119,7 +120,7 @@ export class RestWriteController {
       });
 
       const overrideFieldNames = [...extracted.overrideMeta.fields];
-      const parsed = CoreServices.getInstance().entityValueParser.parseCollectionInput(collection, data, { mode: EntityParseMode.UPDATE, allowSystemFields: overrideFieldNames });
+      const parsed = CoreServices.getInstance().entityValueParser.parseCollectionInput(collection, data, { mode: EntityParseMode.UPDATE, allowSystemFields: overrideFieldNames, storedRecord: NamingStrategy.denormalizeRecord(existing) });
       if (parsed.errors.length > 0) {
         if (!res) {
           const error = new Error(parsed.errors.map((entry) => entry.message).join(', '));
