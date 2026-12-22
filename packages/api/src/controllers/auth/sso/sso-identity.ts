@@ -8,6 +8,8 @@ export class SsoIdentity {
     readonly emailVerified: boolean,
     readonly firstName: string | null = null,
     readonly lastName: string | null = null,
+    /** The provider's own ID of the person within this app, for a provider that does not vouch for addresses; '' for the others. */
+    readonly providerUserId: string = '',
   ) {}
 
   /** A provider's answer, as the `auth:sso:resolve-user` hook returns it. Only an explicit `true` is verified. */

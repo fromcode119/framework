@@ -39,7 +39,23 @@
     },
     "social": {
       "continueWith": "Weiter mit {{provider}}",
-      "or": "oder"
+      "or": "oder",
+      "errors": {
+        "confirm_email": "Nur noch ein Schritt: Wir haben einen Link an Ihre E-Mail-Adresse geschickt. Öffnen Sie ihn und fahren Sie hier auf demselben Weg fort.",
+        "email_not_sent": "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es in einigen Minuten erneut.",
+        "no_email": "Dieses Konto hat keine E-Mail-Adresse, die wir verwenden können. Bitte wählen Sie einen anderen Weg.",
+        "account_exists": "Es gibt bereits ein Konto mit Ihrer E-Mail-Adresse. Bitte melden Sie sich wie bisher an.",
+        "unverified_email": "Die E-Mail-Adresse dieses Kontos ist nicht bestätigt, daher ist damit hier keine Anmeldung möglich.",
+        "registration_closed": "Es gibt kein Konto mit dieser E-Mail-Adresse, und neue Konten können hier nicht erstellt werden.",
+        "account_inactive": "Dieses Konto ist nicht aktiv.",
+        "two_factor_required": "Dieses Konto verwendet die Bestätigung in zwei Schritten. Bitte melden Sie sich mit E-Mail und Passwort an.",
+        "workspace_denied": "Dieses Konto hat hier keinen Zugang.",
+        "sign_in_disabled": "Die Anmeldung ist derzeit nicht verfügbar.",
+        "not_enabled": "Die Anmeldung über diesen Anbieter ist nicht verfügbar.",
+        "not_configured": "Die Anmeldung über diesen Anbieter ist nicht verfügbar.",
+        "invalid_state": "Die Anmeldung hat zu lange gedauert oder wurde an anderer Stelle gestartet. Bitte versuchen Sie es erneut.",
+        "provider_error": "Die Anmeldung mit diesem Konto hat nicht funktioniert. Bitte versuchen Sie es erneut."
+      }
     },
     "reset": {
       "missingToken": "Dieser Link zum Zurücksetzen ist ungültig oder abgelaufen. Fordere einen neuen an.",

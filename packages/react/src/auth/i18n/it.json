@@ -39,7 +39,23 @@
     },
     "social": {
       "continueWith": "Continua con {{provider}}",
-      "or": "oppure"
+      "or": "oppure",
+      "errors": {
+        "confirm_email": "Manca un passaggio: abbiamo inviato un link al suo indirizzo email. Lo apra e poi continui qui allo stesso modo.",
+        "email_not_sent": "Non è stato possibile inviare l’email di conferma. Riprovi tra qualche minuto.",
+        "no_email": "Quell’account non ha un indirizzo email utilizzabile. Continui in un altro modo.",
+        "account_exists": "Esiste già un account con il suo indirizzo email. Acceda come ha fatto in precedenza.",
+        "unverified_email": "L’indirizzo email di quell’account non è confermato, quindi non può essere usato per accedere qui.",
+        "registration_closed": "Non esiste un account con quell’indirizzo email e qui non è possibile crearne di nuovi.",
+        "account_inactive": "Questo account non è attivo.",
+        "two_factor_required": "Questo account usa la verifica in due passaggi. Acceda con email e password.",
+        "workspace_denied": "Questo account non ha accesso qui.",
+        "sign_in_disabled": "L’accesso non è disponibile al momento.",
+        "not_enabled": "L’accesso con quel fornitore non è disponibile.",
+        "not_configured": "L’accesso con quel fornitore non è disponibile.",
+        "invalid_state": "L’accesso ha richiesto troppo tempo o è stato avviato altrove. Riprovi.",
+        "provider_error": "L’accesso con quell’account non è riuscito. Riprovi."
+      }
     },
     "reset": {
       "missingToken": "Questo link di reimpostazione non è valido o è scaduto. Richiedine uno nuovo.",

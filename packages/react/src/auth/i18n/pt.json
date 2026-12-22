@@ -39,7 +39,23 @@
     },
     "social": {
       "continueWith": "Continuar com {{provider}}",
-      "or": "ou"
+      "or": "ou",
+      "errors": {
+        "confirm_email": "Falta um passo: enviámos um link para o seu e-mail. Abra-o e depois continue aqui da mesma forma.",
+        "email_not_sent": "Não foi possível enviar o e-mail de confirmação. Tente novamente dentro de alguns minutos.",
+        "no_email": "Essa conta não tem um e-mail que possamos usar. Continue de outra forma.",
+        "account_exists": "Já existe uma conta com o seu e-mail. Inicie sessão como fez antes.",
+        "unverified_email": "O e-mail dessa conta não está confirmado, por isso não pode ser usado para iniciar sessão aqui.",
+        "registration_closed": "Não existe nenhuma conta com esse e-mail e não é possível criar contas novas aqui.",
+        "account_inactive": "Esta conta não está ativa.",
+        "two_factor_required": "Esta conta usa a verificação em dois passos. Inicie sessão com o e-mail e a palavra-passe.",
+        "workspace_denied": "Esta conta não tem acesso aqui.",
+        "sign_in_disabled": "O início de sessão não está disponível neste momento.",
+        "not_enabled": "O início de sessão com esse fornecedor não está disponível.",
+        "not_configured": "O início de sessão com esse fornecedor não está disponível.",
+        "invalid_state": "O início de sessão demorou demasiado ou foi iniciado noutro local. Tente novamente.",
+        "provider_error": "Não foi possível iniciar sessão com essa conta. Tente novamente."
+      }
     },
     "reset": {
       "missingToken": "Este link de redefinição é inválido ou expirou. Solicite um novo.",

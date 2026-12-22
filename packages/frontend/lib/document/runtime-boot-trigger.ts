@@ -1,4 +1,4 @@
-import { RuntimeBootHintConstants } from '@fromcode119/core/client';
+import { CookieConstants, RuntimeBootHintConstants } from '@fromcode119/core/client';
 
 /**
  * Decides WHEN the storefront runtime script is appended to an islands document.
@@ -15,7 +15,8 @@ import { RuntimeBootHintConstants } from '@fromcode119/core/client';
  * {@link IDLE_FALLBACK_MS}, so a visitor who only reads still gets every interactive surface, consent
  * banner and analytics beacon. A page whose main surface cannot render until the runtime runs (it carries
  * `RuntimeBootHintConstants.ATTRIBUTE`, e.g. a course player still loading the reader's access) boots as
- * soon as the document has parsed instead: there, waiting only keeps the visitor on a loading state. A tap that arrives before the runtime is ready is held and replayed by
+ * soon as the document has parsed instead: there, waiting only keeps the visitor on a loading state. So does a
+ * page a social sign-in has just returned to: only the runtime can show that it worked, or why it did not. A tap that arrives before the runtime is ready is held and replayed by
  * `EarlyInteractionBuffer`, so nothing the visitor does is lost.
  *
  * {@link bootstrap} is serialised with `Function.prototype.toString()`, like `EarlyInteractionBuffer`:
@@ -31,7 +32,7 @@ export class RuntimeBootTrigger {
   /** The idle slice the fallback then waits for, at most. */
   static readonly IDLE_TIMEOUT_MS = 2000;
 
-  static bootstrap(scriptPath: string, events: readonly string[], fallbackMs: number, idleTimeoutMs: number, bootNowSelector: string): void {
+  static bootstrap(scriptPath: string, events: readonly string[], fallbackMs: number, idleTimeoutMs: number, bootNowSelector: string, signedInCookie: string): void {
     let booted = false;
     const boot = (): void => {
       if (booted) return;
@@ -50,7 +51,8 @@ export class RuntimeBootTrigger {
       }, fallbackMs);
     };
     const parsed = (): void => {
-      if (document.querySelector(bootNowSelector)) boot();
+      const backFromSignIn = document.cookie.includes(`${signedInCookie}=`) || new URLSearchParams(location.search).has('ssoError');
+      if (backFromSignIn || document.querySelector(bootNowSelector)) boot();
       else if (document.readyState === 'complete') fallback();
       else addEventListener('load', fallback, { once: true });
     };
@@ -60,7 +62,7 @@ export class RuntimeBootTrigger {
 
   /** The IIFE for the inline `<script>`. */
   static inlineScript(scriptPath: string): string {
-    const args = [scriptPath, RuntimeBootTrigger.INTENT_EVENTS, RuntimeBootTrigger.IDLE_FALLBACK_MS, RuntimeBootTrigger.IDLE_TIMEOUT_MS, `[${RuntimeBootHintConstants.ATTRIBUTE}]`]
+    const args = [scriptPath, RuntimeBootTrigger.INTENT_EVENTS, RuntimeBootTrigger.IDLE_FALLBACK_MS, RuntimeBootTrigger.IDLE_TIMEOUT_MS, `[${RuntimeBootHintConstants.ATTRIBUTE}]`, CookieConstants.SSO_HANDOFF]
       .map((value) => JSON.stringify(value)).join(',');
     return `(function ${RuntimeBootTrigger.bootstrap.toString()})(${args});`;
   }

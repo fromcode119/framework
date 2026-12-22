@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RuntimeBootHintConstants } from '@fromcode119/core/client';
+import { CookieConstants, RuntimeBootHintConstants } from '@fromcode119/core/client';
 import { RuntimeBootTrigger } from '@/lib/document/runtime-boot-trigger';
 
 /**
@@ -54,5 +54,18 @@ describe('RuntimeBootTrigger', () => {
     vi.runAllTimers();
     window.dispatchEvent(new Event('pointerdown'));
     expect(runtimeScripts()).toBe(1);
+  });
+
+  it('boots at once on a page a social sign-in returned to, signed in or refused', () => {
+    document.cookie = `${CookieConstants.SSO_HANDOFF}=x; path=/`;
+    install();
+    expect(runtimeScripts()).toBe(1);
+
+    document.cookie = `${CookieConstants.SSO_HANDOFF}=; path=/; max-age=0`;
+    document.head.innerHTML = '';
+    window.history.replaceState(null, '', '/login?ssoError=provider_error');
+    install();
+    expect(runtimeScripts()).toBe(1);
+    window.history.replaceState(null, '', '/');
   });
 });

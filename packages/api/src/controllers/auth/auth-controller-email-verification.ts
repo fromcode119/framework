@@ -1,3 +1,4 @@
+import { SsoAccountLink } from '@api/controllers/auth/sso/sso-account-link';
 import { TwoFactorMethod, AccountSecurityRows } from '@fromcode119/core';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import * as speakeasy from 'speakeasy';
@@ -52,6 +53,8 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
 
   protected async setEmailVerified(userId: number, verified: boolean) {
     await this.upsertMeta(this.getEmailVerifiedKey(userId), verified ? 'true' : 'false');
+    // Proved some other way than by the link we sent: a provider profile that only claimed the address is not joined.
+    if (verified) await this.deleteMeta(SsoAccountLink.pendingKey(userId));
   }
 
   /**
@@ -151,8 +154,10 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
       return { ok: false, reason: TokenErrorReason.EXPIRED };
     }
 
+    const linkKey = await SsoAccountLink.pendingOf(this.db, userId);
     await this.setEmailVerified(userId, true);
     await this.setEmailProven(userId, email);
+    if (linkKey) await this.upsertMeta(linkKey, String(userId));
     await this.deleteMeta(tokenKey);
     await this.deleteMeta(this.getEmailVerifyTokenHashKey(userId));
     await this.deleteMeta(this.getEmailVerifyTokenExpiresKey(userId));

@@ -52,6 +52,10 @@ export class AuthSocialSignIn extends AuthFormBase<IAuthSocialSignInProps, IAuth
   /** English defaults for each refusal code the server sends; a locale pack translates `auth.social.errors.<code>`. */
   private static readonly ERRORS: Record<string, string> = {
     unverified_email: 'That account did not confirm its email address, so it cannot be used to sign in here.',
+    confirm_email: 'One step left: we sent a link to your email address. Open it, then continue here the same way.',
+    email_not_sent: 'The confirmation email could not be sent. Please try again in a few minutes.',
+    no_email: 'That account has no email address we can use. Please continue another way.',
+    account_exists: 'There is already an account with your email address. Please sign in the way you did before.',
     registration_closed: 'There is no account with that email address, and new accounts cannot be created here.',
     account_inactive: 'This account is not active.',
     two_factor_required: 'This account uses two-step verification. Please sign in with your email and password.',
@@ -82,7 +86,7 @@ export class AuthSocialSignIn extends AuthFormBase<IAuthSocialSignInProps, IAuth
     if (!providers.length && !error) return null;
     return (
       <div className="fc-auth__social">
-        {error ? <div className="fc-auth__error" role="alert">{this.refusalMessage}</div> : null}
+        {error ? <div className={error === 'confirm_email' ? 'fc-auth__notice' : 'fc-auth__error'} role="alert">{this.refusalMessage}</div> : null}
         {providers.length ? (
           <>
             <div className="fc-auth__divider"><span>{this.tr('auth.social.or', 'or')}</span></div>

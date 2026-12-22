@@ -39,7 +39,23 @@
     },
     "social": {
       "continueWith": "Continuer avec {{provider}}",
-      "or": "ou"
+      "or": "ou",
+      "errors": {
+        "confirm_email": "Encore une étape : nous avons envoyé un lien à votre adresse e-mail. Ouvrez-le, puis continuez ici de la même façon.",
+        "email_not_sent": "L’e-mail de confirmation n’a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+        "no_email": "Ce compte n’a pas d’adresse e-mail utilisable. Veuillez continuer d’une autre façon.",
+        "account_exists": "Un compte existe déjà avec votre adresse e-mail. Connectez-vous comme vous l’avez fait auparavant.",
+        "unverified_email": "L’adresse e-mail de ce compte n’est pas confirmée ; il ne peut donc pas servir à se connecter ici.",
+        "registration_closed": "Aucun compte n’utilise cette adresse e-mail, et il n’est pas possible d’en créer un ici.",
+        "account_inactive": "Ce compte n’est pas actif.",
+        "two_factor_required": "Ce compte utilise la validation en deux étapes. Connectez-vous avec votre e-mail et votre mot de passe.",
+        "workspace_denied": "Ce compte n’a pas accès à cet espace.",
+        "sign_in_disabled": "La connexion n’est pas disponible pour le moment.",
+        "not_enabled": "La connexion avec ce fournisseur n’est pas disponible.",
+        "not_configured": "La connexion avec ce fournisseur n’est pas disponible.",
+        "invalid_state": "La connexion a pris trop de temps ou a été lancée ailleurs. Veuillez réessayer.",
+        "provider_error": "La connexion avec ce compte n’a pas fonctionné. Veuillez réessayer."
+      }
     },
     "reset": {
       "missingToken": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau.",

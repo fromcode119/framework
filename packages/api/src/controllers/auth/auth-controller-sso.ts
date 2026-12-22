@@ -3,17 +3,15 @@ import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { TokenErrorReason } from '@api/controllers/auth/enums/token-error-reason.enum';
 import { Request, Response } from 'express';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
-import { NetworkAddressUtils, SystemConstants, AccountDirectory, AccountScope } from '@fromcode119/core';
+import { NetworkAddressUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
 import { SignInSite } from '@api/services/request/sign-in-site';
-import { randomBytes } from 'crypto';
-import { AuthControllerRegistration } from '@api/controllers/auth/auth-controller-registration';
+import { AuthControllerSsoAccounts } from '@api/controllers/auth/auth-controller-sso-accounts';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { CoercionUtils } from '@fromcode119/core';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
 import { SsoOauthClientFactory } from '@api/controllers/auth/sso/sso-oauth-client-factory';
-import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 /**
  * Password-reset (forgot/reset) and SSO login handlers. Extracted from
@@ -21,7 +19,7 @@ import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-poli
  * AuthControllerLifecycle extends this class so the public (req,res) handlers
  * remain on the same controller instance with identical signatures/behavior.
  */
-export class AuthControllerSso extends AuthControllerRegistration {
+export class AuthControllerSso extends AuthControllerSsoAccounts {
   async forgotPassword(req: Request, res: Response) {
     if (!(await this.isFrontendAuthEnabledForRequest(req))) {
       return res.status(404).json({ error: 'Not found' });
@@ -237,64 +235,5 @@ export class AuthControllerSso extends AuthControllerRegistration {
 
     const loginResult = await this.completeSsoSignIn(req, res, user, provider);
     return res.json({ token: loginResult.token, user: loginResult.user });
-  }
-
-  /**
-   * The account a provider's identity signs into, or why it may not.
-   *
-   * The email is what joins a provider identity to an account here, so it counts only when the provider
-   * vouches for it: an address the provider did not verify would let anyone who can type it into a
-   * provider profile sign in as its owner. An existing account with that address is signed in (never
-   * duplicated); otherwise a customer account is created, but only where registration is open. An
-   * existing account that is not yet a member of this storefront's site joins it only there, too.
-   */
-  protected async resolveSsoAccount(req: Request, identity: SsoIdentity, provider: string, workspaceName = ''): Promise<any | SsoSignInError> {
-    if (!(await this.isFrontendAuthEnabledForRequest(req))) return SsoSignInError.SIGN_IN_DISABLED;
-    if (!identity.emailVerified || !identity.email || !this.isValidEmail(identity.email)) return SsoSignInError.UNVERIFIED_EMAIL;
-
-    let user = await AccountDirectory.findByEmail(this.db, identity.email);
-    if (!user) { const team = await this.provenTeamAccount(req, identity.email); if (team) return team; }
-    if (!user) {
-      if (!(await this.isFrontendRegistrationEnabledForRequest(req))) return SsoSignInError.REGISTRATION_CLOSED;
-      const hashedPassword = await this.auth.hashPassword(randomBytes(24).toString('hex'));
-      user = await this.db.insert(SystemConstants.TABLE.USERS, {
-        email: identity.email, password: hashedPassword, roles: ['customer'],
-        firstName: identity.firstName, lastName: identity.lastName,
-      });
-      await this.setUserAccountStatus(user.id, AccountStatus.ACTIVE);
-      await this.setForcePasswordReset(user.id, false);
-      await this.pushPasswordHistory(user.id, hashedPassword);
-      await this.upsertMeta(this.getPasswordChangedAtKey(user.id), new Date().toISOString());
-      this.manager.hooks.emit('auth:user:registered', { userId: user.id, email: identity.email, context: { ssoProvider: provider } });
-      // Owed as the password sign-up owes it; the provider proved the address, so `completeSsoSignIn` creates it.
-      await this.pendingWorkspaces?.oweOnSignUp(user.id, AuthControllerPolicy.storefrontSiteId(req), workspaceName);
-    }
-
-    if ((await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return SsoSignInError.ACCOUNT_INACTIVE;
-    // An account from ANOTHER site signing in here would join this site as a customer — that is signing
-    // up, so it follows this site's registration setting exactly as a new account does.
-    if (!AccountScope.isCircle(user.account_scope) && !(await this.belongsToStorefrontSite(req, user.id)) && !(await this.isFrontendRegistrationEnabledForRequest(req))) {
-      return SsoSignInError.REGISTRATION_CLOSED;
-    }
-    await this.setEmailVerified(user.id, true);
-    await this.setEmailProven(user.id, identity.email);
-    await this.joinStorefrontSite(req, user.id);
-    return user;
-  }
-
-  /** Issues the session for an account a provider signed in, and records it. */
-  protected async completeSsoSignIn(req: Request, res: Response, user: any, provider: string) {
-    const email = this.normalizeEmail(user.email);
-    // Before the session, as a password sign-in does, so the session already administers the workspace.
-    await this.pendingWorkspaces?.settle(String(user.id), email, this.getRequestHostAndProto(req));
-    const loginResult = await this.issueLoginSession(req, res, user);
-    await this.clearLoginThrottleState(this.getLoginThrottleKey(email, NetworkAddressUtils.resolveClientIp(req) || ''));
-    await this.manager.writeLog(
-      'INFO',
-      `SSO login for ${email} via ${provider}`,
-      'system',
-      { userId: user.id, email, provider, ip: NetworkAddressUtils.resolveClientIp(req) }
-    ).catch(() => {});
-    return loginResult;
   }
 }

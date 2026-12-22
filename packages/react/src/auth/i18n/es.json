@@ -39,7 +39,23 @@
     },
     "social": {
       "continueWith": "Continuar con {{provider}}",
-      "or": "o"
+      "or": "o",
+      "errors": {
+        "confirm_email": "Falta un paso: hemos enviado un enlace a su correo electrónico. Ábralo y continúe aquí de la misma forma.",
+        "email_not_sent": "No se pudo enviar el correo de confirmación. Inténtelo de nuevo en unos minutos.",
+        "no_email": "Esa cuenta no tiene un correo electrónico que podamos usar. Continúe de otra forma.",
+        "account_exists": "Ya existe una cuenta con su correo electrónico. Inicie sesión como lo hizo antes.",
+        "unverified_email": "El correo electrónico de esa cuenta no está confirmado, por lo que no sirve para iniciar sesión aquí.",
+        "registration_closed": "No hay ninguna cuenta con ese correo electrónico y aquí no se pueden crear cuentas nuevas.",
+        "account_inactive": "Esta cuenta no está activa.",
+        "two_factor_required": "Esta cuenta usa la verificación en dos pasos. Inicie sesión con su correo y contraseña.",
+        "workspace_denied": "Esta cuenta no tiene acceso aquí.",
+        "sign_in_disabled": "El inicio de sesión no está disponible en este momento.",
+        "not_enabled": "El inicio de sesión con ese proveedor no está disponible.",
+        "not_configured": "El inicio de sesión con ese proveedor no está disponible.",
+        "invalid_state": "El inicio de sesión tardó demasiado o se inició en otro lugar. Inténtelo de nuevo.",
+        "provider_error": "No se pudo iniciar sesión con esa cuenta. Inténtelo de nuevo."
+      }
     },
     "reset": {
       "missingToken": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",

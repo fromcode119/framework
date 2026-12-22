@@ -176,6 +176,7 @@ export class SsoIntegrationDefinition {
     providers: [
       SsoIntegrationDefinition.google,
       SsoIntegrationDefinition.apple,
+      SsoIntegrationDefinition.provider('facebook', 'Facebook Login', 'Sign in with Facebook accounts. Client ID and Client Secret are the App ID and App secret of your app at developers.facebook.com. Facebook does not confirm email addresses, so a new person also presses a link we email them, once.'),
       SsoIntegrationDefinition.provider('microsoft', 'Microsoft OAuth', 'Sign in with Microsoft/Azure AD accounts.'),
       SsoIntegrationDefinition.provider('github', 'GitHub OAuth', 'Sign in with GitHub accounts.'),
       SsoIntegrationDefinition.provider(

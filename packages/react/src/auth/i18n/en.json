@@ -39,7 +39,23 @@
     },
     "social": {
       "continueWith": "Continue with {{provider}}",
-      "or": "or"
+      "or": "or",
+      "errors": {
+        "confirm_email": "One step left: we sent a link to your email address. Open it, then continue here the same way.",
+        "email_not_sent": "The confirmation email could not be sent. Please try again in a few minutes.",
+        "no_email": "That account has no email address we can use. Please continue another way.",
+        "account_exists": "There is already an account with your email address. Please sign in the way you did before.",
+        "unverified_email": "That account did not confirm its email address, so it cannot be used to sign in here.",
+        "registration_closed": "There is no account with that email address, and new accounts cannot be created here.",
+        "account_inactive": "This account is not active.",
+        "two_factor_required": "This account uses two-step verification. Please sign in with your email and password.",
+        "workspace_denied": "This account does not have access here.",
+        "sign_in_disabled": "Signing in is not available at the moment.",
+        "not_enabled": "Signing in with that provider is not available.",
+        "not_configured": "Signing in with that provider is not available.",
+        "invalid_state": "The sign-in took too long or was started elsewhere. Please try again.",
+        "provider_error": "Signing in with that account did not work. Please try again."
+      }
     },
     "reset": {
       "missingToken": "This reset link is invalid or has expired. Request a new one.",
