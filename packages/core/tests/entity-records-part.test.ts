@@ -46,4 +46,11 @@ describe('EntityRecordsResolutionService — part', () => {
     registry.register({ namespace: 'org.test', pluginSlug: 'a', key: 'person', label: 'Person', resolve: async () => [], actions: async () => [{ id: 'x', label: 'X', href: '/x' }] });
     expect((await new EntityRecordsResolutionService(registry).resolve({ personId: 1 })).actions).toEqual([]);
   });
+
+  it('names the parts that were asked, with or without records, so a page can tell "none" from "not kept here"', async () => {
+    const registry = new PluginEntityRecordsRegistryService();
+    registry.register({ namespace: 'org.test', pluginSlug: 'b', key: 'linked', label: 'Linked', matchKeys: ['orderNumber'], part: 'delivery', resolve: async () => [] });
+    registry.register({ namespace: 'org.test', pluginSlug: 'c', key: 'other', label: 'Other', matchKeys: ['somethingElse'], part: 'payment', resolve: async () => [] });
+    expect((await new EntityRecordsResolutionService(registry).resolve({ subject })).parts).toEqual(['delivery']);
+  });
 });

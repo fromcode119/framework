@@ -12,5 +12,7 @@ export interface IEntityRecordsResult {
   /** What can be started from the subject, from every provider that answered for it. */
   actions: IEntityRecordAction[];
   providers: string[];
+  /** The parts of the providers that were asked, records or none: a part nobody here provides is absent. */
+  parts: string[];
   errors: IEntityRecordProviderError[];
 }

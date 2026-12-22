@@ -1707,6 +1707,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 }
 
 .fc-record-card__aside:empty { display: none; }
+.fc-record-card:has(.fc-record-part__absent) { display: none; }
 .fc-record-card__head:has(.fc-record-card__aside:empty) { justify-content: space-between; }
 .fc-record-card__menu {
   position: relative;
