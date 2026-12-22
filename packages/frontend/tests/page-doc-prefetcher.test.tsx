@@ -56,6 +56,20 @@ describe('a theme prefetch entry that names a block', () => {
   });
 });
 
+describe('a theme prefetch entry that names a block and a variable', () => {
+  const entry = { key: 'owner', pluginSlug: 'alpha', path: '/owner', block: 'owner-card', variable: 'ownLook' };
+
+  it('is fetched for every page of a site that filled the variable, and page by page where it is empty', async () => {
+    const fetched = vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockResolvedValue({ name: 'A' });
+    const filled = { ui: { prefetchApis: [entry] }, variables: { ownLook: 'garden' } };
+    expect(await ThemeDataPrefetcher.prefetch(filled)).toEqual({ owner: { name: 'A' } });
+    const empty = { ui: { prefetchApis: [entry] }, variables: { ownLook: '' } };
+    expect(await ThemeDataPrefetcher.prefetch(empty)).toEqual({});
+    expect(await PageDocPrefetcher.prefetch({ slug: 'a', content: [{ type: 'owner-card' }] }, empty)).toEqual({ owner: { name: 'A' } });
+    fetched.mockRestore();
+  });
+});
+
 describe('PagePrefetchScriptView', () => {
   it('emits inert JSON the accessor reads, never a script that writes a global', () => {
     const html = renderToStaticMarkup(PagePrefetchScriptView.render({ payload: { k: '</script><b>&' } }));

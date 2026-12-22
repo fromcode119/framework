@@ -48,7 +48,7 @@ export class PageDocPrefetcher {
     const embeds = theme?.ui?.blockEmbeds;
     const blockTypes = PluginPagePrefetcher.blockTypesOf(PageDocPrefetcher.asRecord(doc), embeds);
     const slug = String(PageDocPrefetcher.asRecord(doc)?.slug ?? '').trim();
-    const pageEntries = apis.filter((entry) => (entry?.block
+    const pageEntries = apis.filter((entry) => !ThemePrefetchApiEntry.onEveryPage(entry, theme) && (entry?.block
       ? blockTypes.has(entry.block)
       : Array.isArray(entry?.pages) ? Boolean(slug) && entry.pages.includes(slug) : entry?.fromPage) && entry.key && entry.pluginSlug);
 
