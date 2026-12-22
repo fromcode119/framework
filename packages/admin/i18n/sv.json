@@ -189,6 +189,7 @@
       "relatedRecords": "Relaterade poster",
       "relatedEmpty": "Inget annat tillägg har ännu någon post kopplad till den här.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Person",
       "backLinks": {
         "title": "Hör till detta",
         "empty": "Inget här ännu.",

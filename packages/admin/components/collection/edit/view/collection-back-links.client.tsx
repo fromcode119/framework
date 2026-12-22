@@ -30,10 +30,13 @@ export class CollectionBackLinks extends AdminComponent {
   /** The email of the person this record is; empty when it is not one. */
   @prop declare email?: string;
   @prop declare navigate: (href: string) => void;
+  /** Set inside another card: only the lines are drawn, and this hears how many there are. */
+  @prop declare onShown?: (count: number) => void;
 
   @state private answers: IBackLinkAnswer[] = [];
 
   private asked = '';
+  private reported = 0;
   private alive = false;
 
   componentDidMount(): void {
@@ -43,7 +46,13 @@ export class CollectionBackLinks extends AdminComponent {
   }
 
   // The list of collections can arrive after the page does.
-  componentDidUpdate(): void { void this.load(); }
+  componentDidUpdate(): void {
+    void this.load();
+    const count = this.shown.length;
+    if (count === this.reported) return;
+    this.reported = count;
+    this.onShown?.(count);
+  }
 
   @watch('recordId')
   protected onRecordChanged(): void { this.answers = []; }
@@ -133,9 +142,15 @@ export class CollectionBackLinks extends AdminComponent {
     );
   }
 
+  /** A line with nothing on it and nothing to do is left out. */
+  private get shown(): IBackLinkAnswer[] {
+    return this.answers.filter((answer) => answer.docs.length || answer.failed || this.addAction(answer.link));
+  }
+
   render(): ReactNode {
-    // A line with nothing on it and nothing to do is left out; a page with no line has no card.
-    const shown = this.answers.filter((answer) => answer.docs.length || answer.failed || this.addAction(answer.link));
+    const shown = this.shown;
+    if (this.onShown) return <>{shown.map((answer) => this.renderLink(answer))}</>;
+    // A page with no line has no card.
     if (!shown.length) return null;
     return (
       <RecordCard title={AdminI18n.t('collection.edit.backLinks.title')}>

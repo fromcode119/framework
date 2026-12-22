@@ -189,6 +189,7 @@
       "relatedRecords": "Liittyvät tietueet",
       "relatedEmpty": "Millään muulla lisäosalla ei vielä ole tähän linkitettyä tietuetta.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Henkilö",
       "backLinks": {
         "title": "Tähän kuuluvat",
         "empty": "Täällä ei ole vielä mitään.",

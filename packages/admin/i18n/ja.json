@@ -189,6 +189,7 @@
       "relatedRecords": "関連レコード",
       "relatedEmpty": "このレコードにリンクされたレコードを持つプラグインはまだありません。",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "人物",
       "backLinks": {
         "title": "このレコードに属するもの",
         "empty": "まだ何もありません。",

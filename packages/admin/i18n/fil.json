@@ -189,6 +189,7 @@
       "relatedRecords": "Mga kaugnay na record",
       "relatedEmpty": "Wala pang ibang plugin na may record na naka-link dito.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Tao",
       "backLinks": {
         "title": "Kabilang dito",
         "empty": "Wala pa rito.",
