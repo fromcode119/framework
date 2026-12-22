@@ -3,7 +3,7 @@ import os from 'os';
 import path from 'path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SystemConstants } from '@fromcode119/core';
-import { SiteHoldingPage } from '../src/services/tenants/site-holding-page';
+import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 
 const variables = { stepOne: 'Details received', stepTwo: 'Writing pages', stepTwoNote: 'One per service', stepThree: '' };
 const theme = { slug: 'acme', version: '1.0.0', variables, holdingPage: { stages: [{ label: 'stepOne' }, { label: 'stepTwo', note: 'stepTwoNote' }, { label: 'stepThree' }], initialStage: 'stepTwo' } } as any;
