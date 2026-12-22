@@ -1,6 +1,7 @@
 import { EntityParseMode } from '@core/enums/entity-parse-mode.enum';
 import { EntityFieldErrorCode } from '@core/enums/entity-field-error-code.enum';
 import { CoercionUtils } from '@core/utils/coercion-utils';
+import { EntityNumberRule } from '@core/services/entity-number-rule';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { IField } from '@core/interfaces/field.interface';
 import { IEntityField } from '@core/entity/interfaces/entity-field.interface';
@@ -42,6 +43,8 @@ export class EntityValueParserService {
         continue;
       }
 
+      const refusal = EntityNumberRule.refusal(field, value);
+      if (refusal) errors.push(refusal);
       data[name] = this.coerceFieldValue(field, value);
     }
 
