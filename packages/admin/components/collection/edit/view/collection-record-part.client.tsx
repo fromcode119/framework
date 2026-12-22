@@ -37,6 +37,8 @@ export class CollectionRecordPart extends Reactor {
 
   @state private items: IRecordsHubItem[] | null = null;
   @state private actions: IRecordPartAction[] = [];
+  /** The parts something on this site answers for. */
+  @state private provided: string[] = [];
 
   private alive = false;
 
@@ -61,6 +63,7 @@ export class CollectionRecordPart extends Reactor {
       const result = await RecordPartSource.load(this.links.url, fresh, this.links.reads);
       if (!this.alive) return;
       this.actions = result.actions;
+      this.provided = result.parts;
       this.items = result.items;
     } catch {
       // The linked-records list reports a failed load; a section stays as its own fields.
@@ -117,9 +120,14 @@ export class CollectionRecordPart extends Reactor {
     return Icon ? <Icon size={15} /> : null;
   }
 
+  /** Whether anything here keeps such records: without it "none yet" would be said of a thing the site does not have. */
+  private isProvided(term: string): boolean {
+    return this.provided.some((part) => part === term || part.startsWith(`${term}.`) || term.startsWith(`${part}.`));
+  }
+
   /** Nothing yet: the collection's words for that, and the first thing that can be started beside them. */
   private renderEmpty(part: { term: string; empty: string; menu: boolean; settled: boolean }): ReactNode {
-    if (part.settled) return null;
+    if (part.settled || !this.isProvided(part.term)) return null;
     const first = this.standalone ? undefined : this.actionsOf(part.term)[0];
     if (!part.empty && !first) return null;
     return (
@@ -151,8 +159,13 @@ export class CollectionRecordPart extends Reactor {
 
   render(): ReactNode {
     const parts = this.links.partsOf(this.sectionKey);
+    if (!parts.length) return null;
+    // A card only parts fill stays off the page until something on this site answers for one of them.
+    if (this.standalone && this.place === RecordPartPlace.BODY && !parts.some((part) => this.isProvided(part.term) || this.groupsOf(part.term).length)) {
+      return <div className="fc-record-part__absent" />;
+    }
     // Until the answer is in there is nothing true to say: "none yet" would be a guess.
-    if (!parts.length || this.items === null) return null;
+    if (this.items === null) return null;
     if (this.place === RecordPartPlace.LEAD) {
       const groups = parts.flatMap((part) => this.groupsOf(part.term));
       return groups.length ? <div className="fc-record-part">{this.renderGroups(groups)}</div> : null;
