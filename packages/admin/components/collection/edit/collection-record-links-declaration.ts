@@ -29,13 +29,18 @@ export class CollectionRecordLinksDeclaration {
     // value would answer for every record there is.
     const keys: Record<string, string> = {};
     for (const [keyName, fieldName] of Object.entries(declared.keys)) {
-      const raw = formData?.[String(fieldName)];
+      const raw = CollectionRecordLinksDeclaration.valueAt(formData, String(fieldName));
       // Only a plain value identifies anything: a relationship loaded as an object would be sent as "[object Object]".
       const value = typeof raw === 'string' || typeof raw === 'number' ? String(raw).trim() : '';
       if (value) keys[String(keyName)] = value;
     }
     if (!Object.keys(keys).length) return null;
     return new CollectionRecordLinksDeclaration(kind, recordId, keys, String(declared.title || ''), String(declared.emptyHint || ''), declared.parts || {}, formData || {}, reads);
+  }
+
+  /** The value of a field, or of one name inside a structured field (`subjectKeys.orderNumber`). */
+  private static valueAt(formData: Record<string, any>, path: string): unknown {
+    return path.split('.').reduce<any>((value, name) => (value && typeof value === 'object' ? value[name] : undefined), formData);
   }
 
   get url(): string {

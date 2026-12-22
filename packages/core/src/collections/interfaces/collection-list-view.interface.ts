@@ -1,4 +1,5 @@
 import { ICollectionQuickEdit } from '@core/collections/interfaces/collection-quick-edit.interface';
+import { ICollectionListLinkedColumn } from '@core/collections/interfaces/collection-list-linked-column.interface';
 import { ICollectionListScope } from '@core/collections/interfaces/collection-list-scope.interface';
 
 /**
@@ -27,6 +28,8 @@ export interface ICollectionListView {
    * and the operator drags them into place; the numbers are written by the list, never typed.
    */
   readonly order?: string;
+  /** Columns that show a linked record of each row. */
+  readonly linked?: readonly ICollectionListLinkedColumn[];
   readonly quickEdit?: ICollectionQuickEdit;
   /**
    * The list's search ends in a scan button: a barcode or QR code read by the camera becomes the search.

@@ -1874,6 +1874,12 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 /* 16/24, a card's own band: the description stood 4px under the head's line. */
 .fc-admin-panel__body { display: flex; flex-direction: column; gap: 12px; padding: 16px var(--fc-card-pad-x); }
 .fc-admin-panel__body:empty { display: none; }
+/* A panel placed INSIDE a record's section is a part of that card, not a card in a card: the card's own
+   rule above it, and nothing of its own around it. */
+.fc-record-card .fc-admin-panel { margin: 0 calc(-1 * var(--fc-card-pad-x)); border: 0; border-top: var(--fc-record-rule); border-radius: 0; background: transparent; box-shadow: none; }
+.fc-record-card .fc-admin-panel .fc-record-card__head { border-bottom: 0; }
+.fc-record-card .fc-admin-panel__title { font-size: var(--fc-record-text); }
+.fc-record-card .fc-admin-panel__head--alone ~ *, .fc-record-card .fc-admin-panel__body { padding-top: 0; }
 .fc-admin-panel__description { font-size: var(--fc-record-text); line-height: var(--fc-leading); color: var(--fc-text-muted); }
 
 /* ── A recorded value: StructuredReadOnlyField ───────────────────────────────────────────────────────
@@ -4128,6 +4134,11 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 /* A band of a list card that holds something other than the table: a note, a progress bar. */
 .fc-list-band { padding: 16px var(--fc-card-pad-x); }
 
+/* A linked record's name inside a cell: it opens that record, the rest of the row opens its own. */
+.fc-cell-link { position: relative; padding: 0; border: 0; background: none; font: inherit; color: var(--fc-interactive); text-align: start; cursor: pointer; }
+.fc-cell-link::before { content: ''; position: absolute; inset: -8px; }
+.fc-cell-link:hover { text-decoration: underline; }
+
 /* A code-like name inside a cell keeps to its own width, under the words it belongs to. */
 .fc-dt-code { align-self: flex-start; margin-top: 2px; }
 
@@ -4158,7 +4169,11 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 }
 /* A card's body keeps the head's inset on a phone, so its content starts under the card's name. */
 @media (max-width: 640px) {
+  /* What runs to the card's edges bleeds by the padding the card has here. */
+  .fc-record-card { --fc-card-pad-x: 16px; }
   .fc-record-card__head, .fc-record-card__body:not(:empty) { padding-inline: 16px; }
+  /* A panel's button goes under its name when the two do not fit on one line. */
+  .fc-record-card .fc-admin-panel .fc-record-card__head { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
   /* A table running to the card's edges bleeds by the padding the card has HERE, not the wide one. */
   .fc-record-card__body .fc-sro-table { --fc-sro-inset: 16px; margin-inline: -16px; }
 }

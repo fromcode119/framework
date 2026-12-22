@@ -19,6 +19,7 @@ export * from '@core/clients/interfaces/browser-cookie-options.interface';
 export * from '@core/collections/interfaces/collection-archive.interface';
 export * from '@core/collections/interfaces/collection-hook-events.interface';
 export * from '@core/collections/interfaces/collection-input.interface';
+export * from '@core/collections/interfaces/collection-list-linked-column.interface';
 export * from '@core/collections/interfaces/collection-list-path-options.interface';
 export * from '@core/collections/interfaces/collection-list-scope.interface';
 export * from '@core/collections/interfaces/collection-list-view.interface';

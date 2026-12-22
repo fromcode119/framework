@@ -80,7 +80,7 @@ export class RuntimeConstants {
     // compares this list with that barrel.
     'Checkbox', 'ColorField', 'FileDropzone', 'LocalizedField', 'FieldRenderer', 'Column',
     'FieldSize', 'ButtonVariant', 'BadgeVariant', 'DateTimePickerGranularity', 'TimeOfDayUtils', 'ThemeMode',
-    'AdminPanel', 'AdminFactGrid', 'CompactPageHeader', 'PluginTrendChart',
+    'AdminPanel', 'AdminFactGrid', 'LinkedRecords', 'CompactPageHeader', 'PluginTrendChart',
     'AuthHooks', 'AuthProvider', 'AuthStore', 'ThemeHooks',
     'NotificationContextStore', 'NotificationHooks', 'NotificationProvider',
     'AdminComponent', 'AdminComponentKeys', 'AdminComponentRegistry', 'AdminPageKeys', 'AdminPageRegistry',

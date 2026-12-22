@@ -226,4 +226,10 @@ export class RecordSectionFields {
     }
     return values;
   }
+
+  /** Whether any value the sheet was opened on reads differently now. Unset and empty are one answer. */
+  static changed(before: Record<string, any>, record: Record<string, any>): boolean {
+    const read = (value: any) => JSON.stringify(value ?? '');
+    return Object.keys(before).some((name) => read(before[name]) !== read(record?.[name]));
+  }
 }

@@ -25,6 +25,12 @@ export interface IEntityRecordItem {
    * Given at all, a stage not named is one this record does not stand for (a refund is no payment received).
    */
   dates?: Record<string, string>;
+  /**
+   * Other correlation keys of the SAME matter this record can state. A subject that knows its order only
+   * by id learns the order's number from the order itself, and so reaches what is filed under the number.
+   * Only for the one record the subject belongs to — never for a list of similar ones.
+   */
+  keys?: Record<string, string>;
   /** Admin path to open the record (RuntimeLocationUtils.toAdminPath on the client). */
   href?: string;
   /** API path to download the document (PDF, file, …). */

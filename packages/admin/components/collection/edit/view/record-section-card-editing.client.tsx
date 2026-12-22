@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
+import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { RecordSectionFields } from '@/components/collection/edit/record-section-fields';
 import { FieldDisplayLabel } from '@/lib/collection/field-display-label';
@@ -32,6 +33,8 @@ export abstract class RecordSectionCardEditing extends Reactor {
 
   @state open = false;
   @state failed = false;
+  /** Asking whether what was typed may be thrown away. */
+  @state private asking = false;
   /** Whether anything (a part, a plugin) put an action in the card's ⋯; without one there is no ⋯. */
   private before: Record<string, any> = {};
 
@@ -80,7 +83,16 @@ export abstract class RecordSectionCardEditing extends Reactor {
   /** Told when the sheet has closed, saved or not. */
   protected closed(): void {}
 
+  /** Esc, the ✕, the ground and Cancel all close the sheet; none of them loses typed work without asking. */
+  @bound private leave(): void {
+    if (this.asking) return;
+    if (RecordSectionFields.changed(this.before, this.formData)) this.asking = true; else this.cancel();
+  }
+
+  @bound private stay(): void { this.asking = false; }
+
   @bound protected cancel(): void {
+    this.asking = false;
     this.handlePatch(this.before);
     if (this.failed) this.clearSaveError?.();
     this.open = false;
@@ -125,11 +137,12 @@ export abstract class RecordSectionCardEditing extends Reactor {
     const row = this.rowKey;
     const rowField = row ? this.rowField : null;
     return (
+      <>
       <EditSheet
         isOpen={this.open}
         title={row && rowField ? row : (title || AdminI18n.t('collection.edit.editSection'))}
         subtitle={this.recordTitle}
-        onClose={this.cancel}
+        onClose={this.leave}
         onSave={this.save}
         saving={this.saving}
         error={this.failed ? this.saveError : ''}
@@ -150,6 +163,15 @@ export abstract class RecordSectionCardEditing extends Reactor {
         </RecordReloadContext.context.Provider>
         )}</RecordReloadContext.context.Consumer>
       </EditSheet>
+      <ConfirmDialog
+        isOpen={this.asking}
+        onClose={this.stay}
+        onConfirm={this.cancel}
+        title={AdminI18n.t('collection.edit.unsavedChanges')}
+        description={AdminI18n.t('collection.edit.panel.leaveUnsaved')}
+        confirmLabel={AdminI18n.t('collection.edit.discard')}
+      />
+      </>
     );
   }
 }
