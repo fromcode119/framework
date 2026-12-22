@@ -2,6 +2,7 @@ import { EntityParseMode } from '@core/enums/entity-parse-mode.enum';
 import { EntityFieldErrorCode } from '@core/enums/entity-field-error-code.enum';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { EntityNumberRule } from '@core/services/entity-number-rule';
+import { EntityOptionRule } from '@core/services/entity-option-rule';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { IField } from '@core/interfaces/field.interface';
 import { IEntityField } from '@core/entity/interfaces/entity-field.interface';
@@ -43,7 +44,9 @@ export class EntityValueParserService {
         continue;
       }
 
-      const refusal = EntityNumberRule.refusal(field, value);
+      // A value the record already holds is not refused: an old row stays editable.
+      const unchanged = options.storedRecord !== undefined && JSON.stringify(String(options.storedRecord[name])) === JSON.stringify(String(value));
+      const refusal = unchanged ? null : EntityNumberRule.refusal(field, value) ?? EntityOptionRule.refusal(field, value);
       if (refusal) errors.push(refusal);
       data[name] = this.coerceFieldValue(field, value);
     }
