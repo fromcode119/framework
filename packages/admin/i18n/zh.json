@@ -190,6 +190,11 @@
       "relatedEmpty": "目前还没有其他插件持有与此记录关联的记录。",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "人员",
+      "panel": {
+        "openFull": "打开完整页面",
+        "leaveUnsaved": "此处已输入但未保存的内容将丢失。"
+      },
+      "progress": "进度",
       "backLinks": {
         "title": "属于此记录",
         "empty": "这里还没有内容。",

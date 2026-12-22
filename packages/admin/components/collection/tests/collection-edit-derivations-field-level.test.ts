@@ -3,7 +3,7 @@ import { CollectionEditDerivations } from '@/components/collection/edit/view/col
 
 /**
  * `admin.level` says how often an operator needs a field. A record draws its everyday fields; every section
- * holding more is one "More" row, opening that section in place (`?section=<key>,…`) with all of it.
+ * holding more is one "More" row, opening those fields in the drawer (`?section=<key>`).
  * A field the save depends on is drawn on the record whatever its level.
  */
 const selfFor = (fields: any[], state: Record<string, unknown> = {}, query = '') => ({
@@ -12,8 +12,6 @@ const selfFor = (fields: any[], state: Record<string, unknown> = {}, query = '')
 });
 
 const names = (d: any) => [...d.standardMainFieldSections, ...d.sidebarFieldSections].flatMap((s: any) => s.fields.map((f: any) => f.name));
-/** Everything the record draws, wherever it stands: its own places, and the foot where "More" opens. */
-const drawn = (d: any) => [...names(d), ...d.footSections.flatMap((s: any) => s.fields.map((f: any) => f.name))];
 
 describe('CollectionEditDerivations — what a record draws and lists under More', () => {
   const name = { name: 'name', type: 'text', label: 'Name' };
@@ -30,26 +28,21 @@ describe('CollectionEditDerivations — what a record draws and lists under More
     expect(d.openedSections).toEqual([]);
   });
 
-  it('opens a section WHERE IT WAS ASKED FOR — at the foot, not at the place the collection declares', () => {
+  it('opens a section in the drawer: the record is drawn as it was, and the row stays with its fields', () => {
     const costs = { ...cost, admin: { level: 'occasional', section: 'Costs' } };
     const listed = CollectionEditDerivations.build(selfFor([name, costs, key])).moreSections;
-    const costsKey = listed.find((row: any) => row.title === 'Costs').key;
+    const costsKey = listed.find((row: any) => row.title === 'Costs')!.key;
     const d = CollectionEditDerivations.build(selfFor([name, costs, key], {}, `section=${costsKey}`));
-    // The record keeps its own cards; the opened section is drawn at the foot, under "More".
     expect(names(d)).toEqual(['name']);
-    expect(d.footSections.flatMap((section: any) => section.fields.map((field: any) => field.name))).toEqual(['cost']);
-    expect(drawn(d)).toEqual(['name', 'cost']);
+    expect(d.footSections).toEqual([]);
     expect(d.openedSections).toEqual([costsKey]);
-    expect(d.moreSections.map((row: any) => row.key)).not.toContain(costsKey);
-    expect(d.moreSections).toHaveLength(1);
+    expect(d.moreSections.find((row: any) => row.key === costsKey)!.fields.map((field: any) => field.name)).toEqual(['cost']);
   });
 
-  it('keeps several sections open, named in the address', () => {
+  it('keeps a refused field in the drawer it is being corrected in', () => {
     const costs = { ...cost, admin: { level: 'occasional', section: 'Costs' } };
-    const keys = CollectionEditDerivations.build(selfFor([name, costs, key])).moreSections.map((row: any) => row.key);
-    const d = CollectionEditDerivations.build(selfFor([name, costs, key], {}, `section=${keys.join(',')}`));
-    expect(drawn(d).sort()).toEqual(['cost', 'name', 'replayKey']);
-    expect(d.moreSections).toEqual([]);
+    const d = CollectionEditDerivations.build(selfFor([name, costs], { fieldErrors: { cost: ['Must be a number'] } }));
+    expect(d.moreSections.flatMap((row: any) => row.fields.map((field: any) => field.name))).toEqual(['cost']);
   });
 
   it('shows the record as it is when a link names no section', () => {

@@ -190,6 +190,11 @@
       "relatedEmpty": "Még egyetlen más bővítmény sem tárol ehhez kapcsolódó rekordot.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Személy",
+      "panel": {
+        "openFull": "Megnyitás teljes oldalon",
+        "leaveUnsaved": "A beírt, de nem mentett adatok elvesznek."
+      },
+      "progress": "Előrehaladás",
       "backLinks": {
         "title": "Ehhez tartozik",
         "empty": "Itt még nincs semmi.",

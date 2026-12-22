@@ -39,6 +39,38 @@ describe('EntityRecordsResolutionService — person vs subject', () => {
     expect(seen.person[0].email).toBe('a@example.com');
   });
 
+  it('a linked record lends the subject its other keys, once', async () => {
+    const { registry, seen, service } = build();
+    registry.register({
+      namespace: 'org.test', pluginSlug: 'd', key: 'order', label: 'Order', matchKeys: ['orderId'],
+      resolve: async () => [{ ...item('order-1'), keys: { orderNumber: 'ORD-1', orderId: 'other' } }],
+    });
+    const result = await service.resolve({ subject: { kind: 'org.test:x:plan', id: '1', keys: { orderId: '7' } } });
+    expect(result.items.map((i) => i.id).sort()).toEqual(['linked-1', 'order-1']);
+    expect(seen.linked[0].subject.keys).toEqual({ orderId: '7', orderNumber: 'ORD-1' });
+  });
+
+  it('a key two linked records disagree on is not followed', async () => {
+    const { registry, seen, service } = build();
+    registry.register({
+      namespace: 'org.test', pluginSlug: 'd', key: 'orders', label: 'Orders', matchKeys: ['productId'],
+      resolve: async () => [{ ...item('order-1'), keys: { orderNumber: 'ORD-1' } }, { ...item('order-2'), keys: { orderNumber: 'ORD-2' } }],
+    });
+    await service.resolve({ subject: { kind: 'org.test:x:product', id: '1', keys: { productId: '7' } } });
+    expect(seen.linked).toHaveLength(0);
+  });
+
+  it('asked for one part, it asks only the providers that may hold it', async () => {
+    const { registry, seen, service } = build();
+    registry.register({
+      namespace: 'org.test', pluginSlug: 'd', key: 'money', label: 'Money', part: 'payment', matchKeys: ['orderNumber'],
+      resolve: async () => [item('payment-1'), { ...item('invoice-1'), part: 'payment.invoice' }],
+    });
+    const result = await service.resolve({ subject }, 'payment.invoice');
+    expect(result.items.map((i) => i.id)).toEqual(['invoice-1']);
+    expect(seen.linked).toHaveLength(0);
+  });
+
   it('a subject ref reaches only providers whose matchKey the subject offers', async () => {
     const { seen, service } = build();
     const result = await service.resolve({ subject });
@@ -77,5 +109,15 @@ describe('EntityRecordsResolutionService — person vs subject', () => {
     const result = await service.resolve({ subject });
     expect(result.items.map((i) => i.id)).toEqual(['linked-1']);
     expect(result.errors).toHaveLength(1);
+  });
+
+  it('puts the record that lends its keys first: it is what the others belong to', async () => {
+    const { registry, service } = build();
+    registry.register({
+      namespace: 'org.test', pluginSlug: 'e', key: 'matter', label: 'Matter', matchKeys: ['orderNumber'],
+      resolve: async () => [{ id: 'matter-1', title: 'The matter', group: 'Matter', kind: 'k', date: '2001-01-01', keys: { matterId: '7' } }],
+    });
+    const result = await service.resolve({ subject });
+    expect(result.items.map((i) => i.id)).toEqual(['matter-1', 'linked-1']);
   });
 });

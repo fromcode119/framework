@@ -8,9 +8,12 @@ import { AdminServices } from '@/lib/admin-services';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 
 import { CollectionEditUtils } from '@/components/collection/collection-edit-utils';
+import { CollectionEditDirtyState } from '@/components/collection/edit/view/collection-edit-dirty-state.client';
 import { AdminSlug } from '@/lib/i18n/admin-slug';
 import { CollectionEditDerivations } from '@/components/collection/edit/view/collection-edit-derivations.client';
 import { CollectionEditPageHandlers } from '@/components/collection/edit/view/collection-edit-page-handlers.client';
+import { CollectionEditRecordReload } from '@/components/collection/edit/view/collection-edit-record-reload.client';
+import { RecordPanels } from '@/components/record-panel/record-panels';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -24,12 +27,18 @@ export class CollectionEditPageLifecycle {
   static onMount(self: any): void {
     self.onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+        // One record is worked on at a time: the one on top.
+        if (!CollectionEditPageLifecycle.isOnTop(self)) { e.preventDefault(); return; }
         e.preventDefault();
         CollectionEditPageHandlers.submit(self, new Event('submit'), self.state.changeSummary);
         self.updateState('changeSummary', '');
       }
     };
     window.addEventListener('keydown', self.onKeyDown);
+    // Something saved in the panel over this record can show on it: an invoice issued, a parcel sent.
+    self.stopHearing = RecordPanels.shared.onWrite(() => { if (!CollectionEditPageLifecycle.isOnTop(self)) void CollectionEditRecordReload.reload(self); });
+    self.panelGuard = self.props.panel?.guard;
+    self.panelGuard?.(() => self.touched || (self.props.id !== 'new' && CollectionEditDirtyState.isDirty(self.state.formData, self.state.pristineFormData, false)));
     SiteStorefrontClient.current().then((siteStorefrontUrl) => self.setState({ siteStorefrontUrl }));
     CollectionEditPageLifecycle.run(self);
   }
@@ -37,6 +46,13 @@ export class CollectionEditPageLifecycle {
   static onUnmount(self: any): void {
     if (self.onKeyDown) window.removeEventListener('keydown', self.onKeyDown);
     if (self.slugValidationTimer) clearTimeout(self.slugValidationTimer);
+    self.stopHearing?.();
+    self.panelGuard?.(null);
+  }
+
+  /** Whether this record is the one being worked on, and not one the panel lies over. */
+  private static isOnTop(self: any): boolean {
+    return RecordPanels.shared.isTop(self.props.panel ? `/${self.props.pluginSlug}/${self.props.slug}/${self.props.id}` : null);
   }
 
   static run(self: any): void {

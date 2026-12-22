@@ -140,6 +140,8 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
     // under them. Same `users:view` permission: it reads records the viewer can already open.
     this.get(RouteConstants.SEGMENTS.ADMIN_RECORD_LINKS, this.auth.requirePermission('users:view'),
       this.controller.getRecordLinks);
+    this.post(RouteConstants.SEGMENTS.ADMIN_RECORD_LINKS, this.auth.requirePermission('users:view'),
+      this.controller.getRowLinks);
 
     // People management (unified identity model): list people, promote a person to a login account.
     this.get(RouteConstants.SEGMENTS.ADMIN_PEOPLE, this.auth.requirePermission('users:view'),

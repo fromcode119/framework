@@ -81,6 +81,10 @@ export class SystemController extends SystemAccountRoutes {
     return this.recordLinksController.getRecordLinks(req, res);
   }
 
+  async getRowLinks(req: Request, res: Response) {
+    return this.recordLinksController.getRowLinks(req, res);
+  }
+
   async savePerson(req: Request, res: Response) {
     return this.peopleController.savePerson(req, res);
   }

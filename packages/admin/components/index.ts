@@ -112,6 +112,8 @@ export * from '@/components/plugin-dashboard';
 // The full, schema-driven field renderer (relationship, array, date, media, custom admin.component, …).
 // Exposed so appearance shells edit records through the SAME renderer as the default admin instead of a
 // limited hand-rolled control set (which silently drops most fields).
+// The linked-records card, for a plugin that draws a record on a page of its own.
+export * from '@/components/collection/edit/view/linked-records.client';
 export * from '@/components/collection/view/field-renderer.client';
 export * from '@/components/collection/interfaces/collection-field.interface';
 export * from '@/components/collection/interfaces/field-renderer-props.interface';

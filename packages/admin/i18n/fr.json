@@ -190,6 +190,11 @@
       "relatedEmpty": "Aucun autre plugin ne possède encore d’enregistrement lié à celui-ci.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Personne",
+      "panel": {
+        "openFull": "Ouvrir en pleine page",
+        "leaveUnsaved": "Ce que vous avez saisi sans l’enregistrer sera perdu."
+      },
+      "progress": "Progression",
       "backLinks": {
         "title": "Rattaché à ceci",
         "empty": "Rien pour le moment.",

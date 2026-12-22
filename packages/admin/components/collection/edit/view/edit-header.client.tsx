@@ -11,6 +11,8 @@ import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { CollectionListUtils } from '@/components/collection/list/utils';
 import { EditHeaderRecordFacts } from '@/components/collection/edit/view/edit-header-record-facts.client';
 import { EditHeaderMenu } from '@/components/collection/edit/view/edit-header-menu.client';
+import { RecordProgress } from '@/components/collection/edit/view/record-progress.client';
+import { RecordPanels } from '@/components/record-panel/record-panels';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { ClipboardCopy } from '@/lib/clipboard-copy';
@@ -69,6 +71,8 @@ export class EditHeader extends PureReactor {
   /** The record's own address, which those menu rows extend with the section they open. */
   @prop declare recordHref?: string;
   @prop declare navigate?: (href: string) => void;
+  /** How many times the record was read again after a write; its stages are worked out again with it. */
+  @prop declare recordReads?: number;
   /** Render the header's content WITHOUT its own card — for when it is the head of the first section's
       card (the merged first card the reference draws). */
   @prop declare bare?: boolean;
@@ -122,6 +126,11 @@ export class EditHeader extends PureReactor {
   @bound private onSave(e: any): void {
     // A refused save is already on screen (the save bar's message, the fields' errors); nothing awaits it here.
     Promise.resolve(this.handleSubmit(e, '')).catch(() => undefined);
+  }
+
+  /** The record a stage is about, over this one. */
+  @bound private openLinked(href: string): void {
+    RecordPanels.shared.follow(href, (address) => this.navigate?.(address));
   }
 
   @bound private onDelete(): void {
@@ -218,6 +227,7 @@ export class EditHeader extends PureReactor {
             />
           )}
         </div>
+        {isNew ? null : <RecordProgress collection={collection} formData={formData} recordId={String(this.id)} reads={this.recordReads ?? 0} onOpen={this.openLinked} />}
         {this.askedStatus ? (
           <ConfirmDialog isOpen onClose={() => { if (!this.committing) this.askedStatus = null; }} onConfirm={() => void this.onStatusConfirm()}
             title={AdminI18n.t('collection.edit.statusConfirm', { status: this.askedStatus.label })}

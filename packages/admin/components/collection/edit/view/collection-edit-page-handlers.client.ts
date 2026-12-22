@@ -5,6 +5,7 @@ import { AdminServices } from '@/lib/admin-services';
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { AdminUrlUtils } from '@/lib/url-utils';
 import { CollectionEditUtils } from '@/components/collection/collection-edit-utils';
+import { RecordPanels } from '@/components/record-panel/record-panels';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { CollectionEditSubmitError } from '@/components/collection/edit/view/collection-edit-submit-error';
 import { VersionChangeSummary } from '@fromcode119/core/client';
@@ -40,6 +41,7 @@ export class CollectionEditPageHandlers {
 
   static handleInputChange(self: any, name: string, value: any): void {
     if (self.state.formData[name] !== value) self.updateState('activeVersionId', null);
+    self.touched = true;
     if (name === 'slug') self.updateState('slugManuallyEdited', true);
     CollectionEditPageHandlers.setFieldValue(self, name, value);
   }
@@ -62,6 +64,7 @@ export class CollectionEditPageHandlers {
   }
 
   static handlePatch(self: any, partial: Record<string, any>): void {
+    self.touched = true;
     for (const [name, value] of Object.entries(partial || {})) CollectionEditPageHandlers.setFieldValue(self, name, value);
   }
 
@@ -223,6 +226,7 @@ export class CollectionEditPageHandlers {
     self.setState({ deleting: true });
     try {
       await AdminApi.delete(`${AdminConstants.ENDPOINTS.COLLECTIONS.BASE}/${resolvedSlug}/${self.props.id}`);
+      RecordPanels.shared.wrote();
       self.props.router.push(`/${self.props.pluginSlug}/${self.props.slug}`);
     } catch (err: any) {
       // Refused: the banner says why. It is not a refused SAVE, so the save bar — "Unsaved changes",

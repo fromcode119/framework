@@ -10,6 +10,7 @@ import { AdminConstants } from '@/lib/constants/admin.constants';
 import { CollectionListRelationshipCellValue } from '@/components/collection/list/view/relationship-cell-value.client';
 import { CollectionListUtils } from '@/components/collection/list/utils';
 import { RecordOperations } from '@/components/collection/list/record-operations';
+import { LinkedCellValue } from '@/components/collection/list/view/linked-cell-value.client';
 import { RecordCellRenderers } from '@/components/collection/list/record-cell-renderers';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -40,12 +41,17 @@ export class CollectionListPageService {
     const fieldCols = collection.fields
       .filter((field: any) => field?.name && !hiddenFieldNames.has(field.name))
       .map((field: any) => field.name);
-    const columnNames = Array.from(new Set(['id', ...defaultCols, ...fieldCols, 'createdAt']));
+    const linkedCols: any[] = Array.isArray(collection.admin?.list?.linked) ? collection.admin.list.linked : [];
+    const columnNames = Array.from(new Set(['id', ...defaultCols, ...fieldCols, ...linkedCols.map((column) => column.name), 'createdAt']));
 
     const timestamps = collection.timestamps !== undefined ? collection.timestamps : true;
     const hasWorkflow = Boolean(collection.workflow);
 
     return columnNames.map((columnName) => {
+      const linked = linkedCols.find((column) => column.name === columnName);
+      if (linked) {
+        return { id: columnName, header: linked.label, sortable: false, className: undefined, accessor: (row: any) => <LinkedCellValue collection={collection} part={linked.part} row={row} /> };
+      }
       const field = collection.fields.find((item: any) => item.name === columnName);
       const header = field?.label || CollectionListPageService.systemColumnHeader(columnName) || CollectionListUtils.prettifyColumnName(columnName);
       return {

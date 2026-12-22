@@ -190,6 +190,11 @@
       "relatedEmpty": "Niciun alt plugin nu deține încă o înregistrare legată de aceasta.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persoană",
+      "panel": {
+        "openFull": "Deschide pe toată pagina",
+        "leaveUnsaved": "Ce ați scris și nu ați salvat se va pierde."
+      },
+      "progress": "Progres",
       "backLinks": {
         "title": "Aparține acestuia",
         "empty": "Încă nu e nimic aici.",

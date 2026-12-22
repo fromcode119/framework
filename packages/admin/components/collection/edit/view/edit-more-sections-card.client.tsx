@@ -1,74 +1,47 @@
 import { ReactNode } from 'react';
-import { PureReactor, prop } from '@fromcode119/react-class-components';
+import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { RecordCard } from '@/components/ui/view/record-card.client';
 import { CollectionEditRecordMore } from '@/components/collection/edit/view/collection-edit-record-more.client';
+import { RecordMoreSheet } from '@/components/collection/edit/view/record-more-sheet.client';
 
 /**
- * What else this record holds, at the foot of the record: one row per section the page does not draw,
- * its name and how many fields it adds.
+ * What else this record holds, at the foot of the record: one row per section with fields the page does
+ * not draw, its name and how many there are.
  *
- * It used to be a group inside the ⋯ menu, which is the wrong place for it twice over: a menu is where
- * you look for an ACTION, not for the rest of what you are reading, and a row that only exists while a
- * menu is open is a row nobody finds. Every record page worth copying puts these at the foot — one
- * line, a count, a way in — and so does this.
- *
- * Choosing a row opens that section where it belongs, on this same page, and the address keeps it open.
+ * Choosing a row opens those fields in the drawer, exactly as Edit on a card does: the page does not
+ * move, every field the row promised is there, and what can be changed is changed there.
  */
 export class EditMoreSectionsCard extends PureReactor {
-  @prop declare sections: Array<{ key: string; title: string; count: number }>;
-  @prop declare openedSections: string[];
+  @prop declare sections: Array<{ key: string; title: string; count: number; fields: any[] }>;
+  /** The section the address names; '' when none. */
+  @prop declare openKey: string;
   @prop declare recordHref: string;
   @prop declare navigate?: (href: string) => void;
+  /** What the drawer needs of the page: its form, its field renderer and its save. */
+  @prop declare sheet: Record<string, any>;
 
-  /**
-   * Choosing a row opens that section's held-back fields where the section is drawn: inside its card
-   * when the record already shows one (often a screen above), or just above this card when it does not.
-   * Either way it appeared somewhere other than where the operator pressed, and they had to go and find
-   * it. Once it is drawn the page moves so the section's head lands where the pressed row was.
-   */
-  /** The row just pressed and where it was, until the page has drawn what it opened. */
-  private pending: { key: string; pressedAt: number } | null = null;
+  @bound private close(): void { this.navigate?.(this.recordHref); }
 
-  private open(key: string, row: HTMLElement): void {
-    if (!this.recordHref || !this.navigate) return;
-    this.pending = { key, pressedAt: row.getBoundingClientRect().top };
-    this.navigate(CollectionEditRecordMore.hrefOpening(this.recordHref, this.openedSections || [], key));
-  }
-
-  /** The address now names the section, so the page has drawn it: move the page by what it moved. */
-  componentDidUpdate(): void {
-    const pending = this.pending;
-    if (!pending || !(this.openedSections || []).includes(pending.key)) return;
-    this.pending = null;
-    window.requestAnimationFrame(() => {
-      // At the foot a section is drawn under its own key (`section-side:…` for a side one); in its card
-      // in the side column, under the key that card answers to.
-      const section = [`section-${pending.key}`, CollectionEditRecordMore.anchorId(pending.key)]
-        .map((id) => document.getElementById(id)).find(Boolean);
-      if (!section) return;
-      const shift = section.getBoundingClientRect().top - pending.pressedAt;
-      if (Math.abs(shift) < 1) return;
-      let scroller: HTMLElement | null = section.parentElement;
-      while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /(auto|scroll)/.test(getComputedStyle(scroller).overflowY))) {
-        scroller = scroller.parentElement;
-      }
-      (scroller || document.scrollingElement || document.documentElement).scrollBy({ top: shift });
-    });
+  /** A link made before kept several sections open, "a,b": its first one is opened. */
+  private get opened(): { key: string; title: string; fields: any[] } | undefined {
+    const sections = this.sections || [];
+    return sections.find((section) => section.key === this.openKey)
+      || sections.find((section) => this.openKey.split(',').includes(section.key));
   }
 
   render(): ReactNode {
     const sections = this.sections || [];
     if (!sections.length || !this.recordHref || !this.navigate) return null;
+    const opened = this.opened;
     return (
-      <section className="fc-record-card fc-record-more">
-        <header className="fc-record-card__head">
-          <h2 className="fc-record-card__title">{AdminI18n.t('collection.edit.more')}</h2>
-        </header>
-        <div className="fc-record-card__body">
+      <>
+        <RecordCard title={AdminI18n.t('collection.edit.more')} className="fc-record-more">
           <div className="fc-record-card__rows">
             {sections.map((section) => (
-              <button key={section.key} type="button" className="fc-record-more__row" onClick={(event) => this.open(section.key, event.currentTarget)}>
+              <button key={section.key} type="button" className="fc-record-more__row" aria-haspopup="dialog"
+                onClick={() => this.navigate?.(CollectionEditRecordMore.hrefOpening(this.recordHref, [], section.key))}>
                 <span className="fc-record-more__name">{section.title}</span>
                 <span className="fc-record-more__count">
                   {AdminI18n.t(section.count === 1 ? 'collection.edit.moreOneField' : 'collection.edit.moreFields', { count: section.count })}
@@ -77,8 +50,9 @@ export class EditMoreSectionsCard extends PureReactor {
               </button>
             ))}
           </div>
-        </div>
-      </section>
+        </RecordCard>
+        {opened ? <RecordMoreSheet key={opened.key} {...(this.sheet as any)} section={opened} onClosed={this.close} /> : null}
+      </>
     );
   }
 }

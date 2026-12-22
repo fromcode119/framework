@@ -9,6 +9,8 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { StatusTone } from '@/components/collection/status-tone';
 import { CollectionEditRecordMore } from '@/components/collection/edit/view/collection-edit-record-more.client';
 import { CollectionEditFieldDepth } from '@/components/collection/edit/view/collection-edit-field-depth.client';
+import { AdminPageRegistry } from '@/lib/appearance/admin-page-registry';
+import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
 import { FieldLevel } from '@fromcode119/core/client';
 import { RecordSectionFields } from '@/components/collection/edit/record-section-fields';
 
@@ -169,14 +171,19 @@ export class CollectionEditDerivations {
      */
     const everySection = [...sidebarGrouped, ...mainFieldSections];
     const openedSections = CollectionEditRecordMore.openKeys(self.props.searchParams);
-    const draw = <T extends { key: string; fields: any[] }>(sections: T[]): T[] => CollectionEditRecordMore.draw(sections, openedSections, formData, self.state.fieldErrors);
+    /**
+     * An appearance that draws its own editor opens sections in place, as it always has; the console's own
+     * page opens them in the drawer, so nothing is added to a card because of the address.
+     */
+    const inPlaceKeys = AdminPageRegistry.shared.resolve(self.props.appearanceId, AdminPageKeys.COLLECTION_EDIT) ? openedSections : [];
+    const draw = <T extends { key: string; fields: any[] }>(sections: T[]): T[] => CollectionEditRecordMore.draw(sections, inPlaceKeys, formData, self.state.fieldErrors);
     /**
      * A section the record does not draw by itself appears WHERE IT WAS OPENED — at the foot, under
      * "More" — and not at the place the collection declares for it. Opening "Address" from the foot used
      * to redraw it in the side column, two screens up, and scroll the page there: the operator pressed a
      * row and the record moved under them. Where you ask is where it opens.
      */
-    const opensAtFoot = (section: { key: string; fields: any[] }): boolean => openedSections.includes(String(section.key))
+    const opensAtFoot = (section: { key: string; fields: any[] }): boolean => inPlaceKeys.includes(String(section.key))
       && !section.fields.some((field: any) => CollectionEditFieldDepth.shows(field, FieldLevel.EVERYDAY, formData, self.state.fieldErrors));
     const footSections = everySection.filter(opensAtFoot);
     const atFoot = new Set(footSections.map((section) => String(section.key)));
@@ -189,7 +196,7 @@ export class CollectionEditDerivations {
      */
     const standardMainFieldSections = CollectionEditDerivations.dataLast(inPlace(draw(mainFieldSections)));
     const fullWidthMainFieldSections: typeof standardMainFieldSections = [];
-    const moreSections = CollectionEditRecordMore.rows(everySection, openedSections, formData, self.state.fieldErrors);
+    const moreSections = CollectionEditRecordMore.rows(everySection, inPlaceKeys, formData, self.state.fieldErrors);
 
     const statusField = collection?.fields.find((field: any) => field?.name === 'status' && field?.type === 'select') as any;
     // A read-only status is changed by the collection's own actions (a refund moves through the service

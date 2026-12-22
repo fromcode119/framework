@@ -20,6 +20,10 @@ export class SystemRecordLinksController {
   private static readonly EMAIL_KEY = 'email';
   private static readonly PERSON_PART = 'person';
 
+  /** Rows of one list page asked about at once, and how many of them are resolved side by side. */
+  private static readonly MAX_ROWS = 200;
+  private static readonly SIDE_BY_SIDE = 8;
+
   constructor(private readonly runtime: SystemControllerRuntime) {}
 
   async getRecordLinks(req: Request, res: Response) {
@@ -39,6 +43,32 @@ export class SystemRecordLinksController {
         result.groups.push({ group: person.group, items: [person] });
       }
       res.json(result);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  }
+
+  /** One part of many records of a kind — a list's column — in one request: `{ kind, part, records: [{ id, keys }] }`. */
+  async getRowLinks(req: Request, res: Response) {
+    try {
+      const kind = CoercionUtils.toString(req.body?.kind).trim();
+      const part = CoercionUtils.toString(req.body?.part).trim();
+      const records = CoercionUtils.toParsedArray(req.body?.records) as any[];
+      if (!kind || !part) return res.status(400).json({ error: 'kind and part are required' });
+      if (records.length > SystemRecordLinksController.MAX_ROWS) return res.status(400).json({ error: `at most ${SystemRecordLinksController.MAX_ROWS} records at once` });
+
+      const subjects = records.map((record) => ({ kind, id: CoercionUtils.toString(record?.id).trim(), keys: SystemRecordLinksController.cleanKeys(record?.keys) }))
+        .filter((subject) => subject.id && Object.keys(subject.keys).length);
+      const rows: Record<string, unknown[]> = {};
+      const errors: unknown[] = [];
+      for (let start = 0; start < subjects.length; start += SystemRecordLinksController.SIDE_BY_SIDE) {
+        await Promise.all(subjects.slice(start, start + SystemRecordLinksController.SIDE_BY_SIDE).map(async (subject) => {
+          const result = await CoreServices.getInstance().entityRecordsResolution.resolve({ subject }, part);
+          rows[subject.id] = result.items;
+          errors.push(...result.errors);
+        }));
+      }
+      res.json({ rows, errors });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
@@ -83,8 +113,12 @@ export class SystemRecordLinksController {
     let parsed: unknown;
     try { parsed = JSON.parse(text); } catch { return null; }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return SystemRecordLinksController.cleanKeys(parsed);
+  }
+
+  private static cleanKeys(raw: unknown): Record<string, string> {
     const out: Record<string, string> = {};
-    for (const [name, value] of Object.entries(parsed as Record<string, unknown>)) {
+    for (const [name, value] of Object.entries((raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>)) {
       if (Object.keys(out).length >= SystemRecordLinksController.MAX_KEYS) break;
       const key = String(name ?? '').trim();
       const val = CoercionUtils.toString(value).trim();

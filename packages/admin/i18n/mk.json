@@ -190,6 +190,11 @@
       "relatedEmpty": "Ниеден друг приклучок сè уште нема запис поврзан со овој.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Лице",
+      "panel": {
+        "openFull": "Отвори на цела страница",
+        "leaveUnsaved": "Напишаното што не е зачувано ќе се изгуби."
+      },
+      "progress": "Напредок",
       "backLinks": {
         "title": "Припаѓа на овој запис",
         "empty": "Сè уште нема ништо тука.",

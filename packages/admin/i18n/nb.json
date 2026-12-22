@@ -190,6 +190,11 @@
       "relatedEmpty": "Ingen andre programtillegg har ennå en oppføring koblet til denne.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Åpne på hel side",
+        "leaveUnsaved": "Det du har skrevet uten å lagre, går tapt."
+      },
+      "progress": "Fremdrift",
       "backLinks": {
         "title": "Hører til her",
         "empty": "Ingenting her ennå.",

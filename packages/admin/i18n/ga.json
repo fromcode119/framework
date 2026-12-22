@@ -190,6 +190,11 @@
       "relatedEmpty": "Níl taifead nasctha leis an gceann seo ag aon bhreiseán eile fós.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Duine",
+      "panel": {
+        "openFull": "Oscail ar leathanach iomlán",
+        "leaveUnsaved": "Caillfear an méid a chlóscríobh tú gan sábháil."
+      },
+      "progress": "Dul chun cinn",
       "backLinks": {
         "title": "A bhaineann leis seo",
         "empty": "Níl aon rud anseo fós.",

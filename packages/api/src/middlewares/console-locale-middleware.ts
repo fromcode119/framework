@@ -31,7 +31,7 @@ export class ConsoleLocaleMiddleware {
 
   middleware() {
     return (req: any, _res: unknown, next: () => void): void => {
-      if (req.tenantSurface !== ConsoleLocaleMiddleware.ADMIN_SURFACE || req.localeExplicit || req.user?.id == null) {
+      if (!ConsoleLocaleMiddleware.isConsole(req) || req.localeExplicit || req.user?.id == null) {
         next();
         return;
       }
@@ -46,6 +46,12 @@ export class ConsoleLocaleMiddleware {
         .catch(() => undefined)
         .finally(() => next());
     };
+  }
+
+  /** An installation without separate sites binds no surface; there the admin part of the API is the console's. */
+  private static isConsole(req: any): boolean {
+    if (req.tenantSurface) return req.tenantSurface === ConsoleLocaleMiddleware.ADMIN_SURFACE;
+    return String(req.originalUrl || req.path || '').split('?')[0].split('/').includes(ConsoleLocaleMiddleware.ADMIN_SURFACE);
   }
 
   /** Drop one person's remembered language on a site, or everyone's on the site, or everyone's anywhere. */

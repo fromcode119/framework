@@ -190,6 +190,11 @@
       "relatedEmpty": "Ühelgi teisel pluginal pole veel selle kirjega seotud kirjet.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Isik",
+      "panel": {
+        "openFull": "Ava täislehel",
+        "leaveUnsaved": "Sisestatud, kuid salvestamata andmed lähevad kaotsi."
+      },
+      "progress": "Edenemine",
       "backLinks": {
         "title": "Selle juurde kuuluv",
         "empty": "Siin pole veel midagi.",

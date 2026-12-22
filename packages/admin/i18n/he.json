@@ -190,6 +190,11 @@
       "relatedEmpty": "עדיין אין תוסף אחר שמחזיק רשומה המקושרת לרשומה זו.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "אדם",
+      "panel": {
+        "openFull": "פתיחה בעמוד מלא",
+        "leaveUnsaved": "מה שהקלדת ולא שמרת כאן יאבד."
+      },
+      "progress": "התקדמות",
       "backLinks": {
         "title": "שייך לזה",
         "empty": "אין כאן עדיין דבר.",

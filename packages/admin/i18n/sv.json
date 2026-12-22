@@ -190,6 +190,11 @@
       "relatedEmpty": "Inget annat tillägg har ännu någon post kopplad till den här.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Öppna på helsida",
+        "leaveUnsaved": "Det du skrivit men inte sparat går förlorat."
+      },
+      "progress": "Förlopp",
       "backLinks": {
         "title": "Hör till detta",
         "empty": "Inget här ännu.",

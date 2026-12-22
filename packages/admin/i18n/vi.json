@@ -190,6 +190,11 @@
       "relatedEmpty": "Chưa có plugin nào khác chứa bản ghi liên kết với bản ghi này.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Người",
+      "panel": {
+        "openFull": "Mở toàn trang",
+        "leaveUnsaved": "Nội dung đã nhập mà chưa lưu sẽ bị mất."
+      },
+      "progress": "Tiến độ",
       "backLinks": {
         "title": "Thuộc về mục này",
         "empty": "Chưa có gì ở đây.",

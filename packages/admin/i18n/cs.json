@@ -190,6 +190,11 @@
       "relatedEmpty": "Žádný jiný plugin zatím nemá záznam propojený s tímto.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otevřít na celé stránce",
+        "leaveUnsaved": "Co jste napsali a neuložili, bude ztraceno."
+      },
+      "progress": "Průběh",
       "backLinks": {
         "title": "Patří k tomuto",
         "empty": "Zatím tu nic není.",

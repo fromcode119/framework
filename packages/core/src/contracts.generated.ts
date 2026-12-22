@@ -19,6 +19,7 @@ export * from '@core/clients/interfaces/browser-cookie-options.interface';
 export * from '@core/collections/interfaces/collection-archive.interface';
 export * from '@core/collections/interfaces/collection-hook-events.interface';
 export * from '@core/collections/interfaces/collection-input.interface';
+export * from '@core/collections/interfaces/collection-list-linked-column.interface';
 export * from '@core/collections/interfaces/collection-list-path-options.interface';
 export * from '@core/collections/interfaces/collection-list-scope.interface';
 export * from '@core/collections/interfaces/collection-list-view.interface';
@@ -29,6 +30,8 @@ export * from '@core/collections/interfaces/collection-public-listing.interface'
 export * from '@core/collections/interfaces/collection-query-interface.interface';
 export * from '@core/collections/interfaces/collection-quick-edit-field.interface';
 export * from '@core/collections/interfaces/collection-quick-edit.interface';
+export * from '@core/collections/interfaces/collection-record-step-condition.interface';
+export * from '@core/collections/interfaces/collection-record-step.interface';
 export * from '@core/collections/interfaces/collection-record-view.interface';
 export * from '@core/collections/interfaces/collection.interface';
 export * from '@core/collections/interfaces/index-negated-value.interface';

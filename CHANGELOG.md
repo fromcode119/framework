@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.868] - 2026-12-22
+
+### Added
+
+- **records**: one way to open and edit, links lead with what they belong to
+- **admin**: show how far a record has got, with the day of every stage
+- **admin**: a section, the history and a linked record all open in one drawer, and a record shows how far it has got
+
+### Fixed
+
+- **admin**: the version history says its name once
+
 ## [0.2.867] - 2026-12-22
 
 ### Fixed

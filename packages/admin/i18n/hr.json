@@ -190,6 +190,11 @@
       "relatedEmpty": "Nijedan drugi dodatak još nema zapis povezan s ovim.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otvori na cijeloj stranici",
+        "leaveUnsaved": "Ono što ste upisali, a niste spremili, bit će izgubljeno."
+      },
+      "progress": "Napredak",
       "backLinks": {
         "title": "Pripada ovome",
         "empty": "Ovdje još nema ničega.",

@@ -190,6 +190,11 @@
       "relatedEmpty": "Noben drug vtičnik še nima zapisa, povezanega s tem.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Oseba",
+      "panel": {
+        "openFull": "Odpri na celi strani",
+        "leaveUnsaved": "Vneseno in neshranjeno bo izgubljeno."
+      },
+      "progress": "Napredek",
       "backLinks": {
         "title": "Pripada temu",
         "empty": "Tu še ni ničesar.",

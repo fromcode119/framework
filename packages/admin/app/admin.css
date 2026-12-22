@@ -1115,6 +1115,32 @@ html.dark {
   border-start-end-radius: 0;
 }
 .fc-record-head__main { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
+/* How far the record has got: one dot and one word per stage, joined by a line, its date under it. A row of
+   its own under the title; on a phone the stages stand one under another, because five across are unreadable. */
+.fc-stages { flex: 1 0 100%; display: flex; margin: 4px 0 0; padding: 0; list-style: none; }
+.fc-stages[data-waiting="true"] { visibility: hidden; }
+.fc-stages__step { position: relative; flex: 1 1 0; min-width: 0; display: grid; row-gap: 2px; padding-inline-end: 8px; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
+/* The line to the next stage: solid once this one is behind, faint while it is still ahead. */
+.fc-stages__step:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 4px; inset-inline: 16px 6px; height: 2px; border-radius: 2px; background: var(--fc-border-strong); }
+.fc-stages__step[data-state="done"]:not(:last-child)::after { background: var(--fc-success); }
+.fc-stages__dot { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--fc-border-strong); background: var(--fc-surface); }
+.fc-stages__step[data-state="done"] .fc-stages__dot { background: var(--fc-success); box-shadow: none; }
+.fc-stages__step[data-state="stopped"] .fc-stages__dot { background: var(--fc-danger); box-shadow: none; }
+.fc-stages__label { min-width: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fc-weight-strong); text-align: start; overflow-wrap: anywhere; }
+.fc-stages__step[data-state="done"] .fc-stages__label,
+.fc-stages__step[data-state="stopped"] .fc-stages__label { color: var(--fc-text); }
+button.fc-stages__label { position: relative; cursor: pointer; }
+button.fc-stages__label::before { content: ''; position: absolute; inset: -6px; }
+button.fc-stages__label:hover { color: var(--fc-interactive); }
+.fc-stages__dot { margin-bottom: 4px; }
+.fc-stages__date { min-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) {
+  .fc-stages { flex-direction: column; gap: 6px; }
+  .fc-stages__step { flex: none; grid-template-columns: 12px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 0; }
+  .fc-stages__step:not(:last-child)::after { inset-block: 16px -8px; inset-inline: 4px auto; width: 2px; height: auto; }
+  .fc-stages__dot { margin: 0; }
+}
+
 /* On a phone the actions stay beside the title, at its top, instead of taking a row of their own. */
 /* On a phone the number and date take the whole line; the states and ⋯ follow on a row of their own. */
 @media (max-width: 639px) { .fc-record-head { align-items: flex-start; gap: 10px; } .fc-record-head__main { flex-basis: 100%; } }
@@ -1661,6 +1687,22 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   .fc-sheet__foot > * { flex: 0 0 auto; }
 }
 
+/* A whole RECORD in the drawer: opened from a link on the page under it. Wider than a section's drawer,
+   because it holds a page and not a list of fields, and it takes the phone's whole height. */
+.fc-sheet--record .fc-sheet__panel { height: calc(100dvh - var(--fc-sheet-phone-top)); }
+.fc-sheet--record .fc-sheet__head { align-items: center; }
+.fc-sheet--record .fc-sheet__body { display: block; }
+/* One darkened page, however many records are open: those under the top one keep no ground of their own. */
+.fc-sheet--record[data-under="true"] { pointer-events: none; }
+.fc-sheet--record[data-under="true"] > .fc-sheet__backdrop { background: transparent; }
+.fc-command-bar.fc-edit-footer--panel { z-index: 501; }
+@media (min-width: 640px) {
+  .fc-sheet--record .fc-sheet__panel { width: min(760px, 100%); height: 100%; }
+  .fc-command-bar.fc-edit-footer--panel { inset-inline: auto 24px; width: min(728px, calc(100% - 48px)); }
+}
+/* The record's own body needs room for that bar only when it is there. */
+body:has(.fc-edit-footer--panel) .fc-sheet--record .fc-sheet__body { padding-bottom: 96px; }
+
 /* The page never scrolls under an open dialog, at any width. */
 html:has(.fc-sheet) { overflow: hidden; }
 
@@ -1832,6 +1874,12 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 /* 16/24, a card's own band: the description stood 4px under the head's line. */
 .fc-admin-panel__body { display: flex; flex-direction: column; gap: 12px; padding: 16px var(--fc-card-pad-x); }
 .fc-admin-panel__body:empty { display: none; }
+/* A panel placed INSIDE a record's section is a part of that card, not a card in a card: the card's own
+   rule above it, and nothing of its own around it. */
+.fc-record-card .fc-admin-panel { margin: 0 calc(-1 * var(--fc-card-pad-x)); border: 0; border-top: var(--fc-record-rule); border-radius: 0; background: transparent; box-shadow: none; }
+.fc-record-card .fc-admin-panel .fc-record-card__head { border-bottom: 0; }
+.fc-record-card .fc-admin-panel__title { font-size: var(--fc-record-text); }
+.fc-record-card .fc-admin-panel__head--alone ~ *, .fc-record-card .fc-admin-panel__body { padding-top: 0; }
 .fc-admin-panel__description { font-size: var(--fc-record-text); line-height: var(--fc-leading); color: var(--fc-text-muted); }
 
 /* ── A recorded value: StructuredReadOnlyField ───────────────────────────────────────────────────────
@@ -4086,6 +4134,11 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 /* A band of a list card that holds something other than the table: a note, a progress bar. */
 .fc-list-band { padding: 16px var(--fc-card-pad-x); }
 
+/* A linked record's name inside a cell: it opens that record, the rest of the row opens its own. */
+.fc-cell-link { position: relative; padding: 0; border: 0; background: none; font: inherit; color: var(--fc-interactive); text-align: start; cursor: pointer; }
+.fc-cell-link::before { content: ''; position: absolute; inset: -8px; }
+.fc-cell-link:hover { text-decoration: underline; }
+
 /* A code-like name inside a cell keeps to its own width, under the words it belongs to. */
 .fc-dt-code { align-self: flex-start; margin-top: 2px; }
 
@@ -4116,7 +4169,11 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 }
 /* A card's body keeps the head's inset on a phone, so its content starts under the card's name. */
 @media (max-width: 640px) {
+  /* What runs to the card's edges bleeds by the padding the card has here. */
+  .fc-record-card { --fc-card-pad-x: 16px; }
   .fc-record-card__head, .fc-record-card__body:not(:empty) { padding-inline: 16px; }
+  /* A panel's button goes under its name when the two do not fit on one line. */
+  .fc-record-card .fc-admin-panel .fc-record-card__head { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
   /* A table running to the card's edges bleeds by the padding the card has HERE, not the wide one. */
   .fc-record-card__body .fc-sro-table { --fc-sro-inset: 16px; margin-inline: -16px; }
 }

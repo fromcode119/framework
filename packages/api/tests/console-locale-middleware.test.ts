@@ -41,6 +41,13 @@ describe('ConsoleLocaleMiddleware', () => {
     expect(store.locale).toBe('bg');
   });
 
+  it('knows the console by the address on an installation without separate sites', async () => {
+    const middleware = new ConsoleLocaleMiddleware(manager({ personal: 'bg' }, { count: 0 }));
+    const single = (originalUrl: string) => consoleRequest({ tenantSurface: undefined, originalUrl });
+    expect((await run(middleware, single('/api/v1/system/admin/record-links?kind=x'))).store.locale).toBe('bg');
+    expect((await run(middleware, single('/api/v1/plugins/shop/orders?from=/admin/'))).store.locale).toBe('en');
+  });
+
   it('leaves the storefront, anonymous requests and a named locale alone', async () => {
     const middleware = new ConsoleLocaleMiddleware(manager({ personal: 'bg' }, { count: 0 }));
     expect((await run(middleware, consoleRequest({ tenantSurface: 'storefront' }))).store.locale).toBe('en');
