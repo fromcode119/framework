@@ -19,7 +19,7 @@ export class LocalStorageDriver implements IStorageDriver {
    * nothing about sites and should not: it knows only that its root is answered when asked.
    *
    * `sharedDir` is where files written before the directory was split still sit. Reads look there when
-   * the directory in force has no such file; nothing is ever written to or deleted from it here.
+   * the directory in force has no such file, and a delete removes it from there; nothing is written to it.
    */
   constructor(
     private readonly uploadDirInput: string | (() => string),
@@ -140,7 +140,8 @@ export class LocalStorageDriver implements IStorageDriver {
   }
 
   async delete(filepath: string): Promise<void> {
-    await fs.unlink(this.resolveContainedPath(filepath));
+    // Where `locate` finds it: a file deleted or made private must not stay served from the shared parent.
+    await fs.unlink(await this.locate(filepath));
   }
 
   getUrl(filepath: string): string {

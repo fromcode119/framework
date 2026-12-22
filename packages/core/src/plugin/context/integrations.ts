@@ -69,7 +69,8 @@ export class IntegrationsContextProxy {
       remove: async (filepath: string, space?: string) => {
         const stored = String(filepath ?? '').trim();
         if (!stored) throw new Error('context.storage.remove needs the path upload returned');
-        const owned = await manager.db.withPlatformAdmin(() => manager.db.findOne(SystemConstants.TABLE.MEDIA, { path: stored }));
+        const owned = await manager.db.withPlatformAdmin(async () => await manager.db.findOne(SystemConstants.TABLE.MEDIA, { path: stored })
+          || manager.db.findOne(SystemConstants.TABLE.MEDIA, { optimizedPath: stored })); // the webp variant is the library's too
         if (owned) {
           throw new Error(`context.storage.remove refused "${stored}": it belongs to the media library, not to plugin "${plugin.manifest.slug}".`);
         }
