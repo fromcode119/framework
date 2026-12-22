@@ -104,9 +104,14 @@ export class AuthRequestGate {
           // guards saw only `admin` and the database correctly served the *request* tenant.
           const tenantId = String(req.tenantId ?? '').trim();
           // A customers' console session acting on its site's account is the console's own: bound to its workspace.
-          const user = await this.verifyToken(t, req.consoleAccountSessionTenant ? { tenantId: String(req.consoleAccountSessionTenant) } : tenantId ? { tenantId } : {});
+          // A plugin's own page acts on the site it is open on, with a session that may be in another site.
+          const page = isAdminCtx ? req.pluginPageSession : null;
+          const expected = page ? page.tenantId : req.consoleAccountSessionTenant ? String(req.consoleAccountSessionTenant) : tenantId;
+          const user = await this.verifyToken(t, expected ? { tenantId: expected } : {});
+          if (page && String(user?.id ?? '') !== page.userId) throw new Error('Session belongs to another account');
           if (user) {
-            const signedIn = await this.applyTenantRoles(user, tenantId);
+            const scoped = await this.applyTenantRoles(user, tenantId);
+            const signedIn = page ? AuthRequestGate.onPageSite(scoped, tenantId) : scoped;
             // The storefront's own cookie: the site is seen as a visitor sees it (`StorefrontVisitorUser`).
             req.user = !isAdminCtx && t !== bearer ? StorefrontVisitorUser.of(signedIn, req) : signedIn;
             this.logger.debug(`Session validated for ${req.url || 'unknown'}`);
@@ -173,6 +178,16 @@ export class AuthRequestGate {
 
       next();
     };
+  }
+
+  /**
+   * The account as the page's site knows it. Its roles there were just resolved; what the token carried
+   * for the site it was minted in — the permissions, the site-admin mark — says nothing about this one.
+   */
+  private static onPageSite(user: any, tenantId: string): any {
+    const { permissions, siteAdmin, ...account } = user;
+    void permissions; void siteAdmin;
+    return { ...account, tenantId };
   }
 
   getSessionCookieNames(req: any): string[] {

@@ -54,7 +54,16 @@ export class AdminTenantResolver {
       return { tenant: workspace };
     }
 
+    // A plugin's own page acts on the site it is open on, for a member of that site; anyone else keeps
+    // what their session says.
+    const pageSite = customerConsole ? null : await this.workspaceHosts.pluginPageSite(req);
     const tenantId = String(claim?.tenantId || '').trim();
+    if (pageSite && await this.memberships.hasAccess(userId, pageSite.id)) {
+      // The session may name another site; the auth gate accepts it for this account only (AuthRequestGate).
+      if (tenantId !== pageSite.id) req.pluginPageSession = { userId, tenantId };
+      return { tenant: pageSite };
+    }
+
     if (customerConsole) {
       // Only the workspaces this site sold the person, whatever else the account may administer: the
       // address belongs to the site's customers, and another site's data never opens on it.

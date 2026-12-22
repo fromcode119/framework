@@ -161,7 +161,7 @@ export class SystemMetadataController {
       : null;
     steps.mark('standalone');
     const contentSecurityPolicy = StorefrontContentSecurityPolicy.of(this.runtime.themeManager.getThemes().find((theme) => theme.state === ThemeState.ACTIVE) ?? null, plugins,
-      [ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.API_APP)], pluginPublicSettings);
+      await this.apiOrigins(site?.id ?? null), pluginPublicSettings);
     steps.mark('csp');
     const payload = {
       ...metadata,
@@ -258,5 +258,19 @@ export class SystemMetadataController {
     );
     steps.mark('menu');
     return { publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu };
+  }
+
+  /**
+   * The platform's api address as an origin a site's own theme may load from — unless that address is
+   * ANOTHER site's domain, as on a deployment whose first site took the platform's host. A page calls the
+   * api on its own origin, so nothing needs it there, and the header would tie two separate sites together.
+   */
+  private async apiOrigins(siteId: string | null): Promise<string[]> {
+    const origin = ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.API_APP);
+    if (!origin || !siteId) return [origin];
+    const url = new URL(origin);
+    const tenants = TenantResolverService.shared(this.runtime.db);
+    const owner = await tenants.resolveByHost(url.host) ?? await tenants.resolveByHost(url.hostname);
+    return owner && owner.id !== siteId ? [] : [origin];
   }
 }

@@ -39,6 +39,13 @@ describe('the storefront policy for a site\'s own theme', () => {
     )!;
 
     const script = policy.split('; ').find((directive) => directive.startsWith('script-src'));
-    expect(script).toBe("script-src 'self' https://cdn.stats.example https://edge.stats.example 'unsafe-inline'");
+    expect(script).toBe("script-src 'self' https://cdn.stats.example https://edge.stats.example 'unsafe-inline' data:");
+  });
+
+  it('lets the import map\'s data: modules load, which is how a theme gets React and the SDK', () => {
+    const policy = StorefrontContentSecurityPolicy.of(theme({ ownerTenantId: 't1' }), [])!;
+
+    expect(policy.split('; ').find((directive) => directive.startsWith('script-src'))).toBe("script-src 'self' 'unsafe-inline' data:");
+    expect(policy).toContain("default-src 'self';");
   });
 });

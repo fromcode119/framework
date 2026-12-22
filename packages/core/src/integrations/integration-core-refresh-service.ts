@@ -73,6 +73,7 @@ export class IntegrationCoreRefreshService {
         storage: new MediaManager({
           [MediaManager.PUBLIC_SPACE]: StorageFactory.create('local', {
             uploadDir: () => ProjectPaths.withTenantSubdirectory(uploadDir),
+            sharedDir: uploadDir,
             publicUrlBase: publicUrl,
           }),
           [PrivateStorageDriverFactory.SPACE]: PrivateStorageDriverFactory.create(uploadDir),

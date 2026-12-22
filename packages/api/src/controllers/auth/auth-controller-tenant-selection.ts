@@ -191,7 +191,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
   /**
    * PUBLIC: whose console is this host? The admin app asks before anyone is signed in, so a
    * workspace domain shows its own login (locked appearance, tenant name) rather than the platform's.
-   * Nothing here that the domain itself does not already tell; `platformName` is '' when cleared.
+   * Nothing here that the domain itself does not already tell; `platformName` is '' when cleared, or on an unnamed SITE.
    */
   async hostInfo(req: Request, res: Response) {
     const own = WorkspaceHostService.of(req), customerConsole = own ? null : WorkspaceHostService.customerConsoleOf(req), workspace = own ?? customerConsole;
@@ -203,7 +203,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
       accountHost: Boolean(customerConsole), signIn: customerConsole ? await WorkspaceHostService.signInOf(customerConsole.id) : '', // its people sign in on the selling site
       // Whether crawlers may index this console: read before sign-in (robots.txt, X-Robots-Tag); reveals nothing robots.txt would not.
       searchIndexing: await PlatformSettingsService.readFlag(SystemConstants.META_KEY.ADMIN_SEARCH_INDEXING),
-      platformName: await this.readOwnerMetaValue(SystemConstants.META_KEY.PLATFORM_NAME, workspace?.id ?? null),
+      platformName: await this.readOwnerMetaValue(SystemConstants.META_KEY.PLATFORM_NAME, workspace?.id ?? null, !own || own.isWorkspace),
     });
   }
 

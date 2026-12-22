@@ -1,6 +1,6 @@
 import { Request } from 'express';
 import { AuthManager } from '@fromcode119/auth';
-import { ApplicationUrlUtils, BaseController, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry, AccountSecurityRows } from '@fromcode119/core';
+import { ApplicationUrlUtils, BaseController, SiteIdentitySettings, TenantResolverService, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry, AccountSecurityRows } from '@fromcode119/core';
 import { FrameworkEmailSender } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
 import { ApiUrlUtils } from '@api/utils/url';
@@ -88,13 +88,14 @@ export class AuthControllerSharedInfrastructure extends BaseController {
    * this request first, and falls back to the platform's row. The platform row used to win outright,
    * so a site could not decide for itself: the platform's `frontend_auth_enabled = false` switched
    * off password reset on a storefront whose own setting was `true`, and auth emails were signed with
-   * the platform's name instead of the site's. Platform-owned and undeclared keys read as before.
+   * the platform's name instead of the site's. Platform-owned and undeclared keys read as before. What
+   * says WHO the site is never falls back: see {@link SiteIdentitySettings}.
    */
   protected async readMetaRow(key: string): Promise<any | null> {
     if (AccountSecurityRows.owns(key)) return AccountSecurityRows.read(this.db, key);
     if (RequestContextUtils.getTenantId() && AuthControllerSharedInfrastructure.isSiteOwned(key)) {
       const site = await this.db.findOne(SystemConstants.TABLE.META, { key });
-      if (site) return site;
+      if (site || SiteIdentitySettings.owns(key)) return site ?? null;
     }
     // The platform marker sees every site's row too, so take the platform's own (`tenant_id IS NULL`).
     const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.META, { where: { key } }));
@@ -104,13 +105,14 @@ export class AuthControllerSharedInfrastructure extends BaseController {
   }
 
   /**
-   * A setting as the OWNER of a host sees it — that site's row, else the platform's — whatever site
-   * the browser last worked in. The sign-in of a console names whose console it is.
+   * A setting as the OWNER of a host sees it, whatever site the browser last worked in: the sign-in of a
+   * console names whose console it is. `inherits` false: a site with no row of its own answers ''.
    */
-  protected async readOwnerMetaValue(key: string, ownerTenantId: string | null): Promise<string> {
+  protected async readOwnerMetaValue(key: string, ownerTenantId: string | null, inherits = true): Promise<string> {
     const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.META, { where: { key } }));
     const list: any[] = Array.isArray(rows) ? rows : [];
     const own = ownerTenantId ? list.find((row) => row?.tenant_id === ownerTenantId) : undefined;
+    if (ownerTenantId && !own && !inherits) return '';
     const row = own ?? list.find((candidate) => (candidate?.tenant_id ?? null) === null);
     return String(row?.value ?? '').trim();
   }
@@ -171,12 +173,25 @@ export class AuthControllerSharedInfrastructure extends BaseController {
       return siteName;
     }
 
+    const boundName = await this.unnamedSiteName();
+    if (boundName) {
+      return boundName;
+    }
+
     const envAppName = String(process.env.APP_NAME || '').trim();
     if (envAppName) {
       return envAppName;
     }
 
     return 'Platform';
+  }
+
+  /** A site nobody named signs with its own address; a workspace is the platform's product and signs with its name. */
+  private async unnamedSiteName(): Promise<string> {
+    const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();
+    if (!tenantId) return '';
+    const tenant = await TenantResolverService.shared(this.db).resolveById(tenantId);
+    return tenant && !tenant.isWorkspace ? tenant.primaryHost : this.readOwnerMetaValue(SystemConstants.META_KEY.PLATFORM_NAME, null);
   }
 
   /**

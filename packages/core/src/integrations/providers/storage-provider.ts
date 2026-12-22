@@ -63,6 +63,7 @@ export class StorageIntegrationDefinition {
           [MediaManager.PUBLIC_SPACE]: StorageFactory.create('local', {
             ...config,
             uploadDir: () => ProjectPaths.withTenantSubdirectory(absolutePath),
+            sharedDir: absolutePath, // files from before the sites had directories, as `/uploads` serves them
           }),
           // The PARENT, deliberately: this only has to resolve outside the statically served tree,
           // and that is a property of the root rather than of any one site.
