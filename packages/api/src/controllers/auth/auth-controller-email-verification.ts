@@ -100,6 +100,8 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
     const previousTokenHash = String((await this.getMetaValue(this.getEmailVerifyTokenHashKey(userId))) || '').trim();
+    // A link sent again carries on what the sign-up said: whoever listens for the confirmation is told the same.
+    const carried = context ?? (previousTokenHash ? CoercionUtils.toObject(CoercionUtils.toParsedObject(await this.getMetaValue(this.getEmailVerifyTokenKey(previousTokenHash))).context) : {});
     if (previousTokenHash && previousTokenHash !== tokenHash) {
       await this.deleteMeta(this.getEmailVerifyTokenKey(previousTokenHash));
     }
@@ -108,7 +110,7 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
       userId,
       email,
       expiresAt: expiresAt.toISOString(),
-      context: context && Object.keys(context).length ? context : undefined
+      context: Object.keys(carried).length ? carried : undefined
     };
 
     await this.upsertMeta(this.getEmailVerifyTokenKey(tokenHash), JSON.stringify(payload));
