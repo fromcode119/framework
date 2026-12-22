@@ -1,6 +1,7 @@
 import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
+import { StoredMediaName } from '@core/media/stored-media-name';
 import { PluginKeyspace } from '@core/plugin/context/plugin-keyspace';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 
@@ -69,10 +70,11 @@ export class IntegrationsContextProxy {
       remove: async (filepath: string, space?: string) => {
         // One spelling for the library check and the removal: the driver also accepts `/uploads/<name>`,
         // which a check on the raw text let through to a library file.
-        const stored = String(filepath ?? '').trim().replace(/^\/+/, '').replace(/^uploads\//, '');
-        if (!stored || /[/\\%]/.test(stored)) throw new Error('context.storage.remove needs the path upload returned');
-        const owned = await manager.db.withPlatformAdmin(async () => await manager.db.findOne(SystemConstants.TABLE.MEDIA, { path: stored })
-          || manager.db.findOne(SystemConstants.TABLE.MEDIA, { optimizedPath: stored })); // the webp variant is the library's too
+        const stored = StoredMediaName.of(filepath);
+        if (!stored) throw new Error('context.storage.remove needs the path upload returned');
+        const spellings = { in: StoredMediaName.spellings(stored) };
+        const owned = await manager.db.withPlatformAdmin(async () => await manager.db.findOne(SystemConstants.TABLE.MEDIA, { path: spellings })
+          || manager.db.findOne(SystemConstants.TABLE.MEDIA, { optimizedPath: spellings })); // the webp variant is the library's too
         if (owned) {
           throw new Error(`context.storage.remove refused "${stored}": it belongs to the media library, not to plugin "${plugin.manifest.slug}".`);
         }

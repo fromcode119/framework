@@ -17,7 +17,7 @@ function setup(mediaRows: Array<{ path?: string; optimizedPath?: string }> = [])
     driver: { delete: vi.fn() },
   };
   const db = {
-    findOne: vi.fn(async (table: string, where: any) => (table === SystemConstants.TABLE.MEDIA ? mediaRows.find((r) => Object.entries(where).every(([key, value]) => (r as any)[key] === value)) ?? null : null)),
+    findOne: vi.fn(async (table: string, where: any) => (table === SystemConstants.TABLE.MEDIA ? mediaRows.find((r) => Object.entries(where).every(([key, value]: [string, any]) => value.in.includes((r as any)[key]))) ?? null : null)),
     withPlatformAdmin: vi.fn(async (fn: () => Promise<unknown>) => fn()),
   };
   const manager = { integrations: { storage }, db } as any;
@@ -59,6 +59,13 @@ describe('context.storage', () => {
     const { proxy, storage } = setup([{ path: 'logo-abc.png' }]);
 
     await expect(proxy.remove(spelling)).rejects.toThrow(/needs the path upload returned/);
+    expect(storage.remove).not.toHaveBeenCalled();
+  });
+
+  it('refuses a library file whose row carries the /uploads/ prefix', async () => {
+    const { proxy, storage } = setup([{ path: '/uploads/logo-abc.png' }]);
+
+    await expect(proxy.remove('logo-abc.png')).rejects.toThrow(/belongs to the media library/);
     expect(storage.remove).not.toHaveBeenCalled();
   });
 

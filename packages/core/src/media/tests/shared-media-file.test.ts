@@ -11,7 +11,7 @@ describe('SharedMediaFile', () => {
       withPlatformAdmin: async (fn: () => Promise<unknown>) => fn(),
       find: async (table: string, options: any) => (table === SystemConstants.TABLE.TENANTS
         ? [{ id: 'first' }]
-        : rows.filter((row) => Object.entries(options.where).every(([key, value]) => row[key] === value))),
+        : rows.filter((row) => Object.entries(options.where).every(([key, value]: [string, any]) => value.in.includes(row[key])))),
     };
     await RequestContextUtils.storage.run({ tenantId: siteId } as any, () => SharedMediaFile.release(db, storage, 'old.jpg', 'public'));
     return storage.removeShared.mock.calls.length;
@@ -26,6 +26,7 @@ describe('SharedMediaFile', () => {
   });
 
   it('leaves it when another site refers to it, as original or as variant', async () => {
+    expect(await release('first', [{ path: '/uploads/old.jpg', tenantId: 'second' }])).toBe(0);
     expect(await release('first', [{ path: 'old.jpg', tenantId: 'second' }])).toBe(0);
     expect(await release('first', [{ optimizedPath: 'old.jpg', tenantId: 'second' }])).toBe(0);
   });
