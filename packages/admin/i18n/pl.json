@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Włącz publiczne ścieżki uwierzytelniania klientów, takie jak rejestracja, weryfikacja e-maila, przypomnienie i reset hasła.",
       "frontendRegistration": "Rejestracja we frontendzie",
       "allowNewCustomerSelfRegistration": "Zezwalaj nowym klientom na samodzielną rejestrację pod /register.",
+      "signupPagePath": "Strona rejestracji",
+      "signupPagePathDescription": "Dokąd strona logowania kieruje osoby bez konta: adres w tej witrynie zaczynający się od /. Puste pole oznacza /register.",
       "appAuthentication": "Uwierzytelnianie w aplikacjach",
       "enableAppAuthenticationRoutes": "Pozwól aplikacjom obsługiwanym przez tę witrynę korzystać z rejestracji, przypomnienia hasła i logowania przez Google/Apple, niezależnie od powyższych przełączników witryny.",
       "appRegistration": "Rejestracja w aplikacjach",

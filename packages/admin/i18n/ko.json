@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "회원가입, 이메일 인증, 비밀번호 찾기, 비밀번호 재설정 등 공개 고객 인증 경로를 사용합니다.",
       "frontendRegistration": "프런트엔드 회원가입",
       "allowNewCustomerSelfRegistration": "신규 고객이 /register에서 직접 가입할 수 있도록 허용합니다.",
+      "signupPagePath": "가입 페이지",
+      "signupPagePathDescription": "로그인 페이지가 계정이 없는 사람을 안내하는 곳입니다. /로 시작하는 이 사이트의 주소를 입력하세요. 비워 두면 /register가 사용됩니다.",
       "appAuthentication": "앱 인증",
       "enableAppAuthenticationRoutes": "위의 웹사이트 스위치와 별개로, 이 사이트가 제공하는 앱에서 회원가입, 비밀번호 찾기, Google/Apple 로그인을 사용할 수 있게 합니다.",
       "appRegistration": "앱 회원가입",

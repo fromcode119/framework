@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Habilita las rutas públicas de autenticación de clientes, como registro, verificación de correo, contraseña olvidada y restablecimiento de contraseña.",
       "frontendRegistration": "Registro en el frontend",
       "allowNewCustomerSelfRegistration": "Permite que nuevos clientes se registren por sí mismos en /register.",
+      "signupPagePath": "Página de registro",
+      "signupPagePathDescription": "Adónde envía la página de inicio de sesión a quienes no tienen cuenta: una dirección de este sitio que empieza por /. Vacío significa /register.",
       "appAuthentication": "Autenticación en apps",
       "enableAppAuthenticationRoutes": "Permite que las apps que sirve este sitio usen el registro, la contraseña olvidada y el inicio de sesión con Google/Apple, con independencia de los interruptores del sitio web de arriba.",
       "appRegistration": "Registro en apps",

@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "पंजीकरण, ईमेल सत्यापन, पासवर्ड भूल गए और पासवर्ड रीसेट जैसे सार्वजनिक ग्राहक प्रमाणीकरण रूट सक्षम करें।",
       "frontendRegistration": "फ़्रंटएंड पंजीकरण",
       "allowNewCustomerSelfRegistration": "नए ग्राहकों को /register पर स्वयं पंजीकरण की अनुमति दें।",
+      "signupPagePath": "साइन-अप पेज",
+      "signupPagePathDescription": "साइन-इन पेज बिना खाते वाले लोगों को कहाँ भेजता है: इस साइट का पता जो / से शुरू होता है। /register के लिए खाली छोड़ें।",
       "appAuthentication": "ऐप प्रमाणीकरण",
       "enableAppAuthenticationRoutes": "ऊपर दिए वेबसाइट स्विच से स्वतंत्र रूप से, इस साइट द्वारा सर्व किए जाने वाले ऐप्स को साइन-अप, पासवर्ड भूल गए और Google/Apple साइन-इन का उपयोग करने दें।",
       "appRegistration": "ऐप पंजीकरण",

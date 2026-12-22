@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Iespējot publiskos klientu autentifikācijas maršrutus, piemēram, reģistrāciju, e-pasta verifikāciju, aizmirstas paroles un paroles atiestatīšanu.",
       "frontendRegistration": "Priekšpuses reģistrācija",
       "allowNewCustomerSelfRegistration": "Atļaut jauniem klientiem pašiem reģistrēties vietnē /register.",
+      "signupPagePath": "Reģistrācijas lapa",
+      "signupPagePathDescription": "Kurp pieteikšanās lapa novirza cilvēkus bez konta: šīs vietnes adrese, kas sākas ar /. Tukšs nozīmē /register.",
       "appAuthentication": "Lietotņu autentifikācija",
       "enableAppAuthenticationRoutes": "Ļaut šīs vietnes apkalpotajām lietotnēm izmantot reģistrāciju, aizmirstas paroles atjaunošanu un pieteikšanos ar Google/Apple neatkarīgi no augstāk esošajiem vietnes slēdžiem.",
       "appRegistration": "Reģistrācija lietotnēs",

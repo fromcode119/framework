@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Openbare authenticatieroutes voor klanten inschakelen, zoals registreren, e-mail verifiëren, wachtwoord vergeten en wachtwoord opnieuw instellen.",
       "frontendRegistration": "Frontend-registratie",
       "allowNewCustomerSelfRegistration": "Nieuwe klanten toestaan zich zelf te registreren via /register.",
+      "signupPagePath": "Registratiepagina",
+      "signupPagePathDescription": "Waar de inlogpagina mensen zonder account naartoe stuurt: een adres op deze site dat begint met /. Leeg betekent /register.",
       "appAuthentication": "App-authenticatie",
       "enableAppAuthenticationRoutes": "Laat apps die deze site bedient registratie, wachtwoord vergeten en inloggen met Google/Apple gebruiken, los van de websiteschakelaars hierboven.",
       "appRegistration": "App-registratie",

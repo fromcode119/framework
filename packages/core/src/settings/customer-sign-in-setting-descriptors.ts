@@ -16,6 +16,12 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: true, exposed: true,
       seed: { value: 'true', description: "Allow new customer self-registration.", group: "security" },
     },
+    // Where the sign-in page sends someone without an account. A site whose sign-up is a page of its own
+    // (one that asks for more than an email) names it here.
+    [SystemConstants.META_KEY.SIGNUP_PAGE_PATH]: {
+      scope: SettingScope.SITE, writable: true, exposed: true,
+      seed: { value: '', description: "Page where customers sign up (blank = /register).", group: "security" },
+    },
     // The same two switches for every request that is not the site's website — a native app the site
     // serves. They are separate because a site may close its website and still sign people up in its
     // app, and they exist at all so that no client can step around the site's choice by calling itself

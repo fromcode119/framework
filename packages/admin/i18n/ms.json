@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Dayakan laluan pengesahan pelanggan awam seperti daftar, sahkan e-mel, lupa kata laluan dan tetapkan semula kata laluan.",
       "frontendRegistration": "Pendaftaran Bahagian Hadapan",
       "allowNewCustomerSelfRegistration": "Benarkan pelanggan baharu mendaftar sendiri di /register.",
+      "signupPagePath": "Halaman pendaftaran",
+      "signupPagePathDescription": "Ke mana halaman log masuk menghantar orang yang tiada akaun: alamat di laman ini yang bermula dengan /. Biarkan kosong untuk /register.",
       "appAuthentication": "Pengesahan Aplikasi",
       "enableAppAuthenticationRoutes": "Benarkan aplikasi yang disajikan oleh tapak ini menggunakan pendaftaran, lupa kata laluan dan log masuk Google/Apple, secara berasingan daripada suis laman web di atas.",
       "appRegistration": "Pendaftaran Aplikasi",

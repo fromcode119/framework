@@ -15,6 +15,8 @@ export class PublicFrontendSettingsService {
     SystemConstants.META_KEY.ROUTING_HOME_TARGET,
     SystemConstants.META_KEY.FRONTEND_AUTH_ENABLED,
     SystemConstants.META_KEY.FRONTEND_REGISTRATION_ENABLED,
+    // The page the sign-in form's sign-up link opens.
+    SystemConstants.META_KEY.SIGNUP_PAGE_PATH,
     SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION,
     // Which renderer draws the site's pages on the server — the storefront decides per render.
     SystemConstants.META_KEY.SSR_RENDERER,

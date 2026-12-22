@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Nyilvános ügyfélhitelesítési útvonalak engedélyezése, például regisztráció, e-mail-cím megerősítése, elfelejtett jelszó és jelszó-visszaállítás.",
       "frontendRegistration": "Frontend-regisztráció",
       "allowNewCustomerSelfRegistration": "Új ügyfelek önálló regisztrációjának engedélyezése a /register oldalon.",
+      "signupPagePath": "Regisztrációs oldal",
+      "signupPagePathDescription": "Ahová a bejelentkezési oldal a fiókkal nem rendelkezőket küldi: egy / jellel kezdődő cím ezen a webhelyen. Üresen hagyva /register.",
       "appAuthentication": "Alkalmazás-hitelesítés",
       "enableAppAuthenticationRoutes": "A webhely által kiszolgált alkalmazások használhatják a regisztrációt, az elfelejtett jelszót és a Google/Apple-bejelentkezést, a fenti webhelykapcsolóktól függetlenül.",
       "appRegistration": "Regisztráció alkalmazásból",

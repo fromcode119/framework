@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Ippermetti r-rotot pubbliċi tal-awtentikazzjoni tal-klijenti bħar-reġistrazzjoni, il-verifika tal-email, il-password minsija u r-reset tal-password.",
       "frontendRegistration": "Reġistrazzjoni fil-Frontend",
       "allowNewCustomerSelfRegistration": "Ħalli lill-klijenti l-ġodda jirreġistraw lilhom infushom f'/register.",
+      "signupPagePath": "Paġna tar-reġistrazzjoni",
+      "signupPagePathDescription": "Fejn il-paġna tad-dħul tibgħat lil min m'għandux kont: indirizz f'dan is-sit li jibda b'/. Ħallih vojt għal /register.",
       "appAuthentication": "Awtentikazzjoni tal-App",
       "enableAppAuthenticationRoutes": "Ħalli lill-apps li jservi dan is-sit jużaw ir-reġistrazzjoni, il-password minsija u d-dħul b'Google/Apple, indipendentement mis-swiċċijiet tas-sit web ta' hawn fuq.",
       "appRegistration": "Reġistrazzjoni fl-App",

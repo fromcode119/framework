@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Omogućite javne rute za autentifikaciju korisnika, poput registracije, potvrde e-adrese, zaboravljene lozinke i ponovnog postavljanja lozinke.",
       "frontendRegistration": "Registracija na frontendu",
       "allowNewCustomerSelfRegistration": "Dopusti novim korisnicima samostalnu registraciju na /register.",
+      "signupPagePath": "Stranica za registraciju",
+      "signupPagePathDescription": "Kamo stranica za prijavu šalje osobe bez računa: adresa na ovoj stranici koja počinje s /. Prazno znači /register.",
       "appAuthentication": "Autentifikacija u aplikacijama",
       "enableAppAuthenticationRoutes": "Dopustite aplikacijama koje ovo web-mjesto poslužuje registraciju, zaboravljenu lozinku i prijavu putem Google/Apple računa, neovisno o gornjim prekidačima za web-mjesto.",
       "appRegistration": "Registracija u aplikacijama",

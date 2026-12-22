@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "I-enable ang mga pampublikong route ng authentication ng customer gaya ng pag-register, pag-verify ng email, nakalimutang password at pag-reset ng password.",
       "frontendRegistration": "Frontend Registration",
       "allowNewCustomerSelfRegistration": "Payagan ang mga bagong customer na mag-register mismo sa /register.",
+      "signupPagePath": "Pahina ng pag-sign up",
+      "signupPagePathDescription": "Kung saan dinadala ng pahina ng pag-sign in ang mga taong walang account: isang address sa site na ito na nagsisimula sa /. Iwang blangko para sa /register.",
       "appAuthentication": "App Authentication",
       "enableAppAuthenticationRoutes": "Hayaang gamitin ng mga app na pinagsisilbihan ng site na ito ang sign-up, nakalimutang password at pag-sign in gamit ang Google/Apple, nang hiwalay sa mga switch ng website sa itaas.",
       "appRegistration": "App Registration",

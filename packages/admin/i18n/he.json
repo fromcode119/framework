@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "הפעלת נתיבי אימות ציבוריים ללקוחות, כמו הרשמה, אימות דוא\"ל, שכחתי סיסמה ואיפוס סיסמה.",
       "frontendRegistration": "הרשמה בחזית האתר",
       "allowNewCustomerSelfRegistration": "לאפשר ללקוחות חדשים להירשם בעצמם בכתובת /register.",
+      "signupPagePath": "דף ההרשמה",
+      "signupPagePathDescription": "לאן דף ההתחברות מפנה אנשים ללא חשבון: כתובת באתר זה שמתחילה ב-/. השאירו ריק עבור /register.",
       "appAuthentication": "אימות באפליקציות",
       "enableAppAuthenticationRoutes": "לאפשר לאפליקציות שהאתר משרת להשתמש בהרשמה, בשכחתי סיסמה ובכניסה עם Google/Apple, ללא תלות במתגים של האתר שלמעלה.",
       "appRegistration": "הרשמה באפליקציות",

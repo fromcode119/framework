@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "เปิดใช้เส้นทางยืนยันตัวตนสาธารณะของลูกค้า เช่น สมัครสมาชิก ยืนยันอีเมล ลืมรหัสผ่าน และรีเซ็ตรหัสผ่าน",
       "frontendRegistration": "การสมัครสมาชิกบนหน้าเว็บ",
       "allowNewCustomerSelfRegistration": "อนุญาตให้ลูกค้าใหม่สมัครสมาชิกด้วยตนเองที่ /register",
+      "signupPagePath": "หน้าสมัครสมาชิก",
+      "signupPagePathDescription": "หน้าที่หน้าเข้าสู่ระบบส่งผู้ที่ยังไม่มีบัญชีไป: ที่อยู่ในเว็บไซต์นี้ซึ่งขึ้นต้นด้วย / เว้นว่างไว้เพื่อใช้ /register",
       "appAuthentication": "การยืนยันตัวตนในแอป",
       "enableAppAuthenticationRoutes": "ให้แอปที่ไซต์นี้ให้บริการใช้การสมัครสมาชิก ลืมรหัสผ่าน และการลงชื่อเข้าใช้ด้วย Google/Apple ได้ โดยไม่ขึ้นกับสวิตช์ของเว็บไซต์ด้านบน",
       "appRegistration": "การสมัครสมาชิกในแอป",

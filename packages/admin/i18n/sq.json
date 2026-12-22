@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Aktivizoni rrugët publike të vërtetimit të klientëve, si regjistrimi, verifikimi i email-it, fjalëkalimi i harruar dhe rivendosja e fjalëkalimit.",
       "frontendRegistration": "Regjistrimi në frontend",
       "allowNewCustomerSelfRegistration": "Lejoni vetëregjistrimin e klientëve të rinj në /register.",
+      "signupPagePath": "Faqja e regjistrimit",
+      "signupPagePathDescription": "Ku i dërgon faqja e hyrjes personat pa llogari: një adresë në këtë sajt që fillon me /. Bosh do të thotë /register.",
       "appAuthentication": "Vërtetimi në aplikacione",
       "enableAppAuthenticationRoutes": "Lejoni aplikacionet që shërben ky sajt të përdorin regjistrimin, fjalëkalimin e harruar dhe hyrjen me Google/Apple, pavarësisht nga çelësat e sajtit më sipër.",
       "appRegistration": "Regjistrimi në aplikacione",

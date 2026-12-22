@@ -71,6 +71,7 @@ export class FrameworkSitePage {
       recipe: route.recipe,
       locale,
       ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
+      ...(route.recipe === FrameworkPageRecipe.LOGIN ? { signUpPath: await FrontendAuthUtils.signUpPath() } : {}),
       ...(route.reportsSignIn ? { siteSignIn: await FrontendAuthUtils.isFrontendAuthEnabled() } : {}),
     };
   }

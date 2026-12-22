@@ -1,4 +1,4 @@
-import { ThemeMode } from '@fromcode119/core/client';
+import { RouteConstants, ThemeMode } from '@fromcode119/core/client';
 import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
@@ -42,6 +42,12 @@ export class GeneralSignInCard extends PureReactor {
   }
 
   @bound
+  protected changeSignupPagePath(e: { target: { value: string } }): void {
+    const signup_page_path = e.target.value;
+    this.setSettings((prev) => ({ ...prev, signup_page_path }));
+  }
+
+  @bound
   protected changeAppAuthEnabled(val: boolean): void {
     this.setSettings((prev) => ({ ...prev, app_auth_enabled: val, app_registration_enabled: val ? prev.app_registration_enabled : false, app_anonymous_enabled: val ? prev.app_anonymous_enabled : false }));
   }
@@ -67,7 +73,7 @@ export class GeneralSignInCard extends PureReactor {
     const theme = this.theme;
     return (
       <>
-        {this.anyShown('frontend_auth_enabled', 'frontend_registration_enabled', 'app_auth_enabled', 'app_registration_enabled', 'app_anonymous_enabled', 'account_section_order') && (
+        {this.anyShown('frontend_auth_enabled', 'frontend_registration_enabled', 'signup_page_path', 'app_auth_enabled', 'app_registration_enabled', 'app_anonymous_enabled', 'account_section_order') && (
           <Card title={AdminI18n.t('settings.general.frontendAuth')} description={AdminI18n.t('settings.general.frontendAuthCardDescription')}>
             {this.shown('frontend_auth_enabled') && (
               <SettingRow
@@ -92,6 +98,22 @@ export class GeneralSignInCard extends PureReactor {
                   checked={settings.frontend_registration_enabled}
                   onChange={this.changeFrontendRegistrationEnabled}
                   disabled={!settings.frontend_auth_enabled}
+                />
+              </SettingRow>
+            )}
+
+            {this.shown('signup_page_path') && (
+              <SettingRow
+                theme={theme}
+                title={AdminI18n.t('settings.general.signupPagePath')}
+                description={AdminI18n.t('settings.general.signupPagePathDescription')}
+              >
+                <Input
+                  value={settings.signup_page_path}
+                  onChange={this.changeSignupPagePath}
+                  className="fc-settings-short"
+                  placeholder={RouteConstants.SEGMENTS.REGISTER}
+                  disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled}
                 />
               </SettingRow>
             )}

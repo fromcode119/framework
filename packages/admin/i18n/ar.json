@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "تفعيل مسارات مصادقة العملاء العامة مثل التسجيل وتأكيد البريد ونسيان كلمة المرور وإعادة تعيينها.",
       "frontendRegistration": "التسجيل في الواجهة الأمامية",
       "allowNewCustomerSelfRegistration": "السماح للعملاء الجدد بالتسجيل الذاتي عبر /register.",
+      "signupPagePath": "صفحة التسجيل",
+      "signupPagePathDescription": "الصفحة التي ترسل إليها صفحة تسجيل الدخول من ليس لديهم حساب: عنوان في هذا الموقع يبدأ بـ /. اتركه فارغًا لاستخدام /register.",
       "appAuthentication": "مصادقة التطبيقات",
       "enableAppAuthenticationRoutes": "السماح للتطبيقات التي يخدمها هذا الموقع باستخدام التسجيل ونسيان كلمة المرور وتسجيل الدخول عبر Google/Apple، بشكل مستقل عن مفاتيح الموقع أعلاه.",
       "appRegistration": "التسجيل في التطبيقات",

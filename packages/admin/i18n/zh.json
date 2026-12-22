@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "启用面向客户的公开认证路由，如注册、邮箱验证、忘记密码和重置密码。",
       "frontendRegistration": "前台注册",
       "allowNewCustomerSelfRegistration": "允许新客户在 /register 自行注册。",
+      "signupPagePath": "注册页面",
+      "signupPagePathDescription": "登录页面将没有账户的人引导到的位置：本网站中以 / 开头的地址。留空则使用 /register。",
       "appAuthentication": "应用身份验证",
       "enableAppAuthenticationRoutes": "允许此站点服务的应用使用注册、忘记密码以及 Google/Apple 登录，与上方的网站开关相互独立。",
       "appRegistration": "应用注册",

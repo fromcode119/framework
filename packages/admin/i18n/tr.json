@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Kayıt, e-posta doğrulama, şifremi unuttum ve şifre sıfırlama gibi herkese açık müşteri kimlik doğrulama rotalarını etkinleştirin.",
       "frontendRegistration": "Ön Yüz Kaydı",
       "allowNewCustomerSelfRegistration": "Yeni müşterilerin /register adresinde kendi kendilerine kaydolmasına izin verin.",
+      "signupPagePath": "Kayıt sayfası",
+      "signupPagePathDescription": "Giriş sayfasının hesabı olmayan kişileri yönlendirdiği yer: bu sitede / ile başlayan bir adres. Boş bırakılırsa /register kullanılır.",
       "appAuthentication": "Uygulama Kimlik Doğrulaması",
       "enableAppAuthenticationRoutes": "Bu sitenin sunduğu uygulamaların, yukarıdaki web sitesi anahtarlarından bağımsız olarak kayıt, şifremi unuttum ve Google/Apple ile giriş özelliklerini kullanmasına izin verin.",
       "appRegistration": "Uygulama Kaydı",

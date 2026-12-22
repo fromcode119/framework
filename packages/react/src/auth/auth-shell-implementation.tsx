@@ -147,12 +147,12 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
   private renderForm(): ReactNode {
     return (
       <LayoutPageContext.context.Consumer>
-        {(page) => this.renderFormFor(this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true)}
+        {(page) => this.renderFormFor(this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true, this.props.signUpPath ?? (page?.signUpPath as string | undefined))}
       </LayoutPageContext.context.Consumer>
     );
   }
 
-  private renderFormFor(ssoProviders: unknown, siteSignIn: boolean): ReactNode {
+  private renderFormFor(ssoProviders: unknown, siteSignIn: boolean, signUpPath?: string): ReactNode {
     const onSwitchMode = (mode: AuthMode) => this.switchMode(mode);
     switch (this.state.mode) {
       case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
@@ -160,7 +160,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
       case AuthMode.RESET: return <AuthResetForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
       case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
       case AuthMode.EMAIL_CHANGE: return <AuthEmailChangeForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} siteSignIn={siteSignIn} />;
-      default: return <AuthLoginForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
+      default: return <AuthLoginForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} signUpPath={signUpPath} />;
     }
   }
 

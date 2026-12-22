@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Bật các route xác thực công khai cho khách hàng như đăng ký, xác minh email, quên mật khẩu và đặt lại mật khẩu.",
       "frontendRegistration": "Đăng ký trên frontend",
       "allowNewCustomerSelfRegistration": "Cho phép khách hàng mới tự đăng ký tại /register.",
+      "signupPagePath": "Trang đăng ký",
+      "signupPagePathDescription": "Nơi trang đăng nhập đưa những người chưa có tài khoản đến: một địa chỉ trên trang web này bắt đầu bằng /. Để trống sẽ dùng /register.",
       "appAuthentication": "Xác thực ứng dụng",
       "enableAppAuthenticationRoutes": "Cho phép các ứng dụng do trang này phục vụ sử dụng đăng ký, quên mật khẩu và đăng nhập bằng Google/Apple, độc lập với các công tắc website ở trên.",
       "appRegistration": "Đăng ký trong ứng dụng",

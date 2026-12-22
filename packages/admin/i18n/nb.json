@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Aktiver offentlige autentiseringsruter for kunder, som registrering, bekreftelse av e-post, glemt passord og tilbakestilling av passord.",
       "frontendRegistration": "Frontend-registrering",
       "allowNewCustomerSelfRegistration": "La nye kunder registrere seg selv på /register.",
+      "signupPagePath": "Registreringsside",
+      "signupPagePathDescription": "Hvor innloggingssiden sender personer uten konto: en adresse på dette nettstedet som begynner med /. La feltet stå tomt for /register.",
       "appAuthentication": "App-autentisering",
       "enableAppAuthenticationRoutes": "La apper som dette nettstedet betjener, bruke registrering, glemt passord og pålogging med Google/Apple, uavhengig av nettstedsbryterne ovenfor.",
       "appRegistration": "App-registrering",

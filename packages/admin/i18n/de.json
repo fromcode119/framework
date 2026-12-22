@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Öffentliche Authentifizierungsrouten für Kunden aktivieren, etwa Registrierung, E-Mail-Bestätigung, Passwort vergessen und Passwort zurücksetzen.",
       "frontendRegistration": "Frontend-Registrierung",
       "allowNewCustomerSelfRegistration": "Neuen Kunden die Selbstregistrierung unter /register erlauben.",
+      "signupPagePath": "Registrierungsseite",
+      "signupPagePathDescription": "Wohin die Anmeldeseite Personen ohne Konto führt: eine Adresse auf dieser Website, die mit / beginnt. Leer bedeutet /register.",
       "appAuthentication": "App-Authentifizierung",
       "enableAppAuthenticationRoutes": "Apps, die diese Website bedient, Registrierung, Passwort vergessen und Anmeldung mit Google/Apple erlauben – unabhängig von den Website-Schaltern oben.",
       "appRegistration": "App-Registrierung",

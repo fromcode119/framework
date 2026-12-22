@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Povoliť verejné cesty overenia zákazníkov, napríklad registráciu, overenie e-mailu, zabudnuté heslo a obnovenie hesla.",
       "frontendRegistration": "Registrácia na frontende",
       "allowNewCustomerSelfRegistration": "Povoliť novým zákazníkom samostatnú registráciu na /register.",
+      "signupPagePath": "Stránka registrácie",
+      "signupPagePathDescription": "Kam prihlasovacia stránka posiela ľudí bez účtu: adresa na tomto webe začínajúca znakom /. Prázdne znamená /register.",
       "appAuthentication": "Overenie v aplikáciách",
       "enableAppAuthenticationRoutes": "Umožniť aplikáciám, ktoré tento web obsluhuje, používať registráciu, zabudnuté heslo a prihlásenie cez Google/Apple, nezávisle od vyššie uvedených prepínačov webu.",
       "appRegistration": "Registrácia v aplikáciách",

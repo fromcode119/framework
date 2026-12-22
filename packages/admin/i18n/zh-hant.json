@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "啟用公開的客戶驗證路由，例如註冊、驗證電子郵件、忘記密碼與重設密碼。",
       "frontendRegistration": "前台註冊",
       "allowNewCustomerSelfRegistration": "允許新客戶在 /register 自行註冊。",
+      "signupPagePath": "註冊頁面",
+      "signupPagePathDescription": "登入頁面將沒有帳戶的人導向的位置：本網站中以 / 開頭的網址。留空則使用 /register。",
       "appAuthentication": "App 驗證",
       "enableAppAuthenticationRoutes": "讓此網站提供的 App 使用註冊、忘記密碼以及 Google/Apple 登入，不受上方網站開關影響。",
       "appRegistration": "App 註冊",

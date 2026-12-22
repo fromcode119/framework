@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Aktifkan rute autentikasi pelanggan publik seperti pendaftaran, verifikasi email, lupa kata sandi, dan reset kata sandi.",
       "frontendRegistration": "Pendaftaran Frontend",
       "allowNewCustomerSelfRegistration": "Izinkan pelanggan baru mendaftar sendiri di /register.",
+      "signupPagePath": "Halaman pendaftaran",
+      "signupPagePathDescription": "Tujuan halaman masuk bagi orang yang belum punya akun: alamat di situs ini yang diawali dengan /. Kosongkan untuk /register.",
       "appAuthentication": "Autentikasi Aplikasi",
       "enableAppAuthenticationRoutes": "Izinkan aplikasi yang dilayani situs ini menggunakan pendaftaran, lupa kata sandi, dan masuk dengan Google/Apple, terlepas dari pengaturan situs web di atas.",
       "appRegistration": "Pendaftaran Aplikasi",

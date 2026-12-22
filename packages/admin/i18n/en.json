@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Enable public customer authentication routes such as register, verify email, forgot password and reset password.",
       "frontendRegistration": "Frontend Registration",
       "allowNewCustomerSelfRegistration": "Allow new customer self-registration at /register.",
+      "signupPagePath": "Sign-up page",
+      "signupPagePathDescription": "Where the sign-in page sends people without an account: an address on this site that starts with /. Leave empty for /register.",
       "appAuthentication": "App Authentication",
       "enableAppAuthenticationRoutes": "Let apps this site serves use sign-up, forgot password and Google/Apple sign-in, independently of the website switches above.",
       "appRegistration": "App Registration",

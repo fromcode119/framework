@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Activer les routes publiques d’authentification client, comme l’inscription, la vérification de l’e-mail, le mot de passe oublié et la réinitialisation du mot de passe.",
       "frontendRegistration": "Inscription frontend",
       "allowNewCustomerSelfRegistration": "Autoriser les nouveaux clients à s’inscrire eux-mêmes sur /register.",
+      "signupPagePath": "Page d’inscription",
+      "signupPagePathDescription": "Où la page de connexion envoie les personnes sans compte : une adresse de ce site qui commence par /. Vide signifie /register.",
       "appAuthentication": "Authentification des applications",
       "enableAppAuthenticationRoutes": "Permettre aux applications servies par ce site d’utiliser l’inscription, le mot de passe oublié et la connexion Google/Apple, indépendamment des options du site web ci-dessus.",
       "appRegistration": "Inscription dans les applications",

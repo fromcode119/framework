@@ -6,6 +6,8 @@ export class CustomerAccountMetaKeys {
   static readonly ALL = {
     FRONTEND_AUTH_ENABLED: 'frontend_auth_enabled',
     FRONTEND_REGISTRATION_ENABLED: 'frontend_registration_enabled',
+    /** The page of this site where people sign up, when it is not the framework's `/register`. Blank = `/register`. */
+    SIGNUP_PAGE_PATH: 'signup_page_path',
     APP_AUTH_ENABLED: 'app_auth_enabled',
     APP_REGISTRATION_ENABLED: 'app_registration_enabled',
     APP_ANONYMOUS_ENABLED: 'app_anonymous_enabled',

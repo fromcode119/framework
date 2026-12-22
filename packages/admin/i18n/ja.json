@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "登録、メールアドレスの確認、パスワードを忘れた場合、パスワードのリセットなど、顧客向けの公開認証ルートを有効にします。",
       "frontendRegistration": "フロントエンドでの登録",
       "allowNewCustomerSelfRegistration": "/register で新規顧客が自分で登録できるようにします。",
+      "signupPagePath": "登録ページ",
+      "signupPagePathDescription": "ログインページがアカウントをお持ちでない方を案内する先です。/ で始まるこのサイト内のアドレスを入力します。空欄の場合は /register になります。",
       "appAuthentication": "アプリの認証",
       "enableAppAuthenticationRoutes": "このサイトが提供するアプリで、上記のウェブサイト用の設定とは別に、新規登録、パスワードを忘れた場合、Google/Apple でのサインインを使えるようにします。",
       "appRegistration": "アプリでの登録",

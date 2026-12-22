@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Cumasaigh bealaí poiblí fíordheimhnithe custaiméirí, mar shampla clárú, fíorú ríomhphoist, pasfhocal dearmadta agus athshocrú pasfhocail.",
       "frontendRegistration": "Clárú Tosaigh",
       "allowNewCustomerSelfRegistration": "Lig do chustaiméirí nua clárú iad féin ag /register.",
+      "signupPagePath": "Leathanach clárúcháin",
+      "signupPagePathDescription": "An áit a seolann an leathanach sínithe isteach daoine gan chuntas: seoladh ar an suíomh seo a thosaíonn le /. Fág folamh le haghaidh /register.",
       "appAuthentication": "Fíordheimhniú Aipe",
       "enableAppAuthenticationRoutes": "Lig d'aipeanna a fhreastalaíonn an suíomh seo clárú, pasfhocal dearmadta agus logáil isteach le Google/Apple a úsáid, go neamhspleách ar lasca an tsuímh thuas.",
       "appRegistration": "Clárú Aipe",

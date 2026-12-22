@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Luba avalikud kliendi autentimise marsruudid, nagu registreerumine, e-posti kinnitamine, unustatud parool ja parooli lähtestamine.",
       "frontendRegistration": "Esiliidese registreerumine",
       "allowNewCustomerSelfRegistration": "Luba uutel klientidel ise registreeruda aadressil /register.",
+      "signupPagePath": "Registreerumisleht",
+      "signupPagePathDescription": "Kuhu sisselogimisleht suunab kontota inimesed: selle saidi aadress, mis algab märgiga /. Tühi tähendab /register.",
       "appAuthentication": "Rakenduse autentimine",
       "enableAppAuthenticationRoutes": "Lubage selle saidi teenindatavatel rakendustel kasutada registreerumist, unustatud parooli ning Google/Apple sisselogimist, sõltumata ülaltoodud veebisaidi lülititest.",
       "appRegistration": "Rakenduses registreerumine",

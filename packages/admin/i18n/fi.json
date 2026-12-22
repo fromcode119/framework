@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Ota käyttöön asiakkaiden julkiset tunnistautumisreitit, kuten rekisteröityminen, sähköpostin vahvistus, unohtunut salasana ja salasanan palautus.",
       "frontendRegistration": "Julkinen rekisteröityminen",
       "allowNewCustomerSelfRegistration": "Salli uusien asiakkaiden rekisteröityä itse osoitteessa /register.",
+      "signupPagePath": "Rekisteröitymissivu",
+      "signupPagePathDescription": "Minne kirjautumissivu ohjaa henkilöt, joilla ei ole tiliä: tämän sivuston osoite, joka alkaa merkillä /. Tyhjä tarkoittaa /register.",
       "appAuthentication": "Sovellusten tunnistautuminen",
       "enableAppAuthenticationRoutes": "Anna tämän sivuston palvelemien sovellusten käyttää rekisteröitymistä, unohtuneen salasanan palautusta ja Google/Apple-kirjautumista yllä olevista verkkosivuston kytkimistä riippumatta.",
       "appRegistration": "Rekisteröityminen sovelluksissa",

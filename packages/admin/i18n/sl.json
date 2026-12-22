@@ -1875,6 +1875,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Omogoči javne poti za preverjanje pristnosti strank, kot so registracija, potrditev e-pošte, pozabljeno geslo in ponastavitev gesla.",
       "frontendRegistration": "Registracija na spletnem mestu",
       "allowNewCustomerSelfRegistration": "Novim strankam dovoli samostojno registracijo na /register.",
+      "signupPagePath": "Stran za registracijo",
+      "signupPagePathDescription": "Kam stran za prijavo pošlje osebe brez računa: naslov na tem spletnem mestu, ki se začne z /. Prazno pomeni /register.",
       "appAuthentication": "Preverjanje pristnosti v aplikacijah",
       "enableAppAuthenticationRoutes": "Aplikacijam, ki jih streže to spletno mesto, dovoli registracijo, pozabljeno geslo in prijavo z Google/Apple, neodvisno od zgornjih stikal za spletno mesto.",
       "appRegistration": "Registracija v aplikacijah",

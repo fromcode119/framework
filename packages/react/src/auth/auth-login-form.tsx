@@ -124,6 +124,21 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
     this.props.onSwitchMode(mode);
   }
 
+  /** The way in for someone without an account: the site's own sign-up page, else the framework's form in place. */
+  private renderSignUpLink(): ReactNode {
+    const path = this.props.signUpPath ?? RouteConstants.SEGMENTS.REGISTER;
+    if (!path) return null;
+    const inPlace = path === RouteConstants.SEGMENTS.REGISTER;
+    return (
+      <p className="fc-auth__switch">
+        {this.tr('auth.login.noAccount', "Don't have an account?")}{' '}
+        <a href={this.withNext(path)} className="fc-auth__link" onClick={inPlace ? (e) => this.switchTo(AuthMode.REGISTER, e) : undefined}>
+          {this.tr('auth.login.registerLink', 'Create one')}
+        </a>
+      </p>
+    );
+  }
+
   render(): ReactNode {
     const { email, password, loading, error, unverified, resendNotice } = this.state;
     // A visitor who is already signed in lands here too, and only the runtime can tell: waiting for an
@@ -148,12 +163,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
           </button>
         </form>
         <AuthSocialSignIn listed={this.props.ssoProviders} />
-        <p className="fc-auth__switch">
-          {this.tr('auth.login.noAccount', "Don't have an account?")}{' '}
-          <a href={this.withNext(RouteConstants.SEGMENTS.REGISTER)} className="fc-auth__link" onClick={(e) => this.switchTo(AuthMode.REGISTER, e)}>
-            {this.tr('auth.login.registerLink', 'Create one')}
-          </a>
-        </p>
+        {this.renderSignUpLink()}
       </div>
     );
   }

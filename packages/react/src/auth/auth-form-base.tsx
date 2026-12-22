@@ -94,7 +94,7 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
   /** `path` with {@link requestedNext} carried on, when there is one. */
   protected withNext(path: string): string {
     const next = this.requestedNext;
-    return next ? `${path}?next=${encodeURIComponent(next)}` : path;
+    return next ? `${path}${path.includes('?') ? '&' : '?'}next=${encodeURIComponent(next)}` : path;
   }
 
   /** After a successful sign-in, go to {@link afterAuthPath}. */
