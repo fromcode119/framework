@@ -62,7 +62,7 @@ export class StorefrontDocumentProxyRules {
     // guard forwards it and lets the api decide. Read by name — nothing here interprets its value.
     const preview = request.cookie(CookieConstants.SITE_PREVIEW) || '';
     const verdict = await SiteVisibilityProxyGuard.verdict(host, api, preview);
-    if (!verdict.readable) return ProxyDecision.respond(HoldingPage.response(verdict.holdingMessage));
+    if (!verdict.readable) return ProxyDecision.respond(HoldingPage.response(verdict.holdingMessage, verdict.holdingPage, verdict.contentSecurityPolicy));
     // A site sharing its circle's sign-in may first ask who this is (see CircleSignInRedirect).
     const circle = await CircleSignInRedirect.target(request, verdict, host, api);
     if (circle) return ProxyDecision.redirect(circle);

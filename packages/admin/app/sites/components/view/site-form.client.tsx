@@ -235,7 +235,7 @@ export class SiteForm extends PureReactor {
         </div>
         <SiteHostRoles values={values} inventory={inventory ?? this.installed ?? undefined} onChange={this.emit} />
         {values.isWorkspace ? null : <SiteConsolePathField values={values} onChange={this.emit} />}
-        {!this.isNew && !values.isWorkspace && values.visibility === 'private' ? <SiteHoldingMessageField values={values} onChange={this.emit} /> : null}
+        {!this.isNew && !values.isWorkspace && values.visibility === 'private' ? <SiteHoldingMessageField theme={this.theme} values={values} onChange={this.emit} /> : null}
         {this.isNew ? null : (
           /* The id is the row-level-security discriminator stamped into every row this site owns, so it
              cannot change without rewriting them all. Shown as the fact it is, rather than as a greyed

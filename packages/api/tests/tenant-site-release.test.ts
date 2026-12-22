@@ -26,8 +26,8 @@ describe('TenantSiteRelease', () => {
     vi.spyOn(SiteBaseUrl, 'forSite').mockResolvedValue('https://acme.example.com');
     process.env.EMAIL_FROM = 'hello@shop.example.com';
     const { send, release } = platform(true);
-    await release.apply(site('private'), site('public'), undefined);
-    await release.apply(site('private'), site('public'), undefined);
+    await release.apply(site('private'), site('public'), {});
+    await release.apply(site('private'), site('public'), {});
     expect(send).toHaveBeenCalledTimes(1);
     expect((send.mock.calls[0] as any)[0]).toMatchObject({ to: 'buyer@example.com', template: 'site-ready' });
     expect((send.mock.calls[0] as any)[0].text).toContain('https://acme.example.com');
@@ -38,11 +38,12 @@ describe('TenantSiteRelease', () => {
 
   it('sends nothing while the site stays closed, or for one nobody held back', async () => {
     const held = platform(true);
-    await held.release.apply(site('private'), site('private'), 'Working on the navigation');
+    await held.release.apply(site('private'), site('private'), { message: 'Working on the navigation', stage: 'stepTwo' });
     expect(held.send).not.toHaveBeenCalled();
     expect(held.meta.get(SystemConstants.META_KEY.HOLDING_MESSAGE)).toBe('Working on the navigation');
+    expect(held.meta.get(SystemConstants.META_KEY.HOLDING_STAGE)).toBe('stepTwo');
     const open = platform(false);
-    await open.release.apply(site('private'), site('public'), undefined);
+    await open.release.apply(site('private'), site('public'), {});
     expect(open.send).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { SiteRevisionMemo, DocumentRenderTiming, DocumentPlanAnswer, DocumentPlanGatherer, DocumentRoute, HoldingPage, SiteVisibilityVerdict, StorefrontDocumentRequest, StorefrontDocumentRouting } from '@fromcode119/document-plan';
+import { SiteRevisionMemo, DocumentRenderTiming, DocumentPlanAnswer, DocumentPlanGatherer, DocumentRoute, SiteVisibilityVerdict, StorefrontDocumentRequest, StorefrontDocumentRouting } from '@fromcode119/document-plan';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 import { FrontendCopyLocales } from '@/lib/i18n/frontend-copy-locales';
 import { DocumentCompression } from '@/lib/document/document-compression';
@@ -21,7 +21,7 @@ export class StorefrontDocumentRenderer {
     // Every language of the storefront copy: the browser runtime carries English only.
     FrontendCopyLocales.register();
     const route = await StorefrontDocumentRouting.decide(request, FrontendCopy, timing);
-    if (route.isHolding) return HoldingPage.response(await SiteVisibilityVerdict.holdingMessage());
+    if (route.isHolding) return SiteVisibilityVerdict.holdingResponse();
     return StorefrontDocumentRenderer.document(route, request, timing);
   }
 

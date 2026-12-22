@@ -15,16 +15,10 @@ export class TenantSiteRelease {
 
   constructor(private readonly db: IDatabaseManager, private readonly manager: PluginManager) {}
 
-  /** The line a closed site shows its visitors; '' when none was written. */
-  static async holdingMessage(db: IDatabaseManager, siteId: string): Promise<string> {
-    const row = await db.withTenant(siteId, () => db.findOne(SystemConstants.TABLE.META, { key: SystemConstants.META_KEY.HOLDING_MESSAGE }));
-    return CoercionUtils.toString(row?.value);
-  }
-
-  async apply(before: TenantRecord, after: TenantRecord, holdingMessage: unknown): Promise<void> {
-    if (holdingMessage !== undefined) {
-      await new TenantSiteSettings(this.db).write(after.id, SystemConstants.META_KEY.HOLDING_MESSAGE, CoercionUtils.toString(holdingMessage).trim());
-    }
+  async apply(before: TenantRecord, after: TenantRecord, holding: { message?: unknown; stage?: unknown }): Promise<void> {
+    const settings = new TenantSiteSettings(this.db);
+    if (holding.message !== undefined) await settings.write(after.id, SystemConstants.META_KEY.HOLDING_MESSAGE, CoercionUtils.toString(holding.message).trim());
+    if (holding.stage !== undefined) await settings.write(after.id, SystemConstants.META_KEY.HOLDING_STAGE, CoercionUtils.toString(holding.stage).trim());
     if (before.visibility !== TenantVisibility.PRIVATE || after.visibility === TenantVisibility.PRIVATE) return;
     const sale = await WorkspaceSale.read(this.db, after.id);
     if (!sale?.held) return;

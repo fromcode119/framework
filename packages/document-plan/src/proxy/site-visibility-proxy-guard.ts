@@ -94,7 +94,7 @@ export class SiteVisibilityProxyGuard {
         return SiteVisibilityProxyGuard.OPEN;
       }
       const payload = await response.json() as {
-        site?: { id?: unknown; isReadable?: unknown; preview?: unknown; circleSignIn?: { recognition?: unknown } | null; holdingMessage?: unknown } | null;
+        site?: { id?: unknown; isReadable?: unknown; preview?: unknown; circleSignIn?: { recognition?: unknown } | null; holdingMessage?: unknown; holdingPage?: unknown } | null;
         contentSecurityPolicy?: unknown;
       };
       const contentSecurityPolicy = CoercionUtils.toString(payload?.contentSecurityPolicy) || null;
@@ -105,7 +105,8 @@ export class SiteVisibilityProxyGuard {
       // Open to everyone, OR open to this caller. `preview` is the api's own answer about the cookie
       // that was just forwarded; this never reads the cookie's contents or decides anything from it.
       const holdingMessage = CoercionUtils.toString(payload.site.holdingMessage).trim();
-      return { readable: payload.site.isReadable === true || payload.site.preview === true, contentSecurityPolicy, circle, ...(holdingMessage ? { holdingMessage } : {}) };
+      const holdingPage = CoercionUtils.toString(payload.site.holdingPage);
+      return { readable: payload.site.isReadable === true || payload.site.preview === true, contentSecurityPolicy, circle, ...(holdingMessage ? { holdingMessage } : {}), ...(holdingPage ? { holdingPage } : {}) };
     } catch {
       return SiteVisibilityProxyGuard.OPEN;
     }

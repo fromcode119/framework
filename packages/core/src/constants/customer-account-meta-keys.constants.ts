@@ -23,5 +23,7 @@ export class CustomerAccountMetaKeys {
     SIGNUP_WORKSPACE_HELD: 'signup_workspace_held',
     /** What a closed site's visitors are told, such as what is being worked on. Blank = the framework's own line. */
     HOLDING_MESSAGE: 'holding_message',
+    /** The step of the work a closed site is at, one of those its theme names (`holdingPage.stages`). Blank = the theme's first. */
+    HOLDING_STAGE: 'holding_stage',
   } as const;
 }

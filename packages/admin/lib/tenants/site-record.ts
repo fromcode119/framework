@@ -42,6 +42,9 @@ export class SiteRecord {
     readonly opensAt: string = '',
     /** What the site tells its visitors while it is not open. */
     readonly holdingMessage: string = '',
+    /** The step of the work shown while the site is not open, and the steps its theme offers. */
+    readonly holdingStage: string = '',
+    readonly holdingStages: Array<{ value: string; label: string }> = [],
   ) {}
 
   /** A workspace opened only in its seller's console for customers, with no address of its own. */
@@ -119,6 +122,8 @@ export class SiteRecord {
       SiteRecord.roles(input.hostPlugins),
       CoercionUtils.toString(input.opensAt),
       CoercionUtils.toString(input.holdingMessage),
+      CoercionUtils.toString(input.holdingStage),
+      Array.isArray(input.holdingStages) ? input.holdingStages.map((entry: any) => ({ value: CoercionUtils.toString(entry?.value), label: CoercionUtils.toString(entry?.label) })) : [],
     );
   }
 

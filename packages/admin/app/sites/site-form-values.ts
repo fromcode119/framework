@@ -35,6 +35,9 @@ export class SiteFormValues {
     readonly signupHeld: boolean = false,
     /** What the site tells its visitors while it is not open. */
     readonly holdingMessage: string = '',
+    /** The step of the work shown to them, and the steps this site's theme offers (read only here). */
+    readonly holdingStage: string = '',
+    readonly holdingStages: Array<{ value: string; label: string }> = [],
   ) {}
 
   static empty(): SiteFormValues {
@@ -47,7 +50,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages);
   }
 
   get isWorkspace(): boolean {
@@ -77,6 +80,8 @@ export class SiteFormValues {
       patch.hostPlugins ?? this.hostPlugins,
       patch.signupHeld ?? this.signupHeld,
       patch.holdingMessage ?? this.holdingMessage,
+      patch.holdingStage ?? this.holdingStage,
+      patch.holdingStages ?? this.holdingStages,
     );
   }
 
@@ -149,6 +154,8 @@ export class SiteFormValues {
         // Both cleared turns it off; the server refuses one without the other.
         signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld },
         holdingMessage: this.holdingMessage,
+        // Only where the theme has steps: the picker is not shown otherwise, so there is nothing to save.
+        ...(this.holdingStages.length > 0 ? { holdingStage: this.holdingStage } : {}),
       }),
     };
   }

@@ -1,4 +1,5 @@
 import { CoercionUtils, TenantRecord, TenantRegistryService, WorkspaceSale } from '@fromcode119/core';
+import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /** One tenant as the Sites admin sees it: the registry row plus what is attached to it. */
@@ -31,8 +32,8 @@ export class TenantSummary {
     readonly signupWorkspace: TenantSignupWorkspace = TenantSignupWorkspace.none(),
     /** Where a workspace with no address of its own is opened: its seller's console for customers; '' otherwise. */
     readonly opensAt: string = '',
-    /** What a site that is not open yet tells its visitors. */
-    readonly holdingMessage: string = '',
+    /** What a site that is not open yet shows its visitors: the line, the step it is at and the steps to pick from. */
+    readonly holding: Pick<SiteHoldingPage, 'message' | 'stage' | 'stages'> = { message: '', stage: '', stages: [] },
   ) {}
 
   /** The host a workspace with no address of its own is opened at, read from the site that sold it. */
@@ -75,7 +76,9 @@ export class TenantSummary {
       appearance: this.appearance,
       signupWorkspace: this.signupWorkspace.toJSON(),
       opensAt: this.opensAt,
-      holdingMessage: this.holdingMessage,
+      holdingMessage: this.holding.message,
+      holdingStage: this.holding.stage,
+      holdingStages: this.holding.stages,
     };
   }
 

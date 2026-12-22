@@ -59,5 +59,9 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "What visitors of a site that is not open yet are told.", group: "security" },
     },
+    [SystemConstants.META_KEY.HOLDING_STAGE]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "The step of the work a site that is not open yet is at.", group: "security" },
+    },
   };
 }

@@ -7,7 +7,7 @@ import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
 import { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
-import { TenantSiteRelease } from '@api/services/tenants/tenant-site-release';
+import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
 import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
@@ -210,13 +210,13 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
       this.siteAppearance(tenant),
     ]);
     // The member LIST is deliberately not loaded here. `list()` summarizes every site, and this used
-    // to read every membership row and then issue one user lookup PER MEMBER — so a platform with eight
-    // sites and a hundred thousand members each rendered the Sites page with hundreds of thousands of
-    // queries. The count is a single COUNT; the roster is paged on demand (`members()` below).
-    // A workspace serves a console, not a storefront, so counting pages for one would be noise.
+    // to read every membership row and then issue one user lookup PER MEMBER — so eight sites with a
+    // hundred thousand members each rendered the Sites page with hundreds of thousands of queries. The count is a single COUNT; the roster is paged on demand (`members()` below).
+    // A workspace serves a console, not a storefront: it has no pages to count.
     const pageCount = tenant.isWorkspace ? 0 : await this.pagesService.countPagesFor(tenant.id);
+    const theme = this.themeManager.getThemes().find((entry) => entry.slug === choice.activeSlug) ?? null;
     const signup = tenant.isWorkspace ? TenantSignupWorkspace.none() : await TenantSignupWorkspace.read(this.db, tenant.id);
-    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant), await TenantSiteRelease.holdingMessage(this.db, tenant.id));
+    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant), await SiteHoldingPage.read(this.db, tenant.id, theme, { ...theme?.variables, ...(choice.config?.variables as Record<string, unknown> | undefined) }));
   }
 
   /**

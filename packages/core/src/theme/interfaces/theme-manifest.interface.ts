@@ -67,4 +67,10 @@ export interface IThemeManifest {
    * and the plugins running there (StorefrontContentSecurityPolicy).
    */
   network?: { hosts?: string[] };
+  /**
+   * The steps of the work the theme's page for a site that is not open yet shows. Each names the theme
+   * setting that holds its words, so they are edited with the theme's other settings; the operator picks
+   * the current one in the site's record, `initialStage` until then.
+   */
+  holdingPage?: { stages: { label: string; note?: string }[]; initialStage?: string };
 }
