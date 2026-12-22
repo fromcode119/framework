@@ -13,6 +13,7 @@ import { RecordOperations } from '@/components/collection/list/record-operations
 import { LinkedCellValue } from '@/components/collection/list/view/linked-cell-value.client';
 import { RecordCellRenderers } from '@/components/collection/list/record-cell-renderers';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { FieldDisplayLabel } from '@/lib/collection/field-display-label';
 
 export class CollectionListPageService {
   static resolveStatusField(collection: any): any {
@@ -53,7 +54,7 @@ export class CollectionListPageService {
         return { id: columnName, header: linked.label, sortable: false, className: undefined, accessor: (row: any) => <LinkedCellValue collection={collection} part={linked.part} row={row} /> };
       }
       const field = collection.fields.find((item: any) => item.name === columnName);
-      const header = field?.label || CollectionListPageService.systemColumnHeader(columnName) || CollectionListUtils.prettifyColumnName(columnName);
+      const header = (field && (field.label || field.extendedBy === 'system') ? FieldDisplayLabel.of(field) : '') || CollectionListPageService.systemColumnHeader(columnName) || CollectionListUtils.prettifyColumnName(columnName);
       return {
         id: columnName,
         header,
