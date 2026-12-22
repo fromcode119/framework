@@ -1,4 +1,5 @@
 import { SystemConstants, TenantIdentity, TenantKind, TenantKindPreset, TenantRegistryService, WorkspaceSale } from '@fromcode119/core';
+import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
@@ -87,8 +88,19 @@ describe('SelfServeWorkspaceService.provision', () => {
     vi.spyOn(WorkspaceSale.prototype, 'write').mockImplementation(async function (this: WorkspaceSale) { sales.push(this); });
     // The platform's own rows, read raw: column names, as the membership table stores them.
     const db: any = { withPlatformAdmin: (fn: () => unknown) => fn(), find: async () => [{ tenant_id: 'acme', user_id: '41' }] };
-    const tenants: any = { create: vi.fn(async (input: any) => ({ tenant: { id: input.slug } })), preset: (id: string) => PRESETS.find((entry) => entry.id === id) };
-    return { workspaces: new SelfServeWorkspaceService(tenants, { db } as any), tenants, sales };
+    // The real create runs `beforeContent` before the theme seeds; the stand-in does the same and notes what was recorded by then.
+    const recordedBeforeSeed: string[] = [];
+    const tenants: any = {
+      create: vi.fn(async (input: any, _actor: unknown, _owner: unknown, beforeContent?: (id: string) => Promise<void>) => {
+        await beforeContent?.(input.slug);
+        recordedBeforeSeed.push(`sales:${sales.length}`);
+        return { tenant: { id: input.slug } };
+      }),
+      preset: (id: string) => PRESETS.find((entry) => entry.id === id),
+    };
+    const inherit = vi.spyOn(TenantSiteSettings.prototype, 'inheritLocale').mockResolvedValue(undefined);
+    const write = vi.spyOn(TenantSiteSettings.prototype, 'write').mockResolvedValue(undefined);
+    return { workspaces: new SelfServeWorkspaceService(tenants, { db } as any), tenants, sales, inherit, write, recordedBeforeSeed };
   }
 
   it('records the account that holds the new workspace as its owner', async () => {
@@ -114,6 +126,21 @@ describe('SelfServeWorkspaceService.provision', () => {
     expect(await workspaces.provision({ siteId: 'shop', name: 'Acme Studio', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme-studio', host: 'app.shop.test' });
     expect(tenants.create.mock.calls[0][0]).toEqual({ slug: 'acme-studio', primaryHost: 'acme-studio.example.com', kind: 'site', preset: 'shopfront', adminEmail: 'a@b.test', theme: 'bloom' });
     expect(sales.map((sale) => [sale.sellerSiteId, sale.ownerUserId, sale.buyerUserId])).toEqual([['shop', '41', '7']]);
+  });
+
+  it('records the sale, the given name and the seller\'s country on a sold site before its theme seeds it', async () => {
+    const { workspaces, inherit, write, recordedBeforeSeed } = service('example.com', ['app.shop.test'], 'shopfront');
+    await workspaces.provision({ siteId: 'shop', name: ' Acme Studio ', email: 'a@b.test', userId: '7' });
+    expect(recordedBeforeSeed).toEqual(['sales:1']);
+    expect(inherit).toHaveBeenCalledWith('acme-studio', 'shop');
+    expect(write).toHaveBeenCalledWith('acme-studio', SystemConstants.META_KEY.SITE_NAME, 'Acme Studio');
+  });
+
+  it('gives a workspace no site settings: it has no storefront to seed', async () => {
+    const { workspaces, inherit, write } = service('example.com', ['app.shop.test']);
+    await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' });
+    expect(inherit).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
   });
 
   it('opens a sold site on its own address when its seller has no customers\' console', async () => {

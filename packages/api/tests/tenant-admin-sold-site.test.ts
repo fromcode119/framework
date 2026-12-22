@@ -1,5 +1,6 @@
 import { AppearanceManager, PlatformCountryUtils, PluginTenantStateService, SystemConstants, TenantKind, TenantThemeStateService } from '@fromcode119/core';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 import { SiteSupport } from '@api/services/tenants/site-support';
 
 /**
@@ -51,24 +52,23 @@ function buildService() {
 afterEach(() => vi.restoreAllMocks());
 
 describe('creating a site from a preset that sells sites', () => {
-  it('starts a sold site in its seller\'s country and languages, copying only what the seller set', async () => {
-    const { service, metaOf } = buildService();
-    const seller = metaOf('seller');
-    seller.set(PlatformCountryUtils.SETTING_KEY, 'IE');
-    seller.set(PlatformCountryUtils.LANGUAGE_KEYS[1], 'en');
+  it('runs what the caller records once the site and its members exist, before its content is made', async () => {
+    const { service } = buildService();
+    const order: string[] = [];
+    (service as any).addMember = vi.fn(async () => { order.push('member'); });
+    (service as any).materializePages = vi.fn(async () => { order.push('content'); return {}; });
+    await service.create({ slug: 'acme', primaryHost: 'acme.example.com', kind: 'site', preset: 'shopfront', adminEmail: 'a@b.test' }, { id: 'u' }, '7', async (id) => { order.push(`record:${id}`); });
+    expect(order).toEqual(['member', 'record:acme', 'content']);
+  });
 
-    await service.create({ slug: 'acme', primaryHost: 'acme.example.com', kind: 'site', preset: 'shopfront' }, { id: 'u' }, '7', 'seller');
-
+  it('copies the seller\'s country and languages that are set, and nothing it left blank', async () => {
+    const { manager, metaOf } = buildService();
+    metaOf('seller').set(PlatformCountryUtils.SETTING_KEY, 'IE');
+    metaOf('seller').set(PlatformCountryUtils.LANGUAGE_KEYS[1], 'en');
+    await new TenantSiteSettings(manager.db).inheritLocale('acme', 'seller');
     expect(metaOf('acme').get(PlatformCountryUtils.SETTING_KEY)).toBe('IE');
     expect(metaOf('acme').get(PlatformCountryUtils.LANGUAGE_KEYS[1])).toBe('en');
     expect(metaOf('acme').has(PlatformCountryUtils.LANGUAGE_KEYS[0])).toBe(false);
-  });
-
-  it('inherits nothing when no seller is named, as when an operator makes the site by hand', async () => {
-    const { service, metaOf } = buildService();
-    metaOf('seller').set(PlatformCountryUtils.SETTING_KEY, 'IE');
-    await service.create({ slug: 'acme', primaryHost: 'acme.example.com', kind: 'site', preset: 'shopfront' }, { id: 'u' });
-    expect(metaOf('acme').has(PlatformCountryUtils.SETTING_KEY)).toBe(false);
   });
 
   it('makes a site with the preset\'s theme and plugins, and sets its console look as the per-site setting', async () => {

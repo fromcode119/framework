@@ -86,8 +86,9 @@ export class TenantAdminService extends TenantIdAdmin {
     return this.summarize(tenant);
   }
 
-  /** `ownerAccountId`: the account `adminEmail` means, when the caller already knows it (a sign-up). Never taken from a request body. */
-  async create(input: Record<string, unknown>, actor: Record<string, unknown>, ownerAccountId = '', sellerId = ''): Promise<TenantSummary> {
+  /** `ownerAccountId`: the account `adminEmail` means, when the caller knows it (a sign-up); never from a request body. `beforeContent`:
+   * what the caller records once the site and its members exist, before its theme seeds it (a sign-up: the sale, name, country). */
+  async create(input: Record<string, unknown>, actor: Record<string, unknown>, ownerAccountId = '', beforeContent?: (tenantId: string) => Promise<void>): Promise<TenantSummary> {
     SiteSupport.assert();
     // A tenant may start from a preset an installed appearance declares (its plugins, locked to that
     // appearance; a sold site also its theme); anything passed explicitly wins. Validated BEFORE the row exists.
@@ -124,8 +125,7 @@ export class TenantAdminService extends TenantIdAdmin {
     if (adminEmail) await this.addMember(tenant.id, adminEmail, ['admin'], ownerAccountId);
     // A site made from a preset wears that preset's console, set the way the platform sets a site's look.
     if (preset?.kind.isSite) await this.applySiteAppearance(tenant.id, preset.appearance);
-    // A site another site sold starts in that site's country and languages, so its theme seeds the right market.
-    if (preset?.kind.isSite && sellerId) await new TenantSiteSettings(this.db).inheritLocale(tenant.id, sellerId);
+    if (beforeContent) await beforeContent(tenant.id);
     // A NEW site gets the theme's initial content, its plugins' seed data and their default pages; a
     // workspace (its domain serves the console) gets the seed data only. Later rebuilds only add what is missing.
     const pagesOutcome = await this.materializePages(tenant.id, { seedTheme: true });
