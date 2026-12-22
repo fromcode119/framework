@@ -195,6 +195,10 @@ export interface IField {
      */
     autofill?: Record<string, string | readonly string[]>;
     handlesLocalization?: boolean;
+    /** On a relationship: list these records on the record it points at. */
+    backlink?: boolean;
+    /** On an email: list these records on the person, and on the records that are them. */
+    personEmail?: boolean;
     /** Declared as a literal by collections; compare with `FieldWidth.resolve()`, never `===`. */
     width?: FieldWidth | string;
     /**
