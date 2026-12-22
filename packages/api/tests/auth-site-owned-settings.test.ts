@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { RequestContextUtils, SystemConstants } from '@fromcode119/core';
+import { RequestContextUtils, SystemConstants, TenantResolverService } from '@fromcode119/core';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 /**
@@ -41,7 +41,8 @@ class MetaStub {
 class SettingsProbe extends AuthControllerPolicy {
   read(key: string) { return this.getSettingBoolean(key, true); }
   name() { return this.resolveFrameworkAppName(); }
-  owner(key: string, tenantId: string | null) { return this.readOwnerMetaValue(key, tenantId); }
+  owner(key: string, tenantId: string | null, inherits?: boolean) { return this.readOwnerMetaValue(key, tenantId, inherits); }
+  value(key: string) { return this.getMetaValue(key); }
 }
 
 const probe = (db: MetaStub) => new SettingsProbe({ db, hooks: { call: vi.fn() } } as any, {} as any);
@@ -75,5 +76,23 @@ describe('auth settings on a site', () => {
     expect(await onSite(() => probe(crowded).owner(key, null))).toBe('Platform');
     expect(await probe(crowded).owner(key, 'other')).toBe('Other site');
     expect(await probe(crowded).owner(key, 'bare')).toBe('Platform');
+    expect(await probe(crowded).owner(key, 'bare', false)).toBe('');
+  });
+
+  it("never signs a site with the platform's identity — a second site signed its mail as the first", async () => {
+    const adopted = new MetaStub({
+      [SystemConstants.META_KEY.PLATFORM_NAME]: 'First site',
+      [SystemConstants.META_KEY.EMAIL_LOGO]: '77',
+      [SystemConstants.META_KEY.SIGNUP_EMAIL_FOOTER_TEXT]: 'First site Ltd',
+    }, {});
+    const resolver = vi.spyOn(TenantResolverService, 'shared');
+    resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: false, primaryHost: 'second.example' }) } as any);
+    expect(await onSite(() => probe(adopted).name())).toBe('second.example');
+    expect(await onSite(() => probe(adopted).value(SystemConstants.META_KEY.EMAIL_LOGO))).toBeNull();
+    expect(await onSite(() => probe(adopted).value(SystemConstants.META_KEY.SIGNUP_EMAIL_FOOTER_TEXT))).toBeNull();
+
+    resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: true, primaryHost: 'w1.example' }) } as any);
+    expect(await onSite(() => probe(adopted).name())).toBe('First site');
+    resolver.mockRestore();
   });
 });

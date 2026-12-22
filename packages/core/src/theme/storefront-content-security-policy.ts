@@ -10,7 +10,9 @@ import { PluginNetworkDeclaration } from '@core/plugin/consent/plugin-network-de
  * this site runs (plus any its operator allowed through a plugin's `storefrontHostsSetting`); forms post only to the site. A platform theme is curated and gets no policy here.
  *
  * Inline code stays allowed: the storefront itself inlines its runtime config and boot scripts, and a
- * theme's inline code is still bound by where it may connect. What no policy can stop is a script
+ * theme's inline code is still bound by where it may connect. `data:` scripts are allowed for the same
+ * reason: the import map hands a theme React and the SDK as `data:` modules, and without them no theme
+ * bundle loads. They are code already in the page, so they reach nothing inline code could not. What no policy can stop is a script
  * sending the visitor to another address outright; that is a navigation, not a request.
  */
 export class StorefrontContentSecurityPolicy {
@@ -45,7 +47,7 @@ export class StorefrontContentSecurityPolicy {
     const sources = ["'self'", ...[...hosts].sort().map((host) => `https://${host}`), ...new Set(origins)].join(' ');
     return [
       "default-src 'self'",
-      `script-src ${sources} 'unsafe-inline'`,
+      `script-src ${sources} 'unsafe-inline' data:`,
       `style-src ${sources} 'unsafe-inline'`,
       `img-src ${sources} data: blob:`,
       `font-src ${sources} data:`,

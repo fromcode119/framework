@@ -24,7 +24,7 @@ export class StorageFactory {
   private static registerDefaults() {
     this.register('local', (config) => {
       const { LocalStorageDriver } = require('@media/drivers/local-driver');
-      return new LocalStorageDriver(config.uploadDir, config.publicUrlBase);
+      return new LocalStorageDriver(config.uploadDir, config.publicUrlBase, config.sharedDir);
     });
     this.register('s3', (config) => {
       const { S3StorageDriver } = require('@media/drivers/s3-driver');

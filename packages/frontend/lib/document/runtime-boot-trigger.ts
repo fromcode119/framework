@@ -1,4 +1,5 @@
 import { RuntimeBootHintConstants } from '@fromcode119/core/client';
+import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
 
 /**
  * Decides WHEN the storefront runtime script is appended to an islands document.
@@ -15,7 +16,9 @@ import { RuntimeBootHintConstants } from '@fromcode119/core/client';
  * {@link IDLE_FALLBACK_MS}, so a visitor who only reads still gets every interactive surface, consent
  * banner and analytics beacon. A page whose main surface cannot render until the runtime runs (it carries
  * `RuntimeBootHintConstants.ATTRIBUTE`, e.g. a course player still loading the reader's access) boots as
- * soon as the document has parsed instead: there, waiting only keeps the visitor on a loading state. A tap that arrives before the runtime is ready is held and replayed by
+ * soon as the document has parsed instead: there, waiting only keeps the visitor on a loading state. So does a
+ * document whose root came back EMPTY (a theme with no server render, or a render that failed): its visitor
+ * looked at a blank page for the whole idle wait. A tap that arrives before the runtime is ready is held and replayed by
  * `EarlyInteractionBuffer`, so nothing the visitor does is lost.
  *
  * {@link bootstrap} is serialised with `Function.prototype.toString()`, like `EarlyInteractionBuffer`:
@@ -60,7 +63,7 @@ export class RuntimeBootTrigger {
 
   /** The IIFE for the inline `<script>`. */
   static inlineScript(scriptPath: string): string {
-    const args = [scriptPath, RuntimeBootTrigger.INTENT_EVENTS, RuntimeBootTrigger.IDLE_FALLBACK_MS, RuntimeBootTrigger.IDLE_TIMEOUT_MS, `[${RuntimeBootHintConstants.ATTRIBUTE}]`]
+    const args = [scriptPath, RuntimeBootTrigger.INTENT_EVENTS, RuntimeBootTrigger.IDLE_FALLBACK_MS, RuntimeBootTrigger.IDLE_TIMEOUT_MS, `[${RuntimeBootHintConstants.ATTRIBUTE}],#${StorefrontDocumentContract.ROOT_ID}:empty`]
       .map((value) => JSON.stringify(value)).join(',');
     return `(function ${RuntimeBootTrigger.bootstrap.toString()})(${args});`;
   }

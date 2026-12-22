@@ -41,6 +41,21 @@ export class WorkspaceHostService {
   }
 
   /**
+   * The site whose address a PLUGIN'S OWN PAGE is open on (`shop.example.com/api/plugins/<slug>/app`), or
+   * null. Such a page belongs to the site in its address and has no site switcher, yet its calls carry
+   * the console's session: switching the console to another site in the next tab stopped a till in the
+   * middle of a sale. The page names itself in the Referer, and only a page on the host it calls counts.
+   */
+  async pluginPageSite(req: any): Promise<TenantRecord | null> {
+    const page = RequestSurfaceUtils.readRefererUrl(req);
+    const host = RequestTenantService.hostFrom(req);
+    if (!page || !host || page.hostname.toLowerCase() !== host) return null;
+    if (!page.pathname.startsWith(`${ApiPathUtils.versioned(SystemConstants.API_PATH.PLUGINS.BASE)}/`)) return null;
+    const tenant = await this.tenants.resolveByHost(host);
+    return tenant?.roleFor(host) === TenantHostRole.STOREFRONT ? tenant : null;
+  }
+
+  /**
    * The SITE whose customers' console this host is, or null. Unlike a workspace host it does not name
    * the tenant: the session does, among the workspaces this site sold the person.
    */

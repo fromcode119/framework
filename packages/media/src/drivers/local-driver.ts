@@ -17,8 +17,15 @@ export class LocalStorageDriver implements IStorageDriver {
    * current depends on the request being served — so a driver built at boot, where there is no
    * request, captured the shared parent and every site read and wrote into it. This package knows
    * nothing about sites and should not: it knows only that its root is answered when asked.
+   *
+   * `sharedDir` is where files written before the directory was split still sit. Reads look there when
+   * the directory in force has no such file; nothing is ever written to or deleted from it here.
    */
-  constructor(private readonly uploadDirInput: string | (() => string), private publicUrlBase: string) {}
+  constructor(
+    private readonly uploadDirInput: string | (() => string),
+    private publicUrlBase: string,
+    private readonly sharedDir?: string,
+  ) {}
 
   /** The directory in force right now. */
   private get uploadDir(): string {
@@ -93,7 +100,7 @@ export class LocalStorageDriver implements IStorageDriver {
   }
 
   async read(filepath: string): Promise<Buffer> {
-    return fs.readFile(this.resolveContainedPath(filepath));
+    return fs.readFile(await this.locate(filepath));
   }
 
   /**
@@ -111,8 +118,21 @@ export class LocalStorageDriver implements IStorageDriver {
     return fullPath;
   }
 
+  /**
+   * The file to read: the one in the directory in force, else the one in the shared parent. Only a bare
+   * file name is looked up there. Those files sit flat, and a path with a folder in it could name
+   * another directory's file.
+   */
+  private async locate(filepath: string): Promise<string> {
+    const own = this.resolveContainedPath(filepath);
+    const name = this.normalizePublicFilePath(filepath);
+    if (!this.sharedDir || !name || name.includes('/') || name === '..') return own;
+    const exists = await fs.access(own).then(() => true, () => false);
+    return exists ? own : path.join(path.resolve(this.sharedDir), name);
+  }
+
   async stream(filepath: string, range?: IStorageByteRange): Promise<Readable> {
-    const fullPath = this.resolveContainedPath(filepath);
+    const fullPath = await this.locate(filepath);
     // stat first: createReadStream reports a missing file asynchronously on the stream, by which point
     // the caller has usually already committed response headers.
     await fs.access(fullPath);
