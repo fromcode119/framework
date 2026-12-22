@@ -7,13 +7,14 @@ import {
   TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantMembershipService, TenantMode, TenantRecord,
   TenantRegistryService, TenantResolverService, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess, TenantThemeStateService, ThemeManager,
   PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKind, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection,
-  AccountDirectory, PlatformCountryUtils,
+  AccountDirectory,
 } from '@fromcode119/core';
 import { SystemBackupRepository } from '@api/repositories/system-backup-repository';
 import { GatewayReloadClient } from '@api/services/tenants/gateway-reload-client';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 
 /**
  * Everything the Sites admin can do to a tenant, in one place, on the OWNER connection.
@@ -124,7 +125,7 @@ export class TenantAdminService extends TenantIdAdmin {
     // A site made from a preset wears that preset's console, set the way the platform sets a site's look.
     if (preset?.kind.isSite) await this.applySiteAppearance(tenant.id, preset.appearance);
     // A site another site sold starts in that site's country and languages, so its theme seeds the right market.
-    if (preset?.kind.isSite && sellerId) await this.inheritLocale(tenant.id, sellerId);
+    if (preset?.kind.isSite && sellerId) await new TenantSiteSettings(this.db).inheritLocale(tenant.id, sellerId);
     // A NEW site gets the theme's initial content, its plugins' seed data and their default pages; a
     // workspace (its domain serves the console) gets the seed data only. Later rebuilds only add what is missing.
     const pagesOutcome = await this.materializePages(tenant.id, { seedTheme: true });
@@ -272,29 +273,7 @@ export class TenantAdminService extends TenantIdAdmin {
    * deleted, so the setting keeps saying what was chosen.
    */
   private async applySiteAppearance(tenantId: string, slug: string): Promise<void> {
-    await this.writeSetting(tenantId, SystemConstants.META_KEY.ADMIN_APPEARANCE, slug === 'default' ? '' : slug);
-  }
-
-  /** Copies the seller's country and languages that are set; the new site's owner changes them in Localization. */
-  private async inheritLocale(tenantId: string, sellerId: string): Promise<void> {
-    const keys = [PlatformCountryUtils.SETTING_KEY, ...PlatformCountryUtils.LANGUAGE_KEYS];
-    const values = await this.db.withTenant(sellerId, async () => {
-      const found: Array<[string, string]> = [];
-      for (const key of keys) {
-        const value = CoercionUtils.toString((await this.db.findOne(SystemConstants.TABLE.META, { key }))?.value);
-        if (value) found.push([key, value]);
-      }
-      return found;
-    });
-    for (const [key, value] of values) await this.writeSetting(tenantId, key, value);
-  }
-
-  private async writeSetting(tenantId: string, key: string, value: string): Promise<void> {
-    await this.db.withTenant(tenantId, async () => {
-      const existing = await this.db.findOne(SystemConstants.TABLE.META, { key });
-      if (existing) await this.db.update(SystemConstants.TABLE.META, { key }, { value, updated_at: new Date() });
-      else await this.db.insert(SystemConstants.TABLE.META, { key, value, updated_at: new Date() });
-    });
+    await new TenantSiteSettings(this.db).write(tenantId, SystemConstants.META_KEY.ADMIN_APPEARANCE, slug === 'default' ? '' : slug);
   }
 
   /** Activates the chosen theme, or clears the current one when the choice is empty. */
