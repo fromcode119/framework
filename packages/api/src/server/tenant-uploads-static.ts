@@ -1,7 +1,7 @@
 import path from 'path';
 import express from 'express';
 import { NextFunction, Request, RequestHandler, Response } from 'express';
-import { Logger, ProjectPaths, TenantMode, TenantResolverService } from '@fromcode119/core';
+import { Logger, ProjectPaths, TenantHostRole, TenantMode, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
 /**
@@ -104,8 +104,11 @@ export class TenantUploadsStatic {
 
     try {
       const tenant = await TenantResolverService.shared(this.database).resolveByHost(host);
-      // The console's host names no site; its session does (see UploadsSessionSite).
-      const siteId = tenant?.id ?? (this.sessionSite ? await this.sessionSite(req) : null);
+      // The console's host names no site; its session does (see UploadsSessionSite). A customers' console
+      // names the site that SELLS, while the files on screen belong to the site the customer bought: the
+      // session decides there too, and the selling site answers only for a person who has none.
+      const named = tenant?.roleFor(host) === TenantHostRole.CUSTOMER_CONSOLE ? null : tenant?.id;
+      const siteId = named ?? (this.sessionSite ? await this.sessionSite(req) : null) ?? tenant?.id;
       return ProjectPaths.siteUploadsDir(root, String(siteId ?? ''));
     } catch (error: unknown) {
       // Serving the shared parent is what every request got before this existed, so a failed lookup
