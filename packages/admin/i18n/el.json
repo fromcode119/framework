@@ -189,6 +189,7 @@
       "relatedRecords": "Σχετικές εγγραφές",
       "relatedEmpty": "Κανένα άλλο πρόσθετο δεν έχει ακόμη εγγραφή συνδεδεμένη με αυτήν.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Άτομο",
       "backLinks": {
         "title": "Ανήκουν σε αυτό",
         "empty": "Δεν υπάρχει τίποτα ακόμη.",

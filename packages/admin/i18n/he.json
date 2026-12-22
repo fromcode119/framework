@@ -189,6 +189,7 @@
       "relatedRecords": "רשומות קשורות",
       "relatedEmpty": "עדיין אין תוסף אחר שמחזיק רשומה המקושרת לרשומה זו.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "אדם",
       "backLinks": {
         "title": "שייך לזה",
         "empty": "אין כאן עדיין דבר.",

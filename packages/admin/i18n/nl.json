@@ -189,6 +189,7 @@
       "relatedRecords": "Gerelateerde records",
       "relatedEmpty": "Nog geen andere plugin heeft een record dat aan dit record is gekoppeld.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Persoon",
       "backLinks": {
         "title": "Hoort hierbij",
         "empty": "Hier is nog niets.",

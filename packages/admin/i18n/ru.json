@@ -189,6 +189,7 @@
       "relatedRecords": "Связанные записи",
       "relatedEmpty": "Ни один другой плагин пока не содержит записей, связанных с этой.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Человек",
       "backLinks": {
         "title": "Относится к этой записи",
         "empty": "Здесь пока ничего нет.",

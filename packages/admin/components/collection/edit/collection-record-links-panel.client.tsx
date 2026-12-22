@@ -33,9 +33,12 @@ export class CollectionRecordLinksPanel extends Reactor {
   @prop declare placedTerms: string[];
   @prop declare theme: ThemeMode;
   @prop declare navigate?: (href: string) => void;
+  /** More lines for the same card, so one record has one card of what belongs to it. */
+  @prop declare renderMore?: (onShown: (count: number) => void) => ReactNode;
 
   @state private result: { items: IRecordsHubItem[]; errors: any[]; actions: any[] } | null = null;
   @state private failed = false;
+  @state private more = 0;
 
   private alive = false;
 
@@ -81,39 +84,49 @@ export class CollectionRecordLinksPanel extends Reactor {
     return groups;
   }
 
+  /** The framework's own group is named here: the server does not know the reader's language. */
+  private headingOf(entry: { group: string; items: IRecordsHubItem[] }): string {
+    return entry.items.every((item) => item.part === 'person') ? AdminI18n.t('collection.edit.linkedPerson') : entry.group;
+  }
+
   @bound private open(item: IRecordsHubItem): void { RecordsHubOpenItem.open(item, this.navigate); }
+  @bound private onMore(count: number): void { this.more = count; }
   @bound private download(item: IRecordsHubItem): void { void RecordsHubOpenItem.download(item, this.navigate); }
 
   render(): ReactNode {
-    if (!this.result && !this.failed) return null;
+    const answered = Boolean(this.result) || this.failed;
     const remaining = this.remaining;
     const errors = this.result?.errors || [];
     const actions = (this.result?.actions || []).filter((action: any) => !action.part || !this.placedTerms.includes(this.links.termOf(action.part)));
     // Everything linked has a section of its own on this page, and nothing went wrong finding it.
-    if (!this.failed && this.placedTerms.length > 0 && !remaining.length && !errors.length && !actions.length) return null;
+    const own = answered && (this.failed || this.placedTerms.length === 0 || remaining.length > 0 || errors.length > 0 || actions.length > 0);
     const title = this.links.title || AdminI18n.t('collection.edit.relatedRecords');
     return (
-      <RecordCard title={title}>
-        <div className="fc-record-part">
-          {this.failed || errors.length ? (
-            <p className="fc-record-part__empty-text">{AdminI18n.t('collection.edit.relatedFailed')}</p>
-          ) : null}
-          {!this.failed && !remaining.length && !errors.length ? (
-            <p className="fc-record-part__empty-text">{this.links.emptyHint || AdminI18n.t('collection.edit.relatedEmpty')}</p>
-          ) : null}
-          {this.groups.map((entry) => (
-            <div key={entry.group} className="fc-record-part__group">
-              {entry.group ? <span className="fc-record-part__heading">{entry.group}</span> : null}
-              <div className="fc-record-part__items">
-                {entry.items.map((item) => (
-                  <RecordPartRow key={`${item.kind}:${item.id}`} item={item} onOpen={this.open} onDownload={this.download} />
-                ))}
+      // Hidden rather than absent while empty: the other lines must be mounted to say there are any.
+      <div hidden={!own && !this.more}>
+        <RecordCard title={title}>
+          <div className="fc-record-part">
+            {this.failed || errors.length ? (
+              <p className="fc-record-part__empty-text">{AdminI18n.t('collection.edit.relatedFailed')}</p>
+            ) : null}
+            {own && !this.more && !this.failed && !remaining.length && !errors.length ? (
+              <p className="fc-record-part__empty-text">{this.links.emptyHint || AdminI18n.t('collection.edit.relatedEmpty')}</p>
+            ) : null}
+            {this.groups.map((entry) => (
+              <div key={entry.group} className="fc-record-part__group">
+                {entry.group ? <span className="fc-record-part__heading">{this.headingOf(entry)}</span> : null}
+                <div className="fc-record-part__items">
+                  {entry.items.map((item) => (
+                    <RecordPartRow key={`${item.kind}:${item.id}`} item={item} onOpen={this.open} onDownload={this.download} />
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-        <RecordPartActions actions={actions} onOpen={(href: string) => RecordsHubOpenItem.open({ href } as IRecordsHubItem, this.navigate)} />
-      </RecordCard>
+            ))}
+            {this.renderMore?.(this.onMore)}
+          </div>
+          <RecordPartActions actions={actions} onOpen={(href: string) => RecordsHubOpenItem.open({ href } as IRecordsHubItem, this.navigate)} />
+        </RecordCard>
+      </div>
     );
   }
 }

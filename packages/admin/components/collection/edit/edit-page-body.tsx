@@ -55,6 +55,7 @@ export class EditPageBody extends PureReactor {
     } = edit;
 
     // A new record can offer none of the correlation keys, so there is no question to ask yet.
+    const personEmail = collection.admin?.personField ? String(formData?.[collection.admin.personField] || '') : '';
     const recordLinks = isNew ? null : CollectionRecordLinksDeclaration.of(collection, formData, String(id), edit.recordReads);
     const navigate = (href: string) => edit.router?.push(href);
     /**
@@ -191,13 +192,12 @@ export class EditPageBody extends PureReactor {
               sectionSlotBase={sectionSlotBase}
               slotProps={slotProps}
             />
-            {/* What is linked to this record and has no section of its own on this page. */}
-            {recordLinks && (
-              <CollectionRecordLinksPanel links={recordLinks} placedTerms={recordLinks.placedTerms(mainSectionKeys)} theme={theme} navigate={navigate} />
-            )}
-            {/* The records that point at this one. */}
-            {!isNew && <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate}
-              email={collection.admin?.personField ? String(formData?.[collection.admin.personField] || '') : ''} />}
+            {/* What belongs to this record: one card, with what was linked by key and what points at it. */}
+            {!isNew && recordLinks ? (
+              <CollectionRecordLinksPanel links={recordLinks} placedTerms={recordLinks.placedTerms(mainSectionKeys)} theme={theme} navigate={navigate}
+                renderMore={(onShown: (count: number) => void) => <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} onShown={onShown} />} />
+            ) : null}
+            {!isNew && !recordLinks ? <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} /> : null}
             {/* A section opened from the foot is drawn HERE, where it was asked for, with the same
                 renderer every other section uses — not at the place the collection declares for it. */}
             {!isNew && (edit.footSections || []).length > 0 && (

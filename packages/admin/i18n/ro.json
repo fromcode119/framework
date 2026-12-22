@@ -189,6 +189,7 @@
       "relatedRecords": "Înregistrări asociate",
       "relatedEmpty": "Niciun alt plugin nu deține încă o înregistrare legată de aceasta.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Persoană",
       "backLinks": {
         "title": "Aparține acestuia",
         "empty": "Încă nu e nimic aici.",
