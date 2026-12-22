@@ -224,8 +224,6 @@ export { WorkspaceConsoleAddresses } from '@core/tenant/workspace-console-addres
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
 export { SiteOpening } from '@core/tenant/site-opening';
-export type { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
-export type { ISiteOpeningStage } from '@core/tenant/interfaces/site-opening-stage.interface';
 export { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 export { EdgeProtection } from '@core/security/edge/edge-protection';
 export { EdgeStop } from '@core/security/edge/edge-stop';

@@ -56,6 +56,13 @@ export class SdkBoundaryPatterns {
    */
   static readonly SANDBOX_FRAME_FILE_PATTERN = /\/sandbox\//;
 
+  /**
+   * A theme's head script (`src/boot/head.ts`). It is inlined into <head> and runs before the first
+   * paint, where the SDK does not exist yet; importing the shared browser-state client would put the
+   * whole SDK into every page's <head>. Only the BROWSER-STATE patterns are waived, for that one file.
+   */
+  static readonly HEAD_SCRIPT_FILE_PATTERN = /\/src\/boot\/head\.ts$/;
+
   static readonly IMPORT_PATTERN = /@fromcode119\/(?!sdk(?:\/|['"\s]|$))[A-Za-z0-9._/-]+/g;
   static readonly STRING_PATTERNS: Array<{ regex: RegExp; label: string; skipInAbsoluteUrl?: boolean }> = [
     // `skipInAbsoluteUrl`: a versioned segment inside an absolute third-party URL is that service's

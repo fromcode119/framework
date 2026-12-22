@@ -559,6 +559,8 @@ export * from '@core/tenant/enums/setup-phase.enum';
 export * from '@core/tenant/enums/setup-unavailable-reason.enum';
 export * from '@core/tenant/interfaces/role-catalog-entry.interface';
 export * from '@core/tenant/interfaces/short-path-claimant.interface';
+export * from '@core/tenant/interfaces/site-opening-stage.interface';
+export * from '@core/tenant/interfaces/site-opening.interface';
 export * from '@core/tenant/interfaces/workspace-plan-grant.interface';
 export * from '@core/tenant/provisioning/enums/table-visit-state.enum';
 export * from '@core/tenant/provisioning/enums/tenant-archive-kind.enum';
