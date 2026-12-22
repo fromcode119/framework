@@ -236,6 +236,7 @@ export class PluginDefaultPageMaterializationEntryFactory extends PluginDefaultP
       themeLayout: contract.effectiveThemeLayout,
       defaultContent: Array.isArray(contract.defaultContent) ? contract.defaultContent : undefined,
       contentValues: contract.contentValues,
+      ...(this.isEmailOnly(contract) ? { emailOnly: true } : {}),
     };
   }
 

@@ -14,4 +14,6 @@ export interface IPluginDefaultPageContractCreatePayload {
   defaultContent?: any[];
   /** See `IPluginDefaultPageContract.contentValues`. */
   contentValues?: string;
+  /** Reached only from an email, so the page is made with its visibility set to its link only. */
+  emailOnly?: boolean;
 }

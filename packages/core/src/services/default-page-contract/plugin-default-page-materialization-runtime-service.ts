@@ -1,3 +1,4 @@
+import { PublicListing } from '@core/public-listing/public-listing';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { ICollectionQueryInterface } from '@core/collections/interfaces/collection-query-interface.interface';
 import { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
@@ -195,6 +196,8 @@ export class PluginDefaultPageMaterializationRuntimeService extends BaseService 
     if (fieldNames.has('themeLayout') && payload.themeLayout) {
       pagePayload.themeLayout = payload.themeLayout;
     }
+
+    if (payload.emailOnly && fieldNames.has(PublicListing.FIELD)) pagePayload[PublicListing.FIELD] = PublicListing.HIDDEN.value;
 
     return pagePayload;
   }

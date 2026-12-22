@@ -1,5 +1,7 @@
 import { IResolvedPluginDefaultPageContract } from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
 import { BaseService } from '@core/services/base-service';
+import { PluginDefaultPageContractDependency } from '@core/default-page-contract/enums/plugin-default-page-contract-dependency.enum';
+import { PluginDefaultPageContractKind } from '@core/default-page-contract/enums/plugin-default-page-contract-kind.enum';
 import { PluginDefaultPageContractMaterializationMode } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-mode.enum';
 
 /**
@@ -41,6 +43,16 @@ export abstract class PluginDefaultPageEntryFactory extends BaseService {
           .filter(Boolean),
       ),
     );
+  }
+
+  /**
+   * A page reached only from an email (unsubscribing, confirming an address, writing the review asked for):
+   * its contract asks for no menu, search or sitemap place. It opens at its link and no list names it.
+   */
+  protected isEmailOnly(contract: IResolvedPluginDefaultPageContract): boolean {
+    const asked = new Set(contract.dependencies);
+    const listed = [PluginDefaultPageContractDependency.NAVIGATION, PluginDefaultPageContractDependency.SEARCH, PluginDefaultPageContractDependency.SITEMAP];
+    return contract.kind === PluginDefaultPageContractKind.LANDING && asked.has(PluginDefaultPageContractDependency.EMAIL) && !listed.some((place) => asked.has(place));
   }
 
   /**
