@@ -66,8 +66,11 @@ describe('record hook payloads', () => {
     expect(body).toEqual({ id: 7, orderNumber: 'ORD-000039', status: 'cancelled' });
   });
 
-  it('leaves the incoming data of beforeSave untouched', async () => {
+  it('shows beforeSave which record is edited and how it is stored, and writes only what was sent', async () => {
     await update();
-    expect(calls.find((c) => /beforeSave/.test(c.event))!.payload).toEqual({ status: 'cancelled' });
+    const seen = calls.find((c) => /beforeSave/.test(c.event))!.payload;
+    expect(seen).toEqual({ id: 7, status: 'cancelled', _previousData: { id: 7, orderNumber: 'ORD-000039', status: 'pending' } });
+    const written = (controller as any).writeController.runtime.processor.processIncomingData.mock.calls[0][1];
+    expect(written).toEqual({ status: 'cancelled' });
   });
 });

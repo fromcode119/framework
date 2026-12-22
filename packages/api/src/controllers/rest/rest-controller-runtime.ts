@@ -52,6 +52,21 @@ export class RestControllerRuntime {
   ]);
 
   /**
+   * Runs a hook that may rewrite an UPDATE. An update carries only the fields it changes, so the
+   * listener is also handed the record's `id` and the stored row as `_previousData`; without them it
+   * cannot tell an edit from a new record, and reads every field it was not sent as empty. Both are
+   * taken off again, so only what was sent or what the listener changed is written.
+   */
+  async callUpdateHook(collection: ICollection, phase: CollectionHookPhase, data: any, existing: any): Promise<any> {
+    const stored: Record<string, unknown> = NamingStrategy.denormalizeRecord(existing);
+    const result: any = await this.callCollectionHook(collection, phase, { id: stored.id, ...data, _previousData: stored });
+    if (!result || typeof result !== 'object') return result;
+    const { _previousData: _stored, ...written } = result;
+    if (!('id' in data)) delete written.id;
+    return written;
+  }
+
+  /**
    * Runs a collection hook. For a stored-row phase listeners receive the row with canonical camelCase
    * names and, on an update, `_previousData` — the row as it was before this write — which hooks
    * need to act on a TRANSITION (a status moving to cancelled, a quantity changing) rather than on
