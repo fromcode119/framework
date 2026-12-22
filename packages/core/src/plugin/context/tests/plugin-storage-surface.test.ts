@@ -48,6 +48,20 @@ describe('context.storage', () => {
     expect(storage.remove).toHaveBeenCalledWith('doc-1.pdf', undefined);
   });
 
+  it.each([['/uploads/logo-abc.png'], ['uploads/logo-abc.png'], ['/logo-abc.png']])('refuses a media-library file spelled %s', async (spelling) => {
+    const { proxy, storage } = setup([{ path: 'logo-abc.png' }]);
+
+    await expect(proxy.remove(spelling)).rejects.toThrow(/belongs to the media library/);
+    expect(storage.remove).not.toHaveBeenCalled();
+  });
+
+  it.each([['logo%2Dabc.png'], ['x/../logo-abc.png'], ['a\\b.png']])('refuses %s, which is no name upload returns', async (spelling) => {
+    const { proxy, storage } = setup([{ path: 'logo-abc.png' }]);
+
+    await expect(proxy.remove(spelling)).rejects.toThrow(/needs the path upload returned/);
+    expect(storage.remove).not.toHaveBeenCalled();
+  });
+
   it('refuses to remove a media-library file, looking across every site', async () => {
     const { proxy, storage, db } = setup([{ path: 'logo-abc.png' }]);
 

@@ -101,7 +101,7 @@ export class MediaContextProxy {
         if (id == null || id === '') return false;
         const row = await manager.db.findOne(SystemConstants.TABLE.MEDIA, { id });
         if (!row) return false;
-        await MediaFileRemoval.removeBytes((manager.integrations as any).storage, MediaContextProxy.denormalize(row) as Record<string, any>);
+        await MediaFileRemoval.removeBytes((manager.integrations as any).storage, MediaContextProxy.denormalize(row) as Record<string, any>, manager.db);
         await manager.db.delete(SystemConstants.TABLE.MEDIA, { id });
         return true;
       },

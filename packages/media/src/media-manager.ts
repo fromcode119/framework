@@ -191,4 +191,8 @@ export class MediaManager {
   async remove(filepath: string, space: string = MediaManager.PUBLIC_SPACE): Promise<void> {
     await this.driverFor(space).delete(filepath);
   }
+
+  async removeShared(filepath: string, space: string = MediaManager.PUBLIC_SPACE): Promise<void> {
+    await this.driverFor(space).deleteShared?.(filepath);
+  }
 }

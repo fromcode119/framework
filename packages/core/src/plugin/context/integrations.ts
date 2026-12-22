@@ -67,8 +67,10 @@ export class IntegrationsContextProxy {
     return {
       upload: (file: Buffer, filename: string, options?: { space?: string }) => target.upload(file, filename, options),
       remove: async (filepath: string, space?: string) => {
-        const stored = String(filepath ?? '').trim();
-        if (!stored) throw new Error('context.storage.remove needs the path upload returned');
+        // One spelling for the library check and the removal: the driver also accepts `/uploads/<name>`,
+        // which a check on the raw text let through to a library file.
+        const stored = String(filepath ?? '').trim().replace(/^\/+/, '').replace(/^uploads\//, '');
+        if (!stored || /[/\\%]/.test(stored)) throw new Error('context.storage.remove needs the path upload returned');
         const owned = await manager.db.withPlatformAdmin(async () => await manager.db.findOne(SystemConstants.TABLE.MEDIA, { path: stored })
           || manager.db.findOne(SystemConstants.TABLE.MEDIA, { optimizedPath: stored })); // the webp variant is the library's too
         if (owned) {

@@ -31,14 +31,15 @@ describe('LocalStorageDriver with a shared directory', () => {
   });
 
   it('deletes an older file, so a deleted or now private one is no longer served', async () => {
-    await driver.delete('/uploads/old.jpg');
+    await expect(driver.delete('/uploads/old.jpg')).rejects.toThrow();
+    await driver.deleteShared('/uploads/old.jpg');
     await expect(fs.access(path.join(root, 'old.jpg'))).rejects.toThrow();
   });
 
   it("never reaches another directory's file", async () => {
     await expect(driver.read('tenants/two/private.jpg')).rejects.toThrow();
     await expect(driver.read('../two/private.jpg')).rejects.toThrow(/escapes/);
-    await expect(driver.delete('tenants/two/private.jpg')).rejects.toThrow();
+    await driver.deleteShared('tenants/two/private.jpg');
     expect(await fs.readFile(path.join(root, 'tenants', 'two', 'private.jpg'), 'utf8')).toBe('two');
   });
 });

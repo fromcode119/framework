@@ -1,4 +1,4 @@
-import { Logger, MediaVisibility } from '@fromcode119/core';
+import { Logger, MediaFileRemoval, MediaVisibility } from '@fromcode119/core';
 import { MediaManager } from '@fromcode119/media';
 
 /**
@@ -20,7 +20,7 @@ import { MediaManager } from '@fromcode119/media';
 export class MediaVisibilityTransferService {
   private readonly logger = new Logger({ namespace: 'media-visibility-transfer' });
 
-  constructor(private readonly mediaManager: MediaManager) {}
+  constructor(private readonly mediaManager: MediaManager, private readonly db: unknown) {}
 
   /**
    * Copies the file into the target space and returns its new stored path.
@@ -51,7 +51,7 @@ export class MediaVisibilityTransferService {
    */
   async removeFromSpace(path: string, space: MediaVisibility): Promise<void> {
     try {
-      await this.mediaManager.remove(path, space.value);
+      await MediaFileRemoval.remove(this.mediaManager, path, space.value, this.db);
     } catch (error: any) {
       const severity = space.isPrivate ? 'orphaned private copy' : 'PUBLICLY READABLE leftover copy';
       this.logger.error(`Could not remove ${severity} at ${path}: ${error?.message || error}`);
