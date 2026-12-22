@@ -137,17 +137,17 @@ export class ApiBootstrapService {
       if (!db || !(await db.tableExists(SystemConstants.TABLE.META))) return {};
       // The site's own row wins; the platform's (no tenant) is the fallback.
       const value = async (key: string): Promise<string> => {
-        const rows = await db.find(SystemConstants.TABLE.META, { where: { key } });
-        const list = Array.isArray(rows) ? rows : [];
-        const own = tenantId ? list.find((row: any) => String(row?.tenant_id ?? '') === tenantId) : undefined;
-        const platform = list.find((row: any) => !row?.tenant_id);
-        return String((own ?? platform)?.value ?? '').trim();
+        const list = ((await db.find(SystemConstants.TABLE.META, { where: { key } })) || []) as any[];
+        const own = tenantId ? list.find((row) => String(row?.tenant_id ?? '') === tenantId) : undefined;
+        return String((own ?? list.find((row) => !row?.tenant_id))?.value ?? '').trim();
       };
-      return {
+      const read = async () => ({
         timezone: await value(SystemConstants.META_KEY.TIMEZONE),
         timeFormat: await value(SystemConstants.META_KEY.TIME_FORMAT),
         locale: (await value(SystemConstants.META_KEY.FRONTEND_DEFAULT_LOCALE)) || (await value(SystemConstants.META_KEY.DEFAULT_LOCALE)),
-      };
+        country: await value(SystemConstants.META_KEY.COUNTRY),
+      });
+      return tenantId ? db.withTenant(tenantId, read) : read(); // bound to the site asked about, which may not be the request's
     });
     // Every cache derived from a saved setting drops exactly the copies the save made stale. The hook is
     // local to the saving process; the SIGNAL carries the save to every api process, each with its own copies.

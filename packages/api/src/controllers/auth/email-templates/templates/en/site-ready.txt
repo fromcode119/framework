@@ -2,5 +2,7 @@
 
 Your website is ready. You can see it here:
 {{siteUrl}}
-
+{{#if freeUntil}}
+It is free to try until {{freeUntil}}.
+{{/if}}
 {{appName}}

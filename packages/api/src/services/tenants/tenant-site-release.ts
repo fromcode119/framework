@@ -1,7 +1,7 @@
 import { IDatabaseManager } from '@fromcode119/database';
 import {
   ApplicationUrlUtils, CoercionUtils, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils,
-  SiteBaseUrl, SiteOpening, SystemConstants, TenantRecord, TenantVisibility, WorkspaceSale,
+  SiteBaseUrl, SiteClockAccess, SiteOpening, SystemConstants, TenantRecord, TenantVisibility, WorkspaceSale,
 } from '@fromcode119/core';
 import { SiteReadyEmailTemplate } from '@api/services/tenants/site-ready-email-template';
 import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
@@ -28,19 +28,20 @@ export class TenantSiteRelease {
     await sale.with({ held: false, closedFrom: '' }).write(this.db, after.id);
     // Closed when the plan ended and opened again by hand: nobody is waiting to be told it is ready.
     if (!sale.held) return;
-    await this.announce(sale, after);
+    const freeUntil = await this.announce(sale, after);
     // The site is open either way: a mail that cannot be sent is reported, never a refused save.
-    await this.tellBuyer(sale, after).catch((error: unknown) => TenantSiteRelease.logger.error(`The buyer of site "${after.id}" was not told it is ready`, error));
+    await this.tellBuyer(sale, after, freeUntil).catch((error: unknown) => TenantSiteRelease.logger.error(`The buyer of site "${after.id}" was not told it is ready`, error));
   }
 
-  /** Tells the selling site's plugins, in its own scope: what they count from the day a site is ready starts now. */
-  private async announce(sale: WorkspaceSale, site: TenantRecord): Promise<void> {
-    await RequestContextUtils.storage.run({ tenantId: sale.sellerSiteId }, () => this.db.withTenant(sale.sellerSiteId, () =>
-      this.manager.hooks.call(TenantSiteRelease.OPENED, { workspaceId: site.id, buyerUserId: sale.buyerUserId })));
+  /** Tells the selling site's plugins, in its own scope: what they count from the day a site is ready starts now. A plugin that gives free days answers with `freeUntil`; '' when nobody does. */
+  private async announce(sale: WorkspaceSale, site: TenantRecord): Promise<string> {
+    const answer = await RequestContextUtils.storage.run({ tenantId: sale.sellerSiteId }, () => this.db.withTenant(sale.sellerSiteId, () =>
+      this.manager.hooks.call(TenantSiteRelease.OPENED, { workspaceId: site.id, buyerUserId: sale.buyerUserId, freeUntil: '' })));
+    return SiteOpening.moment(answer?.freeUntil);
   }
 
   /** Sent as the SELLING site: its name, its sender and its language — the buyer knows nobody else. */
-  private async tellBuyer(sale: WorkspaceSale, site: TenantRecord): Promise<void> {
+  private async tellBuyer(sale: WorkspaceSale, site: TenantRecord, freeUntil: string): Promise<void> {
     const address = await SiteBaseUrl.forSite(site.id, ApplicationUrlUtils.FRONTEND_APP);
     const owner = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: sale.buyerUserId }));
     const to = CoercionUtils.toString(owner?.email).trim();
@@ -50,7 +51,9 @@ export class TenantSiteRelease {
       const appName = (await meta(SystemConstants.META_KEY.PLATFORM_NAME)) || (await meta(SystemConstants.META_KEY.SITE_NAME));
       const sender = await FrameworkEmailSenderService.resolve(this.manager.integrations, appName);
       if (!sender.identity) throw new Error(`no sender address is configured: ${FrameworkEmailSenderService.SETTING_HINT}`);
-      const email = await SiteReadyEmailTemplate.build({ appName, firstName: CoercionUtils.toString(owner?.firstName || owner?.first_name).trim(), siteUrl: address, locale: await meta(SystemConstants.META_KEY.DEFAULT_LOCALE) });
+      const clock = await SiteClockAccess.read(sale.sellerSiteId);
+      const day = freeUntil && new Date(freeUntil).toLocaleDateString(clock.language || undefined, { day: 'numeric', month: 'long', timeZone: clock.timeZone });
+      const email = await SiteReadyEmailTemplate.build({ appName, firstName: CoercionUtils.toString(owner?.firstName || owner?.first_name).trim(), siteUrl: address, freeUntil: day, locale: await meta(SystemConstants.META_KEY.DEFAULT_LOCALE) });
       await this.manager.email.send({ to, from: sender.identity, ...email, template: 'site-ready' });
     }));
   }

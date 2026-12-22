@@ -1,6 +1,6 @@
 import { AuthEmailTemplateRenderService } from '@api/controllers/auth/email-templates/auth-email-template-render-service';
 import { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
-import { UserAgentDeviceUtils } from '@fromcode119/core';
+import { RequestContextUtils, SiteClockAccess, UserAgentDeviceUtils } from '@fromcode119/core';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 
 /**
@@ -9,15 +9,16 @@ import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-
  * lines. They used to be English sentences built in code, so every site sent them in English.
  */
 export class SecurityNotificationEmailTemplate {
-  static build(options: IAuthEmailCommonData & {
+  static async build(options: IAuthEmailCommonData & {
     event: SecurityNotificationEvent;
     facts: { ipAddress?: string; userAgent?: string; newEmail?: string; previousEmail?: string };
   }): Promise<{ subject: string; text: string; html: string }> {
     const now = new Date();
     let time = now.toISOString();
+    const clock = await SiteClockAccess.read(RequestContextUtils.getTenantId());
     try {
-      // `timeStyle: 'long'` carries the zone ("UTC"); `timeZoneName` cannot be combined with the styles.
-      time = now.toLocaleString(options.locale || undefined, { dateStyle: 'long', timeStyle: 'long', timeZone: 'UTC' });
+      // On the site's own clock, with the zone named: the reader compares it with when they signed in.
+      time = now.toLocaleString(clock.language || options.locale || undefined, { day: 'numeric', month: 'long', year: 'numeric', hour: clock.hourCycle === 'h12' ? 'numeric' : '2-digit', minute: '2-digit', hourCycle: clock.hourCycle, timeZone: clock.timeZone, timeZoneName: 'short' });
     } catch {
       // An unknown locale tag keeps the ISO time rather than losing the line.
     }

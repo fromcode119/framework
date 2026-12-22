@@ -4,4 +4,6 @@ export interface ISiteClockSettings {
   timeFormat?: string;
   /** The site's default (frontend) language — what "follow the language" follows. */
   locale?: string;
+  /** The site's country (Settings → Localization), two letters. */
+  country?: string;
 }

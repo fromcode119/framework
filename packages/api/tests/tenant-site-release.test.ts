@@ -17,7 +17,7 @@ function platform(held: boolean) {
     insert: async (_t: string, row: any) => { meta.set(row.key, row.value); },
   };
   const send = vi.fn(async () => {});
-  const call = vi.fn(async () => {});
+  const call = vi.fn(async (_event: string, sold: any) => ({ ...sold, freeUntil: '2027-01-02T12:00:00.000Z' }));
   const manager: any = { hooks: { call }, email: { send }, integrations: { getConfig: async () => ({ config: { fromAddress: 'hello@shop.example.com' } }) } };
   return { meta, send, call, release: new TenantSiteRelease(db, manager) };
 }
@@ -30,10 +30,11 @@ describe('TenantSiteRelease', () => {
     await release.apply(site('private'), site('public'), {});
     await release.apply(site('private'), site('public'), {});
     expect(send).toHaveBeenCalledTimes(1);
-    expect(call.mock.calls).toEqual([[TenantSiteRelease.OPENED, { workspaceId: 'acme', buyerUserId: '7' }]]);
+    expect(call.mock.calls).toEqual([[TenantSiteRelease.OPENED, { workspaceId: 'acme', buyerUserId: '7', freeUntil: '' }]]);
     expect((send.mock.calls[0] as any)[0]).toMatchObject({ to: 'buyer@example.com', template: 'site-ready' });
     expect((send.mock.calls[0] as any)[0].text).toContain('https://acme.example.com');
     expect((send.mock.calls[0] as any)[0].text).toContain('Hi Sam,');
+    expect((send.mock.calls[0] as any)[0].text).toMatch(/free to try until .*2/);
     delete process.env.EMAIL_FROM;
     vi.restoreAllMocks();
   });
