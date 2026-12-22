@@ -37,6 +37,9 @@ export { IGrantEvaluable } from '@fromcode119/core/plugin-server';
 // which the plugin/theme boundary forbids outright.
 export { SystemRedirectService } from '@fromcode119/core/plugin-server';
 
+// What a theme's seed sets its own variables to on the site it is seeding (the site's saved Appearance settings).
+export { ThemeSiteFirstVariables } from '@fromcode119/core/plugin-server';
+
 export { PluginRegistry } from '@fromcode119/plugins';
 export { MediaImageOptimizer } from '@fromcode119/media';
 export { IMediaImageOptimizationOptions, IMediaImageOptimizationResult } from '@fromcode119/media';
