@@ -55,6 +55,7 @@ export class SelfServeWorkspaceService {
       { slug, primaryHost: host, kind: preset.kind.value, preset: offer.preset, adminEmail: input.email, ...(preset.kind.isSite ? { theme: preset.theme } : {}) },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
       input.userId,
+      input.siteId,
     );
     // Who sold it and to whom: what lets the selling site set this tenant's plan later and its console open it. The owner is the
     // account the membership went to — the person's console account when the address has one.
