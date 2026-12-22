@@ -17,6 +17,8 @@ export class CustomerAccountMetaKeys {
      * from the site's record, never by the site itself: it creates tenants on the platform.
      */
     SIGNUP_WORKSPACE_PRESET: 'signup_workspace_preset',
+    /** On a site another site sold (WorkspaceSale), written before its theme seeds it; never edited. */
+    WORKSPACE_SALE: 'workspace_sale',
     /** The domain those workspaces are addressed under: `<workspace>.<this domain>`. */
     SIGNUP_WORKSPACE_DOMAIN: 'signup_workspace_domain',
   } as const;

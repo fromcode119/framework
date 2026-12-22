@@ -51,5 +51,7 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "Domain the sign-up workspaces are addressed under.", group: "security" },
     },
+    // On the tenant a sign-up created: which site sold it and to whom. Written only by the platform.
+    [SystemConstants.META_KEY.WORKSPACE_SALE]: { scope: SettingScope.SITE, writable: false, exposed: false },
   };
 }
