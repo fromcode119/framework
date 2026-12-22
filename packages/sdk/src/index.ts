@@ -126,6 +126,7 @@ export { IFrontendRuntimeMetadata } from '@fromcode119/core/client';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 export { SystemConstants } from '@fromcode119/core/client';
+export { FrameworkPageRecipe } from '@fromcode119/core/client';
 export { ClientRuntimeConstants } from '@fromcode119/core/client';
 export { CookieConstants, CookieSameSite } from '@fromcode119/core/client';
 export { RuntimeConstants } from '@fromcode119/core/client';

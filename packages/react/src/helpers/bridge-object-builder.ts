@@ -2,7 +2,7 @@ import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-inst
 import { AdminComponentRegistry } from '@react/admin-component-registry';
 import { AsyncDataController } from '@react/async-data-controller';
 import { DebouncedSearchController } from '@react/debounced-search-controller';
-import { AccountRouteUtils, AdminGlobalClient, AdminResourceClient, AdminSdkClient, AdminUserClient, ApiPathUtils, ApiQueryUtils, ApiRequestError, ApiRequestService, ApiScopeClient, ApiVersionUtils, ApplicationUrlUtils, BaseController, BaseRepository, BaseService, BrowserStateClient, CapabilityRegistry, ClientRuntimeConstants, CoercionUtils, CollectionScopeClient, CollectionUtils, CookieConstants, CookieSameSite, CoreServices, DataSourceConstants, EditorSessionParams, FormatUtils, HookEventUtils, InteractiveCanvas, LayoutTargetKind, LiveBlocks, LocalizationUtils, LocalizedField, LogLevel, Logger, MeasurementSystemUtils, MediaRelationService, MiddlewareStage, NamespacedPluginsFacade, NumberUtils, PaginationUtils, PlatformCountrySource, PlatformCountryUtils, PluginCapability, PluginFrontendLayoutRegistrar, Plugins, PluginsFacade, PluginsRegistry, PublicAssetUrlUtils, PublicRouteConstants, PublicSettings, RealtimeRoomClient, RecordVersions, StorefrontNoticeClient, StorefrontNoticeDisplay, StorefrontNoticeParam, StorefrontNoticeTone, RelationUtils, RouteConstants, RouteUtils, PagePrefetch, PublicListing, PublicListingSurface, RenderLocationUtils, RuntimeBootHintConstants, RuntimeBridge, RuntimeConstants, RuntimeLocationUtils, SdkClient, SettingsScopeClient, ShortcodeUtils, StringUtils, SystemAuthClient, SystemAuthSession, SystemApiPaths, SystemConstants, ThemeFrontendLayoutRegistrar, ThemeMode, UrlUtils, WidgetViewport } from '@fromcode119/core/client';
+import { AccountRouteUtils, AdminGlobalClient, AdminResourceClient, AdminSdkClient, AdminUserClient, ApiPathUtils, ApiQueryUtils, ApiRequestError, ApiRequestService, ApiScopeClient, ApiVersionUtils, ApplicationUrlUtils, BaseController, BaseRepository, BaseService, BrowserStateClient, CapabilityRegistry, ClientRuntimeConstants, CoercionUtils, CollectionScopeClient, CollectionUtils, CookieConstants, CookieSameSite, CoreServices, DataSourceConstants, EditorSessionParams, FormatUtils, FrameworkPageRecipe, HookEventUtils, InteractiveCanvas, LayoutTargetKind, LiveBlocks, LocalizationUtils, LocalizedField, LogLevel, Logger, MeasurementSystemUtils, MediaRelationService, MiddlewareStage, NamespacedPluginsFacade, NumberUtils, PaginationUtils, PlatformCountrySource, PlatformCountryUtils, PluginCapability, PluginFrontendLayoutRegistrar, Plugins, PluginsFacade, PluginsRegistry, PublicAssetUrlUtils, PublicRouteConstants, PublicSettings, RealtimeRoomClient, RecordVersions, StorefrontNoticeClient, StorefrontNoticeDisplay, StorefrontNoticeParam, StorefrontNoticeTone, RelationUtils, RouteConstants, RouteUtils, PagePrefetch, PublicListing, PublicListingSurface, RenderLocationUtils, RuntimeBootHintConstants, RuntimeBridge, RuntimeConstants, RuntimeLocationUtils, SdkClient, SettingsScopeClient, ShortcodeUtils, StringUtils, SystemAuthClient, SystemAuthSession, SystemApiPaths, SystemConstants, ThemeFrontendLayoutRegistrar, ThemeMode, UrlUtils, WidgetViewport } from '@fromcode119/core/client';
 import { ContextBridge } from '@react/context-bridge';
 import { PluginUiRegistrar } from '@react/plugin-ui-registrar';
 import { PluginDefaultStyle } from '@react/view/plugin-default-style';
@@ -22,6 +22,7 @@ import { ThemeRuntimeContext } from '@react/theme-runtime/theme-runtime-context'
 import { ThemeComponent } from '@react/theme-runtime/theme-component';
 import { ThemeProvider } from '@react/theme-runtime/theme-provider';
 import { ThemeLayoutShell } from '@react/theme-runtime/theme-layout-shell';
+import { AuthWords } from '@react/auth/auth-words';
 import { ThemeEditorSession } from '@react/theme-runtime/theme-editor-session';
 import { NullPluginsFacade } from '@react/theme-runtime/null-plugins-facade';
 
@@ -186,6 +187,7 @@ export class BridgeObjectBuilder {
       RuntimeBootHintConstants,
       RouteConstants,
       AccountRouteUtils,
+      FrameworkPageRecipe,
       RealtimeRoomClient,
       StorefrontNoticeClient,
       StorefrontNoticeDisplay,
@@ -206,6 +208,7 @@ export class BridgeObjectBuilder {
       ThemeComponent,
       ThemeProvider,
       ThemeLayoutShell,
+      AuthWords,
       ThemeEditorSession,
       NullPluginsFacade,
       RecordVersions,

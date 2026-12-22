@@ -78,6 +78,7 @@ export class SdkExportSourceBuilder {
     'RuntimeConstants',
     'RouteConstants',
     'AccountRouteUtils',
+    'FrameworkPageRecipe',
     'RealtimeRoomClient',
     // A plugin's confirmation page shows the notice a redirect carried (context.ui.noticeUrl).
     'StorefrontNoticeClient',

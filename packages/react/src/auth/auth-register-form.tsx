@@ -1,4 +1,6 @@
 import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { AuthView } from '@react/auth/enums/auth-view.enum';
+import { AuthSentView } from '@react/auth/auth-sent-view';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
@@ -15,7 +17,7 @@ import { Platform } from '@fromcode119/react-class-components';
 export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegisterFormState> {
   state: IAuthRegisterFormState = {
     workspaceName: '', firstName: '', lastName: '', email: '', password: '', confirmPassword: '',
-    loading: false, error: '', verificationPending: false, emailNotSent: false, resending: false, resendError: '',
+    loading: false, error: '', verificationPending: false, emailNotSent: false, resending: false, resendError: '', sentAgain: false,
   };
 
   /**
@@ -89,11 +91,11 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
   }
 
   private async handleResend(): Promise<void> {
-    this.setState({ resending: true, resendError: '' });
+    this.setState({ resending: true, resendError: '', sentAgain: false });
     try {
       const data = await this.systemAuth.resendVerification(this.state.email.trim(), { silent: true, noDedupe: true }, this.requestedNext || undefined);
       if (data?.emailDelivery === 'failed') throw new Error('');
-      this.setState({ resending: false, emailNotSent: false });
+      this.setState({ resending: false, emailNotSent: false, sentAgain: true });
     } catch (error: unknown) {
       this.setState({ resending: false, resendError: this.errorMessage(error, this.tr('auth.errors.emailSendFailed', 'We could not send the email. Please try again later.')) });
     }
@@ -115,22 +117,22 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
   }
 
   private renderVerificationPending(): ReactNode {
-    const { emailNotSent } = this.state;
+    const { emailNotSent, email, resending, resendError, sentAgain } = this.state;
+    const backLabel = this.tr('auth.register.backToLogin', 'Back to sign in');
+    if (!emailNotSent) {
+      return (
+        <AuthSentView
+          {...this.props} view={AuthView.INBOX} email={email.trim()} busy={resending} error={resendError} notice={sentAgain ? this.tr('auth.sent.sentAgain', 'Sent again.') : ''}
+          title={this.tr('auth.register.checkInboxTitle', 'Check your inbox')} body={this.tr('auth.register.sentTo', 'We sent a link to {{email}}. Open it to confirm the address, then sign in.')}
+          onAgain={() => void this.handleResend()} backLabel={backLabel} onBack={(event) => this.switchToLogin(event)}
+        />
+      );
+    }
     return (
-      <div className="fc-auth__card">
-        <h1 className="fc-auth__title">
-          {emailNotSent ? this.tr('auth.register.emailNotSentTitle', 'Your account was created') : this.tr('auth.register.checkInboxTitle', 'Check your inbox')}
-        </h1>
-        {emailNotSent ? this.renderEmailNotSent() : (
-          <div className="fc-auth__notice">
-            {this.tr('auth.register.checkInboxBody', 'Your account was created. We sent a verification link to your email — confirm it to sign in.')}
-          </div>
-        )}
-        <p className="fc-auth__switch">
-          <a href={this.loginHref} className="fc-auth__link" onClick={(e) => this.switchToLogin(e)}>
-            {this.tr('auth.register.backToLogin', 'Back to sign in')}
-          </a>
-        </p>
+      <div className="fc-auth__card" data-auth-view={AuthView.INBOX.value}>
+        <h1 className="fc-auth__title">{this.tr('auth.register.emailNotSentTitle', 'Your account was created')}</h1>
+        {this.renderEmailNotSent()}
+        <p className="fc-auth__switch"><a href={this.loginHref} className="fc-auth__link" onClick={(e) => this.switchToLogin(e)}>{backLabel}</a></p>
       </div>
     );
   }
@@ -141,7 +143,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
     const createsWorkspace = this.createsWorkspace;
     // Same as the sign-in form: a signed-in visitor must not see this before "you're signed in".
     return (
-      <div className="fc-auth__card" {...this.bootNowAttributes}>
+      <div className="fc-auth__card" data-auth-view={AuthView.REGISTER.value} {...this.bootNowAttributes}>
         <h1 className="fc-auth__title">{this.tr('auth.register.title', 'Create your account')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.register.subtitle', 'It only takes a moment to get started.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
@@ -157,7 +159,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
           </button>
         </form>
         {/* Where sign-up also makes a workspace, the provider carries the business name typed above to it. */}
-        <AuthSocialSignIn listed={this.props.ssoProviders} workspaceName={createsWorkspace ? workspaceName : undefined} canStart={createsWorkspace ? () => this.workspaceNameGiven() : undefined} />
+        <AuthSocialSignIn words={this.props.words} listed={this.props.ssoProviders} workspaceName={createsWorkspace ? workspaceName : undefined} canStart={createsWorkspace ? () => this.workspaceNameGiven() : undefined} />
         <p className="fc-auth__switch">
           {this.tr('auth.register.haveAccount', 'Already have an account?')}{' '}
           <a href={this.loginHref} className="fc-auth__link" onClick={(e) => this.switchToLogin(e)}>

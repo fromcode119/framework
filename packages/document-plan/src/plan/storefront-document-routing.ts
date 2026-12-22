@@ -85,6 +85,8 @@ export class StorefrontDocumentRouting {
     }
     // A path the framework answers itself that the site has no page for: the framework's own page, in the theme's layout.
     if (frameworkPage) {
+      const signUp = await FrameworkSitePage.signUpElsewhere(frameworkPage);
+      if (signUp) throw new DocumentRedirect(`${signUp}${request.search}`, false);
       return DocumentRoute.document({
         content: frameworkPage, resolutionType: undefined, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: request.search, layoutName: '',
         pageKind: StorefrontPageKind.CONTENT, locale, unlisted: credential,

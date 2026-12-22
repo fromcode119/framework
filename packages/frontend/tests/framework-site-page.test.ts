@@ -77,6 +77,15 @@ describe('FrameworkSitePage', () => {
     expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).not.toHaveProperty('ssoProviders');
   });
 
+  it('leads the framework\'s own sign-up to the page the operator chose for it', async () => {
+    settings(true, true, listed, '/start');
+    expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.REGISTER })).toBe('/start');
+    expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.LOGIN })).toBe('');
+    vi.restoreAllMocks();
+    settings(true, true);
+    expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.REGISTER })).toBe('');
+  });
+
   it('sends people without an account to the page the site names, and nowhere when it takes no registrations', async () => {
     settings(true, true, listed, '/start');
     expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).toMatchObject({ signUpPath: '/start' });

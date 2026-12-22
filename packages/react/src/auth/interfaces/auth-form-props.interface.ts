@@ -19,4 +19,6 @@ export interface IAuthFormProps {
    * site takes no registrations, and then there is no link. Absent (a page that does not say) = `/register`.
    */
   signUpPath?: string;
+  /** The site's own words by translation key (`AuthWords`); a key it lacks reads the framework's copy. */
+  words?: Record<string, string>;
 }

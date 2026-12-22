@@ -30,12 +30,12 @@
     "forgot": {
       "invalidEmail": "Please enter a valid email address.",
       "sentTitle": "Check your inbox",
-      "sentBody": "If an account exists for that email, we sent a link to reset your password. The link is valid for a limited time.",
       "backToLogin": "Back to sign in",
       "title": "Reset your password",
       "subtitle": "Enter your account email and we will send you a reset link.",
       "submitting": "Sending…",
-      "submit": "Send reset link"
+      "submit": "Send reset link",
+      "sentTo": "If {{email}} has an account here, a link to set a new password is on its way. It works for a limited time."
     },
     "social": {
       "continueWith": "Continue with {{provider}}",
@@ -71,7 +71,8 @@
       "confirmPassword": "Confirm password",
       "submitting": "Saving…",
       "submit": "Save new password",
-      "backToLogin": "Back to sign in"
+      "backToLogin": "Back to sign in",
+      "newLink": "Send me a new link"
     },
     "register": {
       "passwordHint": "At least 8 characters",
@@ -81,7 +82,6 @@
       "mismatch": "The passwords do not match.",
       "failed": "Registration failed. Please try again.",
       "checkInboxTitle": "Check your inbox",
-      "checkInboxBody": "Your account was created. We sent a confirmation link to your email — open it, then sign in.",
       "emailNotSentTitle": "Your account was created",
       "emailNotSentBody": "Your account was created, but we could not send the confirmation email. Send it again; if it still does not arrive, contact us.",
       "resend": "Send the confirmation email again",
@@ -96,7 +96,8 @@
       "submit": "Create account",
       "haveAccount": "Already have an account?",
       "loginLink": "Sign in",
-      "workspaceName": "Business or brand name"
+      "workspaceName": "Business or brand name",
+      "sentTo": "We sent a link to {{email}}. Open it to confirm the address, then sign in."
     },
     "errors": {
       "alreadySignedIn": "You are already signed in.",
@@ -141,14 +142,17 @@
       "resendTitle": "Send a new link",
       "resendSubmit": "Send a new link",
       "resending": "Sending…",
-      "resent": "If an account with this email exists, we sent a new confirmation link.",
       "alreadyVerified": "This email is already confirmed. You can sign in.",
       "workspaceTitle": "Your space is ready",
       "workspaceBody": "Your email is confirmed. Sign in here once and your space opens.",
       "workspaceOpen": "Sign in and open your space",
       "siteAddress": "Your website:",
-      "siteHeldBody": "We are building your website now. You can follow it at its own address.",
-      "siteHeldOpen": "See how it is going"
+      "siteHeldBody": "Your email is confirmed. You can follow the work at the website's own address:",
+      "siteHeldOpen": "See how it is going",
+      "sentTo": "If {{email}} has an account here, a new link is on its way. Open it to confirm the address.",
+      "siteHeldTitle": "We are building your website",
+      "spentTitle": "That link no longer works",
+      "spentBody": "A link works once and for a limited time. We can send you a new one now."
     },
     "emailChange": {
       "title": "Confirm your new email address",
@@ -163,6 +167,12 @@
       "doneBody": "Sign in again with the new address.",
       "passwordHelp": "Need password help?",
       "resetPassword": "Reset password"
+    },
+    "sent": {
+      "nothing": "Nothing there? Look in spam, or",
+      "again": "send it again",
+      "change": "Change the address",
+      "sentAgain": "Sent again."
     }
   }
 }

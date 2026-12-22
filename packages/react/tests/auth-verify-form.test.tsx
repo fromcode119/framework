@@ -1,7 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
 import { AuthTranslations } from '@react/auth/auth-translations';
+import { AuthMode } from '@react/auth/enums/auth-mode.enum';
+import { AuthShell } from '@react/auth/auth-shell';
+import { AuthWords } from '@react/auth/auth-words';
+import '@react/auth/auth-shell-implementation';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
 // Every language but English lives in the locale packs, which the server render and a document's runtime register.
 import '@fromcode119/react/i18n/framework-locale-packs';
@@ -48,7 +52,7 @@ describe('AuthVerifyForm', () => {
       statusCode: 400, data: { error: 'Verification link has expired. Please request a new one.', code: 'tokenExpired' },
     });
     mount({ post: vi.fn(async () => { throw refused; }) });
-    await screen.findByText('Връзката е изтекла. Поискайте нова.');
+    await screen.findByText('Тази връзка вече не работи');
     expect(screen.queryByText(/Verification link has expired/)).toBeNull();
     expect(screen.getByText('Изпрати нова връзка')).toBeTruthy();
   });
@@ -60,5 +64,30 @@ describe('AuthVerifyForm', () => {
     await screen.findByText('Проверете пощата си');
     await waitFor(() => expect(screen.getByText('Изпрати нова връзка')).toBeTruthy());
     expect(api.post).not.toHaveBeenCalled();
+  });
+
+  it('names the address a new link went to, and lets it be sent again or changed', async () => {
+    window.history.replaceState({}, '', '/verify-email');
+    const post = vi.fn(async () => ({ success: true }));
+    const view = mount({ post });
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'dan@example.com' } });
+    fireEvent.submit(view.container.querySelector('form') as HTMLFormElement);
+    expect((await screen.findByText('dan@example.com')).tagName).toBe('B');
+    fireEvent.click(screen.getByText('изпратете го пак'));
+    await screen.findByText('Изпратено отново.');
+    expect(post).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByText('Смяна на адреса'));
+    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('dan@example.com');
+  });
+
+  it('reads the words a site gave for its sign-in pages before the framework\'s own', async () => {
+    window.history.replaceState({}, '', '/verify-email');
+    render(
+      <PluginRuntimeContext.context.Provider value={{ api: { post: vi.fn() }, translation: { t }, locale: 'bg' } as any}>
+        <AuthWords words={{ 'auth.verify.missingTitle': 'Виж си пощата', 'auth.verify.resendSubmit': '' }}><AuthShell mode={AuthMode.VERIFY} documentLocale="bg" /></AuthWords>
+      </PluginRuntimeContext.context.Provider>,
+    );
+    await screen.findByText('Виж си пощата');
+    expect(screen.getByText('Изпрати нова връзка')).toBeTruthy();
   });
 });

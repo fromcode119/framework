@@ -41,6 +41,8 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
 
   /** Translate with an English default so the framework renders complete even with no locale pack. */
   protected tr(key: string, fallback: string, params?: Record<string, any>): string {
+    const own = (this.props as { words?: Record<string, string> })?.words?.[key];
+    if (own) return Object.entries(params || {}).reduce((text, [name, value]) => text.split(`{{${name}}}`).join(String(value)), own);
     // A route that resolved its document locale (the framework /login) reads the framework copy in that
     // locale on both sides, so the server and the first client render paint the same words.
     const documentLocale = String((this.props as { documentLocale?: string })?.documentLocale || '');

@@ -30,12 +30,12 @@
     "forgot": {
       "invalidEmail": "Digite um endereço de e-mail válido.",
       "sentTitle": "Verifique sua caixa de entrada",
-      "sentBody": "Se existir uma conta com esse e-mail, enviamos um link para redefinir sua senha. O link é válido por tempo limitado.",
       "backToLogin": "Voltar para o login",
       "title": "Redefinir sua senha",
       "subtitle": "Informe o e-mail da sua conta e enviaremos um link de redefinição.",
       "submitting": "Enviando…",
-      "submit": "Enviar link de redefinição"
+      "submit": "Enviar link de redefinição",
+      "sentTo": "Se {{email}} tiver uma conta aqui, um link para uma nova palavra-passe está a caminho. Funciona por tempo limitado."
     },
     "social": {
       "continueWith": "Continuar com {{provider}}",
@@ -71,7 +71,8 @@
       "confirmPassword": "Confirmar senha",
       "submitting": "Salvando…",
       "submit": "Salvar nova senha",
-      "backToLogin": "Voltar para o login"
+      "backToLogin": "Voltar para o login",
+      "newLink": "Enviar-me um novo link"
     },
     "register": {
       "passwordHint": "Pelo menos 8 caracteres",
@@ -81,7 +82,6 @@
       "mismatch": "As senhas não coincidem.",
       "failed": "Não foi possível concluir o cadastro. Tente novamente.",
       "checkInboxTitle": "Verifique sua caixa de entrada",
-      "checkInboxBody": "Sua conta foi criada. Enviamos um link de confirmação para o seu e-mail — abra-o e depois entre.",
       "emailNotSentTitle": "Sua conta foi criada",
       "emailNotSentBody": "Sua conta foi criada, mas não conseguimos enviar o e-mail de confirmação. Envie-o novamente; se ele ainda não chegar, entre em contato conosco.",
       "resend": "Enviar o e-mail de confirmação novamente",
@@ -96,7 +96,8 @@
       "submit": "Criar conta",
       "haveAccount": "Já tem uma conta?",
       "loginLink": "Entrar",
-      "workspaceName": "Nome da empresa ou marca"
+      "workspaceName": "Nome da empresa ou marca",
+      "sentTo": "Enviámos um link para {{email}}. Abra-o para confirmar o endereço e depois inicie sessão."
     },
     "errors": {
       "alreadySignedIn": "Você já está conectado.",
@@ -141,14 +142,17 @@
       "resendTitle": "Enviar um novo link",
       "resendSubmit": "Enviar um novo link",
       "resending": "Enviando…",
-      "resent": "Se existir uma conta com este e-mail, enviamos um novo link de confirmação.",
       "alreadyVerified": "Este e-mail já foi confirmado. Você pode entrar.",
       "workspaceTitle": "Seu espaço está pronto",
       "workspaceBody": "Seu e-mail foi confirmado. Entre aqui uma vez e seu espaço será aberto.",
       "workspaceOpen": "Entrar e abrir seu espaço",
       "siteAddress": "Seu site:",
-      "siteHeldBody": "Já estamos a criar o seu site. Pode acompanhar o progresso no próprio endereço.",
-      "siteHeldOpen": "Ver o progresso"
+      "siteHeldBody": "O seu email está confirmado. Pode acompanhar o trabalho no endereço do site:",
+      "siteHeldOpen": "Ver o progresso",
+      "sentTo": "Se {{email}} tiver uma conta aqui, um novo link está a caminho. Abra-o para confirmar o endereço.",
+      "siteHeldTitle": "Estamos a criar o seu site",
+      "spentTitle": "Esse link já não funciona",
+      "spentBody": "Um link funciona uma vez e por tempo limitado. Podemos enviar-lhe um novo agora."
     },
     "emailChange": {
       "title": "Confirme seu novo endereço de e-mail",
@@ -163,6 +167,12 @@
       "doneBody": "Entre novamente com o novo endereço.",
       "passwordHelp": "Precisa de ajuda com a senha?",
       "resetPassword": "Redefinir senha"
+    },
+    "sent": {
+      "nothing": "Não há nada? Veja no spam ou",
+      "again": "envie novamente",
+      "change": "Alterar o endereço",
+      "sentAgain": "Enviado novamente."
     }
   }
 }

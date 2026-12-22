@@ -79,6 +79,7 @@ export { ThemeRuntimeContext } from '@react/theme-runtime/theme-runtime-context'
 export { ThemeComponent } from '@react/theme-runtime/theme-component';
 export { ThemeProvider } from '@react/theme-runtime/theme-provider';
 export { ThemeLayoutShell } from '@react/theme-runtime/theme-layout-shell';
+export { AuthWords } from '@react/auth/auth-words';
 export { ThemeEditorSession } from '@react/theme-runtime/theme-editor-session';
 export { NullPluginsFacade } from '@react/theme-runtime/null-plugins-facade';
 // Class-consumable contexts (for hook-free framework/admin components via `static contextType`).

@@ -30,12 +30,12 @@
     "forgot": {
       "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
       "sentTitle": "Consultez votre boîte de réception",
-      "sentBody": "Si un compte existe pour cette adresse e-mail, nous avons envoyé un lien pour réinitialiser votre mot de passe. Ce lien est valable pour une durée limitée.",
       "backToLogin": "Retour à la connexion",
       "title": "Réinitialiser votre mot de passe",
       "subtitle": "Saisissez l’e-mail de votre compte et nous vous enverrons un lien de réinitialisation.",
       "submitting": "Envoi…",
-      "submit": "Envoyer le lien"
+      "submit": "Envoyer le lien",
+      "sentTo": "Si {{email}} a un compte ici, un lien pour un nouveau mot de passe est en route. Il fonctionne pendant une durée limitée."
     },
     "social": {
       "continueWith": "Continuer avec {{provider}}",
@@ -71,7 +71,8 @@
       "confirmPassword": "Confirmer le mot de passe",
       "submitting": "Enregistrement…",
       "submit": "Enregistrer le mot de passe",
-      "backToLogin": "Retour à la connexion"
+      "backToLogin": "Retour à la connexion",
+      "newLink": "Envoyez-moi un nouveau lien"
     },
     "register": {
       "passwordHint": "Au moins 8 caractères",
@@ -81,7 +82,6 @@
       "mismatch": "Les mots de passe ne correspondent pas.",
       "failed": "L’inscription a échoué. Veuillez réessayer.",
       "checkInboxTitle": "Consultez votre boîte de réception",
-      "checkInboxBody": "Votre compte a été créé. Nous avons envoyé un lien de confirmation à votre adresse e-mail — ouvrez-le, puis connectez-vous.",
       "emailNotSentTitle": "Votre compte a été créé",
       "emailNotSentBody": "Votre compte a été créé, mais nous n’avons pas pu envoyer l’e-mail de confirmation. Renvoyez-le ; s’il n’arrive toujours pas, contactez-nous.",
       "resend": "Renvoyer l’e-mail de confirmation",
@@ -96,7 +96,8 @@
       "submit": "Créer un compte",
       "haveAccount": "Vous avez déjà un compte ?",
       "loginLink": "Se connecter",
-      "workspaceName": "Nom de l’entreprise ou de la marque"
+      "workspaceName": "Nom de l’entreprise ou de la marque",
+      "sentTo": "Nous avons envoyé un lien à {{email}}. Ouvrez-le pour confirmer l'adresse, puis connectez-vous."
     },
     "errors": {
       "alreadySignedIn": "Vous êtes déjà connecté.",
@@ -141,14 +142,17 @@
       "resendTitle": "Envoyer un nouveau lien",
       "resendSubmit": "Envoyer un nouveau lien",
       "resending": "Envoi…",
-      "resent": "Si un compte existe avec cet e-mail, nous avons envoyé un nouveau lien de confirmation.",
       "alreadyVerified": "Cet e-mail est déjà confirmé. Vous pouvez vous connecter.",
       "workspaceTitle": "Votre espace est prêt",
       "workspaceBody": "Votre e-mail est confirmé. Connectez-vous ici une fois et votre espace s’ouvre.",
       "workspaceOpen": "Se connecter et ouvrir votre espace",
       "siteAddress": "Votre site web :",
-      "siteHeldBody": "Nous créons votre site web. Vous pouvez suivre l’avancement à son adresse.",
-      "siteHeldOpen": "Voir l’avancement"
+      "siteHeldBody": "Votre adresse e-mail est confirmée. Vous pouvez suivre le travail à l'adresse du site :",
+      "siteHeldOpen": "Voir l’avancement",
+      "sentTo": "Si {{email}} a un compte ici, un nouveau lien est en route. Ouvrez-le pour confirmer l'adresse.",
+      "siteHeldTitle": "Nous créons votre site",
+      "spentTitle": "Ce lien ne fonctionne plus",
+      "spentBody": "Un lien fonctionne une fois et pendant une durée limitée. Nous pouvons vous en envoyer un nouveau maintenant."
     },
     "emailChange": {
       "title": "Confirmer votre nouvelle adresse e-mail",
@@ -163,6 +167,12 @@
       "doneBody": "Connectez-vous à nouveau avec la nouvelle adresse.",
       "passwordHelp": "Besoin d’aide avec le mot de passe ?",
       "resetPassword": "Réinitialiser le mot de passe"
+    },
+    "sent": {
+      "nothing": "Rien reçu ? Regardez dans les spams ou",
+      "again": "renvoyez-le",
+      "change": "Changer l'adresse",
+      "sentAgain": "Renvoyé."
     }
   }
 }

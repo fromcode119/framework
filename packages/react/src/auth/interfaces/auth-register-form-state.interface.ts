@@ -13,4 +13,5 @@ export interface IAuthRegisterFormState {
   emailNotSent: boolean;
   resending: boolean;
   resendError: string;
+  sentAgain: boolean;
 }

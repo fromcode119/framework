@@ -10,4 +10,6 @@ export interface IAuthSocialSignInProps {
   workspaceName?: string;
   /** Asked when a provider is chosen; false keeps the visitor on the form (the sign-up still lacks something). */
   canStart?: () => boolean;
+  /** The site's own words by translation key, as the form around the buttons has them (`AuthWords`). */
+  words?: Record<string, string>;
 }

@@ -30,12 +30,12 @@
     "forgot": {
       "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
       "sentTitle": "Prüfe dein Postfach",
-      "sentBody": "Falls zu dieser E-Mail-Adresse ein Konto existiert, haben wir einen Link zum Zurücksetzen deines Passworts gesendet. Der Link ist nur begrenzte Zeit gültig.",
       "backToLogin": "Zurück zur Anmeldung",
       "title": "Passwort zurücksetzen",
       "subtitle": "Gib die E-Mail-Adresse deines Kontos ein, dann senden wir dir einen Link zum Zurücksetzen.",
       "submitting": "Wird gesendet …",
-      "submit": "Link senden"
+      "submit": "Link senden",
+      "sentTo": "Wenn {{email}} hier ein Konto hat, ist ein Link für ein neues Passwort unterwegs. Er gilt nur begrenzte Zeit."
     },
     "social": {
       "continueWith": "Weiter mit {{provider}}",
@@ -71,7 +71,8 @@
       "confirmPassword": "Passwort bestätigen",
       "submitting": "Wird gespeichert …",
       "submit": "Neues Passwort speichern",
-      "backToLogin": "Zurück zur Anmeldung"
+      "backToLogin": "Zurück zur Anmeldung",
+      "newLink": "Neuen Link senden"
     },
     "register": {
       "passwordHint": "Mindestens 8 Zeichen",
@@ -81,7 +82,6 @@
       "mismatch": "Die Passwörter stimmen nicht überein.",
       "failed": "Die Registrierung ist fehlgeschlagen. Bitte versuche es erneut.",
       "checkInboxTitle": "Prüfe dein Postfach",
-      "checkInboxBody": "Dein Konto wurde erstellt. Wir haben einen Bestätigungslink an deine E-Mail-Adresse gesendet – öffne ihn und melde dich dann an.",
       "emailNotSentTitle": "Dein Konto wurde erstellt",
       "emailNotSentBody": "Dein Konto wurde erstellt, aber wir konnten die Bestätigungs-E-Mail nicht senden. Sende sie erneut. Kommt sie weiterhin nicht an, kontaktiere uns.",
       "resend": "Bestätigungs-E-Mail erneut senden",
@@ -96,7 +96,8 @@
       "submit": "Konto erstellen",
       "haveAccount": "Du hast schon ein Konto?",
       "loginLink": "Anmelden",
-      "workspaceName": "Name des Unternehmens oder der Marke"
+      "workspaceName": "Name des Unternehmens oder der Marke",
+      "sentTo": "Wir haben einen Link an {{email}} gesendet. Öffnen Sie ihn, um die Adresse zu bestätigen, und melden Sie sich dann an."
     },
     "errors": {
       "alreadySignedIn": "Du bist bereits angemeldet.",
@@ -141,14 +142,17 @@
       "resendTitle": "Neuen Link senden",
       "resendSubmit": "Neuen Link senden",
       "resending": "Wird gesendet …",
-      "resent": "Falls zu dieser E-Mail-Adresse ein Konto existiert, haben wir einen neuen Bestätigungslink gesendet.",
       "alreadyVerified": "Diese E-Mail ist bereits bestätigt. Du kannst dich anmelden.",
       "workspaceTitle": "Dein Bereich ist bereit",
       "workspaceBody": "Deine E-Mail ist bestätigt. Melde dich hier einmal an, dann öffnet sich dein Bereich.",
       "workspaceOpen": "Anmelden und Bereich öffnen",
       "siteAddress": "Deine Website:",
-      "siteHeldBody": "Wir erstellen jetzt deine Website. Unter ihrer Adresse kannst du den Fortschritt verfolgen.",
-      "siteHeldOpen": "Fortschritt ansehen"
+      "siteHeldBody": "Ihre E-Mail-Adresse ist bestätigt. Sie können die Arbeit unter der Adresse der Website verfolgen:",
+      "siteHeldOpen": "Fortschritt ansehen",
+      "sentTo": "Wenn {{email}} hier ein Konto hat, ist ein neuer Link unterwegs. Öffnen Sie ihn, um die Adresse zu bestätigen.",
+      "siteHeldTitle": "Wir erstellen Ihre Website",
+      "spentTitle": "Dieser Link funktioniert nicht mehr",
+      "spentBody": "Ein Link funktioniert einmal und nur begrenzte Zeit. Wir können Ihnen jetzt einen neuen senden."
     },
     "emailChange": {
       "title": "Neue E-Mail-Adresse bestätigen",
@@ -163,6 +167,12 @@
       "doneBody": "Melde dich erneut mit der neuen Adresse an.",
       "passwordHelp": "Hilfe beim Passwort?",
       "resetPassword": "Passwort zurücksetzen"
+    },
+    "sent": {
+      "nothing": "Nichts da? Schauen Sie im Spam nach oder",
+      "again": "senden Sie sie erneut",
+      "change": "Adresse ändern",
+      "sentAgain": "Erneut gesendet."
     }
   }
 }

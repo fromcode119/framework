@@ -5,4 +5,6 @@ export interface IAuthResetFormState {
   loading: boolean;
   done: boolean;
   error: string;
+  /** The link itself is the problem, so the way on is a new one. */
+  linkSpent: boolean;
 }

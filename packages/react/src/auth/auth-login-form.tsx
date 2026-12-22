@@ -3,6 +3,7 @@ import { Platform } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
+import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import { IAuthLoginFormState } from '@react/auth/interfaces/auth-login-form-state.interface';
@@ -144,7 +145,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
     // A visitor who is already signed in lands here too, and only the runtime can tell: waiting for an
     // interaction would show them this form for seconds before "you're signed in" replaces it.
     return (
-      <div className="fc-auth__card" {...this.bootNowAttributes}>
+      <div className="fc-auth__card" data-auth-view={AuthView.LOGIN.value} {...this.bootNowAttributes}>
         <h1 className="fc-auth__title">{this.tr('auth.login.title', 'Sign in')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.login.subtitle', 'Welcome back. Enter your details to continue.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
@@ -162,7 +163,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
             {loading ? this.tr('auth.login.submitting', 'Signing in…') : this.tr('auth.login.submit', 'Sign in')}
           </button>
         </form>
-        <AuthSocialSignIn listed={this.props.ssoProviders} />
+        <AuthSocialSignIn words={this.props.words} listed={this.props.ssoProviders} />
         {this.renderSignUpLink()}
       </div>
     );
