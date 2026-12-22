@@ -13,10 +13,10 @@ import { IAuthVerifyFormState } from '@react/auth/interfaces/auth-verify-form-st
  * twice and the second, already-used attempt would paint "invalid link" over a confirmation that worked.
  */
 export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyFormState> {
-  private static readonly redeemed = new Map<string, Promise<{ workspace?: { url?: string } } | undefined>>();
+  private static readonly redeemed = new Map<string, Promise<{ workspace?: { url?: string; siteUrl?: string; siteHeld?: boolean } } | undefined>>();
 
   state: IAuthVerifyFormState = {
-    status: AuthVerifyStatus.VERIFYING, error: '', email: '', resending: false, resendNotice: '', resendError: '', workspaceUrl: '',
+    status: AuthVerifyStatus.VERIFYING, error: '', email: '', resending: false, resendNotice: '', resendError: '', workspaceUrl: '', siteUrl: '', siteHeld: false,
   };
 
   componentDidMount(): void {
@@ -27,14 +27,14 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
       return;
     }
     const request = AuthVerifyForm.redeemed.get(token)
-      ?? this.systemAuth.verifyEmail(token, { silent: true, noDedupe: true }) as Promise<{ workspace?: { url?: string } } | undefined>;
+      ?? this.systemAuth.verifyEmail(token, { silent: true, noDedupe: true }) as Promise<{ workspace?: { url?: string; siteUrl?: string; siteHeld?: boolean } } | undefined>;
     if (!AuthVerifyForm.redeemed.has(token)) {
       AuthVerifyForm.redeemed.set(token, request);
       // Only a confirmation is final; a refused attempt may be tried again.
       request.catch(() => AuthVerifyForm.redeemed.delete(token));
     }
     request.then(
-      (data) => this.setState({ status: AuthVerifyStatus.VERIFIED, workspaceUrl: String(data?.workspace?.url || '') }),
+      (data) => this.setState({ status: AuthVerifyStatus.VERIFIED, workspaceUrl: String(data?.workspace?.url || ''), siteUrl: String(data?.workspace?.siteUrl || ''), siteHeld: Boolean(data?.workspace?.siteHeld) }),
       (error: unknown) => this.setState({
         status: AuthVerifyStatus.FAILED,
         error: this.errorMessage(error, this.tr('auth.verify.failed', 'The confirmation did not succeed. Request a new link below.')),
@@ -96,6 +96,17 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
         </div>
       );
     }
+    if (status === AuthVerifyStatus.VERIFIED && this.state.siteHeld && this.state.siteUrl) {
+      // The website exists but is still being prepared, so nothing here may call it ready: its own address says how far it is.
+      return (
+        <div className="fc-auth__card">
+          <h1 className="fc-auth__title">{this.tr('auth.verify.successTitle', 'Your email is confirmed')}</h1>
+          <div className="fc-auth__notice">{this.tr('auth.verify.siteHeldBody', 'We are building your website now. You can follow it at its own address.')}</div>
+          <a href={this.state.siteUrl} className="fc-auth__button">{this.tr('auth.verify.siteHeldOpen', 'See how it is going')}</a>
+          <p className="fc-auth__switch">{this.state.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</p>
+        </div>
+      );
+    }
     if (status === AuthVerifyStatus.VERIFIED && this.state.workspaceUrl) {
       // The sign-up created the person's own workspace. Signing in on this site opens its console
       // directly (the login form asks for the hand-over), so there is one sign-in, not one per address.
@@ -104,6 +115,12 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
           <h1 className="fc-auth__title">{this.tr('auth.verify.workspaceTitle', 'Your space is ready')}</h1>
           <div className="fc-auth__notice">{this.tr('auth.verify.workspaceBody', 'Your email is confirmed. Sign in here once and your space opens.')}</div>
           <a href={this.loginHref} className="fc-auth__button" onClick={(event) => this.goToLogin(event)}>{this.tr('auth.verify.workspaceOpen', 'Sign in and open your space')}</a>
+          {this.state.siteUrl ? (
+            <p className="fc-auth__switch">
+              {this.tr('auth.verify.siteAddress', 'Your website:')}{' '}
+              <a href={this.state.siteUrl} className="fc-auth__link">{this.state.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</a>
+            </p>
+          ) : null}
         </div>
       );
     }

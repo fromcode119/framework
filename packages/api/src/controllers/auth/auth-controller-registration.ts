@@ -84,13 +84,13 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     // email. Report the account as created and the delivery as failed: the verification step's
     // "send again" (`resendVerification`) is the way forward, and it reports its own failures.
     const response: Record<string, any> = {
-      success: true,
-      requiresEmailVerification: true,
-      emailDelivery: emailSent ? 'sent' : 'failed',
+      success: true, requiresEmailVerification: true, emailDelivery: emailSent ? 'sent' : 'failed',
       message: emailSent
         ? 'Registration successful. Please verify your email before signing in.'
         : 'Registration successful, but the verification email could not be sent. Request it again.',
       user: { id: String(newUser.id), email: normalizedEmail, roles: ['customer'] },
+      // Where it will stand once the email is confirmed, so the sign-up can say so without guessing it from the name.
+      workspaceAddress: (offer?.enabled && await this.pendingWorkspaces?.addressFor(siteId, workspaceName, normalizedEmail)) || undefined,
     };
     if (process.env.NODE_ENV !== 'production') response.verificationUrl = verificationUrl;
     return res.status(201).json(response);

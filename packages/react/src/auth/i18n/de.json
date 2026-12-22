@@ -129,7 +129,10 @@
       "alreadyVerified": "Diese E-Mail ist bereits bestätigt. Du kannst dich anmelden.",
       "workspaceTitle": "Dein Bereich ist bereit",
       "workspaceBody": "Deine E-Mail ist bestätigt. Melde dich hier einmal an, dann öffnet sich dein Bereich.",
-      "workspaceOpen": "Anmelden und Bereich öffnen"
+      "workspaceOpen": "Anmelden und Bereich öffnen",
+      "siteAddress": "Deine Website:",
+      "siteHeldBody": "Wir erstellen jetzt deine Website. Unter ihrer Adresse kannst du den Fortschritt verfolgen.",
+      "siteHeldOpen": "Fortschritt ansehen"
     },
     "emailChange": {
       "title": "Neue E-Mail-Adresse bestätigen",

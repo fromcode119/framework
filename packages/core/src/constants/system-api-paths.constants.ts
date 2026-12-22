@@ -62,6 +62,7 @@ export class SystemApiPaths {
       LOGIN: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.LOGIN),
       LOGOUT: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.LOGOUT),
       REGISTER: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.REGISTER),
+      PASSWORD_POLICY: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.PASSWORD_POLICY),
       VERIFY_EMAIL: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.VERIFY_EMAIL),
       RESEND_VERIFICATION: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.RESEND_VERIFICATION),
       FORGOT_PASSWORD: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.FORGOT_PASSWORD),

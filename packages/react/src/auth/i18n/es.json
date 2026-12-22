@@ -129,7 +129,10 @@
       "alreadyVerified": "Este correo electrónico ya está confirmado. Puedes iniciar sesión.",
       "workspaceTitle": "Tu espacio está listo",
       "workspaceBody": "Tu correo electrónico está confirmado. Inicia sesión aquí una vez y se abrirá tu espacio.",
-      "workspaceOpen": "Iniciar sesión y abrir tu espacio"
+      "workspaceOpen": "Iniciar sesión y abrir tu espacio",
+      "siteAddress": "Tu sitio web:",
+      "siteHeldBody": "Ya estamos creando tu sitio web. Puedes seguir el progreso en su propia dirección.",
+      "siteHeldOpen": "Ver cómo va"
     },
     "emailChange": {
       "title": "Confirma tu nueva dirección de correo electrónico",

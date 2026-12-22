@@ -129,7 +129,10 @@
       "alreadyVerified": "This email is already confirmed. You can sign in.",
       "workspaceTitle": "Your space is ready",
       "workspaceBody": "Your email is confirmed. Sign in here once and your space opens.",
-      "workspaceOpen": "Sign in and open your space"
+      "workspaceOpen": "Sign in and open your space",
+      "siteAddress": "Your website:",
+      "siteHeldBody": "We are building your website now. You can follow it at its own address.",
+      "siteHeldOpen": "See how it is going"
     },
     "emailChange": {
       "title": "Confirm your new email address",

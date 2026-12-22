@@ -9,4 +9,7 @@ export interface IAuthVerifyFormState {
   resendError: string;
   /** The workspace this confirmation created, when the sign-up asked for one. */
   workspaceUrl: string;
+  /** The address of the website the sign-up created; empty when it created none. */
+  siteUrl: string;
+  siteHeld: boolean;
 }

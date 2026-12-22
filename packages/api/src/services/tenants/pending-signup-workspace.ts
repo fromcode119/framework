@@ -48,6 +48,11 @@ export class PendingSignupWorkspace {
     return this.workspaces.offerFor(siteId);
   }
 
+  /** The address the workspace will be created at, as long as nobody takes it first; empty when it gets none. */
+  addressFor(siteId: string, name: string, email: string): Promise<string> {
+    return this.workspaces.addressFor(siteId, name, email);
+  }
+
   /** Owes a new account the workspace this site's sign-up offers, under `name`; nothing without a name or an offer. */
   async oweOnSignUp(userId: number | string, siteId: string, name: string): Promise<void> {
     if (name && (await this.offerFor(siteId)).enabled) await this.remember(userId, siteId, name);
@@ -58,23 +63,24 @@ export class PendingSignupWorkspace {
   }
 
   /**
-   * Creates the owed workspace and announces it, and returns where to open it — on the scheme and port of
-   * `request`, the one the person made. Null when none is owed, another request has it, or it failed.
+   * Creates the owed workspace and announces it, and returns where to open it, and the website's own address when a site was
+   * sold and whether it is still closed to visitors — on the scheme and port of `request`, the one the person made. Null when none is owed, another request has it, or it failed.
    */
-  async settle(userId: string, email: string, request: { host: string; proto: string }): Promise<{ slug: string; host: string; url: string } | null> {
+  async settle(userId: string, email: string, request: { host: string; proto: string }): Promise<{ slug: string; host: string; url: string; siteUrl: string; siteHeld: boolean } | null> {
     try {
       const created = await this.create(userId, email);
       if (!created) return null;
       this.manager.hooks.emit('auth:workspace:created', { userId, email, slug: created.slug, host: created.host });
       await this.manager.writeLog('INFO', `Workspace ${created.slug} created for ${email}`, 'system', { event: 'auth.workspace.created', userId, slug: created.slug, host: created.host }).catch(() => {});
-      return { ...created, url: SelfServeWorkspaceService.address(created.host, request) };
+      const { slug, host, siteHost, siteHeld } = created;
+      return { slug, host, url: SelfServeWorkspaceService.address(host, request), siteUrl: siteHost ? SelfServeWorkspaceService.address(siteHost, request) : '', siteHeld };
     } catch (error) {
       await this.manager.writeLog('ERROR', `Workspace for ${email} could not be created: ${(error as Error)?.message}`, 'system', { event: 'auth.workspace.failed', userId }).catch(() => {});
       return null;
     }
   }
 
-  private async create(userId: string, email: string): Promise<{ slug: string; host: string } | null> {
+  private async create(userId: string, email: string): Promise<{ slug: string; host: string; siteHost: string; siteHeld: boolean } | null> {
     const key = PendingSignupWorkspace.key(userId);
     const raw = await this.store.get(key);
     if (!raw) return null;
@@ -87,7 +93,7 @@ export class PendingSignupWorkspace {
     if (!Number.isNaN(claimedAt) && Date.now() - claimedAt < PendingSignupWorkspace.CLAIM_STALE_MS) return null;
     const claim = JSON.stringify({ ...pending, claimedAt: new Date().toISOString() });
     if (!(await this.store.swap(key, raw, claim))) return null;
-    let created: { slug: string; host: string } | null;
+    let created: { slug: string; host: string; siteHost: string; siteHeld: boolean } | null;
     try {
       created = await this.workspaces.provision({ siteId: CoercionUtils.toString(pending.siteId), name: CoercionUtils.toString(pending.name), email, userId });
     } catch (error) {
