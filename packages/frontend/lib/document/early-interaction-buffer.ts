@@ -1,3 +1,6 @@
+import { EarlyFieldPlayback } from '@/lib/document/early-field-playback';
+import { IEarlyTypedField } from '@/lib/document/interfaces/early-typed-field.interface';
+
 /**
  * Keeps what a visitor does before the storefront runtime has booted.
  *
@@ -9,8 +12,9 @@
  *
  * {@link bootstrap} runs as a synchronous inline `<script>` in `<head>`, so it is listening before the
  * first paint. It holds back clicks on controls that need JavaScript (buttons, and elements with a
- * button role) and form submissions, and marks each held control. Links, inputs, selects and labels
- * are left alone: the browser already does the right thing with them. {@link release} is called by the
+ * button role) and form submissions, and marks each held control. Links and labels are left to the
+ * browser. A field is too, but what was put in it is remembered: a component that holds its fields'
+ * values starts from empty ones and would wipe the words out. {@link release} is called by the
  * runtime right after it mounts, and plays the held interactions back on the same elements — or, if
  * the page was re-rendered on the fallback path, on the element now at the same place.
  *
@@ -19,6 +23,8 @@
  *
  * The two halves share nothing on `window`: the inline script records what it held in an inert
  * `<script type="application/json">` element and stops when the runtime dispatches {@link RELEASE_EVENT}.
+ * Typed values never go into the document (one may be a password): the inline script keeps them to itself
+ * and hands them over in that event.
  */
 export class EarlyInteractionBuffer {
   /** The inert JSON element in which the inline script records what it held, for the runtime to read. */
@@ -47,6 +53,13 @@ export class EarlyInteractionBuffer {
         node = parent;
       }
       return parts.join('>');
+    };
+    const typed = new Map<string, { path: string; value: string; checked: boolean }>();
+    const onInput = (event: Event): void => {
+      const field = event.target as HTMLInputElement | null;
+      if (!field || !/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) return;
+      const path = pathOf(field);
+      typed.set(path, { path, value: field.type === 'file' ? '' : field.value, checked: field.checked === true });
     };
     const record = (): void => {
       let state = document.getElementById(stateElementId);
@@ -78,11 +91,16 @@ export class EarlyInteractionBuffer {
       event.stopImmediatePropagation();
       if (event.target instanceof HTMLFormElement) hold(event.target, true);
     };
-    const onRelease = (): void => {
+    const onRelease = (event: Event): void => {
+      ((event as CustomEvent).detail as unknown[] | null)?.push(...Array.from(typed.values()));
+      document.removeEventListener('input', onInput, true);
+      document.removeEventListener('change', onInput, true);
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('submit', onSubmit, true);
       document.removeEventListener(releaseEvent, onRelease);
     };
+    document.addEventListener('input', onInput, true);
+    document.addEventListener('change', onInput, true);
     document.addEventListener('click', onClick, true);
     document.addEventListener('submit', onSubmit, true);
     document.addEventListener(releaseEvent, onRelease);
@@ -100,7 +118,8 @@ export class EarlyInteractionBuffer {
    */
   static release(win: Window = window): void {
     const doc = win.document;
-    doc.dispatchEvent(new Event(EarlyInteractionBuffer.RELEASE_EVENT));
+    const typed: IEarlyTypedField[] = [];
+    doc.dispatchEvent(new CustomEvent(EarlyInteractionBuffer.RELEASE_EVENT, { detail: typed }));
     const state = doc.getElementById(EarlyInteractionBuffer.STATE_ELEMENT_ID);
     const held = EarlyInteractionBuffer.readHeld(state?.textContent || '');
     state?.remove();
@@ -108,6 +127,8 @@ export class EarlyInteractionBuffer {
       element.removeAttribute(EarlyInteractionBuffer.PENDING_ATTRIBUTE);
       element.removeAttribute('aria-busy');
     });
+    // The words first: a held submission reads them.
+    for (const field of typed) EarlyFieldPlayback.start(win, field);
     for (const entry of held) EarlyInteractionBuffer.playBack(win, entry, 0);
   }
 
