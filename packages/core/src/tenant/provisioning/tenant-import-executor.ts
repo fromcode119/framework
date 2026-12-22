@@ -50,19 +50,21 @@ export class TenantImportExecutor {
 
   async execute(reader: TenantArchiveReader, identity: TenantIdentity, plan: TenantImportPlan): Promise<TenantImportResult> {
     if (!plan.canExecute) throw new Error(`Import refused: ${plan.blockers.join(' ')}`);
+    if ((await this.registry.count()) === 0) await this.makeRoomForFirstSite(reader);
     const tenant = await this.registry.create(identity);
     const warnings = [...plan.warnings];
     const remap = new TenantIdRemap();
     const inserted: Record<string, number> = {};
+    // Into the site's OWN directory, where its uploads are written and served from first — the
+    // shared root is only for files that predate per-site directories.
+    const files = new TenantImportFiles(ProjectPaths.siteUploadsDir(this.uploadsDir, tenant.id) ?? this.uploadsDir);
 
     try {
       await this.db.withTenant(tenant.id, async () => {
         await this.db.queryRaw('BEGIN');
         try {
           await new TenantImportUsers(this.db).run(reader, remap, warnings, tenant.id);
-          // Into the site's OWN directory, where its uploads are written and served from first — the
-          // shared root is only for files that predate per-site directories.
-          const files = new TenantImportFiles(ProjectPaths.siteUploadsDir(this.uploadsDir, tenant.id) ?? this.uploadsDir).run(reader, tenant.id, warnings);
+          files.run(reader, tenant.id, warnings);
           const installedPlugins = await this.installedPluginSlugs();
           const tables = this.tables.filter((table) => reader.manifest.tableNames.includes(table.name));
           // Every table's ids are decided and allocated BEFORE any row of ANY table is inserted — not
@@ -90,6 +92,7 @@ export class TenantImportExecutor {
       });
     } catch (error) {
       this.logger.error(`Import of "${identity.slug}" failed; removing the tenant row again.`, error);
+      files.undo();
       await this.registry.remove(tenant.id).catch(() => undefined);
       throw error;
     }
@@ -107,6 +110,17 @@ export class TenantImportExecutor {
     await new TenantIdRemapStore(this.db).record(tenant.id, remap);
 
     return new TenantImportResult(tenant, inserted, renumbered, members, plugins, theme, warnings, plan.exportWarnings);
+  }
+
+  /**
+   * With no sites a unique value is unique across the whole table; it becomes "unique within a site" at
+   * the first boot that has one. An import into a fresh installation runs before that boot, so the
+   * site's first category met the starter one of the same name and the whole import was refused.
+   */
+  private async makeRoomForFirstSite(reader: TenantArchiveReader): Promise<void> {
+    for (const table of this.tables) {
+      if (table.hasTenantColumn && reader.manifest.tableNames.includes(table.name)) await this.db.tenantIsolation.scopeUniqueRules(table.name);
+    }
   }
 
   private async importTable(

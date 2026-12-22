@@ -1,3 +1,6 @@
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import { describe, expect, it, vi } from 'vitest';
 import { IDatabaseManager } from '@fromcode119/database';
 import { SystemSettingRegistry } from '@core/settings/system-setting-registry';
@@ -44,7 +47,7 @@ describe('TenantImportExecutor — ids are allocated for every table before any 
       // including one pointing at a table the dependency order has not reached yet. On a per-tenant
       // key there is nothing to renumber and nothing here would be exercised.
       supportsTenantIsolation: () => true,
-      tenantIsolation: { keysPerTenant: vi.fn(async () => false) },
+      tenantIsolation: { keysPerTenant: vi.fn(async () => false), scopeUniqueRules: vi.fn(async () => undefined) },
       queryRaw: vi.fn(async (sql: string, params: unknown[] = []) => {
         if (sql === 'BEGIN' || sql === 'COMMIT' || sql === 'ROLLBACK') return [];
         const seqMatch = /"(fcp_widgets_[ab]_id_seq)"/.exec(sql);
@@ -87,6 +90,7 @@ describe('TenantImportExecutor — ids are allocated for every table before any 
     } as unknown as TenantArchiveReader;
 
     const registry = {
+      count: vi.fn(async () => 1),
       create: vi.fn(async () => ({ id: 'tenant-1', slug: 'widgets-cycle' })),
       remove: vi.fn(async () => undefined),
     } as unknown as TenantRegistryService;
@@ -114,7 +118,7 @@ describe('TenantImportExecutor — export warnings carry through to the result',
     const db = {
       withTenant: vi.fn(async (_tenantId: string, fn: () => Promise<void>) => fn()),
       supportsTenantIsolation: () => true,
-      tenantIsolation: { keysPerTenant: vi.fn(async () => false) },
+      tenantIsolation: { keysPerTenant: vi.fn(async () => false), scopeUniqueRules: vi.fn(async () => undefined) },
       queryRaw: vi.fn(async (sql: string) => {
         if (sql === 'BEGIN' || sql === 'COMMIT' || sql === 'ROLLBACK') return [];
         return [];
@@ -136,6 +140,7 @@ describe('TenantImportExecutor — export warnings carry through to the result',
     } as unknown as TenantArchiveReader;
 
     const registry = {
+      count: vi.fn(async () => 1),
       create: vi.fn(async () => ({ id: 'tenant-2', slug: 'export-warn-co' })),
       remove: vi.fn(async () => undefined),
     } as unknown as TenantRegistryService;
@@ -202,6 +207,7 @@ describe('TenantImportExecutor — _system_meta rows land owned by the destinati
     } as unknown as TenantArchiveReader;
 
     const registry = {
+      count: vi.fn(async () => 1),
       create: vi.fn(async () => ({ id: 'tenant-meta-1', slug: 'meta-co' })),
       remove: vi.fn(async () => undefined),
     } as unknown as TenantRegistryService;
@@ -219,5 +225,51 @@ describe('TenantImportExecutor — _system_meta rows land owned by the destinati
     expect(written.key).toBe('integration_shipping_provider');
     expect(written.tenant_id).toBe('tenant-meta-1');
     expect(meta.sql).toContain('ON CONFLICT ("key", "tenant_id")');
+  });
+});
+
+/** A fresh installation has no sites, so its unique values are still unique across the whole table. */
+describe('TenantImportExecutor — the first site of an installation', () => {
+  const table = new TenantTableDescriptor('fcp_widgets', { id: 'integer', tenant_id: 'text' }, false, null, []);
+  const manifest = new TenantArchiveManifest(
+    1, '2026-01-01T00:00:00.000Z', '0.0.0', 'tenant',
+    { id: 'first-co', slug: 'first-co', primaryHost: 'first-co.test', hostAliases: [], state: 'active', kind: 'site', appearance: '' },
+    [], null, [{ name: 'fcp_widgets', rows: 1, columns: ['id'], hasSerialId: false }], 1, { count: 1, bytes: 1 }, [],
+  );
+  const identity = TenantIdentity.from({ id: 'first-co', slug: 'first-co', primaryHost: 'first-co.test', kind: 'site' });
+  const plan = new TenantImportPlan(manifest, [], [], null, { total: 0, existing: 0, toCreate: 0 }, { count: 1, bytes: 1, colliding: 0 }, [], []);
+
+  async function run(sites: number, uploads: string, failsAt = 'never') {
+    const picture = path.join(uploads, 'picture.txt');
+    fs.writeFileSync(picture, 'x');
+    const scopeUniqueRules = vi.fn(async () => undefined);
+    const db = {
+      withTenant: vi.fn(async (_tenantId: string, fn: () => Promise<void>) => fn()),
+      supportsTenantIsolation: () => true,
+      tenantIsolation: { keysPerTenant: vi.fn(async () => false), scopeUniqueRules },
+      queryRaw: vi.fn(async (sql: string) => { if (sql.startsWith(failsAt)) throw new Error('duplicate key'); return []; }),
+    } as unknown as IDatabaseManager;
+    const reader = {
+      manifest, rows: async function* rows() { yield { id: 1 }; }, users: async function* users() { /* none */ },
+      fileNames: () => ['picture.txt'], filePath: () => picture, close: () => undefined,
+    } as unknown as TenantArchiveReader;
+    const registry = { count: vi.fn(async () => sites), create: vi.fn(async () => ({ id: 'first-co', slug: 'first-co' })), remove: vi.fn(async () => undefined) } as unknown as TenantRegistryService;
+    const outcome = await new TenantImportExecutor(db, registry, [table], path.join(uploads, 'in')).execute(reader, identity, plan).then(() => 'done', (error: Error) => error.message);
+    const stored = fs.existsSync(path.join(uploads, 'in')) ? (fs.readdirSync(path.join(uploads, 'in'), { recursive: true }) as string[]).filter((name) => name.endsWith('.txt')) : [];
+    return { outcome, stored, scopeUniqueRules };
+  }
+
+  it('makes the archived tables unique within a site first, and only when there is no site yet', async () => {
+    const uploads = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-first-site-'));
+    expect((await run(0, uploads)).scopeUniqueRules).toHaveBeenCalledWith('fcp_widgets');
+    expect((await run(2, uploads)).scopeUniqueRules).not.toHaveBeenCalled();
+    fs.rmSync(uploads, { recursive: true });
+  });
+
+  it('takes its files back when the rows are refused, so a second try finds their names free', async () => {
+    const uploads = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-first-site-'));
+    expect(await run(0, uploads, 'INSERT INTO "fcp_widgets"')).toMatchObject({ outcome: 'duplicate key', stored: [] });
+    expect((await run(0, uploads)).stored).toHaveLength(1);
+    fs.rmSync(uploads, { recursive: true });
   });
 });
