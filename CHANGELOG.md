@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.863] - 2026-12-22
+
+### Fixed
+
+- **core**: a number that is wrong is refused on collection writes, never replaced ([#2164](https://github.com/fromcode119/framework/pull/2164))
+- **api**: update hooks are told which record is edited and how it is stored ([#2163](https://github.com/fromcode119/framework/pull/2163))
+
 ## [0.2.862] - 2026-12-22
 
 ### Fixed
