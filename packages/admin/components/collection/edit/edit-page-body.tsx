@@ -9,6 +9,7 @@ import { RecordReloadContext } from '@/components/collection/edit/record-reload-
 import { RecordDeclaredFields } from '@/components/collection/edit/record-declared-fields';
 import { CollectionRecordLinksDeclaration } from '@/components/collection/edit/collection-record-links-declaration';
 import { CollectionRecordLinksPanel } from '@/components/collection/edit/collection-record-links-panel.client';
+import { CollectionBackLinks } from '@/components/collection/edit/view/collection-back-links.client';
 import { EditStickyColumn } from '@/components/collection/edit/view/edit-sticky-column.client';
 import { EditPageSidebar } from '@/components/collection/edit/edit-page-sidebar';
 import { RecordJsonView } from '@/components/collection/edit/view/record-json-view.client';
@@ -194,6 +195,9 @@ export class EditPageBody extends PureReactor {
             {recordLinks && (
               <CollectionRecordLinksPanel links={recordLinks} placedTerms={recordLinks.placedTerms(mainSectionKeys)} theme={theme} navigate={navigate} />
             )}
+            {/* The records that point at this one. */}
+            {!isNew && <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate}
+              email={collection.admin?.personField ? String(formData?.[collection.admin.personField] || '') : ''} />}
             {/* A section opened from the foot is drawn HERE, where it was asked for, with the same
                 renderer every other section uses — not at the place the collection declares for it. */}
             {!isNew && (edit.footSections || []).length > 0 && (

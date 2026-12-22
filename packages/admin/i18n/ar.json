@@ -189,6 +189,12 @@
       "relatedRecords": "السجلات المرتبطة",
       "relatedEmpty": "لا توجد إضافة أخرى تحتفظ بسجل مرتبط بهذا السجل بعد.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "التابع لهذا",
+        "empty": "لا يوجد شيء هنا بعد.",
+        "add": "إضافة",
+        "all": "عرض الكل"
+      },
       "recordPart": {
         "download": "تنزيل {{title}}",
         "person": "الشخص"

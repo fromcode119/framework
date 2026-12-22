@@ -189,6 +189,12 @@
       "relatedRecords": "संबंधित रिकॉर्ड",
       "relatedEmpty": "अभी तक किसी अन्य प्लगइन में इससे जुड़ा कोई रिकॉर्ड नहीं है।",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "इससे जुड़ा",
+        "empty": "यहाँ अभी कुछ नहीं है।",
+        "add": "जोड़ें",
+        "all": "सभी देखें"
+      },
       "recordPart": {
         "download": "डाउनलोड करें {{title}}",
         "person": "व्यक्ति"

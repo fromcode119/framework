@@ -189,6 +189,12 @@
       "relatedRecords": "関連レコード",
       "relatedEmpty": "このレコードにリンクされたレコードを持つプラグインはまだありません。",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "このレコードに属するもの",
+        "empty": "まだ何もありません。",
+        "add": "追加",
+        "all": "すべて表示"
+      },
       "recordPart": {
         "download": "ダウンロード {{title}}",
         "person": "人物"

@@ -189,6 +189,12 @@
       "relatedRecords": "Liittyvät tietueet",
       "relatedEmpty": "Millään muulla lisäosalla ei vielä ole tähän linkitettyä tietuetta.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Tähän kuuluvat",
+        "empty": "Täällä ei ole vielä mitään.",
+        "add": "Lisää",
+        "all": "Näytä kaikki"
+      },
       "recordPart": {
         "download": "Lataa {{title}}",
         "person": "Henkilö"

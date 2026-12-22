@@ -189,6 +189,12 @@
       "relatedRecords": "Rekaman terkait",
       "relatedEmpty": "Belum ada plugin lain yang memiliki rekaman yang tertaut ke rekaman ini.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Bagian dari ini",
+        "empty": "Belum ada apa-apa di sini.",
+        "add": "Tambah",
+        "all": "Lihat semua"
+      },
       "recordPart": {
         "download": "Unduh {{title}}",
         "person": "Orang"

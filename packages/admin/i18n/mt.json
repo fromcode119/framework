@@ -189,6 +189,12 @@
       "relatedRecords": "Rekords relatati",
       "relatedEmpty": "L-ebda plugin ieħor għadu ma għandu rekord marbut ma' dan.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Jappartjeni għal dan",
+        "empty": "Għad m’hemm xejn hawn.",
+        "add": "Żid",
+        "all": "Ara kollox"
+      },
       "recordPart": {
         "download": "Niżżel {{title}}",
         "person": "Persuna"

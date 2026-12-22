@@ -189,6 +189,12 @@
       "relatedRecords": "Registos relacionados",
       "relatedEmpty": "Nenhum outro plugin tem ainda um registo ligado a este.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Pertence a isto",
+        "empty": "Ainda não há nada aqui.",
+        "add": "Adicionar",
+        "all": "Ver tudo"
+      },
       "recordPart": {
         "download": "Transferir {{title}}",
         "person": "Pessoa"
