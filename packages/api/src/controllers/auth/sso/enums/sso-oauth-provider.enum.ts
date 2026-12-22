@@ -68,11 +68,6 @@ export class SsoOauthProvider extends Enum {
     return this === SsoOauthProvider.APPLE;
   }
 
-  /** Whether the provider can state that an address belongs to the person; one that cannot is linked by its own user ID. */
-  get vouchesForEmail(): boolean {
-    return this !== SsoOauthProvider.FACEBOOK;
-  }
-
   static resolve(value: unknown): SsoOauthProvider | undefined {
     return SsoOauthProvider.fromValue(String(value ?? '').trim().toLowerCase());
   }
