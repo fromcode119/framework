@@ -25,9 +25,15 @@ export class CustomerAccountMetaKeys {
     SIGNUP_WORKSPACE_DOMAIN: 'signup_workspace_domain',
     /** A sold site is built by its seller first: the buyer sees it only once it is opened. */
     SIGNUP_WORKSPACE_HELD: 'signup_workspace_held',
+    /** How many hours after sign-up a site built first is promised for. Blank or 0 = no date is promised. */
+    SIGNUP_WORKSPACE_READY_HOURS: 'signup_workspace_ready_hours',
+    /** Close a site sold at sign-up when its buyer's plan here ends, and open it again when they take one. */
+    SIGNUP_WORKSPACE_CLOSES: 'signup_workspace_closes',
     /** What a closed site's visitors are told, such as what is being worked on. Blank = the framework's own line. */
     HOLDING_MESSAGE: 'holding_message',
     /** The step of the work a closed site is at, one of those its theme names (`holdingPage.stages`). Blank = the theme's first. */
     HOLDING_STAGE: 'holding_stage',
+    /** When a closed site is promised to be ready, as an ISO moment. Blank = no date is shown. */
+    HOLDING_READY_AT: 'holding_ready_at',
   } as const;
 }

@@ -11,22 +11,24 @@ import { ApiPathUtils } from '@core/api/api-path-utils';
  * message, a provider's return to the site. Refusing those breaks something the site's own operator
  * sent out, while protecting nothing, because they show none of the site's content.
  *
- * A route says so itself, `{ access: AccessLevel.PUBLIC, whilePrivate: true }`, and only a public GET
- * may: a route that needs a signed-in person is answered for that person anyway, and a write would let a
+ * A route says so itself, `{ access: AccessLevel.PUBLIC, whilePrivate: true }`. A public GET may, and so may a
+ * public POST that names one thing in its path (`/quotes/:token/yes`): the answer to a link that was sent. A
+ * route that needs a signed-in person is answered for that person anyway, and any other write would let a
  * stranger change a site nobody may see. The gate exempts exactly the declared paths, matched segment by
  * segment, and nothing beside them.
  */
 export class PluginOpenRoutes {
-  /** `GET /<slug>/<path>` as registered, by its pattern of segments. */
+  /** `<method> /<slug>/<path>` as registered, by its pattern of segments. */
   private static readonly routes = new Map<string, RegExp>();
 
   /** Refuses a declaration the rules above do not allow; records one they do. `fullPath` is `/<slug>/<path>`. */
   static register(slug: string, fullPath: string, descriptor: IApiAccessDescriptor | undefined, method: string): void {
     if (descriptor?.whilePrivate !== true) return;
-    if (method !== 'get' || descriptor.access !== AccessLevel.PUBLIC) {
-      throw new Error(`Conflict: Plugin "${slug}" declared ${method.toUpperCase()} ${fullPath} { whilePrivate: true } — only a public GET may answer on a site that is not open to visitors.`);
+    const answers = method === 'get' || (method === 'post' && fullPath.includes('/:'));
+    if (!answers || descriptor.access !== AccessLevel.PUBLIC) {
+      throw new Error(`Conflict: Plugin "${slug}" declared ${method.toUpperCase()} ${fullPath} { whilePrivate: true } — only a public GET, or a public POST with a parameter in its path, may answer on a site that is not open to visitors.`);
     }
-    PluginOpenRoutes.routes.set(fullPath.toLowerCase(), PluginOpenRoutes.pattern(fullPath));
+    PluginOpenRoutes.routes.set(`${method} ${fullPath.toLowerCase()}`, PluginOpenRoutes.pattern(fullPath));
   }
 
   /**
@@ -36,12 +38,13 @@ export class PluginOpenRoutes {
    */
   static isOpen(method: string, rawPath: string): boolean {
     const verb = String(method || '').toUpperCase();
-    if ((verb !== 'GET' && verb !== 'HEAD') || PluginOpenRoutes.routes.size === 0) return false;
+    const asked = verb === 'HEAD' ? 'get' : verb.toLowerCase();
+    if ((asked !== 'get' && asked !== 'post') || PluginOpenRoutes.routes.size === 0) return false;
     const base = ApiPathUtils.pluginPath('').replace(/\/+$/, '').toLowerCase();
     const path = String(rawPath || '').split('?')[0].toLowerCase();
     if (!path.startsWith(`${base}/`)) return false;
     const rest = path.slice(base.length);
-    for (const pattern of PluginOpenRoutes.routes.values()) if (pattern.test(rest)) return true;
+    for (const [route, pattern] of PluginOpenRoutes.routes) if (route.startsWith(`${asked} `) && pattern.test(rest)) return true;
     return false;
   }
 

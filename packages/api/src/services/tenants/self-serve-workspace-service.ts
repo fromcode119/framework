@@ -65,6 +65,7 @@ export class SelfServeWorkspaceService {
         const settings = new TenantSiteSettings(this.db);
         await settings.inheritLocale(tenantId, input.siteId);
         if (input.name.trim()) await settings.write(tenantId, SystemConstants.META_KEY.SITE_NAME, input.name.trim());
+        if (siteHeld) await settings.write(tenantId, SystemConstants.META_KEY.HOLDING_READY_AT, offer.readyAt);
       },
     );
     return { slug, host: opensAt, siteHost: preset.kind.isSite ? host : '', siteHeld };

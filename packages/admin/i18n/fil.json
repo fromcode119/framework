@@ -4375,6 +4375,11 @@
     "idNotChanged": "Hindi napalitan ang ID",
     "signupHeld": "Build it first",
     "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
     "holdingStage": "Where the work is now",
     "holdingMessage": "What you are working on now",
     "holdingMessageHint": "Visitors see this on the site’s address until it is open."

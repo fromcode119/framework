@@ -61,6 +61,18 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "Sold sites are built first and shown to the buyer only when opened.", group: "security" },
     },
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_READY_HOURS]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "Hours after sign-up a site built first is promised for.", group: "security" },
+    },
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_CLOSES]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: 'false', description: "Close a site sold at sign-up when its buyer's plan ends.", group: "security" },
+    },
+    [SystemConstants.META_KEY.HOLDING_READY_AT]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "When a site that is not open yet is promised to be ready.", group: "security" },
+    },
     [SystemConstants.META_KEY.HOLDING_MESSAGE]: {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "What visitors of a site that is not open yet are told.", group: "security" },

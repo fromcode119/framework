@@ -31,7 +31,13 @@ describe('PluginOpenRoutes', () => {
     expect(PluginOpenRoutes.isOpen('GET', `${base}/quiet/list`)).toBe(false);
   });
 
-  it('refuses the declaration on anything but a public GET', () => {
+  it('takes the answer to a link that was sent: a declared public POST naming one thing, and never the GET in its place', () => {
+    PluginOpenRoutes.register('offers', '/offers/o/:token/:answer', open, 'post');
+    expect(PluginOpenRoutes.isOpen('POST', `${base}/offers/o/Ab12/yes`)).toBe(true);
+    expect(PluginOpenRoutes.isOpen('GET', `${base}/offers/o/Ab12/yes`)).toBe(false);
+  });
+
+  it('refuses the declaration on anything else', () => {
     expect(() => PluginOpenRoutes.register('x', '/x/go', { ...open, access: AccessLevel.AUTHENTICATED }, 'get')).toThrow(/only a public GET/);
     expect(() => PluginOpenRoutes.register('x', '/x/go', open, 'post')).toThrow(/only a public GET/);
   });

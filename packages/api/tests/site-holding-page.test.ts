@@ -21,10 +21,11 @@ describe('SiteHoldingPage', () => {
 
   it('starts at the step the theme declares and leaves out a step with no words', async () => {
     const page = await SiteHoldingPage.read(database({}), 'site', theme, variables);
-    expect(page.stage).toBe('stepTwo');
+    const now = (opening: { stages: { value: string; current: boolean }[] }) => opening.stages.find((entry) => entry.current)?.value;
+    expect(now(page)).toBe('stepTwo');
     expect(page.stages.map((entry) => entry.value)).toEqual(['stepOne', 'stepTwo']);
-    expect((await SiteHoldingPage.read(database({ [SystemConstants.META_KEY.HOLDING_STAGE]: 'stepOne' }), 'site', theme, variables)).stage).toBe('stepOne');
-    expect((await SiteHoldingPage.read(database({ [SystemConstants.META_KEY.HOLDING_STAGE]: 'gone' }), 'site', theme, variables)).stage).toBe('stepTwo');
+    expect(now(await SiteHoldingPage.read(database({ [SystemConstants.META_KEY.HOLDING_STAGE]: 'stepOne' }), 'site', theme, variables))).toBe('stepOne');
+    expect(now(await SiteHoldingPage.read(database({ [SystemConstants.META_KEY.HOLDING_STAGE]: 'gone' }), 'site', theme, variables))).toBe('stepTwo');
   });
 
   it("draws the theme's page with the operator's line escaped, and nothing when the theme ships none", async () => {
@@ -35,7 +36,10 @@ describe('SiteHoldingPage', () => {
     expect(await SiteHoldingPage.html(db, themes, site)).toBe('');
     const folder = path.join(directory, 'src/overrides/framework/pages/en');
     await fs.mkdir(folder, { recursive: true });
-    await fs.writeFile(path.join(folder, 'holding-page.html'), '{{site.host}}|{{message}}|{{current.label}}|{{#each stages}}{{#if done}}{{label}}{{/if}}{{/each}}');
+    await fs.writeFile(path.join(folder, 'holding-page.html'), '{{ready}}{{site.host}}|{{message}}|{{current.label}}|{{#each stages}}{{#if done}}{{label}}{{/if}}{{/each}}');
     expect(await SiteHoldingPage.html(db, themes, site)).toBe('acme.example.com|Menu &lt;b&gt;|Writing pages|Details received');
+    const promised = (at: string) => SiteHoldingPage.html(database({ [SystemConstants.META_KEY.HOLDING_READY_AT]: at, [SystemConstants.META_KEY.DEFAULT_LOCALE]: 'en-GB', [SystemConstants.META_KEY.TIMEZONE]: 'Europe/London' }), themes, site);
+    expect(await promised('2099-06-05T23:30:00.000Z')).toContain('Saturday 6 June');
+    expect((await promised('2020-06-05T10:00:00.000Z')).startsWith('acme')).toBe(true);
   });
 });

@@ -72,5 +72,6 @@ export interface IThemeManifest {
    * setting that holds its words, so they are edited with the theme's other settings; the operator picks
    * the current one in the site's record, `initialStage` until then.
    */
-  holdingPage?: { stages: { label: string; note?: string }[]; initialStage?: string };
+  /** `dateLocale` names the setting that says how the promised day is written (en-GB); the site's own language when it is left out. */
+  holdingPage?: { dateLocale?: string; stages: { label: string; note?: string }[]; initialStage?: string };
 }

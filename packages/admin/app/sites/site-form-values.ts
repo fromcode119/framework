@@ -38,6 +38,12 @@ export class SiteFormValues {
     /** The step of the work shown to them, and the steps this site's theme offers (read only here). */
     readonly holdingStage: string = '',
     readonly holdingStages: Array<{ value: string; label: string }> = [],
+    readonly holdingReadyAt: string = '',
+    /** Site only: how many hours after sign-up a sold site is promised for; 0 for no promise. */
+    readonly signupReadyHours: number = 0,
+    /** Site only: a sold site is closed when its buyer's plan ends. */
+    readonly signupCloses: boolean = false,
+    readonly closedByPlan: boolean = false,
   ) {}
 
   static empty(): SiteFormValues {
@@ -50,7 +56,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages, site.holdingReadyAt, site.signupWorkspace.readyHours, site.signupWorkspace.closes, site.closedByPlan);
   }
 
   get isWorkspace(): boolean {
@@ -82,6 +88,10 @@ export class SiteFormValues {
       patch.holdingMessage ?? this.holdingMessage,
       patch.holdingStage ?? this.holdingStage,
       patch.holdingStages ?? this.holdingStages,
+      patch.holdingReadyAt ?? this.holdingReadyAt,
+      patch.signupReadyHours ?? this.signupReadyHours,
+      patch.signupCloses ?? this.signupCloses,
+      patch.closedByPlan ?? this.closedByPlan,
     );
   }
 
@@ -152,8 +162,9 @@ export class SiteFormValues {
         theme: this.theme,
         consolePath: this.consolePath.trim(),
         // Both cleared turns it off; the server refuses one without the other.
-        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld },
+        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld, readyHours: this.signupReadyHours, closes: this.signupCloses },
         holdingMessage: this.holdingMessage,
+        holdingReadyAt: this.holdingReadyAt,
         // Only where the theme has steps: the picker is not shown otherwise, so there is nothing to save.
         ...(this.holdingStages.length > 0 ? { holdingStage: this.holdingStage } : {}),
       }),

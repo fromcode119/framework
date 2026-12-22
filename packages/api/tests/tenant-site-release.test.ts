@@ -17,18 +17,20 @@ function platform(held: boolean) {
     insert: async (_t: string, row: any) => { meta.set(row.key, row.value); },
   };
   const send = vi.fn(async () => {});
-  const manager: any = { email: { send }, integrations: { getConfig: async () => ({ config: { fromAddress: 'hello@shop.example.com' } }) } };
-  return { meta, send, release: new TenantSiteRelease(db, manager) };
+  const call = vi.fn(async () => {});
+  const manager: any = { hooks: { call }, email: { send }, integrations: { getConfig: async () => ({ config: { fromAddress: 'hello@shop.example.com' } }) } };
+  return { meta, send, call, release: new TenantSiteRelease(db, manager) };
 }
 
 describe('TenantSiteRelease', () => {
   it('tells the buyer when the site built for them is opened, and only the first time', async () => {
     vi.spyOn(SiteBaseUrl, 'forSite').mockResolvedValue('https://acme.example.com');
     process.env.EMAIL_FROM = 'hello@shop.example.com';
-    const { send, release } = platform(true);
+    const { send, call, release } = platform(true);
     await release.apply(site('private'), site('public'), {});
     await release.apply(site('private'), site('public'), {});
     expect(send).toHaveBeenCalledTimes(1);
+    expect(call.mock.calls).toEqual([[TenantSiteRelease.OPENED, { workspaceId: 'acme', buyerUserId: '7' }]]);
     expect((send.mock.calls[0] as any)[0]).toMatchObject({ to: 'buyer@example.com', template: 'site-ready' });
     expect((send.mock.calls[0] as any)[0].text).toContain('https://acme.example.com');
     expect((send.mock.calls[0] as any)[0].text).toContain('Hi Sam,');

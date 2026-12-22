@@ -14,6 +14,7 @@ import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminApi } from '@/lib/api';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { SiteInventory } from '@/lib/tenants/site-inventory';
+import { SiteBuildFirstFields } from '@/app/sites/components/view/site-build-first-fields.client';
 import { SiteFormValues } from '@/app/sites/site-form-values';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -100,10 +101,6 @@ export class SiteAccessCard extends AdminComponent {
 
   @bound private onSignupPreset(signupPreset: string): void {
     this.onChange(this.values.with({ signupPreset }));
-  }
-
-  @bound private onSignupHeld(signupHeld: boolean): void {
-    this.onChange(this.values.with({ signupHeld }));
   }
 
   private get sellsSites(): boolean {
@@ -195,7 +192,7 @@ export class SiteAccessCard extends AdminComponent {
               <Input value={this.values.signupDomain} onChange={this.onSignupDomain} placeholder={AdminI18n.t('sites.signupWorkspaceDomain')} />
             </div>
             {this.signupEffect ? <p className="fc-sites__text">{this.signupEffect}</p> : null}
-            {this.sellsSites ? <Switch checked={this.values.signupHeld} onChange={this.onSignupHeld} label={AdminI18n.t('sites.signupHeld')} description={AdminI18n.t('sites.signupHeldHint')} /> : null}
+            {this.sellsSites ? <SiteBuildFirstFields values={this.values} onChange={this.onChange} /> : null}
           </Card>
         )}
 

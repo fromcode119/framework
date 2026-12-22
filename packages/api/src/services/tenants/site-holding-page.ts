@@ -1,9 +1,8 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import Handlebars from 'handlebars';
-import { ApiPathUtils, CoercionUtils, IThemeManifest, Logger, SystemConstants, TenantRecord, ThemeManager } from '@fromcode119/core';
+import { ApiPathUtils, CoercionUtils, ISiteOpening, IThemeManifest, Logger, SiteOpening, SystemConstants, TenantRecord, ThemeManager, WorkspaceConsoleAddresses } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
-import { ISiteHoldingStage } from '@api/services/tenants/interfaces/site-holding-stage.interface';
 
 /**
  * The page a site that is not open yet answers with, drawn by the site's own theme.
@@ -19,20 +18,9 @@ export class SiteHoldingPage {
   private static readonly FILE = 'holding-page.html';
   private static readonly BASE_LOCALE = 'en';
 
-  private constructor(readonly message: string, readonly stage: string, readonly stages: ISiteHoldingStage[]) {}
-
-  /** What one site shows, from its saved line and step and the steps its theme names. */
-  static async read(db: IDatabaseManager, siteId: string, theme: IThemeManifest | null, variables: Record<string, unknown>): Promise<SiteHoldingPage> {
-    const [message, saved] = await db.withTenant(siteId, async () => [
-      await SiteHoldingPage.meta(db, SystemConstants.META_KEY.HOLDING_MESSAGE),
-      await SiteHoldingPage.meta(db, SystemConstants.META_KEY.HOLDING_STAGE),
-    ]);
-    const stages = (theme?.holdingPage?.stages ?? [])
-      .map((entry) => ({ value: entry.label, label: CoercionUtils.toString(variables[entry.label]).trim(), note: entry.note ? CoercionUtils.toString(variables[entry.note]).trim() : '' }))
-      .filter((entry) => entry.label);
-    // A step the theme no longer names is not shown; the step it declares as its first is.
-    const stage = [saved, theme?.holdingPage?.initialStage].find((value) => stages.some((entry) => entry.value === value)) ?? '';
-    return new SiteHoldingPage(message, stage, stages);
+  /** What one site shows, from its saved line, step and day and the steps its theme names. */
+  static read(db: IDatabaseManager, siteId: string, theme: IThemeManifest | null, variables: Record<string, unknown>): Promise<ISiteOpening> {
+    return db.withTenant(siteId, () => SiteOpening.read((key) => SiteHoldingPage.meta(db, key), theme, variables));
   }
 
   /** The active theme's page for the site bound to this request; '' when its theme ships none. */
@@ -44,18 +32,23 @@ export class SiteHoldingPage {
       if (!template) return '';
       const variables = await themes.getActiveThemeVariables();
       const page = await SiteHoldingPage.read(db, site.id, theme, variables);
-      const at = page.stages.findIndex((entry) => entry.value === page.stage);
-      const stages = page.stages.map((entry, index) => ({ ...entry, done: index < at, current: index === at }));
       const engine = Handlebars.create();
       engine.registerHelper('asset', (value: unknown) => SiteHoldingPage.asset(theme.slug, CoercionUtils.toString(value)));
       return engine.compile(template)({
         site: { host: site.primaryHost, name: await SiteHoldingPage.meta(db, SystemConstants.META_KEY.SITE_NAME) },
-        theme: variables, version: theme.version, message: page.message, stages, current: stages[at] ?? null,
+        theme: variables, version: theme.version, message: page.message, closed: page.closed, accountUrl: await WorkspaceConsoleAddresses.urlFor(db, site.id), ready: await SiteHoldingPage.day(db, page.readyAt, CoercionUtils.toString(variables[theme.holdingPage?.dateLocale ?? '']).trim()), stages: page.stages, current: page.stages.find((entry) => entry.current) ?? null,
       });
     } catch (error: unknown) {
       SiteHoldingPage.logger.error(`Theme "${theme.slug}" could not draw the holding page of site "${site.id}"`, error);
       return '';
     }
+  }
+
+  /** The promised day, written as the theme's setting says or in the site's language, in its time zone; '' when none was promised or it has passed. */
+  private static async day(db: IDatabaseManager, readyAt: string, written: string): Promise<string> {
+    if (!readyAt || Date.parse(readyAt) < Date.now()) return '';
+    const [locale, timeZone] = [written || await SiteHoldingPage.meta(db, SystemConstants.META_KEY.DEFAULT_LOCALE), await SiteHoldingPage.meta(db, SystemConstants.META_KEY.TIMEZONE)];
+    return new Intl.DateTimeFormat(locale || undefined, { weekday: 'long', day: 'numeric', month: 'long', timeZone: timeZone || undefined }).format(new Date(readyAt));
   }
 
   /** A theme file by its path in the theme; an address that is already one stays as it is. */

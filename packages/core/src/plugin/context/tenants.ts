@@ -2,6 +2,11 @@ import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { PluginSitesForEach } from '@core/plugin/tenant/plugin-sites-for-each';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
 import { RequestContextUtils } from '@core/context/request-context';
+import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
+import { SiteOpening } from '@core/tenant/site-opening';
+import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
+import { SystemConstants } from '@core/constants/system.constants';
+import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 import { SoldWorkspaceRequest } from '@core/tenant/sold-workspace-request';
@@ -87,6 +92,17 @@ export class TenantsContextProxy {
        * a query. Scoping is the framework's job and happens whether or not a plugin asks.
        */
       isMultiSite: async (): Promise<boolean> => TenantMode.isEnabled(),
+      /** Whether visitors can open this site, and while they cannot, how far the work on it is. */
+      opening: async (): Promise<ISiteOpening> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        const site = tenantId ? await TenantResolverService.shared(manager.db).resolveById(tenantId) : null;
+        if (!site || site.visibility.isReadable) return SiteOpening.OPEN;
+        const themes = manager.themeManager;
+        return SiteOpening.read(
+          async (key) => (await manager.db.findOne(SystemConstants.TABLE.META, { key }))?.value,
+          themes?.getActiveThemeManifest() ?? null, themes ? CoercionUtils.toObject(await themes.getActiveThemeVariables()) : {},
+        );
+      },
       /**
        * The plan the site that sold THIS workspace grants it — its limits and where to upgrade — or null
        * when nobody sold it (a site, or a workspace made by hand) or its seller has granted no plan.

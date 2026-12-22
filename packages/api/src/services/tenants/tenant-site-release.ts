@@ -1,7 +1,7 @@
 import { IDatabaseManager } from '@fromcode119/database';
 import {
   ApplicationUrlUtils, CoercionUtils, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils,
-  SiteBaseUrl, SystemConstants, TenantRecord, TenantVisibility, WorkspaceSale,
+  SiteBaseUrl, SiteOpening, SystemConstants, TenantRecord, TenantVisibility, WorkspaceSale,
 } from '@fromcode119/core';
 import { SiteReadyEmailTemplate } from '@api/services/tenants/site-ready-email-template';
 import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
@@ -11,20 +11,32 @@ import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
  * visitors are shown, and, when a site built for a buyer is opened, telling that buyer it is ready.
  */
 export class TenantSiteRelease {
+  /** Called on the selling site when a site it sold is opened to visitors for the first time. */
+  static readonly OPENED = 'tenants:sold-workspace-opened';
   private static readonly logger = new Logger({ namespace: 'site-release' });
 
   constructor(private readonly db: IDatabaseManager, private readonly manager: PluginManager) {}
 
-  async apply(before: TenantRecord, after: TenantRecord, holding: { message?: unknown; stage?: unknown }): Promise<void> {
+  async apply(before: TenantRecord, after: TenantRecord, holding: { message?: unknown; stage?: unknown; readyAt?: unknown }): Promise<void> {
     const settings = new TenantSiteSettings(this.db);
     if (holding.message !== undefined) await settings.write(after.id, SystemConstants.META_KEY.HOLDING_MESSAGE, CoercionUtils.toString(holding.message).trim());
     if (holding.stage !== undefined) await settings.write(after.id, SystemConstants.META_KEY.HOLDING_STAGE, CoercionUtils.toString(holding.stage).trim());
+    if (holding.readyAt !== undefined) await settings.write(after.id, SystemConstants.META_KEY.HOLDING_READY_AT, SiteOpening.moment(holding.readyAt));
     if (before.visibility !== TenantVisibility.PRIVATE || after.visibility === TenantVisibility.PRIVATE) return;
     const sale = await WorkspaceSale.read(this.db, after.id);
-    if (!sale?.held) return;
-    await new WorkspaceSale(sale.sellerSiteId, sale.ownerUserId, sale.buyerUserId, false).write(this.db, after.id);
+    if (!sale || (!sale.held && !sale.closedFrom)) return;
+    await sale.with({ held: false, closedFrom: '' }).write(this.db, after.id);
+    // Closed when the plan ended and opened again by hand: nobody is waiting to be told it is ready.
+    if (!sale.held) return;
+    await this.announce(sale, after);
     // The site is open either way: a mail that cannot be sent is reported, never a refused save.
     await this.tellBuyer(sale, after).catch((error: unknown) => TenantSiteRelease.logger.error(`The buyer of site "${after.id}" was not told it is ready`, error));
+  }
+
+  /** Tells the selling site's plugins, in its own scope: what they count from the day a site is ready starts now. */
+  private async announce(sale: WorkspaceSale, site: TenantRecord): Promise<void> {
+    await RequestContextUtils.storage.run({ tenantId: sale.sellerSiteId }, () => this.db.withTenant(sale.sellerSiteId, () =>
+      this.manager.hooks.call(TenantSiteRelease.OPENED, { workspaceId: site.id, buyerUserId: sale.buyerUserId })));
   }
 
   /** Sent as the SELLING site: its name, its sender and its language — the buyer knows nobody else. */

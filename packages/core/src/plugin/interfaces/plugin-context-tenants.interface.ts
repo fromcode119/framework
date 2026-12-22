@@ -1,3 +1,4 @@
+import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 
 /**
@@ -53,6 +54,13 @@ export interface IPluginContextTenants {
    * the rest (`https://seller.com/r/<key>/abc`); the plugin still receives `/r/abc`.
    */
   shortUrl(path: string): Promise<string>;
+
+  /**
+   * Whether visitors can open the site this code is running for, and, while it is being built or kept private,
+   * the operator's line, the promised day and the steps its theme names. Open where no site is bound. A page
+   * that is not up yet is not "live": say what is so.
+   */
+  opening(): Promise<ISiteOpening>;
 
   /** The plan the site that sold this workspace grants it, or null. */
   workspacePlan(): Promise<IWorkspacePlanGrant | null>;

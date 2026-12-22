@@ -22,8 +22,9 @@ export class WorkspaceSale {
    * site's own account that bought it, the one that site's plans and payments are kept under. They are one
    * account unless the buyer's address also has a console account, which then holds the workspace.
    * `held` is a sold site its seller is still building: the buyer may not look at it until it is opened.
+   * `closedFrom` is set while the site is closed because the buyer's plan ended: who could open it before.
    */
-  constructor(readonly sellerSiteId: string, readonly ownerUserId: string, readonly buyerUserId: string = ownerUserId, readonly held: boolean = false) {}
+  constructor(readonly sellerSiteId: string, readonly ownerUserId: string, readonly buyerUserId: string = ownerUserId, readonly held: boolean = false, readonly closedFrom: string = '') {}
 
   /** The sale recorded for this workspace, or null for one nobody sold (made by hand, or a site). */
   static async read(db: any, workspaceId: string): Promise<WorkspaceSale | null> {
@@ -31,7 +32,7 @@ export class WorkspaceSale {
     const seller = CoercionUtils.toString(value?.sellerSiteId).trim();
     const owner = CoercionUtils.toString(value?.ownerUserId).trim();
     const buyer = CoercionUtils.toString(value?.buyerUserId).trim();
-    return seller && owner ? new WorkspaceSale(seller, owner, buyer || owner, value?.held === true) : null;
+    return seller && owner ? new WorkspaceSale(seller, owner, buyer || owner, value?.held === true, CoercionUtils.toString(value?.closedFrom)) : null;
   }
 
   /** Whether `siteId` is the site that sold this workspace. */
@@ -45,8 +46,13 @@ export class WorkspaceSale {
     return Boolean(sale?.held) && [sale!.ownerUserId, sale!.buyerUserId].includes(CoercionUtils.toString(userId));
   }
 
+  /** The same sale with some of it changed. */
+  with(patch: Partial<Pick<WorkspaceSale, 'held' | 'closedFrom'>>): WorkspaceSale {
+    return new WorkspaceSale(this.sellerSiteId, this.ownerUserId, this.buyerUserId, patch.held ?? this.held, patch.closedFrom ?? this.closedFrom);
+  }
+
   async write(db: any, workspaceId: string): Promise<void> {
-    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId, buyerUserId: this.buyerUserId, held: this.held });
+    await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId, buyerUserId: this.buyerUserId, held: this.held, ...(this.closedFrom ? { closedFrom: this.closedFrom } : {}) });
   }
 
   /** The plan granted to this workspace, or null when its seller has granted none. */

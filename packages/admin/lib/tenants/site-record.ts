@@ -35,7 +35,7 @@ export class SiteRecord {
     /** Where the site's console also answers on its own storefront hosts (`/admin`); `''` for nowhere. */
     readonly consolePath: string,
     /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>` or, with no domain, with no address of its own. No preset: off. */
-    readonly signupWorkspace: { preset: string; domain: string; held: boolean } = { preset: '', domain: '', held: false },
+    readonly signupWorkspace: { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean } = { preset: '', domain: '', held: false, readyHours: 0, closes: false },
     /** Host -> the extension that api host answers at its root, where the operator bound one. */
     readonly hostPlugins: Record<string, string> = {},
     /** Where a workspace with no address of its own is opened: the console of the site that sold it. */
@@ -45,6 +45,10 @@ export class SiteRecord {
     /** The step of the work shown while the site is not open, and the steps its theme offers. */
     readonly holdingStage: string = '',
     readonly holdingStages: Array<{ value: string; label: string }> = [],
+    /** When it is promised to be ready while it is not open; '' for no promise. */
+    readonly holdingReadyAt: string = '',
+    /** Closed because its buyer's plan ended. */
+    readonly closedByPlan: boolean = false,
   ) {}
 
   /** A workspace opened only in its seller's console for customers, with no address of its own. */
@@ -118,12 +122,16 @@ export class SiteRecord {
         preset: CoercionUtils.toString(input.signupWorkspace?.preset),
         domain: CoercionUtils.toString(input.signupWorkspace?.domain),
         held: input.signupWorkspace?.held === true,
+        readyHours: CoercionUtils.toNumber(input.signupWorkspace?.readyHours),
+        closes: input.signupWorkspace?.closes === true,
       },
       SiteRecord.roles(input.hostPlugins),
       CoercionUtils.toString(input.opensAt),
       CoercionUtils.toString(input.holdingMessage),
       CoercionUtils.toString(input.holdingStage),
       Array.isArray(input.holdingStages) ? input.holdingStages.map((entry: any) => ({ value: CoercionUtils.toString(entry?.value), label: CoercionUtils.toString(entry?.label) })) : [],
+      CoercionUtils.toString(input.holdingReadyAt),
+      input.closedByPlan === true,
     );
   }
 

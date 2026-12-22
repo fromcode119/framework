@@ -1,4 +1,7 @@
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
+import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
+import { SiteBaseUrl } from '@core/tenant/site-base-url';
+import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
@@ -10,6 +13,17 @@ import { TenantRecord } from '@core/tenant/tenant-record';
  * (`SoldWorkspaceShortAddress`). A workspace sold by a site without one, or made by hand, keeps its own host.
  */
 export class WorkspaceConsoleAddresses {
+  /** The address the buyer of the sold site `siteId` signs in at: their seller's customers' console, or '' when there is none. */
+  static async urlFor(db: any, siteId: string): Promise<string> {
+    const sale = await WorkspaceSale.read(db, siteId);
+    const host = sale ? (await TenantResolverService.shared(db).resolveById(sale.sellerSiteId))?.customerConsoleHosts()[0] : '';
+    const base = sale && host ? await SiteBaseUrl.forSite(sale.sellerSiteId, ApplicationUrlUtils.FRONTEND_APP) : '';
+    if (!host || !base) return '';
+    const url = new URL(base);
+    url.hostname = host;
+    return url.origin;
+  }
+
   /** Workspace id -> its seller's customers' console host, for every workspace that has one. */
   static async of(db: any, tenants: readonly TenantRecord[]): Promise<Map<string, string>> {
     const consoles = new Map<string, string>();
