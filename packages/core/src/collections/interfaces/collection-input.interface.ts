@@ -63,6 +63,7 @@ export interface ICollectionInput extends Omit<
 
   readonly admin?: {
     readonly useAsTitle?: string;
+    readonly personField?: string;
     readonly defaultColumns?: readonly string[];
     readonly list?: ICollectionListView;
     /** What a record page's header says besides the title. */

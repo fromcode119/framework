@@ -76,18 +76,20 @@ export class AccountSecurityPanel extends PluginComponent {
       <>
       <div className={AccountClass.of('card')}>
         <h2 className={AccountClass.of('h2')}>{this.t('account.security.heading')}</h2>
-        <form method="post" className={AccountClass.of('form')} onSubmit={(e) => { e.preventDefault(); void this.submit(); }}>
+        <form method="post" className={AccountClass.of('fields')} onSubmit={(e) => { e.preventDefault(); void this.submit(); }}>
           {/* Hidden username field for password-manager / accessibility (browsers warn without one). */}
           <input className={AccountClass.of('sronly')} type="text" name="username" autoComplete="username" aria-hidden="true" tabIndex={-1} readOnly value="" />
           {this.input(PasswordFieldName.CURRENT_PASSWORD, 'account.security.current')}
           {this.input(PasswordFieldName.NEW_PASSWORD, 'account.security.new')}
           {message ? <p className={AccountClass.of(isError ? 'error' : 'success')}>{message}</p> : null}
-          <button className={AccountClass.of('btn')} type="submit" disabled={saving}>
-            {saving ? this.t('account.security.saving') : this.t('account.security.change')}
-          </button>
-          <button className={AccountClass.of('textlink')} type="button" disabled={saving || this.resetSent} onClick={() => void this.sendReset()}>
-            {this.t('account.security.forgot')}
-          </button>
+          <div className={AccountClass.of('actions')}>
+            <button className={AccountClass.of('btn')} type="submit" disabled={saving}>
+              {saving ? this.t('account.security.saving') : this.t('account.security.change')}
+            </button>
+            <button className={AccountClass.of('textlink')} type="button" disabled={saving || this.resetSent} onClick={() => void this.sendReset()}>
+              {this.t('account.security.forgot')}
+            </button>
+          </div>
         </form>
       </div>
       <AccountDeletionCard />

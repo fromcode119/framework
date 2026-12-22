@@ -4,6 +4,7 @@ import { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
 import { UserPermissionChecker } from '@auth/permission-checker';
 import { InspectorAccess } from '@auth/inspector-access';
 import { StorefrontVisitorUser } from '@auth/storefront-visitor-user';
+import { PluginPageSession } from '@auth/plugin-page-session';
 import { ISessionValidator } from '@auth/interfaces/session-validator.interface';
 
 /**
@@ -103,10 +104,10 @@ export class AuthRequestGate {
           // token could be replayed while the request itself was scoped to tenant B; downstream role
           // guards saw only `admin` and the database correctly served the *request* tenant.
           const tenantId = String(req.tenantId ?? '').trim();
-          // A customers' console session acting on its site's account is the console's own: bound to its workspace.
-          const user = await this.verifyToken(t, req.consoleAccountSessionTenant ? { tenantId: String(req.consoleAccountSessionTenant) } : tenantId ? { tenantId } : {});
+          const page = PluginPageSession.of(req, isAdminCtx);
+          const user = PluginPageSession.assertAccount(page, await this.verifyToken(t, PluginPageSession.expected(page, req.consoleAccountSessionTenant, tenantId)));
           if (user) {
-            const signedIn = await this.applyTenantRoles(user, tenantId);
+            const signedIn = PluginPageSession.onPageSite(page, await this.applyTenantRoles(user, tenantId), tenantId);
             // The storefront's own cookie: the site is seen as a visitor sees it (`StorefrontVisitorUser`).
             req.user = !isAdminCtx && t !== bearer ? StorefrontVisitorUser.of(signedIn, req) : signedIn;
             this.logger.debug(`Session validated for ${req.url || 'unknown'}`);

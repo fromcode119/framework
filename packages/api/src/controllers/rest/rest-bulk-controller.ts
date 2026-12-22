@@ -3,10 +3,15 @@ import { ICollection, HookEventUtils, VersionChangeSummary } from '@fromcode119/
 import { QueryHelper } from '@api/services/query-helper';
 import { SystemMetaCollectionGuard } from '@api/services/system-meta-collection-guard';
 import { UserCollectionScopeGuard } from '@api/services/user-collection-scope-guard';
+import { RestBulkPreparer } from '@api/controllers/rest/rest-bulk-preparer';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
 
 export class RestBulkController {
-  constructor(private readonly runtime: RestControllerRuntime) {}
+  private readonly preparer: RestBulkPreparer;
+
+  constructor(private readonly runtime: RestControllerRuntime) {
+    this.preparer = new RestBulkPreparer(runtime);
+  }
 
   async bulkCreate(collection: ICollection, req: any, res?: Response) {
     try {
@@ -19,6 +24,7 @@ export class RestBulkController {
       const globalSummary = req.body._change_summary || VersionChangeSummary.BULK_CREATED;
       const localeContext = await this.runtime.localization.getLocaleContext(req);
 
+      for (const item of items) this.preparer.assertCreatable(collection, item);
       for (let data of items) {
         data = await this.runtime.callCollectionHook(collection, HookEventUtils.COLLECTION_HOOK_PHASES.BEFORE_CREATE, data);
         data = await this.runtime.callCollectionHook(collection, HookEventUtils.COLLECTION_HOOK_PHASES.BEFORE_SAVE, data);
@@ -78,16 +84,13 @@ export class RestBulkController {
       const primaryKey = collection.primaryKey || 'id';
       const localeContext = await this.runtime.localization.getLocaleContext(req);
       const extracted = this.runtime.fieldGuard.extractReadOnlyOverrideMetadata(data);
-      let updateData = extracted.data;
+      const updateData = extracted.data;
       if (updateData._change_summary) {
         delete updateData._change_summary;
       }
 
-      updateData = await this.runtime.callCollectionHook(collection, HookEventUtils.COLLECTION_HOOK_PHASES.BEFORE_UPDATE, updateData);
-      updateData = await this.runtime.callCollectionHook(collection, HookEventUtils.COLLECTION_HOOK_PHASES.BEFORE_SAVE, updateData);
-      this.runtime.fieldGuard.assertPermalinkNotReserved(collection, updateData);
-
-      const results: any[] = [];
+      // Every record is vetted before any is written: one refusal changes nothing.
+      const vetted: Array<{ id: any; where: Record<string, unknown>; existing: any; data: any }> = [];
       for (const id of ids) {
         // An account outside the scope is treated exactly like one that does not exist; a member whose
         // account is shared with another site is skipped the same way (see `allowsWrite`).
@@ -101,20 +104,15 @@ export class RestBulkController {
         if (!existing) {
           continue;
         }
+        vetted.push({ id, where, existing, data: await this.preparer.update(collection, { ...updateData }, existing, req, extracted.overrideMeta) });
+      }
 
-        await this.runtime.fieldGuard.enforceReadOnlyFieldConstraints({
-          collection,
-          incomingData: updateData,
-          existingRecord: existing,
-          req,
-          overrideMeta: extracted.overrideMeta,
-        });
-        // Per record, as a single update does: a bulk edit is no way around a record's guard.
-        await this.runtime.callCollectionHook(collection, HookEventUtils.COLLECTION_HOOK_PHASES.BEFORE_CHANGE, updateData, existing);
-
-        const processedUpdate = await this.runtime.processor.processIncomingData(collection, updateData, table, {
+      const results: any[] = [];
+      for (const { id, where, existing, data: recordData } of vetted) {
+        const processedUpdate = await this.runtime.processor.processIncomingData(collection, recordData, table, {
           existingRecord: existing,
           localeContext,
+          overrideFields: extracted.overrideMeta.fields,
         });
         const updated = await this.runtime.db.update(writeTarget, where, processedUpdate);
         if (!updated) {
@@ -224,6 +222,7 @@ export class RestBulkController {
         delete itemData[primaryKey];
         this.runtime.fieldGuard.assertPermalinkNotReserved(collection, itemData);
         try {
+          this.preparer.assertCreatable(collection, itemData);
           const insertData = await this.runtime.processor.processIncomingData(collection, itemData, table, { localeContext });
           const newItem = await this.runtime.insertCollectionRecord(collection, table, insertData);
           results.push({ id: this.runtime.resolveRecordIdentifier(collection, newItem), status: 'success' });

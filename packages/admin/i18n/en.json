@@ -189,6 +189,13 @@
       "relatedRecords": "Linked to this",
       "relatedEmpty": "No other plugin holds a record linked to this one yet.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Person",
+      "backLinks": {
+        "title": "Belonging to this",
+        "empty": "Nothing here yet.",
+        "add": "Add",
+        "all": "View all"
+      },
       "recordPart": {
         "download": "Download {{title}}",
         "person": "Name"

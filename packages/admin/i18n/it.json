@@ -189,6 +189,13 @@
       "relatedRecords": "Record correlati",
       "relatedEmpty": "Nessun altro plugin contiene ancora un record collegato a questo.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Persona",
+      "backLinks": {
+        "title": "Appartiene a questo",
+        "empty": "Ancora niente qui.",
+        "add": "Aggiungi",
+        "all": "Vedi tutto"
+      },
       "recordPart": {
         "download": "Scarica {{title}}",
         "person": "Persona"

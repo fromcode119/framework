@@ -189,6 +189,13 @@
       "relatedRecords": "相關紀錄",
       "relatedEmpty": "目前尚無其他外掛有連結至此紀錄的資料。",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "人員",
+      "backLinks": {
+        "title": "屬於此紀錄",
+        "empty": "這裡還沒有內容。",
+        "add": "新增",
+        "all": "查看全部"
+      },
       "recordPart": {
         "download": "下載 {{title}}",
         "person": "人員"

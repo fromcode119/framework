@@ -6,6 +6,53 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.867] - 2026-12-22
+
+### Fixed
+
+- **admin**: one card for what belongs to a record ([#2173](https://github.com/fromcode119/framework/pull/2173))
+
+## [0.2.866] - 2026-12-22
+
+### Added
+
+- **admin**: a record lists what belongs to it ([#2170](https://github.com/fromcode119/framework/pull/2170))
+
+### Fixed
+
+- **account**: settings forms in rows, a typed birth date, and only this site's email streams ([#2171](https://github.com/fromcode119/framework/pull/2171))
+
+## [0.2.865] - 2026-12-22
+
+### Fixed
+
+- **admin**: a record says "none yet" only about what something on the site keeps ([#2168](https://github.com/fromcode119/framework/pull/2168))
+
+## [0.2.864] - 2026-12-22
+
+### Fixed
+
+- **api**: a select value that is not an option is refused, and a group edit is checked like a single one ([#2166](https://github.com/fromcode119/framework/pull/2166))
+
+## [0.2.863] - 2026-12-22
+
+### Fixed
+
+- **core**: a number that is wrong is refused on collection writes, never replaced ([#2164](https://github.com/fromcode119/framework/pull/2164))
+- **api**: update hooks are told which record is edited and how it is stored ([#2163](https://github.com/fromcode119/framework/pull/2163))
+
+## [0.2.862] - 2026-12-22
+
+### Fixed
+
+- **storage**: delete removes a file that sits in the shared directory ([#2161](https://github.com/fromcode119/framework/pull/2161))
+
+## [0.2.861] - 2026-12-22
+
+### Fixed
+
+- **tenants**: a deployment that becomes a platform keeps working for its first site and the next ([#2159](https://github.com/fromcode119/framework/pull/2159))
+
 ## [0.2.860] - 2026-12-21
 
 ### Added

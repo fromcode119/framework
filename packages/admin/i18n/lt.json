@@ -189,6 +189,13 @@
       "relatedRecords": "Susiję įrašai",
       "relatedEmpty": "Joks kitas įskiepis dar neturi su šiuo susieto įrašo.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Asmuo",
+      "backLinks": {
+        "title": "Priklauso šiam įrašui",
+        "empty": "Čia dar nieko nėra.",
+        "add": "Pridėti",
+        "all": "Rodyti viską"
+      },
       "recordPart": {
         "download": "Atsisiųsti {{title}}",
         "person": "Asmuo"

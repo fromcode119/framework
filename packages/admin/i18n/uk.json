@@ -189,6 +189,13 @@
       "relatedRecords": "Пов’язані записи",
       "relatedEmpty": "Жоден інший плагін ще не має запису, пов’язаного з цим.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Людина",
+      "backLinks": {
+        "title": "Належить до цього",
+        "empty": "Тут ще нічого немає.",
+        "add": "Додати",
+        "all": "Показати все"
+      },
       "recordPart": {
         "download": "Завантажити {{title}}",
         "person": "Особа"

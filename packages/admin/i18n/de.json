@@ -189,6 +189,13 @@
       "relatedRecords": "Verknüpfte Datensätze",
       "relatedEmpty": "Noch kein anderes Plugin hat einen mit diesem verknüpften Datensatz.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Person",
+      "backLinks": {
+        "title": "Gehört hierzu",
+        "empty": "Hier ist noch nichts.",
+        "add": "Hinzufügen",
+        "all": "Alle ansehen"
+      },
       "recordPart": {
         "download": "Herunterladen {{title}}",
         "person": "Person"

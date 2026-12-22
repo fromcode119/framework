@@ -189,6 +189,13 @@
       "relatedRecords": "Bản ghi liên quan",
       "relatedEmpty": "Chưa có plugin nào khác chứa bản ghi liên kết với bản ghi này.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Người",
+      "backLinks": {
+        "title": "Thuộc về mục này",
+        "empty": "Chưa có gì ở đây.",
+        "add": "Thêm",
+        "all": "Xem tất cả"
+      },
       "recordPart": {
         "download": "Tải xuống {{title}}",
         "person": "Người"

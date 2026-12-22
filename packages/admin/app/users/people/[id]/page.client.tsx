@@ -25,6 +25,7 @@ import { Select } from '@/components/ui/view/select.client';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
+import { CollectionBackLinks } from '@/components/collection/edit/view/collection-back-links.client';
 
 /**
  * One person — the record behind a customer or a colleague.
@@ -122,6 +123,10 @@ export class PersonEditPage extends PersonEditPageActions {
           <PersonFieldsPanel personId={person.id} theme={theme} />
 
           <PersonEmailsPanel address={person.email || ''} />
+
+          {/* What names this person by email: reviews, conversations, subscriptions. */}
+          <CollectionBackLinks collection={null} recordId="" email={person.email || ''}
+            navigate={(href: string) => void this.openRecord({ href } as IRecordsHubItem)} />
 
           <RecordCard title={AdminI18n.t('users.accountManagement')}>
             <div className="fc-stack">

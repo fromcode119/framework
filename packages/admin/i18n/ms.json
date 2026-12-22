@@ -189,6 +189,13 @@
       "relatedRecords": "Rekod berkaitan",
       "relatedEmpty": "Belum ada pemalam lain yang memegang rekod yang dipautkan kepada rekod ini.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Individu",
+      "backLinks": {
+        "title": "Milik rekod ini",
+        "empty": "Belum ada apa-apa di sini.",
+        "add": "Tambah",
+        "all": "Lihat semua"
+      },
       "recordPart": {
         "download": "Muat turun {{title}}",
         "person": "Orang"

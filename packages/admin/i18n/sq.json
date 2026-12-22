@@ -189,6 +189,13 @@
       "relatedRecords": "Regjistrime të lidhura",
       "relatedEmpty": "Ende asnjë shtojcë tjetër nuk ka regjistrim të lidhur me këtë.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Personi",
+      "backLinks": {
+        "title": "I përket kësaj",
+        "empty": "Ende nuk ka asgjë këtu.",
+        "add": "Shto",
+        "all": "Shiko të gjitha"
+      },
       "recordPart": {
         "download": "Shkarko {{title}}",
         "person": "Personi"

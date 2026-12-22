@@ -189,6 +189,13 @@
       "relatedRecords": "Поврзани записи",
       "relatedEmpty": "Ниеден друг приклучок сè уште нема запис поврзан со овој.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Лице",
+      "backLinks": {
+        "title": "Припаѓа на овој запис",
+        "empty": "Сè уште нема ништо тука.",
+        "add": "Додај",
+        "all": "Види ги сите"
+      },
       "recordPart": {
         "download": "Преземи {{title}}",
         "person": "Лице"

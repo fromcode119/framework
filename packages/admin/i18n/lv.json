@@ -189,6 +189,13 @@
       "relatedRecords": "Saistītie ieraksti",
       "relatedEmpty": "Neviens cits spraudnis vēl neglabā ar šo saistītu ierakstu.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Persona",
+      "backLinks": {
+        "title": "Pieder šim",
+        "empty": "Šeit vēl nekā nav.",
+        "add": "Pievienot",
+        "all": "Skatīt visu"
+      },
       "recordPart": {
         "download": "Lejupielādēt {{title}}",
         "person": "Persona"

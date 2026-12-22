@@ -189,6 +189,13 @@
       "relatedRecords": "İlgili kayıtlar",
       "relatedEmpty": "Henüz hiçbir eklenti bu kayda bağlı bir kayıt tutmuyor.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Kişi",
+      "backLinks": {
+        "title": "Buna ait",
+        "empty": "Burada henüz bir şey yok.",
+        "add": "Ekle",
+        "all": "Tümünü gör"
+      },
       "recordPart": {
         "download": "İndir {{title}}",
         "person": "Kişi"

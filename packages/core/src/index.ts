@@ -24,6 +24,7 @@ export { PluginManager } from '@core/plugin/plugin-manager';
 export { ThemeManager } from '@core/theme/theme-manager';
 export { ThemeScaffold } from '@core/theme/scaffold/theme-scaffold';
 export { ThemeRequirements } from '@core/theme/theme-requirements';
+export { SiteIdentitySettings } from '@core/settings/site-identity-settings';
 export { StorefrontContentSecurityPolicy } from '@core/theme/storefront-content-security-policy';
 export { ThemeDefaultPageContractOverrideLoader } from '@core/theme/theme-default-page-contract-override-loader';
 export { AppearanceManager } from '@core/appearance/appearance-manager';

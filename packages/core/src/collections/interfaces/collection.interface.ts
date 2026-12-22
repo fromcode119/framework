@@ -116,6 +116,8 @@ export interface ICollection {
   };
   admin?: {
     useAsTitle?: string;
+    /** The field holding the email of the person a record is. Set, its page shows what names that email. */
+    personField?: string;
     /**
      * The operator cannot add rows here. Set together with `disableEdit` it says this collection is
      * a record of what HAPPENED — an event log, a consent record, a visitor session — rather than

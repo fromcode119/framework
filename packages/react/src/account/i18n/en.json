@@ -62,6 +62,7 @@
       "firstName": "First name",
       "lastName": "Last name",
       "birthDate": "Birth date",
+      "birthDateInvalid": "Enter a real date, or leave all three empty.",
       "phone": "Phone",
       "save": "Save",
       "saving": "Saving…",
@@ -162,6 +163,7 @@
     "files": {
       "loading": "Loading…",
       "empty": "You have no files yet.",
+      "emptyHint": "Files from your purchases, and anything sent to you, will be here.",
       "partialFailure": "Some files could not be loaded. Try again shortly.",
       "remaining": "{{count}} left",
       "sentToYou": "Sent to you",

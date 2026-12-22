@@ -189,6 +189,13 @@
       "relatedRecords": "关联记录",
       "relatedEmpty": "目前还没有其他插件持有与此记录关联的记录。",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "人员",
+      "backLinks": {
+        "title": "属于此记录",
+        "empty": "这里还没有内容。",
+        "add": "添加",
+        "all": "查看全部"
+      },
       "recordPart": {
         "download": "下载 {{title}}",
         "person": "人员"

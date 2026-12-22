@@ -189,6 +189,13 @@
       "relatedRecords": "Taifid ghaolmhara",
       "relatedEmpty": "Níl taifead nasctha leis an gceann seo ag aon bhreiseán eile fós.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Duine",
+      "backLinks": {
+        "title": "A bhaineann leis seo",
+        "empty": "Níl aon rud anseo fós.",
+        "add": "Cuir leis",
+        "all": "Féach ar fad"
+      },
       "recordPart": {
         "download": "Íoslódáil {{title}}",
         "person": "Duine"

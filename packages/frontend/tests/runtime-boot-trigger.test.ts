@@ -68,4 +68,14 @@ describe('RuntimeBootTrigger', () => {
     expect(runtimeScripts()).toBe(1);
     window.history.replaceState(null, '', '/');
   });
+
+  it('boots at once when the server rendered nothing, and waits when it rendered the page', () => {
+    document.body.innerHTML = '<div id="fc-root"><main>Page</main></div>';
+    install();
+    expect(runtimeScripts()).toBe(0);
+
+    document.body.innerHTML = '<div id="fc-root"></div>';
+    install();
+    expect(runtimeScripts()).toBe(1);
+  });
 });

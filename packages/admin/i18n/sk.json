@@ -189,6 +189,13 @@
       "relatedRecords": "Súvisiace záznamy",
       "relatedEmpty": "Žiadny iný plugin zatiaľ nemá záznam prepojený s týmto.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Osoba",
+      "backLinks": {
+        "title": "Patrí k tomuto",
+        "empty": "Zatiaľ tu nič nie je.",
+        "add": "Pridať",
+        "all": "Zobraziť všetko"
+      },
       "recordPart": {
         "download": "Stiahnuť {{title}}",
         "person": "Osoba"

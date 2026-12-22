@@ -189,6 +189,13 @@
       "relatedRecords": "Povezani zapisi",
       "relatedEmpty": "Nijedan drugi dodatak još nema zapis povezan s ovim.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Osoba",
+      "backLinks": {
+        "title": "Pripada ovome",
+        "empty": "Ovdje još nema ničega.",
+        "add": "Dodaj",
+        "all": "Prikaži sve"
+      },
       "recordPart": {
         "download": "Preuzmi {{title}}",
         "person": "Osoba"

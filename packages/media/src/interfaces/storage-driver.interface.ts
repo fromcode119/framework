@@ -13,5 +13,7 @@ export interface IStorageDriver {
    */
   stream(filepath: string, range?: IStorageByteRange): Promise<Readable>;
   delete(filepath: string): Promise<void>;
+  /** A driver with a directory shared by every site: removes from it. See `SharedMediaFile` for who may. */
+  deleteShared?(filepath: string): Promise<void>;
   getUrl(filepath: string): string;
 }

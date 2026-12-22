@@ -189,6 +189,13 @@
       "relatedRecords": "Povezani zapisi",
       "relatedEmpty": "Noben drug vtičnik še nima zapisa, povezanega s tem.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Oseba",
+      "backLinks": {
+        "title": "Pripada temu",
+        "empty": "Tu še ni ničesar.",
+        "add": "Dodaj",
+        "all": "Prikaži vse"
+      },
       "recordPart": {
         "download": "Prenesi {{title}}",
         "person": "Oseba"

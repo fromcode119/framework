@@ -72,6 +72,7 @@ export class EntityRecordsResolutionService {
       groups: this.groupItems(items),
       actions,
       providers: usedProviders,
+      parts: [...new Set(providers.map((provider) => String(provider.part || '')).filter(Boolean))],
       errors,
     };
   }

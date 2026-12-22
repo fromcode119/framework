@@ -189,6 +189,13 @@
       "relatedRecords": "Seotud kirjed",
       "relatedEmpty": "Ühelgi teisel pluginal pole veel selle kirjega seotud kirjet.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Isik",
+      "backLinks": {
+        "title": "Selle juurde kuuluv",
+        "empty": "Siin pole veel midagi.",
+        "add": "Lisa",
+        "all": "Vaata kõiki"
+      },
       "recordPart": {
         "download": "Laadi alla {{title}}",
         "person": "Isik"

@@ -189,6 +189,13 @@
       "relatedRecords": "Relaterede poster",
       "relatedEmpty": "Intet andet plugin har endnu en post knyttet til denne.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "linkedPerson": "Person",
+      "backLinks": {
+        "title": "Hører til her",
+        "empty": "Intet her endnu.",
+        "add": "Tilføj",
+        "all": "Se alle"
+      },
       "recordPart": {
         "download": "Download {{title}}",
         "person": "Person"
