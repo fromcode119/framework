@@ -21,6 +21,12 @@ export class CSRFMiddleware extends BaseMiddleware {
     CookieConstants.ADMIN_EXPORT_AUTH_TOKEN,
   ];
 
+  /** `Sec-Fetch-Site` is set by the browser and closed to scripts; another site's form arrives as `cross-site`. */
+  private static isOwnFormPost(req: Request): boolean {
+    return req.method === 'POST' && req.get('sec-fetch-site') === 'same-origin' && req.get('sec-fetch-mode') === 'navigate'
+      && String(req.headers['content-type'] || '').startsWith('application/x-www-form-urlencoded');
+  }
+
   private carriesSessionCookie(req: Request): boolean {
     return CSRFMiddleware.SESSION_COOKIES.some((name) => this.cookies.hasCookie(req, name));
   }
@@ -104,6 +110,12 @@ export class CSRFMiddleware extends BaseMiddleware {
     // updater's report). The secret is a header no browser attaches by itself, so there is no cookie-borne
     // authority for a cross-site post to ride on — the same reason as the MCP surface above.
     if (InternalRouteUtils.isAuthorizedInternal(req)) {
+        return next();
+    }
+
+    // 4d. A plain form on one of the site's own pages (opened from an email, no script to add a header):
+    // the browser itself states that the post comes from the same origin, and no page can state it falsely.
+    if (CSRFMiddleware.isOwnFormPost(req)) {
         return next();
     }
 

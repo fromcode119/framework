@@ -60,7 +60,7 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
       if (await this.passwordResetLimitReached(email, NetworkAddressUtils.resolveClientIp(req) || '')) {
         return res.json({ success: true, message: genericMessage });
       }
-      const user = await AccountDirectory.findByEmail(this.db, email);
+      const user = await AccountDirectory.findByEmail(this.db, email) ?? await this.soldWorkspaceTeamAccount(req, email);
       if (!user) return res.json({ success: true, message: genericMessage });
       if ((await this.getUserAccountStatus(user.id)) !== AccountStatus.ACTIVE) return res.json({ success: true, message: genericMessage });
 
@@ -150,7 +150,10 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
       });
     }
 
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: tokenResult.userId });
+    // Someone on the team of a workspace this site sold sets their password here, though the site does not list them.
+    const local = await this.db.findOne(SystemConstants.TABLE.USERS, { id: tokenResult.userId });
+    const member = local ? null : await this.soldWorkspaceTeamAccount(req, tokenResult.email);
+    const user = local ?? (Number(member?.id) === tokenResult.userId ? member : null);
     if (!user) {
       return res.status(404).json({ error: 'User not found' });
     }
@@ -165,7 +168,8 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
     }
 
     const hashed = await this.auth.hashPassword(newPassword);
-    await this.db.update(SystemConstants.TABLE.USERS, { id: tokenResult.userId }, { password: hashed, updatedAt: new Date() });
+    const save = () => this.db.update(SystemConstants.TABLE.USERS, { id: tokenResult.userId }, { password: hashed, updatedAt: new Date() });
+    await (local ? save() : this.db.withPlatformAdmin(save));
     await this.pushPasswordHistory(tokenResult.userId, hashed);
     await this.upsertMeta(this.getPasswordChangedAtKey(tokenResult.userId), new Date().toISOString());
     await this.setForcePasswordReset(tokenResult.userId, false);

@@ -82,6 +82,30 @@ describe('a login lock and the password reset that follows it', () => {
     expect(controller.isLoginLocked(await controller.readLoginThrottleState(key))).toBe(false);
   });
 
+  /** A site sells workspaces; a workspace's team signs in on it, so its set-password link opens there. */
+  it.each([['resets the password of someone on a sold workspace\'s team', 5, 200], ['refuses a team account the link was not made for', 6, 404]])('%s', async (_label, teamId, status) => {
+    const { controller } = controllerOf(AuthControllerSso);
+    const withPlatformAdmin = vi.fn((work: () => unknown) => work());
+    controller.db.findOne = vi.fn(async () => null);
+    controller.db.withPlatformAdmin = withPlatformAdmin;
+    Object.assign(controller, {
+      soldWorkspaceTeamAccount: vi.fn(async () => ({ id: teamId, email: EMAIL, password: 'stored-hash' })),
+      consumePasswordResetToken: vi.fn(async () => ({ ok: true, userId: 5, email: EMAIL })),
+      validatePasswordAgainstPolicy: vi.fn(async () => null),
+      pushPasswordHistory: vi.fn(async () => {}),
+      setForcePasswordReset: vi.fn(async () => {}),
+      revokeAllSessionsForUser: vi.fn(async () => {}),
+      sendSecurityNotification: vi.fn(async () => {}),
+    });
+    const res = response();
+
+    await controller.resetPassword(request({ token: 'link', newPassword: 'New-password-1' }), res);
+
+    if (status === 404) expect(res.status).toHaveBeenCalledWith(404);
+    else expect(res.status).not.toHaveBeenCalled();
+    expect(withPlatformAdmin).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
+  });
+
   it('confirms the email of a person whose confirmation email never arrived, so the new password signs them in', async () => {
     const { controller, meta } = controllerOf(AuthControllerSso);
     meta.set('user:5:email_verified', 'false');
