@@ -2433,6 +2433,7 @@
       "sourceEnv": "ustawiony w środowisku serwera",
       "sourceDefault": "wbudowane ustawienie domyślne, nic nie zostało zapisane",
       "routeNone": "Ta witryna nie wysyła e-maili: nie ma własnego dostawcy poczty, a zapasowa poczta platformy jest wyłączona.",
+      "routeSeller": "E-maile z tej witryny są wysyłane przez witrynę, która ją sprzedała.",
       "routePlatformUnavailable": "Ta witryna nie wysyła e-maili: korzysta z zapasowej poczty platformy, ale platforma nie ma serwera pocztowego.",
       "routePlatform": "E-maile tej witryny wychodzą przez serwer pocztowy platformy, ponieważ nie ma ona własnego dostawcy poczty.",
       "edit": "Edytuj",

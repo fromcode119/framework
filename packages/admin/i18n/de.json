@@ -2433,6 +2433,7 @@
       "sourceEnv": "in der Serverumgebung festgelegt",
       "sourceDefault": "integrierter Standard, nichts gespeichert",
       "routeNone": "Diese Website sendet keine E-Mails: Sie hat keinen eigenen Mail-Anbieter, und Plattform-Mail als Fallback ist aus.",
+      "routeSeller": "E-Mails dieser Website werden über die Website versendet, die sie verkauft hat.",
       "routePlatformUnavailable": "Diese Website sendet keine E-Mails: Sie nutzt Plattform-Mail als Fallback, aber die Plattform hat keinen Mailserver.",
       "routePlatform": "Die E-Mails dieser Website laufen über den Mailserver der Plattform, weil sie keinen eigenen Mail-Anbieter hat.",
       "edit": "Bearbeiten",

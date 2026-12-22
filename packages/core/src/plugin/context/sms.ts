@@ -51,6 +51,15 @@ export class SmsContextProxy {
         return { withdrawn: await new ChannelConsentStore(manager.db).revokeAddress(ConsentChannel.SMS, number) };
       },
 
+      send: async (message) => {
+        const to = PhoneNumber.normalize(message?.to);
+        const body = String(message?.body ?? '').trim().slice(0, PersonNotifier.MAX_TEXT_LENGTH);
+        const sender = to && body ? await new PersonNotifier(manager).sender() : null;
+        if (!sender?.configured) return { sent: false };
+        await sender.send({ to, body });
+        return { sent: true };
+      },
+
       status: async () => ({ configured: (await new PersonNotifier(manager).sender()).configured }),
 
       activeSettings: async () => {

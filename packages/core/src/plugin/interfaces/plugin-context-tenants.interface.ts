@@ -62,4 +62,13 @@ export interface IPluginContextTenants {
 
   /** On a selling site: the accounts it sold a workspace to, so a plan change can reach all of them. */
   soldWorkspaceOwners(): Promise<string[]>;
+
+  /**
+   * In a workspace somebody sold: puts a request to the site that sold it and returns that site's answer. The
+   * selling site's plugins answer it on the hook `tenants:sold-workspace:<topic>`, run in that site's own scope
+   * with `{ workspaceId, buyerUserId, payload, answer }`: a handler returns the same object with `answer` set.
+   * Null when nobody sold this workspace or nothing on the selling site answered. The caller decides who in the
+   * workspace may ask; the workspace and its buyer are read from the sale, never taken from the caller.
+   */
+  askSeller(topic: string, payload?: Record<string, unknown>): Promise<unknown>;
 }

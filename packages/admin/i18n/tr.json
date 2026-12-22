@@ -2433,6 +2433,7 @@
       "sourceEnv": "sunucu ortamında ayarlandı",
       "sourceDefault": "yerleşik varsayılan, hiçbir şey kaydedilmedi",
       "routeNone": "Bu site e-posta göndermiyor: kendi posta sağlayıcısı yok ve platform posta yedeği kapalı.",
+      "routeSeller": "Bu sitenin e-postaları, onu satan site üzerinden gönderilir.",
       "routePlatformUnavailable": "Bu site e-posta göndermiyor: platform posta yedeğini kullanıyor, ancak platformun posta sunucusu yok.",
       "routePlatform": "Bu sitenin e-postaları platformun posta sunucusu üzerinden gider, çünkü kendi posta sağlayıcısı yok.",
       "edit": "Düzenle",

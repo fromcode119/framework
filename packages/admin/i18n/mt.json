@@ -2433,6 +2433,7 @@
       "sourceEnv": "issettjat fl-ambjent tas-server",
       "sourceDefault": "id-default inkorporat, xejn ma ġie ssejvjat",
       "routeNone": "Dan is-sit ma jibgħat ebda email: m'għandux fornitur tal-posta tiegħu, u l-posta ta' riżerva tal-pjattaforma hija mitfija.",
+      "routeSeller": "L-email ta' dan is-sit tintbagħat permezz tas-sit li biegħu.",
       "routePlatformUnavailable": "Dan is-sit ma jibgħat ebda email: juża l-posta ta' riżerva tal-pjattaforma, iżda l-pjattaforma m'għandhiex server tal-posta.",
       "routePlatform": "L-emails ta' dan is-sit jgħaddu mis-server tal-posta tal-pjattaforma, għax m'għandux fornitur tal-posta tiegħu.",
       "edit": "Editja",

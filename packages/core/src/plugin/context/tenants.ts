@@ -4,6 +4,7 @@ import { SiteBaseUrl } from '@core/tenant/site-base-url';
 import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
+import { SoldWorkspaceRequest } from '@core/tenant/sold-workspace-request';
 import { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
@@ -108,6 +109,9 @@ export class TenantsContextProxy {
         const tenantId = RequestContextUtils.getTenantId();
         return tenantId ? new WorkspacePlanGrants(manager.db).owners(tenantId) : [];
       },
+      /** Called in a SOLD workspace: a request to the site that sold it, answered by that site's plugins. */
+      askSeller: async (topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
+        new SoldWorkspaceRequest(manager.db, manager.hooks).ask(topic, payload),
     };
   }
 }

@@ -2433,6 +2433,7 @@
       "sourceEnv": "a szerverkörnyezetben beállítva",
       "sourceDefault": "a beépített alapértelmezés, semmi nincs mentve",
       "routeNone": "Ez a webhely nem küld e-mailt: nincs saját levelezési szolgáltatója, és a tartalék platformlevelezés ki van kapcsolva.",
+      "routeSeller": "A webhely e-mailjeit az a webhely küldi, amelyik eladta.",
       "routePlatformUnavailable": "Ez a webhely nem küld e-mailt: a tartalék platformlevelezést használja, de a platformnak nincs levelezőszervere.",
       "routePlatform": "Ennek a webhelynek az e-mailjei a platform levelezőszerverén mennek ki, mert nincs saját levelezési szolgáltatója.",
       "edit": "Szerkesztés",

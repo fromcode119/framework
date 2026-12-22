@@ -2433,6 +2433,7 @@
       "sourceEnv": "diatur di environment server",
       "sourceDefault": "bawaan sistem, belum ada yang disimpan",
       "routeNone": "Situs ini tidak mengirim email: tidak punya penyedia email sendiri, dan cadangan email platform nonaktif.",
+      "routeSeller": "Email situs ini dikirim melalui situs yang menjualnya.",
       "routePlatformUnavailable": "Situs ini tidak mengirim email: memakai cadangan email platform, tetapi platform tidak punya server email.",
       "routePlatform": "Email situs ini dikirim lewat server email platform, karena situs ini tidak punya penyedia email sendiri.",
       "edit": "Edit",

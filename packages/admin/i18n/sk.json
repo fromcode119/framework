@@ -2433,6 +2433,7 @@
       "sourceEnv": "nastavené v prostredí servera",
       "sourceDefault": "vstavané predvolené nastavenie, nič nebolo uložené",
       "routeNone": "Tento web neodosiela žiadne e-maily: nemá vlastného poskytovateľa pošty a záložná pošta platformy je vypnutá.",
+      "routeSeller": "E-maily z tohto webu odosiela web, ktorý ho predal.",
       "routePlatformUnavailable": "Tento web neodosiela žiadne e-maily: používa záložnú poštu platformy, ale platforma nemá poštový server.",
       "routePlatform": "E-maily tohto webu idú cez poštový server platformy, pretože web nemá vlastného poskytovateľa pošty.",
       "edit": "Upraviť",

@@ -2433,6 +2433,7 @@
       "sourceEnv": "definido no ambiente do servidor",
       "sourceDefault": "o padrão integrado, nada foi salvo",
       "routeNone": "Este site não envia e-mails: não tem fornecedor de e-mail próprio e o e-mail de reserva da plataforma está desativado.",
+      "routeSeller": "Os e-mails deste site saem pelo site que o vendeu.",
       "routePlatformUnavailable": "Este site não envia e-mails: usa o e-mail de reserva da plataforma, mas a plataforma não tem servidor de e-mail.",
       "routePlatform": "Os e-mails deste site saem pelo servidor de e-mail da plataforma, porque ele não tem fornecedor de e-mail próprio.",
       "edit": "Editar",

@@ -2433,6 +2433,7 @@
       "sourceEnv": "nustatyta serverio aplinkoje",
       "sourceDefault": "integruota numatytoji reikšmė, nieko neišsaugota",
       "routeNone": "Ši svetainė nesiunčia el. laiškų: ji neturi savo pašto paslaugų teikėjo, o atsarginis platformos paštas išjungtas.",
+      "routeSeller": "Šios svetainės el. laiškus siunčia ją pardavusi svetainė.",
       "routePlatformUnavailable": "Ši svetainė nesiunčia el. laiškų: ji naudoja atsarginį platformos paštą, bet platforma neturi pašto serverio.",
       "routePlatform": "Šios svetainės el. laiškai siunčiami per platformos pašto serverį, nes ji neturi savo pašto paslaugų teikėjo.",
       "edit": "Redaguoti",

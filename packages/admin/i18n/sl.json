@@ -2433,6 +2433,7 @@
       "sourceEnv": "nastavljeno v okolju strežnika",
       "sourceDefault": "vgrajena privzeta vrednost, nič ni bilo shranjeno",
       "routeNone": "To spletno mesto ne pošilja e-pošte: nima lastnega ponudnika pošte, nadomestna pošta platforme pa je izklopljena.",
+      "routeSeller": "E-pošto s tega spletnega mesta pošilja spletno mesto, ki ga je prodalo.",
       "routePlatformUnavailable": "To spletno mesto ne pošilja e-pošte: uporablja nadomestno pošto platforme, vendar platforma nima poštnega strežnika.",
       "routePlatform": "E-pošta tega spletnega mesta gre prek poštnega strežnika platforme, ker nima lastnega ponudnika pošte.",
       "edit": "Uredi",

@@ -2433,6 +2433,7 @@
       "sourceEnv": "määritetty palvelimen ympäristössä",
       "sourceDefault": "sisäänrakennettu oletus, mitään ei ole tallennettu",
       "routeNone": "Tämä sivusto ei lähetä sähköposteja: sillä ei ole omaa postipalvelua, ja alustan varapostipalvelu on pois päältä.",
+      "routeSeller": "Tämän sivuston sähköpostit lähtevät sen myyneen sivuston kautta.",
       "routePlatformUnavailable": "Tämä sivusto ei lähetä sähköposteja: se käyttää alustan varapostipalvelua, mutta alustalla ei ole postipalvelinta.",
       "routePlatform": "Tämän sivuston sähköpostit kulkevat alustan postipalvelimen kautta, koska sillä ei ole omaa postipalvelua.",
       "edit": "Muokkaa",

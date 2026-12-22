@@ -2433,6 +2433,7 @@
       "sourceEnv": "itinakda sa environment ng server",
       "sourceDefault": "ang built-in na default, wala pang na-save",
       "routeNone": "Walang naipapadalang email mula sa site na ito: wala itong sariling mail provider, at naka-off ang fallback na mail ng platform.",
+      "routeSeller": "Ipinapadala ang mga email ng site na ito sa pamamagitan ng site na nagbenta nito.",
       "routePlatformUnavailable": "Walang naipapadalang email mula sa site na ito: ginagamit nito ang fallback na mail ng platform, pero walang mail server ang platform.",
       "routePlatform": "Dumadaan sa mail server ng platform ang email ng site na ito, dahil wala itong sariling mail provider.",
       "edit": "I-edit",

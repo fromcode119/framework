@@ -2433,6 +2433,7 @@
       "sourceEnv": "angivet i servermiljøet",
       "sourceDefault": "den indbyggede standard, intet er gemt",
       "routeNone": "Dette site sender ingen e-mails: det har ingen egen mailudbyder, og platformmail som reserve er slået fra.",
+      "routeSeller": "E-mails fra dette site sendes via det site, der solgte det.",
       "routePlatformUnavailable": "Dette site sender ingen e-mails: det bruger platformmail som reserve, men platformen har ingen mailserver.",
       "routePlatform": "Dette sites e-mails går gennem platformens mailserver, fordi det ikke har sin egen mailudbyder.",
       "edit": "Rediger",

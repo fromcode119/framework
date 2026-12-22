@@ -2433,6 +2433,7 @@
       "sourceEnv": "definido en el entorno del servidor",
       "sourceDefault": "el valor predeterminado integrado; no se ha guardado nada",
       "routeNone": "Este sitio no envía correos: no tiene proveedor de correo propio y el correo de respaldo de la plataforma está desactivado.",
+      "routeSeller": "Los correos de este sitio salen a través del sitio que lo vendió.",
       "routePlatformUnavailable": "Este sitio no envía correos: usa el correo de respaldo de la plataforma, pero la plataforma no tiene servidor de correo.",
       "routePlatform": "El correo de este sitio sale por el servidor de correo de la plataforma, porque no tiene proveedor de correo propio.",
       "edit": "Editar",
