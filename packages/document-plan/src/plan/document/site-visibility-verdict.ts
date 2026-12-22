@@ -36,6 +36,16 @@ export class SiteVisibilityVerdict {
     }
   }
 
+  /** What the closed site tells its visitors, as its operator wrote it; '' when nothing was written. */
+  static async holdingMessage(): Promise<string> {
+    try {
+      const config = await FrontendConfigCache.read();
+      return String((config as { site?: { holdingMessage?: unknown } } | null)?.site?.holdingMessage ?? '').trim();
+    } catch {
+      return '';
+    }
+  }
+
   /**
    * Whether this render is somebody previewing a site that is NOT published.
    *

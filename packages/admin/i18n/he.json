@@ -4369,7 +4369,11 @@
     "exportAndChangeId": "ייצוא ושינוי מזהה",
     "idChanged": "המזהה שונה",
     "idChangedMessage": "{{from}} הוא עכשיו {{to}}. ייצוא: {{archive}}.",
-    "idNotChanged": "המזהה לא שונה"
+    "idNotChanged": "המזהה לא שונה",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "holdingMessage": "What visitors see until then",
+    "holdingMessageHint": "Shown on the site’s address while it is not open, for example what you are working on now."
   },
   "themes": {
     "installed": "מותקנות",

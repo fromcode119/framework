@@ -14,6 +14,7 @@ import { GatewayReloadClient } from '@api/services/tenants/gateway-reload-client
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { TenantSiteRelease } from '@api/services/tenants/tenant-site-release';
 import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 
 /**
@@ -212,7 +213,7 @@ export class TenantAdminService extends TenantIdAdmin {
     const current = await this.requireTenant(id);
     if (patch.appearance !== undefined && current.isWorkspace) this.assertAppearanceInstalled(CoercionUtils.toKey(patch.appearance));
 
-    const { theme, plugins, signupWorkspace, ...row } = patch;
+    const { theme, plugins, signupWorkspace, holdingMessage, ...row } = patch;
     // Sign-up creating workspaces is a SITE's option (a workspace has no storefront to sign up on).
     // Parsed before anything is written, so a refused value changes nothing.
     const signup = signupWorkspace === undefined ? undefined : TenantSignupWorkspace.parse(signupWorkspace, this.presets());
@@ -248,6 +249,7 @@ export class TenantAdminService extends TenantIdAdmin {
     if (theme !== undefined) await this.applyTheme(tenant.id, CoercionUtils.toString(theme));
     if (siteAppearance !== undefined) await this.applySiteAppearance(tenant.id, siteAppearance);
     if (signup) await signup.write(this.db, tenant.id);
+    await new TenantSiteRelease(this.db, this.manager).apply(current, tenant, holdingMessage);
 
     await this.record('tenant.update', tenant.slug, actor, { id: tenant.id, patch });
     await this.gateway.notify();

@@ -161,7 +161,7 @@ export class ServerRoutesSetup {
           new SitePreviewService(
             TenantResolverService.shared((this.manager as any).db),
             new SitePreviewGrantService((this.manager as any).db),
-            new TenantMembershipService((this.manager as any).db),
+            new TenantMembershipService((this.manager as any).db), (this.manager as any).db,
           ),
           new SitePreviewGrantService((this.manager as any).db),
         ),

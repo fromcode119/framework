@@ -31,6 +31,10 @@ export class SiteFormValues {
     readonly signupDomain: string = '',
     /** Host -> the extension slug an api host answers at its root. Absent means the api itself. */
     readonly hostPlugins: Record<string, string> = {},
+    /** Site only: a sold site is built first and its buyer sees it once it is opened. */
+    readonly signupHeld: boolean = false,
+    /** What the site tells its visitors while it is not open. */
+    readonly holdingMessage: string = '',
   ) {}
 
   static empty(): SiteFormValues {
@@ -43,7 +47,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage);
   }
 
   get isWorkspace(): boolean {
@@ -71,6 +75,8 @@ export class SiteFormValues {
       patch.signupPreset ?? this.signupPreset,
       patch.signupDomain ?? this.signupDomain,
       patch.hostPlugins ?? this.hostPlugins,
+      patch.signupHeld ?? this.signupHeld,
+      patch.holdingMessage ?? this.holdingMessage,
     );
   }
 
@@ -141,7 +147,8 @@ export class SiteFormValues {
         theme: this.theme,
         consolePath: this.consolePath.trim(),
         // Both cleared turns it off; the server refuses one without the other.
-        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim() },
+        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld },
+        holdingMessage: this.holdingMessage,
       }),
     };
   }

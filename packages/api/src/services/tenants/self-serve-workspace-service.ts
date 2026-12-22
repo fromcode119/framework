@@ -59,7 +59,7 @@ export class SelfServeWorkspaceService {
     );
     // Who sold it and to whom: what lets the selling site set this tenant's plan later and its console open it. The owner is the
     // account the membership went to — the person's console account when the address has one.
-    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId).write(this.db, created.tenant.id);
+    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId, offer.held && preset.kind.isSite).write(this.db, created.tenant.id);
     return { slug, host: opensAt };
   }
 

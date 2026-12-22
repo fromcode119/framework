@@ -94,7 +94,7 @@ export class SiteVisibilityProxyGuard {
         return SiteVisibilityProxyGuard.OPEN;
       }
       const payload = await response.json() as {
-        site?: { id?: unknown; isReadable?: unknown; preview?: unknown; circleSignIn?: { recognition?: unknown } | null } | null;
+        site?: { id?: unknown; isReadable?: unknown; preview?: unknown; circleSignIn?: { recognition?: unknown } | null; holdingMessage?: unknown } | null;
         contentSecurityPolicy?: unknown;
       };
       const contentSecurityPolicy = CoercionUtils.toString(payload?.contentSecurityPolicy) || null;
@@ -104,7 +104,8 @@ export class SiteVisibilityProxyGuard {
       const circle = recognition ? { siteId: CoercionUtils.toString(payload.site.id), recognition } : null;
       // Open to everyone, OR open to this caller. `preview` is the api's own answer about the cookie
       // that was just forwarded; this never reads the cookie's contents or decides anything from it.
-      return { readable: payload.site.isReadable === true || payload.site.preview === true, contentSecurityPolicy, circle };
+      const holdingMessage = CoercionUtils.toString(payload.site.holdingMessage).trim();
+      return { readable: payload.site.isReadable === true || payload.site.preview === true, contentSecurityPolicy, circle, ...(holdingMessage ? { holdingMessage } : {}) };
     } catch {
       return SiteVisibilityProxyGuard.OPEN;
     }
@@ -120,26 +121,5 @@ export class SiteVisibilityProxyGuard {
   private static async fingerprint(value: string): Promise<string> {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
     return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
-  }
-
-  /** What an unpublished site says. 503, because the site exists and will be there later. */
-  static holdingResponse(): Response {
-    const body = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-      + '<meta name="viewport" content="width=device-width, initial-scale=1">'
-      + '<meta name="robots" content="noindex, nofollow">'
-      + '<title>Not published yet</title></head>'
-      + '<body style="margin:0;display:grid;place-items:center;min-height:100vh;'
-      + 'font:16px/1.5 system-ui,sans-serif;color:#334155;background:#f8fafc">'
-      + '<main><p>This site is not published yet.</p></main></body></html>';
-
-    return new Response(body, {
-      status: 503,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'Retry-After': '3600',
-        'X-Robots-Tag': 'noindex, nofollow',
-      },
-    });
   }
 }

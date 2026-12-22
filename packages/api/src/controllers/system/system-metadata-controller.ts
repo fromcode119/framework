@@ -178,6 +178,8 @@ export class SystemMetadataController {
           isProduction: site.environment.isProduction,
           isIndexable: site.isIndexable,
           isReadable: site.isReadable,
+          // Only a closed site has something to say instead of its pages, and only its answer is never cached.
+          holdingMessage: site.isReadable ? '' : String((await (this.runtime.db as any).findOne(SystemConstants.TABLE.META, { key: SystemConstants.META_KEY.HOLDING_MESSAGE }))?.value ?? ''),
           // Whether THIS caller may read a site that is not published. The storefront cannot work
           // this out — it holds an opaque cookie and knows nothing about sites — so the payload it
           // already fetches per render is where the answer belongs. It decides whether to render the

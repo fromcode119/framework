@@ -102,6 +102,14 @@ export class SiteAccessCard extends AdminComponent {
     this.onChange(this.values.with({ signupPreset }));
   }
 
+  @bound private onSignupHeld(signupHeld: boolean): void {
+    this.onChange(this.values.with({ signupHeld }));
+  }
+
+  private get sellsSites(): boolean {
+    return this.inventory?.presets.find((entry) => entry.id === this.values.signupPreset)?.kind === 'site';
+  }
+
   @bound private onSignupDomain(e: ChangeEvent<HTMLInputElement>): void {
     this.onChange(this.values.with({ signupDomain: e.target.value }));
   }
@@ -187,6 +195,7 @@ export class SiteAccessCard extends AdminComponent {
               <Input value={this.values.signupDomain} onChange={this.onSignupDomain} placeholder={AdminI18n.t('sites.signupWorkspaceDomain')} />
             </div>
             {this.signupEffect ? <p className="fc-sites__text">{this.signupEffect}</p> : null}
+            {this.sellsSites ? <Switch checked={this.values.signupHeld} onChange={this.onSignupHeld} label={AdminI18n.t('sites.signupHeld')} description={AdminI18n.t('sites.signupHeldHint')} /> : null}
           </Card>
         )}
 

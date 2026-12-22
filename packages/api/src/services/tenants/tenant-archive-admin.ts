@@ -7,6 +7,7 @@ import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
 import { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { TenantSiteRelease } from '@api/services/tenants/tenant-site-release';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
 import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
@@ -215,7 +216,7 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     // A workspace serves a console, not a storefront, so counting pages for one would be noise.
     const pageCount = tenant.isWorkspace ? 0 : await this.pagesService.countPagesFor(tenant.id);
     const signup = tenant.isWorkspace ? TenantSignupWorkspace.none() : await TenantSignupWorkspace.read(this.db, tenant.id);
-    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant));
+    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant), await TenantSiteRelease.holdingMessage(this.db, tenant.id));
   }
 
   /**
@@ -288,7 +289,6 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     if (!tenant) throw new Error(`Tenant "${id}" was not found.`);
     return tenant;
   }
-
 
   protected static slugs(value: unknown): string[] {
     return Array.isArray(value) ? [...new Set(value.map((entry) => CoercionUtils.toString(entry)).filter(Boolean))] : [];

@@ -4613,7 +4613,7 @@
     "suspendedTheSiteAnswers503": "Спрян — сайтът отговаря с 503",
     "settingsGeneralIndexPlatformHosts": "Настройки → Общи → Индексиране на хостовете на платформата",
     "visibleTo": "Видим за",
-    "nobodyYetOnlyThisSite": "Още никого — само администраторите на сайта",
+    "nobodyYetOnlyThisSite": "Още никой: посетителите виждат страница за изчакване",
     "anyoneWithTheAddressNot": "Всеки с адреса — без индексиране",
     "everyoneIndexed": "Всички — с индексиране",
     "environment": "Среда",
@@ -4849,7 +4849,11 @@
     "exportAndChangeId": "Износ и смяна на ID",
     "idChanged": "ID е сменен",
     "idChangedMessage": "{{from}} вече е {{to}}. Износ: {{archive}}.",
-    "idNotChanged": "ID не е сменен"
+    "idNotChanged": "ID не е сменен",
+    "signupHeld": "Първо го изграждаме",
+    "signupHeldHint": "Купувачът вижда сайта, чак когато го отворите („Видим за“ → всеки). Тогава получава имейл.",
+    "holdingMessage": "Какво се вижда дотогава",
+    "holdingMessageHint": "Показва се на адреса на сайта, докато не е отворен, например какво правите в момента."
   },
   "themes": {
     "installed": "Инсталирани",

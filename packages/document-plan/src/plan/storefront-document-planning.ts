@@ -19,6 +19,7 @@ import { DocumentPlanAnswer } from './document-plan-answer';
 import { DocumentResponseHeaders } from './document-response-headers';
 import { ForwardedVisitor } from './forwarded-visitor';
 import { HoldingPage } from './holding-page';
+import { SiteVisibilityVerdict } from './document/site-visibility-verdict';
 import { StorefrontDocumentRequest } from './storefront-document-request';
 import { StorefrontDocumentRouting } from './storefront-document-routing';
 import { StorefrontOwnFiles } from './storefront-own-files';
@@ -208,7 +209,7 @@ export class StorefrontDocumentPlanning {
 
   /** The holding page as the document route answers it: never from a cache, with the site's headers and the proxy's policy. */
   private static async holding(visitor: ForwardedVisitor, policy: string | null): Promise<IVisitorAnswer> {
-    const page = DocumentResponseHeaders.apply(HoldingPage.response(), await StorefrontDocumentPlanning.headers(visitor, policy));
+    const page = DocumentResponseHeaders.apply(HoldingPage.response(await SiteVisibilityVerdict.holdingMessage()), await StorefrontDocumentPlanning.headers(visitor, policy));
     return VisitorAnswer.of(page, false, { [StorefrontDocumentPlanning.CACHE_STATUS_HEADER]: 'bypass' });
   }
 

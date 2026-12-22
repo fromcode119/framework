@@ -35,7 +35,7 @@ const acme = TenantRecord.from({
 });
 
 const service = (options: { site?: TenantRecord | null; platformAdmin?: boolean; roles?: string[] | null }, db = new FakeDb()) =>
-  new SitePreviewService(tenants(options.site === undefined ? acme : options.site), new SitePreviewGrantService(db), memberships(options));
+  new SitePreviewService(tenants(options.site === undefined ? acme : options.site), new SitePreviewGrantService(db), memberships(options), db);
 
 describe('SitePreviewService', () => {
   it('gives a platform admin a link on the site\'s own host, to the exchange route', async () => {
@@ -46,6 +46,14 @@ describe('SitePreviewService', () => {
 
   it('gives an administrator OF THIS SITE a link', async () => {
     expect(await service({ roles: ['admin'] }).issueLink('acme', '7', 'https')).toContain('acme.example.com');
+  });
+
+  it('refuses the buyer of a site that is still being built for them, and nobody else', async () => {
+    const db = new FakeDb();
+    db.rows.push({ key: 'workspace_sale', value: JSON.stringify({ sellerSiteId: 'shop', ownerUserId: '7', buyerUserId: '7', held: true }) });
+    expect(await service({ roles: ['admin'] }, db).issueLink('acme', '7', 'https')).toBe('');
+    expect(await service({ roles: ['admin'] }, db).issueLink('acme', '8', 'https')).toContain('acme.example.com');
+    expect(await service({ platformAdmin: true }, db).issueLink('acme', '7', 'https')).toContain('acme.example.com');
   });
 
   it('refuses somebody who merely holds the admin role somewhere else', async () => {

@@ -14,8 +14,9 @@ import { TenantKindPreset } from '@fromcode119/core';
 export class TenantSignupWorkspace {
   static readonly PRESET_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET;
   static readonly DOMAIN_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN;
+  static readonly HELD_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_HELD;
 
-  constructor(readonly preset: string, readonly domain: string) {}
+  constructor(readonly preset: string, readonly domain: string, readonly held: boolean = false) {}
 
   static none(): TenantSignupWorkspace {
     return new TenantSignupWorkspace('', '');
@@ -48,7 +49,9 @@ export class TenantSignupWorkspace {
     if (!chosen) throw new Error(`Unknown workspace preset "${preset}".`);
     // A sold site is reached on a public address of its own, which the domain gives it; without one it would have no host at all.
     if (chosen.kind.isSite && !domainRaw) throw new Error(`The "${preset}" preset sells each customer a site, so it needs a domain for their addresses.`);
-    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '');
+    // Only a sold SITE has something to look at before it is ready.
+    const held = chosen.kind.isSite && CoercionUtils.toBoolean(input.held);
+    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '', held);
   }
 
   /**
@@ -68,16 +71,18 @@ export class TenantSignupWorkspace {
     const rows = await db.withTenant(tenantId, () => Promise.all([
       db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.PRESET_KEY }).catch(() => null),
       db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.DOMAIN_KEY }).catch(() => null),
+      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.HELD_KEY }).catch(() => null),
     ]));
     return new TenantSignupWorkspace(
       CoercionUtils.toString((rows[0] as any)?.value).trim(),
       CoercionUtils.toString((rows[1] as any)?.value).trim(),
+      CoercionUtils.toString((rows[2] as any)?.value).trim() === 'true',
     );
   }
 
   async write(db: IDatabaseManager, tenantId: string): Promise<void> {
     await db.withTenant(tenantId, async () => {
-      for (const [key, value] of [[TenantSignupWorkspace.PRESET_KEY, this.preset], [TenantSignupWorkspace.DOMAIN_KEY, this.domain]]) {
+      for (const [key, value] of [[TenantSignupWorkspace.PRESET_KEY, this.preset], [TenantSignupWorkspace.DOMAIN_KEY, this.domain], [TenantSignupWorkspace.HELD_KEY, String(this.held)]]) {
         const existing = await db.findOne(SystemConstants.TABLE.META, { key });
         if (existing) await db.update(SystemConstants.TABLE.META, { key }, { value, updated_at: new Date() });
         else await db.insert(SystemConstants.TABLE.META, { key, value, updated_at: new Date() });
@@ -85,7 +90,7 @@ export class TenantSignupWorkspace {
     });
   }
 
-  toJSON(): Record<string, string> {
-    return { preset: this.preset, domain: this.domain };
+  toJSON(): { preset: string; domain: string; held: boolean } {
+    return { preset: this.preset, domain: this.domain, held: this.held };
   }
 }

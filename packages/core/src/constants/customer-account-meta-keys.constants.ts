@@ -19,5 +19,9 @@ export class CustomerAccountMetaKeys {
     SIGNUP_WORKSPACE_PRESET: 'signup_workspace_preset',
     /** The domain those workspaces are addressed under: `<workspace>.<this domain>`. */
     SIGNUP_WORKSPACE_DOMAIN: 'signup_workspace_domain',
+    /** A sold site is built by its seller first: the buyer sees it only once it is opened. */
+    SIGNUP_WORKSPACE_HELD: 'signup_workspace_held',
+    /** What a closed site's visitors are told, such as what is being worked on. Blank = the framework's own line. */
+    HOLDING_MESSAGE: 'holding_message',
   } as const;
 }

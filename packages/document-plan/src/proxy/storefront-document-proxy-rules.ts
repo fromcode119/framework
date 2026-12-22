@@ -4,6 +4,7 @@ import { IProxyRequest } from '../interfaces/proxy-request.interface';
 import { CircleSignInRedirect } from './circle-sign-in-redirect';
 import { ProxyDecision } from './proxy-decision';
 import { SiteVisibilityProxyGuard } from './site-visibility-proxy-guard';
+import { HoldingPage } from '../plan/holding-page';
 
 /**
  * Routes content requests to the islands document. Theme-agnostic by construction: the path says
@@ -61,7 +62,7 @@ export class StorefrontDocumentProxyRules {
     // guard forwards it and lets the api decide. Read by name — nothing here interprets its value.
     const preview = request.cookie(CookieConstants.SITE_PREVIEW) || '';
     const verdict = await SiteVisibilityProxyGuard.verdict(host, api, preview);
-    if (!verdict.readable) return ProxyDecision.respond(SiteVisibilityProxyGuard.holdingResponse());
+    if (!verdict.readable) return ProxyDecision.respond(HoldingPage.response(verdict.holdingMessage));
     // A site sharing its circle's sign-in may first ask who this is (see CircleSignInRedirect).
     const circle = await CircleSignInRedirect.target(request, verdict, host, api);
     if (circle) return ProxyDecision.redirect(circle);

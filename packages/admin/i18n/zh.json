@@ -4369,7 +4369,11 @@
     "exportAndChangeId": "导出并更改 ID",
     "idChanged": "ID 已更改",
     "idChangedMessage": "{{from}} 现在是 {{to}}。导出：{{archive}}。",
-    "idNotChanged": "ID 未更改"
+    "idNotChanged": "ID 未更改",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "holdingMessage": "What visitors see until then",
+    "holdingMessageHint": "Shown on the site’s address while it is not open, for example what you are working on now."
   },
   "themes": {
     "installed": "已安装",

@@ -35,11 +35,13 @@ export class SiteRecord {
     /** Where the site's console also answers on its own storefront hosts (`/admin`); `''` for nowhere. */
     readonly consolePath: string,
     /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>` or, with no domain, with no address of its own. No preset: off. */
-    readonly signupWorkspace: { preset: string; domain: string } = { preset: '', domain: '' },
+    readonly signupWorkspace: { preset: string; domain: string; held: boolean } = { preset: '', domain: '', held: false },
     /** Host -> the extension that api host answers at its root, where the operator bound one. */
     readonly hostPlugins: Record<string, string> = {},
     /** Where a workspace with no address of its own is opened: the console of the site that sold it. */
     readonly opensAt: string = '',
+    /** What the site tells its visitors while it is not open. */
+    readonly holdingMessage: string = '',
   ) {}
 
   /** A workspace opened only in its seller's console for customers, with no address of its own. */
@@ -112,9 +114,11 @@ export class SiteRecord {
       {
         preset: CoercionUtils.toString(input.signupWorkspace?.preset),
         domain: CoercionUtils.toString(input.signupWorkspace?.domain),
+        held: input.signupWorkspace?.held === true,
       },
       SiteRecord.roles(input.hostPlugins),
       CoercionUtils.toString(input.opensAt),
+      CoercionUtils.toString(input.holdingMessage),
     );
   }
 

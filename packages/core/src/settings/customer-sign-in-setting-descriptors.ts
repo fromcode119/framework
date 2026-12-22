@@ -51,5 +51,13 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "Domain the sign-up workspaces are addressed under.", group: "security" },
     },
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_HELD]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "Sold sites are built first and shown to the buyer only when opened.", group: "security" },
+    },
+    [SystemConstants.META_KEY.HOLDING_MESSAGE]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "What visitors of a site that is not open yet are told.", group: "security" },
+    },
   };
 }

@@ -31,6 +31,8 @@ export class TenantSummary {
     readonly signupWorkspace: TenantSignupWorkspace = TenantSignupWorkspace.none(),
     /** Where a workspace with no address of its own is opened: its seller's console for customers; '' otherwise. */
     readonly opensAt: string = '',
+    /** What a site that is not open yet tells its visitors. */
+    readonly holdingMessage: string = '',
   ) {}
 
   /** The host a workspace with no address of its own is opened at, read from the site that sold it. */
@@ -73,6 +75,7 @@ export class TenantSummary {
       appearance: this.appearance,
       signupWorkspace: this.signupWorkspace.toJSON(),
       opensAt: this.opensAt,
+      holdingMessage: this.holdingMessage,
     };
   }
 
