@@ -1,4 +1,5 @@
-import { createRequire, registerHooks } from 'node:module';
+import NodeModule, { createRequire } from 'node:module';
+import { INodeModuleHooks } from '../../interfaces/node-module-hooks.interface';
 import { pathToFileURL } from 'node:url';
 import { EnvUtils } from '@fromcode119/core/client';
 import { ThemeSsrModuleUrl } from './theme-ssr-module-url';
@@ -231,7 +232,7 @@ export class ThemeSsrRuntime {
     const reactSpecifier = /^(react|react-dom|scheduler)(\/.*)?$/;
     const barrelImports = new ThemeSsrBarrelImports();
 
-    registerHooks({
+    (NodeModule as unknown as INodeModuleHooks).registerHooks({
       // An extension's bundle names the few exports it uses from a barrel package; load only those.
       load(url, context, nextLoad) {
         const loaded = nextLoad(url, context);
