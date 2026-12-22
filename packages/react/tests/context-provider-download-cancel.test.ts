@@ -17,7 +17,7 @@ describe('a download whose save dialog is closed', () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal('fetch', fetchSpy);
     vi.stubGlobal('showSaveFilePicker', async () => { throw Object.assign(new Error('The user aborted a request.'), { name: 'AbortError' }); });
-    await expect(ContextProviderDownload.run('/label.pdf', ADMIN, { filename: 'label.pdf' })).resolves.toBeUndefined();
+    await expect(ContextProviderDownload.run('/label.pdf', ADMIN, { filename: 'label.pdf' })).resolves.toBe(false);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
