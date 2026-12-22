@@ -19,7 +19,7 @@ export class MediaController extends BaseController {
     super();
     this.db = (manager as any).db;
     this.folders = new MediaFolderController(this.db);
-    this.transfers = new MediaVisibilityTransferService(mediaManager);
+    this.transfers = new MediaVisibilityTransferService(mediaManager, this.db);
     this.library = new MediaLibraryController(
       this.db,
       this.logger,
@@ -158,7 +158,7 @@ export class MediaController extends BaseController {
       const file: any = await this.db.findOne(Schema.media, { id: Number(id) });
       if (!file) return res.status(404).json({ error: 'File not found' });
 
-      await MediaFileRemoval.removeBytes(this.mediaManager, file);
+      await MediaFileRemoval.removeBytes(this.mediaManager, file, this.db);
       await this.db.delete(Schema.media, { id: Number(id) });
       
       res.json({ success: true });
