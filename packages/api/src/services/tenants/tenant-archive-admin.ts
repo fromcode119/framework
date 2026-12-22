@@ -147,7 +147,7 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     const inventory = this.installed();
     return new TenantImportPlanner(this.db, this.registry, tables, {
       plugins: new Map(inventory.plugins.map((plugin) => [plugin.slug, plugin.version])),
-      themes: new Map(inventory.themes.map((theme) => [theme.slug, theme.version])),
+      themes: new Map(inventory.themes.map((theme) => [theme.slug, theme.version])), appearances: new Set(inventory.appearances.map((entry) => entry.slug)),
     }, this.uploadsDir, this.tenantTableCatalog().hasSchemaReferences);
   }
 

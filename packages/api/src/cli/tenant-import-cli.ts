@@ -1,7 +1,7 @@
 import path from 'path';
 import { DatabaseConnectionUrls, DatabaseFactory } from '@fromcode119/database';
 import {
-  ProjectPaths, SystemConstants, TenantArchiveReader, TenantImportExecutor, TenantImportIdentity,
+  AppearanceManager, Logger, ProjectPaths, SystemConstants, TenantArchiveReader, TenantImportExecutor, TenantImportIdentity,
   TenantImportPlan, TenantImportPlanner, TenantRegistryService, TenantResolverService, TenantTableCatalog,
 } from '@fromcode119/core';
 
@@ -110,7 +110,7 @@ export class TenantImportCli {
    * Read from the DATABASE rather than a plugin manager: a CLI runs no plugin host, and the rows are
    * what a running server would have loaded anyway.
    */
-  private static async installed(db: any): Promise<{ plugins: Map<string, string>; themes: Map<string, string> }> {
+  private static async installed(db: any): Promise<{ plugins: Map<string, string>; themes: Map<string, string>; appearances: ReadonlySet<string> }> {
     const plugins = new Map<string, string>();
     const themes = new Map<string, string>();
     if (await db.tableExists(SystemConstants.TABLE.PLUGINS)) {
@@ -123,7 +123,8 @@ export class TenantImportCli {
         themes.set(String(row.slug), String(row.version ?? ''));
       }
     }
-    return { plugins, themes };
+    const appearances = new Set(new AppearanceManager(new Logger({ namespace: 'tenant-import' })).list().map((entry) => entry.slug));
+    return { plugins, themes, appearances };
   }
 
   /** The plan, in the terms the admin screen states it — blockers last, because they are the answer. */
