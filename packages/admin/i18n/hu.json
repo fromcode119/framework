@@ -189,6 +189,12 @@
       "relatedRecords": "Kapcsolódó rekordok",
       "relatedEmpty": "Még egyetlen más bővítmény sem tárol ehhez kapcsolódó rekordot.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Ehhez tartozik",
+        "empty": "Itt még nincs semmi.",
+        "add": "Hozzáadás",
+        "all": "Összes megtekintése"
+      },
       "recordPart": {
         "download": "Letöltés {{title}}",
         "person": "Személy"

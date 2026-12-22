@@ -189,6 +189,12 @@
       "relatedRecords": "Gerelateerde records",
       "relatedEmpty": "Nog geen andere plugin heeft een record dat aan dit record is gekoppeld.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Hoort hierbij",
+        "empty": "Hier is nog niets.",
+        "add": "Toevoegen",
+        "all": "Alles bekijken"
+      },
       "recordPart": {
         "download": "Downloaden {{title}}",
         "person": "Persoon"

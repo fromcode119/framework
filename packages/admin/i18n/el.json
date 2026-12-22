@@ -189,6 +189,12 @@
       "relatedRecords": "Σχετικές εγγραφές",
       "relatedEmpty": "Κανένα άλλο πρόσθετο δεν έχει ακόμη εγγραφή συνδεδεμένη με αυτήν.",
       "relatedFailed": "Could not read what else is linked to this record.",
+      "backLinks": {
+        "title": "Ανήκουν σε αυτό",
+        "empty": "Δεν υπάρχει τίποτα ακόμη.",
+        "add": "Προσθήκη",
+        "all": "Προβολή όλων"
+      },
       "recordPart": {
         "download": "Λήψη {{title}}",
         "person": "Πρόσωπο"
