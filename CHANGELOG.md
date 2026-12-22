@@ -14,6 +14,10 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 - **admin**: show how far a record has got, with the day of every stage
 - **admin**: a section, the history and a linked record all open in one drawer, and a record shows how far it has got
 
+### Fixed
+
+- **admin**: the version history says its name once
+
 ## [0.2.867] - 2026-12-22
 
 ### Fixed
