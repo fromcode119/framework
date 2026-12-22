@@ -2,6 +2,7 @@ import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /**
@@ -50,16 +51,22 @@ export class SelfServeWorkspaceService {
     const seller = await this.registry.get(input.siteId);
     const opensAt = seller?.customerConsoleHosts()[0] || host;
     if (!opensAt) throw new Error('This site gives sign-up workspaces no address and has no console for its customers to open them in.');
-    const created = await this.tenants.create(
+    const siteHeld = offer.held && preset.kind.isSite;
+    await this.tenants.create(
       { slug, primaryHost: host, kind: preset.kind.value, preset: offer.preset, adminEmail: input.email, ...(preset.kind.isSite ? { theme: preset.theme } : {}) },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
       input.userId,
-      input.siteId,
+      async (tenantId) => {
+        // Who sold it and to whom: what lets the selling site set this tenant's plan later and its console open it. The owner is the
+        // account the membership went to — the person's console account when the address has one. Written before the theme seeds
+        // the site, together with the name the person gave and the seller's country and languages, so the seed builds THIS site.
+        await new WorkspaceSale(input.siteId, await this.ownerOf(tenantId, input.userId), input.userId, siteHeld).write(this.db, tenantId);
+        if (!preset.kind.isSite) return;
+        const settings = new TenantSiteSettings(this.db);
+        await settings.inheritLocale(tenantId, input.siteId);
+        if (input.name.trim()) await settings.write(tenantId, SystemConstants.META_KEY.SITE_NAME, input.name.trim());
+      },
     );
-    // Who sold it and to whom: what lets the selling site set this tenant's plan later and its console open it. The owner is the
-    // account the membership went to — the person's console account when the address has one.
-    const siteHeld = offer.held && preset.kind.isSite;
-    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId, siteHeld).write(this.db, created.tenant.id);
     return { slug, host: opensAt, siteHost: preset.kind.isSite ? host : '', siteHeld };
   }
 

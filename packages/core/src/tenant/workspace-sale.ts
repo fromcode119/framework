@@ -12,7 +12,7 @@ import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-gran
  * cannot raise it themselves.
  */
 export class WorkspaceSale {
-  static readonly SALE_KEY = 'workspace_sale';
+  static readonly SALE_KEY = SystemConstants.META_KEY.WORKSPACE_SALE;
   static readonly PLAN_KEY = 'workspace_plan';
   /** The most the selling site's plan details may take, as JSON. */
   static readonly DETAILS_MAX = 16384;
