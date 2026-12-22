@@ -6,11 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.867] - 2026-12-22
+
+### Fixed
+
+- **admin**: one card for what belongs to a record ([#2173](https://github.com/fromcode119/framework/pull/2173))
+
 ## [0.2.866] - 2026-12-22
 
 ### Added
 
 - **admin**: a record lists what belongs to it ([#2170](https://github.com/fromcode119/framework/pull/2170))
+
+### Fixed
+
+- **account**: settings forms in rows, a typed birth date, and only this site's email streams ([#2171](https://github.com/fromcode119/framework/pull/2171))
 
 ## [0.2.865] - 2026-12-22
 
