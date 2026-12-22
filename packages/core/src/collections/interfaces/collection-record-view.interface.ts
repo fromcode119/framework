@@ -16,4 +16,6 @@ export interface ICollectionRecordView {
   readonly steps?: readonly ICollectionRecordStep[];
   /** The record went no further (cancelled, refused): the steps not reached are left out, and the field's value ends the line. */
   readonly stopped?: ICollectionRecordStepCondition;
+  /** The date field that says when it stopped. */
+  readonly stoppedAt?: string;
 }

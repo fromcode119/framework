@@ -1117,23 +1117,28 @@ html.dark {
 .fc-record-head__main { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
 /* How far the record has got: one dot and one word per stage, joined by a line, its date under it. A row of
    its own under the title; on a phone the stages stand one under another, because five across are unreadable. */
-.fc-progress { flex: 1 0 100%; display: flex; margin: 4px 0 0; padding: 0; list-style: none; }
-.fc-progress[data-waiting="true"] { visibility: hidden; }
-.fc-progress__step { position: relative; flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 8px; align-items: center; padding-inline-end: 12px; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
-.fc-progress__dot { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--fc-border-strong); background: var(--fc-surface); }
-.fc-progress__step[data-state="done"] .fc-progress__dot { background: var(--fc-success); box-shadow: none; }
-.fc-progress__step[data-state="stopped"] .fc-progress__dot { background: var(--fc-danger); box-shadow: none; }
-.fc-progress__label { min-width: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fc-weight-strong); text-align: start; overflow-wrap: anywhere; }
-.fc-progress__step[data-state="done"] .fc-progress__label,
-.fc-progress__step[data-state="stopped"] .fc-progress__label { color: var(--fc-text); }
-button.fc-progress__label { position: relative; cursor: pointer; }
-button.fc-progress__label::before { content: ''; position: absolute; inset: -6px; }
-button.fc-progress__label:hover { color: var(--fc-interactive); }
-.fc-progress__date { grid-column: 2; min-height: 18px; font-variant-numeric: tabular-nums; }
+.fc-stages { flex: 1 0 100%; display: flex; margin: 4px 0 0; padding: 0; list-style: none; }
+.fc-stages[data-waiting="true"] { visibility: hidden; }
+.fc-stages__step { position: relative; flex: 1 1 0; min-width: 0; display: grid; row-gap: 2px; padding-inline-end: 8px; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
+/* The line to the next stage: solid once this one is behind, faint while it is still ahead. */
+.fc-stages__step:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 4px; inset-inline: 16px 6px; height: 2px; border-radius: 2px; background: var(--fc-border-strong); }
+.fc-stages__step[data-state="done"]:not(:last-child)::after { background: var(--fc-success); }
+.fc-stages__dot { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--fc-border-strong); background: var(--fc-surface); }
+.fc-stages__step[data-state="done"] .fc-stages__dot { background: var(--fc-success); box-shadow: none; }
+.fc-stages__step[data-state="stopped"] .fc-stages__dot { background: var(--fc-danger); box-shadow: none; }
+.fc-stages__label { min-width: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fc-weight-strong); text-align: start; overflow-wrap: anywhere; }
+.fc-stages__step[data-state="done"] .fc-stages__label,
+.fc-stages__step[data-state="stopped"] .fc-stages__label { color: var(--fc-text); }
+button.fc-stages__label { position: relative; cursor: pointer; }
+button.fc-stages__label::before { content: ''; position: absolute; inset: -6px; }
+button.fc-stages__label:hover { color: var(--fc-interactive); }
+.fc-stages__dot { margin-bottom: 4px; }
+.fc-stages__date { min-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 639px) {
-  .fc-progress { flex-direction: column; gap: 6px; }
-  .fc-progress__step { flex: none; grid-template-columns: 12px minmax(0, 1fr) auto; padding: 0; }
-  .fc-progress__date { grid-column: 3; }
+  .fc-stages { flex-direction: column; gap: 6px; }
+  .fc-stages__step { flex: none; grid-template-columns: 12px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 0; }
+  .fc-stages__step:not(:last-child)::after { inset-block: 16px -8px; inset-inline: 4px auto; width: 2px; height: auto; }
+  .fc-stages__dot { margin: 0; }
 }
 
 /* On a phone the actions stay beside the title, at its top, instead of taking a row of their own. */

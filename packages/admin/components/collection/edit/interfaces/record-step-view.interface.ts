@@ -2,7 +2,9 @@
 export interface IRecordStepView {
   name: string;
   label: string;
-  state: 'done' | 'open' | 'stopped';
+  /** Reached; a record that stopped is neither done nor waiting. */
+  done: boolean;
+  stopped: boolean;
   /** When it was reached; '' when that is not recorded. */
   date: string;
   /** The record the stage is about; '' when there is none to open. */

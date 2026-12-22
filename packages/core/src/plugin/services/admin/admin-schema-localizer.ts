@@ -22,8 +22,7 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
  *   admin.collections.<collection>.fields.<field>.keyLabels.<key> | valueLabels.<value>   a structured field's key names and stored words (dictionary only)
  *   admin.collections.<collection>.fields.<field>.fields.<sub-field>…   group / array sub-fields
  *   admin.collections.<collection>.sections.<heading-slug>.label         a field's `admin.section` heading
- *   admin.collections.<collection>.recordLinks.title | emptyHint | parts.<term>.empty   the related-records panel's words
- *   admin.collections.<collection>.record.steps.<name>                    a stage on the line under the record's title
+ *   admin.collections.<collection>.recordLinks.title | emptyHint | parts.<term>.empty   the related-records panel's words; record.steps.<name>   a stage of the record
  *   admin.collections.<collection>.views.<key>.label | description      a list view's title (AdminListViewLocalizer)
  *   admin.settings.tabs.<id> | groups.<id> | sections.<name>.label | description | fields.<field>.…   the settings form
  *   admin.widgets.<id>.label | description                              a dashboard widget
@@ -45,12 +44,7 @@ export class AdminSchemaLocalizer {
       tabs: this.labelled(pluginSlug, `${base}.tabs`, collection.admin.tabs),
       sections: this.sections(pluginSlug, `${base}.sections`, collection.admin.sections),
       ...AdminListViewLocalizer.localize(collection.admin.list, (key, value) => this.text(pluginSlug, `${base}.${key}`, value)),
-      ...(collection.admin.record?.steps ? {
-        record: {
-          ...collection.admin.record,
-          steps: collection.admin.record.steps.map((step: any) => ({ ...step, label: this.text(pluginSlug, `${base}.record.steps.${step.name}`, step.label) })),
-        },
-      } : {}),
+      ...(collection.admin.record?.steps ? { record: { ...collection.admin.record, steps: this.labelled(pluginSlug, `${base}.record.steps`, collection.admin.record.steps) } } : {}),
       ...(collection.admin.recordLinks ? {
         recordLinks: {
           ...collection.admin.recordLinks,

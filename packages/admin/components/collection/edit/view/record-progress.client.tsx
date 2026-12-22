@@ -55,11 +55,11 @@ export class RecordProgress extends Reactor {
     if (!RecordSteps.declared(this.collection).length) return null;
     const steps = RecordSteps.of(this.collection, this.formData || {}, this.linked?.items || [], this.linked?.parts || []);
     if (!steps.length) return null;
-    const name = AdminClass.of('progress');
+    const name = AdminClass.of('stages');
     return (
       <ol className={name} data-waiting={this.linked ? undefined : 'true'} aria-label={AdminI18n.t('collection.edit.progress')}>
         {steps.map((step) => (
-          <li key={step.name} className={`${name}__step`} data-state={step.state} aria-current={step.state === 'stopped' ? 'step' : undefined}>
+          <li key={step.name} className={`${name}__step`} data-state={step.stopped ? 'stopped' : step.done ? 'done' : 'open'} aria-current={step.stopped ? 'step' : undefined}>
             <span className={`${name}__dot`} aria-hidden="true" />
             {step.href
               ? <button type="button" className={`${name}__label`} onClick={() => this.onOpen(step.href)}>{step.label}</button>

@@ -15,7 +15,7 @@ const collection = {
 };
 const item = (part: string, date: string) => ({ id: part, group: 'g', kind: 'k', title: 't', part, date, href: `/x/y/${part}` });
 const read = (record: any, items: any[] = [], provided: string[] = ['payment', 'payment.papers']) =>
-  RecordSteps.of(collection, record, items, provided).map((step) => [step.name, step.state, step.date]);
+  RecordSteps.of(collection, record, items, provided).map((step) => [step.name, step.stopped ? 'stopped' : step.done ? 'done' : 'open', step.date]);
 
 describe('RecordSteps', () => {
   it('takes a date only from the record or the linked record, never from anywhere else', () => {
@@ -24,11 +24,25 @@ describe('RecordSteps', () => {
 
   it('does not call a linked record a reached stage when the stage names its own condition', () => {
     const steps = RecordSteps.of(collection, { money: 'awaiting' }, [item('payment', '2026-01-03')], ['payment']);
-    expect(steps.find((step) => step.name === 'paid')).toMatchObject({ state: 'open', date: '', href: '/x/y/payment' });
+    expect(steps.find((step) => step.name === 'paid')).toMatchObject({ done: false, date: '', href: '/x/y/payment' });
   });
 
   it('reaches a stage by its linked record alone, on that record\'s day', () => {
     expect(read({}, [item('payment.papers', '2026-01-04')])[2]).toEqual(['papers', 'done', '2026-01-04']);
+  });
+
+  it('takes the day a linked record gives for the stage, and does not count one that gives none', () => {
+    const payment = { ...item('payment', '2026-01-03'), dates: { paid: '2026-01-05' } };
+    expect(read({ money: 'paid' }, [payment])[1]).toEqual(['paid', 'done', '2026-01-05']);
+    // Part of the money arrived: the record itself says it is not paid.
+    expect(read({ money: 'partly' }, [payment])[1]).toEqual(['paid', 'open', '']);
+    expect(read({}, [{ ...item('payment.papers', '2026-01-04'), dates: { papers: '' } }])[2]).toEqual(['papers', 'open', '']);
+  });
+
+  it('does not open a record that says it stands for other stages', () => {
+    const refund = { ...item('payment', '2026-01-01'), dates: {} };
+    const steps = RecordSteps.of(collection, {}, [refund, { ...item('payment', '2026-01-03'), href: '/x/y/9', dates: { paid: '' } }], ['payment']);
+    expect(steps.find((step) => step.name === 'paid')?.href).toBe('/x/y/9');
   });
 
   it('leaves out what the record or the site does not have', () => {

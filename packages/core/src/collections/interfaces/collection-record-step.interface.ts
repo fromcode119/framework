@@ -3,12 +3,12 @@ import { ICollectionRecordStepCondition } from '@core/collections/interfaces/col
 /**
  * One stage a record passes through, shown on the line of stages under its title.
  *
- * A step is reached when its date is filled in, when its condition holds, or — a step that names neither —
- * when a linked record of its `part` exists. Its date is the field's, or that linked record's own; a step
- * reached without either is shown without a date, because none is known.
+ * What says it was reached, the first of these the step names: its condition; its date field, filled in; a
+ * linked record of its `part`. The day is the date field's, else the one that linked record gives for the
+ * step (`dates`, by the step's `name`). A step reached on a day nobody recorded is shown without a date.
  */
 export interface ICollectionRecordStep {
-  /** Names the step for translation: `admin.collections.<collection>.record.steps.<name>`. */
+  /** The stage in shared vocabulary (`paid`, `shipped`), and its key for translation: `admin.collections.<collection>.record.steps.<name>`. */
   readonly name: string;
   readonly label: string;
   /** The date field that says when it happened. */

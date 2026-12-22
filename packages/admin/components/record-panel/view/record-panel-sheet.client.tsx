@@ -79,7 +79,7 @@ export class RecordPanelSheet extends AdminComponent {
             <button type="button" className={`${sheet}__close`} onClick={this.leave} aria-label={full} title={full}>
               <FrameworkIcons.External size={16} />
             </button>
-            <Kbd className={`${sheet}__esc`}>esc</Kbd>
+            <Kbd className={`${sheet}__esc`}>{AdminI18n.t('common.escKey')}</Kbd>
             <button type="button" className={`${sheet}__close`} onClick={this.onClose} aria-label={AdminI18n.t('common.close')}>
               <FrameworkIcons.Close size={18} />
             </button>

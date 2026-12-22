@@ -1,6 +1,6 @@
-import { ReactNode, Suspense } from 'react';
+import { ReactNode } from 'react';
 import { ClientType } from '@fromcode119/core/client';
-import { Reactor, prop, state } from '@fromcode119/react-class-components';
+import { ReactPrimitives, Reactor, prop, state } from '@fromcode119/react-class-components';
 import * as ReactorRuntime from '@fromcode119/react-class-components';
 import { PluginsProvider } from '@fromcode119/react';
 // The framework's visitor copy in every language (the barrel carries English only); the console follows its reader's language.
@@ -92,7 +92,7 @@ export class ClientLayout extends Reactor {
               <AdminPluginRuntimeProvider>
                 <AppearanceShellHostShim key={this.locale}>{this.children}</AppearanceShellHostShim>
                 {/* Records opened over whatever page is on screen. It reads the address's query, so it waits by itself. */}
-                <Suspense fallback={null}><RecordPanelHost key={this.locale} /></Suspense>
+                <ReactPrimitives.Suspense fallback={null}><RecordPanelHost key={this.locale} /></ReactPrimitives.Suspense>
               </AdminPluginRuntimeProvider>
             </AdminRuntimeProvider>
           </ThemeProvider>
