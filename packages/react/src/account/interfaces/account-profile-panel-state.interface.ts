@@ -3,5 +3,7 @@ export interface IAccountProfilePanelState {
   saving: boolean;
   saved: boolean;
   error: string;
+  birthDateInvalid: boolean;
+  birthDateError: boolean;
   person: Record<string, any> | null;
 }

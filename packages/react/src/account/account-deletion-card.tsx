@@ -115,7 +115,7 @@ export class AccountDeletionCard extends PluginComponent {
 
   private renderForm(): ReactNode {
     return (
-      <form method="post" className={AccountClass.of('form')} onSubmit={this.submit}>
+      <form method="post" className={AccountClass.of('fields')} onSubmit={this.submit}>
         {this.shared ? this.renderChoices() : <p className={AccountClass.of('intro')}>{this.t('account.deletion.text')}</p>}
         {this.everywhere ? this.renderLoss() : null}
         <label className={AccountClass.of('field')}>

@@ -3,6 +3,7 @@ import { state, prop } from '@fromcode119/react-class-components';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountClass } from '@react/account/account-class';
 import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';
+import { AccountSectionIcons } from '@react/account/account-section-icons';
 import { FrameworkShareFileSource } from '@react/account/framework-share-file-source';
 import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
 
@@ -134,7 +135,13 @@ export class AccountFilesContent extends PluginComponent {
     if (this.loading) return <div className={AccountClass.of('panel')}>{this.t('account.files.loading')}</div>;
 
     if (!this.blocks.length && !this.failedKeys.length) {
-      return <div className={AccountClass.of('panel')}>{this.t('account.files.empty')}</div>;
+      return (
+        <div className={AccountClass.of('card', 'blank')}>
+          <span className={AccountClass.of('blank-icon')} aria-hidden="true">{AccountSectionIcons.for('files')}</span>
+          <p className={AccountClass.of('blank-title')}>{this.t('account.files.empty')}</p>
+          <p className={AccountClass.of('blank-text')}>{this.t('account.files.emptyHint')}</p>
+        </div>
+      );
     }
 
     return (

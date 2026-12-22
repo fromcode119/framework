@@ -62,6 +62,7 @@
       "firstName": "Nombre",
       "lastName": "Apellidos",
       "birthDate": "Fecha de nacimiento",
+      "birthDateInvalid": "Escribe una fecha válida o deja los tres campos vacíos.",
       "phone": "Teléfono",
       "save": "Guardar",
       "saving": "Guardando…",
@@ -162,6 +163,7 @@
     "files": {
       "loading": "Cargando…",
       "empty": "Aún no tienes archivos.",
+      "emptyHint": "Aquí estarán los archivos de tus compras y todo lo que te envíen.",
       "partialFailure": "No se han podido cargar algunos archivos. Inténtalo de nuevo en unos instantes.",
       "remaining": "Quedan {{count}}",
       "sentToYou": "Enviado a ti",

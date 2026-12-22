@@ -108,11 +108,29 @@
 .fc-acct-error { color: #dc2626; font-size: 13px; margin: 0 0 12px; }
 .fc-acct-success { color: #16a34a; font-size: 13px; margin: 0 0 12px; }
 
-.fc-acct-form { max-width: 420px; }
 .fc-acct-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .fc-acct-field { display: block; margin-bottom: 14px; font-size: 13px; color: #475569; }
 .fc-acct-input { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--fc-acct-border); border-radius: 10px; font: inherit; font-size: 14px; background: var(--fc-acct-bg); color: var(--fc-acct-fg); }
 .fc-acct-input:focus { outline: none; border-color: var(--fc-acct-accent); box-shadow: 0 0 0 3px var(--fc-acct-accent-soft); }
+/* A settings form: each field is a row, its name on the left and the control beside it; on a phone the name goes above. */
+.fc-acct-fields { display: grid; }
+.fc-acct-fields .fc-acct-field { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 440px); align-items: center; gap: 6px 24px; margin: 0; padding: 14px 0; border-top: 1px solid var(--fc-acct-border); font-size: 15px; font-weight: 600; color: var(--fc-acct-fg); }
+.fc-acct-fields .fc-acct-input { min-height: 48px; margin-top: 0; padding: 12px 16px; font-size: 16px; font-weight: 400; }
+.fc-acct-fields .fc-acct-password { margin-top: 0; }
+.fc-acct-fields .fc-acct-password .fc-acct-input { padding-right: 48px; }
+.fc-acct-fields + .fc-acct-actions, .fc-acct-fields > .fc-acct-actions { padding-top: 20px; border-top: 1px solid var(--fc-acct-border); }
+.fc-acct-fields ~ .fc-acct-error { margin: 0 0 14px; }
+.fc-acct-fields > .fc-acct-intro { max-width: 64ch; margin-bottom: 16px; }
+.fc-acct-actions .fc-acct-success { margin: 0; }
+.fc-acct-actions .fc-acct-textlink { align-self: center; }
+.fc-acct-value { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; font-weight: 400; }
+.fc-acct-value b { font-weight: 600; }
+.fc-acct-value small, .fc-acct-date-part small { font-size: 13px; font-weight: 400; color: var(--fc-acct-muted); }
+.fc-acct-date { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 6px 12px; max-width: 320px; }
+.fc-acct-date-part { display: grid; gap: 4px; min-width: 0; }
+.fc-acct-date > .fc-acct-error { grid-column: 1 / -1; margin: 0; font-weight: 400; }
+.fc-acct-input[aria-invalid="true"] { border-color: #dc2626; }
+@media (max-width: 640px) { .fc-acct-fields .fc-acct-field { grid-template-columns: minmax(0, 1fr); } }
 .fc-acct-field--wide { grid-column: 1 / -1; max-width: calc(50% - 8px); }
 @media (max-width: 560px) { .fc-acct-field--wide { max-width: none; } }
 .fc-acct-input[readonly] { background: var(--fc-acct-bg-soft); color: var(--fc-acct-muted); }
@@ -162,6 +180,12 @@
 .fc-acct-badge { font-size: 12px; font-weight: 600; color: #15803d; }
 .fc-acct-btn--small { padding: 6px 14px; font-size: 12px; white-space: nowrap; background: transparent; color: #dc2626; border: 1px solid #fecaca; }
 .fc-acct-btn--small:hover:not(:disabled) { background: #fef2f2; }
+/* A section with nothing in it yet: what it is for, in the middle of its card. */
+.fc-acct-card--blank { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 280px; padding: 40px 24px; text-align: center; }
+.fc-acct-blank-icon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 8px; border-radius: 50%; background: var(--fc-acct-accent-soft); color: var(--fc-acct-accent); }
+.fc-acct-blank-icon svg { width: 28px; height: 28px; }
+.fc-acct-blank-title { margin: 0; font-size: 19px; font-weight: 700; }
+.fc-acct-blank-text { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.5; text-wrap: balance; color: var(--fc-acct-muted); }
 .fc-acct-empty-note { color: var(--fc-acct-muted); font-size: 14px; }
 
 /* Two-factor */
