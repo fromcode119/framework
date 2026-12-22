@@ -195,7 +195,7 @@ export class EditPageBody extends PureReactor {
             {/* What belongs to this record: one card, with what was linked by key and what points at it. */}
             {!isNew && recordLinks ? (
               <CollectionRecordLinksPanel links={recordLinks} placedTerms={recordLinks.placedTerms(mainSectionKeys)} theme={theme} navigate={navigate}
-                renderMore={(onShown) => <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} onShown={onShown} />} />
+                renderMore={(onShown: (count: number) => void) => <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} onShown={onShown} />} />
             ) : null}
             {!isNew && !recordLinks ? <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} /> : null}
             {/* A section opened from the foot is drawn HERE, where it was asked for, with the same
