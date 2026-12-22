@@ -190,6 +190,11 @@
       "relatedEmpty": "Ни один другой плагин пока не содержит записей, связанных с этой.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Человек",
+      "panel": {
+        "openFull": "Открыть на всю страницу",
+        "leaveUnsaved": "Введённое и не сохранённое здесь будет потеряно."
+      },
+      "progress": "Ход выполнения",
       "backLinks": {
         "title": "Относится к этой записи",
         "empty": "Здесь пока ничего нет.",

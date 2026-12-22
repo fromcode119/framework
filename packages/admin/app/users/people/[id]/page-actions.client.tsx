@@ -5,6 +5,7 @@ import { RecordsHubOpenItem } from '@/lib/records-hub-open-item';
 import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { bound } from '@fromcode119/react-class-components';
 import { PersonEditPageState } from '@/app/users/people/[id]/page-state.client';
+import { RecordPanels } from '@/components/record-panel/record-panels';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -130,7 +131,7 @@ export abstract class PersonEditPageActions extends PersonEditPageState {
 
   /** Go to a hub record's admin page. */
   protected openRecord(item: IRecordsHubItem): void {
-    RecordsHubOpenItem.open(item, (href) => this.router?.push(href));
+    RecordsHubOpenItem.open(item, (href) => RecordPanels.shared.follow(href, (address) => this.router?.push(address)));
   }
 
   /** Fetch a hub record's document. Separate from opening it — a record with a PDF has both. */

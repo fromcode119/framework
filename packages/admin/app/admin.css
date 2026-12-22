@@ -1115,6 +1115,27 @@ html.dark {
   border-start-end-radius: 0;
 }
 .fc-record-head__main { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
+/* How far the record has got: one dot and one word per stage, joined by a line, its date under it. A row of
+   its own under the title; on a phone the stages stand one under another, because five across are unreadable. */
+.fc-progress { flex: 1 0 100%; display: flex; margin: 4px 0 0; padding: 0; list-style: none; }
+.fc-progress[data-waiting="true"] { visibility: hidden; }
+.fc-progress__step { position: relative; flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 8px; align-items: center; padding-inline-end: 12px; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
+.fc-progress__dot { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--fc-border-strong); background: var(--fc-surface); }
+.fc-progress__step[data-state="done"] .fc-progress__dot { background: var(--fc-success); box-shadow: none; }
+.fc-progress__step[data-state="stopped"] .fc-progress__dot { background: var(--fc-danger); box-shadow: none; }
+.fc-progress__label { min-width: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fc-weight-strong); text-align: start; overflow-wrap: anywhere; }
+.fc-progress__step[data-state="done"] .fc-progress__label,
+.fc-progress__step[data-state="stopped"] .fc-progress__label { color: var(--fc-text); }
+button.fc-progress__label { position: relative; cursor: pointer; }
+button.fc-progress__label::before { content: ''; position: absolute; inset: -6px; }
+button.fc-progress__label:hover { color: var(--fc-interactive); }
+.fc-progress__date { grid-column: 2; min-height: 18px; font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) {
+  .fc-progress { flex-direction: column; gap: 6px; }
+  .fc-progress__step { flex: none; grid-template-columns: 12px minmax(0, 1fr) auto; padding: 0; }
+  .fc-progress__date { grid-column: 3; }
+}
+
 /* On a phone the actions stay beside the title, at its top, instead of taking a row of their own. */
 /* On a phone the number and date take the whole line; the states and ⋯ follow on a row of their own. */
 @media (max-width: 639px) { .fc-record-head { align-items: flex-start; gap: 10px; } .fc-record-head__main { flex-basis: 100%; } }
@@ -1660,6 +1681,22 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   }
   .fc-sheet__foot > * { flex: 0 0 auto; }
 }
+
+/* A whole RECORD in the drawer: opened from a link on the page under it. Wider than a section's drawer,
+   because it holds a page and not a list of fields, and it takes the phone's whole height. */
+.fc-sheet--record .fc-sheet__panel { height: calc(100dvh - var(--fc-sheet-phone-top)); }
+.fc-sheet--record .fc-sheet__head { align-items: center; }
+.fc-sheet--record .fc-sheet__body { display: block; }
+/* One darkened page, however many records are open: those under the top one keep no ground of their own. */
+.fc-sheet--record[data-under="true"] { pointer-events: none; }
+.fc-sheet--record[data-under="true"] > .fc-sheet__backdrop { background: transparent; }
+.fc-command-bar.fc-edit-footer--panel { z-index: 501; }
+@media (min-width: 640px) {
+  .fc-sheet--record .fc-sheet__panel { width: min(760px, 100%); height: 100%; }
+  .fc-command-bar.fc-edit-footer--panel { inset-inline: auto 24px; width: min(728px, calc(100% - 48px)); }
+}
+/* The record's own body needs room for that bar only when it is there. */
+body:has(.fc-edit-footer--panel) .fc-sheet--record .fc-sheet__body { padding-bottom: 96px; }
 
 /* The page never scrolls under an open dialog, at any width. */
 html:has(.fc-sheet) { overflow: hidden; }

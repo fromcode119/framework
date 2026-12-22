@@ -190,6 +190,11 @@
       "relatedEmpty": "No other plugin holds a record linked to this one yet.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Open full page",
+        "leaveUnsaved": "What you typed and have not saved here will be lost."
+      },
+      "progress": "Progress",
       "backLinks": {
         "title": "Belonging to this",
         "empty": "Nothing here yet.",

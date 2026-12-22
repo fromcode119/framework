@@ -190,6 +190,11 @@
       "relatedEmpty": "Κανένα άλλο πρόσθετο δεν έχει ακόμη εγγραφή συνδεδεμένη με αυτήν.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Άτομο",
+      "panel": {
+        "openFull": "Άνοιγμα σε πλήρη σελίδα",
+        "leaveUnsaved": "Ό,τι γράψατε και δεν αποθηκεύσατε θα χαθεί."
+      },
+      "progress": "Πρόοδος",
       "backLinks": {
         "title": "Ανήκουν σε αυτό",
         "empty": "Δεν υπάρχει τίποτα ακόμη.",

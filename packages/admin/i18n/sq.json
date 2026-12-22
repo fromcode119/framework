@@ -190,6 +190,11 @@
       "relatedEmpty": "Ende asnjë shtojcë tjetër nuk ka regjistrim të lidhur me këtë.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Personi",
+      "panel": {
+        "openFull": "Hap në faqe të plotë",
+        "leaveUnsaved": "Ajo që keni shkruar pa ruajtur do të humbasë."
+      },
+      "progress": "Ecuria",
       "backLinks": {
         "title": "I përket kësaj",
         "empty": "Ende nuk ka asgjë këtu.",

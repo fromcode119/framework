@@ -18,6 +18,8 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FrameworkIcons } from '@fromcode119/react';
 import { EditCollectionNotFound } from '@/components/collection/edit/edit-collection-not-found';
 import { CollectionCreateDisabled } from '@/components/collection/edit/collection-create-disabled';
+import { IRecordPanel } from '@/components/record-panel/interfaces/record-panel.interface';
+import { RecordPanels } from '@/components/record-panel/record-panels';
 import { CollectionEditPageLifecycle } from '@/components/collection/edit/view/collection-edit-page-lifecycle.client';
 import { CollectionEditPageViewModelBuilder } from '@/components/collection/edit/view/collection-edit-page-view-model.client';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
@@ -43,6 +45,10 @@ export class CollectionEditPageView extends Reactor {
   @prop declare user: any;
   /** The selected admin appearance; one that draws its own record editor replaces the body below. */
   @prop declare appearanceId: string;
+  /** Set when this page is drawn in the record panel, over another page. */
+  @prop declare panel?: IRecordPanel;
+  /** Something on a new record was typed or chosen by hand, so closing it would lose work. */
+  touched = false;
 
   @state pluginSettings: Record<string, any> = {};
   /** The bound site's storefront, for the Preview link; '' until known. See SiteStorefrontClient. */
@@ -63,6 +69,8 @@ export class CollectionEditPageView extends Reactor {
    * own editor shows `notice` where it chooses, so it still gets the message as the page's status.
    */
   announce(message: string): void {
+    this.touched = false;
+    RecordPanels.shared.wrote();
     if (AdminPageRegistry.shared.resolve(this.appearanceId, AdminPageKeys.COLLECTION_EDIT)) {
       this.status = { type: NotificationType.SUCCESS, message };
       return;
@@ -209,7 +217,7 @@ export class CollectionEditPageView extends Reactor {
         <EditPageBody
           edit={edit} slug={slug} id={id} pluginSlug={pluginSlug}
           advancedView={this.advancedView}
-          crumbs={edit.isNew ? null : (
+          crumbs={edit.isNew || this.panel ? null : (
             <EditRecordCrumbs
               pluginSlug={pluginSlug} slug={slug}
               listLabel={CollectionListUtils.resolveCollectionLabel(collection, slug)} title={edit.resolvedTitleValue || String(id)}
@@ -227,6 +235,7 @@ export class CollectionEditPageView extends Reactor {
               handleSubmit={edit.handleSubmit} commitStatus={edit.commitStatus} saving={edit.saving} setShowDeleteConfirm={edit.setShowDeleteConfirm}
               canSave={canSave} canDelete={access.canDelete} includeAction={access.allowsPluginAction}
               isDirty={edit.isDirty} saveBar={!edit.hideFooter && canSave}
+              recordReads={edit.recordReads}
               openedSections={edit.openedSections} recordHref={`/${pluginSlug}/${slug}/${id}`} navigate={(href: string) => edit.router?.replace(href, { scroll: false })}
             />
           )}
@@ -246,7 +255,7 @@ export class CollectionEditPageView extends Reactor {
           <EditFooter
             collection={collection} theme={edit.theme} isNew={edit.isNew} discardHref={`/${pluginSlug}/${slug}`}
             handleSubmit={edit.handleSubmit} changeSummary={edit.changeSummary} setChangeSummary={edit.setChangeSummary} saving={edit.saving}
-            router={edit.router} isDirty={edit.isDirty}
+            router={edit.router} isDirty={edit.isDirty} inPanel={Boolean(this.panel)}
             saveError={edit.status?.type === NotificationType.ERROR && !edit.status.deleteRefused ? edit.status.message : ''}
           />
         )}

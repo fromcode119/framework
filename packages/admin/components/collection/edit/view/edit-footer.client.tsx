@@ -19,6 +19,8 @@ export class EditFooter extends PureReactor {
   @prop declare saving: boolean;
   @prop declare router: any;
   @prop declare isDirty: boolean;
+  /** The record is drawn in the panel: its save bar stands at the foot of the panel. */
+  @prop declare inPanel?: boolean;
   /**
    * Why the last save was refused. The body shows it too, but at the TOP of the page: an operator who
    * saved from a field further down saw nothing happen at all. This bar is always on screen.
@@ -74,7 +76,7 @@ export class EditFooter extends PureReactor {
       </span>
     );
     return (
-      <CommandBar open value={status} className="fc-edit-footer">
+      <CommandBar open value={status} className={this.inPanel ? 'fc-edit-footer fc-edit-footer--panel' : 'fc-edit-footer'}>
         {/* The note for the version history goes with the save it describes; a new record has no history yet. */}
         {this.isNew ? null : (
           <Input

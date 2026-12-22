@@ -190,6 +190,11 @@
       "relatedEmpty": "अभी तक किसी अन्य प्लगइन में इससे जुड़ा कोई रिकॉर्ड नहीं है।",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "व्यक्ति",
+      "panel": {
+        "openFull": "पूरे पृष्ठ पर खोलें",
+        "leaveUnsaved": "यहाँ लिखा और सहेजा न गया सब खो जाएगा।"
+      },
+      "progress": "प्रगति",
       "backLinks": {
         "title": "इससे जुड़ा",
         "empty": "यहाँ अभी कुछ नहीं है।",

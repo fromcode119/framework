@@ -1,0 +1,10 @@
+/** One stage as the record page draws it. */
+export interface IRecordStepView {
+  name: string;
+  label: string;
+  state: 'done' | 'open' | 'stopped';
+  /** When it was reached; '' when that is not recorded. */
+  date: string;
+  /** The record the stage is about; '' when there is none to open. */
+  href: string;
+}

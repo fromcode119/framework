@@ -190,6 +190,11 @@
       "relatedEmpty": "Noch kein anderes Plugin hat einen mit diesem verknüpften Datensatz.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Ganze Seite öffnen",
+        "leaveUnsaved": "Nicht gespeicherte Eingaben gehen verloren."
+      },
+      "progress": "Fortschritt",
       "backLinks": {
         "title": "Gehört hierzu",
         "empty": "Hier ist noch nichts.",

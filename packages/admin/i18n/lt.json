@@ -190,6 +190,11 @@
       "relatedEmpty": "Joks kitas įskiepis dar neturi su šiuo susieto įrašo.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Asmuo",
+      "panel": {
+        "openFull": "Atidaryti visame puslapyje",
+        "leaveUnsaved": "Tai, ką įvedėte ir neišsaugojote, bus prarasta."
+      },
+      "progress": "Eiga",
       "backLinks": {
         "title": "Priklauso šiam įrašui",
         "empty": "Čia dar nieko nėra.",

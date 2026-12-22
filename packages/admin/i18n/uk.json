@@ -190,6 +190,11 @@
       "relatedEmpty": "Жоден інший плагін ще не має запису, пов’язаного з цим.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Людина",
+      "panel": {
+        "openFull": "Відкрити на всю сторінку",
+        "leaveUnsaved": "Введене й не збережене тут буде втрачено."
+      },
+      "progress": "Хід виконання",
       "backLinks": {
         "title": "Належить до цього",
         "empty": "Тут ще нічого немає.",

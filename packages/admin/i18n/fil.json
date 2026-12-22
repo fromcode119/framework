@@ -190,6 +190,11 @@
       "relatedEmpty": "Wala pang ibang plugin na may record na naka-link dito.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Tao",
+      "panel": {
+        "openFull": "Buksan sa buong pahina",
+        "leaveUnsaved": "Mawawala ang na-type mo rito na hindi pa naka-save."
+      },
+      "progress": "Pag-usad",
       "backLinks": {
         "title": "Kabilang dito",
         "empty": "Wala pa rito.",

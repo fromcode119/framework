@@ -190,6 +190,11 @@
       "relatedEmpty": "Intet andet plugin har endnu en post knyttet til denne.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Åbn på hel side",
+        "leaveUnsaved": "Det, du har skrevet uden at gemme, går tabt."
+      },
+      "progress": "Forløb",
       "backLinks": {
         "title": "Hører til her",
         "empty": "Intet her endnu.",

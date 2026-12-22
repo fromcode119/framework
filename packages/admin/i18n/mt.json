@@ -190,6 +190,11 @@
       "relatedEmpty": "L-ebda plugin ieħor għadu ma għandu rekord marbut ma' dan.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persuna",
+      "panel": {
+        "openFull": "Iftaħ f’paġna sħiħa",
+        "leaveUnsaved": "Dak li ktibt u ma ssejvjajtx jintilef."
+      },
+      "progress": "Progress",
       "backLinks": {
         "title": "Jappartjeni għal dan",
         "empty": "Għad m’hemm xejn hawn.",

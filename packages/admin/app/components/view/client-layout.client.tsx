@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, Suspense } from 'react';
 import { ClientType } from '@fromcode119/core/client';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import * as ReactorRuntime from '@fromcode119/react-class-components';
@@ -16,6 +16,7 @@ import { AdminConstants } from '@/lib/constants/admin.constants';
 
 import { AdminPluginRuntimeProvider } from '@/app/components/view/admin-plugin-runtime-provider.client';
 import { AppearanceShellHostShim } from '@/app/components/view/appearance-shell-host-shim.client';
+import { RecordPanelHost } from '@/components/record-panel/view/record-panel-host.client';
 import { AppearanceRuntimeLoader } from '@/app/components/view/appearance-runtime-loader.client';
 import { AdminIconRegistryBootstrapService } from '@/app/services/admin-icon-registry-bootstrap-service';
 import { AdminThemeEntryScriptGuardService } from '@/app/services/admin-theme-entry-script-guard-service';
@@ -90,6 +91,8 @@ export class ClientLayout extends Reactor {
             <AdminRuntimeProvider>
               <AdminPluginRuntimeProvider>
                 <AppearanceShellHostShim key={this.locale}>{this.children}</AppearanceShellHostShim>
+                {/* Records opened over whatever page is on screen. It reads the address's query, so it waits by itself. */}
+                <Suspense fallback={null}><RecordPanelHost key={this.locale} /></Suspense>
               </AdminPluginRuntimeProvider>
             </AdminRuntimeProvider>
           </ThemeProvider>

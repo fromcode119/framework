@@ -190,6 +190,11 @@
       "relatedEmpty": "ยังไม่มีปลั๊กอินอื่นที่มีรายการเชื่อมโยงกับรายการนี้",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "บุคคล",
+      "panel": {
+        "openFull": "เปิดเต็มหน้า",
+        "leaveUnsaved": "สิ่งที่พิมพ์ไว้และยังไม่ได้บันทึกจะหายไป"
+      },
+      "progress": "ความคืบหน้า",
       "backLinks": {
         "title": "รายการที่อยู่ในนี้",
         "empty": "ยังไม่มีอะไรที่นี่",

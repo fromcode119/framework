@@ -1,6 +1,7 @@
 import { useRouter } from 'next/navigation';
 import { IThemeContextType } from '@/components/interfaces/theme-context-type.interface';
 import { INotificationContextType } from '@/components/interfaces/notification-context-type.interface';
+import { IRecordPanel } from '@/components/record-panel/interfaces/record-panel.interface';
 import { IAuthContextType } from '@/components/interfaces/auth-context-type.interface';
 
 /**
@@ -29,4 +30,6 @@ export interface IAdminRuntimeValue {
   auth: IAuthContextType;
   /** Resolved active admin appearance id (selection result). 'default' = built-in appearance. */
   activeAppearanceId: string;
+  /** Set only inside the record panel: the page is drawn over another one, at an address of its own. */
+  panel?: IRecordPanel;
 }

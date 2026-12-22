@@ -209,6 +209,15 @@ export class RecordSectionFields {
     return (fields || []).filter((field) => drawn.has(field) || recorded.has(field) || RecordSectionFields.ownsItsControl(field));
   }
 
+  /**
+   * The locked fields with nothing in them, which {@link sheetDrawn} leaves out. A section opened for what
+   * it holds still says their names: opening four fields and finding none reads as a broken row.
+   */
+  static lockedBlank(fields: any[], record: Record<string, any>): any[] {
+    const drawn = new Set(RecordSectionFields.editDrawn(fields, record));
+    return (fields || []).filter((field) => !drawn.has(field));
+  }
+
   /** The current values of the sheet's fields, so Cancel can put them back exactly. */
   static snapshot(fields: any[], record: Record<string, any>): Record<string, any> {
     const values: Record<string, any> = {};

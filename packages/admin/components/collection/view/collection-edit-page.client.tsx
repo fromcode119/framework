@@ -20,20 +20,25 @@ export class CollectionEditPage extends Bridge<ICollectionEditPageValues> {
   @prop declare params: Promise<{ pluginSlug: string; slug: string; id: string }>;
 
   protected read(): ICollectionEditPageValues {
+    // In the record panel the page has an address and a router of its own, given to it by the runtime.
+    const runtime = use(AdminRuntimeContext.context);
+    const router = useRouter();
+    const query = useSearchParams()?.toString() || '';
     return {
       route: use(this.params),
-      router: useRouter(),
-      searchParams: new URLSearchParams(useSearchParams()?.toString() || ''),
+      router: runtime?.panel ? runtime.router : router,
+      searchParams: new URLSearchParams(runtime?.panel ? runtime.panel.search : query),
+      panel: runtime?.panel,
       collections: ContextHooks.useCollections(),
       settings: ContextHooks.useGlobalSettings(),
       theme: ThemeHooks.useTheme().theme,
       user: AuthHooks.useAuth().user,
-      appearanceId: use(AdminRuntimeContext.context)?.activeAppearanceId ?? AdminAppearanceConstants.DEFAULT_APPEARANCE_ID,
+      appearanceId: runtime?.activeAppearanceId ?? AdminAppearanceConstants.DEFAULT_APPEARANCE_ID,
     };
   }
 
   protected present(values: ICollectionEditPageValues): ReactNode {
-    const { route, router, searchParams, collections, settings, theme, user, appearanceId } = values;
+    const { route, router, searchParams, collections, settings, theme, user, appearanceId, panel } = values;
     return (
       <CollectionEditPageView
         pluginSlug={route.pluginSlug}
@@ -46,6 +51,7 @@ export class CollectionEditPage extends Bridge<ICollectionEditPageValues> {
         theme={theme}
         user={user}
         appearanceId={appearanceId}
+        panel={panel}
       />
     );
   }

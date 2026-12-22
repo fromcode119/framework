@@ -190,6 +190,11 @@
       "relatedEmpty": "このレコードにリンクされたレコードを持つプラグインはまだありません。",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "人物",
+      "panel": {
+        "openFull": "ページ全体で開く",
+        "leaveUnsaved": "ここに入力した未保存の内容は失われます。"
+      },
+      "progress": "進行状況",
       "backLinks": {
         "title": "このレコードに属するもの",
         "empty": "まだ何もありません。",

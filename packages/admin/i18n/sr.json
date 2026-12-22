@@ -190,6 +190,11 @@
       "relatedEmpty": "Ниједан други додатак још нема запис повезан са овим.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Особа",
+      "panel": {
+        "openFull": "Отвори на целој страници",
+        "leaveUnsaved": "Оно што сте уписали, а нисте сачували, биће изгубљено."
+      },
+      "progress": "Напредак",
       "backLinks": {
         "title": "Припада овоме",
         "empty": "Овде још нема ничега.",

@@ -190,6 +190,11 @@
       "relatedEmpty": "Żadna inna wtyczka nie ma jeszcze rekordu powiązanego z tym.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otwórz na całej stronie",
+        "leaveUnsaved": "Niezapisane zmiany zostaną utracone."
+      },
+      "progress": "Postęp",
       "backLinks": {
         "title": "Należy do tego",
         "empty": "Nic tu jeszcze nie ma.",

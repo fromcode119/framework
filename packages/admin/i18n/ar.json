@@ -190,6 +190,11 @@
       "relatedEmpty": "لا توجد إضافة أخرى تحتفظ بسجل مرتبط بهذا السجل بعد.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "الشخص",
+      "panel": {
+        "openFull": "فتح في صفحة كاملة",
+        "leaveUnsaved": "سيُفقد ما كتبته هنا ولم تحفظه."
+      },
+      "progress": "التقدم",
       "backLinks": {
         "title": "التابع لهذا",
         "empty": "لا يوجد شيء هنا بعد.",

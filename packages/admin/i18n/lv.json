@@ -190,6 +190,11 @@
       "relatedEmpty": "Neviens cits spraudnis vēl neglabā ar šo saistītu ierakstu.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persona",
+      "panel": {
+        "openFull": "Atvērt pilnā lapā",
+        "leaveUnsaved": "Ierakstītais un nesaglabātais tiks zaudēts."
+      },
+      "progress": "Norise",
       "backLinks": {
         "title": "Pieder šim",
         "empty": "Šeit vēl nekā nav.",
