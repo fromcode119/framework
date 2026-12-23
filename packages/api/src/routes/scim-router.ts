@@ -5,6 +5,7 @@ import { AccessLevel, PluginManager } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { ScimController } from '@api/controllers/scim/scim-controller';
 import { ScimTokenService } from '@api/services/scim-token-service';
+import { ResponseEnd } from '@api/server/response-end';
 
 /**
  * SCIM 2.0 provisioning router, mounted at `/scim/v2`. Authenticated by the SCIM BEARER TOKEN (not the
@@ -46,11 +47,11 @@ export class ScimRouter extends BaseRouter {
     if (!tenantId) { next(); return; }
     req.tenantId = tenantId;
     RequestContextUtils.storage.run({ locale: '', tenantId }, () => {
-      this.db.withTenant(tenantId, () => new Promise<void>((resolve) => {
-        res.on('finish', resolve);
-        res.on('close', resolve);
+      this.db.withTenant(tenantId, () => {
+        const ended = ResponseEnd.wait(res);
         next();
-      })).catch(() => undefined);
+        return ended;
+      }).catch(() => undefined);
     });
   };
 

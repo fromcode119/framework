@@ -269,6 +269,8 @@ export class SystemRuntimeController {
     // the heartbeat below is the backstop: a write to a socket nobody is reading eventually fails.
     req.on('close', stop);
     res.on('close', stop);
+    // Neither event comes again for a client that went away while this handler was still awaiting.
+    if (res.closed || res.destroyed) stop();
   }
 
   async sendTestTelemetryEmail(req: Request, res: Response) {
