@@ -71,8 +71,9 @@ export class TagFieldLocal extends AdminComponent {
       sourceCollection={sourceCollectionSlug}
       sourceField={targetField}
       hasMany={field.hasMany !== undefined ? field.hasMany : (field.admin?.component === 'TagField' || field.admin?.component === 'Tags')}
-      // Relationship fields should only reference existing docs; avoid accidental auto-create.
-      allowCreate={!isRelationshipField && sourceCollectionSlug !== 'users' && sourceCollectionSlug !== 'media'}
+      // A field that points at a record of its own kind (a relationship, or `relationToEntity`) only references
+      // existing records: creating one from here left an empty record in another extension's list.
+      allowCreate={!isRelationshipField && !field.relationToEntity && sourceCollectionSlug !== 'users' && sourceCollectionSlug !== 'media'}
       placeholder={field.admin?.placeholder || undefined}
       suggestionsLabel={field.admin?.suggestionsLabel || undefined}
     />
