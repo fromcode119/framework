@@ -1753,6 +1753,10 @@
           "title": "Uzantı yükler ve kaldırır",
           "detail": "Hangi eklenti ve temaların yüklü olduğunu değiştirir."
         },
+        "sitesOwnCopy": {
+          "title": "Götürülecek site kopyaları hazırlar",
+          "detail": "Satılan bir sitenin verileri ve araçlarıyla paketlenmesini sağlar ve yöneticisine indirme bağlantısını verir."
+        },
         "cache": {
           "title": "Önbelleği kullanır",
           "detail": "Daha hızlı yanıt vermek için verilerin kısa ömürlü kopyalarını tutar."

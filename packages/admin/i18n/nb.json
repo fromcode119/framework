@@ -1753,6 +1753,10 @@
           "title": "Installerer og fjerner utvidelser",
           "detail": "Endrer hvilke programtillegg og temaer som er installert."
         },
+        "sitesOwnCopy": {
+          "title": "Klargjør kopier av nettsteder til å ta med",
+          "detail": "Lar et solgt nettsted pakkes med data og verktøy og gir administratoren nedlastingslenken."
+        },
         "cache": {
           "title": "Bruker hurtigbufferen",
           "detail": "Lagrer kortvarige kopier av data for å svare raskere."

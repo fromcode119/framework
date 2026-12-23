@@ -1753,6 +1753,10 @@
           "title": "Nag-i-install at nag-aalis ng mga extension",
           "detail": "Binabago kung aling mga plugin at theme ang naka-install."
         },
+        "sitesOwnCopy": {
+          "title": "Naghahanda ng mga kopya ng site na madadala",
+          "detail": "Hinahayaang i-pack ang nabentang site kasama ang data at mga tool nito, at ibinibigay sa administrator nito ang download link."
+        },
         "cache": {
           "title": "Gumagamit ng cache",
           "detail": "Nagtatago ng pansamantalang kopya ng data para mas mabilis sumagot."

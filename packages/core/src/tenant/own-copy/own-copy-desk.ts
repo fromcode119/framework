@@ -1,4 +1,3 @@
-import fs from 'fs';
 import { Logger } from '@core/logging';
 import { ExtensionLicence } from '@core/plugin/licence/extension-licence';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
@@ -63,7 +62,7 @@ export class OwnCopyDesk {
     try {
       const { file, bytes } = await OwnCopyDesk.packer!.pack(workspaceId, order);
       await record.write({ status: OwnCopyStatus.READY.value, file, bytes, readyAt: new Date().toISOString() });
-      if (previous && previous !== file) fs.rmSync(previous, { force: true });
+      if (previous && previous !== file) OwnCopyDesk.packer!.remove(workspaceId, previous);
     } catch (error) {
       OwnCopyDesk.logger.error(`The own copy of "${workspaceId}" could not be built: ${(error as Error)?.message}`, error);
       await record.write({ status: OwnCopyStatus.FAILED.value }).catch(() => undefined);

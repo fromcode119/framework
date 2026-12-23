@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'crypto';
+import path from 'path';
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { IOwnCopyState } from '@core/tenant/own-copy/interfaces/own-copy-state.interface';
@@ -40,16 +41,17 @@ export class OwnCopyRecord {
     return key;
   }
 
-  /** The package's path for a key that is right and still in time, else null. */
+  /** The package's file name for a key that is right and still in time, else null. */
   async fileFor(key: string, now = Date.now()): Promise<string | null> {
     const stored = await this.read();
     const known = CoercionUtils.toString(stored.linkHash);
     if (!key || !known || known !== OwnCopyRecord.hash(key) || CoercionUtils.toNumber(stored.linkUntil, 0) < now) return null;
-    return OwnCopyStatus.resolve(stored.status) === OwnCopyStatus.READY ? CoercionUtils.toString(stored.file) || null : null;
+    return OwnCopyStatus.resolve(stored.status) === OwnCopyStatus.READY ? OwnCopyRecord.fileName(stored.file) || null : null;
   }
 
+  /** The finished package's file name; '' while there is none. */
   async file(): Promise<string> {
-    return CoercionUtils.toString((await this.read()).file);
+    return OwnCopyRecord.fileName((await this.read()).file);
   }
 
   private async read(): Promise<Record<string, unknown>> {
@@ -59,6 +61,12 @@ export class OwnCopyRecord {
     } catch {
       return {};
     }
+  }
+
+  /** A name in the workspace's own folder, never a path: this row can be written by more than the platform. */
+  private static fileName(value: unknown): string {
+    const name = path.basename(CoercionUtils.toString(value));
+    return name === '.' || name === '..' ? '' : name;
   }
 
   private static hash(key: string): string {

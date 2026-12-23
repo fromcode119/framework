@@ -1753,6 +1753,10 @@
           "title": "Namešča in odstranjuje razširitve",
           "detail": "Spreminja, kateri vtičniki in teme so nameščeni."
         },
+        "sitesOwnCopy": {
+          "title": "Pripravlja kopije spletnih mest za prevzem",
+          "detail": "Omogoča pakiranje prodanega spletnega mesta s podatki in orodji ter skrbniku da povezavo za prenos."
+        },
         "cache": {
           "title": "Uporablja predpomnilnik",
           "detail": "Hrani kratkotrajne kopije podatkov za hitrejše odzive."

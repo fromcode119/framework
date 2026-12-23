@@ -1753,6 +1753,10 @@
           "title": "Instalē un noņem paplašinājumus",
           "detail": "Maina, kuri spraudņi un motīvi ir instalēti."
         },
+        "sitesOwnCopy": {
+          "title": "Sagatavo vietņu kopijas līdzņemšanai",
+          "detail": "Ļauj iepakot pārdotu vietni ar tās datiem un rīkiem un dod tās administratoram lejupielādes saiti."
+        },
         "cache": {
           "title": "Izmanto kešatmiņu",
           "detail": "Glabā īslaicīgas datu kopijas, lai atbildētu ātrāk."

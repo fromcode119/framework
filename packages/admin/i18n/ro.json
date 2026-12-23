@@ -1753,6 +1753,10 @@
           "title": "Instalează și elimină extensii",
           "detail": "Modifică pluginurile și temele instalate."
         },
+        "sitesOwnCopy": {
+          "title": "Pregătește copii ale site-urilor de luat",
+          "detail": "Permite împachetarea unui site vândut cu datele și instrumentele lui și îi dă administratorului linkul de descărcare."
+        },
         "cache": {
           "title": "Folosește memoria cache",
           "detail": "Păstrează copii temporare ale datelor pentru a răspunde mai rapid."

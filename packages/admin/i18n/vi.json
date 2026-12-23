@@ -1753,6 +1753,10 @@
           "title": "Cài đặt và gỡ tiện ích mở rộng",
           "detail": "Thay đổi plugin và giao diện được cài đặt."
         },
+        "sitesOwnCopy": {
+          "title": "Chuẩn bị bản sao trang web để mang đi",
+          "detail": "Cho phép đóng gói một trang web đã bán cùng dữ liệu và công cụ, và đưa liên kết tải xuống cho quản trị viên của nó."
+        },
         "cache": {
           "title": "Sử dụng bộ nhớ đệm",
           "detail": "Giữ bản sao dữ liệu ngắn hạn để phản hồi nhanh hơn."

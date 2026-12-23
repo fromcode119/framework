@@ -1753,6 +1753,10 @@
           "title": "Inštaluje a odstraňuje rozšírenia",
           "detail": "Mení, ktoré pluginy a témy sú nainštalované."
         },
+        "sitesOwnCopy": {
+          "title": "Pripravuje kópie webov na odnesenie",
+          "detail": "Umožní zabaliť predaný web s jeho údajmi a nástrojmi a dá jeho správcovi odkaz na stiahnutie."
+        },
         "cache": {
           "title": "Používa vyrovnávaciu pamäť",
           "detail": "Uchováva krátkodobé kópie dát pre rýchlejšie odpovede."

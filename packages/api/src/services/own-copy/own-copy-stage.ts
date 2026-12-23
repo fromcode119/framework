@@ -64,6 +64,7 @@ export class OwnCopyStage {
   }
 
   private extension(kind: string, slug: string, source: string): string {
+    if (!/^[a-z0-9][a-z0-9_-]*$/i.test(slug)) throw new Error(`"${slug}" is not the name of an extension.`);
     const target = path.join(this.root, kind, slug);
     fs.cpSync(source, target, { recursive: true, filter: (file) => !['node_modules', '.git'].includes(path.relative(source, file).split(path.sep)[0]) });
     PackCleaner.clean(target);

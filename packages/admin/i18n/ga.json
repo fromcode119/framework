@@ -1753,6 +1753,10 @@
           "title": "Suiteálann agus baineann sé síntí",
           "detail": "Athraíonn sé na breiseáin agus na téamaí atá suiteáilte."
         },
+        "sitesOwnCopy": {
+          "title": "Ullmhaíonn sé cóipeanna de shuíomhanna le tabhairt leat",
+          "detail": "Ligeann sé suíomh díolta a phacáil lena shonraí agus a uirlisí, agus tugann sé an nasc íoslódála dá riarthóir."
+        },
         "cache": {
           "title": "Úsáideann sé an taisce",
           "detail": "Coinníonn sé cóipeanna gearrshaolacha de shonraí chun freagairt níos tapúla."

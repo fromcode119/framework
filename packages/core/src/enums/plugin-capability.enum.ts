@@ -28,6 +28,8 @@ export class PluginCapability extends Enum {
   static readonly SCHEDULER = new PluginCapability('scheduler');
   static readonly REDIS_GLOBAL = new PluginCapability('redis:global');
 
+  static readonly OWN_COPY = new PluginCapability('sites:own-copy');
+
   private constructor(value: string) {
     super(value);
   }

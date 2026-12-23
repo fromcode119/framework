@@ -1753,6 +1753,10 @@
           "title": "Instala y elimina extensiones",
           "detail": "Cambia qué plugins y temas están instalados."
         },
+        "sitesOwnCopy": {
+          "title": "Prepara copias de sitios para llevar",
+          "detail": "Permite empaquetar un sitio vendido con sus datos y herramientas y da a su administrador el enlace de descarga."
+        },
         "cache": {
           "title": "Usa la caché",
           "detail": "Guarda copias temporales de datos para responder más rápido."

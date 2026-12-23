@@ -1753,6 +1753,10 @@
           "title": "Installiert und entfernt Erweiterungen",
           "detail": "Ändert, welche Plugins und Themes installiert sind."
         },
+        "sitesOwnCopy": {
+          "title": "Erstellt Kopien von Websites zum Mitnehmen",
+          "detail": "Lässt eine verkaufte Website mit ihren Daten und Werkzeugen packen und gibt ihrem Administrator den Download-Link."
+        },
         "cache": {
           "title": "Nutzt den Cache",
           "detail": "Hält kurzlebige Datenkopien vor, um schneller zu antworten."

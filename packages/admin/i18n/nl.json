@@ -1753,6 +1753,10 @@
           "title": "Installeert en verwijdert extensies",
           "detail": "Wijzigt welke plugins en thema's zijn geïnstalleerd."
         },
+        "sitesOwnCopy": {
+          "title": "Maakt kopieën van sites om mee te nemen",
+          "detail": "Laat een verkochte site met zijn gegevens en tools inpakken en geeft de beheerder de downloadlink."
+        },
         "cache": {
           "title": "Gebruikt de cache",
           "detail": "Bewaart tijdelijke kopieën van gegevens om sneller te reageren."

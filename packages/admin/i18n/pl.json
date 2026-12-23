@@ -1753,6 +1753,10 @@
           "title": "Instaluje i usuwa rozszerzenia",
           "detail": "Zmienia zestaw zainstalowanych wtyczek i motywów."
         },
+        "sitesOwnCopy": {
+          "title": "Przygotowuje kopie witryn do zabrania",
+          "detail": "Pozwala spakować sprzedaną witrynę z danymi i narzędziami i daje jej administratorowi link do pobrania."
+        },
         "cache": {
           "title": "Korzysta z pamięci podręcznej",
           "detail": "Przechowuje tymczasowe kopie danych, aby szybciej odpowiadać."

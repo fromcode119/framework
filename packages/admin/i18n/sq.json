@@ -1753,6 +1753,10 @@
           "title": "Instalon dhe heq zgjerime",
           "detail": "Ndryshon cilat shtojca dhe tema janë të instaluara."
         },
+        "sitesOwnCopy": {
+          "title": "Përgatit kopje të sajteve për t'i marrë",
+          "detail": "Lejon paketimin e një sajti të shitur me të dhënat dhe mjetet e tij dhe i jep administratorit lidhjen e shkarkimit."
+        },
         "cache": {
           "title": "Përdor memorien e përkohshme",
           "detail": "Mban kopje jetëshkurtra të të dhënave për t'u përgjigjur më shpejt."

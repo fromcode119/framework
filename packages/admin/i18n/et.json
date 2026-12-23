@@ -1753,6 +1753,10 @@
           "title": "Paigaldab ja eemaldab laiendusi",
           "detail": "Muudab, millised pluginad ja teemad on paigaldatud."
         },
+        "sitesOwnCopy": {
+          "title": "Valmistab saitidest kaasavõetavaid koopiaid",
+          "detail": "Võimaldab müüdud saidi koos andmete ja tööriistadega pakkida ning annab selle haldurile allalaadimislingi."
+        },
         "cache": {
           "title": "Kasutab vahemälu",
           "detail": "Hoiab kiiremaks vastamiseks andmete lühiajalisi koopiaid."

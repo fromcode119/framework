@@ -1753,6 +1753,10 @@
           "title": "Installs and removes extensions",
           "detail": "Changes which plugins and themes are installed."
         },
+        "sitesOwnCopy": {
+          "title": "Prepares copies of sites to take away",
+          "detail": "Lets a sold site be packed with its data and tools, and gives its administrator the download link."
+        },
         "cache": {
           "title": "Uses the cache",
           "detail": "Keeps short-lived copies of data to answer faster."

@@ -1753,6 +1753,10 @@
           "title": "Memasang dan menghapus ekstensi",
           "detail": "Mengubah plugin dan tema yang terpasang."
         },
+        "sitesOwnCopy": {
+          "title": "Menyiapkan salinan situs untuk dibawa",
+          "detail": "Memungkinkan situs yang terjual dikemas beserta data dan alatnya, dan memberi administratornya tautan unduhan."
+        },
         "cache": {
           "title": "Menggunakan cache",
           "detail": "Menyimpan salinan data sementara agar dapat merespons lebih cepat."

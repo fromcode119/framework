@@ -1753,6 +1753,10 @@
           "title": "Diegia ir šalina plėtinius",
           "detail": "Keičia, kurie įskiepiai ir temos yra įdiegti."
         },
+        "sitesOwnCopy": {
+          "title": "Parengia svetainių kopijas išsinešti",
+          "detail": "Leidžia supakuoti parduotą svetainę su jos duomenimis bei įrankiais ir pateikia jos administratoriui atsisiuntimo nuorodą."
+        },
         "cache": {
           "title": "Naudoja podėlį",
           "detail": "Laiko trumpalaikes duomenų kopijas, kad atsakytų greičiau."

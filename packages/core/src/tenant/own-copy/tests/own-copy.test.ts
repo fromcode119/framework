@@ -46,14 +46,14 @@ describe('OwnCopyDesk', () => {
   });
 
   it('refuses a key for another address, and something that is no address', async () => {
-    OwnCopyDesk.usePacker({ pack: vi.fn() });
+    OwnCopyDesk.usePacker({ pack: vi.fn(), remove: vi.fn() });
     await expect(desk.handOver('shop', 'w1', { host: 'b.co.uk', licence: licence(['a.co.uk']), product: 'copy', publicKey })).rejects.toThrow('does not cover');
     await expect(desk.handOver('shop', 'w1', { host: '../etc', licence: licence(['a.co.uk']), product: 'copy', publicKey })).rejects.toThrow('not a web address');
   });
 
   it('builds once, and gives the file only for the newest link, within the hour', async () => {
-    const pack = vi.fn(async () => ({ file: '/copies/a.tar.gz', bytes: 9 }));
-    OwnCopyDesk.usePacker({ pack });
+    const pack = vi.fn(async () => ({ file: 'a.tar.gz', bytes: 9 }));
+    OwnCopyDesk.usePacker({ pack, remove: vi.fn() });
     const order = { host: 'https://www.a.co.uk/', licence: licence(['a.co.uk']), product: 'copy', publicKey };
     const [first] = [await desk.handOver('shop', 'w1', order)];
     expect(first.host).toBe('a.co.uk');
@@ -64,13 +64,16 @@ describe('OwnCopyDesk', () => {
     const old = await record.openLink(1000);
     const key = await record.openLink(1000);
     expect(await record.fileFor(old, 2000)).toBeNull();
-    expect(await record.fileFor(key, 2000)).toBe('/copies/a.tar.gz');
+    expect(await record.fileFor(key, 2000)).toBe('a.tar.gz');
+    // The row names a file in the workspace's own folder, whatever is written in it.
+    await record.write({ file: '/etc/../etc/passwd' });
+    expect(await record.fileFor(key, 2000)).toBe('passwd');
     expect(await record.fileFor(key, 1000 + OwnCopyRecord.LINK_MS + 1)).toBeNull();
     expect(await record.fileFor('', 2000)).toBeNull();
   });
 
   it('says so when the package could not be built', async () => {
-    OwnCopyDesk.usePacker({ pack: async () => { throw new Error('disk full'); } });
+    OwnCopyDesk.usePacker({ pack: async () => { throw new Error('disk full'); }, remove: vi.fn() });
     await desk.handOver('shop', 'w1', { host: 'a.co.uk', licence: licence(['a.co.uk']), product: 'copy', publicKey });
     await vi.waitFor(async () => expect((await desk.state('w1')).status).toBe(OwnCopyStatus.FAILED));
   });

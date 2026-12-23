@@ -1753,6 +1753,10 @@
           "title": "Asentaa ja poistaa laajennuksia",
           "detail": "Muuttaa, mitkä lisäosat ja teemat on asennettu."
         },
+        "sitesOwnCopy": {
+          "title": "Valmistelee sivustoista mukaan otettavia kopioita",
+          "detail": "Antaa pakata myydyn sivuston tietoineen ja työkaluineen ja antaa sen ylläpitäjälle latauslinkin."
+        },
         "cache": {
           "title": "Käyttää välimuistia",
           "detail": "Säilyttää lyhytaikaisia kopioita tiedoista vastatakseen nopeammin."

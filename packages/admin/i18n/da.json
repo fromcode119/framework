@@ -1753,6 +1753,10 @@
           "title": "Installerer og fjerner udvidelser",
           "detail": "Ændrer, hvilke plugins og temaer der er installeret."
         },
+        "sitesOwnCopy": {
+          "title": "Klargør kopier af websteder til at tage med",
+          "detail": "Lader et solgt websted blive pakket med dets data og værktøjer og giver dets administrator downloadlinket."
+        },
         "cache": {
           "title": "Bruger cachen",
           "detail": "Gemmer midlertidige kopier af data for at svare hurtigere."

@@ -1753,6 +1753,10 @@
           "title": "Instalira i uklanja proširenja",
           "detail": "Mijenja koji su dodaci i teme instalirani."
         },
+        "sitesOwnCopy": {
+          "title": "Priprema kopije web-mjesta za preuzimanje",
+          "detail": "Omogućuje pakiranje prodanog web-mjesta s njegovim podacima i alatima te administratoru daje poveznicu za preuzimanje."
+        },
         "cache": {
           "title": "Koristi predmemoriju",
           "detail": "Čuva kratkotrajne kopije podataka radi bržih odgovora."

@@ -1753,6 +1753,10 @@
           "title": "Memasang dan membuang sambungan",
           "detail": "Mengubah pemalam dan tema yang dipasang."
         },
+        "sitesOwnCopy": {
+          "title": "Menyediakan salinan laman untuk dibawa",
+          "detail": "Membolehkan laman yang dijual dibungkus bersama data dan alatnya, dan memberi pentadbirnya pautan muat turun."
+        },
         "cache": {
           "title": "Menggunakan cache",
           "detail": "Menyimpan salinan data jangka pendek untuk menjawab dengan lebih pantas."

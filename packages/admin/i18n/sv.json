@@ -1753,6 +1753,10 @@
           "title": "Installerar och tar bort tillägg",
           "detail": "Ändrar vilka tillägg och teman som är installerade."
         },
+        "sitesOwnCopy": {
+          "title": "Förbereder kopior av webbplatser att ta med",
+          "detail": "Låter en såld webbplats packas med sina data och verktyg och ger dess administratör nedladdningslänken."
+        },
         "cache": {
           "title": "Använder cachen",
           "detail": "Sparar tillfälliga kopior av data för att svara snabbare."

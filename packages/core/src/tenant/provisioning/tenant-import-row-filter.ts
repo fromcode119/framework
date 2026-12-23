@@ -1,3 +1,4 @@
+import { OwnCopyRecord } from '@core/tenant/own-copy/own-copy-record';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantBespokePolicies } from '@core/database/tenant-bespoke-policies';
 import { SystemSettingRegistry } from '@core/settings/system-setting-registry';
@@ -27,6 +28,8 @@ export class TenantImportRowFilter {
     if (table.name === SystemConstants.TABLE.META) {
       const platform = TenantImportRowFilter.platformOnlyKeys();
       return (row) => platform.has(String(row.key ?? ''))
+        // The package a site was taken away in stays behind: on the other deployment there is no such file.
+        || String(row.key ?? '') === OwnCopyRecord.KEY
         || TenantImportRowFilter.isUnreadableSigningRoot(row, transitPassphrase);
     }
     if (table.name === SystemConstants.TABLE.PLUGIN_SETTINGS) {

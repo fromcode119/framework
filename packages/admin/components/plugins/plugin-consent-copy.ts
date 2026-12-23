@@ -75,6 +75,7 @@ export class PluginConsentCopy {
     ['redis:global', { title: AdminI18n.t('plugins.consent.entry.redisGlobal.title'), detail: AdminI18n.t('plugins.consent.entry.redisGlobal.detail') }],
     ['settings', { title: AdminI18n.t('plugins.consent.entry.settings.title'), detail: AdminI18n.t('plugins.consent.entry.settings.detail') }],
     ['storage', { title: AdminI18n.t('plugins.consent.entry.storage.title'), detail: AdminI18n.t('plugins.consent.entry.storage.detail') }],
+    ['sites:own-copy', { title: AdminI18n.t('plugins.consent.entry.sitesOwnCopy.title'), detail: AdminI18n.t('plugins.consent.entry.sitesOwnCopy.detail') }],
     ['*', { title: AdminI18n.t('plugins.consent.entry.everything.title'), detail: AdminI18n.t('plugins.consent.entry.everything.detail') }],
     ]);
   }

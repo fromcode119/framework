@@ -251,7 +251,7 @@ export class PluginContextFactory {
         entityFacts: EntityFactsContextProxy.createEntityFactsProxy(plugin),
         attention: AttentionContextProxy.createAttentionProxy(plugin),
         meta: PluginMetaAccess.wrap(MetaContextProxy.createMetaProxy(manager), plugin.manifest.slug),
-        tenants: TenantsContextProxy.createTenantsProxy(manager, plugin.manifest.slug),
+        tenants: TenantsContextProxy.createTenantsProxy(manager, plugin.manifest.slug, security),
         // Signs on the HOST: an isolated plugin has no key to decrypt the signing root with, and must not.
         signing: SigningContextProxy.createSigningProxy(manager, plugin.manifest.slug),
         // Mints and sends on the HOST: the room's sockets are the api's, and so is the key.

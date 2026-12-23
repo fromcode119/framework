@@ -34,19 +34,24 @@ export class OwnCopyPacker implements IOwnCopyPacker {
       const root = path.join(scratch, folder);
       const stage = new OwnCopyStage(root);
       const plugins = await this.extensions(stage, workspaceId, CoercionUtils.toString(row.appearance), order);
-      const file = path.join(OwnCopyFolder.of(workspaceId), `${folder}-${order.updatesOnly ? 'update-' : ''}${new Date().toISOString().replace(/[:.]/g, '-')}.tar.gz`);
+      const name = `${folder}-${order.updatesOnly ? 'update-' : ''}${new Date().toISOString().replace(/[:.]/g, '-')}.tar.gz`;
+      const file = OwnCopyFolder.file(workspaceId, name);
       const version = `v${SystemUpdateService.installedVersion()}`;
       const siteName = await this.siteName(workspaceId) || order.host;
-      const words = { siteName, underline: '='.repeat(siteName.length + 22), host: order.host, version, file: path.basename(file), folder };
+      const words = { siteName, underline: '='.repeat(siteName.length + 22), host: order.host, version, file: name, folder };
       stage.file('data/licences/site.lic', `${order.licence}\n`);
       if (order.updatesOnly) stage.file('README-UPDATE.txt', OwnCopyText.render('en/readme-updates.txt', words));
       else await this.site(stage, root, workspaceId, plugins, words);
       await new ArchiveWriter().writeTarGz(scratch, file);
       fs.chmodSync(file, 0o600);
-      return { file, bytes: fs.statSync(file).size };
+      return { file: name, bytes: fs.statSync(file).size };
     } finally {
       fs.rmSync(scratch, { recursive: true, force: true });
     }
+  }
+
+  remove(workspaceId: string, file: string): void {
+    fs.rmSync(OwnCopyFolder.file(workspaceId, file), { force: true });
   }
 
   private async extensions(stage: OwnCopyStage, workspaceId: string, kindAppearance: string, order: IOwnCopyOrder): Promise<string[]> {
@@ -61,8 +66,9 @@ export class OwnCopyPacker implements IOwnCopyPacker {
     const { activeSlug } = await TenantThemeAccess.choiceForAsync(workspaceId);
     if (activeSlug) stage.theme(activeSlug, this.themeManager.getThemeDirectory(activeSlug));
     for (const appearance of new Set([kindAppearance, await this.meta(workspaceId, SystemConstants.META_KEY.ADMIN_APPEARANCE)])) {
-      const source = appearance ? path.join(ProjectPaths.getAppearancesDir(), path.basename(appearance)) : '';
-      if (source && fs.existsSync(source)) stage.appearance(appearance, source);
+      // Only one that is installed here: the setting is the site's to write, so it is matched, never used as a path.
+      const installed = fs.readdirSync(ProjectPaths.getAppearancesDir(), { withFileTypes: true }).find((entry) => entry.name === appearance && !entry.isFile());
+      if (installed) stage.appearance(installed.name, path.join(ProjectPaths.getAppearancesDir(), installed.name));
     }
     return plugins;
   }

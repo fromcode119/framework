@@ -1753,6 +1753,10 @@
           "title": "Bővítményeket telepít és távolít el",
           "detail": "Módosítja, mely bővítmények és témák vannak telepítve."
         },
+        "sitesOwnCopy": {
+          "title": "Elvihető másolatot készít webhelyekről",
+          "detail": "Lehetővé teszi egy eladott webhely becsomagolását az adataival és eszközeivel, és letöltési hivatkozást ad a rendszergazdájának."
+        },
         "cache": {
           "title": "Gyorsítótárat használ",
           "detail": "Rövid ideig tárolt adatmásolatokat tart a gyorsabb válaszokért."

@@ -1753,6 +1753,10 @@
           "title": "Instaluje a odebírá rozšíření",
           "detail": "Mění, které pluginy a šablony jsou nainstalovány."
         },
+        "sitesOwnCopy": {
+          "title": "Připravuje kopie webů k odnesení",
+          "detail": "Umožní zabalit prodaný web s jeho daty a nástroji a dá jeho správci odkaz ke stažení."
+        },
         "cache": {
           "title": "Používá mezipaměť",
           "detail": "Uchovává krátkodobé kopie dat pro rychlejší odezvu."

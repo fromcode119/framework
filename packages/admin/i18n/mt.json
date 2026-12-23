@@ -1753,6 +1753,10 @@
           "title": "Jinstalla u jneħħi estensjonijiet",
           "detail": "Ibiddel liema plugins u temi huma installati."
         },
+        "sitesOwnCopy": {
+          "title": "Iħejji kopji ta' siti biex jittieħdu",
+          "detail": "Iħalli sit mibjugħ jiġi ppakkjat bid-data u l-għodod tiegħu, u jagħti lill-amministratur tiegħu l-link biex iniżżlu."
+        },
         "cache": {
           "title": "Juża l-cache",
           "detail": "Iżomm kopji temporanji tad-data biex iwieġeb aktar malajr."

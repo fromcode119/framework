@@ -7,22 +7,39 @@ import { IOwnCopyOrder } from '@core/tenant/own-copy/interfaces/own-copy-order.i
 import { IOwnCopyState } from '@core/tenant/own-copy/interfaces/own-copy-state.interface';
 import { OwnCopyDesk } from '@core/tenant/own-copy/own-copy-desk';
 import { OwnCopyRecord } from '@core/tenant/own-copy/own-copy-record';
+import { ContextSecurityProxy } from '@core/plugin/context/utils';
 import { OwnCopyStatus } from '@core/tenant/own-copy/own-copy-status';
 
 /** The part of `context.tenants` that hands a sold site over to its buyer. */
 export class OwnCopyContextProxy {
-  static create(manager: IPluginManagerInterface) {
+  /** Declared by an extension that hands sites over, or lets their buyer take one; approved like any other. */
+  static readonly CAPABILITY = 'sites:own-copy';
+
+  static create(manager: IPluginManagerInterface, security?: Pick<ReturnType<typeof ContextSecurityProxy.createSecurityHelpers>, 'hasCapability' | 'handleViolation'>) {
     const desk = new OwnCopyDesk(manager);
+    const allowed = (): void => {
+      if (security?.hasCapability(OwnCopyContextProxy.CAPABILITY)) return;
+      security?.handleViolation(OwnCopyContextProxy.CAPABILITY);
+      throw new Error(`This needs the "${OwnCopyContextProxy.CAPABILITY}" capability.`);
+    };
     return {
-      ownCopyExtensions: async (workspaceId: string): Promise<IOwnCopyExtension[]> => desk.extensions(OwnCopyContextProxy.here(), workspaceId),
-      handOverCopy: async (workspaceId: string, order: IOwnCopyOrder): Promise<IOwnCopyAnswer> =>
-        OwnCopyContextProxy.answer(await desk.handOver(OwnCopyContextProxy.here(), workspaceId, order)),
+      ownCopyExtensions: async (workspaceId: string): Promise<IOwnCopyExtension[]> => {
+        allowed();
+        return desk.extensions(OwnCopyContextProxy.here(), workspaceId);
+      },
+      handOverCopy: async (workspaceId: string, order: IOwnCopyOrder): Promise<IOwnCopyAnswer> => {
+        allowed();
+        return OwnCopyContextProxy.answer(await desk.handOver(OwnCopyContextProxy.here(), workspaceId, order));
+      },
       ownCopy: async (): Promise<IOwnCopyAnswer> => OwnCopyContextProxy.answer(await desk.state(OwnCopyContextProxy.here())),
+      /** For the person signed in to the workspace, on their own request: never from a timer or for a visitor. */
       ownCopyLink: async (): Promise<string | null> => {
+        allowed();
+        if (!RequestContextUtils.getUser()) return null;
         const workspaceId = OwnCopyContextProxy.here();
         const record = new OwnCopyRecord(manager.db, workspaceId);
         if ((await record.state()).status !== OwnCopyStatus.READY) return null;
-        return `${SystemApiPaths.ALL.SYSTEM.OWN_COPY}/${encodeURIComponent(workspaceId)}/${await record.openLink()}`;
+        return `${SystemApiPaths.ALL.SYSTEM.OWN_COPY}/${encodeURIComponent(workspaceId)}?key=${await record.openLink()}`;
       },
     };
   }

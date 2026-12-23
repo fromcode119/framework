@@ -29,7 +29,7 @@ import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-
  * plugin should just do the work.
  */
 export class TenantsContextProxy {
-  static createTenantsProxy(manager: IPluginManagerInterface, pluginSlug: string) {
+  static createTenantsProxy(manager: IPluginManagerInterface, pluginSlug: string, security?: Parameters<typeof OwnCopyContextProxy.create>[1]) {
     return {
       /**
        * Runs `work` once for every site that has this plugin, each inside that site's own scope.
@@ -129,7 +129,7 @@ export class TenantsContextProxy {
       /** Called in a SOLD workspace: a request to the site that sold it, answered by that site's plugins. */
       askSeller: async (topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
         new SoldWorkspaceRequest(manager.db, manager.hooks).ask(topic, payload),
-      ...OwnCopyContextProxy.create(manager),
+      ...OwnCopyContextProxy.create(manager, security),
     };
   }
 }
