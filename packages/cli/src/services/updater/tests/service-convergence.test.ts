@@ -91,7 +91,7 @@ describe('ServiceConvergence — the services an update does not roll', () => {
     deployment.engine.published.add(`${REG}gateway:v0.2.400`);
     const edge = deployment.engine.add('edge', `${REG}gateway:v0.2.392`);
 
-    expect(await deployment.converge(true)).toEqual([]);
+    expect(await deployment.converge(true)).toEqual([expect.stringContaining(`the edge on ${REG}gateway:v0.2.392`)]);
 
     expect(deployment.running('edge').map((c) => c.image)).toEqual([`${REG}gateway:v0.2.392`]);
     expect(deployment.engine.containers.get(edge)!.running).toBe(true);

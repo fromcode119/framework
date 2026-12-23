@@ -103,7 +103,8 @@ runs as a restart (a gap of a few seconds, once); every deploy after it rolls wi
 
 A rolling update never replaces a running edge, even when the release changes it: closing the public
 ports refuses every visitor for seconds. It stays on the version it was started with (its image stays on
-the disk), and moves to the release when an update runs with a restart.
+the disk); Settings → Updates names that version. To move it, set the deploy mode to restart
+(Settings → Infrastructure → Deployments) for one update.
 
 The default edge is the platform's own (`fromcode system edge`, from the gateway image). **Anything
 that meets this contract can replace it**:

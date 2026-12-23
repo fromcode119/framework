@@ -19,8 +19,8 @@ import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.in
  *
  * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It holds
  * the public ports, so replacing it refuses every visitor for seconds — a rolling update, whose promise
- * is that nobody notices, therefore leaves a RUNNING edge as it is and says so. Its old image stays on
- * the disk for that; a restart update, whose gap the operator chose, moves it to the release. A service
+ * is that nobody notices, therefore leaves a RUNNING edge as it is and reports it, so the operator sees
+ * which version still holds the ports. Its old image stays on the disk; a restart update, whose gap the operator chose, moves it to the release. A service
  * that cannot be converged is reported and keeps serving as it was; the update itself stands.
  */
 export class ServiceConvergence {
@@ -56,7 +56,10 @@ export class ServiceConvergence {
     const problems: string[] = [];
     for (const service of services) {
       try {
-        await this.converge(service, containers);
+        const left = await this.converge(service, containers);
+        if (!left) continue;
+        this.onStep(`Leaving ${left}`);
+        problems.push(left);
       } catch (error) {
         const problem = `${service}: ${(error as Error).message}`;
         this.onStep(`Could not bring ${problem}`);
@@ -66,7 +69,8 @@ export class ServiceConvergence {
     return problems;
   }
 
-  private async converge(service: string, containers: IContainerSummary[]): Promise<void> {
+  /** What it left as it was on purpose, in words for the operator; nothing when the service matches now. */
+  private async converge(service: string, containers: IContainerSummary[]): Promise<string | void> {
     const definition = this.source.project.service(service);
     const oneShot = String(definition.restart ?? 'no') === 'no';
     const current = containers.filter((container) => ServiceConvergence.serviceOf(container) === service
@@ -80,8 +84,7 @@ export class ServiceConvergence {
     const drift = ContainerDrift.differences(body, running, await this.engine.imageDefaults(String(body.Image)));
     if (!drift.length) return;
     if (service === ServiceConvergence.LAST && this.keepsEdge && current.State === 'running') {
-      this.onStep(`Leaving the edge on ${current.Image}: replacing it would close the public ports; an update with restart moves it`);
-      return;
+      return `the edge on ${current.Image}, because replacing it closes the public ports for seconds; to move it, set Settings → Infrastructure → Deployments to restart for one update`;
     }
 
     this.onStep(`Recreating ${service} for its changed ${drift.join(', ')}`);

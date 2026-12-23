@@ -105,7 +105,7 @@ export class SelfUpdateRun {
     }
     this.plan = { mode: plan.mode.value, reason: plan.reason };
     this.onStep(`Deploy mode: ${plan.mode.value} — ${plan.reason}`);
-    if (plan.mode === DeployMode.ROLLING) return this.roll(tag, replacedTag, sources);
+    if (plan.mode === DeployMode.ROLLING) return this.roll(tag, replacedTag, sources, allowRestart);
     return this.restart(tag, from, targets, sources.release);
   }
 
@@ -157,7 +157,7 @@ export class SelfUpdateRun {
    * Each app is swapped with no gap; a failure rolls the apps already swapped back the same way, so the
    * operator who gets no downtime on the way up does not get it on the way back either.
    */
-  private async roll(tag: string, replacedTag: string, sources: { release: ComposeContainerBody; previous: IContainerBodySource }): Promise<IUpdateOutcome> {
+  private async roll(tag: string, replacedTag: string, sources: { release: ComposeContainerBody; previous: IContainerBodySource }, allowRestart: boolean): Promise<IUpdateOutcome> {
     this.onStep(`Starting each new app beside the running one`);
     const rolled = await this.rolling(this.stackFor(tag, sources.release)).run(tag);
     const healthy = rolled && await this.health.reports(tag);
@@ -169,7 +169,7 @@ export class SelfUpdateRun {
       return { state: UpdaterState.ROLLED_BACK.value, error: restored ? `${why}; ${replacedTag} is serving again.` : `${why}, and putting ${replacedTag} back did not finish — the stack needs a person.` };
     }
     this.onStep('Removing what the update replaced');
-    return this.converged(tag, sources.release, true);
+    return this.converged(tag, sources.release, !allowRestart); // who accepted a restart gets the edge moved too
   }
 
   /**
@@ -200,12 +200,12 @@ export class SelfUpdateRun {
    * release's definitions. The new version already serves, so a service that cannot follow is reported
    * and keeps running as it was rather than undoing the update.
    */
-  private async converged(tag: string, release: ComposeContainerBody, rolling: boolean): Promise<IUpdateOutcome> {
-    const problems = await new ServiceConvergence(this.engine, release, [...SelfUpdateRun.SERVICES, SelfUpdateRun.UPDATER], (step) => this.onStep(step), rolling, this.pause).run();
+  private async converged(tag: string, release: ComposeContainerBody, keepsEdge: boolean): Promise<IUpdateOutcome> {
+    const problems = await new ServiceConvergence(this.engine, release, [...SelfUpdateRun.SERVICES, SelfUpdateRun.UPDATER], (step) => this.onStep(step), keepsEdge, this.pause).run();
     // Only now: a restarted edge and any one-shot have just left the older images, which Docker would not
     // have removed while a container still used them.
     await this.prune(tag);
-    return { state: UpdaterState.SUCCEEDED.value, error: problems.length ? `Updated, but not brought to the release's compose files: ${problems.join('; ')}` : '' };
+    return { state: UpdaterState.SUCCEEDED.value, error: problems.length ? `Updated, but not everything moved to the release: ${problems.join('; ')}` : '' };
   }
 
   private stackFor(tag: string, source: IContainerBodySource): EngineStack {

@@ -146,6 +146,12 @@ export class SelfUpdatePanel extends AdminComponent {
     return AdminI18n.t('settings.updates.selfUpdate.deployMode', { mode: status.deployMode, reason: status.deployReason ?? '' });
   }
 
+  /** What a finished update left as it was: a service that could not follow, or the edge, kept so no visitor is refused. */
+  private get leftLine(): string {
+    const status = this.selfUpdate.status;
+    return status?.state === 'succeeded' ? status.error ?? '' : '';
+  }
+
   render(): ReactNode {
     const line = this.statusLine;
     return (
@@ -155,6 +161,7 @@ export class SelfUpdatePanel extends AdminComponent {
         </SettingRow>
         <div className="fc-settings-note fc-settings-note--of-row"><Hint variant={UpdateNoteTone.of(line.tone)}>{line.text}</Hint></div>
         {this.deployLine && !this.held ? <div className="fc-settings-note fc-settings-note--of-row"><Hint>{this.deployLine}</Hint></div> : null}
+        {this.leftLine ? <div className="fc-settings-note fc-settings-note--of-row"><Hint>{this.leftLine}</Hint></div> : null}
         {this.held ? (
           <div className="fc-settings-note fc-settings-note--of-row">
             <Button variant={ButtonVariant.PRIMARY} isLoading={this.restarting} onClick={() => { this.confirmRestart = true; }}>
