@@ -602,7 +602,7 @@
       "explicitMode": "明确使用当前主题中的此布局。"
     },
     "scopeGate": {
-      "text": "{{what}}属于平台，不属于此站点。请切换到平台范围以打开。",
+      "text": "{{what}}属于平台，不属于此站点。",
       "open": "打开平台范围"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "包含全部设置的默认控制台",
       "site": "站点",
       "platform": "平台",
-      "choose": "选择站点",
-      "platformHint": "不选站点 — 插件、主题、来源、站点、平台设置",
       "viaRole": "通过平台角色",
       "switch": "切换站点",
-      "lockedShort": "此控制台仅用于一个站点。"
+      "lockedShort": "此控制台仅用于一个站点。",
+      "recent": "最近打开",
+      "all": "全部 · {{count}}",
+      "search": "搜索站点",
+      "noMatches": "没有匹配的站点",
+      "everySite": "适用于所有站点"
     },
     "account": {
-      "singleSite": "此部署所服务的站点",
       "sites": "站点",
       "addSite": "添加站点",
       "notHere": "此控制台没有账户页面。",
       "profile": "查看个人资料",
       "certificates": "证书",
-      "systemSettings": "系统设置",
       "signOut": "退出登录",
       "account": "账户",
       "yours": "您的账户",
@@ -727,7 +728,8 @@
       "expand": "展开侧边栏",
       "search": "搜索",
       "searchShortcut": "⌘K",
-      "noMatches": "菜单中没有与“{{query}}”匹配的项"
+      "noMatches": "菜单中没有与“{{query}}”匹配的项",
+      "updateWaits": "有待安装的更新"
     },
     "workspace": {
       "unavailable": "工作区不可用",
@@ -739,10 +741,8 @@
       "askAdmin": "该工作区的管理员可以将您添加进来。"
     },
     "chooser": {
-      "unavailable": "不可用",
       "noAccess": "无站点访问权限",
       "emptyText": "您的账户尚未加入任何站点，因此此处没有可管理的内容。平台管理员可以将您添加到站点。",
-      "text": "您的权限按站点分别设定，请选择要使用的站点。您可以随时在页头中切换。",
       "signedInAs": "您当前以 <strong>{{email}}</strong> 身份登录。"
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "未注册 AI 工作区扩展。请添加一个挂载 <code>admin.minimal.root</code> 的管理扩展。"
     },
     "brand": {
-      "by": "由 {{company}} 提供",
-      "markAlt": "{{name}} 标志"
+      "by": "由 {{company}} 提供"
     },
     "openMenu": "打开菜单",
     "notifications": {

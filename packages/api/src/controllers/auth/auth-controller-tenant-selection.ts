@@ -1,4 +1,5 @@
-import { AuthControllerBoundScopeLook } from '@api/controllers/auth/auth-controller-bound-scope-look';
+import { AuthControllerConsoleEntry } from '@api/controllers/auth/auth-controller-console-entry';
+import { SiteBehindPlatformPage } from '@api/services/request/site-behind-platform-page';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { Request, Response } from 'express';
 import { ApplicationUrlUtils, NetworkAddressUtils, PlatformSettingsService, SiteBaseUrl, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
@@ -12,18 +13,9 @@ import { SiteOwnedWrites } from '@api/services/system/site-owned-writes';
  * for that tenant, which is what stops a token issued for one site being replayed against another.
  * Leaving returns to the platform scope the same way.
  */
-export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook {
+export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
   /** How a platform admin opens a workspace from the shared host: as its appearance, or the default console. */
   static readonly WORKSPACE_MODES = ['appearance', 'configure'];
-
-  /**
-   * The session claim saying its holder STEPPED OUT to the platform on purpose.
-   *
-   * An account with exactly one site enters it at login and whenever the console finds a session outside
-   * it (`ClientLayoutSiteStateHooks`). Leaving on purpose must not be undone that way: leaving writes
-   * this claim, selecting a site drops it.
-   */
-  static readonly PLATFORM_CHOSEN_CLAIM = 'platformChosen';
 
   /**
    * The tenants this account may enter. Empty on a single-tenant deployment, where tenancy is off
@@ -46,7 +38,6 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
       appearance: entry.tenant.appearance,
     }));
   }
-
 
   /**
    * Re-mints the session token for a DIFFERENT tenant and replaces the cookie.
@@ -88,7 +79,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
    * scope — and is a real destination, not a missing argument: `scopeSessionToTenant` already returns
    * the account's unscoped roles for it, and `generateToken` simply omits the claim.
    */
-  protected async reissueSessionForTenant(req: Request, res: Response, user: any, tenantId: string | undefined, workspaceMode?: string, platformChosen = false): Promise<string> {
+  protected async reissueSessionForTenant(req: Request, res: Response, user: any, tenantId: string | undefined, workspaceMode?: string, leftTenantId?: string): Promise<string> {
     const sessionDurationMinutes = await this.getSessionDurationMinutes();
     const maxAgeMs = sessionDurationMinutes * 60 * 1000;
     // `req.user` is a DECODED token, so it already carries the claims jwt issued — `exp`, `iat`,
@@ -100,8 +91,8 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     // is supplied, so a `tenantId` carried over from the token being replaced would survive
     // `tenantId: undefined` untouched. Stepping out of a site would then re-mint the site you were
     // already in — which is exactly what it did until this line.
-    const { exp, iat, nbf, workspaceMode: previousMode, tenantId: previousTenantId, [AuthControllerTenantSelection.PLATFORM_CHOSEN_CLAIM]: previousChoice, ...identity } = user as Record<string, unknown>;
-    void exp; void iat; void nbf; void previousMode; void previousTenantId; void previousChoice;
+    const { exp, iat, nbf, workspaceMode: previousMode, leftTenantId: previousLeft, tenantId: previousTenantId, ...identity } = user as Record<string, unknown>;
+    void exp; void iat; void nbf; void previousMode; void previousLeft; void previousTenantId;
     // Re-resolve from the ACCOUNT, never from the token being replaced: that token's roles are already
     // scoped to whichever site the session was in, and narrowing a narrowed set would let one site's
     // roles decide what the next site grants.
@@ -116,7 +107,8 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     // default console to configure it. A per-session claim, never a tenant setting: the workspace's
     // own admins can never obtain it, because on their host the appearance is locked (T6 §3.3).
     if (workspaceMode) (identity as Record<string, unknown>).workspaceMode = workspaceMode;
-    if (platformChosen && !tenantId) (identity as Record<string, unknown>)[AuthControllerTenantSelection.PLATFORM_CHOSEN_CLAIM] = true;
+    // The site just stepped out of, so the console can open the platform's pages over it (`leaveTenant`).
+    if (leftTenantId) (identity as Record<string, unknown>).leftTenantId = leftTenantId;
     const token = await this.auth.generateToken(
       identity as any,
       { expiresIn: `${sessionDurationMinutes}m`, tenantId },
@@ -169,6 +161,10 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     const sold = workspace ? null : await WorkspaceHostService.soldOnCustomerConsole(req, this.db, String(user.id));
     const tenants = workspace ? all.filter((tenant) => tenant.id === workspace.id) : sold ? all.filter((tenant) => sold.includes(tenant.id)) : all;
     const current = String((req as any).tenantId || '') || null;
+    const site = current ?? (SiteBehindPlatformPage.of(req) || null);
+    const visited = await this.visitedConsoleSites(String(user.id));
+    const reaches = (id: string | null) => (id && tenants.some((tenant) => tenant.id === id) ? id : null);
+    const left = site ? null : reaches(String(user?.leftTenantId || ''));
     // Where the bound site's pages are served, from its own declared hosts. The admin opens "view on
     // site" and Preview links there. Without it they fell back to guessing from the console's own
     // hostname, and every Preview on a site opened the console and answered "Collection Not Found".
@@ -180,9 +176,16 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
       current,
       locked: workspace !== null || (sold !== null && tenants.length <= 1),
       mode: String(user?.workspaceMode || '') || null,
-      platformChosen: user?.[AuthControllerTenantSelection.PLATFORM_CHOSEN_CLAIM] === true,
+      // The site the console stands in: the bound one, or on a platform page the session's own behind it.
+      site,
+      // Where a session standing in no site goes, and the sites this person opened last, newest first.
+      suggested: site ? null : left ?? (await this.consoleEntrySite(req, visited, tenants)) ?? null,
+      left, // stepped out of that site for the platform: its pages are what to open over it
+      // The site whose own address this console was opened at, when this person may enter it.
+      addressSite: reaches(await this.addressSite(req)),
+      recent: visited.filter((id) => tenants.some((tenant) => tenant.id === id)),
       storefrontUrl, apiHostUrl: current ? await SiteBaseUrl.apiHostUrl(current) : '',
-      ...(await this.boundLook(current ? tenants.find((tenant) => tenant.id === current) : undefined)),
+      ...(await this.boundLook(site ? tenants.find((tenant) => tenant.id === site) : undefined)),
       tenants,
       siteOwnedWrites: SiteOwnedWrites.possible(req),
     });
@@ -263,18 +266,15 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
     }
 
     await this.reissueSessionForTenant(req, res, user, tenantId, mode || undefined);
+    await this.rememberConsoleSite(String(user.id), tenantId);
     this.describeSessionCookieExchange(req, res, tenantId);
     return res.json({ ok: true, tenantId, mode: mode || null });
   }
 
   /**
-   * Step OUT of every site, into the platform scope — the console with no tenant bound, where the
-   * things that belong to the installation rather than to any one site are managed.
-   *
-   * The way back. Selecting a site was one-way: `selectTenant` refuses an empty id and the re-issue
-   * could not mint a claim-less token, so an operator who picked a site stayed in one until they
-   * logged in again. The scope existed on the api side all along — a session with no tenant claim is
-   * already carried through unbound — with no route to reach it.
+   * Step OUT of a site, to the platform: the way out of a console whose shell draws its own menu. The
+   * console then stands the platform's pages over the site just left (`left` in `availableTenants`).
+   * The built-in console needs no leaving: it opens those pages itself ({@link AdminScopeHeaderConstants}).
    *
    * PLATFORM ADMINS ONLY, enforced by the guard on the route. A site's own administrator has no
    * platform scope to step into, and handing them one would be the trust boundary the whole tenancy
@@ -294,7 +294,7 @@ export class AuthControllerTenantSelection extends AuthControllerBoundScopeLook 
       return res.status(403).json({ error: 'platform_admin_required' });
     }
 
-    await this.reissueSessionForTenant(req, res, user, undefined, undefined, true);
+    await this.reissueSessionForTenant(req, res, user, undefined, undefined, String((req as any).tenantId || '') || undefined);
     return res.json({ ok: true, tenantId: null });
   }
 }

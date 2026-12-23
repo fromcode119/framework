@@ -602,7 +602,7 @@
       "explicitMode": "Përdor shprehimisht këtë paraqitje nga tema aktive."
     },
     "scopeGate": {
-      "text": "{{what}} i përket platformës dhe nuk është pjesë e këtij sajti. Kaloni te fusha e Platformës për ta hapur.",
+      "text": "{{what}} i përket platformës dhe nuk është pjesë e këtij sajti.",
       "open": "Hap fushën e Platformës"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Konsola standarde me të gjitha cilësimet",
       "site": "Sajti",
       "platform": "Platforma",
-      "choose": "Zgjidhni një sajt",
-      "platformHint": "Pa sajt — shtojca, tema, burime, sajte, cilësime të platformës",
       "viaRole": "përmes rolit në platformë",
       "switch": "Ndërro sajtin",
-      "lockedShort": "Kjo konsolë është për një sajt."
+      "lockedShort": "Kjo konsolë është për një sajt.",
+      "recent": "Hapur së fundi",
+      "all": "Të gjitha · {{count}}",
+      "search": "Kërko sajt",
+      "noMatches": "Nuk ka sajt të tillë",
+      "everySite": "Vlen për të gjitha sajtet"
     },
     "account": {
-      "singleSite": "Sajti që shërben ky instalim",
       "sites": "Sajtet",
       "addSite": "Shto një sajt",
       "notHere": "Kjo konsolë nuk ka faqe llogarie.",
       "profile": "Shiko profilin",
       "certificates": "Certifikatat",
-      "systemSettings": "Cilësimet e sistemit",
       "signOut": "Dil",
       "account": "Llogaria",
       "yours": "Llogaria juaj",
@@ -727,7 +728,8 @@
       "expand": "Zgjero shiritin anësor",
       "search": "Kërko",
       "searchShortcut": "⌘K",
-      "noMatches": "Asgjë në menu nuk përputhet me “{{query}}”"
+      "noMatches": "Asgjë në menu nuk përputhet me “{{query}}”",
+      "updateWaits": "Një përditësim është në pritje"
     },
     "workspace": {
       "unavailable": "Hapësira e punës nuk është e disponueshme",
@@ -739,10 +741,8 @@
       "askAdmin": "Dikush që e administron mund t’ju shtojë."
     },
     "chooser": {
-      "unavailable": "Nuk është e disponueshme",
       "noAccess": "Nuk keni qasje në asnjë sajt",
       "emptyText": "Llogaria juaj ende nuk është anëtare e asnjë sajti, ndaj këtu nuk ka asgjë për të administruar. Një administrator i platformës mund t’ju shtojë në një të tillë.",
-      "text": "Çfarë mund të bëni përcaktohet për çdo sajt, ndaj zgjidhni atë ku dëshironi të punoni. Mund ta ndërroni në çdo kohë nga koka e faqes.",
       "signedInAs": "Jeni identifikuar si <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nuk është regjistruar asnjë zgjerim i hapësirës së punës me AI. Shtoni një zgjerim administrimi që montohet në <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "nga {{company}}",
-      "markAlt": "Logoja e {{name}}"
+      "by": "nga {{company}}"
     },
     "openMenu": "Hap menynë",
     "notifications": {

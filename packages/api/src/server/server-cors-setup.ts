@@ -1,6 +1,6 @@
 import cors from 'cors';
 import express from 'express';
-import { ApplicationDomainSettingsUtils, ApplicationHostUtils, EnvUtils, Logger, SitePluginResponseRules, SystemConstants, TenantResolverService } from '@fromcode119/core';
+import { AdminScopeHeaderConstants, AdminSiteHeaderConstants, ApplicationDomainSettingsUtils, ApplicationHostUtils, EnvUtils, Logger, SitePluginResponseRules, SystemConstants, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
 export class ServerCorsSetup {
@@ -113,7 +113,8 @@ export class ServerCorsSetup {
         'Accept',
         'Origin',
         'X-Framework-Client',
-        'X-Framework-Site',
+        AdminSiteHeaderConstants.NAME,
+        AdminScopeHeaderConstants.NAME,
         'X-CSRF-Token',
         'X-Reset-Context',
         'X-App-Locale',

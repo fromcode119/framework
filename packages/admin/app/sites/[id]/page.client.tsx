@@ -176,7 +176,7 @@ export class SiteDetailPageClient extends AdminComponent {
     this.entering = true;
     try {
       await AdminApi.post(AdminConstants.ENDPOINTS.AUTH.TENANTS_SELECT, { tenantId: this.id });
-      window.location.assign(AdminPathUtils.toBrowserPath(AdminConstants.ROUTES.ROOT));
+      window.location.assign(AdminPathUtils.toSitePath(AdminConstants.ROUTES.ROOT));
     } catch (err: any) {
       this.entering = false;
       this.runtime.notify.addNotification({ title: AdminI18n.t('sites.couldNotOpenTheSite'), message: err?.message || AdminI18n.t('sites.theSiteCouldNotBe3'), type: NotificationType.ERROR });
@@ -223,7 +223,7 @@ export class SiteDetailPageClient extends AdminComponent {
               : null}
             {this.tab.value === SiteTab.DOMAINS.value ? <SiteDomainsCard tenantId={site.id} /> : null}
             {this.tab.value === SiteTab.MEMBERS.value ? <SiteMembersCard site={site} onChanged={this.apply} /> : null}
-            {this.tab.value === SiteTab.EXPORTS.value ? <SiteExportsCard site={site} theme={this.theme} /> : null}
+            {this.tab.value === SiteTab.EXPORTS.value ? <SiteExportsCard site={site} /> : null}
             {this.tab.value === SiteTab.DANGER.value ? <SiteIdCard site={site} onIdChanged={this.onIdChanged} /> : null}
             {this.tab.value === SiteTab.DANGER.value ? <SiteDangerCard site={site} onDeleted={this.onDeleted} /> : null}
           </div>

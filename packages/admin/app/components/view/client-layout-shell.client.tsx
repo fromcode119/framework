@@ -8,7 +8,6 @@ import { ClientLayoutHeader } from '@/app/components/view/client-layout-header.c
 import { FrameworkIcons } from '@fromcode119/react';
 import { Loader } from '@/components/ui/view/loader.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { AuthUtils } from '@/lib/auth-utils';
 import { ApplicationUrlUtils, AppPathConstants } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
 import { Bridge, prop } from '@fromcode119/react-class-components';
@@ -17,7 +16,7 @@ import { IClientLayoutShellValues } from '@/app/interfaces/client-layout-shell-v
 import { ClientLayoutAuthStateHooks } from '@/app/services/client-layout-auth-state-hooks';
 import { ClientLayoutNavigationStateHooks } from '@/app/services/client-layout-navigation-state-hooks';
 import { ClientLayoutSiteStateHooks } from '@/app/services/client-layout-site-state-hooks';
-import { SiteChooser } from '@/app/components/view/site-chooser.client';
+import { NoSiteAccess } from '@/app/components/view/no-site-access.client';
 import { WorkspaceAccessDenied } from '@/app/components/view/workspace-access-denied.client';
 import { ReadOnlyAccessNotice } from '@/app/components/view/read-only-access-notice.client';
 import { SiteChangedElsewhereBar } from '@/app/components/view/site-changed-elsewhere-bar.client';
@@ -85,10 +84,7 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
               type="button"
               variant={ButtonVariant.GHOST}
               block
-              onClick={() => {
-                AuthUtils.purgeAuth();
-                authState.router.push(AdminConstants.ROUTES.AUTH.LOGIN);
-              }}
+              onClick={authState.logout}
             >
               {AdminI18n.t('shell.account.signOut')}
             </Button>
@@ -116,13 +112,11 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
       return <div className="min-h-screen fc-canvas font-sans transition-colors duration-300 ">{this.children}</div>;
     }
 
-    // An admin role can live on a MEMBERSHIP, and a membership only applies while its site is in
-    // scope. Reaching more than one site, login cannot pick for you, and a site-less session is
-    // judged by the account's GLOBAL roles — so a site administrator saw every screen refuse it in
-    // turn. Ask the one question that decides all of them, before rendering any of them.
-    if (siteState.mustChooseSite) {
-      return <SiteChooser sites={siteState.tenants} />;
+    // The console is on its way into a site (`ConsoleEntryRule`): nothing of the page behind it is right yet.
+    if (siteState.moving) {
+      return <div className="flex min-h-screen items-center justify-center fc-canvas"><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.signingIn')} /></div>;
     }
+    if (siteState.noSite) return <NoSiteAccess />;
 
     if (authState.isMinimalPath) {
       return (
@@ -155,16 +149,15 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
           isMini={navigationState.isMini}
           onMiniToggle={() => navigationState.setIsMini(!navigationState.isMini)}
           onActiveContextChange={navigationState.setActivePrimaryContextId}
-          sectionPages={navigationState.secondaryResolved.items}
-          settingsPages={navigationState.settingsPages}
-          searchPages={navigationState.searchPages}
+          site={siteState.state}
+          menus={navigationState.menus}
           activePrimaryPathOverride={String(navigationState.activePrimaryItem?.path || '')}
           activeChildPathOverride={String(navigationState.secondaryResolved?.activeSourcePath || '')}
         />
         {/* A sub-menu's pages, beside the menu on a desktop — filled by the menu itself (NavGroupPanel). */}
         <div id={NavGroupPanel.ROOT_ID} className="fc-nav-second" />
         <main className="relative flex min-h-screen min-w-0 flex-1 flex-col transition-all duration-300 ease-in-out" onMouseEnter={navigationState.handleMainContentMouseEnter}>
-          <ClientLayoutHeader onMenuClick={() => navigationState.setSidebarOpen(true)} />
+          <ClientLayoutHeader onMenuClick={() => navigationState.setSidebarOpen(true)} siteName={siteState.state?.current?.label ?? ''} />
           {authState.user?.readOnly ? ReadOnlyAccessNotice.render() : null}
           <SiteChangedElsewhereBar />
           {/* The horizontal clip lives on the CONTENT wrapper, not on <main>: wrapping the header in it

@@ -47,6 +47,7 @@
 .fc-page-header__main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 16rem; }
 .fc-page-header__text { min-width: 0; }
 .fc-page-header__title { margin: 0; font-size: var(--fc-settings-page-title); font-weight: var(--fc-weight-strong); line-height: 28px; color: var(--fc-text); }
+.fc-page-header__title:has(> .fc-state-badge) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .fc-page-header__subtitle { margin: 0; font-size: var(--fc-settings-text); line-height: 20px; color: var(--fc-text-muted); }
 .fc-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 /* A screen often hands its buttons over in one row of its own: that row folds too, or on a phone the
@@ -202,8 +203,7 @@
 }
 /* Inside a page's content it takes the content's edges and keeps a row's gap below it. */
 .fc-ext-page .fc-scope-notice { margin: 0 0 12px; }
-.fc-scope-notice__go { padding: 0; border: 0; background: none; cursor: pointer; font-size: inherit; }
-.fc-scope-notice__go::before { content: ' · '; color: var(--fc-text-muted); font-weight: 400; }
+.fc-scope-notice__go { padding: 0; margin-inline-start: 6px; border: 0; background: none; cursor: pointer; font-size: inherit; }
 .fc-scope-notice button, .fc-scope-notice a { color: var(--fc-brand); font-weight: var(--fc-weight-strong); text-decoration: none; }
 .fc-scope-notice__go::after { content: ' →'; }
 

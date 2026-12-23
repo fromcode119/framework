@@ -602,7 +602,7 @@
       "explicitMode": "Käyttää nimenomaisesti tätä aktiivisen teeman asettelua."
     },
     "scopeGate": {
-      "text": "{{what}} kuuluu alustalle eikä ole osa tätä sivustoa. Avaa se vaihtamalla alustatasolle.",
+      "text": "{{what}} kuuluu alustalle eikä ole osa tätä sivustoa.",
       "open": "Avaa alustataso"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Oletuskonsoli kaikkine asetuksineen",
       "site": "Sivusto",
       "platform": "Alusta",
-      "choose": "Valitse sivusto",
-      "platformHint": "Ei sivustoa — lisäosat, teemat, lähteet, sivustot, alustan asetukset",
       "viaRole": "alustaroolin kautta",
       "switch": "Vaihda sivustoa",
-      "lockedShort": "Tämä konsoli on yhdelle sivustolle."
+      "lockedShort": "Tämä konsoli on yhdelle sivustolle.",
+      "recent": "Viimeksi avatut",
+      "all": "Kaikki · {{count}}",
+      "search": "Hae sivustoa",
+      "noMatches": "Sivustoa ei löydy",
+      "everySite": "Koskee kaikkia sivustoja"
     },
     "account": {
-      "singleSite": "Sivusto, jota tämä käyttöönotto palvelee",
       "sites": "Sivustot",
       "addSite": "Lisää sivusto",
       "notHere": "Tässä konsolissa ei ole tilisivua.",
       "profile": "Näytä profiili",
       "certificates": "Varmenteet",
-      "systemSettings": "Järjestelmäasetukset",
       "signOut": "Kirjaudu ulos",
       "account": "Tili",
       "yours": "Oma tili",
@@ -727,7 +728,8 @@
       "expand": "Laajenna sivupalkki",
       "search": "Hae",
       "searchShortcut": "⌘K",
-      "noMatches": "Mikään valikossa ei vastaa hakua ”{{query}}”"
+      "noMatches": "Mikään valikossa ei vastaa hakua ”{{query}}”",
+      "updateWaits": "Päivitys odottaa"
     },
     "workspace": {
       "unavailable": "Työtila ei ole käytettävissä",
@@ -739,10 +741,8 @@
       "askAdmin": "Työtilan ylläpitäjä voi lisätä sinut."
     },
     "chooser": {
-      "unavailable": "Ei käytettävissä",
       "noAccess": "Ei pääsyä sivustoille",
       "emptyText": "Tilisi ei ole vielä minkään sivuston jäsen, joten täällä ei ole hallittavaa. Alustan ylläpitäjä voi lisätä sinut sivustolle.",
-      "text": "Käyttöoikeutesi määritetään sivustokohtaisesti, joten valitse sivusto, jolla haluat työskennellä. Voit vaihtaa sivustoa milloin tahansa yläpalkista.",
       "signedInAs": "Olet kirjautunut käyttäjänä <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Tekoälytyötilan laajennusta ei ole rekisteröity. Lisää hallinnan laajennus, joka liittää <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "tekijä: {{company}}",
-      "markAlt": "{{name}} -tunnus"
+      "by": "tekijä: {{company}}"
     },
     "openMenu": "Avaa valikko",
     "notifications": {

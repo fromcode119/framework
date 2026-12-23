@@ -602,7 +602,7 @@
       "explicitMode": "Usa explícitamente este diseño del tema activo."
     },
     "scopeGate": {
-      "text": "{{what}} pertenece a la plataforma y no forma parte de este sitio. Cambie al ámbito de la plataforma para abrirlo.",
+      "text": "{{what}} pertenece a la plataforma y no forma parte de este sitio.",
       "open": "Abrir ámbito de la plataforma"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "La consola predeterminada con todos los ajustes",
       "site": "Sitio",
       "platform": "Plataforma",
-      "choose": "Elija un sitio",
-      "platformHint": "Sin sitio: plugins, temas, fuentes, sitios y ajustes de la plataforma",
       "viaRole": "mediante rol de plataforma",
       "switch": "Cambiar de sitio",
-      "lockedShort": "Esta consola es para un solo sitio."
+      "lockedShort": "Esta consola es para un solo sitio.",
+      "recent": "Abiertos recientemente",
+      "all": "Todos · {{count}}",
+      "search": "Buscar sitio",
+      "noMatches": "No hay ningún sitio así",
+      "everySite": "Se aplica a todos los sitios"
     },
     "account": {
-      "singleSite": "El sitio que sirve esta implementación",
       "sites": "Sitios",
       "addSite": "Añadir un sitio",
       "notHere": "Esta consola no tiene página de cuenta.",
       "profile": "Ver perfil",
       "certificates": "Certificados",
-      "systemSettings": "Ajustes del sistema",
       "signOut": "Cerrar sesión",
       "account": "Cuenta",
       "yours": "Su cuenta",
@@ -727,7 +728,8 @@
       "expand": "Expandir barra lateral",
       "search": "Buscar",
       "searchShortcut": "⌘K",
-      "noMatches": "Nada en el menú coincide con «{{query}}»"
+      "noMatches": "Nada en el menú coincide con «{{query}}»",
+      "updateWaits": "Hay una actualización pendiente"
     },
     "workspace": {
       "unavailable": "Espacio de trabajo no disponible",
@@ -739,10 +741,8 @@
       "askAdmin": "Alguien que lo administre puede añadirle."
     },
     "chooser": {
-      "unavailable": "No disponible",
       "noAccess": "Sin acceso a sitios",
       "emptyText": "Su cuenta aún no es miembro de ningún sitio, así que no hay nada que administrar. Un administrador de la plataforma puede añadirle a uno.",
-      "text": "Lo que puede hacer se decide por sitio, así que elija aquel en el que quiere trabajar. Puede cambiar en cualquier momento desde la cabecera.",
       "signedInAs": "Ha iniciado sesión como <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "No hay ninguna extensión de espacio de trabajo de IA registrada. Añada una extensión de administración que monte <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "por {{company}}",
-      "markAlt": "Logotipo de {{name}}"
+      "by": "por {{company}}"
     },
     "openMenu": "Abrir menú",
     "notifications": {

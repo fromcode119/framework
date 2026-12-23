@@ -1,6 +1,7 @@
 import { Loader } from '@/components/ui/view/loader.client';
 import { PagePermissionGate } from '@/components/view/page-permission-gate.client';
 import { ClientLayoutAuthStateHooks } from '@/app/services/client-layout-auth-state-hooks';
+import { ClientLayoutSiteStateHooks } from '@/app/services/client-layout-site-state-hooks';
 import { PluginLoader } from '@/app/components/view/plugin-loader.client';
 import { WorkspaceAccessDenied } from '@/app/components/view/workspace-access-denied.client';
 import { WorkspaceConsoleExitBar } from '@/app/components/view/workspace-console-exit-bar.client';
@@ -22,10 +23,12 @@ import { PlatformAccess } from '@/lib/tenants/platform-access';
  */
 export class AppearanceSecurityGate extends Bridge<IAppearanceSecurityGateValues, IAppearanceSecurityGateProps> {
   protected read(): IAppearanceSecurityGateValues {
-    return { authState: ClientLayoutAuthStateHooks.useState() };
+    const authState = ClientLayoutAuthStateHooks.useState();
+    // A session that stepped out of its site can still be shown a custom console: it needs its way in too.
+    return { authState, siteState: ClientLayoutSiteStateHooks.useState(authState.user, authState.isAuthPage) };
   }
 
-  protected present({ authState }: IAppearanceSecurityGateValues): ReactNode {
+  protected present({ authState, siteState }: IAppearanceSecurityGateValues): ReactNode {
     const { Shell, nav, user, children } = this.props;
     if (authState.isInitialized === null || (authState.isAuthLoading && !authState.isAuthPage)) {
       return <div className="flex min-h-screen items-center justify-center fc-canvas transition-colors duration-500 "><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.signingIn')} /></div>;
@@ -49,6 +52,10 @@ export class AppearanceSecurityGate extends Bridge<IAppearanceSecurityGateValues
     // shell: it exists only on a route that only a session-less visitor is shown.
     if (authState.isAuthPage) {
       return <div className="min-h-screen fc-canvas font-sans transition-colors duration-300 ">{children}</div>;
+    }
+
+    if (siteState.moving) {
+      return <div className="flex min-h-screen items-center justify-center fc-canvas"><Loader className="fc-loader--late" label={AdminI18n.t('shell.auth.signingIn')} /></div>;
     }
 
     // Authed user (any role) on a normal page. PluginLoader is the shared DATA layer (loads plugin metadata + the

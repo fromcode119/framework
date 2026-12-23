@@ -602,7 +602,7 @@
       "explicitMode": "Dùng cố định bố cục này từ giao diện đang dùng."
     },
     "scopeGate": {
-      "text": "{{what}} thuộc về nền tảng, không thuộc trang này. Hãy chuyển sang phạm vi Nền tảng để mở.",
+      "text": "{{what}} thuộc về nền tảng, không thuộc trang này.",
       "open": "Mở phạm vi Nền tảng"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Bảng điều khiển mặc định với đầy đủ cài đặt",
       "site": "Trang",
       "platform": "Nền tảng",
-      "choose": "Chọn một trang",
-      "platformHint": "Không có trang — plugin, giao diện, nguồn, trang, cài đặt nền tảng",
       "viaRole": "thông qua vai trò nền tảng",
       "switch": "Chuyển trang",
-      "lockedShort": "Bảng điều khiển này dành cho một trang."
+      "lockedShort": "Bảng điều khiển này dành cho một trang.",
+      "recent": "Mở gần đây",
+      "all": "Tất cả · {{count}}",
+      "search": "Tìm trang",
+      "noMatches": "Không có trang nào như vậy",
+      "everySite": "Áp dụng cho mọi trang"
     },
     "account": {
-      "singleSite": "Trang mà hệ thống này phục vụ",
       "sites": "Trang",
       "addSite": "Thêm trang",
       "notHere": "Bảng điều khiển này không có trang tài khoản.",
       "profile": "Xem hồ sơ",
       "certificates": "Chứng chỉ",
-      "systemSettings": "Cài đặt hệ thống",
       "signOut": "Đăng xuất",
       "account": "Tài khoản",
       "yours": "Tài khoản của bạn",
@@ -727,7 +728,8 @@
       "expand": "Mở rộng thanh bên",
       "search": "Tìm kiếm",
       "searchShortcut": "⌘K",
-      "noMatches": "Không có mục nào trong menu khớp với “{{query}}”"
+      "noMatches": "Không có mục nào trong menu khớp với “{{query}}”",
+      "updateWaits": "Có bản cập nhật đang chờ"
     },
     "workspace": {
       "unavailable": "Không gian làm việc không khả dụng",
@@ -739,10 +741,8 @@
       "askAdmin": "Người quản trị không gian này có thể thêm bạn."
     },
     "chooser": {
-      "unavailable": "Không khả dụng",
       "noAccess": "Không có quyền truy cập trang",
       "emptyText": "Tài khoản của bạn chưa là thành viên của trang nào, nên không có gì ở đây để quản trị. Quản trị viên nền tảng có thể thêm bạn vào một trang.",
-      "text": "Quyền hạn của bạn được xác định theo từng trang, vì vậy hãy chọn trang bạn muốn làm việc. Bạn có thể chuyển đổi bất cứ lúc nào từ thanh tiêu đề.",
       "signedInAs": "Bạn đang đăng nhập với tên <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Chưa đăng ký tiện ích mở rộng không gian AI nào. Hãy thêm một tiện ích quản trị gắn vào <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "bởi {{company}}",
-      "markAlt": "Biểu tượng {{name}}"
+      "by": "bởi {{company}}"
     },
     "openMenu": "Mở menu",
     "notifications": {

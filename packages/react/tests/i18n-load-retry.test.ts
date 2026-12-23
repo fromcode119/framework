@@ -21,6 +21,7 @@ describe('ContextProviderI18nHooks — texts that failed to load', () => {
     setOverrides: vi.fn(),
     setMenuItems: vi.fn(),
     setSecondaryPanel: vi.fn(),
+    setCounterpart: vi.fn(),
     setCollections: vi.fn(),
   }));
   let api: { get: ReturnType<typeof vi.fn> };

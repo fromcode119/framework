@@ -10,7 +10,7 @@ export class ClientLayoutSidebarStateHooks {
   private static readonly adminServices = AdminServices.getInstance();
 
   static useState(args: { isAuthPage: boolean; user: any }) {
-    const { loadConfig, settings, menuItems, plugins, secondaryPanel } = ContextHooks.usePlugins();
+    const { settings, menuItems, plugins, secondaryPanel, counterpart } = ContextHooks.usePlugins();
     const [, setTimezoneRenderVersion] = React.useState(0);
     // The phone menu opens from its button and starts closed on every page: remembered, it reopened over
     // the next record after any visit that left it open.
@@ -76,6 +76,7 @@ export class ClientLayoutSidebarStateHooks {
     return {
       settings,
       menuItems,
+      counterpart,
       plugins,
       effectiveSecondaryPanel,
       viewportWidth,

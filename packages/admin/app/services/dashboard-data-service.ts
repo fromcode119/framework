@@ -79,9 +79,9 @@ export class DashboardDataService {
     }
   }
 
-  static async fetchUpdate(): Promise<any | null> {
+  static async fetchUpdate(headers: Record<string, string> = {}): Promise<any | null> {
     try {
-      const data = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.UPDATE_CHECK);
+      const data = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.UPDATE_CHECK, { headers });
       if (data && data.hasUpdate) {
         return data;
       }

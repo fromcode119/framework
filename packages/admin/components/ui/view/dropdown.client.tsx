@@ -15,6 +15,7 @@ import { DropdownPositioning } from '@/components/ui/view/dropdown-positioning.c
 export class Dropdown extends DropdownPositioning {
   componentDidMount(): void {
     document.addEventListener('mousedown', this.handleClickOutside);
+    document.addEventListener('keydown', this.closeOnEscape);
     if (this.isOpen) this.addPositionListeners();
   }
 
@@ -45,8 +46,16 @@ export class Dropdown extends DropdownPositioning {
     if (!this.positioned) this.positioned = true;
   }
 
+  /** Escape closes the menu and gives the focus back to what opened it. */
+  @bound private closeOnEscape(event: KeyboardEvent): void {
+    if (event.key !== 'Escape' || !this.isOpen) return;
+    this.isOpen = false;
+    this.triggerRef.current?.querySelector<HTMLElement>('button, a[href]')?.focus();
+  }
+
   componentWillUnmount(): void {
     document.removeEventListener('mousedown', this.handleClickOutside);
+    document.removeEventListener('keydown', this.closeOnEscape);
     this.removePositionListeners();
     this.stopWatchingSize();
   }
@@ -79,6 +88,10 @@ export class Dropdown extends DropdownPositioning {
   @watch('isOpen') onOpenChange(next: boolean): void {
     if (next) this.addPositionListeners();
     else this.removePositionListeners();
+  }
+
+  @watch('positioned') onPositionedChange(next: boolean): void {
+    if (next) this.onShown?.();
   }
 
   /**

@@ -2,6 +2,7 @@ import { PluginSettingsSubmission } from '@/components/plugins/plugin-settings-s
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { ChangeEvent, FormEvent } from 'react';
 import { bound } from '@fromcode119/react-class-components';
+import { FileDownload } from '@/lib/file-download';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PluginSettingsFormState } from '@/components/plugins/view/plugin-settings-form-state.client';
@@ -109,8 +110,12 @@ export abstract class PluginSettingsFormActions extends PluginSettingsFormState 
   }
 
   @bound
-  exportSettings(): void {
-    window.open(AdminApi.getURL(AdminConstants.ENDPOINTS.PLUGINS.SETTINGS_EXPORT(this.pluginSlug)), '_blank');
+  async exportSettings(): Promise<void> {
+    try {
+      await FileDownload.save(AdminConstants.ENDPOINTS.PLUGINS.SETTINGS_EXPORT(this.pluginSlug));
+    } catch (err: any) {
+      this.status = { type: NotificationType.ERROR, message: String(err?.message ?? '') };
+    }
   }
 
   @bound

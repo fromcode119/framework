@@ -602,7 +602,7 @@
       "explicitMode": "Menggunakan susun atur ini daripada tema aktif secara khusus."
     },
     "scopeGate": {
-      "text": "{{what}} milik platform dan bukan sebahagian daripada laman ini. Tukar ke skop Platform untuk membukanya.",
+      "text": "{{what}} milik platform dan bukan sebahagian daripada laman ini.",
       "open": "Buka Skop Platform"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Konsol lalai dengan semua tetapan",
       "site": "Laman",
       "platform": "Platform",
-      "choose": "Pilih laman",
-      "platformHint": "Tiada laman — pemalam, tema, sumber, laman, tetapan platform",
       "viaRole": "melalui peranan platform",
       "switch": "Tukar laman",
-      "lockedShort": "Konsol ini untuk satu laman."
+      "lockedShort": "Konsol ini untuk satu laman.",
+      "recent": "Dibuka baru-baru ini",
+      "all": "Semua · {{count}}",
+      "search": "Cari laman",
+      "noMatches": "Tiada laman sedemikian",
+      "everySite": "Terpakai untuk semua laman"
     },
     "account": {
-      "singleSite": "Laman yang dilayani oleh penggunaan ini",
       "sites": "Laman",
       "addSite": "Tambah laman",
       "notHere": "Konsol ini tiada halaman akaun.",
       "profile": "Lihat profil",
       "certificates": "Sijil",
-      "systemSettings": "Tetapan sistem",
       "signOut": "Log keluar",
       "account": "Akaun",
       "yours": "Akaun anda",
@@ -727,7 +728,8 @@
       "expand": "Kembangkan bar sisi",
       "search": "Cari",
       "searchShortcut": "⌘K",
-      "noMatches": "Tiada apa-apa dalam menu sepadan dengan “{{query}}”"
+      "noMatches": "Tiada apa-apa dalam menu sepadan dengan “{{query}}”",
+      "updateWaits": "Ada kemas kini menunggu"
     },
     "workspace": {
       "unavailable": "Ruang kerja tidak tersedia",
@@ -739,10 +741,8 @@
       "askAdmin": "Pentadbirnya boleh menambah anda."
     },
     "chooser": {
-      "unavailable": "Tidak tersedia",
       "noAccess": "Tiada akses laman",
       "emptyText": "Akaun anda belum menjadi ahli mana-mana laman, jadi tiada apa-apa di sini untuk ditadbir. Pentadbir platform boleh menambah anda ke salah satu laman.",
-      "text": "Perkara yang boleh anda lakukan ditentukan mengikut laman, jadi pilih laman yang ingin anda usahakan. Anda boleh bertukar pada bila-bila masa daripada pengepala.",
       "signedInAs": "Anda log masuk sebagai <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Tiada sambungan ruang kerja AI didaftarkan. Tambah sambungan pentadbir yang memasang <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "oleh {{company}}",
-      "markAlt": "Tanda {{name}}"
+      "by": "oleh {{company}}"
     },
     "openMenu": "Buka menu",
     "notifications": {

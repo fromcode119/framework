@@ -55,8 +55,8 @@ export class LoginShell extends AdminComponent {
     return (
       <div className="fc-login__toolbar">
         <span className="fc-login__brand">
-          <img className="fc-login__wordmark fc-login__wordmark--light" src={AdminPathUtils.toBrowserPath(AppEnv.BRAND_WORDMARK_LIGHT_PATH)} alt={brandAlt} />
-          <img className="fc-login__wordmark fc-login__wordmark--dark" src={AdminPathUtils.toBrowserPath(AppEnv.BRAND_WORDMARK_DARK_PATH)} alt={brandAlt} />
+          <img className="fc-login__wordmark fc-login__wordmark--light" src={AdminPathUtils.toSitePath(AppEnv.BRAND_WORDMARK_LIGHT_PATH)} alt={brandAlt} />
+          <img className="fc-login__wordmark fc-login__wordmark--dark" src={AdminPathUtils.toSitePath(AppEnv.BRAND_WORDMARK_DARK_PATH)} alt={brandAlt} />
         </span>
         <div className="fc-login__tools">
           {this.helpHidden ? (

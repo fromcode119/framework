@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { DashboardDataService } from '@/app/services/dashboard-data-service';
+import { ConsoleMenus } from '@/app/services/console-menus';
 import { SidebarMenuService } from '@/app/services/sidebar-menu-service';
 import { PlatformBrandingService } from '@/lib/platform-branding-service';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
@@ -17,7 +18,8 @@ import { DashboardFooter } from '@/app/dashboard-footer';
 import { DashboardWidgetBoard } from '@/app/dashboard-widget-board.client';
 import { DashboardSystemWidgets } from '@/app/dashboard-system-widgets';
 import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
-import { state } from '@fromcode119/react-class-components';
+import { bound, state } from '@fromcode119/react-class-components';
+import { AdminPathUtils } from '@/lib/admin-path';
 import { IPluginHealthCounts } from '@/app/plugins/health/interfaces/plugin-health-counts.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -132,6 +134,18 @@ export class AdminPage extends AdminComponent {
     if (this.mounted && updateAvailable) this.updateAvailable = updateAvailable;
   }
 
+  /** A notice whose button leads to a page this console does not have is not shown. */
+  private get reachesUpdates(): boolean {
+    const plugins = this.runtime.plugins;
+    return Boolean(plugins) && ConsoleMenus.reachesUpdates(plugins, this.auth?.user);
+  }
+
+  /** The platform's page: over the open site where there is one, or this console's own without tenancy. */
+  @bound private openUpdates(): void {
+    if (this.runtime.plugins?.counterpart) window.location.assign(AdminPathUtils.toPlatformPath(AdminConstants.ROUTES.SETTINGS.UPDATES));
+    else this.router.push(AdminConstants.ROUTES.SETTINGS.UPDATES);
+  }
+
   /**
    * Plugin registry health for the header status line. On failure `health` stays null and the header
    * states nothing — it must never fall back to a cheerful default.
@@ -166,11 +180,11 @@ export class AdminPage extends AdminComponent {
 
         <div className="fc-dashboard w-full py-6">
           {/* Update Alert */}
-          {updateAvailable && (
+          {updateAvailable && this.reachesUpdates && (
             <DashboardUpdateAlert
               updateAvailable={updateAvailable}
               onDismiss={() => { this.updateAvailable = null; }}
-              onViewDetails={() => this.router.push(AdminConstants.ROUTES.SETTINGS.UPDATES)}
+              onViewDetails={this.openUpdates}
             />
           )}
 

@@ -602,7 +602,7 @@
       "explicitMode": "Usa esplicitamente questo layout del tema attivo."
     },
     "scopeGate": {
-      "text": "{{what}} appartiene alla piattaforma e non fa parte di questo sito. Passa all'ambito Piattaforma per aprirlo.",
+      "text": "{{what}} appartiene alla piattaforma e non fa parte di questo sito.",
       "open": "Apri ambito Piattaforma"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "La console predefinita con tutte le impostazioni",
       "site": "Sito",
       "platform": "Piattaforma",
-      "choose": "Scegli un sito",
-      "platformHint": "Nessun sito — plugin, temi, sorgenti, siti, impostazioni della piattaforma",
       "viaRole": "tramite ruolo di piattaforma",
       "switch": "Cambia sito",
-      "lockedShort": "Questa console è per un solo sito."
+      "lockedShort": "Questa console è per un solo sito.",
+      "recent": "Aperti di recente",
+      "all": "Tutti · {{count}}",
+      "search": "Cerca sito",
+      "noMatches": "Nessun sito corrispondente",
+      "everySite": "Vale per tutti i siti"
     },
     "account": {
-      "singleSite": "Il sito servito da questa installazione",
       "sites": "Siti",
       "addSite": "Aggiungi un sito",
       "notHere": "Questa console non ha una pagina account.",
       "profile": "Visualizza profilo",
       "certificates": "Certificati",
-      "systemSettings": "Impostazioni di sistema",
       "signOut": "Esci",
       "account": "Account",
       "yours": "Il tuo account",
@@ -727,7 +728,8 @@
       "expand": "Espandi barra laterale",
       "search": "Cerca",
       "searchShortcut": "⌘K",
-      "noMatches": "Nessuna voce del menu corrisponde a «{{query}}»"
+      "noMatches": "Nessuna voce del menu corrisponde a «{{query}}»",
+      "updateWaits": "C’è un aggiornamento in attesa"
     },
     "workspace": {
       "unavailable": "Workspace non disponibile",
@@ -739,10 +741,8 @@
       "askAdmin": "Un amministratore del workspace può aggiungerti."
     },
     "chooser": {
-      "unavailable": "Non disponibile",
       "noAccess": "Nessun accesso ai siti",
       "emptyText": "Il tuo account non è ancora membro di alcun sito, quindi qui non c'è nulla da amministrare. Un amministratore della piattaforma può aggiungerti a un sito.",
-      "text": "I permessi sono definiti per ciascun sito, quindi scegli quello in cui vuoi lavorare. Puoi cambiarlo in qualsiasi momento dall'intestazione.",
       "signedInAs": "Hai effettuato l’accesso come <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nessuna estensione del workspace AI registrata. Aggiungi un'estensione di amministrazione che monti <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "di {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "di {{company}}"
     },
     "openMenu": "Apri menu",
     "notifications": {

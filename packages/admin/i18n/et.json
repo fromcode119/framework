@@ -602,7 +602,7 @@
       "explicitMode": "Kasutab otseselt seda aktiivse teema paigutust."
     },
     "scopeGate": {
-      "text": "{{what}} kuulub platvormile, mitte sellele saidile. Avamiseks lülituge platvormi ulatusse.",
+      "text": "{{what}} kuulub platvormile, mitte sellele saidile.",
       "open": "Ava platvormi ulatus"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Vaikekonsool kõigi seadetega",
       "site": "Sait",
       "platform": "Platvorm",
-      "choose": "Valige sait",
-      "platformHint": "Saiti pole — pistikprogrammid, teemad, allikad, saidid, platvormi seaded",
       "viaRole": "platvormi rolli kaudu",
       "switch": "Vaheta saiti",
-      "lockedShort": "See konsool on ühe saidi jaoks."
+      "lockedShort": "See konsool on ühe saidi jaoks.",
+      "recent": "Viimati avatud",
+      "all": "Kõik · {{count}}",
+      "search": "Otsi saiti",
+      "noMatches": "Sellist saiti pole",
+      "everySite": "Kehtib kõigile saitidele"
     },
     "account": {
-      "singleSite": "Sait, mida see juurutus teenindab",
       "sites": "Saidid",
       "addSite": "Lisa sait",
       "notHere": "Sellel konsoolil pole kontolehte.",
       "profile": "Vaata profiili",
       "certificates": "Sertifikaadid",
-      "systemSettings": "Süsteemi seaded",
       "signOut": "Logi välja",
       "account": "Konto",
       "yours": "Teie konto",
@@ -727,7 +728,8 @@
       "expand": "Laienda külgriba",
       "search": "Otsi",
       "searchShortcut": "⌘K",
-      "noMatches": "Menüüs ei vasta miski päringule „{{query}}“"
+      "noMatches": "Menüüs ei vasta miski päringule „{{query}}“",
+      "updateWaits": "Uuendus on ootel"
     },
     "workspace": {
       "unavailable": "Tööruum pole saadaval",
@@ -739,10 +741,8 @@
       "askAdmin": "Selle administraator saab teid lisada."
     },
     "chooser": {
-      "unavailable": "Pole saadaval",
       "noAccess": "Saidile puudub juurdepääs",
       "emptyText": "Teie konto ei ole veel ühegi saidi liige, seega pole siin midagi hallata. Platvormi administraator saab teid mõnele lisada.",
-      "text": "Teie õigused määratakse saidipõhiselt, seega valige sait, millega soovite töötada. Saate igal ajal päisest vahetada.",
       "signedInAs": "Olete sisse logitud kasutajana <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "AI-tööruumi laiendust pole registreeritud. Lisage halduslaiendus, mis paigaldab <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "{{company}}",
-      "markAlt": "{{name}} logo"
+      "by": "{{company}}"
     },
     "openMenu": "Ava menüü",
     "notifications": {

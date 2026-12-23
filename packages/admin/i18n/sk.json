@@ -602,7 +602,7 @@
       "explicitMode": "Výslovne používa toto rozloženie z aktívnej témy."
     },
     "scopeGate": {
-      "text": "{{what}} patrí platforme a nie je súčasťou tohto webu. Ak to chcete otvoriť, prepnite sa do rozsahu platformy.",
+      "text": "{{what}} patrí platforme a nie je súčasťou tohto webu.",
       "open": "Otvoriť rozsah platformy"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Predvolená konzola so všetkými nastaveniami",
       "site": "Lokalita",
       "platform": "Platforma",
-      "choose": "Vyberte lokalitu",
-      "platformHint": "Bez lokality – pluginy, témy, zdroje, lokality, nastavenia platformy",
       "viaRole": "cez rolu platformy",
       "switch": "Prepnúť lokalitu",
-      "lockedShort": "Táto konzola je pre jednu stránku."
+      "lockedShort": "Táto konzola je pre jednu stránku.",
+      "recent": "Naposledy otvorené",
+      "all": "Všetky · {{count}}",
+      "search": "Hľadať web",
+      "noMatches": "Taký web neexistuje",
+      "everySite": "Platí pre všetky weby"
     },
     "account": {
-      "singleSite": "Lokalita, ktorú obsluhuje toto nasadenie",
       "sites": "Lokality",
       "addSite": "Pridať lokalitu",
       "notHere": "Táto konzola nemá stránku účtu.",
       "profile": "Zobraziť profil",
       "certificates": "Certifikáty",
-      "systemSettings": "Systémové nastavenia",
       "signOut": "Odhlásiť sa",
       "account": "Účet",
       "yours": "Váš účet",
@@ -727,7 +728,8 @@
       "expand": "Rozbaliť bočný panel",
       "search": "Hľadať",
       "searchShortcut": "⌘K",
-      "noMatches": "V ponuke nič nezodpovedá „{{query}}“"
+      "noMatches": "V ponuke nič nezodpovedá „{{query}}“",
+      "updateWaits": "Čaká aktualizácia"
     },
     "workspace": {
       "unavailable": "Pracovný priestor nie je dostupný",
@@ -739,10 +741,8 @@
       "askAdmin": "Pridať vás môže niekto, kto ho spravuje."
     },
     "chooser": {
-      "unavailable": "Nedostupné",
       "noAccess": "Žiadny prístup k lokalitám",
       "emptyText": "Váš účet zatiaľ nie je členom žiadnej lokality, preto tu nemáte čo spravovať. Správca platformy vás môže do niektorej pridať.",
-      "text": "Vaše oprávnenia sa určujú pre každú lokalitu zvlášť, preto vyberte tú, v ktorej chcete pracovať. Kedykoľvek ju môžete prepnúť v hlavičke.",
       "signedInAs": "Ste prihlásení ako <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nie je zaregistrované žiadne rozšírenie pracovného priestoru AI. Pridajte rozšírenie správy, ktoré pripája <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "od {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "od {{company}}"
     },
     "openMenu": "Otvoriť ponuku",
     "notifications": {

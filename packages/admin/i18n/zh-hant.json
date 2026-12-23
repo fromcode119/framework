@@ -602,7 +602,7 @@
       "explicitMode": "明確使用目前啟用佈景主題中的此版面配置。"
     },
     "scopeGate": {
-      "text": "{{what}}屬於平台,不屬於此網站。請切換至平台範圍以開啟。",
+      "text": "{{what}}屬於平台,不屬於此網站。",
       "open": "開啟平台範圍"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "包含所有設定的預設主控台",
       "site": "網站",
       "platform": "平台",
-      "choose": "選擇網站",
-      "platformHint": "不指定網站：外掛、佈景主題、來源、網站、平台設定",
       "viaRole": "透過平台角色",
       "switch": "切換網站",
-      "lockedShort": "此主控台僅適用於一個網站。"
+      "lockedShort": "此主控台僅適用於一個網站。",
+      "recent": "最近開啟",
+      "all": "全部 · {{count}}",
+      "search": "搜尋網站",
+      "noMatches": "沒有符合的網站",
+      "everySite": "適用於所有網站"
     },
     "account": {
-      "singleSite": "此部署所服務的網站",
       "sites": "網站",
       "addSite": "新增網站",
       "notHere": "此主控台沒有帳戶頁面。",
       "profile": "檢視個人檔案",
       "certificates": "憑證",
-      "systemSettings": "系統設定",
       "signOut": "登出",
       "account": "帳號",
       "yours": "您的帳號",
@@ -727,7 +728,8 @@
       "expand": "展開側邊欄",
       "search": "搜尋",
       "searchShortcut": "⌘K",
-      "noMatches": "選單中沒有符合「{{query}}」的項目"
+      "noMatches": "選單中沒有符合「{{query}}」的項目",
+      "updateWaits": "有待安裝的更新"
     },
     "workspace": {
       "unavailable": "無法使用工作區",
@@ -739,10 +741,8 @@
       "askAdmin": "該工作區的管理員可以將您加入。"
     },
     "chooser": {
-      "unavailable": "無法使用",
       "noAccess": "沒有網站存取權",
       "emptyText": "您的帳號尚未加入任何網站，因此這裡沒有可供管理的內容。平台管理員可以將您加入網站。",
-      "text": "您的權限依網站而定，請選擇要使用的網站。您隨時可以從頁首切換。",
       "signedInAs": "您目前以 <strong>{{email}}</strong> 登入。"
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "尚未註冊 AI 工作區擴充功能。請新增掛載 <code>admin.minimal.root</code> 的管理擴充功能。"
     },
     "brand": {
-      "by": "由 {{company}} 提供",
-      "markAlt": "{{name}} 標誌"
+      "by": "由 {{company}} 提供"
     },
     "openMenu": "開啟選單",
     "notifications": {

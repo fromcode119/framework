@@ -602,7 +602,7 @@
       "explicitMode": "Úsáideann sé an leagan amach seo ón téama gníomhach go sainráite."
     },
     "scopeGate": {
-      "text": "Baineann {{what}} leis an ardán agus ní cuid den suíomh seo é. Athraigh go raon an Ardáin chun é a oscailt.",
+      "text": "Baineann {{what}} leis an ardán agus ní cuid den suíomh seo é.",
       "open": "Oscail Raon an Ardáin"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "An consól réamhshocraithe le gach socrú",
       "site": "Suíomh",
       "platform": "Ardán",
-      "choose": "Roghnaigh suíomh",
-      "platformHint": "Gan suíomh — breiseáin, téamaí, foinsí, suíomhanna, socruithe ardáin",
       "viaRole": "trí ról ardáin",
       "switch": "Athraigh suíomh",
-      "lockedShort": "Is do shuíomh amháin an consól seo."
+      "lockedShort": "Is do shuíomh amháin an consól seo.",
+      "recent": "Oscailte le déanaí",
+      "all": "Gach ceann · {{count}}",
+      "search": "Cuardaigh suíomh",
+      "noMatches": "Níl a leithéid de shuíomh ann",
+      "everySite": "Baineann le gach suíomh"
     },
     "account": {
-      "singleSite": "An suíomh a bhfreastalaíonn an t-imscaradh seo air",
       "sites": "Suíomhanna",
       "addSite": "Cuir suíomh leis",
       "notHere": "Níl leathanach cuntais ar an gconsól seo.",
       "profile": "Féach ar an bpróifíl",
       "certificates": "Teastais",
-      "systemSettings": "Socruithe córais",
       "signOut": "Sínigh amach",
       "account": "Cuntas",
       "yours": "Do chuntas",
@@ -727,7 +728,8 @@
       "expand": "Leathnaigh an barra taoibh",
       "search": "Cuardaigh",
       "searchShortcut": "⌘K",
-      "noMatches": "Níl aon rud sa roghchlár ag teacht le “{{query}}”"
+      "noMatches": "Níl aon rud sa roghchlár ag teacht le “{{query}}”",
+      "updateWaits": "Tá nuashonrú ag fanacht"
     },
     "workspace": {
       "unavailable": "Níl an spás oibre ar fáil",
@@ -739,10 +741,8 @@
       "askAdmin": "Is féidir le duine a riarann é thú a chur leis."
     },
     "chooser": {
-      "unavailable": "Níl ar fáil",
       "noAccess": "Gan rochtain ar shuíomh",
       "emptyText": "Níl do chuntas ina bhall d'aon suíomh fós, mar sin níl aon rud anseo le riar. Is féidir le riarthóir ardáin thú a chur le ceann.",
-      "text": "Socraítear in aghaidh an tsuímh cad is féidir leat a dhéanamh, mar sin roghnaigh an ceann ar mian leat oibriú ann. Is féidir leat athrú am ar bith ón gceanntásc.",
       "signedInAs": "Tá tú sínithe isteach mar <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Níl aon síneadh spáis oibre AI cláraithe. Cuir síneadh riaracháin leis a fheistíonn <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "ó {{company}}",
-      "markAlt": "Marc {{name}}"
+      "by": "ó {{company}}"
     },
     "openMenu": "Oscail an roghchlár",
     "notifications": {

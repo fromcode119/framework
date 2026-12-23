@@ -602,7 +602,7 @@
       "explicitMode": "Gebruikt expliciet deze lay-out uit het actieve thema."
     },
     "scopeGate": {
-      "text": "{{what}} hoort bij het platform en maakt geen deel uit van deze site. Schakel over naar het platformbereik om het te openen.",
+      "text": "{{what}} hoort bij het platform en maakt geen deel uit van deze site.",
       "open": "Platformbereik openen"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "De standaardconsole met alle instellingen",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Kies een site",
-      "platformHint": "Geen site — plugins, thema's, bronnen, sites, platforminstellingen",
       "viaRole": "via platformrol",
       "switch": "Andere site",
-      "lockedShort": "Deze console is voor één site."
+      "lockedShort": "Deze console is voor één site.",
+      "recent": "Onlangs geopend",
+      "all": "Alle · {{count}}",
+      "search": "Site zoeken",
+      "noMatches": "Geen site gevonden",
+      "everySite": "Geldt voor alle sites"
     },
     "account": {
-      "singleSite": "De site die deze installatie bedient",
       "sites": "Sites",
       "addSite": "Site toevoegen",
       "notHere": "Deze console heeft geen accountpagina.",
       "profile": "Profiel bekijken",
       "certificates": "Certificaten",
-      "systemSettings": "Systeeminstellingen",
       "signOut": "Afmelden",
       "account": "Account",
       "yours": "Uw account",
@@ -727,7 +728,8 @@
       "expand": "Zijbalk uitklappen",
       "search": "Zoeken",
       "searchShortcut": "⌘K",
-      "noMatches": "Niets in het menu komt overeen met ‘{{query}}’"
+      "noMatches": "Niets in het menu komt overeen met ‘{{query}}’",
+      "updateWaits": "Er staat een update klaar"
     },
     "workspace": {
       "unavailable": "Werkruimte niet beschikbaar",
@@ -739,10 +741,8 @@
       "askAdmin": "Iemand die deze werkruimte beheert, kan u toevoegen."
     },
     "chooser": {
-      "unavailable": "Niet beschikbaar",
       "noAccess": "Geen toegang tot sites",
       "emptyText": "Uw account is nog geen lid van een site, dus er is hier niets te beheren. Een platformbeheerder kan u aan een site toevoegen.",
-      "text": "Wat u kunt doen, wordt per site bepaald. Kies dus de site waarin u wilt werken. U kunt altijd wisselen via de kopbalk.",
       "signedInAs": "U bent aangemeld als <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Er is geen AI-werkruimte-extensie geregistreerd. Voeg een beheerextensie toe die <code>admin.minimal.root</code> koppelt."
     },
     "brand": {
-      "by": "door {{company}}",
-      "markAlt": "Logo van {{name}}"
+      "by": "door {{company}}"
     },
     "openMenu": "Menu openen",
     "notifications": {

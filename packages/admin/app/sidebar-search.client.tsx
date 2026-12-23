@@ -14,26 +14,9 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class SidebarSearch extends Reactor {
   @prop declare query: string;
   @prop declare onQuery: (query: string) => void;
-  /** Opens the big search; ⌘K (Ctrl+K) from anywhere in the console. */
+  /** Opens the big search, as ⌘K (Ctrl+K) does from anywhere in the console: the menu itself listens for that. */
   @prop declare onPalette: () => void;
-  /** False where this is shown but must not listen to the whole window (the kit, beside the real one). */
-  @prop declare listens?: boolean;
   @ref declare private input: Ref<Input>;
-
-  componentDidMount(): void {
-    if (this.listens !== false) window.addEventListener('keydown', this.shortcut);
-  }
-
-  componentWillUnmount(): void {
-    window.removeEventListener('keydown', this.shortcut);
-  }
-
-  @bound private shortcut(event: globalThis.KeyboardEvent): void {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      this.onPalette();
-    }
-  }
 
   @bound private change(event: ChangeEvent<HTMLInputElement>): void {
     this.onQuery(event.target.value);

@@ -602,8 +602,8 @@
       "explicitMode": "Explicitly uses this layout from the active theme."
     },
     "scopeGate": {
-      "text": "{{what}} belongs to the platform and is not part of this site. Switch to Platform scope to open it.",
-      "open": "Open Platform Scope"
+      "text": "{{what}} belongs to the platform and is not part of this site.",
+      "open": "Open in Platform"
     },
     "view": {
       "thisIsAPlatformScreen": "This is a platform screen",
@@ -686,20 +686,21 @@
       "configureHint": "The default console with every setting",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Choose a site",
-      "platformHint": "No site — plugins, themes, sources, sites, platform settings",
       "viaRole": "via platform role",
       "switch": "Switch site",
-      "lockedShort": "This console is for one site."
+      "lockedShort": "This console is for one site.",
+      "recent": "Recently opened",
+      "all": "All · {{count}}",
+      "search": "Search sites",
+      "noMatches": "No such site",
+      "everySite": "Applies to all sites"
     },
     "account": {
-      "singleSite": "The site this deployment serves",
       "sites": "Sites",
       "addSite": "Add a site",
       "notHere": "This console has no account page.",
       "profile": "View profile",
       "certificates": "Certificates",
-      "systemSettings": "System settings",
       "signOut": "Sign out",
       "account": "Account",
       "yours": "Your account",
@@ -727,7 +728,8 @@
       "expand": "Expand Sidebar",
       "search": "Search",
       "searchShortcut": "⌘K",
-      "noMatches": "Nothing in the menu matches “{{query}}”"
+      "noMatches": "Nothing in the menu matches “{{query}}”",
+      "updateWaits": "An update is waiting"
     },
     "workspace": {
       "unavailable": "Workspace unavailable",
@@ -739,10 +741,8 @@
       "askAdmin": "Someone who administers it can add you."
     },
     "chooser": {
-      "unavailable": "Not available",
       "noAccess": "No site access",
       "emptyText": "Your account is not a member of any site yet, so there is nothing here to administer. A platform admin can add you to one.",
-      "text": "What you can do is decided per site, so pick the one you want to work in. You can switch at any time from the header.",
       "signedInAs": "You’re signed in as <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "No AI workspace extension is registered. Add an admin extension that mounts <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "by {{company}}",
-      "markAlt": "{{name}} mark"
+      "by": "by {{company}}"
     },
     "openMenu": "Open menu",
     "notifications": {

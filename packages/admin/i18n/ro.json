@@ -602,7 +602,7 @@
       "explicitMode": "Folosește explicit acest aspect din tema activă."
     },
     "scopeGate": {
-      "text": "{{what}} aparține platformei și nu face parte din acest site. Comutați la nivelul Platformă pentru a-l deschide.",
+      "text": "{{what}} aparține platformei și nu face parte din acest site.",
       "open": "Deschide nivelul Platformă"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Consola implicită, cu toate setările",
       "site": "Site",
       "platform": "Platformă",
-      "choose": "Alegeți un site",
-      "platformHint": "Fără site — pluginuri, teme, surse, site-uri, setări ale platformei",
       "viaRole": "prin rolul pe platformă",
       "switch": "Comutare site",
-      "lockedShort": "Această consolă este pentru un singur site."
+      "lockedShort": "Această consolă este pentru un singur site.",
+      "recent": "Deschise recent",
+      "all": "Toate · {{count}}",
+      "search": "Caută un site",
+      "noMatches": "Nu există un astfel de site",
+      "everySite": "Se aplică tuturor site-urilor"
     },
     "account": {
-      "singleSite": "Site-ul deservit de această instalare",
       "sites": "Site-uri",
       "addSite": "Adăugați un site",
       "notHere": "Această consolă nu are o pagină de cont.",
       "profile": "Vedeți profilul",
       "certificates": "Certificate",
-      "systemSettings": "Setări de sistem",
       "signOut": "Deconectare",
       "account": "Cont",
       "yours": "Contul dvs.",
@@ -727,7 +728,8 @@
       "expand": "Extinde bara laterală",
       "search": "Caută",
       "searchShortcut": "⌘K",
-      "noMatches": "Nimic din meniu nu corespunde cu „{{query}}”"
+      "noMatches": "Nimic din meniu nu corespunde cu „{{query}}”",
+      "updateWaits": "O actualizare așteaptă"
     },
     "workspace": {
       "unavailable": "Spațiu de lucru indisponibil",
@@ -739,10 +741,8 @@
       "askAdmin": "Un administrator al acestuia vă poate adăuga."
     },
     "chooser": {
-      "unavailable": "Indisponibil",
       "noAccess": "Fără acces la site-uri",
       "emptyText": "Contul dvs. nu este încă membru al niciunui site, deci nu aveți nimic de administrat aici. Un administrator al platformei vă poate adăuga la unul.",
-      "text": "Permisiunile se stabilesc pentru fiecare site, așa că alegeți site-ul în care doriți să lucrați. Puteți comuta oricând din antet.",
       "signedInAs": "Sunteți conectat ca <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nu este înregistrată nicio extensie de spațiu de lucru AI. Adăugați o extensie de administrare care montează <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "de {{company}}",
-      "markAlt": "Siglă {{name}}"
+      "by": "de {{company}}"
     },
     "openMenu": "Deschideți meniul",
     "notifications": {

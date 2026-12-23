@@ -1,20 +1,24 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Sidebar } from '@/app/components/view/sidebar.client';
+import { ConsoleMenus } from '@/app/services/console-menus';
 import { AdminRuntimeContext } from '@/components/view/admin-runtime-context.client';
 
 const mockUsePlugins = vi.fn();
 const mockUseAuth = vi.fn();
 const mockUsePathname = vi.fn();
 
-const renderSidebar = () =>
-  render(
+const renderSidebar = () => {
+  const { menuItems, plugins } = mockUsePlugins();
+  const menus = ConsoleMenus.of({ menuItems, plugins, secondaryPanel: null, counterpart: null }, false, mockUseAuth().user);
+  return render(
     <AdminRuntimeContext.context.Provider
       value={{ plugins: mockUsePlugins(), auth: mockUseAuth(), pathname: mockUsePathname() } as any}
     >
-      <Sidebar isOpen onMiniToggle={() => undefined} />
+      <Sidebar isOpen onMiniToggle={() => undefined} site={null} menus={menus} />
     </AdminRuntimeContext.context.Provider>
   );
+};
 
 vi.mock('@fromcode119/react', () => ({
   ContextHooks: {
@@ -100,33 +104,27 @@ describe('Sidebar', () => {
     expect(screen.getAllByText('Settings')).toHaveLength(1);
   });
 
-  it('keeps the upkeep pages out of the main menu: the Settings row only leads to them', () => {
+  it('keeps the upkeep pages under Settings, shut while you are elsewhere', () => {
     mockUseAuth.mockReturnValue({ user: { roles: ['admin'] } });
     mockUsePathname.mockReturnValue('/');
 
     const { container } = renderSidebar();
 
-    const main = container.querySelector('.fc-nav-list')?.textContent || '';
-    const foot = container.querySelector('.fc-nav-foot')?.textContent || '';
-    expect(main).toContain('Dashboard');
-    expect(main).not.toContain('Users');
-    expect(foot).toContain('Settings');
-    expect(foot).not.toContain('Users');
-    expect(container.querySelector('.fc-nav-back')).toBeNull();
+    const menu = container.querySelector('.fc-nav__scroll')?.textContent || '';
+    expect(menu).toContain('Dashboard');
+    expect(menu).toContain('Settings');
+    expect(menu).not.toContain('Users');
   });
 
-  it('gives the settings a menu of their own while you are in them: the way back, then every upkeep page', () => {
+  it('opens the settings under their own row and keeps every section above it', () => {
     mockUseAuth.mockReturnValue({ user: { roles: ['admin'] } });
     mockUsePathname.mockReturnValue('/users');
 
     const { container } = renderSidebar();
 
-    const menu = container.querySelector('.fc-nav-list')?.textContent || '';
-    expect(container.querySelector('.fc-nav-back')?.textContent).toContain('Settings');
-    expect(menu).toContain('Users');
-    expect(menu).toContain('Activity');
-    expect(menu).not.toContain('Dashboard');
-    expect(container.querySelector('.fc-nav-foot')).toBeNull();
+    const menu = container.querySelector('.fc-nav__scroll')?.textContent || '';
+    for (const label of ['Dashboard', 'Settings', 'Users', 'Activity']) expect(menu).toContain(label);
+    expect(container.querySelector('[aria-current="page"]')?.textContent).toContain('Users');
   });
 
   it('lists every upkeep page on its own line, not folded under the column group it came from', () => {
@@ -146,7 +144,7 @@ describe('Sidebar', () => {
     const { container } = renderSidebar();
 
     expect(container.querySelector('.fc-nav-list .fc-nav-sub__item--group')).toBeNull();
-    const foot = container.querySelector('.fc-nav-list')?.textContent || '';
+    const foot = container.querySelector('.fc-nav-list--apart')?.textContent || '';
     expect(foot).toContain('Users');
     expect(foot).toContain('Jobs');
     expect(foot).not.toContain('Platform');
@@ -175,18 +173,9 @@ describe('Sidebar', () => {
     const { container } = renderSidebar();
 
     expect(container.querySelector('.fc-nav-list .fc-nav-sub__item--group')).toBeNull();
-    const foot = container.querySelector('.fc-nav-list')?.textContent || '';
+    const foot = container.querySelector('.fc-nav-list--apart')?.textContent || '';
     expect(foot).toContain('Users');
     expect(foot).toContain('Privacy');
-  });
-
-  it('shows no page of Settings while you are elsewhere', () => {
-    mockUseAuth.mockReturnValue({ user: { roles: ['admin'] } });
-    mockUsePathname.mockReturnValue('/');
-
-    const { container } = renderSidebar();
-
-    expect(container.querySelector('.fc-nav-foot .fc-nav-sub')).toBeNull();
   });
 
   it('keeps users and settings hidden for non-admin users', () => {

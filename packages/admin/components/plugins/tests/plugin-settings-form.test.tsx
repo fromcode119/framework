@@ -40,6 +40,7 @@ vi.mock('@/lib/api', () => ({
     get: vi.fn(),
     put: vi.fn(),
     post: vi.fn(),
+    download: vi.fn(),
     getURL: vi.fn((path: string) => `http://localhost:3000${path}`),
     getBaseUrl: vi.fn().mockReturnValue('http://localhost:3000/api')
   }
@@ -225,14 +226,17 @@ describe('./plugin-settings-form', () => {
     await waitFor(() => expect(triggerRefresh).toHaveBeenCalledTimes(1));
   });
 
-  it('handles export by opening new window', async () => {
-    window.open = vi.fn();
+  it('saves the export from the api, so the request says which site it is for', async () => {
+    window.URL.createObjectURL = vi.fn(() => 'blob:settings');
+    window.URL.revokeObjectURL = vi.fn();
+    (AdminApi.download as any).mockResolvedValue({ blob: new Blob(['{}']), filename: 'settings.json' });
     renderForm({ pluginSlug });
     
     await waitFor(() => screen.getByTestId('input-siteName'));
-    formRef.current?.exportSettings();
-    
-    expect(window.open).toHaveBeenCalledWith(expect.stringContaining(`/plugins/${pluginSlug}/settings/export`), '_blank');
+    await formRef.current?.exportSettings();
+
+    expect(AdminApi.download).toHaveBeenCalledWith(expect.stringContaining(`/plugins/${pluginSlug}/settings/export`), undefined, undefined);
+    expect(window.URL.createObjectURL).toHaveBeenCalled();
   });
 
   it('offers Save only while something differs from what was read, and Discard puts it back', async () => {

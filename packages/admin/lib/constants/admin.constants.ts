@@ -25,9 +25,9 @@ export class AdminConstants {
   static readonly ADMIN_URLS = {
   PATH: (path: string) => AdminPathUtils.toBrowserPath(path),
   AUTH: {
-    LOGIN: () => AdminPathUtils.toBrowserPath(AdminConstants.ROUTES.AUTH.LOGIN),
+    LOGIN: () => AdminPathUtils.toSitePath(AdminConstants.ROUTES.AUTH.LOGIN),
     LOGIN_SESSION_EXPIRED: () =>
-      AdminPathUtils.toBrowserPath(AdminApiPaths.withQuery(AdminConstants.ROUTES.AUTH.LOGIN, { reason: 'session_expired' })),
+      AdminPathUtils.toSitePath(AdminApiPaths.withQuery(AdminConstants.ROUTES.AUTH.LOGIN, { reason: 'session_expired' })),
   },
 } as const;
 

@@ -1,14 +1,17 @@
 import { ReactElement } from 'react';
-import { SidebarNavPart } from '@/app/enums/sidebar-nav-part.enum';
 import { Platform, bound, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons, Slot } from '@fromcode119/react';
+import { AdminScopeHeaderConstants, ConsoleMountUtils, ConsoleScopeHeaders } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { NavUtils } from '@/lib/nav-utils';
-import { AdminConstants } from '@/lib/constants/admin.constants';
+import { AdminPathUtils } from '@/lib/admin-path';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import { PlatformBrandingService } from '@/lib/platform-branding-service';
+import { ConsoleSiteState } from '@/lib/tenants/console-site-state';
 import { SidebarMenuService } from '@/app/services/sidebar-menu-service';
-import { SidebarBrandHeader } from '@/app/sidebar-brand-header';
+import { DashboardDataService } from '@/app/services/dashboard-data-service';
+import { IConsoleMenuColumn } from '@/app/interfaces/console-menu-column.interface';
+import { SidebarSiteHeader } from '@/app/sidebar-site-header';
+import { SiteSwitcher } from '@/app/components/view/site-switcher.client';
 import { SidebarNavGroups } from '@/app/sidebar-nav-groups';
 import { SidebarAccountCard } from '@/app/components/view/sidebar-account-card.client';
 import { SidebarNotifications } from '@/app/components/view/sidebar-notifications.client';
@@ -24,12 +27,10 @@ export class Sidebar extends AdminComponent {
   @prop declare isMini: boolean;
   @prop declare onMiniToggle: () => void;
   @prop declare onActiveContextChange: (contextId: string) => void;
-  /** The panel entries of the section you are in, drawn under that section in the menu. */
-  @prop declare sectionPages: any[];
-  /** Settings' own pages, whatever page is open: they open in the column beside the menu. */
-  @prop declare settingsPages: any[];
-  /** Every section's pages that are not rows of the menu, for the big search. */
-  @prop declare searchPages?: Array<{ page: any; section: any }>;
+  /** The site this console is on and the ones it can go to; null until the api answers. */
+  @prop declare site: ConsoleSiteState | null;
+  /** The menu's two parts: the open site's, and the platform's pages (null where there is no such part). */
+  @prop declare menus: { site: IConsoleMenuColumn | null; platform: any[] | null };
   @prop declare activePrimaryPathOverride: string;
   @prop declare activeChildPathOverride: string;
 
@@ -37,30 +38,63 @@ export class Sidebar extends AdminComponent {
   @state query = '';
   @state private paletteOpen = false;
   @state private paletteQuery = '';
+  @state private updateWaits = false;
 
   @bound private openPalette(): void { this.paletteQuery = ''; this.paletteOpen = true; }
   @bound private closePalette(): void { this.paletteOpen = false; }
   @bound private setPaletteQuery(query: string): void { this.paletteQuery = query; }
+
+  /** Opens a page of either part. One in the other part than the open page's is a whole new document. */
+  private go(path: string, mount: string): void {
+    if (mount === ConsoleMountUtils.current()) this.router.push(path);
+    else window.location.assign(AdminPathUtils.toBrowserPath(path, mount));
+  }
+
+  private get siteMount(): string {
+    return AdminScopeHeaderConstants.siteMount(ConsoleMountUtils.current());
+  }
+
+  private get platformMount(): string {
+    return AdminScopeHeaderConstants.platformMount(ConsoleMountUtils.current());
+  }
 
   /** Every page of the menu, sections and their pages alike, narrowed by what is typed in the big search. */
   private get palettePages(): Array<{ id: string; label: string; hint?: string; onSelect: () => void }> {
     const needle = this.paletteQuery.trim().toLocaleLowerCase();
     const seen = new Set<string>();
     const rows: Array<{ id: string; label: string; hint?: string; onSelect: () => void }> = [];
-    const add = (item: any, parent?: any): void => {
+    const add = (item: any, mount: string, hint?: string): void => {
       const path = NavUtils.normalizePath(item?.path);
+      const id = `${mount}|${path}`;
       const label = AdminNavText.label(item);
-      if (!path || seen.has(path) || !label.toLocaleLowerCase().includes(needle)) return;
-      seen.add(path);
-      rows.push({ id: path, label, hint: parent ? AdminNavText.label(parent) : undefined, onSelect: () => { this.closePalette(); this.router.push(path); } });
+      if (!path || seen.has(id) || !label.toLocaleLowerCase().includes(needle)) return;
+      seen.add(id);
+      rows.push({ id, label, hint, onSelect: () => { this.closePalette(); this.go(path, mount); } });
     };
-    for (const item of [...this.groupedMenuItems, this.footerSettingsItem].filter(Boolean)) {
-      add(item);
-      for (const child of item.children || []) add(child, item);
+    const { site, platform } = this.menus;
+    for (const item of this.siteRows) {
+      add(item, this.siteMount);
+      for (const child of item.children || []) add(child, this.siteMount, AdminNavText.label(item));
     }
-    for (const entry of this.searchPages || []) add(entry.page, entry.section);
-    for (const page of this.settingsPages || []) add(page, this.footerSettingsItem);
+    for (const entry of site?.searchPages || []) add(entry.page, this.siteMount, AdminNavText.label(entry.section));
+    for (const page of site?.settingsPages || []) add(page, this.siteMount, site?.settings ? AdminNavText.label(site.settings) : undefined);
+    for (const page of platform || []) add(page, this.platformMount, AdminI18n.t('shell.site.platform'));
     return rows;
+  }
+
+  /** The site's sections and its Settings: the rows a letter opens. */
+  private get siteRows(): any[] {
+    const { site } = this.menus;
+    return [...(site?.sections || []), site?.settings].filter(Boolean);
+  }
+
+  /** Asked from a site's page only: on the platform's own the row is open and the Updates page says it. */
+  private updateAsked = false;
+
+  private async askForUpdate(): Promise<void> {
+    if (this.updateAsked || !this.menus.platform?.length || AdminPathUtils.isPlatformPage()) return;
+    this.updateAsked = true;
+    this.updateWaits = Boolean(await DashboardDataService.fetchUpdate(ConsoleScopeHeaders.platform()));
   }
 
   @bound private setQuery(query: string): void {
@@ -74,12 +108,14 @@ export class Sidebar extends AdminComponent {
   componentDidMount(): void {
     this.syncBodyScrollLock();
     this.notifyActiveContext();
+    void this.askForUpdate();
     if (Platform.isBrowser) window.addEventListener('keydown', this.navigateByKey);
   }
 
   componentDidUpdate(prevProps: Record<string, unknown>): void {
     if (prevProps.isOpen !== this.isOpen) this.syncBodyScrollLock();
     this.notifyActiveContext();
+    void this.askForUpdate();
   }
 
   componentWillUnmount(): void {
@@ -97,13 +133,19 @@ export class Sidebar extends AdminComponent {
    * never swallows the key after it; anything typed into a field is the operator's and passes through.
    */
   @bound private navigateByKey(event: globalThis.KeyboardEvent): void {
+    // Here and not in the search field, which a collapsed menu does not draw.
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.openPalette();
+      return;
+    }
     if (NavShortcuts.isTyping(event.target, event)) return;
     if (this.leaderArmed) {
       this.disarmLeader();
       const path = NavShortcuts.pathFor(this.shortcuts, event.code);
       if (!path) return;
       event.preventDefault();
-      this.router.push(path);
+      this.go(path, this.siteMount);
       return;
     }
     if (event.code !== NavShortcuts.LEADER) return;
@@ -119,7 +161,7 @@ export class Sidebar extends AdminComponent {
 
   /** The letter each section of the menu answers to, derived from the menu the operator actually has. */
   private get shortcuts(): Map<string, string> {
-    return NavShortcuts.assign([...this.groupedMenuItems, this.footerSettingsItem].filter(Boolean));
+    return NavShortcuts.assign(this.siteRows);
   }
 
   // Lock body scroll on mobile when sidebar is open so the page doesn't scroll
@@ -158,12 +200,6 @@ export class Sidebar extends AdminComponent {
     return this.pathname || '';
   }
 
-  private get platformName(): string {
-    return PlatformBrandingService.resolvePlatformName(
-      this.pluginRuntime.settings as Record<string, unknown> | null | undefined
-    );
-  }
-
   private get normalizedActivePrimaryPathOverride(): string {
     return NavUtils.normalizePath(this.activePrimaryPathOverride);
   }
@@ -179,20 +215,6 @@ export class Sidebar extends AdminComponent {
     return SidebarMenuService.authorizeMenuItems(this.pluginRuntime.menuItems, this.auth?.user);
   }
 
-  private get footerSettingsPath(): string {
-    return NavUtils.normalizePath(AdminConstants.ROUTES.SETTINGS.ROOT);
-  }
-
-  private get footerSettingsItem(): any {
-    const path = this.footerSettingsPath;
-    return this.authorizedMenuItems.find((item) => NavUtils.normalizePath(item.path) === path) || null;
-  }
-
-  private get groupedMenuItems(): any[] {
-    const path = this.footerSettingsPath;
-    return this.authorizedMenuItems.filter((item) => NavUtils.normalizePath(item.path) !== path);
-  }
-
   private get activePrimaryContextId(): string {
     return SidebarMenuService.resolvePrimaryContextId(this.authorizedMenuItems, this.pathnameValue);
   }
@@ -201,40 +223,36 @@ export class Sidebar extends AdminComponent {
     // Open is the phone's drawer, opened from the menu button: it is always the full menu, whatever the
     // desktop's collapsed setting is.
     const isMini = this.isMini && !this.isOpen;
-    const { groupedMenu } = SidebarMenuService.buildGroupedMenu(this.groupedMenuItems);
-    const user = this.auth?.user;
-    const navProps = {
-      isAdmin: !!user?.roles?.includes('admin'),
-      isMini,
-      pathname: this.pathnameValue,
-      groupedMenu,
-      sectionPages: this.sectionPages,
-      settingsPages: this.settingsPages,
-      normalizedActivePrimaryPathOverride: this.normalizedActivePrimaryPathOverride,
-      normalizedActiveChildPathOverride: this.normalizedActiveChildPathOverride,
-      footerSettingsItem: this.footerSettingsItem,
-      onClose: this.onClose,
-      query: isMini ? '' : this.query,
-      shortcuts: this.shortcuts,
-    };
 
     return (
       <aside className={`fc-nav fixed inset-y-0 start-0 z-[200] ${isMini ? 'w-14' : 'w-60'} transform ${this.isOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full lg:rtl:translate-x-0'} transition-all duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 flex flex-col overflow-hidden`}>
-        <SidebarBrandHeader isMini={isMini} platformName={this.platformName} onClose={this.onClose} onCollapse={this.onMiniToggle}
-          notifications={<SidebarNotifications isMini compact />} />
+        <SidebarSiteHeader isMini={isMini} onClose={this.onClose} onCollapse={this.onMiniToggle} notifications={<SidebarNotifications isMini compact />}>
+          <SiteSwitcher site={this.site} isMini={isMini} />
+        </SidebarSiteHeader>
         {!isMini && <SidebarSearch query={this.query} onQuery={this.setQuery} onPalette={this.openPalette} />}
         <CommandPalette open={this.paletteOpen} onClose={this.closePalette} query={this.paletteQuery} onQuery={this.setPaletteQuery} items={this.palettePages}
           placeholder={AdminI18n.t('shell.nav.search')} empty={AdminI18n.t('shell.nav.noMatches', { query: this.paletteQuery })} />
 
         <nav className={`fc-nav__scroll flex-1 min-h-0 ${isMini ? 'px-2' : 'px-3'} overflow-y-auto overscroll-contain scrollbar-hide`}>
           {!isMini && !this.query && <Slot name="admin.layout.sidebar.top" />}
-          <SidebarNavGroups {...navProps} part={SidebarNavPart.MAIN} beforeSettings={!isMini ? <Slot name="admin.layout.sidebar.bottom" /> : null} />
+          <SidebarNavGroups
+            isMini={isMini}
+            pathname={this.pathnameValue}
+            site={this.menus.site}
+            platform={this.menus.platform}
+            onPlatform={AdminPathUtils.isPlatformPage()}
+            siteMount={this.siteMount}
+            platformMount={this.platformMount}
+            updateWaits={this.updateWaits}
+            normalizedActivePrimaryPathOverride={this.normalizedActivePrimaryPathOverride}
+            normalizedActiveChildPathOverride={this.normalizedActiveChildPathOverride}
+            onClose={this.onClose}
+            query={isMini ? '' : this.query}
+            shortcuts={this.shortcuts}
+            beforeSettings={!isMini ? <Slot name="admin.layout.sidebar.bottom" /> : null}
+          />
         </nav>
 
-        {/* The pinned foot of the sidebar: Settings, the account, and (collapsed) the way back out. */}
-        <div className={`fc-nav__pinned mt-auto shrink-0 ${isMini ? 'px-2' : 'px-3'}`}>
-          <SidebarNavGroups {...navProps} part={SidebarNavPart.FOOT} />
-        </div>
         <div className="shrink-0">
           {isMini ? <SidebarNotifications isMini /> : null}
           <SidebarAccountCard isMini={isMini} />

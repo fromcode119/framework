@@ -7,7 +7,7 @@ import lucideIconNames from '@react/icons/lucide-icon-names.generated.json';
  *
  * The modules are emitted into EACH Next app's own `public/` directory (`build:frontend-icons`), so the
  * app that served the document serves its icons — the storefront from its root, the admin from under its
- * base path, exactly as the admin resolves its other public assets (`RuntimeLocationUtils.toAdminPath`).
+ * base path, exactly as the admin resolves its other public assets (`RuntimeLocationUtils.toAdminAssetPath`).
  * Nothing crosses an origin, and there is no hardcoded host: the origin comes from
  * `ApplicationUrlUtils.inferBrowserBaseUrl` (empty on the server, which yields a root-relative path).
  *
@@ -23,7 +23,7 @@ export class LucideIconAssetUrl {
   /** Path from the app root: `/fc-runtime/icons/<version>/<kebab>.js`, under the admin base path in the admin. */
   static path(kebab: string): string {
     const relative = `/${RuntimeAssetConstants.SEGMENT}/${RuntimeAssetConstants.ICONS_SEGMENT}/${LucideIconAssetUrl.version}/${kebab}.js`;
-    return RuntimeLocationUtils.isAdminRuntime() ? RuntimeLocationUtils.toAdminPath(relative) : relative;
+    return RuntimeLocationUtils.isAdminRuntime() ? RuntimeLocationUtils.toAdminAssetPath(relative) : relative;
   }
 
   /**
@@ -32,7 +32,7 @@ export class LucideIconAssetUrl {
    */
   static namespaceUrl(): string {
     const relative = `/${RuntimeAssetConstants.SEGMENT}/${RuntimeAssetConstants.ICONS_SEGMENT}/${LucideIconAssetUrl.version}/${RuntimeHostModule.taggedFile(RuntimeAssetConstants.LUCIDE_NAMESPACE_BASENAME)}`;
-    const appPath = RuntimeLocationUtils.isAdminRuntime() ? RuntimeLocationUtils.toAdminPath(relative) : relative;
+    const appPath = RuntimeLocationUtils.isAdminRuntime() ? RuntimeLocationUtils.toAdminAssetPath(relative) : relative;
     return ApplicationUrlUtils.joinApiPath(ApplicationUrlUtils.inferBrowserBaseUrl(), appPath);
   }
 

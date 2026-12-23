@@ -602,7 +602,7 @@
       "explicitMode": "Usa explicitamente este layout do tema ativo."
     },
     "scopeGate": {
-      "text": "{{what}} pertence à plataforma e não faz parte deste site. Mude para o âmbito da plataforma para o abrir.",
+      "text": "{{what}} pertence à plataforma e não faz parte deste site.",
       "open": "Abrir âmbito da plataforma"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "A consola predefinida com todas as definições",
       "site": "Site",
       "platform": "Plataforma",
-      "choose": "Escolher um site",
-      "platformHint": "Sem site — plugins, temas, fontes, sites, definições da plataforma",
       "viaRole": "através de função da plataforma",
       "switch": "Mudar de site",
-      "lockedShort": "Esta consola é para um só site."
+      "lockedShort": "Esta consola é para um só site.",
+      "recent": "Abertos recentemente",
+      "all": "Todos · {{count}}",
+      "search": "Procurar site",
+      "noMatches": "Nenhum site encontrado",
+      "everySite": "Aplica-se a todos os sites"
     },
     "account": {
-      "singleSite": "O site servido por esta implementação",
       "sites": "Sites",
       "addSite": "Adicionar um site",
       "notHere": "Esta consola não tem página de conta.",
       "profile": "Ver perfil",
       "certificates": "Certificados",
-      "systemSettings": "Definições do sistema",
       "signOut": "Terminar sessão",
       "account": "Conta",
       "yours": "A sua conta",
@@ -727,7 +728,8 @@
       "expand": "Expandir barra lateral",
       "search": "Pesquisar",
       "searchShortcut": "⌘K",
-      "noMatches": "Nada no menu corresponde a “{{query}}”"
+      "noMatches": "Nada no menu corresponde a “{{query}}”",
+      "updateWaits": "Há uma atualização pendente"
     },
     "workspace": {
       "unavailable": "Espaço de trabalho indisponível",
@@ -739,10 +741,8 @@
       "askAdmin": "Quem o administra pode adicioná-lo."
     },
     "chooser": {
-      "unavailable": "Indisponível",
       "noAccess": "Sem acesso a sites",
       "emptyText": "A sua conta ainda não é membro de nenhum site, pelo que não há nada aqui para administrar. Um administrador da plataforma pode adicioná-lo a um.",
-      "text": "As suas permissões são definidas por site, por isso escolha aquele em que pretende trabalhar. Pode mudar a qualquer momento a partir do cabeçalho.",
       "signedInAs": "Tem sessão iniciada como <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Não está registada nenhuma extensão de espaço de trabalho de IA. Adicione uma extensão de administração que monte <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "por {{company}}",
-      "markAlt": "Logótipo de {{name}}"
+      "by": "por {{company}}"
     },
     "openMenu": "Abrir menu",
     "notifications": {

@@ -6,6 +6,7 @@ import { FrameworkIcons, Slot } from '@fromcode119/react';
 import { NavSectionPages } from '@/lib/nav-section-pages';
 import { NavGroupPanel } from '@/app/components/view/nav-group-panel.client';
 import { NavUtils } from '@/lib/nav-utils';
+import { ConsoleMountContext } from '@/components/view/console-mount-context.client';
 import { AdminNavText } from '@/lib/i18n/admin-nav-text';
 
 /**
@@ -16,6 +17,9 @@ import { AdminNavText } from '@/lib/i18n/admin-nav-text';
  * look is `admin.css` (`fc-nav-*`), never spelled out here.
  */
 export class NavItemView extends PureReactor {
+  static contextType = ConsoleMountContext.context;
+  declare context: string;
+
   @prop declare icon?: ReactNode;
   @prop declare label: string;
   @prop declare href: string;
@@ -30,12 +34,12 @@ export class NavItemView extends PureReactor {
   @prop declare pluginSlug?: string;
   /** The letter this section answers to after G. Printed on the row, so the key is never a secret. */
   @prop declare shortcut?: string;
-  /**
-   * The section's pages stand in the second column beside the menu on a desktop — Settings, pinned at
-   * the menu's foot, where twenty pages opened under it pushed every other section out of the sidebar.
-   * The phone's menu keeps them under the line.
-   */
-  @prop declare paneled?: boolean;
+  /** The console mount this row's pages live in, when it may be another than the open page's. */
+  @prop declare mount?: string;
+  /** A row whose pages are one plain list under it, with a chevron saying it opens (Settings, Platform). */
+  @prop declare expands?: boolean;
+  /** Something behind this row waits for the reader: a dot on it while it is shut, and these words for it. */
+  @prop declare notice?: string;
   /** The page the current one belongs to, when a page is reached from a section's page (a record of a list). */
   @prop declare activePathOverride?: string;
   /** Raw pathname from `usePathname()`, supplied by the thin functional shim. */
@@ -49,8 +53,6 @@ export class NavItemView extends PureReactor {
   @state private previewGroup = '';
   private previewTimer = 0;
   private static readonly PREVIEW_EVENT = 'fc-nav-group-preview';
-  /** The preview key of a paneled section's own pages (a group is keyed by its name). */
-  private static readonly SECTION_PREVIEW = ':section';
 
   componentDidMount(): void {
     this.revealWhenOpen();
@@ -95,15 +97,23 @@ export class NavItemView extends PureReactor {
   private revealedFor = '';
 
   private revealWhenOpen(): void {
-    const node = this.sectionRef.current;
-    const page = this.rawPathname || '';
-    if (!Platform.isBrowser || !node || this.isMini || !node.querySelector('.fc-nav-sub')) {
+    const section = this.sectionRef.current;
+    const page = this.openPath;
+    // A long list brings only the open page's own row into view: the whole of it would push the
+    // sections above it out of the menu.
+    const node = this.expands ? section?.querySelector('.fc-nav-sub__item--active') : section;
+    if (!Platform.isBrowser || !node || this.isMini || !section?.querySelector('.fc-nav-sub')) {
       this.revealedFor = '';
       return;
     }
     if (this.revealedFor === page) return;
     this.revealedFor = page;
     node.scrollIntoView({ block: 'nearest' });
+  }
+
+  /** The open page's route, or '' when it lives in another part of the console than this row. */
+  private get openPath(): string {
+    return this.mount !== undefined && this.mount !== this.context ? '' : this.rawPathname || '';
   }
 
   private get pages(): any[] {
@@ -138,7 +148,7 @@ export class NavItemView extends PureReactor {
 
   private activePagePath(pages: any[]): string {
     const paths = pages.map((page) => NavUtils.normalizePath(page.path)).filter(Boolean) as string[];
-    const matched = NavUtils.resolveBestMatchPath(this.rawPathname || '', paths) || '';
+    const matched = NavUtils.resolveBestMatchPath(this.openPath, paths) || '';
     if (matched && matched !== NavUtils.normalizePath(this.href)) return matched;
     const override = NavUtils.normalizePath(this.activePathOverride);
     if (override && paths.includes(override)) return override;
@@ -152,46 +162,50 @@ export class NavItemView extends PureReactor {
     const activePage = this.activePagePath(pages);
     const open = Boolean(this.active || activePage);
     const nav = 'fc-nav-item';
-    const state = open ? ` ${nav}--active` : '';
+    // Of a plain list the open page is the marked row; the row above it only says the list is open.
+    const state = open && !(this.expands && activePage && !isMini) ? ` ${nav}--active` : '';
 
-    const paneled = Boolean(this.paneled) && !isMini && pages.length > 0;
-    const previewing = paneled && !open && this.previewGroup === NavItemView.SECTION_PREVIEW;
     return (
       <div className="fc-nav-section" ref={this.sectionRef}>
         <AdminLink
           href={href}
-          onClick={paneled ? () => { this.closePreviewNow(); onClick?.(); } : onClick}
-          onMouseEnter={paneled ? () => this.openPreview(NavItemView.SECTION_PREVIEW) : undefined}
-          onMouseLeave={paneled ? this.closePreview : undefined}
+          mount={this.mount}
+          onClick={onClick}
           // Collapsed, the icon is the ONLY thing on screen, so the name lives in the tooltip and in the
           // accessible name instead.
           title={isMini ? label : undefined}
           aria-label={isMini ? label : undefined}
           aria-current={open && !activePage ? 'page' : undefined}
-          aria-expanded={paneled ? open || previewing : undefined}
-          className={`${nav}${isMini ? ` ${nav}--mini` : ''}${state}${previewing ? ` ${nav}--preview` : ''}`}
+          aria-expanded={this.expands && !isMini ? open : undefined}
+          className={`${nav}${isMini ? ` ${nav}--mini` : ''}${state}`}
         >
           <span className={`${nav}__icon`}>{icon}</span>
           {!isMini ? <span className={`${nav}__label`}>{label}</span> : null}
           {!isMini && this.shortcut ? <Kbd className={`${nav}__kbd`}>G {this.shortcut.toUpperCase()}</Kbd> : null}
           {this.renderTrailing(href, open, !!isMini)}
+          {this.renderEnd(open, !!isMini)}
         </AdminLink>
 
         {open && !isMini && pages.length > 0 ? (
-          <div className={`fc-nav-sub${paneled ? ' fc-nav-sub--paneled' : ''}`}>
-            {NavSectionPages.arrange(pages, label).map((entry) => (entry.kind === 'page'
+          <div className="fc-nav-sub">
+            {this.expands ? pages.map((page) => this.renderPage(page, activePage)) : NavSectionPages.arrange(pages, label).map((entry) => (entry.kind === 'page'
               ? this.renderPage(entry.page, activePage)
               : this.renderGroup(entry, activePage)))}
           </div>
         ) : null}
-        {paneled && (open || previewing) ? (
-          <NavGroupPanel title={label} preview={previewing} onPointerEnter={this.keepPreview} onPointerLeave={this.closePreview}>
-            {NavSectionPages.arrange(pages, label).map((entry) => (entry.kind === 'page'
-              ? this.renderPage(entry.page, activePage)
-              : this.renderPanelGroup(entry, activePage)))}
-          </NavGroupPanel>
-        ) : null}
       </div>
+    );
+  }
+
+  /** The row's end: the dot of something waiting, and the chevron of a row that opens a list. */
+  private renderEnd(open: boolean, isMini: boolean): ReactNode {
+    const dot = this.notice && !open ? <span className="fc-nav-item__dot" role="img" aria-label={this.notice} title={this.notice} /> : null;
+    if (isMini || !this.expands) return dot;
+    return (
+      <span className="fc-nav-item__end">
+        {dot}
+        <span className={`fc-nav-item__chevron${open ? ' fc-nav-item__chevron--open' : ''}`} aria-hidden="true"><FrameworkIcons.ChevronRight size={14} /></span>
+      </span>
     );
   }
 
@@ -202,6 +216,7 @@ export class NavItemView extends PureReactor {
       <AdminLink
         key={path}
         href={page.path}
+        mount={this.mount}
         onClick={this.onClick}
         aria-current={current ? 'page' : undefined}
         className={`fc-nav-sub__item${nested ? ' fc-nav-sub__item--nested' : ''}${current ? ' fc-nav-sub__item--active' : ''}`}
@@ -225,6 +240,7 @@ export class NavItemView extends PureReactor {
       <div key={`group:${entry.name}`} className={`fc-nav-sub__group${open ? ' fc-nav-sub__group--open' : ''}${previewing ? ' fc-nav-sub__group--preview' : ''}`}>
         <AdminLink
           href={entry.href || entry.pages[0].path}
+          mount={this.mount}
           onClick={() => { this.closePreviewNow(); this.onClick?.(); }}
           onMouseEnter={() => this.openPreview(entry.name)}
           onMouseLeave={this.closePreview}
@@ -240,16 +256,6 @@ export class NavItemView extends PureReactor {
             {pages(false)}
           </NavGroupPanel>
         ) : null}
-      </div>
-    );
-  }
-
-  /** A sub-menu inside the second column: its name as a heading, its pages under it (no third column). */
-  private renderPanelGroup(entry: { name: string; pages: any[] }, activePage: string): ReactNode {
-    return (
-      <div key={`group:${entry.name}`} className="fc-nav-panel__group">
-        <p className="fc-nav-panel__group-title">{entry.name}</p>
-        {entry.pages.map((page) => this.renderPage(page, activePage))}
       </div>
     );
   }
