@@ -10,6 +10,9 @@ import { IExtensionLicenceTerms } from '@core/plugin/licence/interfaces/extensio
  * somebody's own server never has to ask anyone whether it may start.
  */
 export class ExtensionLicence {
+  /** The console and the api, when they answer on names of their own; `www.` is dropped from every address. */
+  private static readonly OWN_NAMES = ['admin', 'api'];
+
   constructor(readonly terms: IExtensionLicenceTerms) {}
 
   /** The licence in `token` when its signature holds for `seal` and it names the same product, else null. */
@@ -25,10 +28,13 @@ export class ExtensionLicence {
     return new ExtensionLicence({ reference: CoercionUtils.toString(payload.lid), product: seal.product, hosts, extensions });
   }
 
-  /** `host` itself, or an address under it (`www.`, `admin.`). */
+  /**
+   * `host` itself, or one of the platform's own addresses beside it. Nothing else under it: a licence for a
+   * shared ending (`co.uk`, `github.io`) would otherwise be good for everybody registered there.
+   */
   coversHost(host: string): boolean {
     const asked = ExtensionLicence.host(host);
-    return this.terms.hosts.some((named) => asked === named || asked.endsWith(`.${named}`));
+    return this.terms.hosts.some((named) => asked === named || ExtensionLicence.OWN_NAMES.some((name) => asked === `${name}.${named}`));
   }
 
   names(slug: string): boolean {

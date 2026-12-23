@@ -130,7 +130,7 @@ export class ServerMiddlewareSetup {
         req.url.includes(ApiConfig.getInstance().routes.system.HEALTH) ||
         req.url.includes(ApiConfig.getInstance().routes.system.STATUS);
       // The request itself is in the access log (RequestLoggerMiddleware); this only flags a dead token.
-      if (!req.user && hasToken && !isNoise) this.logger.warn(`Token present but user not authenticated for ${req.url}. Possibly expired or invalid format.`);
+      if (!req.user && hasToken && !isNoise) this.logger.warn(`Token present but user not authenticated for ${req.url.split('?')[0]}. Possibly expired or invalid format.`);
       next();
     });
   }

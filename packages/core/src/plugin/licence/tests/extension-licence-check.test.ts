@@ -45,7 +45,7 @@ describe('ExtensionLicenceCheck', () => {
     expect(verdict.message).toContain('data/licences');
   });
 
-  it('runs with a key for this address, its subdomains, and this version or an older one', async () => {
+  it('runs with a key for this address, its console, and this version or an older one', async () => {
     issue(token(terms()));
     expect((await check()).ok).toBe(true);
     expect((await check('1.3.9', ['admin.roofer.co.uk'])).ok).toBe(true);
@@ -60,6 +60,9 @@ describe('ExtensionLicenceCheck', () => {
     issue(token(terms()));
     expect((await check('1.4.0', ['plumber.co.uk'])).ok).toBe(false);
     expect((await check('1.4.0', ['otherroofer.co.uk'])).ok).toBe(false);
+    expect((await check('1.4.0', ['shop.roofer.co.uk'])).ok).toBe(false);
+    issue(token(terms({ hosts: ['co.uk'] })));
+    expect((await check('1.4.0', ['roofer.co.uk'])).ok).toBe(false);
   });
 
   it('does not ask for an address where there is none to compare', async () => {

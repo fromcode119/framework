@@ -1,4 +1,4 @@
-import { AuditOutcome } from '@fromcode119/core';
+import { AuditOutcome, WorkspaceSale } from '@fromcode119/core';
 import { TenantBespokePolicies } from '@fromcode119/core';
 import { Request, Response } from 'express';
 import { ApplicationDomainSettingsUtils, CoercionUtils, RequestContextUtils, SystemConstants, SystemSettingsExposureUtils, TenantMode, TenantResolverService } from '@fromcode119/core';
@@ -221,6 +221,8 @@ export class SystemSettingsController {
         if (tenant?.isWorkspace) {
           return res.status(403).json({ error: 'kind_locks_appearance', message: `"${tenant.slug}" is a workspace: its console is locked to "${tenant.appearance || 'default'}" by its kind.` });
         }
+        // A site somebody sold keeps the console its seller gave it: its own copy is packed with that one.
+        if (tenantId && !platformAdmin && await WorkspaceSale.read(this.runtime.db, tenantId)) return res.status(403).json({ error: 'seller_locks_appearance', message: 'The site that sold this one chose its console.' });
       }
       const asPlatform = platformAdmin && this.runtime.db.dialect === 'postgres';
       const writes: ISettingWrite[] = [];
