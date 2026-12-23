@@ -48,7 +48,8 @@ Good to know
   Anyone else on your team keeps the ones they had.
   Your tools are licensed for {{host}}, with or without www. The key is
   data/licences/site.lic. Keep a copy of it: the tools run with it for as long as you like.
-  Newer versions of the tools come as a file like this one. Unpack it over this folder.
+  The platform under your site updates itself: Settings, Updates in your admin.
+  Newer versions of the tools come as a file like this one, with its own short guide inside.
   Payment, email and text message accounts came with the site. Send yourself a test message
   before you move your customers over.
   Take a copy of the folders data, backups, public and storage, and of the database, every day.
