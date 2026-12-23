@@ -28,12 +28,13 @@ export class AuthControllerSsoAccounts extends AuthControllerRegistration {
     if (!user) { const team = await this.provenTeamAccount(req, identity.email); if (team) return team; }
     if (!user) {
       if (!(await this.isFrontendRegistrationEnabledForRequest(req))) return SsoSignInError.REGISTRATION_CLOSED;
+      if (await this.signUpNeedsDetails(req, workspaceName)) return SsoSignInError.NO_ACCOUNT;
       user = await this.openSsoAccount(identity, provider);
       // Owed as the password sign-up owes it; the provider proved the address, so `completeSsoSignIn` creates it.
       await this.pendingWorkspaces?.oweOnSignUp(user.id, AuthControllerPolicy.storefrontSiteId(req), workspaceName);
     }
 
-    const refused = await this.refuseSsoAccount(req, user);
+    const refused = (await this.refuseSsoAccount(req, user)) ?? (await this.refuseJoiningWithoutDetails(req, user, identity.email, workspaceName));
     if (refused) return refused;
     await this.setEmailVerified(user.id, true);
     await this.setEmailProven(user.id, identity.email);
@@ -67,6 +68,7 @@ export class AuthControllerSsoAccounts extends AuthControllerRegistration {
       return (await this.refuseSsoAccount(req, existing)) ?? this.askToConfirm(req, existing);
     }
     if (!(await this.isFrontendRegistrationEnabledForRequest(req))) return SsoSignInError.REGISTRATION_CLOSED;
+    if (await this.signUpNeedsDetails(req, workspaceName)) return SsoSignInError.NO_ACCOUNT;
     const user = await this.openSsoAccount(identity, provider);
     await this.setEmailVerified(user.id, false);
     await this.upsertMeta(SsoAccountLink.pendingKey(user.id), link.key);
@@ -114,6 +116,24 @@ export class AuthControllerSsoAccounts extends AuthControllerRegistration {
       return SsoSignInError.REGISTRATION_CLOSED;
     }
     return null;
+  }
+
+  /**
+   * Whether this site sells a website that people build before its owner sees it, and the visitor came without
+   * the name it is made under: they pressed a provider on the sign-in page. Opening an account there would
+   * order a website nobody asked for, under the wrong address if they simply picked another profile.
+   */
+  private async signUpNeedsDetails(req: Request, workspaceName: string): Promise<boolean> {
+    if (workspaceName) return false;
+    const offer = await this.pendingWorkspaces?.offerFor(AuthControllerPolicy.storefrontSiteId(req));
+    return Boolean(offer?.enabled && offer.held);
+  }
+
+  /** The same for an account of another site: joining this one is signing up. Someone on a sold workspace's team is at home here. */
+  private async refuseJoiningWithoutDetails(req: Request, user: any, email: string, workspaceName: string): Promise<SsoSignInError | null> {
+    if (AccountScope.isCircle(user.account_scope) || !(await this.signUpNeedsDetails(req, workspaceName))) return null;
+    if ((await this.belongsToStorefrontSite(req, user.id)) || (await this.soldWorkspaceTeamAccount(req, email))) return null;
+    return SsoSignInError.NO_ACCOUNT;
   }
 
   /** Issues the session for an account a provider signed in, and records it. */

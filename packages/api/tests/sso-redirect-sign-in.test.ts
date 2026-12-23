@@ -129,6 +129,39 @@ describe('the account a provider identity signs into', () => {
     expect(db.inserted).toHaveLength(0);
   });
 
+  describe('where the site sells a website that is built before its owner sees it', () => {
+    const selling = (instance: any, held = true) => { instance.pendingWorkspaces = { offerFor: vi.fn(async () => ({ enabled: true, held })), oweOnSignUp: vi.fn(async () => undefined) }; };
+
+    it('opens no account for an unknown address that came from the sign-in page', async () => {
+      const { self, db } = controller();
+      Object.assign(db, { withPlatformAdmin: (work: () => unknown) => work(), find: async () => [] });
+      selling(self);
+      expect(await self.resolveSsoAccount(request(), new SsoIdentity('new@example.com', true), 'google')).toBe(SsoSignInError.NO_ACCOUNT);
+      expect(await self.resolveSsoAccount(request(), new SsoIdentity('new@example.com', false, null, null, 'app:1'), 'facebook')).toBe(SsoSignInError.NO_ACCOUNT);
+      expect(db.inserted).toHaveLength(0);
+    });
+
+    it('opens it for a sign-up that named its website, and where nothing has to be built', async () => {
+      const named = controller();
+      selling(named.self);
+      expect((await named.self.resolveSsoAccount(request(), new SsoIdentity('new@example.com', true), 'google', 'Rowan Joinery')).id).toBe(99);
+      const instant = controller();
+      selling(instant.self, false);
+      expect((await instant.self.resolveSsoAccount(request(), new SsoIdentity('new@example.com', true), 'google')).id).toBe(99);
+    });
+
+    it('does not let an account of another site join without a name, and still signs in its own people', async () => {
+      const { self } = controller(new DatabaseStub([existing]));
+      selling(self);
+      vi.spyOn(self, 'joinStorefrontSite').mockResolvedValue(undefined);
+      vi.spyOn(self, 'soldWorkspaceTeamAccount').mockResolvedValue(null);
+      const member = vi.spyOn(self, 'belongsToStorefrontSite').mockResolvedValue(false);
+      expect(await self.resolveSsoAccount(request(), new SsoIdentity('owner@example.com', true), 'google')).toBe(SsoSignInError.NO_ACCOUNT);
+      member.mockResolvedValue(true);
+      expect(await self.resolveSsoAccount(request(), new SsoIdentity('owner@example.com', true), 'google')).toBe(existing);
+    });
+  });
+
   it("refuses an existing account from ANOTHER site where this site's registration is closed — joining is signing up", async () => {
     const { self } = controller(new DatabaseStub([existing]));
     vi.spyOn(self, 'isFrontendRegistrationEnabledForRequest').mockResolvedValue(false);
@@ -190,6 +223,16 @@ describe('the account a provider identity signs into', () => {
   it('treats a missing emailVerified in a hook answer as NOT verified', () => {
     expect(SsoIdentity.from({ email: 'a@example.com' }).emailVerified).toBe(false);
     expect(SsoIdentity.from({ email: 'a@example.com', emailVerified: true }).emailVerified).toBe(true);
+  });
+});
+
+describe('a visitor who presses Cancel at the provider', () => {
+  it.each(['access_denied', 'user_cancelled_authorize'])('is back on the page they left with nothing reported (%s)', async (error) => {
+    const { instance } = controller();
+    const { state, cookie } = await startedCookie();
+    const res = response();
+    await instance.ssoCallback(request({ error, state: state.state }, { [CookieConstants.SSO_STATE]: cookie }) as any, res as any);
+    expect(redirectedTo(res).pathname + redirectedTo(res).search).toBe('/login');
   });
 });
 

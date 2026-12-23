@@ -5,6 +5,7 @@ import { Request, Response } from 'express';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { NetworkAddressUtils, SystemConstants, AccountDirectory } from '@fromcode119/core';
 import { SignInSite } from '@api/services/request/sign-in-site';
+import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 import { AuthControllerSsoAccounts } from '@api/controllers/auth/auth-controller-sso-accounts';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { CoercionUtils } from '@fromcode119/core';
@@ -194,10 +195,18 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
     return res.json({ success: true, message: 'Password has been reset. Please sign in again.' });
   }
 
-  /** The providers a visitor can sign in with here: switched on, with the credentials a redirect needs. */
+  /**
+   * The providers a visitor can sign in with here: switched on, with the credentials a redirect needs. With
+   * them, the day a website ordered now is promised for (`workspaceReadyAt`), as the email sign-up answers it:
+   * a sign-up through a provider has no answer of its own to read it from.
+   */
   async getSsoProviders(req: Request, res: Response) {
     const available = await new SsoOauthClientFactory(this.manager).available();
-    return res.json({ providers: available.map((item) => ({ key: item.provider.value, label: item.label })) });
+    const offer = await this.pendingWorkspaces?.offerFor(AuthControllerPolicy.storefrontSiteId(req));
+    return res.json({
+      providers: available.map((item) => ({ key: item.provider.value, label: item.label })),
+      workspaceReadyAt: (offer?.enabled && offer.held && offer.readyAt) || undefined,
+    });
   }
 
   async ssoLogin(req: Request, res: Response) {

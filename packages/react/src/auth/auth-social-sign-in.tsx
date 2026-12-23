@@ -57,6 +57,7 @@ export class AuthSocialSignIn extends AuthFormBase<IAuthSocialSignInProps, IAuth
     no_email: 'That account has no email address we can use. Please continue another way.',
     account_exists: 'There is already an account with your email address. Please sign in the way you did before.',
     registration_closed: 'There is no account with that email address, and new accounts cannot be created here.',
+    no_account: 'There is no account with that email address yet. Please sign up first.',
     account_inactive: 'This account is not active.',
     two_factor_required: 'This account uses two-step verification. Please sign in with your email and password.',
     workspace_denied: 'This account does not have access here.',

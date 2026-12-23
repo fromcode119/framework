@@ -47,6 +47,7 @@
         "account_exists": "Já existe uma conta com o seu e-mail. Inicie sessão como fez antes.",
         "unverified_email": "O e-mail dessa conta não está confirmado, por isso não pode ser usado para iniciar sessão aqui.",
         "registration_closed": "Não existe nenhuma conta com esse e-mail e não é possível criar contas novas aqui.",
+        "no_account": "Ainda não existe nenhuma conta com esse e-mail. Registe-se primeiro.",
         "account_inactive": "Esta conta não está ativa.",
         "two_factor_required": "Esta conta usa a verificação em dois passos. Inicie sessão com o e-mail e a palavra-passe.",
         "workspace_denied": "Esta conta não tem acesso aqui.",

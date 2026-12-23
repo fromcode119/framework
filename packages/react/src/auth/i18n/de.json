@@ -47,6 +47,7 @@
         "account_exists": "Es gibt bereits ein Konto mit Ihrer E-Mail-Adresse. Bitte melden Sie sich wie bisher an.",
         "unverified_email": "Die E-Mail-Adresse dieses Kontos ist nicht bestätigt, daher ist damit hier keine Anmeldung möglich.",
         "registration_closed": "Es gibt kein Konto mit dieser E-Mail-Adresse, und neue Konten können hier nicht erstellt werden.",
+        "no_account": "Es gibt noch kein Konto mit dieser E-Mail-Adresse. Bitte registrieren Sie sich zuerst.",
         "account_inactive": "Dieses Konto ist nicht aktiv.",
         "two_factor_required": "Dieses Konto verwendet die Bestätigung in zwei Schritten. Bitte melden Sie sich mit E-Mail und Passwort an.",
         "workspace_denied": "Dieses Konto hat hier keinen Zugang.",

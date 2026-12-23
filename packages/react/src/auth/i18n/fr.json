@@ -47,6 +47,7 @@
         "account_exists": "Un compte existe déjà avec votre adresse e-mail. Connectez-vous comme vous l’avez fait auparavant.",
         "unverified_email": "L’adresse e-mail de ce compte n’est pas confirmée ; il ne peut donc pas servir à se connecter ici.",
         "registration_closed": "Aucun compte n’utilise cette adresse e-mail, et il n’est pas possible d’en créer un ici.",
+        "no_account": "Aucun compte n’utilise encore cette adresse e-mail. Inscrivez-vous d’abord.",
         "account_inactive": "Ce compte n’est pas actif.",
         "two_factor_required": "Ce compte utilise la validation en deux étapes. Connectez-vous avec votre e-mail et votre mot de passe.",
         "workspace_denied": "Ce compte n’a pas accès à cet espace.",
