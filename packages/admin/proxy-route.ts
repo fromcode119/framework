@@ -38,7 +38,7 @@ export class AdminProxyRoute {
    */
   static readonly config = {
     matcher: [
-      '/((?!api|_fc-console|_next/static|_next/image|_next/webpack-hmr|icons-registry|internal|favicon.ico|robots.txt|.*\\.(?:js|css|json|png|jpg|jpeg|gif|svg|woff|woff2|ttf|otf|webmanifest)).*)',
+      '/((?!api|_fc-console|_next/static|_next/image|_next/webpack-hmr|icons-registry|internal|favicon.ico|robots.txt|.*\\.(?:js|css|json|png|jpg|jpeg|webp|avif|gif|svg|woff|woff2|ttf|otf|webmanifest)).*)',
     ],
   };
 }
