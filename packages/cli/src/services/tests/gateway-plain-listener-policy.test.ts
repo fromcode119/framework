@@ -13,8 +13,7 @@ describe('GatewayPlainListenerPolicy', () => {
   const request = (url: string, headers: Record<string, string> = {}): http.IncomingMessage =>
     ({ url, headers: { host: 'shop.test', ...headers } }) as unknown as http.IncomingMessage;
 
-  const entry = { certificatePem: 'c', privateKeyPem: 'k' } as never;
-  const held = { find: (host: string) => (['shop.test', 'real.test'].includes(host) ? entry : undefined) };
+  const held = { size: 2 };
 
   describe('before this process terminates TLS', () => {
     const policy = new GatewayPlainListenerPolicy(false);
@@ -32,9 +31,13 @@ describe('GatewayPlainListenerPolicy', () => {
       expect(policy.redirectFor(request('/shop?page=2'), held)).toBe('https://shop.test/shop?page=2');
     });
 
-    it('serves a name it holds no certificate for: its HTTPS handshake would be refused', () => {
-      expect(policy.redirectFor(request('/', { host: '203.0.113.7' }), held)).toBeNull();
-      expect(policy.redirectFor(request('/'), null)).toBeNull();
+    it('serves plainly only while the platform holds no certificate at all, so a new server can be set up', () => {
+      expect(policy.redirectFor(request('/', { host: '203.0.113.7' }), { size: 0 })).toBeNull();
+      expect(policy.redirectFor(request('/', { host: '203.0.113.7' }), held)).toBe('https://203.0.113.7/');
+    });
+
+    it('redirects when it could not find out which certificates there are', () => {
+      expect(policy.redirectFor(request('/login'), null)).toBe('https://shop.test/login');
     });
 
     it('does NOT redirect the ACME challenge — redirecting it fails every certificate order', () => {
