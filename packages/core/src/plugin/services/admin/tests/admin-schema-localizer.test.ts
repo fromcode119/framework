@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { I18nManager } from '@core/i18n/i18n-manager';
 import { AdminSchemaLocalizer } from '@core/plugin/services/admin/admin-schema-localizer';
 
 /** A plugin's admin text in the console's language, from the plugin's own dictionary, literal otherwise. */
@@ -204,5 +205,14 @@ describe('AdminSchemaLocalizer', () => {
       fields: [{ name: 'related', label: 'Related', type: 'relationship', admin: { placeholder: 'Search products by name...' } }],
     });
     expect(out.fields[0].admin.placeholder).toBe('Търсете продукти по име…');
+  });
+
+  it('shows a settings text by its own key when the conventional one is missing', () => {
+    const i18n = new I18nManager();
+    i18n.registerTranslations('en', 'shop', { settings: { days: 'Days to wait' }, other: { note: 'Kept' } });
+    i18n.registerTranslations('bg', 'shop', { settings: { days: 'Дни изчакване' }, other: { note: 'Пазено' } });
+    const localizer = new AdminSchemaLocalizer(() => '', undefined, (plugin, english) => i18n.settingText(plugin, english, 'bg'));
+    const out = localizer.settings('shop', { fields: [{ name: 'days', label: 'Days to wait' }, { name: 'note', label: 'Kept' }] });
+    expect(out.fields.map((field: any) => field.label)).toEqual(['Дни изчакване', 'Kept']);
   });
 });

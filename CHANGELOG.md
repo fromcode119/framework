@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.875] - 2026-12-23
+
+### Fixed
+
+- **console**: settings and explanations a plugin already translated are shown in the console's language
+- **console**: a refused save says which field and why in the save bar, and asks before discarding
+- **console**: a link can open one drawn section of a record for editing
+- **console**: the save bar fits a phone, and times are shown in 24-hour form
+
 ## [0.2.874] - 2026-12-23
 
 ### Added

@@ -17,6 +17,8 @@ export class EditMoreSectionsCard extends PureReactor {
   @prop declare sections: Array<{ key: string; title: string; count: number; fields: any[] }>;
   /** The section the address names; '' when none. */
   @prop declare openKey: string;
+  /** The sections the record draws. One named in the address opens for editing, so a link can say "edit this". */
+  @prop declare drawn?: { key: string; title?: string; fields: any[] }[];
   @prop declare recordHref: string;
   @prop declare navigate?: (href: string) => void;
   /** What the drawer needs of the page: its form, its field renderer and its save. */
@@ -25,19 +27,20 @@ export class EditMoreSectionsCard extends PureReactor {
   @bound private close(): void { this.navigate?.(this.recordHref); }
 
   /** A link made before kept several sections open, "a,b": its first one is opened. */
-  private get opened(): { key: string; title: string; fields: any[] } | undefined {
+  private get opened(): { key: string; title?: string; fields: any[] } | undefined {
     const sections = this.sections || [];
     return sections.find((section) => section.key === this.openKey)
-      || sections.find((section) => this.openKey.split(',').includes(section.key));
+      || sections.find((section) => this.openKey.split(',').includes(section.key))
+      || (this.drawn || []).find((section) => section.key === this.openKey);
   }
 
   render(): ReactNode {
     const sections = this.sections || [];
-    if (!sections.length || !this.recordHref || !this.navigate) return null;
+    if (!this.recordHref || !this.navigate) return null;
     const opened = this.opened;
     return (
       <>
-        <RecordCard title={AdminI18n.t('collection.edit.more')} className="fc-record-more">
+        {sections.length ? <RecordCard title={AdminI18n.t('collection.edit.more')} className="fc-record-more">
           <div className="fc-record-card__rows">
             {sections.map((section) => (
               <button key={section.key} type="button" className="fc-record-more__row" aria-haspopup="dialog"
@@ -50,7 +53,7 @@ export class EditMoreSectionsCard extends PureReactor {
               </button>
             ))}
           </div>
-        </RecordCard>
+        </RecordCard> : null}
         {opened ? <RecordMoreSheet key={opened.key} {...(this.sheet as any)} section={opened} onClosed={this.close} /> : null}
       </>
     );

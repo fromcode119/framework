@@ -5,16 +5,14 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
 /**
  * A plugin's admin text in the console's language, from that plugin's own dictionary.
  *
- * Collection names, field labels, settings labels and menu entries are declared in a plugin's schema,
- * in English. The console's language (Settings → Localization → "Admin default locale") never reached
- * them, so a Bulgarian console still showed every plugin screen in English. Each piece of text now has a
+ * Collection names, field labels, settings labels and menu entries are declared in English. Each has a
  * conventional key in the plugin's dictionary; a key the dictionary has replaces the literal, and a key
  * it lacks leaves the literal as it is — a plugin translates as much as it has translated, never less.
  *
  *   admin.label                                        the plugin's short name (nav dropdown)
  *   admin.groups.<group-slug>                          a nav group heading
  *   admin.menu.<last-path-segment>                     a menu entry that is not a collection list (`overview` for the root)
- *   admin.collections.<collection>.label               a collection's name (also its menu entry)
+ *   admin.collections.<collection>.label | description a collection's name (also its menu entry) and what fills it
  *   admin.collections.<collection>.tabs.<name>         admin tabs / sections (`.sections.<name>.label|description`)
  *   admin.collections.<collection>.fields.<field>.label | description | placeholder | patternNote | zeroLabel
  *   admin.collections.<collection>.fields.<field>.options.<value>
@@ -35,12 +33,15 @@ export class AdminSchemaLocalizer {
     private readonly lookup: (pluginSlug: string, key: string) => string,
     /** The entries a dictionary holds under a key — how a structured field's key names are found without being listed in code. */
     private readonly block: (pluginSlug: string, key: string) => Record<string, string> = () => ({}),
+    /** A settings text the plugin already worded through its own `settings.*` keys, found by its English. */
+    private readonly worded: (pluginSlug: string, english: string) => string = () => '',
   ) {}
 
   collection<T extends Record<string, any>>(pluginSlug: string, collection: T): T {
     const base = `admin.collections.${AdminSchemaLocalizer.collectionKey(collection)}`;
     const admin = collection.admin ? {
       ...collection.admin,
+      ...(collection.admin.description ? { description: this.text(pluginSlug, `${base}.description`, collection.admin.description) } : {}),
       tabs: this.labelled(pluginSlug, `${base}.tabs`, collection.admin.tabs),
       sections: this.sections(pluginSlug, `${base}.sections`, collection.admin.sections),
       ...AdminListViewLocalizer.localize(collection.admin.list, (key, value) => this.text(pluginSlug, `${base}.${key}`, value)),
@@ -198,8 +199,7 @@ export class AdminSchemaLocalizer {
         next.admin = {
           ...field.admin,
           description: AdminSchemaLocalizer.fill(this.text(pluginSlug, `${key}.description`, field.admin.description), field.admin.descriptionValues),
-          // A relationship or tag field declares its placeholder here, not at the top level; it was left in
-          // the schema's English ("Search products by name…") on a Bulgarian console.
+          // A relationship or tag field declares its placeholder here, not at the top level.
           ...(field.admin.placeholder ? { placeholder: this.text(pluginSlug, `${key}.placeholder`, field.admin.placeholder) } : {}),
           // The editor groups fields under this heading; one translation per heading, shared by its fields.
           section: this.text(pluginSlug, `${sectionsBase}.${StringUtils.slugify(field.admin.section, '')}.label`, field.admin.section),
@@ -281,7 +281,7 @@ export class AdminSchemaLocalizer {
   private text<T>(pluginSlug: string, key: string, declared: T): T | string {
     // Only a plain string is translated: a locale map, a number or nothing is left exactly as declared.
     if (!declared || declared !== String(declared)) return declared;
-    return this.lookup(pluginSlug, key) || declared;
+    return this.lookup(pluginSlug, key) || (key.startsWith('admin.settings.') ? this.worded(pluginSlug, String(declared)) : '') || declared;
   }
 
   /**

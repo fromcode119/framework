@@ -13,6 +13,8 @@ export class CommandBar extends PureReactor {
   /** "3 selected". */
   @prop declare value: ReactNode;
   @prop declare children: ReactNode;
+  /** Said above the bar, on its own line: inside, it widened the bar and moved the commands under the pointer. */
+  @prop declare notice?: ReactNode;
   @prop declare className?: string;
 
   /** Keeps it drawn while it leaves — see OverlayPresence. */
@@ -28,6 +30,7 @@ export class CommandBar extends PureReactor {
     const name = AdminClass.of('command-bar');
     return this.portal(
       <div className={`${name} ${this.className ?? ''}`} data-state={shown} role="toolbar">
+        {this.notice ? <div className={`${name}__notice`} role="alert">{this.notice}</div> : null}
         <div className={`${name}__bar`}>
           <div className={`${name}__value`}>{this.value}</div>
           {this.children}
