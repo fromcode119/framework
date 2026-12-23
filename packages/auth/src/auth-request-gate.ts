@@ -1,3 +1,4 @@
+import { SessionCheckUnavailableError } from '@auth/session-check-unavailable-error';
 import { CookieConstants, Logger, RequestSurfaceUtils, RouteConstants } from '@fromcode119/core';
 import { IUser } from '@auth/interfaces/user.interface';
 import { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
@@ -96,6 +97,7 @@ export class AuthRequestGate {
       });
 
       let hasExpiredToken = false;
+      let isUnchecked = false;
       for (const t of tokenCandidates) {
         try {
           // Tenant resolution runs before authentication and publishes the tenant selected by the
@@ -114,6 +116,7 @@ export class AuthRequestGate {
             break;
           }
         } catch (err: any) {
+          if (err instanceof SessionCheckUnavailableError) isUnchecked = true;
           const msg = err instanceof Error ? err.message : String(err);
           if (msg.includes('expired')) {
             hasExpiredToken = true;
@@ -121,6 +124,10 @@ export class AuthRequestGate {
           this.logger.debug(`Token candidate failed: ${msg}`);
         }
       }
+
+      // Nobody can say whether this person is signed in: neither a visitor nor a signed-out one, so the
+      // request is asked to come back rather than answered as either.
+      if (isUnchecked && !req.user) return res.status(503).json({ error: 'session_check_unavailable' });
 
       // A read-only inspector reads as an administrator and writes nothing — decided here, once, for
       // every route (see InspectorAccess).

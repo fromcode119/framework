@@ -1,0 +1,12 @@
+{{#if isResolved}}Отстранено на {{resolvedAt}} (започна на {{openedAt}}).
+
+{{/if}}{{#if isPluginUnhealthy}}Плъгинът „{{subject}}“ не работи ({{#if isHeldForApproval}}чака одобрение{{else}}{{#if isCoreTooOld}}иска по-нова платформа{{else}}{{#if isInError}}има грешка{{else}}{{reason}}{{/if}}{{/if}}{{/if}}).
+{{#unless isResolved}}Задържан плъгин чака администратор да го одобри в Конзола -> Плъгини; при грешка причината пише там.
+{{/unless}}{{/if}}{{#if isSiteDown}}Сайтът „{{subject}}“ ({{url}}) {{#if status}}отговори със сървърна грешка ({{status}}){{else}}не отговори{{#if error}} ({{error}}){{/if}}{{/if}}{{#if attempts}}, {{attempts}} поредни опита{{/if}}.
+{{/if}}{{#if isDiskFull}}Дискът на сървъра е пълен на {{percent}}% ({{usedGib}} от {{totalGib}} GiB). Предупреждава се над {{threshold}}%.
+{{/if}}{{#if isMemoryFull}}Паметта на сървъра е пълна на {{percent}}% ({{usedGib}} от {{totalGib}} GiB). Предупреждава се над {{threshold}}%.
+{{/if}}{{#if isApiErrors}}{{errors}} от {{total}} заявки ({{percent}}%) завършиха със сървърна грешка от последната проверка насам. Предупреждава се над {{threshold}}%.
+{{#if routes}}Най-често: {{routes}}
+{{/if}}{{/if}}
+Начало: {{openedAt}}
+Границите и кой получава тези съобщения се избират в Настройки -> Инфраструктура -> Наблюдение и Настройки -> Интеграции -> Наблюдение.

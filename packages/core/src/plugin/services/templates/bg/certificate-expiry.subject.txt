@@ -1,0 +1,1 @@
+{{#if isExpired}}ИЗТЕКЪЛ: TLS сертификатът за {{host}} вече не е валиден{{else}}TLS сертификатът за {{host}} изтича след {{daysRemaining}} {{#if isSingleDay}}ден{{else}}дни{{/if}}{{/if}}

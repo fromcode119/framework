@@ -1,0 +1,23 @@
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">
+  {{#if isExpired}}
+    <p style="margin:0 0 12px"><strong style="color:#b42318">TLS сертификатът за {{host}} изтече на {{notAfter}}.</strong></p>
+    <p style="margin:0 0 12px">Посетителите на този адрес вече виждат предупреждение за сигурност вместо сайта.</p>
+  {{else}}
+    <p style="margin:0 0 12px"><strong>TLS сертификатът за {{host}} изтича на {{notAfter}}</strong> — след {{daysRemaining}} {{#if isSingleDay}}ден{{else}}дни{{/if}}.</p>
+  {{/if}}
+
+  {{#if isUploaded}}
+    <p style="margin:0 0 12px">Този сертификат е качен ръчно и <strong>нищо не го подновява автоматично</strong>. Някой трябва да качи нов преди датата по-горе.</p>
+  {{else}}
+    <p style="margin:0 0 12px">Този сертификат се управлява от платформата.</p>
+  {{/if}}
+
+  <table style="border-collapse:collapse;margin:0 0 12px">
+    <tr><td style="padding:2px 12px 2px 0;color:#667085">Адрес</td><td style="padding:2px 0"><code>{{host}}</code></td></tr>
+    {{#if siteSlug}}<tr><td style="padding:2px 12px 2px 0;color:#667085">Сайт</td><td style="padding:2px 0">{{siteSlug}}</td></tr>{{/if}}
+    <tr><td style="padding:2px 12px 2px 0;color:#667085">Издател</td><td style="padding:2px 0">{{issuer}}</td></tr>
+    <tr><td style="padding:2px 12px 2px 0;color:#667085">Валиден до</td><td style="padding:2px 0">{{notAfter}}</td></tr>
+  </table>
+
+  <p style="margin:0;color:#667085">Качете нов в конзолата, в Платформа &rarr; Сертификати.</p>
+</div>

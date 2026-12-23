@@ -1340,6 +1340,12 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 .fc-dt-row--selected { background: color-mix(in srgb, var(--fc-brand) 6%, var(--fc-surface)); }
 .fc-dt-td { height: var(--fc-row-h); padding: 0 24px; vertical-align: middle; white-space: nowrap; color: var(--fc-text-muted); }
 .fc-dt-td--actions { padding-inline: 4px 16px; }
+/* A table narrower than a full page (a laptop beside the menu) sets its columns closer, so the last ones, an
+   amount or a state, are on the screen instead of past its edge. A long column name may take a second line. */
+@container (max-width: 72rem) {
+  .fc-dt-th, .fc-dt-td { padding-inline: 12px; }
+  .fc-dt-th { white-space: normal; }
+}
 .fc-dt-cell { font-size: var(--fc-value-text); font-weight: 400; color: var(--fc-text); }
 /* The title opens its record; it reads as the row's name, and underlines only to show it is a link. */
 .fc-dt-title-link { color: inherit; font-weight: 500; text-decoration: none; }
@@ -3399,7 +3405,7 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
 /* Choices of one value (a period): one track holds them, so they read as a single control. */
 .fc-tabs--segmented { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 2px;
   border-radius: var(--fc-control-radius); background: var(--fc-surface-muted); }
-.fc-tabs--segmented > .fc-tab { padding: 2px 10px; border-radius: calc(var(--fc-control-radius) - 2px); }
+.fc-tabs--segmented > .fc-tab { flex: none; white-space: nowrap; padding: 2px 10px; border-radius: calc(var(--fc-control-radius) - 2px); }
 
 /* ---------- The drawer, by the dialogs' own measurements ----------
    A title reads 16/24 like every other card's name, the line under it 13/20.8 like every value, and

@@ -5,6 +5,7 @@ import { FrameworkEmailSenderService } from '@core/email/framework-email-sender-
 import { FrameworkEmailSender } from '@core/email/framework-email-sender';
 import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { IDatabaseManager } from '@fromcode119/database';
+import { PlatformAlertLanguage } from '@core/email/platform-alert-language';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { FrameworkEmailLayout } from '@core/email/framework-email-layout';
 import { createHash } from 'crypto';
@@ -162,7 +163,7 @@ export class PluginTelemetryService {
       headline,
       shortHeadline: headline.length > 140 ? `${headline.slice(0, 137)}...` : headline,
       contextText: context ? JSON.stringify(context, null, 2) : '(none)',
-    });
+    }, await PlatformAlertLanguage.resolve());
 
     const sender = await this.resolveSender();
     // Telemetry is a best-effort side channel; it must not invent an address to reach the operator.
@@ -247,7 +248,7 @@ export class PluginTelemetryService {
           level: String(row?.level || ''),
           message: String(row?.message || ''),
         })),
-    });
+    }, await PlatformAlertLanguage.resolve());
 
     const sender = await this.resolveSender();
     // Telemetry is a best-effort side channel; it must not invent an address to reach the operator.
@@ -277,7 +278,7 @@ export class PluginTelemetryService {
       actorId: String(triggeredBy?.id || '').trim() || 'unknown',
       actorEmail: this.normalizeEmailAddress(triggeredBy?.email) || 'unknown',
       actorRoles: actorRoles || '(none)',
-    });
+    }, await PlatformAlertLanguage.resolve());
 
     const sender = await this.resolveSender();
     // This one is an operator-triggered TEST: it reports the misconfiguration the same way the
