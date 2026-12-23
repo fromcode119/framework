@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utilizator",
+      "editor": "Editor",
+      "inspector": "Inspector (doar citire)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Valabil (zile)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-mailul nu a putut fi confirmat",
     "platformAdministrator": "Administrator al platformei",
     "platformAdministratorExplained": "Administrează toate site-urile și platforma. Nu poate modifica sau șterge contul proprietarului.",
-    "administratorNotChanged": "Rolul de administrator nu a fost modificat."
+    "administratorNotChanged": "Rolul de administrator nu a fost modificat.",
+    "rolePurposes": {
+      "admin": "Acces complet la sistem",
+      "editor": "Doar gestionarea conținutului",
+      "user": "Acces standard",
+      "inspector": "Vede tot ce vede un administrator și nu poate modifica nimic. Acordați-l unui cont pentru o inspecție și retrageți-l după."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Setările site-ului ({{what}}) se configurează în fiecare site — alegeți unul din meniul site-ului.",

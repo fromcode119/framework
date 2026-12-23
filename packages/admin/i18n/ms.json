@@ -3957,10 +3957,12 @@
       "suspended": "Digantung"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Pentadbir",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Pengguna",
+      "editor": "Editor",
+      "inspector": "Pemeriksa (baca sahaja)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Sah selama (hari)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-mel tidak dapat disahkan",
     "platformAdministrator": "Pentadbir platform",
     "platformAdministratorExplained": "Mentadbir semua laman dan platform. Tidak boleh mengubah atau memadam akaun pemilik.",
-    "administratorNotChanged": "Peranan pentadbir tidak diubah."
+    "administratorNotChanged": "Peranan pentadbir tidak diubah.",
+    "rolePurposes": {
+      "admin": "Akses penuh ke sistem",
+      "editor": "Pengurusan kandungan sahaja",
+      "user": "Akses biasa",
+      "inspector": "Melihat semua yang dilihat pentadbir dan tidak boleh mengubah apa-apa. Berikan kepada akaun untuk pemeriksaan dan tarik balik selepas itu."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Tetapan tapak ({{what}}) ditetapkan dalam setiap tapak — pilih satu daripada menu tapak.",

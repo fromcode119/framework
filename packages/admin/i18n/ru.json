@@ -3957,10 +3957,12 @@
       "suspended": "Заблокированные"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Администратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Пользователь",
+      "editor": "Редактор",
+      "inspector": "Проверяющий (только чтение)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Действует (дней)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Не удалось подтвердить email",
     "platformAdministrator": "Администратор платформы",
     "platformAdministratorExplained": "Управляет всеми сайтами и платформой. Не может изменить или удалить учётную запись владельца.",
-    "administratorNotChanged": "Роль администратора не изменена."
+    "administratorNotChanged": "Роль администратора не изменена.",
+    "rolePurposes": {
+      "admin": "Полный доступ к системе",
+      "editor": "Только управление контентом",
+      "user": "Обычный доступ",
+      "inspector": "Видит всё, что видит администратор, и не может ничего изменить. Выдайте на время проверки, затем отзовите."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Настройки сайта ({{what}}) задаются внутри каждого сайта — выберите сайт в меню сайтов.",

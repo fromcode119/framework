@@ -17,7 +17,8 @@ import { SidebarAccountCard } from '@/app/components/view/sidebar-account-card.c
 import { SidebarNotifications } from '@/app/components/view/sidebar-notifications.client';
 import { SidebarMiniToggle } from '@/app/sidebar-mini-toggle';
 import { CommandPalette } from '@/components/ui/view/command-palette.client';
-import { AdminNavText } from '@/lib/i18n/admin-nav-text';
+import { PaletteSearch } from '@/app/services/palette-search';
+import { IPaletteRow } from '@/app/services/interfaces/palette-row.interface';
 import { SidebarSearch } from '@/app/sidebar-search.client';
 import { NavShortcuts } from '@/lib/nav-shortcuts';
 
@@ -38,11 +39,17 @@ export class Sidebar extends AdminComponent {
   @state query = '';
   @state private paletteOpen = false;
   @state private paletteQuery = '';
+  @state private paletteRecords: IPaletteRow[] = [];
+  private recordsTimer = 0;
   @state private updateWaits = false;
 
-  @bound private openPalette(): void { this.paletteQuery = ''; this.paletteOpen = true; }
+  @bound private openPalette(): void { this.setPaletteQuery(''); this.paletteOpen = true; }
   @bound private closePalette(): void { this.paletteOpen = false; }
-  @bound private setPaletteQuery(query: string): void { this.paletteQuery = query; }
+  @bound private setPaletteQuery(query: string): void {
+    this.paletteQuery = query;
+    this.paletteRecords = [];
+    this.findRecords();
+  }
 
   /** Opens a page of either part. One in the other part than the open page's is a whole new document. */
   private go(path: string, mount: string): void {
@@ -58,28 +65,23 @@ export class Sidebar extends AdminComponent {
     return AdminScopeHeaderConstants.platformMount(ConsoleMountUtils.current());
   }
 
-  /** Every page of the menu, sections and their pages alike, narrowed by what is typed in the big search. */
-  private get palettePages(): Array<{ id: string; label: string; hint?: string; onSelect: () => void }> {
-    const needle = this.paletteQuery.trim().toLocaleLowerCase();
-    const seen = new Set<string>();
-    const rows: Array<{ id: string; label: string; hint?: string; onSelect: () => void }> = [];
-    const add = (item: any, mount: string, hint?: string): void => {
-      const path = NavUtils.normalizePath(item?.path);
-      const id = `${mount}|${path}`;
-      const label = AdminNavText.label(item);
-      if (!path || seen.has(id) || !label.toLocaleLowerCase().includes(needle)) return;
-      seen.add(id);
-      rows.push({ id, label, hint, onSelect: () => { this.closePalette(); this.go(path, mount); } });
-    };
-    const { site, platform } = this.menus;
-    for (const item of this.siteRows) {
-      add(item, this.siteMount);
-      for (const child of item.children || []) add(child, this.siteMount, AdminNavText.label(item));
-    }
-    for (const entry of site?.searchPages || []) add(entry.page, this.siteMount, AdminNavText.label(entry.section));
-    for (const page of site?.settingsPages || []) add(page, this.siteMount, site?.settings ? AdminNavText.label(site.settings) : undefined);
-    for (const page of platform || []) add(page, this.platformMount, AdminI18n.t('shell.site.platform'));
-    return rows;
+  /** What the big search offers: the pages that match, then the records that do. */
+  private get paletteRows(): Array<{ id: string; label: string; hint?: string; onSelect: () => void }> {
+    const pages = PaletteSearch.pages({ menus: this.menus, siteRows: this.siteRows, collections: this.pluginRuntime.collections, siteMount: this.siteMount, platformMount: this.platformMount }, this.paletteQuery);
+    return [...pages, ...this.paletteRecords].map((row) => ({
+      id: row.id, label: row.label, hint: row.hint,
+      onSelect: () => { this.closePalette(); this.go(row.path, row.mount); },
+    }));
+  }
+
+  /** Records are asked for once typing rests; an answer to words since changed is dropped. */
+  private findRecords(): void {
+    window.clearTimeout(this.recordsTimer);
+    const query = this.paletteQuery;
+    this.recordsTimer = window.setTimeout(async () => {
+      const found = await PaletteSearch.records(query, this.pluginRuntime.collections, this.siteMount);
+      if (query === this.paletteQuery) this.paletteRecords = found;
+    }, PaletteSearch.REST_MS);
   }
 
   /** The site's sections and its Settings: the rows a letter opens. */
@@ -122,6 +124,7 @@ export class Sidebar extends AdminComponent {
     this.releaseBodyScrollLock();
     if (Platform.isBrowser) window.removeEventListener('keydown', this.navigateByKey);
     window.clearTimeout(this.leaderTimer);
+    window.clearTimeout(this.recordsTimer);
   }
 
   /** Whether G was pressed just now, so the next letter is a section rather than a letter of a word. */
@@ -230,7 +233,7 @@ export class Sidebar extends AdminComponent {
           <SiteSwitcher site={this.site} isMini={isMini} />
         </SidebarSiteHeader>
         {!isMini && <SidebarSearch query={this.query} onQuery={this.setQuery} onPalette={this.openPalette} />}
-        <CommandPalette open={this.paletteOpen} onClose={this.closePalette} query={this.paletteQuery} onQuery={this.setPaletteQuery} items={this.palettePages}
+        <CommandPalette open={this.paletteOpen} onClose={this.closePalette} query={this.paletteQuery} onQuery={this.setPaletteQuery} items={this.paletteRows}
           placeholder={AdminI18n.t('shell.nav.search')} empty={AdminI18n.t('shell.nav.noMatches', { query: this.paletteQuery })} />
 
         <nav className={`fc-nav__scroll flex-1 min-h-0 ${isMini ? 'px-2' : 'px-3'} overflow-y-auto overscroll-contain scrollbar-hide`}>

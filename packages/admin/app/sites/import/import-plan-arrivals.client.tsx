@@ -80,7 +80,7 @@ export class ImportPlanArrivals extends Reactor {
       <div className="fc-import-plan__platform-detail">
         {groups.map((group) => (
           <p key={group.key} className="fc-import-rec__foldline">
-            <strong>{group.key}</strong> — {group.tables.map((table) => `${table.label ?? table.name} (${(rows.get(table.name) ?? 0).toLocaleString()})`).join(', ')}
+            <strong>{group.key}</strong> — {group.tables.map((table) => `${table.label ?? table.name} (${(rows.get(table.name) ?? 0).toLocaleString(AdminI18n.locale)})`).join(', ')}
           </p>
         ))}
       </div>
@@ -103,21 +103,21 @@ export class ImportPlanArrivals extends Reactor {
       <div className="fc-import-plan__arrivals">
         <div className="fc-import-plan__arrivals-head">
           <span className="fc-site-form__label">{AdminI18n.t('sites.importPlan.youGet')}</span>
-          {this.arriving.length ? <span className="fc-import-plan__arrivals-total">{AdminI18n.t('sites.importPlan.recordsInTotal', { count: this.totalRows.toLocaleString() })}</span> : null}
+          {this.arriving.length ? <span className="fc-import-plan__arrivals-total">{AdminI18n.t('sites.importPlan.recordsInTotal', { count: this.totalRows.toLocaleString(AdminI18n.locale) })}</span> : null}
         </div>
         {items.length === 0 && platformRecords.length === 0 ? <span className="fc-sites__none">{AdminI18n.t('sites.importPlan.nothing')}</span> : null}
         <div className="fc-import-plan__tiles">
           {items.map((item) => (
             <div key={item.key} className="fc-import-plan__tile">
-              <span className="fc-import-plan__tile-count">{item.count.toLocaleString()}</span>
+              <span className="fc-import-plan__tile-count">{item.count.toLocaleString(AdminI18n.locale)}</span>
               <span className="fc-import-plan__tile-label">{item.label}</span>
             </div>
           ))}
           {platformRecords.length ? (
             <div className="fc-import-plan__tile fc-import-plan__tile--rest">
-              <span className="fc-import-plan__tile-count">+{platformTotal.toLocaleString()}</span>
+              <span className="fc-import-plan__tile-count">+{platformTotal.toLocaleString(AdminI18n.locale)}</span>
               <span className="fc-import-plan__tile-label">
-                {AdminI18n.t('sites.importPlan.platformRecordsKindS', { count: platformRecords.length.toLocaleString() })}
+                {AdminI18n.t('sites.importPlan.platformRecordsKindS', { count: platformRecords.length.toLocaleString(AdminI18n.locale) })}
               </span>
             </div>
           ) : null}

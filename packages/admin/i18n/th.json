@@ -3957,10 +3957,12 @@
       "suspended": "ถูกระงับ"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "ผู้ดูแลระบบ",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "ผู้ใช้",
+      "editor": "บรรณาธิการ",
+      "inspector": "ผู้ตรวจสอบ (อ่านอย่างเดียว)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "ใช้ได้ (วัน)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "ไม่สามารถยืนยันอีเมลได้",
     "platformAdministrator": "ผู้ดูแลแพลตฟอร์ม",
     "platformAdministratorExplained": "ดูแลทุกเว็บไซต์และแพลตฟอร์ม เปลี่ยนหรือลบบัญชีเจ้าของไม่ได้",
-    "administratorNotChanged": "ไม่ได้เปลี่ยนบทบาทผู้ดูแล"
+    "administratorNotChanged": "ไม่ได้เปลี่ยนบทบาทผู้ดูแล",
+    "rolePurposes": {
+      "admin": "เข้าถึงระบบได้ทั้งหมด",
+      "editor": "จัดการเนื้อหาเท่านั้น",
+      "user": "การเข้าถึงทั่วไป",
+      "inspector": "เห็นทุกอย่างที่ผู้ดูแลระบบเห็นและเปลี่ยนแปลงอะไรไม่ได้ มอบให้บัญชีระหว่างการตรวจสอบแล้วนำออกภายหลัง"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "การตั้งค่าเว็บไซต์ ({{what}}) ตั้งค่าภายในแต่ละเว็บไซต์ — เลือกเว็บไซต์จากเมนูเว็บไซต์",

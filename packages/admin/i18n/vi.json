@@ -3957,10 +3957,12 @@
       "suspended": "Bị tạm ngưng"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Quản trị viên",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Người dùng",
+      "editor": "Biên tập viên",
+      "inspector": "Người kiểm tra (chỉ đọc)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Hiệu lực (ngày)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Không thể xác nhận email",
     "platformAdministrator": "Quản trị viên nền tảng",
     "platformAdministratorExplained": "Quản trị mọi trang và nền tảng. Không thể sửa hay xóa tài khoản chủ sở hữu.",
-    "administratorNotChanged": "Vai trò quản trị chưa được thay đổi."
+    "administratorNotChanged": "Vai trò quản trị chưa được thay đổi.",
+    "rolePurposes": {
+      "admin": "Toàn quyền truy cập hệ thống",
+      "editor": "Chỉ quản lý nội dung",
+      "user": "Quyền truy cập tiêu chuẩn",
+      "inspector": "Thấy mọi thứ quản trị viên thấy và không thể thay đổi gì. Cấp cho tài khoản khi kiểm tra và thu hồi sau đó."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cài đặt trang web ({{what}}) được thiết lập trong từng trang web — hãy chọn một trang từ menu trang web.",

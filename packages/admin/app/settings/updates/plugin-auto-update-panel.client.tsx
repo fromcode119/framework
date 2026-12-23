@@ -77,14 +77,14 @@ export class PluginAutoUpdatePanel extends AdminComponent {
     const report = this.report;
     if (!this.automatic) return { text: AdminI18n.t('settings.updates.pluginAuto.off'), tone: 'warning' };
     if (!report?.checkedAt) return { text: AdminI18n.t('settings.updates.pluginAuto.notChecked'), tone: '' };
-    const at = new Date(report.checkedAt).toLocaleString();
+    const at = new Date(report.checkedAt).toLocaleString(AdminI18n.locale);
     if (report.error) return { text: AdminI18n.t('settings.updates.pluginAuto.unreachable', { at, error: report.error }), tone: 'danger' };
     if (report.failed?.length) {
       const failed = report.failed.map((entry) => `${entry.slug} (${entry.error})`).join('; ');
       return { text: AdminI18n.t('settings.updates.pluginAuto.failed', { at, failed }), tone: 'danger' };
     }
     if (report.updated?.length) {
-      const when = report.updatedAt ? new Date(report.updatedAt).toLocaleString() : at;
+      const when = report.updatedAt ? new Date(report.updatedAt).toLocaleString(AdminI18n.locale) : at;
       return { text: AdminI18n.t('settings.updates.pluginAuto.updated', { at, when, plugins: report.updated.join(', ') }), tone: 'success' };
     }
     return { text: AdminI18n.t('settings.updates.pluginAuto.current', { at }), tone: '' };

@@ -74,7 +74,7 @@ export class GeneralUsageReportCard extends AdminComponent {
   private renderStatus(): ReactNode {
     const status = this.preview?.status;
     if (!status) return <p className="text-xs opacity-70">{AdminI18n.t('settings.general.usageReportNeverSent')}</p>;
-    const when = new Date(status.at).toLocaleString();
+    const when = new Date(status.at).toLocaleString(AdminI18n.locale);
     return (
       <p className={`text-xs font-medium ${status.ok ? 'fc-tone-success' : 'fc-tone-danger'}`}>
         {AdminI18n.t(status.ok ? 'settings.general.usageReportLastOk' : 'settings.general.usageReportLastFailed', { when, message: status.message })}

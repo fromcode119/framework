@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Użytkownik",
+      "editor": "Redaktor",
+      "inspector": "Kontroler (tylko odczyt)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Ważny przez (dni)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Nie udało się potwierdzić e-maila",
     "platformAdministrator": "Administrator platformy",
     "platformAdministratorExplained": "Zarządza wszystkimi witrynami i platformą. Nie może zmienić ani usunąć konta właściciela.",
-    "administratorNotChanged": "Rola administratora nie została zmieniona."
+    "administratorNotChanged": "Rola administratora nie została zmieniona.",
+    "rolePurposes": {
+      "admin": "Pełny dostęp do systemu",
+      "editor": "Tylko zarządzanie treścią",
+      "user": "Dostęp standardowy",
+      "inspector": "Widzi wszystko, co administrator, i nie może niczego zmienić. Nadaj na czas kontroli, a potem odbierz."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ustawienia witryny ({{what}}) konfiguruje się w każdej witrynie osobno — wybierz ją z menu witryn.",

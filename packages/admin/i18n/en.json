@@ -1029,7 +1029,7 @@
         "title": "Team",
         "count": "{{count}} users",
         "alone": "You are the only user",
-        "action": "Invite"
+        "action": "Add"
       },
       "theme": {
         "active": "Theme: {{name}}",
@@ -2933,7 +2933,7 @@
       "selectFrontendLocale": "Select frontend locale",
       "localeUrlStrategy": "Locale URL Strategy",
       "defaultLocaleOnlyPaths": "Default-language-only paths",
-      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog` (with everything under it, not `/blogger`). Such a page has no other languages and is in the sitemap once, and `/nl/blog/...` leads to its default-language address. Empty: every page is in every enabled language.",
       "chooseLocaleRoutingStyleLocale": "Choose locale routing style: `?locale=bg`, `/bg/...`, or locale hidden in URL.",
       "queryParameterLocaleBg": "Query Parameter (?locale=bg)",
       "pathPrefixBg": "Path Prefix (/bg/...)",
@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "User",
+      "editor": "Editor",
+      "inspector": "Inspector (read-only)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Valid for (days)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Could not confirm the email",
     "platformAdministrator": "Platform administrator",
     "platformAdministratorExplained": "Administers every site and the platform. Cannot change or delete the owner account.",
-    "administratorNotChanged": "The administrator role was not changed."
+    "administratorNotChanged": "The administrator role was not changed.",
+    "rolePurposes": {
+      "admin": "Full system access",
+      "editor": "Content management only",
+      "user": "Standard access",
+      "inspector": "Sees everything an administrator sees and cannot change anything. Give it to an account for an inspection, take it away after."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site settings ({{what}}) are set inside each site — choose one from the site menu.",

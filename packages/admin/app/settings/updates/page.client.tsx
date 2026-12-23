@@ -237,7 +237,7 @@ export class UpdatesPage extends AdminComponent {
           <PluginAutoUpdatePanel />
           <PendingSavesBar />
 
-          {status?.lastUpdated ? <Text size="xsmall" muted>{AdminI18n.t('settings.updates.lastRegistrySync', { at: new Date(status.lastUpdated).toLocaleString() })}</Text> : null}
+          {status?.lastUpdated ? <Text size="xsmall" muted>{AdminI18n.t('settings.updates.lastRegistrySync', { at: new Date(status.lastUpdated).toLocaleString(AdminI18n.locale) })}</Text> : null}
 
           <ConfirmDialog
             isOpen={this.showConfirm}

@@ -124,7 +124,7 @@ export class SystemBackupPageUtils {
   static formatTimestamp(value: string): string {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return AdminI18n.t('settings.components.unknown');
-    return date.toLocaleString();
+    return date.toLocaleString(AdminI18n.locale);
   }
 
   static totalBackups(groups: IBackupCatalogGroupView[]): number {
@@ -153,6 +153,23 @@ export class SystemBackupPageUtils {
     if (group === BackupCatalogGroupKey.NIGHTLY) return AdminI18n.t('settings.components.backupGroupNightlyDescription');
     if (group === BackupCatalogGroupKey.TENANTS) return AdminI18n.t('settings.components.backupGroupSitesDescription');
     return AdminI18n.t('settings.components.siteTransferBundlesAndRelated');
+  }
+
+  /**
+   * What an archive is called in the console's language (`settings.components.backupNames.<group>`);
+   * a language without those words, and a transfer file, keep the name the api sent.
+   */
+  static getName(item: IBackupCatalogItemView): string {
+    const group = this.groupOf(item);
+    if (!group || group === BackupCatalogGroupKey.TRANSFER) return item.displayName;
+    const night = item.filename.replace(/^nightly-/, '').replace(/\.tar\.gz$/, '');
+    const key = group === BackupCatalogGroupKey.TENANTS && !item.scopeSlug ? 'siteExport' : group.value;
+    return AdminI18n.optional(`settings.components.backupNames.${key}`, { scope: item.scopeSlug || '', night }) || item.displayName;
+  }
+
+  /** The heading over one kind of archive (`settings.components.backupGroups.<group>`). */
+  static getGroupLabel(view: IBackupCatalogGroupView): string {
+    return AdminI18n.optional(`settings.components.backupGroups.${BackupCatalogGroupKey.resolve(view.key)?.value}`) || view.label;
   }
 
   static getScopeLabel(item: IBackupCatalogItemView): string {

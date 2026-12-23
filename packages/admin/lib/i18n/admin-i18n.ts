@@ -38,8 +38,8 @@ export class AdminI18n {
   }
 
   /** The console's word for `key`, or '' when no dictionary has it — for text that may keep its own wording. */
-  static optional(key: string): string {
-    const text = AdminDictionary.translate(AdminI18n.current, key);
+  static optional(key: string, vars?: Record<string, unknown>): string {
+    const text = AdminI18n.t(key, vars);
     return text === key ? '' : text;
   }
 

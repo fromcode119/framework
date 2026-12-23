@@ -3957,10 +3957,12 @@
       "suspended": "Suspendidos"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administrador",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Usuario",
+      "editor": "Editor",
+      "inspector": "Inspector (solo lectura)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Válido durante (días)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "No se pudo confirmar el correo",
     "platformAdministrator": "Administrador de la plataforma",
     "platformAdministratorExplained": "Administra todos los sitios y la plataforma. No puede cambiar ni eliminar la cuenta del propietario.",
-    "administratorNotChanged": "No se cambió la función de administrador."
+    "administratorNotChanged": "No se cambió la función de administrador.",
+    "rolePurposes": {
+      "admin": "Acceso completo al sistema",
+      "editor": "Solo gestión de contenido",
+      "user": "Acceso estándar",
+      "inspector": "Ve todo lo que ve un administrador y no puede cambiar nada. Asígnelo para una inspección y retírelo después."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Los ajustes del sitio ({{what}}) se configuran dentro de cada sitio: elija uno en el menú de sitios.",

@@ -72,6 +72,7 @@ export class FieldRendererView extends FieldRendererViewLocale {
     const kind = String(this.field.type || '');
     if (['select', 'boolean', 'checkbox', 'date', 'datetime'].includes(kind)) return ReadOnlyFieldValue.describe(this.field, currentValue);
     if (kind === 'number') return typeof currentValue === 'number' || typeof currentValue === 'string' ? String(currentValue) : '';
+    if (ReadOnlyFieldValue.isStoredMoment(currentValue)) return ReadOnlyFieldValue.describe(this.field, currentValue);
     return typeof currentValue === 'string' ? currentValue : resolvedCurrentText;
   }
 
@@ -84,7 +85,7 @@ export class FieldRendererView extends FieldRendererViewLocale {
     return Boolean(this.field.admin?.hideLabel);
   }
 
-  /** A description too long for its one line on a settings row: cut there, whole behind the ⓘ. */
+  /** A description that would run past four lines on a settings row: cut there, whole behind the ⓘ. */
   private isLongDescription(description: string): boolean {
     return description.length > SettingRow.LONG_DESCRIPTION;
   }

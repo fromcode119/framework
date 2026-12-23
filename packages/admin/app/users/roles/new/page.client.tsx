@@ -15,6 +15,7 @@ import { NewRoleSummarySidebar } from '@/app/users/roles/new/components/view/new
 import { INewRoleFormData } from '@/app/users/roles/new/interfaces/new-role-form-data.interface';
 import { state } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
+import { PermissionWords } from '@/app/users/permission-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { TextArea } from '@/components/ui/view/text-area.client';
 
@@ -47,7 +48,7 @@ export class NewRolePage extends AdminComponent {
   private async loadPermissions(): Promise<void> {
     try {
       const data = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.PERMISSIONS);
-      if (this.mounted) this.catalog = Array.isArray(data) ? data : [];
+      if (this.mounted) this.catalog = PermissionWords.catalog(data);
     } catch (e: any) {
       if (this.mounted) this.catalogError = e?.message || AdminI18n.t('users.thePermissionsCouldNotBe');
     }

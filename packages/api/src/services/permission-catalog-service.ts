@@ -9,7 +9,7 @@ import {
   CollectionPermissionAction,
   CollectionLabelUtils,
 } from '@fromcode119/core';
-import { ICollection, IPermissionDefinition } from '@fromcode119/core';
+import { AdminSchemaLocalizer, ICollection, IPermissionDefinition } from '@fromcode119/core';
 import { IPermissionCatalogGroup } from '@api/services/interfaces/permission-catalog-group.interface';
 import { IPermissionCatalogCollection } from '@api/services/interfaces/permission-catalog-collection.interface';
 
@@ -26,10 +26,13 @@ import { IPermissionCatalogCollection } from '@api/services/interfaces/permissio
  *   route gate derives for an undeclared route), any permission its menu declares, and
  *   `<plugin>:<collection>:<action>` for each collection and each operation that collection allows.
  *
+ * With `words`, plugins, their screens and their collections are named in the reader's language; the
+ * sentences around them are the console's own to word.
+ *
  * Scoped to the plugins this site runs, so a site is never shown another product's vocabulary.
  */
 export class PermissionCatalogService {
-  constructor(private readonly manager: PluginManager) {}
+  constructor(private readonly manager: PluginManager, private readonly words?: AdminSchemaLocalizer) {}
 
   list(): IPermissionCatalogGroup[] {
     const framework: IPermissionCatalogGroup = {
@@ -66,12 +69,14 @@ export class PermissionCatalogService {
   private pluginGroup(plugin: any): IPermissionCatalogGroup {
     const manifest = plugin.manifest ?? {};
     const slug = String(manifest.slug ?? '').trim().toLowerCase();
-    const label = String(manifest.admin?.label || manifest.name || slug).trim();
+    const declared = String(manifest.admin?.label || manifest.name || slug).trim();
+    const label = this.words?.manifest(slug, { name: declared }).name ?? declared;
+    const menu = (manifest.admin?.menu ?? []).map((item: any) => ({ ...item, pluginSlug: slug }));
     return {
       key: slug,
       label,
       all: PermissionNames.pluginAll(slug),
-      permissions: this.screenPermissions(slug, label, manifest.admin?.menu ?? []),
+      permissions: this.screenPermissions(slug, label, this.words?.menu(menu, () => declared) ?? menu),
       collections: this.collectionsOf(slug),
     };
   }
@@ -101,10 +106,11 @@ export class PermissionCatalogService {
       description: manageScreens.length > 0
         ? `Open ${manageScreens.join(', ')}, and use the actions on ${pluginLabel}'s own screens.`
         : `Open ${pluginLabel}'s own screens and use their actions (everything that is not a collection list).`,
+      screens: manageScreens,
     }];
     for (const [name, labels] of screens) {
       if (name === manage) continue;
-      definitions.push({ name, label: labels.join(', '), description: `Open ${labels.join(', ')}.` });
+      definitions.push({ name, label: labels.join(', '), description: `Open ${labels.join(', ')}.`, screens: labels });
     }
     return definitions;
   }
@@ -122,7 +128,7 @@ export class PermissionCatalogService {
           if ((collection.api as Record<string, boolean> | undefined)?.[action.value] === false) continue;
           actions[action.value] = PermissionNames.collection(slug, key, action);
         }
-        return { key, label: CollectionLabelUtils.labelFor(collection, key), actions };
+        return { key, label: CollectionLabelUtils.labelFor(this.words?.collection(slug, collection) ?? collection, key), actions };
       })
       .filter((collection) => Object.keys(collection.actions).length > 0)
       .sort((a, b) => a.label.localeCompare(b.label));

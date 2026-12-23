@@ -183,8 +183,10 @@ export class StructuredReadOnlyFieldService {
    */
   static keyLabel(key: string, overrides?: Record<string, string>): string {
     const raw = String(key ?? '').trim();
-    // An array index (`[0]`) is not a word and must not be title-cased into one.
-    if (!raw || /^\[\d+\]$/.test(raw)) return raw;
+    if (!raw) return raw;
+    // An array index (`[0]`) is a position in a list; a reader counts from one.
+    const position = /^\[(\d+)\]$/.exec(raw);
+    if (position) return `${Number(position[1]) + 1}.`;
 
     const declared = overrides?.[raw];
     if (typeof declared === 'string' && declared.trim()) return declared.trim();

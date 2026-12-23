@@ -92,7 +92,7 @@ export class SchemaOrphansCard extends AdminComponent {
         <div className="fc-settings-note fc-settings-note--of-row">
           {plugins.length ? <Hint variant="warning">{AdminI18n.t('settings.infrastructure.schemaOrphanInactivePlugins', { plugins: plugins.join(', ') })}</Hint> : null}
           {entry.sample ? <Hint>{AdminI18n.t('settings.infrastructure.schemaOrphanSample', { sample: entry.sample })}</Hint> : null}
-          <Hint>{AdminI18n.t('settings.infrastructure.schemaOrphanSince', { time: new Date(entry.firstSeenAt).toLocaleString() })}</Hint>
+          <Hint>{AdminI18n.t('settings.infrastructure.schemaOrphanSince', { time: new Date(entry.firstSeenAt).toLocaleString(AdminI18n.locale) })}</Hint>
         </div>
       </Fragment>
     );

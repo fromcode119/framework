@@ -3957,10 +3957,12 @@
       "suspended": "Začasno onemogočeni"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Skrbnik",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Uporabnik",
+      "editor": "Urednik",
+      "inspector": "Inšpektor (samo branje)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Velja (dni)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-pošte ni bilo mogoče potrditi",
     "platformAdministrator": "Skrbnik platforme",
     "platformAdministratorExplained": "Upravlja vsa spletišča in platformo. Računa lastnika ne more spremeniti ali izbrisati.",
-    "administratorNotChanged": "Vloga skrbnika ni bila spremenjena."
+    "administratorNotChanged": "Vloga skrbnika ni bila spremenjena.",
+    "rolePurposes": {
+      "admin": "Popoln dostop do sistema",
+      "editor": "Samo upravljanje vsebine",
+      "user": "Običajen dostop",
+      "inspector": "Vidi vse, kar vidi skrbnik, in ne more ničesar spremeniti. Dodelite jo računu za čas pregleda in jo nato odvzemite."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavitve spletnega mesta ({{what}}) se nastavijo znotraj posameznega mesta – izberite ga v meniju spletnih mest.",

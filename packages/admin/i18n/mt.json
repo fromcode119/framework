@@ -3957,10 +3957,12 @@
       "suspended": "Sospiżi"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Amministratur",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utent",
+      "editor": "Editur",
+      "inspector": "Spettur (qari biss)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Validu għal (jiem)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "L-email ma setgħetx tiġi kkonfermata",
     "platformAdministrator": "Amministratur tal-pjattaforma",
     "platformAdministratorExplained": "Jamministra s-siti kollha u l-pjattaforma. Ma jistax ibiddel jew iħassar il-kont tas-sid.",
-    "administratorNotChanged": "Ir-rwol ta’ amministratur ma nbidilx."
+    "administratorNotChanged": "Ir-rwol ta’ amministratur ma nbidilx.",
+    "rolePurposes": {
+      "admin": "Aċċess sħiħ għas-sistema",
+      "editor": "Ġestjoni tal-kontenut biss",
+      "user": "Aċċess standard",
+      "inspector": "Jara dak kollu li jara amministratur u ma jista’ jibdel xejn. Agħtih lil kont għal spezzjoni u neħħih wara."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Is-settings tas-sit ({{what}}) jiġu ssettjati f'kull sit — agħżel wieħed mill-menu tas-siti.",

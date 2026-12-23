@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Benutzer",
+      "editor": "Redakteur",
+      "inspector": "Prüfer (nur Lesen)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Gültig für (Tage)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Die E-Mail konnte nicht bestätigt werden",
     "platformAdministrator": "Plattformadministrator",
     "platformAdministratorExplained": "Verwaltet alle Websites und die Plattform. Kann das Konto des Inhabers weder ändern noch löschen.",
-    "administratorNotChanged": "Die Administratorrolle wurde nicht geändert."
+    "administratorNotChanged": "Die Administratorrolle wurde nicht geändert.",
+    "rolePurposes": {
+      "admin": "Voller Systemzugriff",
+      "editor": "Nur Inhaltsverwaltung",
+      "user": "Standardzugriff",
+      "inspector": "Sieht alles, was ein Administrator sieht, und kann nichts ändern. Für eine Prüfung vergeben und danach wieder entziehen."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Website-Einstellungen ({{what}}) werden in jeder Website einzeln festgelegt – wählen Sie eine im Website-Menü aus.",

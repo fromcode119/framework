@@ -3957,10 +3957,12 @@
       "suspended": "Suspendido"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Tagapangasiwa",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "User",
+      "editor": "Editor",
+      "inspector": "Tagasuri (basahin lang)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "May bisa nang (araw)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Hindi makumpirma ang email",
     "platformAdministrator": "Tagapangasiwa ng platform",
     "platformAdministratorExplained": "Pinangangasiwaan ang lahat ng site at ang platform. Hindi mababago o mabubura ang account ng may-ari.",
-    "administratorNotChanged": "Hindi nabago ang papel na tagapangasiwa."
+    "administratorNotChanged": "Hindi nabago ang papel na tagapangasiwa.",
+    "rolePurposes": {
+      "admin": "Buong access sa system",
+      "editor": "Pamamahala ng nilalaman lamang",
+      "user": "Karaniwang access",
+      "inspector": "Nakikita ang lahat ng nakikita ng tagapangasiwa at walang mababago. Ibigay sa account para sa inspeksyon at alisin pagkatapos."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ang mga setting ng site ({{what}}) ay itinatakda sa loob ng bawat site — pumili ng isa mula sa menu ng site.",

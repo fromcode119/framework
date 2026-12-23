@@ -56,7 +56,7 @@ export class ImportPlanRecordRow extends Reactor {
               <dt>{AdminI18n.t('sites.importPlan.table')}</dt><dd className="fc-import-rec__mono">{table.name}</dd>
               <dt>{AdminI18n.t('sites.importPlan.ids2')}</dt><dd>{record.idMechanics}</dd>
               {table.pluginSlug ? <><dt>{AdminI18n.t('sites.importPlan.ownedBy')}</dt><dd className="fc-import-rec__mono">{table.pluginSlug}</dd></> : null}
-              {record.excludedRows > 0 ? <><dt>{AdminI18n.t('sites.importPlan.rowsExcluded')}</dt><dd>{AdminI18n.t('sites.importPlan.rowsExcludedValue', { count: record.excludedRows.toLocaleString() })}</dd></> : null}
+              {record.excludedRows > 0 ? <><dt>{AdminI18n.t('sites.importPlan.rowsExcluded')}</dt><dd>{AdminI18n.t('sites.importPlan.rowsExcludedValue', { count: record.excludedRows.toLocaleString(AdminI18n.locale) })}</dd></> : null}
               {followed.length ? (
                 <><dt>{AdminI18n.t('sites.importPlan.linksFollowed')}</dt><dd className="fc-import-rec__mono"><ul>{followed.map((link) => <li key={link}>{link}</li>)}</ul></dd></>
               ) : null}
@@ -91,7 +91,7 @@ export class ImportPlanRecordRow extends Reactor {
           onKeyDown={(event) => { if (this.canOpen && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.toggle(); } }}
         >
           <span className="fc-import-rec__name">{record.name}</span>
-          <span className="fc-import-rec__count">{record.arrivingRows.toLocaleString()}</span>
+          <span className="fc-import-rec__count">{record.arrivingRows.toLocaleString(AdminI18n.locale)}</span>
           <span className={`fc-import-rec__say ${this.toneClass}`}>
             <span className="fc-import-rec__dot" aria-hidden="true" />
             {record.answer}

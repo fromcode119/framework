@@ -3957,10 +3957,12 @@
       "suspended": "Felfüggesztett"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Rendszergazda",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Felhasználó",
+      "editor": "Szerkesztő",
+      "inspector": "Ellenőr (csak olvasás)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Érvényes (nap)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Az e-mail megerősítése nem sikerült",
     "platformAdministrator": "Platform-rendszergazda",
     "platformAdministratorExplained": "Az összes webhelyet és a platformot kezeli. A tulajdonos fiókját nem módosíthatja és nem törölheti.",
-    "administratorNotChanged": "A rendszergazdai szerep nem változott."
+    "administratorNotChanged": "A rendszergazdai szerep nem változott.",
+    "rolePurposes": {
+      "admin": "Teljes hozzáférés a rendszerhez",
+      "editor": "Csak tartalomkezelés",
+      "user": "Normál hozzáférés",
+      "inspector": "Mindent lát, amit a rendszergazda, de semmit sem módosíthat. Ellenőrzés idejére adja meg, utána vonja vissza."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "A webhelybeállítások ({{what}}) az egyes webhelyeken belül adhatók meg — válasszon egyet a webhely menüből.",

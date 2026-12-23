@@ -29,6 +29,14 @@ export class SecondarySidebarContextResolver {
     };
   }
 
+  /** Every further page a plugin keeps, whichever of its screens each one is listed beside. */
+  static pluginPages(pluginSlug: string, input: Pick<ISecondarySidebarResolveInput, 'menuItems' | 'secondaryPanel' | 'userRoles' | 'userCapabilities'>): ISecondaryPanelItem[] {
+    const items = Object.values(input.secondaryPanel?.contexts || {})
+      .filter((context: any) => context.targetPlugin === pluginSlug)
+      .flatMap((context: any) => input.secondaryPanel?.itemsByContext[context.id] || []);
+    return SecondarySidebarContextResolver.accessibleItems(items, input.menuItems, input.userRoles, input.userCapabilities);
+  }
+
   private resolveContextId(input: ISecondarySidebarResolveInput): string {
     const fromPrimary = this.resolveFromPrimaryContext(input.primaryContextId, input.secondaryPanel.contexts);
     if (fromPrimary) {

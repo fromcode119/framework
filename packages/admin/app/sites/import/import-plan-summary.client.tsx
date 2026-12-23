@@ -39,7 +39,7 @@ export class ImportPlanSummary extends PureReactor {
     const skipped = records.filter((record) => record.outcome === ImportPlanOutcome.NONE);
     const skippedRows = skipped.reduce((sum, record) => sum + record.table.rows, 0);
     if (skippedRows > 0) {
-      out.push(AdminI18n.t('sites.importPlan.skippedRows', { count: skippedRows.toLocaleString() }));
+      out.push(AdminI18n.t('sites.importPlan.skippedRows', { count: skippedRows.toLocaleString(AdminI18n.locale) }));
     }
     // Only where the ids actually moved: an un-followed id on a table whose numbering was kept still
     // points at the row it always did, so telling the operator to go and check it is homework for
@@ -81,8 +81,8 @@ export class ImportPlanSummary extends PureReactor {
     const files = plan.files;
 
     const peopleParts: string[] = [];
-    if (users.existing > 0) peopleParts.push(AdminI18n.t('sites.importPlan.peopleExisting', { count: users.existing.toLocaleString() }));
-    if (users.toCreate > 0) peopleParts.push(AdminI18n.t('sites.importPlan.peopleToCreate', { count: users.toCreate.toLocaleString() }));
+    if (users.existing > 0) peopleParts.push(AdminI18n.t('sites.importPlan.peopleExisting', { count: users.existing.toLocaleString(AdminI18n.locale) }));
+    if (users.toCreate > 0) peopleParts.push(AdminI18n.t('sites.importPlan.peopleToCreate', { count: users.toCreate.toLocaleString(AdminI18n.locale) }));
     const peopleClause = peopleParts.length ? `${peopleParts.join('; ')}. ` : '';
 
     let filesClause = '';

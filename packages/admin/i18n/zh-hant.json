@@ -3957,10 +3957,12 @@
       "suspended": "已停用"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "管理員",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "使用者",
+      "editor": "編輯",
+      "inspector": "檢查員（唯讀）"
     },
     "hasAccount": "Can sign in",
     "validForDays": "有效期（天）",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "無法確認電子郵件",
     "platformAdministrator": "平台管理員",
     "platformAdministratorExplained": "管理所有網站與平台。無法變更或刪除擁有者帳戶。",
-    "administratorNotChanged": "管理員角色未變更。"
+    "administratorNotChanged": "管理員角色未變更。",
+    "rolePurposes": {
+      "admin": "完整的系統存取權限",
+      "editor": "僅內容管理",
+      "user": "標準存取權限",
+      "inspector": "可檢視管理員能看到的一切，但無法變更任何內容。檢查期間授予帳號，之後收回。"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "網站設定（{{what}}）需在各網站內設定，請從網站選單中選擇一個網站。",

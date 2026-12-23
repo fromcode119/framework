@@ -56,7 +56,7 @@ export class SiteExportsCard extends AdminComponent {
                 </div>
                 <div className="flex-1 min-w-0">
                   <span className={`text-sm font-medium tracking-tight truncate fc-tone-text`}>
-                    {new Date(entry.modifiedAt).toLocaleString()}
+                    {new Date(entry.modifiedAt).toLocaleString(AdminI18n.locale)}
                   </span>
                   <p className={`text-xs leading-snug truncate font-mono fc-tone-muted`}>{entry.filename}</p>
                 </div>

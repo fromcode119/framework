@@ -7,6 +7,7 @@ import { DataTable } from '@/components/ui/view/data-table.client';
 import { Text } from '@/components/ui/view/text.client';
 import { RolePermissionSelection } from '@/app/users/roles/services/role-permission-selection';
 import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
+import { PermissionWords } from '@/app/users/permission-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -74,10 +75,10 @@ export class RolePermissionGroup extends PureReactor {
             );
           } },
           ...RolePermissionSelection.ACTIONS.map((action) => ({
-            header: action, id: action,
+            header: PermissionWords.action(action), id: action,
             accessor: (collection: any) => (collection.actions[action]
               ? this.box(collection.actions[action])
-              : <span className="fc-dt-quiet" title={AdminI18n.t('users.doesNotAllow', { label: collection.label, action })}>—</span>),
+              : <span className="fc-dt-quiet" title={AdminI18n.t('users.doesNotAllow', { label: collection.label, action: PermissionWords.action(action) })}>—</span>),
           })),
         ] as any}
         data={collections.map((collection) => ({ ...collection, id: collection.key }))}

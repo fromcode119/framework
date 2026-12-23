@@ -3957,10 +3957,12 @@
       "suspended": "Avstängda"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administratör",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Användare",
+      "editor": "Redaktör",
+      "inspector": "Granskare (endast läsning)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Giltig i (dagar)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-posten kunde inte bekräftas",
     "platformAdministrator": "Plattformsadministratör",
     "platformAdministratorExplained": "Administrerar alla webbplatser och plattformen. Kan inte ändra eller ta bort ägarens konto.",
-    "administratorNotChanged": "Administratörsrollen ändrades inte."
+    "administratorNotChanged": "Administratörsrollen ändrades inte.",
+    "rolePurposes": {
+      "admin": "Full åtkomst till systemet",
+      "editor": "Endast innehållshantering",
+      "user": "Standardåtkomst",
+      "inspector": "Ser allt en administratör ser och kan inte ändra något. Ge rollen till ett konto under en granskning och ta bort den efteråt."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webbplatsinställningar ({{what}}) anges inuti varje webbplats – välj en i webbplatsmenyn.",

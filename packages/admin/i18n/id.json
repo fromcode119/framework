@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Pengguna",
+      "editor": "Editor",
+      "inspector": "Pemeriksa (hanya baca)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Berlaku selama (hari)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Email tidak dapat dikonfirmasi",
     "platformAdministrator": "Administrator platform",
     "platformAdministratorExplained": "Mengelola semua situs dan platform. Tidak dapat mengubah atau menghapus akun pemilik.",
-    "administratorNotChanged": "Peran administrator tidak diubah."
+    "administratorNotChanged": "Peran administrator tidak diubah.",
+    "rolePurposes": {
+      "admin": "Akses penuh ke sistem",
+      "editor": "Hanya pengelolaan konten",
+      "user": "Akses standar",
+      "inspector": "Melihat semua yang dilihat administrator dan tidak dapat mengubah apa pun. Berikan ke akun untuk pemeriksaan, lalu cabut setelahnya."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Pengaturan situs ({{what}}) diatur di dalam setiap situs — pilih salah satu dari menu situs.",

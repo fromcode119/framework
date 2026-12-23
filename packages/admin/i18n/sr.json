@@ -3957,10 +3957,12 @@
       "suspended": "Суспендовани"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Администратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Корисник",
+      "editor": "Уредник",
+      "inspector": "Инспектор (само читање)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Važi (dana)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Е-пошту није било могуће потврдити",
     "platformAdministrator": "Администратор платформе",
     "platformAdministratorExplained": "Управља свим сајтовима и платформом. Не може да мења нити обрише налог власника.",
-    "administratorNotChanged": "Улога администратора није промењена."
+    "administratorNotChanged": "Улога администратора није промењена.",
+    "rolePurposes": {
+      "admin": "Потпун приступ систему",
+      "editor": "Само управљање садржајем",
+      "user": "Стандардни приступ",
+      "inspector": "Види све што види администратор и не може ништа да промени. Доделите је налогу за време контроле, па је затим уклоните."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Подешавања сајта ({{what}}) подешавају се унутар сваког сајта — изаберите један из менија сајтова.",

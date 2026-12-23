@@ -3,6 +3,7 @@ import { RequestParamUtils } from '@api/utils/request-param-utils';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { SystemPlatformSeatController } from '@api/controllers/system/system-platform-seat-controller';
 import { CoercionUtils, PlatformOwnershipService, RequestContextUtils, TenantMembershipService } from '@fromcode119/core';
+import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { AccountEmailConfirmation } from '@api/services/account-email-confirmation';
 import { RoleGrantError } from '@api/services/role-grant-error';
@@ -46,7 +47,7 @@ export class SystemUserController {
 
   async getRoles(req: Request, res: Response) {
     try {
-      res.json(await this.runtime.users.getRoles(await this.roleEditor(req)));
+      res.json(await AdminSchemaLocalization.roles(this.runtime.manager, await this.runtime.users.getRoles(await this.roleEditor(req)), req));
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
@@ -91,7 +92,7 @@ export class SystemUserController {
 
   async getPermissions(req: Request, res: Response) {
     try {
-      res.json(await this.runtime.users.getPermissions());
+      res.json(await this.runtime.users.getPermissions(await AdminSchemaLocalization.forRequest(this.runtime.manager, req)));
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

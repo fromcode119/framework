@@ -49,7 +49,7 @@ export class UsersRow extends PureReactor {
 
   render(): ReactNode {
     const { user } = this;
-    const joined = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '';
+    const joined = user.createdAt ? new Date(user.createdAt).toLocaleDateString(AdminI18n.locale) : '';
     return (
       <ListRow
         initials={this.initials}

@@ -107,7 +107,7 @@ export class PersonEditPage extends PersonEditPageActions {
                     {this.field(AdminI18n.t('users.displayName'), 'displayName')}
                     {this.field(AdminI18n.t('users.eMailAddress'), 'email', 'email', linked)}
                     {this.field(AdminI18n.t('ui.address.phone'), 'phone', 'tel')}
-                    {this.dayField(AdminI18n.t('users.birthDate'), 'birthDate')}
+                    {this.birthDateDeclared ? null : this.dayField(AdminI18n.t('users.birthDate'), 'birthDate')}
                   </div>
                   {linked ? <Hint>{AdminI18n.t('users.thisPersonHasALogin')}</Hint> : null}
                   {linked ? (
@@ -121,7 +121,7 @@ export class PersonEditPage extends PersonEditPageActions {
             <PersonAccountPanel person={person} theme={theme.value} granting={granting} onGrantLogin={() => this.grantLogin()} />
           </div>
 
-          <PersonFieldsPanel personId={person.id} theme={theme} />
+          <PersonFieldsPanel personId={person.id} theme={theme} onFields={this.fieldsDeclared} />
 
           <PersonEmailsPanel address={person.email || ''} />
 

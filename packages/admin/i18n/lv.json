@@ -3957,10 +3957,12 @@
       "suspended": "Apturētie"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administrators",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Lietotājs",
+      "editor": "Redaktors",
+      "inspector": "Pārbaudītājs (tikai lasīt)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Derīgs (dienas)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-pastu neizdevās apstiprināt",
     "platformAdministrator": "Platformas administrators",
     "platformAdministratorExplained": "Pārvalda visas vietnes un platformu. Nevar mainīt vai dzēst īpašnieka kontu.",
-    "administratorNotChanged": "Administratora loma netika mainīta."
+    "administratorNotChanged": "Administratora loma netika mainīta.",
+    "rolePurposes": {
+      "admin": "Pilna piekļuve sistēmai",
+      "editor": "Tikai satura pārvaldība",
+      "user": "Standarta piekļuve",
+      "inspector": "Redz visu, ko redz administrators, un neko nevar mainīt. Piešķiriet kontam pārbaudes laikā un pēc tam noņemiet."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Vietnes iestatījumi ({{what}}) tiek iestatīti katrā vietnē atsevišķi — izvēlieties vietni vietņu izvēlnē.",

@@ -110,7 +110,7 @@ export class PluginVersionsDialog extends AdminComponent {
               data.marketplaceError ? AdminI18n.t('plugins.versions.marketplaceUnavailable', { reason: data.marketplaceError }) : AdminI18n.t('plugins.versions.marketplaceNone'))}
             {this.section(AdminI18n.t('plugins.versions.kept'),
               data.kept.map((entry) => this.row(`k:${entry.version}`, entry.version,
-                AdminI18n.t('plugins.versions.savedAt', { date: new Date(entry.savedAt).toLocaleString() }), () => this.installKept(entry.version))),
+                AdminI18n.t('plugins.versions.savedAt', { date: new Date(entry.savedAt).toLocaleString(AdminI18n.locale) }), () => this.installKept(entry.version))),
               AdminI18n.t('plugins.versions.keptNone'))}
           </div>
         ) : null}

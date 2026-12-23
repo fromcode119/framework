@@ -3957,10 +3957,12 @@
       "suspended": "Askıya alınmış"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Yönetici",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Kullanıcı",
+      "editor": "Editör",
+      "inspector": "Denetçi (salt okunur)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Geçerlilik (gün)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-posta onaylanamadı",
     "platformAdministrator": "Platform yöneticisi",
     "platformAdministratorExplained": "Tüm siteleri ve platformu yönetir. Sahibin hesabını değiştiremez veya silemez.",
-    "administratorNotChanged": "Yönetici rolü değiştirilmedi."
+    "administratorNotChanged": "Yönetici rolü değiştirilmedi.",
+    "rolePurposes": {
+      "admin": "Sisteme tam erişim",
+      "editor": "Yalnızca içerik yönetimi",
+      "user": "Standart erişim",
+      "inspector": "Yöneticinin gördüğü her şeyi görür ve hiçbir şeyi değiştiremez. Denetim için bir hesaba verin, sonra geri alın."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site ayarları ({{what}}) her sitenin içinde yapılır — site menüsünden bir site seçin.",

@@ -70,7 +70,7 @@ export class ActivityDetailModal extends PureReactor {
     const log = this.selectedLog;
     const facts: IAdminFact[] = [
       { key: 'plugin', label: AdminI18n.t('activity.plugin'), value: this.pluginName },
-      { key: 'time', label: AdminI18n.t('activity.time'), value: new Date(log.timestamp || log.createdAt).toLocaleString() },
+      { key: 'time', label: AdminI18n.t('activity.time'), value: new Date(log.timestamp || log.createdAt).toLocaleString(AdminI18n.locale) },
     ];
     if (this.actor) facts.push({ key: 'actor', label: AdminI18n.t('activity.actor'), value: this.actor });
     if (this.mode === ActivityMode.SYSTEM) {

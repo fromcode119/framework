@@ -47,7 +47,7 @@ export class GeneralServerRenderingCard extends AdminComponent {
   }
 
   private renderStatus(): ReactNode {
-    const status = NativeRendererStatusText.describe(this.status, (iso) => (iso ? new Date(iso).toLocaleString() : ''));
+    const status = NativeRendererStatusText.describe(this.status, (iso) => (iso ? new Date(iso).toLocaleString(AdminI18n.locale) : ''));
     return (
       <SettingRow
         theme={this.theme}
