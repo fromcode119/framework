@@ -225,6 +225,8 @@
       "failed": "A operação falhou",
       "validationError": "Erro de validação",
       "fieldRequired": "{{label}} é obrigatório.",
+      "fieldNotUnique": "{{label}} já é usado por outro registo.",
+      "recordNotSaved": "O registo não foi guardado. As suas alterações continuam no ecrã.",
       "hardRestoreConfirm": "Tem a certeza de que pretende restaurar PERMANENTEMENTE o registo ativo para a versão {{version}}? A base de dados será atualizada de imediato.",
       "hardRestored": "Registo restaurado permanentemente para a versão {{version}}",
       "restoreFailed": "Falha ao restaurar o registo",

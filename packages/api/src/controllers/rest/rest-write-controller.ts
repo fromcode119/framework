@@ -5,6 +5,7 @@ import { ICollection, CoreServices, HookEventUtils } from '@fromcode119/core';
 import { QueryHelper } from '@api/services/query-helper';
 import { SystemMetaCollectionGuard } from '@api/services/system-meta-collection-guard';
 import { UserCollectionScopeGuard } from '@api/services/user-collection-scope-guard';
+import { RestWriteRefusal } from '@api/controllers/rest/rest-write-refusal';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
 
 export class RestWriteController {
@@ -80,10 +81,8 @@ export class RestWriteController {
       if (!res) {
         throw err;
       }
-      const pgCode = err.code || err?.cause?.code;
-      const status = err?.statusCode || (pgCode === '23505' ? 409 : 500);
-      const errorMessage = causeMessage ? `${err.message} | ${causeMessage}` : err.message;
-      res.status(status).json({ error: errorMessage });
+      const refusal = RestWriteRefusal.of(err, collection);
+      res.status(refusal.status).json(refusal.body);
     }
   }
 
@@ -178,10 +177,8 @@ export class RestWriteController {
       if (!res) {
         throw err;
       }
-      const pgCode = err.code || err?.cause?.code;
-      const status = err?.statusCode || (pgCode === '23505' ? 409 : 500);
-      const errorMessage = causeMessage ? `${err.message} | ${causeMessage}` : err.message;
-      res.status(status).json({ error: errorMessage });
+      const refusal = RestWriteRefusal.of(err, collection);
+      res.status(refusal.status).json(refusal.body);
     }
   }
 

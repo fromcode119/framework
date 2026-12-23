@@ -225,6 +225,8 @@
       "failed": "Vorgang fehlgeschlagen",
       "validationError": "Validierungsfehler",
       "fieldRequired": "{{label}} ist erforderlich.",
+      "fieldNotUnique": "{{label}} wird bereits von einem anderen Eintrag verwendet.",
+      "recordNotSaved": "Der Eintrag wurde nicht gespeichert. Ihre Änderungen sind noch auf dem Bildschirm.",
       "hardRestoreConfirm": "Möchten Sie den Live-Datensatz wirklich ENDGÜLTIG auf Version {{version}} zurücksetzen? Die Datenbank wird sofort aktualisiert.",
       "hardRestored": "Datensatz endgültig auf Version {{version}} zurückgesetzt",
       "restoreFailed": "Datensatz konnte nicht wiederhergestellt werden",

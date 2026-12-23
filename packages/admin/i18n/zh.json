@@ -225,6 +225,8 @@
       "failed": "操作失败",
       "validationError": "验证错误",
       "fieldRequired": "{{label}}为必填项。",
+      "fieldNotUnique": "{{label}}已被另一条记录使用。",
+      "recordNotSaved": "记录未保存。您的更改仍在屏幕上。",
       "hardRestoreConfirm": "确定要将线上记录永久恢复到版本 {{version}} 吗？此操作将立即更新数据库。",
       "hardRestored": "记录已永久恢复到版本 {{version}}",
       "restoreFailed": "恢复记录失败",

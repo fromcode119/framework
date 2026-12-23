@@ -225,6 +225,8 @@
       "failed": "Dejanje ni uspelo",
       "validationError": "Napaka pri preverjanju",
       "fieldRequired": "{{label}} je obvezno polje.",
+      "fieldNotUnique": "{{label}} že uporablja drug zapis.",
+      "recordNotSaved": "Zapis ni bil shranjen. Vaše spremembe so še na zaslonu.",
       "hardRestoreConfirm": "Ali ste prepričani, da želite živi zapis TRAJNO obnoviti na različico {{version}}? Zbirka podatkov bo takoj posodobljena.",
       "hardRestored": "Zapis je bil trajno obnovljen na različico {{version}}",
       "restoreFailed": "Zapisa ni bilo mogoče obnoviti",

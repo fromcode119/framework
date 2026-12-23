@@ -225,6 +225,8 @@
       "failed": "Operacja nie powiodła się",
       "validationError": "Błąd walidacji",
       "fieldRequired": "Pole {{label}} jest wymagane.",
+      "fieldNotUnique": "{{label}} jest już używane w innym rekordzie.",
+      "recordNotSaved": "Rekord nie został zapisany. Zmiany są nadal na ekranie.",
       "hardRestoreConfirm": "Czy na pewno chcesz TRWALE przywrócić aktywny rekord do wersji {{version}}? Baza danych zostanie zaktualizowana natychmiast.",
       "hardRestored": "Rekord trwale przywrócono do wersji {{version}}",
       "restoreFailed": "Nie udało się przywrócić rekordu",

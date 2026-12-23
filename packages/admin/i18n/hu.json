@@ -225,6 +225,8 @@
       "failed": "A művelet sikertelen",
       "validationError": "Érvényesítési hiba",
       "fieldRequired": "A(z) {{label}} megadása kötelező.",
+      "fieldNotUnique": "A(z) {{label}} értékét már egy másik rekord használja.",
+      "recordNotSaved": "A rekord nem lett mentve. A módosításai még a képernyőn vannak.",
       "hardRestoreConfirm": "Biztosan VÉGLEGESEN visszaállítja az élő rekordot a(z) {{version}}. verzióra? Az adatbázis azonnal frissül.",
       "hardRestored": "A rekord véglegesen visszaállítva a(z) {{version}}. verzióra",
       "restoreFailed": "Nem sikerült visszaállítani a rekordot",

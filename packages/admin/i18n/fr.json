@@ -225,6 +225,8 @@
       "failed": "L’opération a échoué",
       "validationError": "Erreur de validation",
       "fieldRequired": "{{label}} est obligatoire.",
+      "fieldNotUnique": "{{label}} est déjà utilisé par un autre enregistrement.",
+      "recordNotSaved": "L’enregistrement n’a pas été sauvegardé. Vos modifications sont toujours à l’écran.",
       "hardRestoreConfirm": "Voulez-vous vraiment restaurer DÉFINITIVEMENT l’enregistrement en ligne à la version {{version}} ? La base de données sera mise à jour immédiatement.",
       "hardRestored": "Enregistrement restauré définitivement à la version {{version}}",
       "restoreFailed": "Impossible de restaurer l’enregistrement",

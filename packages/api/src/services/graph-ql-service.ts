@@ -1,5 +1,5 @@
 import { GraphQLSchema, GraphQLObjectType, GraphQLString, GraphQLInt, GraphQLBoolean, GraphQLList, GraphQLNonNull, GraphQLInputObjectType } from 'graphql';
-import { ICollection, IField, FieldType } from '@fromcode119/core';
+import { FieldCondition, ICollection, IField, FieldType } from '@fromcode119/core';
 import { PluginManager, PluginState, PluginTenantAccess } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 
@@ -250,7 +250,7 @@ export class GraphQLService {
         type = GraphQLString;
     }
 
-    if (field.required && isInput) {
+    if (FieldCondition.alwaysRequired(field) && isInput) {
       return new GraphQLNonNull(type);
     }
 

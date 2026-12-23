@@ -225,6 +225,8 @@
       "failed": "Veprimi dështoi",
       "validationError": "Gabim vlefshmërie",
       "fieldRequired": "{{label}} është i detyrueshëm.",
+      "fieldNotUnique": "{{label}} përdoret tashmë nga një regjistrim tjetër.",
+      "recordNotSaved": "Regjistrimi nuk u ruajt. Ndryshimet tuaja janë ende në ekran.",
       "hardRestoreConfirm": "Jeni i sigurt që doni ta riktheni PËRGJITHMONË regjistrimin aktiv te versioni {{version}}? Kjo do ta përditësojë menjëherë bazën e të dhënave.",
       "hardRestored": "Regjistrimi u rikthye përgjithmonë te versioni {{version}}",
       "restoreFailed": "Rikthimi i regjistrimit dështoi",

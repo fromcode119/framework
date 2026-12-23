@@ -140,7 +140,7 @@ export class InstallationChecklistService {
             ? InstallationChecklistService.text('team', 'count', { count: users }, 'action')
             : InstallationChecklistService.text('team', 'alone', {}, 'action'),
           actionLabel: 'Invite',
-          actionPath: AppPathConstants.ADMIN.USERS.ROOT,
+          actionPath: AppPathConstants.ADMIN.USERS.NEW,
         },
       ],
     };

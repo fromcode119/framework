@@ -21,6 +21,8 @@ export class DateTimePicker extends AdminComponent {
   @prop declare granularity?: DateTimePickerGranularity;
   @prop declare placeholder?: string;
   @prop declare className?: string;
+  /** Why the value was refused: the field is outlined and carries the reason, like every other control. */
+  @prop declare error?: string;
   @prop declare size?: FieldSize;
   /** TIME granularity only: how far one press of the minute stepper moves. Defaults to 5. */
   @prop declare minuteStep?: number;
@@ -224,6 +226,7 @@ export class DateTimePicker extends AdminComponent {
         size={size}
         isOpen={this.isOpen}
         disabled={this.disabled}
+        error={this.error}
         value={this.value}
         utcDate={this.utcDate}
         showTime={showTime}

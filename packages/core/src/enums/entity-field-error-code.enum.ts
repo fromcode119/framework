@@ -10,6 +10,9 @@ export class EntityFieldErrorCode extends Enum {
   static readonly NOT_A_URL = new EntityFieldErrorCode('notAUrl');
   static readonly NOT_AN_OPTION = new EntityFieldErrorCode('notAnOption');
 
+  /** Another record already holds this value in a field that allows it once. */
+  static readonly NOT_UNIQUE = new EntityFieldErrorCode('notUnique');
+
   private constructor(value: string) {
     super(value);
   }

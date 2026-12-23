@@ -1779,6 +1779,11 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 /* Three or more buttons do not fit beside a title in a narrow column: they wrapped inside the fixed band
    and touched both its edges. There the buttons take a line of their own under the title. */
 .fc-record-card__head:has(> .fc-record-card__aside > .fc-record-part__button:nth-of-type(3)) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
+@media (max-width: 640px) {
+  /* And two buttons with words beside a title on a phone: the head is as tall as one of them, and they lay over the title. */
+  .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
+  .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) > .fc-record-card__aside { flex-basis: 100%; justify-content: flex-start; }
+}
 /* The same for a choice of periods beside a long title: it goes under the title instead of over its end. */
 .fc-record-card__head:has(.fc-tabs--segmented) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
 .fc-record-card__head:has(.fc-tabs--segmented) > .fc-record-card__title { flex: 0 1 auto; min-width: max-content; }
@@ -3246,6 +3251,9 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
   .fc-list-toolbar__tools { flex: 1 1 auto; }
   .fc-list-toolbar__tools .fc-search { flex: 1 1 auto; width: auto; min-width: 0; }
   .fc-list-toolbar:has(.fc-list-toolbar__chips) { flex-wrap: wrap; }
+  /* Named choices beside the search leave it no room: each stands on its own line, the search under them. */
+  .fc-list-toolbar__tools:has(> .fc-field-stack ~ .fc-search) { flex-wrap: wrap; }
+  .fc-list-toolbar__tools > .fc-field-stack ~ .fc-search { flex: 1 1 100%; }
 }
 
 /* ONE quiet toolbar control — the Filters button, the column chooser, the order. They were three
@@ -3553,6 +3561,8 @@ a.fc-parts__label:hover { text-decoration: underline; }
 .fc-command-bar__bar > span:not([class^="fc-command-bar"]) { display: contents; }
 .fc-command-bar__bar > *, .fc-command-bar__bar button { flex: none; }
 @media (max-width: 639.98px) { .fc-command-bar { bottom: 16px; } }
+/* A mouse has no sideways gesture for a bar with no scrollbar: on a wider window what does not fit takes a second line. */
+@media (min-width: 640px) { .fc-command-bar__bar { flex-wrap: wrap; overflow: hidden; border-radius: 20px; } }
 
 /* ---------- Loader: one ring, one line ---------- */
 .fc-loader { display: inline-flex; align-items: center; gap: 8px; color: var(--fc-text-muted); font-size: 13px; line-height: 20px; }
@@ -3731,8 +3741,8 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 /* Beside the menu, not over it: where the menu stands at the side, the bar is centred in what is left
    of the window. At eight actions it reached under the menu and covered the account row. */
 @media (min-width: 1024px) {
-  body:has(aside.fc-nav.w-60) .fc-command-bar { inset-inline-start: calc(15rem + 16px); }
-  body:has(aside.fc-nav.w-14) .fc-command-bar { inset-inline-start: calc(3.5rem + 16px); }
+  body:has(aside.fc-nav.w-60) .fc-command-bar:not(.fc-edit-footer--panel) { inset-inline-start: calc(15rem + 16px); }
+  body:has(aside.fc-nav.w-14) .fc-command-bar:not(.fc-edit-footer--panel) { inset-inline-start: calc(3.5rem + 16px); }
 }
 
 /* ---------- A whole page that has nothing to show: not found, did not load ---------- */

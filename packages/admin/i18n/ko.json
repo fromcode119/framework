@@ -225,6 +225,8 @@
       "failed": "작업에 실패했습니다",
       "validationError": "유효성 검사 오류",
       "fieldRequired": "{{label}}은(는) 필수 항목입니다.",
+      "fieldNotUnique": "{{label}}은(는) 이미 다른 레코드에서 사용 중입니다.",
+      "recordNotSaved": "레코드가 저장되지 않았습니다. 변경 내용은 화면에 그대로 있습니다.",
       "hardRestoreConfirm": "실제 레코드를 버전 {{version}}(으)로 영구 복원하시겠습니까? 데이터베이스가 즉시 업데이트됩니다.",
       "hardRestored": "레코드가 버전 {{version}}(으)로 영구 복원되었습니다",
       "restoreFailed": "레코드를 복원하지 못했습니다",

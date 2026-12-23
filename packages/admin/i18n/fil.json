@@ -225,6 +225,8 @@
       "failed": "Nabigo ang operasyon",
       "validationError": "Error sa validation",
       "fieldRequired": "Kinakailangan ang {{label}}.",
+      "fieldNotUnique": "Ginagamit na ng ibang tala ang {{label}}.",
+      "recordNotSaved": "Hindi na-save ang tala. Nasa screen pa rin ang mga pagbabago mo.",
       "hardRestoreConfirm": "Sigurado ka bang gusto mong PERMANENTENG ibalik ang live na record sa bersyon {{version}}? Agad nitong ia-update ang database.",
       "hardRestored": "Permanenteng naibalik ang record sa bersyon {{version}}",
       "restoreFailed": "Nabigong ibalik ang record",

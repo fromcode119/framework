@@ -3,6 +3,7 @@ import { EntityFieldErrorCode } from '@core/enums/entity-field-error-code.enum';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { EntityNumberRule } from '@core/services/entity-number-rule';
 import { EntityOptionRule } from '@core/services/entity-option-rule';
+import { FieldCondition } from '@core/services/field-condition';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { IField } from '@core/interfaces/field.interface';
 import { IEntityField } from '@core/entity/interfaces/entity-field.interface';
@@ -19,6 +20,8 @@ export class EntityValueParserService {
     const source = CoercionUtils.toObject(input);
     const data: Record<string, unknown> = options.includeUnknown ? { ...source } : {};
     const errors: IEntityParseResult['errors'] = [];
+    // The record as it will stand after this write: what its fields' conditions are judged against.
+    const shown = FieldCondition.shown(collection.fields || [], { ...(options.storedRecord ?? {}), ...source });
 
     for (const field of collection.fields || []) {
       const name = String(field.name || '').trim();
@@ -27,14 +30,16 @@ export class EntityValueParserService {
       }
 
       const resolved = this.resolveIncomingValue(collection, field, source);
+      const demanded = Boolean(field.required) && FieldCondition.met(field.admin?.condition, shown, name);
       if (!resolved.exists && options.mode === EntityParseMode.UPDATE) {
+        if (demanded && this.leftEmptyByThisChange(field, source, options)) errors.push(this.requiredRefusal(field, name));
         continue;
       }
 
       const value = resolved.exists ? resolved.value : field.defaultValue;
       if (this.isEmpty(value)) {
-        if (field.required && (options.mode !== EntityParseMode.UPDATE || resolved.exists)) {
-          errors.push({ field: name, code: EntityFieldErrorCode.REQUIRED.value, message: `Field "${field.label || name}" is required` });
+        if (demanded && (options.mode !== EntityParseMode.UPDATE || resolved.exists)) {
+          errors.push(this.requiredRefusal(field, name));
         }
         if (resolved.exists) {
           data[name] = this.coerceEmptyFieldValue(field);
@@ -60,6 +65,16 @@ export class EntityValueParserService {
 
   validateCollectionInput(collection: ICollection, input: Record<string, unknown>, options: IEntityParseOptions = {}): IEntityParseResult['errors'] {
     return this.parseCollectionInput(collection, input, options).errors;
+  }
+
+  private requiredRefusal(field: IField, name: string): IEntityParseResult['errors'][number] {
+    return { field: name, code: EntityFieldErrorCode.REQUIRED.value, message: `Field "${field.label || name}" is required` };
+  }
+
+  /** The change makes a conditional required field appear (its type became "percentage") and the record holds nothing in it. */
+  private leftEmptyByThisChange(field: IField, source: Record<string, unknown>, options: IEntityParseOptions): boolean {
+    const watched = String((field.admin?.condition as { field?: string } | undefined)?.field ?? '').split('.')[0];
+    return Boolean(watched) && watched in source && options.storedRecord !== undefined && this.isEmpty(options.storedRecord[String(field.name)]);
   }
 
   private shouldSkipField(field: IField, options: IEntityParseOptions): boolean {

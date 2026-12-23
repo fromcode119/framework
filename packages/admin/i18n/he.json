@@ -225,6 +225,8 @@
       "failed": "הפעולה נכשלה",
       "validationError": "שגיאת אימות",
       "fieldRequired": "{{label}} הוא שדה חובה.",
+      "fieldNotUnique": "{{label}} כבר בשימוש ברשומה אחרת.",
+      "recordNotSaved": "הרשומה לא נשמרה. השינויים שלך עדיין על המסך.",
       "hardRestoreConfirm": "האם אתם בטוחים שברצונכם לשחזר לצמיתות את הרשומה הפעילה לגרסה {{version}}? פעולה זו תעדכן את מסד הנתונים מיד.",
       "hardRestored": "הרשומה שוחזרה לצמיתות לגרסה {{version}}",
       "restoreFailed": "שחזור הרשומה נכשל",

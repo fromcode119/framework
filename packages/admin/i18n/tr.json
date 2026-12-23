@@ -225,6 +225,8 @@
       "failed": "İşlem başarısız oldu",
       "validationError": "Doğrulama hatası",
       "fieldRequired": "{{label}} zorunludur.",
+      "fieldNotUnique": "{{label}} başka bir kayıtta zaten kullanılıyor.",
+      "recordNotSaved": "Kayıt kaydedilmedi. Değişiklikleriniz hâlâ ekranda.",
       "hardRestoreConfirm": "Canlı kaydı KALICI olarak {{version}} sürümüne geri yüklemek istediğinizden emin misiniz? Veritabanı hemen güncellenecektir.",
       "hardRestored": "Kayıt kalıcı olarak {{version}} sürümüne geri yüklendi",
       "restoreFailed": "Kayıt geri yüklenemedi",

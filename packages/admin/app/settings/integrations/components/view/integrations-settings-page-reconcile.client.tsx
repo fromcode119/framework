@@ -73,7 +73,7 @@ export abstract class IntegrationsSettingsPageReconcile extends IntegrationsSett
       this.editor = IntegrationProviderFormHelper.buildEditorForProvider(inUse, this.definitionOf(inUse.providerKey));
       return;
     }
-    const fallback = this.definitionOf(activeIntegration.defaultProvider) || activeIntegration.providers[0];
+    const fallback = this.definitionOf(activeIntegration.active?.provider ?? '') || this.definitionOf(activeIntegration.defaultProvider) || activeIntegration.providers[0];
     if (fallback) this.editor = this.newEditorFor(fallback.key);
   }
 

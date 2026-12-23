@@ -225,6 +225,8 @@
       "failed": "L-operazzjoni falliet",
       "validationError": "Żball ta' validazzjoni",
       "fieldRequired": "{{label}} huwa meħtieġ.",
+      "fieldNotUnique": "{{label}} diġà jintuża minn rekord ieħor.",
+      "recordNotSaved": "Ir-rekord ma ġiex issejvjat. Il-bidliet tiegħek għadhom fuq l-iskrin.",
       "hardRestoreConfirm": "Żgur li trid tirrestawra b'mod PERMANENTI r-rekord attiv għall-verżjoni {{version}}? Dan jaġġorna d-database immedjatament.",
       "hardRestored": "Ir-rekord ġie rrestawrat b'mod permanenti għall-verżjoni {{version}}",
       "restoreFailed": "Ir-rekord ma setax jiġi rrestawrat",

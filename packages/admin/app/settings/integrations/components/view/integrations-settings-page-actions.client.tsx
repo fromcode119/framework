@@ -94,7 +94,7 @@ export abstract class IntegrationsSettingsPageActions extends IntegrationsSettin
   protected startAddProvider(): void {
     const activeIntegration = this.activeIntegration;
     if (!activeIntegration?.providers?.length) return;
-    const first = this.definitionOf(activeIntegration.defaultProvider) || activeIntegration.providers[0];
+    const first = this.definitionOf(activeIntegration.active?.provider ?? '') || this.definitionOf(activeIntegration.defaultProvider) || activeIntegration.providers[0];
     this.removeCandidateId = null;
     this.selectedProviderId = '';
     this.editor = this.newEditorFor(first.key);

@@ -225,6 +225,8 @@
       "failed": "操作に失敗しました",
       "validationError": "入力エラー",
       "fieldRequired": "{{label}}は必須です。",
+      "fieldNotUnique": "{{label}}は別のレコードで既に使われています。",
+      "recordNotSaved": "レコードは保存されませんでした。変更内容は画面に残っています。",
       "hardRestoreConfirm": "公開中のレコードをバージョン {{version}} に完全に復元してもよろしいですか?データベースは直ちに更新されます。",
       "hardRestored": "レコードをバージョン {{version}} に完全に復元しました",
       "restoreFailed": "レコードを復元できませんでした",

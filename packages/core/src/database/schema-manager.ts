@@ -1,3 +1,4 @@
+import { FieldCondition } from '@core/services/field-condition';
 import { SchemaRowProtection } from '@core/database/schema-row-protection';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { IDatabaseManager, TenantColumn } from '@fromcode119/database';
@@ -199,9 +200,9 @@ export class SchemaManager {
     return { ...collection, fields: (collection.fields || []).map((field) => SchemaManager.toSchemaField(field)) };
   }
 
-  /** Flatten one field's `type` enum member to its bare string. */
+  /** Flatten one field's `type` enum member to its bare string; only a field required on every record gets a NOT NULL column. */
   private static toSchemaField(field: IField): any {
-    return { ...field, type: String(field.type) };
+    return { ...field, type: String(field.type), required: FieldCondition.alwaysRequired(field) };
   }
 
   /**

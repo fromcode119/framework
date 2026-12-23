@@ -3,6 +3,7 @@ import { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enum
 import { MouseEvent, ReactNode } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
+import { FieldErrorMark } from '@/components/ui/view/field-error-mark.client';
 import { UiFieldUtils } from '@/lib/ui';
 import { TimezoneUtils } from '@/lib/timezone';
 
@@ -11,6 +12,7 @@ export class DateTimePickerTrigger extends PureReactor {
   @prop declare size: FieldSize;
   @prop declare isOpen: boolean;
   @prop declare disabled?: boolean;
+  @prop declare error?: string;
   @prop declare value?: string;
   @prop declare utcDate: Date | null;
   @prop declare showTime: boolean;
@@ -34,7 +36,8 @@ export class DateTimePickerTrigger extends PureReactor {
     return (
       <div
         onClick={this.handleToggle}
-        className={`${UiFieldUtils.getFieldClasses(size, `cursor-pointer flex items-center justify-between transition-all duration-150 ${isOpen ? 'fc-field--open' : ''}`)} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`${UiFieldUtils.getFieldClasses(size, `cursor-pointer flex items-center justify-between transition-all duration-150 ${isOpen ? 'fc-field--open' : ''}`)} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${this.error ? 'relative fc-field--error' : ''}`}
+        data-invalid={this.error ? 'true' : undefined}
       >
         <div className="flex min-w-0 items-center gap-2">
            {this.granularity.isTimeOfDay
@@ -65,6 +68,7 @@ export class DateTimePickerTrigger extends PureReactor {
             <FrameworkIcons.Close size={15} />
           </div>
         )}
+        {this.error ? <FieldErrorMark message={this.error} /> : null}
       </div>
     );
   }

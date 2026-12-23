@@ -225,6 +225,8 @@
       "failed": "Toiming ebaõnnestus",
       "validationError": "Valideerimisviga",
       "fieldRequired": "{{label}} on kohustuslik.",
+      "fieldNotUnique": "{{label}} on juba kasutusel teises kirjes.",
+      "recordNotSaved": "Kirjet ei salvestatud. Teie muudatused on endiselt ekraanil.",
       "hardRestoreConfirm": "Kas soovite tõesti JÄÄDAVALT taastada aktiivse kirje versioonile {{version}}? Andmebaasi uuendatakse kohe.",
       "hardRestored": "Kirje taastati jäädavalt versioonile {{version}}",
       "restoreFailed": "Kirje taastamine ebaõnnestus",

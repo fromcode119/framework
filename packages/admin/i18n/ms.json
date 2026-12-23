@@ -225,6 +225,8 @@
       "failed": "Operasi gagal",
       "validationError": "Ralat pengesahan",
       "fieldRequired": "{{label}} diperlukan.",
+      "fieldNotUnique": "{{label}} sudah digunakan oleh rekod lain.",
+      "recordNotSaved": "Rekod tidak disimpan. Perubahan anda masih ada di skrin.",
       "hardRestoreConfirm": "Adakah anda pasti mahu memulihkan rekod langsung SECARA KEKAL kepada versi {{version}}? Ini akan mengemas kini pangkalan data dengan serta-merta.",
       "hardRestored": "Rekod dipulihkan secara kekal kepada versi {{version}}",
       "restoreFailed": "Gagal memulihkan rekod",

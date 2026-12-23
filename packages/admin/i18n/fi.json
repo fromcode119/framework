@@ -225,6 +225,8 @@
       "failed": "Toiminto epäonnistui",
       "validationError": "Vahvistusvirhe",
       "fieldRequired": "{{label}} on pakollinen.",
+      "fieldNotUnique": "{{label}} on jo käytössä toisessa tietueessa.",
+      "recordNotSaved": "Tietuetta ei tallennettu. Muutoksesi ovat yhä näytöllä.",
       "hardRestoreConfirm": "Haluatko varmasti palauttaa julkaistun tietueen PYSYVÄSTI versioon {{version}}? Tietokanta päivitetään välittömästi.",
       "hardRestored": "Tietue palautettiin pysyvästi versioon {{version}}",
       "restoreFailed": "Tietueen palauttaminen epäonnistui",

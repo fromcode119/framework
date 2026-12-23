@@ -19,4 +19,15 @@ describe('CollectionEditPageHandlers submit errors', () => {
     expect(message).toBe('Already taken');
     expect(perField).toEqual({ key: ['Already taken'] });
   });
+
+  it('says a taken value and a number limit in the console language', () => {
+    expect(parse([{ field: 'key', code: 'notUnique', message: 'x' }]).message).toBe(AdminI18n.t('collection.edit.fieldNotUnique', { label: 'Ключ' }));
+    expect(parse([{ field: 'key', code: 'aboveMax', vars: { max: 100 }, message: 'x' }]).message).toBe(`Ключ: ${AdminI18n.t('plugins.list.refusal.aboveMax', { max: 100 })}`);
+  });
+
+  it('says a record the database did not take was not saved', () => {
+    const { message } = CollectionEditSubmitError.parse({ message: 'The record could not be saved', data: { code: 'recordNotSaved' } }, collection);
+    expect(message).toBe(AdminI18n.t('collection.edit.recordNotSaved'));
+    expect(message).not.toBe('collection.edit.recordNotSaved');
+  });
 });

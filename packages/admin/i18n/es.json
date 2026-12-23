@@ -225,6 +225,8 @@
       "failed": "La operación ha fallado",
       "validationError": "Error de validación",
       "fieldRequired": "{{label}} es obligatorio.",
+      "fieldNotUnique": "{{label}} ya se usa en otro registro.",
+      "recordNotSaved": "El registro no se guardó. Sus cambios siguen en la pantalla.",
       "hardRestoreConfirm": "¿Seguro que desea restaurar PERMANENTEMENTE el registro activo a la versión {{version}}? La base de datos se actualizará de inmediato.",
       "hardRestored": "Registro restaurado permanentemente a la versión {{version}}",
       "restoreFailed": "No se pudo restaurar el registro",

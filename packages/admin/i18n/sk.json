@@ -225,6 +225,8 @@
       "failed": "Operácia zlyhala",
       "validationError": "Chyba overenia",
       "fieldRequired": "Pole {{label}} je povinné.",
+      "fieldNotUnique": "{{label}} už používa iný záznam.",
+      "recordNotSaved": "Záznam sa neuložil. Vaše zmeny sú stále na obrazovke.",
       "hardRestoreConfirm": "Naozaj chcete NATRVALO obnoviť živý záznam na verziu {{version}}? Databáza sa okamžite aktualizuje.",
       "hardRestored": "Záznam bol natrvalo obnovený na verziu {{version}}",
       "restoreFailed": "Záznam sa nepodarilo obnoviť",

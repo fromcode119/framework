@@ -3,6 +3,7 @@ import { StringUtils, RequestContextUtils, PermissionGrants, RoleCatalog, RoleSc
 import { IRoleCatalogEntry } from '@fromcode119/core';
 import { RoleGrantError } from '@api/services/role-grant-error';
 import { RoleScopeError } from '@api/services/role-scope-error';
+import { PlatformRoleHolders } from '@api/services/platform-role-holders';
 import { SiteRoleScope } from '@api/services/tenants/site-role-scope';
 import { IRoleEditor } from '@api/services/interfaces/role-editor.interface';
 
@@ -26,8 +27,8 @@ export class RoleManagementService {
    * The roles, each with how many people HERE hold it, where it is defined, and whether this editor may
    * change it.
    *
-   * `_system_users_roles` is a platform table with no row-level policy, so counting it whole told a
-   * site how many accounts hold a role across the entire box. Bound to a site, the count is that site's
+   * The accounts are the whole box's, so counting them all would tell a site how many hold a role
+   * across the entire box. Bound to a site, the count is that site's
    * members holding the role. In platform scope it is the whole box, which is what an operator is asking.
    */
   async getRoles(editor: IRoleEditor = { platformAdmin: false }) {
@@ -37,15 +38,8 @@ export class RoleManagementService {
       // A site sees the framework's roles and its own plugins' — see SiteRoleScope.
       .filter((role) => !site || SiteRoleScope.isVisibleOnSite(role, tenantId as string));
 
-    return Promise.all(roles.map(async (role) => {
-      const users = site
-        ? site.holdersOf(role.slug)
-        : (await this.db.find(Schema.systemUsersToRoles, {
-          columns: { userId: true },
-          where: this.db.eq(Schema.systemUsersToRoles.roleSlug, role.slug),
-        }) || []).length;
-      return RoleManagementService.present(role, users, editor, tenantId);
-    }));
+    const holders = site ?? await PlatformRoleHolders.read(this.db);
+    return roles.map((role) => RoleManagementService.present(role, holders.holdersOf(role.slug), editor, tenantId));
   }
 
   async getRole(slug: string, editor: IRoleEditor = { platformAdmin: false }) {
@@ -54,12 +48,8 @@ export class RoleManagementService {
     if (!role) return null;
 
     // Counted the way the list counts it: a site's own members, not every account on the box.
-    const site = await SiteRoleScope.current(this.db);
-    const users = site
-      ? site.holdersOf(role.slug)
-      : await this.db.count(Schema.systemUsersToRoles, {
-        where: this.db.eq(Schema.systemUsersToRoles.roleSlug, role.slug)
-      });
+    const holders = await SiteRoleScope.current(this.db) ?? await PlatformRoleHolders.read(this.db);
+    const users = holders.holdersOf(role.slug);
     return RoleManagementService.present(role, users, editor, tenantId);
   }
 
