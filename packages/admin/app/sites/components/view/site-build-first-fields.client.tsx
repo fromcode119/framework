@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { NumberStepper } from '@/components/ui/number-stepper';
 import { Switch } from '@/components/ui/view/switch.client';
+import { SiteDaysOffField } from '@/app/sites/components/view/site-days-off-field.client';
 import { SiteFormValues } from '@/app/sites/site-form-values';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -22,6 +23,10 @@ export class SiteBuildFirstFields extends PureReactor {
     this.onChange(this.values.with({ signupReadyHours: Math.max(Number(hours) || 0, 0) }));
   }
 
+  @bound private onDaysOff(signupDaysOff: string[]): void {
+    this.onChange(this.values.with({ signupDaysOff }));
+  }
+
   render(): ReactNode {
     return (
       <>
@@ -32,6 +37,7 @@ export class SiteBuildFirstFields extends PureReactor {
             <NumberStepper value={this.values.signupReadyHours || ''} onChange={this.onHours} min={0} step={1} />
           </div>
         ) : null}
+        {this.values.signupHeld && this.values.signupReadyHours ? <SiteDaysOffField days={this.values.signupDaysOff} onChange={this.onDaysOff} /> : null}
         <Switch checked={this.values.signupCloses} onChange={this.onCloses} label={AdminI18n.t('sites.signupCloses')} description={AdminI18n.t('sites.signupClosesHint')} />
       </>
     );

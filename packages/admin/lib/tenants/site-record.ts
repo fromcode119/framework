@@ -35,7 +35,7 @@ export class SiteRecord {
     /** Where the site's console also answers on its own storefront hosts (`/admin`); `''` for nowhere. */
     readonly consolePath: string,
     /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>` or, with no domain, with no address of its own. No preset: off. */
-    readonly signupWorkspace: { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean } = { preset: '', domain: '', held: false, readyHours: 0, closes: false },
+    readonly signupWorkspace: { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean; daysOff: string[] } = { preset: '', domain: '', held: false, readyHours: 0, closes: false, daysOff: [] },
     /** Host -> the extension that api host answers at its root, where the operator bound one. */
     readonly hostPlugins: Record<string, string> = {},
     /** Where a workspace with no address of its own is opened: the console of the site that sold it. */
@@ -124,6 +124,7 @@ export class SiteRecord {
         held: input.signupWorkspace?.held === true,
         readyHours: CoercionUtils.toNumber(input.signupWorkspace?.readyHours),
         closes: input.signupWorkspace?.closes === true,
+        daysOff: Array.isArray(input.signupWorkspace?.daysOff) ? input.signupWorkspace.daysOff.map(String) : [],
       },
       SiteRecord.roles(input.hostPlugins),
       CoercionUtils.toString(input.opensAt),

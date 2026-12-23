@@ -150,6 +150,7 @@
       "siteHeldBody": "Ihre E-Mail-Adresse ist bestätigt. Sie können die Arbeit unter der Adresse der Website verfolgen:",
       "siteHeldOpen": "Fortschritt ansehen",
       "sentTo": "Wenn {{email}} hier ein Konto hat, ist ein neuer Link unterwegs. Öffnen Sie ihn, um die Adresse zu bestätigen.",
+      "siteHeldReady": "Sie ist spätestens am {{day}} fertig.",
       "siteHeldTitle": "Wir erstellen Ihre Website",
       "spentTitle": "Dieser Link funktioniert nicht mehr",
       "spentBody": "Ein Link funktioniert einmal und nur begrenzte Zeit. Wir können Ihnen jetzt einen neuen senden."

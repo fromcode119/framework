@@ -15,10 +15,10 @@ import { IAuthVerifyFormState } from '@react/auth/interfaces/auth-verify-form-st
  * twice and the second, already-used attempt would paint "invalid link" over a confirmation that worked.
  */
 export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyFormState> {
-  private static readonly redeemed = new Map<string, Promise<{ workspace?: { url?: string; siteUrl?: string; siteHeld?: boolean } } | undefined>>();
+  private static readonly redeemed = new Map<string, Promise<{ workspace?: { url?: string; siteUrl?: string; siteHeld?: boolean; readyAt?: string } } | undefined>>();
 
   state: IAuthVerifyFormState = {
-    status: AuthVerifyStatus.VERIFYING, error: '', email: '', resending: false, resendNotice: '', resendError: '', workspaceUrl: '', siteUrl: '', siteHeld: false, sentTo: '', linkSpent: false,
+    status: AuthVerifyStatus.VERIFYING, error: '', email: '', resending: false, resendNotice: '', resendError: '', workspaceUrl: '', siteUrl: '', siteHeld: false, readyAt: '', sentTo: '', linkSpent: false,
   };
 
   componentDidMount(): void {
@@ -29,14 +29,14 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
       return;
     }
     const request = AuthVerifyForm.redeemed.get(token)
-      ?? this.systemAuth.verifyEmail(token, { silent: true, noDedupe: true }) as Promise<{ workspace?: { url?: string; siteUrl?: string; siteHeld?: boolean } } | undefined>;
+      ?? this.systemAuth.verifyEmail(token, { silent: true, noDedupe: true }) as Promise<{ workspace?: { url?: string; siteUrl?: string; siteHeld?: boolean; readyAt?: string } } | undefined>;
     if (!AuthVerifyForm.redeemed.has(token)) {
       AuthVerifyForm.redeemed.set(token, request);
       // Only a confirmation is final; a refused attempt may be tried again.
       request.catch(() => AuthVerifyForm.redeemed.delete(token));
     }
     request.then(
-      (data) => this.setState({ status: AuthVerifyStatus.VERIFIED, workspaceUrl: String(data?.workspace?.url || ''), siteUrl: String(data?.workspace?.siteUrl || ''), siteHeld: Boolean(data?.workspace?.siteHeld) }),
+      (data) => this.setState({ status: AuthVerifyStatus.VERIFIED, workspaceUrl: String(data?.workspace?.url || ''), siteUrl: String(data?.workspace?.siteUrl || ''), siteHeld: Boolean(data?.workspace?.siteHeld), readyAt: String(data?.workspace?.readyAt || '') }),
       (error: unknown) => this.setState({
         status: AuthVerifyStatus.FAILED,
         linkSpent: AuthVerifyForm.isLinkSpent(error),
@@ -68,6 +68,13 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
   private static isLinkSpent(error: any): boolean { // eslint-disable-line @typescript-eslint/no-explicit-any
     const body = error?.response?.data || error?.data || error?.body || error?.payload || {};
     return ['tokenExpired', 'tokenInvalid'].includes(String(body?.code || ''));
+  }
+
+  /** The promised day, written in the page's language the way the visitor's own browser writes it. */
+  private static day(readyAt: string): string {
+    const page = document.documentElement.lang;
+    const locale = navigator.language.startsWith(page.slice(0, 2)) ? navigator.language : page;
+    return new Date(readyAt).toLocaleDateString(locale || undefined, { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
   private renderSent(): ReactNode {
@@ -121,6 +128,7 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
         <div className="fc-auth__card" data-auth-view={AuthView.BUILDING.value}>
           <h1 className="fc-auth__title">{this.tr('auth.verify.siteHeldTitle', 'We are building your website')}</h1>
           <p className="fc-auth__subtitle">{this.tr('auth.verify.siteHeldBody', 'Your email is confirmed. You can follow the work at the website\'s own address:')} <b className="fc-auth__address">{this.state.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</b></p>
+          {this.state.readyAt ? <p className="fc-auth__subtitle">{this.tr('auth.verify.siteHeldReady', 'It will be ready by {{day}}.', { day: AuthVerifyForm.day(this.state.readyAt) })}</p> : null}
           <a href={this.state.siteUrl} className="fc-auth__button">{this.tr('auth.verify.siteHeldOpen', 'See how it is going')}</a>
         </div>
       );

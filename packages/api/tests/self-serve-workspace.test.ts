@@ -25,7 +25,7 @@ describe('TenantSignupWorkspace.parse', () => {
 
   it('keeps a known preset and a bare domain', () => {
     const value = TenantSignupWorkspace.parse({ preset: 'acme', domain: 'Example.com' }, PRESETS);
-    expect(value.toJSON()).toEqual({ preset: 'acme', domain: 'example.com', held: false, readyHours: 0, closes: false });
+    expect(value.toJSON()).toEqual({ preset: 'acme', domain: 'example.com', held: false, readyHours: 0, closes: false, daysOff: [] });
     expect(value.enabled).toBe(true);
   });
 
@@ -36,7 +36,7 @@ describe('TenantSignupWorkspace.parse', () => {
   it('refuses a preset that sells sites without a domain: a sold site must have its own address', () => {
     expect(() => TenantSignupWorkspace.parse({ preset: 'shopfront', domain: '' }, PRESETS)).toThrow(/needs a domain/);
     const value = TenantSignupWorkspace.parse({ preset: 'shopfront', domain: 'example.com' }, PRESETS);
-    expect(value.toJSON()).toEqual({ preset: 'shopfront', domain: 'example.com', held: false, readyHours: 0, closes: false });
+    expect(value.toJSON()).toEqual({ preset: 'shopfront', domain: 'example.com', held: false, readyHours: 0, closes: false, daysOff: [] });
     expect(value.withoutOwnHost).toBe(false);
   });
 
@@ -77,7 +77,7 @@ describe('TenantSignupWorkspace.parse', () => {
     await TenantSignupWorkspace.parse({ preset: 'acme', domain: 'example.com' }, PRESETS).write(db, 'site-a');
     expect(meta.get(SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET)).toBe('acme');
     expect(meta.get(SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN)).toBe('example.com');
-    expect((await TenantSignupWorkspace.read(db, 'site-a')).toJSON()).toEqual({ preset: 'acme', domain: 'example.com', held: false, readyHours: 0, closes: false });
+    expect((await TenantSignupWorkspace.read(db, 'site-a')).toJSON()).toEqual({ preset: 'acme', domain: 'example.com', held: false, readyHours: 0, closes: false, daysOff: [] });
     expect(new Set(scopes)).toEqual(new Set(['site-a']));
   });
 });
@@ -116,7 +116,7 @@ describe('SelfServeWorkspaceService.provision', () => {
 
   it('gives a workspace with no domain no address and opens it in the console for customers', async () => {
     const { workspaces, tenants } = service('', ['app.shop.test']);
-    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme', host: 'app.shop.test', siteHost: '', siteHeld: false });
+    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme', host: 'app.shop.test', siteHost: '', siteHeld: false, readyAt: '' });
     expect(tenants.create.mock.calls[0][0].primaryHost).toBe('');
   });
 
@@ -128,7 +128,7 @@ describe('SelfServeWorkspaceService.provision', () => {
 
   it('creates a site with the preset\'s theme at <label>.<domain>, and records the sale like a workspace\'s', async () => {
     const { workspaces, tenants, sales } = service('example.com', ['app.shop.test'], 'shopfront');
-    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme Studio', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme-studio', host: 'app.shop.test', siteHost: 'acme-studio.example.com', siteHeld: false });
+    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme Studio', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme-studio', host: 'app.shop.test', siteHost: 'acme-studio.example.com', siteHeld: false, readyAt: '' });
     expect(tenants.create.mock.calls[0][0]).toEqual({ slug: 'acme-studio', primaryHost: 'acme-studio.example.com', kind: 'site', preset: 'shopfront', adminEmail: 'a@b.test', theme: 'bloom' });
     expect(sales.map((sale) => [sale.sellerSiteId, sale.ownerUserId, sale.buyerUserId])).toEqual([['shop', '41', '7']]);
   });
@@ -150,7 +150,7 @@ describe('SelfServeWorkspaceService.provision', () => {
 
   it('opens a sold site on its own address when its seller has no customers\' console', async () => {
     const { workspaces } = service('example.com', [], 'shopfront');
-    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme', host: 'acme.example.com', siteHost: 'acme.example.com', siteHeld: false });
+    expect(await workspaces.provision({ siteId: 'shop', name: 'Acme', email: 'a@b.test', userId: '7' })).toEqual({ slug: 'acme', host: 'acme.example.com', siteHost: 'acme.example.com', siteHeld: false, readyAt: '' });
   });
 
   it('says a sold site is still closed when the offer builds it first, and never says so of a workspace', async () => {
@@ -247,8 +247,8 @@ describe('the pending sign-up workspace is created once', () => {
   });
 
   it('returns the sold website\'s own address beside the console it opens in', async () => {
-    const { results } = await race(1, async () => ({ slug: 'acme', host: 'app.example.com', siteHost: 'acme.example.com', siteHeld: true }));
-    expect(results).toEqual([{ slug: 'acme', host: 'app.example.com', url: 'https://app.example.com/', siteUrl: 'https://acme.example.com/', siteHeld: true }]);
+    const { results } = await race(1, async () => ({ slug: 'acme', host: 'app.example.com', siteHost: 'acme.example.com', siteHeld: true, readyAt: '' }));
+    expect(results).toEqual([{ slug: 'acme', host: 'app.example.com', url: 'https://app.example.com/', siteUrl: 'https://acme.example.com/', siteHeld: true, readyAt: '' }]);
   });
 
   it('a failed creation is logged and released for the next sign-in', async () => {

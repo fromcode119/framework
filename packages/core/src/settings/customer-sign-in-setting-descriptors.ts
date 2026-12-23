@@ -65,6 +65,10 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "Hours after sign-up a site built first is promised for.", group: "security" },
     },
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_DAYS_OFF]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "Dates that do not count towards the day a site built first is promised for.", group: "security" },
+    },
     [SystemConstants.META_KEY.SIGNUP_WORKSPACE_CLOSES]: {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: 'false', description: "Close a site sold at sign-up when its buyer's plan ends.", group: "security" },

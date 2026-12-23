@@ -36,7 +36,7 @@ export class SelfServeWorkspaceService {
    * offers one (the operator turned it off between sign-up and verification). The full address is the
    * caller's to build: only the request knows the scheme and port the person reached the platform on.
    */
-  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string; siteHost: string; siteHeld: boolean } | null> {
+  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string; siteHost: string; siteHeld: boolean; readyAt: string } | null> {
     const offer = await this.offerFor(input.siteId);
     if (!offer.enabled) return null;
     const preset = this.tenants.preset(offer.preset);
@@ -52,6 +52,7 @@ export class SelfServeWorkspaceService {
     const opensAt = seller?.customerConsoleHosts()[0] || host;
     if (!opensAt) throw new Error('This site gives sign-up workspaces no address and has no console for its customers to open them in.');
     const siteHeld = offer.held && preset.kind.isSite;
+    const readyAt = siteHeld ? offer.readyAt : '';
     await this.tenants.create(
       { slug, primaryHost: host, kind: preset.kind.value, preset: offer.preset, adminEmail: input.email, ...(preset.kind.isSite ? { theme: preset.theme } : {}) },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
@@ -65,10 +66,10 @@ export class SelfServeWorkspaceService {
         const settings = new TenantSiteSettings(this.db);
         await settings.inheritLocale(tenantId, input.siteId);
         if (input.name.trim()) await settings.write(tenantId, SystemConstants.META_KEY.SITE_NAME, input.name.trim());
-        if (siteHeld) await settings.write(tenantId, SystemConstants.META_KEY.HOLDING_READY_AT, offer.readyAt);
+        if (siteHeld) await settings.write(tenantId, SystemConstants.META_KEY.HOLDING_READY_AT, readyAt);
       },
     );
-    return { slug, host: opensAt, siteHost: preset.kind.isSite ? host : '', siteHeld };
+    return { slug, host: opensAt, siteHost: preset.kind.isSite ? host : '', siteHeld, readyAt };
   }
 
   /**

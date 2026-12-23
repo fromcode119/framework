@@ -150,6 +150,7 @@
       "siteHeldBody": "Votre adresse e-mail est confirmée. Vous pouvez suivre le travail à l'adresse du site :",
       "siteHeldOpen": "Voir l’avancement",
       "sentTo": "Si {{email}} a un compte ici, un nouveau lien est en route. Ouvrez-le pour confirmer l'adresse.",
+      "siteHeldReady": "Il sera prêt au plus tard le {{day}}.",
       "siteHeldTitle": "Nous créons votre site",
       "spentTitle": "Ce lien ne fonctionne plus",
       "spentBody": "Un lien fonctionne une fois et pendant une durée limitée. Nous pouvons vous en envoyer un nouveau maintenant."

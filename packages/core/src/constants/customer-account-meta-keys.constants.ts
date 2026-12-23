@@ -27,6 +27,8 @@ export class CustomerAccountMetaKeys {
     SIGNUP_WORKSPACE_HELD: 'signup_workspace_held',
     /** How many hours after sign-up a site built first is promised for. Blank or 0 = no date is promised. */
     SIGNUP_WORKSPACE_READY_HOURS: 'signup_workspace_ready_hours',
+    /** The dates nobody works, comma separated (`2026-12-25`): the promised day moves on by one for each it would run through. */
+    SIGNUP_WORKSPACE_DAYS_OFF: 'signup_workspace_days_off',
     /** Close a site sold at sign-up when its buyer's plan here ends, and open it again when they take one. */
     SIGNUP_WORKSPACE_CLOSES: 'signup_workspace_closes',
     /** What a closed site's visitors are told, such as what is being worked on. Blank = the framework's own line. */
