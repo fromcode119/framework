@@ -38,6 +38,16 @@ describe('RecordSectionRepeatedLabel', () => {
     expect(field.admin.hideLabel).toBe(true);
   });
 
+  it('keeps the label of a required field, which carries the mark that says so', () => {
+    const field = RecordSectionRepeatedLabel.apply({ name: 'price', label: 'Цена', required: true }, section('Цена', 3));
+    expect(field.admin?.hideLabel).toBeUndefined();
+  });
+
+  it('keeps the label of a field that shares its row with named ones', () => {
+    const field = RecordSectionRepeatedLabel.apply({ name: 'price', label: 'Цена', admin: { width: 'half' } }, section('Цена', 3));
+    expect(field.admin.hideLabel).toBeUndefined();
+  });
+
   it('leaves a field alone in a section with no title of its own', () => {
     const field = RecordSectionRepeatedLabel.apply({ name: 'images', label: 'Изображения' }, section(undefined));
     expect(field.admin?.hideLabel).toBeUndefined();

@@ -8,6 +8,9 @@ import { ContextProviderStateService } from '@react/context/context-provider-sta
 import { FrontendI18nService } from '@react/context/frontend-i18n-service';
 
 export class ContextProviderI18nHooks {
+  /** Texts that failed to load are asked for again after 1 s, 2 s, 4 s… and never less often than this. */
+  private static readonly LONGEST_RETRY_MS = 30_000;
+
   static useI18nRuntime(args: {
     api: any;
     locale: string;
@@ -46,7 +49,10 @@ export class ContextProviderI18nHooks {
     // reader's once it knows it; two requests in flight can answer in either order, and the late English
     // one used to overwrite the Bulgarian — every server-translated plugin screen then read English.
     const latestLocaleRef = React.useRef('');
-    const loadTranslations = React.useCallback(async (newLocale: string) => {
+    const retryTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    React.useEffect(() => () => clearTimeout(retryTimerRef.current), []);
+    const loadTranslations = React.useCallback(async (newLocale: string, attempt: number = 0) => {
+      clearTimeout(retryTimerRef.current);
       const requested = String(newLocale || '').trim() || 'en';
       latestLocaleRef.current = requested;
       try {
@@ -60,6 +66,13 @@ export class ContextProviderI18nHooks {
         setTranslations(data && typeof data === 'object' ? data : {});
       } catch (error) {
         console.warn('[I18n] Failed to load translations from:', error);
+        if (latestLocaleRef.current !== requested) return;
+        // Asked once and never again, a server that was restarting at that moment left every plugin
+        // screen printing its keys until the reader reloaded the page. Asked again until it answers.
+        retryTimerRef.current = setTimeout(
+          () => void loadTranslations(requested, attempt + 1),
+          Math.min(1000 * 2 ** attempt, ContextProviderI18nHooks.LONGEST_RETRY_MS),
+        );
       }
     }, [api, setTranslations]);
 

@@ -270,6 +270,8 @@
   --card-foreground: var(--fc-text);
   --popover: var(--fc-surface);
   --popover-foreground: var(--fc-text);
+  /* The brand as TEXT: a link has to read on its background, which the brand itself does not on dark. */
+  --fc-brand-text: var(--fc-brand);
   --primary: var(--fc-brand);
   --primary-foreground: var(--fc-brand-contrast);
   --secondary: var(--fc-surface-muted);
@@ -346,6 +348,8 @@ html.dark {
   --card-foreground: var(--fc-text);
   --popover: var(--fc-surface);
   --popover-foreground: var(--fc-text);
+  --fc-brand-text: color-mix(in srgb, var(--fc-brand) 55%, #fff);
+  --fc-accent: #5eada6;
   --primary: var(--fc-brand);
   --primary-foreground: var(--fc-brand-contrast);
   --secondary: var(--fc-surface-muted);
@@ -655,7 +659,7 @@ html.dark {
 /* A plugin row carries its state beside the toggle, so an unrunnable one explains itself in place. */
 .fc-site-form__plugin { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .fc-site-form__plugin-state { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; text-decoration: none; }
-.fc-site-form__plugin-state:hover { color: var(--primary); text-decoration: underline; }
+.fc-site-form__plugin-state:hover { color: var(--fc-brand-text); text-decoration: underline; }
 .fc-site-form__count { font-size: 11px; color: var(--muted-foreground); margin-inline-start: 8px; font-weight: 500; }
 .fc-site-form__meta { font-size: 11px; color: var(--muted-foreground); margin-top: 4px; }
 .fc-site-form__meta code { font-family: var(--font-mono, monospace); }
@@ -684,7 +688,7 @@ html.dark {
 .fc-sites__tab { flex-shrink: 0; white-space: nowrap; }
 .fc-sites__tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font-size: 12px; font-weight: var(--fc-weight-strong); color: var(--muted-foreground); cursor: pointer; }
 .fc-sites__tab:hover { color: var(--foreground); }
-.fc-sites__tab--active { color: var(--primary); border-bottom-color: var(--primary); }
+.fc-sites__tab--active { color: var(--fc-brand-text); border-bottom-color: var(--primary); }
 .fc-sites__exports { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .fc-sites__export { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .fc-sites__export-meta { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; }
@@ -719,7 +723,7 @@ html.dark {
 .fc-import-step__tick { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--fc-success-soft); color: var(--fc-success-strong); display: flex; align-items: center; justify-content: center; font-size: 11px; }
 .fc-import-step__title { font-weight: var(--fc-weight-strong); }
 .fc-import-step__value { color: var(--muted-foreground); min-width: 0; overflow-wrap: anywhere; }
-.fc-import-step__action { margin-inline-start: auto; font-size: 12px; font-weight: var(--fc-weight-strong); color: var(--primary); background: none; border: 0; padding: 0; cursor: pointer; }
+.fc-import-step__action { margin-inline-start: auto; font-size: 12px; font-weight: var(--fc-weight-strong); color: var(--fc-brand-text); background: none; border: 0; padding: 0; cursor: pointer; }
 .fc-import-step__action:hover { text-decoration: underline; }
 
 /* ── Full detail: four chips, one panel. Three stacked `<details>` at the foot of the card each gave
@@ -734,7 +738,7 @@ html.dark {
 .fc-import-detail__chip-count { font-variant-numeric: tabular-nums; background: var(--muted); border-radius: 5px; padding: 1px 6px; font-size: 11px; }
 .fc-import-detail__chip--warn { color: var(--fc-warning-strong); border-color: var(--fc-warning-soft-border); background: var(--fc-warning-soft); }
 .fc-import-detail__chip--warn .fc-import-detail__chip-count { background: var(--fc-warning-mark); }
-.fc-import-detail__chip--open { color: var(--primary); border-color: var(--primary); background: var(--muted); }
+.fc-import-detail__chip--open { color: var(--fc-brand-text); border-color: var(--primary); background: var(--muted); }
 .fc-import-detail__panel { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: hidden; }
 .fc-import-detail__rule { margin: 0; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
 .fc-import-detail__notes { margin: 0; padding: 0; list-style: none; }
@@ -742,7 +746,7 @@ html.dark {
 .fc-import-detail__notes li:last-child { border-bottom: 0; }
 .fc-import-detail__note-mark { flex: 0 0 17px; width: 17px; height: 17px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: var(--fc-weight-strong); margin-top: 1px; }
 .fc-import-detail__note-mark--warn { background: var(--fc-warning-mark); color: var(--fc-warning-strong); }
-.fc-import-detail__note-mark--info { background: var(--muted); color: var(--primary); }
+.fc-import-detail__note-mark--info { background: var(--muted); color: var(--fc-brand-text); }
 
 /* ── Every kind of record, grouped by the ANSWER: does not come across, comes across with something
    missing, comes across in full. The four mode groups this replaced were three-quarters about ids,
@@ -1828,7 +1832,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   color: var(--fc-text);
   cursor: pointer;
 }
-.fc-record-more__row:hover .fc-record-more__name { color: var(--fc-brand); }
+.fc-record-more__row:hover .fc-record-more__name { color: var(--fc-brand-text); }
 .fc-record-more__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .fc-record-more__go { margin-inline-start: auto; }
 .fc-record-more__count { color: var(--fc-text-muted); white-space: nowrap; }
@@ -1961,7 +1965,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-sro__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fc-sro > .fc-sro__chips { padding: 10px 0; }
 /* The chip is defined ONCE, beside `.fc-chip` — see there. */
-.fc-sro__link { color: var(--fc-brand); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.fc-sro__link { color: var(--fc-brand-text); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .fc-sro__media { display: inline-flex; align-items: center; gap: 8px; }
 .fc-sro__thumb { width: 48px; height: 48px; flex: none; border: 1px solid var(--fc-border); border-radius: 6px; object-fit: cover; }
 /* ONE badge in the console. It used to carry its own pill shape and its own text size, so a value
@@ -2556,7 +2560,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   display: flex; flex: none; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: var(--fc-control-radius);
   background: color-mix(in srgb, var(--fc-brand) 12%, transparent);
-  color: var(--fc-brand);
+  color: var(--fc-brand-text);
 }
 .fc-section-card__title {
   margin: 0; font-size: var(--fc-record-text); line-height: var(--fc-leading);
@@ -2570,6 +2574,10 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-dashboard .fc-section-card__head { padding: var(--fc-dashboard-head-pad); gap: 12px; }
 .fc-dashboard .fc-section-card__icon { height: var(--fc-dashboard-head-icon); width: var(--fc-dashboard-head-icon); border-radius: 6px; }
 .fc-dashboard .fc-section-card__icon svg { height: 14px; width: 14px; }
+/* A widget is as narrow as a third of the board: its name gives way and wraps, its link keeps its width.
+   With a name that never shrank, "Open" was drawn on top of a long one. */
+.fc-dashboard .fc-widget-card .fc-record-card__title { flex: 0 1 auto; padding-block: 8px; }
+.fc-dashboard .fc-widget-card .fc-record-card__aside { flex: 1 0 auto; }
 .fc-dashboard .fc-widget-card > .p-4 { padding: var(--fc-dashboard-body-pad); }
 
 .fc-dashboard .fc-stats { grid-template-columns: repeat(auto-fill, minmax(var(--fc-dashboard-stat-min), 1fr)); gap: 12px 16px; }
@@ -2720,7 +2728,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-empty__hint { font-size: var(--fc-record-text); line-height: var(--fc-leading); color: var(--fc-text-muted); }
 .fc-empty__action { margin-top: 4px; }
 /* The way out of an empty state, when it is a link rather than a button. */
-.fc-empty__link { color: var(--fc-brand); text-decoration: underline; text-underline-offset: 2px; }
+.fc-empty__link { color: var(--fc-brand-text); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── An empty SECTION of a record ────────────────────────────────────────────────────────────────
  * Inside a record's card the page has already named the card and the head already carries its count,
@@ -3188,7 +3196,7 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
   display: inline-flex; color: var(--fc-text-muted); pointer-events: none;
   transition: color .15s ease;
 }
-.fc-search:focus-within .fc-search__icon { color: var(--primary); }
+.fc-search:focus-within .fc-search__icon { color: var(--fc-brand-text); }
 /* Measured off the reference's own search, 19.11: 28px tall, the icon 8px in, the text cleared to 28,
    8px on the right — not the 32/36/12 a form field would give it. A list's search is a toolbar
    control, the height of the buttons beside it, not a form field. */
@@ -3992,6 +4000,9 @@ html.dark .fc-tone-brand { color: color-mix(in srgb, var(--fc-brand) 55%, #fff);
 .fc-tone-brand-line { border-color: color-mix(in srgb, var(--fc-brand) 35%, transparent); }
 .fc-tone-brand-solid { background-color: var(--fc-brand); }
 .fc-label { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fc-control-text); line-height: 20px; font-weight: var(--fc-weight-strong); color: var(--fc-text); }
+/* A label that HOLDS its control: the words stand over it, and in a row of two the controls share a line
+   whichever label wraps. Laid out as a line, the words and the control squeezed each other. */
+.fc-label:has(.fc-field, .fc-stepper, input:not([type="checkbox"]):not([type="radio"]), textarea, [role="combobox"]) { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 6px; }
 .fc-label__optional { font-weight: 400; color: var(--fc-text-muted); }
 .fc-hint { display: inline-flex; align-items: flex-start; gap: 6px; font-size: var(--fc-control-text); line-height: 20px; color: var(--fc-text-muted); }
 .fc-hint svg { flex: none; margin-top: 3px; }
@@ -4075,9 +4086,9 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-permalink__text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; font-size: var(--fc-control-text); line-height: 18px; overflow-wrap: anywhere; }
 .fc-permalink__prefix { color: var(--fc-text-muted); }
 .fc-permalink__path { color: var(--fc-text); font-weight: 500; }
-.fc-permalink__path--custom { color: var(--primary); }
+.fc-permalink__path--custom { color: var(--fc-brand-text); }
 .fc-permalink__edit { display: inline-flex; flex: none; color: var(--fc-text-muted); }
-.fc-permalink:hover:not(:disabled) .fc-permalink__edit { color: var(--primary); }
+.fc-permalink:hover:not(:disabled) .fc-permalink__edit { color: var(--fc-brand-text); }
 .fc-permalink-edit { display: flex; flex-direction: column; gap: 12px; }
 .fc-permalink-edit__address { margin: -6px 0 0; font-size: var(--fc-control-text); line-height: 18px; color: var(--fc-text-muted); overflow-wrap: anywhere; }
 .fc-permalink-edit__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
