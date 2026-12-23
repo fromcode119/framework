@@ -35,16 +35,16 @@ What you need
    Your site moves in by itself and the server restarts once. The admin then opens at
    http://YOUR-SERVER-IP and shows your pages, messages and bookings.
 
-
 5. Point {{host}} and www.{{host}} at the server: an A record with the server's IP address, at the
    company you bought the web address from. Your site then answers there. The padlock (HTTPS
-   certificate) is issued in the admin: Settings, Infrastructure, Certificates.
+   certificate) comes by itself within about 15 minutes after that, from Let's Encrypt, and is renewed
+   by itself. Starting this copy accepts their subscriber agreement (letsencrypt.org/repository).
 
 
 Good to know
 ------------
 
-  Sign in at http://{{host}}/admin with the email address and password from step 3.
+  From then on sign in at https://{{host}}/admin with the email address and password from step 3.
   Anyone else on your team keeps the ones they had.
   Your tools are licensed for {{host}}, with or without www. The key is
   data/licences/site.lic. Keep a copy of it: the tools run with it for as long as you like.
@@ -52,5 +52,5 @@ Good to know
   Payment, email and text message accounts came with the site. Send yourself a test message
   before you move your customers over.
   Take a copy of the folders data, backups, public and storage, and of the database, every day.
-  The admin does it for you: Settings, Backups.
+  The admin does it for you: https://{{host}}/admin/settings/backups
   This folder opens your site's stored passwords and customer details. Keep it private.

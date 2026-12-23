@@ -8,9 +8,10 @@ describe('OwnCopyArrival', () => {
   let count: number;
   const hooks = { on: vi.fn() };
   const executeImport = vi.fn(async () => { count = 1; return { totalRows: 9, tenant: { id: 'shop' } }; });
+  const start = vi.fn(async () => true);
   const afterSiteAdded = vi.fn(async () => null);
   const arrival = (): OwnCopyArrival => new OwnCopyArrival(
-    { db: { count: async () => users }, hooks } as never, { siteCount: async () => count, executeImport } as never, { afterSiteAdded } as never,
+    { db: { count: async () => users }, hooks } as never, { siteCount: async () => count, executeImport } as never, { afterSiteAdded } as never, { start },
   );
   let write: ReturnType<typeof vi.spyOn>;
   let end: ReturnType<typeof vi.spyOn>;
@@ -29,6 +30,7 @@ describe('OwnCopyArrival', () => {
     expect(executeImport).toHaveBeenCalledWith(expect.stringContaining('tenants/x.tar.gz'), { primaryHost: 'shop.test', hostAliases: ['www.shop.test'], environment: 'production', visibility: 'public', consolePath: '/admin' }, expect.anything(), 'p');
     expect(write).toHaveBeenCalledWith({ ...contents, archive: '', passphrase: '' });
     expect(end).toHaveBeenCalledWith(expect.anything(), 'shop');
+    expect(start).toHaveBeenCalledWith(['shop.test', 'www.shop.test'], 'shop');
     expect(afterSiteAdded).toHaveBeenCalled();
   });
 

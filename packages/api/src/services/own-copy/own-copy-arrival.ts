@@ -1,5 +1,6 @@
 import path from 'path';
 import { BackupService, IPluginManagerInterface, Logger, OwnCopyContents, SystemConstants, TenantEnvironment, WorkspaceSale } from '@fromcode119/core';
+import { OwnCopyCertificates } from '@api/services/own-copy/own-copy-certificates';
 import { FirstSiteRestart } from '@api/services/tenants/first-site-restart';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
 
@@ -24,6 +25,7 @@ export class OwnCopyArrival {
     private readonly manager: Pick<IPluginManagerInterface, 'db' | 'hooks'>,
     private readonly sites: Pick<TenantAdminService, 'siteCount' | 'executeImport'>,
     restart?: FirstSiteRestart,
+    private readonly certificates: Pick<OwnCopyCertificates, 'start'> = new OwnCopyCertificates(manager.db),
   ) {
     this.restart = restart ?? new FirstSiteRestart(() => this.sites.siteCount());
   }
@@ -43,13 +45,15 @@ export class OwnCopyArrival {
     try {
       const contents = OwnCopyContents.read();
       if (!contents?.archive || !(await this.manager.db.count(SystemConstants.TABLE.USERS)) || (await this.sites.siteCount())) return false;
+      const hosts = [contents.host, `www.${contents.host}`];
       const result = await this.sites.executeImport(path.join(BackupService.getBackupsDirectory(), contents.archive), {
-        primaryHost: contents.host, hostAliases: [`www.${contents.host}`],
+        primaryHost: hosts[0], hostAliases: hosts.slice(1),
         environment: TenantEnvironment.PRODUCTION.value, visibility: 'public', consolePath: OwnCopyArrival.CONSOLE_PATH,
       }, OwnCopyArrival.ACTOR, contents.passphrase);
       await WorkspaceSale.end(this.manager.db, result.tenant.id);
       OwnCopyContents.write({ ...contents, archive: '', passphrase: '' });
       this.logger.info(`${contents.host} is in place: ${result.totalRows} record(s).`);
+      await this.certificates.start(hosts, result.tenant.id).catch((error) => this.logger.warn(`Certificates for ${contents.host} are not obtained by themselves: ${(error as Error)?.message}`));
       await this.restart.afterSiteAdded({ id: 'own-copy' });
       return true;
     } catch (error) {
