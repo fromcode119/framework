@@ -17,6 +17,7 @@ import { AdminComponent } from '@/components/view/admin-component.client';
 import { state, bound } from '@fromcode119/react-class-components';
 import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { AdminClass } from '@/lib/admin-class';
+import { PersonSource } from '@/app/users/people/person-source';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { SiteRequiredNotice } from '@/components/view/site-required-notice.client';
 import { Input } from '@/components/ui/view/input.client';
@@ -93,8 +94,8 @@ export class PeoplePage extends AdminComponent {
     return person.displayName || name || person.email || AdminI18n.t('users.person', { id: person.id });
   }
 
-  private static sourceLabel(p: IPerson): string {
-    return (p.source || 'contact').toString();
+  private sourceLabel(p: IPerson): string {
+    return PersonSource.label(p.source, this.runtime.plugins?.menuItems);
   }
 
   private get filteredPeople(): IPerson[] {
@@ -107,7 +108,7 @@ export class PeoplePage extends AdminComponent {
         );
     // Sorted by source, then name, so people from one source sit together.
     return [...base].sort((a, b) => {
-      const s = PeoplePage.sourceLabel(a).localeCompare(PeoplePage.sourceLabel(b));
+      const s = this.sourceLabel(a).localeCompare(this.sourceLabel(b));
       return s !== 0 ? s : this.displayName(a).localeCompare(this.displayName(b));
     });
   }
@@ -158,7 +159,7 @@ export class PeoplePage extends AdminComponent {
           ) : (
             <div className={AdminClass.of('ext-list')}>
               {pageItems.map((person) => (
-                <PeopleRow key={person.id} person={person} name={this.displayName(person)} source={PeoplePage.sourceLabel(person)}
+                <PeopleRow key={person.id} person={person} name={this.displayName(person)} source={this.sourceLabel(person)}
                   onEdit={() => this.router?.push(AdminConstants.ROUTES.PEOPLE.DETAIL(person.id))}
                   onGrantLogin={() => { this.grantConfirm = person; }} />
               ))}

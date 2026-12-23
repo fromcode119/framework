@@ -106,6 +106,7 @@ export class DateTimePickerPopover extends PureReactor {
                 month={visibleMonth}
                 onMonthChange={onVisibleMonthChange}
                 showOutsideDays={false}
+                weekStartsOn={DateTimePickerConstants.firstWeekday()}
                 className={`${theme === ThemeMode.DARK ? 'rdp-dark' : ''}`}
                 classNames={DateTimePickerDayClassNames.build(theme)}
                 formatters={{ formatWeekdayName: (weekday: Date) => DateTimePickerConstants.weekdayLabel(weekday) }}

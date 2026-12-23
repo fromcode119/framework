@@ -90,6 +90,8 @@ export { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enum
 // `HH:mm` arithmetic, exposed so a plugin comparing or ordering two picked times uses the SAME
 // parsing the picker emits instead of hand-rolling a split(':').
 export { TimeOfDayUtils } from '@/components/ui/date-time-picker/time-of-day-utils';
+/** A slug from a title typed in any script, spelled the way a record's own slug field spells it. */
+export { AdminSlug } from '@/lib/i18n/admin-slug';
 export * from '@/components/ui/view/color-picker.client';
 export * from '@/components/ui/view/code-editor.client';
 export * from '@/components/ui/view/visual-menu-field.client';

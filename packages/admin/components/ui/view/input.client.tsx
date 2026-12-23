@@ -53,6 +53,7 @@ export class Input extends PureReactor {
         {this.label && (
           <label className={UiFieldUtils.TEXT.LABEL} htmlFor={id} onClick={id ? undefined : () => this.focus()}>
             {this.label}
+            {this.rest.required ? <span className="fc-tone-danger ms-1" aria-hidden="true">*</span> : null}
           </label>
         )}
         <div className="fc-field-wrap">

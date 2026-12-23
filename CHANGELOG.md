@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.879] - 2026-12-23
+
+### Fixed
+
+- **console**: a form opened over a record starts filled with what that record handed it
+- **console**: dates and times of people and backups use the console's own picker, whose week starts on the day of the language
+- **console**: a card's buttons no longer crowd its title, and required fields carry their mark
+- **console**: where a person came from reads as the menu names it, and linked records show dates like the rest of the page
+
 ## [0.2.878] - 2026-12-23
 
 ### Added

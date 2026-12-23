@@ -79,7 +79,7 @@ export class RuntimeConstants {
     // list fails to load as a whole ("does not provide an export named 'ColorField'"). A test in the admin
     // compares this list with that barrel.
     'Checkbox', 'ColorField', 'FileDropzone', 'LocalizedField', 'FieldRenderer', 'Column',
-    'FieldSize', 'ButtonVariant', 'BadgeVariant', 'DateTimePickerGranularity', 'TimeOfDayUtils', 'ThemeMode',
+    'FieldSize', 'ButtonVariant', 'BadgeVariant', 'DateTimePickerGranularity', 'TimeOfDayUtils', 'ThemeMode', 'AdminSlug',
     'AdminPanel', 'AdminFactGrid', 'LinkedRecords', 'CompactPageHeader', 'PluginTrendChart',
     'AuthHooks', 'AuthProvider', 'AuthStore', 'ThemeHooks',
     'NotificationContextStore', 'NotificationHooks', 'NotificationProvider',
