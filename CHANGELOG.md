@@ -10,6 +10,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Fixed
 
+- **people**: a person and the account with the same email are linked when either is created, and "Create login account" links an account that already exists
 - **media**: Activity no longer says that everyone opened what they were sent when nothing was sent
 - **settings**: in Bulgarian the fallback site address is named as such, not as a second "site address"
 
