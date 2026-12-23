@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { bound, prop } from '@fromcode119/react-class-components';
+import { Ref, bound, prop, ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
@@ -8,7 +8,8 @@ import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { SiteSwitcherList } from '@/app/components/view/site-switcher-list.client';
-import { SiteSwitcherRow, SiteSwitcherRows } from '@/app/components/view/site-switcher-rows';
+import { SiteSwitcherRow } from '@/app/components/view/site-switcher-row';
+import { SiteSwitcherRows } from '@/app/components/view/site-switcher-rows';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminPathUtils } from '@/lib/admin-path';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -26,6 +27,7 @@ export class SiteSwitcher extends AdminComponent {
   /** null until the api says which site this is; the row then stands empty rather than guessing. */
   @prop declare site: ConsoleSiteState | null;
   @prop declare isMini?: boolean;
+  @ref declare private list: Ref<SiteSwitcherList>;
 
   /** The site a deployment without site records serves, from its own configured storefront address. */
   private get storefrontHost(): string {
@@ -71,6 +73,10 @@ export class SiteSwitcher extends AdminComponent {
     else this.router.push(AdminConstants.ROUTES.SITES.ROOT);
   }
 
+  @bound private startSearch(): void {
+    this.list.current?.focusSearch();
+  }
+
   private renderFace(opens: boolean): ReactElement {
     const { label, detail } = this.name;
     if (this.isMini) return <span title={label}><Avatar fallback={label.charAt(0).toUpperCase()} size="base" /></span>;
@@ -95,8 +101,9 @@ export class SiteSwitcher extends AdminComponent {
           block
           align={HorizontalAlign.LEFT}
           items={[]}
+          onShown={this.startSearch}
           trigger={<button type="button" className={look} aria-label={`${AdminI18n.t('shell.site.switch')}: ${this.name.label}`}>{this.renderFace(true)}</button>}
-          panel={<SiteSwitcherList sites={site.sites} recent={site.recent} current={site.current} mode={site.mode} onSelect={this.select} onAdd={this.canAdd ? this.add : undefined} />}
+          panel={<SiteSwitcherList ref={this.list} sites={site.sites} recent={site.recent} current={site.current} mode={site.mode} onSelect={this.select} onAdd={this.canAdd ? this.add : undefined} />}
         />
       </div>
     );

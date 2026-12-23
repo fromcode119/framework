@@ -29,6 +29,7 @@ describe('ContextProviderI18nHooks — answers for a locale no longer asked for'
       setOverrides: vi.fn(),
       setMenuItems: vi.fn(),
       setSecondaryPanel: vi.fn(),
+      setCounterpart: vi.fn(),
       setCollections: vi.fn(),
     };
 

@@ -1,3 +1,4 @@
+import { AdminScopeHeaderConstants } from '@core/constants/admin-scope-header.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantKind } from '@core/tenant/tenant-kind';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
@@ -134,6 +135,9 @@ export class TenantIdentity {
     const root = `/${path.split('/')[1]}`;
     if (TenantIdentity.reservedConsoleRoots().includes(root)) {
       throw new Error(`Console path "${path}" starts with ${root}, which this host already serves; choose another path.`);
+    }
+    if (AdminScopeHeaderConstants.isPlatformMount(path)) {
+      throw new Error(`Console path "${path}" ends with ${AdminScopeHeaderConstants.PATH}, where the console keeps the platform's own pages; choose another path.`);
     }
     return path;
   }

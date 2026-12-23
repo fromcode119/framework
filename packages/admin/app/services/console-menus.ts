@@ -25,6 +25,13 @@ export class ConsoleMenus {
     return { site: ConsoleMenus.column(own, user), platform: other ? ConsoleMenus.platformPages(ConsoleMenus.column(other, user)) : null };
   }
 
+  /** Whether this console leads to the Updates page at all: one bound to a single site does not. */
+  static reachesUpdates(source: Parameters<typeof ConsoleMenus.of>[0], user: any): boolean {
+    const updates = NavUtils.normalizePath(AdminConstants.ROUTES.SETTINGS.UPDATES);
+    const { site, platform } = ConsoleMenus.of(source, false, user);
+    return [...(platform || []), ...(site?.settingsPages || [])].some((page) => NavUtils.normalizePath(page?.path) === updates);
+  }
+
   private static column(state: { menuItems: any[]; effectiveSecondaryPanel: any; plugins: any }, user: any): IConsoleMenuColumn {
     const settingsPath = NavUtils.normalizePath(AdminConstants.ROUTES.SETTINGS.ROOT);
     const authorized = SidebarMenuService.authorizeMenuItems(state.menuItems || [], user);

@@ -55,8 +55,9 @@ export class AdminTenantResolver {
     }
 
     // One of the platform's own pages, open over the site: no site is bound to it, and the session's own
-    // is remembered so the console can still say which site it is standing on.
-    if (!customerConsole && AdminTenantResolver.isPlatformPage(req)) {
+    // is remembered so the console can still say which site it is standing on. The header is only a wish:
+    // it is granted to whoever runs the platform, and anyone else stays in the site of their session.
+    if (!customerConsole && AdminTenantResolver.isPlatformPage(req) && await this.memberships.isPlatformAdminAccount(userId)) {
       const behind = String(claim?.tenantId || '').trim();
       req.siteBehindPlatformPage = behind && await this.memberships.hasAccess(userId, behind) ? behind : '';
       return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };

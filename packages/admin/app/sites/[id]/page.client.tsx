@@ -223,7 +223,7 @@ export class SiteDetailPageClient extends AdminComponent {
               : null}
             {this.tab.value === SiteTab.DOMAINS.value ? <SiteDomainsCard tenantId={site.id} /> : null}
             {this.tab.value === SiteTab.MEMBERS.value ? <SiteMembersCard site={site} onChanged={this.apply} /> : null}
-            {this.tab.value === SiteTab.EXPORTS.value ? <SiteExportsCard site={site} theme={this.theme} /> : null}
+            {this.tab.value === SiteTab.EXPORTS.value ? <SiteExportsCard site={site} /> : null}
             {this.tab.value === SiteTab.DANGER.value ? <SiteIdCard site={site} onIdChanged={this.onIdChanged} /> : null}
             {this.tab.value === SiteTab.DANGER.value ? <SiteDangerCard site={site} onDeleted={this.onDeleted} /> : null}
           </div>

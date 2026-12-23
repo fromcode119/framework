@@ -36,4 +36,11 @@ describe('ConsoleMenus', () => {
     expect(menus.site).toBeNull();
     expect(paths(menus.platform)).toContain('/plugins');
   });
+
+  it('knows whether Updates can be opened from here', () => {
+    const own = (menuItems: any[], counterpart: any = null) => ({ menuItems, secondaryPanel: null, counterpart, plugins: [] });
+    expect(ConsoleMenus.reachesUpdates(own(site, { menu: platform, secondaryPanel: null }), user)).toBe(true);
+    expect(ConsoleMenus.reachesUpdates(own(platform), user)).toBe(true);
+    expect(ConsoleMenus.reachesUpdates(own(site), user)).toBe(false);
+  });
 });

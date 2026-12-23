@@ -44,7 +44,7 @@ export class ShellKit {
         intro: KitCopy.t('docs.shell.twoSearchesTheOneIn'),
         from: "import { CommandPalette } from '@fromcode119/sdk/admin';",
         examples: [
-          { title: KitCopy.t('docs.shell.inTheMenu'), demo: <div className="fc-nav fc-kit__nav"><KitPlay initial="">{(value, set) => <SidebarSearch query={value} onQuery={set} onPalette={ShellKit.nothing} listens={false} />}</KitPlay></div> },
+          { title: KitCopy.t('docs.shell.inTheMenu'), demo: <div className="fc-nav fc-kit__nav"><KitPlay initial="">{(value, set) => <SidebarSearch query={value} onQuery={set} onPalette={ShellKit.nothing} />}</KitPlay></div> },
           { title: KitCopy.t('docs.shell.theBigSearch'), text: KitCopy.t('docs.shell.arrowKeysMoveEnterOpens'), demo: <KitPlay initial={null}>{(value, set) => (<><Button variant={ButtonVariant.SECONDARY} onClick={() => set('')}>{KitCopy.t('docs.shell.openTheBigSearch')}</Button><CommandPalette open={value !== null} onClose={() => set(null)} query={value || ''} onQuery={set} placeholder={KitCopy.t('docs.shell.search')} empty="Nothing matches" items={pages.filter((name) => name.toLowerCase().includes(String(value || '').toLowerCase())).map((name) => ({ id: name, label: name, hint: name === 'Orders' || name === 'Products' ? 'Commerce' : undefined, onSelect: () => set(null) }))} /></>)}</KitPlay>, code: "<CommandPalette open={open} onClose={close} query={query} onQuery={setQuery}\n  placeholder=\"Search\" empty=\"Nothing matches\"\n  items={[{ id: 'orders', label: 'Orders', hint: 'Commerce', onSelect: () => go('/orders') }]} />" },
         ],
         options: [

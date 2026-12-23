@@ -3,7 +3,8 @@ import { PureReactor, bound, prop, ref, state } from '@fromcode119/react-class-c
 import { Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { Input } from '@/components/ui/view/input.client';
-import { SiteSwitcherRow, SiteSwitcherRows } from '@/app/components/view/site-switcher-rows';
+import { SiteSwitcherRow } from '@/app/components/view/site-switcher-row';
+import { SiteSwitcherRows } from '@/app/components/view/site-switcher-rows';
 import { TenantOption } from '@/lib/tenants/tenant-option';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -24,7 +25,8 @@ export class SiteSwitcherList extends PureReactor {
   @state private query = '';
   @ref declare private field: Ref<Input>;
 
-  componentDidMount(): void {
+  /** Typing goes to the search as soon as the list is on screen. */
+  focusSearch(): void {
     // Only where typing needs no on-screen keyboard: on a phone it would cover the list just opened.
     if (window.matchMedia?.('(hover: hover)').matches) this.field.current?.focus();
   }

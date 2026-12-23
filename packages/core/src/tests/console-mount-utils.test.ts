@@ -76,4 +76,10 @@ describe('ConsoleMountUtils', () => {
       process.env.NEXT_PUBLIC_ADMIN_BASE_PATH = publicBasePath;
     }
   });
+
+  it("serves the console's files from the site's address on a platform page, and its links from the page's own", () => {
+    mountedAt('/desk/platform', 'https://shop.example.test/desk/platform/plugins');
+    expect(RuntimeLocationUtils.toAdminPath('/settings')).toBe('/desk/platform/settings');
+    expect(RuntimeLocationUtils.toAdminAssetPath('/icons/menu.js')).toBe('/desk/icons/menu.js');
+  });
 });

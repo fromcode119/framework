@@ -28,6 +28,8 @@ export abstract class DropdownPositioning extends Reactor {
    * owns where it opens and what closes it, and `items` is ignored while this is set.
    */
   @prop declare panel?: ReactNode;
+  /** Called once the panel is on screen: until then it is hidden, and nothing in it can take the focus. */
+  @prop declare onShown?: () => void;
   /** Rows of the caller's own under the items (actions others add to the menu); hidden while it holds nothing. */
   @prop declare footer?: ReactNode;
   /**

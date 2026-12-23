@@ -1,9 +1,9 @@
+import { FileDownload } from '@/lib/file-download';
 import { Platform } from '@fromcode119/react-class-components';
 import { RestoreTargetScope } from '@/components/settings/backups/enums/restore-target-scope.enum';
 import { BackupPreset } from '@/components/settings/backups/enums/backup-preset.enum';
 import { BackupSectionKey, BackupCatalogGroupKey, BackupCatalogRootKind } from '@fromcode119/core';
 import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
-import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { IBackupDownloadProgressView } from '@/components/settings/backups/interfaces/backup-download-progress-view.interface';
 import { IBackupCatalogGroupView } from '@/components/settings/backups/interfaces/backup-catalog-group-view.interface';
@@ -261,17 +261,7 @@ export class SystemBackupPageUtils {
     onProgress?: (state: { loadedBytes: number; totalBytes: number | null; percent: number | null }) => void,
   ): Promise<string> {
     if (!Platform.hasWindow) return '';
-    const { blob, filename } = await AdminApi.download(AdminConstants.ENDPOINTS.SYSTEM.BACKUP_DOWNLOAD(id), undefined, onProgress);
-    const objectUrl = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = objectUrl;
-    link.download = filename;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
-    return filename;
+    return FileDownload.save(AdminConstants.ENDPOINTS.SYSTEM.BACKUP_DOWNLOAD(id), onProgress);
   }
 
 }

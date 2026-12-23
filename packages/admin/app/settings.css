@@ -203,8 +203,7 @@
 }
 /* Inside a page's content it takes the content's edges and keeps a row's gap below it. */
 .fc-ext-page .fc-scope-notice { margin: 0 0 12px; }
-.fc-scope-notice__go { padding: 0; border: 0; background: none; cursor: pointer; font-size: inherit; }
-.fc-scope-notice__go::before { content: ' · '; color: var(--fc-text-muted); font-weight: 400; }
+.fc-scope-notice__go { padding: 0; margin-inline-start: 6px; border: 0; background: none; cursor: pointer; font-size: inherit; }
 .fc-scope-notice button, .fc-scope-notice a { color: var(--fc-brand); font-weight: var(--fc-weight-strong); text-decoration: none; }
 .fc-scope-notice__go::after { content: ' →'; }
 

@@ -5,10 +5,10 @@ import { SiteBehindPlatformPage } from '@api/services/request/site-behind-platfo
 
 /** A platform page is served with no site bound; the session's own is only named, and only to someone who may enter it. */
 describe("a request from one of the platform's pages", () => {
-  const resolve = async (options: { access?: boolean; workspace?: string; header?: string } = {}) => {
+  const resolve = async (options: { access?: boolean; owner?: boolean; workspace?: string; header?: string } = {}) => {
     const auth: any = { verifyToken: async () => ({ id: '1', iat: 1, tenantId: 'shop' }) };
     const tenants: any = { resolveById: async (id: string) => ({ id }) };
-    const memberships: any = { hasAccess: async () => options.access !== false };
+    const memberships: any = { hasAccess: async () => options.access !== false, isPlatformAdminAccount: async () => options.owner !== false };
     const hosts: any = { resolve: async () => (options.workspace ? { id: options.workspace } : null), customerConsoleSite: async () => null, pluginPageSite: async () => null };
     const req: any = { headers: { cookie: 'fc_token=t', [AdminScopeHeaderConstants.NAME.toLowerCase()]: options.header ?? AdminScopeHeaderConstants.PLATFORM }, cookies: {} };
     const result = await new AdminTenantResolver(auth, tenants, memberships, hosts).resolve(req);
@@ -20,6 +20,12 @@ describe("a request from one of the platform's pages", () => {
     expect(result.tenant).toBeNull();
     expect(String(result.reason)).toBe('no_tenant_selected');
     expect(behind).toBe('shop');
+  });
+
+  it('is not granted to anyone but whoever runs the platform: they stay in their own site', async () => {
+    const { result, behind } = await resolve({ owner: false });
+    expect(result.tenant?.id).toBe('shop');
+    expect(behind).toBe('');
   });
 
   it('names no site the account may no longer enter', async () => {

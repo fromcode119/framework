@@ -1,16 +1,6 @@
 import { TenantOption } from '@/lib/tenants/tenant-option';
+import { SiteSwitcherRow } from '@/app/components/view/site-switcher-row';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-
-/** One way into a site: the tenant, and for a workspace which of its two consoles. */
-export class SiteSwitcherRow {
-  constructor(
-    readonly site: TenantOption,
-    readonly label: string,
-    readonly detail: string,
-    readonly mode: string,
-    readonly selected: boolean,
-  ) {}
-}
 
 /**
  * The rows of the site switcher. A site is one row; a workspace is two, because whoever runs the platform

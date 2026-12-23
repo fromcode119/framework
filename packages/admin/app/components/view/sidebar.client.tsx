@@ -133,6 +133,12 @@ export class Sidebar extends AdminComponent {
    * never swallows the key after it; anything typed into a field is the operator's and passes through.
    */
   @bound private navigateByKey(event: globalThis.KeyboardEvent): void {
+    // Here and not in the search field, which a collapsed menu does not draw.
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.openPalette();
+      return;
+    }
     if (NavShortcuts.isTyping(event.target, event)) return;
     if (this.leaderArmed) {
       this.disarmLeader();

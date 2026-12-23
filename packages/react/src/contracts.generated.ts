@@ -45,6 +45,7 @@ export * from '@react/interfaces/collection-metadata.interface';
 export * from '@react/interfaces/debounced-search-callbacks.interface';
 export * from '@react/interfaces/global-stub-setup-args.interface';
 export * from '@react/interfaces/list-shortcodes-options.interface';
+export * from '@react/interfaces/menu-counterpart.interface';
 export * from '@react/interfaces/menu-item.interface';
 export * from '@react/interfaces/override-props.interface';
 export * from '@react/interfaces/page-style-context-value.interface';
