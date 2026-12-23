@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.878] - 2026-12-23
+
+### Added
+
+- **console**: the site you work in stands at the top of the menu; its list has search and the sites opened last
+- **console**: the platform's pages open under their own row, over the site, and the site's menu stays in place
+- **console**: signing in opens a site, by the address or the last one used, never the platform
+
+### Fixed
+
+- **console**: a console bound to one site no longer offers an update it cannot open
+- **console**: the big search opens from a collapsed menu, and Escape closes an open list
+- **console**: plugin settings, site exports and backups are saved with the scope of the page they are asked from
+
 ## [0.2.877] - 2026-12-23
 
 ### Fixed
