@@ -19,7 +19,7 @@ export class CollectionEditSubmitError {
       if (Array.isArray(err.data.errors)) {
         const items = err.data.errors as any[];
         const said = items.map((e) => CollectionEditSubmitError.text(e, collection));
-        message = said.join(', ');
+        message = said.join(' ');
         const perField: Record<string, string[]> = {};
         items.forEach((e, index) => {
           if (e && typeof e === 'object' && e.field) {
@@ -32,7 +32,7 @@ export class CollectionEditSubmitError {
       }
       if (typeof err.data.errors === 'object') {
         const fieldErrors = err.data.errors as Record<string, string[]>;
-        return { message: Object.values(fieldErrors).flat().join(', '), perField: fieldErrors };
+        return { message: Object.values(fieldErrors).flat().join(' '), perField: fieldErrors };
       }
     }
     if (err?.data?.code === CollectionEditSubmitError.NOT_SAVED) message = AdminI18n.t('collection.edit.recordNotSaved');

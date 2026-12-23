@@ -3741,8 +3741,8 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 /* Beside the menu, not over it: where the menu stands at the side, the bar is centred in what is left
    of the window. At eight actions it reached under the menu and covered the account row. */
 @media (min-width: 1024px) {
-  body:has(aside.fc-nav.w-60) .fc-command-bar { inset-inline-start: calc(15rem + 16px); }
-  body:has(aside.fc-nav.w-14) .fc-command-bar { inset-inline-start: calc(3.5rem + 16px); }
+  body:has(aside.fc-nav.w-60) .fc-command-bar:not(.fc-edit-footer--panel) { inset-inline-start: calc(15rem + 16px); }
+  body:has(aside.fc-nav.w-14) .fc-command-bar:not(.fc-edit-footer--panel) { inset-inline-start: calc(3.5rem + 16px); }
 }
 
 /* ---------- A whole page that has nothing to show: not found, did not load ---------- */

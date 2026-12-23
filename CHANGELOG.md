@@ -18,6 +18,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 - **console**: inviting a teammate from the dashboard opens the new account form; the People page has the same button
 - **console**: an integration's provider choice starts at the one in use, and an unset type no longer reads as in use
 - **console**: an old failed update is not shown on an installation that has already passed that version
+- **roles**: the platform's roles count every account that holds them, the first administrator included
+- **console**: an empty required date is outlined like every other field, and the save bar of a record opened over a page stands inside it
 - **console**: the search in Emails has its own line on a phone, two buttons no longer cover a card's title there, and the bar over selected records shows every action
 
 ## [0.2.882] - 2026-12-23
