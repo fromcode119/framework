@@ -1,5 +1,6 @@
 import { IntegrationTenantAccess, PluginTenantAccess, RequestContextUtils, RequestSurfaceOriginUtils, SiteLocaleAccess, TenantThemeAccess } from '@fromcode119/core';
 import { TenantRecord } from '@fromcode119/core';
+import { ResponseEnd } from '@api/server/response-end';
 
 /**
  * The one way a request becomes tenant-bound, shared by every resolver (host, admin session, api key).
@@ -64,11 +65,11 @@ export class TenantRequestBinder {
     // to it rather than to a host of the site — see IRequestStore.adminOrigin.
     const adminOrigin = surface === TenantRequestBinder.ADMIN_SURFACE ? RequestSurfaceOriginUtils.readBrowserOrigin(req) || undefined : undefined;
     RequestContextUtils.storage.run({ locale: requestLocale, tenantId: tenant.id, siteLocale, adminOrigin }, () => {
-      this.db.withTenant(tenant.id, () => new Promise<void>((resolve) => {
-        res.on('finish', resolve);
-        res.on('close', resolve);
+      this.db.withTenant(tenant.id, () => {
+        const ended = ResponseEnd.wait(res);
         next();
-      })).catch((error: unknown) => {
+        return ended;
+      }).catch((error: unknown) => {
         this.logger.error(`Tenant-scoped ${surface} request failed for tenant "${tenant.id}"`, error);
       });
     });
