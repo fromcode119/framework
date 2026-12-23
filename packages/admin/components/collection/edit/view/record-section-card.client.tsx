@@ -90,7 +90,7 @@ export class RecordSectionCard extends RecordSectionCardEditing {
     return fields.length > 0 && !RecordSectionFields.shownFields(fields, this.formData).length
       && !fields.some(RecordSectionFields.ownsItsControl) && !fields.some(RecordSectionFields.readsByComponent)
       && !RecordSectionFields.displayFields(fields, this.formData).length
-      && !fields.some((field: any) => RecordSectionFields.readsAsData(field) && !RecordSectionFields.isEmpty(field, this.formData?.[field.name]));
+      && !fields.some((field: any) => RecordSectionFields.readsAsData(field, this.formData?.[field.name]) && !RecordSectionFields.isEmpty(field, this.formData?.[field.name]));
   }
 
   private renderRows(tableField?: string): ReactNode {
@@ -105,7 +105,7 @@ export class RecordSectionCard extends RecordSectionCardEditing {
     const display = RecordSectionFields.displayFields(sectionFields, this.formData);
     // Data the record holds — variants, choices, prices per currency — read as the table the console
     // draws for any recorded value. The section's sheet is where it changes.
-    const data = sectionFields.filter((field: any) => RecordSectionFields.readsAsData(field)
+    const data = sectionFields.filter((field: any) => RecordSectionFields.readsAsData(field, this.formData?.[field.name])
       && !RecordSectionFields.isEmpty(field, this.formData?.[field.name]));
     const card = AdminClass.of('record-card');
     // A section only parts fill (an order's invoices) says nothing of fields: the part speaks for itself.

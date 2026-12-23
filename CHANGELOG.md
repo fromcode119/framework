@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.882] - 2026-12-23
+
+### Fixed
+
+- **console**: a single value kept in a data field (a currency code) reads as a plain row of the record
+- **console**: the plugins page opens at once; it no longer runs the platform's start-up scan each time
+
 ## [0.2.881] - 2026-12-23
 
 ### Fixed

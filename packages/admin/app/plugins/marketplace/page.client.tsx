@@ -80,14 +80,11 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
     this.prevRefreshVersion = this.runtime.plugins?.refreshVersion;
     if (!background) this.loading = true;
     try {
-      const listUrl = refresh
-        ? `${AdminConstants.ENDPOINTS.PLUGINS.LIST}?refresh=true`
-        : AdminConstants.ENDPOINTS.PLUGINS.LIST;
       // A refresh must SEE the post-update state — the short-lived GET response cache would happily
       // repaint the pre-update versions and make a finished update look like it did nothing.
       const [marketData, instData] = await Promise.all([
         AdminApi.get(AdminConstants.ENDPOINTS.PLUGINS.MARKETPLACE, refresh ? { noDedupe: true } : undefined),
-        AdminApi.get(listUrl, refresh ? { noDedupe: true } : undefined)
+        AdminApi.get(AdminConstants.ENDPOINTS.PLUGINS.LIST, refresh ? { noDedupe: true } : undefined)
       ]);
       const rawPlugins = marketData.plugins || [];
 

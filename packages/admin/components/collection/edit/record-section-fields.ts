@@ -1,4 +1,5 @@
 import { SelectChoices } from '@/components/collection/select-choices';
+import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
 
 /**
  * How a section of a saved record splits between what its card SHOWS and what its edit sheet EDITS.
@@ -51,14 +52,24 @@ export class RecordSectionFields {
    * any recorded value — and edited in the section's sheet with its real control. A plugin that means
    * its control to be used in place says so with `admin.inPlace`, and a plugin that has a better way to
    * read its value says so with `admin.readComponent`; both still win.
+   *
+   * `value` is what the record holds, where the caller has one: a data field can hold ONE plain value (a
+   * currency code), and that is a row like any other, not a table of one unnamed cell.
    */
-  static readsAsData(field: any): boolean {
+  static readsAsData(field: any, value?: unknown): boolean {
+    if (RecordSectionFields.isPlain(value)) return false;
     if (!field?.admin?.component || field?.admin?.readComponent || field?.admin?.readAsValue || field?.admin?.readBy) return false;
     if (field.admin.inPlace === true) return false;
     // A locked one is still data: unless its component is how it reads, the card reads it as data too.
     // Leaving it out made it a plain row, and a plain row prints an object as "[Object]".
     if (RecordSectionFields.displaysOnly(field) && RecordSectionFields.readsThroughItsComponent(field)) return false;
     return RecordSectionFields.DATA_TYPES.has(String(field?.type || ''));
+  }
+
+  /** One word or number, as opposed to a list or a set of keyed values (or the JSON text of either). */
+  private static isPlain(value: unknown): boolean {
+    const parsed = StructuredReadOnlyFieldService.parse(value);
+    return parsed !== null && parsed !== undefined && typeof parsed !== 'object';
   }
 
   /**
@@ -160,7 +171,7 @@ export class RecordSectionFields {
    * A field another field's read component reads (`admin.readBy`) is shown there, not as a row.
    */
   static shownFields(fields: any[], record: Record<string, any>): any[] {
-    return RecordSectionFields.namedFields(fields).filter((field) => {
+    return RecordSectionFields.namedFields(fields, record).filter((field) => {
       const value = record?.[field.name];
       return !RecordSectionFields.isEmpty(field, value) || RecordSectionFields.isMissing(field, value);
     });
@@ -174,10 +185,10 @@ export class RecordSectionFields {
    * thing the card would not say. Named with a dash each, the empty section states its own shape, exactly
    * as the filled one does, and the page stops having a second kind of card.
    */
-  static namedFields(fields: any[]): any[] {
+  static namedFields(fields: any[], record?: Record<string, any>): any[] {
     return RecordSectionFields.sheetFields(fields).filter((field) => {
       if (RecordSectionFields.readsByComponent(field) || field?.admin?.readBy) return false;
-      if (RecordSectionFields.readsAsData(field)) return false;
+      if (RecordSectionFields.readsAsData(field, record?.[field.name])) return false;
       // Drawn by its own component above, so not a row as well.
       if (RecordSectionFields.displaysOnly(field) && RecordSectionFields.readsThroughItsComponent(field)) return false;
       return true;
