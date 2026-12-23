@@ -1,4 +1,4 @@
-import { LocalizationUtils, RequestContextUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
+import { LocalizationUtils, RequestContextUtils, RequestSurfaceUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { AdminConsoleLocale } from '@api/services/system/admin-console-locale';
 
@@ -48,9 +48,14 @@ export class ConsoleLocaleMiddleware {
     };
   }
 
-  /** An installation without separate sites binds no surface; there the admin part of the API is the console's. */
+  /**
+   * An installation without separate sites binds no surface. There a request is the console's when it goes
+   * to the admin part of the API or says it comes from the console, which is how an extension's own
+   * endpoints are recognised.
+   */
   private static isConsole(req: any): boolean {
     if (req.tenantSurface) return req.tenantSurface === ConsoleLocaleMiddleware.ADMIN_SURFACE;
+    if (RequestSurfaceUtils.isAdminRequestContext(req)) return true;
     return String(req.originalUrl || req.path || '').split('?')[0].split('/').includes(ConsoleLocaleMiddleware.ADMIN_SURFACE);
   }
 

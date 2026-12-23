@@ -61,6 +61,23 @@ describe('CollectionIdentityService plugin-scoped slug resolution', () => {
     expect(service.resolveRegisteredSlug('product-tags', withHyphenatedName)).toBe('product-tags');
   });
 
+  /** Another extension's `staff` stood first in the registry and answered for `visit-staff`. */
+  it("prefers the collection of that full name to another extension's shorter one", () => {
+    const people = [
+      { slug: 'fcp_shop_staff', unprefixedSlug: 'shop-staff', shortSlug: 'staff', pluginSlug: 'shop' },
+      { slug: 'fcp_visits_visit_staff', unprefixedSlug: 'visit-staff', shortSlug: 'staff', pluginSlug: 'visits' },
+    ];
+    expect(service.resolveRegisteredSlug('visit-staff', people)).toBe('fcp_visits_visit_staff');
+  });
+
+  it("prefers a collection's full name to another extension's short name", () => {
+    const plans = [
+      { slug: 'fcp_alerts_alert_plans', unprefixedSlug: 'alert-plans', shortSlug: 'plans', pluginSlug: 'alerts' },
+      { slug: 'fcp_club_plans', unprefixedSlug: 'plans', shortSlug: 'plans', pluginSlug: 'club' },
+    ];
+    expect(service.resolveRegisteredSlug('plans', plans)).toBe('fcp_club_plans');
+  });
+
   it('returns the reference unchanged when nothing matches', () => {
     expect(service.resolveRegisteredSlug('catalog-widgets', collections)).toBe('catalog-widgets');
   });

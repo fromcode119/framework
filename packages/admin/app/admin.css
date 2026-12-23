@@ -2116,7 +2116,8 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-list-shell > * + *:not(:empty) { border-top: 1px solid var(--fc-border); }
 /* The head draws no line of its own here: the band under it brings the hairline. With both, every
    list had a 2px line under its name. */
-.fc-list-shell > .fc-record-card__head { flex-wrap: wrap; border-bottom: 0; }
+/* The table under it asks for the whole height, and the head gave its second line up to it. */
+.fc-list-shell > .fc-record-card__head { flex: none; flex-wrap: wrap; border-bottom: 0; }
 /* The table inside the shell has no frame of its own: the shell IS the frame. Its own border and
    corners stay for the tables that still stand alone (a plugin's panel, a record's section). */
 .fc-list-shell .fc-list-frame { border: 0; border-radius: 0; background: transparent; }

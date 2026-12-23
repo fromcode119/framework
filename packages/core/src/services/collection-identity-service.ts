@@ -138,40 +138,36 @@ export class CollectionIdentityService extends BaseService {
     collections: Array<{ slug?: string; shortSlug?: string; pluginSlug?: string; unprefixedSlug?: string }>,
     pluginFilter: string,
   ): string {
-    const candidates = new Set(
+    // Strongest claim first. A collection's own full name beats another's short name, and the reference as
+    // written beats any shortening of it: `visit-staff` shortens to `staff`, which is also what another
+    // extension calls its collection. Weighed together, the winner was whichever stood earlier in the
+    // registry, and a field offered the other extension's people.
+    const written = new Set([this.normalizeKey(rawValue)]);
+    const shortened = new Set(
       this.buildReferenceCandidates(rawValue, pluginFilter).map((candidate) => this.normalizeKey(candidate)),
     );
-
-    for (const collection of collections || []) {
-      const collectionPluginSlug = this.normalizeIdentifierSegment(collection?.pluginSlug || 'system');
-      if (pluginFilter && collectionPluginSlug !== pluginFilter) {
-        continue;
-      }
-
-      const semanticReference = collectionPluginSlug && collection?.shortSlug
-        ? `@${collectionPluginSlug}/${String(collection.shortSlug).trim().replace(/_/g, '-')}`
-        : '';
-      const combinedReference = collectionPluginSlug && collection?.shortSlug
-        ? `${collectionPluginSlug}-${String(collection.shortSlug).trim().replace(/_/g, '-')}`
-        : '';
-
-      const probes = [
-        collection?.slug,
-        collection?.shortSlug,
-        collection?.unprefixedSlug,
-        semanticReference,
-        combinedReference,
-      ]
-        .map((candidate) => this.normalizeKey(candidate))
-        .filter(Boolean);
-
-      if (probes.some((probe) => candidates.has(probe))) {
-        return String(collection?.slug || rawValue);
-      }
+    const owned = (collections || []).filter((collection) =>
+      !pluginFilter || this.normalizeIdentifierSegment(collection?.pluginSlug || 'system') === pluginFilter);
+    const match = owned.find((collection) => this.fullNames(collection).some((name) => written.has(name)))
+      || owned.find((collection) => this.allNames(collection).some((name) => written.has(name)))
+      || owned.find((collection) => this.allNames(collection).some((name) => shortened.has(name)));
+    if (match) {
+      return String(match.slug || rawValue);
     }
 
     // Empty, not `rawValue`: the caller distinguishes "no collection matched" from "matched itself".
     return '';
+  }
+
+  private fullNames(collection: { slug?: string; unprefixedSlug?: string }): string[] {
+    return [collection?.slug, collection?.unprefixedSlug].map((name) => this.normalizeKey(name)).filter(Boolean);
+  }
+
+  private allNames(collection: { slug?: string; shortSlug?: string; pluginSlug?: string; unprefixedSlug?: string }): string[] {
+    const pluginSlug = this.normalizeIdentifierSegment(collection?.pluginSlug || 'system');
+    const shortSlug = String(collection?.shortSlug || '').trim().replace(/_/g, '-');
+    const qualified = pluginSlug && shortSlug ? [`@${pluginSlug}/${shortSlug}`, `${pluginSlug}-${shortSlug}`] : [];
+    return [...this.fullNames(collection), ...[shortSlug, ...qualified].map((name) => this.normalizeKey(name)).filter(Boolean)];
   }
 
   private normalizeIdentifierSegment(value: string): string {
