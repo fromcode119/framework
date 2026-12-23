@@ -12,6 +12,8 @@ import { Logger } from '@core/logging';
  * The new process's registrations are applied after the switch; once every one of them has settled,
  * a collection of this plugin that none of them registered is dropped. If any registration failed,
  * nothing is dropped: an incomplete picture must never remove a collection that is still in use.
+ * The same when it registered none at all: an update retires a collection, not every one of them, and a
+ * plugin without its collections shows raw stored values on every page.
  */
 export class PluginHostCollectionPrune {
   private static readonly REGISTERED_EVENT = 'collection:registered';
@@ -40,6 +42,11 @@ export class PluginHostCollectionPrune {
       void Promise.allSettled(applied.map((result) => Promise.resolve(result))).then((results) => {
         manager.hooks.off(PluginHostCollectionPrune.REGISTERED_EVENT, listener);
         if (results.some((result) => result.status === 'rejected')) return;
+        const owned = [...manager.registeredCollections.values()].filter((entry) => entry.pluginSlug === slug).length;
+        if (owned && !registered.size) {
+          logger.error(`the new process of "${slug}" registered none of its ${owned} collection(s); keeping them all`);
+          return;
+        }
         for (const [key, entry] of [...manager.registeredCollections]) {
           if (entry.pluginSlug !== slug || registered.has(entry.collection)) continue;
           manager.registeredCollections.delete(key);

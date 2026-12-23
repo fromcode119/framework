@@ -60,7 +60,7 @@ export class PluginSiteDataContext {
         ? overrides[prop]
         : (target as Record<string, unknown>)[prop as string]),
     }) as unknown as PluginContext;
-    PluginSiteDataContext.passes.add(wrapped);
+    PluginSiteDataContext.passes.set(wrapped, context);
     return wrapped;
   }
 
@@ -73,7 +73,12 @@ export class PluginSiteDataContext {
     return Boolean(context) && PluginSiteDataContext.passes.has(context as PluginContext);
   }
 
-  private static readonly passes = new WeakSet<PluginContext>();
+  /** The plugin's own context: `context` itself, or the one a per-site pass was made from. */
+  static own(context: PluginContext): PluginContext {
+    return PluginSiteDataContext.passes.get(context) ?? context;
+  }
+
+  private static readonly passes = new WeakMap<PluginContext, PluginContext>();
 
   /**
    * One surface with its registration methods replaced.

@@ -1,6 +1,7 @@
 import { ApiWorkers } from '@core/cluster/api-workers';
 import { SpawnerClient } from '@core/process/spawner-client';
 import { PluginHostGenerations } from '@core/plugin/host/generations/plugin-host-generations';
+import { PluginSiteDataContext } from '@core/plugin/tenant/plugin-site-data-context';
 import { PluginGuestGeneration } from '@core/plugin/host/generations/plugin-guest-generation';
 
 /**
@@ -77,6 +78,7 @@ export abstract class PluginHostSharedProcesses extends PluginHostGenerations {
     const next = await this.waitForReplacement(stuck?.guest.pid ?? previous?.guest.pid ?? null);
     if (!next) return;
     // The same switch a relaunch makes, with what the shared process registered in place of a fresh `onInit`.
+    if (this.context) this.context = PluginSiteDataContext.own(this.context);
     if (this.context) {
       this.registrations.resetForRestart(this.context);
       this.manager.middlewares.unregisterByPlugin(this.slug);
