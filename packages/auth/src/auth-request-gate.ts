@@ -1,7 +1,9 @@
+import { SessionCheckUnavailableError } from '@auth/session-check-unavailable-error';
 import { CookieConstants, Logger, RequestSurfaceUtils, RouteConstants } from '@fromcode119/core';
 import { IUser } from '@auth/interfaces/user.interface';
 import { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
 import { UserPermissionChecker } from '@auth/permission-checker';
+import { ExpiredSessionCookie } from '@auth/expired-session-cookie';
 import { InspectorAccess } from '@auth/inspector-access';
 import { StorefrontVisitorUser } from '@auth/storefront-visitor-user';
 import { PluginPageSession } from '@auth/plugin-page-session';
@@ -96,6 +98,7 @@ export class AuthRequestGate {
       });
 
       let hasExpiredToken = false;
+      let isUnchecked = false;
       for (const t of tokenCandidates) {
         try {
           // Tenant resolution runs before authentication and publishes the tenant selected by the
@@ -114,6 +117,7 @@ export class AuthRequestGate {
             break;
           }
         } catch (err: any) {
+          if (err instanceof SessionCheckUnavailableError) isUnchecked = true;
           const msg = err instanceof Error ? err.message : String(err);
           if (msg.includes('expired')) {
             hasExpiredToken = true;
@@ -121,6 +125,10 @@ export class AuthRequestGate {
           this.logger.debug(`Token candidate failed: ${msg}`);
         }
       }
+
+      // Nobody can say whether this person is signed in: neither a visitor nor a signed-out one, so the
+      // request is asked to come back rather than answered as either.
+      if (isUnchecked && !req.user) return res.status(503).json({ error: 'session_check_unavailable' });
 
       // A read-only inspector reads as an administrator and writes nothing — decided here, once, for
       // every route (see InspectorAccess).
@@ -135,40 +143,7 @@ export class AuthRequestGate {
         if (hasExpiredToken && res.clearCookie) {
           this.logger.info(`Expired token detected for ${req.url}. Clearing this surface's session cookie.`);
 
-          const isProd = process.env.NODE_ENV === 'production';
-          const isHttps = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' || req.get('x-forwarded-port') === '443';
-
-          const baseOptions: any = {
-            path: '/',
-            httpOnly: true,
-            secure: isProd && isHttps,
-            sameSite: 'lax'
-          };
-
-          // ONLY this surface's session cookie. Admin (`fc_token`) and storefront (`userToken`) are
-          // deliberately separate sessions so one person can be an admin in one tab and a customer in
-          // another; clearing both meant a storefront token aging out silently killed the admin session,
-          // which the operator experiences as "I clicked something and it logged me out".
-          //
-          // `fc_csrf` is deliberately NOT cleared: it is a single shared, identity-free token that the
-          // CSRF middleware regenerates on the next status/health GET, so clearing it here only breaks
-          // the OTHER surface's in-flight writes.
-          let domain = process.env.COOKIE_DOMAIN;
-          if (!domain && req.hostname && req.hostname.includes('.') && !req.hostname.match(/^\d+\.\d+\.\d+\.\d+$/) && req.hostname !== 'localhost') {
-            const parts = req.hostname.split('.');
-            if (parts.length >= 2) {
-              domain = '.' + parts.slice(-2).join('.');
-            }
-          }
-
-          for (const cookieName of sessionCookieNames) {
-            // The storefront token is readable by its client, the admin token is httpOnly.
-            const httpOnly = cookieName !== CookieConstants.CLIENT_AUTH_TOKEN;
-            res.clearCookie(cookieName, { ...baseOptions, httpOnly });
-            if (domain) {
-              res.clearCookie(cookieName, { ...baseOptions, domain, httpOnly });
-            }
-          }
+          ExpiredSessionCookie.clear(req, res, sessionCookieNames);
         }
       }
 

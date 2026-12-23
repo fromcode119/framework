@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.880] - 2026-12-23
+
+### Fixed
+
+- **auth**: nobody is signed out when the database does not answer for a moment; the request is asked to come back
+- **console**: the whole tile opens it, not only its picture
+- **console**: a record is no longer listed among its own linked records, and addresses name the country
+- **console**: period buttons stay on one line, long titles wrap, and tables fit narrower screens
+- **notices**: the platform's own notices are written in the console's language
+
 ## [0.2.879] - 2026-12-23
 
 ### Fixed

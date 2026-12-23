@@ -1,0 +1,7 @@
+<p style="margin:0 0 16px">Тези плъгини не са активни след последното стартиране:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 20px">
+{{#each plugins}}
+  <tr><td style="padding:10px 16px 10px 0;border-bottom:1px solid #eef0f3;color:#6b7280;font-size:13px;width:38%;vertical-align:top"><strong style="color:#111827">{{#if slug}}{{slug}}{{else}}неизвестен плъгин{{/if}}</strong></td><td style="padding:10px 0;border-bottom:1px solid #eef0f3;color:#111827;font-size:14px;vertical-align:top">{{#if held}}<strong style="color:#b54708">Задържан</strong> &mdash; {{#if coreTooOld}}иска по-нова версия на платформата и остава изключен, докато тя се обнови.{{else}}иска нещо, което още никой не е одобрил, и остава изключен, докато администратор го одобри в „Плъгини“.{{/if}}{{else}}<strong style="color:#b42318">Грешка</strong> &mdash; {{#if error}}{{error}}{{else}}не можа да се зареди{{/if}}{{/if}}</td></tr>
+{{/each}}
+</table>
+<p style="margin:0 0 16px">Отворете <strong>Конзола &rarr; Плъгини</strong>, за да ги прегледате и одобрите.</p>

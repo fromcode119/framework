@@ -1,3 +1,4 @@
+import { CountryCatalog } from '@/components/collection/fields/country-catalog';
 import { StructuredNodeKind } from '@/components/collection/fields/enums/structured-node-kind.enum';
 import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
@@ -15,6 +16,8 @@ export class StructuredReadOnlySummaryService {
    * label / value rows still fits one screen.
    */
   private static readonly SUMMARY_LEAF_THRESHOLD = 12;
+
+  private static readonly COUNTRY_KEYS: readonly string[] = ['country', 'countryCode'];
 
   /** Whether this value is too big for a card and is told as a summary row opening a drawer. */
   static needsSummary(node: IStructuredNode): boolean {
@@ -55,4 +58,13 @@ export class StructuredReadOnlySummaryService {
     return value;
   }
 
+  /** Where a country is kept by its code, it is read by its name, as the country field shows it. */
+  static nameCountries(value: unknown): unknown {
+    if (Array.isArray(value)) return value.map((entry) => StructuredReadOnlySummaryService.nameCountries(entry));
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([key, entry]) => {
+      const isCountry = typeof entry === 'string' && StructuredReadOnlySummaryService.COUNTRY_KEYS.includes(key);
+      return [key, isCountry ? CountryCatalog.nameFor(entry) ?? entry : StructuredReadOnlySummaryService.nameCountries(entry)];
+    }));
+  }
 }

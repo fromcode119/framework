@@ -1,6 +1,6 @@
 {{#if isResolved}}Resolved at {{resolvedAt}} (it started at {{openedAt}}).
 
-{{/if}}{{#if isPluginUnhealthy}}The plugin "{{subject}}" is not running ({{reason}}).
+{{/if}}{{#if isPluginUnhealthy}}The plugin "{{subject}}" is not running ({{#if isHeldForApproval}}it waits for approval{{else}}{{#if isCoreTooOld}}it needs a newer platform{{else}}{{#if isInError}}it has an error{{else}}{{reason}}{{/if}}{{/if}}{{/if}}).
 {{#unless isResolved}}A plugin that is held waits for an admin to re-approve it in Admin -> Plugins; a plugin in error shows why there.
 {{/unless}}{{/if}}{{#if isSiteDown}}The site "{{subject}}" ({{url}}) {{#if status}}answered with a server error ({{status}}){{else}}did not answer{{#if error}} ({{error}}){{/if}}{{/if}}{{#if attempts}}, {{attempts}} attempts in a row{{/if}}.
 {{/if}}{{#if isDiskFull}}The server disk is {{percent}}% full ({{usedGib}} of {{totalGib}} GiB). The alert threshold is {{threshold}}%.

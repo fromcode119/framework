@@ -3,6 +3,7 @@ import { CertificateSource } from '@core/enums/certificate-source.enum';
 import { CertificateStoreService } from '@core/certificates/certificate-store-service';
 import { Logger } from '@core/logging';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';
+import { PlatformAlertLanguage } from '@core/email/platform-alert-language';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
 
@@ -63,7 +64,7 @@ export class CertificateExpiryWarningTask {
       isSingleDay: Math.max(daysRemaining, 0) === 1,
       isExpired: daysRemaining < 0,
       isUploaded: record.source === CertificateSource.UPLOADED,
-    });
+    }, await PlatformAlertLanguage.resolve());
 
     try {
       await NotificationsContextProxy.createNotificationsProxy(this.manager, 'system').notifyAdmins(message, { category: FrameworkAdminAlerts.CERTIFICATE_EXPIRY, template: CertificateExpiryWarningTask.TEMPLATE_BASE });

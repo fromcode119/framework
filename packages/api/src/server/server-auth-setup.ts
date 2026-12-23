@@ -2,7 +2,7 @@
 
 import { Logger } from '@fromcode119/core';
 import { SystemConstants, ApiAccessGate, CircleSessionService } from '@fromcode119/core';
-import { AuthManager, UserPermissionChecker } from '@fromcode119/auth';
+import { AuthManager, SessionCheckUnavailableError, UserPermissionChecker } from '@fromcode119/auth';
 import { Schema } from '@fromcode119/database';
 import { TenantRegistryService, TenantResolverService } from '@fromcode119/core';
 import { ApiKeyTenantResolver } from '@api/services/request/api-key-tenant-resolver';
@@ -66,7 +66,7 @@ export class ServerAuthSetup {
         return isValid;
       } catch (e) {
         this.logger.error(`Session validation error for JTI ${jti}: ${e}`);
-        return false;
+        throw new SessionCheckUnavailableError();
       }
     });
 

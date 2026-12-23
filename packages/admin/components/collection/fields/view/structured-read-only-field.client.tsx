@@ -34,7 +34,9 @@ export class StructuredReadOnlyField extends Reactor {
   @state private filterText = '';
 
   private get parsedValue(): unknown {
-    return StructuredReadOnlySummaryService.relabelValues(StructuredReadOnlyFieldService.parse(this.value), this.valueLabels);
+    return StructuredReadOnlySummaryService.nameCountries(
+      StructuredReadOnlySummaryService.relabelValues(StructuredReadOnlyFieldService.parse(this.value), this.valueLabels),
+    );
   }
 
   /** What the plugin's dictionary calls the words the record stores (`fields.<field>.valueLabels`), put on the field by the console's localizer. */

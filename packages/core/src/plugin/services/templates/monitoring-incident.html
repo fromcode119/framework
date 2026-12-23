@@ -1,7 +1,7 @@
 <div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">
   {{#if isResolved}}<p style="margin:0 0 12px"><strong style="color:#067647">Resolved</strong> at {{resolvedAt}} (it started at {{openedAt}}).</p>{{/if}}
   {{#if isPluginUnhealthy}}
-    <p style="margin:0 0 12px"><strong>The plugin "{{subject}}" is not running</strong> ({{reason}}).</p>
+    <p style="margin:0 0 12px"><strong>The plugin "{{subject}}" is not running</strong> ({{#if isHeldForApproval}}it waits for approval{{else}}{{#if isCoreTooOld}}it needs a newer platform{{else}}{{#if isInError}}it has an error{{else}}{{reason}}{{/if}}{{/if}}{{/if}}).</p>
     {{#unless isResolved}}<p style="margin:0 0 12px">A plugin that is held waits for an admin to re-approve it in Admin &rarr; Plugins; a plugin in error shows why there.</p>{{/unless}}
   {{/if}}
   {{#if isSiteDown}}

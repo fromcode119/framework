@@ -18,3 +18,13 @@ describe('StructuredReadOnlySummaryService.relabelValues', () => {
     expect(StructuredReadOnlySummaryService.relabelValues(value, {})).toBe(value);
   });
 });
+
+describe('StructuredReadOnlySummaryService.nameCountries', () => {
+  it('reads a country by its name, and leaves a code kept under another key alone', () => {
+    const out = StructuredReadOnlySummaryService.nameCountries({ country: 'BG', carrier: 'BG', from: { countryCode: 'DE' }, to: { country: 'Nowhere' } }) as any;
+    expect(out.country).not.toBe('BG');
+    expect(out.from.countryCode).not.toBe('DE');
+    expect(out.carrier).toBe('BG');
+    expect(out.to.country).toBe('Nowhere');
+  });
+});

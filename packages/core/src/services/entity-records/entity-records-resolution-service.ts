@@ -71,7 +71,7 @@ export class EntityRecordsResolutionService {
       usedProviders.push(provider.canonicalKey);
       for (const raw of result) {
         const item = this.normalizeItem(raw, provider.label, provider.part);
-        if (item && (!part || item.part === part)) items.push(item);
+        if (item && (!part || item.part === part) && !EntityRecordsResolutionService.isSubject(item, safeRef.subject)) items.push(item);
       }
     }
 
@@ -87,6 +87,17 @@ export class EntityRecordsResolutionService {
       parts: [...new Set(providers.map((provider) => String(provider.part || '')).filter(Boolean))],
       errors,
     };
+  }
+
+  /**
+   * Whether an item is the very record that asks. A refund knows its order, and the order's refunds include
+   * it: listed among its own linked records it is a link to the page already open.
+   */
+  private static isSubject(item: IEntityRecordItem, subject: IEntityRecordSubject | null | undefined): boolean {
+    if (!subject) return false;
+    const kind = (raw: string) => raw.replace(/_/g, '-');
+    const isSameKind = `:${kind(subject.kind)}`.endsWith(`:${kind(item.kind)}`);
+    return isSameKind && String(item.href ?? '').split('?')[0].split('/').pop() === subject.id;
   }
 
   /** A provider of `payment` may hold `payment.invoice`: an item may name a narrower part than its provider. */
