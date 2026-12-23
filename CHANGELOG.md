@@ -11,6 +11,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 ### Fixed
 
 - **console**: a field that points at another extension's record offers only existing ones, and never creates an empty one
+- **console**: a text field that points at a record stores the short name it asks for, so what reads it finds the record
 
 ## [0.2.876] - 2026-12-23
 
