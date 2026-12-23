@@ -12,8 +12,8 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /**
  * One thing shown by its picture: a file, a folder, anything chosen by eye rather than by name.
  *
- * The picture is the way in — pressing it opens the thing. Under it stand the name, one quiet line of
- * facts and the "more" menu; everything that can be done with the thing is in that menu, so nothing
+ * The whole tile is the way in: pressing the picture, the name or the facts under it opens the thing. Only
+ * the tick and the "more" menu are controls of their own; everything that can be done with the thing is in that menu, so nothing
  * appears only under a pointer and nothing is out of reach on a phone. A tick is drawn when the tile
  * can be chosen along with others.
  */
@@ -34,7 +34,7 @@ export class Tile extends PureReactor {
   /** What can be done with the thing. */
   @prop declare menu?: IDropdownItem[];
   @prop declare onOpen: () => void;
-  /** What pressing the picture does, for a reader who cannot see it. */
+  /** What pressing the tile does, for a reader who cannot see it. */
   @prop declare openLabel: string;
   @prop declare onPictureError?: () => void;
 
@@ -42,8 +42,8 @@ export class Tile extends PureReactor {
     const tile = AdminClass.of('tile');
     return (
       <Card noPadding className={`${tile} ${AdminClass.SURFACE}${this.selected ? ` ${tile}--on` : ''}`}>
+        <button type="button" className={`${tile}__open`} onClick={this.onOpen} aria-label={this.openLabel} title={this.openLabel} />
         <div className={`${tile}__picture`}>
-          <button type="button" className={`${tile}__open`} onClick={this.onOpen} aria-label={this.openLabel} title={this.openLabel} />
           {this.onSelect ? <Checkbox checked={Boolean(this.selected)} onChange={this.onSelect} className={`${tile}__tick`} /> : null}
           {this.picture
             ? <img src={this.picture} alt="" onError={this.onPictureError} />
@@ -58,9 +58,11 @@ export class Tile extends PureReactor {
             {this.facts ? <div className={`${tile}__facts`}>{this.facts}</div> : null}
           </div>
           {this.menu?.length ? (
-            <Dropdown align={HorizontalAlign.RIGHT} items={this.menu} trigger={
-              <span className="fc-record-card__menu" aria-label={AdminI18n.t('common.more')}><FrameworkIcons.More size={15} /></span>
-            } />
+            <div className={`${tile}__menu`}>
+              <Dropdown align={HorizontalAlign.RIGHT} items={this.menu} trigger={
+                <span className="fc-record-card__menu" aria-label={AdminI18n.t('common.more')}><FrameworkIcons.More size={15} /></span>
+              } />
+            </div>
           ) : null}
         </div>
       </Card>

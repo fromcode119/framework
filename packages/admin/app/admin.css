@@ -1344,6 +1344,8 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
    amount or a state, are on the screen instead of past its edge. A long column name may take a second line. */
 @container (max-width: 72rem) {
   .fc-dt-th, .fc-dt-td { padding-inline: 12px; }
+  /* The first column still starts where the card's title does. */
+  .fc-dt-th:first-child, .fc-dt-td:first-child { padding-inline-start: var(--fc-card-pad-x); }
   .fc-dt-th { white-space: normal; }
 }
 .fc-dt-cell { font-size: var(--fc-value-text); font-weight: 400; color: var(--fc-text); }
@@ -1777,6 +1779,9 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 /* Three or more buttons do not fit beside a title in a narrow column: they wrapped inside the fixed band
    and touched both its edges. There the buttons take a line of their own under the title. */
 .fc-record-card__head:has(> .fc-record-card__aside > .fc-record-part__button:nth-of-type(3)) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
+/* The same for a choice of periods beside a long title: it goes under the title instead of over its end. */
+.fc-record-card__head:has(.fc-tabs--segmented) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
+.fc-record-card__head:has(.fc-tabs--segmented) > .fc-record-card__title { flex: 0 1 auto; min-width: max-content; }
 .fc-record-card__menu {
   position: relative;
   flex: none;
@@ -4263,18 +4268,20 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 
 /* ── A thing shown by its picture ─────────────────────────────────────────────────────────────── */
 .fc-tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--fc-record-gap); }
-.fc-tile { display: flex; flex-direction: column; overflow: hidden; }
+.fc-tile { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; }
 .fc-tile--on { box-shadow: 0 0 0 2px var(--fc-text); }
 .fc-tile__picture {
   position: relative; display: flex; align-items: center; justify-content: center;
   aspect-ratio: 1; overflow: hidden; background: var(--fc-surface-muted);
 }
 .fc-tile__picture img, .fc-tile__picture video { width: 100%; height: 100%; object-fit: cover; }
-.fc-tile__open { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
+/* Over the whole tile, name and facts included; the tick and the menu stand above it. */
+.fc-tile__open { position: absolute; inset: 0; z-index: 1; border-radius: inherit; cursor: pointer; }
+.fc-tile__menu { position: relative; z-index: 2; flex: none; }
 .fc-tile__open:focus-visible { outline: 2px solid var(--fc-text); outline-offset: -2px; }
 .fc-tile__icon { display: flex; color: var(--fc-text-faint); }
 /* The tick shows itself to a pointer and stays once chosen; where nothing hovers it is always there. */
-.fc-tile__tick { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 1; opacity: 0; transition: opacity var(--fc-dur-ui) var(--fc-ease); }
+.fc-tile__tick { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; opacity: 0; transition: opacity var(--fc-dur-ui) var(--fc-ease); }
 .fc-tile:hover .fc-tile__tick, .fc-tile__tick:focus-visible, .fc-tile--on .fc-tile__tick { opacity: 1; }
 @media (hover: none) { .fc-tile__tick { opacity: 1; } }
 .fc-tile__marks { position: absolute; bottom: 8px; inset-inline-start: 8px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; pointer-events: none; }

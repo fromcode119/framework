@@ -30,6 +30,15 @@ describe('EntityRecordsResolutionService — part', () => {
     expect(items[0].part).toBeUndefined();
   });
 
+  it('leaves the record that asks out of its own list, and keeps the others of its kind', async () => {
+    const items = await resolveWith('order', [
+      { id: 'order-7', group: 'G', kind: 'x:order', title: 'This one', href: '/x/orders/7' },
+      { id: 'order-8', group: 'G', kind: 'x:order', title: 'Another', href: '/x/orders/8' },
+      { id: 'refund-7', group: 'G', kind: 'x:refund', title: 'Another kind', href: '/x/refunds/7' },
+    ]);
+    expect(items.map((item) => item.id)).toEqual(['order-8', 'refund-7']);
+  });
+
   it('collects what each provider offers to start, namespaced and stamped with its part', async () => {
     const registry = new PluginEntityRecordsRegistryService();
     registry.register({
