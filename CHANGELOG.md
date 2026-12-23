@@ -10,6 +10,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Fixed
 
+- **console**: a single value kept in a data field (a currency code) reads as a plain row of the record
 - **console**: the plugins page opens at once; it no longer runs the platform's start-up scan each time
 
 ## [0.2.881] - 2026-12-23

@@ -14,7 +14,7 @@ import { RecordSectionFields } from '@/components/collection/edit/record-section
 export class RecordSectionCount {
   /** The number to put in the section's head, or `null` when there is nothing to count. */
   static of(fields: any[], record: Record<string, any>): number | null {
-    const data = (fields || []).filter((field: any) => RecordSectionFields.readsAsData(field));
+    const data = (fields || []).filter((field: any) => RecordSectionFields.readsAsData(field, record?.[field.name]));
     if (data.length !== 1) return null;
     const value = record?.[data[0].name];
     const size = Array.isArray(value) ? value.length
