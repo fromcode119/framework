@@ -17,11 +17,11 @@ import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.in
  *   what kept that version's ~3 GB on the disk long after every app had moved on. A later `docker
  *   compose up` runs it again, which a one-shot is written to survive.
  *
- * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It
- * follows the release like every other service — held on the version it was first started with, it
- * kept a whole old image on every deployment for as long as the deployment lived. Moving it is a gap
- * of seconds at the front door, once per update. A service that cannot be converged is reported and
- * keeps serving as it was; the update itself stands.
+ * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It holds
+ * the public ports, so replacing it refuses every visitor for seconds — a rolling update, whose promise
+ * is that nobody notices, therefore leaves a RUNNING edge as it is and reports it, so the operator sees
+ * which version still holds the ports. Its old image stays on the disk; a restart update, whose gap the operator chose, moves it to the release. A service
+ * that cannot be converged is reported and keeps serving as it was; the update itself stands.
  */
 export class ServiceConvergence {
   private static readonly SERVICE_LABEL = 'com.docker.compose.service';
@@ -40,6 +40,8 @@ export class ServiceConvergence {
     /** Services the update itself replaced, and the updater, which hands itself over. */
     private readonly managed: string[],
     private readonly onStep: (step: string) => void,
+    /** A rolling update: whatever holds the public ports is not touched. */
+    private readonly keepsEdge: boolean,
     private readonly pause: (ms: number) => Promise<void> = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   ) {
     this.replacement = new ContainerReplacement(engine);
@@ -54,7 +56,10 @@ export class ServiceConvergence {
     const problems: string[] = [];
     for (const service of services) {
       try {
-        await this.converge(service, containers);
+        const left = await this.converge(service, containers);
+        if (!left) continue;
+        this.onStep(`Leaving ${left}`);
+        problems.push(left);
       } catch (error) {
         const problem = `${service}: ${(error as Error).message}`;
         this.onStep(`Could not bring ${problem}`);
@@ -64,7 +69,8 @@ export class ServiceConvergence {
     return problems;
   }
 
-  private async converge(service: string, containers: IContainerSummary[]): Promise<void> {
+  /** What it left as it was on purpose, in words for the operator; nothing when the service matches now. */
+  private async converge(service: string, containers: IContainerSummary[]): Promise<string | void> {
     const definition = this.source.project.service(service);
     const oneShot = String(definition.restart ?? 'no') === 'no';
     const current = containers.filter((container) => ServiceConvergence.serviceOf(container) === service
@@ -77,6 +83,9 @@ export class ServiceConvergence {
     await this.ensureImage(String(body.Image));
     const drift = ContainerDrift.differences(body, running, await this.engine.imageDefaults(String(body.Image)));
     if (!drift.length) return;
+    if (service === ServiceConvergence.LAST && this.keepsEdge && current.State === 'running') {
+      return `the edge on ${current.Image}, because replacing it closes the public ports for seconds; to move it, set Settings → Infrastructure → Deployments to restart for one update`;
+    }
 
     this.onStep(`Recreating ${service} for its changed ${drift.join(', ')}`);
     const replaced = await this.replacement.replace(service, current.Id, this.source);
