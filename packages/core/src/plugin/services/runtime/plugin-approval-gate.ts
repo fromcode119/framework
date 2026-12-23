@@ -14,6 +14,7 @@ import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { IPluginRunObstacle } from '@core/plugin/services/runtime/interfaces/plugin-run-obstacle.interface';
+import { PluginRunRequirements } from '@core/plugin/services/runtime/plugin-run-requirements';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
 import { PluginTeardownService } from '@core/plugin/services/runtime/plugin-teardown-service';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
@@ -35,6 +36,8 @@ export class PluginApprovalGate {
     private readonly registry: PluginStateService,
     private readonly teardown: PluginTeardownService,
     private readonly logger: Logger,
+    /** What the installation itself must have; new files are checked for it here, like their approval. */
+    private readonly requirements?: PluginRunRequirements,
   ) {}
 
   /** What the consent dialog shows for an installed plugin; `registered` are the collections its code registered. */
@@ -82,7 +85,8 @@ export class PluginApprovalGate {
 
   /**
    * New files are in place (a hot update, a Sources build, an upload). When their manifest asks for more
-   * than was approved, the plugin is stopped and held, and its registration hooks wait for the approval.
+   * than was approved, or they need a key this installation has not got, the plugin is stopped and held,
+   * and its registration hooks wait until that is settled.
    * True when it was held.
    */
   async holdIfUnapproved(slug: string, manifest: IPluginManifest): Promise<boolean> {
@@ -90,11 +94,13 @@ export class PluginApprovalGate {
     if (!plugin) return false;
     const approved = await this.carryForward(slug, manifest, plugin.approvedCapabilities || []);
     plugin.approvedCapabilities = approved;
-    if (PluginConsentSet.covers(manifest, approved)) return false;
+    const missingKey = await this.requirements?.missingKey({ manifest }, plugin.path);
+    if (!missingKey && PluginConsentSet.covers(manifest, approved)) return false;
     const savedVersion = plugin.manifest.version;
     plugin.manifest = manifest;
     plugin.registrationDeferred ??= { isFreshInstall: false, savedVersion };
-    await this.hold(slug, approved.length ? PluginHeldReason.CAPABILITY_DRIFT : PluginHeldReason.AWAITING_APPROVAL);
+    if (missingKey) await this.hold(slug, missingKey.reason, missingKey);
+    else await this.hold(slug, approved.length ? PluginHeldReason.CAPABILITY_DRIFT : PluginHeldReason.AWAITING_APPROVAL);
     return true;
   }
 

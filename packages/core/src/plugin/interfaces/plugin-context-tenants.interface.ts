@@ -1,3 +1,6 @@
+import { IOwnCopyAnswer } from '@core/tenant/own-copy/interfaces/own-copy-answer.interface';
+import { IOwnCopyExtension } from '@core/tenant/own-copy/interfaces/own-copy-extension.interface';
+import { IOwnCopyOrder } from '@core/tenant/own-copy/interfaces/own-copy-order.interface';
 import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 
@@ -79,4 +82,22 @@ export interface IPluginContextTenants {
    * workspace may ask; the workspace and its buyer are read from the sale, never taken from the caller.
    */
   askSeller(topic: string, payload?: Record<string, unknown>): Promise<unknown>;
+
+  /** On a selling site: what a workspace it sold runs, to issue a key for. Refused for any other workspace. */
+  ownCopyExtensions(workspaceId: string): Promise<IOwnCopyExtension[]>;
+
+  /**
+   * On a selling site: starts building the package a workspace it sold is taken away with, to run on its
+   * buyer's own server. Returns at once; the workspace's `ownCopy()` says when it is ready.
+   */
+  handOverCopy(workspaceId: string, order: IOwnCopyOrder): Promise<IOwnCopyAnswer>;
+
+  /** In a workspace: how far its own copy is. */
+  ownCopy(): Promise<IOwnCopyAnswer>;
+
+  /**
+   * In a workspace: the api path its finished package is downloaded from, for an hour; null while there is
+   * none. The path is the whole credential, so the caller decides who in the workspace may have it.
+   */
+  ownCopyLink(): Promise<string | null>;
 }

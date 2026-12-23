@@ -55,7 +55,7 @@ export class LifecycleService {
     this.failureIsolation = new PluginFailureIsolationService(manager, registry, this.logger);
     this.activation = new PluginCollectionActivationService(manager, schemaManager, this.seeder, this.logger);
     this.teardown = new PluginTeardownService(this.manager, this.registry, this.activation, this.logger);
-    this.approval = new PluginApprovalGate(this.manager, this.registry, this.teardown, this.logger);
+    this.approval = new PluginApprovalGate(this.manager, this.registry, this.teardown, this.logger, this.requirements);
     this.registrationState = new PluginRegistrationState(this.manager, this.registry, this.logger, this.approval);
     this.bootHealth = new PluginBootHealthReporter(this.manager, this.logger);
     this.seedRunner = new PluginSeedRunner(this.manager, this.activation);

@@ -8,6 +8,7 @@ import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantMode } from '@core/tenant/tenant-mode';
+import { OwnCopyContextProxy } from '@core/plugin/context/own-copy';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 import { SoldWorkspaceRequest } from '@core/tenant/sold-workspace-request';
 import { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
@@ -128,6 +129,7 @@ export class TenantsContextProxy {
       /** Called in a SOLD workspace: a request to the site that sold it, answered by that site's plugins. */
       askSeller: async (topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
         new SoldWorkspaceRequest(manager.db, manager.hooks).ask(topic, payload),
+      ...OwnCopyContextProxy.create(manager),
     };
   }
 }

@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 import { ExtensionThemeBuilder } from '@api/services/themes/extension-theme-builder';
 import { AuthManager } from '@fromcode119/auth';
-import { AppearanceManager, BootstrapSecretsService, DatabaseConnectionFileService, SetupMode, HotReloadService, ProcessSignal, ProcessSignals, LocalizationUtils, Logger, PluginManager, PlatformSettingsService, ServerCoreServices, SettingChangeInvalidators, SiteBaseUrl, SiteClockAccess, SiteContentRevision, HookEventUtils, SiteLocaleAccess, SiteMarketplaceUrl, SystemConstants, SystemRedirectService, SystemUpdateService, ThemeManager, TenantMembershipService } from '@fromcode119/core';
+import { AppearanceManager, BootstrapSecretsService, DatabaseConnectionFileService, SetupMode, HotReloadService, ProcessSignal, ProcessSignals, LocalizationUtils, Logger, OwnCopyFirstStart, PluginManager, PlatformSettingsService, ServerCoreServices, SettingChangeInvalidators, SiteBaseUrl, SiteClockAccess, SiteContentRevision, HookEventUtils, SiteLocaleAccess, SiteMarketplaceUrl, SystemConstants, SystemRedirectService, SystemUpdateService, ThemeManager, TenantMembershipService } from '@fromcode119/core';
 import { FrameworkAccountPageContractService } from '@api/services/framework-account-page-contract-service';
 import { UnconfiguredApiServer } from '@api/server/unconfigured-api-server';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';
@@ -252,6 +252,7 @@ export class ApiBootstrapService {
 
     try {
       await manager.discoverPlugins();
+      await OwnCopyFirstStart.run(manager);
       try {
         await themeManager.ensureActiveThemeDependencies();
       } catch (error: any) {
@@ -265,7 +266,6 @@ export class ApiBootstrapService {
     await NightlyBackupTask.register(manager);
     // Framework owns the /account route tree (built-in AccountShell), independent of any plugin.
     FrameworkAccountPageContractService.register();
-
     // Framework owns URL redirects (Settings → Redirects), through the registry every resolver uses.
     SystemRedirectService.register((manager as any).db);
 

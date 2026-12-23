@@ -39,7 +39,7 @@ export class ExtensionLicenceCheck {
     if (!current.length) return this.refused(`The key for "${slug}" covers version ${naming[0].terms.extensions[slug]}, and version ${version} is installed. Use the key that came with this version.`);
     const addresses = (await this.hosts()).map((host) => ExtensionLicence.host(host)).filter((host) => ExtensionLicenceCheck.isPublic(host));
     if (addresses.length && !addresses.some((host) => current.some((licence) => licence.coversHost(host)))) {
-      return this.refused(`The key for "${slug}" is for ${current[0].terms.hosts.join(', ') || 'no address'}, and this installation answers at ${addresses.join(', ')}.`);
+      return this.refused(`The key for "${slug}" is for ${current[0].terms.hosts.join(', ') || 'no address'}, which is not an address this installation answers at.`);
     }
     return { ok: true, message: '' };
   }

@@ -77,7 +77,7 @@ export class PluginController extends BaseController {
       approvedCapabilities: p.approvedCapabilities,
       healthStatus: p.healthStatus || PluginRegistryHealth.HEALTHY,
       heldReason: p.heldReason,
-      heldDetail: p.heldDetail,
+      heldDetail: tenantId ? undefined : p.heldDetail,
       // A newer version that asks for more than was approved waits here; the one above keeps running.
       waitingUpdate: this.manager.waitingUpdate(p.manifest.slug),
       multiTenant: TenantMode.isEnabled(),
@@ -159,7 +159,7 @@ export class PluginController extends BaseController {
     const report = PluginHealthReportService.buildReport(
       this.manager.getPlugins()
         .filter((p) => !enabledSlugs || enabledSlugs.has(p.manifest.slug))
-        .map((p) => PluginHealthSupport.toHealthInput(p)),
+        .map((p) => ({ ...PluginHealthSupport.toHealthInput(p), ...(tenantId ? { heldDetail: undefined } : {}) })),
     );
     res.json(report);
   }

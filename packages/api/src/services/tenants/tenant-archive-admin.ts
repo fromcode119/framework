@@ -9,6 +9,7 @@ import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { SiteSupport } from '@api/services/tenants/site-support';
+import { OwnCopyFolder } from '@api/services/own-copy/own-copy-folder';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
 import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
 
@@ -21,8 +22,7 @@ import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantSt
  * Import is two-phase for the same reason: a preview reports what would change so the operator sees
  * it before any row moves.
  *
- * The base of `TenantAdminService`, which keeps creating, listing and updating a site. Archive work
- * is separated because it is the half that touches the filesystem and can destroy data.
+ * The base of `TenantAdminService`; separate because it touches the filesystem and can destroy data.
  */
 export abstract class TenantArchiveAdmin extends TenantAdminState {
   /**
@@ -49,6 +49,7 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     const exported = await this.writeArchive(tenant);
     const tables = await this.tables();
     const outcome = await new TenantEraser(this.db, this.registry, tables, this.uploadsDir).erase(tenant, exported.archivePath);
+    fs.rmSync(OwnCopyFolder.of(tenant.id), { recursive: true, force: true });
     await this.record('tenant.delete', tenant.slug, actor, { id: tenant.id, archive: path.basename(exported.archivePath), ...outcome });
     await this.gateway.notify();
     return { archive: path.basename(exported.archivePath), ...outcome };
@@ -157,7 +158,6 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
 
   /**
    * Restores an archive into THIS deployment while it still has no sites.
-   *
    * The gap this closes: a fresh install's Sites screen offers one thing, "adopt this deployment as a
    * site", and nothing that puts a site's DATA here. So taking a site off the platform onto its own
    * box meant dropping to a shell for the one step in the middle, on a machine whose admin was
