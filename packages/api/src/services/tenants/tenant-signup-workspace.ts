@@ -1,7 +1,7 @@
 import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants, TenantHostRole, TenantIdentity, TenantKindPresets } from '@fromcode119/core';
 import { TenantKindPreset } from '@fromcode119/core';
-import { ReadyPromise } from './ready-promise';
+import { ReadyPromise } from '@api/services/tenants/ready-promise';
 
 /**
  * Whether sign-up on a SITE also creates the new account its own workspace — and from which preset,

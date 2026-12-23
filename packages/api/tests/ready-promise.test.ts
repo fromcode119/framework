@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ReadyPromise } from '../src/services/tenants/ready-promise';
+import { ReadyPromise } from '@api/services/tenants/ready-promise';
 
 describe('the day a sold site is promised for', () => {
   const from = (hours: number, daysOff: string[], now: string, zone = 'Europe/London') => new ReadyPromise(hours, daysOff, zone).from(Date.parse(now));
