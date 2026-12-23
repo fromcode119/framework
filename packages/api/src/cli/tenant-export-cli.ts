@@ -1,6 +1,7 @@
 import path from 'path';
 import { DatabaseConnectionUrls, DatabaseFactory } from '@fromcode119/database';
 import {
+  BootstrapSecretsService, DatabaseConnectionFileService,
   BackupService, SystemConstants, TenantArchiveLayout, TenantArchiveSource, TenantArchiveWriter, TenantIdentity, TenantTableCatalog,
 } from '@fromcode119/core';
 
@@ -33,6 +34,8 @@ export class TenantExportCli {
     const identity = TenantIdentity.from({ slug: args.slug, primaryHost: args.host, hostAliases: args.aliases, kind: 'site' }); // a pre-tenancy database is a storefront site
     const sourceUrl = TenantExportCli.required(args.database, '--database');
     const uploadsDir = path.resolve(TenantExportCli.required(args.uploads, '--uploads'));
+    BootstrapSecretsService.adopt(); // the keys and the database the setup wrote down, as the api reads them
+    DatabaseConnectionFileService.adopt();
     const platformUrl = args.platform || DatabaseConnectionUrls.migration();
     if (!platformUrl) throw new Error('No destination platform database: pass --platform or set DATABASE_MIGRATION_URL / DATABASE_URL.');
     const outputPath = args.out

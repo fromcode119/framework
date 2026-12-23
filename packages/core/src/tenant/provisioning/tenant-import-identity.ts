@@ -35,6 +35,8 @@ export class TenantImportIdentity {
       // control could not publish a site even when they asked it to, and the screen gave no hint.
       visibility: input.visibility,
       appearance: input.appearance ?? archived.appearance ?? '',
+      // Where its console answers on its own address; never the archive's, whose hosts were another platform's.
+      consolePath: input.consolePath,
     });
   }
 }

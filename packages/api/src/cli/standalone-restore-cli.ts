@@ -1,6 +1,6 @@
 import path from 'path';
 import { DatabaseConnectionUrls, DatabaseFactory } from '@fromcode119/database';
-import { ProjectPaths, StandaloneImportExecutor, TenantArchiveReader, TenantTableCatalog } from '@fromcode119/core';
+import { BootstrapSecretsService, DatabaseConnectionFileService, ProjectPaths, StandaloneImportExecutor, TenantArchiveReader, TenantTableCatalog } from '@fromcode119/core';
 
 /**
  * Restores a site archive into a deployment that has NO sites — the platform's exit door.
@@ -35,6 +35,8 @@ export class StandaloneRestoreCli {
     }
 
     const archivePath = path.resolve(StandaloneRestoreCli.required(args.archive, '--archive'));
+    BootstrapSecretsService.adopt(); // the keys and the database the setup wrote down, as the api reads them
+    DatabaseConnectionFileService.adopt();
     const url = args.database || DatabaseConnectionUrls.migration() || DatabaseConnectionUrls.runtime();
     if (!url) throw new Error('No destination database: pass --database or set DATABASE_MIGRATION_URL / DATABASE_URL.');
     const uploadsDir = args.uploads ? path.resolve(args.uploads) : ProjectPaths.getUploadsDir();

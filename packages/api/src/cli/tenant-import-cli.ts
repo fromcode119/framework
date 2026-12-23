@@ -1,6 +1,7 @@
 import path from 'path';
 import { DatabaseConnectionUrls, DatabaseFactory } from '@fromcode119/database';
 import {
+  BootstrapSecretsService, DatabaseConnectionFileService,
   AppearanceManager, Logger, ProjectPaths, SystemConstants, TenantArchiveReader, TenantImportExecutor, TenantImportIdentity,
   TenantImportPlan, TenantImportPlanner, TenantRegistryService, TenantResolverService, TenantTableCatalog,
 } from '@fromcode119/core';
@@ -37,6 +38,8 @@ export class TenantImportCli {
     }
 
     const archivePath = path.resolve(TenantImportCli.required(args.archive, '--archive'));
+    BootstrapSecretsService.adopt(); // the keys and the database the setup wrote down, as the api reads them
+    DatabaseConnectionFileService.adopt();
     const platformUrl = args.platform || DatabaseConnectionUrls.migration() || DatabaseConnectionUrls.runtime();
     if (!platformUrl) throw new Error('No platform database: pass --platform or set DATABASE_MIGRATION_URL / DATABASE_URL.');
     const uploadsDir = args.uploads ? path.resolve(args.uploads) : ProjectPaths.getUploadsDir();
@@ -68,8 +71,7 @@ export class TenantImportCli {
       // policies on a platform with no sites — so it is the tables carrying the site column, as the
       // export CLI already reads them.
       const catalog = new TenantTableCatalog(db, [], installed.plugins.keys());
-      let tables = await catalog.byPolicy();
-      if (tables.length === 0) tables = await catalog.byColumn();
+      const tables = (await registry.count()) > 0 ? await catalog.byPolicy() : await catalog.byColumn();
       if (tables.length === 0) throw new Error('This platform has no tenant tables at all; boot it once so the schema exists.');
 
       const planner = new TenantImportPlanner(db, registry, tables, installed, uploadsDir, catalog.hasSchemaReferences);
@@ -97,7 +99,7 @@ export class TenantImportCli {
       }
       const result = await new TenantImportExecutor(db, registry, tables, uploadsDir, transitPassphrase).execute(reader, identity, plan);
       console.log(`[tenant-import] imported "${result.tenant.slug}": ${result.totalRows} row(s), ${result.remappedTables.length} table(s) re-numbered.`);
-      console.log(`[tenant-import] the site arrives ${identity.environment} and private — publish it from Sites when you mean to.`);
+      console.log(`[tenant-import] the site arrives ${identity.environment.value} and ${identity.visibility.value}.`);
       return 0;
     } finally {
       reader.close();

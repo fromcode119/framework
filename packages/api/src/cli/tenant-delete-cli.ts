@@ -1,6 +1,7 @@
 import path from 'path';
 import { DatabaseConnectionUrls, DatabaseFactory } from '@fromcode119/database';
 import {
+  BootstrapSecretsService, DatabaseConnectionFileService,
   BackupService, ProjectPaths, SystemConstants, TenantArchiveLayout, TenantArchiveSource,
   TenantArchiveWriter, TenantEraser, TenantRecord, TenantRegistryService, TenantResolverService,
   TenantTableCatalog,
@@ -37,6 +38,8 @@ export class TenantDeleteCli {
     }
 
     const id = TenantDeleteCli.required(args.id, '--id');
+    BootstrapSecretsService.adopt(); // the keys and the database the setup wrote down, as the api reads them
+    DatabaseConnectionFileService.adopt();
     const platformUrl = args.platform || DatabaseConnectionUrls.migration() || DatabaseConnectionUrls.runtime();
     if (!platformUrl) throw new Error('No platform database: pass --platform or set DATABASE_MIGRATION_URL / DATABASE_URL.');
     const uploadsDir = args.uploads ? path.resolve(args.uploads) : ProjectPaths.getUploadsDir();

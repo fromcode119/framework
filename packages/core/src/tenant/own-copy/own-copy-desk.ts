@@ -49,7 +49,7 @@ export class OwnCopyDesk {
     const current = await record.state();
     if (current.status === OwnCopyStatus.PREPARING && now - Date.parse(current.askedAt) < OwnCopyRecord.LINK_MS) return current;
     const previous = await record.file();
-    await record.write({ status: OwnCopyStatus.PREPARING.value, host, askedAt: new Date(now).toISOString(), readyAt: '', bytes: 0, file: '', linkHash: '' });
+    await record.write({ status: OwnCopyStatus.PREPARING.value, host, askedAt: new Date(now).toISOString(), readyAt: '', bytes: 0, file: '', linkHash: '', updatesOnly: Boolean(order.updatesOnly) });
     void this.build(record, workspaceId, { ...order, host }, previous);
     return record.state();
   }

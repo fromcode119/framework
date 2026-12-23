@@ -30,10 +30,11 @@ What you need
 3. Open http://YOUR-SERVER-IP in a browser within 15 minutes and follow the setup.
    Choose the bundled database, and use the email address and password you want to sign in with.
 
-4. Put your site in place
+4. Wait two minutes
 
-     docker compose exec -u node api node packages/api/dist/cli/own-copy-import.js
-     docker compose restart
+   Your site moves in by itself and the server restarts once. The admin then opens at
+   http://YOUR-SERVER-IP and shows your pages, messages and bookings.
+
 
 5. Point {{host}} and www.{{host}} at the server: an A record with the server's IP address, at the
    company you bought the web address from. Your site then answers there. The padlock (HTTPS
@@ -43,7 +44,8 @@ What you need
 Good to know
 ------------
 
-  Sign in at http://{{host}}/admin with the same email address and password as before.
+  Sign in at http://{{host}}/admin with the email address and password from step 3.
+  Anyone else on your team keeps the ones they had.
   Your tools are licensed for {{host}}, with or without www. The key is
   data/licences/site.lic. Keep a copy of it: the tools run with it for as long as you like.
   Newer versions of the tools come as a file like this one. Unpack it over this folder.

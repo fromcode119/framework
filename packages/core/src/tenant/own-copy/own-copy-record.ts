@@ -22,6 +22,7 @@ export class OwnCopyRecord {
     return {
       status: OwnCopyStatus.resolve(stored.status), host: CoercionUtils.toString(stored.host),
       askedAt: CoercionUtils.toString(stored.askedAt), readyAt: CoercionUtils.toString(stored.readyAt), bytes: CoercionUtils.toNumber(stored.bytes, 0),
+      updatesOnly: CoercionUtils.toBoolean(stored.updatesOnly, false),
     };
   }
 

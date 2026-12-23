@@ -9,4 +9,6 @@ export interface IOwnCopyState {
   readyAt: string;
   /** The package's size in bytes; 0 until it is ready. */
   bytes: number;
+  /** The package holds only the newer extensions: no site and no data. */
+  updatesOnly: boolean;
 }
