@@ -7,12 +7,12 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminPathUtils } from '@/lib/admin-path';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import { AuthUtils } from '@/lib/auth-utils';
 
 /** Signed in, member of no site. Said plainly, rather than an admin whose every screen refuses. */
 export class NoSiteAccess extends AdminComponent {
-  @bound private signOut(): void {
-    AuthUtils.purgeAuth();
+  @bound private async signOut(): Promise<void> {
+    // Ends the session on the server too; the page is then loaded anew, so nothing of this account stays in it.
+    await this.auth.logout();
     window.location.href = AdminPathUtils.toSitePath(AdminConstants.ROUTES.AUTH.LOGIN);
   }
 

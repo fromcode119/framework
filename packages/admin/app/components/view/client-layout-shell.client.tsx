@@ -8,7 +8,6 @@ import { ClientLayoutHeader } from '@/app/components/view/client-layout-header.c
 import { FrameworkIcons } from '@fromcode119/react';
 import { Loader } from '@/components/ui/view/loader.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { AuthUtils } from '@/lib/auth-utils';
 import { ApplicationUrlUtils, AppPathConstants } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
 import { Bridge, prop } from '@fromcode119/react-class-components';
@@ -85,10 +84,7 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
               type="button"
               variant={ButtonVariant.GHOST}
               block
-              onClick={() => {
-                AuthUtils.purgeAuth();
-                authState.router.push(AdminConstants.ROUTES.AUTH.LOGIN);
-              }}
+              onClick={authState.logout}
             >
               {AdminI18n.t('shell.account.signOut')}
             </Button>

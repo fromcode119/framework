@@ -19,7 +19,7 @@ export class ClientLayoutAuthStateHooks {
   static useState() {
     const router = useRouter();
     const pathname = usePathname();
-    const { user, isLoading: isAuthLoading, sessionRejected, revalidate } = AuthHooks.useAuth();
+    const { user, isLoading: isAuthLoading, sessionRejected, revalidate, logout } = AuthHooks.useAuth();
     const normalizedPathname = React.useMemo(() => AdminPathUtils.stripBase(pathname || '/'), [pathname]);
     const isMinimalPath = normalizedPathname?.startsWith(AdminConstants.ROUTES.MINIMAL) || normalizedPathname?.startsWith('/minimal');
     const isAuthPage = React.useMemo(
@@ -128,6 +128,7 @@ export class ClientLayoutAuthStateHooks {
 
     return {
       user,
+      logout,
       workspaceDenied,
       isAuthLoading,
       normalizedPathname,
