@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.881] - 2026-12-23
+
+### Fixed
+
+- **seeds**: an extension's starter records can be written in the language of the site they are made for
+- **console**: the unhandled events are a list like the other plugin screens, say when they could not be loaded, and their tab and the store's are marked rightly
+
 ## [0.2.880] - 2026-12-23
 
 ### Fixed
