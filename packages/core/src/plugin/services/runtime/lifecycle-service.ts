@@ -51,7 +51,7 @@ export class LifecycleService {
     coreVersion?: () => string | Promise<string>,
   ) {
     this.coreVersion = coreVersion ?? (async () => (await import('@core/management/system-update-service')).SystemUpdateService.installedVersion());
-    this.seeder = new Seeder(manager.db);
+    this.seeder = new Seeder(manager.db, () => manager.i18n.getDefaultLocale());
     this.failureIsolation = new PluginFailureIsolationService(manager, registry, this.logger);
     this.activation = new PluginCollectionActivationService(manager, schemaManager, this.seeder, this.logger);
     this.teardown = new PluginTeardownService(this.manager, this.registry, this.activation, this.logger);

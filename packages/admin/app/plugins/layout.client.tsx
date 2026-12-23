@@ -33,7 +33,7 @@ export class PluginsLayout extends AdminComponent {
     ];
   }
 
-  /** The tabs offered here: all three to a platform admin in Platform scope, Installed only otherwise. */
+  /** The tabs offered here: all of them to a platform admin in Platform scope, Installed only otherwise. */
   private get tabs(): { label: string; href: string }[] {
     if (!PlatformAccess.canManagePlatform(this.auth.user) || this.siteScope) return this.allTabs.slice(0, 1);
     return this.allTabs;
@@ -47,21 +47,26 @@ export class PluginsLayout extends AdminComponent {
     return this.pathname.startsWith(AdminConstants.ROUTES.PLUGINS.HEALTH);
   }
 
+  private get isEvents(): boolean {
+    return this.pathname.startsWith(AdminConstants.ROUTES.PLUGINS.EVENTS);
+  }
+
   private get isPluginDetail(): boolean {
     // A plugin's page lives under `installed/<slug>`; `/plugins/<slug>` is the older address of it.
     if (this.pathname.startsWith(`${AdminConstants.ROUTES.PLUGINS.INSTALLED}/`)) return true;
     return (
       this.pathname.startsWith(`${AdminConstants.ROUTES.PLUGINS.ROOT}/`) &&
       !this.pathname.startsWith(AdminConstants.ROUTES.PLUGINS.INSTALLED) &&
-      !this.pathname.startsWith(AdminConstants.ROUTES.PLUGINS.HEALTH) &&
-      !this.pathname.startsWith(AdminConstants.ROUTES.PLUGINS.MARKETPLACE)
+      !this.isHealth &&
+      !this.isEvents &&
+      !this.isMarketplace
     );
   }
 
   /** The page being shown — named by where it is, whether or not its tab is offered here (a bookmark, say). */
   private get activeTab(): { label: string; href: string } {
     const tabs = this.allTabs;
-    return this.isMarketplace ? tabs[2] : this.isHealth ? tabs[1] : tabs[0];
+    return tabs.find((tab) => this.pathname.startsWith(tab.href)) ?? tabs[0];
   }
 
   render(): ReactNode {
@@ -77,6 +82,8 @@ export class PluginsLayout extends AdminComponent {
       ? AdminI18n.t('plugins.detail.discoverAndInstallPowerUps')
       : isHealth
         ? AdminI18n.t('plugins.detail.monitorPluginHealthHeldCapability')
+        : this.isEvents
+        ? AdminI18n.t('plugins.events.subtitle')
         : AdminI18n.t('plugins.detail.manageYourExistingInstallationUpdates');
     // One tab is no choice: a site administrator sees the Installed list under its title alone.
     const nav = tabs.length > 1 ? (

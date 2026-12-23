@@ -1,5 +1,16 @@
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { ReactNode } from 'react';
+import { FrameworkIcons } from '@fromcode119/react';
+import { BadgeVariant } from '@/components/ui/enums/badge-variant.enum';
+import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
+import { Badge } from '@/components/ui/view/badge.client';
+import { Button } from '@/components/ui/view/button.client';
+import { EmptyState } from '@/components/ui/view/empty-state.client';
+import { ListRow } from '@/components/ui/view/list-row.client';
+import { ListShell } from '@/components/ui/view/list-shell.client';
+import { Loader } from '@/components/ui/view/loader.client';
+import { RecordCard } from '@/components/ui/view/record-card.client';
+import { StatePage } from '@/components/ui/view/state-page.client';
 import { state } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
@@ -16,7 +27,8 @@ export class EventDeliveriesPageClient extends AdminComponent {
   private mounted = false;
 
   @state loading = true;
-  @state failures: IEventDeliveryFailure[] = [];
+  /** Null when the list could not be read, which is not the same as nothing having failed. */
+  @state failures: IEventDeliveryFailure[] | null = [];
   @state retryingId: string | number | null = null;
 
   private get canManagePlatform(): boolean {
@@ -42,7 +54,7 @@ export class EventDeliveriesPageClient extends AdminComponent {
       const failures = await EventDeliveriesPageController.fetchFailures();
       if (this.mounted) this.failures = failures;
     } catch (error) {
-      if (this.mounted) this.failures = [];
+      if (this.mounted) this.failures = null;
       console.error('[EventDeliveriesPage] Failed to fetch failures:', error);
     } finally {
       if (this.mounted) this.loading = false;
@@ -67,39 +79,35 @@ export class EventDeliveriesPageClient extends AdminComponent {
     if (!this.canManagePlatform) {
       return <PlatformOnlyPanel detail={AdminI18n.t('plugins.events.platformOnly')} />;
     }
-    if (this.loading) {
-      return <p className="admin-muted">{AdminI18n.t('plugins.events.loading')}</p>;
+    if (this.loading) return <Loader label={AdminI18n.t('plugins.events.loading')} />;
+    const failures = this.failures;
+    if (!failures) {
+      return <StatePage icon={<FrameworkIcons.Activity size={18} />} title={AdminI18n.t('plugins.events.unavailable')} hint={AdminI18n.t('plugins.events.unavailableHint')} />;
     }
-    if (!this.failures.length) {
-      return <p className="admin-muted">{AdminI18n.t('plugins.events.none')}</p>;
+    if (!failures.length) {
+      return (
+        <RecordCard>
+          <EmptyState icon={<FrameworkIcons.CheckCircle size={18} />} title={AdminI18n.t('plugins.events.none')} hint={AdminI18n.t('plugins.events.noneHint')} />
+        </RecordCard>
+      );
     }
     return (
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>{AdminI18n.t('plugins.events.event')}</th>
-            <th>{AdminI18n.t('plugins.events.plugin')}</th>
-            <th>{AdminI18n.t('plugins.events.attempts')}</th>
-            <th>{AdminI18n.t('plugins.events.error')}</th>
-            <th aria-hidden="true" />
-          </tr>
-        </thead>
-        <tbody>
-          {this.failures.map((failure) => (
-            <tr key={String(failure.id)}>
-              <td>{failure.event}</td>
-              <td>{failure.pluginSlug}</td>
-              <td>{failure.attempts}</td>
-              <td>{failure.error}</td>
-              <td>
-                <button type="button" disabled={this.retryingId === failure.id} onClick={() => void this.retry(failure.id)}>
+      <ListShell title={AdminI18n.t('plugins.events.failed')} count={failures.length}>
+        <div>
+          {failures.map((failure) => (
+            <ListRow key={String(failure.id)} icon={<FrameworkIcons.Alert size={16} />} title={failure.event} failed
+              badges={<Badge variant={BadgeVariant.DEFAULT}>{failure.pluginSlug}</Badge>}
+              description={failure.error}
+              descriptionTitle={failure.error || undefined}
+              meta={`${AdminI18n.t('plugins.events.attempts')}: ${failure.attempts}`}
+              actions={(
+                <Button variant={ButtonVariant.SECONDARY} disabled={this.retryingId !== null} isLoading={this.retryingId === failure.id} icon={<FrameworkIcons.Refresh size={15} />} onClick={() => void this.retry(failure.id)}>
                   {AdminI18n.t('plugins.events.retry')}
-                </button>
-              </td>
-            </tr>
+                </Button>
+              )} />
           ))}
-        </tbody>
-      </table>
+        </div>
+      </ListShell>
     );
   }
 }
