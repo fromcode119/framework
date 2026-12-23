@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.877] - 2026-12-23
+
+### Fixed
+
+- **console**: a field that points at another extension's record offers only existing ones, and never creates an empty one
+- **console**: a text field that points at a record stores the short name it asks for, so what reads it finds the record
+
 ## [0.2.876] - 2026-12-23
 
 ### Fixed
