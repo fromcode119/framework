@@ -17,11 +17,11 @@ import { IDockerEngine } from '@cli/services/updater/interfaces/docker-engine.in
  *   what kept that version's ~3 GB on the disk long after every app had moved on. A later `docker
  *   compose up` runs it again, which a one-shot is written to survive.
  *
- * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It
- * follows the release like every other service — held on the version it was first started with, it
- * kept a whole old image on every deployment for as long as the deployment lived. Moving it is a gap
- * of seconds at the front door, once per update. A service that cannot be converged is reported and
- * keeps serving as it was; the update itself stands.
+ * The edge goes last: it is what visitors reach, and everything behind it is in place by then. It holds
+ * the public ports, so replacing it refuses every visitor for seconds — a rolling update, whose promise
+ * is that nobody notices, therefore leaves a RUNNING edge as it is and says so. Its old image stays on
+ * the disk for that; a restart update, whose gap the operator chose, moves it to the release. A service
+ * that cannot be converged is reported and keeps serving as it was; the update itself stands.
  */
 export class ServiceConvergence {
   private static readonly SERVICE_LABEL = 'com.docker.compose.service';
@@ -40,6 +40,8 @@ export class ServiceConvergence {
     /** Services the update itself replaced, and the updater, which hands itself over. */
     private readonly managed: string[],
     private readonly onStep: (step: string) => void,
+    /** A rolling update: whatever holds the public ports is not touched. */
+    private readonly keepsEdge: boolean,
     private readonly pause: (ms: number) => Promise<void> = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   ) {
     this.replacement = new ContainerReplacement(engine);
@@ -77,6 +79,10 @@ export class ServiceConvergence {
     await this.ensureImage(String(body.Image));
     const drift = ContainerDrift.differences(body, running, await this.engine.imageDefaults(String(body.Image)));
     if (!drift.length) return;
+    if (service === ServiceConvergence.LAST && this.keepsEdge && current.State === 'running') {
+      this.onStep(`Leaving the edge on ${current.Image}: replacing it would close the public ports; an update with restart moves it`);
+      return;
+    }
 
     this.onStep(`Recreating ${service} for its changed ${drift.join(', ')}`);
     const replaced = await this.replacement.replace(service, current.Id, this.source);
