@@ -35,7 +35,7 @@ export class OwnCopyContextProxy {
       /** For the person signed in to the workspace, on their own request: never from a timer or for a visitor. */
       ownCopyLink: async (): Promise<string | null> => {
         allowed();
-        if (!RequestContextUtils.getUser()) return null;
+        if (!RequestContextUtils.getSessionUserId()) return null;
         const workspaceId = OwnCopyContextProxy.here();
         const record = new OwnCopyRecord(manager.db, workspaceId);
         if ((await record.state()).status !== OwnCopyStatus.READY) return null;
