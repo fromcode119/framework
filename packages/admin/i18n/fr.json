@@ -3957,10 +3957,12 @@
       "suspended": "Suspendus"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administrateur",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utilisateur",
+      "editor": "Éditeur",
+      "inspector": "Inspecteur (lecture seule)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Valable (jours)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Impossible de confirmer l’e-mail",
     "platformAdministrator": "Administrateur de la plateforme",
     "platformAdministratorExplained": "Administre tous les sites et la plateforme. Ne peut ni modifier ni supprimer le compte du propriétaire.",
-    "administratorNotChanged": "Le rôle d’administrateur n’a pas été modifié."
+    "administratorNotChanged": "Le rôle d’administrateur n’a pas été modifié.",
+    "rolePurposes": {
+      "admin": "Accès complet au système",
+      "editor": "Gestion du contenu uniquement",
+      "user": "Accès standard",
+      "inspector": "Voit tout ce que voit un administrateur et ne peut rien modifier. À attribuer pour une inspection, puis à retirer."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Les paramètres du site ({{what}}) se définissent dans chaque site — choisissez-en un dans le menu des sites.",

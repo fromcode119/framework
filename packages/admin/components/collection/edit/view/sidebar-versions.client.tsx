@@ -62,7 +62,7 @@ export class SidebarVersions extends PureReactor {
                   badges={isCurrent ? <StateBadge tone="info">{AdminI18n.t('users.current')}</StateBadge> : undefined}
                   description={line || undefined}
                   descriptionTitle={line}
-                  meta={v.date.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
+                  meta={v.date.toLocaleString(AdminI18n.locale, { dateStyle: 'short', timeStyle: 'short' })}
                   menu={isCurrent ? undefined : [{
                     label: AdminI18n.t('collection.edit.restore'),
                     icon: <FrameworkIcons.Refresh size={15} />,

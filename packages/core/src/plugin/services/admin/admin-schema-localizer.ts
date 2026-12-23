@@ -23,6 +23,7 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
  *   admin.collections.<collection>.recordLinks.title | emptyHint | parts.<term>.empty   the related-records panel's words; record.steps.<name>   a stage of the record
  *   admin.collections.<collection>.views.<key>.label | description      a list view's title (AdminListViewLocalizer)
  *   admin.settings.tabs.<id> | groups.<id> | sections.<name>.label | description | fields.<field>.…   the settings form
+ *   admin.roles.<role>.label | description                             a role the plugin declares (worded by the api's role list)
  *   admin.widgets.<id>.label | description                              a dashboard widget
  *   admin.integrations.<type>…                                          Settings → Integrations (AdminIntegrationLocalizer); personalData… is AdminPersonalDataLocalizer's
  *

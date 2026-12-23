@@ -3957,10 +3957,12 @@
       "suspended": "Суспендирани"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Администратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Корисник",
+      "editor": "Уредник",
+      "inspector": "Инспектор (само читање)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Важи (денови)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Е-поштата не можеше да се потврди",
     "platformAdministrator": "Администратор на платформата",
     "platformAdministratorExplained": "Управува со сите сајтови и со платформата. Не може да ја менува или брише сметката на сопственикот.",
-    "administratorNotChanged": "Администраторската улога не е променета."
+    "administratorNotChanged": "Администраторската улога не е променета.",
+    "rolePurposes": {
+      "admin": "Целосен пристап до системот",
+      "editor": "Само управување со содржина",
+      "user": "Стандарден пристап",
+      "inspector": "Гледа сѐ што гледа администраторот и не може ништо да промени. Доделете ја за време на проверката, а потоа отстранете ја."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Поставките на сајтот ({{what}}) се поставуваат во секој сајт посебно — изберете еден од менито за сајтови.",

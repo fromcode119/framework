@@ -26,6 +26,21 @@ export class AdminSchemaLocalization {
     return new AdminPersonalDataLocalizer(AdminSchemaLocalization.lookup(manager, await AdminConsoleLocale.resolve(manager, req)));
   }
 
+  /**
+   * Roles plugins declare, worded for the person making the request from `admin.roles.<slug>.label |
+   * description`. A role somebody renamed no longer reads as its plugin declared it, and keeps its name.
+   */
+  static async roles<T extends { slug: string; name: string; description?: string | null; pluginSlug?: string | null }>(manager: PluginManager, roles: T[], req?: object): Promise<T[]> {
+    const locale = await AdminConsoleLocale.resolve(manager, req);
+    const words = AdminSchemaLocalization.lookup(manager, locale);
+    const declared = AdminSchemaLocalization.lookup(manager, 'en');
+    const word = (role: T, stored: string, part: string): string => {
+      const key = `admin.roles.${role.slug}.${part}`;
+      return stored && role.pluginSlug && declared(role.pluginSlug, key) === stored ? words(role.pluginSlug, key) || stored : stored;
+    };
+    return roles.map((role) => ({ ...role, name: word(role, role.name, 'label'), description: word(role, String(role.description ?? ''), 'description') }));
+  }
+
   static forLocale(manager: PluginManager, locale: string): AdminSchemaLocalizer {
     return new AdminSchemaLocalizer(
       AdminSchemaLocalization.lookup(manager, locale),

@@ -3957,10 +3957,12 @@
       "suspended": "موقوفون"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "مدير",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "مستخدم",
+      "editor": "محرر",
+      "inspector": "مفتش (للقراءة فقط)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "صالح لمدة (أيام)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "تعذر تأكيد البريد الإلكتروني",
     "platformAdministrator": "مدير المنصة",
     "platformAdministratorExplained": "يدير جميع المواقع والمنصة. لا يمكنه تغيير حساب المالك أو حذفه.",
-    "administratorNotChanged": "لم يتغيّر دور المدير."
+    "administratorNotChanged": "لم يتغيّر دور المدير.",
+    "rolePurposes": {
+      "admin": "وصول كامل إلى النظام",
+      "editor": "إدارة المحتوى فقط",
+      "user": "وصول عادي",
+      "inspector": "يرى كل ما يراه المدير ولا يمكنه تغيير أي شيء. امنحه لحساب أثناء التفتيش ثم اسحبه بعده."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "تُضبط إعدادات الموقع ({{what}}) داخل كل موقع — اختر موقعاً من قائمة المواقع.",

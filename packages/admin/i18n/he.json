@@ -3957,10 +3957,12 @@
       "suspended": "מושעים"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "מנהל מערכת",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "משתמש",
+      "editor": "עורך",
+      "inspector": "מבקר (קריאה בלבד)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "בתוקף למשך (ימים)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל",
     "platformAdministrator": "מנהל הפלטפורמה",
     "platformAdministratorExplained": "מנהל את כל האתרים ואת הפלטפורמה. אינו יכול לשנות או למחוק את חשבון הבעלים.",
-    "administratorNotChanged": "תפקיד המנהל לא שונה."
+    "administratorNotChanged": "תפקיד המנהל לא שונה.",
+    "rolePurposes": {
+      "admin": "גישה מלאה למערכת",
+      "editor": "ניהול תוכן בלבד",
+      "user": "גישה רגילה",
+      "inspector": "רואה כל מה שמנהל המערכת רואה ואינו יכול לשנות דבר. הקצו לחשבון לצורך ביקורת והסירו לאחריה."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "הגדרות אתר ({{what}}) מוגדרות בתוך כל אתר — בחרו אתר מתפריט האתרים.",

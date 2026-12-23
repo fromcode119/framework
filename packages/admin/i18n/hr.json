@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Korisnik",
+      "editor": "Urednik",
+      "inspector": "Inspektor (samo čitanje)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Vrijedi (dana)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-poštu nije bilo moguće potvrditi",
     "platformAdministrator": "Administrator platforme",
     "platformAdministratorExplained": "Upravlja svim web-mjestima i platformom. Ne može mijenjati ni izbrisati račun vlasnika.",
-    "administratorNotChanged": "Uloga administratora nije promijenjena."
+    "administratorNotChanged": "Uloga administratora nije promijenjena.",
+    "rolePurposes": {
+      "admin": "Potpuni pristup sustavu",
+      "editor": "Samo upravljanje sadržajem",
+      "user": "Standardni pristup",
+      "inspector": "Vidi sve što vidi administrator i ne može ništa promijeniti. Dodijelite je računu za vrijeme nadzora i zatim uklonite."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Postavke stranice ({{what}}) postavljaju se unutar svake stranice — odaberite jednu u izborniku stranica.",

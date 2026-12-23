@@ -5,7 +5,7 @@ import { DateTimePicker } from '@/components/ui/date-time-picker/view/index.clie
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { IPersonEditPageFields } from '@/app/users/people/[id]/interfaces/person-edit-page-fields.interface';
-import { prop, state } from '@fromcode119/react-class-components';
+import { bound, prop, state } from '@fromcode119/react-class-components';
 import { PendingSave } from '@/lib/settings/pending-save';
 
 /**
@@ -38,6 +38,16 @@ export abstract class PersonEditPageState extends AdminComponent {
   @state reassignOpen = false;
   @state reassignTo = '';
   @state reassigning = false;
+
+  /**
+   * The site declares the birth date as one of its person fields: it is then shown and saved there, once,
+   * and not a second time among the names and contacts.
+   */
+  @state birthDateDeclared = false;
+
+  @bound protected fieldsDeclared(keys: string[]): void {
+    this.birthDateDeclared = keys.includes('birthDate');
+  }
 
   protected mounted = false;
   /** The identity fields as the page's save bar sees them. */

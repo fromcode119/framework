@@ -13,6 +13,7 @@ import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { AdminClass } from '@/lib/admin-class';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { RoleType } from '@/app/users/roles/enums/role-type.enum';
 
@@ -38,10 +39,10 @@ export class RolesListCard extends PureReactor {
       <ListRow
         key={role.slug}
         icon={<FrameworkIcons.Shield size={16} />}
-        title={locked ? <span>{role.name}</span> : <AdminLink href={AdminConstants.ROUTES.USERS.ROLE_EDIT(role.slug)}>{role.name}</AdminLink>}
+        title={locked ? <span>{RoleWords.title(role)}</span> : <AdminLink href={AdminConstants.ROUTES.USERS.ROLE_EDIT(role.slug)}>{RoleWords.title(role)}</AdminLink>}
         badges={scope ? <Badge variant={scope === RoleScope.SITE ? BadgeVariant.SUCCESS : BadgeVariant.DEFAULT}>{scope === RoleScope.SITE ? AdminI18n.t('users.roleScopeSite') : AdminI18n.t('users.roleScopePlatform')}</Badge> : undefined}
-        description={role.description || AdminI18n.t('users.noDescription')}
-        descriptionTitle={role.description || undefined}
+        description={RoleWords.purpose(role) || AdminI18n.t('users.noDescription')}
+        descriptionTitle={RoleWords.purpose(role) || undefined}
         meta={meta}
         actions={locked ? (
           <span className={AdminClass.of('ext-row__more')} title={isSystem ? AdminI18n.t('users.locked') : AdminI18n.t('users.platformRoleLockedHint')} aria-label={AdminI18n.t('users.locked')}>

@@ -1,3 +1,4 @@
+import { SystemBackupPageUtils } from '@/components/settings/backups/system-backup-page-utils';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { RestoreTargetScope } from '@/components/settings/backups/enums/restore-target-scope.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
@@ -68,7 +69,7 @@ export class BackupRestoreDialog extends PureReactor {
     return (
       <section className="fc-block">
         <h4 className="fc-block__title">{AdminI18n.t('settings.components.selectedBackup')}</h4>
-        <p className="fc-block__value">{backup.displayName}</p>
+        <p className="fc-block__value">{SystemBackupPageUtils.getName(backup)}</p>
         <p className="fc-block__quiet">{backup.filename}</p>
       </section>
     );

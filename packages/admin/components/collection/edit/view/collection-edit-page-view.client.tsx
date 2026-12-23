@@ -166,7 +166,7 @@ export class CollectionEditPageView extends Reactor {
 
     // `admin.disableCreate` is a statement about who writes these rows, not a hint for one button on the
     // list page. Serving the create form here let a typed URL forge a record the runtime is supposed to own.
-    if (edit.isNew && (collection.admin as any)?.disableCreate === true) {
+    if (edit.isNew && ((collection.admin as any)?.disableCreate === true || (collection as any).api?.create === false)) {
       return (
         <CollectionCreateDisabled
           theme={edit.theme}

@@ -9,6 +9,7 @@ import { DropdownPlacement } from '@/components/ui/enums/dropdown-placement.enum
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AvatarSize } from '@/app/components/enums/avatar-size.enum';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminConsoleLanguage } from '@/lib/i18n/admin-console-language';
 import { SidebarLanguageItems } from '@/app/components/view/sidebar-language-items';
@@ -58,7 +59,7 @@ export class SidebarAccountCard extends AdminComponent {
   /** What this person is here, in words: a role the console names, or a site's own role as it was named. */
   private get role(): string {
     const role = String(this.auth.user?.roles?.[0] ?? '');
-    return role ? AdminI18n.optional(`users.roleNames.${role}`) || role : '';
+    return role ? RoleWords.slugTitle(role) : '';
   }
 
   /** Light/dark and the assistant: about how you work, so they sit with you rather than with a page. */

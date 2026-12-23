@@ -1,3 +1,4 @@
+import { SystemBackupPageUtils } from '@/components/settings/backups/system-backup-page-utils';
 import { Alert } from '@/components/ui/view/alert.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ReactElement } from 'react';
@@ -82,7 +83,7 @@ export class BackupsPageClientView extends PureReactor {
           onConfirm={controller.handleDelete}
           isLoading={Boolean(controller.deleteCandidate) && controller.backupState.activeDeleteId === controller.deleteCandidate?.id}
           title={AdminI18n.t('settings.components.deleteBackupArchive')}
-          description={controller.deleteCandidate ? AdminI18n.t('settings.components.deleteThisRemovesTheManaged', { displayName: controller.deleteCandidate.displayName }) : ''}
+          description={controller.deleteCandidate ? AdminI18n.t('settings.components.deleteThisRemovesTheManaged', { displayName: SystemBackupPageUtils.getName(controller.deleteCandidate) }) : ''}
           confirmLabel={AdminI18n.t('settings.components.deleteBackup')}
           variant={ButtonVariant.DANGER}
         />

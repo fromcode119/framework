@@ -3957,10 +3957,12 @@
       "suspended": "निलंबित"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "व्यवस्थापक",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "उपयोगकर्ता",
+      "editor": "संपादक",
+      "inspector": "निरीक्षक (केवल पढ़ने के लिए)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "मान्य अवधि (दिन)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "ईमेल की पुष्टि नहीं हो सकी",
     "platformAdministrator": "प्लेटफ़ॉर्म व्यवस्थापक",
     "platformAdministratorExplained": "सभी साइटें और प्लेटफ़ॉर्म संभालता है। स्वामी का खाता न बदल सकता है न हटा सकता है।",
-    "administratorNotChanged": "व्यवस्थापक की भूमिका नहीं बदली गई।"
+    "administratorNotChanged": "व्यवस्थापक की भूमिका नहीं बदली गई।",
+    "rolePurposes": {
+      "admin": "सिस्टम की पूर्ण पहुँच",
+      "editor": "केवल सामग्री प्रबंधन",
+      "user": "सामान्य पहुँच",
+      "inspector": "वह सब देखता है जो व्यवस्थापक देखता है और कुछ भी बदल नहीं सकता। निरीक्षण के लिए खाते को दें और बाद में हटा लें।"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "साइट सेटिंग्स ({{what}}) हर साइट के अंदर सेट की जाती हैं — साइट मेनू से कोई साइट चुनें।",

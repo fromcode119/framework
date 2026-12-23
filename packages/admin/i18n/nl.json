@@ -3957,10 +3957,12 @@
       "suspended": "Geschorst"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Beheerder",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Gebruiker",
+      "editor": "Redacteur",
+      "inspector": "Inspecteur (alleen lezen)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Geldig voor (dagen)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "De e-mail kon niet worden bevestigd",
     "platformAdministrator": "Platformbeheerder",
     "platformAdministratorExplained": "Beheert alle sites en het platform. Kan het account van de eigenaar niet wijzigen of verwijderen.",
-    "administratorNotChanged": "De beheerdersrol is niet gewijzigd."
+    "administratorNotChanged": "De beheerdersrol is niet gewijzigd.",
+    "rolePurposes": {
+      "admin": "Volledige toegang tot het systeem",
+      "editor": "Alleen inhoudsbeheer",
+      "user": "Standaardtoegang",
+      "inspector": "Ziet alles wat een beheerder ziet en kan niets wijzigen. Geef deze rol voor een inspectie en trek hem daarna in."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site-instellingen ({{what}}) worden per site ingesteld — kies er een in het sitemenu.",

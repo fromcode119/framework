@@ -3,6 +3,7 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -25,8 +26,8 @@ export class RoleChoices extends PureReactor {
             <ListRow
               key={role.slug}
               icon={<FrameworkIcons.Shield size={16} />}
-              title={role.name || role.slug}
-              description={role.description || AdminI18n.t('users.noDescription')}
+              title={RoleWords.title(role)}
+              description={RoleWords.purpose(role) || AdminI18n.t('users.noDescription')}
               meta={AdminI18n.t('users.permissionsCount', { count })}
               actions={<Checkbox checked={this.selected.includes(role.slug)} disabled={this.disabled} onChange={() => this.onToggle(role.slug)} />}
             />

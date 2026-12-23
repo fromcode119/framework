@@ -3957,10 +3957,12 @@
       "suspended": "Peatatud"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administraator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Kasutaja",
+      "editor": "Toimetaja",
+      "inspector": "Kontrollija (ainult lugemine)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Kehtib (päeva)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-posti ei õnnestunud kinnitada",
     "platformAdministrator": "Platvormi administraator",
     "platformAdministratorExplained": "Haldab kõiki saite ja platvormi. Omaniku kontot muuta ega kustutada ei saa.",
-    "administratorNotChanged": "Administraatori rolli ei muudetud."
+    "administratorNotChanged": "Administraatori rolli ei muudetud.",
+    "rolePurposes": {
+      "admin": "Täielik juurdepääs süsteemile",
+      "editor": "Ainult sisuhaldus",
+      "user": "Tavaline juurdepääs",
+      "inspector": "Näeb kõike, mida administraator, ega saa midagi muuta. Andke kontrolli ajaks ja võtke pärast ära."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Saidi seaded ({{what}}) määratakse iga saidi sees – valige sait saidimenüüst.",

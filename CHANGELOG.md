@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.885]
+
+- The console speaks the operator's language in the places that stayed English: the permission list, role names, sign-in provider instructions, backup names. Dates follow the console's language, not the browser's.
+- The search on top finds a record by its number and every settings screen by its name.
+- A list never offers New, Import, Edit or Delete for an operation the collection's API has turned off, and the record page says so instead of showing a form that cannot be saved.
+- A person's birth date is one field, whatever added it.
+- Explanations in settings are read whole; a moment recorded by the platform is shown as a date.
+
 ## [0.2.884] - 2026-12-23
 
 ### Fixed

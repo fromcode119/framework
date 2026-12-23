@@ -12,6 +12,7 @@ import { IIntegrationConfigField } from '@/app/settings/integrations/interfaces/
  *   settings.integrations.types.<type>.label | description
  *   settings.integrations.types.<type>.providers.<provider>.label | description
  *   settings.integrations.types.<type>.providers.<provider>.fields.<field>.label | description | placeholder
+ *   settings.integrations.types.<type>.providers.<provider>.setupAddresses.<position>.label | description
  *
  * A key the dictionary lacks leaves the declared text (a technical placeholder such as `smtp.example.com`).
  */
@@ -34,6 +35,11 @@ export class FrameworkIntegrationCopy {
       label: FrameworkIntegrationCopy.text(`${base}.label`, provider.label),
       description: FrameworkIntegrationCopy.text(`${base}.description`, provider.description),
       fields: provider.fields?.map((field) => FrameworkIntegrationCopy.field(`${base}.fields.${field.name}`, field)),
+      setupAddresses: provider.setupAddresses?.map((address, position) => ({
+        ...address,
+        label: FrameworkIntegrationCopy.text(`${base}.setupAddresses.${position}.label`, address.label),
+        description: FrameworkIntegrationCopy.text(`${base}.setupAddresses.${position}.description`, address.description),
+      })),
       settingsFile: provider.settingsFile && {
         ...provider.settingsFile,
         label: FrameworkIntegrationCopy.text(`${base}.settingsFile.label`, provider.settingsFile.label),

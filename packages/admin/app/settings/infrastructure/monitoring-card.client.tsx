@@ -107,7 +107,7 @@ export class MonitoringCard extends AdminComponent {
       <Hint key={incident.key} variant="warning">
         {this.incidentLine(incident)}
         {incident.values?.routes ? <span className="fc-hint__more">{AdminI18n.t('settings.infrastructure.monitoringFailingRoutes', { routes: incident.values.routes })}</span> : null}
-        <span className="fc-hint__more">{AdminI18n.t('settings.infrastructure.monitoringSince', { time: new Date(incident.openedAt).toLocaleString() })}</span>
+        <span className="fc-hint__more">{AdminI18n.t('settings.infrastructure.monitoringSince', { time: new Date(incident.openedAt).toLocaleString(AdminI18n.locale) })}</span>
       </Hint>
     ));
   }

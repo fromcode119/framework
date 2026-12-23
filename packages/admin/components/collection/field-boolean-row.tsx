@@ -19,9 +19,9 @@ export class FieldBooleanRow extends PureReactor {
   @prop declare onChange: (checked: boolean) => void;
   @prop declare disabled?: boolean;
   @prop declare required?: boolean;
-  /** The ⓘ beside the name, when the description is cut to one line (`clamp`) on a settings row. */
+  /** The ⓘ beside the name, when the description is cut (`clamp`) on a settings row. */
   @prop declare help?: ReactNode;
-  /** Cut the description where its line ends; the ⓘ shows the whole of it. */
+  /** Cut the description after four lines; the ⓘ shows the whole of it. */
   @prop declare clamp?: boolean;
 
   @bound private toggle(): void {

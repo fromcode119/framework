@@ -3957,10 +3957,12 @@
       "suspended": "已停用"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "管理员",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "用户",
+      "editor": "编辑",
+      "inspector": "检查员（只读）"
     },
     "hasAccount": "Can sign in",
     "validForDays": "有效期（天）",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "无法确认邮箱",
     "platformAdministrator": "平台管理员",
     "platformAdministratorExplained": "管理所有网站和平台。无法更改或删除所有者账户。",
-    "administratorNotChanged": "管理员角色未更改。"
+    "administratorNotChanged": "管理员角色未更改。",
+    "rolePurposes": {
+      "admin": "完整的系统访问权限",
+      "editor": "仅内容管理",
+      "user": "标准访问权限",
+      "inspector": "可查看管理员能看到的一切，但不能更改任何内容。检查期间授予账户，之后收回。"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "网站设置（{{what}}）需在各网站内设置——请从网站菜单中选择一个网站。",

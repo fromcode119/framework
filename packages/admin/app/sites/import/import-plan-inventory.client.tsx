@@ -72,14 +72,14 @@ export class ImportPlanInventory extends PureReactor {
         {missing.length ? (
           <>
             <div className="fc-import-inv__group fc-import-inv__group--bad">
-              {waiting > 0 ? AdminI18n.t('sites.importPlan.notInstalledHereWaiting', { count: waiting.toLocaleString() }) : AdminI18n.t('sites.importPlan.notInstalledHere')}
+              {waiting > 0 ? AdminI18n.t('sites.importPlan.notInstalledHereWaiting', { count: waiting.toLocaleString(AdminI18n.locale) }) : AdminI18n.t('sites.importPlan.notInstalledHere')}
             </div>
             {missing.map((plugin) => {
               const rows = this.rowsWaitingOn(String(plugin.slug));
               return ImportPlanInventory.row(
                 String(plugin.slug),
                 <><b>{plugin.slug}</b> <span className="fc-import-inv__ver">{plugin.archiveVersion}</span></>,
-                rows > 0 ? AdminI18n.t('sites.importPlan.recordsCount', { count: rows.toLocaleString() }) : AdminI18n.t('sites.importPlan.noRecordsOfItsOwn'),
+                rows > 0 ? AdminI18n.t('sites.importPlan.recordsCount', { count: rows.toLocaleString(AdminI18n.locale) }) : AdminI18n.t('sites.importPlan.noRecordsOfItsOwn'),
                 <span className="fc-import-inv__badge fc-import-inv__badge--no">{AdminI18n.t('sites.importPlan.notInstalled')}</span>,
               );
             })}
@@ -87,7 +87,7 @@ export class ImportPlanInventory extends PureReactor {
         ) : null}
 
         <div className="fc-import-inv__group">
-          {theme ? AdminI18n.t('sites.importPlan.installedHereAndTheme', { count: installed.length.toLocaleString() }) : AdminI18n.t('sites.importPlan.installedHere', { count: installed.length.toLocaleString() })}
+          {theme ? AdminI18n.t('sites.importPlan.installedHereAndTheme', { count: installed.length.toLocaleString(AdminI18n.locale) }) : AdminI18n.t('sites.importPlan.installedHere', { count: installed.length.toLocaleString(AdminI18n.locale) })}
         </div>
         {installed.length === 0 && !theme ? <p className="fc-import-detail__rule">{AdminI18n.t('sites.importPlan.theArchiveNamesNoPlugin')}</p> : null}
         {installed.map((plugin) => ImportPlanInventory.row(

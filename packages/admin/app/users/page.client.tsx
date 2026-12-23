@@ -18,6 +18,7 @@ import { state, bound } from '@fromcode119/react-class-components';
 import { UsersRowActions } from '@/app/users/components/view/users-row-actions.client';
 import { UsersPageHeader } from '@/app/users/components/view/users-page-header.client';
 import { IUser } from '@/app/users/interfaces/user.interface';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { Input } from '@/components/ui/view/input.client';
@@ -87,7 +88,7 @@ export class UsersPage extends AdminComponent {
       ]);
       const userData = response.docs || [];
       if (!this.mounted) return;
-      this.roleNames = Object.fromEntries((Array.isArray(roles) ? roles : []).map((role: any) => [String(role?.slug ?? ''), String(role?.name ?? '').trim()]).filter(([slug, name]) => slug && name));
+      this.roleNames = Object.fromEntries((Array.isArray(roles) ? roles : []).map((role: any) => [String(role?.slug ?? ''), RoleWords.title(role).trim()]).filter(([slug, name]) => slug && name));
       this.loadError = '';
 
       this.users = userData;

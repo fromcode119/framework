@@ -3957,10 +3957,12 @@
       "suspended": "Призупинені"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Адміністратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Користувач",
+      "editor": "Редактор",
+      "inspector": "Перевіряльник (лише читання)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Дійсний (днів)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Не вдалося підтвердити email",
     "platformAdministrator": "Адміністратор платформи",
     "platformAdministratorExplained": "Керує всіма сайтами та платформою. Не може змінити чи видалити обліковий запис власника.",
-    "administratorNotChanged": "Роль адміністратора не змінено."
+    "administratorNotChanged": "Роль адміністратора не змінено.",
+    "rolePurposes": {
+      "admin": "Повний доступ до системи",
+      "editor": "Лише керування вмістом",
+      "user": "Звичайний доступ",
+      "inspector": "Бачить усе, що бачить адміністратор, і не може нічого змінити. Надайте на час перевірки, а потім заберіть."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Налаштування сайту ({{what}}) задаються всередині кожного сайту — виберіть сайт у меню сайтів.",

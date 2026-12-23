@@ -114,7 +114,7 @@ export class CollectionEditDerivations {
      * declaration true. The row stays VISIBLE — an operator must be able to see what the runtime wrote —
      * and the existing password-gated override remains the one deliberate way past it.
      */
-    const locked = !isNew && (collection?.admin as any)?.disableEdit === true;
+    const locked = !isNew && ((collection?.admin as any)?.disableEdit === true || (collection as any)?.api?.update === false);
     const locks = (field: any) => (locked ? { ...field, admin: { ...(field.admin || {}), readOnly: true } } : field);
     const pristine = self.state.pristineFormData || {};
     const drawnField = (field: any) => {

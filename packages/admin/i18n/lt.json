@@ -3957,10 +3957,12 @@
       "suspended": "Sustabdyti"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administratorius",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Naudotojas",
+      "editor": "Redaktorius",
+      "inspector": "Tikrintojas (tik skaityti)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Galioja (dienų)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Nepavyko patvirtinti el. pašto",
     "platformAdministrator": "Platformos administratorius",
     "platformAdministratorExplained": "Administruoja visas svetaines ir platformą. Negali keisti ar ištrinti savininko paskyros.",
-    "administratorNotChanged": "Administratoriaus vaidmuo nepakeistas."
+    "administratorNotChanged": "Administratoriaus vaidmuo nepakeistas.",
+    "rolePurposes": {
+      "admin": "Visa prieiga prie sistemos",
+      "editor": "Tik turinio valdymas",
+      "user": "Įprasta prieiga",
+      "inspector": "Mato viską, ką mato administratorius, ir negali nieko pakeisti. Suteikite paskyrai patikrinimo laikui, o po jo pašalinkite."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Svetainės nustatymai ({{what}}) nustatomi kiekvienoje svetainėje atskirai — pasirinkite svetainę iš svetainių meniu.",

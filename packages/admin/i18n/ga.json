@@ -3957,10 +3957,12 @@
       "suspended": "Curtha ar fionraí"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Riarthóir",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Úsáideoir",
+      "editor": "Eagarthóir",
+      "inspector": "Cigire (léamh amháin)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Bailí ar feadh (laethanta)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú",
     "platformAdministrator": "Riarthóir ardáin",
     "platformAdministratorExplained": "Riarann gach suíomh agus an t-ardán. Ní féidir leis cuntas an úinéara a athrú ná a scriosadh.",
-    "administratorNotChanged": "Níor athraíodh ról an riarthóra."
+    "administratorNotChanged": "Níor athraíodh ról an riarthóra.",
+    "rolePurposes": {
+      "admin": "Rochtain iomlán ar an gcóras",
+      "editor": "Bainistíocht ábhair amháin",
+      "user": "Gnáthrochtain",
+      "inspector": "Feiceann sé gach rud a fheiceann riarthóir agus ní féidir leis aon rud a athrú. Tabhair do chuntas é le linn cigireachta agus bain de é ina dhiaidh."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Socraítear socruithe suímh ({{what}}) laistigh de gach suíomh — roghnaigh ceann ó roghchlár an tsuímh.",

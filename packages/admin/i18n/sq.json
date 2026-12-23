@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Përdorues",
+      "editor": "Redaktor",
+      "inspector": "Inspektor (vetëm lexim)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "E vlefshme për (ditë)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Email-i nuk mund të konfirmohej",
     "platformAdministrator": "Administrator i platformës",
     "platformAdministratorExplained": "Administron të gjitha sajtet dhe platformën. Nuk mund ta ndryshojë ose fshijë llogarinë e pronarit.",
-    "administratorNotChanged": "Roli i administratorit nuk u ndryshua."
+    "administratorNotChanged": "Roli i administratorit nuk u ndryshua.",
+    "rolePurposes": {
+      "admin": "Qasje e plotë në sistem",
+      "editor": "Vetëm menaxhim i përmbajtjes",
+      "user": "Qasje standarde",
+      "inspector": "Sheh gjithçka që sheh administratori dhe nuk mund të ndryshojë asgjë. Jepjani një llogarie për një inspektim dhe hiqeni më pas."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cilësimet e sajtit ({{what}}) caktohen brenda çdo sajti — zgjidhni një nga menyja e sajteve.",

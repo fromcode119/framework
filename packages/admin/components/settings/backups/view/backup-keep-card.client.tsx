@@ -105,7 +105,7 @@ export class BackupKeepCard extends AdminComponent {
   }
 
   private static when(iso: string): string {
-    return new Date(iso).toLocaleString();
+    return new Date(iso).toLocaleString(AdminI18n.locale);
   }
 
   /** What happened, in the words of whoever makes the copies — or that nobody does. */

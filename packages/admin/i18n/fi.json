@@ -3957,10 +3957,12 @@
       "suspended": "Jäädytetyt"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Ylläpitäjä",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Käyttäjä",
+      "editor": "Toimittaja",
+      "inspector": "Tarkastaja (vain luku)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Voimassa (päivää)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "Sähköpostia ei voitu vahvistaa",
     "platformAdministrator": "Alustan ylläpitäjä",
     "platformAdministratorExplained": "Ylläpitää kaikkia sivustoja ja alustaa. Ei voi muuttaa tai poistaa omistajan tiliä.",
-    "administratorNotChanged": "Ylläpitäjän roolia ei muutettu."
+    "administratorNotChanged": "Ylläpitäjän roolia ei muutettu.",
+    "rolePurposes": {
+      "admin": "Täysi pääsy järjestelmään",
+      "editor": "Vain sisällönhallinta",
+      "user": "Tavallinen käyttöoikeus",
+      "inspector": "Näkee kaiken, minkä ylläpitäjä näkee, eikä voi muuttaa mitään. Anna tarkastuksen ajaksi ja poista sen jälkeen."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Sivustoasetukset ({{what}}) määritetään kunkin sivuston sisällä – valitse sivusto sivustovalikosta.",

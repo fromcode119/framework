@@ -15,6 +15,13 @@ import { IPersonFieldInput } from '@core/plugin/services/people/fields/interface
 export class PersonFieldService {
   private static readonly KEY = /^[a-z][a-zA-Z0-9]{0,63}$/;
 
+  /**
+   * Fields the person record itself has a column for. Declared as a person field, such a field is the
+   * same fact, so both hold one value: a write reaches the column too, and a person whose answer is
+   * only in the column still has it.
+   */
+  static readonly PERSON_COLUMNS: Readonly<Record<string, PersonFieldType>> = { birthDate: PersonFieldType.DATE };
+
   constructor(private readonly db: ICatalogDb) {}
 
   async list(): Promise<IPersonField[]> {
@@ -67,7 +74,7 @@ export class PersonFieldService {
       const value = PersonFieldService.decode(row?.value);
       if (value !== null) result[String(row.fieldKey)] = value;
     }
-    return result;
+    return this.withPersonColumns(personId, result);
   }
 
   /**
@@ -83,12 +90,42 @@ export class PersonFieldService {
       const type = PersonFieldType.fromValue(field.type) as PersonFieldType;
       checked.push([key, PersonFieldValue.normalize(key, type, raw, field.options.map((option) => option.key))]);
     }
-    for (const [fieldKey, value] of checked) await this.write(personId, fieldKey, value);
+    for (const [fieldKey, value] of checked) {
+      await this.write(personId, fieldKey, value);
+      if (PersonFieldService.sharesColumn(fieldKey, String(fields.get(fieldKey)?.type))) {
+        await this.db.update(SystemConstants.TABLE.PEOPLE, { id: personId }, { [fieldKey]: value });
+      }
+    }
     return this.values(personId);
   }
 
   async eraseFor(personId: number): Promise<void> {
     await this.db.delete(SystemConstants.TABLE.PERSON_FIELD_VALUES, { personId });
+  }
+
+  private async withPersonColumns(personId: number, values: Record<string, string | number | boolean | string[] | null>): Promise<Record<string, string | number | boolean | string[] | null>> {
+    const absent = Object.keys(PersonFieldService.PERSON_COLUMNS).filter((key) => values[key] === undefined);
+    if (!absent.length) return values;
+    const declared = (await this.list()).filter((field) => absent.includes(field.key) && PersonFieldService.sharesColumn(field.key, field.type));
+    if (!declared.length) return values;
+    const person = NamingStrategy.denormalizeRecord(await this.db.findOne(SystemConstants.TABLE.PEOPLE, { id: personId }) ?? {});
+    for (const { key } of declared) {
+      const day = PersonFieldService.day(person[key]);
+      if (day) values[key] = day;
+    }
+    return values;
+  }
+
+  private static sharesColumn(key: string, type: string): boolean {
+    return PersonFieldService.PERSON_COLUMNS[key]?.value === type;
+  }
+
+  /** A DATE column as `YYYY-MM-DD`: drivers hand it back as that text, or as a Date at local midnight. */
+  private static day(stored: unknown): string {
+    if (stored instanceof Date) {
+      return [stored.getFullYear(), String(stored.getMonth() + 1).padStart(2, '0'), String(stored.getDate()).padStart(2, '0')].join('-');
+    }
+    return String(stored ?? '').slice(0, 10);
   }
 
   private async write(personId: number, fieldKey: string, value: string | number | boolean | string[] | null): Promise<void> {

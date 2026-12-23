@@ -90,16 +90,16 @@ export class ImportPlanRecord {
     }
     const opaque = this.hasUnfollowedLinks ? this.table.opaqueJsonColumns.length : 0;
     const dropped = this.table.droppedColumns.length;
-    if (this.excludedRows > 0) return AdminI18n.t('sites.importPlan.stayAsTheyAre', { count: this.excludedRows.toLocaleString() });
+    if (this.excludedRows > 0) return AdminI18n.t('sites.importPlan.stayAsTheyAre', { count: this.excludedRows.toLocaleString(AdminI18n.locale) });
     if (opaque > 0) {
       return opaque === 1
         ? AdminI18n.t('sites.importPlan.linkToCheckOne')
-        : AdminI18n.t('sites.importPlan.linksToCheck', { count: opaque.toLocaleString() });
+        : AdminI18n.t('sites.importPlan.linksToCheck', { count: opaque.toLocaleString(AdminI18n.locale) });
     }
     if (dropped > 0) {
       return dropped === 1
         ? AdminI18n.t('sites.importPlan.oldFieldDroppedOne')
-        : AdminI18n.t('sites.importPlan.oldFieldsDropped', { count: dropped.toLocaleString() });
+        : AdminI18n.t('sites.importPlan.oldFieldsDropped', { count: dropped.toLocaleString(AdminI18n.locale) });
     }
     return AdminI18n.t('sites.importPlan.allOfThem');
   }
@@ -110,7 +110,7 @@ export class ImportPlanRecord {
   }
 
   private get skippedSentences(): IImportPlanSentence[] {
-    const count = this.table.rows.toLocaleString();
+    const count = this.table.rows.toLocaleString(AdminI18n.locale);
     const slug = this.table.pluginSlug;
     const owner = slug
       ? AdminI18n.t('sites.importPlan.addonMissing', { addon: slug })
@@ -125,10 +125,10 @@ export class ImportPlanRecord {
   }
 
   private get arrivalSentences(): IImportPlanSentence[] {
-    const arriving = this.arrivingRows.toLocaleString();
+    const arriving = this.arrivingRows.toLocaleString(AdminI18n.locale);
     const noun = this.name.toLowerCase();
     const opening = this.excludedRows > 0
-      ? AdminI18n.t('sites.importPlan.someArrive', { arriving, total: this.table.rows.toLocaleString(), noun })
+      ? AdminI18n.t('sites.importPlan.someArrive', { arriving, total: this.table.rows.toLocaleString(AdminI18n.locale), noun })
       : AdminI18n.t('sites.importPlan.allArrive', { arriving, noun });
     if (!this.isRemapped) return [{ text: opening, warn: false }];
     return [
@@ -151,7 +151,7 @@ export class ImportPlanRecord {
 
     if (this.excludedRows > 0) {
       out.push({
-        text: AdminI18n.t('sites.importPlan.installationWide', { count: this.excludedRows.toLocaleString() }),
+        text: AdminI18n.t('sites.importPlan.installationWide', { count: this.excludedRows.toLocaleString(AdminI18n.locale) }),
         warn: true,
       });
     }
@@ -159,7 +159,7 @@ export class ImportPlanRecord {
       out.push({
         text: opaque === 1
           ? AdminI18n.t('sites.importPlan.unfollowedLinkOne')
-          : AdminI18n.t('sites.importPlan.unfollowedLinks', { count: opaque.toLocaleString() }),
+          : AdminI18n.t('sites.importPlan.unfollowedLinks', { count: opaque.toLocaleString(AdminI18n.locale) }),
         warn: true,
       });
     }
@@ -170,7 +170,7 @@ export class ImportPlanRecord {
         // substitute no code provides. The Technical box below names each one.
         text: dropped === 1
           ? AdminI18n.t('sites.importPlan.droppedFieldOne')
-          : AdminI18n.t('sites.importPlan.droppedFields', { count: dropped.toLocaleString() }),
+          : AdminI18n.t('sites.importPlan.droppedFields', { count: dropped.toLocaleString(AdminI18n.locale) }),
         warn: true,
       });
     }
@@ -181,14 +181,14 @@ export class ImportPlanRecord {
   get idMechanics(): string {
     const { minId, taken, basis } = this.table;
     if (this.isSkipped) return AdminI18n.t('sites.importPlan.ids.skipped');
-    if (this.isRemapped) return AdminI18n.t('sites.importPlan.ids.renumbered', { min: minId?.toLocaleString(), taken: taken?.toLocaleString() });
+    if (this.isRemapped) return AdminI18n.t('sites.importPlan.ids.renumbered', { min: minId?.toLocaleString(AdminI18n.locale), taken: taken?.toLocaleString(AdminI18n.locale) });
     if (basis === String(TenantImportIdBasis.NATURAL_KEY.value)) return AdminI18n.t('sites.importPlan.ids.naturalKey');
     if (basis === String(TenantImportIdBasis.EMPTY.value)) return AdminI18n.t('sites.importPlan.ids.empty');
     if (basis === String(TenantImportIdBasis.NO_TABLE.value)) return AdminI18n.t('sites.importPlan.ids.noTable');
     if (basis === String(TenantImportIdBasis.PER_TENANT_KEY.value)) return AdminI18n.t('sites.importPlan.ids.perTenant');
     return taken === null
       ? AdminI18n.t('sites.importPlan.ids.above')
-      : AdminI18n.t('sites.importPlan.ids.aboveTaken', { taken: taken.toLocaleString() });
+      : AdminI18n.t('sites.importPlan.ids.aboveTaken', { taken: taken.toLocaleString(AdminI18n.locale) });
   }
 
   /** `column → table` for each reference the remap follows, in the planner's own terms. */

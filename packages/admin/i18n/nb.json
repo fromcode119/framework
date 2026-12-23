@@ -3960,7 +3960,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Bruker",
+      "editor": "Redaktør",
+      "inspector": "Kontrollør (kun lesing)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Gyldig i (dager)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-posten kunne ikke bekreftes",
     "platformAdministrator": "Plattformadministrator",
     "platformAdministratorExplained": "Administrerer alle nettsteder og plattformen. Kan ikke endre eller slette eierens konto.",
-    "administratorNotChanged": "Administratorrollen ble ikke endret."
+    "administratorNotChanged": "Administratorrollen ble ikke endret.",
+    "rolePurposes": {
+      "admin": "Full tilgang til systemet",
+      "editor": "Kun innholdsstyring",
+      "user": "Standardtilgang",
+      "inspector": "Ser alt en administrator ser, og kan ikke endre noe. Gi den til en konto under en kontroll, og fjern den etterpå."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nettstedsinnstillinger ({{what}}) angis i hvert enkelt nettsted – velg et fra nettstedsmenyen.",

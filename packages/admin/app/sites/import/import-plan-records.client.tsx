@@ -63,7 +63,7 @@ export class ImportPlanRecords extends Reactor {
           <span className="fc-import-rec__group-mark" aria-hidden="true">{mark}</span>
           <b>{title}</b>
           <span className="fc-import-rec__group-count">
-            {AdminI18n.t('sites.importPlan.kindsAndRecords', { kinds: records.length.toLocaleString(), records: rows.toLocaleString() })}
+            {AdminI18n.t('sites.importPlan.kindsAndRecords', { kinds: records.length.toLocaleString(AdminI18n.locale), records: rows.toLocaleString(AdminI18n.locale) })}
           </span>
         </div>
         {records.map((record) => <ImportPlanRecordRow key={record.table.name} record={record} />)}
@@ -83,7 +83,7 @@ export class ImportPlanRecords extends Reactor {
     return (
       <>
         <div className="fc-import-rec__fold">
-          <span><AdminRichText k="sites.importPlan.kindsEmpty" vars={{ count: empty.length.toLocaleString() }} /></span>
+          <span><AdminRichText k="sites.importPlan.kindsEmpty" vars={{ count: empty.length.toLocaleString(AdminI18n.locale) }} /></span>
         </div>
         <div className="fc-import-rec__foldbox">
           {groups.map((group) => (

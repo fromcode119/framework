@@ -3957,10 +3957,12 @@
       "suspended": "Pozastavení"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Správca",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Používateľ",
+      "editor": "Editor",
+      "inspector": "Kontrolór (iba čítanie)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Platnosť (dni)",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "E-mail sa nepodarilo potvrdiť",
     "platformAdministrator": "Správca platformy",
     "platformAdministratorExplained": "Spravuje všetky weby aj platformu. Účet vlastníka nemôže meniť ani odstrániť.",
-    "administratorNotChanged": "Rola správcu sa nezmenila."
+    "administratorNotChanged": "Rola správcu sa nezmenila.",
+    "rolePurposes": {
+      "admin": "Úplný prístup k systému",
+      "editor": "Iba správa obsahu",
+      "user": "Štandardný prístup",
+      "inspector": "Vidí všetko, čo správca, a nemôže nič zmeniť. Prideľte ju účtu na čas kontroly a potom ju odoberte."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavenia webu ({{what}}) sa nastavujú v rámci každého webu – vyberte web z ponuky webov.",

@@ -13,10 +13,8 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
  * `fc-settings-row` rules of `settings.css`. A row carries no colours, sizes or spacing of its own.
  *
  * What the control DOES (`explanation`) is one press away behind the ⓘ beside the name. The
- * description is always one line under the name; when the line cuts it (measured, so a sentence with a
- * link or code in it is cut like plain text), the ⓘ opens the whole of it: printed in full on every
- * visit, those sentences outweighed the values they describe, and hidden entirely they left the row a
- * bare name.
+ * description is read whole under the name; one longer than four lines is cut there (measured, so a
+ * sentence with a link or code in it is cut like plain text) and the ⓘ opens the rest of it.
  */
 export class SettingRow extends PureReactor {
   @prop declare title: ReactNode;
@@ -34,10 +32,10 @@ export class SettingRow extends PureReactor {
   @prop declare theme?: ThemeMode;
 
   /** A field description longer than this reads as an explanation (the field renderer's rows). */
-  static readonly LONG_DESCRIPTION = 90;
+  static readonly LONG_DESCRIPTION = 320;
 
   @state private helpOpen = false;
-  /** The one line under the name does not hold the whole description. */
+  /** The lines under the name do not hold the whole description. */
   @state private cut = false;
   @ref declare descRef: Ref<HTMLParagraphElement>;
 
@@ -45,7 +43,6 @@ export class SettingRow extends PureReactor {
   private measure(): void {
     const line = this.descRef.current;
     if (!line) return;
-    // One line with an ellipsis on a wide screen, two clamped lines on a phone: either way is cut.
     const cut = line.scrollWidth > line.clientWidth + 1 || line.scrollHeight > line.clientHeight + 1;
     if (cut !== this.cut) this.cut = cut;
   }

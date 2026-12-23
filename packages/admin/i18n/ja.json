@@ -3957,10 +3957,12 @@
       "suspended": "停止中"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "管理者",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "ユーザー",
+      "editor": "編集者",
+      "inspector": "監査者（閲覧のみ）"
     },
     "hasAccount": "Can sign in",
     "validForDays": "有効期間（日）",
@@ -3979,7 +3981,13 @@
     "emailConfirmFailed": "メールアドレスを確認できませんでした",
     "platformAdministrator": "プラットフォーム管理者",
     "platformAdministratorExplained": "すべてのサイトとプラットフォームを管理します。所有者のアカウントは変更も削除もできません。",
-    "administratorNotChanged": "管理者の役割は変更されませんでした。"
+    "administratorNotChanged": "管理者の役割は変更されませんでした。",
+    "rolePurposes": {
+      "admin": "システムへのフルアクセス",
+      "editor": "コンテンツ管理のみ",
+      "user": "標準アクセス",
+      "inspector": "管理者が見るものをすべて閲覧できますが、何も変更できません。監査の間だけアカウントに付与し、終わったら外してください。"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "サイト設定（{{what}}）は各サイト内で設定します。サイトメニューからサイトを選択してください。",

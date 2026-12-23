@@ -193,7 +193,7 @@ export class EditHeader extends PureReactor {
           {formData?.scheduledPublishAt && (formData.status === 'draft' || !formData.status) ? (
             <span className={`${head}__badge`}>
               <FrameworkIcons.Clock size={12} />
-              {new Date(formData.scheduledPublishAt).toLocaleDateString()}
+              {new Date(formData.scheduledPublishAt).toLocaleDateString(AdminI18n.locale)}
             </span>
           ) : null}
           {this.showPreview ? (

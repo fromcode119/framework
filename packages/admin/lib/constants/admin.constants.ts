@@ -167,6 +167,7 @@ export class AdminConstants {
     TENANTS_IMPORT_EXECUTE: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANTS_IMPORT_EXECUTE),
     TENANTS_IMPORT_STANDALONE: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANTS_IMPORT_STANDALONE),
     TENANTS_ADOPT: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_TENANTS_ADOPT),
+    SEARCH: AdminApiPaths.versionedRoute(SystemConstants.API_PATH.SYSTEM.BASE, RouteConstants.SEGMENTS.ADMIN_SEARCH),
     STATS: {
       COLLECTIONS: AdminApiPaths.v(SystemConstants.API_PATH.SYSTEM.ADMIN_STATS),
       SECURITY: AdminApiPaths.versionedRoute(SystemConstants.API_PATH.SYSTEM.BASE, RouteConstants.SEGMENTS.ADMIN_STATS_SECURITY),
