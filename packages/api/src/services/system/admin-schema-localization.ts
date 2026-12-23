@@ -31,6 +31,7 @@ export class AdminSchemaLocalization {
       AdminSchemaLocalization.lookup(manager, locale),
       // Key names have no literal in the schema to fall back on, so with no language they are read in English.
       (pluginSlug, key) => manager.i18n.entries(`${pluginSlug}.${key}`, AdminSchemaLocalization.target(locale) || 'en'),
+      (pluginSlug, english) => (AdminSchemaLocalization.target(locale) ? manager.i18n.settingText(pluginSlug, english, AdminSchemaLocalization.target(locale)) : ''),
     );
   }
 

@@ -3513,7 +3513,8 @@ a.fc-parts__label:hover { text-decoration: underline; }
    it has to read as apart from whatever row happens to be under it. */
 /* Above the page and the menu (200), below what a command opens: a sheet (500) or a dialog (600) covers the bar
    instead of leaving it clickable over its own Save. */
-.fc-command-bar { position: fixed; inset-inline: 16px; bottom: 32px; z-index: 400; display: flex; justify-content: center; pointer-events: none; }
+.fc-command-bar { position: fixed; inset-inline: 16px; bottom: 32px; z-index: 400; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.fc-command-bar__notice { max-width: min(560px, 100%); padding: 10px 16px; border-radius: 12px; background: #18181b; color: #fda4af; font-size: 13px; line-height: 20px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 8px 16px 0 rgb(0 0 0 / .16); pointer-events: auto; }
 .fc-command-bar__bar { --fc-command-ink: rgb(255 255 255 / .88); --fc-command-ink-quiet: rgb(255 255 255 / .56); --fc-command-line: rgb(255 255 255 / .16); display: flex; align-items: center; max-width: 100%; overflow: hidden; padding: 0 4px; border-radius: 999px; background: #18181b; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 8px 16px 0 rgb(0 0 0 / .16), 0 16px 32px 0 rgb(0 0 0 / .16); pointer-events: auto; }
 .fc-command-bar__value { padding: 10px 12px; color: var(--fc-command-ink-quiet); font-size: 13px; line-height: 20px; font-weight: var(--fc-weight-strong); white-space: nowrap; }
 .fc-command-bar__separator { flex: none; width: 1px; height: 40px; background: var(--fc-command-line); }
@@ -3650,9 +3651,10 @@ a.fc-parts__label:hover { text-decoration: underline; }
 
 /* ---------- The record's save bar, on the command bar ---------- */
 .fc-edit-footer__status { display: inline-flex; align-items: center; gap: 8px; }
+/* A phone has room for the dot and the two commands: the words beside the dot pushed the first command under the second. */
+@media (max-width: 479px) { .fc-edit-footer__status > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .fc-edit-footer__dot { flex: none; width: 8px; height: 8px; border-radius: 999px; background: rgb(255 255 255 / .32); }
 .fc-edit-footer__dot[data-dirty="true"] { background: #f59e0b; }
-.fc-edit-footer__error { color: #fda4af; }
 .fc-edit-footer__summary { display: none; width: 220px; margin-inline: 4px 8px; }
 @media (min-width: 1024px) { .fc-edit-footer__summary { display: flex; } }
 .fc-command-bar__bar .fc-field { height: 28px; padding: 4px 8px; background: #27272a; color: rgb(255 255 255 / .88); box-shadow: 0 0 0 1px rgb(255 255 255 / .12); }

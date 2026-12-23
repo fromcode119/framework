@@ -210,6 +210,7 @@ export class EditPageBody extends PureReactor {
             {!isNew && (
               <EditMoreSectionsCard
                 sections={edit.moreSections || []}
+                drawn={[...standardMainFieldSections, ...fullWidthMainFieldSections, ...sidebarFieldSections]}
                 openKey={edit.openedSections.join(',')}
                 recordHref={recordHref}
                 navigate={openSection}

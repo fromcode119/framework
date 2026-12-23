@@ -45,8 +45,8 @@ export class EditFooter extends PureReactor {
   }
 
   /**
-   * After a refused save the bar grows by its message and this command lands where Create stood a moment
-   * ago, so a second press on Create threw the whole form away. Then it asks first.
+   * After a refused save this asks first: a second press meant for Create, landing beside it, threw the
+   * whole form away.
    */
   @bound
   private onDiscardPressed(): void {
@@ -95,12 +95,11 @@ export class EditFooter extends PureReactor {
         {/* A new entry is always "dirty" (nothing exists on the server yet), so testing isDirty
             first made "New entry" unreachable and an untouched new form claimed unsaved changes. */}
         <span>{this.isNew ? AdminI18n.t('collection.edit.newEntry') : AdminI18n.t('collection.edit.unsavedChanges')}</span>
-        {this.saveError ? <span role="alert" className="fc-edit-footer__error">{AdminI18n.t('collection.edit.notSaved', { reason: this.saveError })}</span> : null}
       </span>
     );
     return (
       <>
-      <CommandBar open value={status} className={this.inPanel ? 'fc-edit-footer fc-edit-footer--panel' : 'fc-edit-footer'}>
+      <CommandBar open value={status} notice={this.saveError ? AdminI18n.t('collection.edit.notSaved', { reason: this.saveError }) : undefined} className={this.inPanel ? 'fc-edit-footer fc-edit-footer--panel' : 'fc-edit-footer'}>
         {/* The note for the version history goes with the save it describes; a new record has no history yet. */}
         {this.isNew ? null : (
           <Input
