@@ -11,6 +11,7 @@ import { TenantMode } from '@core/tenant/tenant-mode';
 import { StringUtils } from '@core/utils/string-utils';
 import { PluginAccountRoles } from '@core/plugin/context/plugin-account-roles';
 import { PluginPasswordSetup } from '@core/plugin/context/plugin-password-setup';
+import { PersonAccountLink } from '@core/plugin/services/people/person-account-link';
 import { PluginSignInLink } from '@core/plugin/context/plugin-sign-in-link';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 
@@ -213,6 +214,7 @@ export class UsersContextProxy {
          * default here is `customer` — enough to demote a site's own administrator on a second call.
          */
         const joinThisSite = async (userId: unknown): Promise<void> => {
+          await PersonAccountLink.claim(manager.db, userId, email);
           if (!tenantId || userId == null) return;
           const memberships = new TenantMembershipService(manager.db);
           if ((await memberships.rolesForTenant(String(userId), tenantId)) !== null) return;

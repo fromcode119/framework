@@ -1,4 +1,4 @@
-import { SystemConstants } from '@fromcode119/core';
+import { AccountDirectory, SystemConstants } from '@fromcode119/core';
 import { PeopleSelfService } from '@api/services/people-self-service';
 import { AuthUtils } from '@api/utils/auth';
 import { UserManagementService } from '@api/services/user-management-service';
@@ -216,6 +216,13 @@ export class PeopleManagementService {
 
     const email = String(data?.email || person.email || '').trim().toLowerCase();
     if (!email) throw new Error('An email is required to create a login account');
+
+    // The address may already have its account here (a purchase makes one): that account is this person's.
+    const held = await AccountDirectory.findByEmail(this.db, email);
+    if (held?.id != null) {
+      await this.linkUser(personId, Number(held.id));
+      return { userId: Number(held.id) };
+    }
 
     const userId = await this.users.saveUser(null, {
       email,

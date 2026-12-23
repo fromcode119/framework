@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.884] - 2026-12-23
+
+### Fixed
+
+- **people**: a person and the account with the same email are linked when either is created, and "Create login account" links an account that already exists
+- **media**: Activity no longer says that everyone opened what they were sent when nothing was sent
+- **settings**: in Bulgarian the fallback site address is named as such, not as a second "site address"
+
 ## [0.2.883] - 2026-12-23
 
 ### Added

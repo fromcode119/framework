@@ -238,7 +238,7 @@ describe('context.users.create joins the site that asked', () => {
     await inSite('my-site', () => proxy(manager).create(newUser));
 
     expect(memberships[0].roles).toEqual(['admin']);
-    expect(db.update).not.toHaveBeenCalled();
+    expect(db.update.mock.calls.filter(([table]: any[]) => table !== 'people')).toEqual([]);
   });
 
   it('writes no membership on a single-site deployment', async () => {
