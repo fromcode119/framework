@@ -6,11 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.872] - 2026-12-23
+
+### Fixed
+
+- **core**: a plugin updated while its process is being replaced keeps its collections ([#2180](https://github.com/fromcode119/framework/pull/2180))
+
 ## [0.2.871] - 2026-12-23
 
 ### Fixed
 
-- **console**: a refused new record keeps what was typed, extension screens open on the first visit, and texts that fail to load are asked for again
+- **console**: a refused new record keeps what was typed, extension screens open on the first visit, and texts load again after a failure (0.2.871) ([#2179](https://github.com/fromcode119/framework/pull/2179))
 
 ## [0.2.870] - 2026-12-23
 
