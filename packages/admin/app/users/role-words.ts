@@ -14,11 +14,11 @@ export class RoleWords {
   };
 
   static title(role: any): string {
-    return RoleWords.word(role, 'name', 'roleNames') || String(role?.slug ?? '');
+    return RoleWords.word(role, role?.name, 'roleNames', RoleWords.created(role)?.name) || String(role?.slug ?? '');
   }
 
   static purpose(role: any): string {
-    return RoleWords.word(role, 'description', 'rolePurposes');
+    return RoleWords.word(role, role?.description, 'rolePurposes', RoleWords.created(role)?.description);
   }
 
   /** The word for a role where only its slug is known. */
@@ -26,10 +26,13 @@ export class RoleWords {
     return AdminI18n.optional(`users.roleNames.${slug}`) || slug;
   }
 
-  private static word(role: any, part: 'name' | 'description', words: string): string {
-    const stored = String(role?.[part] ?? '');
-    const slug = String(role?.slug ?? '');
-    if (!stored || RoleWords.CREATED[slug]?.[part] !== stored) return stored;
-    return AdminI18n.optional(`users.${words}.${slug}`) || stored;
+  private static created(role: any): { name: string; description: string } | undefined {
+    return RoleWords.CREATED[String(role?.slug ?? '')];
+  }
+
+  private static word(role: any, value: unknown, words: string, created?: string): string {
+    const stored = String(value ?? '');
+    if (!stored || created !== stored) return stored;
+    return AdminI18n.optional(`users.${words}.${String(role?.slug ?? '')}`) || stored;
   }
 }

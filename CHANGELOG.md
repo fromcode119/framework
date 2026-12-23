@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.885]
+## [0.2.885] - 2026-12-24
+
+### Fixed
 
 - The console speaks the operator's language in the places that stayed English: the permission list, role names, sign-in provider instructions, backup names. Dates follow the console's language, not the browser's.
 - The search on top finds a record by its number and every settings screen by its name.

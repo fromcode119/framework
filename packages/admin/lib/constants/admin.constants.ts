@@ -290,8 +290,7 @@ export class AdminConstants {
   /**
    * Only destinations that actually resolve may be listed here. `docs.fromcode.com` does not exist
    * (DNS/connection failure on `/`, `/support` and `/developer-guide`) and `x.com/fromcode119` returns
-   * 404, so DOCUMENTATION, DEVELOPER_GUIDE, SUPPORT and TWITTER were removed along with every link
-   * that rendered them — shipping a nav item to nowhere is the same class of lie as a fabricated stat.
+   * 404, so DOCUMENTATION, DEVELOPER_GUIDE, SUPPORT and TWITTER were removed with every link to them.
    * Re-add an entry only once its URL has been verified to respond.
    */
   static readonly FRAMEWORK_RESOURCES = {
