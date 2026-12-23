@@ -2,6 +2,8 @@ import { ThemeMode } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Input } from '@/components/ui/view/input.client';
+import { DateTimePicker } from '@/components/ui/date-time-picker/view/index.client';
+import { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enums/date-time-picker-granularity.enum';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { Select } from '@/components/ui/view/select.client';
 import { Checkbox } from '@/components/ui/view/checkbox.client';
@@ -25,11 +27,10 @@ export class PersonFieldControl extends PureReactor {
       onChange={(event) => this.onChange(event.target.value)} />;
   }
 
-  private static localDateTime(value: string | number | boolean | string[] | null): string {
-    if (!value) return '';
-    const date = new Date(String(value));
-    if (Number.isNaN(date.getTime())) return '';
-    return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+  /** The console's own picker: a day, a time of day, or a moment (stored as an ISO instant, read in the site's time zone). */
+  private picker(granularity: DateTimePickerGranularity): ReactNode {
+    return <DateTimePicker value={this.value == null ? '' : String(this.value)} granularity={granularity} disabled={this.disabled}
+      onChange={(next: string | null) => this.onChange(next || null)} />;
   }
 
   private choices(): ReactNode {
@@ -51,12 +52,9 @@ export class PersonFieldControl extends PureReactor {
       case 'longText':
         return <TextArea value={value == null ? '' : String(value)} disabled={disabled} rows={4} onChange={(event) => this.onChange(event.target.value)} />;
       case 'number': return this.text('number');
-      case 'date': return this.text('date');
-      case 'time': return this.text('time');
-      case 'datetime':
-        // Stored as an ISO instant; the input speaks the reader's local wall time.
-        return <Input type="datetime-local" value={PersonFieldControl.localDateTime(value)} disabled={disabled}
-          onChange={(event) => this.onChange(event.target.value ? new Date(event.target.value).toISOString() : null)} />;
+      case 'date': return this.picker(DateTimePickerGranularity.DATE);
+      case 'time': return this.picker(DateTimePickerGranularity.TIME);
+      case 'datetime': return this.picker(DateTimePickerGranularity.DATETIME);
       case 'boolean':
         return <BooleanToggleField checked={value === true} disabled={disabled} theme={theme} onChange={(checked) => this.onChange(checked)} />;
       case 'choice':

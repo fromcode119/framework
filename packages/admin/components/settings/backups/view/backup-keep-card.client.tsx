@@ -4,7 +4,8 @@ import { NightlyBackupMode, SystemConstants } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Card } from '@/components/ui/view/card.client';
 import { NumberStepper } from '@/components/ui/number-stepper';
-import { Input } from '@/components/ui/view/input.client';
+import { DateTimePicker } from '@/components/ui/date-time-picker/view/index.client';
+import { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enums/date-time-picker-granularity.enum';
 import { Select } from '@/components/ui/view/select.client';
 import { SettingRow } from '@/components/ui/view/setting-row.client';
 import { Hint } from '@/components/ui/view/hint.client';
@@ -72,7 +73,7 @@ export class BackupKeepCard extends AdminComponent {
   }
 
   @bound private onMode(value: string): void { this.mode = value; }
-  @bound private onAt(event: { target: { value: string } }): void { this.at = event.target.value; }
+  @bound private onAt(value: string | null): void { this.at = value || ''; }
   @bound private onDaily(value: number | string): void { this.daily = String(value); }
   @bound private onWeekly(value: number | string): void { this.weekly = String(value); }
   @bound private onMonthly(value: number | string): void { this.monthly = String(value); }
@@ -160,7 +161,7 @@ export class BackupKeepCard extends AdminComponent {
           <SettingRow theme={this.theme} title={AdminI18n.t('settings.components.backupNightlyAt')} stacked description={AdminI18n.t('settings.components.backupNightlyAtDescription')}>
             <div className="fc-settings-group">
               <div className="fc-settings-short fc-settings-short--narrow">
-                <Input type="time" value={this.at} onChange={this.onAt} disabled={!this.loaded} />
+                <DateTimePicker granularity={DateTimePickerGranularity.TIME} value={this.at} onChange={this.onAt} disabled={!this.loaded} />
               </div>
             </div>
           </SettingRow>

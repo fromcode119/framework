@@ -104,9 +104,9 @@ export class PersonEditPage extends PersonEditPageActions {
                     {this.field(AdminI18n.t('users.firstName2'), 'firstName')}
                     {this.field(AdminI18n.t('users.lastName2'), 'lastName')}
                     {this.field(AdminI18n.t('users.displayName'), 'displayName')}
-                    {this.field('Email', 'email', 'email', linked)}
-                    {this.field('Phone', 'phone', 'tel')}
-                    {this.field(AdminI18n.t('users.birthDate'), 'birthDate', 'date')}
+                    {this.field(AdminI18n.t('users.eMailAddress'), 'email', 'email', linked)}
+                    {this.field(AdminI18n.t('ui.address.phone'), 'phone', 'tel')}
+                    {this.dayField(AdminI18n.t('users.birthDate'), 'birthDate')}
                   </div>
                   {linked ? <Hint>{AdminI18n.t('users.thisPersonHasALogin')}</Hint> : null}
                   {linked ? (
