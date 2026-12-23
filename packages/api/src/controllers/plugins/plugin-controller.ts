@@ -77,6 +77,7 @@ export class PluginController extends BaseController {
       approvedCapabilities: p.approvedCapabilities,
       healthStatus: p.healthStatus || PluginRegistryHealth.HEALTHY,
       heldReason: p.heldReason,
+      heldDetail: p.heldDetail,
       // A newer version that asks for more than was approved waits here; the one above keeps running.
       waitingUpdate: this.manager.waitingUpdate(p.manifest.slug),
       multiTenant: TenantMode.isEnabled(),

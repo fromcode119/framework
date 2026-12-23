@@ -1467,6 +1467,7 @@
       "needsAttention": "Kräver åtgärd",
       "needsReApproval": "Kräver nytt godkännande",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Ändrade behörigheter sedan godkännandet: {{drift}}",
       "heldPendingReApprovalOf": "Pausat i väntan på nytt godkännande av ändrade behörigheter.",
       "approveEnable": "Godkänn och aktivera",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Tillägget kräver nyare plattform",
           "trigger": "När ett tillägg kräver en nyare plattformsversion än denna."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

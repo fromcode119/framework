@@ -41,6 +41,12 @@ export interface IPluginManifest {
    */
   platform?: boolean;
 
+  /**
+   * This plugin goes into a copy handed over to run on its owner's server only with a key for that
+   * address (ExtensionLicenceCheck). Left out, a handed-over copy of it runs freely, always.
+   */
+  keyWhenHandedOver?: boolean;
+
   // Dependencies
   dependencies?: Record<string, string>; // pluginSlug -> semver
   peerDependencies?: Record<string, string>;

@@ -1467,6 +1467,7 @@
       "needsAttention": "Krever oppmerksomhet",
       "needsReApproval": "Må godkjennes på nytt",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Endrede tillatelser siden godkjenning: {{drift}}",
       "heldPendingReApprovalOf": "Holdes tilbake til de endrede tillatelsene er godkjent på nytt.",
       "approveEnable": "Godkjenn og aktiver",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Utvidelsen trenger nyere plattform",
           "trigger": "Når en utvidelse trenger en nyere plattformversjon enn denne."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

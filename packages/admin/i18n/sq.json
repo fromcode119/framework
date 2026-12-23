@@ -1467,6 +1467,7 @@
       "needsAttention": "Kërkon vëmendje",
       "needsReApproval": "Kërkon rimiratim",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Ndryshim aftësish që nga miratimi: {{drift}}",
       "heldPendingReApprovalOf": "E pezulluar në pritje të rimiratimit të aftësive të ndryshuara.",
       "approveEnable": "Mirato dhe aktivizo",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Shtojca kërkon platformë më të re",
           "trigger": "Kur një shtojcë kërkon version më të ri të platformës se ky."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

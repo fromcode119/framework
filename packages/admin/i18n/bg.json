@@ -1504,6 +1504,7 @@
       "needsAttention": "Изисква внимание",
       "needsReApproval": "Нужно е повторно одобрение",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Иска ключ",
       "capabilityChangeSinceApproval": "Промяна в правата след одобрението: {{drift}}",
       "heldPendingReApprovalOf": "Задържан до повторно одобрение на променените права.",
       "approveEnable": "Одобри и включи",
@@ -5401,6 +5402,10 @@
         "pluginCoreTooOld": {
           "label": "Плъгинът иска по-нова платформа",
           "trigger": "Когато плъгин изисква по-нова версия на платформата от тази."
+        },
+        "pluginNeedsKey": {
+          "label": "Плъгин иска ключ",
+          "trigger": "Когато предаден плъгин няма ключ за тази инсталация."
         },
         "pluginRolledBack": {
           "label": "Плъгинът е върнат на предишната версия",

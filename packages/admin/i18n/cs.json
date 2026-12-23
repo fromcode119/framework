@@ -1467,6 +1467,7 @@
       "needsAttention": "Vyžaduje pozornost",
       "needsReApproval": "Vyžaduje opětovné schválení",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Změna oprávnění od schválení: {{drift}}",
       "heldPendingReApprovalOf": "Pozastaveno do opětovného schválení změněných oprávnění.",
       "approveEnable": "Schválit a zapnout",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin potřebuje novější platformu",
           "trigger": "Když plugin potřebuje novější verzi platformy než tuto."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

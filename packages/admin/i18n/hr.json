@@ -1467,6 +1467,7 @@
       "needsAttention": "Potrebna pažnja",
       "needsReApproval": "Potrebno ponovno odobrenje",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Promjena mogućnosti od odobrenja: {{drift}}",
       "heldPendingReApprovalOf": "Zadržano do ponovnog odobrenja promijenjenih mogućnosti.",
       "approveEnable": "Odobri i omogući",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Dodatak treba noviju platformu",
           "trigger": "Kada dodatak treba noviju verziju platforme od ove."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

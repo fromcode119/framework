@@ -1467,6 +1467,7 @@
       "needsAttention": "확인 필요",
       "needsReApproval": "재승인 필요",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "승인 이후 권한 변경: {{drift}}",
       "heldPendingReApprovalOf": "변경된 권한의 재승인을 기다리며 보류 중입니다.",
       "approveEnable": "승인 및 활성화",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "플러그인에 더 새로운 플랫폼 필요",
           "trigger": "플러그인이 이보다 새로운 플랫폼 버전을 필요로 할 때."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

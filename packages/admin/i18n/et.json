@@ -1467,6 +1467,7 @@
       "needsAttention": "Vajab tähelepanu",
       "needsReApproval": "Vajab uuesti kinnitamist",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Õiguste muutus pärast kinnitamist: {{drift}}",
       "heldPendingReApprovalOf": "Peatatud, kuni muutunud õigused uuesti kinnitatakse.",
       "approveEnable": "Kinnita ja lülita sisse",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Pistikprogramm vajab uuemat platvormi",
           "trigger": "Kui pistikprogramm vajab sellest uuemat platvormi versiooni."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

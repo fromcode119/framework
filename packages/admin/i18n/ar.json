@@ -1467,6 +1467,7 @@
       "needsAttention": "تحتاج إلى انتباه",
       "needsReApproval": "تحتاج إلى إعادة موافقة",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "تغيّر في الصلاحيات منذ الموافقة: {{drift}}",
       "heldPendingReApprovalOf": "معلّقة بانتظار إعادة الموافقة على الصلاحيات المتغيّرة.",
       "approveEnable": "الموافقة والتفعيل",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "الإضافة تحتاج إلى منصة أحدث",
           "trigger": "عندما تحتاج إضافة إلى إصدار من المنصة أحدث من هذا."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

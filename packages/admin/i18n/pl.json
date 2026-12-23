@@ -1467,6 +1467,7 @@
       "needsAttention": "Wymaga uwagi",
       "needsReApproval": "Wymaga ponownego zatwierdzenia",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Zmiana uprawnień od zatwierdzenia: {{drift}}",
       "heldPendingReApprovalOf": "Wstrzymano do czasu ponownego zatwierdzenia zmienionych uprawnień.",
       "approveEnable": "Zatwierdź i włącz",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Wtyczka wymaga nowszej platformy",
           "trigger": "Gdy wtyczka wymaga nowszej wersji platformy niż ta."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

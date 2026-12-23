@@ -1467,6 +1467,7 @@
       "needsAttention": "需要处理",
       "needsReApproval": "需要重新批准",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "批准后权限发生变更：{{drift}}",
       "heldPendingReApprovalOf": "已暂停，等待重新批准变更的权限。",
       "approveEnable": "批准并启用",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "插件需要更新的平台",
           "trigger": "当插件需要比当前更新的平台版本时。"
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

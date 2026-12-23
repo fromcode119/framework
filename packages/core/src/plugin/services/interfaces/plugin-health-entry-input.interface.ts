@@ -13,6 +13,7 @@ export interface IPluginHealthEntryInput {
   state: PluginState;
   healthStatus?: PluginRegistryHealth;
   heldReason?: PluginHeldReason;
+  heldDetail?: string;
   error?: string;
   manifestCapabilities?: string[];
   approvedCapabilities?: string[];

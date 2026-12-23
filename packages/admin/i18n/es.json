@@ -1467,6 +1467,7 @@
       "needsAttention": "Requiere atención",
       "needsReApproval": "Requiere reaprobación",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Cambio de capacidades desde la aprobación: {{drift}}",
       "heldPendingReApprovalOf": "Retenido hasta que se reaprueben las capacidades modificadas.",
       "approveEnable": "Aprobar y activar",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "El plugin necesita una plataforma más nueva",
           "trigger": "Cuando un plugin necesita una versión de la plataforma más nueva que esta."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

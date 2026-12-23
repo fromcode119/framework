@@ -1467,6 +1467,7 @@
       "needsAttention": "Kailangan ng atensyon",
       "needsReApproval": "Kailangang muling aprubahan",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Pagbabago sa kakayahan mula nang aprubahan: {{drift}}",
       "heldPendingReApprovalOf": "Naka-hold habang hinihintay ang muling pag-apruba ng mga binagong kakayahan.",
       "approveEnable": "Aprubahan at i-enable",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Kailangan ng plugin ng mas bagong platform",
           "trigger": "Kapag kailangan ng plugin ng mas bagong bersyon ng platform kaysa rito."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

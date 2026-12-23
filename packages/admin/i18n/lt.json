@@ -1467,6 +1467,7 @@
       "needsAttention": "Reikia dėmesio",
       "needsReApproval": "Reikia patvirtinti iš naujo",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Galimybių pokytis nuo patvirtinimo: {{drift}}",
       "heldPendingReApprovalOf": "Sulaikyta, kol bus iš naujo patvirtintos pakitusios galimybės.",
       "approveEnable": "Patvirtinti ir įjungti",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Įskiepiui reikia naujesnės platformos",
           "trigger": "Kai įskiepiui reikia naujesnės platformos versijos nei ši."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

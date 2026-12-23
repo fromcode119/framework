@@ -1467,6 +1467,7 @@
       "needsAttention": "Vereist aandacht",
       "needsReApproval": "Opnieuw goedkeuren vereist",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Gewijzigde rechten sinds goedkeuring: {{drift}}",
       "heldPendingReApprovalOf": "Tegengehouden in afwachting van hergoedkeuring van gewijzigde rechten.",
       "approveEnable": "Goedkeuren en inschakelen",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin vraagt een nieuwer platform",
           "trigger": "Wanneer een plugin een nieuwere platformversie nodig heeft dan deze."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

@@ -1467,6 +1467,7 @@
       "needsAttention": "İlgilenilmesi gerekiyor",
       "needsReApproval": "Yeniden onay gerekiyor",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Onaydan sonraki yetenek değişikliği: {{drift}}",
       "heldPendingReApprovalOf": "Değişen yeteneklerin yeniden onaylanması bekleniyor.",
       "approveEnable": "Onayla ve etkinleştir",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Eklenti daha yeni bir platform istiyor",
           "trigger": "Bir eklenti bundan daha yeni bir platform sürümü gerektirdiğinde."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

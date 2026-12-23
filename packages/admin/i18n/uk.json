@@ -1467,6 +1467,7 @@
       "needsAttention": "Потребує уваги",
       "needsReApproval": "Потребує повторного схвалення",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Зміни дозволів після схвалення: {{drift}}",
       "heldPendingReApprovalOf": "Призупинено до повторного схвалення змінених дозволів.",
       "approveEnable": "Схвалити й увімкнути",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Плагіну потрібна новіша платформа",
           "trigger": "Коли плагіну потрібна новіша версія платформи, ніж ця."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

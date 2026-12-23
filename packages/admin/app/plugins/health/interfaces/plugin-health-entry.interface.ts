@@ -5,6 +5,7 @@ export interface IPluginHealthEntry {
   state: string;
   healthStatus?: string;
   heldReason?: string;
+  heldDetail?: string;
   error?: string;
   manifestCapabilities?: string[];
   approvedCapabilities?: string[];

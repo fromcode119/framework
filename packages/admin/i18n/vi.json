@@ -1467,6 +1467,7 @@
       "needsAttention": "Cần chú ý",
       "needsReApproval": "Cần phê duyệt lại",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Quyền hạn đã thay đổi kể từ khi phê duyệt: {{drift}}",
       "heldPendingReApprovalOf": "Bị tạm giữ chờ phê duyệt lại các quyền hạn đã thay đổi.",
       "approveEnable": "Phê duyệt và bật",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin cần nền tảng mới hơn",
           "trigger": "Khi một plugin cần phiên bản nền tảng mới hơn bản này."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

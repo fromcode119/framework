@@ -1467,6 +1467,7 @@
       "needsAttention": "ต้องได้รับการดูแล",
       "needsReApproval": "ต้องอนุมัติซ้ำ",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "สิทธิ์ที่เปลี่ยนไปตั้งแต่การอนุมัติ: {{drift}}",
       "heldPendingReApprovalOf": "ถูกระงับไว้ระหว่างรอการอนุมัติสิทธิ์ที่เปลี่ยนแปลงซ้ำ",
       "approveEnable": "อนุมัติและเปิดใช้งาน",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "ปลั๊กอินต้องการแพลตฟอร์มที่ใหม่กว่า",
           "trigger": "เมื่อปลั๊กอินต้องการแพลตฟอร์มเวอร์ชันใหม่กว่านี้"
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

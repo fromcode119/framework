@@ -1467,6 +1467,7 @@
       "needsAttention": "Χρειάζεται προσοχή",
       "needsReApproval": "Χρειάζεται επανέγκριση",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Αλλαγή δυνατοτήτων από την έγκριση: {{drift}}",
       "heldPendingReApprovalOf": "Σε αναμονή επανέγκρισης των αλλαγμένων δυνατοτήτων.",
       "approveEnable": "Έγκριση και ενεργοποίηση",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Το πρόσθετο θέλει νεότερη πλατφόρμα",
           "trigger": "Όταν ένα πρόσθετο χρειάζεται νεότερη έκδοση πλατφόρμας από αυτήν."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

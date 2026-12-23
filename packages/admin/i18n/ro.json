@@ -1467,6 +1467,7 @@
       "needsAttention": "Necesită atenție",
       "needsReApproval": "Necesită reaprobare",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Modificare de capabilități de la aprobare: {{drift}}",
       "heldPendingReApprovalOf": "Reținut până la reaprobarea capabilităților modificate.",
       "approveEnable": "Aprobă și activează",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Pluginul cere o platformă mai nouă",
           "trigger": "Când un plugin cere o versiune a platformei mai nouă decât aceasta."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

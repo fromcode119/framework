@@ -1467,6 +1467,7 @@
       "needsAttention": "Требует внимания",
       "needsReApproval": "Требуется повторное одобрение",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Изменения разрешений с момента одобрения: {{drift}}",
       "heldPendingReApprovalOf": "Приостановлен до повторного одобрения изменённых разрешений.",
       "approveEnable": "Одобрить и включить",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Плагину нужна более новая платформа",
           "trigger": "Когда плагину нужна более новая версия платформы, чем эта."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

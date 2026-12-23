@@ -1467,6 +1467,7 @@
       "needsAttention": "Perlu perhatian",
       "needsReApproval": "Perlu persetujuan ulang",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Perubahan kapabilitas sejak disetujui: {{drift}}",
       "heldPendingReApprovalOf": "Ditahan menunggu persetujuan ulang atas kapabilitas yang berubah.",
       "approveEnable": "Setujui & aktifkan",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin memerlukan platform lebih baru",
           "trigger": "Saat plugin memerlukan versi platform yang lebih baru dari ini."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

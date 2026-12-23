@@ -1467,6 +1467,7 @@
       "needsAttention": "Vaatii huomiota",
       "needsReApproval": "Vaatii uudelleenhyväksynnän",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Oikeuksien muutos hyväksynnän jälkeen: {{drift}}",
       "heldPendingReApprovalOf": "Pysäytetty, kunnes muuttuneet oikeudet hyväksytään uudelleen.",
       "approveEnable": "Hyväksy ja ota käyttöön",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Laajennus vaatii uudemman alustan",
           "trigger": "Kun laajennus vaatii uudemman alustaversion kuin tämä."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

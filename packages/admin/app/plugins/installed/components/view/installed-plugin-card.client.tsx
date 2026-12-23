@@ -120,8 +120,8 @@ export class InstalledPluginCard extends PureReactor {
           : <Icon name={String((plugin.manifest as any)?.admin?.icon || 'Box')} size={16} strokeWidth={1.5} />}
         title={<AdminLink href={AdminConstants.ROUTES.PLUGINS.DETAIL(this.slug)}>{plugin.manifest.name}</AdminLink>}
         badges={this.pills()}
-        description={plugin.error ? plugin.error : (plugin.manifest.description || AdminI18n.t('plugins.list.defaultDescription', { name: plugin.manifest.name }))}
-        descriptionTitle={plugin.error || plugin.manifest.description || undefined}
+        description={plugin.error || plugin.heldDetail ? plugin.error || plugin.heldDetail : (plugin.manifest.description || AdminI18n.t('plugins.list.defaultDescription', { name: plugin.manifest.name }))}
+        descriptionTitle={plugin.error || plugin.heldDetail || plugin.manifest.description || undefined}
         failed={Boolean(plugin.error)}
         meta={meta}
         menu={this.menuItems}

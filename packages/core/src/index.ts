@@ -370,6 +370,9 @@ export { DiscoveryService } from '@core/plugin/services/installation/discovery-s
 export { PluginPackageLayout } from '@core/plugin/plugin-package-layout';
 export { ThemePackageLayout } from '@core/theme/theme-package-layout';
 export { IntegrityService } from '@core/security/integrity-service';
+export { ExtensionLicence } from '@core/plugin/licence/extension-licence';
+export { ExtensionLicenceCheck } from '@core/plugin/licence/extension-licence-check';
+export { ExtensionLicenceSeal } from '@core/plugin/licence/extension-licence-seal';
 export { DependencyInstaller } from '@core/plugin/services/installation/dependency-installer';
 export { PluginDependencyInstallerService } from '@core/plugin/services/installation/plugin-dependency-installer-service';
 export { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';

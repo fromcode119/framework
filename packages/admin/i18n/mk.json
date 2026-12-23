@@ -1467,6 +1467,7 @@
       "needsAttention": "Бара внимание",
       "needsReApproval": "Бара повторно одобрување",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Промена на можностите од одобрувањето: {{drift}}",
       "heldPendingReApprovalOf": "Задржан до повторно одобрување на променетите можности.",
       "approveEnable": "Одобри и вклучи",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Приклучокот бара понова платформа",
           "trigger": "Кога приклучок бара понова верзија на платформата од оваа."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

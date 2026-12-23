@@ -1467,6 +1467,7 @@
       "needsAttention": "ध्यान देने की आवश्यकता",
       "needsReApproval": "पुनः स्वीकृति आवश्यक",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "स्वीकृति के बाद क्षमता में बदलाव: {{drift}}",
       "heldPendingReApprovalOf": "बदली हुई क्षमताओं की पुनः स्वीकृति तक रोका गया।",
       "approveEnable": "स्वीकृत और सक्षम करें",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "प्लगइन को नया प्लेटफ़ॉर्म चाहिए",
           "trigger": "जब किसी प्लगइन को इससे नए प्लेटफ़ॉर्म संस्करण की ज़रूरत हो।"
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

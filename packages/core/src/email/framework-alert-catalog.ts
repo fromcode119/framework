@@ -20,6 +20,7 @@ export class FrameworkAlertCatalog {
     ['plugin-approval-waiting', 'pluginApprovalWaiting', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', missing: 'network, files' }],
     ['plugin-capabilities-auto-approved', 'pluginAutoApproved', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', missing: 'network' }],
     ['plugin-core-too-old', 'pluginCoreTooOld', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', message: '"shop" needs platform 0.3.0 or newer; this installation runs 0.2.661.' }],
+    ['plugin-needs-key', 'pluginNeedsKey', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', message: '"shop" needs a key and none was found. Put the key file you were given in data/licences, then enable it.' }],
     ['plugin-rolled-back', 'pluginRolledBack', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', failedVersion: '0.1.12', previousVersion: '0.1.11', reason: 'Security Violation: Missing "email" capability.' }],
     ['plugin-update-waiting', 'pluginUpdateWaiting', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', version: '0.1.12', running: '0.1.11', missing: 'email' }],
     ['plugin-network-narrowed', 'pluginNetworkNarrowed', FrameworkAdminAlerts.PLUGIN_APPROVAL, { slug: 'shop', hosts: 'api.example.com, maps.example.com' }],

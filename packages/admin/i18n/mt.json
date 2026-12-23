@@ -1467,6 +1467,7 @@
       "needsAttention": "Jeħtieġ attenzjoni",
       "needsReApproval": "Jeħtieġ approvazzjoni mill-ġdid",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Bidla fil-kapaċitajiet mill-approvazzjoni: {{drift}}",
       "heldPendingReApprovalOf": "Miżmum sakemm jiġu approvati mill-ġdid il-kapaċitajiet mibdula.",
       "approveEnable": "Approva u attiva",
@@ -5348,6 +5349,10 @@
         "pluginCoreTooOld": {
           "label": "Il-plugin jeħtieġ pjattaforma aktar ġdida",
           "trigger": "Meta plugin jeħtieġ verżjoni tal-pjattaforma aktar ġdida minn din."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

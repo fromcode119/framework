@@ -37,6 +37,8 @@ export class PluginManifestSchema {
   // Dependencies
   // The slug this plugin was renamed to — see PluginSuccessionService.
   replacedBy: z.string().regex(/^[a-z0-9-]+$/, 'A successor slug must be lowercase alphanumeric with hyphens').optional(),
+  // A handed-over copy of this plugin asks for a key — see ExtensionLicenceCheck.
+  keyWhenHandedOver: z.boolean().optional(),
   dependencies: z.record(z.string(), z.string()).optional().default({}),
   peerDependencies: z.record(z.string(), z.string()).optional().default({}),
 
