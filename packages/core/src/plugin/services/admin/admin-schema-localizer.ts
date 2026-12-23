@@ -26,7 +26,7 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
  *   admin.collections.<collection>.views.<key>.label | description      a list view's title (AdminListViewLocalizer)
  *   admin.settings.tabs.<id> | groups.<id> | sections.<name>.label | description | fields.<field>.…   the settings form
  *   admin.widgets.<id>.label | description                              a dashboard widget
- *   admin.integrations.<type>…                                          Settings → Integrations (AdminIntegrationLocalizer)
+ *   admin.integrations.<type>…                                          Settings → Integrations (AdminIntegrationLocalizer); personalData… is AdminPersonalDataLocalizer's
  *
  * `lookup(pluginSlug, key)` answers the translation or '' — the caller binds it to one locale.
  */

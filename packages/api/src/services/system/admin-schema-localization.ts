@@ -1,4 +1,4 @@
-import { AdminSchemaLocalizer } from '@fromcode119/core';
+import { AdminPersonalDataLocalizer, AdminSchemaLocalizer } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { AdminConsoleLocale } from '@api/services/system/admin-console-locale';
 
@@ -21,12 +21,25 @@ export class AdminSchemaLocalization {
     return AdminSchemaLocalization.forLocale(manager, await AdminConsoleLocale.siteDefault(manager));
   }
 
+  /** The personal data plugins declare, worded for the person making the request. */
+  static async personalData(manager: PluginManager, req?: object): Promise<AdminPersonalDataLocalizer> {
+    return new AdminPersonalDataLocalizer(AdminSchemaLocalization.lookup(manager, await AdminConsoleLocale.resolve(manager, req)));
+  }
+
   static forLocale(manager: PluginManager, locale: string): AdminSchemaLocalizer {
-    const target = String(locale || '').trim().toLowerCase();
     return new AdminSchemaLocalizer(
-      (pluginSlug, key) => (target ? manager.i18n.translateOrFallback(`${pluginSlug}.${key}`, '', {}, target) : ''),
+      AdminSchemaLocalization.lookup(manager, locale),
       // Key names have no literal in the schema to fall back on, so with no language they are read in English.
-      (pluginSlug, key) => manager.i18n.entries(`${pluginSlug}.${key}`, target || 'en'),
+      (pluginSlug, key) => manager.i18n.entries(`${pluginSlug}.${key}`, AdminSchemaLocalization.target(locale) || 'en'),
     );
+  }
+
+  private static lookup(manager: PluginManager, locale: string): (pluginSlug: string, key: string) => string {
+    const target = AdminSchemaLocalization.target(locale);
+    return (pluginSlug, key) => (target ? manager.i18n.translateOrFallback(`${pluginSlug}.${key}`, '', {}, target) : '');
+  }
+
+  private static target(locale: string): string {
+    return String(locale || '').trim().toLowerCase();
   }
 }

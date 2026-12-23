@@ -488,6 +488,7 @@ export * from '@core/plugin/services/people/interfaces/personal-data-policy-row.
 export * from '@core/plugin/services/people/interfaces/personal-data-policy-target.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-stored-choice.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-strategy-choice.interface';
+export * from '@core/plugin/services/people/interfaces/personal-data-worded-row.interface';
 export * from '@core/plugin/services/people/replay/interfaces/erasure-record.interface';
 export * from '@core/plugin/services/runtime/interfaces/plugin-core-compatibility.interface';
 export * from '@core/plugin/tenant/enums/tenant-plugin-refusal-reason.enum';
