@@ -176,6 +176,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     if (this.context) this.context = PluginSiteDataContext.own(this.context);
     const context = this.context;
     const previous = this.generation && !this.generation.channel.isClosed ? this.generation : null;
+    this.refuseWhenStopped(); // it may have waited its turn, and been stopped meanwhile
     const next = await this.launchGeneration();
     // Held for approval: approving runs `onInit` (deferred registration). Run here too, it ran twice in one
     // process — hooks doubled, and an api taking the process over replayed both and failed on the second.
@@ -186,6 +187,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
         await this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: 'onInit' }, undefined, next.channel);
         if (this.wasEnabled) await this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: 'onEnable' }, undefined, next.channel);
       }
+      this.refuseWhenStopped();
     } catch (error) {
       await next.retire();
       throw error;
@@ -210,6 +212,9 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     if (plugin && context && !deferred) await PluginSiteDataReplay.run(plugin, context, this.manager.db, this.logger);
     if (context) this.context = context;
   }
+
+  /** A plugin stopped (disabled, deleted) while its replacement was on the way must not come back. */
+  private refuseWhenStopped(): void { if (this.stopping) throw new Error(`plugin "${this.slug}" was stopped; its process is not replaced`); }
 
   /** Makes `generation` the process that serves: routes, messages, and the restart budget's clock. */
   protected adopt(generation: PluginGuestGeneration): void {
@@ -252,6 +257,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     }
     try {
       await PluginHostSwapQueue.run(this, async () => {
+        if (this.stopping) { this.restarting = false; return; }
         this.restarting = true;
         await this.relaunch({ drain: false });
         this.logger.info('guest restarted and re-initialised');

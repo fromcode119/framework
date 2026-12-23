@@ -13,7 +13,7 @@ import { SpawnerClient } from '@core/process/spawner-client';
  * A plugin update landed while the plugin's process was still finishing a move to a newer extension-host:
  * its per-site data pass was running, with the host's context swapped for a view that ignores
  * registrations. The updated process's `onInit` was taken for part of that pass, all it registered was
- * dropped, and its collections were then pruned as retired: a live site showed `{"bg":"…"}` for every
+ * dropped, and its collections were then pruned as retired: pages showed `{"bg":"…"}` for every
  * name until the process was restarted.
  */
 describe('a process replaced while a per-site data pass runs', () => {
@@ -115,5 +115,22 @@ describe('a process replaced while a per-site data pass runs', () => {
     await second;
 
     expect(launched()).toBe(1);
+  });
+
+  it('does not bring back a plugin stopped while its new process was initialising', async () => {
+    const { host } = setup();
+    vi.spyOn(PluginSiteDataReplay, 'run').mockResolvedValue(undefined);
+    const launch = host.launchGeneration;
+    let retired = 0;
+    host.launchGeneration = async () => {
+      const next = await launch();
+      next.retire = async () => { retired += 1; };
+      Object.assign(host, { stopping: true, guest: null, channel: null, generation: null });
+      return next;
+    };
+
+    await expect(host.reload({})).rejects.toThrow('was stopped');
+    expect(retired).toBe(1);
+    expect(host.guest).toBeNull();
   });
 });

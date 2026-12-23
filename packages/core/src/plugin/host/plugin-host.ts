@@ -154,6 +154,8 @@ export class PluginHost extends PluginHostSharedProcesses {
 
   /** A non-lifecycle invocation never outlives this many deadlines in total, however busy it stays. */
   static readonly INVOCATION_CEILING_FACTOR = 10;
+  /** Nor does start-up work: the next replacement of the process waits for it, so it must end. Generous — filling a large catalogue is legitimate. */
+  static readonly LIFECYCLE_CEILING_MS = 30 * 60_000;
   private static readonly LIFECYCLE_KEYS = ['onInstall', 'onInit', 'onUpdate', 'onEnable', 'onDisable', 'onUninstall'] as const;
 
   get isRunning(): boolean {
@@ -215,7 +217,7 @@ export class PluginHost extends PluginHostSharedProcesses {
       // after that was refused as `unknown_invocation` — the work was cut off halfway with no error to the
       // operator. Lifecycle work (`onInit` after an update) keeps the longer boot window.
       const lifecycle = work.kind === String(PluginInvocationKind.LIFECYCLE.value);
-      const result = await channel.request(String(PluginChannelMessage.INVOKE.value), invocation, lifecycle ? PluginHostState.BOOT_TIMEOUT_MS : this.limits.timeoutMs, { idle: true, quietFor: () => this.tokens.quietForMs(token), maxMs: lifecycle ? 0 : this.limits.timeoutMs * PluginHost.INVOCATION_CEILING_FACTOR });
+      const result = await channel.request(String(PluginChannelMessage.INVOKE.value), invocation, lifecycle ? PluginHostState.BOOT_TIMEOUT_MS : this.limits.timeoutMs, { idle: true, quietFor: () => this.tokens.quietForMs(token), maxMs: lifecycle ? PluginHost.LIFECYCLE_CEILING_MS : this.limits.timeoutMs * PluginHost.INVOCATION_CEILING_FACTOR });
       return this.callbacks.revive(result);
     } finally {
       this.tokens.revoke(token);

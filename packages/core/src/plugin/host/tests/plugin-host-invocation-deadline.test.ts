@@ -43,6 +43,6 @@ describe('a plugin invocation deadline', () => {
   });
 
   it('keeps the boot window for lifecycle work, also on silence', async () => {
-    expect(await run(String(PluginInvocationKind.LIFECYCLE.value))).toEqual({ timeoutMs: PluginHostState.BOOT_TIMEOUT_MS, options: { idle: true, maxMs: 0, perToken: true } });
+    expect(await run(String(PluginInvocationKind.LIFECYCLE.value))).toEqual({ timeoutMs: PluginHostState.BOOT_TIMEOUT_MS, options: { idle: true, maxMs: 30 * 60_000, perToken: true } });
   });
 });
