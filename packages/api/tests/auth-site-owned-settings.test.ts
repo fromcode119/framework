@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { RequestContextUtils, SystemConstants, TenantResolverService } from '@fromcode119/core';
+import { RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
+import { TwoFactorRecoveryCodes } from '@api/controllers/system/two-factor-recovery-codes';
 
 /**
  * A site decides its own auth settings.
@@ -13,7 +14,7 @@ class MetaStub {
   private platformScope = false;
   constructor(
     private readonly platformRows: Record<string, string>,
-    private readonly siteRows: Record<string, string>,
+    private siteRows: Record<string, string>,
     private readonly otherSiteRows: Record<string, string> = {},
   ) {}
 
@@ -30,6 +31,13 @@ class MetaStub {
   async withPlatformAdmin<T>(fn: () => Promise<T>): Promise<T> {
     this.platformScope = true;
     try { return await fn(); } finally { this.platformScope = false; }
+  }
+
+  /** Another site's own partition; a row nobody declared for it is not there. */
+  async withTenant<T>(_id: string, fn: () => Promise<T>): Promise<T> {
+    const own = this.siteRows;
+    this.siteRows = this.otherSiteRows;
+    try { return await fn(); } finally { this.siteRows = own; }
   }
 
   async findOne(_table: string, where: { key: string }): Promise<{ key: string; value: string } | null> {
@@ -93,6 +101,18 @@ describe('auth settings on a site', () => {
 
     resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: true, primaryHost: 'w1.example' }) } as any);
     expect(await onSite(() => probe(adopted).name())).toBe('First site');
+    resolver.mockRestore();
+  });
+
+  it('signs a sold workspace with the site that sold it — the phone app and the emails said "Platform"', async () => {
+    const sold = new MetaStub({ [SystemConstants.META_KEY.PLATFORM_NAME]: 'Platform Co' }, {}, {
+      [WorkspaceSale.SALE_KEY]: JSON.stringify({ sellerSiteId: 'seller', ownerUserId: '7' }),
+      [SystemConstants.META_KEY.PLATFORM_NAME]: 'Seller',
+    });
+    const resolver = vi.spyOn(TenantResolverService, 'shared');
+    resolver.mockReturnValue({ resolveById: async () => ({ id: 'w1', isWorkspace: true, primaryHost: 'w1.example' }) } as any);
+    expect(await onSite(() => probe(sold).name())).toBe('Seller');
+    expect(await onSite(() => new TwoFactorRecoveryCodes(sold, {}, {}, () => null).resolveFrameworkAppName())).toBe('Seller');
     resolver.mockRestore();
   });
 });
