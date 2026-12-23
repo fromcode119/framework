@@ -74,7 +74,7 @@ export class FieldRendererFooter extends PureReactor {
           field.type === 'json' ||
           field.type === 'relationship'
         ) && (
-          <p className={UiFieldUtils.TEXT.ERROR}>{errors[0]}</p>
+          <p data-field-error className={UiFieldUtils.TEXT.ERROR}>{errors[0]}</p>
         )}
       </>
     );
