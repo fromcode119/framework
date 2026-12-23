@@ -55,4 +55,33 @@ describe('EntityValueParserService', () => {
     expect(parsed.errors).toEqual([]);
     expect(parsed.data).toEqual({ enabled: false });
   });
+
+  describe('a field required only while its condition is met', () => {
+    const discounts: ICollection = {
+      slug: 'discounts',
+      fields: [
+        { name: 'type', type: 'select', defaultValue: 'percentage' },
+        { name: 'percent', type: 'number', required: true, admin: { condition: { field: 'type', operator: 'equals', value: 'percentage' } } },
+      ],
+    } as any;
+    const refused = (input: Record<string, unknown>, options: any) =>
+      new EntityValueParserService().parseCollectionInput(discounts, input, options).errors.map((error) => error.field);
+
+    it('is demanded when shown, also for the type a new record starts with', () => {
+      expect(refused({ type: 'percentage' }, { mode: EntityParseMode.CREATE })).toEqual(['percent']);
+      expect(refused({}, { mode: EntityParseMode.CREATE })).toEqual(['percent']);
+    });
+
+    it('is not demanded when the form does not show it', () => {
+      expect(refused({ type: 'gift' }, { mode: EntityParseMode.CREATE })).toEqual([]);
+      expect(refused({ type: 'gift', percent: null }, { mode: EntityParseMode.CREATE })).toEqual([]);
+    });
+
+    it('is demanded by the change that makes it appear, and only by that one', () => {
+      const gift = { type: 'gift', percent: null, name: 'A' };
+      expect(refused({ type: 'percentage' }, { mode: EntityParseMode.UPDATE, storedRecord: gift })).toEqual(['percent']);
+      expect(refused({ type: 'percentage', percent: 10 }, { mode: EntityParseMode.UPDATE, storedRecord: gift })).toEqual([]);
+      expect(refused({ name: 'B' }, { mode: EntityParseMode.UPDATE, storedRecord: { type: 'percentage', percent: null } })).toEqual([]);
+    });
+  });
 });

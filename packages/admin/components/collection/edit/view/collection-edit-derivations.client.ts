@@ -1,3 +1,4 @@
+import { FieldCondition } from '@fromcode119/core/client';
 import { FieldPosition } from '@fromcode119/core/client';
 import { BrowserLocalization } from '@fromcode119/react';
 import { IField } from '@fromcode119/core/client';
@@ -62,13 +63,7 @@ export class CollectionEditDerivations {
 
   /** The form data with each top-level field the form does not hold yet given its schema `defaultValue`, as its control shows it. */
   static shown(fields: IField[], formData: Record<string, unknown> | null | undefined): Record<string, unknown> {
-    const shown: Record<string, unknown> = { ...(formData || {}) };
-    for (const field of fields) {
-      if (!field.name || field.defaultValue === undefined) continue;
-      const held = shown[field.name];
-      if (held === undefined || held === null || held === '') shown[field.name] = field.defaultValue;
-    }
-    return shown;
+    return FieldCondition.shown(fields, formData);
   }
 
   /**

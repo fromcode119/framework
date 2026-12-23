@@ -1,3 +1,4 @@
+import { FieldCondition } from '@core/services/field-condition';
 import { createHash } from 'crypto';
 import { IIndexCondition } from '@fromcode119/database';
 import { IDeclaredIndex } from '@core/database/interfaces/declared-index.interface';
@@ -36,7 +37,7 @@ export class EntitySchemaPlanService {
       // `required` was relaxed afterwards that had no path at all.
       declaredOptionals: exists
         ? this.resolveSyncableFields(collection)
-          .filter((field) => !field.required)
+          .filter((field) => !FieldCondition.alwaysRequired(field))
           .map((field) => this.toColumnName(field.name))
           .filter((column) => existing.has(column.toLowerCase()))
         : [],
@@ -55,7 +56,7 @@ export class EntitySchemaPlanService {
       fields: this.resolveSyncableFields(collection).map((field) => ({
         name: field.name,
         type: field.type,
-        required: Boolean(field.required),
+        required: FieldCondition.alwaysRequired(field),
         unique: Boolean(field.unique),
         localized: Boolean(field.localized),
         relationTo: field.relationTo || null,

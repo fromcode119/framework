@@ -1,4 +1,6 @@
 import { Alert } from '@/components/ui/view/alert.client';
+import { Button } from '@/components/ui/view/button.client';
+import { AdminLink } from '@/components/view/admin-link.client';
 import { PageBar } from '@/components/ui/view/page-bar.client';
 import { SearchField } from '@/components/ui/view/search-field.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
@@ -142,6 +144,11 @@ export class PeoplePage extends AdminComponent {
           theme={theme}
           title={AdminI18n.t('users.people')}
           subtitle={AdminI18n.t('users.everyoneInTheUnifiedIdentity')}
+          actions={(
+            <AdminLink href={AdminConstants.ROUTES.USERS.NEW}>
+              <Button icon={<FrameworkIcons.Plus size={15} />}>{AdminI18n.t('users.createUser')}</Button>
+            </AdminLink>
+          )}
         />
 
         <div className="w-full py-6">

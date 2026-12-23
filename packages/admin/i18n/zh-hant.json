@@ -225,6 +225,8 @@
       "failed": "操作失敗",
       "validationError": "驗證錯誤",
       "fieldRequired": "{{label}}為必填。",
+      "fieldNotUnique": "{{label}}已被另一筆記錄使用。",
+      "recordNotSaved": "記錄未儲存。您的變更仍在畫面上。",
       "hardRestoreConfirm": "確定要將正式紀錄「永久」還原至版本 {{version}} 嗎？資料庫將立即更新。",
       "hardRestored": "紀錄已永久還原至版本 {{version}}",
       "restoreFailed": "無法還原紀錄",

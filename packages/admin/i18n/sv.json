@@ -225,6 +225,8 @@
       "failed": "Åtgärden misslyckades",
       "validationError": "Valideringsfel",
       "fieldRequired": "{{label}} är obligatoriskt.",
+      "fieldNotUnique": "{{label}} används redan av en annan post.",
+      "recordNotSaved": "Posten sparades inte. Dina ändringar finns kvar på skärmen.",
       "hardRestoreConfirm": "Vill du verkligen PERMANENT återställa den aktiva posten till version {{version}}? Databasen uppdateras omedelbart.",
       "hardRestored": "Posten har permanent återställts till version {{version}}",
       "restoreFailed": "Det gick inte att återställa posten",

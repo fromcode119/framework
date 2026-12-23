@@ -225,6 +225,8 @@
       "failed": "Operacija nepavyko",
       "validationError": "Tikrinimo klaida",
       "fieldRequired": "{{label}} yra privalomas.",
+      "fieldNotUnique": "{{label}} jau naudojama kitame įraše.",
+      "recordNotSaved": "Įrašas neišsaugotas. Jūsų pakeitimai tebėra ekrane.",
       "hardRestoreConfirm": "Ar tikrai norite VISAM LAIKUI atkurti veikiantį įrašą į versiją {{version}}? Duomenų bazė bus atnaujinta nedelsiant.",
       "hardRestored": "Įrašas visam laikui atkurtas į versiją {{version}}",
       "restoreFailed": "Nepavyko atkurti įrašo",

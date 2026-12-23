@@ -225,6 +225,8 @@
       "failed": "Operațiunea a eșuat",
       "validationError": "Eroare de validare",
       "fieldRequired": "{{label}} este obligatoriu.",
+      "fieldNotUnique": "{{label}} este deja folosit de altă înregistrare.",
+      "recordNotSaved": "Înregistrarea nu a fost salvată. Modificările sunt încă pe ecran.",
       "hardRestoreConfirm": "Sigur doriți să restaurați DEFINITIV înregistrarea activă la versiunea {{version}}? Baza de date va fi actualizată imediat.",
       "hardRestored": "Înregistrare restaurată definitiv la versiunea {{version}}",
       "restoreFailed": "Restaurarea înregistrării a eșuat",

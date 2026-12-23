@@ -225,6 +225,8 @@
       "failed": "Theip ar an oibríocht",
       "validationError": "Earráid bhailíochtaithe",
       "fieldRequired": "Tá {{label}} riachtanach.",
+      "fieldNotUnique": "Tá {{label}} in úsáid cheana ag taifead eile.",
+      "recordNotSaved": "Níor sábháladh an taifead. Tá do chuid athruithe ar an scáileán fós.",
       "hardRestoreConfirm": "An bhfuil tú cinnte gur mian leat an taifead beo a athchóiriú GO BUAN go leagan {{version}}? Nuashonrófar an bunachar sonraí láithreach.",
       "hardRestored": "Athchóiríodh an taifead go buan go leagan {{version}}",
       "restoreFailed": "Theip ar athchóiriú an taifid",

@@ -439,6 +439,7 @@ export { BaseEntityCollection } from '@core/base/base-entity-collection';
 export { EntityColumn } from '@core/entity-column';
 export { CollectionIdentityService } from '@core/services/collection-identity-service';
 export { EntityValueParserService } from '@core/services/entity-value-parser-service';
+export { FieldCondition } from '@core/services/field-condition';
 export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';
 export { EntityEnumResolverService } from '@core/services/entity-enum-resolver-service';
 export { EntityMetadataService } from '@core/services/entity-metadata-service';

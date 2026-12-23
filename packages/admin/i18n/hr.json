@@ -225,6 +225,8 @@
       "failed": "Radnja nije uspjela",
       "validationError": "Pogreška provjere valjanosti",
       "fieldRequired": "Polje {{label}} je obavezno.",
+      "fieldNotUnique": "{{label}} već koristi drugi zapis.",
+      "recordNotSaved": "Zapis nije spremljen. Vaše su promjene još na zaslonu.",
       "hardRestoreConfirm": "Jeste li sigurni da želite TRAJNO vratiti aktivni zapis na verziju {{version}}? Baza podataka bit će odmah ažurirana.",
       "hardRestored": "Zapis je trajno vraćen na verziju {{version}}",
       "restoreFailed": "Vraćanje zapisa nije uspjelo",

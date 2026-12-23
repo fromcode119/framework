@@ -225,6 +225,8 @@
       "failed": "Darbība neizdevās",
       "validationError": "Validācijas kļūda",
       "fieldRequired": "{{label}} ir obligāts.",
+      "fieldNotUnique": "{{label}} jau tiek izmantots citā ierakstā.",
+      "recordNotSaved": "Ieraksts netika saglabāts. Jūsu izmaiņas joprojām ir ekrānā.",
       "hardRestoreConfirm": "Vai tiešām vēlaties NEATGRIEZENISKI atjaunot aktīvo ierakstu uz versiju {{version}}? Datubāze tiks atjaunināta nekavējoties.",
       "hardRestored": "Ieraksts neatgriezeniski atjaunots uz versiju {{version}}",
       "restoreFailed": "Neizdevās atjaunot ierakstu",

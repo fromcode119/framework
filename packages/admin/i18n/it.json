@@ -225,6 +225,8 @@
       "failed": "Operazione non riuscita",
       "validationError": "Errore di convalida",
       "fieldRequired": "{{label}} è obbligatorio.",
+      "fieldNotUnique": "{{label}} è già usato da un altro record.",
+      "recordNotSaved": "Il record non è stato salvato. Le modifiche sono ancora sullo schermo.",
       "hardRestoreConfirm": "Vuoi davvero ripristinare DEFINITIVAMENTE il record attivo alla versione {{version}}? Il database verrà aggiornato immediatamente.",
       "hardRestored": "Record ripristinato definitivamente alla versione {{version}}",
       "restoreFailed": "Impossibile ripristinare il record",

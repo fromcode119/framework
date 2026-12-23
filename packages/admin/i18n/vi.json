@@ -225,6 +225,8 @@
       "failed": "Thao tác thất bại",
       "validationError": "Lỗi xác thực",
       "fieldRequired": "{{label}} là bắt buộc.",
+      "fieldNotUnique": "{{label}} đã được dùng trong bản ghi khác.",
+      "recordNotSaved": "Bản ghi chưa được lưu. Các thay đổi của bạn vẫn còn trên màn hình.",
       "hardRestoreConfirm": "Bạn có chắc muốn khôi phục VĨNH VIỄN bản ghi đang hoạt động về phiên bản {{version}} không? Cơ sở dữ liệu sẽ được cập nhật ngay lập tức.",
       "hardRestored": "Đã khôi phục vĩnh viễn bản ghi về phiên bản {{version}}",
       "restoreFailed": "Không thể khôi phục bản ghi",

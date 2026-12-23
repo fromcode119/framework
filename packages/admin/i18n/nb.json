@@ -225,6 +225,8 @@
       "failed": "Handlingen mislyktes",
       "validationError": "Valideringsfeil",
       "fieldRequired": "{{label}} er påkrevd.",
+      "fieldNotUnique": "{{label}} brukes allerede av en annen oppføring.",
+      "recordNotSaved": "Oppføringen ble ikke lagret. Endringene dine er fortsatt på skjermen.",
       "hardRestoreConfirm": "Er du sikker på at du vil gjenopprette den aktive oppføringen PERMANENT til versjon {{version}}? Databasen oppdateres umiddelbart.",
       "hardRestored": "Oppføringen er permanent gjenopprettet til versjon {{version}}",
       "restoreFailed": "Kunne ikke gjenopprette oppføringen",

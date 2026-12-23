@@ -225,6 +225,8 @@
       "failed": "Bewerking mislukt",
       "validationError": "Validatiefout",
       "fieldRequired": "{{label}} is verplicht.",
+      "fieldNotUnique": "{{label}} wordt al door een ander record gebruikt.",
+      "recordNotSaved": "Het record is niet opgeslagen. Uw wijzigingen staan nog op het scherm.",
       "hardRestoreConfirm": "Weet u zeker dat u het live record DEFINITIEF wilt herstellen naar versie {{version}}? De database wordt direct bijgewerkt.",
       "hardRestored": "Record definitief hersteld naar versie {{version}}",
       "restoreFailed": "Herstellen van record mislukt",

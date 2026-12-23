@@ -225,6 +225,8 @@
       "failed": "Operasi gagal",
       "validationError": "Kesalahan validasi",
       "fieldRequired": "{{label}} wajib diisi.",
+      "fieldNotUnique": "{{label}} sudah dipakai catatan lain.",
+      "recordNotSaved": "Catatan tidak tersimpan. Perubahan Anda masih ada di layar.",
       "hardRestoreConfirm": "Yakin ingin memulihkan rekaman aktif secara PERMANEN ke versi {{version}}? Basis data akan langsung diperbarui.",
       "hardRestored": "Rekaman dipulihkan secara permanen ke versi {{version}}",
       "restoreFailed": "Gagal memulihkan rekaman",
