@@ -142,7 +142,7 @@ export class PluginHost extends PluginHostSharedProcesses {
         // never did, so an isolated plugin's onInit ran untenanted even when the caller had entered a
         // site's scope — which is exactly what the per-site replay does. Every write the guest made
         // was refused, and the plugin was told nothing.
-        return this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: key, args: extra }, RequestContextUtils.storage.getStore());
+        return this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: key, args: extra, siteDataPass: PluginSiteDataContext.isSiteDataPass(ctx) }, RequestContextUtils.storage.getStore());
       };
     }
     stubs.publicAPI = PluginHostPublicApi.lazy(this);
@@ -183,11 +183,12 @@ export class PluginHost extends PluginHostSharedProcesses {
   }
 
   /** Runs work in the CURRENT process, or in `channel`'s — a replacement's, while it initialises. */
-  protected async invoke(work: Partial<IPluginInvocation> & { kind: IPluginInvocation['kind'] }, store: IRequestStore | undefined, channel: PluginChannel | null = this.channel): Promise<unknown> {
+  protected async invoke(work: Partial<IPluginInvocation> & { kind: IPluginInvocation['kind']; siteDataPass?: boolean }, store: IRequestStore | undefined, channel: PluginChannel | null = this.channel): Promise<unknown> {
     if (!channel || channel.isClosed) throw new Error(`plugin "${this.slug}" is not running`);
-    // The per-site replay of `onInit` runs with the host's context swapped for a per-site view; only ITS
-    // registrations are ignored, so its token says so (PluginInvocationTokens.isSiteDataPass).
-    const token = this.tokens.mint(work.kind, store, work.name === 'onInit' && PluginSiteDataContext.isSiteDataPass(this.context));
+    // Only the per-site replay's OWN `onInit` has its registrations ignored (PluginInvocationTokens.isSiteDataPass),
+    // so its caller says so. Judged by the context bound right now, the `onInit` of a process replacing this
+    // one while a replay ran was taken for a replay too, and everything it registered was dropped.
+    const token = this.tokens.mint(work.kind, store, work.name === 'onInit' && work.siteDataPass === true);
     try {
       const invocation: IPluginInvocation = {
         kind: work.kind,
