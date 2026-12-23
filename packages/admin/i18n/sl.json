@@ -602,7 +602,7 @@
       "explicitMode": "Izrecno uporablja to postavitev iz aktivne teme."
     },
     "scopeGate": {
-      "text": "{{what}} spada k platformi in ni del tega spletnega mesta. Za odpiranje preklopite na obseg platforme.",
+      "text": "{{what}} spada k platformi in ni del tega spletnega mesta.",
       "open": "Odpri obseg platforme"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Privzeta konzola z vsemi nastavitvami",
       "site": "Spletno mesto",
       "platform": "Platforma",
-      "choose": "Izberite spletno mesto",
-      "platformHint": "Brez spletnega mesta – vtičniki, teme, viri, spletna mesta, nastavitve platforme",
       "viaRole": "prek vloge na platformi",
       "switch": "Preklopi spletno mesto",
-      "lockedShort": "Ta konzola je za eno spletno mesto."
+      "lockedShort": "Ta konzola je za eno spletno mesto.",
+      "recent": "Nedavno odprta",
+      "all": "Vsa · {{count}}",
+      "search": "Išči spletno mesto",
+      "noMatches": "Takega spletnega mesta ni",
+      "everySite": "Velja za vsa spletna mesta"
     },
     "account": {
-      "singleSite": "Spletno mesto, ki ga streže ta namestitev",
       "sites": "Spletna mesta",
       "addSite": "Dodaj spletno mesto",
       "notHere": "Ta konzola nima strani računa.",
       "profile": "Ogled profila",
       "certificates": "Potrdila",
-      "systemSettings": "Sistemske nastavitve",
       "signOut": "Odjava",
       "account": "Račun",
       "yours": "Vaš račun",
@@ -727,7 +728,8 @@
       "expand": "Razširi stransko vrstico",
       "search": "Iskanje",
       "searchShortcut": "⌘K",
-      "noMatches": "V meniju se nič ne ujema z »{{query}}«"
+      "noMatches": "V meniju se nič ne ujema z »{{query}}«",
+      "updateWaits": "Čaka posodobitev"
     },
     "workspace": {
       "unavailable": "Delovni prostor ni na voljo",
@@ -739,10 +741,8 @@
       "askAdmin": "Doda vas lahko nekdo, ki ga upravlja."
     },
     "chooser": {
-      "unavailable": "Ni na voljo",
       "noAccess": "Ni dostopa do spletnih mest",
       "emptyText": "Vaš račun še ni član nobenega spletnega mesta, zato tu ni ničesar za upravljanje. Skrbnik platforme vas lahko doda.",
-      "text": "Vaše pravice so določene za vsako spletno mesto posebej, zato izberite tisto, v katerem želite delati. Preklopite lahko kadar koli v glavi.",
       "signedInAs": "Prijavljeni ste kot <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nobena razširitev delovnega prostora z umetno inteligenco ni registrirana. Dodajte skrbniško razširitev, ki namesti <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "{{company}}",
-      "markAlt": "Znak {{name}}"
+      "by": "{{company}}"
     },
     "openMenu": "Odpri meni",
     "notifications": {

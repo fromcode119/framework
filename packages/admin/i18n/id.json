@@ -602,7 +602,7 @@
       "explicitMode": "Secara eksplisit memakai tata letak ini dari tema aktif."
     },
     "scopeGate": {
-      "text": "{{what}} merupakan bagian dari platform, bukan situs ini. Beralihlah ke cakupan Platform untuk membukanya.",
+      "text": "{{what}} merupakan bagian dari platform, bukan situs ini.",
       "open": "Buka Cakupan Platform"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Konsol default dengan semua pengaturan",
       "site": "Situs",
       "platform": "Platform",
-      "choose": "Pilih situs",
-      "platformHint": "Tanpa situs — plugin, tema, sumber, situs, pengaturan platform",
       "viaRole": "melalui peran platform",
       "switch": "Ganti situs",
-      "lockedShort": "Konsol ini untuk satu situs."
+      "lockedShort": "Konsol ini untuk satu situs.",
+      "recent": "Baru dibuka",
+      "all": "Semua · {{count}}",
+      "search": "Cari situs",
+      "noMatches": "Tidak ada situs seperti itu",
+      "everySite": "Berlaku untuk semua situs"
     },
     "account": {
-      "singleSite": "Situs yang dilayani deployment ini",
       "sites": "Situs",
       "addSite": "Tambah situs",
       "notHere": "Konsol ini tidak memiliki halaman akun.",
       "profile": "Lihat profil",
       "certificates": "Sertifikat",
-      "systemSettings": "Pengaturan sistem",
       "signOut": "Keluar",
       "account": "Akun",
       "yours": "Akun Anda",
@@ -727,7 +728,8 @@
       "expand": "Bentangkan bilah sisi",
       "search": "Cari",
       "searchShortcut": "⌘K",
-      "noMatches": "Tidak ada di menu yang cocok dengan “{{query}}”"
+      "noMatches": "Tidak ada di menu yang cocok dengan “{{query}}”",
+      "updateWaits": "Ada pembaruan yang menunggu"
     },
     "workspace": {
       "unavailable": "Workspace tidak tersedia",
@@ -739,10 +741,8 @@
       "askAdmin": "Administrator workspace tersebut dapat menambahkan Anda."
     },
     "chooser": {
-      "unavailable": "Tidak tersedia",
       "noAccess": "Tidak ada akses situs",
       "emptyText": "Akun Anda belum menjadi anggota situs mana pun, jadi tidak ada yang dapat dikelola di sini. Admin platform dapat menambahkan Anda ke salah satu situs.",
-      "text": "Hak akses Anda ditentukan per situs, jadi pilih situs tempat Anda ingin bekerja. Anda dapat beralih kapan saja dari header.",
       "signedInAs": "Anda masuk sebagai <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Belum ada ekstensi workspace AI yang terdaftar. Tambahkan ekstensi admin yang memasang <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "oleh {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "oleh {{company}}"
     },
     "openMenu": "Buka menu",
     "notifications": {

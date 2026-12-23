@@ -1396,17 +1396,24 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 .fc-nav { background: var(--fc-nav-bg); border-inline-end: 1px solid var(--fc-nav-border); }
 .fc-nav__scroll { display: flex; flex-direction: column; padding-block: 8px 12px; }
 .fc-nav-list { display: flex; flex-direction: column; gap: 2px; }
-.fc-nav-brand { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 12px 0 16px; flex: none; }
-.fc-nav-brand--mini { justify-content: center; padding: 0; }
-.fc-nav-brand__mark { width: 28px; height: 28px; flex: none; border-radius: 6px; }
-.fc-nav-brand__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: var(--fc-weight-strong); color: var(--fc-nav-text); }
-.fc-nav-brand__tools { display: flex; align-items: center; gap: 2px; flex: none; }
+/* The site you are on, narrowing the menu, and the bell. */
+.fc-site-switch { display: flex; align-items: center; gap: 4px; padding: 10px 12px 6px; flex: none; }
+.fc-site-switch--mini { justify-content: center; padding: 10px 0 6px; }
+.fc-site-switch__menu { flex: 1; min-width: 0; }
+.fc-site-switch--mini .fc-site-switch__menu { flex: none; }
+.fc-site-switch__site { flex: 1; min-width: 0; min-height: 48px; border-radius: var(--fc-nav-radius); }
+.fc-site-switch__site--mini { width: auto; min-height: 0; padding: 4px; }
+.fc-site-switch__site--still, .fc-site-switch__site--still:hover { background: none; }
+.fc-site-list { display: flex; flex-direction: column; width: 280px; max-width: calc(100vw - 48px); padding: 6px; }
+.fc-site-list__rows { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
+.fc-site-list__search { margin: 4px 4px 6px; }
+.fc-site-list__search .fc-nav-search__field { padding-inline-end: 10px; }
+.fc-site-list__title { margin: 8px 0 2px; padding-inline: 8px; font-size: var(--fc-text-xs); font-weight: 500; color: var(--fc-text-muted); }
 .fc-nav-brand__tool { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--fc-nav-radius); color: var(--fc-nav-muted); cursor: pointer; }
 .fc-nav-brand__tool::before { content: ''; position: absolute; inset: -4px; }
 .fc-nav-brand__tool:hover { background: var(--fc-nav-hover); color: var(--fc-nav-text); }
 .fc-nav-brand__dot { position: absolute; top: 5px; inset-inline-end: 5px; width: 7px; height: 7px; border-radius: 9999px; background: var(--fc-info, #4f46e5); }
 @media (min-width: 1024px) { .fc-nav-brand__tool--narrow { display: none; } }
-.fc-nav__pinned { position: relative; }
 .fc-nav-search { position: relative; flex: none; margin: 0 12px 4px; }
 .fc-nav-search__icon { position: absolute; top: 50%; inset-inline-start: 11px; transform: translateY(-50%); color: var(--fc-nav-muted); pointer-events: none; z-index: 1; }
 .fc-nav-search .fc-nav-search__field { padding-inline: 32px 40px; }
@@ -1414,10 +1421,11 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 /* Where the key stands in the field, and that it can be pressed. Its look is `Kbd`'s. */
 .fc-nav-search__key { position: absolute; top: 50%; inset-inline-end: 6px; transform: translateY(-50%); display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .fc-nav-empty { padding: 8px 10px; font-size: 12px; color: var(--fc-nav-muted); }
-.fc-nav__pinned { padding-block: 6px; border-top: 1px solid var(--fc-nav-border); }
-.fc-nav__pinned .fc-nav-foot { margin-top: 0; padding-top: 0; }
-/* Settings sits at the foot of the column, above the account, wherever the list above it ends. */
-.fc-nav-foot { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 2px; }
+/* Settings and Platform follow the sections, under a line that runs the width of the menu. */
+.fc-nav-list--apart { position: relative; margin-top: 8px; padding-top: 9px; }
+.fc-nav-list--apart::before { content: ''; position: absolute; top: 0; inset-inline: -12px; height: 1px; background: var(--fc-nav-border); }
+.fc-nav-list--first { margin-top: 0; padding-top: 0; }
+.fc-nav-list--first::before { content: none; }
 .fc-nav-section { display: flex; flex-direction: column; }
 .fc-nav-item {
   position: relative; display: flex; align-items: center; gap: 10px;
@@ -1441,6 +1449,12 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
    stray box beside the menu rather than as a hint. */
 .fc-nav-item:hover .fc-nav-item__kbd { opacity: 1; }
 @media (hover: none) { .fc-nav-item__kbd { display: none; } }
+.fc-nav-item__end { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.fc-nav-item__kbd + .fc-nav-item__end { margin-inline-start: 0; }
+.fc-nav-item__chevron { display: inline-flex; color: var(--fc-nav-muted); }
+.fc-nav-item__chevron--open { transform: rotate(90deg); }
+.fc-nav-item__dot { flex: none; width: 8px; height: 8px; border-radius: 9999px; background: var(--fc-info); }
+.fc-nav-item--mini .fc-nav-item__dot { position: absolute; top: 5px; inset-inline-end: 5px; }
 .fc-nav-sub { display: flex; flex-direction: column; gap: 1px; padding-block: 2px 6px; }
 .fc-nav-sub__item {
   display: flex; align-items: center; min-height: 28px; padding-inline: var(--fc-nav-sub-indent) 10px;
@@ -1466,9 +1480,6 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   .fc-nav-sub__item--current, .fc-nav-sub__group--preview > .fc-nav-sub__item--group { background: var(--fc-nav-active); color: var(--fc-nav-text); }
   .fc-nav-second { display: block; position: sticky; top: 0; z-index: 190; flex: none; height: 100vh; }
   .fc-nav-second:empty { width: 0; }
-  /* A paneled section (Settings) keeps its pages in the second column, not under its line. */
-  .fc-nav-sub--paneled { display: none; }
-  .fc-nav-item--preview { background: var(--fc-nav-hover); }
 }
 
 /* ── One menu ─────────────────────────────────────────────────────────────────────────────────────
@@ -1486,14 +1497,11 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
  * the switch takes effect without a reload and costs no re-render. */
 @media (min-width: 1024px) {
   :root:not([data-fc-nav-column='on']) .fc-nav-second { display: none; }
-  :root:not([data-fc-nav-column='on']) .fc-nav-sub__group-pages,
-  :root:not([data-fc-nav-column='on']) .fc-nav-sub--paneled { display: flex; }
+  :root:not([data-fc-nav-column='on']) .fc-nav-sub__group-pages { display: flex; }
   /* The chevron turns down, because the pages it opens are the ones directly beneath it. */
   :root:not([data-fc-nav-column='on']) .fc-nav-sub__group--open .fc-nav-sub__chevron { transform: rotate(90deg); }
   /* A group's line is the heading of the pages under it, not a destination that is itself open. */
   :root:not([data-fc-nav-column='on']) .fc-nav-sub__item--current { background: transparent; }
-  /* Hovering a section no longer floats a column over the page, so nothing previews. */
-  :root:not([data-fc-nav-column='on']) .fc-nav-item--preview { background: transparent; }
 }
 .fc-nav-panel {
   display: flex; flex-direction: column; gap: 4px; width: 220px; height: 100%; padding: 14px 10px;
@@ -3743,12 +3751,6 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 
 /* A button's label is one line, whatever room it is given. */
 .fc-btn { white-space: nowrap; }
-/* The menu is one list: Settings follows the sections above it, under its line, instead of standing at
-   the foot of the window with a gap over it — opened, it looked like a second menu rising from below.
-   The account stays at the foot. */
-.fc-nav .fc-nav__scroll { flex: 0 1 auto; }
-.fc-nav .fc-nav__pinned { margin-top: 0; }
-.fc-nav > .fc-nav__pinned + div { margin-top: auto; }
 /* Above the field whatever the field is wrapped in: under an `Input`, whose wrapper is positioned, the
    glass was painted first and the field over it. */
 .fc-search__icon { z-index: 1; }
@@ -3831,12 +3833,6 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 @media (min-width: 1024px) { .fc-nav-brand__tool--wide { display: inline-flex; } }
 .fc-kit__nav.fc-nav.fc-kit__nav--menu { padding: 0; }
 .fc-kit__nav-rows { padding: 4px 12px 8px; }
-
-/* The way back out of the settings, at the head of their menu. */
-.fc-nav-back { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 6px 8px; border-radius: var(--fc-nav-radius, 6px); color: var(--fc-nav-text, var(--fc-text)); font-size: 13px; line-height: 20px; font-weight: var(--fc-weight-strong); text-decoration: none; }
-.fc-nav-back:hover { background: var(--fc-nav-hover, var(--fc-surface-muted)); }
-.fc-nav-back > svg { flex: none; color: var(--fc-nav-muted, var(--fc-text-muted)); }
-.fc-nav__pinned:empty { display: none; }
 
 /* The quick edit's fields, inside the sheet. */
 .fc-quick-edit { display: flex; flex-direction: column; gap: 16px; }
@@ -4358,7 +4354,8 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: var(--fc-record-rule); }
 
 /* The bar at the top of a phone: the way to the menu, on the page's own ground. */
-.fc-phone-bar { display: flex; align-items: center; height: 56px; padding-inline: 12px; border-bottom: 1px solid var(--fc-border); }
+.fc-phone-bar { display: flex; align-items: center; gap: 4px; height: 56px; padding-inline: 12px; border-bottom: 1px solid var(--fc-border); }
+.fc-phone-bar__site { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: var(--fc-weight-strong); color: var(--fc-text); }
 
 /* ── A switch with its words ──────────────────────────────────────────────────────────────────────
  * The words take the room at the start; the switch stands at the END of the line, where every row of

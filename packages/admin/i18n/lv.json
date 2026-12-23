@@ -602,7 +602,7 @@
       "explicitMode": "Tieši izmanto šo aktīvā motīva izkārtojumu."
     },
     "scopeGate": {
-      "text": "{{what}} pieder platformai un nav šīs vietnes daļa. Lai to atvērtu, pārslēdzieties uz platformas tvērumu.",
+      "text": "{{what}} pieder platformai un nav šīs vietnes daļa.",
       "open": "Atvērt platformas tvērumu"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Noklusējuma konsole ar visiem iestatījumiem",
       "site": "Vietne",
       "platform": "Platforma",
-      "choose": "Izvēlieties vietni",
-      "platformHint": "Bez vietnes — spraudņi, motīvi, avoti, vietnes, platformas iestatījumi",
       "viaRole": "ar platformas lomu",
       "switch": "Pārslēgt vietni",
-      "lockedShort": "Šī konsole ir vienai vietnei."
+      "lockedShort": "Šī konsole ir vienai vietnei.",
+      "recent": "Nesen atvērtās",
+      "all": "Visas · {{count}}",
+      "search": "Meklēt vietni",
+      "noMatches": "Tādas vietnes nav",
+      "everySite": "Attiecas uz visām vietnēm"
     },
     "account": {
-      "singleSite": "Vietne, ko apkalpo šī izvietošana",
       "sites": "Vietnes",
       "addSite": "Pievienot vietni",
       "notHere": "Šai konsolei nav konta lapas.",
       "profile": "Skatīt profilu",
       "certificates": "Sertifikāti",
-      "systemSettings": "Sistēmas iestatījumi",
       "signOut": "Izrakstīties",
       "account": "Konts",
       "yours": "Jūsu konts",
@@ -727,7 +728,8 @@
       "expand": "Izvērst sānjoslu",
       "search": "Meklēt",
       "searchShortcut": "⌘K",
-      "noMatches": "Izvēlnē nekas neatbilst “{{query}}”"
+      "noMatches": "Izvēlnē nekas neatbilst “{{query}}”",
+      "updateWaits": "Gaida atjauninājums"
     },
     "workspace": {
       "unavailable": "Darbvieta nav pieejama",
@@ -739,10 +741,8 @@
       "askAdmin": "Jūs var pievienot kāds no tās administratoriem."
     },
     "chooser": {
-      "unavailable": "Nav pieejams",
       "noAccess": "Nav piekļuves vietnēm",
       "emptyText": "Jūsu konts vēl nav nevienas vietnes dalībnieks, tāpēc šeit nav ko administrēt. Platformas administrators var jūs pievienot kādai vietnei.",
-      "text": "Jūsu tiesības tiek noteiktas katrai vietnei atsevišķi, tāpēc izvēlieties to, kurā vēlaties strādāt. Pārslēgties varat jebkurā laikā galvenē.",
       "signedInAs": "Jūs esat pierakstījies kā <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nav reģistrēts neviens AI darbvietas paplašinājums. Pievienojiet administrēšanas paplašinājumu, kas piesaista <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "no {{company}}",
-      "markAlt": "{{name}} logotips"
+      "by": "no {{company}}"
     },
     "openMenu": "Atvērt izvēlni",
     "notifications": {

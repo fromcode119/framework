@@ -602,7 +602,7 @@
       "explicitMode": "有効なテーマのこのレイアウトを明示的に使用します。"
     },
     "scopeGate": {
-      "text": "{{what}}はプラットフォームに属し、このサイトには含まれません。開くにはプラットフォームスコープに切り替えてください。",
+      "text": "{{what}}はプラットフォームに属し、このサイトには含まれません。",
       "open": "プラットフォームスコープを開く"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "すべての設定を備えた標準コンソール",
       "site": "サイト",
       "platform": "プラットフォーム",
-      "choose": "サイトを選択",
-      "platformHint": "サイトなし — プラグイン、テーマ、ソース、サイト、プラットフォーム設定",
       "viaRole": "プラットフォームロール経由",
       "switch": "サイトを切り替え",
-      "lockedShort": "このコンソールは1つのサイト専用です。"
+      "lockedShort": "このコンソールは1つのサイト専用です。",
+      "recent": "最近開いたサイト",
+      "all": "すべて · {{count}}",
+      "search": "サイトを検索",
+      "noMatches": "該当するサイトはありません",
+      "everySite": "すべてのサイトに適用"
     },
     "account": {
-      "singleSite": "このデプロイが提供するサイト",
       "sites": "サイト",
       "addSite": "サイトを追加",
       "notHere": "このコンソールにはアカウントページがありません。",
       "profile": "プロフィールを表示",
       "certificates": "証明書",
-      "systemSettings": "システム設定",
       "signOut": "サインアウト",
       "account": "アカウント",
       "yours": "あなたのアカウント",
@@ -727,7 +728,8 @@
       "expand": "サイドバーを展開",
       "search": "検索",
       "searchShortcut": "⌘K",
-      "noMatches": "メニューに「{{query}}」に一致する項目はありません"
+      "noMatches": "メニューに「{{query}}」に一致する項目はありません",
+      "updateWaits": "更新があります"
     },
     "workspace": {
       "unavailable": "ワークスペースを利用できません",
@@ -739,10 +741,8 @@
       "askAdmin": "このワークスペースの管理者に追加を依頼してください。"
     },
     "chooser": {
-      "unavailable": "利用不可",
       "noAccess": "サイトへのアクセス権がありません",
       "emptyText": "お使いのアカウントはまだどのサイトのメンバーでもないため、ここで管理できるものはありません。プラットフォーム管理者にサイトへの追加を依頼してください。",
-      "text": "操作できる内容はサイトごとに決まるため、作業するサイトを選択してください。ヘッダーからいつでも切り替えられます。",
       "signedInAs": "<strong>{{email}}</strong> としてサインインしています。"
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "AI ワークスペース拡張機能が登録されていません。<code>admin.minimal.root</code> をマウントする管理拡張機能を追加してください。"
     },
     "brand": {
-      "by": "by {{company}}",
-      "markAlt": "{{name}} のロゴマーク"
+      "by": "by {{company}}"
     },
     "openMenu": "メニューを開く",
     "notifications": {

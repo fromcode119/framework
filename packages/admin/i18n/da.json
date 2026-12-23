@@ -602,7 +602,7 @@
       "explicitMode": "Bruger udtrykkeligt dette layout fra det aktive tema."
     },
     "scopeGate": {
-      "text": "{{what}} hører til platformen og er ikke en del af dette site. Skift til platformniveau for at åbne det.",
+      "text": "{{what}} hører til platformen og er ikke en del af dette site.",
       "open": "Åbn platformniveau"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Standardkonsollen med alle indstillinger",
       "site": "Websted",
       "platform": "Platform",
-      "choose": "Vælg et websted",
-      "platformHint": "Intet websted — plugins, temaer, kilder, websteder, platformindstillinger",
       "viaRole": "via platformrolle",
       "switch": "Skift websted",
-      "lockedShort": "Denne konsol er til ét websted."
+      "lockedShort": "Denne konsol er til ét websted.",
+      "recent": "Senest åbnet",
+      "all": "Alle · {{count}}",
+      "search": "Søg efter site",
+      "noMatches": "Intet site matcher",
+      "everySite": "Gælder for alle sites"
     },
     "account": {
-      "singleSite": "Det websted, denne installation betjener",
       "sites": "Websteder",
       "addSite": "Tilføj et websted",
       "notHere": "Denne konsol har ingen kontoside.",
       "profile": "Vis profil",
       "certificates": "Certifikater",
-      "systemSettings": "Systemindstillinger",
       "signOut": "Log ud",
       "account": "Konto",
       "yours": "Din konto",
@@ -727,7 +728,8 @@
       "expand": "Udvid sidepanel",
       "search": "Søg",
       "searchShortcut": "⌘K",
-      "noMatches": "Intet i menuen matcher “{{query}}”"
+      "noMatches": "Intet i menuen matcher “{{query}}”",
+      "updateWaits": "En opdatering venter"
     },
     "workspace": {
       "unavailable": "Arbejdsområdet er ikke tilgængeligt",
@@ -739,10 +741,8 @@
       "askAdmin": "En, der administrerer det, kan tilføje dig."
     },
     "chooser": {
-      "unavailable": "Ikke tilgængelig",
       "noAccess": "Ingen adgang til websteder",
       "emptyText": "Din konto er endnu ikke medlem af noget websted, så der er intet her at administrere. En platformadministrator kan tilføje dig til et.",
-      "text": "Hvad du kan gøre, afgøres pr. websted, så vælg det, du vil arbejde i. Du kan til enhver tid skifte fra sidehovedet.",
       "signedInAs": "Du er logget ind som <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Der er ikke registreret nogen udvidelse til AI-arbejdsområdet. Tilføj en administrationsudvidelse, der monterer <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "af {{company}}",
-      "markAlt": "{{name}}-logo"
+      "by": "af {{company}}"
     },
     "openMenu": "Åbn menu",
     "notifications": {

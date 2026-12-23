@@ -98,6 +98,7 @@ export { SystemConstants } from '@core/constants/system.constants';
 export { ClientRuntimeConstants } from '@core/constants/client-runtime.constants';
 export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
 export { CookieConstants } from '@core/constants/cookie.constants';
+export { AdminScopeHeaderConstants } from '@core/constants/admin-scope-header.constants';
 export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
 export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
 export { AppPathConstants } from '@core/constants/app-path.constants';
@@ -107,6 +108,7 @@ export { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-
 export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';
 export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+export { ConsoleScopeHeaders } from '@core/utils/console-scope-headers';
 export { RuntimeConstants } from '@core/constants/runtime.constants';
 export { RuntimeRegistryAccess } from '@core/runtime-registry-access';
 export { RuntimeHostModule } from '@core/constants/runtime-host-module.constants';

@@ -1,91 +1,60 @@
 import React from 'react';
 
 import { AdminApi } from '@/lib/api';
+import { AdminPathUtils } from '@/lib/admin-path';
+import { AdminSiteBinding } from '@/lib/admin-site-binding';
 import { AdminConstants } from '@/lib/constants/admin.constants';
+import { ConsoleEntryRule } from '@/lib/tenants/console-entry-rule';
+import { ConsoleSiteEntry } from '@/lib/tenants/console-site-entry';
+import { ConsoleSiteState } from '@/lib/tenants/console-site-state';
+import { ConsoleEntryStep } from '@/lib/tenants/enums/console-entry-step.enum';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
-import { TenantOption } from '@/lib/tenants/tenant-option';
 import { IUser } from '@/components/interfaces/user.interface';
 
 /**
- * Which site is this admin session working in — and must it choose one before anything else?
+ * The site this console page stands in, and getting into one when it stands in none.
  *
- * An account's admin role can live on a MEMBERSHIP ("admin of fromcode"), and a membership only
- * applies while that site is in scope. On the shared admin host the site comes from the signed
- * session claim, which login sets only when exactly one site is reachable. Reach two, and the
- * session stayed site-less: every request was then judged by the account's GLOBAL roles, so a site
- * administrator whose global role is `customer` was refused by every screen in turn, each reporting
- * its own failure. Nothing was broken and nothing said "pick a site".
- *
- * So the choice becomes a step of its own, on the same endpoints the header switcher uses. Who is
- * asked, and who is not:
- *   • tenancy off, or a site already selected — nothing to ask.
- *   • a PLATFORM admin — works above sites (Sites, Plugins, Themes are platform surfaces) and picks
- *     a site from the header when it wants one. Blocking it would lock the platform out of itself.
- *     With exactly ONE site, though, there is nothing to pick: the session enters it, as login does,
- *     unless it stepped out to the platform on purpose (`platformChosen`). Otherwise a session minted
- *     before the site existed stayed outside it — every plugin page missing from the menu, nothing
- *     saying why.
- *   • no reachable site — there is nothing to choose; the account is told so instead of being shown
- *     an admin where every screen fails.
- *   • otherwise — choose, then the membership's roles apply for that site.
+ * An account's admin role can live on a MEMBERSHIP, which only applies while that site is in scope, and a
+ * site's own menu needs its site too. So the console never waits to be told which site: it enters the one
+ * `ConsoleEntryRule` names. The switcher at the head of the menu is where a person changes it.
  */
 export class ClientLayoutSiteStateHooks {
   static useState(user: IUser | null | undefined, isAuthPage: boolean) {
-    const [tenants, setTenants] = React.useState<TenantOption[]>([]);
-    const [current, setCurrent] = React.useState<string | null>(null);
-    const [multiTenant, setMultiTenant] = React.useState(false);
-    // `null` while unknown: the shell must not flash a picker at an account that already has a site.
-    const [loaded, setLoaded] = React.useState<boolean | null>(null);
-    const platformAdmin = PlatformAccess.canManagePlatform(user);
+    /** `null` until the api answers, and when it cannot: the menu then names no site rather than a guess. */
+    const [state, setState] = React.useState<ConsoleSiteState | null>(null);
+    const [noSite, setNoSite] = React.useState(false);
+    const [moving, setMoving] = React.useState(false);
+    const canManagePlatform = PlatformAccess.canManagePlatform(user);
+    const signedIn = Boolean(user) && !isAuthPage;
 
     React.useEffect(() => {
-      if (!user || isAuthPage) {
-        setLoaded(null);
-        return;
-      }
+      if (!signedIn) return;
       let live = true;
-      AdminApi.get(AdminConstants.ENDPOINTS.AUTH.TENANTS_AVAILABLE)
-        .then((response: any) => {
+      // `noDedupe`: which site this is must never come from a remembered answer; it changes with every switch.
+      AdminApi.get(AdminConstants.ENDPOINTS.AUTH.TENANTS_AVAILABLE, { noDedupe: true })
+        .then(async (response: any) => {
           if (!live) return;
-          if (platformAdmin) {
-            ClientLayoutSiteStateHooks.enterOnlySite(response);
-            setLoaded(null);
-            return;
-          }
-          setMultiTenant(response?.multiTenant === true);
-          setCurrent(response?.current ?? null);
-          setTenants(TenantOption.fromList(response?.tenants));
-          setLoaded(true);
+          AdminSiteBinding.record(response?.current ?? null);
+          const next = ConsoleEntryRule.next(response, { onPlatform: AdminPathUtils.isPlatformPage(), canManagePlatform, fresh: ConsoleSiteEntry.isFresh() });
+          const leaves = next.step !== ConsoleEntryStep.STAY && next.step !== ConsoleEntryStep.NO_SITE;
+          if (leaves) setMoving(true);
+          if (await ConsoleSiteEntry.take(next)) return;
+          if (!live) return;
+          if (response?.site) ConsoleSiteEntry.settle();
+          setMoving(false);
+          setNoSite(next.step === ConsoleEntryStep.NO_SITE);
+          setState(ConsoleSiteState.from(response));
         })
-        // Fail CLOSED on the QUESTION, not on the admin: an unanswerable "which site?" leaves the
-        // session exactly as it was, and the screens report their own state as they always did.
-        .catch(() => { if (live) setLoaded(false); });
+        .catch(() => undefined);
       return () => { live = false; };
-    }, [user, isAuthPage, platformAdmin]);
+    }, [signedIn, canManagePlatform]);
 
     return {
-      tenants,
-      /**
-       * No site is in scope, so the session cannot act on one. True with an EMPTY list too — an
-       * account that reaches nothing must be told that, not handed an admin where every screen fails.
-       */
-      mustChooseSite: loaded === true && multiTenant && !current,
+      state,
+      /** This account reaches no site: it is told so, not handed an admin where every screen fails. */
+      noSite: signedIn && noSite,
+      /** The page is about to be replaced by the same console in its site. */
+      moving: signedIn && moving,
     };
-  }
-
-  /** A platform admin outside every site, on an install with exactly one, enters it — the login rule. */
-  static enterOnlySite(response: any): void {
-    const only = ClientLayoutSiteStateHooks.onlySiteToEnter(response);
-    if (!only) return;
-    AdminApi.post(AdminConstants.ENDPOINTS.AUTH.TENANTS_SELECT, { tenantId: only })
-      .then(() => window.location.reload())
-      .catch(() => undefined);
-  }
-
-  /** The site to enter, or `''`: tenancy on, no site bound, not stepped out on purpose, exactly one site. */
-  static onlySiteToEnter(response: any): string {
-    if (response?.multiTenant !== true || response?.current || response?.locked || response?.platformChosen === true) return '';
-    const tenants = TenantOption.fromList(response?.tenants);
-    return tenants.length === 1 ? tenants[0].id : '';
   }
 }

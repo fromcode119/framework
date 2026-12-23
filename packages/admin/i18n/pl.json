@@ -602,7 +602,7 @@
       "explicitMode": "Jawnie używa tego układu z aktywnego motywu."
     },
     "scopeGate": {
-      "text": "{{what}} należy do platformy i nie jest częścią tej witryny. Przełącz na zakres Platforma, aby to otworzyć.",
+      "text": "{{what}} należy do platformy i nie jest częścią tej witryny.",
       "open": "Otwórz zakres Platforma"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Domyślna konsola ze wszystkimi ustawieniami",
       "site": "Witryna",
       "platform": "Platforma",
-      "choose": "Wybierz witrynę",
-      "platformHint": "Bez witryny — wtyczki, motywy, źródła, witryny, ustawienia platformy",
       "viaRole": "przez rolę platformy",
       "switch": "Przełącz witrynę",
-      "lockedShort": "Ta konsola dotyczy jednej witryny."
+      "lockedShort": "Ta konsola dotyczy jednej witryny.",
+      "recent": "Ostatnio otwierane",
+      "all": "Wszystkie · {{count}}",
+      "search": "Szukaj witryny",
+      "noMatches": "Nie ma takiej witryny",
+      "everySite": "Dotyczy wszystkich witryn"
     },
     "account": {
-      "singleSite": "Witryna obsługiwana przez to wdrożenie",
       "sites": "Witryny",
       "addSite": "Dodaj witrynę",
       "notHere": "Ta konsola nie ma strony konta.",
       "profile": "Wyświetl profil",
       "certificates": "Certyfikaty",
-      "systemSettings": "Ustawienia systemowe",
       "signOut": "Wyloguj się",
       "account": "Konto",
       "yours": "Twoje konto",
@@ -727,7 +728,8 @@
       "expand": "Rozwiń pasek boczny",
       "search": "Szukaj",
       "searchShortcut": "⌘K",
-      "noMatches": "Nic w menu nie pasuje do „{{query}}”"
+      "noMatches": "Nic w menu nie pasuje do „{{query}}”",
+      "updateWaits": "Czeka aktualizacja"
     },
     "workspace": {
       "unavailable": "Przestrzeń robocza niedostępna",
@@ -739,10 +741,8 @@
       "askAdmin": "Może Cię dodać osoba, która nią administruje."
     },
     "chooser": {
-      "unavailable": "Niedostępne",
       "noAccess": "Brak dostępu do witryn",
       "emptyText": "Twoje konto nie należy jeszcze do żadnej witryny, więc nie ma tu niczego do administrowania. Administrator platformy może Cię do jakiejś dodać.",
-      "text": "Uprawnienia są określane osobno dla każdej witryny, więc wybierz tę, w której chcesz pracować. Możesz ją zmienić w dowolnym momencie w nagłówku.",
       "signedInAs": "Zalogowano jako <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nie zarejestrowano rozszerzenia przestrzeni roboczej AI. Dodaj rozszerzenie panelu, które montuje <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "od {{company}}",
-      "markAlt": "Znak {{name}}"
+      "by": "od {{company}}"
     },
     "openMenu": "Otwórz menu",
     "notifications": {

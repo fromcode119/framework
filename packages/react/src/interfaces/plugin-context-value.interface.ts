@@ -2,6 +2,7 @@ import { ComponentType } from 'react';
 import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { IMenuItem } from '@react/interfaces/menu-item.interface';
 import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuCounterpart } from '@react/interfaces/menu-counterpart.interface';
 import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 import { IPluginApiSubscription } from '@react/interfaces/plugin-api-subscription.interface';
 
@@ -14,6 +15,8 @@ export interface IPluginContextValue {
   activeTheme: any;
   menuItems: IMenuItem[];
   secondaryPanel: ISecondaryPanelState;
+  /** The console's other menu; optional so external context-shaped stubs stay valid. */
+  counterpart?: IMenuCounterpart | null;
   collections: ICollectionMetadata[];
   fieldComponents: Record<string, ComponentType<any>>;
   plugins: any[];

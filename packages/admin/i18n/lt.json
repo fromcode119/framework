@@ -602,7 +602,7 @@
       "explicitMode": "Tiesiogiai naudojamas šis aktyvios temos maketas."
     },
     "scopeGate": {
-      "text": "{{what}} priklauso platformai ir nėra šios svetainės dalis. Norėdami atidaryti, perjunkite į platformos sritį.",
+      "text": "{{what}} priklauso platformai ir nėra šios svetainės dalis.",
       "open": "Atidaryti platformos sritį"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Numatytoji konsolė su visais nustatymais",
       "site": "Svetainė",
       "platform": "Platforma",
-      "choose": "Pasirinkite svetainę",
-      "platformHint": "Be svetainės – įskiepiai, temos, šaltiniai, svetainės, platformos nustatymai",
       "viaRole": "per platformos vaidmenį",
       "switch": "Perjungti svetainę",
-      "lockedShort": "Ši konsolė skirta vienai svetainei."
+      "lockedShort": "Ši konsolė skirta vienai svetainei.",
+      "recent": "Neseniai atidarytos",
+      "all": "Visos · {{count}}",
+      "search": "Ieškoti svetainės",
+      "noMatches": "Tokios svetainės nėra",
+      "everySite": "Taikoma visoms svetainėms"
     },
     "account": {
-      "singleSite": "Šio diegimo aptarnaujama svetainė",
       "sites": "Svetainės",
       "addSite": "Pridėti svetainę",
       "notHere": "Šioje konsolėje nėra paskyros puslapio.",
       "profile": "Peržiūrėti profilį",
       "certificates": "Sertifikatai",
-      "systemSettings": "Sistemos nustatymai",
       "signOut": "Atsijungti",
       "account": "Paskyra",
       "yours": "Jūsų paskyra",
@@ -727,7 +728,8 @@
       "expand": "Išskleisti šoninę juostą",
       "search": "Ieškoti",
       "searchShortcut": "⌘K",
-      "noMatches": "Meniu nėra nieko, kas atitiktų „{{query}}“"
+      "noMatches": "Meniu nėra nieko, kas atitiktų „{{query}}“",
+      "updateWaits": "Laukia naujinimas"
     },
     "workspace": {
       "unavailable": "Darbo sritis nepasiekiama",
@@ -739,10 +741,8 @@
       "askAdmin": "Jus gali pridėti ją administruojantis asmuo."
     },
     "chooser": {
-      "unavailable": "Nepasiekiama",
       "noAccess": "Prieigos prie svetainių nėra",
       "emptyText": "Jūsų paskyra dar nėra jokios svetainės narė, todėl čia nėra ką administruoti. Platformos administratorius gali jus pridėti.",
-      "text": "Jūsų teisės nustatomos kiekvienai svetainei atskirai, todėl pasirinkite, kurioje norite dirbti. Perjungti galite bet kada antraštėje.",
       "signedInAs": "Esate prisijungę kaip <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Neužregistruotas joks DI darbo srities plėtinys. Pridėkite administravimo plėtinį, kuris prijungia <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "sukūrė {{company}}",
-      "markAlt": "{{name}} ženklas"
+      "by": "sukūrė {{company}}"
     },
     "openMenu": "Atverti meniu",
     "notifications": {

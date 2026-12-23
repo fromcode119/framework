@@ -1,4 +1,4 @@
-import { ClientRuntimeConstants, ClientType } from '@fromcode119/core/client';
+import { ClientRuntimeConstants, ClientType, ConsoleScopeHeaders } from '@fromcode119/core/client';
 
 /**
  * The development plugin-reload stream, read with `fetch` rather than `EventSource`.
@@ -37,7 +37,7 @@ export class HotReloadStreamService {
     try {
       const response = await fetch(url, {
         credentials: 'include',
-        headers: { [ClientRuntimeConstants.CLIENT_HEADER]: ClientType.ADMIN_UI.value },
+        headers: { [ClientRuntimeConstants.CLIENT_HEADER]: ClientType.ADMIN_UI.value, ...ConsoleScopeHeaders.current() },
         signal: controller.signal,
       });
       if (!response.ok || !response.body) {

@@ -602,7 +602,7 @@
       "explicitMode": "Använder uttryckligen den här layouten från det aktiva temat."
     },
     "scopeGate": {
-      "text": "{{what}} tillhör plattformen och ingår inte i den här webbplatsen. Byt till plattformsomfång för att öppna det.",
+      "text": "{{what}} tillhör plattformen och ingår inte i den här webbplatsen.",
       "open": "Öppna plattformsomfång"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Standardkonsolen med alla inställningar",
       "site": "Webbplats",
       "platform": "Plattform",
-      "choose": "Välj en webbplats",
-      "platformHint": "Ingen webbplats – tillägg, teman, källor, webbplatser, plattformsinställningar",
       "viaRole": "via plattformsroll",
       "switch": "Byt webbplats",
-      "lockedShort": "Den här konsolen gäller en webbplats."
+      "lockedShort": "Den här konsolen gäller en webbplats.",
+      "recent": "Senast öppnade",
+      "all": "Alla · {{count}}",
+      "search": "Sök webbplats",
+      "noMatches": "Ingen sådan webbplats",
+      "everySite": "Gäller alla webbplatser"
     },
     "account": {
-      "singleSite": "Webbplatsen som den här driftsättningen betjänar",
       "sites": "Webbplatser",
       "addSite": "Lägg till webbplats",
       "notHere": "Den här konsolen har ingen kontosida.",
       "profile": "Visa profil",
       "certificates": "Certifikat",
-      "systemSettings": "Systeminställningar",
       "signOut": "Logga ut",
       "account": "Konto",
       "yours": "Ditt konto",
@@ -727,7 +728,8 @@
       "expand": "Expandera sidofältet",
       "search": "Sök",
       "searchShortcut": "⌘K",
-      "noMatches": "Inget i menyn matchar ”{{query}}”"
+      "noMatches": "Inget i menyn matchar ”{{query}}”",
+      "updateWaits": "En uppdatering väntar"
     },
     "workspace": {
       "unavailable": "Arbetsytan är inte tillgänglig",
@@ -739,10 +741,8 @@
       "askAdmin": "Någon som administrerar den kan lägga till dig."
     },
     "chooser": {
-      "unavailable": "Inte tillgänglig",
       "noAccess": "Ingen åtkomst till webbplatser",
       "emptyText": "Ditt konto är ännu inte medlem i någon webbplats, så det finns inget här att administrera. En plattformsadministratör kan lägga till dig.",
-      "text": "Vad du kan göra avgörs per webbplats, så välj den du vill arbeta i. Du kan byta när som helst från sidhuvudet.",
       "signedInAs": "Du är inloggad som <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Inget AI-arbetsytetillägg är registrerat. Lägg till ett administratörstillägg som monterar <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "av {{company}}",
-      "markAlt": "{{name}}-logotyp"
+      "by": "av {{company}}"
     },
     "openMenu": "Öppna meny",
     "notifications": {

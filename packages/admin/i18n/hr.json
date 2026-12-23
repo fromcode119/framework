@@ -602,7 +602,7 @@
       "explicitMode": "Izričito koristi ovaj raspored iz aktivne teme."
     },
     "scopeGate": {
-      "text": "{{what}} pripada platformi i nije dio ovog web-mjesta. Prebacite se na opseg platforme da biste ga otvorili.",
+      "text": "{{what}} pripada platformi i nije dio ovog web-mjesta.",
       "open": "Otvori opseg platforme"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Zadana konzola sa svim postavkama",
       "site": "Mjesto",
       "platform": "Platforma",
-      "choose": "Odaberite mjesto",
-      "platformHint": "Bez mjesta — dodaci, teme, izvori, mjesta, postavke platforme",
       "viaRole": "putem uloge na platformi",
       "switch": "Promijeni mjesto",
-      "lockedShort": "Ova konzola je za jednu web-stranicu."
+      "lockedShort": "Ova konzola je za jednu web-stranicu.",
+      "recent": "Nedavno otvoreno",
+      "all": "Sva · {{count}}",
+      "search": "Traži web-mjesto",
+      "noMatches": "Nema takvog web-mjesta",
+      "everySite": "Vrijedi za sva web-mjesta"
     },
     "account": {
-      "singleSite": "Mjesto koje ova instalacija poslužuje",
       "sites": "Mjesta",
       "addSite": "Dodaj mjesto",
       "notHere": "Ova konzola nema stranicu računa.",
       "profile": "Prikaži profil",
       "certificates": "Certifikati",
-      "systemSettings": "Postavke sustava",
       "signOut": "Odjava",
       "account": "Račun",
       "yours": "Vaš račun",
@@ -727,7 +728,8 @@
       "expand": "Proširi bočnu traku",
       "search": "Traži",
       "searchShortcut": "⌘K",
-      "noMatches": "Ništa u izborniku ne odgovara „{{query}}”"
+      "noMatches": "Ništa u izborniku ne odgovara „{{query}}”",
+      "updateWaits": "Ažuriranje čeka"
     },
     "workspace": {
       "unavailable": "Radni prostor nije dostupan",
@@ -739,10 +741,8 @@
       "askAdmin": "Može vas dodati netko tko njime upravlja."
     },
     "chooser": {
-      "unavailable": "Nije dostupno",
       "noAccess": "Nema pristupa mjestima",
       "emptyText": "Vaš račun još nije član nijednog mjesta, pa ovdje nema ničega čime biste mogli upravljati. Administrator platforme može vas dodati.",
-      "text": "Ovlasti se određuju za svako mjesto posebno, pa odaberite ono u kojem želite raditi. Mjesto možete promijeniti u bilo kojem trenutku iz zaglavlja.",
       "signedInAs": "Prijavljeni ste kao <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nije registrirano nijedno proširenje AI radnog prostora. Dodajte administratorsko proširenje koje montira <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "tvrtke {{company}}",
-      "markAlt": "Znak {{name}}"
+      "by": "tvrtke {{company}}"
     },
     "openMenu": "Otvori izbornik",
     "notifications": {

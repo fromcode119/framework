@@ -22,7 +22,7 @@ export class PwaRegister extends Reactor {
     // layout.tsx already goes through toAdminPath; this had been missed.
     // `scope` must be the admin base too, or the worker would claim the whole origin. Both are BROWSER
     // paths: on a console mounted at a site's console path the worker lives under the mount.
-    const scriptUrl = AdminPathUtils.toBrowserPath(AdminServiceWorkerConstants.SCRIPT_PATH);
+    const scriptUrl = AdminPathUtils.toSitePath(AdminServiceWorkerConstants.SCRIPT_PATH);
     const scope = AdminPathUtils.workerScope();
     navigator.serviceWorker.register(scriptUrl, { scope }).catch(() => { /* ignore */ });
   }

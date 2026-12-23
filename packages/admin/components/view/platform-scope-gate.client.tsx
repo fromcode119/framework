@@ -7,7 +7,6 @@ import { TenantScopeClient } from '@/lib/tenants/tenant-scope-client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminClass } from '@/lib/admin-class';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
-import { NotificationType } from '@/components/enums/notification-type.enum';
 
 /**
  * A screen that belongs to the PLATFORM, refusing to render inside a site.
@@ -17,7 +16,7 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
  * were standing in a site — the Sources list showed every repository this installation builds, under
  * a header naming one customer. Stepping into a site is meant to make the console that site's.
  *
- * Says where the screen lives rather than showing a 404, and offers the switch, because a page an
+ * Says where the screen lives rather than showing a 404, and offers the way there, because a page an
  * operator cannot reach and cannot locate is the other half of the same problem. Same notice block
  * and the same action as the settings screen uses for the settings it is not showing.
  *
@@ -50,9 +49,8 @@ export class PlatformScopeGate extends AdminComponent {
   }
 
   @bound
-  async openPlatformScope(): Promise<void> {
-    const failure = await TenantScopeClient.leaveAndReload();
-    if (failure) this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.site.switch'), failure);
+  openPlatformScope(): void {
+    TenantScopeClient.openHereOnPlatform();
   }
 
   private get canManagePlatform(): boolean {
@@ -66,7 +64,7 @@ export class PlatformScopeGate extends AdminComponent {
 
     // The page keeps its own title, so an operator who landed here sees WHICH screen this is; under
     // it one line: where this console stands when its host fixes it to the site, the sentence, and
-    // the switch when there is a platform to switch to from here.
+    // the way there when there is one from here.
     const notice = (
       <p className="fc-scope-notice">
         {this.hostLocked ? <span className="fc-scope-notice__text">{AdminI18n.t('shell.site.lockedShort')} </span> : null}

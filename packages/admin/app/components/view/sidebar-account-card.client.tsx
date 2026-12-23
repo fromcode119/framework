@@ -2,47 +2,29 @@ import { Avatar } from '@/components/ui/view/avatar.client';
 import { ReactElement } from 'react';
 import { prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
-import { ApplicationUrlUtils } from '@fromcode119/core/client';
 import { AdminComponent } from '@/components/view/admin-component.client';
-import { AdminApi } from '@/lib/api';
 import { Dropdown } from '@/components/ui/view/dropdown.client';
 import { HorizontalAlign } from '@/components/ui/enums/horizontal-align.enum';
 import { DropdownPlacement } from '@/components/ui/enums/dropdown-placement.enum';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { IDropdownItem } from '@/components/ui/interfaces/dropdown-item.interface';
 import { AvatarSize } from '@/app/components/enums/avatar-size.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminConsoleLanguage } from '@/lib/i18n/admin-console-language';
 import { SidebarLanguageItems } from '@/app/components/view/sidebar-language-items';
-import { SidebarSiteItems } from '@/app/components/view/sidebar-site-items';
-import { TenantOption } from '@/lib/tenants/tenant-option';
-import { TenantScopeClient } from '@/lib/tenants/tenant-scope-client';
 import { HostInfoClient } from '@/lib/tenants/host-info-client';
-import { AdminSiteBinding } from '@/lib/admin-site-binding';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AppEnv } from '@/lib/env';
 import { ThemeMode } from '@fromcode119/core/client';
 
 /**
- * Who you are signed in as, at the foot of the sidebar — and the one menu of the console.
- *
- * Everything the top header used to hold lives here now: the site you are editing (named on the row
- * itself, so it is visible on every screen without opening anything), switching sites or stepping out
- * to the platform, the light/dark toggle and the assistant. The header is gone; only a phone keeps a
- * bar, for the button that opens this sidebar.
+ * Who you are signed in as, at the foot of the sidebar, and what is about YOU: the profile, certificates,
+ * light or dark, the assistant, the language and signing out. Which site you are on is not about you and
+ * stands at the head of the menu ({@link SiteSwitcher}).
  */
 export class SidebarAccountCard extends AdminComponent {
   @prop declare isMini?: boolean;
 
-  /** The sites this account may enter. Empty on a single-tenant deployment, which hides the group. */
-  @state private sites: TenantOption[] = [];
-  @state private currentSite: string | null = null;
-  @state private multiTenant = false;
-  /** The host binds this console to one site, so there is nowhere to switch to from here. */
-  @state private locked = false;
-  /** How the current workspace was opened — marks the right one of its two rows. */
-  @state private mode = '';
   /** The reader's own console language ('' = the site's default) and what the site offers. */
   @state private personalLanguage = '';
   /** A customers' console: the person's account with the site lives here, in place of the profile. */
@@ -50,21 +32,10 @@ export class SidebarAccountCard extends AdminComponent {
 
   private mounted = false;
 
-  async componentDidMount(): Promise<void> {
+  componentDidMount(): void {
     this.mounted = true;
     void this.loadLanguage();
     void HostInfoClient.accountHost().then((accountHost) => { if (this.mounted) this.accountHost = accountHost; });
-    // `noDedupe`: WHICH SITE YOU ARE ON must never come from AdminApi's GET memo — it changes every time
-    // somebody switches or steps out, and a stale hit names a site the session has already left.
-    const response = await AdminApi.get(AdminConstants.ENDPOINTS.AUTH.TENANTS_AVAILABLE, { noDedupe: true }).catch(() => null);
-    if (!this.mounted || !response) return;
-    this.currentSite = response.current ?? null;
-    this.mode = String(response.mode ?? '');
-    AdminSiteBinding.record(this.currentSite);
-    if (response.multiTenant !== true) return;
-    this.multiTenant = true;
-    this.locked = response.locked === true;
-    this.sites = TenantOption.fromList(response.tenants);
   }
 
   private async loadLanguage(): Promise<void> {
@@ -76,36 +47,6 @@ export class SidebarAccountCard extends AdminComponent {
     this.mounted = false;
   }
 
-  /**
-   * Switching reloads the whole page, deliberately: the previous site's data must not linger in
-   * memory behind a new tenant's chrome. A refusal is said out loud, with the server's reason.
-   */
-  private async enter(tenantId: string, mode?: string): Promise<void> {
-    if (!tenantId || (tenantId === this.currentSite && !mode)) return;
-    const failure = await AdminApi.post(AdminConstants.ENDPOINTS.AUTH.TENANTS_SELECT, mode ? { tenantId, mode } : { tenantId })
-      .then(() => null)
-      .catch((error: unknown) => SidebarSiteItems.reasonFor(error));
-    if (!failure) {
-      window.location.reload();
-      return;
-    }
-    this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.site.switch'), failure);
-  }
-
-  /** Step out of every site into the platform scope. */
-  private async leave(): Promise<void> {
-    if (this.currentSite === null) return;
-    const failure = await TenantScopeClient.leaveAndReload();
-    if (failure) this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.site.switch'), failure);
-  }
-
-  /** The row's second line: the site being edited on a multi-site install, the role otherwise. */
-  private get subtitle(): string {
-    if (!this.multiTenant) return this.role;
-    if (this.currentSite === null) return AdminI18n.t('shell.site.platform');
-    return this.sites.find((site) => site.id === this.currentSite)?.label || this.role;
-  }
-
   private get initial(): string {
     return this.auth.user?.email?.charAt(0).toUpperCase() || '?';
   }
@@ -114,46 +55,10 @@ export class SidebarAccountCard extends AdminComponent {
     return this.auth.user?.email?.split('@')[0] || '';
   }
 
+  /** What this person is here, in words: a role the console names, or a site's own role as it was named. */
   private get role(): string {
-    return String(this.auth.user?.roles?.[0] ?? '');
-  }
-
-  /**
-   * The site this deployment serves, whether or not it has a site RECORD.
-   *
-   * Multi-tenancy only switches on once `_system_tenants` has rows, so a single-site deployment has
-   * no record to list — but it is still serving a host, and the storefront URL is a real configured
-   * value rather than an invented one. Showing it answers "which site am I editing" in the one
-   * place a person looks for that, and "Add a site" is the way to a second.
-   */
-  private get storefrontHost(): string {
-    const base = ApplicationUrlUtils.inferBrowserBaseUrl('frontend');
-    if (!base) return '';
-    try {
-      return new URL(base).host;
-    } catch {
-      return '';
-    }
-  }
-
-  private get canAddSite(): boolean {
-    const user = this.auth.user;
-    return Boolean(user?.roles?.includes('admin')) && PlatformAccess.canManagePlatform(user);
-  }
-
-  private get siteItems(): IDropdownItem[] {
-    return SidebarSiteItems.build({
-      tenants: this.sites,
-      current: this.currentSite,
-      mode: this.mode,
-      multiTenant: this.multiTenant,
-      locked: this.locked,
-      storefrontHost: this.storefrontHost,
-      canManagePlatform: this.canAddSite,
-      onSelect: (tenantId, mode) => { void this.enter(tenantId, mode); },
-      onLeave: () => { void this.leave(); },
-      onAddSite: () => this.router.push(AdminConstants.ROUTES.SITES.ROOT),
-    });
+    const role = String(this.auth.user?.roles?.[0] ?? '');
+    return role ? AdminI18n.optional(`users.roleNames.${role}`) || role : '';
   }
 
   /** Light/dark and the assistant: about how you work, so they sit with you rather than with a page. */
@@ -188,10 +93,6 @@ export class SidebarAccountCard extends AdminComponent {
             label: AdminI18n.t('shell.account.certificates'),
             icon: <FrameworkIcons.Lock size={16} />,
             onClick: () => this.router.push(AdminConstants.ROUTES.CERTIFICATES.ROOT),
-          }, {
-            label: AdminI18n.t('shell.account.systemSettings'),
-            icon: <FrameworkIcons.Settings size={16} />,
-            onClick: () => this.router.push(AdminConstants.ROUTES.SETTINGS.ROOT),
           }]
         : []),
       ...this.preferenceItems,
@@ -200,7 +101,6 @@ export class SidebarAccountCard extends AdminComponent {
         ...AdminConsoleLanguage.site(this.runtime?.globalSettings),
         onError: (message) => this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.account.language'), message),
       }),
-      ...this.siteItems,
       {
         label: AdminI18n.t('shell.account.signOut'),
         icon: <FrameworkIcons.Logout size={16} />,
@@ -247,16 +147,13 @@ export class SidebarAccountCard extends AdminComponent {
           <span className="fc-account__name">
             {this.displayName}
           </span>
-          {this.subtitle ? (
-            <span className={`fc-account__role${this.multiTenant ? '' : ' capitalize'}`}>{this.subtitle}</span>
-          ) : null}
+          {this.role ? <span className="fc-account__role">{this.role}</span> : null}
         </span>
         {/*
           * The SELECTOR affordance, not an arrow and not a single caret.
           *
           * `Up` was a navigation/upload glyph. A lone `ChevronUp` was better but still asserts a
-          * direction, and this row does not go up — it opens a list of accounts and sites to choose
-          * from. The paired chevrons are what every switcher of this shape uses, and they claim
+          * direction, and this row does not go up — it opens a menu. The paired chevrons are what every switcher of this shape uses, and they claim
           * nothing about where you are headed.
           */}
         <FrameworkIcons.ChevronsUpDown size={15} className="fc-account__caret" />

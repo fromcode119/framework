@@ -28,7 +28,7 @@ const tenants = [
   { id: 'site-a', slug: 'site-a', kind: 'workspace', primaryHost: 'a.example.test' },
   { id: 'site-b', slug: 'site-b', kind: 'site', primaryHost: 'b.example.test' },
 ];
-const answer = (current: string | null, mode: string | null) => ({ multiTenant: true, current, mode, tenants });
+const answer = (current: string | null, mode: string | null) => ({ multiTenant: true, current, site: current, mode, tenants });
 
 /** Another tab switching the shared session must be said out loud in this one, with a way back. */
 describe('SiteChangedElsewhereBar', () => {
@@ -78,9 +78,8 @@ describe('SiteChangedElsewhereBar', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('site-a (standard console)');
   });
 
-  it('continues on the new site by reloading, and leaves to the platform when that is where it opened', async () => {
-    apiGet.mockResolvedValueOnce(answer(null, null)).mockResolvedValue(answer('site-b', null));
-    apiPost.mockResolvedValue({ ok: true });
+  it('continues on the new site by reloading', async () => {
+    apiGet.mockResolvedValueOnce(answer('site-a', null)).mockResolvedValue(answer('site-b', null));
     mount(<SiteChangedElsewhereBar />);
     await waitFor(() => expect(apiGet).toHaveBeenCalledTimes(1));
     await comeBack();
@@ -88,9 +87,14 @@ describe('SiteChangedElsewhereBar', () => {
     fireEvent.click(await screen.findByRole('button', { name: /continue on site-b/i }));
     expect(reload).toHaveBeenCalledTimes(1);
     expect(apiPost).not.toHaveBeenCalled();
+  });
 
-    fireEvent.click(screen.getByRole('button', { name: /back to platform/i }));
-    await waitFor(() => expect(apiPost).toHaveBeenCalledWith(AdminConstants.ENDPOINTS.AUTH.TENANTS_LEAVE, {}));
+  it('says nothing while the session stands in no site: the console is on its way into one', async () => {
+    apiGet.mockResolvedValueOnce(answer('site-a', null)).mockResolvedValue(answer(null, null));
+    mount(<SiteChangedElsewhereBar />);
+    await waitFor(() => expect(apiGet).toHaveBeenCalledTimes(1));
+    await comeBack();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('does nothing on a single-site deployment', async () => {

@@ -15,6 +15,7 @@ import { AdminPathUtils } from '@/lib/admin-path';
 import { AppEnv } from '@/lib/env';
 import { ApplicationUrlUtils } from '@fromcode119/core/utils/application-url-utils';
 import { RuntimeLocationUtils } from '@fromcode119/core/utils/runtime-location-utils';
+import { AdminScopeHeaderConstants } from '@fromcode119/core/constants/admin-scope-header.constants';
 import { ConsoleMountConstants } from '@fromcode119/core/constants/console-mount.constants';
 import { ConsoleMountUtils } from '@fromcode119/core/utils/console-mount-utils';
 import { ConsoleMountProvider } from '@/components/view/console-mount-provider.client';
@@ -46,9 +47,9 @@ export class RootLayout {
     const requestHeaders = await headers();
     const mount = ConsoleMountUtils.sanitize(requestHeaders.get(ConsoleMountConstants.HEADER));
     const brand = await AdminConsoleBrand.forHost(requestHeaders.get('x-forwarded-host') || requestHeaders.get('host') || '');
-    const brandIcon = brand?.icon ? ConsoleMountUtils.prefix(brand.icon, mount) : '';
-    const faviconPath = brandIcon || AdminPathUtils.toBrowserPath('/favicon.ico', mount);
-    const touchIconPath = brandIcon || AdminPathUtils.toBrowserPath(AppEnv.PWA_ICON_PATH, mount);
+    const brandIcon = brand?.icon ? ConsoleMountUtils.prefix(brand.icon, AdminScopeHeaderConstants.siteMount(mount)) : '';
+    const faviconPath = brandIcon || AdminPathUtils.toSitePath('/favicon.ico', mount);
+    const touchIconPath = brandIcon || AdminPathUtils.toSitePath(AppEnv.PWA_ICON_PATH, mount);
     const appName = brand?.name || AppEnv.APP_NAME;
     const documentAttributes = {
       [RuntimeLocationUtils.RUNTIME_ATTRIBUTE]: ApplicationUrlUtils.ADMIN_APP,
@@ -75,7 +76,7 @@ export class RootLayout {
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
           <meta name="apple-mobile-web-app-title" content={appName} />
-          <link rel="manifest" href={AdminPathUtils.toBrowserPath('/manifest.webmanifest', mount)} />
+          <link rel="manifest" href={AdminPathUtils.toSitePath('/manifest.webmanifest', mount)} />
         </head>
         <body>
           <ConsoleMountProvider mount={mount}>

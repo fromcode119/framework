@@ -602,7 +602,7 @@
       "explicitMode": "Etkin temadaki bu düzeni açıkça kullanır."
     },
     "scopeGate": {
-      "text": "{{what}} platforma aittir ve bu sitenin parçası değildir. Açmak için Platform kapsamına geçin.",
+      "text": "{{what}} platforma aittir ve bu sitenin parçası değildir.",
       "open": "Platform Kapsamını Aç"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Tüm ayarları içeren varsayılan konsol",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Site seçin",
-      "platformHint": "Site yok — eklentiler, temalar, kaynaklar, siteler, platform ayarları",
       "viaRole": "platform rolü aracılığıyla",
       "switch": "Site değiştir",
-      "lockedShort": "Bu konsol tek bir site içindir."
+      "lockedShort": "Bu konsol tek bir site içindir.",
+      "recent": "Son açılanlar",
+      "all": "Tümü · {{count}}",
+      "search": "Site ara",
+      "noMatches": "Böyle bir site yok",
+      "everySite": "Tüm siteler için geçerlidir"
     },
     "account": {
-      "singleSite": "Bu kurulumun hizmet verdiği site",
       "sites": "Siteler",
       "addSite": "Site ekle",
       "notHere": "Bu konsolun hesap sayfası yok.",
       "profile": "Profili görüntüle",
       "certificates": "Sertifikalar",
-      "systemSettings": "Sistem ayarları",
       "signOut": "Oturumu kapat",
       "account": "Hesap",
       "yours": "Hesabınız",
@@ -727,7 +728,8 @@
       "expand": "Kenar çubuğunu genişlet",
       "search": "Ara",
       "searchShortcut": "⌘K",
-      "noMatches": "Menüde “{{query}}” ile eşleşen bir şey yok"
+      "noMatches": "Menüde “{{query}}” ile eşleşen bir şey yok",
+      "updateWaits": "Bekleyen bir güncelleme var"
     },
     "workspace": {
       "unavailable": "Çalışma alanı kullanılamıyor",
@@ -739,10 +741,8 @@
       "askAdmin": "Bu alanı yöneten biri sizi ekleyebilir."
     },
     "chooser": {
-      "unavailable": "Kullanılamıyor",
       "noAccess": "Site erişimi yok",
       "emptyText": "Hesabınız henüz hiçbir sitenin üyesi değil, bu nedenle burada yönetebileceğiniz bir şey yok. Bir platform yöneticisi sizi bir siteye ekleyebilir.",
-      "text": "Yapabilecekleriniz siteye göre belirlenir; bu nedenle çalışmak istediğiniz siteyi seçin. Üst bilgiden istediğiniz zaman geçiş yapabilirsiniz.",
       "signedInAs": "<strong>{{email}}</strong> olarak oturum açtınız."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Kayıtlı bir yapay zekâ çalışma alanı uzantısı yok. <code>admin.minimal.root</code> bağlayan bir yönetim uzantısı ekleyin."
     },
     "brand": {
-      "by": "{{company}} tarafından",
-      "markAlt": "{{name}} logosu"
+      "by": "{{company}} tarafından"
     },
     "openMenu": "Menüyü aç",
     "notifications": {

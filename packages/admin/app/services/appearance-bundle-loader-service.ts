@@ -1,5 +1,6 @@
 import { Platform } from '@fromcode119/react-class-components';
 import { AppPathConstants } from '@fromcode119/core/client';
+import { AdminScopeHeaderConstants } from '@fromcode119/core/constants/admin-scope-header.constants';
 import { ConsoleMountUtils } from '@fromcode119/core/utils/console-mount-utils';
 import { AdminAppearanceRegistry } from '@/lib/appearance/admin-appearance-registry';
 import { GlobalReadinessService } from '@/lib/global-readiness-service';
@@ -29,13 +30,13 @@ export class AppearanceBundleLoaderService {
     link.rel = 'stylesheet';
     // No query: the server answers `no-cache` with an ETag, so a rebuilt stylesheet is still seen at
     // once and an unchanged one is a 304 instead of the whole file again.
-    link.href = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_STYLESHEET(id))}`;
+    link.href = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_STYLESHEET(id), AdminScopeHeaderConstants.siteMount(ConsoleMountUtils.current()))}`;
     document.head.appendChild(link);
   }
 
   /** The bundle's address. Stable, so the browser cache serves it; a retry asks past any cached copy. */
   private static bundleUrl(origin: string, id: string, retry: number): string {
-    const url = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_BUNDLE(id))}`;
+    const url = `${origin}${ConsoleMountUtils.prefix(AppPathConstants.ADMIN.APPEARANCES.UI_BUNDLE(id), AdminScopeHeaderConstants.siteMount(ConsoleMountUtils.current()))}`;
     return retry ? `${url}?retry=${Date.now()}` : url;
   }
 

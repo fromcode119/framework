@@ -46,6 +46,7 @@ export { ClientRuntimeConstants } from '@core/constants/client-runtime.constants
 export { FileRoutePaths } from '@core/files/file-route-paths';
 export { FileSharePageSlug } from '@core/files/file-share-page-slug';
 export { CookieConstants } from '@core/constants/cookie.constants';
+export { AdminScopeHeaderConstants } from '@core/constants/admin-scope-header.constants';
 export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
 export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
 export { AppPathConstants } from '@core/constants/app-path.constants';
@@ -105,6 +106,7 @@ export { UsageReportDefaults } from '@core/usage-report/usage-report-defaults';
 export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
 export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+export { ConsoleScopeHeaders } from '@core/utils/console-scope-headers';
 export { PublicAssetUrlUtils } from '@core/utils/public-asset-url-utils';
 export { SiteIconChoice } from '@core/theme/site-icon/site-icon-choice';
 export { SiteIcon } from '@core/theme/site-icon/site-icon';

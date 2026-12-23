@@ -36,7 +36,7 @@ export class WorkspaceAccessDenied extends AdminComponent {
   @bound
   private signOut(): void {
     AuthUtils.purgeAuth();
-    window.location.href = AdminPathUtils.toBrowserPath(AdminConstants.ROUTES.AUTH.LOGIN);
+    window.location.href = AdminPathUtils.toSitePath(AdminConstants.ROUTES.AUTH.LOGIN);
   }
 
   render(): ReactElement {

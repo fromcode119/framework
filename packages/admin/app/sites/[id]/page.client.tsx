@@ -176,7 +176,7 @@ export class SiteDetailPageClient extends AdminComponent {
     this.entering = true;
     try {
       await AdminApi.post(AdminConstants.ENDPOINTS.AUTH.TENANTS_SELECT, { tenantId: this.id });
-      window.location.assign(AdminPathUtils.toBrowserPath(AdminConstants.ROUTES.ROOT));
+      window.location.assign(AdminPathUtils.toSitePath(AdminConstants.ROUTES.ROOT));
     } catch (err: any) {
       this.entering = false;
       this.runtime.notify.addNotification({ title: AdminI18n.t('sites.couldNotOpenTheSite'), message: err?.message || AdminI18n.t('sites.theSiteCouldNotBe3'), type: NotificationType.ERROR });

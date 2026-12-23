@@ -602,7 +602,7 @@
       "explicitMode": "Tahasang ginagamit ang layout na ito mula sa aktibong theme."
     },
     "scopeGate": {
-      "text": "Bahagi ng platform ang {{what}} at hindi ng site na ito. Lumipat sa Platform scope para buksan ito.",
+      "text": "Bahagi ng platform ang {{what}} at hindi ng site na ito.",
       "open": "Buksan ang Platform Scope"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Ang default na console na may lahat ng setting",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Pumili ng site",
-      "platformHint": "Walang site — mga plugin, tema, source, site, setting ng platform",
       "viaRole": "sa pamamagitan ng role sa platform",
       "switch": "Lumipat ng site",
-      "lockedShort": "Ang console na ito ay para sa isang site."
+      "lockedShort": "Ang console na ito ay para sa isang site.",
+      "recent": "Kamakailang binuksan",
+      "all": "Lahat · {{count}}",
+      "search": "Maghanap ng site",
+      "noMatches": "Walang ganoong site",
+      "everySite": "Para sa lahat ng site"
     },
     "account": {
-      "singleSite": "Ang site na pinagsisilbihan ng deployment na ito",
       "sites": "Mga Site",
       "addSite": "Magdagdag ng site",
       "notHere": "Walang account page ang console na ito.",
       "profile": "Tingnan ang profile",
       "certificates": "Mga Certificate",
-      "systemSettings": "Mga setting ng system",
       "signOut": "Mag-sign out",
       "account": "Account",
       "yours": "Ang iyong account",
@@ -727,7 +728,8 @@
       "expand": "Palawakin ang sidebar",
       "search": "Maghanap",
       "searchShortcut": "⌘K",
-      "noMatches": "Walang tumutugma sa “{{query}}” sa menu"
+      "noMatches": "Walang tumutugma sa “{{query}}” sa menu",
+      "updateWaits": "May naghihintay na update"
     },
     "workspace": {
       "unavailable": "Hindi available ang workspace",
@@ -739,10 +741,8 @@
       "askAdmin": "Maaari kang idagdag ng isang namamahala rito."
     },
     "chooser": {
-      "unavailable": "Hindi available",
       "noAccess": "Walang access sa site",
       "emptyText": "Hindi pa miyembro ng anumang site ang iyong account, kaya walang maaaring pamahalaan dito. Maaari kang idagdag ng isang platform admin sa isang site.",
-      "text": "Nakadepende sa bawat site ang maaari mong gawin, kaya piliin ang site na gusto mong pagtrabahuhan. Maaari kang lumipat anumang oras mula sa header.",
       "signedInAs": "Naka-sign in ka bilang <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Walang naka-register na AI workspace extension. Magdagdag ng admin extension na nagma-mount ng <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "ng {{company}}",
-      "markAlt": "Logo ng {{name}}"
+      "by": "ng {{company}}"
     },
     "openMenu": "Buksan ang menu",
     "notifications": {

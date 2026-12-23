@@ -602,7 +602,7 @@
       "explicitMode": "Výslovně používá toto rozvržení z aktivního motivu."
     },
     "scopeGate": {
-      "text": "{{what}} patří k platformě a není součástí tohoto webu. Pro otevření přepněte na rozsah Platforma.",
+      "text": "{{what}} patří k platformě a není součástí tohoto webu.",
       "open": "Otevřít rozsah Platforma"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Výchozí konzole se všemi nastaveními",
       "site": "Web",
       "platform": "Platforma",
-      "choose": "Vyberte web",
-      "platformHint": "Bez webu — pluginy, motivy, zdroje, weby, nastavení platformy",
       "viaRole": "prostřednictvím role platformy",
       "switch": "Přepnout web",
-      "lockedShort": "Tato konzole je pro jeden web."
+      "lockedShort": "Tato konzole je pro jeden web.",
+      "recent": "Naposledy otevřené",
+      "all": "Všechny · {{count}}",
+      "search": "Hledat web",
+      "noMatches": "Žádný takový web",
+      "everySite": "Platí pro všechny weby"
     },
     "account": {
-      "singleSite": "Web, který toto nasazení obsluhuje",
       "sites": "Weby",
       "addSite": "Přidat web",
       "notHere": "Tato konzole nemá stránku účtu.",
       "profile": "Zobrazit profil",
       "certificates": "Certifikáty",
-      "systemSettings": "Nastavení systému",
       "signOut": "Odhlásit se",
       "account": "Účet",
       "yours": "Váš účet",
@@ -727,7 +728,8 @@
       "expand": "Rozbalit postranní panel",
       "search": "Hledat",
       "searchShortcut": "⌘K",
-      "noMatches": "V nabídce nic neodpovídá „{{query}}“"
+      "noMatches": "V nabídce nic neodpovídá „{{query}}“",
+      "updateWaits": "Čeká aktualizace"
     },
     "workspace": {
       "unavailable": "Pracovní prostor není dostupný",
@@ -739,10 +741,8 @@
       "askAdmin": "Přidat vás může někdo, kdo jej spravuje."
     },
     "chooser": {
-      "unavailable": "Není k dispozici",
       "noAccess": "Žádný přístup k webům",
       "emptyText": "Váš účet zatím není členem žádného webu, takže zde nemáte co spravovat. Správce platformy vás může k některému přidat.",
-      "text": "Vaše oprávnění se určují pro každý web zvlášť, proto vyberte ten, ve kterém chcete pracovat. Přepnout můžete kdykoli v záhlaví.",
       "signedInAs": "Jste přihlášeni jako <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Není zaregistrováno žádné rozšíření pracovního prostoru AI. Přidejte rozšíření administrace, které připojuje <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "od {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "od {{company}}"
     },
     "openMenu": "Otevřít nabídku",
     "notifications": {

@@ -2,6 +2,7 @@
 // main barrel exports the `Reactor` class component (plus react-dom) while core's `client` barrel
 // re-exports enums that import it — React refuses either in a server graph.
 import { Platform } from '@fromcode119/react-class-components/lang';
+import { AdminScopeHeaderConstants } from '@fromcode119/core/constants/admin-scope-header.constants';
 import { RouteConstants } from '@fromcode119/core/constants/route.constants';
 import { ApplicationUrlUtils } from '@fromcode119/core/utils/application-url-utils';
 import { ConsoleMountUtils } from '@fromcode119/core/utils/console-mount-utils';
@@ -72,13 +73,28 @@ export class AdminPathUtils {
     return ConsoleMountUtils.prefix(AdminPathUtils.toAdminPath(path), mount);
   }
 
+  /** `path` among the site's own pages, whichever kind of page asks. Also where the console's files are served. */
+  static toSitePath(path: string, mount: string = ConsoleMountUtils.current()): string {
+    return AdminPathUtils.toBrowserPath(path, AdminScopeHeaderConstants.siteMount(mount));
+  }
+
+  /** `path` among the platform's pages, whichever kind of page asks. */
+  static toPlatformPath(path: string, mount: string = ConsoleMountUtils.current()): string {
+    return AdminPathUtils.toBrowserPath(path, AdminScopeHeaderConstants.platformMount(mount));
+  }
+
+  /** Whether the open page is one of the platform's. */
+  static isPlatformPage(mount: string = ConsoleMountUtils.current()): boolean {
+    return AdminScopeHeaderConstants.isPlatformMount(mount);
+  }
+
   /**
    * The scope the console's service worker registers for: the console root as the browser sees it,
    * ending in `/`. A worker may not claim more than its script's directory, and a bare `/backend`
    * would also match a storefront's `/backend-sale`.
    */
   static workerScope(mount: string = ConsoleMountUtils.current()): string {
-    const root = AdminPathUtils.toBrowserPath('/', mount);
+    const root = AdminPathUtils.toSitePath('/', mount);
     return root.endsWith('/') ? root : `${root}/`;
   }
 

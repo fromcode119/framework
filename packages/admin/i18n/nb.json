@@ -602,7 +602,7 @@
       "explicitMode": "Bruker eksplisitt denne layouten fra det aktive temaet."
     },
     "scopeGate": {
-      "text": "{{what}} hører til plattformen og er ikke en del av dette nettstedet. Bytt til plattformnivå for å åpne det.",
+      "text": "{{what}} hører til plattformen og er ikke en del av dette nettstedet.",
       "open": "Åpne plattformnivå"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Standardkonsollen med alle innstillinger",
       "site": "Nettsted",
       "platform": "Plattform",
-      "choose": "Velg et nettsted",
-      "platformHint": "Ingen nettsted – utvidelser, temaer, kilder, nettsteder, plattforminnstillinger",
       "viaRole": "via plattformrolle",
       "switch": "Bytt nettsted",
-      "lockedShort": "Denne konsollen er for ett nettsted."
+      "lockedShort": "Denne konsollen er for ett nettsted.",
+      "recent": "Nylig åpnet",
+      "all": "Alle · {{count}}",
+      "search": "Søk etter nettsted",
+      "noMatches": "Ingen slike nettsteder",
+      "everySite": "Gjelder alle nettsteder"
     },
     "account": {
-      "singleSite": "Nettstedet denne installasjonen betjener",
       "sites": "Nettsteder",
       "addSite": "Legg til et nettsted",
       "notHere": "Denne konsollen har ingen kontoside.",
       "profile": "Vis profil",
       "certificates": "Sertifikater",
-      "systemSettings": "Systeminnstillinger",
       "signOut": "Logg ut",
       "account": "Konto",
       "yours": "Din konto",
@@ -727,7 +728,8 @@
       "expand": "Utvid sidepanelet",
       "search": "Søk",
       "searchShortcut": "⌘K",
-      "noMatches": "Ingenting i menyen samsvarer med «{{query}}»"
+      "noMatches": "Ingenting i menyen samsvarer med «{{query}}»",
+      "updateWaits": "En oppdatering venter"
     },
     "workspace": {
       "unavailable": "Arbeidsområdet er utilgjengelig",
@@ -739,10 +741,8 @@
       "askAdmin": "En som administrerer det, kan legge deg til."
     },
     "chooser": {
-      "unavailable": "Ikke tilgjengelig",
       "noAccess": "Ingen tilgang til nettsteder",
       "emptyText": "Kontoen din er ikke medlem av noe nettsted ennå, så det er ingenting her å administrere. En plattformadministrator kan legge deg til i et.",
-      "text": "Hva du kan gjøre, avgjøres per nettsted, så velg det du vil jobbe i. Du kan når som helst bytte fra toppfeltet.",
       "signedInAs": "Du er logget inn som <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Ingen utvidelse for KI-arbeidsområde er registrert. Legg til en administrasjonsutvidelse som monterer <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "fra {{company}}",
-      "markAlt": "{{name}}-logo"
+      "by": "fra {{company}}"
     },
     "openMenu": "Åpne meny",
     "notifications": {

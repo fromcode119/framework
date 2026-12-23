@@ -1,5 +1,5 @@
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { BrowserStateClient, CookieConstants } from '@fromcode119/core/client';
+import { BrowserStateClient, ConsoleScopeHeaders, CookieConstants } from '@fromcode119/core/client';
 import { AdminUrlUtils } from '@/lib/url-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -23,6 +23,7 @@ export class AdminApiHttpService {
       'X-Framework-Client': 'admin-ui',
       'X-Requested-With': 'XMLHttpRequest',
       ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
+      ...ConsoleScopeHeaders.current(),
       ...(options?.headers as any),
     };
 

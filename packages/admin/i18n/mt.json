@@ -602,7 +602,7 @@
       "explicitMode": "Juża espliċitament dan il-layout mit-tema attiva."
     },
     "scopeGate": {
-      "text": "{{what}} jappartjeni għall-pjattaforma u mhuwiex parti minn dan is-sit. Aqleb għall-ambitu tal-Pjattaforma biex tiftħu.",
+      "text": "{{what}} jappartjeni għall-pjattaforma u mhuwiex parti minn dan is-sit.",
       "open": "Iftaħ l-ambitu tal-Pjattaforma"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Il-console standard bl-issettjar kollu",
       "site": "Sit",
       "platform": "Pjattaforma",
-      "choose": "Agħżel sit",
-      "platformHint": "L-ebda sit — plugins, temi, sorsi, siti, issettjar tal-pjattaforma",
       "viaRole": "permezz ta' rwol tal-pjattaforma",
       "switch": "Aqleb is-sit",
-      "lockedShort": "Din il-konsola hija għal sit wieħed."
+      "lockedShort": "Din il-konsola hija għal sit wieħed.",
+      "recent": "Miftuħa reċentement",
+      "all": "Kollha · {{count}}",
+      "search": "Fittex sit",
+      "noMatches": "M’hemmx sit bħal dan",
+      "everySite": "Japplika għas-siti kollha"
     },
     "account": {
-      "singleSite": "Is-sit li sservi din l-installazzjoni",
       "sites": "Siti",
       "addSite": "Żid sit",
       "notHere": "Din il-console m’għandhiex paġna tal-kont.",
       "profile": "Ara l-profil",
       "certificates": "Ċertifikati",
-      "systemSettings": "Issettjar tas-sistema",
       "signOut": "Oħroġ",
       "account": "Kont",
       "yours": "Il-kont tiegħek",
@@ -727,7 +728,8 @@
       "expand": "Espandi l-bar tal-ġenb",
       "search": "Fittex",
       "searchShortcut": "⌘K",
-      "noMatches": "Xejn fil-menu ma jaqbel ma’ “{{query}}”"
+      "noMatches": "Xejn fil-menu ma jaqbel ma’ “{{query}}”",
+      "updateWaits": "Hemm aġġornament jistenna"
     },
     "workspace": {
       "unavailable": "L-ispazju tax-xogħol mhux disponibbli",
@@ -739,10 +741,8 @@
       "askAdmin": "Xi ħadd li jamministrah jista' jżidek."
     },
     "chooser": {
-      "unavailable": "Mhux disponibbli",
       "noAccess": "L-ebda aċċess għal sit",
       "emptyText": "Il-kont tiegħek għadu mhuwiex membru ta' l-ebda sit, għalhekk m'hemm xejn hawn x'tamministra. Amministratur tal-pjattaforma jista' jżidek ma' wieħed.",
-      "text": "Dak li tista' tagħmel jiddependi minn kull sit, għalhekk agħżel dak li trid taħdem fih. Tista' taqleb meta trid mill-header.",
       "signedInAs": "Dħalt bħala <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "L-ebda estensjoni tal-ispazju tax-xogħol tal-AI mhi rreġistrata. Żid estensjoni tal-amministrazzjoni li timmonta <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "minn {{company}}",
-      "markAlt": "Il-marka ta' {{name}}"
+      "by": "minn {{company}}"
     },
     "openMenu": "Iftaħ il-menu",
     "notifications": {

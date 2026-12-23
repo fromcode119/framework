@@ -602,7 +602,7 @@
       "explicitMode": "활성 테마의 이 레이아웃을 명시적으로 사용합니다."
     },
     "scopeGate": {
-      "text": "{{what}}은(는) 플랫폼에 속하며 이 사이트의 일부가 아닙니다. 열려면 플랫폼 범위로 전환하세요.",
+      "text": "{{what}}은(는) 플랫폼에 속하며 이 사이트의 일부가 아닙니다.",
       "open": "플랫폼 범위 열기"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "모든 설정이 포함된 기본 콘솔",
       "site": "사이트",
       "platform": "플랫폼",
-      "choose": "사이트 선택",
-      "platformHint": "사이트 없음 — 플러그인, 테마, 소스, 사이트, 플랫폼 설정",
       "viaRole": "플랫폼 역할을 통해",
       "switch": "사이트 전환",
-      "lockedShort": "이 콘솔은 하나의 사이트용입니다."
+      "lockedShort": "이 콘솔은 하나의 사이트용입니다.",
+      "recent": "최근에 연 사이트",
+      "all": "전체 · {{count}}",
+      "search": "사이트 검색",
+      "noMatches": "해당하는 사이트가 없습니다",
+      "everySite": "모든 사이트에 적용"
     },
     "account": {
-      "singleSite": "이 배포가 제공하는 사이트",
       "sites": "사이트",
       "addSite": "사이트 추가",
       "notHere": "이 콘솔에는 계정 페이지가 없습니다.",
       "profile": "프로필 보기",
       "certificates": "인증서",
-      "systemSettings": "시스템 설정",
       "signOut": "로그아웃",
       "account": "계정",
       "yours": "내 계정",
@@ -727,7 +728,8 @@
       "expand": "사이드바 펼치기",
       "search": "검색",
       "searchShortcut": "⌘K",
-      "noMatches": "메뉴에 “{{query}}”와 일치하는 항목이 없습니다"
+      "noMatches": "메뉴에 “{{query}}”와 일치하는 항목이 없습니다",
+      "updateWaits": "대기 중인 업데이트가 있습니다"
     },
     "workspace": {
       "unavailable": "워크스페이스를 사용할 수 없음",
@@ -739,10 +741,8 @@
       "askAdmin": "해당 워크스페이스의 관리자가 회원님을 추가할 수 있습니다."
     },
     "chooser": {
-      "unavailable": "사용할 수 없음",
       "noAccess": "사이트 액세스 권한 없음",
       "emptyText": "계정이 아직 어떤 사이트의 구성원도 아니므로 관리할 항목이 없습니다. 플랫폼 관리자가 사이트에 추가할 수 있습니다.",
-      "text": "권한은 사이트별로 정해지므로 작업할 사이트를 선택하세요. 언제든지 헤더에서 전환할 수 있습니다.",
       "signedInAs": "<strong>{{email}}</strong>(으)로 로그인되어 있습니다."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "등록된 AI 워크스페이스 확장이 없습니다. <code>admin.minimal.root</code>를 마운트하는 관리 확장을 추가하세요."
     },
     "brand": {
-      "by": "제공: {{company}}",
-      "markAlt": "{{name}} 로고"
+      "by": "제공: {{company}}"
     },
     "openMenu": "메뉴 열기",
     "notifications": {

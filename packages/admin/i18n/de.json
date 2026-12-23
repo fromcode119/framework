@@ -602,7 +602,7 @@
       "explicitMode": "Verwendet ausdrücklich dieses Layout aus dem aktiven Theme."
     },
     "scopeGate": {
-      "text": "{{what}} gehört zur Plattform und ist nicht Teil dieser Website. Wechseln Sie zum Plattformbereich, um es zu öffnen.",
+      "text": "{{what}} gehört zur Plattform und ist nicht Teil dieser Website.",
       "open": "Plattformbereich öffnen"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Die Standardkonsole mit allen Einstellungen",
       "site": "Website",
       "platform": "Plattform",
-      "choose": "Website auswählen",
-      "platformHint": "Keine Website – Plugins, Themes, Quellen, Websites, Plattformeinstellungen",
       "viaRole": "über Plattformrolle",
       "switch": "Website wechseln",
-      "lockedShort": "Diese Konsole gilt für eine Website."
+      "lockedShort": "Diese Konsole gilt für eine Website.",
+      "recent": "Zuletzt geöffnet",
+      "all": "Alle · {{count}}",
+      "search": "Website suchen",
+      "noMatches": "Keine passende Website",
+      "everySite": "Gilt für alle Websites"
     },
     "account": {
-      "singleSite": "Die Website, die diese Installation bedient",
       "sites": "Websites",
       "addSite": "Website hinzufügen",
       "notHere": "Diese Konsole hat keine Kontoseite.",
       "profile": "Profil anzeigen",
       "certificates": "Zertifikate",
-      "systemSettings": "Systemeinstellungen",
       "signOut": "Abmelden",
       "account": "Konto",
       "yours": "Ihr Konto",
@@ -727,7 +728,8 @@
       "expand": "Seitenleiste ausklappen",
       "search": "Suchen",
       "searchShortcut": "⌘K",
-      "noMatches": "Nichts im Menü passt zu „{{query}}“"
+      "noMatches": "Nichts im Menü passt zu „{{query}}“",
+      "updateWaits": "Ein Update ist verfügbar"
     },
     "workspace": {
       "unavailable": "Arbeitsbereich nicht verfügbar",
@@ -739,10 +741,8 @@
       "askAdmin": "Eine Person, die ihn verwaltet, kann Sie hinzufügen."
     },
     "chooser": {
-      "unavailable": "Nicht verfügbar",
       "noAccess": "Kein Website-Zugriff",
       "emptyText": "Ihr Konto ist noch kein Mitglied einer Website, daher gibt es hier nichts zu verwalten. Ein Plattform-Admin kann Sie zu einer hinzufügen.",
-      "text": "Ihre Berechtigungen werden pro Website festgelegt. Wählen Sie also die Website, in der Sie arbeiten möchten. Sie können jederzeit über die Kopfzeile wechseln.",
       "signedInAs": "Sie sind als <strong>{{email}}</strong> angemeldet."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Es ist keine KI-Arbeitsbereichserweiterung registriert. Fügen Sie eine Admin-Erweiterung hinzu, die <code>admin.minimal.root</code> einbindet."
     },
     "brand": {
-      "by": "von {{company}}",
-      "markAlt": "{{name}}-Logo"
+      "by": "von {{company}}"
     },
     "openMenu": "Menü öffnen",
     "notifications": {

@@ -107,15 +107,14 @@ export abstract class GeneralSettingsPageState extends AdminComponent {
   }
 
   /**
-   * Step out to the platform scope, so the settings this screen is not showing become reachable.
+   * Open this screen among the platform's pages, so the settings this screen is not showing become reachable.
    *
    * Offered only to an account that may actually change them — for anyone else the notice says who
    * can, and a button that leads to a screen they cannot use is the dead control this page just
    * stopped rendering.
    */
   @bound
-  async openPlatformScope(): Promise<void> {
-    const failure = await TenantScopeClient.leaveAndReload();
-    if (failure) this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.site.switch'), failure);
+  openPlatformScope(): void {
+    TenantScopeClient.openHereOnPlatform();
   }
 }

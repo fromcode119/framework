@@ -1,160 +1,152 @@
 import { ReactNode } from 'react';
 
-import { SidebarNavPart } from '@/app/enums/sidebar-nav-part.enum';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Icon } from '@/components/view/icon.client';
-import { SidebarNavBack } from '@/app/components/view/sidebar-nav-back.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { NavUtils } from '@/lib/nav-utils';
 import { NavItem } from '@/app/components/view/sidebar-nav-item.client';
+import { IConsoleMenuColumn } from '@/app/interfaces/console-menu-column.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminNavText } from '@/lib/i18n/admin-nav-text';
-import { SidebarMenuService } from '@/app/services/sidebar-menu-service';
 
 /**
- * The console's menu: one column of sections with no group headings, and Settings at its foot —
- * a row that leads to the settings, which have a menu of their own (a way back, then their pages).
+ * The console's menu: one column that is always whole. The site's sections with no group headings, then,
+ * under a line, Settings and (for whoever runs the platform) Platform.
  *
- * A section's pages — its own menu entries and the panel entries of the page you are on — are drawn
- * indented under it only while you are inside it. The console's upkeep (people, extensions, activity,
- * the platform's tools) is listed under Settings the same way, so the column above it is the work a
- * site is run from. Nothing is hidden: every page is one click from the section that holds it.
+ * Settings and Platform open their pages under their own row, and only while you are inside them. They
+ * used to take the place of the menu, so opening one made the site's own sections disappear. A section's
+ * own entries are drawn the same way. Nothing is hidden: every page is one click from the row that holds it.
  */
 export class SidebarNavGroups extends PureReactor {
-  @prop declare isAdmin?: boolean;
   @prop declare isMini?: boolean;
   @prop declare pathname: string;
-  @prop declare groupedMenu: Record<string, any[]>;
-  /** The panel entries of the section you are in; drawn under it. */
-  @prop declare sectionPages?: any[];
-  /** Settings' own pages whatever page is open; the pinned Settings shows them in the column beside. */
-  @prop declare settingsPages?: any[];
+  /** The site's menu; null on a platform page with no site behind it. */
+  @prop declare site: IConsoleMenuColumn | null;
+  /** The platform's pages; null where there is no such part. */
+  @prop declare platform: any[] | null;
+  /** The open page is one of the platform's. */
+  @prop declare onPlatform: boolean;
+  /** The console mounts of the two parts; a row leads into its own. */
+  @prop declare siteMount: string;
+  @prop declare platformMount: string;
+  /** An update of the platform waits: said on the Platform row while it is shut. */
+  @prop declare updateWaits?: boolean;
   @prop declare normalizedActivePrimaryPathOverride: string;
   @prop declare normalizedActiveChildPathOverride: string;
-  @prop declare footerSettingsItem: any;
   @prop declare onClose?: () => void;
   /** Rendered between the sections and Settings (the `admin.layout.sidebar.bottom` slot). */
   @prop declare beforeSettings?: ReactNode;
   /** What the menu's search holds; while it holds anything the menu is the pages whose names match. */
   @prop declare query?: string;
-  /** The sections (scrolling) or Settings (pinned at the sidebar's foot). */
-  @prop declare part?: SidebarNavPart;
   /** The letter each section answers to after G, keyed by its address; drawn on the row. */
   @prop declare shortcuts?: Map<string, string>;
 
-  /** Activity is the console's own page for administrators; it is added when the metadata did not list it. */
-  private withActivity(items: any[]): any[] {
-    const activity = NavUtils.normalizePath(AdminConstants.ROUTES.ACTIVITY);
-    if (!this.isAdmin || items.some((item) => NavUtils.normalizePath(item.path) === activity)) return items;
-    return [...items, { label: AdminI18n.t('nav.items.activity'), path: AdminConstants.ROUTES.ACTIVITY, icon: 'Activity', pluginSlug: 'system' }];
-  }
-
-  /** Whether the page on screen is Settings or one of the pages kept under it. */
-  private inSettings(settingsItem: any, pages: any[]): boolean {
-    if (!settingsItem) return false;
+  /** Whether the page on screen is one of `pages`, or a record under one. */
+  private holdsOpenPage(pages: any[]): boolean {
     const here = NavUtils.normalizePath(this.pathname);
-    return [settingsItem, ...pages].some((item) => {
+    return pages.some((item) => {
       const path = NavUtils.normalizePath(item?.path);
       return Boolean(path) && path !== '/' && (here === path || here.startsWith(`${path}/`));
     });
   }
 
   private isActive(item: any, siblings: any[]): boolean {
+    if (this.onPlatform) return false;
     const override = this.normalizedActivePrimaryPathOverride;
     if (override) return NavUtils.normalizePath(item.path) === override;
     return NavUtils.isPathActive(this.pathname, item.path, siblings.map((entry) => entry.path));
   }
 
-  private renderItem(item: any, siblings: any[], children?: any[], paneled = false, href?: string, byPath = false): ReactNode {
-    // Inside the settings the row that is open is the one whose address this is; the override names
-    // the Settings section as a whole, which is no row of this menu.
-    const active = byPath ? NavUtils.isPathActive(this.pathname, item.path, siblings.map((entry) => entry.path)) : this.isActive(item, siblings);
+  private renderSection(item: any, siblings: any[]): ReactNode {
     return (
       <NavItem
         key={`${item.pluginSlug || 'system'}-${item.path}`}
         icon={<Icon name={item.icon || 'Package'} size={18} />}
         label={AdminNavText.label(item)}
-        href={href || item.path}
-        active={active}
+        href={item.path}
+        mount={this.siteMount}
+        active={this.isActive(item, siblings)}
         onClick={this.onClose}
-        children={children ?? item.children}
-        // In the settings' own menu every page is already a row; the section's pages would repeat them under it.
-        // A section shows the rows it declares and nothing else: its other pages used to pour in under
-        // them while it was open, with groups among them opening a third level. They are in the big search.
-        subItems={byPath ? undefined : paneled && this.settingsPages?.length ? this.settingsPages : undefined}
+        // A section shows the rows it declares and nothing else; its other pages are in the big search.
+        children={item.children}
         isMini={this.isMini}
-        paneled={paneled}
         pluginSlug={item.pluginSlug}
         shortcut={this.shortcuts?.get(NavUtils.normalizePath(item.path)) || ''}
-        activePathOverride={this.normalizedActiveChildPathOverride || this.normalizedActivePrimaryPathOverride}
+        activePathOverride={this.onPlatform ? '' : this.normalizedActiveChildPathOverride || this.normalizedActivePrimaryPathOverride}
       />
     );
   }
 
-  /** Every page the menu reaches, sections and their pages alike, whose name holds the query. */
-  private renderMatches(all: any[], query: string): ReactNode {
+  /** A row that opens its pages as one list under it. */
+  private renderList(row: { key: string; label: string; icon: string; pages: any[]; mount: string; open: boolean; shortcut?: string; notice?: string }): ReactNode {
+    return (
+      <NavItem
+        key={row.key}
+        icon={<Icon name={row.icon} size={18} />}
+        label={row.label}
+        href={row.pages[0].path}
+        mount={row.mount}
+        active={row.open}
+        onClick={this.onClose}
+        children={row.pages}
+        expands
+        notice={row.notice}
+        isMini={this.isMini}
+        shortcut={row.shortcut}
+      />
+    );
+  }
+
+  /** Every page the menu reaches, in either part, whose name holds the query. */
+  private renderMatches(query: string): ReactNode {
     const needle = query.trim().toLocaleLowerCase();
     const seen = new Set<string>();
-    const pages = all.flatMap((item) => [item, ...(item.children || []).map((child: any) => ({ ...child, icon: child.icon || item.icon, pluginSlug: child.pluginSlug || item.pluginSlug }))])
-      .filter((item) => {
+    const site = [...(this.site?.sections || []), ...(this.site?.settings ? [this.site.settings] : []), ...(this.site?.settingsPages || [])]
+      .flatMap((item) => [item, ...(item.children || []).map((child: any) => ({ ...child, icon: child.icon || item.icon, pluginSlug: child.pluginSlug || item.pluginSlug }))]);
+    const pages = [...site.map((item) => ({ item, mount: this.siteMount })), ...(this.platform || []).map((item) => ({ item, mount: this.platformMount }))]
+      .filter(({ item, mount }) => {
         const path = NavUtils.normalizePath(item.path);
-        if (!path || seen.has(path) || !AdminNavText.label(item).toLocaleLowerCase().includes(needle)) return false;
-        seen.add(path);
+        const key = `${mount}|${path}`;
+        if (!path || seen.has(key) || !AdminNavText.label(item).toLocaleLowerCase().includes(needle)) return false;
+        seen.add(key);
         return true;
       });
     if (!pages.length) return <p className="fc-nav-empty">{AdminI18n.t('shell.nav.noMatches', { query: query.trim() })}</p>;
-    return <div className="fc-nav-list">{pages.map((item) => this.renderItem({ ...item, children: [] }, pages, []))}</div>;
+    return (
+      <div className="fc-nav-list">
+        {pages.map(({ item, mount }) => (
+          <NavItem key={`${mount}|${item.path}`} icon={<Icon name={item.icon || 'Package'} size={18} />} label={AdminNavText.label(item)} href={item.path} mount={mount}
+            active={(mount === this.platformMount) === this.onPlatform && NavUtils.normalizePath(this.pathname) === NavUtils.normalizePath(item.path)} onClick={this.onClose} />
+        ))}
+      </div>
+    );
   }
 
   render(): ReactNode {
-    const settingsItem = this.footerSettingsItem;
-    const { main, settingsArea } = SidebarMenuService.sections(this.groupedMenu, settingsItem?.path ?? '');
-    const upkeep = this.withActivity(settingsArea);
-    // A page listed under Settings — its own entries or the upkeep pages — carries the COLUMN group it
-    // came from ("Platform"), not a sub-menu of Settings: kept, every page sharing it would be folded
-    // under that name, once per spelling ("Platform" and its translation).
-    const settingsChildren = [...(settingsItem?.children || []), ...upkeep].map((item) => ({ ...item, group: undefined }));
+    const { site, platform } = this;
+    if (this.query?.trim()) return this.renderMatches(this.query);
 
-    // Settings is a place of its own: its row at the foot only LEADS there, and once inside, the menu
-    // is the settings' own — a way back at its head and the settings pages under it — until you leave.
-    // It used to unfold its twenty pages under the row, inside a menu that still held everything else.
-    // Everything kept under Settings: its own entries, the upkeep pages, and the settings pages proper.
-    const seenPaths = new Set<string>();
-    const settingsMenu = [...settingsChildren, ...(this.settingsPages || [])].filter((item) => {
-      const path = NavUtils.normalizePath(item?.path);
-      if (!path || seenPaths.has(path)) return false;
-      seenPaths.add(path);
-      return true;
-    });
-    const inSettings = !this.isMini && this.inSettings(settingsItem, settingsMenu);
-
-    if (this.part === SidebarNavPart.FOOT) {
-      if (inSettings) return null;
-      return (
-        <div className="fc-nav-foot">
-          {settingsItem
-            ? this.renderItem(settingsItem, [settingsItem], [], false, settingsMenu[0]?.path)
-            : upkeep.map((item) => this.renderItem(item, upkeep))}
-        </div>
-      );
-    }
-    if (inSettings && !this.query?.trim()) {
-      return (
-        <>
-          <SidebarNavBack href="/" label={AdminNavText.menuLabel(settingsItem)} onClick={this.onClose} />
-          <div className="fc-nav-list">{settingsMenu.map((item) => this.renderItem(item, settingsMenu, undefined, false, undefined, true))}</div>
-        </>
-      );
-    }
-    if (this.query?.trim()) {
-      // Every settings page is searchable, not only the section's own entries: "Updates" and the rest
-      // live in the settings menu, and the filter used to answer "nothing matches" for them.
-      return this.renderMatches([...main, ...(settingsItem ? [{ ...settingsItem, children: settingsMenu }] : upkeep)], this.query);
-    }
+    const sections = site?.sections || [];
+    const settingsPages = site?.settingsPages || [];
     return (
       <>
-        <div className="fc-nav-list">{main.map((item) => this.renderItem(item, main))}</div>
+        <div className="fc-nav-list">{sections.map((item) => this.renderSection(item, sections))}</div>
         {this.beforeSettings}
+        {settingsPages.length || platform?.length ? (
+          <div className={`fc-nav-list fc-nav-list--apart${sections.length ? '' : ' fc-nav-list--first'}`}>
+            {settingsPages.length && site?.settings ? this.renderList({
+              key: 'settings', label: AdminNavText.menuLabel(site.settings), icon: site.settings.icon || 'Settings', pages: settingsPages, mount: this.siteMount,
+              open: !this.onPlatform && this.holdsOpenPage([site.settings, ...settingsPages]),
+              shortcut: this.shortcuts?.get(NavUtils.normalizePath(AdminConstants.ROUTES.SETTINGS.ROOT)) || '',
+            }) : null}
+            {/* Without Settings, the upkeep pages this person may open are rows of their own. */}
+            {site && !site.settings ? settingsPages.map((item) => this.renderSection(item, settingsPages)) : null}
+            {platform?.length ? this.renderList({
+              key: 'platform', label: AdminI18n.t('shell.site.platform'), icon: 'Server', pages: platform, mount: this.platformMount, open: this.onPlatform,
+              notice: this.updateWaits ? AdminI18n.t('shell.nav.updateWaits') : '',
+            }) : null}
+          </div>
+        ) : null}
       </>
     );
   }

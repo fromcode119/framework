@@ -117,9 +117,8 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     // Which tenants may this account enter, and which is it entering now?
     //
     // Login itself is TENANT-LESS: the account is global, so credentials are checked before any
-    // tenant is known. Only afterwards does membership decide where they may go. Exactly one tenant
-    // selects itself; several mean the client must ask, and the token carries no tenant until it
-    // does. Single-tenant deployments skip all of this and behave exactly as before.
+    // tenant is known. Only afterwards does membership decide where they may go. The console opens
+    // on the site its address names, else the one worked in last (ConsoleSiteChoice). Single-tenant deployments skip all of this and behave exactly as before.
     const availableTenants = await this.resolveAvailableTenants(String(user.id));
     // On a WORKSPACE host the host names the tenant (T6): the session enters it, and an account
     // that is not a member of it is refused here rather than signed in with nowhere to go.
@@ -151,12 +150,16 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     // workspace's own), and the session carries no roles, so global ones never act here.
     const teamOfSoldWorkspace = Boolean(storefrontId) && !memberOfStorefront
       && await this.onlyOnTeamOfSoldWorkspace(String(storefrontId), String(user.id));
+    const consoleSignIn = multiTenant && this.isAdminRequestContext(req);
     const selectedTenantId = LoginTenantChoice.choose({
       workspaceId: workspace?.id ?? soldWorkspaceId,
       storefrontId,
       mayEnterStorefront: memberOfStorefront || teamOfSoldWorkspace,
       administeredIds: availableTenants.map((tenant) => tenant.id),
+      consoleSiteId: consoleSignIn ? await this.consoleEntrySite(req, await this.visitedConsoleSites(String(user.id)), availableTenants) : undefined,
     });
+
+    if (consoleSignIn && selectedTenantId) await this.rememberConsoleSite(String(user.id), selectedTenantId);
 
     // Entering a site at login is entering it scoped — same rule as switching site later.
     const scoped = teamOfSoldWorkspace && selectedTenantId === storefrontId

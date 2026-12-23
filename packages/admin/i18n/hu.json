@@ -602,7 +602,7 @@
       "explicitMode": "Kifejezetten ezt az elrendezést használja az aktív témából."
     },
     "scopeGate": {
-      "text": "A(z) {{what}} a platformhoz tartozik, nem része ennek a webhelynek. A megnyitáshoz váltson Platform hatókörre.",
+      "text": "A(z) {{what}} a platformhoz tartozik, nem része ennek a webhelynek.",
       "open": "Platform hatókör megnyitása"
     },
     "view": {
@@ -686,20 +686,21 @@
       "configureHint": "Az alapértelmezett konzol az összes beállítással",
       "site": "Webhely",
       "platform": "Platform",
-      "choose": "Válasszon webhelyet",
-      "platformHint": "Nincs webhely — bővítmények, témák, források, webhelyek, platformbeállítások",
       "viaRole": "platformszerepkörön keresztül",
       "switch": "Webhelyváltás",
-      "lockedShort": "Ez a konzol egy webhelyhez tartozik."
+      "lockedShort": "Ez a konzol egy webhelyhez tartozik.",
+      "recent": "Legutóbb megnyitva",
+      "all": "Összes · {{count}}",
+      "search": "Webhely keresése",
+      "noMatches": "Nincs ilyen webhely",
+      "everySite": "Minden webhelyre érvényes"
     },
     "account": {
-      "singleSite": "A telepítés által kiszolgált webhely",
       "sites": "Webhelyek",
       "addSite": "Webhely hozzáadása",
       "notHere": "Ennek a konzolnak nincs fiókoldala.",
       "profile": "Profil megtekintése",
       "certificates": "Tanúsítványok",
-      "systemSettings": "Rendszerbeállítások",
       "signOut": "Kijelentkezés",
       "account": "Fiók",
       "yours": "Saját fiók",
@@ -727,7 +728,8 @@
       "expand": "Oldalsáv kibontása",
       "search": "Keresés",
       "searchShortcut": "⌘K",
-      "noMatches": "A menüben semmi sem felel meg ennek: „{{query}}”"
+      "noMatches": "A menüben semmi sem felel meg ennek: „{{query}}”",
+      "updateWaits": "Frissítés vár"
     },
     "workspace": {
       "unavailable": "A munkaterület nem érhető el",
@@ -739,10 +741,8 @@
       "askAdmin": "A munkaterület egyik adminisztrátora felveheti Önt."
     },
     "chooser": {
-      "unavailable": "Nem érhető el",
       "noAccess": "Nincs webhely-hozzáférés",
       "emptyText": "A fiókja még egyetlen webhelynek sem tagja, így itt nincs mit adminisztrálnia. Egy platformadminisztrátor felveheti valamelyikre.",
-      "text": "A jogosultságai webhelyenként eltérnek, ezért válassza ki, melyiken szeretne dolgozni. A fejlécben bármikor válthat.",
       "signedInAs": "Bejelentkezve mint <strong>{{email}}</strong>."
     },
     "auth": {
@@ -771,8 +771,7 @@
       "noExtension": "Nincs regisztrált AI-munkaterület-bővítmény. Adjon hozzá egy adminisztrációs bővítményt, amely a(z) <code>admin.minimal.root</code> helyre csatlakozik."
     },
     "brand": {
-      "by": "készítette: {{company}}",
-      "markAlt": "{{name}} embléma"
+      "by": "készítette: {{company}}"
     },
     "openMenu": "Menü megnyitása",
     "notifications": {
