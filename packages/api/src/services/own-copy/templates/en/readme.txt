@@ -44,7 +44,7 @@ Good to know
 ------------
 
   Sign in at http://{{host}}/admin with the same email address and password as before.
-  Your tools are licensed for {{host}} and every address under it. The key is
+  Your tools are licensed for {{host}}, with or without www. The key is
   data/licences/site.lic. Keep a copy of it: the tools run with it for as long as you like.
   Newer versions of the tools come as a file like this one. Unpack it over this folder.
   Payment, email and text message accounts came with the site. Send yourself a test message
