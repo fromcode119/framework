@@ -6,4 +6,6 @@ export interface IPermissionDefinition {
   label: string;
   /** What holding it lets someone do. */
   description: string;
+  /** A plugin's permission: the names of the screens it opens, for a console that words the sentence itself. */
+  screens?: string[];
 }

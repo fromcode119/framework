@@ -98,6 +98,7 @@ export { SystemConstants } from '@core/constants/system.constants';
 export { ClientRuntimeConstants } from '@core/constants/client-runtime.constants';
 export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
 export { CookieConstants } from '@core/constants/cookie.constants';
+export { AdminScopeHeaderConstants } from '@core/constants/admin-scope-header.constants';
 export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
 export { PluginToggleScopeConstants } from '@core/constants/plugin-toggle-scope.constants';
 export { AppPathConstants } from '@core/constants/app-path.constants';
@@ -107,6 +108,7 @@ export { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-
 export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';
 export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+export { ConsoleScopeHeaders } from '@core/utils/console-scope-headers';
 export { RuntimeConstants } from '@core/constants/runtime.constants';
 export { RuntimeRegistryAccess } from '@core/runtime-registry-access';
 export { RuntimeHostModule } from '@core/constants/runtime-host-module.constants';
@@ -387,6 +389,7 @@ export { LifecycleService } from '@core/plugin/services/runtime/lifecycle-servic
 export { MiddlewareManager } from '@core/plugin/services/runtime/middleware-manager';
 export { AdminMetadataService } from '@core/plugin/services/admin/admin-metadata-service';
 export { AdminSchemaLocalizer } from '@core/plugin/services/admin/admin-schema-localizer';
+export { AdminPersonalDataLocalizer } from '@core/plugin/services/admin/admin-personal-data-localizer';
 export { PluginHealthReportService } from '@core/plugin/services/health/plugin-health-report-service';
 export { PluginInstalledVersionService } from '@core/plugin/services/health/plugin-installed-version-service';
 
@@ -445,6 +448,7 @@ export { BaseEntityCollection } from '@core/base/base-entity-collection';
 export { EntityColumn } from '@core/entity-column';
 export { CollectionIdentityService } from '@core/services/collection-identity-service';
 export { EntityValueParserService } from '@core/services/entity-value-parser-service';
+export { FieldCondition } from '@core/services/field-condition';
 export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';
 export { EntityEnumResolverService } from '@core/services/entity-enum-resolver-service';
 export { EntityMetadataService } from '@core/services/entity-metadata-service';

@@ -190,6 +190,11 @@
       "relatedEmpty": "Žiadny iný plugin zatiaľ nemá záznam prepojený s týmto.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otvoriť na celej stránke",
+        "leaveUnsaved": "To, čo ste napísali a neuložili, sa stratí."
+      },
+      "progress": "Priebeh",
       "backLinks": {
         "title": "Patrí k tomuto",
         "empty": "Zatiaľ tu nič nie je.",
@@ -220,6 +225,8 @@
       "failed": "Operácia zlyhala",
       "validationError": "Chyba overenia",
       "fieldRequired": "Pole {{label}} je povinné.",
+      "fieldNotUnique": "{{label}} už používa iný záznam.",
+      "recordNotSaved": "Záznam sa neuložil. Vaše zmeny sú stále na obrazovke.",
       "hardRestoreConfirm": "Naozaj chcete NATRVALO obnoviť živý záznam na verziu {{version}}? Databáza sa okamžite aktualizuje.",
       "hardRestored": "Záznam bol natrvalo obnovený na verziu {{version}}",
       "restoreFailed": "Záznam sa nepodarilo obnoviť",
@@ -597,7 +604,7 @@
       "explicitMode": "Výslovne používa toto rozloženie z aktívnej témy."
     },
     "scopeGate": {
-      "text": "{{what}} patrí platforme a nie je súčasťou tohto webu. Ak to chcete otvoriť, prepnite sa do rozsahu platformy.",
+      "text": "{{what}} patrí platforme a nie je súčasťou tohto webu.",
       "open": "Otvoriť rozsah platformy"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Predvolená konzola so všetkými nastaveniami",
       "site": "Lokalita",
       "platform": "Platforma",
-      "choose": "Vyberte lokalitu",
-      "platformHint": "Bez lokality – pluginy, témy, zdroje, lokality, nastavenia platformy",
       "viaRole": "cez rolu platformy",
       "switch": "Prepnúť lokalitu",
-      "lockedShort": "Táto konzola je pre jednu stránku."
+      "lockedShort": "Táto konzola je pre jednu stránku.",
+      "recent": "Naposledy otvorené",
+      "all": "Všetky · {{count}}",
+      "search": "Hľadať web",
+      "noMatches": "Taký web neexistuje",
+      "everySite": "Platí pre všetky weby"
     },
     "account": {
-      "singleSite": "Lokalita, ktorú obsluhuje toto nasadenie",
       "sites": "Lokality",
       "addSite": "Pridať lokalitu",
       "notHere": "Táto konzola nemá stránku účtu.",
       "profile": "Zobraziť profil",
       "certificates": "Certifikáty",
-      "systemSettings": "Systémové nastavenia",
       "signOut": "Odhlásiť sa",
       "account": "Účet",
       "yours": "Váš účet",
@@ -722,7 +730,8 @@
       "expand": "Rozbaliť bočný panel",
       "search": "Hľadať",
       "searchShortcut": "⌘K",
-      "noMatches": "V ponuke nič nezodpovedá „{{query}}“"
+      "noMatches": "V ponuke nič nezodpovedá „{{query}}“",
+      "updateWaits": "Čaká aktualizácia"
     },
     "workspace": {
       "unavailable": "Pracovný priestor nie je dostupný",
@@ -734,10 +743,8 @@
       "askAdmin": "Pridať vás môže niekto, kto ho spravuje."
     },
     "chooser": {
-      "unavailable": "Nedostupné",
       "noAccess": "Žiadny prístup k lokalitám",
       "emptyText": "Váš účet zatiaľ nie je členom žiadnej lokality, preto tu nemáte čo spravovať. Správca platformy vás môže do niektorej pridať.",
-      "text": "Vaše oprávnenia sa určujú pre každú lokalitu zvlášť, preto vyberte tú, v ktorej chcete pracovať. Kedykoľvek ju môžete prepnúť v hlavičke.",
       "signedInAs": "Ste prihlásení ako <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nie je zaregistrované žiadne rozšírenie pracovného priestoru AI. Pridajte rozšírenie správy, ktoré pripája <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "od {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "od {{company}}"
     },
     "openMenu": "Otvoriť ponuku",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymizovať",
       "strategyRetain": "Ponechať",
       "declaredBy": "Predvolené podľa {{plugin}}",
+      "declaredByPlatform": "Predvolené podľa platformy",
       "inheritsValue": "dedí: {{value}}",
       "legalBasis": "Právny základ",
-      "theSiteColumnIsSet": "Stĺpec „Tento web“ sa nastavuje vo vnútri webu. Ak ho chcete zmeniť, vyberte web v prepínači."
+      "theSiteColumnIsSet": "Stĺpec „Tento web“ sa nastavuje vo vnútri webu. Ak ho chcete zmeniť, vyberte web v prepínači.",
+      "datasets": {
+        "account": "Účet na platforme",
+        "person": "Záznam osoby, adresy, vzťahy a polia osôb",
+        "sessions": "Prihlasovacie relácie",
+        "signInRecords": "Záznamy o prihlásení: tokeny, počítadlá pokusov, druhé faktory",
+        "roles": "Členstvo na webe a roly",
+        "recordVersions": "História úprav vlastných záznamov osoby",
+        "auditLog": "Auditný záznam",
+        "systemLog": "Systémový denník",
+        "emailLog": "E-maily odoslané osobe"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "používateľské meno",
+        "firstName": "meno",
+        "lastName": "priezvisko",
+        "phone": "telefón",
+        "address": "adresa",
+        "personFields": "polia osôb",
+        "ipAddress": "IP adresa",
+        "userAgent": "prehliadač a zariadenie",
+        "passwordHistory": "história hesiel",
+        "secondFactor": "druhý faktor",
+        "roles": "roly",
+        "versionData": "údaje verzie",
+        "metadataUserId": "ID používateľa",
+        "metadataEmail": "e-mail",
+        "metadataIp": "IP adresa",
+        "contextUserId": "ID používateľa",
+        "contextEmail": "e-mail",
+        "contextIp": "IP adresa",
+        "message": "správa",
+        "toAddress": "adresa príjemcu",
+        "subject": "predmet",
+        "html": "obsah HTML",
+        "text": "text"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Pozastavení"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Správca",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Používateľ",
+      "editor": "Editor",
+      "inspector": "Kontrolór (iba čítanie)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Platnosť (dni)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-mail sa nepodarilo potvrdiť",
     "platformAdministrator": "Správca platformy",
     "platformAdministratorExplained": "Spravuje všetky weby aj platformu. Účet vlastníka nemôže meniť ani odstrániť.",
-    "administratorNotChanged": "Rola správcu sa nezmenila."
+    "administratorNotChanged": "Rola správcu sa nezmenila.",
+    "rolePurposes": {
+      "admin": "Úplný prístup k systému",
+      "editor": "Iba správa obsahu",
+      "user": "Štandardný prístup",
+      "inspector": "Vidí všetko, čo správca, a nemôže nič zmeniť. Prideľte ju účtu na čas kontroly a potom ju odoberte."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavenia webu ({{what}}) sa nastavujú v rámci každého webu – vyberte web z ponuky webov.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, odvodené z jazyka frontendu „{{language}}“",
     "noneNoCountryIsSet": "žiadne – nie je nastavená krajina a jazyk frontendu žiadnu neurčuje",
     "theDefaultDeclaredBy": "predvolené podľa {{plugin}} – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "predvolené podľa platformy – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (predvolené)",
     "theBuiltInFromcodeAdmin": "Vstavaný vzhľad administrácie Fromcode.",
     "noCertificate": "Bez certifikátu",

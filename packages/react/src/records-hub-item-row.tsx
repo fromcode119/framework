@@ -2,6 +2,7 @@ import { ComponentType, ReactNode } from 'react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@react/icons/view/framework-icons.client';
 import { LucideLazyLoader } from '@react/icons/lucide-lazy-loader';
+import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import { ViewTranslations } from '@react/view/view-translations';
 import { IRecordsHubItem } from '@react/interfaces/records-hub-item.interface';
 
@@ -37,7 +38,7 @@ export class RecordsHubItemRow extends PureReactor {
     if (!value) return '';
     const ms = Date.parse(value);
     if (!Number.isFinite(ms)) return '';
-    return new Date(ms).toISOString().slice(0, 10);
+    return new Date(ms).toLocaleDateString(FrameworkTranslations.locale);
   }
 
   @bound

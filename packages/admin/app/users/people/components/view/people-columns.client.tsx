@@ -28,7 +28,7 @@ export class PeopleColumns {
       accessor: (p: IPerson) => (
         <div className="flex items-center gap-2 font-medium fc-size-xs tracking-tight fc-tone-muted">
           <FrameworkIcons.Calendar size={14} className="opacity-50" />
-          {p.createdAt ? new Date(p.createdAt).toLocaleDateString() : '—'}
+          {p.createdAt ? new Date(p.createdAt).toLocaleDateString(AdminI18n.locale) : '—'}
         </div>
       ),
     },

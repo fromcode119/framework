@@ -1,4 +1,4 @@
-import { LocalizationUtils, RequestContextUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
+import { LocalizationUtils, RequestContextUtils, RequestSurfaceUtils, SettingChangeInvalidators, SystemConstants } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { AdminConsoleLocale } from '@api/services/system/admin-console-locale';
 
@@ -31,7 +31,7 @@ export class ConsoleLocaleMiddleware {
 
   middleware() {
     return (req: any, _res: unknown, next: () => void): void => {
-      if (req.tenantSurface !== ConsoleLocaleMiddleware.ADMIN_SURFACE || req.localeExplicit || req.user?.id == null) {
+      if (!ConsoleLocaleMiddleware.isConsole(req) || req.localeExplicit || req.user?.id == null) {
         next();
         return;
       }
@@ -46,6 +46,17 @@ export class ConsoleLocaleMiddleware {
         .catch(() => undefined)
         .finally(() => next());
     };
+  }
+
+  /**
+   * An installation without separate sites binds no surface. There a request is the console's when it goes
+   * to the admin part of the API or says it comes from the console, which is how an extension's own
+   * endpoints are recognised.
+   */
+  private static isConsole(req: any): boolean {
+    if (req.tenantSurface) return req.tenantSurface === ConsoleLocaleMiddleware.ADMIN_SURFACE;
+    if (RequestSurfaceUtils.isAdminRequestContext(req)) return true;
+    return String(req.originalUrl || req.path || '').split('?')[0].split('/').includes(ConsoleLocaleMiddleware.ADMIN_SURFACE);
   }
 
   /** Drop one person's remembered language on a site, or everyone's on the site, or everyone's anywhere. */

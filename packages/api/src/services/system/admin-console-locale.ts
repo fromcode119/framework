@@ -1,5 +1,6 @@
 import { SystemConstants, SystemSettingsExposureUtils } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
+import { SiteBehindPlatformPage } from '@api/services/request/site-behind-platform-page';
 import { PeopleSelfService } from '@api/services/people-self-service';
 
 /**
@@ -12,7 +13,9 @@ import { PeopleSelfService } from '@api/services/people-self-service';
  */
 export class AdminConsoleLocale {
   static async resolve(manager: PluginManager, req?: object): Promise<string> {
-    return (await AdminConsoleLocale.personal(manager, req)) || AdminConsoleLocale.siteDefault(manager);
+    // A platform page keeps speaking the language of the site it stands over: both choices are the site's.
+    return SiteBehindPlatformPage.run(req, (manager as any).db, async () =>
+      (await AdminConsoleLocale.personal(manager, req)) || AdminConsoleLocale.siteDefault(manager));
   }
 
   /** The person's own choice, '' when they have none or nobody is signed in. */

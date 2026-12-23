@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ICatalogDb } from '@core/plugin/services/interfaces/catalog-db.interface';
+import { SystemConstants } from '@core/constants/system.constants';
 import { PersonFieldService } from '@core/plugin/services/people/fields/person-field-service';
 import { PersonFieldValueError } from '@core/plugin/services/people/fields/person-field-value';
 
@@ -83,5 +84,16 @@ describe('PersonFieldService', () => {
     const fields = service();
     await expect(fields.save({ key: 'birth_name', type: 'text' })).rejects.toThrow(PersonFieldValueError);
     await expect(fields.save({ key: 'birthName', type: 'colour' })).rejects.toThrow(PersonFieldValueError);
+  });
+
+  it('keeps a declared birth date and the one on the person as one date', async () => {
+    const db = new MemoryDb();
+    const fields = new PersonFieldService(db);
+    await db.insert(SystemConstants.TABLE.PEOPLE, { id: 7, birthDate: '1990-05-14T00:00:00.000Z' });
+    await fields.save({ key: 'birthDate', type: 'date' });
+    expect(await fields.values(7)).toEqual({ birthDate: '1990-05-14' });
+    await fields.setValues(7, { birthDate: '1991-06-15' });
+    expect((await db.findOne(SystemConstants.TABLE.PEOPLE, { id: 7 })).birthDate).toBe('1991-06-15');
+    expect(await fields.values(7)).toEqual({ birthDate: '1991-06-15' });
   });
 });

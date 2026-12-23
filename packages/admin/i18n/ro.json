@@ -190,6 +190,11 @@
       "relatedEmpty": "Niciun alt plugin nu deține încă o înregistrare legată de aceasta.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persoană",
+      "panel": {
+        "openFull": "Deschide pe toată pagina",
+        "leaveUnsaved": "Ce ați scris și nu ați salvat se va pierde."
+      },
+      "progress": "Progres",
       "backLinks": {
         "title": "Aparține acestuia",
         "empty": "Încă nu e nimic aici.",
@@ -220,6 +225,8 @@
       "failed": "Operațiunea a eșuat",
       "validationError": "Eroare de validare",
       "fieldRequired": "{{label}} este obligatoriu.",
+      "fieldNotUnique": "{{label}} este deja folosit de altă înregistrare.",
+      "recordNotSaved": "Înregistrarea nu a fost salvată. Modificările sunt încă pe ecran.",
       "hardRestoreConfirm": "Sigur doriți să restaurați DEFINITIV înregistrarea activă la versiunea {{version}}? Baza de date va fi actualizată imediat.",
       "hardRestored": "Înregistrare restaurată definitiv la versiunea {{version}}",
       "restoreFailed": "Restaurarea înregistrării a eșuat",
@@ -597,7 +604,7 @@
       "explicitMode": "Folosește explicit acest aspect din tema activă."
     },
     "scopeGate": {
-      "text": "{{what}} aparține platformei și nu face parte din acest site. Comutați la nivelul Platformă pentru a-l deschide.",
+      "text": "{{what}} aparține platformei și nu face parte din acest site.",
       "open": "Deschide nivelul Platformă"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Consola implicită, cu toate setările",
       "site": "Site",
       "platform": "Platformă",
-      "choose": "Alegeți un site",
-      "platformHint": "Fără site — pluginuri, teme, surse, site-uri, setări ale platformei",
       "viaRole": "prin rolul pe platformă",
       "switch": "Comutare site",
-      "lockedShort": "Această consolă este pentru un singur site."
+      "lockedShort": "Această consolă este pentru un singur site.",
+      "recent": "Deschise recent",
+      "all": "Toate · {{count}}",
+      "search": "Caută un site",
+      "noMatches": "Nu există un astfel de site",
+      "everySite": "Se aplică tuturor site-urilor"
     },
     "account": {
-      "singleSite": "Site-ul deservit de această instalare",
       "sites": "Site-uri",
       "addSite": "Adăugați un site",
       "notHere": "Această consolă nu are o pagină de cont.",
       "profile": "Vedeți profilul",
       "certificates": "Certificate",
-      "systemSettings": "Setări de sistem",
       "signOut": "Deconectare",
       "account": "Cont",
       "yours": "Contul dvs.",
@@ -722,7 +730,8 @@
       "expand": "Extinde bara laterală",
       "search": "Caută",
       "searchShortcut": "⌘K",
-      "noMatches": "Nimic din meniu nu corespunde cu „{{query}}”"
+      "noMatches": "Nimic din meniu nu corespunde cu „{{query}}”",
+      "updateWaits": "O actualizare așteaptă"
     },
     "workspace": {
       "unavailable": "Spațiu de lucru indisponibil",
@@ -734,10 +743,8 @@
       "askAdmin": "Un administrator al acestuia vă poate adăuga."
     },
     "chooser": {
-      "unavailable": "Indisponibil",
       "noAccess": "Fără acces la site-uri",
       "emptyText": "Contul dvs. nu este încă membru al niciunui site, deci nu aveți nimic de administrat aici. Un administrator al platformei vă poate adăuga la unul.",
-      "text": "Permisiunile se stabilesc pentru fiecare site, așa că alegeți site-ul în care doriți să lucrați. Puteți comuta oricând din antet.",
       "signedInAs": "Sunteți conectat ca <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nu este înregistrată nicio extensie de spațiu de lucru AI. Adăugați o extensie de administrare care montează <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "de {{company}}",
-      "markAlt": "Siglă {{name}}"
+      "by": "de {{company}}"
     },
     "openMenu": "Deschideți meniul",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizează",
       "strategyRetain": "Păstrează",
       "declaredBy": "Implicit declarat de {{plugin}}",
+      "declaredByPlatform": "Implicit declarat de platformă",
       "inheritsValue": "moștenește: {{value}}",
       "legalBasis": "Temei legal",
-      "theSiteColumnIsSet": "Coloana „Acest site” se setează în interiorul unui site. Alegeți un site din comutator pentru a o modifica."
+      "theSiteColumnIsSet": "Coloana „Acest site” se setează în interiorul unui site. Alegeți un site din comutator pentru a o modifica.",
+      "datasets": {
+        "account": "Cont pe platformă",
+        "person": "Fișa persoanei, adrese, relații și câmpuri de persoană",
+        "sessions": "Sesiuni de autentificare",
+        "signInRecords": "Date de autentificare: tokenuri, contoare de încercări, factori secundari",
+        "roles": "Apartenența la site și roluri",
+        "recordVersions": "Istoricul modificărilor înregistrărilor persoanei",
+        "auditLog": "Jurnal de audit",
+        "systemLog": "Jurnal de sistem",
+        "emailLog": "E-mailuri trimise persoanei"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "nume de utilizator",
+        "firstName": "prenume",
+        "lastName": "nume",
+        "phone": "telefon",
+        "address": "adresă",
+        "personFields": "câmpuri de persoană",
+        "ipAddress": "adresă IP",
+        "userAgent": "browser și dispozitiv",
+        "passwordHistory": "istoricul parolelor",
+        "secondFactor": "al doilea factor",
+        "roles": "roluri",
+        "versionData": "datele versiunii",
+        "metadataUserId": "ID utilizator",
+        "metadataEmail": "e-mail",
+        "metadataIp": "adresă IP",
+        "contextUserId": "ID utilizator",
+        "contextEmail": "e-mail",
+        "contextIp": "adresă IP",
+        "message": "mesaj",
+        "toAddress": "adresa destinatarului",
+        "subject": "subiect",
+        "html": "conținut HTML",
+        "text": "text"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utilizator",
+      "editor": "Editor",
+      "inspector": "Inspector (doar citire)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Valabil (zile)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-mailul nu a putut fi confirmat",
     "platformAdministrator": "Administrator al platformei",
     "platformAdministratorExplained": "Administrează toate site-urile și platforma. Nu poate modifica sau șterge contul proprietarului.",
-    "administratorNotChanged": "Rolul de administrator nu a fost modificat."
+    "administratorNotChanged": "Rolul de administrator nu a fost modificat.",
+    "rolePurposes": {
+      "admin": "Acces complet la sistem",
+      "editor": "Doar gestionarea conținutului",
+      "user": "Acces standard",
+      "inspector": "Vede tot ce vede un administrator și nu poate modifica nimic. Acordați-l unui cont pentru o inspecție și retrageți-l după."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Setările site-ului ({{what}}) se configurează în fiecare site — alegeți unul din meniul site-ului.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, dedus din limba frontendului „{{language}}”",
     "noneNoCountryIsSet": "niciuna — nu este setată nicio țară, iar limba frontendului nu indică niciuna",
     "theDefaultDeclaredBy": "valoarea implicită declarată de {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "valoarea implicită declarată de platformă — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (implicit)",
     "theBuiltInFromcodeAdmin": "Aspectul integrat al panoului de administrare Fromcode.",
     "noCertificate": "Fără certificat",

@@ -231,6 +231,7 @@ export class FieldControlRenderer extends PureReactor {
             onChange={updateValue}
             showTime={field.type === 'datetime'}
             disabled={isFieldReadOnly}
+            error={errors?.[0]}
           />
         )
       ) : (field.type === 'color' || field.admin?.component === 'ColorPicker' || field.admin?.component === 'ColorField') ? (

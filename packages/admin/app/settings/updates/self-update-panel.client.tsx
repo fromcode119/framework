@@ -123,9 +123,28 @@ export class SelfUpdatePanel extends AdminComponent {
     }
   }
 
+  /**
+   * The updater's last report is about a version this installation has already passed: an old failure in red
+   * beside "up to date" said the opposite of what is true.
+   */
+  private get outdated(): boolean {
+    const { status, plan } = this.selfUpdate;
+    if (status?.state !== 'failed' && status?.state !== 'rolledBack') return false;
+    const target = SelfUpdatePanel.parts(status.to);
+    const current = SelfUpdatePanel.parts(plan?.current);
+    if (target.length !== 3 || current.length !== 3) return false;
+    const differs = target.findIndex((part, index) => part !== current[index]);
+    return differs === -1 || target[differs] < current[differs];
+  }
+
+  private static parts(version: unknown): number[] {
+    return (/^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(version ?? ''))?.slice(1) ?? []).map(Number);
+  }
+
   /** One sentence for where the updater is, from its own report. */
   private get statusLine(): { text: string; tone: string } {
-    const { status, updaterRunning, plan } = this.selfUpdate;
+    const { updaterRunning, plan } = this.selfUpdate;
+    const status = this.outdated ? null : this.selfUpdate.status;
     if (!updaterRunning) return { text: AdminI18n.t('settings.updates.selfUpdate.notRunning'), tone: 'danger' };
     if (status?.step === SelfUpdatePanel.OFF_STEP) return { text: AdminI18n.t('settings.updates.selfUpdate.turnedOff'), tone: 'warning' };
     if (status?.state === 'updating') return { text: AdminI18n.t('settings.updates.selfUpdate.updating', { to: status.to, step: status.step }), tone: 'info' };
@@ -146,6 +165,12 @@ export class SelfUpdatePanel extends AdminComponent {
     return AdminI18n.t('settings.updates.selfUpdate.deployMode', { mode: status.deployMode, reason: status.deployReason ?? '' });
   }
 
+  /** What a finished update left as it was: a service that could not follow, or the edge, kept so no visitor is refused. */
+  private get leftLine(): string {
+    const status = this.selfUpdate.status;
+    return status?.state === 'succeeded' ? status.error ?? '' : '';
+  }
+
   render(): ReactNode {
     const line = this.statusLine;
     return (
@@ -155,6 +180,7 @@ export class SelfUpdatePanel extends AdminComponent {
         </SettingRow>
         <div className="fc-settings-note fc-settings-note--of-row"><Hint variant={UpdateNoteTone.of(line.tone)}>{line.text}</Hint></div>
         {this.deployLine && !this.held ? <div className="fc-settings-note fc-settings-note--of-row"><Hint>{this.deployLine}</Hint></div> : null}
+        {this.leftLine ? <div className="fc-settings-note fc-settings-note--of-row"><Hint>{this.leftLine}</Hint></div> : null}
         {this.held ? (
           <div className="fc-settings-note fc-settings-note--of-row">
             <Button variant={ButtonVariant.PRIMARY} isLoading={this.restarting} onClick={() => { this.confirmRestart = true; }}>

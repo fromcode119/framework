@@ -190,6 +190,11 @@
       "relatedEmpty": "ยังไม่มีปลั๊กอินอื่นที่มีรายการเชื่อมโยงกับรายการนี้",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "บุคคล",
+      "panel": {
+        "openFull": "เปิดเต็มหน้า",
+        "leaveUnsaved": "สิ่งที่พิมพ์ไว้และยังไม่ได้บันทึกจะหายไป"
+      },
+      "progress": "ความคืบหน้า",
       "backLinks": {
         "title": "รายการที่อยู่ในนี้",
         "empty": "ยังไม่มีอะไรที่นี่",
@@ -220,6 +225,8 @@
       "failed": "การดำเนินการล้มเหลว",
       "validationError": "ข้อผิดพลาดในการตรวจสอบ",
       "fieldRequired": "จำเป็นต้องระบุ {{label}}",
+      "fieldNotUnique": "{{label}} ถูกใช้ในระเบียนอื่นแล้ว",
+      "recordNotSaved": "ยังไม่ได้บันทึกระเบียน การแก้ไขของคุณยังอยู่บนหน้าจอ",
       "hardRestoreConfirm": "คุณแน่ใจหรือไม่ว่าต้องการกู้คืนรายการจริงเป็นเวอร์ชัน {{version}} แบบถาวร การดำเนินการนี้จะอัปเดตฐานข้อมูลทันที",
       "hardRestored": "กู้คืนรายการเป็นเวอร์ชัน {{version}} แบบถาวรแล้ว",
       "restoreFailed": "กู้คืนรายการไม่สำเร็จ",
@@ -597,7 +604,7 @@
       "explicitMode": "ใช้เลย์เอาต์นี้จากธีมที่ใช้งานโดยเจาะจง"
     },
     "scopeGate": {
-      "text": "{{what}} เป็นส่วนของแพลตฟอร์มและไม่ได้อยู่ในไซต์นี้ โปรดสลับไปยังขอบเขตแพลตฟอร์มเพื่อเปิด",
+      "text": "{{what}} เป็นส่วนของแพลตฟอร์มและไม่ได้อยู่ในไซต์นี้",
       "open": "เปิดขอบเขตแพลตฟอร์ม"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "คอนโซลเริ่มต้นพร้อมการตั้งค่าทั้งหมด",
       "site": "ไซต์",
       "platform": "แพลตฟอร์ม",
-      "choose": "เลือกไซต์",
-      "platformHint": "ไม่มีไซต์ — ปลั๊กอิน ธีม แหล่งที่มา ไซต์ การตั้งค่าแพลตฟอร์ม",
       "viaRole": "ผ่านบทบาทระดับแพลตฟอร์ม",
       "switch": "สลับไซต์",
-      "lockedShort": "คอนโซลนี้ใช้สำหรับเว็บไซต์เดียว"
+      "lockedShort": "คอนโซลนี้ใช้สำหรับเว็บไซต์เดียว",
+      "recent": "เปิดล่าสุด",
+      "all": "ทั้งหมด · {{count}}",
+      "search": "ค้นหาไซต์",
+      "noMatches": "ไม่มีไซต์นี้",
+      "everySite": "มีผลกับทุกไซต์"
     },
     "account": {
-      "singleSite": "ไซต์ที่การติดตั้งนี้ให้บริการ",
       "sites": "ไซต์",
       "addSite": "เพิ่มไซต์",
       "notHere": "คอนโซลนี้ไม่มีหน้าบัญชี",
       "profile": "ดูโปรไฟล์",
       "certificates": "ใบรับรอง",
-      "systemSettings": "การตั้งค่าระบบ",
       "signOut": "ออกจากระบบ",
       "account": "บัญชี",
       "yours": "บัญชีของคุณ",
@@ -722,7 +730,8 @@
       "expand": "ขยายแถบด้านข้าง",
       "search": "ค้นหา",
       "searchShortcut": "⌘K",
-      "noMatches": "ไม่มีรายการในเมนูที่ตรงกับ “{{query}}”"
+      "noMatches": "ไม่มีรายการในเมนูที่ตรงกับ “{{query}}”",
+      "updateWaits": "มีอัปเดตรออยู่"
     },
     "workspace": {
       "unavailable": "พื้นที่ทำงานไม่พร้อมใช้งาน",
@@ -734,10 +743,8 @@
       "askAdmin": "ผู้ดูแลของพื้นที่ทำงานนี้สามารถเพิ่มคุณได้"
     },
     "chooser": {
-      "unavailable": "ไม่พร้อมใช้งาน",
       "noAccess": "ไม่มีสิทธิ์เข้าถึงไซต์",
       "emptyText": "บัญชีของคุณยังไม่ได้เป็นสมาชิกของไซต์ใด จึงไม่มีสิ่งใดให้ดูแลที่นี่ ผู้ดูแลแพลตฟอร์มสามารถเพิ่มคุณเข้าไซต์ได้",
-      "text": "สิทธิ์ของคุณกำหนดแยกตามไซต์ โปรดเลือกไซต์ที่ต้องการทำงาน คุณสามารถสลับได้ทุกเมื่อจากแถบส่วนหัว",
       "signedInAs": "คุณเข้าสู่ระบบในชื่อ <strong>{{email}}</strong>"
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "ไม่มีส่วนขยายพื้นที่ทำงาน AI ที่ลงทะเบียนไว้ เพิ่มส่วนขยายผู้ดูแลที่เมานต์ <code>admin.minimal.root</code>"
     },
     "brand": {
-      "by": "โดย {{company}}",
-      "markAlt": "สัญลักษณ์ {{name}}"
+      "by": "โดย {{company}}"
     },
     "openMenu": "เปิดเมนู",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "ทำให้ไม่ระบุตัวตน",
       "strategyRetain": "เก็บไว้",
       "declaredBy": "ค่าเริ่มต้นที่ {{plugin}} กำหนด",
+      "declaredByPlatform": "ค่าเริ่มต้นที่แพลตฟอร์มกำหนด",
       "inheritsValue": "สืบทอด: {{value}}",
       "legalBasis": "ฐานทางกฎหมาย",
-      "theSiteColumnIsSet": "คอลัมน์ \"ไซต์นี้\" ตั้งค่าภายในไซต์ เลือกไซต์ในตัวสลับเพื่อเปลี่ยน"
+      "theSiteColumnIsSet": "คอลัมน์ \"ไซต์นี้\" ตั้งค่าภายในไซต์ เลือกไซต์ในตัวสลับเพื่อเปลี่ยน",
+      "datasets": {
+        "account": "บัญชีบนแพลตฟอร์ม",
+        "person": "ข้อมูลบุคคล ที่อยู่ ความสัมพันธ์ และฟิลด์บุคคล",
+        "sessions": "เซสชันการเข้าสู่ระบบ",
+        "signInRecords": "ข้อมูลการเข้าสู่ระบบ: โทเค็น ตัวนับจำนวนครั้ง และปัจจัยที่สอง",
+        "roles": "การเป็นสมาชิกไซต์และบทบาท",
+        "recordVersions": "ประวัติการแก้ไขข้อมูลของบุคคลนั้น",
+        "auditLog": "บันทึกการตรวจสอบ",
+        "systemLog": "บันทึกระบบ",
+        "emailLog": "อีเมลที่ส่งถึงบุคคลนั้น"
+      },
+      "fields": {
+        "email": "อีเมล",
+        "username": "ชื่อผู้ใช้",
+        "firstName": "ชื่อ",
+        "lastName": "นามสกุล",
+        "phone": "โทรศัพท์",
+        "address": "ที่อยู่",
+        "personFields": "ฟิลด์บุคคล",
+        "ipAddress": "ที่อยู่ IP",
+        "userAgent": "เบราว์เซอร์และอุปกรณ์",
+        "passwordHistory": "ประวัติรหัสผ่าน",
+        "secondFactor": "ปัจจัยที่สอง",
+        "roles": "บทบาท",
+        "versionData": "ข้อมูลเวอร์ชัน",
+        "metadataUserId": "รหัสผู้ใช้",
+        "metadataEmail": "อีเมล",
+        "metadataIp": "ที่อยู่ IP",
+        "contextUserId": "รหัสผู้ใช้",
+        "contextEmail": "อีเมล",
+        "contextIp": "ที่อยู่ IP",
+        "message": "ข้อความ",
+        "toAddress": "ที่อยู่ผู้รับ",
+        "subject": "หัวเรื่อง",
+        "html": "เนื้อหา HTML",
+        "text": "ข้อความล้วน"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "ถูกระงับ"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "ผู้ดูแลระบบ",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "ผู้ใช้",
+      "editor": "บรรณาธิการ",
+      "inspector": "ผู้ตรวจสอบ (อ่านอย่างเดียว)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "ใช้ได้ (วัน)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "ไม่สามารถยืนยันอีเมลได้",
     "platformAdministrator": "ผู้ดูแลแพลตฟอร์ม",
     "platformAdministratorExplained": "ดูแลทุกเว็บไซต์และแพลตฟอร์ม เปลี่ยนหรือลบบัญชีเจ้าของไม่ได้",
-    "administratorNotChanged": "ไม่ได้เปลี่ยนบทบาทผู้ดูแล"
+    "administratorNotChanged": "ไม่ได้เปลี่ยนบทบาทผู้ดูแล",
+    "rolePurposes": {
+      "admin": "เข้าถึงระบบได้ทั้งหมด",
+      "editor": "จัดการเนื้อหาเท่านั้น",
+      "user": "การเข้าถึงทั่วไป",
+      "inspector": "เห็นทุกอย่างที่ผู้ดูแลระบบเห็นและเปลี่ยนแปลงอะไรไม่ได้ มอบให้บัญชีระหว่างการตรวจสอบแล้วนำออกภายหลัง"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "การตั้งค่าเว็บไซต์ ({{what}}) ตั้งค่าภายในแต่ละเว็บไซต์ — เลือกเว็บไซต์จากเมนูเว็บไซต์",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}} ซึ่งได้มาจากภาษาของฟรอนต์เอนด์ “{{language}}”",
     "noneNoCountryIsSet": "ไม่มี — ไม่ได้ตั้งค่าประเทศ และภาษาของฟรอนต์เอนด์ไม่ได้ระบุประเทศ",
     "theDefaultDeclaredBy": "ค่าเริ่มต้นที่กำหนดโดย {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "ค่าเริ่มต้นที่กำหนดโดยแพลตฟอร์ม — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (ค่าเริ่มต้น)",
     "theBuiltInFromcodeAdmin": "รูปลักษณ์ผู้ดูแลระบบในตัวของ Fromcode",
     "noCertificate": "ไม่มีใบรับรอง",

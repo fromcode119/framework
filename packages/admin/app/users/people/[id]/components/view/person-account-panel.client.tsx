@@ -14,6 +14,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { Badge } from '@/components/ui/view/badge.client';
 import { Button } from '@/components/ui/view/button.client';
 import { IPerson } from '@/app/users/people/interfaces/person.interface';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The linked login-account facet of a person: login status, effective roles, and a link out to the
@@ -60,7 +61,7 @@ export class PersonAccountPanel extends PureReactor {
             <Label>{AdminI18n.t('users.roles')}</Label>
             <div className="fc-chip-row">
               {account.roles.length
-                ? account.roles.map((r) => <Badge key={r} variant={this.roleVariant(r)}>{r}</Badge>)
+                ? account.roles.map((r) => <Badge key={r} variant={this.roleVariant(r)}>{RoleWords.slugTitle(r)}</Badge>)
                 : <Text size="xsmall" muted as="span">{AdminI18n.t('users.noRoles')}</Text>}
             </div>
           </div>

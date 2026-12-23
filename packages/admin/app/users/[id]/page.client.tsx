@@ -19,6 +19,7 @@ import { UserOwnershipCard } from '@/app/users/[id]/components/view/user-ownersh
 import { UserEmailConfirmationRow } from '@/app/users/[id]/components/view/user-email-confirmation-row.client';
 import { state, bound } from '@fromcode119/react-class-components';
 import { SelfAccount } from '@/lib/self-account';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class UserProfilePage extends RouteParamsPage<{ id: string }> {
@@ -48,7 +49,7 @@ export class UserProfilePage extends RouteParamsPage<{ id: string }> {
       if (!this.selfService) {
         // The operator's names for the roles; the record carries only their slugs.
         const roles = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.ROLES).catch(() => []);
-        if (this.mounted) this.roleNames = Object.fromEntries((Array.isArray(roles) ? roles : []).map((role: any) => [String(role?.slug ?? ''), String(role?.name ?? '').trim()]).filter(([slug, name]) => slug && name));
+        if (this.mounted) this.roleNames = Object.fromEntries((Array.isArray(roles) ? roles : []).map((role: any) => [String(role?.slug ?? ''), RoleWords.title(role).trim()]).filter(([slug, name]) => slug && name));
       }
     } catch (err) {
       console.error('Failed to fetch user:', err);
@@ -132,8 +133,8 @@ export class UserProfilePage extends RouteParamsPage<{ id: string }> {
               {value(user.forcePasswordReset ? AdminI18n.t('users.requiredOnNextLogin') : AdminI18n.t('users.notRequired'))}
             </SettingRow>
             {/* Only when known: the account's own endpoint does not carry the dates. */}
-            {user.createdAt ? <SettingRow title={AdminI18n.t('users.created')} width={SettingRowWidth.AUTO}>{value(new Date(user.createdAt).toLocaleDateString())}</SettingRow> : null}
-            {user.updatedAt ? <SettingRow title={AdminI18n.t('users.lastModified')} width={SettingRowWidth.AUTO}>{value(new Date(user.updatedAt).toLocaleDateString())}</SettingRow> : null}
+            {user.createdAt ? <SettingRow title={AdminI18n.t('users.created')} width={SettingRowWidth.AUTO}>{value(new Date(user.createdAt).toLocaleDateString(AdminI18n.locale))}</SettingRow> : null}
+            {user.updatedAt ? <SettingRow title={AdminI18n.t('users.lastModified')} width={SettingRowWidth.AUTO}>{value(new Date(user.updatedAt).toLocaleDateString(AdminI18n.locale))}</SettingRow> : null}
           </Card>
 
           {selfService ? null : <UserAdministratorCard user={user} onChanged={this.reload} />}

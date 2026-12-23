@@ -190,6 +190,11 @@
       "relatedEmpty": "Neviens cits spraudnis vēl neglabā ar šo saistītu ierakstu.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persona",
+      "panel": {
+        "openFull": "Atvērt pilnā lapā",
+        "leaveUnsaved": "Ierakstītais un nesaglabātais tiks zaudēts."
+      },
+      "progress": "Norise",
       "backLinks": {
         "title": "Pieder šim",
         "empty": "Šeit vēl nekā nav.",
@@ -220,6 +225,8 @@
       "failed": "Darbība neizdevās",
       "validationError": "Validācijas kļūda",
       "fieldRequired": "{{label}} ir obligāts.",
+      "fieldNotUnique": "{{label}} jau tiek izmantots citā ierakstā.",
+      "recordNotSaved": "Ieraksts netika saglabāts. Jūsu izmaiņas joprojām ir ekrānā.",
       "hardRestoreConfirm": "Vai tiešām vēlaties NEATGRIEZENISKI atjaunot aktīvo ierakstu uz versiju {{version}}? Datubāze tiks atjaunināta nekavējoties.",
       "hardRestored": "Ieraksts neatgriezeniski atjaunots uz versiju {{version}}",
       "restoreFailed": "Neizdevās atjaunot ierakstu",
@@ -597,7 +604,7 @@
       "explicitMode": "Tieši izmanto šo aktīvā motīva izkārtojumu."
     },
     "scopeGate": {
-      "text": "{{what}} pieder platformai un nav šīs vietnes daļa. Lai to atvērtu, pārslēdzieties uz platformas tvērumu.",
+      "text": "{{what}} pieder platformai un nav šīs vietnes daļa.",
       "open": "Atvērt platformas tvērumu"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Noklusējuma konsole ar visiem iestatījumiem",
       "site": "Vietne",
       "platform": "Platforma",
-      "choose": "Izvēlieties vietni",
-      "platformHint": "Bez vietnes — spraudņi, motīvi, avoti, vietnes, platformas iestatījumi",
       "viaRole": "ar platformas lomu",
       "switch": "Pārslēgt vietni",
-      "lockedShort": "Šī konsole ir vienai vietnei."
+      "lockedShort": "Šī konsole ir vienai vietnei.",
+      "recent": "Nesen atvērtās",
+      "all": "Visas · {{count}}",
+      "search": "Meklēt vietni",
+      "noMatches": "Tādas vietnes nav",
+      "everySite": "Attiecas uz visām vietnēm"
     },
     "account": {
-      "singleSite": "Vietne, ko apkalpo šī izvietošana",
       "sites": "Vietnes",
       "addSite": "Pievienot vietni",
       "notHere": "Šai konsolei nav konta lapas.",
       "profile": "Skatīt profilu",
       "certificates": "Sertifikāti",
-      "systemSettings": "Sistēmas iestatījumi",
       "signOut": "Izrakstīties",
       "account": "Konts",
       "yours": "Jūsu konts",
@@ -722,7 +730,8 @@
       "expand": "Izvērst sānjoslu",
       "search": "Meklēt",
       "searchShortcut": "⌘K",
-      "noMatches": "Izvēlnē nekas neatbilst “{{query}}”"
+      "noMatches": "Izvēlnē nekas neatbilst “{{query}}”",
+      "updateWaits": "Gaida atjauninājums"
     },
     "workspace": {
       "unavailable": "Darbvieta nav pieejama",
@@ -734,10 +743,8 @@
       "askAdmin": "Jūs var pievienot kāds no tās administratoriem."
     },
     "chooser": {
-      "unavailable": "Nav pieejams",
       "noAccess": "Nav piekļuves vietnēm",
       "emptyText": "Jūsu konts vēl nav nevienas vietnes dalībnieks, tāpēc šeit nav ko administrēt. Platformas administrators var jūs pievienot kādai vietnei.",
-      "text": "Jūsu tiesības tiek noteiktas katrai vietnei atsevišķi, tāpēc izvēlieties to, kurā vēlaties strādāt. Pārslēgties varat jebkurā laikā galvenē.",
       "signedInAs": "Jūs esat pierakstījies kā <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nav reģistrēts neviens AI darbvietas paplašinājums. Pievienojiet administrēšanas paplašinājumu, kas piesaista <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "no {{company}}",
-      "markAlt": "{{name}} logotips"
+      "by": "no {{company}}"
     },
     "openMenu": "Atvērt izvēlni",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizēt",
       "strategyRetain": "Saglabāt",
       "declaredBy": "Noklusējums, ko nosaka {{plugin}}",
+      "declaredByPlatform": "Noklusējums, ko nosaka platforma",
       "inheritsValue": "manto: {{value}}",
       "legalBasis": "Juridiskais pamats",
-      "theSiteColumnIsSet": "Kolonnu “Šī vietne” iestata vietnē. Lai to mainītu, pārslēdzējā izvēlieties vietni."
+      "theSiteColumnIsSet": "Kolonnu “Šī vietne” iestata vietnē. Lai to mainītu, pārslēdzējā izvēlieties vietni.",
+      "datasets": {
+        "account": "Platformas konts",
+        "person": "Personas ieraksts, adreses, attiecības un personas lauki",
+        "sessions": "Pierakstīšanās sesijas",
+        "signInRecords": "Pierakstīšanās dati: marķieri, mēģinājumu skaitītāji, otrie faktori",
+        "roles": "Dalība vietnē un lomas",
+        "recordVersions": "Personas ierakstu rediģēšanas vēsture",
+        "auditLog": "Audita žurnāls",
+        "systemLog": "Sistēmas žurnāls",
+        "emailLog": "Personai nosūtītie e-pasti"
+      },
+      "fields": {
+        "email": "e-pasts",
+        "username": "lietotājvārds",
+        "firstName": "vārds",
+        "lastName": "uzvārds",
+        "phone": "tālrunis",
+        "address": "adrese",
+        "personFields": "personas lauki",
+        "ipAddress": "IP adrese",
+        "userAgent": "pārlūks un ierīce",
+        "passwordHistory": "paroļu vēsture",
+        "secondFactor": "otrais faktors",
+        "roles": "lomas",
+        "versionData": "versijas dati",
+        "metadataUserId": "lietotāja ID",
+        "metadataEmail": "e-pasts",
+        "metadataIp": "IP adrese",
+        "contextUserId": "lietotāja ID",
+        "contextEmail": "e-pasts",
+        "contextIp": "IP adrese",
+        "message": "ziņojums",
+        "toAddress": "saņēmēja adrese",
+        "subject": "temats",
+        "html": "HTML saturs",
+        "text": "teksts"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Apturētie"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administrators",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Lietotājs",
+      "editor": "Redaktors",
+      "inspector": "Pārbaudītājs (tikai lasīt)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Derīgs (dienas)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-pastu neizdevās apstiprināt",
     "platformAdministrator": "Platformas administrators",
     "platformAdministratorExplained": "Pārvalda visas vietnes un platformu. Nevar mainīt vai dzēst īpašnieka kontu.",
-    "administratorNotChanged": "Administratora loma netika mainīta."
+    "administratorNotChanged": "Administratora loma netika mainīta.",
+    "rolePurposes": {
+      "admin": "Pilna piekļuve sistēmai",
+      "editor": "Tikai satura pārvaldība",
+      "user": "Standarta piekļuve",
+      "inspector": "Redz visu, ko redz administrators, un neko nevar mainīt. Piešķiriet kontam pārbaudes laikā un pēc tam noņemiet."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Vietnes iestatījumi ({{what}}) tiek iestatīti katrā vietnē atsevišķi — izvēlieties vietni vietņu izvēlnē.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, noteikts pēc priekšpuses valodas “{{language}}”",
     "noneNoCountryIsSet": "nav — valsts nav iestatīta, un priekšpuses valoda to nenorāda",
     "theDefaultDeclaredBy": "noklusējums, ko nosaka {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "noklusējums, ko nosaka platforma — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (noklusējums)",
     "theBuiltInFromcodeAdmin": "Iebūvētais Fromcode administrēšanas izskats.",
     "noCertificate": "Nav sertifikāta",

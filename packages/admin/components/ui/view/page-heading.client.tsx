@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
+import { PlatformScopeBadge } from '@/components/view/platform-scope-badge.client';
 
 export class PageHeading extends PureReactor {
   @prop declare title: ReactNode;
@@ -28,6 +29,7 @@ export class PageHeading extends PureReactor {
           {this.icon}
           <h1 className={`min-w-0 ${this.titleClassName}`}>{this.title}</h1>
           {this.badge}
+          <PlatformScopeBadge />
         </div>
         {this.subtitle ? <p className={this.subtitleClassName}>{this.subtitle}</p> : null}
       </div>

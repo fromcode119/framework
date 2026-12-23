@@ -108,10 +108,10 @@ export class ImportPlanDetail extends Reactor {
           <span className="fc-import-detail__hint">{AdminI18n.t('sites.importPlan.nothingIsHiddenOpenAny')}</span>
         </div>
         <div className="fc-import-detail__chips" role="tablist">
-          {this.chip(ImportPlanDetailTab.RECORDS, AdminI18n.t('sites.importPlan.everythingInTheArchive'), kinds.toLocaleString())}
+          {this.chip(ImportPlanDetailTab.RECORDS, AdminI18n.t('sites.importPlan.everythingInTheArchive'), kinds.toLocaleString(AdminI18n.locale))}
           {this.chip(ImportPlanDetailTab.EXTENSIONS, AdminI18n.t('sites.importPlan.pluginsAndTheme'), extensions)}
-          {this.warnings.length ? this.chip(ImportPlanDetailTab.WARNINGS, AdminI18n.t('sites.importPlan.warnings'), this.warnings.length.toLocaleString(), true) : null}
-          {this.exportWarnings.length ? this.chip(ImportPlanDetailTab.EXPORT, AdminI18n.t('sites.importPlan.notesFromTheExport'), this.exportWarnings.length.toLocaleString()) : null}
+          {this.warnings.length ? this.chip(ImportPlanDetailTab.WARNINGS, AdminI18n.t('sites.importPlan.warnings'), this.warnings.length.toLocaleString(AdminI18n.locale), true) : null}
+          {this.exportWarnings.length ? this.chip(ImportPlanDetailTab.EXPORT, AdminI18n.t('sites.importPlan.notesFromTheExport'), this.exportWarnings.length.toLocaleString(AdminI18n.locale)) : null}
         </div>
         {this.renderPanel()}
       </div>

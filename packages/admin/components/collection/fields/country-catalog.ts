@@ -25,6 +25,11 @@ export class CountryCatalog {
     return `${CountryCatalog.nameOf(code, TimezoneUtils.resolveSystemLocale())} (${code})`;
   }
 
+  /** "България" for a known code, null for anything else. */
+  static nameFor(code: string): string | null {
+    return CountryCatalog.CODES.includes(code) ? CountryCatalog.nameOf(code, TimezoneUtils.resolveSystemLocale()) : null;
+  }
+
   private static nameOf(code: string, locale: string): string {
     try {
       return new Intl.DisplayNames([locale], { type: 'region' }).of(code) || code;

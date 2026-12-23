@@ -1,7 +1,8 @@
 import { ClientType } from '@fromcode119/core/client';
 import React from 'react';
-import { BrowserStateClient, CookieConstants, SystemApiPaths } from '@fromcode119/core/client';
+import { BrowserStateClient, ConsoleScopeHeaders, CookieConstants, SystemApiPaths } from '@fromcode119/core/client';
 import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuCounterpart } from '@react/interfaces/menu-counterpart.interface';
 import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { ContextProviderConfigLoaderHooks } from '@react/context/context-provider-config-loader-hooks';
@@ -21,6 +22,7 @@ export class ContextProviderApiHooks {
     setCollections: React.Dispatch<React.SetStateAction<ICollectionMetadata[]>>;
     setMenuItems: React.Dispatch<React.SetStateAction<any[]>>;
     setSecondaryPanel: React.Dispatch<React.SetStateAction<ISecondaryPanelState>>;
+    setCounterpart: React.Dispatch<React.SetStateAction<IMenuCounterpart | null>>;
     setSettings: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     setActiveTheme: React.Dispatch<React.SetStateAction<any>>;
     setThemeVariables: React.Dispatch<React.SetStateAction<Record<string, string>>>;
@@ -38,6 +40,7 @@ export class ContextProviderApiHooks {
       locale,
       setActiveTheme,
       setCollections,
+      setCounterpart,
       setIsReady,
       setMenuItems,
       setPlugins,
@@ -87,6 +90,7 @@ export class ContextProviderApiHooks {
           ...fetchOptions,
           credentials: fetchOptions.credentials || 'include',
           headers: {
+            ...(clientType === ClientType.ADMIN_UI ? ConsoleScopeHeaders.current() : {}),
             ...existingHeaders,
             ...(!existingHeaders['X-Framework-Client'] ? { 'X-Framework-Client': clientType } : {}),
             ...(isUnsafeMethod && !existingHeaders['X-Requested-With'] ? { 'X-Requested-With': 'XMLHttpRequest' } : {}),
@@ -213,6 +217,7 @@ export class ContextProviderApiHooks {
       setServerRuntimeModules,
       setPlugins,
       setCollections,
+      setCounterpart,
       setMenuItems,
       setSecondaryPanel,
       setSettings,

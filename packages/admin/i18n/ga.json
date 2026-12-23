@@ -190,6 +190,11 @@
       "relatedEmpty": "Níl taifead nasctha leis an gceann seo ag aon bhreiseán eile fós.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Duine",
+      "panel": {
+        "openFull": "Oscail ar leathanach iomlán",
+        "leaveUnsaved": "Caillfear an méid a chlóscríobh tú gan sábháil."
+      },
+      "progress": "Dul chun cinn",
       "backLinks": {
         "title": "A bhaineann leis seo",
         "empty": "Níl aon rud anseo fós.",
@@ -220,6 +225,8 @@
       "failed": "Theip ar an oibríocht",
       "validationError": "Earráid bhailíochtaithe",
       "fieldRequired": "Tá {{label}} riachtanach.",
+      "fieldNotUnique": "Tá {{label}} in úsáid cheana ag taifead eile.",
+      "recordNotSaved": "Níor sábháladh an taifead. Tá do chuid athruithe ar an scáileán fós.",
       "hardRestoreConfirm": "An bhfuil tú cinnte gur mian leat an taifead beo a athchóiriú GO BUAN go leagan {{version}}? Nuashonrófar an bunachar sonraí láithreach.",
       "hardRestored": "Athchóiríodh an taifead go buan go leagan {{version}}",
       "restoreFailed": "Theip ar athchóiriú an taifid",
@@ -597,7 +604,7 @@
       "explicitMode": "Úsáideann sé an leagan amach seo ón téama gníomhach go sainráite."
     },
     "scopeGate": {
-      "text": "Baineann {{what}} leis an ardán agus ní cuid den suíomh seo é. Athraigh go raon an Ardáin chun é a oscailt.",
+      "text": "Baineann {{what}} leis an ardán agus ní cuid den suíomh seo é.",
       "open": "Oscail Raon an Ardáin"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "An consól réamhshocraithe le gach socrú",
       "site": "Suíomh",
       "platform": "Ardán",
-      "choose": "Roghnaigh suíomh",
-      "platformHint": "Gan suíomh — breiseáin, téamaí, foinsí, suíomhanna, socruithe ardáin",
       "viaRole": "trí ról ardáin",
       "switch": "Athraigh suíomh",
-      "lockedShort": "Is do shuíomh amháin an consól seo."
+      "lockedShort": "Is do shuíomh amháin an consól seo.",
+      "recent": "Oscailte le déanaí",
+      "all": "Gach ceann · {{count}}",
+      "search": "Cuardaigh suíomh",
+      "noMatches": "Níl a leithéid de shuíomh ann",
+      "everySite": "Baineann le gach suíomh"
     },
     "account": {
-      "singleSite": "An suíomh a bhfreastalaíonn an t-imscaradh seo air",
       "sites": "Suíomhanna",
       "addSite": "Cuir suíomh leis",
       "notHere": "Níl leathanach cuntais ar an gconsól seo.",
       "profile": "Féach ar an bpróifíl",
       "certificates": "Teastais",
-      "systemSettings": "Socruithe córais",
       "signOut": "Sínigh amach",
       "account": "Cuntas",
       "yours": "Do chuntas",
@@ -722,7 +730,8 @@
       "expand": "Leathnaigh an barra taoibh",
       "search": "Cuardaigh",
       "searchShortcut": "⌘K",
-      "noMatches": "Níl aon rud sa roghchlár ag teacht le “{{query}}”"
+      "noMatches": "Níl aon rud sa roghchlár ag teacht le “{{query}}”",
+      "updateWaits": "Tá nuashonrú ag fanacht"
     },
     "workspace": {
       "unavailable": "Níl an spás oibre ar fáil",
@@ -734,10 +743,8 @@
       "askAdmin": "Is féidir le duine a riarann é thú a chur leis."
     },
     "chooser": {
-      "unavailable": "Níl ar fáil",
       "noAccess": "Gan rochtain ar shuíomh",
       "emptyText": "Níl do chuntas ina bhall d'aon suíomh fós, mar sin níl aon rud anseo le riar. Is féidir le riarthóir ardáin thú a chur le ceann.",
-      "text": "Socraítear in aghaidh an tsuímh cad is féidir leat a dhéanamh, mar sin roghnaigh an ceann ar mian leat oibriú ann. Is féidir leat athrú am ar bith ón gceanntásc.",
       "signedInAs": "Tá tú sínithe isteach mar <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Níl aon síneadh spáis oibre AI cláraithe. Cuir síneadh riaracháin leis a fheistíonn <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "ó {{company}}",
-      "markAlt": "Marc {{name}}"
+      "by": "ó {{company}}"
     },
     "openMenu": "Oscail an roghchlár",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anaithnidigh",
       "strategyRetain": "Coinnigh",
       "declaredBy": "Réamhshocrú arna fhógairt ag {{plugin}}",
+      "declaredByPlatform": "Réamhshocrú arna fhógairt ag an ardán",
       "inheritsValue": "faigheann le hoidhreacht: {{value}}",
       "legalBasis": "Bunús dlí",
-      "theSiteColumnIsSet": "Socraítear an colún \"An suíomh seo\" laistigh de shuíomh. Roghnaigh suíomh sa lascóir chun é a athrú."
+      "theSiteColumnIsSet": "Socraítear an colún \"An suíomh seo\" laistigh de shuíomh. Roghnaigh suíomh sa lascóir chun é a athrú.",
+      "datasets": {
+        "account": "Cuntas ardáin",
+        "person": "Taifead an duine, seoltaí, caidrimh agus réimsí duine",
+        "sessions": "Seisiúin sínithe isteach",
+        "signInRecords": "Taifid sínithe isteach: comharthaí, áiritheoirí iarrachtaí, dara fachtóirí",
+        "roles": "Ballraíocht suímh agus róil",
+        "recordVersions": "Stair eagarthóireachta thaifid an duine féin",
+        "auditLog": "Rian iniúchta",
+        "systemLog": "Loga an chórais",
+        "emailLog": "Ríomhphoist a seoladh chuig an duine"
+      },
+      "fields": {
+        "email": "ríomhphost",
+        "username": "ainm úsáideora",
+        "firstName": "céadainm",
+        "lastName": "sloinne",
+        "phone": "fón",
+        "address": "seoladh",
+        "personFields": "réimsí duine",
+        "ipAddress": "seoladh IP",
+        "userAgent": "brabhsálaí agus gléas",
+        "passwordHistory": "stair pasfhocal",
+        "secondFactor": "dara fachtóir",
+        "roles": "róil",
+        "versionData": "sonraí leagain",
+        "metadataUserId": "aitheantas úsáideora",
+        "metadataEmail": "ríomhphost",
+        "metadataIp": "seoladh IP",
+        "contextUserId": "aitheantas úsáideora",
+        "contextEmail": "ríomhphost",
+        "contextIp": "seoladh IP",
+        "message": "teachtaireacht",
+        "toAddress": "seoladh an fhaighteora",
+        "subject": "ábhar",
+        "html": "inneachar HTML",
+        "text": "téacs"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Curtha ar fionraí"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Riarthóir",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Úsáideoir",
+      "editor": "Eagarthóir",
+      "inspector": "Cigire (léamh amháin)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Bailí ar feadh (laethanta)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Níorbh fhéidir an ríomhphost a dheimhniú",
     "platformAdministrator": "Riarthóir ardáin",
     "platformAdministratorExplained": "Riarann gach suíomh agus an t-ardán. Ní féidir leis cuntas an úinéara a athrú ná a scriosadh.",
-    "administratorNotChanged": "Níor athraíodh ról an riarthóra."
+    "administratorNotChanged": "Níor athraíodh ról an riarthóra.",
+    "rolePurposes": {
+      "admin": "Rochtain iomlán ar an gcóras",
+      "editor": "Bainistíocht ábhair amháin",
+      "user": "Gnáthrochtain",
+      "inspector": "Feiceann sé gach rud a fheiceann riarthóir agus ní féidir leis aon rud a athrú. Tabhair do chuntas é le linn cigireachta agus bain de é ina dhiaidh."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Socraítear socruithe suímh ({{what}}) laistigh de gach suíomh — roghnaigh ceann ó roghchlár an tsuímh.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, bunaithe ar theanga an tosaigh “{{language}}”",
     "noneNoCountryIsSet": "dada — níl tír socraithe agus ní ainmníonn teanga an tosaigh ceann",
     "theDefaultDeclaredBy": "an réamhshocrú a d’fhógair {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "an réamhshocrú a d’fhógair an t-ardán — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (réamhshocrú)",
     "theBuiltInFromcodeAdmin": "Cuma ionsuite riaracháin Fromcode.",
     "noCertificate": "Gan teastas",

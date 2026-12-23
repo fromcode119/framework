@@ -6,6 +6,151 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.885] - 2026-12-24
+
+### Fixed
+
+- The console speaks the operator's language in the places that stayed English: the permission list, role names, sign-in provider instructions, backup names. Dates follow the console's language, not the browser's.
+- The search on top finds a record by its number and every settings screen by its name.
+- A list never offers New, Import, Edit or Delete for an operation the collection's API has turned off, and the record page says so instead of showing a form that cannot be saved.
+- A person's birth date is one field, whatever added it.
+- Explanations in settings are read whole; a moment recorded by the platform is shown as a date.
+
+## [0.2.884] - 2026-12-23
+
+### Fixed
+
+- **people**: a person and the account with the same email are linked when either is created, and "Create login account" links an account that already exists
+- **media**: Activity no longer says that everyone opened what they were sent when nothing was sent
+- **settings**: in Bulgarian the fallback site address is named as such, not as a second "site address"
+
+## [0.2.883] - 2026-12-23
+
+### Added
+
+- **collections**: a required field with a show condition is demanded only while its form shows it
+
+### Fixed
+
+- **console**: a save the database refuses names the field and the reason, in the console's language, instead of the database's own words
+- **console**: inviting a teammate from the dashboard opens the new account form; the People page has the same button
+- **console**: an integration's provider choice starts at the one in use, and an unset type no longer reads as in use
+- **console**: an old failed update is not shown on an installation that has already passed that version
+- **roles**: the platform's roles count every account that holds them, the first administrator included
+- **console**: an empty required date is outlined like every other field, and the save bar of a record opened over a page stands inside it
+- **console**: the search in Emails has its own line on a phone, two buttons no longer cover a card's title there, and the bar over selected records shows every action
+
+## [0.2.882] - 2026-12-23
+
+### Fixed
+
+- **console**: a single value kept in a data field (a currency code) reads as a plain row of the record
+- **console**: the plugins page opens at once; it no longer runs the platform's start-up scan each time
+
+## [0.2.881] - 2026-12-23
+
+### Fixed
+
+- **seeds**: an extension's starter records can be written in the language of the site they are made for
+- **console**: the unhandled events are a list like the other plugin screens, say when they could not be loaded, and their tab and the store's are marked rightly
+
+## [0.2.880] - 2026-12-23
+
+### Fixed
+
+- **auth**: nobody is signed out when the database does not answer for a moment; the request is asked to come back
+- **console**: the whole tile opens it, not only its picture
+- **console**: a record is no longer listed among its own linked records, and addresses name the country
+- **console**: period buttons stay on one line, long titles wrap, and tables fit narrower screens
+- **notices**: the platform's own notices are written in the console's language
+
+## [0.2.879] - 2026-12-23
+
+### Fixed
+
+- **console**: a form opened over a record starts filled with what that record handed it
+- **console**: dates and times of people and backups use the console's own picker, whose week starts on the day of the language
+- **console**: a card's buttons no longer crowd its title, and required fields carry their mark
+- **console**: where a person came from reads as the menu names it, and linked records show dates like the rest of the page
+
+## [0.2.878] - 2026-12-23
+
+### Added
+
+- **console**: the site you work in stands at the top of the menu; its list has search and the sites opened last
+- **console**: the platform's pages open under their own row, over the site, and the site's menu stays in place
+- **console**: signing in opens a site, by the address or the last one used, never the platform
+
+### Fixed
+
+- **console**: a console bound to one site no longer offers an update it cannot open
+- **console**: the big search opens from a collapsed menu, and Escape closes an open list
+- **console**: plugin settings, site exports and backups are saved with the scope of the page they are asked from
+
+## [0.2.877] - 2026-12-23
+
+### Fixed
+
+- **console**: a field that points at another extension's record offers only existing ones, and never creates an empty one
+- **console**: a text field that points at a record stores the short name it asks for, so what reads it finds the record
+
+## [0.2.876] - 2026-12-23
+
+### Fixed
+
+- **auth**: two-step sign in and account emails of a sold workspace carry the name of the site that sold it
+
+## [0.2.875] - 2026-12-23
+
+### Fixed
+
+- **console**: settings and explanations a plugin already translated are shown in the console's language
+- **console**: a refused save says which field and why in the save bar, and asks before discarding
+- **console**: a link can open one drawn section of a record for editing
+- **console**: the save bar fits a phone, and times are shown in 24-hour form
+
+## [0.2.874] - 2026-12-23
+
+### Added
+
+- **console**: personal data is named in the console's language
+
+## [0.2.873] - 2026-12-23
+
+### Fixed
+
+- **updater**: a rolling update never closes the public ports ([#2183](https://github.com/fromcode119/framework/pull/2183))
+
+## [0.2.872] - 2026-12-23
+
+### Fixed
+
+- **core**: a plugin updated while its process is being replaced keeps its collections ([#2180](https://github.com/fromcode119/framework/pull/2180))
+
+## [0.2.871] - 2026-12-23
+
+### Fixed
+
+- **console**: a refused new record keeps what was typed, extension screens open on the first visit, and texts load again after a failure (0.2.871) ([#2179](https://github.com/fromcode119/framework/pull/2179))
+
+## [0.2.870] - 2026-12-23
+
+### Fixed
+
+- **api**: a request whose client left early no longer keeps its database connection ([#2177](https://github.com/fromcode119/framework/pull/2177))
+
+## [0.2.869] - 2026-12-23
+
+### Fixed
+
+- **admin**: a list names the archive columns in the console's language (0.2.869) ([#2176](https://github.com/fromcode119/framework/pull/2176))
+
+## [0.2.868] - 2026-12-22
+
+### Added
+
+- **records**: one way to open, edit and follow a record (0.2.868) ([#2175](https://github.com/fromcode119/framework/pull/2175))
+
 ## [0.2.867] - 2026-12-22
 
 ### Fixed

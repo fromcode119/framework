@@ -668,17 +668,15 @@
     },
     "shell": {
       "navigation": "Navigation",
-      "theConsoleSSideMenu": "The console’s side menu, built from the same pieces the real one renders: its head, its rows, the way back out of Settings, and the account at its foot.",
+      "theConsoleSSideMenu": "The console’s side menu, built from the same pieces the real one renders: the site at its head, its rows, Settings and Platform opening under their own row, and the account at its foot.",
       "headRowsAndTheAccount": "Head, rows and the account",
       "theHeadHoldsTheSite": "The head holds the site, the control that folds the menu and the notifications. The open page’s row is raised.",
       "aSectionWithPagesUnder": "A section with pages under it",
       "aSectionSPagesHang": "A section’s pages hang under its row while it is open: the rows it declares, one level, and nothing else. Its other pages are reached from the pages they belong to and from the big search (⌘K) — the menu never goes three deep and never changes with the page that is open.",
       "insideSettings": "Inside Settings",
-      "settingsIsAPlaceOf": "Settings is a place of its own: the way back first, then its pages.",
       "oneRow": "One row.",
       "theOpenPageSRow": "The open page’s row.",
       "thePagesUnderASection": "The pages under a section.",
-      "theWayOutOfA": "The way out of a place with its own menu.",
       "twoSearchesTheOneIn": "Two searches. The one in the menu narrows the menu’s rows as it is typed. ⌘K opens the big one over the page, which finds a page from anywhere.",
       "inTheMenu": "In the menu",
       "theBigSearch": "The big search",
@@ -704,7 +702,12 @@
       "plugins": "Plugins",
       "general": "General",
       "openTheBigSearch": "Open the big search",
-      "search": "Search"
+      "search": "Search",
+      "settingsOpensUnderItsRow": "Settings and Platform open their pages under their own row; the sections above them stay where they are.",
+      "theSites": "The sites",
+      "theSitesListed": "What the site’s name opens. With more than seven sites it starts with a search and the ones opened last.",
+      "aRowThatOpensAList": "A row whose pages are one plain list under it, with a chevron saying it opens.",
+      "somethingWaitsBehindTheRow": "Something behind the row waits: a dot while it is shut, and these words for a screen reader."
     },
     "small": {
       "data": "Data",

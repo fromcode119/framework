@@ -16,6 +16,7 @@ import { EditRoleSummarySidebar } from '@/app/users/roles/[slug]/edit/components
 import { IEditRoleFormData } from '@/app/users/roles/[slug]/edit/interfaces/edit-role-form-data.interface';
 import { state } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
+import { PermissionWords } from '@/app/users/permission-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { Alert } from '@/components/ui/view/alert.client';
@@ -66,7 +67,7 @@ export class EditRolePage extends RouteParamsPage<{ slug: string }> {
       ]);
 
       if (!this.mounted) return;
-      this.catalog = Array.isArray(catalog) ? catalog : [];
+      this.catalog = PermissionWords.catalog(catalog);
       if (roleData) {
         this.editable = roleData.editable !== false;
         this.formData = {

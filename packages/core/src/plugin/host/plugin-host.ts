@@ -142,7 +142,7 @@ export class PluginHost extends PluginHostSharedProcesses {
         // never did, so an isolated plugin's onInit ran untenanted even when the caller had entered a
         // site's scope — which is exactly what the per-site replay does. Every write the guest made
         // was refused, and the plugin was told nothing.
-        return this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: key, args: extra }, RequestContextUtils.storage.getStore());
+        return this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: key, args: extra, siteDataPass: PluginSiteDataContext.isSiteDataPass(ctx) }, RequestContextUtils.storage.getStore());
       };
     }
     stubs.publicAPI = PluginHostPublicApi.lazy(this);
@@ -154,6 +154,8 @@ export class PluginHost extends PluginHostSharedProcesses {
 
   /** A non-lifecycle invocation never outlives this many deadlines in total, however busy it stays. */
   static readonly INVOCATION_CEILING_FACTOR = 10;
+  /** Nor does start-up work: the next replacement of the process waits for it, so it must end. Generous — filling a large catalogue is legitimate. */
+  static readonly LIFECYCLE_CEILING_MS = 30 * 60_000;
   private static readonly LIFECYCLE_KEYS = ['onInstall', 'onInit', 'onUpdate', 'onEnable', 'onDisable', 'onUninstall'] as const;
 
   get isRunning(): boolean {
@@ -183,11 +185,12 @@ export class PluginHost extends PluginHostSharedProcesses {
   }
 
   /** Runs work in the CURRENT process, or in `channel`'s — a replacement's, while it initialises. */
-  protected async invoke(work: Partial<IPluginInvocation> & { kind: IPluginInvocation['kind'] }, store: IRequestStore | undefined, channel: PluginChannel | null = this.channel): Promise<unknown> {
+  protected async invoke(work: Partial<IPluginInvocation> & { kind: IPluginInvocation['kind']; siteDataPass?: boolean }, store: IRequestStore | undefined, channel: PluginChannel | null = this.channel): Promise<unknown> {
     if (!channel || channel.isClosed) throw new Error(`plugin "${this.slug}" is not running`);
-    // The per-site replay of `onInit` runs with the host's context swapped for a per-site view; only ITS
-    // registrations are ignored, so its token says so (PluginInvocationTokens.isSiteDataPass).
-    const token = this.tokens.mint(work.kind, store, work.name === 'onInit' && PluginSiteDataContext.isSiteDataPass(this.context));
+    // Only the per-site replay's OWN `onInit` has its registrations ignored (PluginInvocationTokens.isSiteDataPass),
+    // so its caller says so. Judged by the context bound right now, the `onInit` of a process replacing this
+    // one while a replay ran was taken for a replay too, and everything it registered was dropped.
+    const token = this.tokens.mint(work.kind, store, work.name === 'onInit' && work.siteDataPass === true);
     try {
       const invocation: IPluginInvocation = {
         kind: work.kind,
@@ -214,7 +217,7 @@ export class PluginHost extends PluginHostSharedProcesses {
       // after that was refused as `unknown_invocation` — the work was cut off halfway with no error to the
       // operator. Lifecycle work (`onInit` after an update) keeps the longer boot window.
       const lifecycle = work.kind === String(PluginInvocationKind.LIFECYCLE.value);
-      const result = await channel.request(String(PluginChannelMessage.INVOKE.value), invocation, lifecycle ? PluginHostState.BOOT_TIMEOUT_MS : this.limits.timeoutMs, { idle: true, quietFor: () => this.tokens.quietForMs(token), maxMs: lifecycle ? 0 : this.limits.timeoutMs * PluginHost.INVOCATION_CEILING_FACTOR });
+      const result = await channel.request(String(PluginChannelMessage.INVOKE.value), invocation, lifecycle ? PluginHostState.BOOT_TIMEOUT_MS : this.limits.timeoutMs, { idle: true, quietFor: () => this.tokens.quietForMs(token), maxMs: lifecycle ? PluginHost.LIFECYCLE_CEILING_MS : this.limits.timeoutMs * PluginHost.INVOCATION_CEILING_FACTOR });
       return this.callbacks.revive(result);
     } finally {
       this.tokens.revoke(token);

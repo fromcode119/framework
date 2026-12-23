@@ -190,6 +190,11 @@
       "relatedEmpty": "Belum ada plugin lain yang memiliki rekaman yang tertaut ke rekaman ini.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Orang",
+      "panel": {
+        "openFull": "Buka halaman penuh",
+        "leaveUnsaved": "Yang Anda ketik dan belum disimpan akan hilang."
+      },
+      "progress": "Kemajuan",
       "backLinks": {
         "title": "Bagian dari ini",
         "empty": "Belum ada apa-apa di sini.",
@@ -220,6 +225,8 @@
       "failed": "Operasi gagal",
       "validationError": "Kesalahan validasi",
       "fieldRequired": "{{label}} wajib diisi.",
+      "fieldNotUnique": "{{label}} sudah dipakai catatan lain.",
+      "recordNotSaved": "Catatan tidak tersimpan. Perubahan Anda masih ada di layar.",
       "hardRestoreConfirm": "Yakin ingin memulihkan rekaman aktif secara PERMANEN ke versi {{version}}? Basis data akan langsung diperbarui.",
       "hardRestored": "Rekaman dipulihkan secara permanen ke versi {{version}}",
       "restoreFailed": "Gagal memulihkan rekaman",
@@ -597,7 +604,7 @@
       "explicitMode": "Secara eksplisit memakai tata letak ini dari tema aktif."
     },
     "scopeGate": {
-      "text": "{{what}} merupakan bagian dari platform, bukan situs ini. Beralihlah ke cakupan Platform untuk membukanya.",
+      "text": "{{what}} merupakan bagian dari platform, bukan situs ini.",
       "open": "Buka Cakupan Platform"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Konsol default dengan semua pengaturan",
       "site": "Situs",
       "platform": "Platform",
-      "choose": "Pilih situs",
-      "platformHint": "Tanpa situs — plugin, tema, sumber, situs, pengaturan platform",
       "viaRole": "melalui peran platform",
       "switch": "Ganti situs",
-      "lockedShort": "Konsol ini untuk satu situs."
+      "lockedShort": "Konsol ini untuk satu situs.",
+      "recent": "Baru dibuka",
+      "all": "Semua · {{count}}",
+      "search": "Cari situs",
+      "noMatches": "Tidak ada situs seperti itu",
+      "everySite": "Berlaku untuk semua situs"
     },
     "account": {
-      "singleSite": "Situs yang dilayani deployment ini",
       "sites": "Situs",
       "addSite": "Tambah situs",
       "notHere": "Konsol ini tidak memiliki halaman akun.",
       "profile": "Lihat profil",
       "certificates": "Sertifikat",
-      "systemSettings": "Pengaturan sistem",
       "signOut": "Keluar",
       "account": "Akun",
       "yours": "Akun Anda",
@@ -722,7 +730,8 @@
       "expand": "Bentangkan bilah sisi",
       "search": "Cari",
       "searchShortcut": "⌘K",
-      "noMatches": "Tidak ada di menu yang cocok dengan “{{query}}”"
+      "noMatches": "Tidak ada di menu yang cocok dengan “{{query}}”",
+      "updateWaits": "Ada pembaruan yang menunggu"
     },
     "workspace": {
       "unavailable": "Workspace tidak tersedia",
@@ -734,10 +743,8 @@
       "askAdmin": "Administrator workspace tersebut dapat menambahkan Anda."
     },
     "chooser": {
-      "unavailable": "Tidak tersedia",
       "noAccess": "Tidak ada akses situs",
       "emptyText": "Akun Anda belum menjadi anggota situs mana pun, jadi tidak ada yang dapat dikelola di sini. Admin platform dapat menambahkan Anda ke salah satu situs.",
-      "text": "Hak akses Anda ditentukan per situs, jadi pilih situs tempat Anda ingin bekerja. Anda dapat beralih kapan saja dari header.",
       "signedInAs": "Anda masuk sebagai <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Belum ada ekstensi workspace AI yang terdaftar. Tambahkan ekstensi admin yang memasang <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "oleh {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "oleh {{company}}"
     },
     "openMenu": "Buka menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimkan",
       "strategyRetain": "Simpan",
       "declaredBy": "Bawaan yang ditetapkan oleh {{plugin}}",
+      "declaredByPlatform": "Bawaan yang ditetapkan oleh platform",
       "inheritsValue": "mewarisi: {{value}}",
       "legalBasis": "Dasar hukum",
-      "theSiteColumnIsSet": "Kolom \"Situs ini\" diatur di dalam situs. Pilih situs di pengalih untuk mengubahnya."
+      "theSiteColumnIsSet": "Kolom \"Situs ini\" diatur di dalam situs. Pilih situs di pengalih untuk mengubahnya.",
+      "datasets": {
+        "account": "Akun platform",
+        "person": "Catatan orang, alamat, hubungan, dan bidang orang",
+        "sessions": "Sesi masuk",
+        "signInRecords": "Catatan masuk: token, penghitung percobaan, faktor kedua",
+        "roles": "Keanggotaan situs dan peran",
+        "recordVersions": "Riwayat pengeditan catatan milik orang tersebut",
+        "auditLog": "Jejak audit",
+        "systemLog": "Log sistem",
+        "emailLog": "Email yang dikirim ke orang tersebut"
+      },
+      "fields": {
+        "email": "email",
+        "username": "nama pengguna",
+        "firstName": "nama depan",
+        "lastName": "nama belakang",
+        "phone": "telepon",
+        "address": "alamat",
+        "personFields": "bidang orang",
+        "ipAddress": "alamat IP",
+        "userAgent": "peramban dan perangkat",
+        "passwordHistory": "riwayat kata sandi",
+        "secondFactor": "faktor kedua",
+        "roles": "peran",
+        "versionData": "data versi",
+        "metadataUserId": "ID pengguna",
+        "metadataEmail": "email",
+        "metadataIp": "alamat IP",
+        "contextUserId": "ID pengguna",
+        "contextEmail": "email",
+        "contextIp": "alamat IP",
+        "message": "pesan",
+        "toAddress": "alamat penerima",
+        "subject": "subjek",
+        "html": "konten HTML",
+        "text": "teks"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Pengguna",
+      "editor": "Editor",
+      "inspector": "Pemeriksa (hanya baca)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Berlaku selama (hari)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Email tidak dapat dikonfirmasi",
     "platformAdministrator": "Administrator platform",
     "platformAdministratorExplained": "Mengelola semua situs dan platform. Tidak dapat mengubah atau menghapus akun pemilik.",
-    "administratorNotChanged": "Peran administrator tidak diubah."
+    "administratorNotChanged": "Peran administrator tidak diubah.",
+    "rolePurposes": {
+      "admin": "Akses penuh ke sistem",
+      "editor": "Hanya pengelolaan konten",
+      "user": "Akses standar",
+      "inspector": "Melihat semua yang dilihat administrator dan tidak dapat mengubah apa pun. Berikan ke akun untuk pemeriksaan, lalu cabut setelahnya."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Pengaturan situs ({{what}}) diatur di dalam setiap situs — pilih salah satu dari menu situs.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, berdasarkan bahasa frontend “{{language}}”",
     "noneNoCountryIsSet": "tidak ada — belum ada negara yang diatur dan bahasa frontend tidak menyebutkan negara",
     "theDefaultDeclaredBy": "bawaan yang ditetapkan oleh {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "bawaan yang ditetapkan oleh platform — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (bawaan)",
     "theBuiltInFromcodeAdmin": "Tampilan admin bawaan Fromcode.",
     "noCertificate": "Tidak ada sertifikat",

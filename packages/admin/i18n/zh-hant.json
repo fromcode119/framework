@@ -190,6 +190,11 @@
       "relatedEmpty": "目前尚無其他外掛有連結至此紀錄的資料。",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "人員",
+      "panel": {
+        "openFull": "開啟完整頁面",
+        "leaveUnsaved": "此處已輸入但未儲存的內容將會遺失。"
+      },
+      "progress": "進度",
       "backLinks": {
         "title": "屬於此紀錄",
         "empty": "這裡還沒有內容。",
@@ -220,6 +225,8 @@
       "failed": "操作失敗",
       "validationError": "驗證錯誤",
       "fieldRequired": "{{label}}為必填。",
+      "fieldNotUnique": "{{label}}已被另一筆記錄使用。",
+      "recordNotSaved": "記錄未儲存。您的變更仍在畫面上。",
       "hardRestoreConfirm": "確定要將正式紀錄「永久」還原至版本 {{version}} 嗎？資料庫將立即更新。",
       "hardRestored": "紀錄已永久還原至版本 {{version}}",
       "restoreFailed": "無法還原紀錄",
@@ -597,7 +604,7 @@
       "explicitMode": "明確使用目前啟用佈景主題中的此版面配置。"
     },
     "scopeGate": {
-      "text": "{{what}}屬於平台,不屬於此網站。請切換至平台範圍以開啟。",
+      "text": "{{what}}屬於平台,不屬於此網站。",
       "open": "開啟平台範圍"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "包含所有設定的預設主控台",
       "site": "網站",
       "platform": "平台",
-      "choose": "選擇網站",
-      "platformHint": "不指定網站：外掛、佈景主題、來源、網站、平台設定",
       "viaRole": "透過平台角色",
       "switch": "切換網站",
-      "lockedShort": "此主控台僅適用於一個網站。"
+      "lockedShort": "此主控台僅適用於一個網站。",
+      "recent": "最近開啟",
+      "all": "全部 · {{count}}",
+      "search": "搜尋網站",
+      "noMatches": "沒有符合的網站",
+      "everySite": "適用於所有網站"
     },
     "account": {
-      "singleSite": "此部署所服務的網站",
       "sites": "網站",
       "addSite": "新增網站",
       "notHere": "此主控台沒有帳戶頁面。",
       "profile": "檢視個人檔案",
       "certificates": "憑證",
-      "systemSettings": "系統設定",
       "signOut": "登出",
       "account": "帳號",
       "yours": "您的帳號",
@@ -722,7 +730,8 @@
       "expand": "展開側邊欄",
       "search": "搜尋",
       "searchShortcut": "⌘K",
-      "noMatches": "選單中沒有符合「{{query}}」的項目"
+      "noMatches": "選單中沒有符合「{{query}}」的項目",
+      "updateWaits": "有待安裝的更新"
     },
     "workspace": {
       "unavailable": "無法使用工作區",
@@ -734,10 +743,8 @@
       "askAdmin": "該工作區的管理員可以將您加入。"
     },
     "chooser": {
-      "unavailable": "無法使用",
       "noAccess": "沒有網站存取權",
       "emptyText": "您的帳號尚未加入任何網站，因此這裡沒有可供管理的內容。平台管理員可以將您加入網站。",
-      "text": "您的權限依網站而定，請選擇要使用的網站。您隨時可以從頁首切換。",
       "signedInAs": "您目前以 <strong>{{email}}</strong> 登入。"
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "尚未註冊 AI 工作區擴充功能。請新增掛載 <code>admin.minimal.root</code> 的管理擴充功能。"
     },
     "brand": {
-      "by": "由 {{company}} 提供",
-      "markAlt": "{{name}} 標誌"
+      "by": "由 {{company}} 提供"
     },
     "openMenu": "開啟選單",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "匿名化",
       "strategyRetain": "保留",
       "declaredBy": "由 {{plugin}} 宣告的預設值",
+      "declaredByPlatform": "由平台宣告的預設值",
       "inheritsValue": "繼承：{{value}}",
       "legalBasis": "法律依據",
-      "theSiteColumnIsSet": "「此網站」欄位需在網站內設定。若要變更，請在切換器中選擇網站。"
+      "theSiteColumnIsSet": "「此網站」欄位需在網站內設定。若要變更，請在切換器中選擇網站。",
+      "datasets": {
+        "account": "平台帳號",
+        "person": "人員記錄、地址、關係與人員欄位",
+        "sessions": "登入工作階段",
+        "signInRecords": "登入記錄：權杖、嘗試次數、第二因素",
+        "roles": "網站成員資格與角色",
+        "recordVersions": "當事人自身記錄的編輯歷程",
+        "auditLog": "稽核記錄",
+        "systemLog": "系統記錄",
+        "emailLog": "寄給當事人的電子郵件"
+      },
+      "fields": {
+        "email": "電子郵件",
+        "username": "使用者名稱",
+        "firstName": "名字",
+        "lastName": "姓氏",
+        "phone": "電話",
+        "address": "地址",
+        "personFields": "人員欄位",
+        "ipAddress": "IP 位址",
+        "userAgent": "瀏覽器與裝置",
+        "passwordHistory": "密碼歷程",
+        "secondFactor": "第二因素",
+        "roles": "角色",
+        "versionData": "版本資料",
+        "metadataUserId": "使用者 ID",
+        "metadataEmail": "電子郵件",
+        "metadataIp": "IP 位址",
+        "contextUserId": "使用者 ID",
+        "contextEmail": "電子郵件",
+        "contextIp": "IP 位址",
+        "message": "訊息",
+        "toAddress": "收件者地址",
+        "subject": "主旨",
+        "html": "HTML 內容",
+        "text": "文字"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "已停用"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "管理員",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "使用者",
+      "editor": "編輯",
+      "inspector": "檢查員（唯讀）"
     },
     "hasAccount": "Can sign in",
     "validForDays": "有效期（天）",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "無法確認電子郵件",
     "platformAdministrator": "平台管理員",
     "platformAdministratorExplained": "管理所有網站與平台。無法變更或刪除擁有者帳戶。",
-    "administratorNotChanged": "管理員角色未變更。"
+    "administratorNotChanged": "管理員角色未變更。",
+    "rolePurposes": {
+      "admin": "完整的系統存取權限",
+      "editor": "僅內容管理",
+      "user": "標準存取權限",
+      "inspector": "可檢視管理員能看到的一切，但無法變更任何內容。檢查期間授予帳號，之後收回。"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "網站設定（{{what}}）需在各網站內設定，請從網站選單中選擇一個網站。",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}，依前台語言「{{language}}」推導",
     "noneNoCountryIsSet": "無：未設定國家，前台語言也未指定國家",
     "theDefaultDeclaredBy": "{{plugin}} 宣告的預設值：{{strategy}}",
+    "theDefaultDeclaredByPlatform": "平台宣告的預設值：{{strategy}}",
     "atlantisDefault": "Fromcode Framework（預設）",
     "theBuiltInFromcodeAdmin": "內建的 Fromcode 管理介面外觀。",
     "noCertificate": "無憑證",

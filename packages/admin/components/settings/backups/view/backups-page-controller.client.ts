@@ -51,7 +51,7 @@ export class BackupsPageControllerHooks {
         addNotification({
           type: NotificationType.SUCCESS,
           title: AdminI18n.t('settings.components.backupCreated'),
-          message: `${response.backup.displayName} includes ${BackupSectionOptions.describeSections(response.selection.includedSections)}.`,
+          message: `${SystemBackupPageUtils.getName(response.backup)}: ${BackupSectionOptions.describeSections(response.selection.includedSections)}.`,
         });
         if (response.selection.warnings.length) {
           addNotification({
@@ -75,7 +75,7 @@ export class BackupsPageControllerHooks {
         addNotification({
           type: NotificationType.SUCCESS,
           title: AdminI18n.t('settings.components.backupImported'),
-          message: AdminI18n.t('settings.components.isNowAvailableInManaged', { displayName: response.backup.displayName }),
+          message: AdminI18n.t('settings.components.isNowAvailableInManaged', { displayName: SystemBackupPageUtils.getName(response.backup) }),
         });
       } catch (error) {
         addNotification({
@@ -106,7 +106,7 @@ export class BackupsPageControllerHooks {
         addNotification({
           type: NotificationType.SUCCESS,
           title: AdminI18n.t('settings.components.backupDeleted'),
-          message: AdminI18n.t('settings.components.wasRemovedFromManagedBackups', { displayName: deleteCandidate.displayName }),
+          message: AdminI18n.t('settings.components.wasRemovedFromManagedBackups', { displayName: SystemBackupPageUtils.getName(deleteCandidate) }),
         });
         closeDeleteDialog();
       } catch (error) {

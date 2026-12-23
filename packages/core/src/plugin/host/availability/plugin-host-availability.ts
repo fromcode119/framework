@@ -4,6 +4,7 @@ import { PluginHostGuestBridge } from '@core/plugin/host/plugin-host-guest-bridg
 import { PluginInvocationKind } from '@core/plugin/host/enums/plugin-invocation-kind.enum';
 import { PluginSiteDataReplay } from '@core/plugin/tenant/plugin-site-data-replay';
 import { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
+import { PluginHostSwapQueue } from '@core/plugin/host/generations/plugin-host-swap-queue';
 import { SpawnerClient } from '@core/process/spawner-client';
 
 /**
@@ -104,16 +105,18 @@ export abstract class PluginHostAvailability extends PluginHostGuestBridge {
     const current = SpawnerClient.current(this.pool);
     const launcher = this.guest?.launcher ?? null;
     if (!current || !launcher || launcher === current || this.stopping || this.restarting) return false;
-    this.restarting = true;
-    try {
-      await this.relaunch();
-      this.logger.info(`moved to the newer extension-host (process ${this.guest?.pid ?? '?'})`);
-      return true;
-    } catch (error) {
-      this.logger.warn(`stays in its extension-host for now: ${error instanceof Error ? error.message : String(error)}`);
-      return false;
-    } finally {
-      this.replaced();
-    }
+    return PluginHostSwapQueue.run(this, async () => {
+      this.restarting = true;
+      try {
+        await this.relaunch();
+        this.logger.info(`moved to the newer extension-host (process ${this.guest?.pid ?? '?'})`);
+        return true;
+      } catch (error) {
+        this.logger.warn(`stays in its extension-host for now: ${error instanceof Error ? error.message : String(error)}`);
+        return false;
+      } finally {
+        this.replaced();
+      }
+    });
   }
 }

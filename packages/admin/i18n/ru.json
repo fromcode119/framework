@@ -190,6 +190,11 @@
       "relatedEmpty": "Ни один другой плагин пока не содержит записей, связанных с этой.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Человек",
+      "panel": {
+        "openFull": "Открыть на всю страницу",
+        "leaveUnsaved": "Введённое и не сохранённое здесь будет потеряно."
+      },
+      "progress": "Ход выполнения",
       "backLinks": {
         "title": "Относится к этой записи",
         "empty": "Здесь пока ничего нет.",
@@ -220,6 +225,8 @@
       "failed": "Не удалось выполнить операцию",
       "validationError": "Ошибка проверки",
       "fieldRequired": "Поле «{{label}}» обязательно.",
+      "fieldNotUnique": "«{{label}}» уже используется в другой записи.",
+      "recordNotSaved": "Запись не сохранена. Ваши изменения остались на экране.",
       "hardRestoreConfirm": "Вы уверены, что хотите БЕЗВОЗВРАТНО восстановить действующую запись до версии {{version}}? База данных будет обновлена немедленно.",
       "hardRestored": "Запись безвозвратно восстановлена до версии {{version}}",
       "restoreFailed": "Не удалось восстановить запись",
@@ -597,7 +604,7 @@
       "explicitMode": "Явно используется этот макет активной темы."
     },
     "scopeGate": {
-      "text": "{{what}} относится к платформе, а не к этому сайту. Переключитесь на уровень платформы, чтобы открыть.",
+      "text": "{{what}} относится к платформе, а не к этому сайту.",
       "open": "Открыть уровень платформы"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Стандартная консоль со всеми настройками",
       "site": "Сайт",
       "platform": "Платформа",
-      "choose": "Выберите сайт",
-      "platformHint": "Без сайта — плагины, темы, источники, сайты, настройки платформы",
       "viaRole": "через роль платформы",
       "switch": "Сменить сайт",
-      "lockedShort": "Эта консоль для одного сайта."
+      "lockedShort": "Эта консоль для одного сайта.",
+      "recent": "Недавно открытые",
+      "all": "Все · {{count}}",
+      "search": "Найти сайт",
+      "noMatches": "Такого сайта нет",
+      "everySite": "Действует для всех сайтов"
     },
     "account": {
-      "singleSite": "Сайт, который обслуживает это развёртывание",
       "sites": "Сайты",
       "addSite": "Добавить сайт",
       "notHere": "В этой консоли нет страницы аккаунта.",
       "profile": "Открыть профиль",
       "certificates": "Сертификаты",
-      "systemSettings": "Системные настройки",
       "signOut": "Выйти",
       "account": "Учётная запись",
       "yours": "Ваша учётная запись",
@@ -722,7 +730,8 @@
       "expand": "Развернуть боковую панель",
       "search": "Поиск",
       "searchShortcut": "⌘K",
-      "noMatches": "В меню нет ничего по запросу «{{query}}»"
+      "noMatches": "В меню нет ничего по запросу «{{query}}»",
+      "updateWaits": "Доступно обновление"
     },
     "workspace": {
       "unavailable": "Рабочее пространство недоступно",
@@ -734,10 +743,8 @@
       "askAdmin": "Вас может добавить его администратор."
     },
     "chooser": {
-      "unavailable": "Недоступно",
       "noAccess": "Нет доступа к сайтам",
       "emptyText": "Ваша учётная запись пока не состоит ни в одном сайте, поэтому здесь нечем администрировать. Администратор платформы может добавить вас.",
-      "text": "Права определяются для каждого сайта отдельно, поэтому выберите сайт, с которым хотите работать. Переключиться можно в любой момент в заголовке.",
       "signedInAs": "Вы вошли как <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Расширение рабочего пространства ИИ не зарегистрировано. Добавьте расширение администратора, которое монтирует <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "от {{company}}",
-      "markAlt": "Логотип {{name}}"
+      "by": "от {{company}}"
     },
     "openMenu": "Открыть меню",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Обезличить",
       "strategyRetain": "Хранить",
       "declaredBy": "По умолчанию, заданное {{plugin}}",
+      "declaredByPlatform": "По умолчанию, заданное платформой",
       "inheritsValue": "наследует: {{value}}",
       "legalBasis": "Правовое основание",
-      "theSiteColumnIsSet": "Столбец «Этот сайт» задаётся внутри сайта. Чтобы изменить его, выберите сайт в переключателе."
+      "theSiteColumnIsSet": "Столбец «Этот сайт» задаётся внутри сайта. Чтобы изменить его, выберите сайт в переключателе.",
+      "datasets": {
+        "account": "Учётная запись на платформе",
+        "person": "Карточка человека, адреса, связи и поля людей",
+        "sessions": "Сеансы входа",
+        "signInRecords": "Данные входа: токены, счётчики попыток, вторые факторы",
+        "roles": "Участие в сайте и роли",
+        "recordVersions": "История изменений собственных записей человека",
+        "auditLog": "Журнал аудита",
+        "systemLog": "Системный журнал",
+        "emailLog": "Письма, отправленные человеку"
+      },
+      "fields": {
+        "email": "эл. почта",
+        "username": "имя пользователя",
+        "firstName": "имя",
+        "lastName": "фамилия",
+        "phone": "телефон",
+        "address": "адрес",
+        "personFields": "поля людей",
+        "ipAddress": "IP-адрес",
+        "userAgent": "браузер и устройство",
+        "passwordHistory": "история паролей",
+        "secondFactor": "второй фактор",
+        "roles": "роли",
+        "versionData": "данные версии",
+        "metadataUserId": "ID пользователя",
+        "metadataEmail": "эл. почта",
+        "metadataIp": "IP-адрес",
+        "contextUserId": "ID пользователя",
+        "contextEmail": "эл. почта",
+        "contextIp": "IP-адрес",
+        "message": "сообщение",
+        "toAddress": "адрес получателя",
+        "subject": "тема",
+        "html": "содержимое HTML",
+        "text": "текст"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Заблокированные"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Администратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Пользователь",
+      "editor": "Редактор",
+      "inspector": "Проверяющий (только чтение)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Действует (дней)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Не удалось подтвердить email",
     "platformAdministrator": "Администратор платформы",
     "platformAdministratorExplained": "Управляет всеми сайтами и платформой. Не может изменить или удалить учётную запись владельца.",
-    "administratorNotChanged": "Роль администратора не изменена."
+    "administratorNotChanged": "Роль администратора не изменена.",
+    "rolePurposes": {
+      "admin": "Полный доступ к системе",
+      "editor": "Только управление контентом",
+      "user": "Обычный доступ",
+      "inspector": "Видит всё, что видит администратор, и не может ничего изменить. Выдайте на время проверки, затем отзовите."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Настройки сайта ({{what}}) задаются внутри каждого сайта — выберите сайт в меню сайтов.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, определено по языку фронтенда «{{language}}»",
     "noneNoCountryIsSet": "нет — страна не задана, и язык фронтенда её не указывает",
     "theDefaultDeclaredBy": "значение по умолчанию от {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "значение по умолчанию от платформы — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (по умолчанию)",
     "theBuiltInFromcodeAdmin": "Встроенное оформление админ-панели Fromcode.",
     "noCertificate": "Нет сертификата",

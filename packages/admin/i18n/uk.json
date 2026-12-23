@@ -190,6 +190,11 @@
       "relatedEmpty": "Жоден інший плагін ще не має запису, пов’язаного з цим.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Людина",
+      "panel": {
+        "openFull": "Відкрити на всю сторінку",
+        "leaveUnsaved": "Введене й не збережене тут буде втрачено."
+      },
+      "progress": "Хід виконання",
       "backLinks": {
         "title": "Належить до цього",
         "empty": "Тут ще нічого немає.",
@@ -220,6 +225,8 @@
       "failed": "Не вдалося виконати операцію",
       "validationError": "Помилка перевірки",
       "fieldRequired": "Поле «{{label}}» обов’язкове.",
+      "fieldNotUnique": "«{{label}}» уже використовується в іншому записі.",
+      "recordNotSaved": "Запис не збережено. Ваші зміни залишилися на екрані.",
       "hardRestoreConfirm": "Ви впевнені, що хочете НАЗАВЖДИ відновити робочий запис до версії {{version}}? Базу даних буде оновлено негайно.",
       "hardRestored": "Запис назавжди відновлено до версії {{version}}",
       "restoreFailed": "Не вдалося відновити запис",
@@ -597,7 +604,7 @@
       "explicitMode": "Явно використовує цей макет активної теми."
     },
     "scopeGate": {
-      "text": "{{what}} належить платформі й не є частиною цього сайту. Перейдіть в область платформи, щоб відкрити.",
+      "text": "{{what}} належить платформі й не є частиною цього сайту.",
       "open": "Відкрити область платформи"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Стандартна консоль з усіма налаштуваннями",
       "site": "Сайт",
       "platform": "Платформа",
-      "choose": "Виберіть сайт",
-      "platformHint": "Без сайту — плагіни, теми, джерела, сайти, налаштування платформи",
       "viaRole": "через роль платформи",
       "switch": "Змінити сайт",
-      "lockedShort": "Ця консоль для одного сайту."
+      "lockedShort": "Ця консоль для одного сайту.",
+      "recent": "Нещодавно відкриті",
+      "all": "Усі · {{count}}",
+      "search": "Знайти сайт",
+      "noMatches": "Такого сайту немає",
+      "everySite": "Діє для всіх сайтів"
     },
     "account": {
-      "singleSite": "Сайт, який обслуговує це розгортання",
       "sites": "Сайти",
       "addSite": "Додати сайт",
       "notHere": "Ця консоль не має сторінки облікового запису.",
       "profile": "Переглянути профіль",
       "certificates": "Сертифікати",
-      "systemSettings": "Системні налаштування",
       "signOut": "Вийти",
       "account": "Обліковий запис",
       "yours": "Ваш обліковий запис",
@@ -722,7 +730,8 @@
       "expand": "Розгорнути бічну панель",
       "search": "Пошук",
       "searchShortcut": "⌘K",
-      "noMatches": "У меню немає нічого за запитом «{{query}}»"
+      "noMatches": "У меню немає нічого за запитом «{{query}}»",
+      "updateWaits": "Очікує оновлення"
     },
     "workspace": {
       "unavailable": "Робочий простір недоступний",
@@ -734,10 +743,8 @@
       "askAdmin": "Вас може додати його адміністратор."
     },
     "chooser": {
-      "unavailable": "Недоступно",
       "noAccess": "Немає доступу до сайтів",
       "emptyText": "Ваш обліковий запис поки не є учасником жодного сайту, тому тут нічим адмініструвати. Адміністратор платформи може додати вас до сайту.",
-      "text": "Ваші можливості визначаються для кожного сайту окремо, тож виберіть той, з яким хочете працювати. Змінити його можна будь-коли в заголовку.",
       "signedInAs": "Ви ввійшли як <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Не зареєстровано жодного розширення робочого простору ШІ. Додайте розширення адмін-панелі, яке монтує <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "від {{company}}",
-      "markAlt": "Знак {{name}}"
+      "by": "від {{company}}"
     },
     "openMenu": "Відкрити меню",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Знеособити",
       "strategyRetain": "Зберігати",
       "declaredBy": "Типове значення, задане {{plugin}}",
+      "declaredByPlatform": "Типове значення, задане платформою",
       "inheritsValue": "успадковує: {{value}}",
       "legalBasis": "Правова підстава",
-      "theSiteColumnIsSet": "Стовпець «Цей сайт» налаштовується всередині сайту. Щоб змінити його, виберіть сайт у перемикачі."
+      "theSiteColumnIsSet": "Стовпець «Цей сайт» налаштовується всередині сайту. Щоб змінити його, виберіть сайт у перемикачі.",
+      "datasets": {
+        "account": "Обліковий запис на платформі",
+        "person": "Картка людини, адреси, зв’язки та поля людей",
+        "sessions": "Сеанси входу",
+        "signInRecords": "Дані входу: токени, лічильники спроб, другі фактори",
+        "roles": "Участь у сайті та ролі",
+        "recordVersions": "Історія змін власних записів людини",
+        "auditLog": "Журнал аудиту",
+        "systemLog": "Системний журнал",
+        "emailLog": "Листи, надіслані людині"
+      },
+      "fields": {
+        "email": "ел. пошта",
+        "username": "ім’я користувача",
+        "firstName": "ім’я",
+        "lastName": "прізвище",
+        "phone": "телефон",
+        "address": "адреса",
+        "personFields": "поля людей",
+        "ipAddress": "IP-адреса",
+        "userAgent": "браузер і пристрій",
+        "passwordHistory": "історія паролів",
+        "secondFactor": "другий фактор",
+        "roles": "ролі",
+        "versionData": "дані версії",
+        "metadataUserId": "ID користувача",
+        "metadataEmail": "ел. пошта",
+        "metadataIp": "IP-адреса",
+        "contextUserId": "ID користувача",
+        "contextEmail": "ел. пошта",
+        "contextIp": "IP-адреса",
+        "message": "повідомлення",
+        "toAddress": "адреса отримувача",
+        "subject": "тема",
+        "html": "вміст HTML",
+        "text": "текст"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Призупинені"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Адміністратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Користувач",
+      "editor": "Редактор",
+      "inspector": "Перевіряльник (лише читання)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Дійсний (днів)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Не вдалося підтвердити email",
     "platformAdministrator": "Адміністратор платформи",
     "platformAdministratorExplained": "Керує всіма сайтами та платформою. Не може змінити чи видалити обліковий запис власника.",
-    "administratorNotChanged": "Роль адміністратора не змінено."
+    "administratorNotChanged": "Роль адміністратора не змінено.",
+    "rolePurposes": {
+      "admin": "Повний доступ до системи",
+      "editor": "Лише керування вмістом",
+      "user": "Звичайний доступ",
+      "inspector": "Бачить усе, що бачить адміністратор, і не може нічого змінити. Надайте на час перевірки, а потім заберіть."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Налаштування сайту ({{what}}) задаються всередині кожного сайту — виберіть сайт у меню сайтів.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, визначено за мовою фронтенду «{{language}}»",
     "noneNoCountryIsSet": "немає — країну не задано, і мова фронтенду її не вказує",
     "theDefaultDeclaredBy": "типове значення, задане {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "типове значення, задане платформою — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (типово)",
     "theBuiltInFromcodeAdmin": "Вбудоване оформлення адмінки Fromcode.",
     "noCertificate": "Немає сертифіката",

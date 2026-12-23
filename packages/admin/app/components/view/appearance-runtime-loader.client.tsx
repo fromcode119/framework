@@ -71,7 +71,10 @@ export class AppearanceRuntimeLoader extends Reactor {
       if (!isAuthRoute) void InitializationStatusCache.get().catch(() => undefined);
 
       const deploymentDefault = String(AppEnv.ADMIN_APPEARANCE || '').trim();
-      let desired = ActiveAdminAppearanceService.firstPaintHint();
+      // The platform's pages are the built-in console's, whatever the site behind them wears: a custom
+      // console draws its own menu, and has no place in it for them.
+      const onPlatform = !isAuthRoute && AdminPathUtils.isPlatformPage();
+      let desired = onPlatform ? 'default' : ActiveAdminAppearanceService.firstPaintHint();
       // Elevation is stamped from the first-paint hint straight away so the login screen (which never
       // fetches settings) still honours a flat deployment instead of flashing shadows.
       SurfaceElevationService.sync(null);
@@ -96,7 +99,7 @@ export class AppearanceRuntimeLoader extends Reactor {
           // `system:manage`, so a member holding a narrower role was refused it (a 403 on every load)
           // and got the default console.
           SessionAppearanceChoice.clear();
-          desired = String(available?.appearance ?? '').trim() || deploymentDefault;
+          desired = onPlatform ? 'default' : String(available?.appearance ?? '').trim() || deploymentDefault;
           SurfaceElevationService.sync({
             [SystemConstants.META_KEY.ADMIN_APPEARANCE]: desired,
             ...(String(available?.shadows ?? '') ? { [SystemConstants.META_KEY.ADMIN_SHADOWS]: available.shadows } : {}),
@@ -119,6 +122,10 @@ export class AppearanceRuntimeLoader extends Reactor {
           // site switcher and carried by the session, never by a setting.
           desired = AppearanceRuntimeLoader.workspaceSessionChoice(available, desired);
         }
+        if (onPlatform) {
+          desired = 'default';
+          SessionAppearanceChoice.set(desired);
+        }
       }
       try {
         BrandTokenStyleService.install((await frontend as Record<string, unknown> | null)?.cssVariables);
@@ -137,7 +144,8 @@ export class AppearanceRuntimeLoader extends Reactor {
         this.resolved = true;
         return;
       }
-      ActiveAdminAppearanceService.rememberHint(desired);
+      // The hint is the site's own look for its next first paint; a platform page has nothing to say about it.
+      if (!onPlatform) ActiveAdminAppearanceService.rememberHint(desired);
       // Load the appearance bundle (with retry). If a NON-default appearance can't load, fail CLOSED — a
       // contained "workspace unavailable" screen — rather than falling through to the full default admin,
       // which would silently defeat the appearance's surface containment.
@@ -161,13 +169,13 @@ export class AppearanceRuntimeLoader extends Reactor {
   /** The bound scope when it is a SITE (not a workspace, not the platform), else null. */
   private static boundSite(available: any): TenantOption | null {
     if (!available || available.multiTenant !== true) return null;
-    const current = TenantOption.fromList(available.tenants).find((tenant) => tenant.id === available.current);
+    const current = TenantOption.fromList(available.tenants).find((tenant) => tenant.id === available.site);
     return current && !current.isWorkspace ? current : null;
   }
 
   private static workspaceSessionChoice(available: any, fallback: string): string {
     if (!available || available.multiTenant !== true) { SessionAppearanceChoice.clear(); return fallback; }
-    const current = TenantOption.fromList(available.tenants).find((tenant) => tenant.id === available.current);
+    const current = TenantOption.fromList(available.tenants).find((tenant) => tenant.id === available.site);
     if (!current) { SessionAppearanceChoice.clear(); return fallback; }
     const chosen = String(available.mode || '') === 'appearance' ? (current.appearance || 'default') : 'default';
     SessionAppearanceChoice.set(chosen);

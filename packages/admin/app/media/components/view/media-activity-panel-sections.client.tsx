@@ -107,7 +107,7 @@ export abstract class MediaActivityPanelSections extends MediaActivityPanelActio
 
     return (
       <ListShell title={AdminI18n.t('media.notOpenedYet')} count={rows.length} subtitle={AdminI18n.t('media.liveLinksNobodyHasOpened')}>
-        {!rows.length ? <EmptyState inline title={AdminI18n.t('media.everyoneHasOpenedWhatYou')} /> : (
+        {!rows.length ? <EmptyState inline title={AdminI18n.t(Number(this.data?.totals?.sharesSent || 0) ? 'media.everyoneHasOpenedWhatYou' : 'ui.table.empty')} /> : (
           <div>
             {rows.map((row: any, index: number) => (
               <ListRow

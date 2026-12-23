@@ -190,6 +190,11 @@
       "relatedEmpty": "अभी तक किसी अन्य प्लगइन में इससे जुड़ा कोई रिकॉर्ड नहीं है।",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "व्यक्ति",
+      "panel": {
+        "openFull": "पूरे पृष्ठ पर खोलें",
+        "leaveUnsaved": "यहाँ लिखा और सहेजा न गया सब खो जाएगा।"
+      },
+      "progress": "प्रगति",
       "backLinks": {
         "title": "इससे जुड़ा",
         "empty": "यहाँ अभी कुछ नहीं है।",
@@ -220,6 +225,8 @@
       "failed": "कार्रवाई विफल रही",
       "validationError": "सत्यापन त्रुटि",
       "fieldRequired": "{{label}} आवश्यक है।",
+      "fieldNotUnique": "{{label}} पहले से किसी दूसरे रिकॉर्ड में उपयोग हो रहा है।",
+      "recordNotSaved": "रिकॉर्ड सहेजा नहीं गया। आपके बदलाव अभी भी स्क्रीन पर हैं।",
       "hardRestoreConfirm": "क्या आप वाकई लाइव रिकॉर्ड को संस्करण {{version}} पर स्थायी रूप से पुनर्स्थापित करना चाहते हैं? इससे डेटाबेस तुरंत अपडेट हो जाएगा।",
       "hardRestored": "रिकॉर्ड को संस्करण {{version}} पर स्थायी रूप से पुनर्स्थापित किया गया",
       "restoreFailed": "रिकॉर्ड पुनर्स्थापित नहीं हो सका",
@@ -597,7 +604,7 @@
       "explicitMode": "सक्रिय थीम के इस लेआउट का स्पष्ट रूप से उपयोग करता है।"
     },
     "scopeGate": {
-      "text": "{{what}} प्लेटफ़ॉर्म का हिस्सा है, इस साइट का नहीं। इसे खोलने के लिए प्लेटफ़ॉर्म स्कोप पर जाएँ।",
+      "text": "{{what}} प्लेटफ़ॉर्म का हिस्सा है, इस साइट का नहीं।",
       "open": "प्लेटफ़ॉर्म स्कोप खोलें"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "सभी सेटिंग्स वाला डिफ़ॉल्ट कंसोल",
       "site": "साइट",
       "platform": "प्लेटफ़ॉर्म",
-      "choose": "साइट चुनें",
-      "platformHint": "कोई साइट नहीं — प्लगइन, थीम, स्रोत, साइटें, प्लेटफ़ॉर्म सेटिंग्स",
       "viaRole": "प्लेटफ़ॉर्म भूमिका के माध्यम से",
       "switch": "साइट बदलें",
-      "lockedShort": "यह कंसोल एक साइट के लिए है।"
+      "lockedShort": "यह कंसोल एक साइट के लिए है।",
+      "recent": "हाल ही में खोली गईं",
+      "all": "सभी · {{count}}",
+      "search": "साइट खोजें",
+      "noMatches": "ऐसी कोई साइट नहीं",
+      "everySite": "सभी साइटों पर लागू"
     },
     "account": {
-      "singleSite": "वह साइट जिसे यह डिप्लॉयमेंट चलाता है",
       "sites": "साइटें",
       "addSite": "साइट जोड़ें",
       "notHere": "इस कंसोल में खाता पेज नहीं है।",
       "profile": "प्रोफ़ाइल देखें",
       "certificates": "प्रमाणपत्र",
-      "systemSettings": "सिस्टम सेटिंग्स",
       "signOut": "साइन आउट करें",
       "account": "खाता",
       "yours": "आपका खाता",
@@ -722,7 +730,8 @@
       "expand": "साइडबार फैलाएँ",
       "search": "खोजें",
       "searchShortcut": "⌘K",
-      "noMatches": "मेनू में “{{query}}” से कुछ मेल नहीं खाता"
+      "noMatches": "मेनू में “{{query}}” से कुछ मेल नहीं खाता",
+      "updateWaits": "एक अपडेट बाकी है"
     },
     "workspace": {
       "unavailable": "वर्कस्पेस उपलब्ध नहीं है",
@@ -734,10 +743,8 @@
       "askAdmin": "इसका प्रबंधन करने वाला कोई व्यक्ति आपको जोड़ सकता है।"
     },
     "chooser": {
-      "unavailable": "उपलब्ध नहीं",
       "noAccess": "किसी साइट तक पहुँच नहीं",
       "emptyText": "आपका खाता अभी किसी साइट का सदस्य नहीं है, इसलिए यहाँ प्रबंधन के लिए कुछ नहीं है। कोई प्लेटफ़ॉर्म व्यवस्थापक आपको किसी साइट में जोड़ सकता है।",
-      "text": "आप क्या कर सकते हैं, यह हर साइट के लिए अलग तय होता है, इसलिए वह साइट चुनें जिसमें आप काम करना चाहते हैं। आप हेडर से कभी भी साइट बदल सकते हैं।",
       "signedInAs": "आप <strong>{{email}}</strong> के रूप में साइन इन हैं।"
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "कोई AI वर्कस्पेस एक्सटेंशन रजिस्टर नहीं है। <code>admin.minimal.root</code> को माउंट करने वाला एडमिन एक्सटेंशन जोड़ें।"
     },
     "brand": {
-      "by": "{{company}} द्वारा",
-      "markAlt": "{{name}} चिह्न"
+      "by": "{{company}} द्वारा"
     },
     "openMenu": "मेनू खोलें",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "गुमनाम करें",
       "strategyRetain": "रखें",
       "declaredBy": "{{plugin}} द्वारा घोषित डिफ़ॉल्ट",
+      "declaredByPlatform": "प्लेटफ़ॉर्म द्वारा घोषित डिफ़ॉल्ट",
       "inheritsValue": "विरासत में: {{value}}",
       "legalBasis": "कानूनी आधार",
-      "theSiteColumnIsSet": "\"यह साइट\" कॉलम किसी साइट के अंदर सेट होता है। इसे बदलने के लिए स्विचर में कोई साइट चुनें।"
+      "theSiteColumnIsSet": "\"यह साइट\" कॉलम किसी साइट के अंदर सेट होता है। इसे बदलने के लिए स्विचर में कोई साइट चुनें।",
+      "datasets": {
+        "account": "प्लेटफ़ॉर्म खाता",
+        "person": "व्यक्ति का रिकॉर्ड, पते, संबंध और व्यक्ति फ़ील्ड",
+        "sessions": "साइन-इन सत्र",
+        "signInRecords": "साइन-इन रिकॉर्ड: टोकन, प्रयास गणक, दूसरे कारक",
+        "roles": "साइट की सदस्यता और भूमिकाएँ",
+        "recordVersions": "व्यक्ति के अपने रिकॉर्ड का संपादन इतिहास",
+        "auditLog": "ऑडिट ट्रेल",
+        "systemLog": "सिस्टम लॉग",
+        "emailLog": "व्यक्ति को भेजे गए ईमेल"
+      },
+      "fields": {
+        "email": "ईमेल",
+        "username": "उपयोगकर्ता नाम",
+        "firstName": "पहला नाम",
+        "lastName": "उपनाम",
+        "phone": "फ़ोन",
+        "address": "पता",
+        "personFields": "व्यक्ति फ़ील्ड",
+        "ipAddress": "IP पता",
+        "userAgent": "ब्राउज़र और डिवाइस",
+        "passwordHistory": "पासवर्ड इतिहास",
+        "secondFactor": "दूसरा कारक",
+        "roles": "भूमिकाएँ",
+        "versionData": "संस्करण डेटा",
+        "metadataUserId": "उपयोगकर्ता आईडी",
+        "metadataEmail": "ईमेल",
+        "metadataIp": "IP पता",
+        "contextUserId": "उपयोगकर्ता आईडी",
+        "contextEmail": "ईमेल",
+        "contextIp": "IP पता",
+        "message": "संदेश",
+        "toAddress": "प्राप्तकर्ता का पता",
+        "subject": "विषय",
+        "html": "HTML सामग्री",
+        "text": "टेक्स्ट"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "निलंबित"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "व्यवस्थापक",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "उपयोगकर्ता",
+      "editor": "संपादक",
+      "inspector": "निरीक्षक (केवल पढ़ने के लिए)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "मान्य अवधि (दिन)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "ईमेल की पुष्टि नहीं हो सकी",
     "platformAdministrator": "प्लेटफ़ॉर्म व्यवस्थापक",
     "platformAdministratorExplained": "सभी साइटें और प्लेटफ़ॉर्म संभालता है। स्वामी का खाता न बदल सकता है न हटा सकता है।",
-    "administratorNotChanged": "व्यवस्थापक की भूमिका नहीं बदली गई।"
+    "administratorNotChanged": "व्यवस्थापक की भूमिका नहीं बदली गई।",
+    "rolePurposes": {
+      "admin": "सिस्टम की पूर्ण पहुँच",
+      "editor": "केवल सामग्री प्रबंधन",
+      "user": "सामान्य पहुँच",
+      "inspector": "वह सब देखता है जो व्यवस्थापक देखता है और कुछ भी बदल नहीं सकता। निरीक्षण के लिए खाते को दें और बाद में हटा लें।"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "साइट सेटिंग्स ({{what}}) हर साइट के अंदर सेट की जाती हैं — साइट मेनू से कोई साइट चुनें।",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, फ्रंटएंड भाषा “{{language}}” से लिया गया",
     "noneNoCountryIsSet": "कोई नहीं — कोई देश सेट नहीं है और फ्रंटएंड भाषा भी किसी देश का संकेत नहीं देती",
     "theDefaultDeclaredBy": "{{plugin}} द्वारा घोषित डिफ़ॉल्ट — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "प्लेटफ़ॉर्म द्वारा घोषित डिफ़ॉल्ट — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (डिफ़ॉल्ट)",
     "theBuiltInFromcodeAdmin": "Fromcode एडमिन का अंतर्निहित रूप।",
     "noCertificate": "कोई प्रमाणपत्र नहीं",

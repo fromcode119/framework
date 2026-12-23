@@ -190,6 +190,11 @@
       "relatedEmpty": "Ende asnjë shtojcë tjetër nuk ka regjistrim të lidhur me këtë.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Personi",
+      "panel": {
+        "openFull": "Hap në faqe të plotë",
+        "leaveUnsaved": "Ajo që keni shkruar pa ruajtur do të humbasë."
+      },
+      "progress": "Ecuria",
       "backLinks": {
         "title": "I përket kësaj",
         "empty": "Ende nuk ka asgjë këtu.",
@@ -220,6 +225,8 @@
       "failed": "Veprimi dështoi",
       "validationError": "Gabim vlefshmërie",
       "fieldRequired": "{{label}} është i detyrueshëm.",
+      "fieldNotUnique": "{{label}} përdoret tashmë nga një regjistrim tjetër.",
+      "recordNotSaved": "Regjistrimi nuk u ruajt. Ndryshimet tuaja janë ende në ekran.",
       "hardRestoreConfirm": "Jeni i sigurt që doni ta riktheni PËRGJITHMONË regjistrimin aktiv te versioni {{version}}? Kjo do ta përditësojë menjëherë bazën e të dhënave.",
       "hardRestored": "Regjistrimi u rikthye përgjithmonë te versioni {{version}}",
       "restoreFailed": "Rikthimi i regjistrimit dështoi",
@@ -597,7 +604,7 @@
       "explicitMode": "Përdor shprehimisht këtë paraqitje nga tema aktive."
     },
     "scopeGate": {
-      "text": "{{what}} i përket platformës dhe nuk është pjesë e këtij sajti. Kaloni te fusha e Platformës për ta hapur.",
+      "text": "{{what}} i përket platformës dhe nuk është pjesë e këtij sajti.",
       "open": "Hap fushën e Platformës"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Konsola standarde me të gjitha cilësimet",
       "site": "Sajti",
       "platform": "Platforma",
-      "choose": "Zgjidhni një sajt",
-      "platformHint": "Pa sajt — shtojca, tema, burime, sajte, cilësime të platformës",
       "viaRole": "përmes rolit në platformë",
       "switch": "Ndërro sajtin",
-      "lockedShort": "Kjo konsolë është për një sajt."
+      "lockedShort": "Kjo konsolë është për një sajt.",
+      "recent": "Hapur së fundi",
+      "all": "Të gjitha · {{count}}",
+      "search": "Kërko sajt",
+      "noMatches": "Nuk ka sajt të tillë",
+      "everySite": "Vlen për të gjitha sajtet"
     },
     "account": {
-      "singleSite": "Sajti që shërben ky instalim",
       "sites": "Sajtet",
       "addSite": "Shto një sajt",
       "notHere": "Kjo konsolë nuk ka faqe llogarie.",
       "profile": "Shiko profilin",
       "certificates": "Certifikatat",
-      "systemSettings": "Cilësimet e sistemit",
       "signOut": "Dil",
       "account": "Llogaria",
       "yours": "Llogaria juaj",
@@ -722,7 +730,8 @@
       "expand": "Zgjero shiritin anësor",
       "search": "Kërko",
       "searchShortcut": "⌘K",
-      "noMatches": "Asgjë në menu nuk përputhet me “{{query}}”"
+      "noMatches": "Asgjë në menu nuk përputhet me “{{query}}”",
+      "updateWaits": "Një përditësim është në pritje"
     },
     "workspace": {
       "unavailable": "Hapësira e punës nuk është e disponueshme",
@@ -734,10 +743,8 @@
       "askAdmin": "Dikush që e administron mund t’ju shtojë."
     },
     "chooser": {
-      "unavailable": "Nuk është e disponueshme",
       "noAccess": "Nuk keni qasje në asnjë sajt",
       "emptyText": "Llogaria juaj ende nuk është anëtare e asnjë sajti, ndaj këtu nuk ka asgjë për të administruar. Një administrator i platformës mund t’ju shtojë në një të tillë.",
-      "text": "Çfarë mund të bëni përcaktohet për çdo sajt, ndaj zgjidhni atë ku dëshironi të punoni. Mund ta ndërroni në çdo kohë nga koka e faqes.",
       "signedInAs": "Jeni identifikuar si <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nuk është regjistruar asnjë zgjerim i hapësirës së punës me AI. Shtoni një zgjerim administrimi që montohet në <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "nga {{company}}",
-      "markAlt": "Logoja e {{name}}"
+      "by": "nga {{company}}"
     },
     "openMenu": "Hap menynë",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizo",
       "strategyRetain": "Ruaj",
       "declaredBy": "Parazgjedhje e deklaruar nga {{plugin}}",
+      "declaredByPlatform": "Parazgjedhje e deklaruar nga platforma",
       "inheritsValue": "trashëgon: {{value}}",
       "legalBasis": "Baza ligjore",
-      "theSiteColumnIsSet": "Kolona \"Ky sajt\" caktohet brenda një sajti. Zgjidhni një sajt te ndërruesi për ta ndryshuar."
+      "theSiteColumnIsSet": "Kolona \"Ky sajt\" caktohet brenda një sajti. Zgjidhni një sajt te ndërruesi për ta ndryshuar.",
+      "datasets": {
+        "account": "Llogaria në platformë",
+        "person": "Regjistrimi i personit, adresat, lidhjet dhe fushat e personit",
+        "sessions": "Seancat e hyrjes",
+        "signInRecords": "Të dhënat e hyrjes: tokenët, numëruesit e përpjekjeve, faktorët e dytë",
+        "roles": "Anëtarësia në sajt dhe rolet",
+        "recordVersions": "Historiku i ndryshimeve të regjistrimeve të personit",
+        "auditLog": "Gjurma e auditimit",
+        "systemLog": "Regjistri i sistemit",
+        "emailLog": "Email-et e dërguara personit"
+      },
+      "fields": {
+        "email": "email",
+        "username": "emri i përdoruesit",
+        "firstName": "emri",
+        "lastName": "mbiemri",
+        "phone": "telefoni",
+        "address": "adresa",
+        "personFields": "fushat e personit",
+        "ipAddress": "adresa IP",
+        "userAgent": "shfletuesi dhe pajisja",
+        "passwordHistory": "historiku i fjalëkalimeve",
+        "secondFactor": "faktori i dytë",
+        "roles": "rolet",
+        "versionData": "të dhënat e versionit",
+        "metadataUserId": "ID e përdoruesit",
+        "metadataEmail": "email",
+        "metadataIp": "adresa IP",
+        "contextUserId": "ID e përdoruesit",
+        "contextEmail": "email",
+        "contextIp": "adresa IP",
+        "message": "mesazhi",
+        "toAddress": "adresa e marrësit",
+        "subject": "subjekti",
+        "html": "përmbajtja HTML",
+        "text": "teksti"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Përdorues",
+      "editor": "Redaktor",
+      "inspector": "Inspektor (vetëm lexim)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "E vlefshme për (ditë)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Email-i nuk mund të konfirmohej",
     "platformAdministrator": "Administrator i platformës",
     "platformAdministratorExplained": "Administron të gjitha sajtet dhe platformën. Nuk mund ta ndryshojë ose fshijë llogarinë e pronarit.",
-    "administratorNotChanged": "Roli i administratorit nuk u ndryshua."
+    "administratorNotChanged": "Roli i administratorit nuk u ndryshua.",
+    "rolePurposes": {
+      "admin": "Qasje e plotë në sistem",
+      "editor": "Vetëm menaxhim i përmbajtjes",
+      "user": "Qasje standarde",
+      "inspector": "Sheh gjithçka që sheh administratori dhe nuk mund të ndryshojë asgjë. Jepjani një llogarie për një inspektim dhe hiqeni më pas."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cilësimet e sajtit ({{what}}) caktohen brenda çdo sajti — zgjidhni një nga menyja e sajteve.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, e nxjerrë nga gjuha e frontend-it “{{language}}”",
     "noneNoCountryIsSet": "asnjë — nuk është caktuar shtet dhe gjuha e frontend-it nuk përcakton asnjë",
     "theDefaultDeclaredBy": "parazgjedhja e deklaruar nga {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "parazgjedhja e deklaruar nga platforma — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (parazgjedhje)",
     "theBuiltInFromcodeAdmin": "Pamja e integruar e administrimit Fromcode.",
     "noCertificate": "Pa certifikatë",

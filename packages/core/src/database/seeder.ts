@@ -3,13 +3,15 @@ import { Logger } from '@core/logging';
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { RequestContextUtils } from '@core/context/request-context';
+import { SiteLocaleAccess } from '@core/i18n/site-locale-access';
 import { SeederCallableResolver } from '@core/database/seeder-callable-resolver';
 
 export class Seeder {
   private logger = new Logger({ namespace: 'seeder' });
   private resolver = new SeederCallableResolver();
 
-  constructor(private db: IDatabaseManager) {}
+  constructor(private db: IDatabaseManager, private readonly platformLocale: () => string = () => '') {}
 
   async seed(filePath: string) {
     const absolutePath = path.resolve(filePath);
@@ -45,13 +47,25 @@ export class Seeder {
 
       const resolved = this.resolver.resolveCallable(loadedModule);
 
-      await resolved.callable(this.db, Sql.tag());
+      await resolved.callable(this.db, Sql.tag(), { locale: await this.siteLocale() });
       this.logger.info(`Seed completed successfully using ${resolved.sourceType}:${resolved.symbolName}.`);
     } catch (err: any) {
       const suffix = err?.code ? ` [${err.code}]` : '';
       this.logger.error(`Seed failed${suffix}: ${err.message}`);
       throw err;
     }
+  }
+
+  /**
+   * The language the seeded site is kept in, so its starting data can be named in it: the site's own,
+   * else the platform's. A seed that has no words in that language writes its default ones.
+   */
+  private async siteLocale(): Promise<string> {
+    const stated = RequestContextUtils.getSiteLocale();
+    if (stated) return stated;
+    const tenantId = RequestContextUtils.getTenantId();
+    if (tenantId) await SiteLocaleAccess.warm(tenantId);
+    return SiteLocaleAccess.get(tenantId) || this.platformLocale();
   }
 
   private clearRequireCache(absolutePath: string): void {

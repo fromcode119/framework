@@ -190,6 +190,11 @@
       "relatedEmpty": "Intet andet plugin har endnu en post knyttet til denne.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Åbn på hel side",
+        "leaveUnsaved": "Det, du har skrevet uden at gemme, går tabt."
+      },
+      "progress": "Forløb",
       "backLinks": {
         "title": "Hører til her",
         "empty": "Intet her endnu.",
@@ -220,6 +225,8 @@
       "failed": "Handlingen mislykkedes",
       "validationError": "Valideringsfejl",
       "fieldRequired": "{{label}} er påkrævet.",
+      "fieldNotUnique": "{{label}} bruges allerede af en anden post.",
+      "recordNotSaved": "Posten blev ikke gemt. Dine ændringer er stadig på skærmen.",
       "hardRestoreConfirm": "Er du sikker på, at du vil gendanne den aktive post PERMANENT til version {{version}}? Databasen opdateres med det samme.",
       "hardRestored": "Posten er gendannet permanent til version {{version}}",
       "restoreFailed": "Posten kunne ikke gendannes",
@@ -597,7 +604,7 @@
       "explicitMode": "Bruger udtrykkeligt dette layout fra det aktive tema."
     },
     "scopeGate": {
-      "text": "{{what}} hører til platformen og er ikke en del af dette site. Skift til platformniveau for at åbne det.",
+      "text": "{{what}} hører til platformen og er ikke en del af dette site.",
       "open": "Åbn platformniveau"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Standardkonsollen med alle indstillinger",
       "site": "Websted",
       "platform": "Platform",
-      "choose": "Vælg et websted",
-      "platformHint": "Intet websted — plugins, temaer, kilder, websteder, platformindstillinger",
       "viaRole": "via platformrolle",
       "switch": "Skift websted",
-      "lockedShort": "Denne konsol er til ét websted."
+      "lockedShort": "Denne konsol er til ét websted.",
+      "recent": "Senest åbnet",
+      "all": "Alle · {{count}}",
+      "search": "Søg efter site",
+      "noMatches": "Intet site matcher",
+      "everySite": "Gælder for alle sites"
     },
     "account": {
-      "singleSite": "Det websted, denne installation betjener",
       "sites": "Websteder",
       "addSite": "Tilføj et websted",
       "notHere": "Denne konsol har ingen kontoside.",
       "profile": "Vis profil",
       "certificates": "Certifikater",
-      "systemSettings": "Systemindstillinger",
       "signOut": "Log ud",
       "account": "Konto",
       "yours": "Din konto",
@@ -722,7 +730,8 @@
       "expand": "Udvid sidepanel",
       "search": "Søg",
       "searchShortcut": "⌘K",
-      "noMatches": "Intet i menuen matcher “{{query}}”"
+      "noMatches": "Intet i menuen matcher “{{query}}”",
+      "updateWaits": "En opdatering venter"
     },
     "workspace": {
       "unavailable": "Arbejdsområdet er ikke tilgængeligt",
@@ -734,10 +743,8 @@
       "askAdmin": "En, der administrerer det, kan tilføje dig."
     },
     "chooser": {
-      "unavailable": "Ikke tilgængelig",
       "noAccess": "Ingen adgang til websteder",
       "emptyText": "Din konto er endnu ikke medlem af noget websted, så der er intet her at administrere. En platformadministrator kan tilføje dig til et.",
-      "text": "Hvad du kan gøre, afgøres pr. websted, så vælg det, du vil arbejde i. Du kan til enhver tid skifte fra sidehovedet.",
       "signedInAs": "Du er logget ind som <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Der er ikke registreret nogen udvidelse til AI-arbejdsområdet. Tilføj en administrationsudvidelse, der monterer <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "af {{company}}",
-      "markAlt": "{{name}}-logo"
+      "by": "af {{company}}"
     },
     "openMenu": "Åbn menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymiser",
       "strategyRetain": "Behold",
       "declaredBy": "Standard angivet af {{plugin}}",
+      "declaredByPlatform": "Standard angivet af platformen",
       "inheritsValue": "arver: {{value}}",
       "legalBasis": "Retsgrundlag",
-      "theSiteColumnIsSet": "Kolonnen \"Dette websted\" angives inde i et websted. Vælg et websted i skifteren for at ændre den."
+      "theSiteColumnIsSet": "Kolonnen \"Dette websted\" angives inde i et websted. Vælg et websted i skifteren for at ændre den.",
+      "datasets": {
+        "account": "Platformskonto",
+        "person": "Personpost, adresser, relationer og personfelter",
+        "sessions": "Loginsessioner",
+        "signInRecords": "Loginoplysninger: tokens, forsøgstællere, ekstra faktorer",
+        "roles": "Medlemskab af websitet og roller",
+        "recordVersions": "Redigeringshistorik for personens egne poster",
+        "auditLog": "Revisionslog",
+        "systemLog": "Systemlog",
+        "emailLog": "E-mails sendt til personen"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "brugernavn",
+        "firstName": "fornavn",
+        "lastName": "efternavn",
+        "phone": "telefon",
+        "address": "adresse",
+        "personFields": "personfelter",
+        "ipAddress": "IP-adresse",
+        "userAgent": "browser og enhed",
+        "passwordHistory": "adgangskodehistorik",
+        "secondFactor": "anden faktor",
+        "roles": "roller",
+        "versionData": "versionsdata",
+        "metadataUserId": "bruger-id",
+        "metadataEmail": "e-mail",
+        "metadataIp": "IP-adresse",
+        "contextUserId": "bruger-id",
+        "contextEmail": "e-mail",
+        "contextIp": "IP-adresse",
+        "message": "besked",
+        "toAddress": "modtageradresse",
+        "subject": "emne",
+        "html": "HTML-indhold",
+        "text": "tekst"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Bruger",
+      "editor": "Redaktør",
+      "inspector": "Kontrollant (kun læsning)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Gyldig i (dage)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-mailen kunne ikke bekræftes",
     "platformAdministrator": "Platformadministrator",
     "platformAdministratorExplained": "Administrerer alle websteder og platformen. Kan ikke ændre eller slette ejerens konto.",
-    "administratorNotChanged": "Administratorrollen blev ikke ændret."
+    "administratorNotChanged": "Administratorrollen blev ikke ændret.",
+    "rolePurposes": {
+      "admin": "Fuld adgang til systemet",
+      "editor": "Kun indholdsstyring",
+      "user": "Standardadgang",
+      "inspector": "Ser alt, hvad en administrator ser, og kan ikke ændre noget. Giv den til en konto under en kontrol, og fjern den bagefter."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webstedsindstillinger ({{what}}) angives i hvert enkelt websted – vælg et i webstedsmenuen.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, afledt af frontendsproget “{{language}}”",
     "noneNoCountryIsSet": "ingen – der er ikke angivet et land, og frontendsproget angiver intet",
     "theDefaultDeclaredBy": "standarden angivet af {{plugin}} – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "standarden angivet af platformen – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (standard)",
     "theBuiltInFromcodeAdmin": "Det indbyggede udseende for Fromcode-administrationen.",
     "noCertificate": "Intet certifikat",

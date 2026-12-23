@@ -35,7 +35,7 @@ export class BackupSummaryCard extends AdminComponent {
             note={AdminI18n.t('settings.components.groupedInventoryAcrossManagedBackup')} />
           <StatCard title={AdminI18n.t('settings.components.indexedSize')} value={SystemBackupPageUtils.formatBytes(SystemBackupPageUtils.totalBytes(groups))} icon={<FrameworkIcons.Layers size={15} />}
             note={AdminI18n.t('settings.components.visibleArchiveSizeAcrossCurrent')} />
-          <StatCard title={AdminI18n.t('settings.components.latestSnapshot')} value={latestBackup ? latestBackup.displayName : AdminI18n.t('settings.components.noSnapshotsYet')} icon={<FrameworkIcons.Clock size={15} />}
+          <StatCard title={AdminI18n.t('settings.components.latestSnapshot')} value={latestBackup ? SystemBackupPageUtils.getName(latestBackup) : AdminI18n.t('settings.components.noSnapshotsYet')} icon={<FrameworkIcons.Clock size={15} />}
             note={latestBackup ? SystemBackupPageUtils.formatTimestamp(latestBackup.modifiedAt) : AdminI18n.t('settings.components.createASystemBackupTo')} />
         </Columns>
       </>

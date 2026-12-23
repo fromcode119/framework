@@ -1,4 +1,4 @@
-import { BrowserFileDownload, ClientType } from '@fromcode119/core/client';
+import { BrowserFileDownload, ClientType, ConsoleScopeHeaders } from '@fromcode119/core/client';
 import { IApiDownloadOptions } from '@fromcode119/core/client';
 
 /**
@@ -17,7 +17,7 @@ export class ContextProviderDownload {
       if ((error as { name?: string } | null)?.name === 'AbortError') return false;
       throw error;
     }
-    const response = await fetch(url, { credentials: 'include', headers: { 'X-Framework-Client': clientType.value } });
+    const response = await fetch(url, { credentials: 'include', headers: { 'X-Framework-Client': clientType.value, ...(clientType === ClientType.ADMIN_UI ? ConsoleScopeHeaders.current() : {}) } });
     if (!response.ok) {
       await target?.writable.abort().catch(() => undefined);
       const payload = await response.json().catch(() => ({ error: `HTTP ${response.status}` }));

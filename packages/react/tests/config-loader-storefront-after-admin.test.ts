@@ -33,6 +33,7 @@ function mountLoader(responses: Record<string, unknown>) {
     setCollections: vi.fn(),
     setMenuItems: vi.fn(),
     setSecondaryPanel: vi.fn(),
+    setCounterpart: vi.fn(),
     setSettings: vi.fn(),
     setActiveTheme: vi.fn(),
     setThemeVariables: vi.fn(),

@@ -190,6 +190,11 @@
       "relatedEmpty": "Inget annat tillägg har ännu någon post kopplad till den här.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Öppna på helsida",
+        "leaveUnsaved": "Det du skrivit men inte sparat går förlorat."
+      },
+      "progress": "Förlopp",
       "backLinks": {
         "title": "Hör till detta",
         "empty": "Inget här ännu.",
@@ -220,6 +225,8 @@
       "failed": "Åtgärden misslyckades",
       "validationError": "Valideringsfel",
       "fieldRequired": "{{label}} är obligatoriskt.",
+      "fieldNotUnique": "{{label}} används redan av en annan post.",
+      "recordNotSaved": "Posten sparades inte. Dina ändringar finns kvar på skärmen.",
       "hardRestoreConfirm": "Vill du verkligen PERMANENT återställa den aktiva posten till version {{version}}? Databasen uppdateras omedelbart.",
       "hardRestored": "Posten har permanent återställts till version {{version}}",
       "restoreFailed": "Det gick inte att återställa posten",
@@ -597,7 +604,7 @@
       "explicitMode": "Använder uttryckligen den här layouten från det aktiva temat."
     },
     "scopeGate": {
-      "text": "{{what}} tillhör plattformen och ingår inte i den här webbplatsen. Byt till plattformsomfång för att öppna det.",
+      "text": "{{what}} tillhör plattformen och ingår inte i den här webbplatsen.",
       "open": "Öppna plattformsomfång"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Standardkonsolen med alla inställningar",
       "site": "Webbplats",
       "platform": "Plattform",
-      "choose": "Välj en webbplats",
-      "platformHint": "Ingen webbplats – tillägg, teman, källor, webbplatser, plattformsinställningar",
       "viaRole": "via plattformsroll",
       "switch": "Byt webbplats",
-      "lockedShort": "Den här konsolen gäller en webbplats."
+      "lockedShort": "Den här konsolen gäller en webbplats.",
+      "recent": "Senast öppnade",
+      "all": "Alla · {{count}}",
+      "search": "Sök webbplats",
+      "noMatches": "Ingen sådan webbplats",
+      "everySite": "Gäller alla webbplatser"
     },
     "account": {
-      "singleSite": "Webbplatsen som den här driftsättningen betjänar",
       "sites": "Webbplatser",
       "addSite": "Lägg till webbplats",
       "notHere": "Den här konsolen har ingen kontosida.",
       "profile": "Visa profil",
       "certificates": "Certifikat",
-      "systemSettings": "Systeminställningar",
       "signOut": "Logga ut",
       "account": "Konto",
       "yours": "Ditt konto",
@@ -722,7 +730,8 @@
       "expand": "Expandera sidofältet",
       "search": "Sök",
       "searchShortcut": "⌘K",
-      "noMatches": "Inget i menyn matchar ”{{query}}”"
+      "noMatches": "Inget i menyn matchar ”{{query}}”",
+      "updateWaits": "En uppdatering väntar"
     },
     "workspace": {
       "unavailable": "Arbetsytan är inte tillgänglig",
@@ -734,10 +743,8 @@
       "askAdmin": "Någon som administrerar den kan lägga till dig."
     },
     "chooser": {
-      "unavailable": "Inte tillgänglig",
       "noAccess": "Ingen åtkomst till webbplatser",
       "emptyText": "Ditt konto är ännu inte medlem i någon webbplats, så det finns inget här att administrera. En plattformsadministratör kan lägga till dig.",
-      "text": "Vad du kan göra avgörs per webbplats, så välj den du vill arbeta i. Du kan byta när som helst från sidhuvudet.",
       "signedInAs": "Du är inloggad som <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Inget AI-arbetsytetillägg är registrerat. Lägg till ett administratörstillägg som monterar <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "av {{company}}",
-      "markAlt": "{{name}}-logotyp"
+      "by": "av {{company}}"
     },
     "openMenu": "Öppna meny",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymisera",
       "strategyRetain": "Behåll",
       "declaredBy": "Standard angiven av {{plugin}}",
+      "declaredByPlatform": "Standard angiven av plattformen",
       "inheritsValue": "ärver: {{value}}",
       "legalBasis": "Rättslig grund",
-      "theSiteColumnIsSet": "Kolumnen ”Den här webbplatsen” anges inne i en webbplats. Välj en webbplats i växlaren för att ändra den."
+      "theSiteColumnIsSet": "Kolumnen ”Den här webbplatsen” anges inne i en webbplats. Välj en webbplats i växlaren för att ändra den.",
+      "datasets": {
+        "account": "Plattformskonto",
+        "person": "Personpost, adresser, relationer och personfält",
+        "sessions": "Inloggningssessioner",
+        "signInRecords": "Inloggningsuppgifter: token, försöksräknare, extra faktorer",
+        "roles": "Medlemskap på webbplatsen och roller",
+        "recordVersions": "Redigeringshistorik för personens egna poster",
+        "auditLog": "Granskningslogg",
+        "systemLog": "Systemlogg",
+        "emailLog": "E-post skickad till personen"
+      },
+      "fields": {
+        "email": "e-post",
+        "username": "användarnamn",
+        "firstName": "förnamn",
+        "lastName": "efternamn",
+        "phone": "telefon",
+        "address": "adress",
+        "personFields": "personfält",
+        "ipAddress": "IP-adress",
+        "userAgent": "webbläsare och enhet",
+        "passwordHistory": "lösenordshistorik",
+        "secondFactor": "andra faktor",
+        "roles": "roller",
+        "versionData": "versionsdata",
+        "metadataUserId": "användar-ID",
+        "metadataEmail": "e-post",
+        "metadataIp": "IP-adress",
+        "contextUserId": "användar-ID",
+        "contextEmail": "e-post",
+        "contextIp": "IP-adress",
+        "message": "meddelande",
+        "toAddress": "mottagaradress",
+        "subject": "ämne",
+        "html": "HTML-innehåll",
+        "text": "text"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Avstängda"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administratör",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Användare",
+      "editor": "Redaktör",
+      "inspector": "Granskare (endast läsning)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Giltig i (dagar)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-posten kunde inte bekräftas",
     "platformAdministrator": "Plattformsadministratör",
     "platformAdministratorExplained": "Administrerar alla webbplatser och plattformen. Kan inte ändra eller ta bort ägarens konto.",
-    "administratorNotChanged": "Administratörsrollen ändrades inte."
+    "administratorNotChanged": "Administratörsrollen ändrades inte.",
+    "rolePurposes": {
+      "admin": "Full åtkomst till systemet",
+      "editor": "Endast innehållshantering",
+      "user": "Standardåtkomst",
+      "inspector": "Ser allt en administratör ser och kan inte ändra något. Ge rollen till ett konto under en granskning och ta bort den efteråt."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Webbplatsinställningar ({{what}}) anges inuti varje webbplats – välj en i webbplatsmenyn.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, härlett från frontend-språket ”{{language}}”",
     "noneNoCountryIsSet": "inget – inget land är angivet och frontend-språket anger inget",
     "theDefaultDeclaredBy": "standardvärdet som anges av {{plugin}} – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "standardvärdet som anges av plattformen – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (standard)",
     "theBuiltInFromcodeAdmin": "Det inbyggda utseendet för Fromcode-administrationen.",
     "noCertificate": "Inget certifikat",

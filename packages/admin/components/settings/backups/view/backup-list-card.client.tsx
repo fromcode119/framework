@@ -34,7 +34,7 @@ export class BackupListCard extends AdminComponent {
   private columns(): any[] {
     return [
       { header: AdminI18n.t('settings.components.backup'), id: 'backup', accessor: (item: IBackupCatalogItemView) => (
-        <span className="fc-dt-inline"><span className="fc-dt-strong">{item.displayName}</span><span className="fc-dt-quiet">{item.filename}</span></span>
+        <span className="fc-dt-inline"><span className="fc-dt-strong">{SystemBackupPageUtils.getName(item)}</span><span className="fc-dt-quiet">{item.filename}</span></span>
       ) },
       // `item.group` is a plain string on the wire; the utils hydrate it before choosing the tone.
       { header: AdminI18n.t('settings.components.scope'), id: 'scope', accessor: (item: IBackupCatalogItemView) => <Badge variant={SystemBackupPageUtils.getGroupBadgeVariant(item)}>{SystemBackupPageUtils.getScopeLabel(item)}</Badge> },
@@ -82,7 +82,7 @@ export class BackupListCard extends AdminComponent {
           {progress}
         </ListShell>
         {groups.map((group) => (
-          <ListShell key={group.key.value} title={group.label} count={group.items.length} subtitle={SystemBackupPageUtils.getGroupDescription(group.key)}>
+          <ListShell key={group.key.value} title={SystemBackupPageUtils.getGroupLabel(group)} count={group.items.length} subtitle={SystemBackupPageUtils.getGroupDescription(group.key)}>
             <DataTable columns={this.columns()} data={group.items} actions={(item: IBackupCatalogItemView) => this.actions(item)} />
           </ListShell>
         ))}

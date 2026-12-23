@@ -1,9 +1,11 @@
 import { ReactNode } from 'react';
 import { Input } from '@/components/ui/view/input.client';
+import { Label } from '@/components/ui/view/label.client';
+import { DateTimePicker } from '@/components/ui/date-time-picker/view/index.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { IPersonEditPageFields } from '@/app/users/people/[id]/interfaces/person-edit-page-fields.interface';
-import { prop, state } from '@fromcode119/react-class-components';
+import { bound, prop, state } from '@fromcode119/react-class-components';
 import { PendingSave } from '@/lib/settings/pending-save';
 
 /**
@@ -37,6 +39,16 @@ export abstract class PersonEditPageState extends AdminComponent {
   @state reassignTo = '';
   @state reassigning = false;
 
+  /**
+   * The site declares the birth date as one of its person fields: it is then shown and saved there, once,
+   * and not a second time among the names and contacts.
+   */
+  @state birthDateDeclared = false;
+
+  @bound protected fieldsDeclared(keys: string[]): void {
+    this.birthDateDeclared = keys.includes('birthDate');
+  }
+
   protected mounted = false;
   /** The identity fields as the page's save bar sees them. */
   protected pending: PendingSave | null = null;
@@ -58,5 +70,15 @@ export abstract class PersonEditPageState extends AdminComponent {
 
   protected field(label: string, key: keyof IPersonEditPageFields, type = 'text', locked = false): ReactNode {
     return <Input label={label} type={type} value={this.fields[key]} disabled={this.saving || locked} onChange={(e) => this.set(key, e.target.value)} />;
+  }
+
+  /** A calendar day, picked with the console's own picker. */
+  protected dayField(label: string, key: keyof IPersonEditPageFields): ReactNode {
+    return (
+      <div className="fc-field-stack w-full">
+        <Label>{label}</Label>
+        <DateTimePicker value={this.fields[key]} showTime={false} disabled={this.saving} onChange={(next: string | null) => this.set(key, next || '')} />
+      </div>
+    );
   }
 }

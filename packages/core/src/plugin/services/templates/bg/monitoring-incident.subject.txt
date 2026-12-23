@@ -1,0 +1,1 @@
+{{#if isResolved}}ОТСТРАНЕНО: {{/if}}{{#if isPluginUnhealthy}}Плъгинът „{{subject}}“ не работи{{/if}}{{#if isSiteDown}}Сайтът „{{subject}}“ не работи{{/if}}{{#if isDiskFull}}Дискът на сървъра е пълен на {{percent}}%{{/if}}{{#if isMemoryFull}}Паметта на сървъра е пълна на {{percent}}%{{/if}}{{#if isApiErrors}}{{percent}}% от заявките към сървъра завършват с грешка{{/if}}

@@ -190,6 +190,11 @@
       "relatedEmpty": "Joks kitas įskiepis dar neturi su šiuo susieto įrašo.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Asmuo",
+      "panel": {
+        "openFull": "Atidaryti visame puslapyje",
+        "leaveUnsaved": "Tai, ką įvedėte ir neišsaugojote, bus prarasta."
+      },
+      "progress": "Eiga",
       "backLinks": {
         "title": "Priklauso šiam įrašui",
         "empty": "Čia dar nieko nėra.",
@@ -220,6 +225,8 @@
       "failed": "Operacija nepavyko",
       "validationError": "Tikrinimo klaida",
       "fieldRequired": "{{label}} yra privalomas.",
+      "fieldNotUnique": "{{label}} jau naudojama kitame įraše.",
+      "recordNotSaved": "Įrašas neišsaugotas. Jūsų pakeitimai tebėra ekrane.",
       "hardRestoreConfirm": "Ar tikrai norite VISAM LAIKUI atkurti veikiantį įrašą į versiją {{version}}? Duomenų bazė bus atnaujinta nedelsiant.",
       "hardRestored": "Įrašas visam laikui atkurtas į versiją {{version}}",
       "restoreFailed": "Nepavyko atkurti įrašo",
@@ -597,7 +604,7 @@
       "explicitMode": "Tiesiogiai naudojamas šis aktyvios temos maketas."
     },
     "scopeGate": {
-      "text": "{{what}} priklauso platformai ir nėra šios svetainės dalis. Norėdami atidaryti, perjunkite į platformos sritį.",
+      "text": "{{what}} priklauso platformai ir nėra šios svetainės dalis.",
       "open": "Atidaryti platformos sritį"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Numatytoji konsolė su visais nustatymais",
       "site": "Svetainė",
       "platform": "Platforma",
-      "choose": "Pasirinkite svetainę",
-      "platformHint": "Be svetainės – įskiepiai, temos, šaltiniai, svetainės, platformos nustatymai",
       "viaRole": "per platformos vaidmenį",
       "switch": "Perjungti svetainę",
-      "lockedShort": "Ši konsolė skirta vienai svetainei."
+      "lockedShort": "Ši konsolė skirta vienai svetainei.",
+      "recent": "Neseniai atidarytos",
+      "all": "Visos · {{count}}",
+      "search": "Ieškoti svetainės",
+      "noMatches": "Tokios svetainės nėra",
+      "everySite": "Taikoma visoms svetainėms"
     },
     "account": {
-      "singleSite": "Šio diegimo aptarnaujama svetainė",
       "sites": "Svetainės",
       "addSite": "Pridėti svetainę",
       "notHere": "Šioje konsolėje nėra paskyros puslapio.",
       "profile": "Peržiūrėti profilį",
       "certificates": "Sertifikatai",
-      "systemSettings": "Sistemos nustatymai",
       "signOut": "Atsijungti",
       "account": "Paskyra",
       "yours": "Jūsų paskyra",
@@ -722,7 +730,8 @@
       "expand": "Išskleisti šoninę juostą",
       "search": "Ieškoti",
       "searchShortcut": "⌘K",
-      "noMatches": "Meniu nėra nieko, kas atitiktų „{{query}}“"
+      "noMatches": "Meniu nėra nieko, kas atitiktų „{{query}}“",
+      "updateWaits": "Laukia naujinimas"
     },
     "workspace": {
       "unavailable": "Darbo sritis nepasiekiama",
@@ -734,10 +743,8 @@
       "askAdmin": "Jus gali pridėti ją administruojantis asmuo."
     },
     "chooser": {
-      "unavailable": "Nepasiekiama",
       "noAccess": "Prieigos prie svetainių nėra",
       "emptyText": "Jūsų paskyra dar nėra jokios svetainės narė, todėl čia nėra ką administruoti. Platformos administratorius gali jus pridėti.",
-      "text": "Jūsų teisės nustatomos kiekvienai svetainei atskirai, todėl pasirinkite, kurioje norite dirbti. Perjungti galite bet kada antraštėje.",
       "signedInAs": "Esate prisijungę kaip <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Neužregistruotas joks DI darbo srities plėtinys. Pridėkite administravimo plėtinį, kuris prijungia <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "sukūrė {{company}}",
-      "markAlt": "{{name}} ženklas"
+      "by": "sukūrė {{company}}"
     },
     "openMenu": "Atverti meniu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizuoti",
       "strategyRetain": "Išsaugoti",
       "declaredBy": "Numatytoji reikšmė, nurodyta {{plugin}}",
+      "declaredByPlatform": "Numatytoji reikšmė, nurodyta platformos",
       "inheritsValue": "paveldi: {{value}}",
       "legalBasis": "Teisinis pagrindas",
-      "theSiteColumnIsSet": "Stulpelis „Ši svetainė“ nustatomas svetainėje. Norėdami jį pakeisti, perjungiklyje pasirinkite svetainę."
+      "theSiteColumnIsSet": "Stulpelis „Ši svetainė“ nustatomas svetainėje. Norėdami jį pakeisti, perjungiklyje pasirinkite svetainę.",
+      "datasets": {
+        "account": "Platformos paskyra",
+        "person": "Asmens įrašas, adresai, ryšiai ir asmens laukai",
+        "sessions": "Prisijungimo sesijos",
+        "signInRecords": "Prisijungimo duomenys: prieigos raktai, bandymų skaitikliai, antrieji veiksniai",
+        "roles": "Narystė svetainėje ir vaidmenys",
+        "recordVersions": "Asmens įrašų redagavimo istorija",
+        "auditLog": "Audito žurnalas",
+        "systemLog": "Sistemos žurnalas",
+        "emailLog": "Asmeniui išsiųsti el. laiškai"
+      },
+      "fields": {
+        "email": "el. paštas",
+        "username": "naudotojo vardas",
+        "firstName": "vardas",
+        "lastName": "pavardė",
+        "phone": "telefonas",
+        "address": "adresas",
+        "personFields": "asmens laukai",
+        "ipAddress": "IP adresas",
+        "userAgent": "naršyklė ir įrenginys",
+        "passwordHistory": "slaptažodžių istorija",
+        "secondFactor": "antrasis veiksnys",
+        "roles": "vaidmenys",
+        "versionData": "versijos duomenys",
+        "metadataUserId": "naudotojo ID",
+        "metadataEmail": "el. paštas",
+        "metadataIp": "IP adresas",
+        "contextUserId": "naudotojo ID",
+        "contextEmail": "el. paštas",
+        "contextIp": "IP adresas",
+        "message": "žinutė",
+        "toAddress": "gavėjo adresas",
+        "subject": "tema",
+        "html": "HTML turinys",
+        "text": "tekstas"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Sustabdyti"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administratorius",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Naudotojas",
+      "editor": "Redaktorius",
+      "inspector": "Tikrintojas (tik skaityti)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Galioja (dienų)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Nepavyko patvirtinti el. pašto",
     "platformAdministrator": "Platformos administratorius",
     "platformAdministratorExplained": "Administruoja visas svetaines ir platformą. Negali keisti ar ištrinti savininko paskyros.",
-    "administratorNotChanged": "Administratoriaus vaidmuo nepakeistas."
+    "administratorNotChanged": "Administratoriaus vaidmuo nepakeistas.",
+    "rolePurposes": {
+      "admin": "Visa prieiga prie sistemos",
+      "editor": "Tik turinio valdymas",
+      "user": "Įprasta prieiga",
+      "inspector": "Mato viską, ką mato administratorius, ir negali nieko pakeisti. Suteikite paskyrai patikrinimo laikui, o po jo pašalinkite."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Svetainės nustatymai ({{what}}) nustatomi kiekvienoje svetainėje atskirai — pasirinkite svetainę iš svetainių meniu.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, nustatyta pagal priekinės sąsajos kalbą „{{language}}“",
     "noneNoCountryIsSet": "nėra — šalis nenustatyta, o priekinės sąsajos kalba jos nenurodo",
     "theDefaultDeclaredBy": "numatytoji reikšmė, nustatyta {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "numatytoji reikšmė, nustatyta platformos — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (numatytasis)",
     "theBuiltInFromcodeAdmin": "Integruota Fromcode administravimo išvaizda.",
     "noCertificate": "Nėra sertifikato",

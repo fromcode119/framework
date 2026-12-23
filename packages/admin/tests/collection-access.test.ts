@@ -30,4 +30,14 @@ describe('CollectionAccess', () => {
     expect([createOnly.canCreate, createOnly.canUpdate]).toEqual([false, true]);
     expect(CollectionAccess.forList({ roles: ['admin'], permissions: [] }, orders)).toBe(CollectionAccess.FULL);
   });
+
+  it('never offers an operation the collection turned off in its API, not even to an administrator', () => {
+    const admin = { roles: ['admin'] };
+    const closed = { slug: 'runs', pluginSlug: 'shop', api: { create: false, update: false, delete: false } };
+    const list = CollectionAccess.forList(admin, closed);
+    expect([list.canCreate, list.canUpdate, list.canDelete]).toEqual([false, false, false]);
+    expect(CollectionAccess.for(admin, closed).canDelete).toBe(false);
+    const open = CollectionAccess.forList(admin, { slug: 'orders', pluginSlug: 'shop' });
+    expect([open.canCreate, open.canUpdate, open.canDelete]).toEqual([true, true, true]);
+  });
 });

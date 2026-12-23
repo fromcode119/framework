@@ -135,7 +135,7 @@ export class MediaSharesPanel extends AdminComponent {
   private formatDate(value: unknown): string {
     if (!value) return '';
     const date = new Date(String(value));
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString();
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(AdminI18n.locale);
   }
 
   private grantStatus(grant: any): string {

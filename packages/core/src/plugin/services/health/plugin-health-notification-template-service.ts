@@ -12,7 +12,7 @@ import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-ema
 export class PluginHealthNotificationTemplateService {
   private static readonly TEMPLATE_BASE = 'plugin-health-notification';
 
-  static render(data: IPluginHealthNotificationData): { subject: string; text: string; html: string } {
-    return PluginEmailTemplateFileService.renderEmail(PluginHealthNotificationTemplateService.TEMPLATE_BASE, data);
+  static render(data: IPluginHealthNotificationData, locale = ''): { subject: string; text: string; html: string } {
+    return PluginEmailTemplateFileService.renderEmail(PluginHealthNotificationTemplateService.TEMPLATE_BASE, data, locale);
   }
 }

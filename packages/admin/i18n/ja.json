@@ -190,6 +190,11 @@
       "relatedEmpty": "このレコードにリンクされたレコードを持つプラグインはまだありません。",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "人物",
+      "panel": {
+        "openFull": "ページ全体で開く",
+        "leaveUnsaved": "ここに入力した未保存の内容は失われます。"
+      },
+      "progress": "進行状況",
       "backLinks": {
         "title": "このレコードに属するもの",
         "empty": "まだ何もありません。",
@@ -220,6 +225,8 @@
       "failed": "操作に失敗しました",
       "validationError": "入力エラー",
       "fieldRequired": "{{label}}は必須です。",
+      "fieldNotUnique": "{{label}}は別のレコードで既に使われています。",
+      "recordNotSaved": "レコードは保存されませんでした。変更内容は画面に残っています。",
       "hardRestoreConfirm": "公開中のレコードをバージョン {{version}} に完全に復元してもよろしいですか?データベースは直ちに更新されます。",
       "hardRestored": "レコードをバージョン {{version}} に完全に復元しました",
       "restoreFailed": "レコードを復元できませんでした",
@@ -597,7 +604,7 @@
       "explicitMode": "有効なテーマのこのレイアウトを明示的に使用します。"
     },
     "scopeGate": {
-      "text": "{{what}}はプラットフォームに属し、このサイトには含まれません。開くにはプラットフォームスコープに切り替えてください。",
+      "text": "{{what}}はプラットフォームに属し、このサイトには含まれません。",
       "open": "プラットフォームスコープを開く"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "すべての設定を備えた標準コンソール",
       "site": "サイト",
       "platform": "プラットフォーム",
-      "choose": "サイトを選択",
-      "platformHint": "サイトなし — プラグイン、テーマ、ソース、サイト、プラットフォーム設定",
       "viaRole": "プラットフォームロール経由",
       "switch": "サイトを切り替え",
-      "lockedShort": "このコンソールは1つのサイト専用です。"
+      "lockedShort": "このコンソールは1つのサイト専用です。",
+      "recent": "最近開いたサイト",
+      "all": "すべて · {{count}}",
+      "search": "サイトを検索",
+      "noMatches": "該当するサイトはありません",
+      "everySite": "すべてのサイトに適用"
     },
     "account": {
-      "singleSite": "このデプロイが提供するサイト",
       "sites": "サイト",
       "addSite": "サイトを追加",
       "notHere": "このコンソールにはアカウントページがありません。",
       "profile": "プロフィールを表示",
       "certificates": "証明書",
-      "systemSettings": "システム設定",
       "signOut": "サインアウト",
       "account": "アカウント",
       "yours": "あなたのアカウント",
@@ -722,7 +730,8 @@
       "expand": "サイドバーを展開",
       "search": "検索",
       "searchShortcut": "⌘K",
-      "noMatches": "メニューに「{{query}}」に一致する項目はありません"
+      "noMatches": "メニューに「{{query}}」に一致する項目はありません",
+      "updateWaits": "更新があります"
     },
     "workspace": {
       "unavailable": "ワークスペースを利用できません",
@@ -734,10 +743,8 @@
       "askAdmin": "このワークスペースの管理者に追加を依頼してください。"
     },
     "chooser": {
-      "unavailable": "利用不可",
       "noAccess": "サイトへのアクセス権がありません",
       "emptyText": "お使いのアカウントはまだどのサイトのメンバーでもないため、ここで管理できるものはありません。プラットフォーム管理者にサイトへの追加を依頼してください。",
-      "text": "操作できる内容はサイトごとに決まるため、作業するサイトを選択してください。ヘッダーからいつでも切り替えられます。",
       "signedInAs": "<strong>{{email}}</strong> としてサインインしています。"
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "AI ワークスペース拡張機能が登録されていません。<code>admin.minimal.root</code> をマウントする管理拡張機能を追加してください。"
     },
     "brand": {
-      "by": "by {{company}}",
-      "markAlt": "{{name}} のロゴマーク"
+      "by": "by {{company}}"
     },
     "openMenu": "メニューを開く",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "匿名化",
       "strategyRetain": "保持",
       "declaredBy": "{{plugin}} が宣言した既定値",
+      "declaredByPlatform": "プラットフォームが宣言した既定値",
       "inheritsValue": "継承: {{value}}",
       "legalBasis": "法的根拠",
-      "theSiteColumnIsSet": "「このサイト」列はサイト内で設定します。変更するには切り替えでサイトを選択してください。"
+      "theSiteColumnIsSet": "「このサイト」列はサイト内で設定します。変更するには切り替えでサイトを選択してください。",
+      "datasets": {
+        "account": "プラットフォームのアカウント",
+        "person": "人物の記録、住所、関係、人物フィールド",
+        "sessions": "サインインセッション",
+        "signInRecords": "サインイン記録：トークン、試行回数、第2要素",
+        "roles": "サイトのメンバーシップとロール",
+        "recordVersions": "本人の記録の編集履歴",
+        "auditLog": "監査ログ",
+        "systemLog": "システムログ",
+        "emailLog": "本人に送信されたメール"
+      },
+      "fields": {
+        "email": "メール",
+        "username": "ユーザー名",
+        "firstName": "名",
+        "lastName": "姓",
+        "phone": "電話番号",
+        "address": "住所",
+        "personFields": "人物フィールド",
+        "ipAddress": "IPアドレス",
+        "userAgent": "ブラウザとデバイス",
+        "passwordHistory": "パスワード履歴",
+        "secondFactor": "第2要素",
+        "roles": "ロール",
+        "versionData": "バージョンデータ",
+        "metadataUserId": "ユーザーID",
+        "metadataEmail": "メール",
+        "metadataIp": "IPアドレス",
+        "contextUserId": "ユーザーID",
+        "contextEmail": "メール",
+        "contextIp": "IPアドレス",
+        "message": "メッセージ",
+        "toAddress": "宛先アドレス",
+        "subject": "件名",
+        "html": "HTML本文",
+        "text": "テキスト"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "停止中"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "管理者",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "ユーザー",
+      "editor": "編集者",
+      "inspector": "監査者（閲覧のみ）"
     },
     "hasAccount": "Can sign in",
     "validForDays": "有効期間（日）",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "メールアドレスを確認できませんでした",
     "platformAdministrator": "プラットフォーム管理者",
     "platformAdministratorExplained": "すべてのサイトとプラットフォームを管理します。所有者のアカウントは変更も削除もできません。",
-    "administratorNotChanged": "管理者の役割は変更されませんでした。"
+    "administratorNotChanged": "管理者の役割は変更されませんでした。",
+    "rolePurposes": {
+      "admin": "システムへのフルアクセス",
+      "editor": "コンテンツ管理のみ",
+      "user": "標準アクセス",
+      "inspector": "管理者が見るものをすべて閲覧できますが、何も変更できません。監査の間だけアカウントに付与し、終わったら外してください。"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "サイト設定（{{what}}）は各サイト内で設定します。サイトメニューからサイトを選択してください。",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}（フロントエンドの言語「{{language}}」から判定）",
     "noneNoCountryIsSet": "なし — 国が設定されておらず、フロントエンドの言語も国を指定していません",
     "theDefaultDeclaredBy": "{{plugin}} が定めるデフォルト — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "プラットフォームが定めるデフォルト — {{strategy}}",
     "atlantisDefault": "Fromcode Framework（デフォルト）",
     "theBuiltInFromcodeAdmin": "Fromcode 管理画面の標準の外観です。",
     "noCertificate": "証明書なし",

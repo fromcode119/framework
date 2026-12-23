@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
+import { PlatformScopeBadge } from '@/components/view/platform-scope-badge.client';
 import { AdminClass } from '@/lib/admin-class';
 
 /**
@@ -55,7 +56,7 @@ export class CompactPageHeader extends PureReactor {
             {this.backButton()}
             {this.mark ? <span className={AdminClass.of('page-header__mark')} aria-hidden="true">{this.mark}</span> : null}
             <div className={AdminClass.of('page-header__text')}>
-              <h1 className={AdminClass.of('page-header__title')}>{title}</h1>
+              <h1 className={AdminClass.of('page-header__title')}>{title}<PlatformScopeBadge /></h1>
               {subtitle && <p className={AdminClass.of('page-header__subtitle')}>{subtitle}</p>}
             </div>
           </div>

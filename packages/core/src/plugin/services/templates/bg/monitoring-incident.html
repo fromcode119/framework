@@ -1,0 +1,21 @@
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">
+  {{#if isResolved}}<p style="margin:0 0 12px"><strong style="color:#067647">Отстранено</strong> на {{resolvedAt}} (започна на {{openedAt}}).</p>{{/if}}
+  {{#if isPluginUnhealthy}}
+    <p style="margin:0 0 12px"><strong>Плъгинът „{{subject}}“ не работи</strong> ({{#if isHeldForApproval}}чака одобрение{{else}}{{#if isCoreTooOld}}иска по-нова платформа{{else}}{{#if isInError}}има грешка{{else}}{{reason}}{{/if}}{{/if}}{{/if}}).</p>
+    {{#unless isResolved}}<p style="margin:0 0 12px">Задържан плъгин чака администратор да го одобри в Конзола &rarr; Плъгини; при грешка причината пише там.</p>{{/unless}}
+  {{/if}}
+  {{#if isSiteDown}}
+    <p style="margin:0 0 12px"><strong>Сайтът „{{subject}}“ не работи.</strong> <code>{{url}}</code> {{#if status}}отговори със сървърна грешка ({{status}}){{else}}не отговори{{#if error}} ({{error}}){{/if}}{{/if}}{{#if attempts}}, {{attempts}} поредни опита{{/if}}.</p>
+  {{/if}}
+  {{#if isDiskFull}}
+    <p style="margin:0 0 12px"><strong>Дискът на сървъра е пълен на {{percent}}%</strong> ({{usedGib}} от {{totalGib}} GiB). Предупреждава се над {{threshold}}%.</p>
+  {{/if}}
+  {{#if isMemoryFull}}
+    <p style="margin:0 0 12px"><strong>Паметта на сървъра е пълна на {{percent}}%</strong> ({{usedGib}} от {{totalGib}} GiB). Предупреждава се над {{threshold}}%.</p>
+  {{/if}}
+  {{#if isApiErrors}}
+    <p style="margin:0 0 12px"><strong>Сървърът отказва заявки:</strong> {{errors}} от {{total}} ({{percent}}%) завършиха със сървърна грешка от последната проверка насам. Предупреждава се над {{threshold}}%.</p>
+    {{#if routes}}<p style="margin:0 0 12px"><strong>Най-често:</strong> {{routes}}</p>{{/if}}
+  {{/if}}
+  <p style="margin:0;color:#667085">Границите и кой получава тези съобщения се избират в Настройки &rarr; Инфраструктура &rarr; Наблюдение и Настройки &rarr; Интеграции &rarr; Наблюдение.</p>
+</div>

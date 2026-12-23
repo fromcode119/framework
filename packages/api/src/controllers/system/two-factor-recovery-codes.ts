@@ -1,6 +1,7 @@
 import { FrameworkEmailSender } from '@fromcode119/core';
 import { AccountSecurityRows, ApplicationUrlUtils, EmailLogoUrl, FrameworkEmailSenderService, LocalizationUtils, Logger, SystemConstants, SecretService } from '@fromcode119/core';
 import { SecurityNotificationEmailTemplate } from '@api/controllers/auth/email-templates/security-notification-email-template';
+import { UnnamedSiteName } from '@api/controllers/auth/unnamed-site-name';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 import { AuthUtils } from '@api/utils/auth';
@@ -119,6 +120,11 @@ export class TwoFactorRecoveryCodes {
     const siteName = await this.getMetaValue(SystemConstants.META_KEY.SITE_NAME);
     if (siteName) {
       return siteName;
+    }
+
+    const boundName = await UnnamedSiteName.resolve(this.db);
+    if (boundName) {
+      return boundName;
     }
 
     return String(process.env.APP_NAME || '').trim() || 'Platform';

@@ -190,6 +190,11 @@
       "relatedEmpty": "Ühelgi teisel pluginal pole veel selle kirjega seotud kirjet.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Isik",
+      "panel": {
+        "openFull": "Ava täislehel",
+        "leaveUnsaved": "Sisestatud, kuid salvestamata andmed lähevad kaotsi."
+      },
+      "progress": "Edenemine",
       "backLinks": {
         "title": "Selle juurde kuuluv",
         "empty": "Siin pole veel midagi.",
@@ -220,6 +225,8 @@
       "failed": "Toiming ebaõnnestus",
       "validationError": "Valideerimisviga",
       "fieldRequired": "{{label}} on kohustuslik.",
+      "fieldNotUnique": "{{label}} on juba kasutusel teises kirjes.",
+      "recordNotSaved": "Kirjet ei salvestatud. Teie muudatused on endiselt ekraanil.",
       "hardRestoreConfirm": "Kas soovite tõesti JÄÄDAVALT taastada aktiivse kirje versioonile {{version}}? Andmebaasi uuendatakse kohe.",
       "hardRestored": "Kirje taastati jäädavalt versioonile {{version}}",
       "restoreFailed": "Kirje taastamine ebaõnnestus",
@@ -597,7 +604,7 @@
       "explicitMode": "Kasutab otseselt seda aktiivse teema paigutust."
     },
     "scopeGate": {
-      "text": "{{what}} kuulub platvormile, mitte sellele saidile. Avamiseks lülituge platvormi ulatusse.",
+      "text": "{{what}} kuulub platvormile, mitte sellele saidile.",
       "open": "Ava platvormi ulatus"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Vaikekonsool kõigi seadetega",
       "site": "Sait",
       "platform": "Platvorm",
-      "choose": "Valige sait",
-      "platformHint": "Saiti pole — pistikprogrammid, teemad, allikad, saidid, platvormi seaded",
       "viaRole": "platvormi rolli kaudu",
       "switch": "Vaheta saiti",
-      "lockedShort": "See konsool on ühe saidi jaoks."
+      "lockedShort": "See konsool on ühe saidi jaoks.",
+      "recent": "Viimati avatud",
+      "all": "Kõik · {{count}}",
+      "search": "Otsi saiti",
+      "noMatches": "Sellist saiti pole",
+      "everySite": "Kehtib kõigile saitidele"
     },
     "account": {
-      "singleSite": "Sait, mida see juurutus teenindab",
       "sites": "Saidid",
       "addSite": "Lisa sait",
       "notHere": "Sellel konsoolil pole kontolehte.",
       "profile": "Vaata profiili",
       "certificates": "Sertifikaadid",
-      "systemSettings": "Süsteemi seaded",
       "signOut": "Logi välja",
       "account": "Konto",
       "yours": "Teie konto",
@@ -722,7 +730,8 @@
       "expand": "Laienda külgriba",
       "search": "Otsi",
       "searchShortcut": "⌘K",
-      "noMatches": "Menüüs ei vasta miski päringule „{{query}}“"
+      "noMatches": "Menüüs ei vasta miski päringule „{{query}}“",
+      "updateWaits": "Uuendus on ootel"
     },
     "workspace": {
       "unavailable": "Tööruum pole saadaval",
@@ -734,10 +743,8 @@
       "askAdmin": "Selle administraator saab teid lisada."
     },
     "chooser": {
-      "unavailable": "Pole saadaval",
       "noAccess": "Saidile puudub juurdepääs",
       "emptyText": "Teie konto ei ole veel ühegi saidi liige, seega pole siin midagi hallata. Platvormi administraator saab teid mõnele lisada.",
-      "text": "Teie õigused määratakse saidipõhiselt, seega valige sait, millega soovite töötada. Saate igal ajal päisest vahetada.",
       "signedInAs": "Olete sisse logitud kasutajana <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "AI-tööruumi laiendust pole registreeritud. Lisage halduslaiendus, mis paigaldab <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "{{company}}",
-      "markAlt": "{{name}} logo"
+      "by": "{{company}}"
     },
     "openMenu": "Ava menüü",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonüümi",
       "strategyRetain": "Säilita",
       "declaredBy": "Vaikimisi määranud {{plugin}}",
+      "declaredByPlatform": "Vaikimisi määranud platvorm",
       "inheritsValue": "pärib: {{value}}",
       "legalBasis": "Õiguslik alus",
-      "theSiteColumnIsSet": "Veergu „See sait“ määratakse saidi sees. Selle muutmiseks vali lülitist sait."
+      "theSiteColumnIsSet": "Veergu „See sait“ määratakse saidi sees. Selle muutmiseks vali lülitist sait.",
+      "datasets": {
+        "account": "Platvormi konto",
+        "person": "Isiku kirje, aadressid, seosed ja isikuväljad",
+        "sessions": "Sisselogimisseansid",
+        "signInRecords": "Sisselogimise andmed: tokenid, katsete loendurid, teised tegurid",
+        "roles": "Saidi liikmesus ja rollid",
+        "recordVersions": "Isiku enda kirjete muutmisajalugu",
+        "auditLog": "Auditilogi",
+        "systemLog": "Süsteemilogi",
+        "emailLog": "Isikule saadetud e-kirjad"
+      },
+      "fields": {
+        "email": "e-post",
+        "username": "kasutajanimi",
+        "firstName": "eesnimi",
+        "lastName": "perekonnanimi",
+        "phone": "telefon",
+        "address": "aadress",
+        "personFields": "isikuväljad",
+        "ipAddress": "IP-aadress",
+        "userAgent": "brauser ja seade",
+        "passwordHistory": "paroolide ajalugu",
+        "secondFactor": "teine tegur",
+        "roles": "rollid",
+        "versionData": "versiooni andmed",
+        "metadataUserId": "kasutaja ID",
+        "metadataEmail": "e-post",
+        "metadataIp": "IP-aadress",
+        "contextUserId": "kasutaja ID",
+        "contextEmail": "e-post",
+        "contextIp": "IP-aadress",
+        "message": "sõnum",
+        "toAddress": "saaja aadress",
+        "subject": "teema",
+        "html": "HTML-sisu",
+        "text": "tekst"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Peatatud"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administraator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Kasutaja",
+      "editor": "Toimetaja",
+      "inspector": "Kontrollija (ainult lugemine)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Kehtib (päeva)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-posti ei õnnestunud kinnitada",
     "platformAdministrator": "Platvormi administraator",
     "platformAdministratorExplained": "Haldab kõiki saite ja platvormi. Omaniku kontot muuta ega kustutada ei saa.",
-    "administratorNotChanged": "Administraatori rolli ei muudetud."
+    "administratorNotChanged": "Administraatori rolli ei muudetud.",
+    "rolePurposes": {
+      "admin": "Täielik juurdepääs süsteemile",
+      "editor": "Ainult sisuhaldus",
+      "user": "Tavaline juurdepääs",
+      "inspector": "Näeb kõike, mida administraator, ega saa midagi muuta. Andke kontrolli ajaks ja võtke pärast ära."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Saidi seaded ({{what}}) määratakse iga saidi sees – valige sait saidimenüüst.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, tuletatud esiosa keelest „{{language}}“",
     "noneNoCountryIsSet": "puudub – riiki pole määratud ja esiosa keel ei nimeta ühtegi",
     "theDefaultDeclaredBy": "{{plugin}} määratud vaikeväärtus – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "platvormi määratud vaikeväärtus – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (vaikimisi)",
     "theBuiltInFromcodeAdmin": "Sisseehitatud Fromcode'i halduskonsooli välimus.",
     "noCertificate": "Sertifikaat puudub",

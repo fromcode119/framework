@@ -1,4 +1,4 @@
-import { BrowserStateClient, CookieConstants } from '@fromcode119/core/client';
+import { AdminScopeHeaderConstants, BrowserStateClient, CookieConstants } from '@fromcode119/core/client';
 import { AdminApiHttpService } from '@/lib/api-http-service';
 import { AdminApiSessionGuardService } from '@/lib/api-session-guard-service';
 import { AdminSiteBinding } from '@/lib/admin-site-binding';
@@ -25,7 +25,9 @@ export class AdminApi {
     }
 
     const token = AdminApi.browserState.readCookie(CookieConstants.AUTH_TOKEN);
-    const dedupeKey = `${AdminApi.getURL(path)}|${token ? 'auth' : 'anon'}`;
+    // A platform page asks some things of the site it stands over: another scope is another answer.
+    const scope = (options?.headers as Record<string, string> | undefined)?.[AdminScopeHeaderConstants.NAME] ?? 'page';
+    const dedupeKey = `${AdminApi.getURL(path)}|${token ? 'auth' : 'anon'}|${scope}`;
     const now = Date.now();
     const cachedResponse = AdminApi.cachedGetResponses.get(dedupeKey);
     if (cachedResponse && cachedResponse.expiresAt > now) {

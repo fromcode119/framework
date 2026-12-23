@@ -3,7 +3,6 @@ import { bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { AuthUtils } from '@/lib/auth-utils';
 import { WorkspaceAppearanceLock } from '@/lib/appearance/workspace-appearance-lock';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminPathUtils } from '@/lib/admin-path';
@@ -34,9 +33,10 @@ export class WorkspaceAccessDenied extends AdminComponent {
    * doing one thing.
    */
   @bound
-  private signOut(): void {
-    AuthUtils.purgeAuth();
-    window.location.href = AdminPathUtils.toBrowserPath(AdminConstants.ROUTES.AUTH.LOGIN);
+  private async signOut(): Promise<void> {
+    // Ends the session on the server too; the page is then loaded anew, so nothing of this account stays in it.
+    await this.auth.logout();
+    window.location.href = AdminPathUtils.toSitePath(AdminConstants.ROUTES.AUTH.LOGIN);
   }
 
   render(): ReactElement {

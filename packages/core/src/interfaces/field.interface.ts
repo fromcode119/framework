@@ -40,6 +40,9 @@ export interface IField {
    * A relationship to whichever collection REGISTERED itself as this entity's provider, instead of a
    * hardcoded `relationTo: '<other-plugin>-<collection>'`. The framework substitutes the provider's
    * slug into `relationTo`, so the searchable control, the list display and every join are unchanged.
+   *
+   * On a `text` or `json` field with the tag control it offers the same records and stores the value of
+   * `admin.sourceField` (a short name) instead of the record's id.
    */
   relationToEntity?: string;
   hasMany?: boolean; // For relationship

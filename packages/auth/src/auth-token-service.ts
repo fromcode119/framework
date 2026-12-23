@@ -1,3 +1,4 @@
+import { SessionCheckUnavailableError } from '@auth/session-check-unavailable-error';
 import * as jwt from 'jsonwebtoken';
 import * as bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
@@ -121,6 +122,7 @@ export class AuthTokenService {
 
       return decoded as IUser;
     } catch (err) {
+      if (err instanceof SessionCheckUnavailableError) throw err;
       throw new Error(err instanceof Error ? err.message : 'Invalid or expired token');
     }
   }

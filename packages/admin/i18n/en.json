@@ -190,6 +190,11 @@
       "relatedEmpty": "No other plugin holds a record linked to this one yet.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Open full page",
+        "leaveUnsaved": "What you typed and have not saved here will be lost."
+      },
+      "progress": "Progress",
       "backLinks": {
         "title": "Belonging to this",
         "empty": "Nothing here yet.",
@@ -220,6 +225,8 @@
       "failed": "Operation failed",
       "validationError": "Validation error",
       "fieldRequired": "{{label}} is required.",
+      "fieldNotUnique": "“{{label}}” is already used by another record.",
+      "recordNotSaved": "The record was not saved. Your changes are still on the screen.",
       "hardRestoreConfirm": "Are you sure you want to PERMANENTLY restore the live record to version {{version}}? This will update the database immediately.",
       "hardRestored": "Record permanently restored to version {{version}}",
       "restoreFailed": "Failed to restore record",
@@ -597,8 +604,8 @@
       "explicitMode": "Explicitly uses this layout from the active theme."
     },
     "scopeGate": {
-      "text": "{{what}} belongs to the platform and is not part of this site. Switch to Platform scope to open it.",
-      "open": "Open Platform Scope"
+      "text": "{{what}} belongs to the platform and is not part of this site.",
+      "open": "Open in Platform"
     },
     "view": {
       "thisIsAPlatformScreen": "This is a platform screen",
@@ -681,20 +688,21 @@
       "configureHint": "The default console with every setting",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Choose a site",
-      "platformHint": "No site — plugins, themes, sources, sites, platform settings",
       "viaRole": "via platform role",
       "switch": "Switch site",
-      "lockedShort": "This console is for one site."
+      "lockedShort": "This console is for one site.",
+      "recent": "Recently opened",
+      "all": "All · {{count}}",
+      "search": "Search sites",
+      "noMatches": "No such site",
+      "everySite": "Applies to all sites"
     },
     "account": {
-      "singleSite": "The site this deployment serves",
       "sites": "Sites",
       "addSite": "Add a site",
       "notHere": "This console has no account page.",
       "profile": "View profile",
       "certificates": "Certificates",
-      "systemSettings": "System settings",
       "signOut": "Sign out",
       "account": "Account",
       "yours": "Your account",
@@ -722,7 +730,8 @@
       "expand": "Expand Sidebar",
       "search": "Search",
       "searchShortcut": "⌘K",
-      "noMatches": "Nothing in the menu matches “{{query}}”"
+      "noMatches": "Nothing in the menu matches “{{query}}”",
+      "updateWaits": "An update is waiting"
     },
     "workspace": {
       "unavailable": "Workspace unavailable",
@@ -734,10 +743,8 @@
       "askAdmin": "Someone who administers it can add you."
     },
     "chooser": {
-      "unavailable": "Not available",
       "noAccess": "No site access",
       "emptyText": "Your account is not a member of any site yet, so there is nothing here to administer. A platform admin can add you to one.",
-      "text": "What you can do is decided per site, so pick the one you want to work in. You can switch at any time from the header.",
       "signedInAs": "You’re signed in as <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "No AI workspace extension is registered. Add an admin extension that mounts <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "by {{company}}",
-      "markAlt": "{{name}} mark"
+      "by": "by {{company}}"
     },
     "openMenu": "Open menu",
     "notifications": {
@@ -1023,7 +1029,7 @@
         "title": "Team",
         "count": "{{count}} users",
         "alone": "You are the only user",
-        "action": "Invite"
+        "action": "Add"
       },
       "theme": {
         "active": "Theme: {{name}}",
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -2930,7 +2941,7 @@
       "selectFrontendLocale": "Select frontend locale",
       "localeUrlStrategy": "Locale URL Strategy",
       "defaultLocaleOnlyPaths": "Default-language-only paths",
-      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog`. A page under a listed prefix gets no language alternates (hreflang) and is listed once in the sitemap. Its canonical address stays the default-language one, and a request under a language prefix (`/nl/blog/...`) is redirected permanently to the default-language address. `/blog` covers `/blog` and everything under it, not `/blogger`. Leave empty when every page is published in every enabled language.",
+      "defaultLocaleOnlyPathsDescription": "Path prefixes that exist in the default language only, for example `/blog` (with everything under it, not `/blogger`). Such a page has no other languages and is in the sitemap once, and `/nl/blog/...` leads to its default-language address. Empty: every page is in every enabled language.",
       "chooseLocaleRoutingStyleLocale": "Choose locale routing style: `?locale=bg`, `/bg/...`, or locale hidden in URL.",
       "queryParameterLocaleBg": "Query Parameter (?locale=bg)",
       "pathPrefixBg": "Path Prefix (/bg/...)",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymise",
       "strategyRetain": "Retain",
       "declaredBy": "Default declared by {{plugin}}",
+      "declaredByPlatform": "Default declared by platform",
       "inheritsValue": "inherits: {{value}}",
       "legalBasis": "Legal basis",
-      "theSiteColumnIsSet": "The \"This site\" column is set inside a site. Choose a site in the switcher to change it."
+      "theSiteColumnIsSet": "The \"This site\" column is set inside a site. Choose a site in the switcher to change it.",
+      "datasets": {
+        "account": "Platform account",
+        "person": "Person record, addresses, relationships and person fields",
+        "sessions": "Sign-in sessions",
+        "signInRecords": "Sign-in records: tokens, attempt counters, second factors",
+        "roles": "Site membership and roles",
+        "recordVersions": "Edit history of the subject's own records",
+        "auditLog": "Audit trail",
+        "systemLog": "System log",
+        "emailLog": "Emails sent to the subject"
+      },
+      "fields": {
+        "email": "email",
+        "username": "username",
+        "firstName": "first name",
+        "lastName": "last name",
+        "phone": "phone",
+        "address": "address",
+        "personFields": "person fields",
+        "ipAddress": "ip address",
+        "userAgent": "user agent",
+        "passwordHistory": "password history",
+        "secondFactor": "second factor",
+        "roles": "roles",
+        "versionData": "version data",
+        "metadataUserId": "metadata.user id",
+        "metadataEmail": "metadata.email",
+        "metadataIp": "metadata.ip",
+        "contextUserId": "context.user id",
+        "contextEmail": "context.email",
+        "contextIp": "context.ip",
+        "message": "message",
+        "toAddress": "to address",
+        "subject": "subject",
+        "html": "html",
+        "text": "text"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "User",
+      "editor": "Editor",
+      "inspector": "Inspector (read-only)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Valid for (days)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Could not confirm the email",
     "platformAdministrator": "Platform administrator",
     "platformAdministratorExplained": "Administers every site and the platform. Cannot change or delete the owner account.",
-    "administratorNotChanged": "The administrator role was not changed."
+    "administratorNotChanged": "The administrator role was not changed.",
+    "rolePurposes": {
+      "admin": "Full system access",
+      "editor": "Content management only",
+      "user": "Standard access",
+      "inspector": "Sees everything an administrator sees and cannot change anything. Give it to an account for an inspection, take it away after."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site settings ({{what}}) are set inside each site — choose one from the site menu.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, derived from the frontend language “{{language}}”",
     "noneNoCountryIsSet": "none — no country is set and the frontend language names none",
     "theDefaultDeclaredBy": "the default declared by {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "the default declared by platform — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (default)",
     "theBuiltInFromcodeAdmin": "The built-in Fromcode admin appearance.",
     "noCertificate": "No certificate",

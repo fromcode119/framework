@@ -3,6 +3,7 @@ import { Request, Response } from 'express';
 import { ApplicationUrlUtils, Logger, PluginState, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
 import path from 'path';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
+import { AdminNavigationPayload } from '@api/services/system/admin-navigation-payload';
 import { AdminNavigationScopeFilter } from '@api/services/system/admin-navigation-scope-filter';
 import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { SiteVisibilityGate } from '@api/server/site-visibility-gate';
@@ -70,26 +71,13 @@ export class SystemMetadataController {
           widgets: localizer.widgets(plugin.slug, plugin.admin?.widgets),
         },
       }));
-      const adminLabels = new Map<string, string>((metadata.plugins || []).map((plugin: any) => [plugin.slug, String(plugin.admin?.label || '')]));
-      metadata.menu = localizer.menu(metadata.menu || [], (slug) => adminLabels.get(slug) || '');
-      metadata.secondaryPanel = localizer.panel(metadata.secondaryPanel || this.runtime.buildDefaultSecondaryPanel(), 'system');
-      // Two filters, one place. Platform-only entries (Sites, Sources) never reach a tenant admin's
-      // payload; site-only entries never reach an operator standing on no site, because with no
-      // tenant bound their screens would answer zero rows and say nothing about why. Both are applied
-      // HERE, server side: hiding in the client would still hand the payload out.
-      const isPlatformAdmin = await this.runtime.isPlatformAdmin(req);
-      const menu = AdminNavigationScopeFilter.apply(metadata.menu, isPlatformAdmin);
-      const panel = AdminNavigationScopeFilter.applyToPanel(metadata.secondaryPanel, isPlatformAdmin);
-      metadata.menu = menu.menu;
-      metadata.secondaryPanel = panel.panel;
-      // What scope this payload describes, and which paths it withheld — so the console can say
-      // "this page belongs to a site" for a bookmarked link instead of rendering an empty screen.
+      const navigation = new AdminNavigationPayload(this.runtime, localizer, await this.runtime.isPlatformAdmin(req));
+      Object.assign(metadata, navigation.of(metadata));
+      metadata.counterpart = await navigation.counterpart(req);
+      // What scope this payload describes, beside the paths withheld from it — so the console can say
+      // "this page belongs to a site" for a bookmarked link instead of rendering an empty screen, and the
+      // mirror for a platform page opened inside one. The two need opposite advice, hence two lists.
       metadata.scope = AdminNavigationScopeFilter.hasSite() ? AdminScope.SITE : AdminScope.PLATFORM;
-      metadata.siteScopedPaths = [...new Set([...menu.removedPaths, ...panel.removedPaths])];
-      // The mirror: withheld because a site IS selected and these belong to the platform. Reported
-      // separately because the two need opposite advice — one says "choose a site", the other says
-      // "switch to Platform".
-      metadata.platformScopedPaths = [...new Set([...menu.platformPaths, ...panel.platformPaths])];
       res.json(metadata);
     } catch (error: any) {
       res.status(500).json({ error: error.message });

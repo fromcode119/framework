@@ -19,6 +19,7 @@ import { IPersonalDataSourceDescriptor } from '@core/plugin/services/interfaces/
 import { IPluginContextPeople } from '@core/plugin/interfaces/plugin-context-people.interface';
 import { MetaContextProxy } from '@core/plugin/context/meta';
 import { IPeopleAddressRef } from '@core/plugin/services/interfaces/people-address-ref.interface';
+import { PersonAccountLink } from '@core/plugin/services/people/person-account-link';
 import { PeopleRowMapper } from '@core/plugin/context/people-row-mapper';
 
 export class PeopleContextProxy {
@@ -70,6 +71,10 @@ export class PeopleContextProxy {
           await db.update(SystemConstants.TABLE.PEOPLE, { id: existing.id }, update);
         }
         return { ...existing, ...update };
+      }
+      if (data.userId == null) {
+        const account = await PersonAccountLink.accountFor(db, data.email);
+        if (account != null) data.userId = account;
       }
       try { return PeopleRowMapper.toPerson(await db.insert(SystemConstants.TABLE.PEOPLE, data)); } catch (error) {
         // Two requests for someone new both found nobody and the other inserted first: theirs is filled, no request fails.

@@ -50,7 +50,7 @@ export class RolesAuditSidebar extends PureReactor {
             <div>
               {logs.slice(0, 6).map((log, i) => (
                 <ListRow key={log.id || i} title={log.message} description={RolesAuditSidebar.owner(log)} descriptionTitle={log.message}
-                  actions={<StateBadge tone={RolesAuditSidebar.tone(log.level)}>{new Date(log.timestamp).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</StateBadge>} />
+                  actions={<StateBadge tone={RolesAuditSidebar.tone(log.level)}>{new Date(log.timestamp).toLocaleTimeString(AdminI18n.locale, { hour: '2-digit', minute: '2-digit' })}</StateBadge>} />
               ))}
             </div>
           ) : (

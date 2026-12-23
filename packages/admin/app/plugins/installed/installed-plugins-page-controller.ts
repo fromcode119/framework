@@ -19,9 +19,12 @@ export class InstalledPluginsPageController {
   private static readonly ARCHIVE_CHUNK_SIZE_BYTES = 4 * 1024 * 1024;
   private static readonly MARKETPLACE_TIMEOUT_MS = 3000;
 
-  /** Installed plugins, forcing a registry refresh so the list reflects the running API. */
+  /**
+   * Installed plugins, as the running API holds them. Installing, updating and removing keep that list right;
+   * a scan of everything on disk is the platform's start-up work, not a page's.
+   */
   static async fetchPlugins(): Promise<ILoadedPlugin[]> {
-    const result = await AdminApi.get(`${AdminConstants.ENDPOINTS.PLUGINS.LIST}?refresh=1`);
+    const result = await AdminApi.get(AdminConstants.ENDPOINTS.PLUGINS.LIST, { noDedupe: true });
     // Hydrate here so `plugin.state === PluginState.ACTIVE` holds downstream — the wire sends strings.
     return LoadedPluginHydration.many<ILoadedPlugin>(result);
   }

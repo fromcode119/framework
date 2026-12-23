@@ -6,6 +6,7 @@ import { ClientType } from '@fromcode119/core/client';
 import { BrowserStateClient } from '@fromcode119/core/client';
 import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
 import { IMenuItem } from '@react/interfaces/menu-item.interface';
+import { IMenuCounterpart } from '@react/interfaces/menu-counterpart.interface';
 import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { PluginContextRegistry } from '@react/plugin-context';
@@ -63,6 +64,7 @@ export class PluginsProviderInternal extends Bridge<IPluginsProviderRuntimeValue
     const [activeTheme, setActiveTheme] = React.useState<any>(seed.activeTheme);
     const [menuItems, setMenuItems] = React.useState<IMenuItem[]>(seed.menuItems);
     const [secondaryPanel, setSecondaryPanel] = React.useState<ISecondaryPanelState>(seed.secondaryPanel);
+    const [counterpart, setCounterpart] = React.useState<IMenuCounterpart | null>(null);
     const [collections, setCollections] = React.useState<ICollectionMetadata[]>(seed.collections);
     const [fieldComponents, setFieldComponents] = React.useState<Record<string, any>>({});
     const [plugins, setPlugins] = React.useState<any[]>(seed.plugins);
@@ -97,6 +99,7 @@ export class PluginsProviderInternal extends Bridge<IPluginsProviderRuntimeValue
       locale,
       setActiveTheme,
       setCollections,
+      setCounterpart,
       setIsReady,
       setMenuItems,
       setPlugins,
@@ -188,7 +191,7 @@ export class PluginsProviderInternal extends Bridge<IPluginsProviderRuntimeValue
 
     const value = ContextProviderValueHooks.useContextValue({
       slots, overrides, themeVariables, themeLayouts, themeStyleVariants, activeTheme, menuItems,
-      secondaryPanel, collections, fieldComponents, plugins, settings, pluginState, effectiveTranslations,
+      secondaryPanel, counterpart, collections, fieldComponents, plugins, settings, pluginState, effectiveTranslations,
       locale, refreshVersion, isReady, triggerRefresh, setLocale, t, emit, on, registerPluginApi,
       getPluginApi, hasPluginApi, pluginApiSubscription: pluginApiStore, setPluginState, registerContentTransformer, registerSlotComponent,
       registerFieldComponent, registerOverride, registerMenuItem, replaceMenuItems, registerCollection,

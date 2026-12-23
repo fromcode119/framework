@@ -11,6 +11,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { VersionChangeSummary } from '@/components/collection/version-change-summary';
 
+/** The versions, newest first. It carries no name of its own: the drawer that holds it does. */
 export class SidebarVersions extends PureReactor {
   @prop declare revisions: any[];
   @prop declare revisionsLoading: boolean;
@@ -44,7 +45,7 @@ export class SidebarVersions extends PureReactor {
   render(): ReactNode {
     const { revisions, revisionsLoading, activeVersionId, setSelectedRevision, setFormData, setActiveVersionId, loadMoreRevisions, hasMoreRevisions, formData } = this;
     return (
-      <ListShell title={AdminI18n.t('collection.edit.versions')} count={revisions.length}
+      <ListShell
         foot={hasMoreRevisions && !revisionsLoading ? <Button variant={ButtonVariant.SECONDARY} onClick={loadMoreRevisions}>{AdminI18n.t('collection.edit.loadMoreVersions')}</Button> : undefined}>
         {revisions.length === 0 && !revisionsLoading ? <EmptyState inline title={AdminI18n.t('collection.edit.noVersions')} /> : (
           <div>
@@ -61,7 +62,7 @@ export class SidebarVersions extends PureReactor {
                   badges={isCurrent ? <StateBadge tone="info">{AdminI18n.t('users.current')}</StateBadge> : undefined}
                   description={line || undefined}
                   descriptionTitle={line}
-                  meta={v.date.toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
+                  meta={v.date.toLocaleString(AdminI18n.locale, { dateStyle: 'short', timeStyle: 'short' })}
                   menu={isCurrent ? undefined : [{
                     label: AdminI18n.t('collection.edit.restore'),
                     icon: <FrameworkIcons.Refresh size={15} />,

@@ -103,7 +103,7 @@ export class GeoLocationCard extends AdminComponent {
   private static when(iso: unknown): string {
     const date = new Date(String(iso || ''));
     if (Number.isNaN(date.getTime())) return '';
-    return date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short', hourCycle: SiteClock.hourCycle() });
+    return date.toLocaleString(AdminI18n.locale, { dateStyle: 'medium', timeStyle: 'short', hourCycle: SiteClock.hourCycle() });
   }
 
   /** What is on disk for one of the two databases, as a sentence. */

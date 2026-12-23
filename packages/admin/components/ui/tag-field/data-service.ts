@@ -69,7 +69,7 @@ export class TagFieldDataService {
     mergeLabels: (labels: Record<string, string>) => void;
   }): Promise<void> {
     const { props, tags, labels, sourceUnavailableMessage, setSourceUnavailable, mergeLabels } = params;
-    const { sourceCollection, sourceField, apiOverrides } = props;
+    const { sourceCollection, sourceField, storedField, apiOverrides } = props;
     const sourceCollectionCandidates = TagFieldDataService.resolveCollectionCandidates(sourceCollection);
 
     if (!sourceCollection || tags.length === 0) return;
@@ -79,7 +79,7 @@ export class TagFieldDataService {
     if (missing.length === 0) return;
 
     try {
-      const searchKey = sourceField || 'slug';
+      const searchKey = storedField || sourceField || 'slug';
       const newLabels = { ...labels };
       await Promise.all(missing.map(async (t) => {
          try {
@@ -92,7 +92,7 @@ export class TagFieldDataService {
            for (const candidateCollection of collectionsToTry) {
              if (!candidateCollection || doc) break;
 
-             if (!apiOverrides?.search && !isNaN(Number(t))) {
+             if (!apiOverrides?.search && !storedField && !isNaN(Number(t))) {
                try {
                  const byIdUrl = `${AdminConstants.ENDPOINTS.COLLECTIONS.BASE}/${candidateCollection}/${t}`;
                  const byId = await AdminApi.get(byIdUrl);
@@ -156,7 +156,7 @@ export class TagFieldDataService {
       props, inputValue, sourceUnavailableMessage, tags,
       setSuggestions, setSourceUnavailable, setSourceUnavailableWithSuggestions, mergeLabels,
     } = params;
-    const { sourceCollection, collectionSlug, sourceField, fieldName, apiOverrides } = props;
+    const { sourceCollection, collectionSlug, sourceField, storedField, fieldName, apiOverrides } = props;
     const sourceCollectionCandidates = TagFieldDataService.resolveCollectionCandidates(sourceCollection);
 
     if (inputValue.length < 1 && !sourceCollection) {
@@ -213,7 +213,7 @@ export class TagFieldDataService {
           if (typeof item === 'object' && item !== null) {
             let rawValue =
               sourceCollection
-                ? (item.id ?? item._id ?? item.value ?? item.slug)
+                ? ((storedField ? item[storedField] : undefined) ?? item.id ?? item._id ?? item.value ?? item.slug)
                 : (
                     (sourceField && item[sourceField] !== undefined && item[sourceField] !== null
                       ? item[sourceField]

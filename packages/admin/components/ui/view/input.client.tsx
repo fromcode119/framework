@@ -1,9 +1,11 @@
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
-import { InputHTMLAttributes, ReactNode } from 'react';
-import { PureReactor, prop, ref } from '@fromcode119/react-class-components';
+import { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
+import { PureReactor, bound, prop, ref } from '@fromcode119/react-class-components';
 import { Ref } from '@fromcode119/react-class-components';
 import { UiFieldUtils } from '@/lib/ui';
 import { FieldErrorMark } from '@/components/ui/view/field-error-mark.client';
+import { DateTimePicker } from '@/components/ui/date-time-picker/view/index.client';
+import { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enums/date-time-picker-granularity.enum';
 
 export class Input extends PureReactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
@@ -38,7 +40,40 @@ export class Input extends PureReactor {
     return value;
   }
 
+  /**
+   * The browser's own date and time boxes follow the computer's language and look like nothing else in
+   * the console, so a field asking for one is drawn with the console's picker instead.
+   */
+  private static readonly PICKERS: Readonly<Record<string, DateTimePickerGranularity>> = {
+    date: DateTimePickerGranularity.DATE,
+    time: DateTimePickerGranularity.TIME,
+    month: DateTimePickerGranularity.MONTH,
+  };
+
+  /** The picker answers with a value; the caller listens for an input's change event, so it gets one. */
+  @bound private picked(value: string | null): void {
+    const target = { value: value ?? '', name: this.rest.name ?? '' };
+    this.rest.onChange?.({ target, currentTarget: target } as unknown as ChangeEvent<HTMLInputElement>);
+  }
+
+  private picker(granularity: DateTimePickerGranularity): ReactNode {
+    return (
+      <div className={`fc-field-stack w-full ${this.className ?? ''}`} role="group" aria-label={this.label || this.rest['aria-label']}>
+        {this.label ? (
+          <span className={UiFieldUtils.TEXT.LABEL}>
+            {this.label}
+            {this.rest.required ? <span className="fc-tone-danger ms-1" aria-hidden="true">*</span> : null}
+          </span>
+        ) : null}
+        <DateTimePicker value={String(this.normalizedValue ?? '')} granularity={granularity} size={this.size} error={this.error}
+          disabled={this.rest.disabled || this.rest.readOnly} placeholder={this.rest.placeholder} onChange={this.picked} />
+      </div>
+    );
+  }
+
   render(): ReactNode {
+    const granularity = Input.PICKERS[String(this.rest.type ?? '')];
+    if (granularity) return this.picker(granularity);
     const className = this.className ?? '';
     const inputClassName = this.inputClassName ?? '';
     const size = this.size ?? FieldSize.MD;
@@ -53,6 +88,7 @@ export class Input extends PureReactor {
         {this.label && (
           <label className={UiFieldUtils.TEXT.LABEL} htmlFor={id} onClick={id ? undefined : () => this.focus()}>
             {this.label}
+            {this.rest.required ? <span className="fc-tone-danger ms-1" aria-hidden="true">*</span> : null}
           </label>
         )}
         <div className="fc-field-wrap">

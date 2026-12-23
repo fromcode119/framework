@@ -1,5 +1,8 @@
 import { ReactNode } from 'react';
-import { PureReactor, prop } from '@fromcode119/react-class-components';
+import { prop } from '@fromcode119/react-class-components';
+import { AdminComponent } from '@/components/view/admin-component.client';
+import { NotificationType } from '@/components/enums/notification-type.enum';
+import { FileDownload } from '@/lib/file-download';
 import { Card } from '@/components/ui/view/card.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { SiteRecord } from '@/lib/tenants/site-record';
@@ -7,22 +10,26 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { FrameworkIcons } from '@fromcode119/react';
-import { ThemeMode } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
- * A site's export archives, as links that download.
+ * A site's export archives, each with a button that downloads it.
  *
  * This card used to print one filename and send the operator to Settings → Backups to find it — a
  * "go elsewhere" that made a working feature look broken. The archives were always real; only the
  * card was inert.
  */
-export class SiteExportsCard extends PureReactor {
-  declare props: Pick<SiteExportsCard, 'site' | 'theme'>;
+export class SiteExportsCard extends AdminComponent {
 
   @prop declare site: SiteRecord;
-  @prop declare theme: ThemeMode;
 
+  private async download(id: string): Promise<void> {
+    try {
+      await FileDownload.save(AdminConstants.ENDPOINTS.SYSTEM.BACKUP_DOWNLOAD(id));
+    } catch (error: unknown) {
+      this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('sites.download'), error instanceof Error ? error.message : String(error));
+    }
+  }
 
   /** A size an operator reads, rather than a byte count. */
   private static megabytes(bytes: number): string {
@@ -49,7 +56,7 @@ export class SiteExportsCard extends PureReactor {
                 </div>
                 <div className="flex-1 min-w-0">
                   <span className={`text-sm font-medium tracking-tight truncate fc-tone-text`}>
-                    {new Date(entry.modifiedAt).toLocaleString()}
+                    {new Date(entry.modifiedAt).toLocaleString(AdminI18n.locale)}
                   </span>
                   <p className={`text-xs leading-snug truncate font-mono fc-tone-muted`}>{entry.filename}</p>
                 </div>
@@ -57,9 +64,7 @@ export class SiteExportsCard extends PureReactor {
                   <span className={`fc-size-xs tabular-nums fc-tone-muted`}>
                     {SiteExportsCard.megabytes(entry.sizeBytes)}
                   </span>
-                  <a href={AdminConstants.ENDPOINTS.SYSTEM.BACKUP_DOWNLOAD(entry.id)} download className="no-underline">
-                    <Button size={FieldSize.SM} variant={ButtonVariant.OUTLINE} icon={<FrameworkIcons.Download size={13} />}>{AdminI18n.t('sites.download')}</Button>
-                  </a>
+                  <Button size={FieldSize.SM} variant={ButtonVariant.OUTLINE} icon={<FrameworkIcons.Download size={13} />} onClick={() => { void this.download(entry.id); }}>{AdminI18n.t('sites.download')}</Button>
                 </div>
               </div>
             ))}

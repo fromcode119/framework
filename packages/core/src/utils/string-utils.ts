@@ -52,6 +52,16 @@ export class StringUtils {
   }
 
   /**
+   * A declared name as ONE segment of a dictionary key: `stock-alerts` → `stockAlerts`,
+   * `metadata.userId` → `metadataUserId`. A dot left in would be read as a step into the dictionary.
+   */
+  static toKeySegment(value: unknown): string {
+    return String(value ?? '')
+      .replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '')
+      .replace(/[^a-zA-Z0-9]+([a-zA-Z0-9])/g, (_, next) => String(next).toUpperCase());
+  }
+
+  /**
    * Recursively normalize object keys from snake_case to camelCase.
    */
   static toCamelCaseKeysDeep(value: unknown): unknown {

@@ -27,6 +27,7 @@ describe('ContextProviderApiHooks — a write forgets the reads remembered befor
       setCollections: noop,
       setMenuItems: noop,
       setSecondaryPanel: noop,
+      setCounterpart: noop,
       setSettings: noop,
       setActiveTheme: noop,
       setThemeVariables: noop,

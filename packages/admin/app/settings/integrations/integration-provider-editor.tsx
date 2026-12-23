@@ -32,6 +32,8 @@ import { EmailDeliveryRoute } from '@fromcode119/core/client';
  */
 export class IntegrationProviderEditor extends PureReactor {
   static readonly FORM_ID = 'integration-provider-form';
+  /** The provider a type falls back to while nothing is set up: named as one, it read "Not set up is in use". */
+  private static readonly NOTHING = 'none';
 
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
   declare props: Pick<IntegrationProviderEditor, 'activeIntegration' | 'editor' | 'currentProviderDefinition' | 'fieldOptionsService' | 'dynamicFieldOptions' | 'dynamicFieldErrors' | 'dynamicFieldLoading' | 'patchEditor' | 'onSubmit' | 'onChooseProvider' | 'onBack' | 'canRemove' | 'confirmingRemove' | 'removing' | 'onRequestRemove' | 'onCancelRemove' | 'onConfirmRemove'>;
@@ -95,7 +97,7 @@ export class IntegrationProviderEditor extends PureReactor {
   /** What the type runs on right now, and where that came from. Read only: it follows what is saved. */
   private statusText(): string {
     const active = this.activeIntegration.active;
-    if (!active?.provider) return AdminI18n.t('settings.integrations.statusNothingInUse');
+    if (!active?.provider || active.provider === IntegrationProviderEditor.NOTHING) return AdminI18n.t('settings.integrations.statusNothingInUse');
     const label = this.activeIntegration.providers.find((provider) => provider.key === active.provider)?.label || active.provider;
     const source = String((active.source as any)?.value ?? active.source ?? '');
     const sourceText = source === 'stored'

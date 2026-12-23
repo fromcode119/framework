@@ -26,10 +26,12 @@ import { PendingSaves } from '@/lib/settings/pending-saves';
  * Its values are written by the page's save bar, together with the rest of the person.
  */
 export class PersonFieldsPanel extends Reactor {
-  declare props: Pick<PersonFieldsPanel, 'personId' | 'theme'>;
+  declare props: Pick<PersonFieldsPanel, 'personId' | 'theme' | 'onFields'>;
 
   @prop declare personId: string | number;
   @prop declare theme: ThemeMode;
+  /** Told which fields the site declares, so the page does not ask for one of them again. */
+  @prop declare onFields?: (keys: string[]) => void;
 
   @state fields: IPersonFieldDefinition[] = [];
   @state values: Record<string, string | number | boolean | string[] | null> = {};
@@ -59,6 +61,7 @@ export class PersonFieldsPanel extends Reactor {
         AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.PERSON_FIELD_VALUES(this.personId)),
       ]);
       this.fields = fields?.docs ?? [];
+      this.onFields?.(this.fields.map((field) => field.key));
       this.values = values?.values ?? {};
       this.pending?.mark();
     } catch (error: any) {

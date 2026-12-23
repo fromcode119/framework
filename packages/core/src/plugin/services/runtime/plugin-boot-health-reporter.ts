@@ -7,6 +7,7 @@ import { NotificationsContextProxy } from '@core/plugin/context/notifications';
 import { PluginCapabilityApprovalPolicy } from '@core/plugin/services/security/plugin-capability-approval-policy';
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
+import { PlatformAlertLanguage } from '@core/email/platform-alert-language';
 import { PluginHealthNotificationTemplateService } from '@core/plugin/services/health/plugin-health-notification-template-service';
 import { IPluginHealthNotificationData } from '@core/plugin/services/interfaces/plugin-health-notification-data.interface';
 import { PluginHealthReportService } from '@core/plugin/services/health/plugin-health-report-service';
@@ -93,7 +94,7 @@ export class PluginBootHealthReporter {
       // An unreadable memory must not silence the alert: with nothing remembered it is simply sent.
       if (current === await memory.last().catch(() => '')) return;
       if (summary) {
-        const message = PluginHealthNotificationTemplateService.render(summary);
+        const message = PluginHealthNotificationTemplateService.render(summary, await PlatformAlertLanguage.resolve());
         const notifications = NotificationsContextProxy.createNotificationsProxy(this.manager, 'core');
         await notifications.notifyAdmins({ subject: message.subject, text: message.text, html: message.html }, { category: FrameworkAdminAlerts.PLUGIN_HEALTH, template: 'plugin-health-notification' });
         this.logger.warn(message.subject);

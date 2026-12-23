@@ -1,3 +1,4 @@
+import { StringUtils } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { IPersonalDataPolicyChoice } from '@/app/settings/personal-data/interfaces/personal-data-policy-choice.interface';
@@ -28,8 +29,8 @@ export class PersonalDataPolicyClient {
       const plugin = String(row?.pluginSlug ?? '');
       return {
         id: String(row?.id ?? ''),
-        label: String(row?.label ?? ''),
-        fields: Array.isArray(row?.fields) ? row.fields.map((field: any) => PersonalDataPolicyClient.fieldLabel(String(field))) : [],
+        label: PersonalDataPolicyClient.ownWord(plugin, 'datasets', row?.key) || String(row?.label ?? ''),
+        fields: PersonalDataPolicyClient.fieldLabels(plugin, row),
         strategies: Array.isArray(row?.strategies) ? row.strategies.map((s: any) => String(s)) : [],
         strategy: String(row?.strategy ?? ''),
         reason: String(row?.reason ?? ''),
@@ -37,10 +38,17 @@ export class PersonalDataPolicyClient {
         // Phrased "the default declared by X", never "X default": the framework's own datasets are
         // addressed as `platform`, and "platform default — anonymise" sitting under a column headed
         // "Platform default" reads as the platform LAYER rather than as the declaring owner.
-        declaredProvenance: AdminI18n.t('lib.theDefaultDeclaredBy', { plugin, strategy: PersonalDataPolicyClient.strategyLabel(String(row?.defaultStrategy ?? '')) }),
+        declaredProvenance: PersonalDataPolicyClient.declaredDefault(plugin, PersonalDataPolicyClient.strategyLabel(String(row?.defaultStrategy ?? ''))),
         problem: String(row?.problem ?? ''),
       };
     });
+  }
+
+  /** What the dataset's owner falls back to; the platform is an ordinary word here, not a plugin's name. */
+  private static declaredDefault(plugin: string, strategy: string): string {
+    return plugin === PersonalDataPolicyClient.PLATFORM
+      ? AdminI18n.t('lib.theDefaultDeclaredByPlatform', { strategy })
+      : AdminI18n.t('lib.theDefaultDeclaredBy', { plugin, strategy });
   }
 
   /** A strategy in the console's language; the three the platform runs are a closed list. */
@@ -61,11 +69,32 @@ export class PersonalDataPolicyClient {
    * this page does not know keeps the server's words rather than being renamed.
    */
   static provenanceLabel(source: string, plugin: string, fallback: string): string {
+    if (source === 'declared' && plugin === PersonalDataPolicyClient.PLATFORM) return AdminI18n.t('settings.personalData.declaredByPlatform');
     if (source === 'declared') return AdminI18n.t('settings.personalData.declaredBy', { plugin });
     if (source === 'site') return AdminI18n.t('settings.personalData.thisSite');
     if (source === 'platform') return AdminI18n.t('settings.personalData.platformDefault');
     return fallback;
   }
+
+  /**
+   * Each field by its owner's word for it: a plugin's comes with the row, already in this language, and
+   * the platform's own from the console's dictionary. A field neither has a word for shows its key as words.
+   */
+  private static fieldLabels(plugin: string, row: any): string[] {
+    if (!Array.isArray(row?.fields)) return [];
+    return row.fields.map((field: any, index: number) => PersonalDataPolicyClient.ownWord(plugin, 'fields', field)
+      || String(row?.fieldLabels?.[index] ?? '')
+      || PersonalDataPolicyClient.fieldLabel(String(field)));
+  }
+
+  /** The console's word for something the PLATFORM declares; '' for a plugin's, whose words are its own. */
+  private static ownWord(plugin: string, group: string, name: unknown): string {
+    if (plugin !== PersonalDataPolicyClient.PLATFORM) return '';
+    return AdminI18n.optional(`settings.personalData.${group}.${StringUtils.toKeySegment(name)}`);
+  }
+
+  /** What the platform's own datasets are filed under, as the endpoint sends it. */
+  private static readonly PLATFORM = 'platform';
 
   /** A declared field key (`firstName`) as words (`first name`). */
   static fieldLabel(field: string): string {

@@ -19,6 +19,7 @@ import { PluginHostPeerSnapshot } from '@core/plugin/host/plugin-host-peer-snaps
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';
 import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
 import { PluginHostCollectionPrune } from '@core/plugin/host/plugin-host-collection-prune';
+import { PluginHostSwapQueue } from '@core/plugin/host/generations/plugin-host-swap-queue';
 
 /**
  * What the guest asks of the HOST, and what happens when the guest dies.
@@ -41,11 +42,11 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
       // A per-site replay of `onInit` (judged by the invocation that SENT it: PluginInvocationTokens.isSiteDataPass)
       // has its registrations suppressed and SAID so; a per-site run (`tenants.forEach`) is work, and still runs.
       const registration = payload as IPluginGuestRegistration;
-      const siteDataPass = this.tokens.isSiteDataPass(registration.token) ?? PluginSiteDataContext.isSiteDataPass(this.context);
+      const replacing = generation !== undefined && generation !== this.generation;
+      const siteDataPass = this.tokens.isSiteDataPass(registration.token) ?? (!replacing && PluginSiteDataContext.isSiteDataPass(this.context));
       if (siteDataPass && registration.kind !== PluginGuestRegistrationKind.TENANTS_FOR_EACH.value) return PluginGuestRegistrar.SUPPRESSED;
       // A REPLACEMENT that is still initialising: its standing registrations wait for the switch, so the
       // serving process's stand-ins stay in place until then; its per-site runs are work and run now, in it.
-      const replacing = generation !== undefined && generation !== this.generation;
       if (replacing && registration.kind !== PluginGuestRegistrationKind.TENANTS_FOR_EACH.value) {
         generation.held.push(registration);
         return true;
@@ -54,7 +55,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
       // the guest's work once per site and reports how many it ran for. Returning what `apply` gave
       // back is what lets the guest await its own count instead of a bare `true`.
       const invoke = replacing ? (kind: string, handlerId: string, args: unknown[], store: IRequestStore | undefined) => this.invoke({ kind, handlerId, args }, store, generation.channel) : undefined;
-      const answer = await this.registrations.apply(this.context, registration, invoke);
+      const answer = await this.registrations.apply(PluginSiteDataContext.own(this.context), registration, invoke);
       return answer === undefined ? true : answer;
     }
     throw new Error(`host: unknown message "${type}"`);
@@ -112,14 +113,17 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     this.manifest = manifest;
     this.limits = this.settings.forPlugin(manifest.sandbox, Boolean(PluginOwners.ownerOf(this.slug)));
     if (!this.guest && !this.channel) return;
-    this.logger.info('plugin files replaced; starting a fresh process with the new code');
-    this.restarting = true;
-    try { await this.relaunch(); } catch (error) {
-      this.replaced(); // FIRST: the old process may have died too; stopping a live one starts the crash restart.
-      this.abandonOldCode(error);
-      throw error;
-    }
-    this.replaced();
+    return PluginHostSwapQueue.run(this, async () => {
+      if (!this.guest && !this.channel) return;
+      this.logger.info('plugin files replaced; starting a fresh process with the new code');
+      this.restarting = true;
+      try { await this.relaunch(); } catch (error) {
+        this.replaced(); // FIRST: the old process may have died too; stopping a live one starts the crash restart.
+        this.abandonOldCode(error);
+        throw error;
+      }
+      this.replaced();
+    });
   }
 
   /** A replacement is over. A process that died while it was taking over was not restarted then, so it is now. */
@@ -152,13 +156,12 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     const shareChanged = siteOwned && JSON.stringify(previous.siteResourceLimits()) !== JSON.stringify(settings.siteResourceLimits());
     this.limits = next;
     if ((!heapChanged && !shareChanged) || (!this.guest && !this.channel)) return;
-    this.logger.info(`isolation limits changed; starting a fresh process with a ${next.memoryMb} MB heap`);
-    this.restarting = true;
-    try {
-      await this.relaunch();
-    } finally {
-      this.replaced();
-    }
+    await PluginHostSwapQueue.run(this, async () => {
+      if (!this.guest && !this.channel) return;
+      this.logger.info(`isolation limits changed; starting a fresh process with a ${next.memoryMb} MB heap`);
+      this.restarting = true;
+      try { await this.relaunch(); } finally { this.replaced(); }
+    });
   }
 
   /**
@@ -168,7 +171,12 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
    * `drain: false` retires the replaced process at once — one past its deadline.
    */
   protected async relaunch(options: { drain: boolean } = { drain: true }): Promise<void> {
+    // The plugin's OWN context, never the per-site view a data pass running right now has bound: that view
+    // ignores every registration, so the new process's were lost and its collections pruned as retired.
+    if (this.context) this.context = PluginSiteDataContext.own(this.context);
+    const context = this.context;
     const previous = this.generation && !this.generation.channel.isClosed ? this.generation : null;
+    this.refuseWhenStopped(); // it may have waited its turn, and been stopped meanwhile
     const next = await this.launchGeneration();
     // Held for approval: approving runs `onInit` (deferred registration). Run here too, it ran twice in one
     // process — hooks doubled, and an api taking the process over replayed both and failed on the second.
@@ -179,6 +187,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
         await this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: 'onInit' }, undefined, next.channel);
         if (this.wasEnabled) await this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: 'onEnable' }, undefined, next.channel);
       }
+      this.refuseWhenStopped();
     } catch (error) {
       await next.retire();
       throw error;
@@ -187,10 +196,10 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     // process's stand-ins go, the next one serves, and what it registered while initialising is applied.
     // Its middleware and its scheduled tasks too: one the new process no longer registers (an update that
     // removed it) stayed, pointing at a handler the new process does not have — on every request, every run.
-    if (this.context) { this.registrations.resetForRestart(this.context); this.manager.middlewares.unregisterByPlugin(this.slug); }
+    if (context) { this.registrations.resetForRestart(context); this.manager.middlewares.unregisterByPlugin(this.slug); }
     this.adopt(next);
-    if (this.context) {
-      PluginHostCollectionPrune.applyAll(this.manager, this.slug, this.logger, next.held.splice(0), (registration) => this.registrations.apply(this.context!, registration));
+    if (context) {
+      PluginHostCollectionPrune.applyAll(this.manager, this.slug, this.logger, next.held.splice(0), (registration) => this.registrations.apply(context, registration));
       for (const name of this.registrations.droppedTasks()) await this.manager.scheduler.unregister(`${this.slug}:${name}`);
       // A fresh process has an EMPTY memory: what its PEERS registered into it is gone. Say `plugins:ready`
       // again (the event peers re-register on at boot), naming this plugin, so they register once more.
@@ -200,10 +209,12 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     if (previous) void previous.retireAfter(options.drain ? this.limits.timeoutMs : 0, (socketPath) => this.proxy.inFlight(socketPath), this.logger);
     // `onInit` ran with no site bound, so it only REGISTERED; its per-site DATA work runs now, once per site, as
     // at boot. The replay binds a per-site view of the context while it runs; the plugin's own comes back after.
-    const context = this.context;
     if (plugin && context && !deferred) await PluginSiteDataReplay.run(plugin, context, this.manager.db, this.logger);
     if (context) this.context = context;
   }
+
+  /** A plugin stopped (disabled, deleted) while its replacement was on the way must not come back. */
+  private refuseWhenStopped(): void { if (this.stopping) throw new Error(`plugin "${this.slug}" was stopped; its process is not replaced`); }
 
   /** Makes `generation` the process that serves: routes, messages, and the restart budget's clock. */
   protected adopt(generation: PluginGuestGeneration): void {
@@ -245,9 +256,13 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
       await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
     try {
-      await this.relaunch({ drain: false });
-      this.logger.info('guest restarted and re-initialised');
-      this.replaced();
+      await PluginHostSwapQueue.run(this, async () => {
+        if (this.stopping) { this.restarting = false; return; }
+        this.restarting = true;
+        await this.relaunch({ drain: false });
+        this.logger.info('guest restarted and re-initialised');
+        this.replaced();
+      });
     } catch (error) {
       this.logger.error(`restart failed: ${error instanceof Error ? error.message : String(error)}`);
       this.restarting = false;
@@ -269,7 +284,7 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
     if (!this.channel || this.channel.isClosed) return;
     const peers = this.peers(store);
     const enabledPlugins = this.enabledPlugins(store);
-    const signature = PluginHostGuestBridge.peerSignature(peers, enabledPlugins);
+    const signature = PluginHostPeerSnapshot.signature(peers, enabledPlugins);
     // Per SITE: one site's snapshot sent over another's made the guest answer a concurrent request of
     // the first site with the second's peers ("Missing required dependency" on a site that has it).
     const tenantId = String(store?.tenantId ?? '').trim() || null;
@@ -280,21 +295,6 @@ export abstract class PluginHostGuestBridge extends PluginHostState {
 
   /** Records what an invocation envelope already told the guest for its site, so `syncPeers` does not repeat it. */
   protected rememberPeerSignature(peers: Record<string, string[]>, enabledPlugins: string[], tenantId: string | null): void {
-    this.sentPeerSignatures.set(tenantId ?? '', PluginHostGuestBridge.peerSignature(peers, enabledPlugins));
-  }
-
-  /**
-   * The whole snapshot, not just who is in it. A peer's FUNCTION NAMES change after the key set has
-   * settled: a sibling that is still `loading` when the snapshot is taken has no `describeResult`
-   * yet, so `lazyPublicApi`'s `ownKeys` answers `[]` and it is offered with an empty method list.
-   * When it finishes loading the key set is identical, so a key-only signature matched and the
-   * refresh was skipped — the guest kept the empty list for the life of the process.
-   *
-   * That is how a shipping plugin held its courier adapter as a peer it could see but not call:
-   * `providerApi.searchCities` was undefined, and the city search answered nothing.
-   */
-  private static peerSignature(peers: Record<string, string[]>, enabledPlugins: string[]): string {
-    const named = Object.keys(peers).sort().map((key) => [key, [...(peers[key] ?? [])].sort()]);
-    return JSON.stringify([named, [...enabledPlugins].sort()]);
+    this.sentPeerSignatures.set(tenantId ?? '', PluginHostPeerSnapshot.signature(peers, enabledPlugins));
   }
 }

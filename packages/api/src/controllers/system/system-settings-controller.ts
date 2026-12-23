@@ -8,6 +8,7 @@ import { SettingValueRefusals } from '@api/controllers/system/setting-value-refu
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { SystemSettingRegistry } from '@fromcode119/core';
 import { ISettingWrite } from '@fromcode119/core';
+import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
 import { SystemSettingsWriter } from '@api/controllers/system/system-settings-writer';
 
 /**
@@ -119,10 +120,11 @@ export class SystemSettingsController {
    * can honestly honour, and what an unset dataset falls through to. Without it the page would have
    * to guess at any of those, and a guess here is a lie about what an erasure will do.
    */
-  async getPersonalDataPolicy(_req: Request, res: Response) {
+  async getPersonalDataPolicy(req: Request, res: Response) {
     try {
       const service = new PersonalDataErasureService(this.runtime.db);
-      res.json({ datasets: await service.resolveStrategies() });
+      const words = await AdminSchemaLocalization.personalData(this.runtime.manager, req);
+      res.json({ datasets: words.rows(await service.resolveStrategies()) });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

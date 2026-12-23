@@ -7,6 +7,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { AdminClass } from '@/lib/admin-class';
+import { RoleWords } from '@/app/users/role-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { IPerson } from '@/app/users/people/interfaces/person.interface';
 import { PeopleListFilter } from '@/app/users/people/enums/people-list-filter.enum';
@@ -28,14 +29,14 @@ export class PeopleRow extends PureReactor {
     const roles = (this.person as { accountRoles?: unknown })?.accountRoles;
     if (!Array.isArray(roles) || !roles.length) return '';
     // The console's word for a role it knows; a role a site invented keeps the name it was given.
-    return roles.map((role) => AdminI18n.optional(`users.roleNames.${String(role)}`) || String(role)).join(', ');
+    return roles.map((role) => RoleWords.slugTitle(String(role))).join(', ');
   }
 
   render(): ReactNode {
     const { person } = this;
     const hasLogin = PeopleListFilter.hasLogin(person);
     const contact = [person.email, person.phone].filter(Boolean).join(' · ');
-    const added = person.createdAt ? new Date(person.createdAt).toLocaleDateString() : '';
+    const added = person.createdAt ? new Date(person.createdAt).toLocaleDateString(AdminI18n.locale) : '';
     const meta = [this.source, added].filter(Boolean).join(' · ');
     return (
       <ListRow

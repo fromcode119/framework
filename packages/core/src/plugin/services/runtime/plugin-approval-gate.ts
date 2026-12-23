@@ -1,3 +1,4 @@
+import { PlatformAlertLanguage } from '@core/email/platform-alert-language';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
@@ -137,7 +138,7 @@ export class PluginApprovalGate {
   /** Sends one approval alert, rendered from its template file. */
   async notify(template: string, data: Record<string, unknown>): Promise<void> {
     try {
-      const message = PluginEmailTemplateFileService.renderEmail(template, data);
+      const message = PluginEmailTemplateFileService.renderEmail(template, data, await PlatformAlertLanguage.resolve());
       await NotificationsContextProxy.createNotificationsProxy(this.manager, 'core').notifyAdmins(message, { category: FrameworkAdminAlerts.PLUGIN_APPROVAL, template });
     } catch {
       // Best effort: the hold itself is recorded, and the console shows it whether or not mail goes out.

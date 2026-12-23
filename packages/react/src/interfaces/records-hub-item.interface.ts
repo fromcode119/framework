@@ -19,6 +19,8 @@ export interface IRecordsHubItem {
   /** Opaque trailing label rendered verbatim — framework attaches no meaning (no money concept). */
   trailing?: string;
   date?: string;
+  /** When it reached the stages it stands for, by the stage's name. */
+  dates?: Record<string, string>;
   href?: string;
   downloadUrl?: string;
   icon?: string;

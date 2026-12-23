@@ -1,3 +1,4 @@
+import { FieldCondition } from '@fromcode119/core/client';
 import { BaseService } from '@/lib/services/base-service';
 
 /**
@@ -25,50 +26,7 @@ export class ValidationService extends BaseService {
    * // true
    */
   evaluateCondition(condition: any, data: any, fieldName?: string): boolean {
-    if (!condition) return true;
-
-    // Pattern: (data, siblingData) => boolean
-    if (typeof condition === 'function') {
-      try {
-        return !!condition(data, data);
-      } catch (e) {
-        console.warn(`Condition function failed for ${fieldName || 'field'}:`, e);
-        return true;
-      }
-    }
-
-    // Handle object conditions: { field, operator, value }
-    if (typeof condition !== 'object' || Array.isArray(condition)) {
-      return true;
-    }
-
-    const { field: targetPath, operator, value } = condition;
-    const actualValue = this.getNestedValue(data, targetPath);
-
-    switch (operator) {
-      case 'equals':
-        return actualValue === value;
-      case 'notEquals':
-        return actualValue !== value;
-      case 'contains': {
-        if (Array.isArray(actualValue)) return actualValue.includes(value);
-        return String(actualValue || '').includes(String(value));
-      }
-      case 'notContains': {
-        if (Array.isArray(actualValue)) return !actualValue.includes(value);
-        return !String(actualValue || '').includes(String(value));
-      }
-      case 'greaterThan':
-        return Number(actualValue) > Number(value);
-      case 'lessThan':
-        return Number(actualValue) < Number(value);
-      case 'exists':
-        return actualValue !== undefined && actualValue !== null && actualValue !== '';
-      case 'notExists':
-        return actualValue === undefined || actualValue === null || actualValue === '';
-      default:
-        return true;
-    }
+    return FieldCondition.met(condition, data, fieldName);
   }
 
   /**
@@ -79,8 +37,7 @@ export class ValidationService extends BaseService {
    * getNestedValue({ a: { b: { c: 42 } } }, 'a.b.c') // 42
    */
   getNestedValue(obj: any, path: string): any {
-    if (!obj || !path) return undefined;
-    return path.split('.').reduce((acc, part) => acc && acc[part], obj);
+    return FieldCondition.read(obj, path);
   }
 
   /**

@@ -1,0 +1,1 @@
+[Fromcode Framework] „{{slug}}“ беше върнат на v{{previousVersion}}

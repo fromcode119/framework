@@ -39,7 +39,7 @@ export class RestoreSiteCard extends AdminComponent {
       this.outcome = await SitesClient.restoreStandalone(uploadId, this.passphrase);
       this.runtime.notify.addNotification({
         title: AdminI18n.t('sites.archiveRestored'),
-        message: AdminI18n.t('sites.rowsAcrossTablesRestored', { toLocaleString: this.outcome.rows.toLocaleString(), tables: this.outcome.tables }),
+        message: AdminI18n.t('sites.rowsAcrossTablesRestored', { toLocaleString: this.outcome.rows.toLocaleString(AdminI18n.locale), tables: this.outcome.tables }),
         type: NotificationType.INFO,
       });
     } catch (err: any) {  // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -58,7 +58,7 @@ export class RestoreSiteCard extends AdminComponent {
       return (
         <Card title={AdminI18n.t('sites.restored')} icon={<FrameworkIcons.CheckCircle size={16} />}>
           <p className="fc-sites__text">
-            <AdminRichText k="sites.restoredOutcome" vars={{ rows: this.outcome.rows.toLocaleString(), tables: this.outcome.tables }} />
+            <AdminRichText k="sites.restoredOutcome" vars={{ rows: this.outcome.rows.toLocaleString(AdminI18n.locale), tables: this.outcome.tables }} />
           </p>
           {this.outcome.warnings.map((warning) => (
             <p key={warning} className="fc-sites__text fc-sites__text--warn">{warning}</p>

@@ -190,6 +190,11 @@
       "relatedEmpty": "Nenhum outro plugin tem ainda um registo ligado a este.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Pessoa",
+      "panel": {
+        "openFull": "Abrir em página inteira",
+        "leaveUnsaved": "O que escreveu e não guardou será perdido."
+      },
+      "progress": "Progresso",
       "backLinks": {
         "title": "Pertence a isto",
         "empty": "Ainda não há nada aqui.",
@@ -220,6 +225,8 @@
       "failed": "A operação falhou",
       "validationError": "Erro de validação",
       "fieldRequired": "{{label}} é obrigatório.",
+      "fieldNotUnique": "{{label}} já é usado por outro registo.",
+      "recordNotSaved": "O registo não foi guardado. As suas alterações continuam no ecrã.",
       "hardRestoreConfirm": "Tem a certeza de que pretende restaurar PERMANENTEMENTE o registo ativo para a versão {{version}}? A base de dados será atualizada de imediato.",
       "hardRestored": "Registo restaurado permanentemente para a versão {{version}}",
       "restoreFailed": "Falha ao restaurar o registo",
@@ -597,7 +604,7 @@
       "explicitMode": "Usa explicitamente este layout do tema ativo."
     },
     "scopeGate": {
-      "text": "{{what}} pertence à plataforma e não faz parte deste site. Mude para o âmbito da plataforma para o abrir.",
+      "text": "{{what}} pertence à plataforma e não faz parte deste site.",
       "open": "Abrir âmbito da plataforma"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "A consola predefinida com todas as definições",
       "site": "Site",
       "platform": "Plataforma",
-      "choose": "Escolher um site",
-      "platformHint": "Sem site — plugins, temas, fontes, sites, definições da plataforma",
       "viaRole": "através de função da plataforma",
       "switch": "Mudar de site",
-      "lockedShort": "Esta consola é para um só site."
+      "lockedShort": "Esta consola é para um só site.",
+      "recent": "Abertos recentemente",
+      "all": "Todos · {{count}}",
+      "search": "Procurar site",
+      "noMatches": "Nenhum site encontrado",
+      "everySite": "Aplica-se a todos os sites"
     },
     "account": {
-      "singleSite": "O site servido por esta implementação",
       "sites": "Sites",
       "addSite": "Adicionar um site",
       "notHere": "Esta consola não tem página de conta.",
       "profile": "Ver perfil",
       "certificates": "Certificados",
-      "systemSettings": "Definições do sistema",
       "signOut": "Terminar sessão",
       "account": "Conta",
       "yours": "A sua conta",
@@ -722,7 +730,8 @@
       "expand": "Expandir barra lateral",
       "search": "Pesquisar",
       "searchShortcut": "⌘K",
-      "noMatches": "Nada no menu corresponde a “{{query}}”"
+      "noMatches": "Nada no menu corresponde a “{{query}}”",
+      "updateWaits": "Há uma atualização pendente"
     },
     "workspace": {
       "unavailable": "Espaço de trabalho indisponível",
@@ -734,10 +743,8 @@
       "askAdmin": "Quem o administra pode adicioná-lo."
     },
     "chooser": {
-      "unavailable": "Indisponível",
       "noAccess": "Sem acesso a sites",
       "emptyText": "A sua conta ainda não é membro de nenhum site, pelo que não há nada aqui para administrar. Um administrador da plataforma pode adicioná-lo a um.",
-      "text": "As suas permissões são definidas por site, por isso escolha aquele em que pretende trabalhar. Pode mudar a qualquer momento a partir do cabeçalho.",
       "signedInAs": "Tem sessão iniciada como <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Não está registada nenhuma extensão de espaço de trabalho de IA. Adicione uma extensão de administração que monte <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "por {{company}}",
-      "markAlt": "Logótipo de {{name}}"
+      "by": "por {{company}}"
     },
     "openMenu": "Abrir menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizar",
       "strategyRetain": "Manter",
       "declaredBy": "Predefinição declarada por {{plugin}}",
+      "declaredByPlatform": "Predefinição declarada pela plataforma",
       "inheritsValue": "herda: {{value}}",
       "legalBasis": "Base legal",
-      "theSiteColumnIsSet": "A coluna «Este site» é definida dentro de um site. Escolha um site no seletor para a alterar."
+      "theSiteColumnIsSet": "A coluna «Este site» é definida dentro de um site. Escolha um site no seletor para a alterar.",
+      "datasets": {
+        "account": "Conta na plataforma",
+        "person": "Registo da pessoa, moradas, relações e campos de pessoa",
+        "sessions": "Sessões iniciadas",
+        "signInRecords": "Dados de início de sessão: tokens, contadores de tentativas, segundos fatores",
+        "roles": "Associação ao site e funções",
+        "recordVersions": "Histórico de edição dos registos da pessoa",
+        "auditLog": "Registo de auditoria",
+        "systemLog": "Registo do sistema",
+        "emailLog": "E-mails enviados à pessoa"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "nome de utilizador",
+        "firstName": "nome próprio",
+        "lastName": "apelido",
+        "phone": "telefone",
+        "address": "morada",
+        "personFields": "campos de pessoa",
+        "ipAddress": "endereço IP",
+        "userAgent": "navegador e dispositivo",
+        "passwordHistory": "histórico de palavras-passe",
+        "secondFactor": "segundo fator",
+        "roles": "funções",
+        "versionData": "dados da versão",
+        "metadataUserId": "ID do utilizador",
+        "metadataEmail": "e-mail",
+        "metadataIp": "endereço IP",
+        "contextUserId": "ID do utilizador",
+        "contextEmail": "e-mail",
+        "contextIp": "endereço IP",
+        "message": "mensagem",
+        "toAddress": "endereço do destinatário",
+        "subject": "assunto",
+        "html": "conteúdo HTML",
+        "text": "texto"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Suspensos"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administrador",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utilizador",
+      "editor": "Editor",
+      "inspector": "Inspetor (só leitura)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Válido por (dias)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Não foi possível confirmar o e-mail",
     "platformAdministrator": "Administrador da plataforma",
     "platformAdministratorExplained": "Administra todos os sites e a plataforma. Não pode alterar nem eliminar a conta do proprietário.",
-    "administratorNotChanged": "A função de administrador não foi alterada."
+    "administratorNotChanged": "A função de administrador não foi alterada.",
+    "rolePurposes": {
+      "admin": "Acesso total ao sistema",
+      "editor": "Apenas gestão de conteúdo",
+      "user": "Acesso padrão",
+      "inspector": "Vê tudo o que um administrador vê e não pode alterar nada. Atribua-o para uma inspeção e retire-o depois."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "As definições do site ({{what}}) são configuradas dentro de cada site — escolha um no menu de sites.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, derivado do idioma do frontend “{{language}}”",
     "noneNoCountryIsSet": "nenhum — não está definido nenhum país e o idioma do frontend não indica nenhum",
     "theDefaultDeclaredBy": "a predefinição declarada por {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "a predefinição declarada pela plataforma — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (predefinição)",
     "theBuiltInFromcodeAdmin": "O aspeto integrado do painel de administração Fromcode.",
     "noCertificate": "Sem certificado",

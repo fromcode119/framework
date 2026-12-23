@@ -3,10 +3,10 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
 
 /**
- * A field's description as one line under its name, on a screen that lays fields out as settings rows.
+ * A field's description under its name, on a screen that lays fields out as settings rows.
  *
- * A long one is cut where the line ends (`clamp`) and its ⓘ opens the whole sentence in the same place,
- * so the row always says what the field is without a paragraph pushing the next row down.
+ * It is read whole; one that would run past four lines is cut there (`clamp`) and its ⓘ opens the rest in
+ * the same place.
  */
 export class FieldSummary extends PureReactor {
   declare props: Pick<FieldSummary, 'text' | 'clamp'>;

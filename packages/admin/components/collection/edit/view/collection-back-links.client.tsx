@@ -30,6 +30,8 @@ export class CollectionBackLinks extends AdminComponent {
   /** The email of the person this record is; empty when it is not one. */
   @prop declare email?: string;
   @prop declare navigate: (href: string) => void;
+  /** How many times the record was read again after a write: these are asked for again with it. */
+  @prop declare reads?: number;
   /** Set inside another card: only the lines are drawn, and this hears how many there are. */
   @prop declare onShown?: (count: number) => void;
 
@@ -76,7 +78,7 @@ export class CollectionBackLinks extends AdminComponent {
 
   private async load(): Promise<void> {
     const links = this.links;
-    const key = links.map((link) => `${link.collection.slug}.${link.field.name}=${link.value}`).join();
+    const key = links.map((link) => `${link.collection.slug}.${link.field.name}=${link.value}`).join() + `#${this.reads ?? 0}`;
     if (key === this.asked) return;
     this.asked = key;
     const answers = await Promise.all(links.map((link) => CollectionBackLinksSource.load(link)));

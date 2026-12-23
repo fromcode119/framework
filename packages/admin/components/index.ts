@@ -90,6 +90,8 @@ export { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enum
 // `HH:mm` arithmetic, exposed so a plugin comparing or ordering two picked times uses the SAME
 // parsing the picker emits instead of hand-rolling a split(':').
 export { TimeOfDayUtils } from '@/components/ui/date-time-picker/time-of-day-utils';
+/** A slug from a title typed in any script, spelled the way a record's own slug field spells it. */
+export { AdminSlug } from '@/lib/i18n/admin-slug';
 export * from '@/components/ui/view/color-picker.client';
 export * from '@/components/ui/view/code-editor.client';
 export * from '@/components/ui/view/visual-menu-field.client';
@@ -112,6 +114,8 @@ export * from '@/components/plugin-dashboard';
 // The full, schema-driven field renderer (relationship, array, date, media, custom admin.component, …).
 // Exposed so appearance shells edit records through the SAME renderer as the default admin instead of a
 // limited hand-rolled control set (which silently drops most fields).
+// The linked-records card, for a plugin that draws a record on a page of its own.
+export * from '@/components/collection/edit/view/linked-records.client';
 export * from '@/components/collection/view/field-renderer.client';
 export * from '@/components/collection/interfaces/collection-field.interface';
 export * from '@/components/collection/interfaces/field-renderer-props.interface';

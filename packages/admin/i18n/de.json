@@ -190,6 +190,11 @@
       "relatedEmpty": "Noch kein anderes Plugin hat einen mit diesem verknüpften Datensatz.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Person",
+      "panel": {
+        "openFull": "Ganze Seite öffnen",
+        "leaveUnsaved": "Nicht gespeicherte Eingaben gehen verloren."
+      },
+      "progress": "Fortschritt",
       "backLinks": {
         "title": "Gehört hierzu",
         "empty": "Hier ist noch nichts.",
@@ -220,6 +225,8 @@
       "failed": "Vorgang fehlgeschlagen",
       "validationError": "Validierungsfehler",
       "fieldRequired": "{{label}} ist erforderlich.",
+      "fieldNotUnique": "{{label}} wird bereits von einem anderen Eintrag verwendet.",
+      "recordNotSaved": "Der Eintrag wurde nicht gespeichert. Ihre Änderungen sind noch auf dem Bildschirm.",
       "hardRestoreConfirm": "Möchten Sie den Live-Datensatz wirklich ENDGÜLTIG auf Version {{version}} zurücksetzen? Die Datenbank wird sofort aktualisiert.",
       "hardRestored": "Datensatz endgültig auf Version {{version}} zurückgesetzt",
       "restoreFailed": "Datensatz konnte nicht wiederhergestellt werden",
@@ -597,7 +604,7 @@
       "explicitMode": "Verwendet ausdrücklich dieses Layout aus dem aktiven Theme."
     },
     "scopeGate": {
-      "text": "{{what}} gehört zur Plattform und ist nicht Teil dieser Website. Wechseln Sie zum Plattformbereich, um es zu öffnen.",
+      "text": "{{what}} gehört zur Plattform und ist nicht Teil dieser Website.",
       "open": "Plattformbereich öffnen"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Die Standardkonsole mit allen Einstellungen",
       "site": "Website",
       "platform": "Plattform",
-      "choose": "Website auswählen",
-      "platformHint": "Keine Website – Plugins, Themes, Quellen, Websites, Plattformeinstellungen",
       "viaRole": "über Plattformrolle",
       "switch": "Website wechseln",
-      "lockedShort": "Diese Konsole gilt für eine Website."
+      "lockedShort": "Diese Konsole gilt für eine Website.",
+      "recent": "Zuletzt geöffnet",
+      "all": "Alle · {{count}}",
+      "search": "Website suchen",
+      "noMatches": "Keine passende Website",
+      "everySite": "Gilt für alle Websites"
     },
     "account": {
-      "singleSite": "Die Website, die diese Installation bedient",
       "sites": "Websites",
       "addSite": "Website hinzufügen",
       "notHere": "Diese Konsole hat keine Kontoseite.",
       "profile": "Profil anzeigen",
       "certificates": "Zertifikate",
-      "systemSettings": "Systemeinstellungen",
       "signOut": "Abmelden",
       "account": "Konto",
       "yours": "Ihr Konto",
@@ -722,7 +730,8 @@
       "expand": "Seitenleiste ausklappen",
       "search": "Suchen",
       "searchShortcut": "⌘K",
-      "noMatches": "Nichts im Menü passt zu „{{query}}“"
+      "noMatches": "Nichts im Menü passt zu „{{query}}“",
+      "updateWaits": "Ein Update ist verfügbar"
     },
     "workspace": {
       "unavailable": "Arbeitsbereich nicht verfügbar",
@@ -734,10 +743,8 @@
       "askAdmin": "Eine Person, die ihn verwaltet, kann Sie hinzufügen."
     },
     "chooser": {
-      "unavailable": "Nicht verfügbar",
       "noAccess": "Kein Website-Zugriff",
       "emptyText": "Ihr Konto ist noch kein Mitglied einer Website, daher gibt es hier nichts zu verwalten. Ein Plattform-Admin kann Sie zu einer hinzufügen.",
-      "text": "Ihre Berechtigungen werden pro Website festgelegt. Wählen Sie also die Website, in der Sie arbeiten möchten. Sie können jederzeit über die Kopfzeile wechseln.",
       "signedInAs": "Sie sind als <strong>{{email}}</strong> angemeldet."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Es ist keine KI-Arbeitsbereichserweiterung registriert. Fügen Sie eine Admin-Erweiterung hinzu, die <code>admin.minimal.root</code> einbindet."
     },
     "brand": {
-      "by": "von {{company}}",
-      "markAlt": "{{name}}-Logo"
+      "by": "von {{company}}"
     },
     "openMenu": "Menü öffnen",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymisieren",
       "strategyRetain": "Aufbewahren",
       "declaredBy": "Standard, festgelegt von {{plugin}}",
+      "declaredByPlatform": "Standard, festgelegt von der Plattform",
       "inheritsValue": "übernimmt: {{value}}",
       "legalBasis": "Rechtsgrundlage",
-      "theSiteColumnIsSet": "Die Spalte „Diese Website“ wird innerhalb einer Website festgelegt. Wählen Sie im Umschalter eine Website, um sie zu ändern."
+      "theSiteColumnIsSet": "Die Spalte „Diese Website“ wird innerhalb einer Website festgelegt. Wählen Sie im Umschalter eine Website, um sie zu ändern.",
+      "datasets": {
+        "account": "Plattformkonto",
+        "person": "Personendatensatz, Adressen, Beziehungen und Personenfelder",
+        "sessions": "Anmeldesitzungen",
+        "signInRecords": "Anmeldedaten: Tokens, Versuchszähler, zweite Faktoren",
+        "roles": "Website-Mitgliedschaft und Rollen",
+        "recordVersions": "Bearbeitungsverlauf der eigenen Datensätze der Person",
+        "auditLog": "Audit-Protokoll",
+        "systemLog": "Systemprotokoll",
+        "emailLog": "An die Person gesendete E-Mails"
+      },
+      "fields": {
+        "email": "E-Mail",
+        "username": "Benutzername",
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "phone": "Telefon",
+        "address": "Adresse",
+        "personFields": "Personenfelder",
+        "ipAddress": "IP-Adresse",
+        "userAgent": "Browser und Gerät",
+        "passwordHistory": "Passwortverlauf",
+        "secondFactor": "zweiter Faktor",
+        "roles": "Rollen",
+        "versionData": "Versionsdaten",
+        "metadataUserId": "Benutzer-ID",
+        "metadataEmail": "E-Mail",
+        "metadataIp": "IP-Adresse",
+        "contextUserId": "Benutzer-ID",
+        "contextEmail": "E-Mail",
+        "contextIp": "IP-Adresse",
+        "message": "Nachricht",
+        "toAddress": "Empfängeradresse",
+        "subject": "Betreff",
+        "html": "HTML-Inhalt",
+        "text": "Text"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Benutzer",
+      "editor": "Redakteur",
+      "inspector": "Prüfer (nur Lesen)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Gültig für (Tage)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Die E-Mail konnte nicht bestätigt werden",
     "platformAdministrator": "Plattformadministrator",
     "platformAdministratorExplained": "Verwaltet alle Websites und die Plattform. Kann das Konto des Inhabers weder ändern noch löschen.",
-    "administratorNotChanged": "Die Administratorrolle wurde nicht geändert."
+    "administratorNotChanged": "Die Administratorrolle wurde nicht geändert.",
+    "rolePurposes": {
+      "admin": "Voller Systemzugriff",
+      "editor": "Nur Inhaltsverwaltung",
+      "user": "Standardzugriff",
+      "inspector": "Sieht alles, was ein Administrator sieht, und kann nichts ändern. Für eine Prüfung vergeben und danach wieder entziehen."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Website-Einstellungen ({{what}}) werden in jeder Website einzeln festgelegt – wählen Sie eine im Website-Menü aus.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, abgeleitet von der Frontend-Sprache „{{language}}“",
     "noneNoCountryIsSet": "keines – kein Land festgelegt und die Frontend-Sprache nennt keines",
     "theDefaultDeclaredBy": "der von {{plugin}} festgelegte Standard – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "der von der Plattform festgelegte Standard – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (Standard)",
     "theBuiltInFromcodeAdmin": "Das integrierte Erscheinungsbild der Fromcode-Verwaltung.",
     "noCertificate": "Kein Zertifikat",

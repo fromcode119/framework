@@ -10,7 +10,7 @@ import { IEntityRecordSubject } from '@core/services/entity-records/interfaces/e
 
 /**
  * Runs the registered entity-record providers a reference is ALLOWED to reach, and aggregates their
- * results into one grouped, newest-first timeline.
+ * results into one grouped timeline: what the record belongs to first, the rest newest first.
  *
  * Two kinds of question, and they are kept strictly apart:
  *
@@ -21,24 +21,28 @@ import { IEntityRecordSubject } from '@core/services/entity-records/interfaces/e
  * Never both. An order subject carries the customer's email, so letting person providers see it would
  * put that customer's entire invoice history on one order — right-looking, completely wrong.
  *
+ * A subject may know the matter it belongs to by one key only. A linked record that states others
+ * (`keys`) lends them, once: the providers they reach are asked too, and nothing is followed further.
+ *
  * A provider that throws is isolated: its error is collected and the others still return — one
  * misbehaving plugin can never break the view.
  */
 export class EntityRecordsResolutionService {
   constructor(private readonly registry: PluginEntityRecordsRegistryService) {}
 
-  async resolve(ref: IEntityRecordRef): Promise<IEntityRecordsResult> {
+  /** `part`: only what belongs there is wanted (a list's column), so providers of other parts are not asked. */
+  async resolve(ref: IEntityRecordRef, part = ''): Promise<IEntityRecordsResult> {
     const safeRef = this.normalizeRef(ref);
-    const providers = this.selectProviders(safeRef);
+    const providers = this.selectProviders(safeRef).filter((provider) => EntityRecordsResolutionService.mayHold(provider.part, part));
     const items: IEntityRecordItem[] = [];
     const usedProviders: string[] = [];
     const errors: IEntityRecordsResult['errors'] = [];
 
-    const settled = await Promise.all(
-      providers.map(async (provider) => {
+    const ask = (asked: typeof providers, askedRef: IEntityRecordRef) => Promise.all(
+      asked.map(async (provider) => {
         try {
           // Only a subject has actions: "what can be started from this record" has no meaning for a person's timeline.
-          const [result, offered] = await Promise.all([provider.resolve(safeRef), safeRef.subject && provider.actions ? provider.actions(safeRef) : []]);
+          const [result, offered] = await Promise.all([provider.resolve(askedRef), askedRef.subject && provider.actions ? provider.actions(askedRef) : []]);
           return { provider, result: Array.isArray(result) ? result : [], offered: Array.isArray(offered) ? offered : [] };
         } catch (error: any) {
           errors.push({
@@ -49,6 +53,13 @@ export class EntityRecordsResolutionService {
         }
       }),
     );
+    const settled = await ask(providers, safeRef);
+    const wider = part ? null : EntityRecordsResolutionService.widened(safeRef, settled.flatMap(({ result }) => result));
+    if (wider) {
+      const further = this.selectProviders(wider).filter((provider) => !providers.includes(provider));
+      settled.push(...await ask(further, wider));
+      providers.push(...further);
+    }
 
     const actions: IEntityRecordAction[] = [];
     for (const { provider, result, offered } of settled) {
@@ -60,11 +71,12 @@ export class EntityRecordsResolutionService {
       usedProviders.push(provider.canonicalKey);
       for (const raw of result) {
         const item = this.normalizeItem(raw, provider.label, provider.part);
-        if (item) items.push(item);
+        if (item && (!part || item.part === part) && !EntityRecordsResolutionService.isSubject(item, safeRef.subject)) items.push(item);
       }
     }
 
-    items.sort(this.byDateDesc);
+    // A record that lends its keys is the matter all of these belong to (the order behind an invoice): it leads.
+    items.sort((a, b) => Number(Boolean(b.keys)) - Number(Boolean(a.keys)) || this.byDateDesc(a, b));
 
     return {
       ref: safeRef,
@@ -75,6 +87,39 @@ export class EntityRecordsResolutionService {
       parts: [...new Set(providers.map((provider) => String(provider.part || '')).filter(Boolean))],
       errors,
     };
+  }
+
+  /**
+   * Whether an item is the very record that asks. A refund knows its order, and the order's refunds include
+   * it: listed among its own linked records it is a link to the page already open.
+   */
+  private static isSubject(item: IEntityRecordItem, subject: IEntityRecordSubject | null | undefined): boolean {
+    if (!subject) return false;
+    const kind = (raw: string) => raw.replace(/_/g, '-');
+    const isSameKind = `:${kind(subject.kind)}`.endsWith(`:${kind(item.kind)}`);
+    return isSameKind && String(item.href ?? '').split('?')[0].split('/').pop() === subject.id;
+  }
+
+  /** A provider of `payment` may hold `payment.invoice`: an item may name a narrower part than its provider. */
+  private static mayHold(providerPart: string | undefined, part: string): boolean {
+    const own = String(providerPart || '');
+    return !part || part === own || part.startsWith(`${own}.`);
+  }
+
+  /**
+   * The subject with the keys its linked records lend it; null when they add none. What the subject states
+   * itself is never replaced, and a key two records disagree on is dropped: it is not this subject's.
+   */
+  private static widened(ref: IEntityRecordRef, items: IEntityRecordItem[]): IEntityRecordRef | null {
+    if (!ref.subject) return null;
+    const lent = new Map<string, Set<string>>();
+    for (const [name, value] of items.flatMap((item) => Object.entries(item?.keys ?? {}))) {
+      const clean = String(value ?? '').trim();
+      if (clean && !ref.subject.keys[name]) lent.set(name, (lent.get(name) ?? new Set()).add(clean));
+    }
+    const agreed = [...lent].filter(([, values]) => values.size === 1).map(([name, values]) => [name, [...values][0]]);
+    if (!agreed.length) return null;
+    return { ...ref, subject: { ...ref.subject, keys: { ...ref.subject.keys, ...Object.fromEntries(agreed) } } };
   }
 
   private normalizeRef(ref: IEntityRecordRef): IEntityRecordRef {

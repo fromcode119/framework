@@ -190,6 +190,11 @@
       "relatedEmpty": "Ниеден друг приклучок сè уште нема запис поврзан со овој.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Лице",
+      "panel": {
+        "openFull": "Отвори на цела страница",
+        "leaveUnsaved": "Напишаното што не е зачувано ќе се изгуби."
+      },
+      "progress": "Напредок",
       "backLinks": {
         "title": "Припаѓа на овој запис",
         "empty": "Сè уште нема ништо тука.",
@@ -220,6 +225,8 @@
       "failed": "Операцијата не успеа",
       "validationError": "Грешка при валидација",
       "fieldRequired": "{{label}} е задолжително.",
+      "fieldNotUnique": "{{label}} веќе се користи во друг запис.",
+      "recordNotSaved": "Записот не е зачуван. Вашите промени сè уште се на екранот.",
       "hardRestoreConfirm": "Дали сте сигурни дека сакате ТРАЈНО да го вратите активниот запис на верзијата {{version}}? Базата на податоци ќе се ажурира веднаш.",
       "hardRestored": "Записот е трајно вратен на верзијата {{version}}",
       "restoreFailed": "Враќањето на записот не успеа",
@@ -597,7 +604,7 @@
       "explicitMode": "Експлицитно го користи овој распоред од активната тема."
     },
     "scopeGate": {
-      "text": "{{what}} припаѓа на платформата и не е дел од овој сајт. Префрлете се на опсегот Платформа за да го отворите.",
+      "text": "{{what}} припаѓа на платформата и не е дел од овој сајт.",
       "open": "Отвори опсег Платформа"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Стандардната конзола со сите поставки",
       "site": "Мрежно место",
       "platform": "Платформа",
-      "choose": "Изберете мрежно место",
-      "platformHint": "Без мрежно место — приклучоци, теми, извори, мрежни места, поставки на платформата",
       "viaRole": "преку улога на платформата",
       "switch": "Промени мрежно место",
-      "lockedShort": "Оваа конзола е за една страница."
+      "lockedShort": "Оваа конзола е за една страница.",
+      "recent": "Неодамна отворени",
+      "all": "Сите · {{count}}",
+      "search": "Барај сајт",
+      "noMatches": "Нема таков сајт",
+      "everySite": "Важи за сите сајтови"
     },
     "account": {
-      "singleSite": "Мрежното место што го опслужува оваа инсталација",
       "sites": "Мрежни места",
       "addSite": "Додај мрежно место",
       "notHere": "Оваа конзола нема страница за сметка.",
       "profile": "Прикажи профил",
       "certificates": "Сертификати",
-      "systemSettings": "Системски поставки",
       "signOut": "Одјава",
       "account": "Сметка",
       "yours": "Вашата сметка",
@@ -722,7 +730,8 @@
       "expand": "Прошири ја страничната лента",
       "search": "Пребарај",
       "searchShortcut": "⌘K",
-      "noMatches": "Ништо во менито не одговара на „{{query}}“"
+      "noMatches": "Ништо во менито не одговара на „{{query}}“",
+      "updateWaits": "Чека ажурирање"
     },
     "workspace": {
       "unavailable": "Работниот простор е недостапен",
@@ -734,10 +743,8 @@
       "askAdmin": "Некој што го администрира може да ве додаде."
     },
     "chooser": {
-      "unavailable": "Не е достапно",
       "noAccess": "Немате пристап до мрежни места",
       "emptyText": "Вашата сметка сè уште не е член на ниедно мрежно место, па тука нема ништо за администрирање. Администратор на платформата може да ве додаде.",
-      "text": "Што можете да правите се одредува за секое мрежно место посебно, затоа изберете го она на кое сакате да работите. Можете да се префрлите во секое време од заглавјето.",
       "signedInAs": "Најавени сте како <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Не е регистрирано проширување за AI работен простор. Додајте административно проширување што го монтира <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "од {{company}}",
-      "markAlt": "Знак на {{name}}"
+      "by": "од {{company}}"
     },
     "openMenu": "Отвори мени",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Анонимизирај",
       "strategyRetain": "Задржи",
       "declaredBy": "Стандардно, објавено од {{plugin}}",
+      "declaredByPlatform": "Стандардно, објавено од платформата",
       "inheritsValue": "наследува: {{value}}",
       "legalBasis": "Правна основа",
-      "theSiteColumnIsSet": "Колоната „Оваа страница“ се поставува внатре во страница. Изберете страница во менувачот за да ја промените."
+      "theSiteColumnIsSet": "Колоната „Оваа страница“ се поставува внатре во страница. Изберете страница во менувачот за да ја промените.",
+      "datasets": {
+        "account": "Сметка на платформата",
+        "person": "Запис за лицето, адреси, врски и полиња за лица",
+        "sessions": "Сесии за најава",
+        "signInRecords": "Податоци за најава: токени, бројачи на обиди, втори фактори",
+        "roles": "Членство на сајтот и улоги",
+        "recordVersions": "Историја на измени на записите на лицето",
+        "auditLog": "Ревизорска трага",
+        "systemLog": "Системски дневник",
+        "emailLog": "Е-пораки испратени до лицето"
+      },
+      "fields": {
+        "email": "е-пошта",
+        "username": "корисничко име",
+        "firstName": "име",
+        "lastName": "презиме",
+        "phone": "телефон",
+        "address": "адреса",
+        "personFields": "полиња за лица",
+        "ipAddress": "IP адреса",
+        "userAgent": "прелистувач и уред",
+        "passwordHistory": "историја на лозинки",
+        "secondFactor": "втор фактор",
+        "roles": "улоги",
+        "versionData": "податоци за верзијата",
+        "metadataUserId": "ID на корисникот",
+        "metadataEmail": "е-пошта",
+        "metadataIp": "IP адреса",
+        "contextUserId": "ID на корисникот",
+        "contextEmail": "е-пошта",
+        "contextIp": "IP адреса",
+        "message": "порака",
+        "toAddress": "адреса на примачот",
+        "subject": "наслов",
+        "html": "HTML содржина",
+        "text": "текст"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Суспендирани"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Администратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Корисник",
+      "editor": "Уредник",
+      "inspector": "Инспектор (само читање)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Важи (денови)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Е-поштата не можеше да се потврди",
     "platformAdministrator": "Администратор на платформата",
     "platformAdministratorExplained": "Управува со сите сајтови и со платформата. Не може да ја менува или брише сметката на сопственикот.",
-    "administratorNotChanged": "Администраторската улога не е променета."
+    "administratorNotChanged": "Администраторската улога не е променета.",
+    "rolePurposes": {
+      "admin": "Целосен пристап до системот",
+      "editor": "Само управување со содржина",
+      "user": "Стандарден пристап",
+      "inspector": "Гледа сѐ што гледа администраторот и не може ништо да промени. Доделете ја за време на проверката, а потоа отстранете ја."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Поставките на сајтот ({{what}}) се поставуваат во секој сајт посебно — изберете еден од менито за сајтови.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, изведено од јазикот на фронтендот „{{language}}“",
     "noneNoCountryIsSet": "нема — не е поставена земја, а јазикот на фронтендот не наведува ниедна",
     "theDefaultDeclaredBy": "стандардното зададено од {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "стандардното зададено од платформата — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (стандардно)",
     "theBuiltInFromcodeAdmin": "Вградениот изглед на администрацијата на Fromcode.",
     "noCertificate": "Нема сертификат",

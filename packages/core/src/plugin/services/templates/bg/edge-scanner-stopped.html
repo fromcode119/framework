@@ -1,0 +1,15 @@
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">
+  {{#if isSingle}}
+    <p style="margin:0 0 12px"><strong>Входът на платформата спря {{address}}</strong>: адресът постоянно искаше неща, които посетител не иска (атака, забранен път или забранен инструмент).</p>
+  {{else}}
+    <p style="margin:0 0 12px"><strong>Входът на платформата спря {{count}} адреса</strong> за последните {{windowHours}} часа: всеки от тях постоянно искаше неща, които посетител не иска (атака, забранен път или забранен инструмент).</p>
+  {{/if}}
+  <p style="margin:0 0 12px">Всяка заявка от спрян адрес се отказва на всички сайтове, докато спирането изтече.</p>
+  <table style="border-collapse:collapse;margin:0 0 12px">
+    <tr><td style="padding:2px 12px 2px 0;color:#667085">Адрес</td><td style="padding:2px 12px 2px 0;color:#667085">До</td><td style="padding:2px 12px 2px 0;color:#667085">Сайтове</td><td style="padding:2px 0;color:#667085">Поискано</td></tr>
+    {{#each stops}}
+    <tr><td style="padding:2px 12px 2px 0"><code>{{address}}</code></td><td style="padding:2px 12px 2px 0">{{until}}</td><td style="padding:2px 12px 2px 0">{{hosts}}</td><td style="padding:2px 0"><code>{{paths}}</code></td></tr>
+    {{/each}}
+  </table>
+  <p style="margin:0;color:#667085">Вижте ги, освободете адрес или го забранете завинаги в конзолата, в Настройки &rarr; Сигурност &rarr; Спрени адреси. Такова съобщение се праща най-много веднъж на {{windowHours}} часа; списъкът в конзолата винаги е пълен.</p>
+</div>

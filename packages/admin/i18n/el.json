@@ -190,6 +190,11 @@
       "relatedEmpty": "Κανένα άλλο πρόσθετο δεν έχει ακόμη εγγραφή συνδεδεμένη με αυτήν.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Άτομο",
+      "panel": {
+        "openFull": "Άνοιγμα σε πλήρη σελίδα",
+        "leaveUnsaved": "Ό,τι γράψατε και δεν αποθηκεύσατε θα χαθεί."
+      },
+      "progress": "Πρόοδος",
       "backLinks": {
         "title": "Ανήκουν σε αυτό",
         "empty": "Δεν υπάρχει τίποτα ακόμη.",
@@ -220,6 +225,8 @@
       "failed": "Η λειτουργία απέτυχε",
       "validationError": "Σφάλμα επικύρωσης",
       "fieldRequired": "Το πεδίο {{label}} είναι υποχρεωτικό.",
+      "fieldNotUnique": "Το πεδίο {{label}} χρησιμοποιείται ήδη από άλλη εγγραφή.",
+      "recordNotSaved": "Η εγγραφή δεν αποθηκεύτηκε. Οι αλλαγές σας παραμένουν στην οθόνη.",
       "hardRestoreConfirm": "Θέλετε σίγουρα να επαναφέρετε ΟΡΙΣΤΙΚΑ την ενεργή εγγραφή στην έκδοση {{version}}; Η βάση δεδομένων θα ενημερωθεί αμέσως.",
       "hardRestored": "Η εγγραφή επαναφέρθηκε οριστικά στην έκδοση {{version}}",
       "restoreFailed": "Αποτυχία επαναφοράς εγγραφής",
@@ -597,7 +604,7 @@
       "explicitMode": "Χρησιμοποιεί ρητά αυτή τη διάταξη από το ενεργό θέμα."
     },
     "scopeGate": {
-      "text": "Το στοιχείο {{what}} ανήκει στην πλατφόρμα και όχι σε αυτόν τον ιστότοπο. Μεταβείτε στο εύρος Πλατφόρμας για να το ανοίξετε.",
+      "text": "Το στοιχείο {{what}} ανήκει στην πλατφόρμα και όχι σε αυτόν τον ιστότοπο.",
       "open": "Άνοιγμα εύρους Πλατφόρμας"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Η προεπιλεγμένη κονσόλα με όλες τις ρυθμίσεις",
       "site": "Ιστότοπος",
       "platform": "Πλατφόρμα",
-      "choose": "Επιλέξτε ιστότοπο",
-      "platformHint": "Χωρίς ιστότοπο — πρόσθετα, θέματα, πηγές, ιστότοποι, ρυθμίσεις πλατφόρμας",
       "viaRole": "μέσω ρόλου πλατφόρμας",
       "switch": "Εναλλαγή ιστότοπου",
-      "lockedShort": "Αυτή η κονσόλα είναι για έναν ιστότοπο."
+      "lockedShort": "Αυτή η κονσόλα είναι για έναν ιστότοπο.",
+      "recent": "Άνοιξαν πρόσφατα",
+      "all": "Όλοι · {{count}}",
+      "search": "Αναζήτηση ιστότοπου",
+      "noMatches": "Δεν υπάρχει τέτοιος ιστότοπος",
+      "everySite": "Ισχύει για όλους τους ιστότοπους"
     },
     "account": {
-      "singleSite": "Ο ιστότοπος που εξυπηρετεί αυτή η εγκατάσταση",
       "sites": "Ιστότοποι",
       "addSite": "Προσθήκη ιστότοπου",
       "notHere": "Αυτή η κονσόλα δεν έχει σελίδα λογαριασμού.",
       "profile": "Προβολή προφίλ",
       "certificates": "Πιστοποιητικά",
-      "systemSettings": "Ρυθμίσεις συστήματος",
       "signOut": "Αποσύνδεση",
       "account": "Λογαριασμός",
       "yours": "Ο λογαριασμός σας",
@@ -722,7 +730,8 @@
       "expand": "Ανάπτυξη πλευρικής στήλης",
       "search": "Αναζήτηση",
       "searchShortcut": "⌘K",
-      "noMatches": "Τίποτα στο μενού δεν ταιριάζει με «{{query}}»"
+      "noMatches": "Τίποτα στο μενού δεν ταιριάζει με «{{query}}»",
+      "updateWaits": "Εκκρεμεί ενημέρωση"
     },
     "workspace": {
       "unavailable": "Ο χώρος εργασίας δεν είναι διαθέσιμος",
@@ -734,10 +743,8 @@
       "askAdmin": "Μπορεί να σας προσθέσει κάποιος διαχειριστής του."
     },
     "chooser": {
-      "unavailable": "Μη διαθέσιμο",
       "noAccess": "Χωρίς πρόσβαση σε ιστότοπο",
       "emptyText": "Ο λογαριασμός σας δεν είναι ακόμη μέλος κανενός ιστότοπου, οπότε δεν υπάρχει εδώ κάτι προς διαχείριση. Ένας διαχειριστής πλατφόρμας μπορεί να σας προσθέσει.",
-      "text": "Οι δυνατότητές σας ορίζονται ανά ιστότοπο, οπότε επιλέξτε αυτόν στον οποίο θέλετε να εργαστείτε. Μπορείτε να αλλάξετε οποιαδήποτε στιγμή από την κεφαλίδα.",
       "signedInAs": "Έχετε συνδεθεί ως <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Δεν έχει καταχωριστεί επέκταση χώρου εργασίας AI. Προσθέστε μια επέκταση διαχείρισης που προσαρτά το <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "από {{company}}",
-      "markAlt": "Σήμα {{name}}"
+      "by": "από {{company}}"
     },
     "openMenu": "Άνοιγμα μενού",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Ανωνυμοποίηση",
       "strategyRetain": "Διατήρηση",
       "declaredBy": "Προεπιλογή που δηλώνει το {{plugin}}",
+      "declaredByPlatform": "Προεπιλογή που δηλώνει η πλατφόρμα",
       "inheritsValue": "κληρονομεί: {{value}}",
       "legalBasis": "Νομική βάση",
-      "theSiteColumnIsSet": "Η στήλη «Αυτός ο ιστότοπος» ορίζεται μέσα σε έναν ιστότοπο. Επιλέξτε ιστότοπο από τον επιλογέα για να την αλλάξετε."
+      "theSiteColumnIsSet": "Η στήλη «Αυτός ο ιστότοπος» ορίζεται μέσα σε έναν ιστότοπο. Επιλέξτε ιστότοπο από τον επιλογέα για να την αλλάξετε.",
+      "datasets": {
+        "account": "Λογαριασμός πλατφόρμας",
+        "person": "Εγγραφή ατόμου, διευθύνσεις, σχέσεις και πεδία ατόμων",
+        "sessions": "Συνεδρίες σύνδεσης",
+        "signInRecords": "Στοιχεία σύνδεσης: διακριτικά, μετρητές προσπαθειών, δεύτεροι παράγοντες",
+        "roles": "Συμμετοχή στον ιστότοπο και ρόλοι",
+        "recordVersions": "Ιστορικό επεξεργασίας των εγγραφών του ατόμου",
+        "auditLog": "Αρχείο ελέγχου",
+        "systemLog": "Αρχείο συστήματος",
+        "emailLog": "Email που στάλθηκαν στο άτομο"
+      },
+      "fields": {
+        "email": "email",
+        "username": "όνομα χρήστη",
+        "firstName": "όνομα",
+        "lastName": "επώνυμο",
+        "phone": "τηλέφωνο",
+        "address": "διεύθυνση",
+        "personFields": "πεδία ατόμων",
+        "ipAddress": "διεύθυνση IP",
+        "userAgent": "πρόγραμμα περιήγησης και συσκευή",
+        "passwordHistory": "ιστορικό κωδικών πρόσβασης",
+        "secondFactor": "δεύτερος παράγοντας",
+        "roles": "ρόλοι",
+        "versionData": "δεδομένα έκδοσης",
+        "metadataUserId": "αναγνωριστικό χρήστη",
+        "metadataEmail": "email",
+        "metadataIp": "διεύθυνση IP",
+        "contextUserId": "αναγνωριστικό χρήστη",
+        "contextEmail": "email",
+        "contextIp": "διεύθυνση IP",
+        "message": "μήνυμα",
+        "toAddress": "διεύθυνση παραλήπτη",
+        "subject": "θέμα",
+        "html": "περιεχόμενο HTML",
+        "text": "κείμενο"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Σε αναστολή"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Διαχειριστής",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Χρήστης",
+      "editor": "Συντάκτης",
+      "inspector": "Ελεγκτής (μόνο ανάγνωση)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Ισχύει για (ημέρες)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Δεν ήταν δυνατή η επιβεβαίωση του email",
     "platformAdministrator": "Διαχειριστής πλατφόρμας",
     "platformAdministratorExplained": "Διαχειρίζεται όλους τους ιστότοπους και την πλατφόρμα. Δεν μπορεί να αλλάξει ή να διαγράψει τον λογαριασμό του κατόχου.",
-    "administratorNotChanged": "Ο ρόλος διαχειριστή δεν άλλαξε."
+    "administratorNotChanged": "Ο ρόλος διαχειριστή δεν άλλαξε.",
+    "rolePurposes": {
+      "admin": "Πλήρης πρόσβαση στο σύστημα",
+      "editor": "Μόνο διαχείριση περιεχομένου",
+      "user": "Τυπική πρόσβαση",
+      "inspector": "Βλέπει ό,τι βλέπει ο διαχειριστής και δεν μπορεί να αλλάξει τίποτα. Δώστε τον ρόλο για έναν έλεγχο και αφαιρέστε τον μετά."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Οι ρυθμίσεις ιστοτόπου ({{what}}) ορίζονται μέσα σε κάθε ιστότοπο — επιλέξτε έναν από το μενού ιστοτόπων.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, βάσει της γλώσσας frontend «{{language}}»",
     "noneNoCountryIsSet": "κανένα — δεν έχει οριστεί χώρα και η γλώσσα frontend δεν υποδεικνύει καμία",
     "theDefaultDeclaredBy": "η προεπιλογή που δηλώνει το {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "η προεπιλογή που δηλώνει η πλατφόρμα — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (προεπιλογή)",
     "theBuiltInFromcodeAdmin": "Η ενσωματωμένη εμφάνιση διαχείρισης του Fromcode.",
     "noCertificate": "Χωρίς πιστοποιητικό",

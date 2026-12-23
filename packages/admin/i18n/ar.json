@@ -190,6 +190,11 @@
       "relatedEmpty": "لا توجد إضافة أخرى تحتفظ بسجل مرتبط بهذا السجل بعد.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "الشخص",
+      "panel": {
+        "openFull": "فتح في صفحة كاملة",
+        "leaveUnsaved": "سيُفقد ما كتبته هنا ولم تحفظه."
+      },
+      "progress": "التقدم",
       "backLinks": {
         "title": "التابع لهذا",
         "empty": "لا يوجد شيء هنا بعد.",
@@ -220,6 +225,8 @@
       "failed": "فشلت العملية",
       "validationError": "خطأ في التحقق",
       "fieldRequired": "الحقل {{label}} مطلوب.",
+      "fieldNotUnique": "{{label}}: القيمة مستخدمة بالفعل في سجل آخر.",
+      "recordNotSaved": "لم يُحفظ السجل. لا تزال تغييراتك على الشاشة.",
       "hardRestoreConfirm": "هل أنت متأكد من استعادة السجل الفعلي إلى الإصدار {{version}} بشكل نهائي؟ سيتم تحديث قاعدة البيانات فورًا.",
       "hardRestored": "تمت استعادة السجل نهائيًا إلى الإصدار {{version}}",
       "restoreFailed": "فشلت استعادة السجل",
@@ -597,7 +604,7 @@
       "explicitMode": "يستخدم هذا التخطيط من القالب النشط بشكل صريح."
     },
     "scopeGate": {
-      "text": "{{what}} تابع للمنصة وليس جزءًا من هذا الموقع. انتقل إلى نطاق المنصة لفتحه.",
+      "text": "{{what}} تابع للمنصة وليس جزءًا من هذا الموقع.",
       "open": "فتح نطاق المنصة"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "وحدة التحكم الافتراضية بجميع الإعدادات",
       "site": "الموقع",
       "platform": "المنصة",
-      "choose": "اختر موقعاً",
-      "platformHint": "بلا موقع — الإضافات والقوالب والمصادر والمواقع وإعدادات المنصة",
       "viaRole": "عبر دور على مستوى المنصة",
       "switch": "تبديل الموقع",
-      "lockedShort": "هذه الوحدة مخصصة لموقع واحد."
+      "lockedShort": "هذه الوحدة مخصصة لموقع واحد.",
+      "recent": "المفتوحة مؤخرًا",
+      "all": "الكل · {{count}}",
+      "search": "البحث عن موقع",
+      "noMatches": "لا يوجد موقع بهذا الاسم",
+      "everySite": "ينطبق على جميع المواقع"
     },
     "account": {
-      "singleSite": "الموقع الذي يخدمه هذا النشر",
       "sites": "المواقع",
       "addSite": "إضافة موقع",
       "notHere": "لا توجد صفحة حساب في هذه الوحدة.",
       "profile": "عرض الملف الشخصي",
       "certificates": "الشهادات",
-      "systemSettings": "إعدادات النظام",
       "signOut": "تسجيل الخروج",
       "account": "الحساب",
       "yours": "حسابك",
@@ -722,7 +730,8 @@
       "expand": "توسيع الشريط الجانبي",
       "search": "بحث",
       "searchShortcut": "⌘K",
-      "noMatches": "لا شيء في القائمة يطابق «{{query}}»"
+      "noMatches": "لا شيء في القائمة يطابق «{{query}}»",
+      "updateWaits": "يوجد تحديث في الانتظار"
     },
     "workspace": {
       "unavailable": "مساحة العمل غير متاحة",
@@ -734,10 +743,8 @@
       "askAdmin": "يمكن لأحد مسؤوليها إضافتك."
     },
     "chooser": {
-      "unavailable": "غير متاح",
       "noAccess": "لا يوجد وصول إلى أي موقع",
       "emptyText": "حسابك ليس عضواً في أي موقع بعد، لذا لا يوجد هنا ما يمكن إدارته. يمكن لمسؤول المنصة إضافتك إلى أحدها.",
-      "text": "تُحدَّد صلاحياتك لكل موقع على حدة، لذا اختر الموقع الذي تريد العمل فيه. يمكنك التبديل في أي وقت من الشريط العلوي.",
       "signedInAs": "أنت مسجّل الدخول باسم <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "لا يوجد امتداد مسجّل لمساحة عمل الذكاء الاصطناعي. أضف امتداد إدارة يركّب <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "من {{company}}",
-      "markAlt": "شعار {{name}}"
+      "by": "من {{company}}"
     },
     "openMenu": "فتح القائمة",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "إخفاء الهوية",
       "strategyRetain": "الاحتفاظ",
       "declaredBy": "افتراضي أعلنه {{plugin}}",
+      "declaredByPlatform": "افتراضي أعلنته المنصة",
       "inheritsValue": "يرث: {{value}}",
       "legalBasis": "الأساس القانوني",
-      "theSiteColumnIsSet": "يُضبط عمود \"هذا الموقع\" داخل موقع. اختر موقعًا من المبدّل لتغييره."
+      "theSiteColumnIsSet": "يُضبط عمود \"هذا الموقع\" داخل موقع. اختر موقعًا من المبدّل لتغييره.",
+      "datasets": {
+        "account": "حساب المنصة",
+        "person": "سجل الشخص والعناوين والعلاقات وحقول الأشخاص",
+        "sessions": "جلسات تسجيل الدخول",
+        "signInRecords": "سجلات تسجيل الدخول: الرموز وعدّادات المحاولات والعوامل الثانية",
+        "roles": "عضوية الموقع والأدوار",
+        "recordVersions": "سجل تعديلات السجلات الخاصة بالشخص",
+        "auditLog": "سجل التدقيق",
+        "systemLog": "سجل النظام",
+        "emailLog": "الرسائل المرسلة إلى الشخص"
+      },
+      "fields": {
+        "email": "البريد الإلكتروني",
+        "username": "اسم المستخدم",
+        "firstName": "الاسم الأول",
+        "lastName": "اسم العائلة",
+        "phone": "الهاتف",
+        "address": "العنوان",
+        "personFields": "حقول الأشخاص",
+        "ipAddress": "عنوان IP",
+        "userAgent": "المتصفح والجهاز",
+        "passwordHistory": "سجل كلمات المرور",
+        "secondFactor": "العامل الثاني",
+        "roles": "الأدوار",
+        "versionData": "بيانات الإصدار",
+        "metadataUserId": "معرّف المستخدم",
+        "metadataEmail": "البريد الإلكتروني",
+        "metadataIp": "عنوان IP",
+        "contextUserId": "معرّف المستخدم",
+        "contextEmail": "البريد الإلكتروني",
+        "contextIp": "عنوان IP",
+        "message": "الرسالة",
+        "toAddress": "عنوان المستلم",
+        "subject": "الموضوع",
+        "html": "محتوى HTML",
+        "text": "النص"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "موقوفون"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "مدير",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "مستخدم",
+      "editor": "محرر",
+      "inspector": "مفتش (للقراءة فقط)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "صالح لمدة (أيام)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "تعذر تأكيد البريد الإلكتروني",
     "platformAdministrator": "مدير المنصة",
     "platformAdministratorExplained": "يدير جميع المواقع والمنصة. لا يمكنه تغيير حساب المالك أو حذفه.",
-    "administratorNotChanged": "لم يتغيّر دور المدير."
+    "administratorNotChanged": "لم يتغيّر دور المدير.",
+    "rolePurposes": {
+      "admin": "وصول كامل إلى النظام",
+      "editor": "إدارة المحتوى فقط",
+      "user": "وصول عادي",
+      "inspector": "يرى كل ما يراه المدير ولا يمكنه تغيير أي شيء. امنحه لحساب أثناء التفتيش ثم اسحبه بعده."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "تُضبط إعدادات الموقع ({{what}}) داخل كل موقع — اختر موقعاً من قائمة المواقع.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}، مستمدة من لغة الواجهة الأمامية “{{language}}”",
     "noneNoCountryIsSet": "لا شيء — لم تُحدَّد دولة ولا تشير لغة الواجهة الأمامية إلى أي دولة",
     "theDefaultDeclaredBy": "القيمة الافتراضية المحددة من {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "القيمة الافتراضية المحددة من المنصة — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (افتراضي)",
     "theBuiltInFromcodeAdmin": "المظهر المدمج للوحة إدارة Fromcode.",
     "noCertificate": "لا توجد شهادة",

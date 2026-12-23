@@ -6,10 +6,12 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
  * What a record page draws, and what it lists under "More".
  *
  * A record opens on its everyday fields (`admin.level`, undeclared = everyday). Every section that holds
- * a field above that is one row of the ⋯ menu's "More" — its title and how many fields it adds. Choosing
- * a row OPENS that section in place: the record stays whole, the section is drawn with all its fields
- * where the collection declares it, and the page scrolls to it. Opened sections are named in the address
- * (`?section=<key>,<key>`), so a reload or a shared link shows the same page.
+ * a field above that is one row of "More", at the foot of the record — its title and how many fields it adds. Choosing
+ * a row opens those fields in the drawer every section is edited in: the record stays whole and stays where
+ * it is. It is named in the address (`?section=<key>`), so a reload or a shared link shows the same.
+ *
+ * They used to be drawn into the record: into a card that could stand screens above the pressed row, and
+ * empty ones not at all, so a row that promised four fields only moved the page, or did nothing.
  *
  * Opening one section on a page of its own was tried and rejected: the record disappeared around a small
  * card of three fields, which read as if everything else had been removed.
@@ -61,14 +63,17 @@ export class CollectionEditRecordMore {
   /** One row per section, not yet opened, holding fields the record does not draw: its key, title and how many. */
   static rows(
     sections: Array<{ key: string; title?: string; fields: any[] }>, opened: string[], formData: Record<string, unknown>, fieldErrors: Record<string, unknown>,
-  ): Array<{ key: string; title: string; count: number }> {
+  ): Array<{ key: string; title: string; count: number; fields: any[] }> {
     return sections
       .filter((section) => !opened.includes(String(section.key)))
       .map((section) => ({
         key: String(section.key),
         title: CollectionEditRecordMore.title(section),
+        // By level alone: a refused save marks a field, and a marked field is also drawn on the record. It must
+        // not leave the drawer it is being corrected in.
+        fields: section.fields.filter((field: any) => FieldLevel.resolve(field?.admin?.level).rank > FieldLevel.EVERYDAY.rank),
         count: section.fields.filter((field: any) => !CollectionEditFieldDepth.shows(field, FieldLevel.EVERYDAY, formData, fieldErrors)).length,
       }))
-      .filter((row) => row.count > 0);
+      .filter((row) => row.count > 0 || (row.fields.length > 0 && row.fields.some((field: any) => fieldErrors?.[field.name])));
   }
 }

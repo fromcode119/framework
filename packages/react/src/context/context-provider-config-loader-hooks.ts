@@ -2,6 +2,7 @@ import React from 'react';
 import { Platform } from '@fromcode119/react-class-components';
 import { ApplicationHostUtils, ApiPathUtils, PublicAssetUrlUtils, RuntimeImportMapReadiness } from '@fromcode119/core/client';
 import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
+import { IMenuCounterpart } from '@react/interfaces/menu-counterpart.interface';
 import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { ThemeCssScoper } from '@react/context/theme-css-scoper';
@@ -22,6 +23,7 @@ export class ContextProviderConfigLoaderHooks {
     setCollections: React.Dispatch<React.SetStateAction<ICollectionMetadata[]>>;
     setMenuItems: React.Dispatch<React.SetStateAction<any[]>>;
     setSecondaryPanel: React.Dispatch<React.SetStateAction<ISecondaryPanelState>>;
+    setCounterpart: React.Dispatch<React.SetStateAction<IMenuCounterpart | null>>;
     setSettings: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     setActiveTheme: React.Dispatch<React.SetStateAction<any>>;
     setThemeVariables: React.Dispatch<React.SetStateAction<Record<string, string>>>;
@@ -37,6 +39,7 @@ export class ContextProviderConfigLoaderHooks {
       loadedConfigPathsRef,
       setActiveTheme,
       setCollections,
+      setCounterpart,
       setIsReady,
       setMenuItems,
       setPlugins,
@@ -139,6 +142,10 @@ export class ContextProviderConfigLoaderHooks {
             setSecondaryPanel((prev) => ContextProviderStateService.resolveNextSecondaryPanelState(prev, nextSecondaryPanel));
           }
 
+          if (!isFrontendConfigPath) {
+            setCounterpart(data.counterpart ?? null);
+          }
+
           if (data.settings && !pluginSurfaceOwnedElsewhere) {
             setSettings(data.settings);
           }
@@ -219,6 +226,7 @@ export class ContextProviderConfigLoaderHooks {
       loadedConfigPathsRef,
       setActiveTheme,
       setCollections,
+      setCounterpart,
       setIsReady,
       setMenuItems,
       setPlugins,

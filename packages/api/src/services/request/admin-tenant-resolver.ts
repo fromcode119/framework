@@ -1,4 +1,4 @@
-import { CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService } from '@fromcode119/core';
+import { AdminScopeHeaderConstants, CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 
@@ -54,6 +54,15 @@ export class AdminTenantResolver {
       return { tenant: workspace };
     }
 
+    // One of the platform's own pages, open over the site: no site is bound to it, and the session's own
+    // is remembered so the console can still say which site it is standing on. The header is only a wish:
+    // it is granted to whoever runs the platform, and anyone else stays in the site of their session.
+    if (!customerConsole && AdminTenantResolver.isPlatformPage(req) && await this.memberships.isPlatformAdminAccount(userId)) {
+      const behind = String(claim?.tenantId || '').trim();
+      req.siteBehindPlatformPage = behind && await this.memberships.hasAccess(userId, behind) ? behind : '';
+      return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
+    }
+
     // A plugin's own page acts on the site it is open on, for a member of that site; anyone else keeps
     // what their session says.
     const pageSite = customerConsole ? null : await this.workspaceHosts.pluginPageSite(req);
@@ -80,6 +89,11 @@ export class AdminTenantResolver {
     const tenant = await this.tenants.resolveById(tenantId);
     if (!tenant) return { tenant: null, reason: TenantResolutionRefusal.UNKNOWN_TENANT };
     return { tenant };
+  }
+
+  /** Whether the request was made by one of the platform's pages ({@link AdminScopeHeaderConstants}). */
+  static isPlatformPage(req: any): boolean {
+    return String(req?.headers?.[AdminScopeHeaderConstants.NAME.toLowerCase()] ?? '').trim() === AdminScopeHeaderConstants.PLATFORM;
   }
 
   /**

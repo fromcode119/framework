@@ -57,7 +57,7 @@ export class DashboardPageHeader extends PureReactor {
             {status ? <>{status} • </> : null}{user?.email}
           </>
         }
-        actions={<Text size="small" muted as="span">{new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}</Text>}
+        actions={<Text size="small" muted as="span">{new Date().toLocaleDateString(AdminI18n.locale, { month: 'long', day: 'numeric', year: 'numeric' })}</Text>}
       />
     );
   }

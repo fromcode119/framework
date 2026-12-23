@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { SiteSwitcherRows } from '@/app/components/view/site-switcher-rows';
+import { TenantOption } from '@/lib/tenants/tenant-option';
+
+describe('SiteSwitcherRows', () => {
+  const [shop, book, hub] = TenantOption.fromList([
+    { id: '1', slug: 'shop', primaryHost: 'shop.example.test' },
+    { id: '2', slug: 'book', primaryHost: 'pages.example.test' },
+    { id: '3', slug: 'hub', primaryHost: 'hub.example.test', kind: 'workspace', appearance: 'look' },
+  ]) as [TenantOption, TenantOption, TenantOption];
+
+  it('is one row for a site and marks the open one', () => {
+    expect(SiteSwitcherRows.of(shop, shop, '').map((row) => [row.label, row.detail, row.selected])).toEqual([['shop', 'shop.example.test', true]]);
+    expect(SiteSwitcherRows.of(book, shop, '')[0]!.selected).toBe(false);
+  });
+
+  it('is two rows for a workspace, of which only the console it was opened as is marked', () => {
+    expect(SiteSwitcherRows.of(hub, hub, 'configure').map((row) => [row.mode, row.selected])).toEqual([['appearance', false], ['configure', true]]);
+    expect(SiteSwitcherRows.of(hub, hub, 'appearance').map((row) => row.selected)).toEqual([true, false]);
+  });
+
+  it('finds a site by its name or its address, in the order of the names', () => {
+    const find = (query: string) => SiteSwitcherRows.matching([shop, book, hub], query).map((site) => site.slug);
+    expect(find('')).toEqual(['book', 'hub', 'shop']);
+    expect(find(' SHOP ')).toEqual(['shop']);
+    expect(find('pages.')).toEqual(['book']);
+    expect(find('nothing')).toEqual([]);
+  });
+});

@@ -190,6 +190,11 @@
       "relatedEmpty": "Noben drug vtičnik še nima zapisa, povezanega s tem.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Oseba",
+      "panel": {
+        "openFull": "Odpri na celi strani",
+        "leaveUnsaved": "Vneseno in neshranjeno bo izgubljeno."
+      },
+      "progress": "Napredek",
       "backLinks": {
         "title": "Pripada temu",
         "empty": "Tu še ni ničesar.",
@@ -220,6 +225,8 @@
       "failed": "Dejanje ni uspelo",
       "validationError": "Napaka pri preverjanju",
       "fieldRequired": "{{label}} je obvezno polje.",
+      "fieldNotUnique": "{{label}} že uporablja drug zapis.",
+      "recordNotSaved": "Zapis ni bil shranjen. Vaše spremembe so še na zaslonu.",
       "hardRestoreConfirm": "Ali ste prepričani, da želite živi zapis TRAJNO obnoviti na različico {{version}}? Zbirka podatkov bo takoj posodobljena.",
       "hardRestored": "Zapis je bil trajno obnovljen na različico {{version}}",
       "restoreFailed": "Zapisa ni bilo mogoče obnoviti",
@@ -597,7 +604,7 @@
       "explicitMode": "Izrecno uporablja to postavitev iz aktivne teme."
     },
     "scopeGate": {
-      "text": "{{what}} spada k platformi in ni del tega spletnega mesta. Za odpiranje preklopite na obseg platforme.",
+      "text": "{{what}} spada k platformi in ni del tega spletnega mesta.",
       "open": "Odpri obseg platforme"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Privzeta konzola z vsemi nastavitvami",
       "site": "Spletno mesto",
       "platform": "Platforma",
-      "choose": "Izberite spletno mesto",
-      "platformHint": "Brez spletnega mesta – vtičniki, teme, viri, spletna mesta, nastavitve platforme",
       "viaRole": "prek vloge na platformi",
       "switch": "Preklopi spletno mesto",
-      "lockedShort": "Ta konzola je za eno spletno mesto."
+      "lockedShort": "Ta konzola je za eno spletno mesto.",
+      "recent": "Nedavno odprta",
+      "all": "Vsa · {{count}}",
+      "search": "Išči spletno mesto",
+      "noMatches": "Takega spletnega mesta ni",
+      "everySite": "Velja za vsa spletna mesta"
     },
     "account": {
-      "singleSite": "Spletno mesto, ki ga streže ta namestitev",
       "sites": "Spletna mesta",
       "addSite": "Dodaj spletno mesto",
       "notHere": "Ta konzola nima strani računa.",
       "profile": "Ogled profila",
       "certificates": "Potrdila",
-      "systemSettings": "Sistemske nastavitve",
       "signOut": "Odjava",
       "account": "Račun",
       "yours": "Vaš račun",
@@ -722,7 +730,8 @@
       "expand": "Razširi stransko vrstico",
       "search": "Iskanje",
       "searchShortcut": "⌘K",
-      "noMatches": "V meniju se nič ne ujema z »{{query}}«"
+      "noMatches": "V meniju se nič ne ujema z »{{query}}«",
+      "updateWaits": "Čaka posodobitev"
     },
     "workspace": {
       "unavailable": "Delovni prostor ni na voljo",
@@ -734,10 +743,8 @@
       "askAdmin": "Doda vas lahko nekdo, ki ga upravlja."
     },
     "chooser": {
-      "unavailable": "Ni na voljo",
       "noAccess": "Ni dostopa do spletnih mest",
       "emptyText": "Vaš račun še ni član nobenega spletnega mesta, zato tu ni ničesar za upravljanje. Skrbnik platforme vas lahko doda.",
-      "text": "Vaše pravice so določene za vsako spletno mesto posebej, zato izberite tisto, v katerem želite delati. Preklopite lahko kadar koli v glavi.",
       "signedInAs": "Prijavljeni ste kot <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nobena razširitev delovnega prostora z umetno inteligenco ni registrirana. Dodajte skrbniško razširitev, ki namesti <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "{{company}}",
-      "markAlt": "Znak {{name}}"
+      "by": "{{company}}"
     },
     "openMenu": "Odpri meni",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimiziraj",
       "strategyRetain": "Ohrani",
       "declaredBy": "Privzeto, ki ga določa {{plugin}}",
+      "declaredByPlatform": "Privzeto, ki ga določa platforma",
       "inheritsValue": "podeduje: {{value}}",
       "legalBasis": "Pravna podlaga",
-      "theSiteColumnIsSet": "Stolpec »To spletno mesto« se nastavi znotraj spletnega mesta. Za spremembo izberite spletno mesto v preklopniku."
+      "theSiteColumnIsSet": "Stolpec »To spletno mesto« se nastavi znotraj spletnega mesta. Za spremembo izberite spletno mesto v preklopniku.",
+      "datasets": {
+        "account": "Račun na platformi",
+        "person": "Zapis osebe, naslovi, odnosi in polja osebe",
+        "sessions": "Prijavne seje",
+        "signInRecords": "Podatki o prijavi: žetoni, števci poskusov, drugi dejavniki",
+        "roles": "Članstvo na spletnem mestu in vloge",
+        "recordVersions": "Zgodovina urejanja lastnih zapisov osebe",
+        "auditLog": "Revizijska sled",
+        "systemLog": "Sistemski dnevnik",
+        "emailLog": "E-poštna sporočila, poslana osebi"
+      },
+      "fields": {
+        "email": "e-pošta",
+        "username": "uporabniško ime",
+        "firstName": "ime",
+        "lastName": "priimek",
+        "phone": "telefon",
+        "address": "naslov",
+        "personFields": "polja osebe",
+        "ipAddress": "naslov IP",
+        "userAgent": "brskalnik in naprava",
+        "passwordHistory": "zgodovina gesel",
+        "secondFactor": "drugi dejavnik",
+        "roles": "vloge",
+        "versionData": "podatki različice",
+        "metadataUserId": "ID uporabnika",
+        "metadataEmail": "e-pošta",
+        "metadataIp": "naslov IP",
+        "contextUserId": "ID uporabnika",
+        "contextEmail": "e-pošta",
+        "contextIp": "naslov IP",
+        "message": "sporočilo",
+        "toAddress": "naslov prejemnika",
+        "subject": "zadeva",
+        "html": "vsebina HTML",
+        "text": "besedilo"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Začasno onemogočeni"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Skrbnik",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Uporabnik",
+      "editor": "Urednik",
+      "inspector": "Inšpektor (samo branje)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Velja (dni)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-pošte ni bilo mogoče potrditi",
     "platformAdministrator": "Skrbnik platforme",
     "platformAdministratorExplained": "Upravlja vsa spletišča in platformo. Računa lastnika ne more spremeniti ali izbrisati.",
-    "administratorNotChanged": "Vloga skrbnika ni bila spremenjena."
+    "administratorNotChanged": "Vloga skrbnika ni bila spremenjena.",
+    "rolePurposes": {
+      "admin": "Popoln dostop do sistema",
+      "editor": "Samo upravljanje vsebine",
+      "user": "Običajen dostop",
+      "inspector": "Vidi vse, kar vidi skrbnik, in ne more ničesar spremeniti. Dodelite jo računu za čas pregleda in jo nato odvzemite."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavitve spletnega mesta ({{what}}) se nastavijo znotraj posameznega mesta – izberite ga v meniju spletnih mest.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, izpeljano iz jezika spletnega vmesnika »{{language}}«",
     "noneNoCountryIsSet": "brez – država ni nastavljena, jezik spletnega vmesnika pa je ne določa",
     "theDefaultDeclaredBy": "privzeta vrednost, ki jo določa {{plugin}} – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "privzeta vrednost, ki jo določa platforma – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (privzeto)",
     "theBuiltInFromcodeAdmin": "Vgrajeni videz skrbniške konzole Fromcode.",
     "noCertificate": "Ni potrdila",

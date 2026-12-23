@@ -17,6 +17,7 @@ export { CollectionService } from '@core/services/collection-service';
 export { CollectionWriteCompatibilityService } from '@core/services/collection-write-compatibility-service';
 export { CollectionIdentityService } from '@core/services/collection-identity-service';
 export { EntityValueParserService } from '@core/services/entity-value-parser-service';
+export { FieldCondition } from '@core/services/field-condition';
 export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';
 export { EntityEnumResolverService } from '@core/services/entity-enum-resolver-service';
 export { MediaRelationService } from '@core/services/media-relation-service';

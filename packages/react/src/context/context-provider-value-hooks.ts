@@ -12,6 +12,7 @@ export class ContextProviderValueHooks {
       activeTheme: s.activeTheme,
       menuItems: s.menuItems,
       secondaryPanel: s.secondaryPanel,
+      counterpart: s.counterpart,
       collections: s.collections,
       fieldComponents: s.fieldComponents,
       plugins: s.plugins,
@@ -47,6 +48,6 @@ export class ContextProviderValueHooks {
       resolveContent: s.resolveContent,
       api: s.api,
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }), [s.activeTheme, s.api, s.collections, s.emit, s.fieldComponents, s.getFrontendMetadata, s.getPluginApi, s.hasPluginApi, s.pluginApiSubscription, s.isReady, s.loadConfig, s.locale, s.menuItems, s.on, s.overrides, s.pluginState, s.plugins, s.refreshVersion, s.registerCollection, s.registerContentTransformer, s.registerFieldComponent, s.registerMenuItem, s.registerOverride, s.registerPluginApi, s.registerPlugins, s.registerSettings, s.registerSlotComponent, s.registerTheme, s.replaceCollections, s.replaceMenuItems, s.resolveContent, s.secondaryPanel, s.settings, s.slots, s.t, s.themeLayouts, s.themeStyleVariants, s.themeVariables, s.effectiveTranslations, s.triggerRefresh]);
+    }), [s.activeTheme, s.api, s.collections, s.counterpart, s.emit, s.fieldComponents, s.getFrontendMetadata, s.getPluginApi, s.hasPluginApi, s.pluginApiSubscription, s.isReady, s.loadConfig, s.locale, s.menuItems, s.on, s.overrides, s.pluginState, s.plugins, s.refreshVersion, s.registerCollection, s.registerContentTransformer, s.registerFieldComponent, s.registerMenuItem, s.registerOverride, s.registerPluginApi, s.registerPlugins, s.registerSettings, s.registerSlotComponent, s.registerTheme, s.replaceCollections, s.replaceMenuItems, s.resolveContent, s.secondaryPanel, s.settings, s.slots, s.t, s.themeLayouts, s.themeStyleVariants, s.themeVariables, s.effectiveTranslations, s.triggerRefresh]);
   }
 }

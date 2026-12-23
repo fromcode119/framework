@@ -190,6 +190,11 @@
       "relatedEmpty": "아직 이 레코드에 연결된 레코드를 가진 다른 플러그인이 없습니다.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "사람",
+      "panel": {
+        "openFull": "전체 페이지로 열기",
+        "leaveUnsaved": "여기에 입력하고 저장하지 않은 내용은 사라집니다."
+      },
+      "progress": "진행 상황",
       "backLinks": {
         "title": "여기에 속한 항목",
         "empty": "아직 아무것도 없습니다.",
@@ -220,6 +225,8 @@
       "failed": "작업에 실패했습니다",
       "validationError": "유효성 검사 오류",
       "fieldRequired": "{{label}}은(는) 필수 항목입니다.",
+      "fieldNotUnique": "{{label}}은(는) 이미 다른 레코드에서 사용 중입니다.",
+      "recordNotSaved": "레코드가 저장되지 않았습니다. 변경 내용은 화면에 그대로 있습니다.",
       "hardRestoreConfirm": "실제 레코드를 버전 {{version}}(으)로 영구 복원하시겠습니까? 데이터베이스가 즉시 업데이트됩니다.",
       "hardRestored": "레코드가 버전 {{version}}(으)로 영구 복원되었습니다",
       "restoreFailed": "레코드를 복원하지 못했습니다",
@@ -597,7 +604,7 @@
       "explicitMode": "활성 테마의 이 레이아웃을 명시적으로 사용합니다."
     },
     "scopeGate": {
-      "text": "{{what}}은(는) 플랫폼에 속하며 이 사이트의 일부가 아닙니다. 열려면 플랫폼 범위로 전환하세요.",
+      "text": "{{what}}은(는) 플랫폼에 속하며 이 사이트의 일부가 아닙니다.",
       "open": "플랫폼 범위 열기"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "모든 설정이 포함된 기본 콘솔",
       "site": "사이트",
       "platform": "플랫폼",
-      "choose": "사이트 선택",
-      "platformHint": "사이트 없음 — 플러그인, 테마, 소스, 사이트, 플랫폼 설정",
       "viaRole": "플랫폼 역할을 통해",
       "switch": "사이트 전환",
-      "lockedShort": "이 콘솔은 하나의 사이트용입니다."
+      "lockedShort": "이 콘솔은 하나의 사이트용입니다.",
+      "recent": "최근에 연 사이트",
+      "all": "전체 · {{count}}",
+      "search": "사이트 검색",
+      "noMatches": "해당하는 사이트가 없습니다",
+      "everySite": "모든 사이트에 적용"
     },
     "account": {
-      "singleSite": "이 배포가 제공하는 사이트",
       "sites": "사이트",
       "addSite": "사이트 추가",
       "notHere": "이 콘솔에는 계정 페이지가 없습니다.",
       "profile": "프로필 보기",
       "certificates": "인증서",
-      "systemSettings": "시스템 설정",
       "signOut": "로그아웃",
       "account": "계정",
       "yours": "내 계정",
@@ -722,7 +730,8 @@
       "expand": "사이드바 펼치기",
       "search": "검색",
       "searchShortcut": "⌘K",
-      "noMatches": "메뉴에 “{{query}}”와 일치하는 항목이 없습니다"
+      "noMatches": "메뉴에 “{{query}}”와 일치하는 항목이 없습니다",
+      "updateWaits": "대기 중인 업데이트가 있습니다"
     },
     "workspace": {
       "unavailable": "워크스페이스를 사용할 수 없음",
@@ -734,10 +743,8 @@
       "askAdmin": "해당 워크스페이스의 관리자가 회원님을 추가할 수 있습니다."
     },
     "chooser": {
-      "unavailable": "사용할 수 없음",
       "noAccess": "사이트 액세스 권한 없음",
       "emptyText": "계정이 아직 어떤 사이트의 구성원도 아니므로 관리할 항목이 없습니다. 플랫폼 관리자가 사이트에 추가할 수 있습니다.",
-      "text": "권한은 사이트별로 정해지므로 작업할 사이트를 선택하세요. 언제든지 헤더에서 전환할 수 있습니다.",
       "signedInAs": "<strong>{{email}}</strong>(으)로 로그인되어 있습니다."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "등록된 AI 워크스페이스 확장이 없습니다. <code>admin.minimal.root</code>를 마운트하는 관리 확장을 추가하세요."
     },
     "brand": {
-      "by": "제공: {{company}}",
-      "markAlt": "{{name}} 로고"
+      "by": "제공: {{company}}"
     },
     "openMenu": "메뉴 열기",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "익명화",
       "strategyRetain": "보존",
       "declaredBy": "{{plugin}}에서 선언한 기본값",
+      "declaredByPlatform": "플랫폼에서 선언한 기본값",
       "inheritsValue": "상속: {{value}}",
       "legalBasis": "법적 근거",
-      "theSiteColumnIsSet": "\"이 사이트\" 열은 사이트 안에서 설정합니다. 변경하려면 전환기에서 사이트를 선택하세요."
+      "theSiteColumnIsSet": "\"이 사이트\" 열은 사이트 안에서 설정합니다. 변경하려면 전환기에서 사이트를 선택하세요.",
+      "datasets": {
+        "account": "플랫폼 계정",
+        "person": "개인 기록, 주소, 관계 및 개인 필드",
+        "sessions": "로그인 세션",
+        "signInRecords": "로그인 기록: 토큰, 시도 횟수, 2차 인증",
+        "roles": "사이트 멤버십 및 역할",
+        "recordVersions": "본인 기록의 편집 이력",
+        "auditLog": "감사 기록",
+        "systemLog": "시스템 로그",
+        "emailLog": "본인에게 보낸 이메일"
+      },
+      "fields": {
+        "email": "이메일",
+        "username": "사용자 이름",
+        "firstName": "이름",
+        "lastName": "성",
+        "phone": "전화번호",
+        "address": "주소",
+        "personFields": "개인 필드",
+        "ipAddress": "IP 주소",
+        "userAgent": "브라우저 및 기기",
+        "passwordHistory": "비밀번호 이력",
+        "secondFactor": "2차 인증",
+        "roles": "역할",
+        "versionData": "버전 데이터",
+        "metadataUserId": "사용자 ID",
+        "metadataEmail": "이메일",
+        "metadataIp": "IP 주소",
+        "contextUserId": "사용자 ID",
+        "contextEmail": "이메일",
+        "contextIp": "IP 주소",
+        "message": "메시지",
+        "toAddress": "받는 사람 주소",
+        "subject": "제목",
+        "html": "HTML 내용",
+        "text": "텍스트"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "정지됨"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "관리자",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "사용자",
+      "editor": "편집자",
+      "inspector": "검사자(읽기 전용)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "유효 기간(일)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "이메일을 확인할 수 없습니다",
     "platformAdministrator": "플랫폼 관리자",
     "platformAdministratorExplained": "모든 사이트와 플랫폼을 관리합니다. 소유자 계정은 변경하거나 삭제할 수 없습니다.",
-    "administratorNotChanged": "관리자 역할이 변경되지 않았습니다."
+    "administratorNotChanged": "관리자 역할이 변경되지 않았습니다.",
+    "rolePurposes": {
+      "admin": "시스템 전체 접근",
+      "editor": "콘텐츠 관리만",
+      "user": "일반 접근",
+      "inspector": "관리자가 보는 모든 것을 볼 수 있지만 아무것도 변경할 수 없습니다. 검사 기간에 계정에 부여하고 이후 회수하세요."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "사이트 설정({{what}})은 각 사이트 안에서 설정합니다. 사이트 메뉴에서 사이트를 선택하세요.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, 프런트엔드 언어 “{{language}}”에서 파생됨",
     "noneNoCountryIsSet": "없음 — 설정된 국가가 없고 프런트엔드 언어에도 지정된 국가가 없습니다",
     "theDefaultDeclaredBy": "{{plugin}}에서 지정한 기본값 — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "플랫폼에서 지정한 기본값 — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (기본값)",
     "theBuiltInFromcodeAdmin": "기본 제공 Fromcode 관리자 화면 디자인입니다.",
     "noCertificate": "인증서 없음",

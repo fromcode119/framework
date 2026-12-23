@@ -190,6 +190,11 @@
       "relatedEmpty": "Chưa có plugin nào khác chứa bản ghi liên kết với bản ghi này.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Người",
+      "panel": {
+        "openFull": "Mở toàn trang",
+        "leaveUnsaved": "Nội dung đã nhập mà chưa lưu sẽ bị mất."
+      },
+      "progress": "Tiến độ",
       "backLinks": {
         "title": "Thuộc về mục này",
         "empty": "Chưa có gì ở đây.",
@@ -220,6 +225,8 @@
       "failed": "Thao tác thất bại",
       "validationError": "Lỗi xác thực",
       "fieldRequired": "{{label}} là bắt buộc.",
+      "fieldNotUnique": "{{label}} đã được dùng trong bản ghi khác.",
+      "recordNotSaved": "Bản ghi chưa được lưu. Các thay đổi của bạn vẫn còn trên màn hình.",
       "hardRestoreConfirm": "Bạn có chắc muốn khôi phục VĨNH VIỄN bản ghi đang hoạt động về phiên bản {{version}} không? Cơ sở dữ liệu sẽ được cập nhật ngay lập tức.",
       "hardRestored": "Đã khôi phục vĩnh viễn bản ghi về phiên bản {{version}}",
       "restoreFailed": "Không thể khôi phục bản ghi",
@@ -597,7 +604,7 @@
       "explicitMode": "Dùng cố định bố cục này từ giao diện đang dùng."
     },
     "scopeGate": {
-      "text": "{{what}} thuộc về nền tảng, không thuộc trang này. Hãy chuyển sang phạm vi Nền tảng để mở.",
+      "text": "{{what}} thuộc về nền tảng, không thuộc trang này.",
       "open": "Mở phạm vi Nền tảng"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Bảng điều khiển mặc định với đầy đủ cài đặt",
       "site": "Trang",
       "platform": "Nền tảng",
-      "choose": "Chọn một trang",
-      "platformHint": "Không có trang — plugin, giao diện, nguồn, trang, cài đặt nền tảng",
       "viaRole": "thông qua vai trò nền tảng",
       "switch": "Chuyển trang",
-      "lockedShort": "Bảng điều khiển này dành cho một trang."
+      "lockedShort": "Bảng điều khiển này dành cho một trang.",
+      "recent": "Mở gần đây",
+      "all": "Tất cả · {{count}}",
+      "search": "Tìm trang",
+      "noMatches": "Không có trang nào như vậy",
+      "everySite": "Áp dụng cho mọi trang"
     },
     "account": {
-      "singleSite": "Trang mà hệ thống này phục vụ",
       "sites": "Trang",
       "addSite": "Thêm trang",
       "notHere": "Bảng điều khiển này không có trang tài khoản.",
       "profile": "Xem hồ sơ",
       "certificates": "Chứng chỉ",
-      "systemSettings": "Cài đặt hệ thống",
       "signOut": "Đăng xuất",
       "account": "Tài khoản",
       "yours": "Tài khoản của bạn",
@@ -722,7 +730,8 @@
       "expand": "Mở rộng thanh bên",
       "search": "Tìm kiếm",
       "searchShortcut": "⌘K",
-      "noMatches": "Không có mục nào trong menu khớp với “{{query}}”"
+      "noMatches": "Không có mục nào trong menu khớp với “{{query}}”",
+      "updateWaits": "Có bản cập nhật đang chờ"
     },
     "workspace": {
       "unavailable": "Không gian làm việc không khả dụng",
@@ -734,10 +743,8 @@
       "askAdmin": "Người quản trị không gian này có thể thêm bạn."
     },
     "chooser": {
-      "unavailable": "Không khả dụng",
       "noAccess": "Không có quyền truy cập trang",
       "emptyText": "Tài khoản của bạn chưa là thành viên của trang nào, nên không có gì ở đây để quản trị. Quản trị viên nền tảng có thể thêm bạn vào một trang.",
-      "text": "Quyền hạn của bạn được xác định theo từng trang, vì vậy hãy chọn trang bạn muốn làm việc. Bạn có thể chuyển đổi bất cứ lúc nào từ thanh tiêu đề.",
       "signedInAs": "Bạn đang đăng nhập với tên <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Chưa đăng ký tiện ích mở rộng không gian AI nào. Hãy thêm một tiện ích quản trị gắn vào <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "bởi {{company}}",
-      "markAlt": "Biểu tượng {{name}}"
+      "by": "bởi {{company}}"
     },
     "openMenu": "Mở menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Ẩn danh hóa",
       "strategyRetain": "Giữ lại",
       "declaredBy": "Mặc định do {{plugin}} khai báo",
+      "declaredByPlatform": "Mặc định do nền tảng khai báo",
       "inheritsValue": "kế thừa: {{value}}",
       "legalBasis": "Cơ sở pháp lý",
-      "theSiteColumnIsSet": "Cột \"Trang này\" được đặt bên trong một trang. Chọn một trang trong bộ chuyển để thay đổi."
+      "theSiteColumnIsSet": "Cột \"Trang này\" được đặt bên trong một trang. Chọn một trang trong bộ chuyển để thay đổi.",
+      "datasets": {
+        "account": "Tài khoản nền tảng",
+        "person": "Hồ sơ cá nhân, địa chỉ, mối quan hệ và trường cá nhân",
+        "sessions": "Phiên đăng nhập",
+        "signInRecords": "Dữ liệu đăng nhập: mã thông báo, bộ đếm lần thử, yếu tố thứ hai",
+        "roles": "Tư cách thành viên trang và vai trò",
+        "recordVersions": "Lịch sử chỉnh sửa các bản ghi của người đó",
+        "auditLog": "Nhật ký kiểm tra",
+        "systemLog": "Nhật ký hệ thống",
+        "emailLog": "Email đã gửi cho người đó"
+      },
+      "fields": {
+        "email": "email",
+        "username": "tên đăng nhập",
+        "firstName": "tên",
+        "lastName": "họ",
+        "phone": "điện thoại",
+        "address": "địa chỉ",
+        "personFields": "trường cá nhân",
+        "ipAddress": "địa chỉ IP",
+        "userAgent": "trình duyệt và thiết bị",
+        "passwordHistory": "lịch sử mật khẩu",
+        "secondFactor": "yếu tố thứ hai",
+        "roles": "vai trò",
+        "versionData": "dữ liệu phiên bản",
+        "metadataUserId": "ID người dùng",
+        "metadataEmail": "email",
+        "metadataIp": "địa chỉ IP",
+        "contextUserId": "ID người dùng",
+        "contextEmail": "email",
+        "contextIp": "địa chỉ IP",
+        "message": "tin nhắn",
+        "toAddress": "địa chỉ người nhận",
+        "subject": "chủ đề",
+        "html": "nội dung HTML",
+        "text": "văn bản"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Bị tạm ngưng"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Quản trị viên",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Người dùng",
+      "editor": "Biên tập viên",
+      "inspector": "Người kiểm tra (chỉ đọc)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Hiệu lực (ngày)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Không thể xác nhận email",
     "platformAdministrator": "Quản trị viên nền tảng",
     "platformAdministratorExplained": "Quản trị mọi trang và nền tảng. Không thể sửa hay xóa tài khoản chủ sở hữu.",
-    "administratorNotChanged": "Vai trò quản trị chưa được thay đổi."
+    "administratorNotChanged": "Vai trò quản trị chưa được thay đổi.",
+    "rolePurposes": {
+      "admin": "Toàn quyền truy cập hệ thống",
+      "editor": "Chỉ quản lý nội dung",
+      "user": "Quyền truy cập tiêu chuẩn",
+      "inspector": "Thấy mọi thứ quản trị viên thấy và không thể thay đổi gì. Cấp cho tài khoản khi kiểm tra và thu hồi sau đó."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Cài đặt trang web ({{what}}) được thiết lập trong từng trang web — hãy chọn một trang từ menu trang web.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, suy ra từ ngôn ngữ giao diện người dùng “{{language}}”",
     "noneNoCountryIsSet": "không có — chưa đặt quốc gia và ngôn ngữ giao diện người dùng không chỉ định quốc gia nào",
     "theDefaultDeclaredBy": "giá trị mặc định do {{plugin}} khai báo — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "giá trị mặc định do nền tảng khai báo — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (mặc định)",
     "theBuiltInFromcodeAdmin": "Giao diện quản trị Fromcode tích hợp sẵn.",
     "noCertificate": "Không có chứng chỉ",

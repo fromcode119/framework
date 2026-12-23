@@ -34,9 +34,9 @@ export class SitesTurningOnCard extends AdminComponent {
     }
     try {
       await AdminApi.post(AdminConstants.ENDPOINTS.AUTH.TENANTS_SELECT, { tenantId: this.props.tenantId });
-      window.location.assign(AdminPathUtils.toBrowserPath(AdminConstants.ROUTES.ROOT));
+      window.location.assign(AdminPathUtils.toSitePath(AdminConstants.ROUTES.ROOT));
     } catch {
-      window.location.assign(AdminPathUtils.toBrowserPath(this.props.fallbackHref));
+      window.location.assign(AdminPathUtils.toPlatformPath(this.props.fallbackHref));
     }
   }
 

@@ -22,16 +22,6 @@ export class PluginController extends BaseController {
   }
 
   async list(req: Request, res: Response) {
-    const shouldRefresh = CoercionUtils.toBoolean(req.query.refresh);
-
-    if (shouldRefresh) {
-      try {
-        await this.manager.discoverPlugins();
-      } catch (err: any) {
-        this.logger.error(`Plugin discovery refresh failed: ${err.message}`);
-      }
-    }
-
     // TWO AXES, reported separately and never collapsed into one word.
     //
     //   state             — the PLATFORM axis: installed, loadable, healthy, not held. Only an

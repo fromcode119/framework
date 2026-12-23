@@ -31,7 +31,7 @@ export class StructuredReadOnlyValue extends PureReactor {
   private renderTimestamp(text: string): ReactNode | null {
     const parsed = new Date(text);
     if (Number.isNaN(parsed.getTime())) return null;
-    return <span title={text}>{parsed.toLocaleString()}</span>;
+    return <span title={text}>{parsed.toLocaleString(AdminI18n.locale)}</span>;
   }
 
   private renderLink(text: string): ReactNode {

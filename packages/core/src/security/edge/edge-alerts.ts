@@ -1,5 +1,6 @@
 import { Logger } from '@core/logging';
 import { NotificationsContextProxy } from '@core/plugin/context/notifications';
+import { PlatformAlertLanguage } from '@core/email/platform-alert-language';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
 import { EdgeStopStore } from '@core/security/edge/edge-stop-store';
@@ -91,7 +92,7 @@ export class EdgeAlerts {
   /** Rendered and sent; any failure is logged, never thrown — the stop or restart is already recorded. */
   private async deliver(template: string, data: Record<string, unknown>): Promise<void> {
     try {
-      await this.send(PluginEmailTemplateFileService.renderEmail(template, data), template);
+      await this.send(PluginEmailTemplateFileService.renderEmail(template, data, await PlatformAlertLanguage.resolve()), template);
     } catch (error: any) {
       this.logger.warn(`Could not send the edge alert "${template}": ${error?.message || error}`);
     }

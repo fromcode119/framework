@@ -190,6 +190,11 @@
       "relatedEmpty": "L-ebda plugin ieħor għadu ma għandu rekord marbut ma' dan.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persuna",
+      "panel": {
+        "openFull": "Iftaħ f’paġna sħiħa",
+        "leaveUnsaved": "Dak li ktibt u ma ssejvjajtx jintilef."
+      },
+      "progress": "Progress",
       "backLinks": {
         "title": "Jappartjeni għal dan",
         "empty": "Għad m’hemm xejn hawn.",
@@ -220,6 +225,8 @@
       "failed": "L-operazzjoni falliet",
       "validationError": "Żball ta' validazzjoni",
       "fieldRequired": "{{label}} huwa meħtieġ.",
+      "fieldNotUnique": "{{label}} diġà jintuża minn rekord ieħor.",
+      "recordNotSaved": "Ir-rekord ma ġiex issejvjat. Il-bidliet tiegħek għadhom fuq l-iskrin.",
       "hardRestoreConfirm": "Żgur li trid tirrestawra b'mod PERMANENTI r-rekord attiv għall-verżjoni {{version}}? Dan jaġġorna d-database immedjatament.",
       "hardRestored": "Ir-rekord ġie rrestawrat b'mod permanenti għall-verżjoni {{version}}",
       "restoreFailed": "Ir-rekord ma setax jiġi rrestawrat",
@@ -597,7 +604,7 @@
       "explicitMode": "Juża espliċitament dan il-layout mit-tema attiva."
     },
     "scopeGate": {
-      "text": "{{what}} jappartjeni għall-pjattaforma u mhuwiex parti minn dan is-sit. Aqleb għall-ambitu tal-Pjattaforma biex tiftħu.",
+      "text": "{{what}} jappartjeni għall-pjattaforma u mhuwiex parti minn dan is-sit.",
       "open": "Iftaħ l-ambitu tal-Pjattaforma"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Il-console standard bl-issettjar kollu",
       "site": "Sit",
       "platform": "Pjattaforma",
-      "choose": "Agħżel sit",
-      "platformHint": "L-ebda sit — plugins, temi, sorsi, siti, issettjar tal-pjattaforma",
       "viaRole": "permezz ta' rwol tal-pjattaforma",
       "switch": "Aqleb is-sit",
-      "lockedShort": "Din il-konsola hija għal sit wieħed."
+      "lockedShort": "Din il-konsola hija għal sit wieħed.",
+      "recent": "Miftuħa reċentement",
+      "all": "Kollha · {{count}}",
+      "search": "Fittex sit",
+      "noMatches": "M’hemmx sit bħal dan",
+      "everySite": "Japplika għas-siti kollha"
     },
     "account": {
-      "singleSite": "Is-sit li sservi din l-installazzjoni",
       "sites": "Siti",
       "addSite": "Żid sit",
       "notHere": "Din il-console m’għandhiex paġna tal-kont.",
       "profile": "Ara l-profil",
       "certificates": "Ċertifikati",
-      "systemSettings": "Issettjar tas-sistema",
       "signOut": "Oħroġ",
       "account": "Kont",
       "yours": "Il-kont tiegħek",
@@ -722,7 +730,8 @@
       "expand": "Espandi l-bar tal-ġenb",
       "search": "Fittex",
       "searchShortcut": "⌘K",
-      "noMatches": "Xejn fil-menu ma jaqbel ma’ “{{query}}”"
+      "noMatches": "Xejn fil-menu ma jaqbel ma’ “{{query}}”",
+      "updateWaits": "Hemm aġġornament jistenna"
     },
     "workspace": {
       "unavailable": "L-ispazju tax-xogħol mhux disponibbli",
@@ -734,10 +743,8 @@
       "askAdmin": "Xi ħadd li jamministrah jista' jżidek."
     },
     "chooser": {
-      "unavailable": "Mhux disponibbli",
       "noAccess": "L-ebda aċċess għal sit",
       "emptyText": "Il-kont tiegħek għadu mhuwiex membru ta' l-ebda sit, għalhekk m'hemm xejn hawn x'tamministra. Amministratur tal-pjattaforma jista' jżidek ma' wieħed.",
-      "text": "Dak li tista' tagħmel jiddependi minn kull sit, għalhekk agħżel dak li trid taħdem fih. Tista' taqleb meta trid mill-header.",
       "signedInAs": "Dħalt bħala <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "L-ebda estensjoni tal-ispazju tax-xogħol tal-AI mhi rreġistrata. Żid estensjoni tal-amministrazzjoni li timmonta <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "minn {{company}}",
-      "markAlt": "Il-marka ta' {{name}}"
+      "by": "minn {{company}}"
     },
     "openMenu": "Iftaħ il-menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Agħmel anonimu",
       "strategyRetain": "Żomm",
       "declaredBy": "Default iddikjarat minn {{plugin}}",
+      "declaredByPlatform": "Default iddikjarat mill-pjattaforma",
       "inheritsValue": "jiret: {{value}}",
       "legalBasis": "Bażi legali",
-      "theSiteColumnIsSet": "Il-kolonna \"Dan is-sit\" tiġi ssettjata ġewwa sit. Agħżel sit fis-swiċċ biex tibdilha."
+      "theSiteColumnIsSet": "Il-kolonna \"Dan is-sit\" tiġi ssettjata ġewwa sit. Agħżel sit fis-swiċċ biex tibdilha.",
+      "datasets": {
+        "account": "Kont tal-pjattaforma",
+        "person": "Rekord tal-persuna, indirizzi, relazzjonijiet u oqsma tal-persuna",
+        "sessions": "Sessjonijiet tad-dħul",
+        "signInRecords": "Rekords tad-dħul: tokens, għadd tat-tentattivi, it-tieni fatturi",
+        "roles": "Sħubija fis-sit u rwoli",
+        "recordVersions": "Storja tal-modifiki tar-rekords tal-persuna",
+        "auditLog": "Reġistru tal-verifika",
+        "systemLog": "Reġistru tas-sistema",
+        "emailLog": "Emails mibgħuta lill-persuna"
+      },
+      "fields": {
+        "email": "email",
+        "username": "username",
+        "firstName": "isem",
+        "lastName": "kunjom",
+        "phone": "telefon",
+        "address": "indirizz",
+        "personFields": "oqsma tal-persuna",
+        "ipAddress": "indirizz IP",
+        "userAgent": "browser u apparat",
+        "passwordHistory": "storja tal-passwords",
+        "secondFactor": "it-tieni fattur",
+        "roles": "rwoli",
+        "versionData": "data tal-verżjoni",
+        "metadataUserId": "ID tal-utent",
+        "metadataEmail": "email",
+        "metadataIp": "indirizz IP",
+        "contextUserId": "ID tal-utent",
+        "contextEmail": "email",
+        "contextIp": "indirizz IP",
+        "message": "messaġġ",
+        "toAddress": "indirizz tar-riċevitur",
+        "subject": "suġġett",
+        "html": "kontenut HTML",
+        "text": "test"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Sospiżi"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Amministratur",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utent",
+      "editor": "Editur",
+      "inspector": "Spettur (qari biss)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Validu għal (jiem)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "L-email ma setgħetx tiġi kkonfermata",
     "platformAdministrator": "Amministratur tal-pjattaforma",
     "platformAdministratorExplained": "Jamministra s-siti kollha u l-pjattaforma. Ma jistax ibiddel jew iħassar il-kont tas-sid.",
-    "administratorNotChanged": "Ir-rwol ta’ amministratur ma nbidilx."
+    "administratorNotChanged": "Ir-rwol ta’ amministratur ma nbidilx.",
+    "rolePurposes": {
+      "admin": "Aċċess sħiħ għas-sistema",
+      "editor": "Ġestjoni tal-kontenut biss",
+      "user": "Aċċess standard",
+      "inspector": "Jara dak kollu li jara amministratur u ma jista’ jibdel xejn. Agħtih lil kont għal spezzjoni u neħħih wara."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Is-settings tas-sit ({{what}}) jiġu ssettjati f'kull sit — agħżel wieħed mill-menu tas-siti.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, derivat mil-lingwa tal-frontend “{{language}}”",
     "noneNoCountryIsSet": "xejn — l-ebda pajjiż mhu ssettjat u l-lingwa tal-frontend ma ssemmi l-ebda wieħed",
     "theDefaultDeclaredBy": "id-default iddikjarat minn {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "id-default iddikjarat mill-pjattaforma — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (default)",
     "theBuiltInFromcodeAdmin": "Id-dehra integrata tal-amministrazzjoni Fromcode.",
     "noCertificate": "L-ebda ċertifikat",

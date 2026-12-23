@@ -190,6 +190,11 @@
       "relatedEmpty": "Nog geen andere plugin heeft een record dat aan dit record is gekoppeld.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Persoon",
+      "panel": {
+        "openFull": "Volledige pagina openen",
+        "leaveUnsaved": "Wat u hier hebt getypt en niet opgeslagen, gaat verloren."
+      },
+      "progress": "Voortgang",
       "backLinks": {
         "title": "Hoort hierbij",
         "empty": "Hier is nog niets.",
@@ -220,6 +225,8 @@
       "failed": "Bewerking mislukt",
       "validationError": "Validatiefout",
       "fieldRequired": "{{label}} is verplicht.",
+      "fieldNotUnique": "{{label}} wordt al door een ander record gebruikt.",
+      "recordNotSaved": "Het record is niet opgeslagen. Uw wijzigingen staan nog op het scherm.",
       "hardRestoreConfirm": "Weet u zeker dat u het live record DEFINITIEF wilt herstellen naar versie {{version}}? De database wordt direct bijgewerkt.",
       "hardRestored": "Record definitief hersteld naar versie {{version}}",
       "restoreFailed": "Herstellen van record mislukt",
@@ -597,7 +604,7 @@
       "explicitMode": "Gebruikt expliciet deze lay-out uit het actieve thema."
     },
     "scopeGate": {
-      "text": "{{what}} hoort bij het platform en maakt geen deel uit van deze site. Schakel over naar het platformbereik om het te openen.",
+      "text": "{{what}} hoort bij het platform en maakt geen deel uit van deze site.",
       "open": "Platformbereik openen"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "De standaardconsole met alle instellingen",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Kies een site",
-      "platformHint": "Geen site — plugins, thema's, bronnen, sites, platforminstellingen",
       "viaRole": "via platformrol",
       "switch": "Andere site",
-      "lockedShort": "Deze console is voor één site."
+      "lockedShort": "Deze console is voor één site.",
+      "recent": "Onlangs geopend",
+      "all": "Alle · {{count}}",
+      "search": "Site zoeken",
+      "noMatches": "Geen site gevonden",
+      "everySite": "Geldt voor alle sites"
     },
     "account": {
-      "singleSite": "De site die deze installatie bedient",
       "sites": "Sites",
       "addSite": "Site toevoegen",
       "notHere": "Deze console heeft geen accountpagina.",
       "profile": "Profiel bekijken",
       "certificates": "Certificaten",
-      "systemSettings": "Systeeminstellingen",
       "signOut": "Afmelden",
       "account": "Account",
       "yours": "Uw account",
@@ -722,7 +730,8 @@
       "expand": "Zijbalk uitklappen",
       "search": "Zoeken",
       "searchShortcut": "⌘K",
-      "noMatches": "Niets in het menu komt overeen met ‘{{query}}’"
+      "noMatches": "Niets in het menu komt overeen met ‘{{query}}’",
+      "updateWaits": "Er staat een update klaar"
     },
     "workspace": {
       "unavailable": "Werkruimte niet beschikbaar",
@@ -734,10 +743,8 @@
       "askAdmin": "Iemand die deze werkruimte beheert, kan u toevoegen."
     },
     "chooser": {
-      "unavailable": "Niet beschikbaar",
       "noAccess": "Geen toegang tot sites",
       "emptyText": "Uw account is nog geen lid van een site, dus er is hier niets te beheren. Een platformbeheerder kan u aan een site toevoegen.",
-      "text": "Wat u kunt doen, wordt per site bepaald. Kies dus de site waarin u wilt werken. U kunt altijd wisselen via de kopbalk.",
       "signedInAs": "U bent aangemeld als <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Er is geen AI-werkruimte-extensie geregistreerd. Voeg een beheerextensie toe die <code>admin.minimal.root</code> koppelt."
     },
     "brand": {
-      "by": "door {{company}}",
-      "markAlt": "Logo van {{name}}"
+      "by": "door {{company}}"
     },
     "openMenu": "Menu openen",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimiseren",
       "strategyRetain": "Bewaren",
       "declaredBy": "Standaard opgegeven door {{plugin}}",
+      "declaredByPlatform": "Standaard opgegeven door het platform",
       "inheritsValue": "neemt over: {{value}}",
       "legalBasis": "Rechtsgrond",
-      "theSiteColumnIsSet": "De kolom ‘Deze site’ stel je in binnen een site. Kies een site in de wisselaar om hem te wijzigen."
+      "theSiteColumnIsSet": "De kolom ‘Deze site’ stel je in binnen een site. Kies een site in de wisselaar om hem te wijzigen.",
+      "datasets": {
+        "account": "Platformaccount",
+        "person": "Persoonsrecord, adressen, relaties en persoonsvelden",
+        "sessions": "Aanmeldsessies",
+        "signInRecords": "Aanmeldgegevens: tokens, pogingtellers, tweede factoren",
+        "roles": "Sitelidmaatschap en rollen",
+        "recordVersions": "Bewerkingsgeschiedenis van de eigen records van de persoon",
+        "auditLog": "Auditlogboek",
+        "systemLog": "Systeemlogboek",
+        "emailLog": "E-mails verzonden aan de persoon"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "gebruikersnaam",
+        "firstName": "voornaam",
+        "lastName": "achternaam",
+        "phone": "telefoon",
+        "address": "adres",
+        "personFields": "persoonsvelden",
+        "ipAddress": "IP-adres",
+        "userAgent": "browser en apparaat",
+        "passwordHistory": "wachtwoordgeschiedenis",
+        "secondFactor": "tweede factor",
+        "roles": "rollen",
+        "versionData": "versiegegevens",
+        "metadataUserId": "gebruikers-ID",
+        "metadataEmail": "e-mail",
+        "metadataIp": "IP-adres",
+        "contextUserId": "gebruikers-ID",
+        "contextEmail": "e-mail",
+        "contextIp": "IP-adres",
+        "message": "bericht",
+        "toAddress": "adres van ontvanger",
+        "subject": "onderwerp",
+        "html": "HTML-inhoud",
+        "text": "tekst"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Geschorst"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Beheerder",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Gebruiker",
+      "editor": "Redacteur",
+      "inspector": "Inspecteur (alleen lezen)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Geldig voor (dagen)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "De e-mail kon niet worden bevestigd",
     "platformAdministrator": "Platformbeheerder",
     "platformAdministratorExplained": "Beheert alle sites en het platform. Kan het account van de eigenaar niet wijzigen of verwijderen.",
-    "administratorNotChanged": "De beheerdersrol is niet gewijzigd."
+    "administratorNotChanged": "De beheerdersrol is niet gewijzigd.",
+    "rolePurposes": {
+      "admin": "Volledige toegang tot het systeem",
+      "editor": "Alleen inhoudsbeheer",
+      "user": "Standaardtoegang",
+      "inspector": "Ziet alles wat een beheerder ziet en kan niets wijzigen. Geef deze rol voor een inspectie en trek hem daarna in."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site-instellingen ({{what}}) worden per site ingesteld — kies er een in het sitemenu.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, afgeleid van de frontendtaal “{{language}}”",
     "noneNoCountryIsSet": "geen — er is geen land ingesteld en de frontendtaal noemt er geen",
     "theDefaultDeclaredBy": "de standaard van {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "de standaard van het platform — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (standaard)",
     "theBuiltInFromcodeAdmin": "De ingebouwde weergave van de Fromcode-beheeromgeving.",
     "noCertificate": "Geen certificaat",

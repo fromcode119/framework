@@ -33,14 +33,20 @@ export class Dialog extends PureReactor {
   @prop declare wide?: boolean;
   @prop declare children?: ReactNode;
 
+  /** When it was opened: the key press that opened it is not an answer to it. */
+  private openedAt = 0;
+
   componentDidMount(): void {
     if (!Platform.isBrowser) return;
+    this.openedAt = performance.now();
     document.addEventListener('keydown', this.onKeyDown);
     this.applyBodyOverflow();
   }
 
   componentDidUpdate(previous: { isOpen: boolean }): void {
-    if (previous.isOpen !== this.isOpen) this.applyBodyOverflow();
+    if (previous.isOpen === this.isOpen) return;
+    this.openedAt = performance.now();
+    this.applyBodyOverflow();
   }
 
   componentWillUnmount(): void {
@@ -57,7 +63,7 @@ export class Dialog extends PureReactor {
   }
 
   @bound private onKeyDown(event: KeyboardEvent): void {
-    if (this.isOpen && event.key === 'Escape') this.close();
+    if (this.isOpen && event.key === 'Escape' && event.timeStamp > this.openedAt) this.close();
   }
 
   @bound private close(): void {

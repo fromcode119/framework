@@ -34,8 +34,8 @@ export class RecordInfo extends PureReactor {
       <RecordCard title={AdminI18n.t('collection.info.title')}>
         <dl className={`${card}__rows`}>
           {this.row(AdminI18n.t('collection.info.id'), id)}
-          {createdAt ? this.row(AdminI18n.t('collection.info.created'), new Date(createdAt).toLocaleString()) : null}
-          {updatedAt ? this.row(AdminI18n.t('collection.info.updated'), new Date(updatedAt).toLocaleString()) : null}
+          {createdAt ? this.row(AdminI18n.t('collection.info.created'), new Date(createdAt).toLocaleString(AdminI18n.locale)) : null}
+          {updatedAt ? this.row(AdminI18n.t('collection.info.updated'), new Date(updatedAt).toLocaleString(AdminI18n.locale)) : null}
         </dl>
       </RecordCard>
     );

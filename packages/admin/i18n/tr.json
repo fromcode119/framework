@@ -190,6 +190,11 @@
       "relatedEmpty": "Henüz hiçbir eklenti bu kayda bağlı bir kayıt tutmuyor.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Kişi",
+      "panel": {
+        "openFull": "Tam sayfa aç",
+        "leaveUnsaved": "Yazıp kaydetmedikleriniz kaybolacak."
+      },
+      "progress": "İlerleme",
       "backLinks": {
         "title": "Buna ait",
         "empty": "Burada henüz bir şey yok.",
@@ -220,6 +225,8 @@
       "failed": "İşlem başarısız oldu",
       "validationError": "Doğrulama hatası",
       "fieldRequired": "{{label}} zorunludur.",
+      "fieldNotUnique": "{{label}} başka bir kayıtta zaten kullanılıyor.",
+      "recordNotSaved": "Kayıt kaydedilmedi. Değişiklikleriniz hâlâ ekranda.",
       "hardRestoreConfirm": "Canlı kaydı KALICI olarak {{version}} sürümüne geri yüklemek istediğinizden emin misiniz? Veritabanı hemen güncellenecektir.",
       "hardRestored": "Kayıt kalıcı olarak {{version}} sürümüne geri yüklendi",
       "restoreFailed": "Kayıt geri yüklenemedi",
@@ -597,7 +604,7 @@
       "explicitMode": "Etkin temadaki bu düzeni açıkça kullanır."
     },
     "scopeGate": {
-      "text": "{{what}} platforma aittir ve bu sitenin parçası değildir. Açmak için Platform kapsamına geçin.",
+      "text": "{{what}} platforma aittir ve bu sitenin parçası değildir.",
       "open": "Platform Kapsamını Aç"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Tüm ayarları içeren varsayılan konsol",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Site seçin",
-      "platformHint": "Site yok — eklentiler, temalar, kaynaklar, siteler, platform ayarları",
       "viaRole": "platform rolü aracılığıyla",
       "switch": "Site değiştir",
-      "lockedShort": "Bu konsol tek bir site içindir."
+      "lockedShort": "Bu konsol tek bir site içindir.",
+      "recent": "Son açılanlar",
+      "all": "Tümü · {{count}}",
+      "search": "Site ara",
+      "noMatches": "Böyle bir site yok",
+      "everySite": "Tüm siteler için geçerlidir"
     },
     "account": {
-      "singleSite": "Bu kurulumun hizmet verdiği site",
       "sites": "Siteler",
       "addSite": "Site ekle",
       "notHere": "Bu konsolun hesap sayfası yok.",
       "profile": "Profili görüntüle",
       "certificates": "Sertifikalar",
-      "systemSettings": "Sistem ayarları",
       "signOut": "Oturumu kapat",
       "account": "Hesap",
       "yours": "Hesabınız",
@@ -722,7 +730,8 @@
       "expand": "Kenar çubuğunu genişlet",
       "search": "Ara",
       "searchShortcut": "⌘K",
-      "noMatches": "Menüde “{{query}}” ile eşleşen bir şey yok"
+      "noMatches": "Menüde “{{query}}” ile eşleşen bir şey yok",
+      "updateWaits": "Bekleyen bir güncelleme var"
     },
     "workspace": {
       "unavailable": "Çalışma alanı kullanılamıyor",
@@ -734,10 +743,8 @@
       "askAdmin": "Bu alanı yöneten biri sizi ekleyebilir."
     },
     "chooser": {
-      "unavailable": "Kullanılamıyor",
       "noAccess": "Site erişimi yok",
       "emptyText": "Hesabınız henüz hiçbir sitenin üyesi değil, bu nedenle burada yönetebileceğiniz bir şey yok. Bir platform yöneticisi sizi bir siteye ekleyebilir.",
-      "text": "Yapabilecekleriniz siteye göre belirlenir; bu nedenle çalışmak istediğiniz siteyi seçin. Üst bilgiden istediğiniz zaman geçiş yapabilirsiniz.",
       "signedInAs": "<strong>{{email}}</strong> olarak oturum açtınız."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Kayıtlı bir yapay zekâ çalışma alanı uzantısı yok. <code>admin.minimal.root</code> bağlayan bir yönetim uzantısı ekleyin."
     },
     "brand": {
-      "by": "{{company}} tarafından",
-      "markAlt": "{{name}} logosu"
+      "by": "{{company}} tarafından"
     },
     "openMenu": "Menüyü aç",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimleştir",
       "strategyRetain": "Sakla",
       "declaredBy": "{{plugin}} tarafından bildirilen varsayılan",
+      "declaredByPlatform": "Platform tarafından bildirilen varsayılan",
       "inheritsValue": "devralır: {{value}}",
       "legalBasis": "Hukuki dayanak",
-      "theSiteColumnIsSet": "\"Bu site\" sütunu bir sitenin içinden ayarlanır. Değiştirmek için seçiciden bir site seçin."
+      "theSiteColumnIsSet": "\"Bu site\" sütunu bir sitenin içinden ayarlanır. Değiştirmek için seçiciden bir site seçin.",
+      "datasets": {
+        "account": "Platform hesabı",
+        "person": "Kişi kaydı, adresler, ilişkiler ve kişi alanları",
+        "sessions": "Oturumlar",
+        "signInRecords": "Oturum açma kayıtları: belirteçler, deneme sayaçları, ikinci faktörler",
+        "roles": "Site üyeliği ve roller",
+        "recordVersions": "Kişinin kendi kayıtlarının düzenleme geçmişi",
+        "auditLog": "Denetim kaydı",
+        "systemLog": "Sistem günlüğü",
+        "emailLog": "Kişiye gönderilen e-postalar"
+      },
+      "fields": {
+        "email": "e-posta",
+        "username": "kullanıcı adı",
+        "firstName": "ad",
+        "lastName": "soyad",
+        "phone": "telefon",
+        "address": "adres",
+        "personFields": "kişi alanları",
+        "ipAddress": "IP adresi",
+        "userAgent": "tarayıcı ve cihaz",
+        "passwordHistory": "parola geçmişi",
+        "secondFactor": "ikinci faktör",
+        "roles": "roller",
+        "versionData": "sürüm verileri",
+        "metadataUserId": "kullanıcı kimliği",
+        "metadataEmail": "e-posta",
+        "metadataIp": "IP adresi",
+        "contextUserId": "kullanıcı kimliği",
+        "contextEmail": "e-posta",
+        "contextIp": "IP adresi",
+        "message": "mesaj",
+        "toAddress": "alıcı adresi",
+        "subject": "konu",
+        "html": "HTML içeriği",
+        "text": "metin"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Askıya alınmış"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Yönetici",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Kullanıcı",
+      "editor": "Editör",
+      "inspector": "Denetçi (salt okunur)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Geçerlilik (gün)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-posta onaylanamadı",
     "platformAdministrator": "Platform yöneticisi",
     "platformAdministratorExplained": "Tüm siteleri ve platformu yönetir. Sahibin hesabını değiştiremez veya silemez.",
-    "administratorNotChanged": "Yönetici rolü değiştirilmedi."
+    "administratorNotChanged": "Yönetici rolü değiştirilmedi.",
+    "rolePurposes": {
+      "admin": "Sisteme tam erişim",
+      "editor": "Yalnızca içerik yönetimi",
+      "user": "Standart erişim",
+      "inspector": "Yöneticinin gördüğü her şeyi görür ve hiçbir şeyi değiştiremez. Denetim için bir hesaba verin, sonra geri alın."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Site ayarları ({{what}}) her sitenin içinde yapılır — site menüsünden bir site seçin.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, ön yüz dili “{{language}}” üzerinden belirlendi",
     "noneNoCountryIsSet": "yok — ülke ayarlanmamış ve ön yüz dili bir ülke belirtmiyor",
     "theDefaultDeclaredBy": "{{plugin}} tarafından belirlenen varsayılan — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "platform tarafından belirlenen varsayılan — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (varsayılan)",
     "theBuiltInFromcodeAdmin": "Yerleşik Fromcode yönetim paneli görünümü.",
     "noCertificate": "Sertifika yok",

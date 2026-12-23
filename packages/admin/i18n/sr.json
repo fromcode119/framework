@@ -190,6 +190,11 @@
       "relatedEmpty": "Ниједан други додатак још нема запис повезан са овим.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Особа",
+      "panel": {
+        "openFull": "Отвори на целој страници",
+        "leaveUnsaved": "Оно што сте уписали, а нисте сачували, биће изгубљено."
+      },
+      "progress": "Напредак",
       "backLinks": {
         "title": "Припада овоме",
         "empty": "Овде још нема ничега.",
@@ -220,6 +225,8 @@
       "failed": "Операција није успела",
       "validationError": "Грешка при провери",
       "fieldRequired": "Поље {{label}} је обавезно.",
+      "fieldNotUnique": "{{label}} се већ користи у другом запису.",
+      "recordNotSaved": "Запис није сачуван. Ваше измене су и даље на екрану.",
       "hardRestoreConfirm": "Да ли сте сигурни да желите ТРАЈНО да вратите активни запис на верзију {{version}}? База података ће одмах бити ажурирана.",
       "hardRestored": "Запис је трајно враћен на верзију {{version}}",
       "restoreFailed": "Враћање записа није успело",
@@ -597,7 +604,7 @@
       "explicitMode": "Изричито користи овај распоред из активне теме."
     },
     "scopeGate": {
-      "text": "{{what}} припада платформи и није део овог сајта. Пређите на опсег платформе да бисте га отворили.",
+      "text": "{{what}} припада платформи и није део овог сајта.",
       "open": "Отвори опсег платформе"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Подразумевана конзола са свим подешавањима",
       "site": "Сајт",
       "platform": "Платформа",
-      "choose": "Изаберите сајт",
-      "platformHint": "Без сајта — додаци, теме, извори, сајтови, подешавања платформе",
       "viaRole": "преко улоге на платформи",
       "switch": "Промени сајт",
-      "lockedShort": "Ова конзола је за један сајт."
+      "lockedShort": "Ова конзола је за један сајт.",
+      "recent": "Недавно отворени",
+      "all": "Сви · {{count}}",
+      "search": "Тражи сајт",
+      "noMatches": "Нема таквог сајта",
+      "everySite": "Важи за све сајтове"
     },
     "account": {
-      "singleSite": "Сајт који ова инсталација опслужује",
       "sites": "Сајтови",
       "addSite": "Додај сајт",
       "notHere": "Ова конзола нема страницу налога.",
       "profile": "Прикажи профил",
       "certificates": "Сертификати",
-      "systemSettings": "Системска подешавања",
       "signOut": "Одјави се",
       "account": "Налог",
       "yours": "Ваш налог",
@@ -722,7 +730,8 @@
       "expand": "Прошири бочну траку",
       "search": "Претрага",
       "searchShortcut": "⌘K",
-      "noMatches": "Ништа у менију не одговара „{{query}}“"
+      "noMatches": "Ништа у менију не одговара „{{query}}“",
+      "updateWaits": "Чека ажурирање"
     },
     "workspace": {
       "unavailable": "Радни простор није доступан",
@@ -734,10 +743,8 @@
       "askAdmin": "Може да вас дода неко ко њиме администрира."
     },
     "chooser": {
-      "unavailable": "Није доступно",
       "noAccess": "Немате приступ сајтовима",
       "emptyText": "Ваш налог још није члан ниједног сајта, па овде нема чиме да управљате. Администратор платформе може да вас дода на неки.",
-      "text": "Овлашћења се одређују по сајту, па изаберите онај на коме желите да радите. Сајт можете променити у сваком тренутку из заглавља.",
       "signedInAs": "Пријављени сте као <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Није регистровано ниједно проширење AI радног простора. Додајте администраторско проширење које монтира <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "од {{company}}",
-      "markAlt": "Знак {{name}}"
+      "by": "од {{company}}"
     },
     "openMenu": "Отвори мени",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Анонимизуј",
       "strategyRetain": "Задржи",
       "declaredBy": "Подразумевано, које је објавио {{plugin}}",
+      "declaredByPlatform": "Подразумевано, које је објавила платформа",
       "inheritsValue": "наслеђује: {{value}}",
       "legalBasis": "Правни основ",
-      "theSiteColumnIsSet": "Колона „Овај сајт“ се подешава унутар сајта. Изаберите сајт у бирачу да бисте је променили."
+      "theSiteColumnIsSet": "Колона „Овај сајт“ се подешава унутар сајта. Изаберите сајт у бирачу да бисте је променили.",
+      "datasets": {
+        "account": "Налог на платформи",
+        "person": "Запис о особи, адресе, односи и поља особе",
+        "sessions": "Сесије пријаве",
+        "signInRecords": "Подаци о пријави: токени, бројачи покушаја, други фактори",
+        "roles": "Чланство на сајту и улоге",
+        "recordVersions": "Историја измена записа те особе",
+        "auditLog": "Евиденција активности",
+        "systemLog": "Системски дневник",
+        "emailLog": "Имејлови послати особи"
+      },
+      "fields": {
+        "email": "имејл",
+        "username": "корисничко име",
+        "firstName": "име",
+        "lastName": "презиме",
+        "phone": "телефон",
+        "address": "адреса",
+        "personFields": "поља особе",
+        "ipAddress": "IP адреса",
+        "userAgent": "прегледач и уређај",
+        "passwordHistory": "историја лозинки",
+        "secondFactor": "други фактор",
+        "roles": "улоге",
+        "versionData": "подаци верзије",
+        "metadataUserId": "ID корисника",
+        "metadataEmail": "имејл",
+        "metadataIp": "IP адреса",
+        "contextUserId": "ID корисника",
+        "contextEmail": "имејл",
+        "contextIp": "IP адреса",
+        "message": "порука",
+        "toAddress": "адреса примаоца",
+        "subject": "наслов",
+        "html": "HTML садржај",
+        "text": "текст"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Суспендовани"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Администратор",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Корисник",
+      "editor": "Уредник",
+      "inspector": "Инспектор (само читање)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Važi (dana)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Е-пошту није било могуће потврдити",
     "platformAdministrator": "Администратор платформе",
     "platformAdministratorExplained": "Управља свим сајтовима и платформом. Не може да мења нити обрише налог власника.",
-    "administratorNotChanged": "Улога администратора није промењена."
+    "administratorNotChanged": "Улога администратора није промењена.",
+    "rolePurposes": {
+      "admin": "Потпун приступ систему",
+      "editor": "Само управљање садржајем",
+      "user": "Стандардни приступ",
+      "inspector": "Види све што види администратор и не може ништа да промени. Доделите је налогу за време контроле, па је затим уклоните."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Подешавања сајта ({{what}}) подешавају се унутар сваког сајта — изаберите један из менија сајтова.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, изведено из језика фронтенда „{{language}}“",
     "noneNoCountryIsSet": "нема — земља није подешена и језик фронтенда не наводи ниједну",
     "theDefaultDeclaredBy": "подразумевано које наводи {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "подразумевано које наводи платформа — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (подразумевано)",
     "theBuiltInFromcodeAdmin": "Уграђени изглед Fromcode администрације.",
     "noCertificate": "Нема сертификата",

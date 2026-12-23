@@ -190,6 +190,11 @@
       "relatedEmpty": "Nijedan drugi dodatak još nema zapis povezan s ovim.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otvori na cijeloj stranici",
+        "leaveUnsaved": "Ono što ste upisali, a niste spremili, bit će izgubljeno."
+      },
+      "progress": "Napredak",
       "backLinks": {
         "title": "Pripada ovome",
         "empty": "Ovdje još nema ničega.",
@@ -220,6 +225,8 @@
       "failed": "Radnja nije uspjela",
       "validationError": "Pogreška provjere valjanosti",
       "fieldRequired": "Polje {{label}} je obavezno.",
+      "fieldNotUnique": "{{label}} već koristi drugi zapis.",
+      "recordNotSaved": "Zapis nije spremljen. Vaše su promjene još na zaslonu.",
       "hardRestoreConfirm": "Jeste li sigurni da želite TRAJNO vratiti aktivni zapis na verziju {{version}}? Baza podataka bit će odmah ažurirana.",
       "hardRestored": "Zapis je trajno vraćen na verziju {{version}}",
       "restoreFailed": "Vraćanje zapisa nije uspjelo",
@@ -597,7 +604,7 @@
       "explicitMode": "Izričito koristi ovaj raspored iz aktivne teme."
     },
     "scopeGate": {
-      "text": "{{what}} pripada platformi i nije dio ovog web-mjesta. Prebacite se na opseg platforme da biste ga otvorili.",
+      "text": "{{what}} pripada platformi i nije dio ovog web-mjesta.",
       "open": "Otvori opseg platforme"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Zadana konzola sa svim postavkama",
       "site": "Mjesto",
       "platform": "Platforma",
-      "choose": "Odaberite mjesto",
-      "platformHint": "Bez mjesta — dodaci, teme, izvori, mjesta, postavke platforme",
       "viaRole": "putem uloge na platformi",
       "switch": "Promijeni mjesto",
-      "lockedShort": "Ova konzola je za jednu web-stranicu."
+      "lockedShort": "Ova konzola je za jednu web-stranicu.",
+      "recent": "Nedavno otvoreno",
+      "all": "Sva · {{count}}",
+      "search": "Traži web-mjesto",
+      "noMatches": "Nema takvog web-mjesta",
+      "everySite": "Vrijedi za sva web-mjesta"
     },
     "account": {
-      "singleSite": "Mjesto koje ova instalacija poslužuje",
       "sites": "Mjesta",
       "addSite": "Dodaj mjesto",
       "notHere": "Ova konzola nema stranicu računa.",
       "profile": "Prikaži profil",
       "certificates": "Certifikati",
-      "systemSettings": "Postavke sustava",
       "signOut": "Odjava",
       "account": "Račun",
       "yours": "Vaš račun",
@@ -722,7 +730,8 @@
       "expand": "Proširi bočnu traku",
       "search": "Traži",
       "searchShortcut": "⌘K",
-      "noMatches": "Ništa u izborniku ne odgovara „{{query}}”"
+      "noMatches": "Ništa u izborniku ne odgovara „{{query}}”",
+      "updateWaits": "Ažuriranje čeka"
     },
     "workspace": {
       "unavailable": "Radni prostor nije dostupan",
@@ -734,10 +743,8 @@
       "askAdmin": "Može vas dodati netko tko njime upravlja."
     },
     "chooser": {
-      "unavailable": "Nije dostupno",
       "noAccess": "Nema pristupa mjestima",
       "emptyText": "Vaš račun još nije član nijednog mjesta, pa ovdje nema ničega čime biste mogli upravljati. Administrator platforme može vas dodati.",
-      "text": "Ovlasti se određuju za svako mjesto posebno, pa odaberite ono u kojem želite raditi. Mjesto možete promijeniti u bilo kojem trenutku iz zaglavlja.",
       "signedInAs": "Prijavljeni ste kao <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nije registrirano nijedno proširenje AI radnog prostora. Dodajte administratorsko proširenje koje montira <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "tvrtke {{company}}",
-      "markAlt": "Znak {{name}}"
+      "by": "tvrtke {{company}}"
     },
     "openMenu": "Otvori izbornik",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimiziraj",
       "strategyRetain": "Zadrži",
       "declaredBy": "Zadano prema {{plugin}}",
+      "declaredByPlatform": "Zadano prema platformi",
       "inheritsValue": "nasljeđuje: {{value}}",
       "legalBasis": "Pravna osnova",
-      "theSiteColumnIsSet": "Stupac „Ova stranica” postavlja se unutar stranice. Odaberite stranicu u izborniku da biste ga promijenili."
+      "theSiteColumnIsSet": "Stupac „Ova stranica” postavlja se unutar stranice. Odaberite stranicu u izborniku da biste ga promijenili.",
+      "datasets": {
+        "account": "Račun na platformi",
+        "person": "Zapis osobe, adrese, odnosi i polja osobe",
+        "sessions": "Sesije prijave",
+        "signInRecords": "Podaci o prijavi: tokeni, brojači pokušaja, drugi faktori",
+        "roles": "Članstvo na web-mjestu i uloge",
+        "recordVersions": "Povijest izmjena vlastitih zapisa osobe",
+        "auditLog": "Revizijski zapis",
+        "systemLog": "Zapisnik sustava",
+        "emailLog": "E-poruke poslane osobi"
+      },
+      "fields": {
+        "email": "e-pošta",
+        "username": "korisničko ime",
+        "firstName": "ime",
+        "lastName": "prezime",
+        "phone": "telefon",
+        "address": "adresa",
+        "personFields": "polja osobe",
+        "ipAddress": "IP adresa",
+        "userAgent": "preglednik i uređaj",
+        "passwordHistory": "povijest lozinki",
+        "secondFactor": "drugi faktor",
+        "roles": "uloge",
+        "versionData": "podaci verzije",
+        "metadataUserId": "ID korisnika",
+        "metadataEmail": "e-pošta",
+        "metadataIp": "IP adresa",
+        "contextUserId": "ID korisnika",
+        "contextEmail": "e-pošta",
+        "contextIp": "IP adresa",
+        "message": "poruka",
+        "toAddress": "adresa primatelja",
+        "subject": "predmet",
+        "html": "HTML sadržaj",
+        "text": "tekst"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Korisnik",
+      "editor": "Urednik",
+      "inspector": "Inspektor (samo čitanje)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Vrijedi (dana)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-poštu nije bilo moguće potvrditi",
     "platformAdministrator": "Administrator platforme",
     "platformAdministratorExplained": "Upravlja svim web-mjestima i platformom. Ne može mijenjati ni izbrisati račun vlasnika.",
-    "administratorNotChanged": "Uloga administratora nije promijenjena."
+    "administratorNotChanged": "Uloga administratora nije promijenjena.",
+    "rolePurposes": {
+      "admin": "Potpuni pristup sustavu",
+      "editor": "Samo upravljanje sadržajem",
+      "user": "Standardni pristup",
+      "inspector": "Vidi sve što vidi administrator i ne može ništa promijeniti. Dodijelite je računu za vrijeme nadzora i zatim uklonite."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Postavke stranice ({{what}}) postavljaju se unutar svake stranice — odaberite jednu u izborniku stranica.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, izvedeno iz jezika sučelja “{{language}}”",
     "noneNoCountryIsSet": "nema — država nije postavljena, a jezik sučelja ne navodi nijednu",
     "theDefaultDeclaredBy": "zadano prema {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "zadano prema platformi — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (zadano)",
     "theBuiltInFromcodeAdmin": "Ugrađeni izgled administracije Fromcode.",
     "noCertificate": "Nema certifikata",

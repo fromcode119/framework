@@ -24,6 +24,7 @@ export class TagField extends Reactor {
   @prop declare fieldLabel?: string;
   @prop declare sourceCollection?: string;
   @prop declare sourceField?: string;
+  @prop declare storedField?: string;
   @prop declare hasMany?: boolean;
   @prop declare allowCreate?: boolean;
   @prop declare size?: FieldSize;

@@ -1,3 +1,4 @@
+import { AdminScopeHeaderConstants } from '@core/constants/admin-scope-header.constants';
 import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
 import { EnvUtils } from '@core/utils/env-utils';
@@ -21,10 +22,19 @@ export class RuntimeLocationUtils {
    * already went through here is returned unchanged).
    */
   static toAdminPath(path: string): string {
+    return RuntimeLocationUtils.mountedAt(path, ConsoleMountUtils.current());
+  }
+
+  /** The same for a FILE the console serves: the platform's pages have addresses of their own, its files have not. */
+  static toAdminAssetPath(path: string): string {
+    return RuntimeLocationUtils.mountedAt(path, AdminScopeHeaderConstants.siteMount(ConsoleMountUtils.current()));
+  }
+
+  private static mountedAt(path: string, mount: string): string {
     return ConsoleMountUtils.prefix(RuntimeLocationUtils.prefixBasePath(
       path,
       RuntimeLocationUtils.resolveCurrentAdminBasePath(),
-    ));
+    ), mount);
   }
 
   static isAdminRuntime(): boolean {

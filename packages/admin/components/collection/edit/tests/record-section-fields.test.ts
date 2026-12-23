@@ -32,6 +32,14 @@ describe('RecordSectionFields.ownsItsControl', () => {
     expect(RecordSectionFields.shownFields([recorded], { x: { quote: { total: 4.6 } } })).toHaveLength(0);
   });
 
+  it('reads ONE plain value kept in a data field as a row, not as a table of one unnamed cell', () => {
+    const currency = field('json', { component: 'CurrencyField' });
+    expect(RecordSectionFields.readsAsData(currency, 'EUR')).toBe(false);
+    expect(RecordSectionFields.shownFields([currency], { x: 'EUR' })).toHaveLength(1);
+    expect(RecordSectionFields.readsAsData(currency, '[{"a":1}]')).toBe(true);
+    expect(RecordSectionFields.shownFields([currency], { x: '' })).toHaveLength(0);
+  });
+
   it('leaves data alone when the field says how it reads or that it is used in place', () => {
     expect(RecordSectionFields.readsAsData(field('json', { component: 'Tags', readComponent: 'TagsRead' }))).toBe(false);
     expect(RecordSectionFields.readsAsData(field('json', { component: 'Tags', inPlace: true }))).toBe(false);

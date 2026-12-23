@@ -18,6 +18,9 @@ import { SelectChoices } from '@/components/collection/select-choices';
  * the unlock control stay in the field header above, so nothing is repeated here.
  */
 export class ReadOnlyFieldValue extends PureReactor {
+  /** A moment stored as text by the runtime (`2026-12-23T22:36:40.310Z`), read as a date like any other. */
+  private static readonly STORED_MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+
   @prop declare value?: unknown;
   /** Shown when there is no value — never an "Enter…" prompt, which is an instruction you cannot follow. */
   @prop declare emptyLabel?: string;
@@ -52,7 +55,7 @@ export class ReadOnlyFieldValue extends PureReactor {
       const parsed = new Date(raw);
       // An unparseable date is shown verbatim rather than guessed at or blanked.
       if (Number.isNaN(parsed.getTime())) return String(raw);
-      return type === 'datetime' ? parsed.toLocaleString() : parsed.toLocaleDateString();
+      return type === 'datetime' ? parsed.toLocaleString(AdminI18n.locale) : parsed.toLocaleDateString(AdminI18n.locale);
     }
 
     if (type === 'select') {
@@ -79,7 +82,13 @@ export class ReadOnlyFieldValue extends PureReactor {
         .join(', ');
     }
 
+    if (ReadOnlyFieldValue.isStoredMoment(value)) return ReadOnlyFieldValue.describe({ type: 'datetime' }, value);
+
     return value === null || value === undefined ? '' : String(value);
+  }
+
+  static isStoredMoment(value: unknown): value is string {
+    return typeof value === 'string' && ReadOnlyFieldValue.STORED_MOMENT.test(value);
   }
 
   private static optionLabel(field: any, value: unknown): string {

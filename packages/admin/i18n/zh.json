@@ -190,6 +190,11 @@
       "relatedEmpty": "目前还没有其他插件持有与此记录关联的记录。",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "人员",
+      "panel": {
+        "openFull": "打开完整页面",
+        "leaveUnsaved": "此处已输入但未保存的内容将丢失。"
+      },
+      "progress": "进度",
       "backLinks": {
         "title": "属于此记录",
         "empty": "这里还没有内容。",
@@ -220,6 +225,8 @@
       "failed": "操作失败",
       "validationError": "验证错误",
       "fieldRequired": "{{label}}为必填项。",
+      "fieldNotUnique": "{{label}}已被另一条记录使用。",
+      "recordNotSaved": "记录未保存。您的更改仍在屏幕上。",
       "hardRestoreConfirm": "确定要将线上记录永久恢复到版本 {{version}} 吗？此操作将立即更新数据库。",
       "hardRestored": "记录已永久恢复到版本 {{version}}",
       "restoreFailed": "恢复记录失败",
@@ -597,7 +604,7 @@
       "explicitMode": "明确使用当前主题中的此布局。"
     },
     "scopeGate": {
-      "text": "{{what}}属于平台，不属于此站点。请切换到平台范围以打开。",
+      "text": "{{what}}属于平台，不属于此站点。",
       "open": "打开平台范围"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "包含全部设置的默认控制台",
       "site": "站点",
       "platform": "平台",
-      "choose": "选择站点",
-      "platformHint": "不选站点 — 插件、主题、来源、站点、平台设置",
       "viaRole": "通过平台角色",
       "switch": "切换站点",
-      "lockedShort": "此控制台仅用于一个站点。"
+      "lockedShort": "此控制台仅用于一个站点。",
+      "recent": "最近打开",
+      "all": "全部 · {{count}}",
+      "search": "搜索站点",
+      "noMatches": "没有匹配的站点",
+      "everySite": "适用于所有站点"
     },
     "account": {
-      "singleSite": "此部署所服务的站点",
       "sites": "站点",
       "addSite": "添加站点",
       "notHere": "此控制台没有账户页面。",
       "profile": "查看个人资料",
       "certificates": "证书",
-      "systemSettings": "系统设置",
       "signOut": "退出登录",
       "account": "账户",
       "yours": "您的账户",
@@ -722,7 +730,8 @@
       "expand": "展开侧边栏",
       "search": "搜索",
       "searchShortcut": "⌘K",
-      "noMatches": "菜单中没有与“{{query}}”匹配的项"
+      "noMatches": "菜单中没有与“{{query}}”匹配的项",
+      "updateWaits": "有待安装的更新"
     },
     "workspace": {
       "unavailable": "工作区不可用",
@@ -734,10 +743,8 @@
       "askAdmin": "该工作区的管理员可以将您添加进来。"
     },
     "chooser": {
-      "unavailable": "不可用",
       "noAccess": "无站点访问权限",
       "emptyText": "您的账户尚未加入任何站点，因此此处没有可管理的内容。平台管理员可以将您添加到站点。",
-      "text": "您的权限按站点分别设定，请选择要使用的站点。您可以随时在页头中切换。",
       "signedInAs": "您当前以 <strong>{{email}}</strong> 身份登录。"
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "未注册 AI 工作区扩展。请添加一个挂载 <code>admin.minimal.root</code> 的管理扩展。"
     },
     "brand": {
-      "by": "由 {{company}} 提供",
-      "markAlt": "{{name}} 标志"
+      "by": "由 {{company}} 提供"
     },
     "openMenu": "打开菜单",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "匿名化",
       "strategyRetain": "保留",
       "declaredBy": "由 {{plugin}} 声明的默认值",
+      "declaredByPlatform": "由平台声明的默认值",
       "inheritsValue": "继承：{{value}}",
       "legalBasis": "法律依据",
-      "theSiteColumnIsSet": "“此站点”列在站点内设置。要更改，请在切换器中选择一个站点。"
+      "theSiteColumnIsSet": "“此站点”列在站点内设置。要更改，请在切换器中选择一个站点。",
+      "datasets": {
+        "account": "平台账户",
+        "person": "人员记录、地址、关系和人员字段",
+        "sessions": "登录会话",
+        "signInRecords": "登录记录：令牌、尝试次数、第二因素",
+        "roles": "网站成员资格和角色",
+        "recordVersions": "当事人自身记录的编辑历史",
+        "auditLog": "审计日志",
+        "systemLog": "系统日志",
+        "emailLog": "发送给当事人的邮件"
+      },
+      "fields": {
+        "email": "邮箱",
+        "username": "用户名",
+        "firstName": "名字",
+        "lastName": "姓氏",
+        "phone": "电话",
+        "address": "地址",
+        "personFields": "人员字段",
+        "ipAddress": "IP 地址",
+        "userAgent": "浏览器和设备",
+        "passwordHistory": "密码历史",
+        "secondFactor": "第二因素",
+        "roles": "角色",
+        "versionData": "版本数据",
+        "metadataUserId": "用户 ID",
+        "metadataEmail": "邮箱",
+        "metadataIp": "IP 地址",
+        "contextUserId": "用户 ID",
+        "contextEmail": "邮箱",
+        "contextIp": "IP 地址",
+        "message": "消息",
+        "toAddress": "收件人地址",
+        "subject": "主题",
+        "html": "HTML 内容",
+        "text": "文本"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "已停用"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "管理员",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "用户",
+      "editor": "编辑",
+      "inspector": "检查员（只读）"
     },
     "hasAccount": "Can sign in",
     "validForDays": "有效期（天）",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "无法确认邮箱",
     "platformAdministrator": "平台管理员",
     "platformAdministratorExplained": "管理所有网站和平台。无法更改或删除所有者账户。",
-    "administratorNotChanged": "管理员角色未更改。"
+    "administratorNotChanged": "管理员角色未更改。",
+    "rolePurposes": {
+      "admin": "完整的系统访问权限",
+      "editor": "仅内容管理",
+      "user": "标准访问权限",
+      "inspector": "可查看管理员能看到的一切，但不能更改任何内容。检查期间授予账户，之后收回。"
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "网站设置（{{what}}）需在各网站内设置——请从网站菜单中选择一个网站。",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}，根据前端语言“{{language}}”推断",
     "noneNoCountryIsSet": "无——未设置国家/地区，且前端语言未指定国家/地区",
     "theDefaultDeclaredBy": "{{plugin}} 声明的默认值——{{strategy}}",
+    "theDefaultDeclaredByPlatform": "平台声明的默认值——{{strategy}}",
     "atlantisDefault": "Fromcode Framework（默认）",
     "theBuiltInFromcodeAdmin": "Fromcode 内置的管理后台外观。",
     "noCertificate": "无证书",

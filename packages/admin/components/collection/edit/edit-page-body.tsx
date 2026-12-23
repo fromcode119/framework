@@ -1,3 +1,4 @@
+import { FieldRenderer } from '@/components/collection/view/field-renderer.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { ReactNode } from 'react';
 
@@ -14,10 +15,11 @@ import { EditStickyColumn } from '@/components/collection/edit/view/edit-sticky-
 import { EditPageSidebar } from '@/components/collection/edit/edit-page-sidebar';
 import { RecordJsonView } from '@/components/collection/edit/view/record-json-view.client';
 import { RecordInfo } from '@/components/collection/record-info';
-import { SidebarVersions } from '@/components/collection/edit/view/sidebar-versions.client';
 import { CollectionEditRecordMore } from '@/components/collection/edit/view/collection-edit-record-more.client';
 import { EditMoreSectionsCard } from '@/components/collection/edit/view/edit-more-sections-card.client';
 import { ICollectionEditPageViewModel } from '@/components/collection/edit/interfaces/collection-edit-page-view-model.interface';
+import { RecordPanels } from '@/components/record-panel/record-panels';
+import { EditVersionsSheet } from '@/components/collection/edit/view/edit-versions-sheet.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Button } from '@/components/ui/view/button.client';
@@ -57,12 +59,14 @@ export class EditPageBody extends PureReactor {
     // A new record can offer none of the correlation keys, so there is no question to ask yet.
     const personEmail = collection.admin?.personField ? String(formData?.[collection.admin.personField] || '') : '';
     const recordLinks = isNew ? null : CollectionRecordLinksDeclaration.of(collection, formData, String(id), edit.recordReads);
-    const navigate = (href: string) => edit.router?.push(href);
+    /** Another record opens over this one, in the panel; anything else is a page to go to. */
+    const navigate = (href: string) => RecordPanels.shared.follow(href, (address) => edit.router?.push(address));
     /**
      * Opening a section only adds it to the address; the page must not move. `push` scrolls to the top
      * on navigation, so the operator pressed a row at the foot and landed back at the record's title.
      */
     const openSection = (href: string) => edit.router?.replace(href, { scroll: false });
+    const recordHref = `/${this.pluginSlug}/${slug}/${id}`;
     const history = !isNew && edit.openedSections.includes(CollectionEditRecordMore.HISTORY);
     const slotProps = { formData, setFormData, isNew, handleSubmit, saving };
     const sectionSlotBase = `admin.collection.${slug}.edit.section`;
@@ -195,70 +199,46 @@ export class EditPageBody extends PureReactor {
             {/* What belongs to this record: one card, with what was linked by key and what points at it. */}
             {!isNew && recordLinks ? (
               <CollectionRecordLinksPanel links={recordLinks} placedTerms={recordLinks.placedTerms(mainSectionKeys)} theme={theme} navigate={navigate}
-                renderMore={(onShown: (count: number) => void) => <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} onShown={onShown} />} />
+                renderMore={(onShown: (count: number) => void) => <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} reads={edit.recordReads} email={personEmail} onShown={onShown} />} />
             ) : null}
-            {!isNew && !recordLinks ? <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} email={personEmail} /> : null}
-            {/* A section opened from the foot is drawn HERE, where it was asked for, with the same
-                renderer every other section uses — not at the place the collection declares for it. */}
-            {!isNew && (edit.footSections || []).length > 0 && (
-              <EditPageMain
-                standardMainFieldSections={edit.footSections}
-                fullWidthMainFieldSections={[]}
-                theme={theme}
-                resolvedSlug={resolvedSlug}
-                formData={formData}
-                pluginSettings={pluginSettings}
-                pluginSettingsSchema={pluginSettingsSchema}
-                fieldErrors={fieldErrors}
-                saving={saving}
-                isNew={isNew}
-                slugWarning={slugWarning}
-                slugManuallyEdited={slugManuallyEdited}
-                readOnlyOverrideGranted={readOnlyOverrideGranted}
-                handleInputChange={handleInputChange}
-                handlePatch={handlePatch}
-                handleReadOnlyOverrideRequest={handleReadOnlyOverrideRequest}
-                recordLinks={null}
-                navigate={navigate}
-                handleSubmit={() => handleSubmit()}
-                saveError={''}
-                recordTitle={edit.resolvedTitleValue}
-                clearSaveError={() => setStatus(null)}
-                sectionSlotBase={sectionSlotBase}
-                slotProps={slotProps}
-              />
-            )}
+            {!isNew && !recordLinks ? <CollectionBackLinks collection={collection} recordId={String(id)} navigate={navigate} reads={edit.recordReads} email={personEmail} /> : null}
             {/* The record as it is stored is reached from the ⋯ menu's "Show as JSON", which swaps the
                 whole page to the JSON view — a raw-JSON CARD under every record as well was the same
                 thing twice, and a wall of keys the reference never shows on the record. */}
-            {/* What else this record holds: one row per section the page does not draw, at its foot. */}
+            {/* What else this record holds: one row per section, each opening in the drawer a card's own
+                Edit opens. */}
             {!isNew && (
               <EditMoreSectionsCard
                 sections={edit.moreSections || []}
-                openedSections={edit.openedSections || []}
-                recordHref={`/${this.pluginSlug}/${slug}/${id}`}
+                drawn={[...standardMainFieldSections, ...fullWidthMainFieldSections, ...sidebarFieldSections]}
+                openKey={edit.openedSections.join(',')}
+                recordHref={recordHref}
                 navigate={openSection}
+                sheet={{
+                  formData, handlePatch, saving, theme,
+                  handleSubmit: () => handleSubmit(),
+                  saveError: status?.type === NotificationType.ERROR && !status.deleteRefused ? status.message : '',
+                  recordTitle: edit.resolvedTitleValue,
+                  clearSaveError: () => setStatus(null),
+                  renderField: (field: any) => (
+                    <FieldRenderer
+                      key={field.name} field={field} value={formData[field.name]} onChange={(value) => handleInputChange(field.name, value)}
+                      record={formData} onPatch={handlePatch} theme={theme} collectionSlug={resolvedSlug}
+                      pluginSettings={pluginSettings} pluginSettingsSchema={pluginSettingsSchema} disabled={saving} isNew={isNew}
+                      errors={fieldErrors[field.name]}
+                      slugWarning={field.name === 'slug' ? slugWarning : undefined}
+                      slugManuallyEdited={field.name === 'slug' ? slugManuallyEdited : undefined}
+                      readOnlyOverrideGranted={readOnlyOverrideGranted} onReadOnlyOverrideRequest={handleReadOnlyOverrideRequest}
+                    />
+                  ),
+                }}
               />
             )}
-            {/* When the record was made and changed, and its versions: opened from the foot of the
-                record like the held-back sections, under the record, which stays whole. */}
-            {history && (
-              <div id={CollectionEditRecordMore.anchorId(CollectionEditRecordMore.HISTORY)} className="space-y-4">
-                {/* When the record was made and changed is in the side column on every saved record, so
-                    this section is the versions alone. */}
-                <SidebarVersions
-                  revisions={revisions}
-                  revisionsLoading={revisionsLoading}
-                  activeVersionId={activeVersionId}
-                  setSelectedRevision={setSelectedRevision}
-                  setFormData={setFormData}
-                  setActiveVersionId={setActiveVersionId}
-                  loadMoreRevisions={loadMoreRevisions}
-                  hasMoreRevisions={hasMoreRevisions}
-                  formData={formData}
-                  fields={collection?.fields ?? []}
-                />
-              </div>
+            {!isNew && (
+              <EditVersionsSheet isOpen={history} onClose={() => openSection(recordHref)} recordTitle={edit.resolvedTitleValue}
+                revisions={revisions} revisionsLoading={revisionsLoading} activeVersionId={activeVersionId}
+                setSelectedRevision={setSelectedRevision} setFormData={setFormData} setActiveVersionId={setActiveVersionId}
+                loadMoreRevisions={loadMoreRevisions} hasMoreRevisions={hasMoreRevisions} formData={formData} fields={collection?.fields ?? []} />
             )}
             {/* What plugins add to this record. It stands in the MAIN column, under the record's own
                 cards: in the side column a courier's waybill tool — a form with a delivery day, a

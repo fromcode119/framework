@@ -190,6 +190,11 @@
       "relatedEmpty": "Żadna inna wtyczka nie ma jeszcze rekordu powiązanego z tym.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otwórz na całej stronie",
+        "leaveUnsaved": "Niezapisane zmiany zostaną utracone."
+      },
+      "progress": "Postęp",
       "backLinks": {
         "title": "Należy do tego",
         "empty": "Nic tu jeszcze nie ma.",
@@ -220,6 +225,8 @@
       "failed": "Operacja nie powiodła się",
       "validationError": "Błąd walidacji",
       "fieldRequired": "Pole {{label}} jest wymagane.",
+      "fieldNotUnique": "{{label}} jest już używane w innym rekordzie.",
+      "recordNotSaved": "Rekord nie został zapisany. Zmiany są nadal na ekranie.",
       "hardRestoreConfirm": "Czy na pewno chcesz TRWALE przywrócić aktywny rekord do wersji {{version}}? Baza danych zostanie zaktualizowana natychmiast.",
       "hardRestored": "Rekord trwale przywrócono do wersji {{version}}",
       "restoreFailed": "Nie udało się przywrócić rekordu",
@@ -597,7 +604,7 @@
       "explicitMode": "Jawnie używa tego układu z aktywnego motywu."
     },
     "scopeGate": {
-      "text": "{{what}} należy do platformy i nie jest częścią tej witryny. Przełącz na zakres Platforma, aby to otworzyć.",
+      "text": "{{what}} należy do platformy i nie jest częścią tej witryny.",
       "open": "Otwórz zakres Platforma"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Domyślna konsola ze wszystkimi ustawieniami",
       "site": "Witryna",
       "platform": "Platforma",
-      "choose": "Wybierz witrynę",
-      "platformHint": "Bez witryny — wtyczki, motywy, źródła, witryny, ustawienia platformy",
       "viaRole": "przez rolę platformy",
       "switch": "Przełącz witrynę",
-      "lockedShort": "Ta konsola dotyczy jednej witryny."
+      "lockedShort": "Ta konsola dotyczy jednej witryny.",
+      "recent": "Ostatnio otwierane",
+      "all": "Wszystkie · {{count}}",
+      "search": "Szukaj witryny",
+      "noMatches": "Nie ma takiej witryny",
+      "everySite": "Dotyczy wszystkich witryn"
     },
     "account": {
-      "singleSite": "Witryna obsługiwana przez to wdrożenie",
       "sites": "Witryny",
       "addSite": "Dodaj witrynę",
       "notHere": "Ta konsola nie ma strony konta.",
       "profile": "Wyświetl profil",
       "certificates": "Certyfikaty",
-      "systemSettings": "Ustawienia systemowe",
       "signOut": "Wyloguj się",
       "account": "Konto",
       "yours": "Twoje konto",
@@ -722,7 +730,8 @@
       "expand": "Rozwiń pasek boczny",
       "search": "Szukaj",
       "searchShortcut": "⌘K",
-      "noMatches": "Nic w menu nie pasuje do „{{query}}”"
+      "noMatches": "Nic w menu nie pasuje do „{{query}}”",
+      "updateWaits": "Czeka aktualizacja"
     },
     "workspace": {
       "unavailable": "Przestrzeń robocza niedostępna",
@@ -734,10 +743,8 @@
       "askAdmin": "Może Cię dodać osoba, która nią administruje."
     },
     "chooser": {
-      "unavailable": "Niedostępne",
       "noAccess": "Brak dostępu do witryn",
       "emptyText": "Twoje konto nie należy jeszcze do żadnej witryny, więc nie ma tu niczego do administrowania. Administrator platformy może Cię do jakiejś dodać.",
-      "text": "Uprawnienia są określane osobno dla każdej witryny, więc wybierz tę, w której chcesz pracować. Możesz ją zmienić w dowolnym momencie w nagłówku.",
       "signedInAs": "Zalogowano jako <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nie zarejestrowano rozszerzenia przestrzeni roboczej AI. Dodaj rozszerzenie panelu, które montuje <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "od {{company}}",
-      "markAlt": "Znak {{name}}"
+      "by": "od {{company}}"
     },
     "openMenu": "Otwórz menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizuj",
       "strategyRetain": "Zachowaj",
       "declaredBy": "Domyślne ustawione przez {{plugin}}",
+      "declaredByPlatform": "Domyślne ustawione przez platformę",
       "inheritsValue": "dziedziczy: {{value}}",
       "legalBasis": "Podstawa prawna",
-      "theSiteColumnIsSet": "Kolumnę „Ta witryna” ustawia się wewnątrz witryny. Wybierz witrynę w przełączniku, aby ją zmienić."
+      "theSiteColumnIsSet": "Kolumnę „Ta witryna” ustawia się wewnątrz witryny. Wybierz witrynę w przełączniku, aby ją zmienić.",
+      "datasets": {
+        "account": "Konto na platformie",
+        "person": "Rekord osoby, adresy, relacje i pola osoby",
+        "sessions": "Sesje logowania",
+        "signInRecords": "Dane logowania: tokeny, liczniki prób, drugie składniki",
+        "roles": "Członkostwo w witrynie i role",
+        "recordVersions": "Historia edycji własnych rekordów osoby",
+        "auditLog": "Dziennik audytu",
+        "systemLog": "Dziennik systemowy",
+        "emailLog": "E-maile wysłane do osoby"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "nazwa użytkownika",
+        "firstName": "imię",
+        "lastName": "nazwisko",
+        "phone": "telefon",
+        "address": "adres",
+        "personFields": "pola osoby",
+        "ipAddress": "adres IP",
+        "userAgent": "przeglądarka i urządzenie",
+        "passwordHistory": "historia haseł",
+        "secondFactor": "drugi składnik",
+        "roles": "role",
+        "versionData": "dane wersji",
+        "metadataUserId": "ID użytkownika",
+        "metadataEmail": "e-mail",
+        "metadataIp": "adres IP",
+        "contextUserId": "ID użytkownika",
+        "contextEmail": "e-mail",
+        "contextIp": "adres IP",
+        "message": "wiadomość",
+        "toAddress": "adres odbiorcy",
+        "subject": "temat",
+        "html": "treść HTML",
+        "text": "tekst"
+      }
     }
   },
   "users": {
@@ -3919,7 +3968,9 @@
       "admin": "Administrator",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Użytkownik",
+      "editor": "Redaktor",
+      "inspector": "Kontroler (tylko odczyt)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Ważny przez (dni)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Nie udało się potwierdzić e-maila",
     "platformAdministrator": "Administrator platformy",
     "platformAdministratorExplained": "Zarządza wszystkimi witrynami i platformą. Nie może zmienić ani usunąć konta właściciela.",
-    "administratorNotChanged": "Rola administratora nie została zmieniona."
+    "administratorNotChanged": "Rola administratora nie została zmieniona.",
+    "rolePurposes": {
+      "admin": "Pełny dostęp do systemu",
+      "editor": "Tylko zarządzanie treścią",
+      "user": "Dostęp standardowy",
+      "inspector": "Widzi wszystko, co administrator, i nie może niczego zmienić. Nadaj na czas kontroli, a potem odbierz."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ustawienia witryny ({{what}}) konfiguruje się w każdej witrynie osobno — wybierz ją z menu witryn.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, na podstawie języka frontendu „{{language}}”",
     "noneNoCountryIsSet": "brak — nie ustawiono kraju, a język frontendu go nie wskazuje",
     "theDefaultDeclaredBy": "domyślne ustawienie zadeklarowane przez {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "domyślne ustawienie zadeklarowane przez platformę — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (domyślny)",
     "theBuiltInFromcodeAdmin": "Wbudowany wygląd panelu administracyjnego Fromcode.",
     "noCertificate": "Brak certyfikatu",

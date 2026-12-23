@@ -190,6 +190,11 @@
       "relatedEmpty": "Wala pang ibang plugin na may record na naka-link dito.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Tao",
+      "panel": {
+        "openFull": "Buksan sa buong pahina",
+        "leaveUnsaved": "Mawawala ang na-type mo rito na hindi pa naka-save."
+      },
+      "progress": "Pag-usad",
       "backLinks": {
         "title": "Kabilang dito",
         "empty": "Wala pa rito.",
@@ -220,6 +225,8 @@
       "failed": "Nabigo ang operasyon",
       "validationError": "Error sa validation",
       "fieldRequired": "Kinakailangan ang {{label}}.",
+      "fieldNotUnique": "Ginagamit na ng ibang tala ang {{label}}.",
+      "recordNotSaved": "Hindi na-save ang tala. Nasa screen pa rin ang mga pagbabago mo.",
       "hardRestoreConfirm": "Sigurado ka bang gusto mong PERMANENTENG ibalik ang live na record sa bersyon {{version}}? Agad nitong ia-update ang database.",
       "hardRestored": "Permanenteng naibalik ang record sa bersyon {{version}}",
       "restoreFailed": "Nabigong ibalik ang record",
@@ -597,7 +604,7 @@
       "explicitMode": "Tahasang ginagamit ang layout na ito mula sa aktibong theme."
     },
     "scopeGate": {
-      "text": "Bahagi ng platform ang {{what}} at hindi ng site na ito. Lumipat sa Platform scope para buksan ito.",
+      "text": "Bahagi ng platform ang {{what}} at hindi ng site na ito.",
       "open": "Buksan ang Platform Scope"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Ang default na console na may lahat ng setting",
       "site": "Site",
       "platform": "Platform",
-      "choose": "Pumili ng site",
-      "platformHint": "Walang site — mga plugin, tema, source, site, setting ng platform",
       "viaRole": "sa pamamagitan ng role sa platform",
       "switch": "Lumipat ng site",
-      "lockedShort": "Ang console na ito ay para sa isang site."
+      "lockedShort": "Ang console na ito ay para sa isang site.",
+      "recent": "Kamakailang binuksan",
+      "all": "Lahat · {{count}}",
+      "search": "Maghanap ng site",
+      "noMatches": "Walang ganoong site",
+      "everySite": "Para sa lahat ng site"
     },
     "account": {
-      "singleSite": "Ang site na pinagsisilbihan ng deployment na ito",
       "sites": "Mga Site",
       "addSite": "Magdagdag ng site",
       "notHere": "Walang account page ang console na ito.",
       "profile": "Tingnan ang profile",
       "certificates": "Mga Certificate",
-      "systemSettings": "Mga setting ng system",
       "signOut": "Mag-sign out",
       "account": "Account",
       "yours": "Ang iyong account",
@@ -722,7 +730,8 @@
       "expand": "Palawakin ang sidebar",
       "search": "Maghanap",
       "searchShortcut": "⌘K",
-      "noMatches": "Walang tumutugma sa “{{query}}” sa menu"
+      "noMatches": "Walang tumutugma sa “{{query}}” sa menu",
+      "updateWaits": "May naghihintay na update"
     },
     "workspace": {
       "unavailable": "Hindi available ang workspace",
@@ -734,10 +743,8 @@
       "askAdmin": "Maaari kang idagdag ng isang namamahala rito."
     },
     "chooser": {
-      "unavailable": "Hindi available",
       "noAccess": "Walang access sa site",
       "emptyText": "Hindi pa miyembro ng anumang site ang iyong account, kaya walang maaaring pamahalaan dito. Maaari kang idagdag ng isang platform admin sa isang site.",
-      "text": "Nakadepende sa bawat site ang maaari mong gawin, kaya piliin ang site na gusto mong pagtrabahuhan. Maaari kang lumipat anumang oras mula sa header.",
       "signedInAs": "Naka-sign in ka bilang <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Walang naka-register na AI workspace extension. Magdagdag ng admin extension na nagma-mount ng <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "ng {{company}}",
-      "markAlt": "Logo ng {{name}}"
+      "by": "ng {{company}}"
     },
     "openMenu": "Buksan ang menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Gawing anonimo",
       "strategyRetain": "Panatilihin",
       "declaredBy": "Default na itinakda ng {{plugin}}",
+      "declaredByPlatform": "Default na itinakda ng platform",
       "inheritsValue": "minamana: {{value}}",
       "legalBasis": "Legal na batayan",
-      "theSiteColumnIsSet": "Ang column na \"Ang site na ito\" ay itinatakda sa loob ng isang site. Pumili ng site sa switcher para baguhin ito."
+      "theSiteColumnIsSet": "Ang column na \"Ang site na ito\" ay itinatakda sa loob ng isang site. Pumili ng site sa switcher para baguhin ito.",
+      "datasets": {
+        "account": "Account sa platform",
+        "person": "Rekord ng tao, mga address, ugnayan at field ng tao",
+        "sessions": "Mga session ng pag-sign in",
+        "signInRecords": "Mga tala ng pag-sign in: token, bilang ng pagsubok, pangalawang factor",
+        "roles": "Pagiging miyembro sa site at mga role",
+        "recordVersions": "Kasaysayan ng pag-edit ng sariling mga rekord ng tao",
+        "auditLog": "Audit trail",
+        "systemLog": "Log ng system",
+        "emailLog": "Mga email na ipinadala sa tao"
+      },
+      "fields": {
+        "email": "email",
+        "username": "username",
+        "firstName": "pangalan",
+        "lastName": "apelyido",
+        "phone": "telepono",
+        "address": "address",
+        "personFields": "mga field ng tao",
+        "ipAddress": "IP address",
+        "userAgent": "browser at device",
+        "passwordHistory": "kasaysayan ng password",
+        "secondFactor": "pangalawang factor",
+        "roles": "mga role",
+        "versionData": "data ng bersyon",
+        "metadataUserId": "ID ng user",
+        "metadataEmail": "email",
+        "metadataIp": "IP address",
+        "contextUserId": "ID ng user",
+        "contextEmail": "email",
+        "contextIp": "IP address",
+        "message": "mensahe",
+        "toAddress": "address ng tatanggap",
+        "subject": "paksa",
+        "html": "nilalamang HTML",
+        "text": "teksto"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Suspendido"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Tagapangasiwa",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "User",
+      "editor": "Editor",
+      "inspector": "Tagasuri (basahin lang)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "May bisa nang (araw)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Hindi makumpirma ang email",
     "platformAdministrator": "Tagapangasiwa ng platform",
     "platformAdministratorExplained": "Pinangangasiwaan ang lahat ng site at ang platform. Hindi mababago o mabubura ang account ng may-ari.",
-    "administratorNotChanged": "Hindi nabago ang papel na tagapangasiwa."
+    "administratorNotChanged": "Hindi nabago ang papel na tagapangasiwa.",
+    "rolePurposes": {
+      "admin": "Buong access sa system",
+      "editor": "Pamamahala ng nilalaman lamang",
+      "user": "Karaniwang access",
+      "inspector": "Nakikita ang lahat ng nakikita ng tagapangasiwa at walang mababago. Ibigay sa account para sa inspeksyon at alisin pagkatapos."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Ang mga setting ng site ({{what}}) ay itinatakda sa loob ng bawat site — pumili ng isa mula sa menu ng site.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, hinango mula sa wika ng frontend na “{{language}}”",
     "noneNoCountryIsSet": "wala — walang nakatakdang bansa at walang tinutukoy ang wika ng frontend",
     "theDefaultDeclaredBy": "ang default na itinakda ng {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "ang default na itinakda ng platform — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (default)",
     "theBuiltInFromcodeAdmin": "Ang built-in na hitsura ng Fromcode admin.",
     "noCertificate": "Walang certificate",

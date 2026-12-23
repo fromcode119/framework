@@ -85,6 +85,25 @@ export class I18nManager {
     return { ...read(this.translations.get('en')), ...read(this.translations.get(targetLocale)) };
   }
 
+  /**
+   * A settings text in another language, found by its English. A plugin builds its settings form once, at
+   * start, through keys of its own (`settings.*`): what reaches the console is the finished English, and
+   * the translation lying beside it under the same key was never shown. '' when there is none.
+   */
+  settingText(prefix: string, english: string, locale: string): string {
+    const find = (from: any, to: any, inSettings: boolean): string => {
+      for (const [name, value] of Object.entries(from && typeof from === 'object' ? from : {})) {
+        const other = to && typeof to === 'object' ? to[name] : undefined;
+        const found = typeof value === 'string'
+          ? (inSettings && value.trim() === english.trim() && typeof other === 'string' ? other.trim() : '')
+          : find(value, other, inSettings || name === 'settings');
+        if (found) return found;
+      }
+      return '';
+    };
+    return find(this.translations.get('en')?.[prefix], this.translations.get(locale)?.[prefix], false);
+  }
+
   translateOrFallback(
     key: string,
     fallback: string,

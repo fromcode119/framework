@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import { IDatabaseManager, Schema, SqlTable } from '@fromcode119/database';
 import { AuthManager } from '@fromcode119/auth';
-import { PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformOwnershipError, TenantMembershipService, RequestContextUtils, AccountRemoval } from '@fromcode119/core';
+import { AdminSchemaLocalizer, PluginManager, Logger, StringUtils, PlatformOwnershipService, PlatformOwnershipError, TenantMembershipService, RequestContextUtils, AccountRemoval } from '@fromcode119/core';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SystemConstants } from '@fromcode119/core';
 import { RoleManagementService } from '@api/services/role-management-service';
@@ -253,8 +253,8 @@ export class UserManagementService {
   }
 
   /** Every permission a role can be given here — see {@link PermissionCatalogService}. */
-  getPermissions() {
-    return new PermissionCatalogService(this.manager).list();
+  getPermissions(words?: AdminSchemaLocalizer) {
+    return new PermissionCatalogService(this.manager, words).list();
   }
 
   /**

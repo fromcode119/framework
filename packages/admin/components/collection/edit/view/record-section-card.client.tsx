@@ -90,7 +90,7 @@ export class RecordSectionCard extends RecordSectionCardEditing {
     return fields.length > 0 && !RecordSectionFields.shownFields(fields, this.formData).length
       && !fields.some(RecordSectionFields.ownsItsControl) && !fields.some(RecordSectionFields.readsByComponent)
       && !RecordSectionFields.displayFields(fields, this.formData).length
-      && !fields.some((field: any) => RecordSectionFields.readsAsData(field) && !RecordSectionFields.isEmpty(field, this.formData?.[field.name]));
+      && !fields.some((field: any) => RecordSectionFields.readsAsData(field, this.formData?.[field.name]) && !RecordSectionFields.isEmpty(field, this.formData?.[field.name]));
   }
 
   private renderRows(tableField?: string): ReactNode {
@@ -105,7 +105,7 @@ export class RecordSectionCard extends RecordSectionCardEditing {
     const display = RecordSectionFields.displayFields(sectionFields, this.formData);
     // Data the record holds — variants, choices, prices per currency — read as the table the console
     // draws for any recorded value. The section's sheet is where it changes.
-    const data = sectionFields.filter((field: any) => RecordSectionFields.readsAsData(field)
+    const data = sectionFields.filter((field: any) => RecordSectionFields.readsAsData(field, this.formData?.[field.name])
       && !RecordSectionFields.isEmpty(field, this.formData?.[field.name]));
     const card = AdminClass.of('record-card');
     // A section only parts fill (an order's invoices) says nothing of fields: the part speaks for itself.
@@ -212,17 +212,6 @@ export class RecordSectionCard extends RecordSectionCardEditing {
           searchText: this.searchText,
         },
         })}
-      </section>
-    );
-  }
-
-  /** What the runtime recorded, under a heading of its own name; the same in the card and in the sheet. */
-  protected renderRecorded(field: any, extra = ''): ReactNode {
-    const card = AdminClass.of('record-card');
-    return (
-      <section key={`display-${field.name}`} className={`${extra} ${card}__recorded`.trim()}>
-        <h3 className={`${card}__subhead`}>{FieldDisplayLabel.of(field)}</h3>
-        {this.renderField({ ...field, admin: { ...field.admin, hideLabel: true, description: undefined, readOnly: true, readOnlyOverride: 'never' } })}
       </section>
     );
   }

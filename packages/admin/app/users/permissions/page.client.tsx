@@ -9,6 +9,8 @@ import { Loader } from '@/components/ui/view/loader.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { PermissionCatalogGroupCard } from '@/app/users/permissions/components/view/permission-catalog-group-card.client';
 import { IPermissionCatalogGroup } from '@/app/users/roles/interfaces/permission-catalog-group.interface';
+import { RoleWords } from '@/app/users/role-words';
+import { PermissionWords } from '@/app/users/permission-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminClass } from '@/lib/admin-class';
 
@@ -44,10 +46,10 @@ export class PermissionsPage extends AdminComponent {
         AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.ROLES),
       ]);
       if (!this.mounted) return;
-      this.catalog = Array.isArray(catalog) ? catalog : [];
+      this.catalog = PermissionWords.catalog(catalog);
       this.roles = (Array.isArray(roles) ? roles : []).map((role: any) => ({
         slug: String(role.slug),
-        name: String(role.name || role.slug),
+        name: RoleWords.title(role),
         permissions: Array.isArray(role.permissions) ? role.permissions : [],
       }));
     } catch (error: any) {

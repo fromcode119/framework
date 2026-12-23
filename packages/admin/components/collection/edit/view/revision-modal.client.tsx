@@ -79,7 +79,7 @@ export class RevisionModal extends PureReactor {
         isOpen
         onClose={() => setSelectedRevision(null)}
         title={AdminI18n.t('collection.revision.title', { version: selectedRevision.version })}
-        subtitle={AdminI18n.t('collection.revision.meta', { date: selectedRevision.date.toLocaleString(), user: selectedRevision.user })}
+        subtitle={AdminI18n.t('collection.revision.meta', { date: selectedRevision.date.toLocaleString(AdminI18n.locale), user: selectedRevision.user })}
         saving={restoringPermanently}
         foot={this.foot}
       >

@@ -118,7 +118,7 @@ export class EditHeaderMenu extends Reactor {
   }
 
   /**
-   * The record's history (when it was made and changed, and its versions), opened ON the record.
+   * The record's history (when it was made and changed, and its versions), opened in the drawer.
    *
    * The sections the record does not draw used to be listed here too. They are at the FOOT of the
    * record now: a menu is where you look for an action, not for the rest of what you are reading, and
@@ -127,29 +127,13 @@ export class EditHeaderMenu extends Reactor {
   private pageItems(): IDropdownItem[] {
     if (!this.recordHref || !this.navigate) return [];
     const opened = this.openedSections || [];
-    const open = (key: string) => () => {
-      this.navigate?.(CollectionEditRecordMore.hrefOpening(this.recordHref, opened, key));
-      EditHeaderMenu.scrollToOpened(key);
-    };
+    const open = (key: string) => () => this.navigate?.(CollectionEditRecordMore.hrefOpening(this.recordHref, [], key));
     const rows: IDropdownItem[] = [];
     if (!opened.includes(CollectionEditRecordMore.HISTORY)) {
       rows.push({ label: AdminI18n.t('collection.edit.versions'), icon: <FrameworkIcons.Clock size={15} />, onClick: open(CollectionEditRecordMore.HISTORY) });
     }
     if (rows.length) rows[0].section = AdminI18n.t('collection.edit.more');
     return rows;
-  }
-
-  /**
-   * Scroll to a section once the page has drawn it. It is drawn on the next render after the address
-   * changes, so this waits for the element (a few frames at most) rather than guessing a delay.
-   */
-  private static scrollToOpened(key: string, attemptsLeft = 30): void {
-    const element = document.getElementById(CollectionEditRecordMore.anchorId(key));
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    if (attemptsLeft > 0) requestAnimationFrame(() => EditHeaderMenu.scrollToOpened(key, attemptsLeft - 1));
   }
 
   render(): ReactNode {

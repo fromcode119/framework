@@ -190,6 +190,11 @@
       "relatedEmpty": "עדיין אין תוסף אחר שמחזיק רשומה המקושרת לרשומה זו.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "אדם",
+      "panel": {
+        "openFull": "פתיחה בעמוד מלא",
+        "leaveUnsaved": "מה שהקלדת ולא שמרת כאן יאבד."
+      },
+      "progress": "התקדמות",
       "backLinks": {
         "title": "שייך לזה",
         "empty": "אין כאן עדיין דבר.",
@@ -220,6 +225,8 @@
       "failed": "הפעולה נכשלה",
       "validationError": "שגיאת אימות",
       "fieldRequired": "{{label}} הוא שדה חובה.",
+      "fieldNotUnique": "{{label}} כבר בשימוש ברשומה אחרת.",
+      "recordNotSaved": "הרשומה לא נשמרה. השינויים שלך עדיין על המסך.",
       "hardRestoreConfirm": "האם אתם בטוחים שברצונכם לשחזר לצמיתות את הרשומה הפעילה לגרסה {{version}}? פעולה זו תעדכן את מסד הנתונים מיד.",
       "hardRestored": "הרשומה שוחזרה לצמיתות לגרסה {{version}}",
       "restoreFailed": "שחזור הרשומה נכשל",
@@ -597,7 +604,7 @@
       "explicitMode": "משתמש במפורש בפריסה זו מערכת העיצוב הפעילה."
     },
     "scopeGate": {
-      "text": "{{what}} שייך לפלטפורמה ואינו חלק מאתר זה. עברו להיקף הפלטפורמה כדי לפתוח אותו.",
+      "text": "{{what}} שייך לפלטפורמה ואינו חלק מאתר זה.",
       "open": "פתיחת היקף הפלטפורמה"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "מסוף ברירת המחדל עם כל ההגדרות",
       "site": "אתר",
       "platform": "פלטפורמה",
-      "choose": "בחירת אתר",
-      "platformHint": "ללא אתר — תוספים, ערכות עיצוב, מקורות, אתרים, הגדרות פלטפורמה",
       "viaRole": "דרך תפקיד פלטפורמה",
       "switch": "החלפת אתר",
-      "lockedShort": "קונסולה זו מיועדת לאתר אחד."
+      "lockedShort": "קונסולה זו מיועדת לאתר אחד.",
+      "recent": "נפתחו לאחרונה",
+      "all": "הכול · {{count}}",
+      "search": "חיפוש אתר",
+      "noMatches": "אין אתר כזה",
+      "everySite": "חל על כל האתרים"
     },
     "account": {
-      "singleSite": "האתר שפריסה זו משרתת",
       "sites": "אתרים",
       "addSite": "הוספת אתר",
       "notHere": "לקונסולה זו אין דף חשבון.",
       "profile": "צפייה בפרופיל",
       "certificates": "אישורים",
-      "systemSettings": "הגדרות מערכת",
       "signOut": "התנתקות",
       "account": "חשבון",
       "yours": "החשבון שלך",
@@ -722,7 +730,8 @@
       "expand": "הרחבת סרגל הצד",
       "search": "חיפוש",
       "searchShortcut": "⌘K",
-      "noMatches": "אין בתפריט התאמה ל„{{query}}”"
+      "noMatches": "אין בתפריט התאמה ל„{{query}}”",
+      "updateWaits": "ממתין עדכון"
     },
     "workspace": {
       "unavailable": "סביבת העבודה אינה זמינה",
@@ -734,10 +743,8 @@
       "askAdmin": "מי שמנהל אותה יכול להוסיף אותך."
     },
     "chooser": {
-      "unavailable": "לא זמין",
       "noAccess": "אין גישה לאתרים",
       "emptyText": "החשבון שלך עדיין אינו חבר באף אתר, ולכן אין כאן מה לנהל. מנהל פלטפורמה יכול להוסיף אותך לאתר.",
-      "text": "ההרשאות נקבעות לכל אתר בנפרד, לכן בחרו את האתר שבו ברצונכם לעבוד. ניתן לעבור בכל עת מהכותרת העליונה.",
       "signedInAs": "התחברת בתור <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "לא רשומה הרחבה לסביבת עבודת AI. הוסיפו הרחבת ניהול שטוענת את <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "מאת {{company}}",
-      "markAlt": "סמל {{name}}"
+      "by": "מאת {{company}}"
     },
     "openMenu": "פתיחת תפריט",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "הפיכה לאנונימי",
       "strategyRetain": "שמירה",
       "declaredBy": "ברירת מחדל שהוגדרה על ידי {{plugin}}",
+      "declaredByPlatform": "ברירת מחדל שהוגדרה על ידי הפלטפורמה",
       "inheritsValue": "יורש: {{value}}",
       "legalBasis": "בסיס חוקי",
-      "theSiteColumnIsSet": "העמודה \"אתר זה\" מוגדרת בתוך אתר. בחרו אתר במחליף כדי לשנות אותה."
+      "theSiteColumnIsSet": "העמודה \"אתר זה\" מוגדרת בתוך אתר. בחרו אתר במחליף כדי לשנות אותה.",
+      "datasets": {
+        "account": "חשבון בפלטפורמה",
+        "person": "רשומת האדם, כתובות, קשרים ושדות אדם",
+        "sessions": "הפעלות מחוברות",
+        "signInRecords": "רשומות כניסה: אסימונים, מוני ניסיונות, גורמי אימות שניים",
+        "roles": "חברות באתר ותפקידים",
+        "recordVersions": "היסטוריית העריכה של הרשומות של האדם",
+        "auditLog": "יומן ביקורת",
+        "systemLog": "יומן המערכת",
+        "emailLog": "הודעות דוא\"ל שנשלחו לאדם"
+      },
+      "fields": {
+        "email": "דוא\"ל",
+        "username": "שם משתמש",
+        "firstName": "שם פרטי",
+        "lastName": "שם משפחה",
+        "phone": "טלפון",
+        "address": "כתובת",
+        "personFields": "שדות אדם",
+        "ipAddress": "כתובת IP",
+        "userAgent": "דפדפן ומכשיר",
+        "passwordHistory": "היסטוריית סיסמאות",
+        "secondFactor": "גורם אימות שני",
+        "roles": "תפקידים",
+        "versionData": "נתוני הגרסה",
+        "metadataUserId": "מזהה משתמש",
+        "metadataEmail": "דוא\"ל",
+        "metadataIp": "כתובת IP",
+        "contextUserId": "מזהה משתמש",
+        "contextEmail": "דוא\"ל",
+        "contextIp": "כתובת IP",
+        "message": "הודעה",
+        "toAddress": "כתובת הנמען",
+        "subject": "נושא",
+        "html": "תוכן HTML",
+        "text": "טקסט"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "מושעים"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "מנהל מערכת",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "משתמש",
+      "editor": "עורך",
+      "inspector": "מבקר (קריאה בלבד)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "בתוקף למשך (ימים)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "לא ניתן היה לאמת את הדוא״ל",
     "platformAdministrator": "מנהל הפלטפורמה",
     "platformAdministratorExplained": "מנהל את כל האתרים ואת הפלטפורמה. אינו יכול לשנות או למחוק את חשבון הבעלים.",
-    "administratorNotChanged": "תפקיד המנהל לא שונה."
+    "administratorNotChanged": "תפקיד המנהל לא שונה.",
+    "rolePurposes": {
+      "admin": "גישה מלאה למערכת",
+      "editor": "ניהול תוכן בלבד",
+      "user": "גישה רגילה",
+      "inspector": "רואה כל מה שמנהל המערכת רואה ואינו יכול לשנות דבר. הקצו לחשבון לצורך ביקורת והסירו לאחריה."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "הגדרות אתר ({{what}}) מוגדרות בתוך כל אתר — בחרו אתר מתפריט האתרים.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, נגזר משפת החזית “{{language}}”",
     "noneNoCountryIsSet": "ללא — לא הוגדרה מדינה ושפת החזית אינה מציינת מדינה",
     "theDefaultDeclaredBy": "ברירת המחדל שהוגדרה על ידי {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "ברירת המחדל שהוגדרה על ידי הפלטפורמה — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (ברירת מחדל)",
     "theBuiltInFromcodeAdmin": "המראה המובנה של ממשק הניהול של Fromcode.",
     "noCertificate": "אין אישור",

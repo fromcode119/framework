@@ -170,7 +170,7 @@ export class SystemBackupHooks {
         clearStallTimer();
         setImportProgress({ percent: 96, label: AdminI18n.t('settings.components.uploadFinishedSavingArchiveAnd') });
         await refreshBackups();
-        setImportProgress({ percent: 100, label: AdminI18n.t('settings.components.importedSuccessfully', { displayName: response.backup.displayName }) });
+        setImportProgress({ percent: 100, label: AdminI18n.t('settings.components.importedSuccessfully', { displayName: SystemBackupPageUtils.getName(response.backup) }) });
         window.setTimeout(() => setImportProgress(null), 1600);
         return response;
       } catch (error) {

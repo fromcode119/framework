@@ -9,6 +9,7 @@ import { Loader } from '@/components/ui/view/loader.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
+import { PluginScreensGate } from '@/components/view/plugin-screens-gate.client';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -143,7 +144,11 @@ export class CollectionListRoute extends RouteParamsPage<{ pluginSlug: string; s
           </div>
         );
       }
-      return <SiteScopeGate what={`/${pluginSlug}/${slug}`}><CollectionNotFound theme={this.theme === ThemeMode.DARK ? 'dark' : 'light'} slug={slug} pluginSlug={pluginSlug} /></SiteScopeGate>;
+      return (
+        <PluginScreensGate plugin={activePlugin as any}>
+          <SiteScopeGate what={`/${pluginSlug}/${slug}`}><CollectionNotFound theme={this.theme === ThemeMode.DARK ? 'dark' : 'light'} slug={slug} pluginSlug={pluginSlug} /></SiteScopeGate>
+        </PluginScreensGate>
+      );
     }
 
     return <CollectionListPage params={this.params} />;

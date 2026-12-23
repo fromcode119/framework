@@ -6,9 +6,9 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { TenantOption } from '@/lib/tenants/tenant-option';
-import { TenantScopeClient } from '@/lib/tenants/tenant-scope-client';
+import { AdminPathUtils } from '@/lib/admin-path';
 import { SessionAppearanceChoice } from '@/lib/appearance/session-appearance-choice';
-import { SidebarSiteItems } from '@/app/components/view/sidebar-site-items';
+import { SiteSwitcherRows } from '@/app/components/view/site-switcher-rows';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Button } from '@/components/ui/view/button.client';
@@ -17,7 +17,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 /**
  * The way back out of a workspace a platform admin opened AS ITS OWN CONSOLE on the shared admin host.
  *
- * The site switcher lives in the default console's account menu. An appearance shell draws its own
+ * The site switcher lives at the head of the default console's menu. An appearance shell draws its own
  * chrome and is not obliged to carry one — the Hub's does not — so choosing "open as its console"
  * from the switcher used to be a one-way door: no Platform row, no Configure row, nothing that led
  * back. The framework owns the session's scope, so it owns the exit too, and draws it above whatever
@@ -55,7 +55,7 @@ export class WorkspaceConsoleExitBar extends AdminComponent {
     if (!tenantId) return;
     const failure = await AdminApi.post(AdminConstants.ENDPOINTS.AUTH.TENANTS_SELECT, { tenantId, mode: WorkspaceConsoleExitBar.CONFIGURE })
       .then(() => null)
-      .catch((error: unknown) => SidebarSiteItems.reasonFor(error));
+      .catch((error: unknown) => SiteSwitcherRows.reasonFor(error));
     if (!failure) {
       window.location.reload();
       return;
@@ -63,9 +63,9 @@ export class WorkspaceConsoleExitBar extends AdminComponent {
     this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.site.switch'), failure);
   }
 
-  private async leave(): Promise<void> {
-    const failure = await TenantScopeClient.leaveAndReload();
-    if (failure) this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('shell.site.switch'), failure);
+  /** The platform's pages, over this workspace: it stays the open one. */
+  private openPlatform(): void {
+    window.location.assign(AdminPathUtils.toPlatformPath(AdminConstants.ROUTES.SETTINGS.UPDATES));
   }
 
   render(): ReactNode {
@@ -83,7 +83,7 @@ export class WorkspaceConsoleExitBar extends AdminComponent {
             {AdminI18n.t('shell.workspaceConsole.configure')}
           </Button>
           {canLeave ? (
-            <Button type="button" variant={ButtonVariant.SECONDARY} icon={<FrameworkIcons.ArrowLeft size={13} />} onClick={() => { void this.leave(); }}>
+            <Button type="button" variant={ButtonVariant.SECONDARY} icon={<FrameworkIcons.ArrowLeft size={13} />} onClick={() => this.openPlatform()}>
               {AdminI18n.t('shell.workspaceConsole.platform')}
             </Button>
           ) : null}

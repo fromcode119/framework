@@ -1,8 +1,9 @@
 import { Request } from 'express';
 import { AuthManager } from '@fromcode119/auth';
-import { ApplicationUrlUtils, BaseController, SiteIdentitySettings, TenantResolverService, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry, AccountSecurityRows } from '@fromcode119/core';
+import { ApplicationUrlUtils, BaseController, SiteIdentitySettings, CookieConstants, FrameworkEmailSenderService, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, SystemConstants, SystemSettingRegistry, AccountSecurityRows } from '@fromcode119/core';
 import { FrameworkEmailSender } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
+import { UnnamedSiteName } from '@api/controllers/auth/unnamed-site-name';
 import { ApiUrlUtils } from '@api/utils/url';
 import { AuthUtils } from '@api/utils/auth';
 
@@ -173,7 +174,7 @@ export class AuthControllerSharedInfrastructure extends BaseController {
       return siteName;
     }
 
-    const boundName = await this.unnamedSiteName();
+    const boundName = await UnnamedSiteName.resolve(this.db);
     if (boundName) {
       return boundName;
     }
@@ -184,14 +185,6 @@ export class AuthControllerSharedInfrastructure extends BaseController {
     }
 
     return 'Platform';
-  }
-
-  /** A site nobody named signs with its own address; a workspace is the platform's product and signs with its name. */
-  private async unnamedSiteName(): Promise<string> {
-    const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();
-    if (!tenantId) return '';
-    const tenant = await TenantResolverService.shared(this.db).resolveById(tenantId);
-    return tenant && !tenant.isWorkspace ? tenant.primaryHost : this.readOwnerMetaValue(SystemConstants.META_KEY.PLATFORM_NAME, null);
   }
 
   /**

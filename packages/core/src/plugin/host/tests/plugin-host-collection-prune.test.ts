@@ -18,7 +18,7 @@ describe('PluginHostCollectionPrune', () => {
     const emit = (data: any) => listeners.forEach((fn) => fn(data));
     return { manager, emit, kept, listeners };
   };
-  const logger = { info: vi.fn() } as any;
+  const logger = { info: vi.fn(), error: vi.fn() } as any;
   const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
   it('forgets a collection the replaced process registered and the new one did not', async () => {
@@ -40,6 +40,15 @@ describe('PluginHostCollectionPrune', () => {
     await flush();
 
     expect(manager.registeredCollections.size).toBe(3);
+  });
+
+  it('keeps every collection, and says so, when the new process registered none', async () => {
+    const { manager } = setup();
+    PluginHostCollectionPrune.watch(manager, 'shop', logger)([Promise.resolve()]);
+    await flush();
+
+    expect(manager.registeredCollections.size).toBe(3);
+    expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('registered none of its 2 collection(s)'));
   });
 
   it('applies every registration when one throws at once, and leaves no rejection unawaited', async () => {

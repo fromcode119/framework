@@ -1,7 +1,9 @@
 import { ReactNode } from 'react';
 import { Reactor, prop, state, bound } from '@fromcode119/react-class-components';
+import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { RecordSectionFields } from '@/components/collection/edit/record-section-fields';
+import { FieldDisplayLabel } from '@/lib/collection/field-display-label';
 import { RecordReloadContext } from '@/components/collection/edit/record-reload-context.client';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -15,9 +17,6 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
  * holds the form open over them.
  */
 export abstract class RecordSectionCardEditing extends Reactor {
-  /** How the card draws a value the runtime recorded; the sheet shows it the same way. */
-  protected abstract renderRecorded(field: any, extra?: string): ReactNode;
-
   @prop declare section: { key: string; title?: string; fields: any[]; slotKey?: string };
   @prop declare formData: Record<string, any>;
   /** The page's own field renderer, so a field in the sheet is the field the full form would draw. */
@@ -34,6 +33,8 @@ export abstract class RecordSectionCardEditing extends Reactor {
 
   @state open = false;
   @state failed = false;
+  /** Asking whether what was typed may be thrown away. */
+  @state private asking = false;
   /** Whether anything (a part, a plugin) put an action in the card's ⋯; without one there is no ⋯. */
   private before: Record<string, any> = {};
 
@@ -68,11 +69,35 @@ export abstract class RecordSectionCardEditing extends Reactor {
     return this.section.fields.find((field: any) => field?.admin?.tableRowComponent) ?? null;
   }
 
-  @bound private cancel(): void {
+  /** What the runtime recorded, under a heading of its own name; the same in the card and in the sheet. */
+  protected renderRecorded(field: any, extra = ''): ReactNode {
+    const card = AdminClass.of('record-card');
+    return (
+      <section key={`display-${field.name}`} className={`${extra} ${card}__recorded`.trim()}>
+        <h3 className={`${card}__subhead`}>{FieldDisplayLabel.of(field)}</h3>
+        {this.renderField({ ...field, admin: { ...field.admin, hideLabel: true, description: undefined, readOnly: true, readOnlyOverride: 'never' } })}
+      </section>
+    );
+  }
+
+  /** Told when the sheet has closed, saved or not. */
+  protected closed(): void {}
+
+  /** Esc, the ✕, the ground and Cancel all close the sheet; none of them loses typed work without asking. */
+  @bound private leave(): void {
+    if (this.asking) return;
+    if (RecordSectionFields.changed(this.before, this.formData)) this.asking = true; else this.cancel();
+  }
+
+  @bound private stay(): void { this.asking = false; }
+
+  @bound protected cancel(): void {
+    this.asking = false;
     this.handlePatch(this.before);
     if (this.failed) this.clearSaveError?.();
     this.open = false;
     this.rowKey = null;
+    this.closed();
   }
 
   @bound private async save(): Promise<void> {
@@ -80,6 +105,7 @@ export abstract class RecordSectionCardEditing extends Reactor {
       await this.handleSubmit();
       this.open = false;
       this.rowKey = null;
+      this.closed();
     } catch {
       // The page has parsed the error into its message and each field's own error; the sheet stays open
       // so they are read next to the fields that caused them.
@@ -100,19 +126,27 @@ export abstract class RecordSectionCardEditing extends Reactor {
     };
   }
 
+  /** The sheet's buttons when it has nothing to save; undefined keeps Cancel / Save. */
+  protected sheetFoot(): ReactNode { return undefined; }
+
+  /** What stands under the fields. */
+  protected sheetRest(): ReactNode { return null; }
+
   /** On a phone a sheet over the page; on a wider screen the fields in place of the rows they edit. */
   protected renderSheet(title: string): ReactNode {
     const row = this.rowKey;
     const rowField = row ? this.rowField : null;
     return (
+      <>
       <EditSheet
         isOpen={this.open}
         title={row && rowField ? row : (title || AdminI18n.t('collection.edit.editSection'))}
         subtitle={this.recordTitle}
-        onClose={this.cancel}
+        onClose={this.leave}
         onSave={this.save}
         saving={this.saving}
         error={this.failed ? this.saveError : ''}
+        foot={this.sheetFoot()}
       >
         <RecordReloadContext.context.Consumer>{(reload) => (
         <RecordReloadContext.context.Provider value={this.reloadKeepingSaved(reload)}>
@@ -124,10 +158,20 @@ export abstract class RecordSectionCardEditing extends Reactor {
                 RecordSectionFields.displaysOnly(field) ? this.renderRecorded(field) : this.renderField(field)
               ))}
           </div></div>
+          {row && rowField ? null : this.sheetRest()}
         </div>
         </RecordReloadContext.context.Provider>
         )}</RecordReloadContext.context.Consumer>
       </EditSheet>
+      <ConfirmDialog
+        isOpen={this.asking}
+        onClose={this.stay}
+        onConfirm={this.cancel}
+        title={AdminI18n.t('collection.edit.unsavedChanges')}
+        description={AdminI18n.t('collection.edit.panel.leaveUnsaved')}
+        confirmLabel={AdminI18n.t('collection.edit.discard')}
+      />
+      </>
     );
   }
 }

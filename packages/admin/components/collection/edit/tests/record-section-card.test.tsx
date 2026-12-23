@@ -74,6 +74,24 @@ describe('RecordSectionCard', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('asks before throwing typed work away, whichever way the sheet is closed', () => {
+    const props: any = { section, renderField, handlePatch: vi.fn(), handleSubmit: vi.fn(), saving: false };
+    const view = render(<RecordSectionCard {...props} formData={{ phone: '1' }} />);
+    openEdit();
+    view.rerender(<RecordSectionCard {...props} formData={{ phone: '2' }} />);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(props.handlePatch).not.toHaveBeenCalled();
+    expect(screen.getByRole('dialog', { name: 'Unsaved changes' })).toBeInTheDocument();
+    // Esc answers the question, not the sheet under it: the typed value is still there.
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Unsaved changes' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Customer' })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
+    expect(props.handlePatch).toHaveBeenCalledWith(expect.objectContaining({ phone: '1' }));
+    expect(screen.queryByRole('dialog', { name: 'Customer' })).toBeNull();
+  });
+
   it('saves and closes', async () => {
     const props = mount();
     openEdit();

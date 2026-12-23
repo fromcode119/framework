@@ -190,6 +190,11 @@
       "relatedEmpty": "Žádný jiný plugin zatím nemá záznam propojený s tímto.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Osoba",
+      "panel": {
+        "openFull": "Otevřít na celé stránce",
+        "leaveUnsaved": "Co jste napsali a neuložili, bude ztraceno."
+      },
+      "progress": "Průběh",
       "backLinks": {
         "title": "Patří k tomuto",
         "empty": "Zatím tu nic není.",
@@ -220,6 +225,8 @@
       "failed": "Operace se nezdařila",
       "validationError": "Chyba ověření",
       "fieldRequired": "Pole {{label}} je povinné.",
+      "fieldNotUnique": "Hodnotu pole {{label}} už používá jiný záznam.",
+      "recordNotSaved": "Záznam se neuložil. Vaše změny jsou stále na obrazovce.",
       "hardRestoreConfirm": "Opravdu chcete TRVALE obnovit živý záznam na verzi {{version}}? Databáze se okamžitě aktualizuje.",
       "hardRestored": "Záznam byl trvale obnoven na verzi {{version}}",
       "restoreFailed": "Záznam se nepodařilo obnovit",
@@ -597,7 +604,7 @@
       "explicitMode": "Výslovně používá toto rozvržení z aktivního motivu."
     },
     "scopeGate": {
-      "text": "{{what}} patří k platformě a není součástí tohoto webu. Pro otevření přepněte na rozsah Platforma.",
+      "text": "{{what}} patří k platformě a není součástí tohoto webu.",
       "open": "Otevřít rozsah Platforma"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Výchozí konzole se všemi nastaveními",
       "site": "Web",
       "platform": "Platforma",
-      "choose": "Vyberte web",
-      "platformHint": "Bez webu — pluginy, motivy, zdroje, weby, nastavení platformy",
       "viaRole": "prostřednictvím role platformy",
       "switch": "Přepnout web",
-      "lockedShort": "Tato konzole je pro jeden web."
+      "lockedShort": "Tato konzole je pro jeden web.",
+      "recent": "Naposledy otevřené",
+      "all": "Všechny · {{count}}",
+      "search": "Hledat web",
+      "noMatches": "Žádný takový web",
+      "everySite": "Platí pro všechny weby"
     },
     "account": {
-      "singleSite": "Web, který toto nasazení obsluhuje",
       "sites": "Weby",
       "addSite": "Přidat web",
       "notHere": "Tato konzole nemá stránku účtu.",
       "profile": "Zobrazit profil",
       "certificates": "Certifikáty",
-      "systemSettings": "Nastavení systému",
       "signOut": "Odhlásit se",
       "account": "Účet",
       "yours": "Váš účet",
@@ -722,7 +730,8 @@
       "expand": "Rozbalit postranní panel",
       "search": "Hledat",
       "searchShortcut": "⌘K",
-      "noMatches": "V nabídce nic neodpovídá „{{query}}“"
+      "noMatches": "V nabídce nic neodpovídá „{{query}}“",
+      "updateWaits": "Čeká aktualizace"
     },
     "workspace": {
       "unavailable": "Pracovní prostor není dostupný",
@@ -734,10 +743,8 @@
       "askAdmin": "Přidat vás může někdo, kdo jej spravuje."
     },
     "chooser": {
-      "unavailable": "Není k dispozici",
       "noAccess": "Žádný přístup k webům",
       "emptyText": "Váš účet zatím není členem žádného webu, takže zde nemáte co spravovat. Správce platformy vás může k některému přidat.",
-      "text": "Vaše oprávnění se určují pro každý web zvlášť, proto vyberte ten, ve kterém chcete pracovat. Přepnout můžete kdykoli v záhlaví.",
       "signedInAs": "Jste přihlášeni jako <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Není zaregistrováno žádné rozšíření pracovního prostoru AI. Přidejte rozšíření administrace, které připojuje <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "od {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "od {{company}}"
     },
     "openMenu": "Otevřít nabídku",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymizovat",
       "strategyRetain": "Ponechat",
       "declaredBy": "Výchozí hodnota určená {{plugin}}",
+      "declaredByPlatform": "Výchozí hodnota určená platformou",
       "inheritsValue": "dědí: {{value}}",
       "legalBasis": "Právní základ",
-      "theSiteColumnIsSet": "Sloupec „Tento web“ se nastavuje uvnitř webu. Chcete-li ho změnit, vyberte web v přepínači."
+      "theSiteColumnIsSet": "Sloupec „Tento web“ se nastavuje uvnitř webu. Chcete-li ho změnit, vyberte web v přepínači.",
+      "datasets": {
+        "account": "Účet na platformě",
+        "person": "Záznam osoby, adresy, vztahy a pole osob",
+        "sessions": "Přihlašovací relace",
+        "signInRecords": "Záznamy o přihlášení: tokeny, počítadla pokusů, druhé faktory",
+        "roles": "Členství na webu a role",
+        "recordVersions": "Historie úprav vlastních záznamů osoby",
+        "auditLog": "Auditní záznam",
+        "systemLog": "Systémový protokol",
+        "emailLog": "E-maily odeslané osobě"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "uživatelské jméno",
+        "firstName": "jméno",
+        "lastName": "příjmení",
+        "phone": "telefon",
+        "address": "adresa",
+        "personFields": "pole osob",
+        "ipAddress": "IP adresa",
+        "userAgent": "prohlížeč a zařízení",
+        "passwordHistory": "historie hesel",
+        "secondFactor": "druhý faktor",
+        "roles": "role",
+        "versionData": "data verze",
+        "metadataUserId": "ID uživatele",
+        "metadataEmail": "e-mail",
+        "metadataIp": "IP adresa",
+        "contextUserId": "ID uživatele",
+        "contextEmail": "e-mail",
+        "contextIp": "IP adresa",
+        "message": "zpráva",
+        "toAddress": "adresa příjemce",
+        "subject": "předmět",
+        "html": "obsah HTML",
+        "text": "text"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Pozastavení"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Správce",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Uživatel",
+      "editor": "Editor",
+      "inspector": "Kontrolor (jen čtení)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Platnost (dny)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-mail se nepodařilo potvrdit",
     "platformAdministrator": "Správce platformy",
     "platformAdministratorExplained": "Spravuje všechny weby i platformu. Účet vlastníka nemůže měnit ani smazat.",
-    "administratorNotChanged": "Role správce nebyla změněna."
+    "administratorNotChanged": "Role správce nebyla změněna.",
+    "rolePurposes": {
+      "admin": "Plný přístup k systému",
+      "editor": "Pouze správa obsahu",
+      "user": "Standardní přístup",
+      "inspector": "Vidí vše, co správce, a nemůže nic změnit. Přidělte ji účtu na dobu kontroly a potom ji odeberte."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Nastavení webu ({{what}}) se nastavují v rámci každého webu – vyberte web z nabídky webů.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, odvozeno z jazyka frontendu „{{language}}“",
     "noneNoCountryIsSet": "žádná – není nastavena země a jazyk frontendu žádnou neurčuje",
     "theDefaultDeclaredBy": "výchozí hodnota určená pluginem {{plugin}} – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "výchozí hodnota určená platformou – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (výchozí)",
     "theBuiltInFromcodeAdmin": "Vestavěný vzhled administrace Fromcode.",
     "noCertificate": "Bez certifikátu",

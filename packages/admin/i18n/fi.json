@@ -190,6 +190,11 @@
       "relatedEmpty": "Millään muulla lisäosalla ei vielä ole tähän linkitettyä tietuetta.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Henkilö",
+      "panel": {
+        "openFull": "Avaa koko sivulla",
+        "leaveUnsaved": "Kirjoitetut tallentamattomat tiedot menetetään."
+      },
+      "progress": "Eteneminen",
       "backLinks": {
         "title": "Tähän kuuluvat",
         "empty": "Täällä ei ole vielä mitään.",
@@ -220,6 +225,8 @@
       "failed": "Toiminto epäonnistui",
       "validationError": "Vahvistusvirhe",
       "fieldRequired": "{{label}} on pakollinen.",
+      "fieldNotUnique": "{{label}} on jo käytössä toisessa tietueessa.",
+      "recordNotSaved": "Tietuetta ei tallennettu. Muutoksesi ovat yhä näytöllä.",
       "hardRestoreConfirm": "Haluatko varmasti palauttaa julkaistun tietueen PYSYVÄSTI versioon {{version}}? Tietokanta päivitetään välittömästi.",
       "hardRestored": "Tietue palautettiin pysyvästi versioon {{version}}",
       "restoreFailed": "Tietueen palauttaminen epäonnistui",
@@ -597,7 +604,7 @@
       "explicitMode": "Käyttää nimenomaisesti tätä aktiivisen teeman asettelua."
     },
     "scopeGate": {
-      "text": "{{what}} kuuluu alustalle eikä ole osa tätä sivustoa. Avaa se vaihtamalla alustatasolle.",
+      "text": "{{what}} kuuluu alustalle eikä ole osa tätä sivustoa.",
       "open": "Avaa alustataso"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Oletuskonsoli kaikkine asetuksineen",
       "site": "Sivusto",
       "platform": "Alusta",
-      "choose": "Valitse sivusto",
-      "platformHint": "Ei sivustoa — lisäosat, teemat, lähteet, sivustot, alustan asetukset",
       "viaRole": "alustaroolin kautta",
       "switch": "Vaihda sivustoa",
-      "lockedShort": "Tämä konsoli on yhdelle sivustolle."
+      "lockedShort": "Tämä konsoli on yhdelle sivustolle.",
+      "recent": "Viimeksi avatut",
+      "all": "Kaikki · {{count}}",
+      "search": "Hae sivustoa",
+      "noMatches": "Sivustoa ei löydy",
+      "everySite": "Koskee kaikkia sivustoja"
     },
     "account": {
-      "singleSite": "Sivusto, jota tämä käyttöönotto palvelee",
       "sites": "Sivustot",
       "addSite": "Lisää sivusto",
       "notHere": "Tässä konsolissa ei ole tilisivua.",
       "profile": "Näytä profiili",
       "certificates": "Varmenteet",
-      "systemSettings": "Järjestelmäasetukset",
       "signOut": "Kirjaudu ulos",
       "account": "Tili",
       "yours": "Oma tili",
@@ -722,7 +730,8 @@
       "expand": "Laajenna sivupalkki",
       "search": "Hae",
       "searchShortcut": "⌘K",
-      "noMatches": "Mikään valikossa ei vastaa hakua ”{{query}}”"
+      "noMatches": "Mikään valikossa ei vastaa hakua ”{{query}}”",
+      "updateWaits": "Päivitys odottaa"
     },
     "workspace": {
       "unavailable": "Työtila ei ole käytettävissä",
@@ -734,10 +743,8 @@
       "askAdmin": "Työtilan ylläpitäjä voi lisätä sinut."
     },
     "chooser": {
-      "unavailable": "Ei käytettävissä",
       "noAccess": "Ei pääsyä sivustoille",
       "emptyText": "Tilisi ei ole vielä minkään sivuston jäsen, joten täällä ei ole hallittavaa. Alustan ylläpitäjä voi lisätä sinut sivustolle.",
-      "text": "Käyttöoikeutesi määritetään sivustokohtaisesti, joten valitse sivusto, jolla haluat työskennellä. Voit vaihtaa sivustoa milloin tahansa yläpalkista.",
       "signedInAs": "Olet kirjautunut käyttäjänä <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Tekoälytyötilan laajennusta ei ole rekisteröity. Lisää hallinnan laajennus, joka liittää <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "tekijä: {{company}}",
-      "markAlt": "{{name}} -tunnus"
+      "by": "tekijä: {{company}}"
     },
     "openMenu": "Avaa valikko",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymisoi",
       "strategyRetain": "Säilytä",
       "declaredBy": "Oletus, jonka {{plugin}} määrittää",
+      "declaredByPlatform": "Oletus, jonka alusta määrittää",
       "inheritsValue": "perii: {{value}}",
       "legalBasis": "Oikeusperuste",
-      "theSiteColumnIsSet": "Sarake ”Tämä sivusto” asetetaan sivuston sisällä. Valitse sivusto vaihtimesta muuttaaksesi sitä."
+      "theSiteColumnIsSet": "Sarake ”Tämä sivusto” asetetaan sivuston sisällä. Valitse sivusto vaihtimesta muuttaaksesi sitä.",
+      "datasets": {
+        "account": "Alustan tili",
+        "person": "Henkilötietue, osoitteet, suhteet ja henkilökentät",
+        "sessions": "Kirjautumisistunnot",
+        "signInRecords": "Kirjautumistiedot: tunnisteet, yrityslaskurit, lisätunnistautumiset",
+        "roles": "Sivuston jäsenyys ja roolit",
+        "recordVersions": "Henkilön omien tietueiden muokkaushistoria",
+        "auditLog": "Tarkastusloki",
+        "systemLog": "Järjestelmäloki",
+        "emailLog": "Henkilölle lähetetyt sähköpostit"
+      },
+      "fields": {
+        "email": "sähköposti",
+        "username": "käyttäjänimi",
+        "firstName": "etunimi",
+        "lastName": "sukunimi",
+        "phone": "puhelin",
+        "address": "osoite",
+        "personFields": "henkilökentät",
+        "ipAddress": "IP-osoite",
+        "userAgent": "selain ja laite",
+        "passwordHistory": "salasanahistoria",
+        "secondFactor": "toinen tunnistautumistapa",
+        "roles": "roolit",
+        "versionData": "version tiedot",
+        "metadataUserId": "käyttäjän tunnus",
+        "metadataEmail": "sähköposti",
+        "metadataIp": "IP-osoite",
+        "contextUserId": "käyttäjän tunnus",
+        "contextEmail": "sähköposti",
+        "contextIp": "IP-osoite",
+        "message": "viesti",
+        "toAddress": "vastaanottajan osoite",
+        "subject": "aihe",
+        "html": "HTML-sisältö",
+        "text": "teksti"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Jäädytetyt"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Ylläpitäjä",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Käyttäjä",
+      "editor": "Toimittaja",
+      "inspector": "Tarkastaja (vain luku)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Voimassa (päivää)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Sähköpostia ei voitu vahvistaa",
     "platformAdministrator": "Alustan ylläpitäjä",
     "platformAdministratorExplained": "Ylläpitää kaikkia sivustoja ja alustaa. Ei voi muuttaa tai poistaa omistajan tiliä.",
-    "administratorNotChanged": "Ylläpitäjän roolia ei muutettu."
+    "administratorNotChanged": "Ylläpitäjän roolia ei muutettu.",
+    "rolePurposes": {
+      "admin": "Täysi pääsy järjestelmään",
+      "editor": "Vain sisällönhallinta",
+      "user": "Tavallinen käyttöoikeus",
+      "inspector": "Näkee kaiken, minkä ylläpitäjä näkee, eikä voi muuttaa mitään. Anna tarkastuksen ajaksi ja poista sen jälkeen."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Sivustoasetukset ({{what}}) määritetään kunkin sivuston sisällä – valitse sivusto sivustovalikosta.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, johdettu käyttöliittymän kielestä ”{{language}}”",
     "noneNoCountryIsSet": "ei mitään – maata ei ole asetettu, eikä käyttöliittymän kieli määritä maata",
     "theDefaultDeclaredBy": "lisäosan {{plugin}} määrittämä oletus – {{strategy}}",
+    "theDefaultDeclaredByPlatform": "alustan määrittämä oletus – {{strategy}}",
     "atlantisDefault": "Fromcode Framework (oletus)",
     "theBuiltInFromcodeAdmin": "Fromcoden sisäänrakennettu hallinnan ulkoasu.",
     "noCertificate": "Ei varmennetta",

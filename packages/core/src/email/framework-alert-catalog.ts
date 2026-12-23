@@ -1,6 +1,7 @@
 import { EmailTemplateRegistry } from '@core/email/email-template-registry';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
 import { FrameworkEmailLayout } from '@core/email/framework-email-layout';
+import { PlatformAlertLanguage } from '@core/email/platform-alert-language';
 import { PluginEmailTemplateFileService } from '@core/plugin/services/plugin-email-template-file-service';
 
 /**
@@ -59,7 +60,7 @@ export class FrameworkAlertCatalog {
         sample,
         method: '',
       }, async () => {
-        const message = PluginEmailTemplateFileService.renderEmail(key, sample);
+        const message = PluginEmailTemplateFileService.renderEmail(key, sample, await PlatformAlertLanguage.resolve());
         return { ...message, html: await FrameworkEmailLayout.wrap(manager, message).catch(() => message.html) };
       });
     }

@@ -39,9 +39,9 @@ describe('StructuredReadOnlyFieldService.keyLabel', () => {
     expect(StructuredReadOnlyFieldService.keyLabel('videoUrl')).toBe('Video URL');
   });
 
-  it('leaves an array index alone rather than title-casing it into a word', () => {
-    expect(StructuredReadOnlyFieldService.keyLabel('[0]')).toBe('[0]');
-    expect(StructuredReadOnlyFieldService.keyLabel('[12]')).toBe('[12]');
+  it('shows an array index as a position counted from one', () => {
+    expect(StructuredReadOnlyFieldService.keyLabel('[0]')).toBe('1.');
+    expect(StructuredReadOnlyFieldService.keyLabel('[12]')).toBe('13.');
   });
 
   it('answers empty for an empty key instead of throwing', () => {

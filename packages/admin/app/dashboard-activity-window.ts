@@ -1,3 +1,5 @@
+import { AdminI18n } from '@/lib/i18n/admin-i18n';
+
 /**
  * The activity log bucketed per day, and the judgement of what that is worth drawing.
  *
@@ -25,7 +27,7 @@ export class DashboardActivityWindow {
       day.setDate(day.getDate() - offset);
       const key = day.toISOString().slice(0, 10);
       index[key] = buckets.length;
-      buckets.push({ key, label: day.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), total: 0, errors: 0 });
+      buckets.push({ key, label: day.toLocaleDateString(AdminI18n.locale, { month: 'short', day: 'numeric' }), total: 0, errors: 0 });
     }
 
     for (const entry of activity || []) {

@@ -270,6 +270,8 @@
   --card-foreground: var(--fc-text);
   --popover: var(--fc-surface);
   --popover-foreground: var(--fc-text);
+  /* The brand as TEXT: a link has to read on its background, which the brand itself does not on dark. */
+  --fc-brand-text: var(--fc-brand);
   --primary: var(--fc-brand);
   --primary-foreground: var(--fc-brand-contrast);
   --secondary: var(--fc-surface-muted);
@@ -346,6 +348,8 @@ html.dark {
   --card-foreground: var(--fc-text);
   --popover: var(--fc-surface);
   --popover-foreground: var(--fc-text);
+  --fc-brand-text: color-mix(in srgb, var(--fc-brand) 55%, #fff);
+  --fc-accent: #5eada6;
   --primary: var(--fc-brand);
   --primary-foreground: var(--fc-brand-contrast);
   --secondary: var(--fc-surface-muted);
@@ -655,7 +659,7 @@ html.dark {
 /* A plugin row carries its state beside the toggle, so an unrunnable one explains itself in place. */
 .fc-site-form__plugin { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .fc-site-form__plugin-state { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; text-decoration: none; }
-.fc-site-form__plugin-state:hover { color: var(--primary); text-decoration: underline; }
+.fc-site-form__plugin-state:hover { color: var(--fc-brand-text); text-decoration: underline; }
 .fc-site-form__count { font-size: 11px; color: var(--muted-foreground); margin-inline-start: 8px; font-weight: 500; }
 .fc-site-form__meta { font-size: 11px; color: var(--muted-foreground); margin-top: 4px; }
 .fc-site-form__meta code { font-family: var(--font-mono, monospace); }
@@ -684,7 +688,7 @@ html.dark {
 .fc-sites__tab { flex-shrink: 0; white-space: nowrap; }
 .fc-sites__tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font-size: 12px; font-weight: var(--fc-weight-strong); color: var(--muted-foreground); cursor: pointer; }
 .fc-sites__tab:hover { color: var(--foreground); }
-.fc-sites__tab--active { color: var(--primary); border-bottom-color: var(--primary); }
+.fc-sites__tab--active { color: var(--fc-brand-text); border-bottom-color: var(--primary); }
 .fc-sites__exports { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .fc-sites__export { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .fc-sites__export-meta { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; }
@@ -719,7 +723,7 @@ html.dark {
 .fc-import-step__tick { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--fc-success-soft); color: var(--fc-success-strong); display: flex; align-items: center; justify-content: center; font-size: 11px; }
 .fc-import-step__title { font-weight: var(--fc-weight-strong); }
 .fc-import-step__value { color: var(--muted-foreground); min-width: 0; overflow-wrap: anywhere; }
-.fc-import-step__action { margin-inline-start: auto; font-size: 12px; font-weight: var(--fc-weight-strong); color: var(--primary); background: none; border: 0; padding: 0; cursor: pointer; }
+.fc-import-step__action { margin-inline-start: auto; font-size: 12px; font-weight: var(--fc-weight-strong); color: var(--fc-brand-text); background: none; border: 0; padding: 0; cursor: pointer; }
 .fc-import-step__action:hover { text-decoration: underline; }
 
 /* ── Full detail: four chips, one panel. Three stacked `<details>` at the foot of the card each gave
@@ -734,7 +738,7 @@ html.dark {
 .fc-import-detail__chip-count { font-variant-numeric: tabular-nums; background: var(--muted); border-radius: 5px; padding: 1px 6px; font-size: 11px; }
 .fc-import-detail__chip--warn { color: var(--fc-warning-strong); border-color: var(--fc-warning-soft-border); background: var(--fc-warning-soft); }
 .fc-import-detail__chip--warn .fc-import-detail__chip-count { background: var(--fc-warning-mark); }
-.fc-import-detail__chip--open { color: var(--primary); border-color: var(--primary); background: var(--muted); }
+.fc-import-detail__chip--open { color: var(--fc-brand-text); border-color: var(--primary); background: var(--muted); }
 .fc-import-detail__panel { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: hidden; }
 .fc-import-detail__rule { margin: 0; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
 .fc-import-detail__notes { margin: 0; padding: 0; list-style: none; }
@@ -742,7 +746,7 @@ html.dark {
 .fc-import-detail__notes li:last-child { border-bottom: 0; }
 .fc-import-detail__note-mark { flex: 0 0 17px; width: 17px; height: 17px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: var(--fc-weight-strong); margin-top: 1px; }
 .fc-import-detail__note-mark--warn { background: var(--fc-warning-mark); color: var(--fc-warning-strong); }
-.fc-import-detail__note-mark--info { background: var(--muted); color: var(--primary); }
+.fc-import-detail__note-mark--info { background: var(--muted); color: var(--fc-brand-text); }
 
 /* ── Every kind of record, grouped by the ANSWER: does not come across, comes across with something
    missing, comes across in full. The four mode groups this replaced were three-quarters about ids,
@@ -1115,6 +1119,32 @@ html.dark {
   border-start-end-radius: 0;
 }
 .fc-record-head__main { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
+/* How far the record has got: one dot and one word per stage, joined by a line, its date under it. A row of
+   its own under the title; on a phone the stages stand one under another, because five across are unreadable. */
+.fc-stages { flex: 1 0 100%; display: flex; margin: 4px 0 0; padding: 0; list-style: none; }
+.fc-stages[data-waiting="true"] { visibility: hidden; }
+.fc-stages__step { position: relative; flex: 1 1 0; min-width: 0; display: grid; row-gap: 2px; padding-inline-end: 8px; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
+/* The line to the next stage: solid once this one is behind, faint while it is still ahead. */
+.fc-stages__step:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 4px; inset-inline: 16px 6px; height: 2px; border-radius: 2px; background: var(--fc-border-strong); }
+.fc-stages__step[data-state="done"]:not(:last-child)::after { background: var(--fc-success); }
+.fc-stages__dot { width: 10px; height: 10px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--fc-border-strong); background: var(--fc-surface); }
+.fc-stages__step[data-state="done"] .fc-stages__dot { background: var(--fc-success); box-shadow: none; }
+.fc-stages__step[data-state="stopped"] .fc-stages__dot { background: var(--fc-danger); box-shadow: none; }
+.fc-stages__label { min-width: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fc-weight-strong); text-align: start; overflow-wrap: anywhere; }
+.fc-stages__step[data-state="done"] .fc-stages__label,
+.fc-stages__step[data-state="stopped"] .fc-stages__label { color: var(--fc-text); }
+button.fc-stages__label { position: relative; cursor: pointer; }
+button.fc-stages__label::before { content: ''; position: absolute; inset: -6px; }
+button.fc-stages__label:hover { color: var(--fc-interactive); }
+.fc-stages__dot { margin-bottom: 4px; }
+.fc-stages__date { min-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) {
+  .fc-stages { flex-direction: column; gap: 6px; }
+  .fc-stages__step { flex: none; grid-template-columns: 12px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 0; }
+  .fc-stages__step:not(:last-child)::after { inset-block: 16px -8px; inset-inline: 4px auto; width: 2px; height: auto; }
+  .fc-stages__dot { margin: 0; }
+}
+
 /* On a phone the actions stay beside the title, at its top, instead of taking a row of their own. */
 /* On a phone the number and date take the whole line; the states and ⋯ follow on a row of their own. */
 @media (max-width: 639px) { .fc-record-head { align-items: flex-start; gap: 10px; } .fc-record-head__main { flex-basis: 100%; } }
@@ -1310,6 +1340,14 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 .fc-dt-row--selected { background: color-mix(in srgb, var(--fc-brand) 6%, var(--fc-surface)); }
 .fc-dt-td { height: var(--fc-row-h); padding: 0 24px; vertical-align: middle; white-space: nowrap; color: var(--fc-text-muted); }
 .fc-dt-td--actions { padding-inline: 4px 16px; }
+/* A table narrower than a full page (a laptop beside the menu) sets its columns closer, so the last ones, an
+   amount or a state, are on the screen instead of past its edge. A long column name may take a second line. */
+@container (max-width: 72rem) {
+  .fc-dt-th, .fc-dt-td { padding-inline: 12px; }
+  /* The first column still starts where the card's title does. */
+  .fc-dt-th:first-child, .fc-dt-td:first-child { padding-inline-start: var(--fc-card-pad-x); }
+  .fc-dt-th { white-space: normal; }
+}
 .fc-dt-cell { font-size: var(--fc-value-text); font-weight: 400; color: var(--fc-text); }
 /* The title opens its record; it reads as the row's name, and underlines only to show it is a link. */
 .fc-dt-title-link { color: inherit; font-weight: 500; text-decoration: none; }
@@ -1366,17 +1404,24 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 .fc-nav { background: var(--fc-nav-bg); border-inline-end: 1px solid var(--fc-nav-border); }
 .fc-nav__scroll { display: flex; flex-direction: column; padding-block: 8px 12px; }
 .fc-nav-list { display: flex; flex-direction: column; gap: 2px; }
-.fc-nav-brand { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 12px 0 16px; flex: none; }
-.fc-nav-brand--mini { justify-content: center; padding: 0; }
-.fc-nav-brand__mark { width: 28px; height: 28px; flex: none; border-radius: 6px; }
-.fc-nav-brand__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: var(--fc-weight-strong); color: var(--fc-nav-text); }
-.fc-nav-brand__tools { display: flex; align-items: center; gap: 2px; flex: none; }
+/* The site you are on, narrowing the menu, and the bell. */
+.fc-site-switch { display: flex; align-items: center; gap: 4px; padding: 10px 12px 6px; flex: none; }
+.fc-site-switch--mini { justify-content: center; padding: 10px 0 6px; }
+.fc-site-switch__menu { flex: 1; min-width: 0; }
+.fc-site-switch--mini .fc-site-switch__menu { flex: none; }
+.fc-site-switch__site { flex: 1; min-width: 0; min-height: 48px; border-radius: var(--fc-nav-radius); }
+.fc-site-switch__site--mini { width: auto; min-height: 0; padding: 4px; }
+.fc-site-switch__site--still, .fc-site-switch__site--still:hover { background: none; }
+.fc-site-list { display: flex; flex-direction: column; width: 280px; max-width: calc(100vw - 48px); padding: 6px; }
+.fc-site-list__rows { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
+.fc-site-list__search { margin: 4px 4px 6px; }
+.fc-site-list__search .fc-nav-search__field { padding-inline-end: 10px; }
+.fc-site-list__title { margin: 8px 0 2px; padding-inline: 8px; font-size: var(--fc-text-xs); font-weight: 500; color: var(--fc-text-muted); }
 .fc-nav-brand__tool { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--fc-nav-radius); color: var(--fc-nav-muted); cursor: pointer; }
 .fc-nav-brand__tool::before { content: ''; position: absolute; inset: -4px; }
 .fc-nav-brand__tool:hover { background: var(--fc-nav-hover); color: var(--fc-nav-text); }
 .fc-nav-brand__dot { position: absolute; top: 5px; inset-inline-end: 5px; width: 7px; height: 7px; border-radius: 9999px; background: var(--fc-info, #4f46e5); }
 @media (min-width: 1024px) { .fc-nav-brand__tool--narrow { display: none; } }
-.fc-nav__pinned { position: relative; }
 .fc-nav-search { position: relative; flex: none; margin: 0 12px 4px; }
 .fc-nav-search__icon { position: absolute; top: 50%; inset-inline-start: 11px; transform: translateY(-50%); color: var(--fc-nav-muted); pointer-events: none; z-index: 1; }
 .fc-nav-search .fc-nav-search__field { padding-inline: 32px 40px; }
@@ -1384,10 +1429,11 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 /* Where the key stands in the field, and that it can be pressed. Its look is `Kbd`'s. */
 .fc-nav-search__key { position: absolute; top: 50%; inset-inline-end: 6px; transform: translateY(-50%); display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .fc-nav-empty { padding: 8px 10px; font-size: 12px; color: var(--fc-nav-muted); }
-.fc-nav__pinned { padding-block: 6px; border-top: 1px solid var(--fc-nav-border); }
-.fc-nav__pinned .fc-nav-foot { margin-top: 0; padding-top: 0; }
-/* Settings sits at the foot of the column, above the account, wherever the list above it ends. */
-.fc-nav-foot { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 2px; }
+/* Settings and Platform follow the sections, under a line that runs the width of the menu. */
+.fc-nav-list--apart { position: relative; margin-top: 8px; padding-top: 9px; }
+.fc-nav-list--apart::before { content: ''; position: absolute; top: 0; inset-inline: -12px; height: 1px; background: var(--fc-nav-border); }
+.fc-nav-list--first { margin-top: 0; padding-top: 0; }
+.fc-nav-list--first::before { content: none; }
 .fc-nav-section { display: flex; flex-direction: column; }
 .fc-nav-item {
   position: relative; display: flex; align-items: center; gap: 10px;
@@ -1411,6 +1457,12 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
    stray box beside the menu rather than as a hint. */
 .fc-nav-item:hover .fc-nav-item__kbd { opacity: 1; }
 @media (hover: none) { .fc-nav-item__kbd { display: none; } }
+.fc-nav-item__end { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.fc-nav-item__kbd + .fc-nav-item__end { margin-inline-start: 0; }
+.fc-nav-item__chevron { display: inline-flex; color: var(--fc-nav-muted); }
+.fc-nav-item__chevron--open { transform: rotate(90deg); }
+.fc-nav-item__dot { flex: none; width: 8px; height: 8px; border-radius: 9999px; background: var(--fc-info); }
+.fc-nav-item--mini .fc-nav-item__dot { position: absolute; top: 5px; inset-inline-end: 5px; }
 .fc-nav-sub { display: flex; flex-direction: column; gap: 1px; padding-block: 2px 6px; }
 .fc-nav-sub__item {
   display: flex; align-items: center; min-height: 28px; padding-inline: var(--fc-nav-sub-indent) 10px;
@@ -1436,9 +1488,6 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   .fc-nav-sub__item--current, .fc-nav-sub__group--preview > .fc-nav-sub__item--group { background: var(--fc-nav-active); color: var(--fc-nav-text); }
   .fc-nav-second { display: block; position: sticky; top: 0; z-index: 190; flex: none; height: 100vh; }
   .fc-nav-second:empty { width: 0; }
-  /* A paneled section (Settings) keeps its pages in the second column, not under its line. */
-  .fc-nav-sub--paneled { display: none; }
-  .fc-nav-item--preview { background: var(--fc-nav-hover); }
 }
 
 /* ── One menu ─────────────────────────────────────────────────────────────────────────────────────
@@ -1456,14 +1505,11 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
  * the switch takes effect without a reload and costs no re-render. */
 @media (min-width: 1024px) {
   :root:not([data-fc-nav-column='on']) .fc-nav-second { display: none; }
-  :root:not([data-fc-nav-column='on']) .fc-nav-sub__group-pages,
-  :root:not([data-fc-nav-column='on']) .fc-nav-sub--paneled { display: flex; }
+  :root:not([data-fc-nav-column='on']) .fc-nav-sub__group-pages { display: flex; }
   /* The chevron turns down, because the pages it opens are the ones directly beneath it. */
   :root:not([data-fc-nav-column='on']) .fc-nav-sub__group--open .fc-nav-sub__chevron { transform: rotate(90deg); }
   /* A group's line is the heading of the pages under it, not a destination that is itself open. */
   :root:not([data-fc-nav-column='on']) .fc-nav-sub__item--current { background: transparent; }
-  /* Hovering a section no longer floats a column over the page, so nothing previews. */
-  :root:not([data-fc-nav-column='on']) .fc-nav-item--preview { background: transparent; }
 }
 .fc-nav-panel {
   display: flex; flex-direction: column; gap: 4px; width: 220px; height: 100%; padding: 14px 10px;
@@ -1661,6 +1707,22 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   .fc-sheet__foot > * { flex: 0 0 auto; }
 }
 
+/* A whole RECORD in the drawer: opened from a link on the page under it. Wider than a section's drawer,
+   because it holds a page and not a list of fields, and it takes the phone's whole height. */
+.fc-sheet--record .fc-sheet__panel { height: calc(100dvh - var(--fc-sheet-phone-top)); }
+.fc-sheet--record .fc-sheet__head { align-items: center; }
+.fc-sheet--record .fc-sheet__body { display: block; }
+/* One darkened page, however many records are open: those under the top one keep no ground of their own. */
+.fc-sheet--record[data-under="true"] { pointer-events: none; }
+.fc-sheet--record[data-under="true"] > .fc-sheet__backdrop { background: transparent; }
+.fc-command-bar.fc-edit-footer--panel { z-index: 501; }
+@media (min-width: 640px) {
+  .fc-sheet--record .fc-sheet__panel { width: min(760px, 100%); height: 100%; }
+  .fc-command-bar.fc-edit-footer--panel { inset-inline: auto 24px; width: min(728px, calc(100% - 48px)); }
+}
+/* The record's own body needs room for that bar only when it is there. */
+body:has(.fc-edit-footer--panel) .fc-sheet--record .fc-sheet__body { padding-bottom: 96px; }
+
 /* The page never scrolls under an open dialog, at any width. */
 html:has(.fc-sheet) { overflow: hidden; }
 
@@ -1714,6 +1776,17 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-record-card__aside:empty { display: none; }
 .fc-record-card:has(.fc-record-part__absent) { display: none; }
 .fc-record-card__head:has(.fc-record-card__aside:empty) { justify-content: space-between; }
+/* Three or more buttons do not fit beside a title in a narrow column: they wrapped inside the fixed band
+   and touched both its edges. There the buttons take a line of their own under the title. */
+.fc-record-card__head:has(> .fc-record-card__aside > .fc-record-part__button:nth-of-type(3)) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
+@media (max-width: 640px) {
+  /* And two buttons with words beside a title on a phone: the head is as tall as one of them, and they lay over the title. */
+  .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
+  .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) > .fc-record-card__aside { flex-basis: 100%; justify-content: flex-start; }
+}
+/* The same for a choice of periods beside a long title: it goes under the title instead of over its end. */
+.fc-record-card__head:has(.fc-tabs--segmented) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
+.fc-record-card__head:has(.fc-tabs--segmented) > .fc-record-card__title { flex: 0 1 auto; min-width: max-content; }
 .fc-record-card__menu {
   position: relative;
   flex: none;
@@ -1786,7 +1859,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   color: var(--fc-text);
   cursor: pointer;
 }
-.fc-record-more__row:hover .fc-record-more__name { color: var(--fc-brand); }
+.fc-record-more__row:hover .fc-record-more__name { color: var(--fc-brand-text); }
 .fc-record-more__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .fc-record-more__go { margin-inline-start: auto; }
 .fc-record-more__count { color: var(--fc-text-muted); white-space: nowrap; }
@@ -1832,6 +1905,12 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 /* 16/24, a card's own band: the description stood 4px under the head's line. */
 .fc-admin-panel__body { display: flex; flex-direction: column; gap: 12px; padding: 16px var(--fc-card-pad-x); }
 .fc-admin-panel__body:empty { display: none; }
+/* A panel placed INSIDE a record's section is a part of that card, not a card in a card: the card's own
+   rule above it, and nothing of its own around it. */
+.fc-record-card .fc-admin-panel { margin: 0 calc(-1 * var(--fc-card-pad-x)); border: 0; border-top: var(--fc-record-rule); border-radius: 0; background: transparent; box-shadow: none; }
+.fc-record-card .fc-admin-panel .fc-record-card__head { border-bottom: 0; }
+.fc-record-card .fc-admin-panel__title { font-size: var(--fc-record-text); }
+.fc-record-card .fc-admin-panel__head--alone ~ *, .fc-record-card .fc-admin-panel__body { padding-top: 0; }
 .fc-admin-panel__description { font-size: var(--fc-record-text); line-height: var(--fc-leading); color: var(--fc-text-muted); }
 
 /* ── A recorded value: StructuredReadOnlyField ───────────────────────────────────────────────────────
@@ -1913,7 +1992,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-sro__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fc-sro > .fc-sro__chips { padding: 10px 0; }
 /* The chip is defined ONCE, beside `.fc-chip` — see there. */
-.fc-sro__link { color: var(--fc-brand); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.fc-sro__link { color: var(--fc-brand-text); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .fc-sro__media { display: inline-flex; align-items: center; gap: 8px; }
 .fc-sro__thumb { width: 48px; height: 48px; flex: none; border: 1px solid var(--fc-border); border-radius: 6px; object-fit: cover; }
 /* ONE badge in the console. It used to carry its own pill shape and its own text size, so a value
@@ -2068,7 +2147,8 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-list-shell > * + *:not(:empty) { border-top: 1px solid var(--fc-border); }
 /* The head draws no line of its own here: the band under it brings the hairline. With both, every
    list had a 2px line under its name. */
-.fc-list-shell > .fc-record-card__head { flex-wrap: wrap; border-bottom: 0; }
+/* The table under it asks for the whole height, and the head gave its second line up to it. */
+.fc-list-shell > .fc-record-card__head { flex: none; flex-wrap: wrap; border-bottom: 0; }
 /* The table inside the shell has no frame of its own: the shell IS the frame. Its own border and
    corners stay for the tables that still stand alone (a plugin's panel, a record's section). */
 .fc-list-shell .fc-list-frame { border: 0; border-radius: 0; background: transparent; }
@@ -2507,7 +2587,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   display: flex; flex: none; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: var(--fc-control-radius);
   background: color-mix(in srgb, var(--fc-brand) 12%, transparent);
-  color: var(--fc-brand);
+  color: var(--fc-brand-text);
 }
 .fc-section-card__title {
   margin: 0; font-size: var(--fc-record-text); line-height: var(--fc-leading);
@@ -2521,6 +2601,10 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-dashboard .fc-section-card__head { padding: var(--fc-dashboard-head-pad); gap: 12px; }
 .fc-dashboard .fc-section-card__icon { height: var(--fc-dashboard-head-icon); width: var(--fc-dashboard-head-icon); border-radius: 6px; }
 .fc-dashboard .fc-section-card__icon svg { height: 14px; width: 14px; }
+/* A widget is as narrow as a third of the board: its name gives way and wraps, its link keeps its width.
+   With a name that never shrank, "Open" was drawn on top of a long one. */
+.fc-dashboard .fc-widget-card .fc-record-card__title { flex: 0 1 auto; padding-block: 8px; }
+.fc-dashboard .fc-widget-card .fc-record-card__aside { flex: 1 0 auto; }
 .fc-dashboard .fc-widget-card > .p-4 { padding: var(--fc-dashboard-body-pad); }
 
 .fc-dashboard .fc-stats { grid-template-columns: repeat(auto-fill, minmax(var(--fc-dashboard-stat-min), 1fr)); gap: 12px 16px; }
@@ -2671,7 +2755,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-empty__hint { font-size: var(--fc-record-text); line-height: var(--fc-leading); color: var(--fc-text-muted); }
 .fc-empty__action { margin-top: 4px; }
 /* The way out of an empty state, when it is a link rather than a button. */
-.fc-empty__link { color: var(--fc-brand); text-decoration: underline; text-underline-offset: 2px; }
+.fc-empty__link { color: var(--fc-brand-text); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── An empty SECTION of a record ────────────────────────────────────────────────────────────────
  * Inside a record's card the page has already named the card and the head already carries its count,
@@ -3139,7 +3223,7 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
   display: inline-flex; color: var(--fc-text-muted); pointer-events: none;
   transition: color .15s ease;
 }
-.fc-search:focus-within .fc-search__icon { color: var(--primary); }
+.fc-search:focus-within .fc-search__icon { color: var(--fc-brand-text); }
 /* Measured off the reference's own search, 19.11: 28px tall, the icon 8px in, the text cleared to 28,
    8px on the right — not the 32/36/12 a form field would give it. A list's search is a toolbar
    control, the height of the buttons beside it, not a form field. */
@@ -3167,6 +3251,9 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
   .fc-list-toolbar__tools { flex: 1 1 auto; }
   .fc-list-toolbar__tools .fc-search { flex: 1 1 auto; width: auto; min-width: 0; }
   .fc-list-toolbar:has(.fc-list-toolbar__chips) { flex-wrap: wrap; }
+  /* Named choices beside the search leave it no room: each stands on its own line, the search under them. */
+  .fc-list-toolbar__tools:has(> .fc-field-stack ~ .fc-search) { flex-wrap: wrap; }
+  .fc-list-toolbar__tools > .fc-field-stack ~ .fc-search { flex: 1 1 100%; }
 }
 
 /* ONE quiet toolbar control — the Filters button, the column chooser, the order. They were three
@@ -3331,7 +3418,7 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
 /* Choices of one value (a period): one track holds them, so they read as a single control. */
 .fc-tabs--segmented { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 2px;
   border-radius: var(--fc-control-radius); background: var(--fc-surface-muted); }
-.fc-tabs--segmented > .fc-tab { padding: 2px 10px; border-radius: calc(var(--fc-control-radius) - 2px); }
+.fc-tabs--segmented > .fc-tab { flex: none; white-space: nowrap; padding: 2px 10px; border-radius: calc(var(--fc-control-radius) - 2px); }
 
 /* ---------- The drawer, by the dialogs' own measurements ----------
    A title reads 16/24 like every other card's name, the line under it 13/20.8 like every value, and
@@ -3456,7 +3543,8 @@ a.fc-parts__label:hover { text-decoration: underline; }
    it has to read as apart from whatever row happens to be under it. */
 /* Above the page and the menu (200), below what a command opens: a sheet (500) or a dialog (600) covers the bar
    instead of leaving it clickable over its own Save. */
-.fc-command-bar { position: fixed; inset-inline: 16px; bottom: 32px; z-index: 400; display: flex; justify-content: center; pointer-events: none; }
+.fc-command-bar { position: fixed; inset-inline: 16px; bottom: 32px; z-index: 400; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.fc-command-bar__notice { max-width: min(560px, 100%); padding: 10px 16px; border-radius: 12px; background: #18181b; color: #fda4af; font-size: 13px; line-height: 20px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 8px 16px 0 rgb(0 0 0 / .16); pointer-events: auto; }
 .fc-command-bar__bar { --fc-command-ink: rgb(255 255 255 / .88); --fc-command-ink-quiet: rgb(255 255 255 / .56); --fc-command-line: rgb(255 255 255 / .16); display: flex; align-items: center; max-width: 100%; overflow: hidden; padding: 0 4px; border-radius: 999px; background: #18181b; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 8px 16px 0 rgb(0 0 0 / .16), 0 16px 32px 0 rgb(0 0 0 / .16); pointer-events: auto; }
 .fc-command-bar__value { padding: 10px 12px; color: var(--fc-command-ink-quiet); font-size: 13px; line-height: 20px; font-weight: var(--fc-weight-strong); white-space: nowrap; }
 .fc-command-bar__separator { flex: none; width: 1px; height: 40px; background: var(--fc-command-line); }
@@ -3473,6 +3561,8 @@ a.fc-parts__label:hover { text-decoration: underline; }
 .fc-command-bar__bar > span:not([class^="fc-command-bar"]) { display: contents; }
 .fc-command-bar__bar > *, .fc-command-bar__bar button { flex: none; }
 @media (max-width: 639.98px) { .fc-command-bar { bottom: 16px; } }
+/* A mouse has no sideways gesture for a bar with no scrollbar: on a wider window what does not fit takes a second line. */
+@media (min-width: 640px) { .fc-command-bar__bar { flex-wrap: wrap; overflow: hidden; border-radius: 20px; } }
 
 /* ---------- Loader: one ring, one line ---------- */
 .fc-loader { display: inline-flex; align-items: center; gap: 8px; color: var(--fc-text-muted); font-size: 13px; line-height: 20px; }
@@ -3593,9 +3683,10 @@ a.fc-parts__label:hover { text-decoration: underline; }
 
 /* ---------- The record's save bar, on the command bar ---------- */
 .fc-edit-footer__status { display: inline-flex; align-items: center; gap: 8px; }
+/* A phone has room for the dot and the two commands: the words beside the dot pushed the first command under the second. */
+@media (max-width: 479px) { .fc-edit-footer__status > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .fc-edit-footer__dot { flex: none; width: 8px; height: 8px; border-radius: 999px; background: rgb(255 255 255 / .32); }
 .fc-edit-footer__dot[data-dirty="true"] { background: #f59e0b; }
-.fc-edit-footer__error { color: #fda4af; }
 .fc-edit-footer__summary { display: none; width: 220px; margin-inline: 4px 8px; }
 @media (min-width: 1024px) { .fc-edit-footer__summary { display: flex; } }
 .fc-command-bar__bar .fc-field { height: 28px; padding: 4px 8px; background: #27272a; color: rgb(255 255 255 / .88); box-shadow: 0 0 0 1px rgb(255 255 255 / .12); }
@@ -3650,8 +3741,8 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 /* Beside the menu, not over it: where the menu stands at the side, the bar is centred in what is left
    of the window. At eight actions it reached under the menu and covered the account row. */
 @media (min-width: 1024px) {
-  body:has(aside.fc-nav.w-60) .fc-command-bar { inset-inline-start: calc(15rem + 16px); }
-  body:has(aside.fc-nav.w-14) .fc-command-bar { inset-inline-start: calc(3.5rem + 16px); }
+  body:has(aside.fc-nav.w-60) .fc-command-bar:not(.fc-edit-footer--panel) { inset-inline-start: calc(15rem + 16px); }
+  body:has(aside.fc-nav.w-14) .fc-command-bar:not(.fc-edit-footer--panel) { inset-inline-start: calc(3.5rem + 16px); }
 }
 
 /* ---------- A whole page that has nothing to show: not found, did not load ---------- */
@@ -3684,12 +3775,6 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 
 /* A button's label is one line, whatever room it is given. */
 .fc-btn { white-space: nowrap; }
-/* The menu is one list: Settings follows the sections above it, under its line, instead of standing at
-   the foot of the window with a gap over it — opened, it looked like a second menu rising from below.
-   The account stays at the foot. */
-.fc-nav .fc-nav__scroll { flex: 0 1 auto; }
-.fc-nav .fc-nav__pinned { margin-top: 0; }
-.fc-nav > .fc-nav__pinned + div { margin-top: auto; }
 /* Above the field whatever the field is wrapped in: under an `Input`, whose wrapper is positioned, the
    glass was painted first and the field over it. */
 .fc-search__icon { z-index: 1; }
@@ -3772,12 +3857,6 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 @media (min-width: 1024px) { .fc-nav-brand__tool--wide { display: inline-flex; } }
 .fc-kit__nav.fc-nav.fc-kit__nav--menu { padding: 0; }
 .fc-kit__nav-rows { padding: 4px 12px 8px; }
-
-/* The way back out of the settings, at the head of their menu. */
-.fc-nav-back { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 6px 8px; border-radius: var(--fc-nav-radius, 6px); color: var(--fc-nav-text, var(--fc-text)); font-size: 13px; line-height: 20px; font-weight: var(--fc-weight-strong); text-decoration: none; }
-.fc-nav-back:hover { background: var(--fc-nav-hover, var(--fc-surface-muted)); }
-.fc-nav-back > svg { flex: none; color: var(--fc-nav-muted, var(--fc-text-muted)); }
-.fc-nav__pinned:empty { display: none; }
 
 /* The quick edit's fields, inside the sheet. */
 .fc-quick-edit { display: flex; flex-direction: column; gap: 16px; }
@@ -3943,6 +4022,9 @@ html.dark .fc-tone-brand { color: color-mix(in srgb, var(--fc-brand) 55%, #fff);
 .fc-tone-brand-line { border-color: color-mix(in srgb, var(--fc-brand) 35%, transparent); }
 .fc-tone-brand-solid { background-color: var(--fc-brand); }
 .fc-label { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fc-control-text); line-height: 20px; font-weight: var(--fc-weight-strong); color: var(--fc-text); }
+/* A label that HOLDS its control: the words stand over it, and in a row of two the controls share a line
+   whichever label wraps. Laid out as a line, the words and the control squeezed each other. */
+.fc-label:has(.fc-field, .fc-stepper, input:not([type="checkbox"]):not([type="radio"]), textarea, [role="combobox"]) { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 6px; }
 .fc-label__optional { font-weight: 400; color: var(--fc-text-muted); }
 .fc-hint { display: inline-flex; align-items: flex-start; gap: 6px; font-size: var(--fc-control-text); line-height: 20px; color: var(--fc-text-muted); }
 .fc-hint svg { flex: none; margin-top: 3px; }
@@ -4026,9 +4108,9 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-permalink__text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; font-size: var(--fc-control-text); line-height: 18px; overflow-wrap: anywhere; }
 .fc-permalink__prefix { color: var(--fc-text-muted); }
 .fc-permalink__path { color: var(--fc-text); font-weight: 500; }
-.fc-permalink__path--custom { color: var(--primary); }
+.fc-permalink__path--custom { color: var(--fc-brand-text); }
 .fc-permalink__edit { display: inline-flex; flex: none; color: var(--fc-text-muted); }
-.fc-permalink:hover:not(:disabled) .fc-permalink__edit { color: var(--primary); }
+.fc-permalink:hover:not(:disabled) .fc-permalink__edit { color: var(--fc-brand-text); }
 .fc-permalink-edit { display: flex; flex-direction: column; gap: 12px; }
 .fc-permalink-edit__address { margin: -6px 0 0; font-size: var(--fc-control-text); line-height: 18px; color: var(--fc-text-muted); overflow-wrap: anywhere; }
 .fc-permalink-edit__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -4086,6 +4168,11 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 /* A band of a list card that holds something other than the table: a note, a progress bar. */
 .fc-list-band { padding: 16px var(--fc-card-pad-x); }
 
+/* A linked record's name inside a cell: it opens that record, the rest of the row opens its own. */
+.fc-cell-link { position: relative; padding: 0; border: 0; background: none; font: inherit; color: var(--fc-interactive); text-align: start; cursor: pointer; }
+.fc-cell-link::before { content: ''; position: absolute; inset: -8px; }
+.fc-cell-link:hover { text-decoration: underline; }
+
 /* A code-like name inside a cell keeps to its own width, under the words it belongs to. */
 .fc-dt-code { align-self: flex-start; margin-top: 2px; }
 
@@ -4116,7 +4203,11 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 }
 /* A card's body keeps the head's inset on a phone, so its content starts under the card's name. */
 @media (max-width: 640px) {
+  /* What runs to the card's edges bleeds by the padding the card has here. */
+  .fc-record-card { --fc-card-pad-x: 16px; }
   .fc-record-card__head, .fc-record-card__body:not(:empty) { padding-inline: 16px; }
+  /* A panel's button goes under its name when the two do not fit on one line. */
+  .fc-record-card .fc-admin-panel .fc-record-card__head { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
   /* A table running to the card's edges bleeds by the padding the card has HERE, not the wide one. */
   .fc-record-card__body .fc-sro-table { --fc-sro-inset: 16px; margin-inline: -16px; }
 }
@@ -4187,18 +4278,20 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 
 /* ── A thing shown by its picture ─────────────────────────────────────────────────────────────── */
 .fc-tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--fc-record-gap); }
-.fc-tile { display: flex; flex-direction: column; overflow: hidden; }
+.fc-tile { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; }
 .fc-tile--on { box-shadow: 0 0 0 2px var(--fc-text); }
 .fc-tile__picture {
   position: relative; display: flex; align-items: center; justify-content: center;
   aspect-ratio: 1; overflow: hidden; background: var(--fc-surface-muted);
 }
 .fc-tile__picture img, .fc-tile__picture video { width: 100%; height: 100%; object-fit: cover; }
-.fc-tile__open { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
+/* Over the whole tile, name and facts included; the tick and the menu stand above it. */
+.fc-tile__open { position: absolute; inset: 0; z-index: 1; border-radius: inherit; cursor: pointer; }
+.fc-tile__menu { position: relative; z-index: 2; flex: none; }
 .fc-tile__open:focus-visible { outline: 2px solid var(--fc-text); outline-offset: -2px; }
 .fc-tile__icon { display: flex; color: var(--fc-text-faint); }
 /* The tick shows itself to a pointer and stays once chosen; where nothing hovers it is always there. */
-.fc-tile__tick { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 1; opacity: 0; transition: opacity var(--fc-dur-ui) var(--fc-ease); }
+.fc-tile__tick { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; opacity: 0; transition: opacity var(--fc-dur-ui) var(--fc-ease); }
 .fc-tile:hover .fc-tile__tick, .fc-tile__tick:focus-visible, .fc-tile--on .fc-tile__tick { opacity: 1; }
 @media (hover: none) { .fc-tile__tick { opacity: 1; } }
 .fc-tile__marks { position: absolute; bottom: 8px; inset-inline-start: 8px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; pointer-events: none; }
@@ -4287,7 +4380,8 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: var(--fc-record-rule); }
 
 /* The bar at the top of a phone: the way to the menu, on the page's own ground. */
-.fc-phone-bar { display: flex; align-items: center; height: 56px; padding-inline: 12px; border-bottom: 1px solid var(--fc-border); }
+.fc-phone-bar { display: flex; align-items: center; gap: 4px; height: 56px; padding-inline: 12px; border-bottom: 1px solid var(--fc-border); }
+.fc-phone-bar__site { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: var(--fc-weight-strong); color: var(--fc-text); }
 
 /* ── A switch with its words ──────────────────────────────────────────────────────────────────────
  * The words take the room at the start; the switch stands at the END of the line, where every row of

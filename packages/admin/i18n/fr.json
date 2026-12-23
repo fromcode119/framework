@@ -190,6 +190,11 @@
       "relatedEmpty": "Aucun autre plugin ne possède encore d’enregistrement lié à celui-ci.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Personne",
+      "panel": {
+        "openFull": "Ouvrir en pleine page",
+        "leaveUnsaved": "Ce que vous avez saisi sans l’enregistrer sera perdu."
+      },
+      "progress": "Progression",
       "backLinks": {
         "title": "Rattaché à ceci",
         "empty": "Rien pour le moment.",
@@ -220,6 +225,8 @@
       "failed": "L’opération a échoué",
       "validationError": "Erreur de validation",
       "fieldRequired": "{{label}} est obligatoire.",
+      "fieldNotUnique": "{{label}} est déjà utilisé par un autre enregistrement.",
+      "recordNotSaved": "L’enregistrement n’a pas été sauvegardé. Vos modifications sont toujours à l’écran.",
       "hardRestoreConfirm": "Voulez-vous vraiment restaurer DÉFINITIVEMENT l’enregistrement en ligne à la version {{version}} ? La base de données sera mise à jour immédiatement.",
       "hardRestored": "Enregistrement restauré définitivement à la version {{version}}",
       "restoreFailed": "Impossible de restaurer l’enregistrement",
@@ -597,7 +604,7 @@
       "explicitMode": "Utilise explicitement cette mise en page du thème actif."
     },
     "scopeGate": {
-      "text": "{{what}} relève de la plateforme et ne fait pas partie de ce site. Passez au périmètre Plateforme pour l’ouvrir.",
+      "text": "{{what}} relève de la plateforme et ne fait pas partie de ce site.",
       "open": "Ouvrir le périmètre Plateforme"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "La console par défaut avec tous les paramètres",
       "site": "Site",
       "platform": "Plateforme",
-      "choose": "Choisir un site",
-      "platformHint": "Aucun site — plugins, thèmes, sources, sites, paramètres de la plateforme",
       "viaRole": "via un rôle de plateforme",
       "switch": "Changer de site",
-      "lockedShort": "Cette console concerne un seul site."
+      "lockedShort": "Cette console concerne un seul site.",
+      "recent": "Ouverts récemment",
+      "all": "Tous · {{count}}",
+      "search": "Rechercher un site",
+      "noMatches": "Aucun site correspondant",
+      "everySite": "S’applique à tous les sites"
     },
     "account": {
-      "singleSite": "Le site servi par ce déploiement",
       "sites": "Sites",
       "addSite": "Ajouter un site",
       "notHere": "Cette console n’a pas de page de compte.",
       "profile": "Voir le profil",
       "certificates": "Certificats",
-      "systemSettings": "Paramètres système",
       "signOut": "Se déconnecter",
       "account": "Compte",
       "yours": "Votre compte",
@@ -722,7 +730,8 @@
       "expand": "Déplier la barre latérale",
       "search": "Rechercher",
       "searchShortcut": "⌘K",
-      "noMatches": "Rien dans le menu ne correspond à « {{query}} »"
+      "noMatches": "Rien dans le menu ne correspond à « {{query}} »",
+      "updateWaits": "Une mise à jour est en attente"
     },
     "workspace": {
       "unavailable": "Espace de travail indisponible",
@@ -734,10 +743,8 @@
       "askAdmin": "Un de ses administrateurs peut vous ajouter."
     },
     "chooser": {
-      "unavailable": "Non disponible",
       "noAccess": "Aucun accès à un site",
       "emptyText": "Votre compte n’est encore membre d’aucun site : il n’y a donc rien à administrer ici. Un administrateur de la plateforme peut vous ajouter à un site.",
-      "text": "Vos droits sont définis site par site : choisissez celui sur lequel vous souhaitez travailler. Vous pouvez en changer à tout moment depuis l’en-tête.",
       "signedInAs": "Vous êtes connecté en tant que <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Aucune extension d’espace de travail IA n’est enregistrée. Ajoutez une extension d’administration qui monte <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "par {{company}}",
-      "markAlt": "Logo {{name}}"
+      "by": "par {{company}}"
     },
     "openMenu": "Ouvrir le menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonymiser",
       "strategyRetain": "Conserver",
       "declaredBy": "Valeur par défaut déclarée par {{plugin}}",
+      "declaredByPlatform": "Valeur par défaut déclarée par la plateforme",
       "inheritsValue": "hérite : {{value}}",
       "legalBasis": "Base légale",
-      "theSiteColumnIsSet": "La colonne « Ce site » se règle à l’intérieur d’un site. Choisissez un site dans le sélecteur pour la modifier."
+      "theSiteColumnIsSet": "La colonne « Ce site » se règle à l’intérieur d’un site. Choisissez un site dans le sélecteur pour la modifier.",
+      "datasets": {
+        "account": "Compte de la plateforme",
+        "person": "Fiche de la personne, adresses, relations et champs de personne",
+        "sessions": "Sessions de connexion",
+        "signInRecords": "Données de connexion : jetons, compteurs de tentatives, seconds facteurs",
+        "roles": "Appartenance au site et rôles",
+        "recordVersions": "Historique des modifications des enregistrements de la personne",
+        "auditLog": "Journal d'audit",
+        "systemLog": "Journal système",
+        "emailLog": "E-mails envoyés à la personne"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "nom d'utilisateur",
+        "firstName": "prénom",
+        "lastName": "nom",
+        "phone": "téléphone",
+        "address": "adresse",
+        "personFields": "champs de personne",
+        "ipAddress": "adresse IP",
+        "userAgent": "navigateur et appareil",
+        "passwordHistory": "historique des mots de passe",
+        "secondFactor": "second facteur",
+        "roles": "rôles",
+        "versionData": "données de version",
+        "metadataUserId": "identifiant utilisateur",
+        "metadataEmail": "e-mail",
+        "metadataIp": "adresse IP",
+        "contextUserId": "identifiant utilisateur",
+        "contextEmail": "e-mail",
+        "contextIp": "adresse IP",
+        "message": "message",
+        "toAddress": "adresse du destinataire",
+        "subject": "objet",
+        "html": "contenu HTML",
+        "text": "texte"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Suspendus"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Administrateur",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Utilisateur",
+      "editor": "Éditeur",
+      "inspector": "Inspecteur (lecture seule)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Valable (jours)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Impossible de confirmer l’e-mail",
     "platformAdministrator": "Administrateur de la plateforme",
     "platformAdministratorExplained": "Administre tous les sites et la plateforme. Ne peut ni modifier ni supprimer le compte du propriétaire.",
-    "administratorNotChanged": "Le rôle d’administrateur n’a pas été modifié."
+    "administratorNotChanged": "Le rôle d’administrateur n’a pas été modifié.",
+    "rolePurposes": {
+      "admin": "Accès complet au système",
+      "editor": "Gestion du contenu uniquement",
+      "user": "Accès standard",
+      "inspector": "Voit tout ce que voit un administrateur et ne peut rien modifier. À attribuer pour une inspection, puis à retirer."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Les paramètres du site ({{what}}) se définissent dans chaque site — choisissez-en un dans le menu des sites.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, déduit de la langue du frontend « {{language}} »",
     "noneNoCountryIsSet": "aucun — aucun pays n’est défini et la langue du frontend n’en indique aucun",
     "theDefaultDeclaredBy": "la valeur par défaut déclarée par {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "la valeur par défaut déclarée par la plateforme — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (par défaut)",
     "theBuiltInFromcodeAdmin": "L’apparence d’administration Fromcode intégrée.",
     "noCertificate": "Aucun certificat",

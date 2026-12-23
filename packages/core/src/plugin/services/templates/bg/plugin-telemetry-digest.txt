@@ -1,0 +1,25 @@
+Отчет за системата за {{fromIso}} -> {{toIso}}
+
+{{#if scanError}}Журналът не можа да бъде прочетен тази седмица и числата по-долу не казват нищо.
+{{scanError}}
+
+{{/if}}Общо записи: {{totalEntries}}
+По нива:
+- Грешки: {{levels.error}}
+- Предупреждения: {{levels.warn}}
+- Информация: {{levels.info}}
+- Технически: {{levels.debug}}
+
+Най-активни плъгини:
+{{#each topPlugins}}
+- {{slug}}: {{count}}
+{{else}}
+- (няма активност)
+{{/each}}
+
+Последни критични записи:
+{{#each criticalEntries}}
+- [{{timestamp}}] {{pluginSlug}} {{level}}: {{message}}
+{{else}}
+- (няма)
+{{/each}}

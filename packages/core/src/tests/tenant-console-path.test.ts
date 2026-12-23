@@ -15,7 +15,7 @@ describe('TenantIdentity.consolePathFor', () => {
   });
 
   it('refuses paths the host already serves or that are not plain segments', () => {
-    for (const bad of ['/api', '/api/x', '/uploads', '/plugins', '/themes', '/_next', '/_fc-console', '/a b', '/a//b', '/a?b', '/ü']) {
+    for (const bad of ['/api', '/api/x', '/uploads', '/plugins', '/themes', '/_next', '/_fc-console', '/a b', '/a//b', '/a?b', '/ü', '/platform', '/desk/platform']) {
       expect(() => TenantIdentity.consolePathFor(bad), bad).toThrow();
     }
   });

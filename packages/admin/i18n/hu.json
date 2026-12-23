@@ -190,6 +190,11 @@
       "relatedEmpty": "Még egyetlen más bővítmény sem tárol ehhez kapcsolódó rekordot.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Személy",
+      "panel": {
+        "openFull": "Megnyitás teljes oldalon",
+        "leaveUnsaved": "A beírt, de nem mentett adatok elvesznek."
+      },
+      "progress": "Előrehaladás",
       "backLinks": {
         "title": "Ehhez tartozik",
         "empty": "Itt még nincs semmi.",
@@ -220,6 +225,8 @@
       "failed": "A művelet sikertelen",
       "validationError": "Érvényesítési hiba",
       "fieldRequired": "A(z) {{label}} megadása kötelező.",
+      "fieldNotUnique": "A(z) {{label}} értékét már egy másik rekord használja.",
+      "recordNotSaved": "A rekord nem lett mentve. A módosításai még a képernyőn vannak.",
       "hardRestoreConfirm": "Biztosan VÉGLEGESEN visszaállítja az élő rekordot a(z) {{version}}. verzióra? Az adatbázis azonnal frissül.",
       "hardRestored": "A rekord véglegesen visszaállítva a(z) {{version}}. verzióra",
       "restoreFailed": "Nem sikerült visszaállítani a rekordot",
@@ -597,7 +604,7 @@
       "explicitMode": "Kifejezetten ezt az elrendezést használja az aktív témából."
     },
     "scopeGate": {
-      "text": "A(z) {{what}} a platformhoz tartozik, nem része ennek a webhelynek. A megnyitáshoz váltson Platform hatókörre.",
+      "text": "A(z) {{what}} a platformhoz tartozik, nem része ennek a webhelynek.",
       "open": "Platform hatókör megnyitása"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Az alapértelmezett konzol az összes beállítással",
       "site": "Webhely",
       "platform": "Platform",
-      "choose": "Válasszon webhelyet",
-      "platformHint": "Nincs webhely — bővítmények, témák, források, webhelyek, platformbeállítások",
       "viaRole": "platformszerepkörön keresztül",
       "switch": "Webhelyváltás",
-      "lockedShort": "Ez a konzol egy webhelyhez tartozik."
+      "lockedShort": "Ez a konzol egy webhelyhez tartozik.",
+      "recent": "Legutóbb megnyitva",
+      "all": "Összes · {{count}}",
+      "search": "Webhely keresése",
+      "noMatches": "Nincs ilyen webhely",
+      "everySite": "Minden webhelyre érvényes"
     },
     "account": {
-      "singleSite": "A telepítés által kiszolgált webhely",
       "sites": "Webhelyek",
       "addSite": "Webhely hozzáadása",
       "notHere": "Ennek a konzolnak nincs fiókoldala.",
       "profile": "Profil megtekintése",
       "certificates": "Tanúsítványok",
-      "systemSettings": "Rendszerbeállítások",
       "signOut": "Kijelentkezés",
       "account": "Fiók",
       "yours": "Saját fiók",
@@ -722,7 +730,8 @@
       "expand": "Oldalsáv kibontása",
       "search": "Keresés",
       "searchShortcut": "⌘K",
-      "noMatches": "A menüben semmi sem felel meg ennek: „{{query}}”"
+      "noMatches": "A menüben semmi sem felel meg ennek: „{{query}}”",
+      "updateWaits": "Frissítés vár"
     },
     "workspace": {
       "unavailable": "A munkaterület nem érhető el",
@@ -734,10 +743,8 @@
       "askAdmin": "A munkaterület egyik adminisztrátora felveheti Önt."
     },
     "chooser": {
-      "unavailable": "Nem érhető el",
       "noAccess": "Nincs webhely-hozzáférés",
       "emptyText": "A fiókja még egyetlen webhelynek sem tagja, így itt nincs mit adminisztrálnia. Egy platformadminisztrátor felveheti valamelyikre.",
-      "text": "A jogosultságai webhelyenként eltérnek, ezért válassza ki, melyiken szeretne dolgozni. A fejlécben bármikor válthat.",
       "signedInAs": "Bejelentkezve mint <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Nincs regisztrált AI-munkaterület-bővítmény. Adjon hozzá egy adminisztrációs bővítményt, amely a(z) <code>admin.minimal.root</code> helyre csatlakozik."
     },
     "brand": {
-      "by": "készítette: {{company}}",
-      "markAlt": "{{name}} embléma"
+      "by": "készítette: {{company}}"
     },
     "openMenu": "Menü megnyitása",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Anonimizálás",
       "strategyRetain": "Megőrzés",
       "declaredBy": "A(z) {{plugin}} által megadott alapértelmezés",
+      "declaredByPlatform": "A platform által megadott alapértelmezés",
       "inheritsValue": "örökli: {{value}}",
       "legalBasis": "Jogalap",
-      "theSiteColumnIsSet": "Az „Ez a webhely” oszlop egy webhelyen belül állítható. A módosításhoz válasszon webhelyet a váltóban."
+      "theSiteColumnIsSet": "Az „Ez a webhely” oszlop egy webhelyen belül állítható. A módosításhoz válasszon webhelyet a váltóban.",
+      "datasets": {
+        "account": "Platformfiók",
+        "person": "Személyi rekord, címek, kapcsolatok és személymezők",
+        "sessions": "Bejelentkezési munkamenetek",
+        "signInRecords": "Bejelentkezési adatok: tokenek, próbálkozásszámlálók, második tényezők",
+        "roles": "Webhelytagság és szerepkörök",
+        "recordVersions": "A személy saját rekordjainak szerkesztési előzményei",
+        "auditLog": "Auditnapló",
+        "systemLog": "Rendszernapló",
+        "emailLog": "A személynek küldött e-mailek"
+      },
+      "fields": {
+        "email": "e-mail",
+        "username": "felhasználónév",
+        "firstName": "keresztnév",
+        "lastName": "vezetéknév",
+        "phone": "telefon",
+        "address": "cím",
+        "personFields": "személymezők",
+        "ipAddress": "IP-cím",
+        "userAgent": "böngésző és eszköz",
+        "passwordHistory": "jelszóelőzmények",
+        "secondFactor": "második tényező",
+        "roles": "szerepkörök",
+        "versionData": "verzióadatok",
+        "metadataUserId": "felhasználóazonosító",
+        "metadataEmail": "e-mail",
+        "metadataIp": "IP-cím",
+        "contextUserId": "felhasználóazonosító",
+        "contextEmail": "e-mail",
+        "contextIp": "IP-cím",
+        "message": "üzenet",
+        "toAddress": "címzett címe",
+        "subject": "tárgy",
+        "html": "HTML-tartalom",
+        "text": "szöveg"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Felfüggesztett"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Rendszergazda",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Felhasználó",
+      "editor": "Szerkesztő",
+      "inspector": "Ellenőr (csak olvasás)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Érvényes (nap)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "Az e-mail megerősítése nem sikerült",
     "platformAdministrator": "Platform-rendszergazda",
     "platformAdministratorExplained": "Az összes webhelyet és a platformot kezeli. A tulajdonos fiókját nem módosíthatja és nem törölheti.",
-    "administratorNotChanged": "A rendszergazdai szerep nem változott."
+    "administratorNotChanged": "A rendszergazdai szerep nem változott.",
+    "rolePurposes": {
+      "admin": "Teljes hozzáférés a rendszerhez",
+      "editor": "Csak tartalomkezelés",
+      "user": "Normál hozzáférés",
+      "inspector": "Mindent lát, amit a rendszergazda, de semmit sem módosíthat. Ellenőrzés idejére adja meg, utána vonja vissza."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "A webhelybeállítások ({{what}}) az egyes webhelyeken belül adhatók meg — válasszon egyet a webhely menüből.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, a(z) „{{language}}” frontendnyelvből származtatva",
     "noneNoCountryIsSet": "nincs — nincs megadva ország, és a frontendnyelv sem határoz meg egyet",
     "theDefaultDeclaredBy": "a(z) {{plugin}} által megadott alapértelmezés — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "a platform által megadott alapértelmezés — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (alapértelmezett)",
     "theBuiltInFromcodeAdmin": "A beépített Fromcode adminfelület-megjelenés.",
     "noCertificate": "Nincs tanúsítvány",

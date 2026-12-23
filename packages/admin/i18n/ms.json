@@ -190,6 +190,11 @@
       "relatedEmpty": "Belum ada pemalam lain yang memegang rekod yang dipautkan kepada rekod ini.",
       "relatedFailed": "Could not read what else is linked to this record.",
       "linkedPerson": "Individu",
+      "panel": {
+        "openFull": "Buka halaman penuh",
+        "leaveUnsaved": "Apa yang anda taip dan belum disimpan di sini akan hilang."
+      },
+      "progress": "Kemajuan",
       "backLinks": {
         "title": "Milik rekod ini",
         "empty": "Belum ada apa-apa di sini.",
@@ -220,6 +225,8 @@
       "failed": "Operasi gagal",
       "validationError": "Ralat pengesahan",
       "fieldRequired": "{{label}} diperlukan.",
+      "fieldNotUnique": "{{label}} sudah digunakan oleh rekod lain.",
+      "recordNotSaved": "Rekod tidak disimpan. Perubahan anda masih ada di skrin.",
       "hardRestoreConfirm": "Adakah anda pasti mahu memulihkan rekod langsung SECARA KEKAL kepada versi {{version}}? Ini akan mengemas kini pangkalan data dengan serta-merta.",
       "hardRestored": "Rekod dipulihkan secara kekal kepada versi {{version}}",
       "restoreFailed": "Gagal memulihkan rekod",
@@ -597,7 +604,7 @@
       "explicitMode": "Menggunakan susun atur ini daripada tema aktif secara khusus."
     },
     "scopeGate": {
-      "text": "{{what}} milik platform dan bukan sebahagian daripada laman ini. Tukar ke skop Platform untuk membukanya.",
+      "text": "{{what}} milik platform dan bukan sebahagian daripada laman ini.",
       "open": "Buka Skop Platform"
     },
     "view": {
@@ -681,20 +688,21 @@
       "configureHint": "Konsol lalai dengan semua tetapan",
       "site": "Laman",
       "platform": "Platform",
-      "choose": "Pilih laman",
-      "platformHint": "Tiada laman — pemalam, tema, sumber, laman, tetapan platform",
       "viaRole": "melalui peranan platform",
       "switch": "Tukar laman",
-      "lockedShort": "Konsol ini untuk satu laman."
+      "lockedShort": "Konsol ini untuk satu laman.",
+      "recent": "Dibuka baru-baru ini",
+      "all": "Semua · {{count}}",
+      "search": "Cari laman",
+      "noMatches": "Tiada laman sedemikian",
+      "everySite": "Terpakai untuk semua laman"
     },
     "account": {
-      "singleSite": "Laman yang dilayani oleh penggunaan ini",
       "sites": "Laman",
       "addSite": "Tambah laman",
       "notHere": "Konsol ini tiada halaman akaun.",
       "profile": "Lihat profil",
       "certificates": "Sijil",
-      "systemSettings": "Tetapan sistem",
       "signOut": "Log keluar",
       "account": "Akaun",
       "yours": "Akaun anda",
@@ -722,7 +730,8 @@
       "expand": "Kembangkan bar sisi",
       "search": "Cari",
       "searchShortcut": "⌘K",
-      "noMatches": "Tiada apa-apa dalam menu sepadan dengan “{{query}}”"
+      "noMatches": "Tiada apa-apa dalam menu sepadan dengan “{{query}}”",
+      "updateWaits": "Ada kemas kini menunggu"
     },
     "workspace": {
       "unavailable": "Ruang kerja tidak tersedia",
@@ -734,10 +743,8 @@
       "askAdmin": "Pentadbirnya boleh menambah anda."
     },
     "chooser": {
-      "unavailable": "Tidak tersedia",
       "noAccess": "Tiada akses laman",
       "emptyText": "Akaun anda belum menjadi ahli mana-mana laman, jadi tiada apa-apa di sini untuk ditadbir. Pentadbir platform boleh menambah anda ke salah satu laman.",
-      "text": "Perkara yang boleh anda lakukan ditentukan mengikut laman, jadi pilih laman yang ingin anda usahakan. Anda boleh bertukar pada bila-bila masa daripada pengepala.",
       "signedInAs": "Anda log masuk sebagai <strong>{{email}}</strong>."
     },
     "auth": {
@@ -766,8 +773,7 @@
       "noExtension": "Tiada sambungan ruang kerja AI didaftarkan. Tambah sambungan pentadbir yang memasang <code>admin.minimal.root</code>."
     },
     "brand": {
-      "by": "oleh {{company}}",
-      "markAlt": "Tanda {{name}}"
+      "by": "oleh {{company}}"
     },
     "openMenu": "Buka menu",
     "notifications": {
@@ -1145,6 +1151,11 @@
   },
   "plugins": {
     "events": {
+      "subtitle": "Events a plugin could not handle, and another try for each.",
+      "failed": "Not handled",
+      "noneHint": "A plugin that fails to handle an event is listed here with a button to try again.",
+      "unavailable": "The events could not be loaded",
+      "unavailableHint": "Reload the page to try again.",
       "title": "Events",
       "loading": "Loading…",
       "none": "No failed event deliveries.",
@@ -3509,9 +3520,47 @@
       "strategyAnonymise": "Tanpa nama",
       "strategyRetain": "Simpan",
       "declaredBy": "Lalai yang diisytiharkan oleh {{plugin}}",
+      "declaredByPlatform": "Lalai yang diisytiharkan oleh platform",
       "inheritsValue": "mewarisi: {{value}}",
       "legalBasis": "Asas undang-undang",
-      "theSiteColumnIsSet": "Lajur \"Tapak ini\" ditetapkan di dalam tapak. Pilih tapak dalam penukar untuk mengubahnya."
+      "theSiteColumnIsSet": "Lajur \"Tapak ini\" ditetapkan di dalam tapak. Pilih tapak dalam penukar untuk mengubahnya.",
+      "datasets": {
+        "account": "Akaun platform",
+        "person": "Rekod orang, alamat, hubungan dan medan orang",
+        "sessions": "Sesi log masuk",
+        "signInRecords": "Rekod log masuk: token, pengira percubaan, faktor kedua",
+        "roles": "Keahlian laman dan peranan",
+        "recordVersions": "Sejarah suntingan rekod milik orang itu",
+        "auditLog": "Jejak audit",
+        "systemLog": "Log sistem",
+        "emailLog": "E-mel yang dihantar kepada orang itu"
+      },
+      "fields": {
+        "email": "e-mel",
+        "username": "nama pengguna",
+        "firstName": "nama pertama",
+        "lastName": "nama keluarga",
+        "phone": "telefon",
+        "address": "alamat",
+        "personFields": "medan orang",
+        "ipAddress": "alamat IP",
+        "userAgent": "pelayar dan peranti",
+        "passwordHistory": "sejarah kata laluan",
+        "secondFactor": "faktor kedua",
+        "roles": "peranan",
+        "versionData": "data versi",
+        "metadataUserId": "ID pengguna",
+        "metadataEmail": "e-mel",
+        "metadataIp": "alamat IP",
+        "contextUserId": "ID pengguna",
+        "contextEmail": "e-mel",
+        "contextIp": "alamat IP",
+        "message": "mesej",
+        "toAddress": "alamat penerima",
+        "subject": "subjek",
+        "html": "kandungan HTML",
+        "text": "teks"
+      }
     }
   },
   "users": {
@@ -3916,10 +3965,12 @@
       "suspended": "Digantung"
     },
     "roleNames": {
-      "admin": "Administrator",
+      "admin": "Pentadbir",
       "customer": "Customer",
       "partner": "Partner",
-      "user": "User"
+      "user": "Pengguna",
+      "editor": "Editor",
+      "inspector": "Pemeriksa (baca sahaja)"
     },
     "hasAccount": "Can sign in",
     "validForDays": "Sah selama (hari)",
@@ -3938,7 +3989,13 @@
     "emailConfirmFailed": "E-mel tidak dapat disahkan",
     "platformAdministrator": "Pentadbir platform",
     "platformAdministratorExplained": "Mentadbir semua laman dan platform. Tidak boleh mengubah atau memadam akaun pemilik.",
-    "administratorNotChanged": "Peranan pentadbir tidak diubah."
+    "administratorNotChanged": "Peranan pentadbir tidak diubah.",
+    "rolePurposes": {
+      "admin": "Akses penuh ke sistem",
+      "editor": "Pengurusan kandungan sahaja",
+      "user": "Akses biasa",
+      "inspector": "Melihat semua yang dilihat pentadbir dan tidak boleh mengubah apa-apa. Berikan kepada akaun untuk pemeriksaan dan tarik balik selepas itu."
+    }
   },
   "scope": {
     "siteSettingsNamedInsideEachSite": "Tetapan tapak ({{what}}) ditetapkan dalam setiap tapak — pilih satu daripada menu tapak.",
@@ -3961,6 +4018,7 @@
     "derivedFromTheFrontendLanguage": "{{label}}, diperoleh daripada bahasa bahagian hadapan “{{language}}”",
     "noneNoCountryIsSet": "tiada — tiada negara ditetapkan dan bahasa bahagian hadapan tidak menyatakan sebarang negara",
     "theDefaultDeclaredBy": "lalai yang ditetapkan oleh {{plugin}} — {{strategy}}",
+    "theDefaultDeclaredByPlatform": "lalai yang ditetapkan oleh platform — {{strategy}}",
     "atlantisDefault": "Fromcode Framework (lalai)",
     "theBuiltInFromcodeAdmin": "Penampilan terbina dalam pentadbir Fromcode.",
     "noCertificate": "Tiada sijil",

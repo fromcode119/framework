@@ -40,7 +40,7 @@ export class SidebarNotifications extends AdminComponent {
 
   private get device(): PushDevice {
     return new PushDevice({
-      workerUrl: AdminPathUtils.toBrowserPath(AdminServiceWorkerConstants.SCRIPT_PATH),
+      workerUrl: AdminPathUtils.toSitePath(AdminServiceWorkerConstants.SCRIPT_PATH),
       scope: AdminPathUtils.workerScope(),
       surface: 'console',
       requests: {

@@ -1,4 +1,4 @@
-import { FieldType, ICollection } from '@fromcode119/core';
+import { FieldCondition, FieldType, ICollection } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 
 export class SwaggerGenerator {
@@ -17,7 +17,7 @@ export class SwaggerGenerator {
     };
 
     const required = collection.fields
-      .filter(f => f.required && !f.admin?.hidden)
+      .filter(f => FieldCondition.alwaysRequired(f) && !f.admin?.hidden)
       .map(f => f.name);
 
     for (const field of collection.fields) {

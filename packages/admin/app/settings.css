@@ -47,8 +47,12 @@
 .fc-page-header__main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 16rem; }
 .fc-page-header__text { min-width: 0; }
 .fc-page-header__title { margin: 0; font-size: var(--fc-settings-page-title); font-weight: var(--fc-weight-strong); line-height: 28px; color: var(--fc-text); }
+.fc-page-header__title:has(> .fc-state-badge) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .fc-page-header__subtitle { margin: 0; font-size: var(--fc-settings-text); line-height: 20px; color: var(--fc-text-muted); }
 .fc-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+/* A screen often hands its buttons over in one row of its own: that row folds too, or on a phone the
+   second button is drawn past the edge of the screen. */
+.fc-page-header__actions > div { flex-wrap: wrap; min-width: 0; }
 .fc-page-header__back {
   display: grid; place-items: center; flex: none; width: 32px; height: 32px;
   border: 1px solid var(--fc-border); border-radius: 8px; color: var(--fc-text-muted);
@@ -78,8 +82,8 @@
 .fc-settings-row__title { display: flex; align-items: center; gap: 6px; }
 .fc-settings-row__title h3 { margin: 0; font-size: var(--fc-settings-label); font-weight: 500; color: var(--fc-text); }
 .fc-settings-row__desc { margin: 1px 0 0; font-size: var(--fc-settings-text); line-height: 1.45; color: var(--fc-text-muted); }
-/* A long explanation reads as one line; ⓘ opens the whole of it. */
-.fc-settings-row__desc--clamp, .fc-field-summary--clamp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* An explanation is read whole; only one longer than four lines is cut, and ⓘ opens the rest of it. */
+.fc-settings-row__desc--clamp, .fc-field-summary--clamp { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
 .fc-field-summary { margin: 1px 0 0; font-size: var(--fc-settings-text); font-weight: 400; line-height: 1.45; color: var(--fc-text-muted); }
 .fc-settings-row__help { margin-top: 6px; max-width: 34rem; font-size: 11px; line-height: 1.55; color: var(--fc-text-muted); }
 .fc-settings-row__help p { margin: 0 0 4px; }
@@ -137,7 +141,6 @@
      it read as belonging to the next row. */
   .fc-settings-row:has(> .fc-settings-row__control > .fc-switch-field:only-child) { flex-wrap: nowrap; }
   .fc-settings-row > .fc-settings-row__control:has(> .fc-switch-field:only-child) { width: auto; }
-  .fc-settings-row__desc--clamp { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
 
 /* ── A file in a setting row: what is chosen and a Choose button, on one line ─────────────────── */
@@ -199,8 +202,7 @@
 }
 /* Inside a page's content it takes the content's edges and keeps a row's gap below it. */
 .fc-ext-page .fc-scope-notice { margin: 0 0 12px; }
-.fc-scope-notice__go { padding: 0; border: 0; background: none; cursor: pointer; font-size: inherit; }
-.fc-scope-notice__go::before { content: ' · '; color: var(--fc-text-muted); font-weight: 400; }
+.fc-scope-notice__go { padding: 0; margin-inline-start: 6px; border: 0; background: none; cursor: pointer; font-size: inherit; }
 .fc-scope-notice button, .fc-scope-notice a { color: var(--fc-brand); font-weight: var(--fc-weight-strong); text-decoration: none; }
 .fc-scope-notice__go::after { content: ' →'; }
 

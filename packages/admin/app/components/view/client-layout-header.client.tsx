@@ -21,6 +21,8 @@ import { FieldSize } from '@/components/ui/enums/field-size.enum';
  */
 export class ClientLayoutHeader extends AdminComponent {
   @prop declare onMenuClick: () => void;
+  /** The site this console is on, named on the bar while the menu that names it is shut. */
+  @prop declare siteName: string;
 
   @state apiStatus: ApiStatus = ApiStatus.LOADING;
   @state isMaintenance = false;
@@ -86,6 +88,7 @@ export class ClientLayoutHeader extends AdminComponent {
           <Button type="button" variant={ButtonVariant.GHOST} size={FieldSize.ICON} onClick={this.onMenuClick} aria-label={AdminI18n.t('shell.openMenu')}>
             <FrameworkIcons.Menu size={20} />
           </Button>
+          <span className="fc-phone-bar__site">{this.siteName}</span>
         </header>
         {this.warning}
       </>

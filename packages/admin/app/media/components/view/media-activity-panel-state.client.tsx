@@ -52,7 +52,7 @@ export abstract class MediaActivityPanelState extends AdminComponent {
     if (!value) return '';
     const raw = String(value);
     const date = new Date(raw.includes('T') ? raw : `${raw.replace(' ', 'T')}Z`);
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleString();
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleString(AdminI18n.locale);
   }
 
   /**

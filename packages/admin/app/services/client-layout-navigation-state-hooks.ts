@@ -1,12 +1,12 @@
 import React from 'react';
 
 import { NavUtils } from '@/lib/nav-utils';
-import { AdminConstants } from '@/lib/constants/admin.constants';
+import { AdminPathUtils } from '@/lib/admin-path';
 import { SecondarySidebarStateService } from '@/app/services/secondary-sidebar-state-service';
 import { SecondarySidebarMode } from '@/app/services/enums/secondary-sidebar-mode.enum';
 import { SecondarySidebarContextResolver } from '@/app/services/secondary-sidebar-context-resolver';
 import { ClientLayoutSidebarStateHooks } from '@/app/services/client-layout-sidebar-state-hooks';
-import { ClientLayoutSectionPages } from '@/app/services/client-layout-section-pages';
+import { ConsoleMenus } from '@/app/services/console-menus';
 
 export class ClientLayoutNavigationStateHooks {
   private static readonly secondarySidebarStateService = new SecondarySidebarStateService();
@@ -39,10 +39,13 @@ export class ClientLayoutNavigationStateHooks {
       });
     }, [args.normalizedPathname, activePrimaryContextId, sidebarState.menuItems, sidebarState.effectiveSecondaryPanel, sidebarState.plugins, args.user]);
 
-    // Settings opens its pages in the column beside the menu from any page, not only from a settings
-    // route, so its own list is resolved whatever the current route is.
-    const settingsPages = React.useMemo(() => ClientLayoutSectionPages.of(NavUtils.normalizePath(AdminConstants.ROUTES.SETTINGS.ROOT), sidebarState, args.user), [sidebarState.menuItems, sidebarState.effectiveSecondaryPanel, sidebarState.plugins, args.user]);
-    const searchPages = React.useMemo(() => ClientLayoutSectionPages.everySection(sidebarState, args.user), [sidebarState.menuItems, sidebarState.effectiveSecondaryPanel, sidebarState.plugins, args.user]);
+    // The whole menu, both parts of it, whichever part the open page belongs to.
+    const menus = React.useMemo(() => ConsoleMenus.of({
+      menuItems: sidebarState.menuItems,
+      secondaryPanel: sidebarState.effectiveSecondaryPanel,
+      counterpart: sidebarState.counterpart,
+      plugins: sidebarState.plugins,
+    }, AdminPathUtils.isPlatformPage(), args.user), [sidebarState.menuItems, sidebarState.effectiveSecondaryPanel, sidebarState.counterpart, sidebarState.plugins, args.user]);
 
     const routePrimaryItem = React.useMemo(() => NavUtils.resolveBestMatchEntry(args.normalizedPathname, sidebarState.menuItems), [sidebarState.menuItems, args.normalizedPathname]);
     const activePrimaryItem = React.useMemo(() => {
@@ -257,8 +260,7 @@ export class ClientLayoutNavigationStateHooks {
       setDesktopSecondaryOpen: sidebarState.setDesktopSecondaryOpen,
       setActivePrimaryContextId,
       secondaryResolved,
-      settingsPages,
-      searchPages,
+      menus,
       secondaryMode,
       secondarySourceLabel,
       activePrimaryItem,

@@ -6,6 +6,9 @@ import { NextRequest } from 'next/server';
 // modules below are React-free.
 import { ApplicationUrlUtils } from '@fromcode119/core/utils/application-url-utils';
 import { AdminIndexingPolicy } from '@/lib/admin-indexing-policy';
+import { AdminScopeHeaderConstants } from '@fromcode119/core/constants/admin-scope-header.constants';
+import { ConsoleMountConstants } from '@fromcode119/core/constants/console-mount.constants';
+import { ConsoleMountUtils } from '@fromcode119/core/utils/console-mount-utils';
 import { CookieConstants } from '@fromcode119/core/constants/cookie.constants';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminContentSecurityPolicy } from '@/lib/admin-content-security-policy';
@@ -18,7 +21,11 @@ export class AdminProxy {
   static handle(request: NextRequest): NextResponse {
     const token = request.cookies.get(CookieConstants.AUTH_TOKEN)?.value;
     const basePath = AdminProxy.resolveBasePath(request);
-    const pathname = AdminProxy.stripBasePath(request.nextUrl.pathname, basePath);
+    const requested = AdminProxy.stripBasePath(request.nextUrl.pathname, basePath);
+    // The platform's pages are the console's own routes under an address of their own; the page is told
+    // where it stands the way a mounted console is (`ConsoleMountConstants`), so every link it writes stays there.
+    const platformRoute = AdminProxy.platformRoute(requested);
+    const pathname = platformRoute ?? requested;
     const publicAuthRoutes = new Set<string>(AdminConstants.ROUTES.AUTH.PUBLIC as readonly string[]);
 
     const redirectTo = (route: string): NextResponse => {
@@ -36,13 +43,26 @@ export class AdminProxy {
     const pass = (): NextResponse => {
       const headers = new Headers(request.headers);
       headers.set(AdminContentSecurityPolicy.HEADER, policy);
-      const response = NextResponse.next({ request: { headers } });
+      let response: NextResponse;
+      if (platformRoute === null) {
+        response = NextResponse.next({ request: { headers } });
+      } else {
+        headers.set(ConsoleMountConstants.HEADER, AdminScopeHeaderConstants.platformMount(ConsoleMountUtils.sanitize(headers.get(ConsoleMountConstants.HEADER))));
+        const url = request.nextUrl.clone();
+        url.pathname = platformRoute;
+        response = NextResponse.rewrite(url, { request: { headers } });
+      }
       response.headers.set(AdminContentSecurityPolicy.HEADER, policy);
       // The api's rule (SecurityHeadersMiddleware): HTTPS in production only, never subdomains.
       const https = request.nextUrl.protocol === 'https:' || request.headers.get('x-forwarded-proto') === 'https';
       if (process.env.NODE_ENV === 'production' && https) response.headers.set('Strict-Transport-Security', 'max-age=31536000');
       return AdminProxy.applyNoStoreHeaders(response);
     };
+
+    // Signing in and setting up are never the platform's pages: the console opens on a site afterwards.
+    if (platformRoute !== null && (pathname === AdminConstants.ROUTES.AUTH.SETUP || publicAuthRoutes.has(pathname))) {
+      return redirectTo(pathname);
+    }
 
     // Allow setup page always to prevent loops during fresh installs
     if (pathname === AdminConstants.ROUTES.AUTH.SETUP) {
@@ -61,6 +81,13 @@ export class AdminProxy {
     }
 
     return pass();
+  }
+
+  /** The console route a platform address names (`/platform/settings/updates` → `/settings/updates`), or null. */
+  private static platformRoute(pathname: string): string | null {
+    const root = AdminScopeHeaderConstants.PATH;
+    if (pathname === root) return '/';
+    return pathname.startsWith(`${root}/`) ? pathname.slice(root.length) : null;
   }
 
   private static applyNoStoreHeaders(response: NextResponse): NextResponse {

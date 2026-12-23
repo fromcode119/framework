@@ -43,14 +43,16 @@ const available = {
  */
 describe('WorkspaceConsoleExitBar', () => {
   const reload = vi.fn();
+  const assign = vi.fn();
 
   beforeEach(() => {
     apiGet.mockReset();
     apiPost.mockReset();
     notify.mockReset();
     reload.mockReset();
+    assign.mockReset();
     canManagePlatform.mockReset().mockReturnValue(true);
-    Object.defineProperty(window, 'location', { configurable: true, value: { ...window.location, reload } });
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...window.location, reload, assign } });
   });
 
   afterEach(() => SessionAppearanceChoice.clear());
@@ -65,15 +67,14 @@ describe('WorkspaceConsoleExitBar', () => {
     expect(screen.getByRole('button', { name: /back to platform/i })).toBeTruthy();
   });
 
-  it('steps out to the platform and reloads', async () => {
+  it("opens the platform's pages over the workspace, without leaving it", async () => {
     SessionAppearanceChoice.set('hub');
     apiGet.mockResolvedValue(available);
-    apiPost.mockResolvedValue({ ok: true });
     mount(<WorkspaceConsoleExitBar />);
 
     fireEvent.click(await screen.findByRole('button', { name: /back to platform/i }));
-    await waitFor(() => expect(reload).toHaveBeenCalled());
-    expect(apiPost).toHaveBeenCalledWith(AdminConstants.ENDPOINTS.AUTH.TENANTS_LEAVE, {});
+    expect(assign).toHaveBeenCalledWith('/platform/settings/updates');
+    expect(apiPost).not.toHaveBeenCalled();
   });
 
   it('reopens the same workspace in the standard console', async () => {

@@ -27,9 +27,9 @@ class Deployment {
     for (const image of ['postgres:15-alpine', 'redis:7-alpine']) this.engine.published.add(image);
   }
 
-  converge() {
+  converge(rolling = false) {
     const release = new ComposeContainerBody(ComposeProject.load(this.folder, 'site'));
-    return new ServiceConvergence(this.engine, release, [...SelfUpdateRun.SERVICES, 'updater'], (step) => this.steps.push(step), async () => undefined).run();
+    return new ServiceConvergence(this.engine, release, [...SelfUpdateRun.SERVICES, 'updater'], (step) => this.steps.push(step), rolling, async () => undefined).run();
   }
 
   running(service: string) {
@@ -86,7 +86,30 @@ describe('ServiceConvergence — the services an update does not roll', () => {
     expect(deployment.engine.containers.has(old)).toBe(true);
   });
 
-  it('moves the edge to the release\'s version with its settings, and only under its profile', async () => {
+  it('leaves a running edge alone on a rolling update, whatever changed, so the public ports never close', async () => {
+    const deployment = new Deployment('COMPOSE_PROFILES=single-domain\n');
+    deployment.engine.published.add(`${REG}gateway:v0.2.400`);
+    const edge = deployment.engine.add('edge', `${REG}gateway:v0.2.392`);
+
+    expect(await deployment.converge(true)).toEqual([expect.stringContaining(`the edge on ${REG}gateway:v0.2.392`)]);
+
+    expect(deployment.running('edge').map((c) => c.image)).toEqual([`${REG}gateway:v0.2.392`]);
+    expect(deployment.engine.containers.get(edge)!.running).toBe(true);
+    expect(deployment.steps.some((step) => step.startsWith(`Leaving the edge on ${REG}gateway:v0.2.392`))).toBe(true);
+  });
+
+  it('starts a stopped edge again on a rolling update: no visitor reaches it anyway', async () => {
+    const deployment = new Deployment('COMPOSE_PROFILES=single-domain\n');
+    deployment.engine.published.add(`${REG}gateway:v0.2.400`);
+    const old = deployment.engine.add('edge', `${REG}gateway:v0.2.392`);
+    deployment.engine.containers.get(old)!.running = false;
+
+    expect(await deployment.converge(true)).toEqual([]);
+
+    expect(deployment.running('edge').map((c) => c.image)).toEqual([`${REG}gateway:v0.2.400`]);
+  });
+
+  it('on a restart update moves the edge to the release\'s version with its settings, and only under its profile', async () => {
     const off = new Deployment();
     off.engine.add('edge', `${REG}gateway:v0.2.392`);
     await off.converge();
