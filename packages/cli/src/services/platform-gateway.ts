@@ -198,7 +198,7 @@ export class PlatformGateway {
     const internal = (url === PlatformGateway.HEALTH_PATH && this.healthAccess.allowed(req)) || url === PlatformGateway.RELOAD_PATH;
     const redirect = internal || !this.tls ? null : this.plainPolicy.redirectFor(req, await this.certificates.resolve());
     if (redirect) {
-      res.writeHead(301, { Location: redirect, 'Content-Type': 'text/plain; charset=utf-8' });
+      res.writeHead(301, { Location: redirect, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end('Use HTTPS.');
       return;
     }
