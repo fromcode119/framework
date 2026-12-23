@@ -55,6 +55,11 @@ export class WorkspaceSale {
     await WorkspaceSale.writeJson(db, workspaceId, WorkspaceSale.SALE_KEY, { sellerSiteId: this.sellerSiteId, ownerUserId: this.ownerUserId, buyerUserId: this.buyerUserId, held: this.held, ...(this.closedFrom ? { closedFrom: this.closedFrom } : {}) });
   }
 
+  /** Nobody sells to this workspace any more: it runs on its owner's own server. What its plan gave it stays. */
+  static async end(db: any, workspaceId: string): Promise<void> {
+    await db.withTenant(workspaceId, () => db.delete(SystemConstants.TABLE.META, { key: WorkspaceSale.SALE_KEY }));
+  }
+
   /** The plan granted to this workspace, or null when its seller has granted none. */
   static async readPlan(db: any, workspaceId: string): Promise<IWorkspacePlanGrant | null> {
     const value = await WorkspaceSale.readJson(db, workspaceId, WorkspaceSale.PLAN_KEY);

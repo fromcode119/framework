@@ -74,6 +74,9 @@ export interface IPluginContextTenants {
   /** On a selling site: the accounts it sold a workspace to, so a plan change can reach all of them. */
   soldWorkspaceOwners(): Promise<string[]>;
 
+  /** Whether another site sold this workspace. False on its owner's own server, where `askSeller` reaches nobody. */
+  isSold(): Promise<boolean>;
+
   /**
    * In a workspace somebody sold: puts a request to the site that sold it and returns that site's answer. The
    * selling site's plugins answer it on the hook `tenants:sold-workspace:<topic>`, run in that site's own scope

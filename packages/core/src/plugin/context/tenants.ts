@@ -126,6 +126,11 @@ export class TenantsContextProxy {
         const tenantId = RequestContextUtils.getTenantId();
         return tenantId ? new WorkspacePlanGrants(manager.db).owners(tenantId) : [];
       },
+      /** Whether another site sold this workspace, so there is somebody `askSeller` reaches. */
+      isSold: async (): Promise<boolean> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? Boolean(await WorkspaceSale.read(manager.db, tenantId)) : false;
+      },
       /** Called in a SOLD workspace: a request to the site that sold it, answered by that site's plugins. */
       askSeller: async (topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
         new SoldWorkspaceRequest(manager.db, manager.hooks).ask(topic, payload),

@@ -1,5 +1,5 @@
 import path from 'path';
-import { BackupService, IPluginManagerInterface, Logger, OwnCopyContents, SystemConstants, TenantEnvironment } from '@fromcode119/core';
+import { BackupService, IPluginManagerInterface, Logger, OwnCopyContents, SystemConstants, TenantEnvironment, WorkspaceSale } from '@fromcode119/core';
 import { FirstSiteRestart } from '@api/services/tenants/first-site-restart';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
 
@@ -47,6 +47,7 @@ export class OwnCopyArrival {
         primaryHost: contents.host, hostAliases: [`www.${contents.host}`],
         environment: TenantEnvironment.PRODUCTION.value, visibility: 'public', consolePath: OwnCopyArrival.CONSOLE_PATH,
       }, OwnCopyArrival.ACTOR, contents.passphrase);
+      await WorkspaceSale.end(this.manager.db, result.tenant.id);
       OwnCopyContents.write({ ...contents, archive: '', passphrase: '' });
       this.logger.info(`${contents.host} is in place: ${result.totalRows} record(s).`);
       await this.restart.afterSiteAdded({ id: 'own-copy' });

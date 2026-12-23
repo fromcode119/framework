@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OwnCopyContents } from '@fromcode119/core';
+import { OwnCopyContents, WorkspaceSale } from '@fromcode119/core';
 import { OwnCopyArrival } from '@api/services/own-copy/own-copy-arrival';
 
 describe('OwnCopyArrival', () => {
@@ -7,17 +7,19 @@ describe('OwnCopyArrival', () => {
   let users: number;
   let count: number;
   const hooks = { on: vi.fn() };
-  const executeImport = vi.fn(async () => { count = 1; return { totalRows: 9 }; });
+  const executeImport = vi.fn(async () => { count = 1; return { totalRows: 9, tenant: { id: 'shop' } }; });
   const afterSiteAdded = vi.fn(async () => null);
   const arrival = (): OwnCopyArrival => new OwnCopyArrival(
     { db: { count: async () => users }, hooks } as never, { siteCount: async () => count, executeImport } as never, { afterSiteAdded } as never,
   );
   let write: ReturnType<typeof vi.spyOn>;
+  let end: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     users = 1; count = 0;
     vi.clearAllMocks();
     vi.spyOn(OwnCopyContents, 'read').mockReturnValue(contents);
+    end = vi.spyOn(WorkspaceSale, 'end').mockResolvedValue(undefined);
     write = vi.spyOn(OwnCopyContents, 'write').mockImplementation(() => undefined);
   });
   afterEach(() => vi.restoreAllMocks());
@@ -26,6 +28,7 @@ describe('OwnCopyArrival', () => {
     expect(await arrival().run()).toBe(true);
     expect(executeImport).toHaveBeenCalledWith(expect.stringContaining('tenants/x.tar.gz'), { primaryHost: 'shop.test', hostAliases: ['www.shop.test'], environment: 'production', visibility: 'public', consolePath: '/admin' }, expect.anything(), 'p');
     expect(write).toHaveBeenCalledWith({ ...contents, archive: '', passphrase: '' });
+    expect(end).toHaveBeenCalledWith(expect.anything(), 'shop');
     expect(afterSiteAdded).toHaveBeenCalled();
   });
 
