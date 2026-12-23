@@ -1,11 +1,12 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
-import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
+import { PureReactor, prop, bound, state } from '@fromcode119/react-class-components';
 import { CommandBar } from '@/components/ui/view/command-bar.client';
 import { CommandBarCommand } from '@/components/ui/view/command-bar-command.client';
 import { Input } from '@/components/ui/view/input.client';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { Spinner } from '@/components/ui/view/spinner.client';
 
 export class EditFooter extends PureReactor {
@@ -27,13 +28,35 @@ export class EditFooter extends PureReactor {
    */
   @prop declare saveError?: string;
 
+  @state asking: boolean = false;
+
+  /**
+   * A refused save brings the first field it was refused for on screen. The bar names the field, but the
+   * field itself could be two screens up.
+   */
+  componentDidUpdate(previous: { saveError?: string }): void {
+    if (!this.saveError || previous.saveError === this.saveError) return;
+    document.querySelector('[data-field-error], [aria-invalid="true"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
   /** The collection's own name for itself, as the operator sees it in the nav. */
   private get collectionName(): string {
     return this.collection.displayName || this.collection.unprefixedSlug || this.collection.shortSlug || this.collection.slug;
   }
 
+  /**
+   * After a refused save the bar grows by its message and this command lands where Create stood a moment
+   * ago, so a second press on Create threw the whole form away. Then it asks first.
+   */
+  @bound
+  private onDiscardPressed(): void {
+    if (this.saveError) { this.asking = true; return; }
+    this.onDiscard();
+  }
+
   @bound
   private onDiscard(): void {
+    this.asking = false;
     if (this.discardHref) {
       this.router.push(this.discardHref);
       return;
@@ -76,6 +99,7 @@ export class EditFooter extends PureReactor {
       </span>
     );
     return (
+      <>
       <CommandBar open value={status} className={this.inPanel ? 'fc-edit-footer fc-edit-footer--panel' : 'fc-edit-footer'}>
         {/* The note for the version history goes with the save it describes; a new record has no history yet. */}
         {this.isNew ? null : (
@@ -87,7 +111,7 @@ export class EditFooter extends PureReactor {
             className="fc-edit-footer__summary"
           />
         )}
-        <CommandBarCommand label={AdminI18n.t('collection.edit.discard')} onClick={this.onDiscard} />
+        <CommandBarCommand label={AdminI18n.t('collection.edit.discard')} onClick={this.onDiscardPressed} />
         <CommandBarCommand
           label={AdminI18n.t(this.isNew ? 'common.create' : 'common.save')}
           icon={this.saving ? <Spinner /> : <FrameworkIcons.Save size={15} />}
@@ -95,6 +119,15 @@ export class EditFooter extends PureReactor {
           onClick={this.onCommit}
         />
       </CommandBar>
+      <ConfirmDialog
+        isOpen={this.asking}
+        onClose={() => { this.asking = false; }}
+        onConfirm={this.onDiscard}
+        title={AdminI18n.t('collection.edit.discard')}
+        description={AdminI18n.t('collection.edit.unsavedChanges')}
+        confirmLabel={AdminI18n.t('collection.edit.discard')}
+      />
+      </>
     );
   }
 }

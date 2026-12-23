@@ -8,6 +8,7 @@ import { Loader } from '@/components/ui/view/loader.client';
 import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
 import { PluginRouteResolver } from '@/lib/plugin-route-resolver';
+import { PluginScreensGate } from '@/components/view/plugin-screens-gate.client';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -65,6 +66,7 @@ export class PluginRootRoute extends RouteParamsPage<{ pluginSlug: string }> {
       );
     }
 
-    return <CollectionListPage params={this.collectionParams!} />;
+    const plugin = plugins.find((entry: any) => entry.slug === pluginSlug) as any;
+    return <PluginScreensGate plugin={plugin}><CollectionListPage params={this.collectionParams!} /></PluginScreensGate>;
   }
 }

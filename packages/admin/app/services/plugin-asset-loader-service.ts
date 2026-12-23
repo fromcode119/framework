@@ -1,6 +1,7 @@
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { RuntimeImportMapReadiness } from '@fromcode119/core/client';
 import { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
+import { PluginEntrySettlement } from '@/app/services/plugin-entry-settlement';
 import { IPluginAssetLoaderCallbacks } from '@/app/services/interfaces/plugin-asset-loader-callbacks.interface';
 import { IPluginAssetLoaderContext } from '@/app/services/interfaces/plugin-asset-loader-context.interface';
 
@@ -13,6 +14,28 @@ import { IPluginAssetLoaderContext } from '@/app/services/interfaces/plugin-asse
 export class PluginAssetLoaderService {
   private static loadedPluginEntryUrls = new Set<string>();
   private static loadedPluginCssUrls = new Set<string>();
+  private static entrySettlements = new Map<string, PluginEntrySettlement>();
+
+  /**
+   * Whether a plugin's admin UI has run and named every screen it brings (or failed to). Until then a
+   * route with no screen registered is not a route without one: the answer has not arrived yet.
+   */
+  static isSettled(plugin: IAdminPluginMetadata | undefined): boolean {
+    return !plugin?.ui?.entryUrl || PluginAssetLoaderService.settlementOf(plugin.ui.entryUrl).done;
+  }
+
+  static whenSettled(plugin: IAdminPluginMetadata | undefined): Promise<void> {
+    return plugin?.ui?.entryUrl ? PluginAssetLoaderService.settlementOf(plugin.ui.entryUrl).promise : Promise.resolve();
+  }
+
+  private static settlementOf(entryUrl: string): PluginEntrySettlement {
+    let settlement = PluginAssetLoaderService.entrySettlements.get(entryUrl);
+    if (!settlement) {
+      settlement = new PluginEntrySettlement();
+      PluginAssetLoaderService.entrySettlements.set(entryUrl, settlement);
+    }
+    return settlement;
+  }
 
   static apply(ctx: IPluginAssetLoaderContext): void {
     const { plugins, refreshVersion, callbacks } = ctx;
@@ -172,8 +195,10 @@ export class PluginAssetLoaderService {
             callbacks.registerSlotComponent(slotName, component, plugin.slug, priority);
           });
         }
+        PluginAssetLoaderService.settlementOf(entryUrl).settle();
       }).catch(err => {
         console.warn(`[Admin] Failed to dynamic import plugin ${plugin.slug}:`, err);
+        PluginAssetLoaderService.settlementOf(entryUrl).settle();
         if (!document.querySelector(`script[src="${src}"]`)) {
           document.querySelectorAll(`script[data-plugin="${plugin.slug}"][data-type="ui-entry"]`).forEach(el => el.remove());
           const script = document.createElement('script');

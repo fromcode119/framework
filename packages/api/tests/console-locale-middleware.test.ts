@@ -48,6 +48,13 @@ describe('ConsoleLocaleMiddleware', () => {
     expect((await run(middleware, single('/api/v1/plugins/shop/orders?from=/admin/'))).store.locale).toBe('en');
   });
 
+  it("knows a console call to an extension's own endpoint on such an installation", async () => {
+    const middleware = new ConsoleLocaleMiddleware(manager({ personal: 'bg' }, { count: 0 }));
+    const headers = { 'x-framework-client': 'admin-ui' };
+    const request = consoleRequest({ tenantSurface: undefined, originalUrl: '/api/v1/plugins/shop/orders', headers });
+    expect((await run(middleware, request)).store.locale).toBe('bg');
+  });
+
   it('leaves the storefront, anonymous requests and a named locale alone', async () => {
     const middleware = new ConsoleLocaleMiddleware(manager({ personal: 'bg' }, { count: 0 }));
     expect((await run(middleware, consoleRequest({ tenantSurface: 'storefront' }))).store.locale).toBe('en');

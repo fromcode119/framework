@@ -49,6 +49,9 @@
 .fc-page-header__title { margin: 0; font-size: var(--fc-settings-page-title); font-weight: var(--fc-weight-strong); line-height: 28px; color: var(--fc-text); }
 .fc-page-header__subtitle { margin: 0; font-size: var(--fc-settings-text); line-height: 20px; color: var(--fc-text-muted); }
 .fc-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+/* A screen often hands its buttons over in one row of its own: that row folds too, or on a phone the
+   second button is drawn past the edge of the screen. */
+.fc-page-header__actions > div { flex-wrap: wrap; min-width: 0; }
 .fc-page-header__back {
   display: grid; place-items: center; flex: none; width: 32px; height: 32px;
   border: 1px solid var(--fc-border); border-radius: 8px; color: var(--fc-text-muted);
