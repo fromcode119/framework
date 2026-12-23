@@ -20,6 +20,7 @@ import { PersonAccountPanel } from '@/app/users/people/[id]/components/view/pers
 import { PersonEmailsPanel } from '@/app/users/people/[id]/components/view/person-emails-panel.client';
 import { AdminClass } from '@/lib/admin-class';
 import { PersonEditPageActions } from '@/app/users/people/[id]/page-actions.client';
+import { PersonSource } from '@/app/users/people/person-source';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Select } from '@/components/ui/view/select.client';
 import { PendingSave } from '@/lib/settings/pending-save';
@@ -90,7 +91,7 @@ export class PersonEditPage extends PersonEditPageActions {
           backHref={AdminConstants.ROUTES.PEOPLE.ROOT}
           icon={<FrameworkIcons.Edit size={18} strokeWidth={2} />}
           title={AdminI18n.t('users.editPerson')}
-          subtitle={`${person.email || AdminI18n.t('users.person', { id: person.id })} · ${person.source || AdminI18n.t('users.sourceContact')} · ${linked ? AdminI18n.t('users.linked2', { userId: person.userId }) : AdminI18n.t('users.noLoginAccount')}`}
+          subtitle={`${person.email || AdminI18n.t('users.person', { id: person.id })} · ${PersonSource.label(person.source, this.runtime.plugins?.menuItems)} · ${linked ? AdminI18n.t('users.linked2', { userId: person.userId }) : AdminI18n.t('users.noLoginAccount')}`}
         />
 
         <div className="fc-columns__stack">

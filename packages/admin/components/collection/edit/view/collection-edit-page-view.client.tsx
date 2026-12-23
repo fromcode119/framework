@@ -20,6 +20,7 @@ import { EditCollectionNotFound } from '@/components/collection/edit/edit-collec
 import { CollectionCreateDisabled } from '@/components/collection/edit/collection-create-disabled';
 import { IRecordPanel } from '@/components/record-panel/interfaces/record-panel.interface';
 import { RecordPanels } from '@/components/record-panel/record-panels';
+import { CollectionEditStartingValues } from '@/components/collection/edit/view/collection-edit-starting-values.client';
 import { CollectionEditPageLifecycle } from '@/components/collection/edit/view/collection-edit-page-lifecycle.client';
 import { CollectionEditPageViewModelBuilder } from '@/components/collection/edit/view/collection-edit-page-view-model.client';
 import { SiteScopeGate } from '@/components/view/site-scope-gate.client';
@@ -55,7 +56,7 @@ export class CollectionEditPageView extends Reactor {
   @state siteStorefrontUrl = '';
   @state pluginSettingsSchema: Record<string, any> = {};
   @state status: { type: NotificationType; message: string; deleteRefused?: boolean } | null = null;
-  @state loading = !this.isNewEntry || Boolean(this.duplicateFromId);
+  @state loading = !this.isNewEntry || Boolean(this.duplicateFromId) || this.startsWithGivenValues;
   /** The record was asked for and did not come: missing, or not this operator's to open. */
   @state loadFailed = false;
   @state deleting = false;
@@ -123,6 +124,11 @@ export class CollectionEditPageView extends Reactor {
 
   private get isNewEntry(): boolean {
     return this.id === 'new';
+  }
+
+  /** A new record whose opener already filled something in; the form is drawn once it has it. */
+  private get startsWithGivenValues(): boolean {
+    return this.isNewEntry && CollectionEditStartingValues.given(this.searchParams);
   }
 
   private get duplicateFromId(): string {
@@ -199,7 +205,7 @@ export class CollectionEditPageView extends Reactor {
 
     // The record is still on the way. Drawing the form now would print "Not filled in" over every
     // field it has, so the page holds the record's shape until the values are here to put in it.
-    if (this.loading && !edit.isNew) return <>{<RecordSkeleton />}{dialogs}</>;
+    if (this.loading && (!edit.isNew || this.startsWithGivenValues)) return <>{<RecordSkeleton />}{dialogs}</>;
     if (this.loadFailed && !edit.isNew) {
       return (
         <StatePage icon={<FrameworkIcons.Alert size={18} />} title={AdminI18n.t('collection.edit.loadFailed')}

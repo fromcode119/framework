@@ -97,7 +97,7 @@ export class CollectionEditPageLifecycle {
       const token = (self.dataLoadToken = (self.dataLoadToken || 0) + 1);
       const fresh = () => token === self.dataLoadToken;
 
-      if (!collection) { if (isNew && !duplicateFromId) self.updateState('loading', false); return; }
+      if (!collection) { if (isNew && !duplicateFromId && !CollectionEditStartingValues.given(self.props.searchParams)) self.updateState('loading', false); return; }
       if (isNew && !duplicateFromId) {
         const given = CollectionEditStartingValues.read(collection, self.props.searchParams);
         if (Object.keys(given).length) self.setState({ formData: { ...self.state.formData, ...given } });

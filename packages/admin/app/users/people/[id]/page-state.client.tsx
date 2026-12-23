@@ -65,9 +65,9 @@ export abstract class PersonEditPageState extends AdminComponent {
   /** A calendar day, picked with the console's own picker. */
   protected dayField(label: string, key: keyof IPersonEditPageFields): ReactNode {
     return (
-      <div className="fc-stack">
+      <div className="fc-field-stack w-full">
         <Label>{label}</Label>
-        <DateTimePicker value={this.fields[key]} showTime={false} disabled={this.saving} onChange={(next) => this.set(key, next || '')} />
+        <DateTimePicker value={this.fields[key]} showTime={false} disabled={this.saving} onChange={(next: string | null) => this.set(key, next || '')} />
       </div>
     );
   }

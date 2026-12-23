@@ -9,6 +9,11 @@
 export class CollectionEditStartingValues {
   static readonly PREFIX = 'with.';
 
+  /** Whether the link hands any over. The form waits for them, so each field starts with its value instead of getting it later. */
+  static given(searchParams: URLSearchParams | undefined): boolean {
+    return [...(searchParams?.keys() ?? [])].some((key) => key.startsWith(CollectionEditStartingValues.PREFIX));
+  }
+
   static read(collection: any, searchParams: URLSearchParams | undefined): Record<string, unknown> {
     const out: Record<string, unknown> = {};
     if (!searchParams) return out;
