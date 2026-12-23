@@ -6,11 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.869] - 2026-12-22
+## [0.2.870] - 2026-12-23
 
 ### Fixed
 
-- **admin**: a list names the archive columns in the console's language
+- **api**: a request whose client left early no longer keeps its database connection ([#2177](https://github.com/fromcode119/framework/pull/2177))
+
+## [0.2.869] - 2026-12-23
+
+### Fixed
+
+- **admin**: a list names the archive columns in the console's language (0.2.869) ([#2176](https://github.com/fromcode119/framework/pull/2176))
 
 ## [0.2.868] - 2026-12-22
 
