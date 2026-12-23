@@ -378,6 +378,7 @@ export { LifecycleService } from '@core/plugin/services/runtime/lifecycle-servic
 export { MiddlewareManager } from '@core/plugin/services/runtime/middleware-manager';
 export { AdminMetadataService } from '@core/plugin/services/admin/admin-metadata-service';
 export { AdminSchemaLocalizer } from '@core/plugin/services/admin/admin-schema-localizer';
+export { AdminPersonalDataLocalizer } from '@core/plugin/services/admin/admin-personal-data-localizer';
 export { PluginHealthReportService } from '@core/plugin/services/health/plugin-health-report-service';
 export { PluginInstalledVersionService } from '@core/plugin/services/health/plugin-installed-version-service';
 
