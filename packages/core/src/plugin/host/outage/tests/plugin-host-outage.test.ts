@@ -5,9 +5,10 @@ import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
 /** A request, a response that records what was sent, and whether `next` ran. */
 class ExchangeFixture {
   status: number | null = null;
+  readonly headers: Record<string, string> = {};
   body: any = null;
   passed = false;
-  readonly res: any = { status: (code: number) => { this.status = code; return this.res; }, json: (body: unknown) => { this.body = body; return this.res; } };
+  readonly res: any = { status: (code: number) => { this.status = code; return this.res; }, set: (name: string, value: string) => { this.headers[name] = value; return this.res; }, json: (body: unknown) => { this.body = body; return this.res; } };
   readonly next = () => { this.passed = true; };
 }
 
@@ -34,6 +35,7 @@ describe('PluginHostOutage — a plugin whose process is not running', () => {
       const exchange = run(url, middleware);
       expect(exchange.passed, url).toBe(false);
       expect(exchange.status, url).toBe(503);
+      expect(exchange.headers['Retry-After'], url).toBe('2');
       expect(exchange.body.error).toBe('Plugin "billing" is not running: extension-host unreachable');
     }
     const route = run('/api/plugins/billing/health');

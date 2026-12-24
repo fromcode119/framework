@@ -22,7 +22,7 @@ export class PluginFailureIsolationService {
     plugin.error = message;
     plugin.healthStatus = PluginRegistryHealth.ERROR;
     await this.registry.markPluginHealthError(plugin.manifest.slug);
-    await this.registry.writeLog('ERROR', `Plugin "${plugin.manifest.slug}" failed: ${message}`, plugin.manifest.slug);
+    await this.registry.writeLog('ERROR', `Plugin "${plugin.manifest.slug}" failed: ${message}`, plugin.manifest.slug, { event: 'plugin.failed', plugin: plugin.manifest.slug, reason: message });
   }
 
   rollbackPartialRegistration(plugin: ILoadedPlugin): void {

@@ -243,7 +243,7 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
         'WARN',
         `Failed 2FA attempt for ${user.email}`,
         'system',
-        { userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req) }
+        { event: 'auth.twoFactor.failed', email: user.email, userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req) }
       ).catch(() => {});
       res.status(401).json({ error: 'Invalid 2FA token or recovery code' });
       return false;
@@ -253,7 +253,7 @@ export class AuthControllerEmailVerification extends AuthControllerPolicy {
       'INFO',
       `Successful 2FA challenge (${method}) for ${user.email}`,
       'system',
-      { userId: user.id, email: user.email, ip: NetworkAddressUtils.resolveClientIp(req), method }
+      { event: 'auth.twoFactor.success', userId: user.id, email: user.email, ip: NetworkAddressUtils.resolveClientIp(req), method }
     ).catch(() => {});
     return true;
   }

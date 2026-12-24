@@ -161,7 +161,7 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
       if (error instanceof WorkspaceAccessDeniedError) return res.redirect(302, login);
       throw error;
     }
-    await this.manager.writeLog('INFO', `Workspace console opened from the selling site by ${this.normalizeEmail(user.email)}`, 'system', {
+    await this.manager.writeLog('INFO', `Workspace console opened from the selling site by ${this.normalizeEmail(user.email)}`, 'system', { event: 'auth.login.workspace', email: this.normalizeEmail(user.email),
       userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req),
     }).catch(() => {});
 

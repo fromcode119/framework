@@ -1,5 +1,5 @@
 import { AdminConstants } from '@/lib/constants/admin.constants';
-import { BrowserStateClient, ConsoleScopeHeaders, CookieConstants } from '@fromcode119/core/client';
+import { BrowserStateClient, ConsoleScopeHeaders, CookieConstants, ServerRestartWait } from '@fromcode119/core/client';
 import { AdminUrlUtils } from '@/lib/url-utils';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -44,7 +44,7 @@ export class AdminApiHttpService {
     }
 
     // `message` first, as in `parseResponse`: a refusal's sentence, not its bare code (`policy`, `theme_rejected`).
-    const message = body?.message || body?.error || rawBody.trim() || AdminI18n.t('lib.httpErrorStatus', { status: xhr.status });
+    const message = AdminApiHttpService.restartMessage(xhr.status, xhr.getResponseHeader('retry-after')) || body?.message || body?.error || rawBody.trim() || AdminI18n.t('lib.httpErrorStatus', { status: xhr.status });
     const errObj = new Error(message) as any;
     errObj.status = xhr.status;
     errObj.data = body;
@@ -73,6 +73,7 @@ export class AdminApiHttpService {
     // that named the keys and said what to do away. Endpoints that send only `{error: '<sentence>'}`
     // still fall through to it unchanged.
     const message =
+      AdminApiHttpService.restartMessage(response.status, response.headers.get('retry-after')) ||
       errorBody?.message ||
       errorBody?.error ||
       rawBody.trim() ||
@@ -85,6 +86,11 @@ export class AdminApiHttpService {
     errObj.raw = rawBody;
     errObj.url = url;
     throw errObj;
+  }
+
+  /** A server being replaced is said in the reader's words; what the gateway or the process answered stays in `raw` and `data`. */
+  private static restartMessage(status: number, retryAfter: string | null): string {
+    return ServerRestartWait.isExpected(status, retryAfter) ? AdminI18n.t('lib.theApiIsRestartingWaiting') : '';
   }
 
   static resolveDownloadFilename(response: Response, path: string): string {

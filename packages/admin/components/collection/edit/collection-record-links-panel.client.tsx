@@ -3,6 +3,7 @@ import { ThemeMode } from '@fromcode119/core/client';
 import { Reactor, bound, prop, state, watch } from '@fromcode119/react-class-components';
 import { IRecordsHubItem } from '@fromcode119/react';
 import { RecordCard } from '@/components/ui/view/record-card.client';
+import { RecordPartSource } from '@/components/collection/edit/view/record-part-source.client';
 import { RecordPartRow } from '@/components/collection/edit/view/record-part-row.client';
 import { AdminApi } from '@/lib/api';
 import { RecordsHubOpenItem } from '@/lib/records-hub-open-item';
@@ -41,10 +42,12 @@ export class CollectionRecordLinksPanel extends Reactor {
   @state private more = 0;
 
   private alive = false;
+  private tries = 0;
+  private again: number | null = null;
 
   componentDidMount(): void {
     this.alive = true;
-    this.onUnmount(() => { this.alive = false; });
+    this.onUnmount(() => { this.alive = false; if (this.again !== null) window.clearTimeout(this.again); });
     void this.fetchResult();
     // Back from a page that added a record here (an invoice made from this order) restores this page
     // from the browser's memory as it was; read the links again so what was just made is on it.
@@ -64,6 +67,8 @@ export class CollectionRecordLinksPanel extends Reactor {
       if (!this.alive) return;
       this.failed = false;
       this.result = { items: Array.isArray(result?.items) ? result.items : [], errors: result?.errors || [], actions: Array.isArray(result?.actions) ? result.actions : [] };
+      if (!this.result.errors.length) this.tries = 0;
+      else if (++this.tries <= RecordPartSource.MOST_TRIES) this.again = window.setTimeout(() => void this.fetchResult(), RecordPartSource.AGAIN_MS);
     } catch {
       if (this.alive) this.failed = true;
     }

@@ -3,6 +3,7 @@ import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { UpdateStepText } from '@/lib/platform-work/update-step-text';
 import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
 import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
 import { IPlatformWork } from '@/lib/platform-work/interfaces/platform-work.interface';
@@ -42,7 +43,7 @@ export class PlatformUpdateFollower {
         return;
       }
       if (update?.status?.state === 'updating') {
-        PlatformWorkTracker.report(work.id, { message: AdminI18n.t('settings.updates.selfUpdate.updating', { to: update.status.to, step: update.status.step }) });
+        PlatformWorkTracker.report(work.id, { message: AdminI18n.t('settings.updates.selfUpdate.updating', { to: update.status.to, step: UpdateStepText.of(update.status.step) }) });
       }
       if (!check) PlatformWorkTracker.report(work.id, { message: AdminI18n.t('lib.theApiIsRestartingWaiting') });
       await new Promise((resolve) => setTimeout(resolve, PlatformUpdateFollower.POLL_MS));

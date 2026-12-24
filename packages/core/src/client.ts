@@ -84,6 +84,7 @@ export { DefaultLocaleOnlyPaths } from '@core/utils/default-locale-only-paths';
 export { CountryCodes } from '@core/utils/country-codes';
 export { FormatUtils } from '@core/utils/format-utils';
 export { ApiRequestError, ApiRequestService, ApiQueryUtils, ApiPathUtils } from '@core/api';
+export { ServerRestartWait } from '@core/api/server-restart-wait';
 export { AdminUserClient, ApiScopeClient, CollectionScopeClient, SettingsScopeClient, SdkClient, AdminGlobalClient, AdminResourceClient, AdminSdkClient, BrowserStateClient, BrowserFileDownload, StorefrontNoticeClient, SystemAuthClient, SystemAuthSession } from '@core/clients';
 export { StorefrontNoticeTone } from '@core/storefront-notice/storefront-notice-tone';
 export { StorefrontNoticeDisplay } from '@core/storefront-notice/storefront-notice-display';

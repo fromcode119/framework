@@ -77,7 +77,7 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
         'INFO',
         `Password reset requested for ${email}`,
         'system',
-        { userId: user.id, email, ip: NetworkAddressUtils.resolveClientIp(req), emailSent }
+        { event: 'auth.password.resetRequested', userId: user.id, email, ip: NetworkAddressUtils.resolveClientIp(req), emailSent }
       ).catch(() => {});
 
       return res.json({ success: true, message: genericMessage });
@@ -121,7 +121,7 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
         'INFO',
         `Admin sent password reset for ${targetEmail}`,
         'system',
-        { userId: user.id, byAdmin: (req as any).user?.id, emailSent }
+        { event: 'auth.password.resetSent', email: targetEmail, userId: user.id, byAdmin: (req as any).user?.id, emailSent }
       ).catch(() => {});
 
       return res.json({ success: true, emailSent, email: targetEmail });
@@ -183,7 +183,7 @@ export class AuthControllerSso extends AuthControllerSsoAccounts {
       'INFO',
       `Password reset completed for ${tokenResult.email}`,
       'system',
-      { userId: tokenResult.userId, email: tokenResult.email, ip: NetworkAddressUtils.resolveClientIp(req) }
+      { event: 'auth.password.reset', userId: tokenResult.userId, email: tokenResult.email, ip: NetworkAddressUtils.resolveClientIp(req) }
     ).catch(() => {});
 
     await this.sendSecurityNotification({

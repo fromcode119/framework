@@ -68,7 +68,7 @@ export class AdminAssistantPageLayout extends AdminAssistantPageStorage {
   @bound
   protected syncViewport(): void {
     if (!Platform.isBrowser) return;
-    const nextViewport = window.innerWidth <= 900 ? AssistantViewport.MOBILE : AssistantViewport.DESKTOP;
+    const nextViewport = this.measuredViewport;
     if (this.layoutState.viewport === nextViewport) return;
     this.layoutState = { ...this.layoutState, viewport: nextViewport, overlay: SidebarOverlay.NONE };
   }

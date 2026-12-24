@@ -161,6 +161,11 @@
       "low": "low",
       "medium": "medium",
       "high": "high"
+    },
+    "quickPrompts": {
+      "replace": "Find and replace \"Slow Websites\" with \"Better Sites\" everywhere.",
+      "list": "List installed plugins, active theme, and editable collections.",
+      "homepage": "Create a homepage draft with hero, proof, CTA, and FAQ."
     }
   }
 }

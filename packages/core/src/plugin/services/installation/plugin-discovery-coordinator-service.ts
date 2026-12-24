@@ -127,7 +127,7 @@ export class PluginDiscoveryCoordinatorService {
       if (!again) throw error;
       await this.lifecycle.register(again.plugin, again.path);
       PluginReleaseRollback.recordStarted(slug, previousVersion);
-      await this.registry.writeLog('WARN', `Rolled back "${slug}" from v${failedVersion} to v${previousVersion}: ${reason}`, slug);
+      await this.registry.writeLog('WARN', `Rolled back "${slug}" from v${failedVersion} to v${previousVersion}: ${reason}`, slug, { event: 'plugin.rolledBack', plugin: slug, from: failedVersion, to: previousVersion, reason });
       await this.lifecycle.approval.notify(PluginReleaseRollback.TEMPLATE, { slug, failedVersion, previousVersion, reason });
     }
   }

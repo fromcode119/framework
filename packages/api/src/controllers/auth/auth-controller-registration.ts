@@ -123,7 +123,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!result.ok) return res.status(400).json({ error: result.reason === TokenErrorReason.EXPIRED ? 'Verification link has expired. Please request a new one.' : 'Invalid verification token', code: (result.reason === TokenErrorReason.EXPIRED ? AuthErrorCode.TOKEN_EXPIRED : AuthErrorCode.TOKEN_INVALID).value });
     await SignupProfile.apply(this.db, result.userId, String(result.email)).catch((error) => this.manager.writeLog('ERROR', `Sign-up profile not saved: ${error?.message}`, 'system', { userId: result.userId }));
     this.manager.hooks.emit('auth:user:verified', { userId: result.userId, email: result.email, context: result.context });
-    await this.manager.writeLog('INFO', `Email verified for user ${result.email}`, 'system', { userId: result.userId, email: result.email, context: result.context }).catch(() => {});
+    await this.manager.writeLog('INFO', `Email verified for user ${result.email}`, 'system', { event: 'auth.email.verified', userId: result.userId, email: result.email, context: result.context }).catch(() => {});
     const workspace = await this.pendingWorkspaces?.settle(String(result.userId), String(result.email), this.getRequestHostAndProto(req));
     return res.json({ success: true, message: 'Email verified successfully. You can now sign in.', user: { id: String(result.userId), email: result.email }, ...(workspace ? { workspace } : {}) });
   }

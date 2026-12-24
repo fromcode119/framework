@@ -246,6 +246,7 @@ export class LifecycleService {
       }
       plugin.state = PluginState.LOADING;
       // Its tables stand before its own code runs: a first `onEnable` writes its starting rows into them.
+      if (plugin.startBeforeEnable) await plugin.startBeforeEnable(ctx);
       await this.activation.syncPluginCollections(slug);
       // An isolated plugin's `onEnable` is a forwarding stub (T5): it runs in the plugin's own process.
       if (plugin.onEnable) await plugin.onEnable(ctx);
@@ -268,7 +269,7 @@ export class LifecycleService {
 
       await this.registry.savePluginState(slug, PluginState.ACTIVE, plugin.approvedCapabilities, plugin.manifest.version);
       await this.registry.clearPluginHeld(slug);
-      await this.registry.writeLog('INFO', `Plugin "${slug}" successfully enabled.`, slug);
+      await this.registry.writeLog('INFO', `Plugin "${slug}" successfully enabled.`, slug, { event: 'plugin.enabled', plugin: slug });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       await this.failureIsolation.markPluginError(plugin, message);

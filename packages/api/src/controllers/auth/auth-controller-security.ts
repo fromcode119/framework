@@ -114,7 +114,7 @@ export class AuthControllerSecurity extends AuthControllerEmailChange {
       'INFO',
       `API token created for user ${userId}`,
       'system',
-      { userId, tokenId: id, name, scopes, expiresAt }
+      { event: 'auth.tokenCreated', userId, tokenId: id, name, scopes, expiresAt }
     ).catch(() => {});
 
     return res.status(201).json({
@@ -153,7 +153,7 @@ export class AuthControllerSecurity extends AuthControllerEmailChange {
       'INFO',
       `API token revoked for user ${userId}`,
       'system',
-      { userId, tokenId }
+      { event: 'auth.tokenRevoked', userId, tokenId }
     ).catch(() => {});
 
     return res.json({ success: true });

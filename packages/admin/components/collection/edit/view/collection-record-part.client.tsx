@@ -40,11 +40,16 @@ export class CollectionRecordPart extends Reactor {
   /** The parts something on this site answers for. */
   @state private provided: string[] = [];
 
+  /** Parts whose keeper did not answer (a process being replaced): nothing may be said of what they hold. */
+  @state private unread: string[] = [];
+
   private alive = false;
+  private tries = 0;
+  private again: number | null = null;
 
   componentDidMount(): void {
     this.alive = true;
-    this.onUnmount(() => { this.alive = false; });
+    this.onUnmount(() => { this.alive = false; if (this.again !== null) window.clearTimeout(this.again); });
     void this.fetchItems(false);
     // Back from a page that added a record here (an invoice made from this order) restores this page
     // from the browser's memory as it was; read the links again so what was just made is on it.
@@ -64,11 +69,22 @@ export class CollectionRecordPart extends Reactor {
       if (!this.alive) return;
       this.actions = result.actions;
       this.provided = result.parts;
+      this.unread = result.unread;
       this.items = result.items;
+      this.askAgain();
     } catch {
       // The linked-records list reports a failed load; a section stays as its own fields.
       if (this.alive) this.items = [];
     }
+  }
+
+  /** A part that could not be read fills itself in once its keeper is back, without the page being reloaded. */
+  private askAgain(): void {
+    if (this.again !== null) window.clearTimeout(this.again);
+    this.again = null;
+    if (!this.unread.length) { this.tries = 0; return; }
+    if (++this.tries > RecordPartSource.MOST_TRIES) return;
+    this.again = window.setTimeout(() => void this.fetchItems(false), RecordPartSource.AGAIN_MS);
   }
 
   @bound private open(item: IRecordsHubItem): void { RecordsHubOpenItem.open(item, this.navigate); }
@@ -122,12 +138,19 @@ export class CollectionRecordPart extends Reactor {
 
   /** Whether anything here keeps such records: without it "none yet" would be said of a thing the site does not have. */
   private isProvided(term: string): boolean {
-    return this.provided.some((part) => part === term || part.startsWith(`${term}.`) || term.startsWith(`${part}.`));
+    return CollectionRecordPart.covers(this.provided, term);
+  }
+
+  private static covers(parts: string[], term: string): boolean {
+    return parts.some((part) => part === term || part.startsWith(`${term}.`) || term.startsWith(`${part}.`));
   }
 
   /** Nothing yet: the collection's words for that, and the first thing that can be started beside them. */
   private renderEmpty(part: { term: string; empty: string; menu: boolean; settled: boolean }): ReactNode {
     if (part.settled || !this.isProvided(part.term)) return null;
+    if (CollectionRecordPart.covers(this.unread, part.term)) {
+      return <div key={part.term} className="fc-record-part__empty"><span className="fc-record-part__empty-text">{AdminI18n.t('collection.edit.relatedFailed')}</span></div>;
+    }
     const first = this.standalone ? undefined : this.actionsOf(part.term)[0];
     if (!part.empty && !first) return null;
     return (

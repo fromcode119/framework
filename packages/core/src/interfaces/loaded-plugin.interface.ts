@@ -1,6 +1,7 @@
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
+import { PluginContext } from '@core/plugin/plugin-context';
 import { IFromcodePlugin } from '@core/interfaces/fromcode-plugin.interface';
 
 /**
@@ -23,6 +24,8 @@ export interface ILoadedPlugin extends IFromcodePlugin {
    * function survives the copy and is asked each time.
    */
   isRunning?: () => boolean;
+  /** For a plugin in its own process that is not running yet: starts it and runs the `onInit` it owes, ahead of `onEnable`. */
+  startBeforeEnable?: (ctx: PluginContext) => Promise<void>;
   path?: string; // Absolute path to the plugin folder
   approvedCapabilities?: string[];
   /**

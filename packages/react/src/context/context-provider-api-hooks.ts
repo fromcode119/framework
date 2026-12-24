@@ -1,6 +1,6 @@
 import { ClientType } from '@fromcode119/core/client';
 import React from 'react';
-import { BrowserStateClient, ConsoleScopeHeaders, CookieConstants, SystemApiPaths } from '@fromcode119/core/client';
+import { BrowserStateClient, ConsoleScopeHeaders, CookieConstants, ServerRestartWait, SystemApiPaths } from '@fromcode119/core/client';
 import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
 import { IMenuCounterpart } from '@react/interfaces/menu-counterpart.interface';
 import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
@@ -85,8 +85,11 @@ export class ContextProviderApiHooks {
       const method = String(fetchOptions.method || 'GET').toUpperCase();
       const isUnsafeMethod = !['GET', 'HEAD', 'OPTIONS'].includes(method);
 
+      // In the console a shared read waits for a server that is being replaced; a visitor's page is not held.
+      const waits = clientType === ClientType.ADMIN_UI && method === 'GET' && !noDedupe;
+
       const execute = async () => {
-        const response = await fetch(url, {
+        const response = await ServerRestartWait.read(() => fetch(url, {
           ...fetchOptions,
           credentials: fetchOptions.credentials || 'include',
           headers: {
@@ -96,7 +99,7 @@ export class ContextProviderApiHooks {
             ...(isUnsafeMethod && !existingHeaders['X-Requested-With'] ? { 'X-Requested-With': 'XMLHttpRequest' } : {}),
             ...(isUnsafeMethod && csrfToken && !existingHeaders['X-CSRF-Token'] ? { 'X-CSRF-Token': csrfToken } : {}),
           },
-        });
+        }), waits ? undefined : []);
 
         if (!response.ok) {
           if (response.status === 404 && url.includes(SystemApiPaths.ALL.SYSTEM.RESOLVE)) {

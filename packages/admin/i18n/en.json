@@ -3320,7 +3320,14 @@
         "heldFailed": "The update to v{{version}} could not be kept, so the previous version is running and v{{version}} is not tried again automatically. {{error}} Press the Install button to try it again.",
         "heldRolling": "v{{version}} is waiting: the deploy mode is rolling, and rolling was not possible ({{reason}}). Nothing was changed and every site is up. It is tried again tonight between 02:00 and 05:00 UTC, or install it now with a restart.",
         "updateWithRestart": "Update to v{{version}} with restart",
-        "updateWithRestartExplained": "The apps are replaced in place: every site is unavailable for about two minutes while the new version starts."
+        "updateWithRestartExplained": "The apps are replaced in place: every site is unavailable for about two minutes while the new version starts.",
+        "steps": {
+          "download": "downloading",
+          "replace": "replacing the running apps",
+          "check": "checking that the new version answers",
+          "finish": "finishing",
+          "undo": "returning to the previous version"
+        }
       },
       "pluginAuto": {
         "automatic": "Install marketplace plugin updates automatically",
@@ -4022,7 +4029,7 @@
     "httpErrorStatus": "HTTP error! status: {{status}}",
     "apiIsBackWaitingFor": "API is back — waiting for the catalog to show the new versions...",
     "waitingForTheApiRestart": "Waiting for the API restart...",
-    "theApiIsRestartingWaiting": "The API is restarting — waiting for it to come back...",
+    "theApiIsRestartingWaiting": "The system is being updated. Wait a moment, it will continue by itself.",
     "pluginInstallFailed": "Plugin install failed.",
     "pluginIsInstalledTheApi": "Plugin \"{{pluginSlug}}\" is installed. The API restarted to load the new runtime.",
     "derivedFromTheFrontendLanguage": "{{label}}, derived from the frontend language “{{language}}”",
@@ -5137,9 +5144,51 @@
           "unknownUser": "No such account",
           "locked": "Locked after repeated failures",
           "suspended": "Account suspended",
-          "circle": "Signed in"
+          "circle": "Signed in",
+          "provider": "Signed in with {{provider}}",
+          "link": "Signed in with a link",
+          "workspace": "Opened the console from the selling site"
         },
-        "registered": "Account created"
+        "registered": "Account created",
+        "logout": "Signed out",
+        "setup": "The system was set up and the first administrator created",
+        "tokenCreated": "API token created",
+        "tokenRevoked": "API token revoked",
+        "guest": {
+          "started": "Guest account started in the app",
+          "linked": "Guest account saved with an email",
+          "merged": "Guest account merged into an existing one"
+        },
+        "twoFactor": {
+          "failed": "Wrong verification code",
+          "success": "Verification code accepted"
+        },
+        "email": {
+          "changeRequested": "Email change requested: {{newEmail}}",
+          "changed": "Email changed from {{oldEmail}} to {{newEmail}}",
+          "verified": "Email confirmed"
+        },
+        "password": {
+          "changed": "Password changed",
+          "resetRequested": "New password requested",
+          "resetSent": "An administrator sent a new password link",
+          "reset": "New password set"
+        },
+        "accountDeleted": "Account deleted by its owner",
+        "noticeFailed": "A security notification could not be sent",
+        "workspace": {
+          "created": "Workspace {{slug}} created",
+          "failed": "A workspace could not be created"
+        }
+      },
+      "plugin": {
+        "enabled": "Plugin turned on",
+        "disabled": "Plugin turned off",
+        "approved": "Plugin access approved",
+        "hostsApproved": "Plugin network access kept: {{hosts}}",
+        "autoApproved": "Plugin access approved automatically",
+        "failed": "Plugin stopped with an error: {{reason}}",
+        "rolledBack": "Plugin returned from {{from}} to {{to}}: {{reason}}"
       }
     },
     "entryNumber": "Entry #{{id}}",

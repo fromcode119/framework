@@ -1,4 +1,4 @@
-import { AdminScopeHeaderConstants, BrowserStateClient, CookieConstants } from '@fromcode119/core/client';
+import { AdminScopeHeaderConstants, BrowserStateClient, CookieConstants, ServerRestartWait } from '@fromcode119/core/client';
 import { AdminApiHttpService } from '@/lib/api-http-service';
 import { AdminApiSessionGuardService } from '@/lib/api-session-guard-service';
 import { AdminSiteBinding } from '@/lib/admin-site-binding';
@@ -19,6 +19,7 @@ export class AdminApi {
     return AdminApiHttpService.getURL(path);
   }
 
+  /** A read waits for a server that is being replaced; one that is not shared (`noDedupe`) is a caller's own check and is not held. */
   static async get(path: string, options?: RequestInit & { noDedupe?: boolean }): Promise<any> {
     if (options?.noDedupe) {
       return AdminApi.request(path, { ...options, method: 'GET' });
@@ -44,7 +45,7 @@ export class AdminApi {
       return inFlight;
     }
 
-    const requestPromise = AdminApi.request(path, { ...options, method: 'GET' })
+    const requestPromise = AdminApi.request(path, { ...options, method: 'GET' }, ServerRestartWait.PAUSES_MS)
       .then((data) => {
         AdminApi.cachedGetResponses.set(dedupeKey, {
           expiresAt: Date.now() + AdminApi.GET_RESPONSE_TTL_MS,
@@ -194,13 +195,13 @@ export class AdminApi {
     };
   }
 
-  private static async request(path: string, options: RequestInit = {}): Promise<any> {
+  private static async request(path: string, options: RequestInit = {}, pauses: readonly number[] = []): Promise<any> {
     const url = AdminApi.getURL(path);
-    const response = await fetch(url, {
+    const response = await ServerRestartWait.read(() => fetch(url, {
       ...options,
       headers: { ...AdminApiHttpService.buildHeaders(options), ...AdminSiteBinding.headers(options.method) },
       credentials: 'include',
-    });
+    }), pauses);
 
     AdminApiSessionGuardService.handleUnauthorized(response, url);
     return AdminApiHttpService.parseResponse(response, url);

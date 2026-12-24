@@ -3320,7 +3320,14 @@
         "heldFailed": "A v{{version}} verzióra való frissítést nem sikerült megtartani, ezért az előző verzió fut, és a v{{version}} automatikusan nem kerül újrapróbálásra. {{error}} Az újrapróbáláshoz nyomja meg a Telepítés gombot.",
         "heldRolling": "A v{{version}} várakozik: a telepítési mód rolling, és a rolling nem volt lehetséges ({{reason}}). Semmi sem változott, minden oldal működik. Újrapróbálás ma éjjel 02:00 és 05:00 UTC között, vagy telepítse most újraindítással.",
         "updateWithRestart": "Frissítés v{{version}} verzióra újraindítással",
-        "updateWithRestartExplained": "Az alkalmazások helyben cserélődnek: az új verzió indulása alatt minden oldal körülbelül két percig elérhetetlen."
+        "updateWithRestartExplained": "Az alkalmazások helyben cserélődnek: az új verzió indulása alatt minden oldal körülbelül két percig elérhetetlen.",
+        "steps": {
+          "download": "downloading",
+          "replace": "replacing the running apps",
+          "check": "checking that the new version answers",
+          "finish": "finishing",
+          "undo": "returning to the previous version"
+        }
       },
       "pluginAuto": {
         "automatic": "Piactéri bővítményfrissítések automatikus telepítése",
@@ -5137,9 +5144,51 @@
           "unknownUser": "No such account",
           "locked": "Locked after repeated failures",
           "suspended": "Account suspended",
-          "circle": "Signed in"
+          "circle": "Signed in",
+          "provider": "Signed in with {{provider}}",
+          "link": "Signed in with a link",
+          "workspace": "Opened the console from the selling site"
         },
-        "registered": "Account created"
+        "registered": "Account created",
+        "logout": "Signed out",
+        "setup": "The system was set up and the first administrator created",
+        "tokenCreated": "API token created",
+        "tokenRevoked": "API token revoked",
+        "guest": {
+          "started": "Guest account started in the app",
+          "linked": "Guest account saved with an email",
+          "merged": "Guest account merged into an existing one"
+        },
+        "twoFactor": {
+          "failed": "Wrong verification code",
+          "success": "Verification code accepted"
+        },
+        "email": {
+          "changeRequested": "Email change requested: {{newEmail}}",
+          "changed": "Email changed from {{oldEmail}} to {{newEmail}}",
+          "verified": "Email confirmed"
+        },
+        "password": {
+          "changed": "Password changed",
+          "resetRequested": "New password requested",
+          "resetSent": "An administrator sent a new password link",
+          "reset": "New password set"
+        },
+        "accountDeleted": "Account deleted by its owner",
+        "noticeFailed": "A security notification could not be sent",
+        "workspace": {
+          "created": "Workspace {{slug}} created",
+          "failed": "A workspace could not be created"
+        }
+      },
+      "plugin": {
+        "enabled": "Plugin turned on",
+        "disabled": "Plugin turned off",
+        "approved": "Plugin access approved",
+        "hostsApproved": "Plugin network access kept: {{hosts}}",
+        "autoApproved": "Plugin access approved automatically",
+        "failed": "Plugin stopped with an error: {{reason}}",
+        "rolledBack": "Plugin returned from {{from}} to {{to}}: {{reason}}"
       }
     },
     "entryNumber": "#{{id}} bejegyzés",

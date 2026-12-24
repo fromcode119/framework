@@ -69,7 +69,7 @@ export class PluginTeardownService {
       EmailTemplateRegistry.unregisterBySender(slug);
       if (options.persistState !== false) {
         await this.registry.savePluginState(slug, PluginState.INACTIVE, undefined, plugin.manifest.version);
-        await this.registry.writeLog('INFO', `Plugin "${slug}" disabled.`, slug);
+        await this.registry.writeLog('INFO', `Plugin "${slug}" disabled.`, slug, { event: 'plugin.disabled', plugin: slug });
       }
     } catch (error) {
       this.logger.error(`Error disabling plugin "${slug}": ${error}`);

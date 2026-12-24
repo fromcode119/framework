@@ -46,7 +46,7 @@ export class ClientLayoutHeader extends AdminComponent {
 
   private async checkStatus(): Promise<void> {
     try {
-      const data = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.HEALTH);
+      const data = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.HEALTH, { noDedupe: true });
       if (this.mounted) {
         this.apiStatus = ApiStatus.ONLINE;
         this.isMaintenance = data.maintenance === true;

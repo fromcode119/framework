@@ -147,7 +147,7 @@ export class AuthControllerSsoAccounts extends AuthControllerRegistration {
       'INFO',
       `SSO login for ${email} via ${provider}`,
       'system',
-      { userId: user.id, email, provider, ip: NetworkAddressUtils.resolveClientIp(req) }
+      { event: 'auth.login.provider', userId: user.id, email, provider, ip: NetworkAddressUtils.resolveClientIp(req) }
     ).catch(() => {});
     return loginResult;
   }

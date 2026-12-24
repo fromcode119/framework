@@ -27,7 +27,7 @@ export class PluginFailedSwapRollback {
     await this.reloadHost(slug, previousManifest);
     const message = `Rolled back "${slug}" from v${manifest.version} to v${restored} because v${manifest.version} could not start: ${reason}`;
     this.logger.warn(message);
-    await this.registry.writeLog('WARN', message, slug);
+    await this.registry.writeLog('WARN', message, slug, { event: 'plugin.rolledBack', plugin: slug, from: String(manifest.version), to: restored, reason });
     await this.notify({ slug, failedVersion: manifest.version, previousVersion: restored, reason });
     throw new Error(message);
   }
