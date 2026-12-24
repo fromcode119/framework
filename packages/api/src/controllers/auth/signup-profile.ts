@@ -1,4 +1,4 @@
-import { CoercionUtils, SignupFieldMode, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, RequestContextUtils, SignupFieldMode, SystemConstants } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { PeopleSelfService } from '@api/services/people-self-service';
@@ -38,7 +38,7 @@ export class SignupProfile {
   /** Keeps what was accepted until the account's email is verified. */
   async remember(userId: unknown): Promise<void> {
     if (Object.keys(this.record).length === 0) return;
-    await PendingSignupWorkspace.metaStore(this.db).put(SignupFieldMode.pendingKey(userId), JSON.stringify(this.record));
+    await PendingSignupWorkspace.metaStore(this.db).put(SignupFieldMode.pendingKey(userId), JSON.stringify({ siteId: RequestContextUtils.getTenantId() ?? '', record: this.record }));
   }
 
   /** Writes what a now verified account gave at sign-up onto its person record; nothing when it gave none. */
@@ -46,9 +46,16 @@ export class SignupProfile {
     const store = PendingSignupWorkspace.metaStore(db);
     const raw = await store.get(SignupFieldMode.pendingKey(userId));
     if (!raw) return;
-    const user = await db.findOne(SystemConstants.TABLE.USERS, { id: userId });
-    const people = new PeopleSelfService(db);
-    await people.updateSelf(await people.resolveSelf({ id: userId, email, firstName: user?.firstName, lastName: user?.lastName }), CoercionUtils.toObject(JSON.parse(raw)));
+    const pending = CoercionUtils.toObject(JSON.parse(raw));
+    const write = async () => {
+      const user = await db.findOne(SystemConstants.TABLE.USERS, { id: userId });
+      const people = new PeopleSelfService(db);
+      await people.updateSelf(await people.resolveSelf({ id: userId, email, firstName: user?.firstName, lastName: user?.lastName }), CoercionUtils.toObject(pending.record));
+    };
+    // The confirmation link works on every site; the person belongs to the site that was signed up on.
+    const siteId = CoercionUtils.toString(pending.siteId);
+    if (!siteId || RequestContextUtils.getTenantId() === siteId) await write();
+    else await RequestContextUtils.storage.run({ ...(RequestContextUtils.storage.getStore() ?? {}), tenantId: siteId } as never, () => db.withTenant(siteId, write));
     await store.remove(SignupFieldMode.pendingKey(userId));
   }
 

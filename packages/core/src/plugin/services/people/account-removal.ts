@@ -37,7 +37,7 @@ export class AccountRemoval {
     for (const tenantId of sites) await this.inSite(tenantId, run);
     if (!sites.length) await run();
     if (failed.length) throw new AccountRemovalError(failed);
-    await this.db.delete(SystemConstants.TABLE.META, { key: SignupFieldMode.pendingKey(user.id) });
+    await this.db.withPlatformAdmin(() => this.db.delete(SystemConstants.TABLE.META, { key: SignupFieldMode.pendingKey(user.id) }));
     return account;
   }
 

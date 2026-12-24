@@ -37,6 +37,19 @@ describe('SignupProfile', () => {
     expect(rows.get('meta')).toHaveLength(0);
   });
 
+  it('writes to the site that was signed up on, wherever the link is opened', async () => {
+    const seen: string[] = [];
+    const rows = [{ key: 'signup_profile_pending:7', value: JSON.stringify({ siteId: 'site-a', record: { phone: '+359881234567' } }) }];
+    const db = {
+      withPlatformAdmin: (run: () => unknown) => run(),
+      withTenant: async (id: string) => { seen.push(id); },
+      findOne: async () => rows[0],
+      delete: async () => true,
+    } as never;
+    await SignupProfile.apply(db, 7, 'a@b.test');
+    expect(seen).toEqual(['site-a']);
+  });
+
   it('accepts real values and empty optional ones', async () => {
     expect(await profile('optional', 'optional').refusal({})).toBeNull();
     expect(await profile('required', 'required').refusal({ phone: '+359 88 123 4567', birthDate: '1991-04-12' })).toBeNull();

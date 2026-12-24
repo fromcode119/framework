@@ -76,7 +76,7 @@ export class AuthControllerAccountDeletion extends AuthControllerAccount {
     // account is not what they asked for.
     if (leavesOneSite) await this.upsertMeta(AccountScope.leftSiteKey(userId, String(RequestContextUtils.getTenantId())), new Date().toISOString());
     else await ErasureSignInLock.lock(this.db, this.auth, userId);
-    if (!leavesOneSite) await this.db.delete(SystemConstants.TABLE.META, { key: SignupFieldMode.pendingKey(userId) });
+    if (!leavesOneSite) await this.db.withPlatformAdmin(() => this.db.delete(SystemConstants.TABLE.META, { key: SignupFieldMode.pendingKey(userId) }));
     await this.revokeAllSessionsForUser(userId);
     // No address or client IP: this line is written AFTER the journals were anonymised.
     await this.manager.writeLog('INFO', `Account self-deleted for user ${userId}${everywhere ? ' on every site' : ''}`, 'system', { userId }).catch(() => {});
