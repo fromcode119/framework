@@ -1,6 +1,6 @@
 import { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
-import { SdkClient, BrowserStateClient, LocalPathUtils, RouteConstants } from '@fromcode119/core/client';
+import { SdkClient, BrowserStateClient, LocalPathUtils, RouteConstants, SystemConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import { PasswordInput } from '@react/auth/password-input';
@@ -37,6 +37,11 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
   /** Framework session store: `storeSession(token, user)` — writes the auth cookie + cached user. */
   protected get session(): any {
     return new SdkClient(this.api).getSystemAuthSession();
+  }
+
+  /** One of the site's public settings, as the page carries it. */
+  protected systemSetting(key: string): unknown {
+    return ((this.globalSettings[SystemConstants.PUBLIC_SETTINGS_NAMESPACE] || {}) as Record<string, unknown>)[key];
   }
 
   /** Translate with an English default so the framework renders complete even with no locale pack. */

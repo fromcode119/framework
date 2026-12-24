@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
-import { LocalPathUtils, RouteConstants, SdkClient } from '@fromcode119/core/client';
+import { LocalPathUtils, RouteConstants, SdkClient, SignupPageMediaList, SystemConstants } from '@fromcode119/core/client';
+import { AuthAside } from '@react/auth/auth-aside';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthLoginForm } from '@react/auth/auth-login-form';
 import { AuthRegisterForm } from '@react/auth/auth-register-form';
@@ -170,8 +171,20 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     }
   }
 
+  /** Beside the logo and pictures the site picked; with none picked, the card alone. */
+  private framed(card: ReactNode): ReactNode {
+    const logo = String(this.systemSetting(SystemConstants.META_KEY.SIGNUP_PAGE_LOGO) ?? '').trim();
+    const images = SignupPageMediaList.of(this.systemSetting(SystemConstants.META_KEY.SIGNUP_PAGE_IMAGES));
+    if (!logo && images.length === 0) return card;
+    return (
+      <div className="fc-auth__split">
+        <AuthAside logo={logo} images={images} />
+        {card}
+      </div>
+    );
+  }
+
   render(): ReactNode {
-    if (this.state.signedInUser) return this.renderSignedIn();
-    return this.renderForm();
+    return this.framed(this.state.signedInUser ? this.renderSignedIn() : this.renderForm());
   }
 }
