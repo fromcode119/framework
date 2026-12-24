@@ -175,7 +175,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {createsWorkspace ? this.renderField(this.tr('auth.register.workspaceName', 'Business or brand name'), 'text', workspaceName, (v) => this.setState({ workspaceName: v }), { autoComplete: 'organization', name: 'workspaceName' }) : null}
-          <div className="fc-auth__row">
+          <div className="fc-auth__names">
             {this.renderField(this.tr('auth.register.firstName', 'First name'), 'text', firstName, (v) => this.setState({ firstName: v }), { autoComplete: 'given-name', name: 'firstName' })}
             {this.renderField(this.tr('auth.register.lastName', 'Last name'), 'text', lastName, (v) => this.setState({ lastName: v }), { autoComplete: 'family-name', name: 'lastName' })}
           </div>

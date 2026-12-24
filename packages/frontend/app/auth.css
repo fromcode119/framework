@@ -202,12 +202,12 @@
   }
 }
 
-.fc-auth__row {
+.fc-auth__names {
   display: flex;
   gap: 12px;
 }
 
-.fc-auth__row > * {
+.fc-auth__names > * {
   flex: 1;
   min-width: 0;
 }
