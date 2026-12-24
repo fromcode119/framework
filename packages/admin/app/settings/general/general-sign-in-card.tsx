@@ -1,4 +1,5 @@
 import { RouteConstants, ThemeMode } from '@fromcode119/core/client';
+import { GeneralSignupFieldRow } from '@/app/settings/general/general-signup-field-row';
 import { Dispatch, ReactNode, SetStateAction } from 'react';
 import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { Card } from '@/components/ui/view/card.client';
@@ -48,6 +49,16 @@ export class GeneralSignInCard extends PureReactor {
   }
 
   @bound
+  protected changeSignupPhoneField(signup_phone_field: string): void {
+    this.setSettings((prev) => ({ ...prev, signup_phone_field }));
+  }
+
+  @bound
+  protected changeSignupBirthDateField(signup_birth_date_field: string): void {
+    this.setSettings((prev) => ({ ...prev, signup_birth_date_field }));
+  }
+
+  @bound
   protected changeAppAuthEnabled(val: boolean): void {
     this.setSettings((prev) => ({ ...prev, app_auth_enabled: val, app_registration_enabled: val ? prev.app_registration_enabled : false, app_anonymous_enabled: val ? prev.app_anonymous_enabled : false }));
   }
@@ -73,7 +84,7 @@ export class GeneralSignInCard extends PureReactor {
     const theme = this.theme;
     return (
       <>
-        {this.anyShown('frontend_auth_enabled', 'frontend_registration_enabled', 'signup_page_path', 'app_auth_enabled', 'app_registration_enabled', 'app_anonymous_enabled', 'account_section_order') && (
+        {this.anyShown('frontend_auth_enabled', 'frontend_registration_enabled', 'signup_page_path', 'signup_phone_field', 'signup_birth_date_field', 'app_auth_enabled', 'app_registration_enabled', 'app_anonymous_enabled', 'account_section_order') && (
           <Card title={AdminI18n.t('settings.general.frontendAuth')} description={AdminI18n.t('settings.general.frontendAuthCardDescription')}>
             {this.shown('frontend_auth_enabled') && (
               <SettingRow
@@ -116,6 +127,13 @@ export class GeneralSignInCard extends PureReactor {
                   disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled}
                 />
               </SettingRow>
+            )}
+
+            {this.shown('signup_phone_field') && (
+              <GeneralSignupFieldRow theme={theme} title={AdminI18n.t('settings.general.signupPhoneField')} value={settings.signup_phone_field} onChange={this.changeSignupPhoneField} disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled} />
+            )}
+            {this.shown('signup_birth_date_field') && (
+              <GeneralSignupFieldRow theme={theme} title={AdminI18n.t('settings.general.signupBirthDateField')} value={settings.signup_birth_date_field} onChange={this.changeSignupBirthDateField} disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled} />
             )}
 
             {this.shown('app_auth_enabled') && (

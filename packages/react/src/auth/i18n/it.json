@@ -98,7 +98,10 @@
       "haveAccount": "Hai già un account?",
       "loginLink": "Accedi",
       "workspaceName": "Nome dell'attività o del marchio",
-      "sentTo": "Abbiamo inviato un link a {{email}}. Aprilo per confermare l'indirizzo, poi accedi."
+      "sentTo": "Abbiamo inviato un link a {{email}}. Aprilo per confermare l'indirizzo, poi accedi.",
+      "phone": "Telefono",
+      "birthDate": "Data di nascita",
+      "optional": "facoltativo"
     },
     "errors": {
       "alreadySignedIn": "Hai già effettuato l'accesso.",
@@ -128,7 +131,11 @@
       "passwordSameAsCurrent": "Scegli una password diversa da quella attuale.",
       "passwordRecentlyUsed": "Hai usato questa password di recente. Scegline una nuova.",
       "passwordBreached": "Questa password è apparsa in una violazione di dati. Scegline una diversa.",
-      "workspaceNameRequired": "Inserisci il nome della tua attività."
+      "workspaceNameRequired": "Inserisci il nome della tua attività.",
+      "phoneRequired": "Inserisci il tuo numero di telefono.",
+      "phoneInvalid": "Inserisci un numero di telefono valido.",
+      "birthDateRequired": "Inserisci la tua data di nascita.",
+      "birthDateInvalid": "Inserisci una data reale o lascia vuoti i tre campi."
     },
     "verify": {
       "title": "Conferma la tua email",

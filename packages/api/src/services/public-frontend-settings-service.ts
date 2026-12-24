@@ -17,6 +17,9 @@ export class PublicFrontendSettingsService {
     SystemConstants.META_KEY.FRONTEND_REGISTRATION_ENABLED,
     // The page the sign-in form's sign-up link opens.
     SystemConstants.META_KEY.SIGNUP_PAGE_PATH,
+    // Which extra profile fields the sign-up form asks for.
+    SystemConstants.META_KEY.SIGNUP_PHONE_FIELD,
+    SystemConstants.META_KEY.SIGNUP_BIRTH_DATE_FIELD,
     SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION,
     // Which renderer draws the site's pages on the server — the storefront decides per render.
     SystemConstants.META_KEY.SSR_RENDERER,

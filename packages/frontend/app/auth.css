@@ -63,6 +63,20 @@
   color: #0f172a;
 }
 
+.fc-auth__date {
+  display: flex;
+  gap: 8px;
+}
+
+.fc-auth__date-part {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-auth__date-part--year {
+  flex: 1.4;
+}
+
 .fc-auth__input:focus {
   border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);

@@ -16,6 +16,7 @@ import { CoercionUtils } from '@fromcode119/core';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
 import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
+import { SignupProfile } from '@api/controllers/auth/signup-profile';
 
 export abstract class AuthControllerRegistration extends AuthControllerTokenSupport {
   /** The workspace a site's sign-up offers, owed until the email is proved; absent where none is wired (tests, tools). */
@@ -33,8 +34,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
       const normalizedKey = String(key || '').trim();
       if (!normalizedKey) continue;
       if (value === undefined || value === null) continue;
-      if (typeof value === 'string') { const trimmed = value.trim(); if (!trimmed) continue; output[normalizedKey] = trimmed; continue; }
-      output[normalizedKey] = value;
+      if (typeof value === 'string' && !value.trim()) continue;
+      output[normalizedKey] = typeof value === 'string' ? value.trim() : value;
     }
     return Object.keys(output).length ? output : undefined;
   }
@@ -58,6 +59,10 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     const workspaceName = CoercionUtils.toString(req.body?.workspaceName).trim().slice(0, 120);
     if (offer?.enabled && !workspaceName) return res.status(400).json({ error: 'A name for your workspace is required', code: AuthErrorCode.WORKSPACE_NAME_REQUIRED.value });
 
+    const profile = new SignupProfile(this.db, (key) => this.getMetaValue(key));
+    const refused = await profile.refusal(req.body);
+    if (refused) return res.status(400).json(refused);
+
     const hashedPassword = await this.auth.hashPassword(String(password));
     const newUser: any = await this.db.insert(SystemConstants.TABLE.USERS, {
       email: normalizedEmail, password: hashedPassword, roles: ['customer'],
@@ -69,9 +74,9 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     await this.pushPasswordHistory(newUser.id, hashedPassword);
     await this.upsertMeta(this.getPasswordChangedAtKey(newUser.id), new Date().toISOString());
     await this.joinStorefrontSite(req, newUser.id);
+    await profile.save({ id: newUser.id, email: normalizedEmail, firstName: newUser.firstName, lastName: newUser.lastName });
     // Created on verification, not now: an address nobody has proved they own gets no workspace.
     if (offer?.enabled) await this.pendingWorkspaces?.remember(newUser.id, siteId, workspaceName);
-
     const verification = await this.issueEmailVerificationToken(newUser.id, normalizedEmail, flowContext);
     const verificationUrl = await this.buildEmailVerificationUrl(req, verification.token, req.body?.next);
     const emailSent = await this.sendVerificationEmail({ to: normalizedEmail, verificationUrl, firstName: String(firstName || '').trim() });
@@ -79,10 +84,8 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     this.manager.hooks.emit('auth:user:registered', { userId: newUser.id, email: normalizedEmail, context: flowContext });
     await this.manager.writeLog('INFO', `User registered: ${normalizedEmail}`, 'system', { event: 'auth.registered', userId: newUser.id, email: normalizedEmail, context: flowContext, emailVerificationSent: emailSent }).catch(() => {});
 
-    // The account exists by now whether or not the email left. Answering 500 "try again" here sent the
-    // person back to a sign-up that then refused them as "already registered", with no way to get the
-    // email. Report the account as created and the delivery as failed: the verification step's
-    // "send again" (`resendVerification`) is the way forward, and it reports its own failures.
+    // The account exists whether or not the email left: report it created and the delivery failed (a 500 here
+    // sent people back to "already registered"). "Send again" (`resendVerification`) is the way forward.
     const response: Record<string, any> = {
       success: true, requiresEmailVerification: true, emailDelivery: emailSent ? 'sent' : 'failed',
       message: emailSent ? 'Registration successful. Please verify your email before signing in.' : 'Registration successful, but the verification email could not be sent. Request it again.',
@@ -96,10 +99,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     return res.status(201).json(response);
   }
 
-  /**
-   * The password rules this site enforces at sign-up. A form that cannot state them leaves people to
-   * find each rule by being refused, so they are public wherever sign-up is.
-   */
+  /** The password rules this site enforces at sign-up, public wherever sign-up is, so a form can state them. */
   async getPasswordPolicy(req: Request, res: Response) {
     if (!(await this.isFrontendAuthEnabledForRequest(req))) return res.status(404).json({ error: 'Not found' });
     const policy = await this.getPasswordPolicySettings();

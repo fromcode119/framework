@@ -8,6 +8,9 @@ export class CustomerAccountMetaKeys {
     FRONTEND_REGISTRATION_ENABLED: 'frontend_registration_enabled',
     /** The page of this site where people sign up, when it is not the framework's `/register`. Blank = `/register`. */
     SIGNUP_PAGE_PATH: 'signup_page_path',
+    /** Whether the sign-up form asks for a phone number and a birth date: `off`, `optional` or `required`. */
+    SIGNUP_PHONE_FIELD: 'signup_phone_field',
+    SIGNUP_BIRTH_DATE_FIELD: 'signup_birth_date_field',
     APP_AUTH_ENABLED: 'app_auth_enabled',
     APP_REGISTRATION_ENABLED: 'app_registration_enabled',
     APP_ANONYMOUS_ENABLED: 'app_anonymous_enabled',

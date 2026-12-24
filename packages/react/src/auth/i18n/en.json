@@ -98,7 +98,10 @@
       "haveAccount": "Already have an account?",
       "loginLink": "Sign in",
       "workspaceName": "Business or brand name",
-      "sentTo": "We sent a link to {{email}}. Open it to confirm the address, then sign in."
+      "sentTo": "We sent a link to {{email}}. Open it to confirm the address, then sign in.",
+      "phone": "Phone",
+      "birthDate": "Birth date",
+      "optional": "optional"
     },
     "errors": {
       "alreadySignedIn": "You are already signed in.",
@@ -128,7 +131,11 @@
       "passwordSameAsCurrent": "Choose a password different from your current one.",
       "passwordRecentlyUsed": "You used this password recently. Choose a new one.",
       "passwordBreached": "This password appeared in a data breach. Choose a different one.",
-      "workspaceNameRequired": "Please enter the name of your business."
+      "workspaceNameRequired": "Please enter the name of your business.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Please enter a valid phone number.",
+      "birthDateRequired": "Please enter your birth date.",
+      "birthDateInvalid": "Please enter a real birth date, or leave all three fields empty."
     },
     "verify": {
       "title": "Confirm your email",
