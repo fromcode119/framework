@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.901] - 2026-12-24
+
+### Changed
+
+- Enter in the site search of the console opens the first site found.
+
+### Fixed
+
+- The updates page says in the console's language what the last update did to the sites, instead of a line of the updater's log.
+- In a menu area shared by several plugins each row carries the name of its plugin; two plugins that open on an overview both read "Overview".
+
 ## [0.2.900] - 2026-12-24
 
 ### Added

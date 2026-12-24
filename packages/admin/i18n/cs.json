@@ -3330,7 +3330,14 @@
         "updating": "Aktualizace na v{{to}}: {{step}}…",
         "failed": "Aktualizace na v{{to}} se nespustila: {{error}}",
         "rolledBack": "Aktualizace na v{{to}} byla vrácena, běží předchozí verze: {{error}}",
-        "deployMode": "Aplikace nahrazeny pomocí {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} je označena jako nekompatibilní, proto se neinstaluje automaticky. Přečtěte si její poznámky a poté stiskněte tlačítko Nainstalovat.",
         "succeeded": "Aktualizováno na v{{to}}.",
         "ready": "Služba aktualizací běží a každou minutu kontroluje nové verze.",

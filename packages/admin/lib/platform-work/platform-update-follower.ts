@@ -1,3 +1,4 @@
+import { DeployReasonText } from '@/lib/platform-work/deploy-reason-text';
 import { ConsoleScopeHeaders } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { AdminApi } from '@/lib/api';
@@ -66,7 +67,7 @@ export class PlatformUpdateFollower {
     const { status, plan } = update;
     const title = AdminI18n.t('settings.updates.systemUpdates');
     if (plan?.reason === 'heldRolling') {
-      return [{ type: NotificationType.INFO, title, message: AdminI18n.t('settings.updates.selfUpdate.heldRolling', { version: plan.heldBy, reason: status?.deployReason ?? '' }) }];
+      return [{ type: NotificationType.INFO, title, message: AdminI18n.t('settings.updates.selfUpdate.heldRolling', { version: plan.heldBy, reason: DeployReasonText.of(status?.deployReason) }) }];
     }
     if (status?.state === 'failed' || status?.state === 'rolledBack') {
       return [{ type: NotificationType.ERROR, title, message: AdminI18n.t(`settings.updates.selfUpdate.${status.state}`, { to: status.to, error: status.error }) }];

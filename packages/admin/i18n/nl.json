@@ -3330,7 +3330,14 @@
         "updating": "Bijwerken naar v{{to}}: {{step}}…",
         "failed": "De update naar v{{to}} is niet gestart: {{error}}",
         "rolledBack": "De update naar v{{to}} is teruggedraaid, de vorige versie draait: {{error}}",
-        "deployMode": "Apps vervangen via {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} is gemarkeerd als breaking en wordt daarom niet automatisch geïnstalleerd. Lees de notities en druk dan op de knop Installeren.",
         "succeeded": "Bijgewerkt naar v{{to}}.",
         "ready": "De updater draait en controleert elke minuut op nieuwe versies.",

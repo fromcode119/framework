@@ -102,7 +102,9 @@ export class NavSectionPages {
       const home = String(list[0]?.blockPath || `/${list[0]?.pluginSlug || ''}`);
       const landing = list.find((page) => NavUtils.normalizePath(page?.path) === home);
       const rest = landing ? list.filter((page) => page !== landing) : list;
-      const name = String(list[0]?.blockLabel || landing?.label || list[0]?.pluginLabel || list[0]?.label || '').trim();
+      // The work, else the plugin — never its landing page: two plugins that each open on an "Overview"
+      // would otherwise stand in the menu as two rows of that name.
+      const name = String(list[0]?.blockLabel || list[0]?.pluginLabel || landing?.label || list[0]?.label || '').trim();
       return { kind: 'group' as const, name, pages: rest, href: String(landing?.path || rest[0]?.path || '') };
     });
   }

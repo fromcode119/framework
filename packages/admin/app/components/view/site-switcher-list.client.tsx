@@ -1,4 +1,4 @@
-import { ChangeEvent, ReactNode } from 'react';
+import { ChangeEvent, KeyboardEvent, ReactNode } from 'react';
 import { PureReactor, bound, prop, ref, state } from '@fromcode119/react-class-components';
 import { Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -39,6 +39,15 @@ export class SiteSwitcherList extends PureReactor {
     this.query = event.target.value;
   }
 
+  /** Enter opens the first site found, so a name typed is a site opened without the mouse. */
+  @bound private openFirst(event: KeyboardEvent<HTMLInputElement>): void {
+    if (event.key !== 'Enter' || !this.query.trim()) return;
+    event.preventDefault();
+    const [site] = SiteSwitcherRows.matching(this.sites, this.query);
+    const [row] = site ? SiteSwitcherRows.of(site, this.current, this.mode) : [];
+    if (row) this.onSelect(row);
+  }
+
   private renderSites(sites: TenantOption[], group: string): ReactNode {
     return sites.flatMap((site) => SiteSwitcherRows.of(site, this.current, this.mode)).map((row) => (
       <button key={`${group}:${row.site.id}:${row.mode}`} type="button" className="fc-menu-action" aria-current={row.selected ? 'true' : undefined} title={row.site.platformAccess ? AdminI18n.t('shell.site.viaRole') : undefined} onClick={() => this.onSelect(row)}>
@@ -72,7 +81,7 @@ export class SiteSwitcherList extends PureReactor {
         {this.searchable ? (
           <div className="fc-nav-search fc-site-list__search">
             <FrameworkIcons.Search size={15} className="fc-nav-search__icon" />
-            <Input ref={this.field} type="search" value={this.query} onChange={this.search} placeholder={label} aria-label={label} inputClassName="fc-nav-search__field" />
+            <Input ref={this.field} type="search" value={this.query} onChange={this.search} onKeyDown={this.openFirst} placeholder={label} aria-label={label} inputClassName="fc-nav-search__field" />
           </div>
         ) : null}
         <div className="fc-site-list__rows">{this.renderAll()}</div>

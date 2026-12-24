@@ -3330,7 +3330,14 @@
         "updating": "Opdaterer til v{{to}}: {{step}}…",
         "failed": "Opdateringen til v{{to}} startede ikke: {{error}}",
         "rolledBack": "Opdateringen til v{{to}} blev fortrudt, og den tidligere version kører: {{error}}",
-        "deployMode": "Apps udskiftet med {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} er markeret som inkompatibel og installeres derfor ikke automatisk. Læs noterne, og tryk derefter på knappen Installer.",
         "succeeded": "Opdateret til v{{to}}.",
         "ready": "Opdateringstjenesten kører og søger efter nye versioner hvert minut.",

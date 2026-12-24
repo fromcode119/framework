@@ -85,6 +85,17 @@ describe('NavSectionPages.arrange — an area of several plugins', () => {
     expect(entries.every((entry) => entry.kind === 'page')).toBe(true);
   });
 
+  it('names a plugin after itself, not after the overview it opens on', () => {
+    const mixed = [
+      from('charts', '/charts', 'Overview', 'Charts'),
+      from('charts', '/charts/events', 'Events', 'Charts'),
+      from('partners', '/partners', 'Overview', 'Partners'),
+      from('partners', '/partners/levels', 'Levels', 'Partners'),
+    ];
+    const entries = NavSectionPages.arrange(mixed, 'Content');
+    expect(entries.map((entry) => (entry.kind === 'group' ? entry.name : entry.page.path))).toEqual(['Charts', 'Partners']);
+  });
+
   it('names a plugin that has no landing page after the plugin, not after its first page', () => {
     const mixed = [
       from('writing', '/writing', 'Writing', 'Writing'),

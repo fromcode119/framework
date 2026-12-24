@@ -15,6 +15,7 @@ import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { DeployReasonText } from '@/lib/platform-work/deploy-reason-text';
 import { UpdateStepText } from '@/lib/platform-work/update-step-text';
 import { PlatformUpdateFollower } from '@/lib/platform-work/platform-update-follower';
 import { NotificationType } from '@/components/enums/notification-type.enum';
@@ -151,7 +152,7 @@ export class SelfUpdatePanel extends AdminComponent {
     if (!updaterRunning) return { text: AdminI18n.t('settings.updates.selfUpdate.notRunning'), tone: 'danger' };
     if (status?.step === SelfUpdatePanel.OFF_STEP) return { text: AdminI18n.t('settings.updates.selfUpdate.turnedOff'), tone: 'warning' };
     if (status?.state === 'updating') return { text: AdminI18n.t('settings.updates.selfUpdate.updating', { to: status.to, step: UpdateStepText.of(status.step) }), tone: 'info' };
-    if (this.held) return { text: AdminI18n.t('settings.updates.selfUpdate.heldRolling', { version: plan.heldBy, reason: status?.deployReason ?? '' }), tone: 'warning' };
+    if (this.held) return { text: AdminI18n.t('settings.updates.selfUpdate.heldRolling', { version: plan.heldBy, reason: DeployReasonText.of(status?.deployReason) }), tone: 'warning' };
     if (plan?.reason === 'heldFailed') return { text: AdminI18n.t('settings.updates.selfUpdate.heldFailed', { version: plan.heldBy, error: status?.error ?? '' }), tone: 'danger' };
     if (status?.state === 'failed') return { text: AdminI18n.t('settings.updates.selfUpdate.failed', { to: status.to, error: status.error }), tone: 'danger' };
     if (status?.state === 'rolledBack') return { text: AdminI18n.t('settings.updates.selfUpdate.rolledBack', { to: status.to, error: status.error }), tone: 'danger' };
@@ -164,8 +165,7 @@ export class SelfUpdatePanel extends AdminComponent {
   /** How the last update replaced the apps and why — a restart takes every site down while it runs. */
   private get deployLine(): string {
     const status = this.selfUpdate.status;
-    if (!status?.deployMode) return '';
-    return AdminI18n.t('settings.updates.selfUpdate.deployMode', { mode: status.deployMode, reason: status.deployReason ?? '' });
+    return DeployReasonText.outcome(status?.deployMode, status?.deployReason);
   }
 
   /** What a finished update left as it was: a service that could not follow, or the edge, kept so no visitor is refused. */

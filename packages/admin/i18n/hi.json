@@ -3330,7 +3330,14 @@
         "updating": "v{{to}} पर अपडेट हो रहा है: {{step}}…",
         "failed": "v{{to}} का अपडेट शुरू नहीं हुआ: {{error}}",
         "rolledBack": "v{{to}} का अपडेट वापस ले लिया गया, पिछला वर्ज़न चल रहा है: {{error}}",
-        "deployMode": "ऐप्स {{mode}} से बदले गए: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} ब्रेकिंग के रूप में चिह्नित है, इसलिए यह अपने-आप इंस्टॉल नहीं होता। इसके नोट पढ़ें, फिर इंस्टॉल बटन दबाएँ।",
         "succeeded": "v{{to}} पर अपडेट हो गया।",
         "ready": "अपडेटर चल रहा है और हर मिनट नए वर्ज़न की जाँच करता है।",

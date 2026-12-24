@@ -3330,7 +3330,14 @@
         "updating": "Frissítés a v{{to}} verzióra: {{step}}…",
         "failed": "A v{{to}} verzióra való frissítés nem indult el: {{error}}",
         "rolledBack": "A v{{to}} verzióra való frissítés visszavonva, az előző verzió fut: {{error}}",
-        "deployMode": "Alkalmazások cseréje {{mode}} módon: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "A v{{version}} nem kompatibilisként van jelölve, ezért nem települ automatikusan. Olvassa el a kiadási megjegyzéseket, majd nyomja meg a Telepítés gombot.",
         "succeeded": "Frissítve a v{{to}} verzióra.",
         "ready": "A frissítő fut, és percenként keres új verziókat.",

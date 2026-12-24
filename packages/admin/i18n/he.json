@@ -3330,7 +3330,14 @@
         "updating": "מעדכן לגרסה v{{to}}: {{step}}…",
         "failed": "העדכון לגרסה v{{to}} לא התחיל: {{error}}",
         "rolledBack": "העדכון לגרסה v{{to}} בוטל, והגרסה הקודמת פועלת: {{error}}",
-        "deployMode": "האפליקציות הוחלפו בשיטת {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "גרסה v{{version}} מסומנת כשוברת תאימות, ולכן אינה מותקנת אוטומטית. יש לקרוא את ההערות שלה ולאחר מכן ללחוץ על כפתור ההתקנה.",
         "succeeded": "עודכן לגרסה v{{to}}.",
         "ready": "שירות העדכון פועל ובודק אם יש גרסאות חדשות בכל דקה.",

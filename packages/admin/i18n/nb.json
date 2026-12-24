@@ -3330,7 +3330,14 @@
         "updating": "Oppdaterer til v{{to}}: {{step}}…",
         "failed": "Oppdateringen til v{{to}} startet ikke: {{error}}",
         "rolledBack": "Oppdateringen til v{{to}} ble angret, og den forrige versjonen kjører: {{error}}",
-        "deployMode": "Appene ble byttet med {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} er merket som inkompatibel, så den installeres ikke automatisk. Les merknadene, og trykk deretter på Installer-knappen.",
         "succeeded": "Oppdatert til v{{to}}.",
         "ready": "Oppdateringstjenesten kjører og ser etter nye versjoner hvert minutt.",
