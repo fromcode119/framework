@@ -195,6 +195,7 @@
       "offersByTextDetail": "News and offers, now and then. Reply STOP to stop them."
     },
     "group": {
+      "services": "My services",
       "profile": "Profile",
       "documents": "Documents"
     },

@@ -39,6 +39,7 @@ export * from '@react/context/interfaces/plugin-state-context-value.interface';
 export * from '@react/context/interfaces/plugins-provider-props.interface';
 export * from '@react/context/interfaces/plugins-provider-runtime-values.interface';
 export * from '@react/context/interfaces/translation-context-value.interface';
+export * from '@react/controls/interfaces/select-field-props.interface';
 export * from '@react/helpers/interfaces/import-map-sources.interface';
 export * from '@react/interfaces/async-data-controller-callbacks.interface';
 export * from '@react/interfaces/block-renderer-loader.interface';

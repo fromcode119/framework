@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.896] - 2026-12-24
+
+### Added
+
+- A site can leave sections out of the customer account from General settings.
+- Extensions can use the shared choice list and date field in the customer account.
+
+### Changed
+
+- The customer account has a new layout for its menu, cards, fields and buttons.
+
 ## [0.2.895] - 2026-12-24
 
 ### Changed

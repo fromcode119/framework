@@ -34,6 +34,8 @@ export { AccountSection } from '@react/account/account-section';
 export { AccountSectionIcons } from '@react/account/account-section-icons';
 export { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 export { AccountShellPlaceholder } from '@react/account/account-shell-placeholder';
+export { DateField } from '@react/controls/date-field';
+export { SelectField } from '@react/controls/select-field';
 export { AccountClass } from '@react/account/account-class';
 export { AccountTranslations } from '@react/account/account-translations';
 export { AccountSummaryStore } from '@react/account/account-summary-store';
