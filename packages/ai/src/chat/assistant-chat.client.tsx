@@ -161,6 +161,7 @@ export class AssistantChat extends AssistantChatState {
     return (
       <ChangeGroupCard
         kit={this.kit}
+        host={this.host}
         group={group}
         unticked={this.unticked}
         onTick={this.tick}

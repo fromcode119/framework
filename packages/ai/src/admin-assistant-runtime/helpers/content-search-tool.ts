@@ -44,8 +44,10 @@ export class ContentSearchTool {
             if (!doc || typeof doc !== 'object') continue;
             if (RuntimeMiscHelpers.isInternalAssistantSessionRecord(collection.slug, doc)) continue;
             const recordId = (doc as any)?.[primaryKey] ?? (doc as any)?.id ?? null;
-            const fieldEntries: Array<{ fieldPath: string; fieldValue: any }> = requestedFields.length
-              ? requestedFields.map((f: string) => ({ fieldPath: f, fieldValue: PathObjectHelpers.readPathValue(doc, f) }))
+            // A name these records do not have would find nothing and read as "it is not there".
+            const heldFields = requestedFields.filter((f: string) => Object.hasOwn(doc, String(PathObjectHelpers.parsePathSegments(f)[0] ?? '')));
+            const fieldEntries: Array<{ fieldPath: string; fieldValue: any }> = heldFields.length
+              ? heldFields.map((f: string) => ({ fieldPath: f, fieldValue: PathObjectHelpers.readPathValue(doc, f) }))
               : Object.entries(doc).filter(([rawField]) => { const f = String(rawField || '').trim(); return f && !f.startsWith('_'); }).map(([rawField, rawValue]) => ({ fieldPath: String(rawField || '').trim(), fieldValue: rawValue }));
             for (const fieldEntry of fieldEntries) {
               if (matches.length >= maxMatches) break;

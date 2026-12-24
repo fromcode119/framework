@@ -12,7 +12,6 @@ import { ConsoleScreen } from '@ai/admin-assistant-runtime/helpers/console-scree
 import { AgentTurnReader } from '@ai/admin-assistant-runtime/agent/agent-turn-reader';
 import { AssistantAgentPrompt } from '@ai/admin-assistant-runtime/agent/assistant-agent-prompt';
 import { IAgentToolCall } from '@ai/admin-assistant-runtime/agent/interfaces/agent-tool-call.interface';
-import { IAgentTurn } from '@ai/admin-assistant-runtime/agent/interfaces/agent-turn.interface';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
@@ -35,7 +34,7 @@ export class AssistantAgent {
   private static readonly MAX_TOKENS = 3000;
   private static readonly TEMPERATURE = 0.2;
 
-  private static readonly NOTHING_PREPARED = 'You have prepared nothing in this answer, so the person sees no new change to save. If one from earlier in the conversation is still waiting, only point to it. If you know the record and the new value, call the write tool now. If something is missing, say what, and do not speak of a change waiting for approval.';
+  private static readonly NOTHING_PREPARED = 'You have prepared nothing in this answer, so the person sees no new change to save. If one from earlier in the conversation is still waiting, only point to it. The person has already asked for it: do not ask whether they are sure, and name no button. If you know the record and the new value, call the write tool now. If something is missing, say what, and do not speak of a change waiting for approval.';
 
   private static readonly NOTHING_READ = 'You have looked nothing up, so this answer is a guess. Use a read tool now, for example content.list for which records there are, and answer from what it returns.';
 
@@ -69,6 +68,7 @@ export class AssistantAgent {
 
     let message = '';
     let reminded = false;
+    let wanted = '';
     for (let iteration = 1; iteration <= AssistantAgent.MAX_ITERATIONS; iteration += 1) {
       const last = iteration === AssistantAgent.MAX_ITERATIONS || Date.now() - startedAt > limit;
       if (last) {
@@ -81,15 +81,18 @@ export class AssistantAgent {
       const turn = AgentTurnReader.read(response.content);
       this.traces.push({ iteration, message: turn.message, phase: AgentRole.PLANNER, toolCalls: turn.toolCalls.map(({ tool, input: toolInput }) => ({ tool, input: toolInput })) });
       message = turn.message || message;
+      wanted = turn.asked === 'change' ? turn.asked : wanted || turn.asked;
       if (last) break;
       if (turn.toolCalls.length === 0) {
-        const missing = reminded ? null : this.whatIsMissing(turn, offered);
+        const missing = reminded ? null : this.whatIsMissing(wanted, offered);
         if (!missing) break;
         reminded = true;
         messages.push({ role: AssistantRole.ASSISTANT, content: response.content }, { role: AssistantRole.USER, content: missing });
         continue;
       }
 
+      // It went on working, so stopping again with nothing prepared is worth saying again.
+      reminded = false;
       const results: string[] = [];
       for (const call of turn.toolCalls) results.push(`${call.tool}: ${await this.run(call, offered)}`);
       messages.push(
@@ -113,9 +116,9 @@ export class AssistantAgent {
   }
 
   /** An answer that promises a change with none to press, or speaks of the site without having looked at it. */
-  private whatIsMissing(turn: IAgentTurn, offered: IMcpToolDefinition[]): string | null {
-    if (turn.asked === 'change' && this.actions.length === 0 && offered.some((entry) => entry.readOnly !== true)) return AssistantAgent.NOTHING_PREPARED;
-    return turn.asked === 'look' && this.traces.every((entry) => !entry.toolCalls?.length) ? AssistantAgent.NOTHING_READ : null;
+  private whatIsMissing(asked: string, offered: IMcpToolDefinition[]): string | null {
+    if (asked === 'change' && this.actions.length === 0 && offered.some((entry) => entry.readOnly !== true)) return AssistantAgent.NOTHING_PREPARED;
+    return asked === 'look' && this.traces.every((entry) => !entry.toolCalls?.length) ? AssistantAgent.NOTHING_READ : null;
   }
 
   /** A read-only skill is offered no write tool, so it cannot prepare one. */
@@ -146,7 +149,7 @@ export class AssistantAgent {
     if (result.output?.skipped === true) return 'Nothing to change: the site already has these values.';
 
     this.stage(call, result.output, screen);
-    return 'PREPARED. The person now sees the old and the new value and decides. Do not prepare it again.';
+    return 'PREPARED, NOT SAVED. The site is still as it was until the person presses save. Say what you prepared; never that it is changed. Do not prepare it again.';
   }
 
   private stage(call: IAgentToolCall, output: any, screen?: IAssistantScreen): void {

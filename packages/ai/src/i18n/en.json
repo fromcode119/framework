@@ -17,7 +17,7 @@
     "attach": "Attach a file",
     "detach": "Remove the file",
     "attached": "Attached files:",
-    "working": "Looking through the site…",
+    "working": "Working on it…",
     "trouble": "That did not go through: {{detail}}",
     "askAgain": "Send again",
     "openSettings": "Open settings",

@@ -46,9 +46,13 @@ export class SitePages {
       link.setAttribute('href', 'javascript:void(0)');
       link.removeAttribute('target');
     }
-    const base = document.createElement('base');
-    base.href = page.url;
-    document.head.prepend(base);
-    return { url: page.url, path: page.path, title: document.title, html: `<!doctype html>${document.documentElement.outerHTML}` };
+    return { url: page.url, path: page.path, title: SitePages.titleOf(document), html: `<!doctype html>${document.documentElement.outerHTML}` };
+  }
+
+  /** The page's own name: a site writes its name after it for the browser's tab. */
+  private static titleOf(document: Document): string {
+    const site = document.querySelector('meta[property="og:site_name"]')?.getAttribute('content')?.trim();
+    const title = document.title.trim();
+    return (site && title.endsWith(site) ? title.slice(0, -site.length).replace(/[\s|\-–—·]+$/, '') : title) || title;
   }
 }

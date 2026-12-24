@@ -142,6 +142,18 @@ export class PathObjectHelpers {
     return false;
   }
 
+  /** A field these records do not have would be shown as a change and saved nowhere. */
+  static refuseUnknownFields(collection: IAssistantCollectionContext, record: any, changes: Record<string, any>): void {
+    const fields = Array.isArray(collection?.raw?.fields) ? collection.raw.fields : [];
+    const names = fields.map((field: any) => String(field?.name || '').trim()).filter(Boolean);
+    if (!names.length) return;
+    for (const key of Object.keys(changes)) {
+      const root = String(PathObjectHelpers.parsePathSegments(key)[0] ?? '');
+      if (names.includes(root) || Object.hasOwn(record, root)) continue;
+      throw new Error(`"${root}" is not a field of these records. Their fields are: ${names.join(', ')}.`);
+    }
+  }
+
   static filterContentPayloadByCollectionFields(
     collection: IAssistantCollectionContext,
     payload: Record<string, any>,

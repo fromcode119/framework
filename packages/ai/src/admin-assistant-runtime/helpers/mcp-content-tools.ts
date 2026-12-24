@@ -162,6 +162,7 @@ export class McpContentTools {
           const primaryKey = String(collection.raw?.primaryKey || 'id');
           const targetId = (existing as any)?.[primaryKey] ?? selector.id;
           if (targetId === undefined || targetId === null || String(targetId).trim() === '') throw new Error(`Resolved record in "${collection.slug}" does not expose primary key "${primaryKey}".`);
+          PathObjectHelpers.refuseUnknownFields(collection, existing, requested);
           // `requested` may name a value inside a field by its path; the record is saved by whole fields.
           const payload = PathObjectHelpers.expandPaths(existing, requested);
           const changedFields = PathObjectHelpers.diffPaths(existing, requested);

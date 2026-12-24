@@ -5,6 +5,7 @@ import { AssistantChangeDecision } from '@ai/admin-assistant-runtime/enums/assis
 import { AssistantChangeState } from '@ai/admin-assistant-runtime/enums/assistant-change-state.enum';
 import { ChangeGroup } from '@ai/chat/change-group';
 import { ChatWords } from '@ai/chat/chat-words';
+import { IChatHost } from '@ai/chat/interfaces/chat-host.interface';
 import { IChatKit } from '@ai/chat/interfaces/chat-kit.interface';
 import { IChatPlace } from '@ai/chat/interfaces/chat-place.interface';
 import { AiText } from '@ai/i18n/ai-text';
@@ -12,6 +13,7 @@ import { AiText } from '@ai/i18n/ai-text';
 /** One answer's changes on one card, with one answer to them. */
 export class ChangeGroupCard extends PureReactor {
   @prop declare kit: IChatKit;
+  @prop declare host: IChatHost;
   @prop declare group: ChangeGroup;
   /** The places the person took the tick off, by id. */
   @prop declare unticked: ReadonlySet<string>;
@@ -47,9 +49,10 @@ export class ChangeGroupCard extends PureReactor {
     const { row, change, leftOut } = place;
     const { preview } = change.action;
     const still = change.state === AssistantChangeState.WAITING;
-    const name = preview?.recordName || (preview?.title === row.label ? undefined : preview?.title);
+    const label = (preview?.target && this.host.fieldName(preview.target.collectionSlug ?? '', row.field)) || row.label;
+    const name = preview?.recordName || (preview?.title === label ? undefined : preview?.title);
     return {
-      id: place.id, number: place.number, label: row.label, place: name,
+      id: place.id, number: place.number, label, place: name,
       ...(said ? {} : { before: this.isNew(place) ? undefined : this.say(place, row.before), after: this.say(place, row.after) }),
       ticked: choose && still && !leftOut ? !this.unticked.has(place.id) : undefined,
       quiet: leftOut || change.state === AssistantChangeState.REFUSED || change.state === AssistantChangeState.RESTORED,

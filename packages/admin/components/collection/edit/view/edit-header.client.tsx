@@ -31,6 +31,8 @@ export class EditHeader extends PureReactor {
   @prop declare isNew: boolean;
   @prop declare theme: ThemeMode;
   @prop declare resolvedTitleValue: string;
+  /** The field the title is read from. */
+  @prop declare titleFieldName?: string;
   @prop declare formData: any;
   @prop declare setFormData: (value: any) => void;
   @prop declare getPreviewUrl: () => string;
@@ -172,7 +174,7 @@ export class EditHeader extends PureReactor {
     const inner = (
       <>
         <div className={`${head}__main`}>
-          <div className={`${head}__title-row`}>
+          <div className={`${head}__title-row`} data-field={this.titleFieldName}>
             <h1 className={`${head}__title`} title={this.title}>{this.title}</h1>
             {!isNew && this.resolvedTitleValue ? (
               <button type="button" onClick={this.onCopy} className={`${head}__copy`}

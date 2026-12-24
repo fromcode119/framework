@@ -128,7 +128,7 @@ export class ChatPane extends Reactor {
 
   private get title(): string {
     if (this.page) return (!this.wandered && this.subject.screen && this.subject.name) || this.page.title;
-    return this.subject.name || AiText.t('ai.inConsole');
+    return this.subject.name || this.host.collectionName(this.subject.screen?.collectionSlug ?? '') || AiText.t('ai.inConsole');
   }
 
   render(): ReactNode {

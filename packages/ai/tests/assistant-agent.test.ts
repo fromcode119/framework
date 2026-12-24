@@ -124,10 +124,34 @@ describe('the assistant at work', () => {
     expect(site.chat.mock.calls[0][0].messages.map((entry: any) => entry.content).at(-1)).toContain('already made exactly this call');
   });
 
+  it('says which fields there are when the model makes one up', async () => {
+    const site = new Site([
+      change({ 'price.0.data.value': '59' }),
+      { message: '', toolCalls: [{ tool: 'content.search_text', input: { query: 'Контакти', collectionSlug: 'pages', fields: ['data.name'] } }] },
+      { message: 'Няма такова поле.', toolCalls: [] },
+    ]);
+    const result = await site.engine().chat({ message: 'Смени цената' });
+    expect(result.actions).toEqual([]);
+    const told = site.chat.mock.calls[2][0].messages.map((entry: any) => entry.content);
+    expect(told.some((text: string) => text.includes('Their fields are: title, hours, content.'))).toBe(true);
+    expect(told.at(-1)).toContain('"field":"title"');
+  });
+
   it('never shows a path as the name of a field', async () => {
     const { AgentChangePreview } = await import('@ai/admin-assistant-runtime/agent/agent-change-preview');
     const labels = (fieldNames: Record<string, string>, field: string) => AgentChangePreview.from({ tool: 'x', input: {}, title: 'x', fieldNames }, { changedFields: [{ field, before: 1, after: 2 }] }, [{ name: 'content', label: 'Page content' }]).rows[0].label;
     expect([labels({}, 'content.0.data.text'), labels({ site_name: 'Име' }, 'site_name'), labels({}, 'site_name')]).toEqual(['Page content', 'Име', 'Site name']);
+  });
+
+  it('does not settle for asking again after it has found the record', async () => {
+    const site = new Site([
+      { asked: 'change', message: 'Сигурни ли сте?', toolCalls: [] },
+      { asked: 'look', message: '', toolCalls: [{ tool: 'content.search_text', input: { query: 'Контакти' } }] },
+      { asked: 'talk', message: 'Натиснете „Продължи“.', toolCalls: [] },
+      { asked: 'change', ...change({ hours: '10–18' }) },
+      { asked: 'change', message: 'Подготвих го.', toolCalls: [] },
+    ]);
+    expect((await site.engine().chat({ message: 'Смени работното време на 10–18' })).actions).toHaveLength(1);
   });
 
   it('reminds once, and accepts that something is missing', async () => {

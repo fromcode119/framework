@@ -105,7 +105,8 @@ export class AssistantRuntimeFactoryService {
         try {
           const payload = await this.manager.hooks.call('assistant:prompt:extend', {
             lines: [] as string[],
-            collections,
+            // An extension answers from its own process: it gets what these are, never the code behind them.
+            collections: (Array.isArray(collections) ? collections : []).map((collection: any) => ({ slug: String(collection?.slug ?? ''), label: String(collection?.label ?? '') })),
             tools,
           });
           const lines = Array.isArray((payload as any)?.lines) ? (payload as any).lines : [];
