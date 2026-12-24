@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.889] - 2026-12-24
+
+### Added
+
+- The installed plugins page updates every plugin at once.
+
+### Fixed
+
+- An update of the plugins or of the platform shows its progress on every page of the console, and says how it ended until that is closed.
+- The Settings and Platform rows of the menu open and close in place, without loading a page.
+- A progress bar is visible on a dark console.
+
 ## [0.2.888] - 2026-12-24
 
 ### Added

@@ -27,7 +27,7 @@ import { PluginListFilter } from '@/app/plugins/installed/enums/plugin-list-filt
 
 export class InstalledPluginsView extends Reactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<InstalledPluginsView, 'canManage' | 'siteScope' | 'closeDeleteConfirm' | 'closeDependencyConfirm' | 'closeUploadPreview' | 'confirmUploadPreview' | 'deleteConfirmDescription' | 'dependencyIssues' | 'failedPluginsCount' | 'heldPluginsCount' | 'waitingUpdatesCount' | 'onReapproveAll' | 'filteredPlugins' | 'fileInputRef' | 'handleDragLeave' | 'handleDragOver' | 'handleDrop' | 'handleFileChange' | 'hasPluginUpdate' | 'handleToggle' | 'handleUploadClick' | 'imageErrors' | 'isActivating' | 'isDeleting' | 'isDropActive' | 'isInspectingUpload' | 'isUploading' | 'loading' | 'operationStatus' | 'markImageError' | 'onNavigate' | 'onDeleteConfirm' | 'onDeletePrompt' | 'onVersions' | 'searchQuery' | 'setSearchQuery' | 'showDeleteConfirm' | 'showDependencyConfirm' | 'showUploadPreview' | 'targetPlugin' | 'theme' | 'toggleDependencies' | 'uploadProgressLabel' | 'uploadProgressPercent' | 'uploadPreviewDescription' | 'uploadPreviewSections' | 'uploadPreviewTitle'>;
+  declare props: Pick<InstalledPluginsView, 'canManage' | 'siteScope' | 'closeDeleteConfirm' | 'closeDependencyConfirm' | 'closeUploadPreview' | 'confirmUploadPreview' | 'deleteConfirmDescription' | 'dependencyIssues' | 'failedPluginsCount' | 'heldPluginsCount' | 'waitingUpdatesCount' | 'updateCount' | 'updatingAll' | 'onUpdateAll' | 'onReapproveAll' | 'filteredPlugins' | 'fileInputRef' | 'handleDragLeave' | 'handleDragOver' | 'handleDrop' | 'handleFileChange' | 'hasPluginUpdate' | 'handleToggle' | 'handleUploadClick' | 'imageErrors' | 'isActivating' | 'isDeleting' | 'isDropActive' | 'isInspectingUpload' | 'isUploading' | 'loading' | 'operationStatus' | 'markImageError' | 'onNavigate' | 'onDeleteConfirm' | 'onDeletePrompt' | 'onVersions' | 'searchQuery' | 'setSearchQuery' | 'showDeleteConfirm' | 'showDependencyConfirm' | 'showUploadPreview' | 'targetPlugin' | 'theme' | 'toggleDependencies' | 'uploadProgressLabel' | 'uploadProgressPercent' | 'uploadPreviewDescription' | 'uploadPreviewSections' | 'uploadPreviewTitle'>;
 
   @prop declare closeDeleteConfirm: () => void;
   @prop declare closeDependencyConfirm: () => void;
@@ -42,6 +42,10 @@ export class InstalledPluginsView extends Reactor {
   @prop declare failedPluginsCount: number;
   @prop declare heldPluginsCount: number;
   @prop declare waitingUpdatesCount: number;
+  /** How many plugins have a newer version in the marketplace. */
+  @prop declare updateCount: number;
+  @prop declare updatingAll: boolean;
+  @prop declare onUpdateAll: () => Promise<void>;
   @prop declare onReapproveAll: () => Promise<void>;
   @prop declare filteredPlugins: ILoadedPlugin[];
   @prop declare fileInputRef: Ref<HTMLInputElement>;
@@ -144,9 +148,12 @@ export class InstalledPluginsView extends Reactor {
             and an upload that can only ever 403 is a bug, not a hint. */}
         {this.canManage ? <input type="file" ref={this.fileInputRef} onChange={this.handleFileChange} className="hidden" accept=".zip,.tar.gz,.tgz,application/zip,application/gzip,application/x-gzip" /> : null}
         {this.canManage ? (
-          <Button onClick={this.handleUploadClick} isLoading={busy} icon={<FrameworkIcons.Upload size={15} />}>
+          <Button variant={this.updateCount > 0 ? ButtonVariant.SECONDARY : ButtonVariant.PRIMARY} onClick={this.handleUploadClick} isLoading={busy} icon={<FrameworkIcons.Upload size={15} />}>
             {this.isInspectingUpload ? AdminI18n.t('plugins.list.inspecting') : AdminI18n.t('plugins.list.uploadZipTarGz')}
           </Button>
+        ) : null}
+        {this.canManage && this.updateCount > 0 ? (
+          <Button variant={ButtonVariant.PRIMARY} onClick={this.onUpdateAll} isLoading={this.updatingAll}>{AdminI18n.t('plugins.list.updateAll', { count: this.updateCount })}</Button>
         ) : null}
       </>
     );

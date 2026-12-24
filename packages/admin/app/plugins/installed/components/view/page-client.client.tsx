@@ -14,6 +14,8 @@ import { InstalledPluginsPageController } from '@/app/plugins/installed/installe
 import { IInstalledPluginMarketplaceItem } from '@/app/plugins/installed/interfaces/installed-plugin-marketplace-item.interface';
 import { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
 import { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
+import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
+import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
 import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 import { PluginVersionsDialog } from '@/components/plugins/view/plugin-versions-dialog.client';
@@ -61,6 +63,9 @@ export class InstalledPluginsPageClient
   /** The plugin whose versions are being chosen. */
   @state versionsSlug: string | null = null;
   @state consentInitial: IPluginConsentSummary | null = null;
+  /** Every available update is being installed, from this page or from another. */
+  @state updatingAll = false;
+  private unsubscribe: (() => void) | null = null;
 
   get notify(): INotificationContextType {
     return this.runtime.notify;
@@ -89,6 +94,8 @@ export class InstalledPluginsPageClient
       this.siteScope = locks.isSiteScope();
       this.scopeKnown = true;
     });
+    this.readUpdatingAll();
+    this.unsubscribe = PlatformWorkTracker.subscribe(() => this.readUpdatingAll());
     this.prevRefreshVersion = this.runtime.plugins?.refreshVersion;
     void this.actions.fetchPlugins();
   }
@@ -103,6 +110,11 @@ export class InstalledPluginsPageClient
 
   componentWillUnmount(): void {
     this.mounted = false;
+    this.unsubscribe?.();
+  }
+
+  private readUpdatingAll(): void {
+    this.updatingAll = PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL);
   }
 
   /**
@@ -140,6 +152,9 @@ export class InstalledPluginsPageClient
         failedPluginsCount={InstalledPluginsPageController.countFailed(this.plugins)}
         heldPluginsCount={InstalledPluginsPageController.countHeld(this.plugins)}
         waitingUpdatesCount={InstalledPluginsPageController.waitingUpdateSlugs(this.plugins).length}
+        updateCount={Object.keys(InstalledPluginsPageController.updateTargets(this.plugins, this.marketplaceData)).length}
+        updatingAll={this.updatingAll}
+        onUpdateAll={() => this.actions.updateAll()}
         onReapproveAll={async () => this.actions.reapproveAll()}
         filteredPlugins={InstalledPluginsPageController.filterPlugins(this.plugins, this.searchQuery)}
         fileInputRef={this.fileInputRef}

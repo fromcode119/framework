@@ -24,6 +24,7 @@ import { SelfUpdatePanel } from '@/app/settings/updates/self-update-panel.client
 import { PluginAutoUpdatePanel } from '@/app/settings/updates/plugin-auto-update-panel.client';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { PlatformUpdateFollower } from '@/lib/platform-work/platform-update-follower';
 
 export class UpdatesPage extends AdminComponent {
   @state status: any = null;
@@ -127,6 +128,7 @@ export class UpdatesPage extends AdminComponent {
       if (data?.requested) {
         // An image installation: the updater does it. The panel follows its reports.
         this.notify(NotificationType.INFO, AdminI18n.t('settings.updates.selfUpdate.requestedTitle'), AdminI18n.t(data.updaterRunning ? 'settings.updates.selfUpdate.requested' : 'settings.updates.selfUpdate.notRunning', { version: data.requested }));
+        if (data.updaterRunning) PlatformUpdateFollower.begin();
         this.showConfirm = false;
         this.updating = false;
         await this.fetchStatus();

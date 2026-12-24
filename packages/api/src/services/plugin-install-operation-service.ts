@@ -91,6 +91,7 @@ export class PluginInstallOperationService {
     operation.messageParams = progress.messageParams;
     if (progress.heldForCore) operation.heldForCore = progress.heldForCore;
     if (progress.failedUpdates) operation.failedUpdates = progress.failedUpdates;
+    if (progress.updatedSlugs) operation.updatedSlugs = progress.updatedSlugs;
     operation.updatedAt = new Date().toISOString();
 
     if (progress.dependencySlug && !operation.dependencySlugs.includes(progress.dependencySlug)) {

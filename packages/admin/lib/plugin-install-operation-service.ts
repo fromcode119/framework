@@ -1,8 +1,12 @@
+import { ConsoleScopeHeaders } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginInstallProgressCopy } from '@/lib/plugin-install-progress-copy';
+import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
+import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
+import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
 
 export class PluginInstallOperationService {
   private static readonly POLL_INTERVAL_MS = 800;
@@ -25,6 +29,8 @@ export class PluginInstallOperationService {
       throw new Error('Plugin install operation could not be started.');
     }
 
+    PlatformWorkTracker.begin({ id: operationId, kind: PlatformWorkKind.PLUGIN, targets: normalizedVersion ? { [slug]: normalizedVersion } : {}, message: slug });
+
     return {
       operationId,
       dependencies: Array.isArray(response?.dependencies) ? response.dependencies : [],
@@ -38,60 +44,96 @@ export class PluginInstallOperationService {
       throw new Error('Plugin archive install operation could not be started.');
     }
 
+    PlatformWorkTracker.begin({ id: operationId, kind: PlatformWorkKind.PLUGIN });
+
     return operationId;
   }
 
+  /**
+   * Sees an install or update to its end for the page that started it, and shows it console-wide meanwhile.
+   * A plugin that runs inside the api is only new once the api is back, so that restart belongs to the wait.
+   */
   static async waitForCompletion(
     operationId: string,
     onUpdate?: (operation: IPluginInstallOperation) => void,
   ): Promise<IPluginInstallOperation> {
+    try {
+      const finished = await this.watch(operationId, onUpdate);
+      const target = Object.entries(PlatformWorkTracker.find(operationId)?.targets || {})[0];
+      if (target && this.shouldRecoverFromRestart(finished)) await PluginVersionWaitService.waitForInstalledVersion(target[0], target[1]);
+      return finished;
+    } finally {
+      PlatformWorkTracker.finish(operationId);
+    }
+  }
+
+  /**
+   * Polls the operation until it completes or fails. `last` is its last known answer, when an earlier
+   * document was following it. An api that does not answer for a while is waited for: the operation runs
+   * on the server and does not stop because one question about it went unanswered.
+   */
+  static async watch(
+    operationId: string,
+    onUpdate?: (operation: IPluginInstallOperation) => void,
+    last: IPluginInstallOperation | null = null,
+  ): Promise<IPluginInstallOperation> {
     const startedAt = Date.now();
-    let lastOperation: IPluginInstallOperation | null = null;
+    let lastAnswerAt = startedAt;
+    let lastOperation = last;
 
     while (Date.now() - startedAt < this.TIMEOUT_MS) {
+      let operation: IPluginInstallOperation | undefined;
       try {
+        // The operation is the platform's, whichever part of the console the reader is in by now.
         const response = await AdminApi.get(
           AdminConstants.ENDPOINTS.PLUGINS.INSTALL_OPERATION(operationId),
-          { noDedupe: true },
-        ) as {
-          operation?: IPluginInstallOperation;
-        };
-
-        const operation = response?.operation ? PluginInstallProgressCopy.localize(response.operation) : undefined;
-        if (!operation) {
-          if (this.shouldRecoverFromRestart(lastOperation)) {
-            const recoveredOperation = await this.recoverAfterRestart(lastOperation);
-            onUpdate?.(recoveredOperation);
-            return recoveredOperation;
-          }
-
-          throw new Error('Plugin install operation status is unavailable.');
-        }
-
-        lastOperation = operation;
-        onUpdate?.(operation);
-
-        if (operation.status === 'completed') {
-          return operation;
-        }
-
-        if (operation.status === 'failed') {
-          throw new Error(operation.error || operation.message || AdminI18n.t('lib.pluginInstallFailed'));
-        }
+          { noDedupe: true, headers: ConsoleScopeHeaders.platform() },
+        ) as { operation?: IPluginInstallOperation };
+        operation = response?.operation ? PluginInstallProgressCopy.localize(response.operation) : undefined;
+        lastAnswerAt = Date.now();
       } catch (error) {
-        if (this.shouldRecoverFromRestart(lastOperation)) {
-          const recoveredOperation = await this.recoverAfterRestart(lastOperation);
-          onUpdate?.(recoveredOperation);
-          return recoveredOperation;
-        }
+        if (this.shouldRecoverFromRestart(lastOperation)) return this.recovered(lastOperation, onUpdate);
+        if (!PluginVersionWaitService.isTransientRestartError(error) || Date.now() - lastAnswerAt > this.RESTART_RECOVERY_TIMEOUT_MS) throw error;
+        await new Promise((resolve) => setTimeout(resolve, this.RESTART_RECOVERY_POLL_INTERVAL_MS));
+        continue;
+      }
 
-        throw error;
+      if (!operation) {
+        if (this.shouldRecoverFromRestart(lastOperation)) return this.recovered(lastOperation, onUpdate);
+        throw new Error('Plugin install operation status is unavailable.');
+      }
+
+      lastOperation = operation;
+      PlatformWorkTracker.report(operationId, { operation, message: operation.message, ...this.percentOf(operationId, operation) });
+      onUpdate?.(operation);
+
+      if (operation.status === 'completed') return operation;
+      if (operation.status === 'failed') {
+        throw new Error(operation.error || operation.message || AdminI18n.t('lib.pluginInstallFailed'));
       }
 
       await new Promise((resolve) => setTimeout(resolve, this.POLL_INTERVAL_MS));
     }
 
     throw new Error('Plugin install operation timed out.');
+  }
+
+  /** How much of a batch is done, from the count of updates its step says remain. Other steps leave it as it was. */
+  private static percentOf(operationId: string, operation: IPluginInstallOperation): { percent?: number | null } {
+    const total = Object.keys(PlatformWorkTracker.find(operationId)?.targets || {}).length;
+    const remaining = operation.messageKey === 'updatingPlugin' ? Number(operation.messageParams?.remaining) : NaN;
+    if (total < 2 || !Number.isFinite(remaining)) return {};
+    // Before the first one is done the bar only says that it is going; an empty one looks stuck.
+    return { percent: remaining < total ? Math.round(((total - remaining) / total) * 100) : null };
+  }
+
+  private static async recovered(
+    operation: IPluginInstallOperation,
+    onUpdate?: (operation: IPluginInstallOperation) => void,
+  ): Promise<IPluginInstallOperation> {
+    const recovered = await this.recoverAfterRestart(operation);
+    onUpdate?.(recovered);
+    return recovered;
   }
 
   private static shouldRecoverFromRestart(operation: IPluginInstallOperation | null): operation is IPluginInstallOperation {

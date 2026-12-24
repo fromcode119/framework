@@ -13,7 +13,8 @@ import { AdminNavText } from '@/lib/i18n/admin-nav-text';
  * The console's menu: one column that is always whole. The site's sections with no group headings, then,
  * under a line, Settings and (for whoever runs the platform) Platform.
  *
- * Settings and Platform open their pages under their own row, and only while you are inside them. They
+ * Settings and Platform open their pages under their own row: by themselves while you are inside them, and
+ * by a click on the row, which opens or shuts the list and leaves the page as it is. They
  * used to take the place of the menu, so opening one made the site's own sections disappear. A section's
  * own entries are drawn the same way. Nothing is hidden: every page is one click from the row that holds it.
  */

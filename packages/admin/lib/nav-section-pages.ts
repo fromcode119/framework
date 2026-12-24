@@ -5,7 +5,7 @@ import { NavUtils } from '@/lib/nav-utils';
  *
  * A page with no group stands on its own line. Pages sharing a group become ONE line, the sub-menu, and
  * its pages are drawn under it only while the current page is one of them — the same rule the menu keeps
- * for a section (nothing opens or closes by hand). A group holding one page is just that page, and when
+ * for a section (its arrow opens and shuts it too). A group holding one page is just that page, and when
  * every page shares one group there is nothing to divide, so the section lists them as they are.
  *
  * A group named after the section itself is not a sub-menu either. Finance's collections declare
@@ -13,6 +13,30 @@ import { NavUtils } from '@/lib/nav-utils';
  * before the first real page, and a level that led nowhere. Those pages stand directly under the section.
  */
 export class NavSectionPages {
+  /** The pages in their order, each path once. */
+  static unique(pages: any[]): any[] {
+    const seen = new Set<string>();
+    return pages.filter((page) => {
+      const path = NavUtils.normalizePath(page?.path);
+      if (!path || seen.has(path)) return false;
+      seen.add(path);
+      return true;
+    });
+  }
+
+  /**
+   * Where a section's own row goes: its declared page, or its first one when that page is not among
+   * the pages it has. A section whose landing page is withheld in this scope — the accounts list,
+   * which belongs to the platform and is dropped inside a site — would otherwise open the one screen
+   * the menu just decided not to offer.
+   */
+  static openingHref(href: string, pages: any[]): string {
+    const declared = NavUtils.normalizePath(href);
+    if (!pages.length || !declared) return href;
+    const has = pages.some((page) => NavUtils.normalizePath(page?.path) === declared);
+    return has ? href : (String(pages[0]?.path || '') || href);
+  }
+
   /** Each line under an open section of the menu: a page, or a sub-menu holding several. */
   static arrange(pages: any[], sectionLabel = ''): Array<{ kind: 'page'; page: any } | { kind: 'group'; name: string; pages: any[] }> {
     const byPlugin = NavSectionPages.blocks(pages);

@@ -8,6 +8,9 @@ import { NotificationContextStore } from '@/components/view/notification-context
 
 /** Toast surface for the admin: a list of live notifications plus the API to add and dismiss them. */
 export class NotificationProvider extends Reactor {
+  /** Where the toasts stand; the platform's work in progress is drawn there too. */
+  static readonly ROOT_ID = 'fc-toasts';
+
   /** Auto-dismiss delay. */
   private static readonly TTL_MS = 5000;
 
@@ -64,7 +67,7 @@ export class NotificationProvider extends Reactor {
         {/* The console's toast: the component surface with a flyout shadow, the kind said by the colour
             of its mark, the title in the ink and the message under it in the quiet ink. It was a solid
             emerald or rose brick with white text, which no other surface in the console looks like. */}
-        <div className="fc-toasts">
+        <div id={NotificationProvider.ROOT_ID} className="fc-toasts">
           {this.notifications.map((notification) => (
             <div key={notification.id} className="fc-toast fc-enter" data-state={this.leaving.includes(notification.id) ? 'closed' : 'open'} data-type={String((notification.type as any)?.value ?? notification.type)} role="status">
               <span className="fc-toast__mark">{this.icon(notification.type)}</span>
