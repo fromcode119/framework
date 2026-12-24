@@ -233,7 +233,7 @@ export class CollectionEditPageView extends Reactor {
             <EditHeader
               bare={opts?.bare} onEditDetails={opts?.onEditDetails}
               collection={collection} pluginSlug={pluginSlug} slug={slug} id={id} isNew={edit.isNew} theme={edit.theme}
-              resolvedTitleValue={edit.resolvedTitleValue}
+              resolvedTitleValue={edit.resolvedTitleValue} titleFieldName={edit.titleFieldName}
               formData={edit.formData} setFormData={edit.setFormData} getPreviewUrl={edit.getPreviewUrl} showPreview={edit.showPreview}
               statusOptions={edit.statusOptions} currentStatusValue={edit.currentStatusValue} currentStatusLabel={edit.currentStatusLabel} currentStatusTone={edit.currentStatusTone}
               handleInputChange={edit.handleInputChange}

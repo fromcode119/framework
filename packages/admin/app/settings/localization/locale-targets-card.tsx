@@ -38,6 +38,7 @@ export class LocaleTargetsCard extends PureReactor {
       <Card title={AdminI18n.t('settings.localization.defaultLocaleTargets')}>
         <SettingRow
           theme={this.theme}
+          settingKey="default_locale"
           title={AdminI18n.t('settings.localization.systemDefaultLocale')}
           description={AdminI18n.t('settings.localization.primaryLocaleUsedBySystem')}
         >
@@ -54,6 +55,7 @@ export class LocaleTargetsCard extends PureReactor {
 
         <SettingRow
           theme={this.theme}
+          settingKey="admin_default_locale"
           title={AdminI18n.t('settings.localization.adminDefaultLocale')}
           description={AdminI18n.t('settings.localization.defaultLanguageUsedByThe')}
         >
@@ -70,6 +72,7 @@ export class LocaleTargetsCard extends PureReactor {
 
         <SettingRow
           theme={this.theme}
+          settingKey="frontend_default_locale"
           title={AdminI18n.t('settings.localization.frontendDefaultLocale')}
           description={AdminI18n.t('settings.localization.defaultLanguageUsedByFrontend')}
         >
@@ -86,6 +89,7 @@ export class LocaleTargetsCard extends PureReactor {
 
         <SettingRow
           theme={this.theme}
+          settingKey="locale_url_strategy"
           title={AdminI18n.t('settings.localization.localeUrlStrategy')}
           description={AdminI18n.t('settings.localization.chooseLocaleRoutingStyleLocale')}
         >
@@ -106,6 +110,7 @@ export class LocaleTargetsCard extends PureReactor {
 
         <SettingRow
           theme={this.theme}
+          settingKey="default_locale_only_paths"
           title={AdminI18n.t('settings.localization.defaultLocaleOnlyPaths')}
           description={AdminI18n.t('settings.localization.defaultLocaleOnlyPathsDescription')}
         >

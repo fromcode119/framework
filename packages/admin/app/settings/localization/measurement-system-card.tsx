@@ -46,6 +46,7 @@ export class MeasurementSystemCard extends PureReactor {
       <Card title={AdminI18n.t('settings.localization.regionUnits')}>
         <SettingRow
           theme={this.theme}
+          settingKey="country"
           title={AdminI18n.t('settings.localization.country')}
           description={AdminI18n.t('settings.localization.theCountryThisSiteOperates', { countryInEffect: this.countryInEffect })}
         >
@@ -61,6 +62,7 @@ export class MeasurementSystemCard extends PureReactor {
         </SettingRow>
         <SettingRow
           theme={this.theme}
+          settingKey="measurement_system"
           title={AdminI18n.t('settings.localization.measurementSystem')}
           description={AdminI18n.t('settings.localization.unitsUsedAcrossThePlatform')}
         >

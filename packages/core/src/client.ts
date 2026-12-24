@@ -37,6 +37,7 @@ export { ApiPermissionRequirement } from '@core/plugin/context/api-permission-re
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 export { SystemConstants } from '@core/constants/system.constants';
+export { SettingScreens } from '@core/settings/setting-screens';
 export { SignupPageMediaList } from '@core/constants/signup-page-media-list';
 export { SignupFieldMode } from '@core/constants/signup-field-mode.constants';
 // The API path catalog on its own: browser code reaches paths through this, so the storefront runtime
@@ -145,6 +146,7 @@ export { VersionComparisonService } from '@core/services/version-comparison-serv
 export { CoreServices } from '@core/services/core-services';
 export { AutocompleteOptionService } from '@core/services/autocomplete-option-service';
 export { CollectionIdentityService } from '@core/services/collection-identity-service';
+export { CollectionPublicPage } from '@core/collections/collection-public-page';
 export { EntityValueParserService } from '@core/services/entity-value-parser-service';
 export { FieldCondition } from '@core/services/field-condition';
 export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';

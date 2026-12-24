@@ -556,6 +556,7 @@ export * from '@core/services/interfaces/redirect-list-page.interface';
 export * from '@core/services/interfaces/redirect-resolver.interface';
 export * from '@core/settings/enums/setting-scope.enum';
 export * from '@core/settings/enums/setting-source.enum';
+export * from '@core/settings/interfaces/setting-screen.interface';
 export * from '@core/settings/interfaces/setting-write.interface';
 export * from '@core/settings/interfaces/system-setting-descriptor.interface';
 export * from '@core/signals/enums/process-signal.enum';

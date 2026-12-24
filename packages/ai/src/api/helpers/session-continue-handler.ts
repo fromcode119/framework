@@ -1,5 +1,6 @@
 import { ClarifyMode } from '@ai/api/forge/enums/clarify-mode.enum';
 import { Request, Response } from 'express';
+import { AssistantConversation } from '@ai/api/forge/assistant-conversation';
 import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { CoercionUtils } from '@fromcode119/core';
 
@@ -28,7 +29,7 @@ export class SessionContinueHandler {
       const resolvedAssistant = await (async () => {
         const originalBody = req.body;
         try {
-          (req as any).body = { ...(req.body || {}), provider: CoercionUtils.toString(req.body?.provider) || CoercionUtils.toString(session?.provider) || undefined, config: { ...(session?.config && typeof session.config === 'object' ? session.config : {}), ...(req.body?.config && typeof req.body.config === 'object' ? req.body.config : {}) } };
+          (req as any).body = { ...(req.body || {}), provider: CoercionUtils.toString(req.body?.provider) || CoercionUtils.toString(session?.provider) || undefined, config: { model: CoercionUtils.toString(req.body?.config?.model) || CoercionUtils.toString(session?.model) } };
           return await deps.resolveAssistantClientFromRequest(req);
         } finally { (req as any).body = originalBody; }
       })();
@@ -39,19 +40,15 @@ export class SessionContinueHandler {
       }
 
       const runtime = deps.createAssistantRuntime(req, aiClient);
-      const taskComplexity = deps.complexityDetector.detectComplexity(message, { availableTools: Array.isArray(session?.tools) ? (session.tools as any[]).length : 5, hasHistory: true, agentMode: (CoercionUtils.toString(req.body?.agentMode) || CoercionUtils.toString(session?.agentMode) || 'advanced') });
-      const complexityAdjustedIterations = Math.min(Number(req.body?.maxIterations || 8), deps.complexityDetector.getRecommendedMaxIterations(taskComplexity));
-      const contextForLLM = await deps.prepareContextForLLM(sessionId, history);
-      deps.recordReasoningStep(sessionId, `Continuing session with message: ${message.substring(0, 100)}... [${taskComplexity.level} task]`, { resumeMessage: message, previousActions: session?.lastActions?.length || 0, complexity: taskComplexity.level }, {}, taskComplexity.confidence);
 
-      const result = await runtime.chat({ message, provider: resolvedAssistant.provider, history: contextForLLM, agentMode: (CoercionUtils.toString(req.body?.agentMode) || CoercionUtils.toString(session?.agentMode) || 'advanced'), maxIterations: complexityAdjustedIterations, maxDurationMs: Number(req.body?.maxDurationMs || 35000), allowedTools: Array.isArray(req.body?.tools) ? req.body.tools : Array.isArray(session?.tools) ? session.tools : [], skillId: (CoercionUtils.toKey(req.body?.skillId) || CoercionUtils.toKey(session?.skillId) || 'general'), sessionId, continueFrom: true, checkpoint: sessionCheckpoint } as any);
+      const result = await runtime.chat({ message, provider: resolvedAssistant.provider, history: AssistantConversation.forModel(history), agentMode: (CoercionUtils.toString(req.body?.agentMode) || CoercionUtils.toString(session?.agentMode) || 'advanced'), maxDurationMs: Number(req.body?.maxDurationMs) || undefined, allowedTools: Array.isArray(req.body?.tools) ? req.body.tools : Array.isArray(session?.tools) ? session.tools : [], skillId: (CoercionUtils.toKey(req.body?.skillId) || CoercionUtils.toKey(session?.skillId) || 'general'), sessionId, continueFrom: true, checkpoint: sessionCheckpoint } as any);
 
       deps.recordReasoningStep(sessionId, `Continuation completed with ${Array.isArray(result?.actions) ? result.actions.length : 0} staged actions`, { agentMode: result?.agentMode }, { success: !!result?.message, actionCount: Array.isArray(result?.actions) ? result.actions.length : 0 }, 0.85);
 
-      const nextHistory = deps.sessions.normalizeHistory([...history, { role: 'user', content: message }, { role: 'assistant', content: String(result?.message || '').trim() || 'No response generated.' }]);
+      const nextHistory = deps.sessions.normalizeHistory([...history, { role: 'user', content: message }, { role: 'assistant', content: result.message, changes: AssistantConversation.proposed(result.actions) }]);
       const reasoningReport = deps.getReasoningReport(sessionId);
 
-      await deps.sessions.save(sessionId, { ...session, id: sessionId, title: CoercionUtils.toString(session?.title) || deps.sessions.summarizeTitle(nextHistory), updatedAt: Date.now(), provider: resolvedAssistant.provider, model: CoercionUtils.toString(result?.model) || CoercionUtils.toString(session?.model) || '', agentMode: (CoercionUtils.toString(req.body?.agentMode) || CoercionUtils.toString(session?.agentMode) || 'advanced'), skillId: (CoercionUtils.toKey(req.body?.skillId) || CoercionUtils.toKey(session?.skillId) || 'general') || 'general', tools: Array.isArray(req.body?.tools) ? req.body.tools : Array.isArray(session?.tools) ? session.tools : [], config: { ...(session?.config || {}), ...(req.body?.config || {}) }, history: nextHistory, lastPlan: result?.plan || null, lastUi: result?.ui || null, lastActions: Array.isArray(result?.actions) ? result.actions : [], lastCheckpoint: result?.checkpoint || null, lastActionBatchState: CoercionUtils.toString(result?.actionBatch?.state) || CoercionUtils.toString(session?.lastActionBatchState) || null, reasoningReport });
+      await deps.sessions.save(sessionId, { ...session, id: sessionId, title: CoercionUtils.toString(session?.title) || deps.sessions.summarizeTitle(nextHistory), updatedAt: Date.now(), provider: resolvedAssistant.provider, model: CoercionUtils.toString(result?.model) || CoercionUtils.toString(session?.model) || '', agentMode: (CoercionUtils.toString(req.body?.agentMode) || CoercionUtils.toString(session?.agentMode) || 'advanced'), skillId: (CoercionUtils.toKey(req.body?.skillId) || CoercionUtils.toKey(session?.skillId) || 'general') || 'general', tools: Array.isArray(req.body?.tools) ? req.body.tools : Array.isArray(session?.tools) ? session.tools : [], config: undefined, history: nextHistory, lastPlan: result?.plan || null, lastUi: result?.ui || null, lastActions: Array.isArray(result?.actions) ? result.actions : [], lastCheckpoint: result?.checkpoint || null, lastActionBatchState: CoercionUtils.toString(result?.actionBatch?.state) || CoercionUtils.toString(session?.lastActionBatchState) || null, reasoningReport });
 
       const reasoningStats = trackers.reasoning.generateReport();
       const resultMessage = String(result?.message || '');

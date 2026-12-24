@@ -8,6 +8,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 /** One extra field of the sign-up form: not asked, optional or required. */
 export class GeneralSignupFieldRow extends PureReactor {
   @prop declare theme: ThemeMode;
+  @prop declare settingKey: string;
   @prop declare title: string;
   @prop declare value: unknown;
   @prop declare disabled: boolean;
@@ -15,7 +16,7 @@ export class GeneralSignupFieldRow extends PureReactor {
 
   render(): ReactNode {
     return (
-      <SettingRow theme={this.theme} title={this.title} description={AdminI18n.t('settings.general.signupFieldDescription')}>
+      <SettingRow settingKey={this.settingKey} theme={this.theme} title={this.title} description={AdminI18n.t('settings.general.signupFieldDescription')}>
         <Select
           value={SignupFieldMode.of(this.value)}
           onChange={this.onChange}

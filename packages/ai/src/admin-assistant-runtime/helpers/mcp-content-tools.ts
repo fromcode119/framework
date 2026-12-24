@@ -1,3 +1,4 @@
+import { RecordConsolePath } from '@ai/admin-assistant-runtime/helpers/record-console-path';
 import { McpSchema } from '@fromcode119/mcp';
 import { IMcpToolDefinition } from '@fromcode119/mcp';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
@@ -5,6 +6,8 @@ import { SearchTextHelpers } from '@ai/admin-assistant-runtime/helpers/search-te
 import { PathObjectHelpers } from '@ai/admin-assistant-runtime/helpers/path-object-helpers';
 import { RuntimeMiscHelpers } from '@ai/admin-assistant-runtime/helpers/runtime-misc-helpers';
 import { AssistantRuntimeCapabilities } from '@ai/admin-assistant-runtime/assistant-runtime-capabilities';
+import { ContentRecordNames } from '@ai/admin-assistant-runtime/helpers/content-record-names';
+import { ContentSearchTool } from '@ai/admin-assistant-runtime/helpers/content-search-tool';
 
 /** MCP tool definitions for content and collection operations. */
 export class McpContentTools {
@@ -27,12 +30,16 @@ export class McpContentTools {
         inputSchema: McpSchema.object({
           collectionSlug: McpSchema.string({ description: 'Collection slug, e.g. "pages".' }),
         }, ['collectionSlug']),
-        description: 'Resolve a collection by slug, short slug, or unprefixed slug.',
+        description: 'Resolve a collection by slug, short slug, or unprefixed slug, with the fields its records have.',
         handler: async (input) => {
           const collectionSlug = String(input?.collectionSlug || input?.slug || '').trim();
           const collection = options.findCollectionBySlug(collectionSlug);
           if (!collection) throw new Error(`Unknown collection: ${collectionSlug}`);
-          return { slug: collection.slug, shortSlug: collection.shortSlug, label: collection.label, pluginSlug: collection.pluginSlug };
+          const fields = Array.isArray(collection.raw?.fields) ? collection.raw.fields : [];
+            return {
+              slug: collection.slug, shortSlug: collection.shortSlug, label: collection.label, pluginSlug: collection.pluginSlug,
+              fields: fields.map((field: any) => ({ name: field.name, label: field.label, type: field.type, required: field.required, localized: field.localized, options: field.options })),
+            };
         },
       },
       {
@@ -44,7 +51,7 @@ export class McpContentTools {
           limit: McpSchema.number({ description: 'Records to return, 1-100. Defaults to 20.' }),
           offset: McpSchema.number({ description: 'Records to skip. Defaults to 0.' }),
         }, ['collectionSlug']),
-        description: 'List content items from a collection.',
+        description: 'List the records of a collection. For questions about which or how many records there are.',
         handler: async (input, context) => {
           const collectionSlug = String(input?.collectionSlug || input?.slug || '').trim();
           const collection = options.findCollectionBySlug(collectionSlug);
@@ -56,58 +63,7 @@ export class McpContentTools {
           return { collectionSlug: collection.slug, docs: Array.isArray(result?.docs) ? result.docs : [], totalDocs: Number(result?.totalDocs || 0), limit, offset };
         },
       },
-      {
-        tool: 'content.search_text', readOnly: true,
-        title: 'Search record text',
-        permission: 'content:read',
-        inputSchema: McpSchema.object({
-          query: McpSchema.string({ description: 'Text to find.' }),
-          collectionSlug: McpSchema.string({ description: 'Restrict to one collection. Omit to search all.' }),
-          fields: McpSchema.array(McpSchema.string(), { description: 'Restrict to these field names.' }),
-          limit: McpSchema.number({ description: 'Documents to scan, 1-200. Defaults to 80.' }),
-          maxMatches: McpSchema.number({ description: 'Matches to return, 1-200. Defaults to 40.' }),
-        }, ['query']),
-        description: 'Search text across content collections, including localized map fields.',
-        handler: async (input, context) => {
-          if (typeof options.listContent !== 'function') throw new Error('content.search_text is not available in this runtime.');
-          const query = String(input?.query || input?.text || '').trim();
-          if (!query) throw new Error('Missing search query');
-          const queryLower = SearchTextHelpers.normalizeSearchText(query);
-          const queryTokens = SearchTextHelpers.tokenizeSearchQuery(query);
-          const requestedCollectionSlug = String(input?.collectionSlug || input?.slug || '').trim();
-          const maxDocs = Math.min(200, Math.max(1, Number(input?.limit || 80)));
-          const maxMatches = Math.min(200, Math.max(1, Number(input?.maxMatches || 40)));
-          const requestedFields = Array.isArray(input?.fields) ? input.fields.map((f: any) => String(f || '').trim()).filter(Boolean) : [];
-          const scopedCollection = requestedCollectionSlug ? options.findCollectionBySlug(requestedCollectionSlug) : null;
-          if (requestedCollectionSlug && !scopedCollection) throw new Error(`Unknown collection: ${requestedCollectionSlug}`);
-          const targetCollections = scopedCollection ? [scopedCollection] : options.getCollections();
-          const matches: Array<{ collectionSlug: string; recordId: string | number | null; field: string; value: string }> = [];
-          for (const collection of targetCollections) {
-            if (matches.length >= maxMatches) break;
-            const listResult = await options.listContent!(collection, { limit: maxDocs, offset: 0, context: context || {} });
-            const docs = Array.isArray(listResult?.docs) ? listResult.docs : [];
-            const primaryKey = String(collection.raw?.primaryKey || 'id');
-            for (const doc of docs) {
-              if (matches.length >= maxMatches) break;
-              if (!doc || typeof doc !== 'object') continue;
-              if (RuntimeMiscHelpers.isInternalAssistantSessionRecord(collection.slug, doc)) continue;
-              const recordId = (doc as any)?.[primaryKey] ?? (doc as any)?.id ?? null;
-              const fieldEntries: Array<{ fieldPath: string; fieldValue: any }> = requestedFields.length
-                ? requestedFields.map((f: string) => ({ fieldPath: f, fieldValue: PathObjectHelpers.readPathValue(doc, f) }))
-                : Object.entries(doc).filter(([rawField]) => { const f = String(rawField || '').trim(); return f && !f.startsWith('_'); }).map(([rawField, rawValue]) => ({ fieldPath: String(rawField || '').trim(), fieldValue: rawValue }));
-              for (const fieldEntry of fieldEntries) {
-                if (matches.length >= maxMatches) break;
-                const found = SearchTextHelpers.collectStringMatches(fieldEntry.fieldValue, queryLower, queryTokens, fieldEntry.fieldPath, 0, 5);
-                for (const item of found) {
-                  if (matches.length >= maxMatches) break;
-                  matches.push({ collectionSlug: collection.slug, recordId, field: item.path, value: item.value.length > 240 ? `${item.value.slice(0, 240)}...` : item.value });
-                }
-              }
-            }
-          }
-          return { query, matches, totalMatches: matches.length, truncated: matches.length >= maxMatches };
-        },
-      },
+      ContentSearchTool.build(options),
       {
         tool: 'content.create', readOnly: false,
         title: 'Create a record',
@@ -129,6 +85,7 @@ export class McpContentTools {
           }
           const created = await options.createContent(collection, payload, context || {});
           return { dryRun: false, action: { type: 'create_content', collectionSlug: collection.slug, data: payload }, id: created?.id, item: created,
+            target: { collectionSlug: collection.slug, id: created.id, path: RecordConsolePath.of(collection, created.id) },
             visualPreview: { path: RuntimeMiscHelpers.resolveRecordPreviewPath(created, collection.slug), title: RuntimeMiscHelpers.resolveRecordPreviewTitle(created) } };
         },
       },
@@ -157,7 +114,14 @@ export class McpContentTools {
             where: input?.where && typeof input.where === 'object' ? input.where : undefined,
           };
           const item = await options.resolveContent(collection, selector, context || {});
-          return { collectionSlug: collection.slug, found: !!item, item: item || null };
+          if (item) return { collectionSlug: collection.slug, found: true, item };
+          const records = await ContentRecordNames.of(options, collection, context || {});
+          const said = SearchTextHelpers.normalizeSearchText(String(selector.slug || selector.permalink || ''));
+          const named = said ? records.filter((entry) => SearchTextHelpers.normalizeSearchText(entry.name || '') === said) : [];
+          if (named.length === 1) {
+            return { collectionSlug: collection.slug, found: true, item: await options.resolveContent(collection, { id: named[0].id }, context || {}), note: 'Found by its name.' };
+          }
+          return { collectionSlug: collection.slug, found: false, item: null, note: 'No record has that id or address. Find the one meant by its name among these records.', records };
         },
       },
       {
@@ -174,10 +138,10 @@ export class McpContentTools {
           data: McpSchema.object({}),
           compact: McpSchema.boolean({ description: 'Answer with only what was saved: the target and the names of the fields that changed. Leaves out the before/after values, the preview and the whole updated record — a large saving when the record is big (a product with variants and its public page).' }),
         }, ['collectionSlug', 'data']),
-        description: 'Update one content item by id/slug/permalink and return before/after preview. Pass compact: true for a short answer (target + changed field names) when the full record is not needed.',
+        description: 'Update one content item by id/slug/permalink and return before/after preview. A key of data may be a path into a field, e.g. "content.0.data.title", to change only that value. Pass compact: true for a short answer (target + changed field names) when the full record is not needed.',
         handler: async (input, context) => {
           const collectionSlug = String(input?.collectionSlug || input?.slug || '').trim();
-          const payload = input?.data && typeof input.data === 'object' ? input.data : {};
+          const requested = input?.data && typeof input.data === 'object' ? input.data : {};
           const collection = options.findCollectionBySlug(collectionSlug);
           if (!collection) throw new Error(`Unknown collection: ${collectionSlug}`);
           if (typeof options.resolveContent !== 'function' || typeof options.updateContent !== 'function') throw new Error('content.update is not available in this runtime.');
@@ -188,37 +152,42 @@ export class McpContentTools {
             where: input?.where && typeof input.where === 'object' ? input.where : undefined,
           };
           const effectiveDryRun = context?.dryRun === true || _dryRun;
-          if (!payload || Object.keys(payload).length === 0) {
-            return { dryRun: effectiveDryRun, skipped: true, reason: 'No values to set', action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, ...selector, data: payload } } };
+          if (Object.keys(requested).length === 0) {
+            return { dryRun: effectiveDryRun, skipped: true, reason: 'No values to set', action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, ...selector, data: requested } } };
           }
           const existing = await options.resolveContent(collection, selector, context || {});
-          if (!existing || typeof existing !== 'object') throw new Error(`Record not found in "${collection.slug}" for the provided selector.`);
+          if (!existing || typeof existing !== 'object') {
+            throw new Error(`Record not found in "${collection.slug}" for the provided selector. The records are: ${JSON.stringify(await ContentRecordNames.of(options, collection, context || {}))}`);
+          }
           const primaryKey = String(collection.raw?.primaryKey || 'id');
           const targetId = (existing as any)?.[primaryKey] ?? selector.id;
           if (targetId === undefined || targetId === null || String(targetId).trim() === '') throw new Error(`Resolved record in "${collection.slug}" does not expose primary key "${primaryKey}".`);
-          const changedFields = RuntimeMiscHelpers.diffChangedFields(existing, payload);
-          const before = RuntimeMiscHelpers.pickRecordFields(existing, changedFields.map((e) => e.field));
+          PathObjectHelpers.refuseUnknownFields(collection, existing, requested);
+          // `requested` may name a value inside a field by its path; the record is saved by whole fields.
+          const payload = PathObjectHelpers.expandPaths(existing, requested);
+          const changedFields = PathObjectHelpers.diffPaths(existing, requested);
+          const before = RuntimeMiscHelpers.pickRecordFields(existing, Object.keys(payload));
           const beforePreviewPath = RuntimeMiscHelpers.resolveRecordPreviewPath(existing, collection.slug);
-          const afterDraftRecord = { ...(existing || {}), ...(payload || {}) };
+          const afterDraftRecord = { ...existing, ...payload };
           const afterDraftPreviewPath = RuntimeMiscHelpers.resolveRecordPreviewPath(afterDraftRecord, collection.slug);
           if (changedFields.length === 0) {
-            return { dryRun: effectiveDryRun, skipped: true, reason: 'No values to set', action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, id: targetId, data: payload } },
-              target: { collectionSlug: collection.slug, primaryKey, id: targetId }, changedFields: [], before: {}, after: {},
+            return { dryRun: effectiveDryRun, skipped: true, reason: 'No values to set', action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, id: targetId, data: requested } },
+              target: { collectionSlug: collection.slug, primaryKey, id: targetId, path: RecordConsolePath.of(collection, targetId) }, changedFields: [], before: {}, after: {},
               visualPreview: { beforePath: beforePreviewPath, afterPath: beforePreviewPath, beforeTitle: RuntimeMiscHelpers.resolveRecordPreviewTitle(existing), afterTitle: RuntimeMiscHelpers.resolveRecordPreviewTitle(existing) } };
           }
           if (effectiveDryRun) {
-            const after = RuntimeMiscHelpers.pickRecordFields(afterDraftRecord, changedFields.map((e) => e.field));
-            return { dryRun: true, action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, id: targetId, data: payload } },
-              target: { collectionSlug: collection.slug, primaryKey, id: targetId }, changedFields, before, after,
+            const after = RuntimeMiscHelpers.pickRecordFields(afterDraftRecord, Object.keys(payload));
+            return { dryRun: true, action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, id: targetId, data: requested } },
+              target: { collectionSlug: collection.slug, primaryKey, id: targetId, path: RecordConsolePath.of(collection, targetId) }, changedFields, before, after,
               visualPreview: { beforePath: beforePreviewPath, afterPath: afterDraftPreviewPath, beforeTitle: RuntimeMiscHelpers.resolveRecordPreviewTitle(existing), afterTitle: RuntimeMiscHelpers.resolveRecordPreviewTitle(afterDraftRecord) } };
           }
           const updated = await options.updateContent!(collection, targetId, payload, context || {});
           if (input?.compact === true) {
-            return { dryRun: false, ok: true, target: { collectionSlug: collection.slug, primaryKey, id: targetId }, changedFields: changedFields.map((entry) => entry.field) };
+            return { dryRun: false, ok: true, target: { collectionSlug: collection.slug, primaryKey, id: targetId, path: RecordConsolePath.of(collection, targetId) }, changedFields: changedFields.map((entry) => entry.field) };
           }
-          const after = RuntimeMiscHelpers.pickRecordFields(updated, changedFields.map((e) => e.field));
-          return { dryRun: false, action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, id: targetId, data: payload } },
-            target: { collectionSlug: collection.slug, primaryKey, id: targetId }, changedFields, before, after, item: updated,
+          const after = RuntimeMiscHelpers.pickRecordFields(updated, Object.keys(payload));
+          return { dryRun: false, action: { type: 'mcp_call', tool: 'content.update', input: { collectionSlug: collection.slug, id: targetId, data: requested } },
+            target: { collectionSlug: collection.slug, primaryKey, id: targetId, path: RecordConsolePath.of(collection, targetId) }, changedFields, before, after, item: updated,
             visualPreview: { beforePath: beforePreviewPath, afterPath: RuntimeMiscHelpers.resolveRecordPreviewPath(updated, collection.slug), beforeTitle: RuntimeMiscHelpers.resolveRecordPreviewTitle(existing), afterTitle: RuntimeMiscHelpers.resolveRecordPreviewTitle(updated) } };
         },
       },

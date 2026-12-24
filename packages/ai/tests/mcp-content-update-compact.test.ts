@@ -31,7 +31,7 @@ describe('content.update compact answer', () => {
     const { update, updateContent } = build();
     const out: any = await update.handler({ collectionSlug: 'fcp_beta_products', id: '7', data, compact: true }, {} as any);
     expect(updateContent).toHaveBeenCalledTimes(1);
-    expect(out).toEqual({ dryRun: false, ok: true, target: { collectionSlug: 'fcp_beta_products', primaryKey: 'id', id: 7 }, changedFields: ['variants'] });
+    expect(out).toEqual({ dryRun: false, ok: true, target: { collectionSlug: 'fcp_beta_products', primaryKey: 'id', id: 7, path: '/beta/catalog/7' }, changedFields: ['variants'] });
     expect(JSON.stringify(out).length).toBeLessThan(200);
   });
 

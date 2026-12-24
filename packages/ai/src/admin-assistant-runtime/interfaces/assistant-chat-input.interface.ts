@@ -4,6 +4,8 @@ import { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfa
 
 export interface IAssistantChatInput {
   message: string;
+  /** The language the console is shown in, as a tag such as `bg`. */
+  locale?: string;
   provider?: string;
   history?: Array<{ role?: AssistantRole; content?: string }>;
   agentMode?: string;

@@ -54,6 +54,15 @@ export class SitePreviewService {
     return `${SitePreviewService.normalizeScheme(scheme)}://${host}${path}${query}`;
   }
 
+  /**
+   * A preview session for this process to read the site with on the caller's behalf, or '' when they may
+   * not preview it. The link above and its exchange in one step: there is no host boundary to cross here.
+   */
+  async openSession(site: TenantRecord, userId: string): Promise<string> {
+    if (!(await this.mayPreview(site, userId))) return '';
+    return this.grants.exchange(await this.grants.issue(site.id, userId), site.id);
+  }
+
   /** Platform admin, or an administrator of this specific site. Nothing else. */
   private async mayPreview(site: TenantRecord, userId: string): Promise<boolean> {
     const account = String(userId ?? '').trim();

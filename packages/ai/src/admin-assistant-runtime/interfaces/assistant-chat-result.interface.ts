@@ -1,5 +1,6 @@
 import { ContextLevel } from '@ai/api/forge/enums/context-level.enum';
 import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
+import { IAssistantScreen } from '@ai/admin-assistant-runtime/interfaces/assistant-screen.interface';
 import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
 import { IAssistantPlanArtifact } from '@ai/admin-assistant-runtime/interfaces/assistant-plan-artifact.interface';
 import { IAssistantUiHints } from '@ai/interfaces/assistant-ui-hints.interface';
@@ -10,6 +11,8 @@ import { IAssistantSessionCheckpoint } from '@ai/admin-assistant-runtime/interfa
 export interface IAssistantChatResult {
   message: string;
   actions: IAssistantRuntimeAction[];
+  /** What the answer is about, when it looked something up. */
+  screen?: IAssistantScreen;
   model: string;
   agentMode: ContextLevel;
   done: boolean;

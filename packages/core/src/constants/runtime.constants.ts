@@ -70,6 +70,7 @@ export class RuntimeConstants {
     // A domain control belongs to the plugin that owns the domain, which registers its own component
     // and is selected by name through a field's `admin.component`.
     'CodeEditor', 'VisualMenuField', 'RepeatRow', 'RepeatRowGrip', 'RepeatRowAdd', 'ValueRow', 'Crumbs',
+    'ChatFrame', 'ChatThreadList', 'ChatMessage', 'ChatText', 'ChatComposer', 'ChatSuggestions', 'ChangeCard', 'PagePane',
     'Icon', 'ThemeContext', 'ThemeProvider',
     'PluginPageHeader', 'PluginOverviewCard', 'PluginStatsList',
     'PluginChartCard', 'PluginEmptyState', 'PageHeading', 'StatCard', 'DataTable',

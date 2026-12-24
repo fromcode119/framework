@@ -99,6 +99,18 @@ export * from '@/components/ui/view/repeat-row.client';
 export * from '@/components/ui/view/repeat-row-grip.client';
 export * from '@/components/ui/view/repeat-row-add.client';
 export * from '@/components/ui/view/value-row.client';
+/** A conversation on a whole screen, and a change shown before it is made. */
+export * from '@/components/ui/view/chat-frame.client';
+export * from '@/components/ui/view/chat-thread-list.client';
+export * from '@/components/ui/view/interfaces/chat-thread-item.interface';
+export * from '@/components/ui/view/chat-message.client';
+export * from '@/components/ui/view/chat-text.client';
+export * from '@/components/ui/view/chat-composer.client';
+export * from '@/components/ui/view/interfaces/chat-file.interface';
+export * from '@/components/ui/view/chat-suggestions.client';
+export * from '@/components/ui/view/change-card.client';
+export * from '@/components/ui/view/interfaces/change-card-row.interface';
+export * from '@/components/ui/view/page-pane.client';
 export * from '@/components/ui/view/crumbs.client';
 export * from '@/components/view/icon.client';
 export * from '@/components/view/theme-context.client';

@@ -42,7 +42,7 @@ export class AppPathConstants {
 
   static readonly ADMIN = {
     ROOT: '/',
-    MINIMAL: '/atlantis',
+    MINIMAL: '/intelligence',
     ACTIVITY: '/activity',
     /** The person's own account with the site whose customers' console this is (`accountHost`). */
     ACCOUNT: '/account',

@@ -30,6 +30,7 @@ export class ConsoleLanguageCard extends PureReactor {
       <Card title={AdminI18n.t('settings.localization.consoleLanguage')}>
         <SettingRow
           theme={this.theme}
+          settingKey="admin_default_locale"
           title={AdminI18n.t('settings.localization.adminDefaultLocale')}
           description={AdminI18n.t('settings.localization.platformConsoleLanguageHint')}
         >

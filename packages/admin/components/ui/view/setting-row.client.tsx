@@ -18,6 +18,8 @@ import { SettingRowWidth } from '@/components/ui/enums/setting-row-width.enum';
  */
 export class SettingRow extends PureReactor {
   @prop declare title: ReactNode;
+  /** The setting this row changes, so whatever speaks of the setting can find its row. */
+  @prop declare settingKey?: string;
   @prop declare description?: ReactNode;
   /** What the control does, per state, with the related control named. See `Explanation`. */
   @prop declare explanation?: ReactNode;
@@ -84,7 +86,7 @@ export class SettingRow extends PureReactor {
     const width = this.width ?? SettingRowWidth.FIELD;
     const row = AdminClass.of('settings-row');
     return (
-      <div className={`${row}${wide ? ` ${row}--wide` : ''}`}>
+      <div data-field={this.settingKey} className={`${row}${wide ? ` ${row}--wide` : ''}`}>
         <div className={AdminClass.of('settings-row__text')}>
           <div className={AdminClass.of('settings-row__title')}>
             <h3>{this.title}</h3>

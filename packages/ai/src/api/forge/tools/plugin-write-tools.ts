@@ -1,3 +1,4 @@
+import { ConfigPatch } from '@ai/api/forge/tools/config-patch';
 import { ExtensionArea } from '@ai/api/forge/enums/extension-area.enum';
 import { TypeUtils, PluginManager } from '@fromcode119/core';
 import { McpSchema } from '@fromcode119/mcp';
@@ -168,29 +169,22 @@ export class PluginWriteTools {
       inputSchema: McpSchema.object({
             slug: McpSchema.string({ description: 'Plugin/theme slug.' }),
             config: McpSchema.object({}),
-            merge: McpSchema.boolean({ description: 'Merge into existing config. Defaults to true.' }),
           }, ['slug', 'config']),
       readOnly: false,
       description: 'Update plugin configuration/settings by slug.',
       handler: async (input, context) => {
         const slug = helpers.toAssistantSlug(String(input?.slug || ''), '');
         if (!slug) throw new Error('Missing plugin slug');
-        const patch = input?.config && typeof input.config === 'object'
-          ? input.config
-          : input?.data && typeof input.data === 'object'
-            ? input.data
-            : {};
-        const merge = input?.merge !== false;
-        const current = helpers.readPluginConfig(slug);
-        const nextConfig = merge ? { ...current, ...patch } : patch;
+        const { nextConfig, changedFields } = ConfigPatch.of(helpers.readPluginConfig(slug), input);
 
         if (context?.dryRun === true) {
           return {
             dryRun: true,
             operation: 'plugins.settings.update',
             slug,
-            merge,
             nextConfig,
+            skipped: changedFields.length === 0,
+            changedFields,
           };
         }
 
@@ -200,6 +194,7 @@ export class PluginWriteTools {
           operation: 'plugins.settings.update',
           slug,
           config: nextConfig,
+          changedFields,
         };
       },
     },

@@ -106,6 +106,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('frontend_auth_enabled') && (
               <SettingRow
                 theme={theme}
+                settingKey="frontend_auth_enabled"
                 title={AdminI18n.t('settings.general.frontendAuthentication')}
                 description={AdminI18n.t('settings.general.enablePublicCustomerAuthenticationRoutes')}
               >
@@ -119,6 +120,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('frontend_registration_enabled') && (
               <SettingRow
                 theme={theme}
+                settingKey="frontend_registration_enabled"
                 title={AdminI18n.t('settings.general.frontendRegistration')}
                 description={AdminI18n.t('settings.general.allowNewCustomerSelfRegistration')}
               >
@@ -133,6 +135,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('signup_page_path') && (
               <SettingRow
                 theme={theme}
+                settingKey="signup_page_path"
                 title={AdminI18n.t('settings.general.signupPagePath')}
                 description={AdminI18n.t('settings.general.signupPagePathDescription')}
               >
@@ -147,10 +150,10 @@ export class GeneralSignInCard extends PureReactor {
             )}
 
             {this.shown('signup_phone_field') && (
-              <GeneralSignupFieldRow theme={theme} title={AdminI18n.t('settings.general.signupPhoneField')} value={settings.signup_phone_field} onChange={this.changeSignupPhoneField} disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled} />
+              <GeneralSignupFieldRow theme={theme} settingKey="signup_phone_field" title={AdminI18n.t('settings.general.signupPhoneField')} value={settings.signup_phone_field} onChange={this.changeSignupPhoneField} disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled} />
             )}
             {this.shown('signup_birth_date_field') && (
-              <GeneralSignupFieldRow theme={theme} title={AdminI18n.t('settings.general.signupBirthDateField')} value={settings.signup_birth_date_field} onChange={this.changeSignupBirthDateField} disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled} />
+              <GeneralSignupFieldRow theme={theme} settingKey="signup_birth_date_field" title={AdminI18n.t('settings.general.signupBirthDateField')} value={settings.signup_birth_date_field} onChange={this.changeSignupBirthDateField} disabled={!settings.frontend_auth_enabled || !settings.frontend_registration_enabled} />
             )}
 
             {this.shown('signup_page_logo') && (
@@ -164,6 +167,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('app_auth_enabled') && (
               <SettingRow
                 theme={theme}
+                settingKey="app_auth_enabled"
                 title={AdminI18n.t('settings.general.appAuthentication')}
                 description={AdminI18n.t('settings.general.enableAppAuthenticationRoutes')}
               >
@@ -177,6 +181,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('app_registration_enabled') && (
               <SettingRow
                 theme={theme}
+                settingKey="app_registration_enabled"
                 title={AdminI18n.t('settings.general.appRegistration')}
                 description={AdminI18n.t('settings.general.allowNewCustomerAppRegistration')}
               >
@@ -191,6 +196,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('app_anonymous_enabled') && (
               <SettingRow
                 theme={theme}
+                settingKey="app_anonymous_enabled"
                 title={AdminI18n.t('settings.general.appAnonymous')}
                 description={AdminI18n.t('settings.general.appAnonymousDescription')}
               >
@@ -205,6 +211,7 @@ export class GeneralSignInCard extends PureReactor {
             {this.shown('account_section_order') && (
               <SettingRow
                 theme={theme}
+                settingKey="account_section_order"
                 title={AdminI18n.t('settings.general.accountSectionOrder')}
                 description={AdminI18n.t('settings.general.accountSectionOrderDescription')}
               >

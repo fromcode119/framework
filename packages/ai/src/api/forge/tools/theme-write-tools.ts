@@ -1,3 +1,4 @@
+import { ConfigPatch } from '@ai/api/forge/tools/config-patch';
 import { ExtensionArea } from '@ai/api/forge/enums/extension-area.enum';
 import { TypeUtils, ThemeManager } from '@fromcode119/core';
 import { McpSchema } from '@fromcode119/mcp';
@@ -163,29 +164,22 @@ export class ThemeWriteTools {
       inputSchema: McpSchema.object({
             slug: McpSchema.string({ description: 'Plugin/theme slug.' }),
             config: McpSchema.object({}),
-            merge: McpSchema.boolean({ description: 'Merge into existing config. Defaults to true.' }),
           }, ['slug', 'config']),
       readOnly: false,
       description: 'Update theme configuration by slug.',
       handler: async (input, context) => {
         const slug = helpers.toAssistantSlug(String(input?.slug || ''), '');
         if (!slug) throw new Error('Missing theme slug');
-        const patch = input?.config && typeof input.config === 'object'
-          ? input.config
-          : input?.data && typeof input.data === 'object'
-            ? input.data
-            : {};
-        const merge = input?.merge !== false;
-        const currentConfig = await themeManager.getThemeConfig(slug);
-        const nextConfig = merge ? { ...(currentConfig || {}), ...patch } : patch;
+        const { nextConfig, changedFields } = ConfigPatch.of((await themeManager.getThemeConfig(slug)) || {}, input);
 
         if (context?.dryRun === true) {
           return {
             dryRun: true,
             operation: 'themes.config.update',
             slug,
-            merge,
             nextConfig,
+            skipped: changedFields.length === 0,
+            changedFields,
           };
         }
 
@@ -195,6 +189,7 @@ export class ThemeWriteTools {
           operation: 'themes.config.update',
           slug,
           config: nextConfig,
+          changedFields,
         };
       },
     },

@@ -1,25 +1,24 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { AssistantConversationEmptyState } from '@ai/components/assistant-conversation-empty-state';
 import { AiText } from '@ai/i18n/ai-text';
+import { ChatWords } from '@ai/chat/chat-words';
 
 /** The assistant speaks the console's language — read from `<html lang>`, which the console sets. */
 describe('the assistant in the console language', () => {
   afterEach(() => { document.documentElement.lang = ''; });
 
-  it('renders its empty state in Bulgarian when the console is Bulgarian', () => {
+  it('follows the console', () => {
     document.documentElement.lang = 'bg';
-    const html = renderToStaticMarkup(createElement(AssistantConversationEmptyState));
-    expect(html).toContain('С какво мога да помогна?');
-    expect(html).not.toContain('How can I help?');
+    expect(AiText.t('ai.state.saved')).toBe('Записано');
+    document.documentElement.lang = 'en';
+    expect(AiText.t('ai.state.saved')).toBe('Saved');
   });
 
-  it('stays English in an English console, and plurals come out whole', () => {
-    document.documentElement.lang = 'en';
-    expect(renderToStaticMarkup(createElement(AssistantConversationEmptyState))).toContain('How can I help?');
+  it('reads a value out the way a person would, and shows tags only when they are the difference', () => {
     document.documentElement.lang = 'bg';
-    expect(AiText.t('ai.toolCallMany', { count: 3 })).toBe('3 извиквания на инструменти');
+    expect(ChatWords.value(true)).toBe('Да');
+    expect(ChatWords.value('<p>Пон–Пет</p><p>10–18</p>')).toBe('Пон–Пет\n10–18');
+    expect(ChatWords.differOnlyInTags('<p>Едно</p>', '<h2>Едно</h2>')).toBe(true);
+    expect(ChatWords.differOnlyInTags('Едно', 'Две')).toBe(false);
   });
 });

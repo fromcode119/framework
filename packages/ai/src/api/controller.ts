@@ -1,9 +1,12 @@
 import { StepType } from '@ai/api/forge/enums/step-type.enum';
-import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { Request, Response } from 'express';
+import { AuthManager } from '@fromcode119/auth';
 import { PluginManager, ThemeManager } from '@fromcode119/core';
 
 import { IRestController } from '@ai/api/interfaces/rest-controller.interface';
+import { ISitePageAccess } from '@ai/api/interfaces/site-page-access.interface';
+import { AssistantPageHandler } from '@ai/api/helpers/assistant-page-handler';
+import { ISystemSettingsAccess } from '@ai/api/interfaces/system-settings-access.interface';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
 import { AssistantSessionStore } from '@ai/api/forge/session-store';
@@ -14,11 +17,10 @@ import { AssistantRequestPayloadService } from '@ai/api/forge/request-payload-se
 import { EnhancedContextManager } from '@ai/api/forge/enhanced-context-manager';
 import { ReasoningChainTracker } from '@ai/api/forge/reasoning-chain-tracker';
 import { IntelligentToolSelector } from '@ai/api/forge/intelligent-tool-selector';
-import { TaskComplexityDetector } from '@ai/api/forge/task-complexity-detector';
 import { AssistantChatHandler } from '@ai/api/helpers/assistant-chat-handler';
+import { AssistantChangeHandler } from '@ai/api/helpers/assistant-change-handler';
 import { SessionContinueHandler } from '@ai/api/helpers/session-continue-handler';
 import { ExecuteActionsHandler } from '@ai/api/helpers/execute-actions-handler';
-import { AssistantModelsHandler } from '@ai/api/helpers/assistant-models-handler';
 import { SessionManagementHandlers } from '@ai/api/helpers/session-management-handlers';
 import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 import { CheckpointReason } from '@ai/admin-assistant-runtime/enums/checkpoint-reason.enum';
@@ -39,19 +41,17 @@ export class AssistantController {
   readonly runtimeFactory: AssistantRuntimeFactoryService;
   private payloadService: AssistantRequestPayloadService;
   private toolSelector: IntelligentToolSelector;
-  private complexityDetector: TaskComplexityDetector;
   private activeSessions: Map<string, { context: EnhancedContextManager; reasoning: ReasoningChainTracker }> = new Map();
 
-  constructor(private manager: PluginManager, private themeManager: ThemeManager, private restController: IRestController) {
+  constructor(private manager: PluginManager, private themeManager: ThemeManager, private restController: IRestController, private auth: AuthManager, settings: ISystemSettingsAccess, private pages: ISitePageAccess) {
     this.db = (manager as any).db;
     this.managementTools = new AssistantManagementToolsService(manager, themeManager);
     this.sessions = new AssistantSessionStore(this.db, AssistantController.ASSISTANT_SESSION_KEY_PREFIX, AssistantController.ASSISTANT_SESSION_GROUP);
     this.catalog = new AssistantCatalogService(manager, themeManager, restController, (value) => this.managementTools.normalizeSearchText(value));
     this.pluginAssistantDiscovery = new PluginAssistantDiscoveryService(manager, this.catalog);
-    this.runtimeFactory = new AssistantRuntimeFactoryService(manager, themeManager, restController, this.db, this.managementTools, this.catalog, this.pluginAssistantDiscovery, { basic: AssistantController.ASSISTANT_PROMPT_BASIC_KEY, advanced: AssistantController.ASSISTANT_PROMPT_ADVANCED_KEY });
+    this.runtimeFactory = new AssistantRuntimeFactoryService(manager, themeManager, restController, this.db, this.managementTools, this.catalog, this.pluginAssistantDiscovery, { basic: AssistantController.ASSISTANT_PROMPT_BASIC_KEY, advanced: AssistantController.ASSISTANT_PROMPT_ADVANCED_KEY }, auth, settings);
     this.payloadService = new AssistantRequestPayloadService((input) => this.sessions.normalizeHistory(input));
     this.toolSelector = new IntelligentToolSelector(this.managementTools.buildTools() as any);
-    this.complexityDetector = new TaskComplexityDetector();
   }
 
   private getSessionTrackers(sessionId: string) {
@@ -71,17 +71,6 @@ export class AssistantController {
     return trackers.context;
   }
 
-  private async prepareContextForLLM(sessionId: string | undefined, incomingHistory: Array<{ role: AssistantRole; content: string }>) {
-    if (!sessionId) return incomingHistory;
-    const trackers = this.getSessionTrackers(sessionId);
-    for (const entry of incomingHistory) {
-      const importance = trackers.context.scoreImportance(entry.role.value, entry.content);
-      trackers.context.addFrame(entry.role, entry.content, importance);
-    }
-    const contextFrames = trackers.context.getContextForLLM();
-    return contextFrames.map((f) => ({ role: f.role, content: f.content }));
-  }
-
   private recordReasoningStep(sessionId: string | undefined, thinking: string, input: Record<string, any>, output: Record<string, any>, confidence: number = 0.5) {
     if (!sessionId) return;
     const trackers = this.getSessionTrackers(sessionId);
@@ -92,10 +81,6 @@ export class AssistantController {
     if (!sessionId) return null;
     const trackers = this.activeSessions.get(sessionId);
     return trackers ? trackers.reasoning.generateReasoningReport() : null;
-  }
-
-  private trimTrailingSlash(value: string): string {
-    return String(value || '').replace(/\/+$/, '');
   }
 
   private setAssistantDeprecationHeaders(res: Response, replacementPath: string): void {
@@ -182,13 +167,22 @@ export class AssistantController {
     return { resumePrompt, reason, stage, planningPassesUsed, memory };
   }
 
+  /**
+   * A request picks the model and nothing else. It could name its own address too, and the saved key was
+   * then sent there: anyone who may ask a question could have read the key off a server of their own.
+   */
+  private static withModel(stored: Record<string, any>, requested: Record<string, any>): Record<string, any> {
+    const model = CoercionUtils.toString(requested.model);
+    return model ? { ...stored, model } : stored;
+  }
+
   private async resolveAssistantClientFromRequest(req: Request): Promise<{ client: any; provider: string }> {
     const requestedProvider = CoercionUtils.toKey(req.body?.provider);
     const requestConfig = req.body?.config && typeof req.body.config === 'object' ? req.body.config : {};
     if (requestedProvider) {
       try {
         const storedConfig = await this.getStoredAiProviderConfig(requestedProvider);
-        const resolved = await (this.manager.integrations as any).instantiateWithConfig('ai', requestedProvider, { ...storedConfig, ...requestConfig });
+        const resolved = await (this.manager.integrations as any).instantiateWithConfig('ai', requestedProvider, AssistantController.withModel(storedConfig, requestConfig));
         if (resolved?.instance && typeof resolved.instance.chat === 'function') return { client: resolved.instance, provider: requestedProvider };
         throw new Error(`Provider "${requestedProvider}" did not return a valid chat client.`);
       } catch { throw new Error(`Unable to initialize requested provider "${requestedProvider}". Check provider config and try again.`); }
@@ -199,12 +193,12 @@ export class AssistantController {
     return { client: fallbackClient, provider: fallbackProvider };
   }
 
-  private get _deps(): IControllerDeps {
+  private depsFor(req: Request): IControllerDeps {
     return {
       db: this.db, manager: this.manager, themeManager: this.themeManager,
-      sessions: this.sessions, catalog: this.catalog, runtimeFactory: this.runtimeFactory,
+      sessions: this.sessions.ownedBy((req as any).user?.id, () => this.auth.holdsPermission(req, ['system:manage'])), catalog: this.catalog, runtimeFactory: this.runtimeFactory,
       payloadService: this.payloadService, managementTools: this.managementTools,
-      complexityDetector: this.complexityDetector, toolSelector: this.toolSelector,
+      toolSelector: this.toolSelector,
       activeSessions: this.activeSessions,
       getSessionTrackers: (id) => this.getSessionTrackers(id),
       recordReasoningStep: (id, t, i, o, c) => this.recordReasoningStep(id, t, i, o, c),
@@ -212,21 +206,28 @@ export class AssistantController {
       emitAssistantTelemetry: (e, p) => this.emitAssistantTelemetry(e, p),
       getStoredAiProviderConfig: (k) => this.getStoredAiProviderConfig(k),
       normalizeAssistantCheckpoint: (i) => this.normalizeAssistantCheckpoint(i),
-      prepareContextForLLM: (id, h) => this.prepareContextForLLM(id, h),
       restoreSessionContext: (id, s) => this.restoreSessionContext(id, s),
       resolveAssistantClientFromRequest: (r) => this.resolveAssistantClientFromRequest(r),
+      holdsPermission: (r, permission) => this.auth.holdsPermission(r, [permission]),
       createAssistantRuntime: (r, a) => this.runtimeFactory.createAssistantRuntime(r, a),
       setAssistantDeprecationHeaders: (r, p) => this.setAssistantDeprecationHeaders(r, p),
-      trimTrailingSlash: (v) => this.trimTrailingSlash(v),
     };
   }
 
   async assistantChat(req: Request, res: Response) {
-    return AssistantChatHandler.handle(req, res, this._deps);
+    return AssistantChatHandler.handle(req, res, this.depsFor(req));
+  }
+
+  async decideAssistantChange(req: Request, res: Response) {
+    return AssistantChangeHandler.handle(req, res, this.depsFor(req));
+  }
+
+  async assistantPage(req: Request, res: Response) {
+    return AssistantPageHandler.handle(req, res, this.depsFor(req), this.pages);
   }
 
   async executeAssistantActions(req: Request, res: Response) {
-    return ExecuteActionsHandler.handle(req, res, this._deps);
+    return ExecuteActionsHandler.handle(req, res, this.depsFor(req));
   }
 
   async assistantTools(req: Request, res: Response) {
@@ -267,30 +268,27 @@ export class AssistantController {
   }
 
   async continueAssistantSession(req: Request, res: Response) {
-    return SessionContinueHandler.handle(req, res, this._deps);
+    return SessionContinueHandler.handle(req, res, this.depsFor(req));
   }
 
   async assistantReasoningReport(req: Request, res: Response) {
-    return SessionManagementHandlers.assistantReasoningReport(req, res, this._deps);
+    return SessionManagementHandlers.assistantReasoningReport(req, res, this.depsFor(req));
   }
 
   async assistantSessions(req: Request, res: Response) {
-    return SessionManagementHandlers.assistantSessions(req, res, this._deps);
+    return SessionManagementHandlers.assistantSessions(req, res, this.depsFor(req));
   }
 
   async assistantSession(req: Request, res: Response) {
-    return SessionManagementHandlers.assistantSession(req, res, this._deps);
+    return SessionManagementHandlers.assistantSession(req, res, this.depsFor(req));
   }
 
   async forkAssistantSession(req: Request, res: Response) {
-    return SessionManagementHandlers.forkAssistantSession(req, res, this._deps);
+    return SessionManagementHandlers.forkAssistantSession(req, res, this.depsFor(req));
   }
 
   async deleteAssistantSession(req: Request, res: Response) {
-    return SessionManagementHandlers.deleteAssistantSession(req, res, this._deps);
+    return SessionManagementHandlers.deleteAssistantSession(req, res, this.depsFor(req));
   }
 
-  async assistantModels(req: Request, res: Response) {
-    return AssistantModelsHandler.handle(req, res, this._deps);
-  }
 }

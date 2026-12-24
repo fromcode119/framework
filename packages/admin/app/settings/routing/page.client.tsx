@@ -94,6 +94,7 @@ export class RoutingPage extends RoutingPageActions {
         <div className="py-6 w-full fc-page-stack">
           <Card title={AdminI18n.t('settings.routing.homepageTarget')}>
             <SettingRow
+              settingKey="routing_home_target"
               title={AdminI18n.t('settings.routing.rootRoute')}
               description={AdminI18n.t('settings.routing.targetsAreDiscoveredFromAvailable')}
             >

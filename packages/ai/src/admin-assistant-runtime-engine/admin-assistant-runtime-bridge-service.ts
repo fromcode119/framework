@@ -1,57 +1,57 @@
 import { McpBridgeFactory, IMcpBridge, IMcpToolDefinition } from '@fromcode119/mcp';
+import { McpContentTools } from '@ai/admin-assistant-runtime/helpers/mcp-content-tools';
+import { McpMiscTools } from '@ai/admin-assistant-runtime/helpers/mcp-misc-tools';
+import { McpVersionTools } from '@ai/admin-assistant-runtime/helpers/mcp-version-tools';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
 import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
 
+/**
+ * The tools one person's assistant may use: the site's records, versions and settings, the platform's
+ * management tools, and what active extensions add.
+ *
+ * Each tool is offered only to somebody who holds its permission. The chat route itself asks for no
+ * more than reading content, so without this a content editor could change plugin settings by asking.
+ */
 export class AdminAssistantRuntimeBridgeService {
+  /** What a tool that names no permission is held to: such tools report on the platform's plugins. */
+  private static readonly UNDECLARED_PERMISSION = 'system:view';
+
   constructor(private readonly options: IAdminAssistantRuntimeOptions) {}
 
   async buildBridge(dryRun: boolean): Promise<IMcpBridge> {
-    const tools: IMcpToolDefinition[] = [];
-    const extraTools = await Promise.resolve(this.options.resolveAdditionalTools?.({ dryRun }) || []);
-    if (Array.isArray(extraTools)) {
-      for (const tool of extraTools) {
-        if (!tool || typeof tool !== 'object' || !tool.tool || typeof tool.handler !== 'function') continue;
-        // Rebuilt from the two members the check just proved are there, rather than asserted: the
-        // hook's tools arrive as `Partial`, and this is the line that makes one a real definition.
-        tools.push({ ...tool, tool: tool.tool, handler: tool.handler });
-      }
-    }
+    return McpBridgeFactory.create({ tools: await this.buildTools(dryRun) });
+  }
 
-    if (!this.hasTool(tools, 'web.search')) {
-      tools.push({
-        tool: 'web.search',
-        readOnly: true,
-        description: 'Search the web for current information.',
-        handler: async () => ({ ok: false, error: 'web.search is unavailable in this runtime configuration.' }),
-      });
+  async buildTools(dryRun: boolean): Promise<IMcpToolDefinition[]> {
+    const byName = new Map<string, IMcpToolDefinition>();
+    const added = await this.options.resolveAdditionalTools?.({ dryRun }) ?? [];
+    const all = [
+      ...McpContentTools.build(this.options, dryRun),
+      ...McpVersionTools.build(this.options, dryRun),
+      ...McpMiscTools.build(this.options, dryRun),
+      ...added,
+    ];
+    for (const tool of all) {
+      // Tools from an extension's hook arrive as `Partial`; one without a name or a handler is no tool.
+      if (tool?.tool && tool.handler) byName.set(tool.tool, { ...tool, tool: tool.tool, handler: tool.handler });
     }
-    if (!this.hasTool(tools, 'web.fetch')) {
-      tools.push({
-        tool: 'web.fetch',
-        readOnly: true,
-        description: 'Fetch and summarize a page by URL.',
-        handler: async () => ({ ok: false, error: 'web.fetch is unavailable in this runtime configuration.' }),
-      });
-    }
-
-    return McpBridgeFactory.create({ tools });
+    return this.permitted(Array.from(byName.values()));
   }
 
   async listTools(dryRun: boolean = true): Promise<IAssistantToolSummary[]> {
-    const bridge = await this.buildBridge(dryRun);
-    return (Array.isArray(bridge.listTools()) ? bridge.listTools() : [])
-      .map((tool: any) => ({
-        tool: String(tool?.tool || '').trim(),
-        description: tool?.description ? String(tool.description) : undefined,
-        readOnly: tool?.readOnly === true,
-        metadata: tool?.metadata && typeof tool.metadata === 'object'
-          ? { ...(tool.metadata as Record<string, unknown>) }
-          : undefined,
-      }))
-      .filter((tool) => !!tool.tool);
+    return (await this.buildTools(dryRun)).map((tool) => ({
+      tool: tool.tool,
+      description: tool.description,
+      readOnly: tool.readOnly === true,
+      metadata: tool.metadata,
+    }));
   }
 
-  private hasTool(tools: IMcpToolDefinition[], name: string): boolean {
-    return tools.some((tool) => String(tool?.tool || '').trim() === name);
+  private async permitted(tools: IMcpToolDefinition[]): Promise<IMcpToolDefinition[]> {
+    const permissionOf = (tool: IMcpToolDefinition) => tool.permission || AdminAssistantRuntimeBridgeService.UNDECLARED_PERMISSION;
+    const permissions = Array.from(new Set(tools.map(permissionOf)));
+    const held = await Promise.all(permissions.map((permission) => this.options.holdsPermission(permission)));
+    const granted = new Set(permissions.filter((_, index) => held[index]));
+    return tools.filter((tool) => granted.has(permissionOf(tool)));
   }
 }

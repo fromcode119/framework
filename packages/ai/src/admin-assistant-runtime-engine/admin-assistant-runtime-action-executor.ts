@@ -4,7 +4,8 @@ import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/inter
 import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantExecuteInput } from '@ai/admin-assistant-runtime/interfaces/assistant-execute-input.interface';
 import { IAssistantExecuteResult } from '@ai/admin-assistant-runtime/interfaces/assistant-execute-result.interface';
-import { IAssistantSettingValue } from '@ai/admin-assistant-runtime/interfaces/assistant-setting-value.interface';
+import { AssistantUndo } from '@ai/admin-assistant-runtime-engine/assistant-undo';
+import { AssistantSettingKeys } from '@ai/admin-assistant-runtime/helpers/assistant-setting-keys';
 
 export class AdminAssistantRuntimeActionExecutor {
   constructor(private readonly options: IAdminAssistantRuntimeOptions) {}
@@ -24,7 +25,7 @@ export class AdminAssistantRuntimeActionExecutor {
 
     const results: any[] = [];
     for (const rawAction of actions) {
-      const type = String(rawAction?.type || '').trim();
+      const type = String(rawAction.type.value);
       if (!type) {
         results.push({ ok: false, error: 'Missing action type' });
         continue;
@@ -57,7 +58,8 @@ export class AdminAssistantRuntimeActionExecutor {
     return (Array.isArray(actions) ? actions : [])
       .filter((action: any) => action && typeof action === 'object')
       .map((action: any) => ({
-        type: AssistantActionType.resolve(action.type),
+        // `fromValue` answers nothing for an unknown kind, where `resolve` would call it a new record.
+        type: AssistantActionType.fromValue(String(action.type)),
         collectionSlug: action.collectionSlug ? String(action.collectionSlug) : undefined,
         data: action.data && typeof action.data === 'object' ? action.data : undefined,
         key: action.key ? String(action.key) : undefined,
@@ -66,7 +68,7 @@ export class AdminAssistantRuntimeActionExecutor {
         tool: action.tool ? String(action.tool) : undefined,
         input: action.input && typeof action.input === 'object' ? action.input : undefined,
       }))
-      .filter((action: any) => ['create_content', 'update_setting', 'mcp_call'].includes(action.type)) as IAssistantRuntimeAction[];
+      .filter((action: any) => !!action.type) as IAssistantRuntimeAction[];
   }
 
   private async executeCreateContent(
@@ -75,9 +77,13 @@ export class AdminAssistantRuntimeActionExecutor {
     context: Record<string, any>,
     results: any[],
   ): Promise<void> {
-    const type = String(rawAction?.type || '').trim();
+    const type = String(rawAction.type.value);
     const collectionSlug = String(rawAction?.collectionSlug || '').trim();
     const payload = rawAction?.data && typeof rawAction.data === 'object' ? rawAction.data : {};
+    if (!(await this.options.holdsPermission('content:write'))) {
+      results.push({ ok: false, type, collectionSlug, error: 'Not permitted' });
+      return;
+    }
     const collection = this.options.findCollectionBySlug(collectionSlug);
     if (!collection) {
       results.push({ ok: false, type, collectionSlug, error: `Unknown collection: ${collectionSlug}` });
@@ -96,7 +102,7 @@ export class AdminAssistantRuntimeActionExecutor {
     dryRun: boolean,
     results: any[],
   ): Promise<void> {
-    const type = String(rawAction?.type || '').trim();
+    const type = String(rawAction.type.value);
     const key = String(rawAction?.key || '').trim();
     const value = String(rawAction?.value ?? '').trim();
     if (!key) {
@@ -104,10 +110,15 @@ export class AdminAssistantRuntimeActionExecutor {
       return;
     }
 
-    const existing = await this.options.getSetting(key);
-    const keyValidationError = this.validateWritableSettingKey(key, existing);
-    if (keyValidationError) {
-      results.push({ ok: false, type, key, error: keyValidationError });
+    // The permission `settings.set` asks for: this older kind of action writes the same thing.
+    if (!(await this.options.holdsPermission('system:manage'))) {
+      results.push({ ok: false, type, key, error: 'Not permitted' });
+      return;
+    }
+
+    const refusal = AssistantSettingKeys.whyNotWrite(key, value);
+    if (refusal) {
+      results.push({ ok: false, type, key, error: refusal });
       return;
     }
     if (dryRun) {
@@ -115,8 +126,7 @@ export class AdminAssistantRuntimeActionExecutor {
       return;
     }
 
-    const group = String(existing?.group || 'ai-assistant').trim() || 'ai-assistant';
-    await this.options.upsertSetting(key, value, group);
+    await this.options.upsertSetting(key, value);
     results.push({ ok: true, type, key, value });
   }
 
@@ -127,7 +137,7 @@ export class AdminAssistantRuntimeActionExecutor {
     mcpBridge: IMcpBridge,
     results: any[],
   ): Promise<void> {
-    const type = String(rawAction?.type || '').trim();
+    const type = String(rawAction.type.value);
     const tool = String(rawAction?.tool || '').trim();
     const callInput = rawAction?.input && typeof rawAction.input === 'object' ? rawAction.input : {};
     if (!tool) {
@@ -144,22 +154,6 @@ export class AdminAssistantRuntimeActionExecutor {
       results.push({ ok: false, type, tool, input: callInput, error: callResult.error || 'MCP call failed' });
       return;
     }
-    results.push({ ok: true, type, tool, input: callInput, dryRun, output: callResult.output });
-  }
-
-  private validateWritableSettingKey(key: string, existing: IAssistantSettingValue): string | null {
-    const normalized = String(key || '').trim();
-    if (!normalized) return 'Missing setting key';
-    if (normalized.startsWith('_')) {
-      return `Setting key "${normalized}" is reserved/internal and cannot be updated via assistant.`;
-    }
-    if (!/^[a-zA-Z0-9._:-]+$/.test(normalized)) {
-      return `Setting key "${normalized}" contains unsupported characters.`;
-    }
-    if (existing?.found) return null;
-    if (normalized.startsWith('assistant.') || normalized.startsWith('ai.') || normalized.startsWith('forge.')) {
-      return null;
-    }
-    return `Unknown setting key "${normalized}". Use content records, plugin settings, or theme config updates for copy/config changes.`;
+    results.push({ ok: true, type, tool, input: callInput, dryRun, output: callResult.output, undo: dryRun ? undefined : AssistantUndo.of(tool, callInput, callResult.output) });
   }
 }

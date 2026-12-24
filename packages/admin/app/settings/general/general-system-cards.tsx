@@ -153,6 +153,7 @@ export class GeneralSystemCards extends PureReactor {
           <Card title={AdminI18n.t('settings.general.regionalDefaults')} description={AdminI18n.t('settings.general.regionalDefaultsCardDescription')}>
             <SettingRow
               theme={theme}
+              settingKey="timezone"
               title={AdminI18n.t('settings.general.systemTimezone')}
               description={AdminI18n.t('settings.general.theDefaultTimezoneForContent')}
             >
@@ -170,6 +171,7 @@ export class GeneralSystemCards extends PureReactor {
             {this.shown('time_format') && (
               <SettingRow
                 theme={theme}
+                settingKey="time_format"
                 title={AdminI18n.t('settings.general.timeFormat')}
                 description={AdminI18n.t('settings.general.12Or24HourClock')}
               >
@@ -191,6 +193,7 @@ export class GeneralSystemCards extends PureReactor {
             {this.shown('notification_email') && (
               <SettingRow
                 theme={theme}
+                settingKey="notification_email"
                 title={AdminI18n.t('settings.general.notificationEmail')}
                 description={AdminI18n.t('settings.general.singleSystemWideDestinationFor')}
               >
@@ -206,6 +209,7 @@ export class GeneralSystemCards extends PureReactor {
             {this.shown('notification_email_cc') && (
               <SettingRow
                 theme={theme}
+                settingKey="notification_email_cc"
                 title={AdminI18n.t('settings.general.notificationCcEmails')}
                 description={AdminI18n.t('settings.general.optionalGlobalCcRecipientsSeparate')}
               >
@@ -221,6 +225,7 @@ export class GeneralSystemCards extends PureReactor {
             {this.shown('email_notifications') && (
               <SettingRow
                 theme={theme}
+                settingKey="email_notifications"
                 title={AdminI18n.t('settings.general.emailTelemetry')}
                 description={AdminI18n.t('settings.general.receiveCriticalSystemAlertsAnd')}
               >

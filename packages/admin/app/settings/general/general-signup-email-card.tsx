@@ -50,7 +50,7 @@ export class GeneralSignupEmailCard extends PureReactor {
 
   private renderCopyRow(row: { key: string; title: string; description: string }): ReactNode {
     return (
-      <SettingRow key={row.key} theme={this.theme} title={row.title} description={row.description} stacked>
+      <SettingRow key={row.key} settingKey={row.key} theme={this.theme} title={row.title} description={row.description} stacked>
         <Input
           value={this.settings[row.key] ?? ''}
           onChange={(event: any) => this.change(row.key, event?.target?.value ?? '')}
@@ -70,6 +70,7 @@ export class GeneralSignupEmailCard extends PureReactor {
       <Card title={AdminI18n.t('settings.general.signUpEmail')} description={AdminI18n.t('settings.general.signUpEmailCardDescription')}>
         <SettingRow
           theme={this.theme}
+          settingKey="signup_email_branded"
           title={AdminI18n.t('settings.general.brandedSignUpEmail')}
           description={<AdminRichText k="settings.general.brandedSignUpEmailDescription" vars={{ brandName: '{{brandName}}' }} />}
         >
