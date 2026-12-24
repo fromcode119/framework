@@ -21,9 +21,15 @@ export class AdminDeployClient {
   }
 
   /** The stored deploy mode, and whether this box has room for a rolling deploy right now. */
-  static async capacity(): Promise<{ mode: string; fits: boolean; summary: string }> {
+  static async capacity(): Promise<{ mode: string; fits: boolean; neededBytes: number; availableBytes: number; reserveBytes: number }> {
     const response = await AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.DEPLOY_CAPACITY);
-    return { mode: String(response?.mode || ''), fits: response?.fits === true, summary: String(response?.summary || '') };
+    return {
+      mode: String(response?.mode || ''),
+      fits: response?.fits === true,
+      neededBytes: Number(response?.neededBytes || 0),
+      availableBytes: Number(response?.availableBytes || 0),
+      reserveBytes: Number(response?.reserveBytes || 0),
+    };
   }
 
   /**

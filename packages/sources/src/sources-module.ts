@@ -6,6 +6,8 @@ import { BuildService } from '@sources/packaging/build-service';
 import { BuildSourceSecretService } from '@sources/sources/build-source-secret-service';
 import { BuildSourceService } from '@sources/sources/build-source-service';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
+import { SharedGitTokenService } from '@sources/sources/shared-git-token-service';
+import { SharedGitTokenStore } from '@sources/sources/shared-git-token-store';
 import { CatalogContributionService } from '@sources/catalog/catalog-contribution-service';
 import { SourceProviders } from '@sources/providers/source-providers';
 import { LegacyWorkspaceAdoption } from '@sources/settings/legacy-workspace-adoption';
@@ -51,7 +53,9 @@ export class SourcesModule {
     const workspaceRoot = SourcesModule.resolveWorkspaceRoot(input);
     SourcesModule.logger.info(`Build workspace: ${workspaceRoot}`);
 
-    const buildSourceService = new BuildSourceService(input.db, new BuildSourceSecretService(input.secrets));
+    const secrets = new BuildSourceSecretService(input.secrets);
+    const sharedToken = new SharedGitTokenStore(input.db, secrets);
+    const buildSourceService = new BuildSourceService(input.db, secrets, sharedToken);
     const packageBuilder = new PackageBuilder(
       path.join(workspaceRoot, 'plugins'),
       path.join(workspaceRoot, 'themes'),
@@ -78,7 +82,8 @@ export class SourcesModule {
     SourcesModule.registerCatalogue(input, buildSourceService, buildService);
     void SourcesModule.registerTimer(input, buildService);
 
-    return new SourcesRouter(buildService, input.adminGuard);
+    const providerOf = (key: string): ReturnType<typeof SourceProviders.find> => SourceProviders.find(key, sourceDir);
+    return new SourcesRouter(buildService, input.adminGuard, new SharedGitTokenService(sharedToken, buildSourceService, providerOf));
   }
 
   /**

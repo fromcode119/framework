@@ -40,6 +40,25 @@ describe('plugin install progress across api workers', () => {
     expect(await worker.get(operation.id)).toMatchObject({ status: 'completed', phase: 'held-for-core', heldForCore });
   });
 
+  it('another worker finds the running batch without knowing its id, until it ends', async () => {
+    const shared = store();
+    const running = new (PluginInstallOperationService as any)() as PluginInstallOperationService;
+    const asked = new (PluginInstallOperationService as any)() as PluginInstallOperationService;
+    running.useSharedStore(shared);
+    asked.useSharedStore(shared);
+    let finish!: () => void;
+    const operation = running.start('all', 'automatic plugin update', async (report) => {
+      report({ phase: 'updating-plugin', message: 'x', messageKey: 'updatingPlugin', messageParams: { remaining: 1, pluginSlug: 'sample-a', version: '1.1.0' }, pluginSlug: 'sample-a', targets: { 'sample-a': '1.1.0' } });
+      report({ phase: 'downloading-package', message: 'y', messageKey: 'downloading', pluginSlug: 'sample-a' });
+      await new Promise<void>((resolve) => { finish = resolve; });
+    });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(await asked.runningBatch()).toMatchObject({ id: operation.id, targets: { 'sample-a': '1.1.0' }, phase: 'downloading-package', batchStep: { remaining: 1, pluginSlug: 'sample-a' } });
+    finish();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(await asked.runningBatch()).toBeNull();
+  });
+
   it('without a shared store, an unknown id is simply not found', async () => {
     const worker = new (PluginInstallOperationService as any)() as PluginInstallOperationService;
     expect(await worker.get('missing')).toBeNull();

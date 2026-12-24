@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PlatformSettingsService, SystemConstants } from '@fromcode119/core';
+import { PluginInstallOperationService } from '@api/services/plugin-install-operation-service';
 import { PluginAutoUpdater } from '@api/services/plugin-auto-updater';
 
 /**
@@ -73,6 +74,37 @@ describe('PluginAutoUpdater', () => {
     await updater.check();
     expect(status().failed).toEqual([]);
     expect(status().error).toBe('marketplace unreachable');
+  });
+
+  it('is seen by an open console while it runs, and only when there is something to update', async () => {
+    const operations = PluginInstallOperationService.getInstance();
+    const seen: unknown[] = [];
+    const updateAllFromMarketplace = vi.fn(async ({ progressReporter }: any) => {
+      seen.push(await operations.runningBatch());
+      progressReporter({ phase: 'updating-plugin', message: 'x', pluginSlug: 'alpha', targets: { alpha: '1.1.0' } });
+      seen.push({ ...(await operations.runningBatch()) }); // as it was at this moment: the record itself moves on
+      return { updated: ['alpha'], failed: [] };
+    });
+    await new PluginAutoUpdater({ updateAllFromMarketplace } as any, db, logger).check();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(seen).toMatchObject([null, { status: 'running', targets: { alpha: '1.1.0' } }]);
+    expect(await operations.runningBatch()).toBeNull();
+  });
+
+  it('leaves the updates to a batch that is already installing them', async () => {
+    let finish!: () => void;
+    PluginInstallOperationService.getInstance().start('all', 'marketplace update-all', async (report) => {
+      report({ phase: 'updating-plugin', message: 'x', pluginSlug: 'alpha', targets: { alpha: '1.1.0' } });
+      await new Promise<void>((resolve) => { finish = resolve; });
+    });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const updateAllFromMarketplace = vi.fn(async () => ({ updated: [], failed: [] }));
+    await new PluginAutoUpdater({ updateAllFromMarketplace } as any, db, logger).check();
+    finish();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    expect(updateAllFromMarketplace).not.toHaveBeenCalled();
   });
 
   it('waits while a platform update is requested', async () => {

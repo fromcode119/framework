@@ -7,6 +7,9 @@ import { Logger } from '@fromcode119/core';
 export class PluginInstallOperationService {
   private static readonly logger = new Logger({ namespace: 'plugin-install' });
   private static readonly TTL_MS = 15 * 60 * 1000;
+  /** A batch that has said nothing for this long belongs to an api that stopped in the middle of it. */
+  private static readonly SILENT_AFTER_MS = 5 * 60 * 1000;
+  private static readonly BATCH_KEY = 'plugin-install-operation:batch';
   private static instance: PluginInstallOperationService | null = null;
 
   private readonly operations = new Map<string, IPluginInstallOperationState>();
@@ -69,13 +72,27 @@ export class PluginInstallOperationService {
     return (await this.shared.get(PluginInstallOperationService.sharedKey(operationId)).catch(() => null)) || null;
   }
 
+  /** The batch being installed now, whoever started it. A check that found nothing to update is not one. */
+  async runningBatch(): Promise<IPluginInstallOperationState | null> {
+    const local = [...this.operations.values()].find((operation) => PluginInstallOperationService.isRunningBatch(operation));
+    if (local || !this.shared) return local ?? null;
+    const shared = await this.shared.get(PluginInstallOperationService.BATCH_KEY).catch(() => null);
+    return PluginInstallOperationService.isRunningBatch(shared) ? shared : null;
+  }
+
+  private static isRunningBatch(operation: IPluginInstallOperationState | null): boolean {
+    return Boolean(operation?.targets) && operation?.status === 'running'
+      && Date.now() - Date.parse(operation.updatedAt) < PluginInstallOperationService.SILENT_AFTER_MS;
+  }
+
   private static sharedKey(operationId: string): string {
     return `plugin-install-operation:${operationId}`;
   }
 
   private share(operation: IPluginInstallOperationState): void {
     if (!this.shared) return;
-    this.shared.set(PluginInstallOperationService.sharedKey(operation.id), operation, PluginInstallOperationService.TTL_MS / 1000)
+    const keys = [PluginInstallOperationService.sharedKey(operation.id), ...(operation.targets ? [PluginInstallOperationService.BATCH_KEY] : [])];
+    Promise.all(keys.map((key) => this.shared!.set(key, operation, PluginInstallOperationService.TTL_MS / 1000)))
       .catch((error: unknown) => PluginInstallOperationService.logger.warn(`Could not share progress of ${operation.kind} for "${operation.pluginSlug}": ${String((error as Error)?.message ?? error)}`));
   }
 
@@ -92,6 +109,11 @@ export class PluginInstallOperationService {
     if (progress.heldForCore) operation.heldForCore = progress.heldForCore;
     if (progress.failedUpdates) operation.failedUpdates = progress.failedUpdates;
     if (progress.updatedSlugs) operation.updatedSlugs = progress.updatedSlugs;
+    if (progress.targets) {
+      operation.targets = progress.targets;
+      operation.batchStep = progress.messageParams;
+    }
+    if (progress.updatedSlugs) operation.batchStep = undefined; // the batch's last word
     operation.updatedAt = new Date().toISOString();
 
     if (progress.dependencySlug && !operation.dependencySlugs.includes(progress.dependencySlug)) {

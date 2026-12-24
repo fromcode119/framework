@@ -146,7 +146,7 @@ export class TagField extends Reactor {
     const { inputValue, suggestions, showSuggestions, sourceUnavailableMessage, labels, isCreating } = this;
     const tags = this.getTags();
     const inferredFieldLabel = this.fieldLabel || TagFieldUtils.inferFieldLabel(fieldName);
-    const effectivePlaceholder = this.placeholder || (sourceCollection ? AdminI18n.t('ui.tags.search', { label: inferredFieldLabel }) : AdminI18n.t('ui.tags.add', { label: inferredFieldLabel }));
+    const effectivePlaceholder = this.placeholder || (sourceCollection ? AdminI18n.t('ui.tags.search', { label: inferredFieldLabel }) : AdminI18n.t('ui.tags.add'));
     const effectiveSuggestionsLabel = this.suggestionsLabel || AdminI18n.t('ui.tags.existing', { label: inferredFieldLabel });
 
     return (

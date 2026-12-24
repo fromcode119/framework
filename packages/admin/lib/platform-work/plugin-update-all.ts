@@ -6,6 +6,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operation.interface';
 import { PluginBatchUpdateReport } from '@/lib/plugin-batch-update-report';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
+import { PlatformWorkSeen } from '@/lib/platform-work/platform-work-seen';
 import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
 import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
 import { IPlatformWork } from '@/lib/platform-work/interfaces/platform-work.interface';
@@ -26,11 +27,26 @@ export class PluginUpdateAll {
     if (PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL)) return;
     const response = await AdminApi.post(AdminConstants.ENDPOINTS.PLUGINS.UPDATE_ALL);
     if (!response?.operationId) throw new Error(response?.error || AdminI18n.t('plugins.list.batchNotStarted'));
+    PluginUpdateAll.begin(String(response.operationId), targets);
+  }
+
+  /** A batch nobody started from this page: the hourly check, or "Update all" pressed in another browser. */
+  static found(operation: IPluginInstallOperation): void {
+    PluginUpdateAll.begin(operation.id, operation.targets ?? {});
+  }
+
+  /** Updates the hourly check installed while nobody looked at this console. */
+  static missed(batch: { at: string; slugs: string[] }): void {
+    if (PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL) || !PlatformWorkSeen.isNews(PlatformWorkKind.UPDATE_ALL, batch.at)) return;
+    const message = `${AdminI18n.t('plugins.list.someUpdatesInstalled', { count: batch.slugs.length })} ${batch.slugs.join(', ')}`;
+    PlatformWorkTracker.tell([{ type: NotificationType.SUCCESS, title: AdminI18n.t('plugins.list.pluginsUpdated'), message }]);
+  }
+
+  private static begin(id: string, targets: Record<string, string>): void {
+    // The console may have found the batch before the button's own answer arrived.
+    if (PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL)) return;
     void PluginUpdateAll.follow(PlatformWorkTracker.begin({
-      id: String(response.operationId),
-      kind: PlatformWorkKind.UPDATE_ALL,
-      targets,
-      message: AdminI18n.t('plugins.list.startingUpdates', { count: Object.keys(targets).length }),
+      id, kind: PlatformWorkKind.UPDATE_ALL, targets, message: AdminI18n.t('plugins.list.startingUpdates', { count: Object.keys(targets).length }),
     }));
   }
 
@@ -52,6 +68,7 @@ export class PluginUpdateAll {
     } catch (error: any) {
       say(NotificationType.ERROR, AdminI18n.t('plugins.list.updateAllFailed'), error?.message || AdminI18n.t('plugins.list.theBatchUpdateDidNot'));
     } finally {
+      PlatformWorkSeen.remember(PlatformWorkKind.UPDATE_ALL, PlatformWorkTracker.find(work.id)?.operation?.updatedAt);
       PlatformWorkTracker.finish(work.id, notices);
     }
   }

@@ -9,4 +9,9 @@ export interface IAccountOverviewStatContext {
   namespace: (namespace: string) => any;
   api: any;
   t: ITranslationContextValue['t'];
+  /**
+   * A record that came inside the page (`<plugin>:<key>`, manifest `ui.pagePrefetch` with `account`), or null. A contributor's
+   * optional `readStats(context)` / `readSummaries(context)` answer from it without waiting, null when it is not there.
+   */
+  record: <T = any>(key: string) => T | null; // eslint-disable-line @typescript-eslint/no-explicit-any
 }

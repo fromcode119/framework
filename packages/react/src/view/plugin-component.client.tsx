@@ -3,6 +3,7 @@ import { PluginsFacade, RuntimeBootHintConstants } from '@fromcode119/core/clien
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
 import { PluginRuntimeValue } from '@react/plugin-runtime-value';
 import { PluginNavigation } from '@react/plugin-navigation';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
 
 /**
@@ -60,6 +61,20 @@ export abstract class PluginComponent<P = Record<string, unknown>, S = Record<st
     return { [RuntimeBootHintConstants.ATTRIBUTE]: '' };
   }
 
+  /**
+   * A record of the signed-in person's that came inside this account page (`ui.pagePrefetch` with `account`), as
+   * `<plugin>:<key>`; null when the page came without it or the person has since moved on, and then the panel loads it.
+   * For a panel's first state only.
+   */
+  protected accountRecord<T = any>(key: string): T | null { // eslint-disable-line @typescript-eslint/no-explicit-any
+    return AccountPageRecords.read<T>(key);
+  }
+
+  /** `timeZone` for the dates of an account panel: the page's first draw must read the same on the server and in the browser. */
+  protected get accountTimeZone(): string | undefined {
+    return AccountPageRecords.timeZone();
+  }
+
   protected get globalSettings(): Record<string, any> {
     return this.context?.globalSettings ?? {};
   }
@@ -87,5 +102,27 @@ export abstract class PluginComponent<P = Record<string, unknown>, S = Record<st
       slugs: (): string[] => [],
     });
     return facade.namespace(namespace);
+  }
+
+  /**
+   * Hands another plugin's browser client to `run`: at once when it is there, otherwise as soon as it
+   * registers. Each plugin's bundle arrives on its own, so a component that looks once while mounting can
+   * find a plugin missing that is only still loading. Returns what stops the waiting; call it on unmount.
+   */
+  protected whenPlugin(namespace: string, slug: string, run: (api: any) => void): () => void { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const registry: any = this.context?.plugins; // eslint-disable-line @typescript-eslint/no-explicit-any
+    const present = registry?.getPluginApi?.(namespace, slug);
+    if (present) {
+      run(present);
+      return () => undefined;
+    }
+    let stop: () => void = () => undefined;
+    stop = registry?.pluginApiSubscription?.subscribe(() => {
+      const api = registry.getPluginApi(namespace, slug);
+      if (!api) return;
+      stop();
+      run(api);
+    }) ?? stop;
+    return () => stop();
   }
 }

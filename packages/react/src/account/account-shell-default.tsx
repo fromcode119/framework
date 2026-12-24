@@ -1,6 +1,6 @@
 import { ComponentType, ContextType, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Platform, Reactor, bound, prop, state } from '@fromcode119/react-class-components';
-import { AccountRouteUtils } from '@fromcode119/core/client';
+import { AccountRouteUtils, RuntimeBootHintConstants } from '@fromcode119/core/client';
 import { SlotsContext } from '@react/context/slots-context';
 import { TranslationContext } from '@react/context/translation-context';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
@@ -18,6 +18,8 @@ import { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 import { AccountSignOut } from '@react/account/sign-out';
 import { AccountWho } from '@react/account/account-who';
 import { AccountSummaryLoader } from '@react/account/account-summary-loader';
+import { AccountNavCount } from '@react/account/account-nav-count';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountSummaryStore } from '@react/account/account-summary-store';
 
 /**
@@ -48,8 +50,9 @@ export class AccountShellDefault extends Reactor {
    * registering a higher-priority panel for the same section key. */
 
   private boundPopState?: () => void;
-  private unsubscribe?: () => void;
   private waiting?: number;
+  /** A link opened a section: once it is drawn, the page starts from its top, like any opened page. */
+  private toTop = false;
 
   /** How long an address may name a section nobody has registered yet: plugins add theirs as they load. */
   private static readonly SECTION_WAIT_MS = 6000;
@@ -66,12 +69,13 @@ export class AccountShellDefault extends Reactor {
 
   componentDidMount(): void {
     AccountTranslations.register();
-    // Menu counts come from the shared summaries; re-render when they arrive.
-    this.unsubscribe = AccountSummaryStore.subscribe(() => this.forceUpdate());
     if (Platform.isBrowser) {
       this.boundPopState = () => this.handlePopState();
       window.addEventListener('popstate', this.boundPopState);
     }
+    // Every date on the page is redrawn in the person's own time zone.
+    AccountPageRecords.live();
+    this.forceUpdate();
     this.revealActiveLink();
     this.waiting = Platform.isBrowser ? window.setTimeout(() => this.setState({ waited: true }), AccountShellDefault.SECTION_WAIT_MS) : undefined;
   }
@@ -79,6 +83,9 @@ export class AccountShellDefault extends Reactor {
   componentDidUpdate(): void {
     AccountTranslations.register();
     this.revealActiveLink();
+    if (!this.toTop) return;
+    this.toTop = false;
+    if (Platform.isBrowser) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /** On narrow screens the menu is one sideways-scrolling row: keep the open section's chip in view (sideways only, never the page). */
@@ -91,7 +98,6 @@ export class AccountShellDefault extends Reactor {
   }
 
   componentWillUnmount(): void {
-    this.unsubscribe?.();
     if (this.waiting) window.clearTimeout(this.waiting);
     if (Platform.isBrowser && this.boundPopState) {
       window.removeEventListener('popstate', this.boundPopState);
@@ -99,6 +105,7 @@ export class AccountShellDefault extends Reactor {
   }
 
   handlePopState(): void {
+    AccountPageRecords.leave();
     this.setState({ section: AccountShellDefault.readSectionFromUrl() });
   }
 
@@ -123,7 +130,9 @@ export class AccountShellDefault extends Reactor {
     if (Platform.isBrowser && window.history && typeof window.history.pushState === 'function') {
       window.history.pushState({}, '', href);
     }
-    if (sectionKey !== this.section) this.setState({ section: sectionKey });
+    this.toTop = true;
+    AccountPageRecords.leave();
+    this.setState({ section: sectionKey });
   }
 
   /**
@@ -180,18 +189,12 @@ export class AccountShellDefault extends Reactor {
             >
               <span className={AccountClass.of('navicon')} aria-hidden="true">{AccountSectionIcons.for(section.key, section.icon)}</span>
               <span className={AccountClass.of('navlabel')}>{translate(section.labelKey, undefined, section.labelKey)}</span>
-              {this.renderCount(section.key)}
+              <AccountNavCount section={section.key} />
             </a>
           );
         })}
       </div>
     ));
-  }
-
-  /** The section's count from its contributor, when it has one; nothing otherwise. */
-  private renderCount(key: string): ReactNode {
-    const count = AccountSummaryStore.section(key)?.count;
-    return count ? <span className={AccountClass.of('navcount')}>{count}</span> : null;
   }
 
   /** The way back to the first page, for a theme that shows one section at a time on a phone; hidden by default. */
@@ -228,7 +231,7 @@ export class AccountShellDefault extends Reactor {
     const activeDescription = active.descriptionKey ? translate(active.descriptionKey, undefined, '') : '';
 
     return (
-      <div className={AccountClass.of(undefined, active.key === AccountShellDefault.OVERVIEW ? 'home' : 'section')}>
+      <div className={AccountClass.of(undefined, active.key === AccountShellDefault.OVERVIEW ? 'home' : 'section')} {...{ [RuntimeBootHintConstants.ATTRIBUTE]: '' }}>
         <div className={AccountClass.of('body')}>
           <nav className={AccountClass.of('nav')} aria-label={translate('account.shell.nav', undefined, 'Account sections')}>
             <AccountSummaryLoader contributors={slots['account.overview.stats'] || []} />

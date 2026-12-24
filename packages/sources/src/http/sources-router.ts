@@ -4,7 +4,9 @@ import { Request, RequestHandler, Response } from 'express';
 import { BuildService } from '@sources/packaging/build-service';
 import { SourceProviders } from '@sources/providers/source-providers';
 import { SourceRemoteProbeHandlers } from '@sources/http/source-remote-probe-handlers';
+import { SharedGitTokenHandlers } from '@sources/http/shared-git-token-handlers';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
+import { SharedGitTokenService } from '@sources/sources/shared-git-token-service';
 
 /**
  * Express router for the Sources API endpoints.
@@ -14,13 +16,16 @@ import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 export class SourcesRouter extends BaseRouter {
   /** Reading a repository the request names, rather than one this installation already has. */
   private readonly probes: SourceRemoteProbeHandlers;
+  private readonly sharedTokens: SharedGitTokenHandlers;
 
   constructor(
     private buildService: BuildService,
     private adminGuard: RequestHandler,
+    private sharedToken: SharedGitTokenService,
   ) {
     super();
-    this.probes = new SourceRemoteProbeHandlers(buildService);
+    this.probes = new SourceRemoteProbeHandlers(buildService, sharedToken.store);
+    this.sharedTokens = new SharedGitTokenHandlers(sharedToken);
   }
 
   protected registerRoutes(): void {
@@ -42,6 +47,9 @@ export class SourcesRouter extends BaseRouter {
     // in a query string that lands in access logs.
     this.post(S.SOURCES_BRANCHES, this.adminGuard, (req, res) => this.probes.listBranches(req, res));
     this.post(S.SOURCES_INSPECT, this.adminGuard, (req, res) => this.probes.inspectSource(req, res));
+    this.get(S.SOURCES_SHARED_TOKEN, this.adminGuard, (req, res) => this.sharedTokens.status(req, res));
+    this.put(S.SOURCES_SHARED_TOKEN, this.adminGuard, (req, res) => this.sharedTokens.save(req, res));
+    this.delete(S.SOURCES_SHARED_TOKEN, this.adminGuard, (req, res) => this.sharedTokens.remove(req, res));
 
     this.get(S.ROOT, this.adminGuard, this.getStatus);
     this.post(S.ROOT, this.adminGuard, this.createSource);

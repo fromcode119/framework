@@ -1,4 +1,7 @@
+import { ConsoleScopeHeaders } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
+import { AdminApi } from '@/lib/api';
+import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
@@ -16,7 +19,17 @@ export class PlatformWorkResumer {
       else if (work.kind === PlatformWorkKind.UPDATE_ALL) void PluginUpdateAll.follow(work);
       else void PlatformWorkResumer.followPlugin(work);
     });
-    if (!PlatformWorkTracker.isRunning(PlatformWorkKind.PLATFORM)) void PlatformUpdateFollower.detect();
+    void PlatformWorkResumer.detect();
+  }
+
+  /** Picks up what the platform is updating by itself, or for somebody else, while this console is open. */
+  static async detect(): Promise<void> {
+    // No answer: the api is restarting. The next question finds what is still running.
+    const running = await AdminApi.get(AdminConstants.ENDPOINTS.PLUGINS.RUNNING_WORK, { noDedupe: true, headers: ConsoleScopeHeaders.platform() }).catch(() => null);
+    if (running?.plugins) PluginUpdateAll.found(running.plugins);
+    if (running?.platform && !PlatformWorkTracker.isRunning(PlatformWorkKind.PLATFORM)) await PlatformUpdateFollower.detect();
+    if (running?.ended?.plugins) PluginUpdateAll.missed(running.ended.plugins);
+    if (running?.ended?.platform) PlatformUpdateFollower.missed(running.ended.platform);
   }
 
   /** The page that started it is gone, so its ending is said here. */

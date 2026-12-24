@@ -64,12 +64,14 @@ export class BuildSourceMapper {
     return gitToken;
   }
 
-  sanitizeSource(source: IBuildSourceRecord): IBuildSourceSummary {
+  /** `sharedToken` — whether a token for every source is stored; one of the source's own still wins. */
+  sanitizeSource(source: IBuildSourceRecord, sharedToken: boolean): IBuildSourceSummary {
     const normalized = this.normalizeSourceRecord(source);
     const { gitSecret: _gitSecret, gitToken: _gitToken, ...rest } = normalized;
     return {
       ...rest,
       hasGitSecret: Boolean(this.readStoredSecret(source)),
+      usesSharedToken: sharedToken && !this.readStoredSecret(source),
       usesEnvToken: Boolean(process.env.GITHUB_TOKEN?.trim()),
     };
   }

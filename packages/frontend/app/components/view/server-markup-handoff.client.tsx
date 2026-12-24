@@ -87,15 +87,22 @@ export class ServerMarkupHandoff extends Reactor {
     return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().length;
   }
 
+  /**
+   * The live tree keeps its place in the tree when the overlay goes: a different parent would make React throw
+   * it away and mount it again, with every request it made and everything typed into it. Once handed over the two
+   * wrappers lay nothing out (`display: contents`).
+   */
   render(): ReactNode {
-    if (this.handedOver) return this.children;
+    const settled = this.handedOver;
     return (
-      <div style={{ position: 'relative' }}>
+      <div style={settled ? { display: 'contents' } : { position: 'relative' }}>
         {/* In the flow so it lays out and its effects run — just not visible yet. */}
-        <div ref={this.liveRef} style={{ visibility: 'hidden' }} aria-hidden="true">{this.children}</div>
-        <div style={{ position: 'absolute', inset: '0 0 auto 0' }}>
-          <ThemeSsrShell html={this.html} />
-        </div>
+        <div ref={this.liveRef} style={settled ? { display: 'contents' } : { visibility: 'hidden' }} aria-hidden={settled ? undefined : true}>{this.children}</div>
+        {settled ? null : (
+          <div style={{ position: 'absolute', inset: '0 0 auto 0' }}>
+            <ThemeSsrShell html={this.html} />
+          </div>
+        )}
       </div>
     );
   }

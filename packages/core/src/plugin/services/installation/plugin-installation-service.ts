@@ -178,10 +178,10 @@ export class PluginInstallationService {
       return { updated, failed, heldForCore };
     }
 
-    for (const [index, entry] of updates.entries()) {
-      // Shown VERBATIM as the live progress label — lead with the countdown (7, 6, 5…).
+    const targets = Object.fromEntries(updates.map((entry) => [entry.slug, entry.version]));
+    for (const [index, entry] of updates.entries()) { // the message is the live label: it leads with the countdown (7, 6, 5…)
       const remaining = updates.length - index;
-      options.progressReporter?.({ phase: 'updating-plugin', message: `${remaining} update${remaining === 1 ? '' : 's'} remaining — updating ${entry.slug} to v${entry.version}...`, messageKey: 'updatingPlugin', messageParams: { remaining, pluginSlug: entry.slug, version: entry.version }, pluginSlug: entry.slug });
+      options.progressReporter?.({ phase: 'updating-plugin', message: `${remaining} update${remaining === 1 ? '' : 's'} remaining — updating ${entry.slug} to v${entry.version}...`, messageKey: 'updatingPlugin', messageParams: { remaining, pluginSlug: entry.slug, version: entry.version }, pluginSlug: entry.slug, targets });
       try {
         await this.installOrUpdateFromMarketplace(entry.slug, {
           progressReporter: options.progressReporter,

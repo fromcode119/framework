@@ -63,6 +63,21 @@ export class UpdaterStatusStore {
     }
   }
 
+  /** An update of the platform is asked for or being installed. One held back waits for the operator. */
+  async isUpdating(): Promise<boolean> {
+    const status = await this.status();
+    if (!UpdaterStatusStore.isRunning(status) || status?.state === UpdaterState.HELD.value) return false;
+    return status?.state === UpdaterState.UPDATING.value || Boolean(await this.requested());
+  }
+
+  /** How the platform's last update ended, and when. */
+  async lastEnded(): Promise<{ at: string; state: string; to: string; error: string } | null> {
+    const status = await this.status();
+    // Without a version it never got as far as an update: Settings → Updates says what the updater needs.
+    if (!status?.finishedAt || !status.to || !UpdaterStatusStore.FINISHED.includes(status.state)) return null;
+    return { at: status.finishedAt, state: status.state, to: status.to, error: status.error };
+  }
+
   static isRunning(status: Record<string, string> | null, now = Date.now()): boolean {
     const at = Date.parse(String(status?.reportedAt ?? ''));
     return Number.isFinite(at) && now - at < UpdaterStatusStore.SILENT_AFTER_MS;

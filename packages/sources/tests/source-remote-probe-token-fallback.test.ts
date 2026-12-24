@@ -14,6 +14,7 @@ import { SourceRemoteProbeHandlers } from '@sources/http/source-remote-probe-han
 describe('SourceRemoteProbeHandlers — which credential a remote read uses', () => {
   let buildService: any;
   let probes: any;
+  let shared: string;
 
   const STORED_URL = 'https://github.com/fromcode119/plugin-guestbook.git';
   const request = (body: Record<string, unknown>): any => ({ body });
@@ -25,7 +26,8 @@ describe('SourceRemoteProbeHandlers — which credential a remote read uses', ()
       resolveStoredToken: vi.fn(async (identity: any, gitUrl: string) =>
         (identity?.slug === 'guestbook' && gitUrl === STORED_URL ? 'stored-token' : undefined)),
     };
-    probes = new SourceRemoteProbeHandlers(buildService) as any;
+    shared = '';
+    probes = new SourceRemoteProbeHandlers(buildService, { read: async () => shared } as any) as any;
   });
 
   it('uses the stored token when the form posts a blank one for a known source', async () => {
@@ -50,6 +52,13 @@ describe('SourceRemoteProbeHandlers — which credential a remote read uses', ()
 
     expect(token).toBeUndefined();
     expect(buildService.resolveStoredToken).not.toHaveBeenCalled();
+  });
+
+  it('uses the shared token for a source that does not exist yet, and never over one of its own', async () => {
+    shared = 'shared-token';
+
+    expect(await probes.token(request({}), 'https://github.com/org/repo.git')).toBe('shared-token');
+    expect(await probes.token(request({ type: 'plugin', slug: 'guestbook', gitSecret: '' }), STORED_URL)).toBe('stored-token');
   });
 
   it('treats a whitespace-only token as no token, not as a replacement', async () => {

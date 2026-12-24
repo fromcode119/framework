@@ -1,3 +1,4 @@
+import zlib from 'zlib';
 import { describe, expect, it } from 'vitest';
 import { I18nManager } from '@fromcode119/core';
 import { I18nResponseBody } from '@api/services/system/i18n-response-body';
@@ -35,5 +36,17 @@ describe('I18nResponseBody', () => {
     expect(JSON.parse(I18nResponseBody.for(i18n, 'zh-TW', active))).toEqual({ shop: { cart: '購物車' } });
     expect(JSON.parse(I18nResponseBody.for(i18n, 'zh-CN', active))).toEqual({ shop: { cart: '购物车' } });
     expect(JSON.parse(I18nResponseBody.for(i18n, 'fr', active))).toEqual({});
+  });
+
+  it('leaves the console wording out for a visitor, and gzips each reader their own body', () => {
+    const i18n = new I18nManager('en');
+    i18n.registerTranslations('en', 'shop', { cart: 'Cart', admin: { price: 'Price' }, 'admin.note': 'Note' });
+    const active = new Set(['shop']);
+    const read = (forVisitor: boolean) => JSON.parse(zlib.gunzipSync(I18nResponseBody.gzip(i18n, 'en', active, forVisitor)).toString('utf8'));
+    expect(read(true)).toEqual({ shop: { cart: 'Cart' } });
+    expect(read(false).shop.admin).toEqual({ price: 'Price' });
+
+    i18n.registerTranslations('en', 'shop', { cart: 'Basket' });
+    expect(read(true)).toEqual({ shop: { cart: 'Basket' } });
   });
 });

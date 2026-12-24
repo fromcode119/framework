@@ -27,6 +27,14 @@ export class SourcesApi {
   static listBranches(input: Record<string, unknown>): Promise<any> { return AdminApi.post(SourcesRouteService.branches(), input); }
   static inspect(input: Record<string, unknown>): Promise<any> { return AdminApi.post(SourcesRouteService.inspect(), input); }
 
+  /** Whether a token for every source is stored. The token itself is never sent to the browser. */
+  static sharedToken(): Promise<{ stored: boolean }> { return AdminApi.get(SourcesRouteService.sharedToken()); }
+  /** Stores it: pasted, or taken on the server from a source that has one. `kept` = sources that kept theirs. */
+  static saveSharedToken(input: Record<string, unknown>): Promise<{ stored: boolean; kept: string[] }> {
+    return AdminApi.put(SourcesRouteService.sharedToken(), input);
+  }
+  static removeSharedToken(): Promise<{ stored: boolean }> { return AdminApi.delete(SourcesRouteService.sharedToken()); }
+
   /** What is running, what was last built, and every version still installable. */
   static versions(type: string, slug: string): Promise<any> { return AdminApi.get(SourcesRouteService.versions(type, slug)); }
   /** Puts a specific staged version in place. Replaces code that is serving, so POST. */

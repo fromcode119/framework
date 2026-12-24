@@ -83,12 +83,14 @@ export class AccountPushNotificationsPanel extends PluginComponent {
   }
 
   render(): ReactNode {
-    if (this.loading) return <p className="fc-acct-loading">{this.t('account.notifications.loading', {}, 'Loading…')}</p>;
-    const supported = PushDevice.supported;
+    // Only the browser knows whether it can show notifications and whether they are on. Until it has said so the
+    // switch is there but cannot be pressed and claims nothing; the rest of the page does not wait for it.
+    const { loading } = this;
+    const supported = loading || PushDevice.supported;
     return (
       <div className="fc-acct-card">
         {!supported ? <p className="fc-acct-muted">{this.t('account.notifications.unsupported', {}, 'This browser cannot show notifications.')}</p> : null}
-        {supported && PushDevice.blocked && !this.on ? <p className="fc-acct-muted">{this.t('account.notifications.blocked', {}, 'Notifications are blocked for this site in your browser.')}</p> : null}
+        {!loading && supported && PushDevice.blocked && !this.on ? <p className="fc-acct-muted">{this.t('account.notifications.blocked', {}, 'Notifications are blocked for this site in your browser.')}</p> : null}
         {this.problem ? <p className="fc-acct-error">{this.t(this.problem, {}, 'That did not work. Please try again.')}</p> : null}
         <ul className="fc-acct-rows">
           <li className="fc-acct-row">
@@ -97,9 +99,9 @@ export class AccountPushNotificationsPanel extends PluginComponent {
               <div className="fc-acct-row-meta">{this.t('account.notifications.deviceDetail', {}, 'Updates about your orders, bookings and support conversations.')}</div>
             </div>
             <label className="fc-acct-switch">
-              <input type="checkbox" checked={this.on} disabled={!supported || this.busy} onChange={this.toggle} />
+              <input type="checkbox" checked={this.on} disabled={loading || !supported || this.busy} onChange={this.toggle} />
               <span className="fc-acct-switch-track" aria-hidden="true" />
-              <span className="fc-acct-switch-label">{this.on ? this.t('account.notifications.on', {}, 'On') : this.t('account.notifications.off', {}, 'Off')}</span>
+              <span className="fc-acct-switch-label">{loading ? '' : this.on ? this.t('account.notifications.on', {}, 'On') : this.t('account.notifications.off', {}, 'Off')}</span>
             </label>
           </li>
         </ul>

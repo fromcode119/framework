@@ -4,15 +4,16 @@ import { ReactNode } from 'react';
 import { RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountClass } from '@react/account/account-class';
 import { AccountBirthDateField } from '@react/account/birth-date-field';
 
 export class AccountProfilePanel extends PluginComponent {
-  @state loading: boolean = true;
+  @state loading: boolean = !AccountPageRecords.session();
   @state saving: boolean = false;
   @state saved: boolean = false;
   @state error: string = '';
-  @state person: Record<string, any> | null = null;
+  @state person: Record<string, any> | null = AccountPageRecords.session()?.person ?? null;
   /** The birth date is typed but is no real date: it is said beside the field, and nothing is saved until it is one. */
   @state birthDateInvalid: boolean = false;
   @state birthDateError: boolean = false;
@@ -26,7 +27,7 @@ export class AccountProfilePanel extends PluginComponent {
 
   componentDidMount(): void {
     this.mounted = true;
-    void this.load();
+    if (this.loading) void this.load();
   }
 
   componentWillUnmount(): void {

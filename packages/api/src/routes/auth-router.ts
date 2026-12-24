@@ -75,6 +75,8 @@ export class AuthRouter extends BaseRouter {
     this.get(RouteConstants.SEGMENTS.SIGN_IN_LINK, this.controller.signInWithLink);
     // Signed in on the site that sold a workspace: a key into that workspace's console, spent on its own host.
     this.post(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), this.controller.workspaceConsole);
+    // Whether the account stays on this site; only asks, where the post above hands over a key.
+    this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), this.controller.accountStays);
     // The same, as a link: signed in on the selling site, the browser goes straight into the console.
     this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_OPEN, this.controller.openWorkspaceConsole);
     this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_ENTER, this.controller.enterConsole);

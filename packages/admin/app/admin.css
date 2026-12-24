@@ -1232,6 +1232,10 @@ button.fc-stages__label:hover { color: var(--fc-interactive); }
 .fc-record-part__items--acted > * { grid-column: 1; }
 .fc-record-part__items--acted > .fc-record-part__more { grid-column: 2; grid-row: 1; flex-direction: column; align-items: stretch; }
 .fc-record-part__group--bare { grid-template-columns: minmax(0, 1fr); }
+/* On a phone the label stands above its records: beside them a date and time broke over three lines. */
+@container (max-width: 24rem) {
+  .fc-record-part__group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
 
 /* A wide card holds three fields to a row: with two, three short values (a name, a phone, an email) ran
    to a second row and left half of it empty. */

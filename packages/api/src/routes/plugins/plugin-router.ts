@@ -11,6 +11,7 @@ import { PluginVersionsController } from '@api/controllers/plugins/plugin-versio
 import { RouteConstants } from '@fromcode119/core';
 import { PlatformAdminGuard } from '@api/middlewares/platform-admin-guard';
 import { PluginRuntimeController } from '@api/controllers/plugins/plugin-runtime-controller';
+import { RunningWorkController } from '@api/controllers/plugins/running-work-controller';
 import { EventDeliveryController } from '@api/controllers/plugins/event-delivery-controller';
 import { PluginSiteOfferController } from '@api/controllers/plugins/plugin-site-offer-controller';
 import { SitePluginUploadController } from '@api/controllers/plugins/site-plugin-upload-controller';
@@ -21,6 +22,7 @@ export class PluginRouter extends BaseRouter {
   private uploadController: PluginUploadController;
   private lifecycleController: PluginLifecycleController;
   private runtimeController: PluginRuntimeController;
+  private runningWorkController: RunningWorkController;
   private eventDeliveryController: EventDeliveryController;
   private siteOfferController: PluginSiteOfferController;
   private sitePluginController: SitePluginUploadController;
@@ -38,6 +40,7 @@ export class PluginRouter extends BaseRouter {
     this.uploadController = new PluginUploadController(manager);
     this.lifecycleController = new PluginLifecycleController(manager);
     this.runtimeController = new PluginRuntimeController(manager);
+    this.runningWorkController = new RunningWorkController(manager);
     this.eventDeliveryController = new EventDeliveryController(manager);
     this.siteOfferController = new PluginSiteOfferController(manager);
     const uploadsDir = ProcessScratchDirectory.make('fromcode-plugin-uploads-');
@@ -96,6 +99,7 @@ export class PluginRouter extends BaseRouter {
     this.get(RouteConstants.SEGMENTS.PLUGINS_MARKETPLACE, this.auth.guard(['admin']), this.controller.marketplace);
     this.post(RouteConstants.SEGMENTS.PLUGINS_INSTALL, this.auth.guard(['admin']), platform, this.controller.install);
     this.post(RouteConstants.SEGMENTS.PLUGINS_UPDATE_ALL, this.auth.guard(['admin']), platform, (req: any, res: any) => this.controller.updateAll(req, res));
+    this.get(RouteConstants.SEGMENTS.PLUGINS_RUNNING_WORK, this.auth.guard(['admin']), platform, (req: any, res: any) => this.runningWorkController.show(req, res));
     this.get(RouteConstants.SEGMENTS.PLUGINS_INSTALL_OPERATION, this.auth.guard(['admin']), platform, this.controller.installOperation);
     this.get(RouteConstants.SEGMENTS.PLUGINS_SLUG_LOGS, this.auth.guard(['admin']), platform, this.controller.logs);
     this.get(RouteConstants.SEGMENTS.PLUGINS_SLUG_RUNTIME, this.auth.guard(['admin']), platform, this.runtimeController.runtime);

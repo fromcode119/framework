@@ -35,6 +35,7 @@ export class SystemApiPaths {
       CHECK_UPDATES: SystemApiPaths.joinPath(SystemApiPaths.SOURCES_BASE, SystemApiPaths.ROUTE_SEGMENTS.SOURCES_CHECK_UPDATES),
       BRANCHES: SystemApiPaths.joinPath(SystemApiPaths.SOURCES_BASE, SystemApiPaths.ROUTE_SEGMENTS.SOURCES_BRANCHES),
       INSPECT: SystemApiPaths.joinPath(SystemApiPaths.SOURCES_BASE, SystemApiPaths.ROUTE_SEGMENTS.SOURCES_INSPECT),
+      SHARED_TOKEN: SystemApiPaths.joinPath(SystemApiPaths.SOURCES_BASE, SystemApiPaths.ROUTE_SEGMENTS.SOURCES_SHARED_TOKEN),
       /** Appended to `<BASE>/<kind>/<slug>` by the caller, which owns the encoding. */
       BUILD_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.SOURCES_BUILD,
       PACKAGE_SUFFIX: SystemApiPaths.ROUTE_SEGMENTS.SOURCES_PACKAGE,

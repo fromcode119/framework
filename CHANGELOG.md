@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.898] - 2026-12-24
+## [0.2.904] - 2026-12-24
 
 ### Changed
 
@@ -22,6 +22,85 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 - A setting it changes is saved the way the settings page saves it, with the same locks and the same record of who changed it.
 - It changes only settings a page of the console shows, and marks the row it means.
 - A conversation is open only to the person who had it, and the assistant reads declared settings only, never a credential.
+
+## [0.2.903] - 2026-12-24
+
+### Added
+
+- A plugin can name the account sections its own data opens with (`ui.pagePrefetch` with `account`), read by the server with the signed-in person's session.
+
+### Changed
+
+- The customer account leaves the server with its real content in it, instead of an empty frame that waits for scripts and requests.
+- The site's words and menus are read once and shared for signed-in visitors too; nothing personal is ever shared.
+- An account page is never kept by the browser, so Back after signing out shows nothing.
+- The words "Day", "Month" and "Year" of a typed date come from the framework's own copy, so a form with one is drawn as fast as the rest.
+
+### Fixed
+
+- A page the browser rebuilds on arrival is no longer built twice, with every request asked again.
+- Counts in the account menu are asked for once each, not again when another plugin arrives.
+- The list of signed-in devices sends its dates as ISO text.
+
+## [0.2.902] - 2026-12-24
+
+### Added
+
+- The console shows the plugin updates the platform installs by itself: which one is being installed, how many remain, and how it ended.
+- A console that was closed or out of sight while the platform updated by itself says what was updated when it is looked at again.
+
+### Fixed
+
+- An update that starts by itself, of the platform or of its plugins, appears in a console that is already open, without loading the page again.
+- The automatic plugin check leaves the updates alone while "Update all" is installing them.
+
+## [0.2.901] - 2026-12-24
+
+### Changed
+
+- Enter in the site search of the console opens the first site found.
+
+### Fixed
+
+- The updates page says in the console's language what the last update did to the sites, instead of a line of the updater's log.
+- In a menu area shared by several plugins each row carries the name of its plugin; two plugins that open on an overview both read "Overview".
+
+## [0.2.900] - 2026-12-24
+
+### Added
+
+- Sources has one GitHub token for every source that has none of its own: paste it once, or take it from a source that already holds one.
+- "Use it for every source" moves the sources that token can read onto it, and names the ones that keep their own.
+
+## [0.2.899] - 2026-12-24
+
+### Added
+
+- A plugin component can wait for another plugin's client that is still loading (`whenPlugin`).
+
+### Changed
+
+- The dashboard names the next scheduled tasks in words, once per plugin, instead of showing their codes.
+- The memory a rolling deploy needs is said in the language of the console.
+- A field of tags asks to type and press Enter, short enough for a phone.
+- On a phone, the label of linked records stands above them, so a date and time stay on one line.
+
+### Fixed
+
+- A page outside the appearance of a site names the site in the text too, not the appearance.
+- The dashboard names the plugin of each widget in the language of the console.
+- A site sees all of its own scheduled tasks, however many other sites have.
+
+## [0.2.898] - 2026-12-24
+
+### Changed
+
+- A page that still shows a loading state, such as the account, fetches its scripts at once instead of waiting for every picture.
+- The translations sent to a site's visitor are compressed, also for a signed-in one, and leave out the console's wording.
+
+### Fixed
+
+- A section opened from the account menu starts at its top; on a phone it used to open scrolled to the bottom.
 
 ## [0.2.897] - 2026-12-24
 

@@ -28,7 +28,9 @@ export class AccountEmailPreferencesPanel extends PluginComponent {
    */
   @prop declare documentLocale?: string;
 
-  @state loading: boolean = true;
+  /** The page's own copy, which only an account page has: the emailed link's page never carries one. */
+  private readonly fromPage = AccountEmailPreferencesPanel.bodyOf(this.accountRecord('account:email-preferences'));
+  @state loading: boolean = !this.fromPage;
   @state saving: string = '';
   /**
    * The FAILURE, not a sentence about it. Holding `describeError(error)` here froze the copy at the
@@ -38,8 +40,8 @@ export class AccountEmailPreferencesPanel extends PluginComponent {
    * locale like the rest of the panel.
    */
   @state error: unknown = null;
-  @state address: string = '';
-  @state preferences: any[] = [];
+  @state address: string = String(this.fromPage?.address || '');
+  @state preferences: any[] = Array.isArray(this.fromPage?.preferences) ? this.fromPage.preferences : [];
 
   static readonly accountSection = {
     key: 'email-preferences',
@@ -106,17 +108,21 @@ export class AccountEmailPreferencesPanel extends PluginComponent {
   componentDidMount(): void {
     this.mounted = true;
     AccountTranslations.register();
-    void this.load();
+    if (this.loading) void this.load();
   }
 
   componentWillUnmount(): void {
     this.mounted = false;
   }
 
+  private static bodyOf(data: any): any { // eslint-disable-line @typescript-eslint/no-explicit-any
+    return data?.data ?? data;
+  }
+
   protected async load(): Promise<void> {
     try {
       const data = await this.client.get(this.preferencesPath, { silent: true });
-      const body = data?.data ?? data;
+      const body = AccountEmailPreferencesPanel.bodyOf(data);
       if (!this.mounted) return;
       this.setState({
         address: String(body?.address || ''),

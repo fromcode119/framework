@@ -1,5 +1,10 @@
 {
   "account": {
+    "date": {
+      "day": "Giorno",
+      "month": "Mese",
+      "year": "Anno"
+    },
     "section": {
       "overview": "Panoramica",
       "profile": "Profilo",

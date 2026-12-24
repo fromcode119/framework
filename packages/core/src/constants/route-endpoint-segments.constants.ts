@@ -19,6 +19,7 @@ export class RouteEndpointSegments {
   PLUGINS_MINE_SLUG_CONSENT: '/mine/:slug/consent',
   PLUGINS_MINE_SLUG_APPROVE: '/mine/:slug/approve',
   PLUGINS_UPDATE_ALL: '/update-all',
+  PLUGINS_RUNNING_WORK: '/running-work',
   PLUGINS_INSTALL_OPERATION: '/install-operations/:operationId',
   PLUGINS_UPLOAD_SESSION: '/upload/session',
   PLUGINS_UPLOAD_CHUNK: '/upload/chunk',

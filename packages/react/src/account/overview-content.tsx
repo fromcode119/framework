@@ -13,6 +13,7 @@ import { IAccountOverviewStat } from '@react/account/interfaces/account-overview
 import { IAccountOverviewStatContext } from '@react/account/interfaces/account-overview-stat-context.interface';
 import { AccountClass } from '@react/account/account-class';
 import { AccountSectionIcons } from '@react/account/account-section-icons';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountSummaryStore } from '@react/account/account-summary-store';
 
 /**
@@ -43,9 +44,11 @@ export class AccountOverviewContent extends PluginComponent {
    */
   private static readonly PRIMARY_SLOT = 'account.overview.primary';
 
-  @state loading: boolean = true;
-  @state person: Record<string, any> | null = null;
-  @state stats: IAccountOverviewStat[] = [];
+  /** The cards made of the page's own records; null while any contributor's are not on the page. */
+  private readonly fromPage = this.readStats();
+  @state loading: boolean = !this.fromPage;
+  @state person: Record<string, any> | null = AccountPageRecords.session()?.person ?? null;
+  @state stats: IAccountOverviewStat[] = this.fromPage ?? [];
   private mounted = false;
   private unsubscribe?: () => void;
   private get client(): any {
@@ -55,7 +58,7 @@ export class AccountOverviewContent extends PluginComponent {
   componentDidMount(): void {
     this.mounted = true;
     this.unsubscribe = AccountSummaryStore.subscribe(() => this.forceUpdate());
-    void this.loadAll();
+    if (this.loading) void this.loadAll();
   }
 
   componentDidUpdate(prevProps: this['props']): void {
@@ -83,7 +86,7 @@ export class AccountOverviewContent extends PluginComponent {
   }
 
   private statContext(): IAccountOverviewStatContext {
-    return { namespace: (namespace: string) => this.namespace(namespace), api: this.api, t: this.t };
+    return { namespace: (namespace: string) => this.namespace(namespace), api: this.api, t: this.t, record: (key: string) => this.accountRecord(key) };
   }
 
   /** Contributor slot entries, deterministically ordered (priority, then plugin slug). */
@@ -91,6 +94,24 @@ export class AccountOverviewContent extends PluginComponent {
     return [...(this.contributors || [])].sort(
       (a, b) => (a.priority || 0) - (b.priority || 0) || String(a.pluginSlug || '').localeCompare(String(b.pluginSlug || '')),
     );
+  }
+
+  private readStats(): IAccountOverviewStat[] | null {
+    if (!AccountPageRecords.session()) return null;
+    const context = this.statContext();
+    const results = this.contributorList().map((entry) => {
+      const contributor = entry.component as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+      return contributor?.loadStats ? contributor.readStats?.(context) ?? null : [];
+    });
+    return results.some((result) => result == null) ? null : AccountOverviewContent.inOrder(results);
+  }
+
+  private static inOrder(results: unknown[]): IAccountOverviewStat[] {
+    return results
+      .filter((result): result is IAccountOverviewStat[] => Array.isArray(result))
+      .flat()
+      .filter((stat) => stat && stat.key)
+      .sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.key).localeCompare(String(b.key)));
   }
 
   private async loadAll(attempt: number = 0): Promise<void> {
@@ -102,11 +123,7 @@ export class AccountOverviewContent extends PluginComponent {
     ]);
     if (!this.mounted) return;
     const personObj = person?.person ?? person?.data?.person ?? null;
-    const stats = results
-      .filter((result): result is IAccountOverviewStat[] => Array.isArray(result))
-      .flat()
-      .filter((stat) => stat && stat.key)
-      .sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.key).localeCompare(String(b.key)));
+    const stats = AccountOverviewContent.inOrder(results);
     // Plugin namespaces/auth can resolve a beat after mount, intermittently returning null and dropping
     // a card. Keep the RICHEST result across a couple of retries so the overview renders deterministically
     // instead of flickering between partial and full.

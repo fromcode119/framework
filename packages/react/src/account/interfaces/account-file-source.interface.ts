@@ -34,4 +34,10 @@ export interface IAccountFileSource {
    * other sources' files.
    */
   loadFiles(context: IAccountFileSourceContext): Promise<IAccountFileGroup[]>;
+
+  /**
+   * The same groups out of what the page itself came with (`context.record`), or null when it came without them.
+   * A source that has it is drawn with the page instead of after a request.
+   */
+  readFiles?(context: IAccountFileSourceContext): IAccountFileGroup[] | null;
 }

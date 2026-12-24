@@ -13,6 +13,7 @@ import { DocumentRenderTiming } from './document/document-render-timing';
 import { SiteVisibilityVerdict } from './document/site-visibility-verdict';
 import { DocumentRoute } from './document-route';
 import { LocaleAlternateLinks } from './locale-alternate-links';
+import { AccountPagePrefetcher } from './theme/account-page-prefetcher';
 
 /**
  * Where a visited address leads, decided once for every host: the SAME resolution the App Router pages run
@@ -46,6 +47,8 @@ export class StorefrontDocumentRouting {
     // One language for the whole document, the one its address names: `<html lang>`, the theme's render
     // and the translations must be the locale the content was resolved in.
     const locale = await timing.measure('locale', DynamicPageResolver.resolveLocale(request.searchParams, pathLocale, routingConfig.strategy));
+    // An account page's own records, asked for beside the page's content rather than after it.
+    void AccountPagePrefetcher.read(locale).catch(() => undefined);
 
     if (!slug) {
       const home = await timing.measure('resolve', HomePageResolver.resolve(request.searchParams, pathLocale));

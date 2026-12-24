@@ -13,12 +13,13 @@ import { AccountClass } from '@react/account/account-class';
 export class AccountChannelPreferences extends PluginComponent {
   /** Whether this browser can show notifications at all — the offers-as-notifications switch needs it. */
   @prop declare pushSupported: boolean;
-  @state loaded = false;
-  @state available = false;
-  @state phone = '';
-  @state updates = false;
-  @state offers = false;
-  @state pushOffers = false;
+  private readonly fromPage = this.accountRecord('account:notification-preferences');
+  @state loaded = Boolean(this.fromPage);
+  @state available = this.fromPage?.sms?.available === true;
+  @state phone = CoercionUtils.toString(this.fromPage?.sms?.phone);
+  @state updates = this.fromPage?.sms?.updates === true;
+  @state offers = this.fromPage?.sms?.offers === true;
+  @state pushOffers = this.fromPage?.push?.offers === true;
   @state busy = '';
   @state error = '';
   /** The switch waiting for the code texted to the number — set while the code box is shown. */
@@ -30,7 +31,7 @@ export class AccountChannelPreferences extends PluginComponent {
   }
 
   componentDidMount(): void {
-    void this.load();
+    if (!this.loaded) void this.load();
   }
 
   /** A client that throws before it returns a promise is the same "nothing to show" as a failed request. */

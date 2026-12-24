@@ -34,6 +34,8 @@ export class SourcesRouteService {
   static checkUpdates(): string { return SourcesRouteService.ENDPOINTS.CHECK_UPDATES; }
   static branches(): string { return SourcesRouteService.ENDPOINTS.BRANCHES; }
   static inspect(): string { return SourcesRouteService.ENDPOINTS.INSPECT; }
+  /** The one token every source without its own uses. */
+  static sharedToken(): string { return SourcesRouteService.ENDPOINTS.SHARED_TOKEN; }
 
   /** What is installed, what was last built, and every version still staged. */
   static versions(type: string, slug: string): string {

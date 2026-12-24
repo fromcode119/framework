@@ -50,6 +50,12 @@ export class PlatformWorkTracker {
     PlatformWorkTracker.changed(true);
   }
 
+  /** How work ended that this console did not see running. */
+  static tell(notices: IPlatformWorkNotice[]): void {
+    PlatformWorkTracker.notices = [...PlatformWorkTracker.notices, ...notices];
+    PlatformWorkTracker.changed(true);
+  }
+
   static find(id: string): IPlatformWork | undefined {
     return PlatformWorkTracker.works.get(id);
   }

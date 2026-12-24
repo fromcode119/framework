@@ -38,6 +38,9 @@ export abstract class SourcesPageState extends AdminComponent {
   /** A failed save, shown INSIDE the dialog: the page banner sits behind its overlay, out of sight. */
   @state editorError = '';
   @state savingSource = false;
+  /** Whether a token for every source is stored, and whether its drawer is open. */
+  @state sharedToken = false;
+  @state sharedTokenOpen = false;
 
   protected get rows(): SourceRow[] {
     return this.builds.map((build) => SourceRow.from(build, this.updateCheck));

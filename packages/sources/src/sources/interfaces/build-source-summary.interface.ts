@@ -40,6 +40,8 @@ export interface IBuildSourceSummary {
   /** Commit subjects since the previously built revision, as the changelog for this version. */
   changelog?: string;
   hasGitSecret: boolean;
+  /** Read with the token stored for every source, having none of its own. */
+  usesSharedToken: boolean;
   usesEnvToken: boolean;
   [key: string]: unknown;
 }
