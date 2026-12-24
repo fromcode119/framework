@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.891] - 2026-12-24
+
+### Added
+
+- A site can ask for a phone number and a birth date on sign-up, optional or required.
+- A site can show its logo and pictures beside the sign-up form.
+
+### Changed
+
+- The sign-up form asks for the password once, and first and last name share one line.
+
 ## [0.2.890] - 2026-12-24
 
 ### Fixed
