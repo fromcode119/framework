@@ -245,6 +245,8 @@ export class LifecycleService {
         plugin.registrationDeferred = undefined;
       }
       plugin.state = PluginState.LOADING;
+      // Its tables stand before its own code runs: a first `onEnable` writes its starting rows into them.
+      await this.activation.syncPluginCollections(slug);
       // An isolated plugin's `onEnable` is a forwarding stub (T5): it runs in the plugin's own process.
       if (plugin.onEnable) await plugin.onEnable(ctx);
       PluginStartViolation.refuse(plugin);

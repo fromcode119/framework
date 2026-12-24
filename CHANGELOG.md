@@ -12,6 +12,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - A button beside a field is as tall as the field on every screen, not only in the rows that asked for it.
 - The space between a button's icon and its words is the same on every button.
+- A plugin turned on for the first time finds its tables ready, so what it sets up at the start is there without a restart.
 
 ## [0.2.889] - 2026-12-24
 
