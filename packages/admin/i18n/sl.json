@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "En žeton za vse vire, ki nimajo svojega.",
+    "takeTokenFromSource": "Ali ga vzemite iz vira",
+    "useTokenForAll": "Uporabi za vse vire",
+    "useTokenForAllHint": "Viri, ki jih ta žeton lahko prebere, opustijo svojo kopijo.",
+    "tokenKeptBy": "Shranjeno. Ti so obdržali svoj žeton, ker jih ta ne more prebrati: {{sources}}",
+    "usingSharedToken": "Uporablja skupni žeton GitHub",
+    "leaveBlankForSharedToken": "Pustite prazno za uporabo skupnega žetona GitHub.",
+    "sharedTokenSaved": "Žeton GitHub shranjen",
+    "removeSharedTokenTitle": "Odstranim žeton GitHub?",
+    "removeSharedTokenHint": "Viri brez svojega žetona ne bodo več dosegli zasebnih repozitorijev."
   },
   "certificates": {
     "couldNotLoadCertificates": "Certifikatov ni bilo mogoče naložiti.",

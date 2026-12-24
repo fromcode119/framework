@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "一個權杖，供所有沒有自己權杖的來源使用。",
+    "takeTokenFromSource": "或從某個來源取得",
+    "useTokenForAll": "用於所有來源",
+    "useTokenForAllHint": "此權杖能讀取的來源會放棄自己的副本。",
+    "tokenKeptBy": "已儲存。以下來源保留了自己的權杖，因為此權杖無法讀取它們：{{sources}}",
+    "usingSharedToken": "使用共用的 GitHub 權杖",
+    "leaveBlankForSharedToken": "留空則使用共用的 GitHub 權杖。",
+    "sharedTokenSaved": "GitHub 權杖已儲存",
+    "removeSharedTokenTitle": "要移除 GitHub 權杖嗎？",
+    "removeSharedTokenHint": "沒有自己權杖的來源將無法再存取私人儲存庫。"
   },
   "certificates": {
     "couldNotLoadCertificates": "無法載入憑證。",

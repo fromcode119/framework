@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Vienas raktas visiem šaltiniams, kurie neturi savo.",
+    "takeTokenFromSource": "Arba paimti jį iš šaltinio",
+    "useTokenForAll": "Naudoti visiems šaltiniams",
+    "useTokenForAllHint": "Šaltiniai, kuriuos šis raktas gali skaityti, atsisako savo kopijos.",
+    "tokenKeptBy": "Išsaugota. Šie pasiliko savo raktą, nes šis negali jų skaityti: {{sources}}",
+    "usingSharedToken": "Naudoja bendrą „GitHub“ raktą",
+    "leaveBlankForSharedToken": "Palikite tuščią, kad būtų naudojamas bendras „GitHub“ raktas.",
+    "sharedTokenSaved": "„GitHub“ raktas išsaugotas",
+    "removeSharedTokenTitle": "Pašalinti „GitHub“ raktą?",
+    "removeSharedTokenHint": "Šaltiniai be savo rakto nebepasieks privačių saugyklų."
   },
   "certificates": {
     "couldNotLoadCertificates": "Nepavyko įkelti sertifikatų.",

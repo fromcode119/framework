@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "אסימון אחד לכל המקורות שאין להם משלהם.",
+    "takeTokenFromSource": "או לקחת אותו ממקור",
+    "useTokenForAll": "להשתמש בו לכל המקורות",
+    "useTokenForAllHint": "מקורות שהאסימון הזה יכול לקרוא מוותרים על העותק שלהם.",
+    "tokenKeptBy": "נשמר. אלה שמרו על האסימון שלהם, כי הזה אינו יכול לקרוא אותם: {{sources}}",
+    "usingSharedToken": "משתמש באסימון GitHub המשותף",
+    "leaveBlankForSharedToken": "השאירו ריק כדי להשתמש באסימון GitHub המשותף.",
+    "sharedTokenSaved": "אסימון GitHub נשמר",
+    "removeSharedTokenTitle": "להסיר את אסימון GitHub?",
+    "removeSharedTokenHint": "מקורות ללא אסימון משלהם לא יגיעו עוד למאגרים פרטיים."
   },
   "certificates": {
     "couldNotLoadCertificates": "לא ניתן לטעון את האישורים.",

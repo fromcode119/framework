@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Un singur token pentru toate sursele care nu au unul propriu.",
+    "takeTokenFromSource": "Sau preia-l dintr-o sursă",
+    "useTokenForAll": "Folosește-l pentru toate sursele",
+    "useTokenForAllHint": "Sursele pe care acest token le poate citi renunță la propria copie.",
+    "tokenKeptBy": "Salvat. Acestea și-au păstrat propriul token, pentru că acesta nu le poate citi: {{sources}}",
+    "usingSharedToken": "Folosește tokenul GitHub comun",
+    "leaveBlankForSharedToken": "Lasă gol pentru a folosi tokenul GitHub comun.",
+    "sharedTokenSaved": "Token GitHub salvat",
+    "removeSharedTokenTitle": "Elimini tokenul GitHub?",
+    "removeSharedTokenHint": "Sursele fără token propriu nu vor mai ajunge la depozitele private."
   },
   "certificates": {
     "couldNotLoadCertificates": "Certificatele nu au putut fi încărcate.",

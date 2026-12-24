@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Üks tunnus kõigile allikatele, millel oma pole.",
+    "takeTokenFromSource": "Või võta see allikast",
+    "useTokenForAll": "Kasuta kõigi allikate jaoks",
+    "useTokenForAllHint": "Allikad, mida see tunnus suudab lugeda, loobuvad oma koopiast.",
+    "tokenKeptBy": "Salvestatud. Need jätsid oma tunnuse alles, sest see ei saa neid lugeda: {{sources}}",
+    "usingSharedToken": "Kasutab ühist GitHubi tunnust",
+    "leaveBlankForSharedToken": "Jäta tühjaks, et kasutada ühist GitHubi tunnust.",
+    "sharedTokenSaved": "GitHubi tunnus salvestatud",
+    "removeSharedTokenTitle": "Kas eemaldada GitHubi tunnus?",
+    "removeSharedTokenHint": "Oma tunnuseta allikad ei pääse enam privaatsetesse hoidlatesse."
   },
   "certificates": {
     "couldNotLoadCertificates": "Sertifikaate ei õnnestunud laadida.",

@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Egy token minden forráshoz, amelynek nincs sajátja.",
+    "takeTokenFromSource": "Vagy átvétel egy forrásból",
+    "useTokenForAll": "Használat minden forráshoz",
+    "useTokenForAllHint": "Az ezzel a tokennel olvasható források lemondanak saját példányukról.",
+    "tokenKeptBy": "Mentve. Ezek megtartották saját tokenjüket, mert ez nem tudja olvasni őket: {{sources}}",
+    "usingSharedToken": "A közös GitHub-tokent használja",
+    "leaveBlankForSharedToken": "Hagyja üresen a közös GitHub-token használatához.",
+    "sharedTokenSaved": "GitHub-token mentve",
+    "removeSharedTokenTitle": "Eltávolítja a GitHub-tokent?",
+    "removeSharedTokenHint": "A saját token nélküli források többé nem érik el a privát tárolókat."
   },
   "certificates": {
     "couldNotLoadCertificates": "Nem sikerült betölteni a tanúsítványokat.",

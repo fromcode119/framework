@@ -44,7 +44,7 @@ export class AdminConstants {
     BUILD_ALL: AdminApiPaths.v(SystemConstants.API_PATH.SOURCES.BUILD_ALL),
     CHECK_UPDATES: AdminApiPaths.v(SystemConstants.API_PATH.SOURCES.CHECK_UPDATES),
     BRANCHES: AdminApiPaths.v(SystemConstants.API_PATH.SOURCES.BRANCHES),
-    INSPECT: AdminApiPaths.v(SystemConstants.API_PATH.SOURCES.INSPECT),
+    INSPECT: AdminApiPaths.v(SystemConstants.API_PATH.SOURCES.INSPECT), SHARED_TOKEN: AdminApiPaths.v(SystemConstants.API_PATH.SOURCES.SHARED_TOKEN),
     BUILD_SUFFIX: SystemConstants.API_PATH.SOURCES.BUILD_SUFFIX,
     PACKAGE_SUFFIX: SystemConstants.API_PATH.SOURCES.PACKAGE_SUFFIX,
     VERSIONS_SUFFIX: SystemConstants.API_PATH.SOURCES.VERSIONS_SUFFIX,

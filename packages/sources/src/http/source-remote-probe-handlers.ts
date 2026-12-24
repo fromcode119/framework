@@ -3,6 +3,7 @@ import { CoercionUtils } from '@fromcode119/core';
 import { BuildService } from '@sources/packaging/build-service';
 import { GitUrlPolicy } from '@sources/providers/git/git-url-policy';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
+import { SharedGitTokenStore } from '@sources/sources/shared-git-token-store';
 
 /**
  * Reading a repository the operator has typed in, BEFORE a source for it exists.
@@ -12,7 +13,10 @@ import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
  * Sources API acts on a row that already exists.
  */
 export class SourceRemoteProbeHandlers {
-  constructor(private readonly buildService: BuildService) {}
+  constructor(
+    private readonly buildService: BuildService,
+    private readonly sharedToken: SharedGitTokenStore,
+  ) {}
 
   /**
    * The credential a remote-reading request should use.
@@ -27,14 +31,17 @@ export class SourceRemoteProbeHandlers {
    * from the caller, and trusting them to agree would turn this into a way to post somebody's token
    * to a host of your choosing. Changing the URL in the edit dialog therefore needs a fresh token,
    * which is the correct answer — it is a different repository.
+   *
+   * The SHARED token answers last, for any repository: it was stored for all of them, and git is only
+   * ever handed a credential for github.com (`GitCommandRunner.writeCredentialConfig`).
    */
   private async token(req: Request, gitUrl: string): Promise<string | undefined> {
     const posted = CoercionUtils.toString(req.body?.gitSecret);
     if (posted) return posted;
     // Both halves, because the stored token belongs to one source and the slug names several.
     const identity = BuildSourceIdentity.parseOrNull(req.body?.type, req.body?.slug);
-    if (!identity) return undefined;
-    return this.buildService.resolveStoredToken(identity, gitUrl);
+    const own = identity ? await this.buildService.resolveStoredToken(identity, gitUrl) : undefined;
+    return own || (await this.sharedToken.read()) || undefined;
   }
 
   /**

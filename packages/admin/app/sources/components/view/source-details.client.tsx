@@ -19,6 +19,7 @@ export class SourceDetails extends PureReactor {
   private get tokenLabel(): string {
     const build = this.row.build;
     if (build.hasGitSecret) return AdminI18n.t('sources.perSourceTokenStored');
+    if (build.usesSharedToken) return AdminI18n.t('sources.usingSharedToken');
     return build.usesEnvToken ? AdminI18n.t('sources.usingAppLevelGithubToken') : AdminI18n.t('sources.noTokenConfigured');
   }
 

@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Ένα διακριτικό για όλες τις πηγές που δεν έχουν δικό τους.",
+    "takeTokenFromSource": "Ή πάρτε το από μια πηγή",
+    "useTokenForAll": "Χρήση για όλες τις πηγές",
+    "useTokenForAllHint": "Οι πηγές που μπορεί να διαβάσει αυτό το διακριτικό εγκαταλείπουν το δικό τους αντίγραφο.",
+    "tokenKeptBy": "Αποθηκεύτηκε. Αυτές κράτησαν το δικό τους διακριτικό, επειδή αυτό δεν μπορεί να τις διαβάσει: {{sources}}",
+    "usingSharedToken": "Χρησιμοποιεί το κοινό διακριτικό GitHub",
+    "leaveBlankForSharedToken": "Αφήστε το κενό για να χρησιμοποιηθεί το κοινό διακριτικό GitHub.",
+    "sharedTokenSaved": "Το διακριτικό GitHub αποθηκεύτηκε",
+    "removeSharedTokenTitle": "Κατάργηση του διακριτικού GitHub;",
+    "removeSharedTokenHint": "Οι πηγές χωρίς δικό τους διακριτικό δεν θα έχουν πλέον πρόσβαση σε ιδιωτικά αποθετήρια."
   },
   "certificates": {
     "couldNotLoadCertificates": "Δεν ήταν δυνατή η φόρτωση των πιστοποιητικών.",

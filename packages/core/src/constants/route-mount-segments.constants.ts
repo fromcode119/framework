@@ -34,6 +34,8 @@ export class RouteMountSegments {
   SOURCES_CHECK_UPDATES: '/check-updates',
   SOURCES_BRANCHES: '/branches',
   SOURCES_INSPECT: '/inspect',
+  /** The one repository token every source without its own uses. */
+  SOURCES_SHARED_TOKEN: '/shared-token',
   SOURCES_BUILD: '/build',
   SOURCES_PACKAGE: '/package',
   SOURCES_INSTALL: '/install',

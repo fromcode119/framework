@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Yksi tunnus kaikille lähteille, joilla ei ole omaa.",
+    "takeTokenFromSource": "Tai ota se lähteestä",
+    "useTokenForAll": "Käytä kaikille lähteille",
+    "useTokenForAllHint": "Lähteet, jotka tämä tunnus voi lukea, luopuvat omasta kopiostaan.",
+    "tokenKeptBy": "Tallennettu. Nämä pitivät oman tunnuksensa, koska tämä ei voi lukea niitä: {{sources}}",
+    "usingSharedToken": "Käyttää jaettua GitHub-tunnusta",
+    "leaveBlankForSharedToken": "Jätä tyhjäksi, niin käytetään jaettua GitHub-tunnusta.",
+    "sharedTokenSaved": "GitHub-tunnus tallennettu",
+    "removeSharedTokenTitle": "Poistetaanko GitHub-tunnus?",
+    "removeSharedTokenHint": "Lähteet, joilla ei ole omaa tunnusta, eivät enää pääse yksityisiin repositorioihin."
   },
   "certificates": {
     "couldNotLoadCertificates": "Varmenteiden lataaminen epäonnistui.",

@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Еден токен за сите извори што немаат свој.",
+    "takeTokenFromSource": "Или земи го од извор",
+    "useTokenForAll": "Користи го за сите извори",
+    "useTokenForAllHint": "Изворите што овој токен може да ги прочита се откажуваат од својата копија.",
+    "tokenKeptBy": "Зачувано. Овие го задржаа својот токен, бидејќи овој не може да ги прочита: {{sources}}",
+    "usingSharedToken": "Го користи заедничкиот GitHub токен",
+    "leaveBlankForSharedToken": "Оставете празно за да се користи заедничкиот GitHub токен.",
+    "sharedTokenSaved": "GitHub токенот е зачуван",
+    "removeSharedTokenTitle": "Да се отстрани GitHub токенот?",
+    "removeSharedTokenHint": "Изворите без свој токен повеќе нема да пристапуваат до приватните складишта."
   },
   "certificates": {
     "couldNotLoadCertificates": "Не може да се вчитаат сертификатите.",

@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "자체 토큰이 없는 모든 소스에 쓰는 하나의 토큰입니다.",
+    "takeTokenFromSource": "또는 소스에서 가져오기",
+    "useTokenForAll": "모든 소스에 사용",
+    "useTokenForAllHint": "이 토큰으로 읽을 수 있는 소스는 자체 사본을 버립니다.",
+    "tokenKeptBy": "저장했습니다. 이 토큰으로 읽을 수 없어 다음 소스는 자체 토큰을 유지했습니다: {{sources}}",
+    "usingSharedToken": "공유 GitHub 토큰 사용 중",
+    "leaveBlankForSharedToken": "비워 두면 공유 GitHub 토큰을 사용합니다.",
+    "sharedTokenSaved": "GitHub 토큰을 저장했습니다",
+    "removeSharedTokenTitle": "GitHub 토큰을 제거할까요?",
+    "removeSharedTokenHint": "자체 토큰이 없는 소스는 더 이상 비공개 저장소에 접근할 수 없습니다."
   },
   "certificates": {
     "couldNotLoadCertificates": "인증서를 불러올 수 없습니다.",

@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Ein Token für alle Quellen ohne eigenes.",
+    "takeTokenFromSource": "Oder von einer Quelle übernehmen",
+    "useTokenForAll": "Für alle Quellen verwenden",
+    "useTokenForAllHint": "Quellen, die dieses Token lesen kann, geben ihre eigene Kopie auf.",
+    "tokenKeptBy": "Gespeichert. Diese behalten ihr eigenes Token, weil dieses sie nicht lesen kann: {{sources}}",
+    "usingSharedToken": "Verwendet das gemeinsame GitHub-Token",
+    "leaveBlankForSharedToken": "Leer lassen, um das gemeinsame GitHub-Token zu verwenden.",
+    "sharedTokenSaved": "GitHub-Token gespeichert",
+    "removeSharedTokenTitle": "GitHub-Token entfernen?",
+    "removeSharedTokenHint": "Quellen ohne eigenes Token erreichen private Repositorys dann nicht mehr."
   },
   "certificates": {
     "couldNotLoadCertificates": "Zertifikate konnten nicht geladen werden.",

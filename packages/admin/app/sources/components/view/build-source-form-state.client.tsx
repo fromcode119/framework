@@ -79,10 +79,9 @@ export abstract class BuildSourceFormState extends AdminComponent<IBuildSourceFo
      * message belongs where the fix is.
      */
     if (this.state.branchFailure) return this.state.branchFailure;
-    if (!this.isEdit) return AdminI18n.t('sources.optionalPrivateRepositoriesNeedA');
-    return this.hasStoredToken
-      ? AdminI18n.t('sources.aTokenIsAlreadyStored')
-      : AdminI18n.t('sources.noTokenIsStoredFor');
+    if (this.isEdit && this.hasStoredToken) return AdminI18n.t('sources.aTokenIsAlreadyStored');
+    if (this.props.sharedToken) return AdminI18n.t('sources.leaveBlankForSharedToken');
+    return this.isEdit ? AdminI18n.t('sources.noTokenIsStoredFor') : AdminI18n.t('sources.optionalPrivateRepositoriesNeedA');
   }
 
   protected get tokenPlaceholder(): string {

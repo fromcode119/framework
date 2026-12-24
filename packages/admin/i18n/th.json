@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "โทเค็นเดียวสำหรับทุกแหล่งที่ไม่มีโทเค็นของตัวเอง",
+    "takeTokenFromSource": "หรือใช้จากแหล่งที่มีอยู่",
+    "useTokenForAll": "ใช้กับทุกแหล่ง",
+    "useTokenForAllHint": "แหล่งที่โทเค็นนี้อ่านได้จะเลิกใช้สำเนาของตัวเอง",
+    "tokenKeptBy": "บันทึกแล้ว แหล่งเหล่านี้ยังใช้โทเค็นของตัวเอง เพราะโทเค็นนี้อ่านไม่ได้: {{sources}}",
+    "usingSharedToken": "ใช้โทเค็น GitHub ร่วมกัน",
+    "leaveBlankForSharedToken": "เว้นว่างไว้เพื่อใช้โทเค็น GitHub ร่วมกัน",
+    "sharedTokenSaved": "บันทึกโทเค็น GitHub แล้ว",
+    "removeSharedTokenTitle": "ลบโทเค็น GitHub หรือไม่",
+    "removeSharedTokenHint": "แหล่งที่ไม่มีโทเค็นของตัวเองจะเข้าถึงที่เก็บส่วนตัวไม่ได้อีก"
   },
   "certificates": {
     "couldNotLoadCertificates": "ไม่สามารถโหลดใบรับรองได้",

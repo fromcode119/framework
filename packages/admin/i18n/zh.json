@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "一个令牌，供所有没有自己令牌的来源使用。",
+    "takeTokenFromSource": "或从某个来源获取",
+    "useTokenForAll": "用于所有来源",
+    "useTokenForAllHint": "此令牌能读取的来源将放弃自己的副本。",
+    "tokenKeptBy": "已保存。以下来源保留了自己的令牌，因为此令牌无法读取它们：{{sources}}",
+    "usingSharedToken": "使用共享的 GitHub 令牌",
+    "leaveBlankForSharedToken": "留空则使用共享的 GitHub 令牌。",
+    "sharedTokenSaved": "GitHub 令牌已保存",
+    "removeSharedTokenTitle": "移除 GitHub 令牌？",
+    "removeSharedTokenHint": "没有自己令牌的来源将无法再访问私有仓库。"
   },
   "certificates": {
     "couldNotLoadCertificates": "无法加载证书。",

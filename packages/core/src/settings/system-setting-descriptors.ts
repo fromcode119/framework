@@ -15,6 +15,7 @@ import { MonitoringSettingDescriptors } from '@core/settings/monitoring-setting-
 import { SiteBrandSettingDescriptors } from '@core/settings/site-brand-setting-descriptors';
 import { ServerRenderingSettingDescriptors } from '@core/settings/server-rendering-setting-descriptors';
 import { UpdateSettingDescriptors } from '@core/settings/update-setting-descriptors';
+import { SourcesSettingDescriptors } from '@core/settings/sources-setting-descriptors';
 import { UsageReportSettingDescriptors } from '@core/settings/usage-report-setting-descriptors';
 import { CustomerSignInSettingDescriptors } from '@core/settings/customer-sign-in-setting-descriptors';
 
@@ -292,9 +293,6 @@ export class SystemSettingDescriptors {
     [SystemConstants.META_KEY.SITE_ENVIRONMENT]: { scope: SettingScope.PLATFORM, writable: true, exposed: true, seed: { value: 'production', description: "Whether this single-site deployment is the real site or a copy for testing.", group: "General" } },
     [SystemConstants.META_KEY.SITE_SEARCH_INDEXING]: { scope: SettingScope.PLATFORM, writable: true, exposed: true, seed: { value: 'true', description: "Let search engines index this single-site deployment's storefront.", group: "General" } },
     [SystemConstants.META_KEY.FRAMEWORK_REPOSITORY]: { scope: SettingScope.PLATFORM, writable: true, exposed: true },
-    [SystemConstants.META_KEY.SOURCES_WORKSPACE_ROOT]: { scope: SettingScope.PLATFORM, writable: true, exposed: true },
-    [SystemConstants.META_KEY.SOURCES_BUILD_UNVERIFIED_COMMITS]: { scope: SettingScope.PLATFORM, writable: true, exposed: true },
-    [SystemConstants.META_KEY.SOURCES_KEEP_BUILDS]: { scope: SettingScope.PLATFORM, writable: true, exposed: true, seed: { value: '3', description: "Built versions of each extension Sources keeps.", group: "Settings" } },
-    [SystemConstants.META_KEY.SOURCES_CHECK_INTERVAL_MINUTES]: { scope: SettingScope.PLATFORM, writable: true, exposed: true, seed: { value: '15', description: "Minutes between Sources checks for new commits; 0 turns them off.", group: "Settings" } },
+    ...SourcesSettingDescriptors.ALL,
   };
 }

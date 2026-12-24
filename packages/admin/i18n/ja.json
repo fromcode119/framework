@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "独自のトークンがないすべてのソースで使う 1 つのトークンです。",
+    "takeTokenFromSource": "またはソースから取得",
+    "useTokenForAll": "すべてのソースで使う",
+    "useTokenForAllHint": "このトークンで読み取れるソースは、独自のコピーを手放します。",
+    "tokenKeptBy": "保存しました。このトークンでは読み取れないため、次のソースは独自のトークンを保持しています: {{sources}}",
+    "usingSharedToken": "共有 GitHub トークンを使用中",
+    "leaveBlankForSharedToken": "空欄にすると共有 GitHub トークンを使います。",
+    "sharedTokenSaved": "GitHub トークンを保存しました",
+    "removeSharedTokenTitle": "GitHub トークンを削除しますか?",
+    "removeSharedTokenHint": "独自のトークンがないソースは、非公開リポジトリにアクセスできなくなります。"
   },
   "certificates": {
     "couldNotLoadCertificates": "証明書を読み込めませんでした。",

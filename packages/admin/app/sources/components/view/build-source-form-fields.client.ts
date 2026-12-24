@@ -24,6 +24,7 @@ export abstract class BuildSourceFormFields extends BuildSourceFormRemote {
   protected get tokenSummary(): string {
     if (this.state.gitSecret) return AdminI18n.t('sources.tokenEntered');
     if (this.isEdit && this.hasStoredToken) return AdminI18n.t('sources.tokenStored');
+    if (this.props.sharedToken) return AdminI18n.t('sources.usingSharedToken');
     if (this.isEdit && this.props.build?.usesEnvToken) return AdminI18n.t('sources.usingAppLevelGithubToken');
     return AdminI18n.t('sources.noToken');
   }

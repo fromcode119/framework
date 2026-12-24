@@ -4600,7 +4600,17 @@
     "buildingRelease": "Билдвам {{release}}…",
     "buildReleaseHint": "Билдва тази версия от хранилището и я добавя в списъка горе, готова за инсталиране.",
     "couldNotReadReleases": "Версиите на хранилището не можаха да се прочетат.",
-    "couldNotBuildRelease": "Тази версия не можа да се билдне."
+    "couldNotBuildRelease": "Тази версия не можа да се билдне.",
+    "sharedTokenHint": "Един ключ за всички източници, които нямат свой.",
+    "takeTokenFromSource": "Или го вземи от източник",
+    "useTokenForAll": "Ползвай го за всички източници",
+    "useTokenForAllHint": "Източниците, които този ключ може да прочете, се отказват от своето копие.",
+    "tokenKeptBy": "Запазено. Тези запазиха своя ключ, защото този не може да ги прочете: {{sources}}",
+    "usingSharedToken": "Ползва общия ключ за GitHub",
+    "leaveBlankForSharedToken": "Остави празно, за да се ползва общият ключ за GitHub.",
+    "sharedTokenSaved": "Ключът за GitHub е запазен",
+    "removeSharedTokenTitle": "Да се премахне ли ключът за GitHub?",
+    "removeSharedTokenHint": "Източниците без собствен ключ вече няма да достигат частните хранилища."
   },
   "certificates": {
     "couldNotLoadCertificates": "Сертификатите не можаха да бъдат заредени.",

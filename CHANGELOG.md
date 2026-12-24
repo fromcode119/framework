@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.900] - 2026-12-24
+
+### Added
+
+- Sources has one GitHub token for every source that has none of its own: paste it once, or take it from a source that already holds one.
+- "Use it for every source" moves the sources that token can read onto it, and names the ones that keep their own.
+
 ## [0.2.899] - 2026-12-24
 
 ### Added

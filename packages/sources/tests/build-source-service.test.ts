@@ -20,7 +20,7 @@ describe('BuildSourceService — source validation', () => {
       delete: vi.fn(async () => undefined),
     };
     const secretService = { encrypt: (v: string) => v, decrypt: (v: string) => v, isEncrypted: () => true } as any;
-    service = new BuildSourceService(db, secretService);
+    service = new BuildSourceService(db, secretService, { read: async () => '', isStored: async () => false } as any);
   });
 
   describe('createSource refuses a URL git could execute, and writes nothing', () => {
