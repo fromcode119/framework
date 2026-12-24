@@ -1,16 +1,19 @@
-import { SignupFieldMode, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, SignupFieldMode, SystemConstants } from '@fromcode119/core';
+import { IDatabaseManager } from '@fromcode119/database';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { PeopleSelfService } from '@api/services/people-self-service';
+import { PendingSignupWorkspace } from '@api/services/tenants/pending-signup-workspace';
 
 /**
  * The phone number and birth date a site's sign-up asks for. What the site does not ask for is ignored,
- * whatever the request carries; what it asks for is checked before the account exists and then written
- * on the new person's own record.
+ * whatever the request carries; what it asks for is checked before the account exists, kept beside the
+ * account, and written on the person's record only once the email is proved — a person is matched by
+ * email, and an address nobody has proved they own must not reach an existing contact.
  */
 export class SignupProfile {
   private record: Record<string, string> = {};
 
-  constructor(private readonly db: unknown, private readonly setting: (key: string) => Promise<string | null>, private readonly now: () => Date = () => new Date()) {}
+  constructor(private readonly db: IDatabaseManager, private readonly setting: (key: string) => Promise<string | null>, private readonly now: () => Date = () => new Date()) {}
 
   /** The refusal to answer with, or null when the request is acceptable. */
   async refusal(body: Record<string, unknown> | undefined): Promise<{ error: string; code: string } | null> {
@@ -32,11 +35,21 @@ export class SignupProfile {
     return null;
   }
 
-  /** Writes what was accepted onto the new account's person record. */
-  async save(user: { id: unknown; email: string; firstName?: string; lastName?: string }): Promise<void> {
+  /** Keeps what was accepted until the account's email is verified. */
+  async remember(userId: unknown): Promise<void> {
     if (Object.keys(this.record).length === 0) return;
-    const people = new PeopleSelfService(this.db);
-    await people.updateSelf(await people.resolveSelf(user), this.record);
+    await PendingSignupWorkspace.metaStore(this.db).put(SignupFieldMode.pendingKey(userId), JSON.stringify(this.record));
+  }
+
+  /** Writes what a now verified account gave at sign-up onto its person record; nothing when it gave none. */
+  static async apply(db: IDatabaseManager, userId: unknown, email: string): Promise<void> {
+    const store = PendingSignupWorkspace.metaStore(db);
+    const raw = await store.get(SignupFieldMode.pendingKey(userId));
+    if (!raw) return;
+    const user = await db.findOne(SystemConstants.TABLE.USERS, { id: userId });
+    const people = new PeopleSelfService(db);
+    await people.updateSelf(await people.resolveSelf({ id: userId, email, firstName: user?.firstName, lastName: user?.lastName }), CoercionUtils.toObject(JSON.parse(raw)));
+    await store.remove(SignupFieldMode.pendingKey(userId));
   }
 
   private refuse(error: string, code: AuthErrorCode): { error: string; code: string } {

@@ -25,7 +25,6 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
   offerWorkspacesWith(service: SelfServeWorkspaceService): void {
     this.pendingWorkspaces = new PendingSignupWorkspace(service, PendingSignupWorkspace.metaStore(this.db), this.manager);
   }
-
   protected sanitizeAuthFlowContext(raw: any): Record<string, any> | undefined {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
     const input = raw as Record<string, any>;
@@ -74,7 +73,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     await this.pushPasswordHistory(newUser.id, hashedPassword);
     await this.upsertMeta(this.getPasswordChangedAtKey(newUser.id), new Date().toISOString());
     await this.joinStorefrontSite(req, newUser.id);
-    await profile.save({ id: newUser.id, email: normalizedEmail, firstName: newUser.firstName, lastName: newUser.lastName });
+    await profile.remember(newUser.id);
     // Created on verification, not now: an address nobody has proved they own gets no workspace.
     if (offer?.enabled) await this.pendingWorkspaces?.remember(newUser.id, siteId, workspaceName);
     const verification = await this.issueEmailVerificationToken(newUser.id, normalizedEmail, flowContext);
@@ -122,6 +121,7 @@ export abstract class AuthControllerRegistration extends AuthControllerTokenSupp
     if (!token) return res.status(400).json({ error: 'Verification token is required', code: AuthErrorCode.TOKEN_REQUIRED.value });
     const result = await this.consumeEmailVerificationToken(token);
     if (!result.ok) return res.status(400).json({ error: result.reason === TokenErrorReason.EXPIRED ? 'Verification link has expired. Please request a new one.' : 'Invalid verification token', code: (result.reason === TokenErrorReason.EXPIRED ? AuthErrorCode.TOKEN_EXPIRED : AuthErrorCode.TOKEN_INVALID).value });
+    await SignupProfile.apply(this.db, result.userId, String(result.email)).catch((error) => this.manager.writeLog('ERROR', `Sign-up profile not saved: ${error?.message}`, 'system', { userId: result.userId }));
     this.manager.hooks.emit('auth:user:verified', { userId: result.userId, email: result.email, context: result.context });
     await this.manager.writeLog('INFO', `Email verified for user ${result.email}`, 'system', { userId: result.userId, email: result.email, context: result.context }).catch(() => {});
     const workspace = await this.pendingWorkspaces?.settle(String(result.userId), String(result.email), this.getRequestHostAndProto(req));

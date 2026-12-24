@@ -179,7 +179,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
           {this.renderField(this.tr('auth.register.lastName', 'Last name'), 'text', lastName, (v) => this.setState({ lastName: v }), { autoComplete: 'family-name', name: 'lastName' })}
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
           {this.phoneMode !== SignupFieldMode.OFF ? this.renderField(this.profileLabel('auth.register.phone', 'Phone', this.phoneMode), 'tel', phone, (v) => this.setState({ phone: v }), { autoComplete: 'tel', name: 'phone' }) : null}
-          {this.birthDateMode !== SignupFieldMode.OFF ? <AuthBirthDateField label={this.profileLabel('auth.register.birthDate', 'Birth date', this.birthDateMode)} onChange={(birthDate) => this.setState({ birthDate })} /> : null}
+          {this.birthDateMode !== SignupFieldMode.OFF ? <AuthBirthDateField label={this.profileLabel('auth.register.birthDate', 'Birth date', this.birthDateMode)} onChange={(value: string | null) => this.setState({ birthDate: value })} /> : null}
           {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password' })}
           {this.renderField(this.tr('auth.register.confirmPassword', 'Confirm password'), 'password', confirmPassword, (v) => this.setState({ confirmPassword: v }), { autoComplete: 'new-password', name: 'confirmPassword' })}
           <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">

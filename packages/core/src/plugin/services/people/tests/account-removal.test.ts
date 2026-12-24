@@ -7,6 +7,7 @@ const makeDb = (sites: string[]) => ({
   findOne: async () => ({ id: 7, email: 'ana@example.invalid' }),
   find: async () => sites.map((tenant_id) => ({ tenant_id })),
   withTenant: async (_id: string, fn: () => Promise<unknown>) => fn(),
+  delete: async () => true,
 });
 
 describe('AccountRemoval', () => {
