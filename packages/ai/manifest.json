@@ -33,7 +33,7 @@
     ],
     "routes": [
       {
-        "path": "/admin/atlantis",
+        "path": "/admin/intelligence",
         "component": "AdminAssistantPage"
       }
     ]

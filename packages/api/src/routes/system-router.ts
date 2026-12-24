@@ -7,6 +7,7 @@ import { AuthManager } from '@fromcode119/auth';
 import { PluginManager, ThemeManager, RouteConstants, SystemRedirectService } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 import { SystemController } from '@api/controllers/system/system-controller';
+import { SystemSettingsAccess } from '@api/controllers/system/system-settings-access';
 import { SystemBackupController } from '@api/controllers/system/system-backup-controller';
 import { SystemEmailPreferencesController } from '@api/controllers/system/system-email-preferences-controller';
 import { SystemEmailPreferencesTokenController } from '@api/controllers/system/system-email-preferences-token-controller';
@@ -43,6 +44,9 @@ import { ProcessScratchDirectory } from '@fromcode119/core';
 export class SystemRouter extends SystemPlatformRoutes {
   protected auth: AuthManager;
 
+  /** The settings, for a core extension that acts for the signed-in person. */
+  readonly settings: SystemSettingsAccess;
+
   constructor(
     manager: PluginManager,
     themeManager: ThemeManager,
@@ -57,6 +61,7 @@ export class SystemRouter extends SystemPlatformRoutes {
     this.upload = multer({ dest: uploadsDir });
     this.chunkUpload = multer({ dest: chunkDir });
     this.controller = new SystemController(manager, themeManager, restController, auth);
+    this.settings = new SystemSettingsAccess(this.controller, auth);
     const backupRepository = new SystemBackupRepository((manager as any).db);
     const backupService = new SystemBackupService(backupRepository);
     this.backupController = new SystemBackupController(backupService);

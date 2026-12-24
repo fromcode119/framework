@@ -183,6 +183,7 @@ export { DatabaseConnectionFileService } from '@core/security/database-connectio
 export { SetupDatabaseService } from '@core/security/setup-database-service';
 export { SetupMode } from '@core/tenant/setup-mode';
 export { PlatformSettingScopeError } from '@core/settings/platform-setting-scope-error';
+export { PublicNetworkFetch } from '@core/security/public-network-fetch';
 export { NetworkAddressUtils } from '@core/security/network-address-utils';
 export { ResponseCompressionPolicy } from '@core/security/response-compression-policy';
 export { GeoIpLookup } from '@core/geo/geo-ip-lookup';

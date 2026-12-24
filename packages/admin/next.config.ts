@@ -99,12 +99,12 @@ class AdminNextConfig {
     remotePatterns: NextConfigEnvironment.getRemoteImagePatterns(),
   },
   async redirects() {
-    if (!adminBasePath) {
-      return [];
-    }
+    // The assistant's earlier address, kept working for bookmarks and links already sent.
+    const moved = [{ source: '/atlantis', destination: '/intelligence', permanent: true }];
+    if (!adminBasePath) return moved;
 
     return [
-      {
+      ...moved, {
         source: '/login',
         destination: `${adminBasePath}/login`,
         permanent: false,

@@ -1,14 +1,34 @@
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { IDatabaseManager } from '@fromcode119/database';
 import { SystemConstants } from '@fromcode119/core/client';
+import { AssistantChangeState } from '@ai/admin-assistant-runtime/enums/assistant-change-state.enum';
 import { IAssistantHistoryEntry } from '@ai/api/forge/interfaces/assistant-history-entry.interface';
 
 export class AssistantSessionStore {
+  private static readonly MAX_MESSAGES = 200;
+  private static readonly MAX_SESSIONS = 1000;
+
   constructor(
     private db: IDatabaseManager,
     private keyPrefix: string,
     private group: string,
+    private ownerId: string = '',
+    private readsUnowned: () => Promise<boolean> = async () => false,
   ) {}
+
+  /**
+   * The same store as one person sees it: a conversation is private to the one who started it.
+   *
+   * One from before owners were kept names nobody. Only who `readsUnowned` allows sees it, and the
+   * first of them to go on with it becomes its owner.
+   */
+  ownedBy(userId: unknown, readsUnowned?: () => Promise<boolean>): AssistantSessionStore {
+    return new AssistantSessionStore(this.db, this.keyPrefix, this.group, String(userId ?? ''), readsUnowned);
+  }
+
+  private async isMine(session: any): Promise<boolean> {
+    return session.ownerId ? session.ownerId === this.ownerId : this.readsUnowned();
+  }
 
   normalizeSessionId(value: any): string {
     return String(value || '')
@@ -26,16 +46,19 @@ export class AssistantSessionStore {
     const source = Array.isArray(input) ? input : [];
 
     return source
-      .slice(-24)
+      .slice(-AssistantSessionStore.MAX_MESSAGES)
       .map((entry: any) => {
         const role = String(entry?.role || 'user').trim().toLowerCase();
         const content = String(entry?.content || '').trim();
         return {
           role: AssistantRole.resolve(role),
           content,
+          ...(Array.isArray(entry?.changes) && entry.changes.length
+            ? { changes: entry.changes.map((change: any) => ({ ...change, state: AssistantChangeState.fromValue(String(change.state)) })) }
+            : {}),
         };
       })
-      .filter((entry) => !!entry.content);
+      .filter((entry) => !!entry.content || !!entry.changes);
   }
 
   summarizeTitle(history: IAssistantHistoryEntry[], fallback: string = 'Untitled session'): string {
@@ -77,7 +100,7 @@ export class AssistantSessionStore {
     if (!row?.value) return null;
     try {
       const parsed = JSON.parse(String(row.value || '{}'));
-      return parsed && typeof parsed === 'object' ? parsed : null;
+      return parsed && typeof parsed === 'object' && (await this.isMine(parsed)) ? parsed : null;
     } catch {
       return null;
     }
@@ -86,9 +109,12 @@ export class AssistantSessionStore {
   async save(sessionId: string, payload: any): Promise<void> {
     const normalized = this.normalizeSessionId(sessionId);
     if (!normalized) return;
+    if (!this.ownerId) throw new Error('A conversation is kept for a signed-in person.');
     const key = this.sessionMetaKey(normalized);
-    const value = JSON.stringify(payload || {});
-    const existing = await this.db.findOne(SystemConstants.TABLE.META, { key }).catch(() => null);
+    const existing = await this.db.findOne(SystemConstants.TABLE.META, { key });
+    const previous = existing?.value ? JSON.parse(String(existing.value)) : null;
+    if (previous && !(await this.isMine(previous))) throw new Error('This conversation belongs to someone else.');
+    const value = JSON.stringify({ ...payload, ownerId: previous?.ownerId || this.ownerId });
     if (existing) {
       await this.db.update(SystemConstants.TABLE.META, { key }, { value, group: existing.group || this.group });
       return;
@@ -99,8 +125,9 @@ export class AssistantSessionStore {
   async list(limit: number = 60): Promise<any[]> {
     const rows = await this.db.find(SystemConstants.TABLE.META, {
       where: { group: this.group },
-      limit: Math.max(1, Math.min(200, Number(limit) || 60)),
-    }).catch(() => []);
+      // The table keeps no date to order by, so all of them are read and the newest are picked below.
+      limit: AssistantSessionStore.MAX_SESSIONS,
+    });
 
     const output: any[] = [];
     for (const row of Array.isArray(rows) ? rows : []) {
@@ -108,7 +135,7 @@ export class AssistantSessionStore {
       if (!key.startsWith(this.keyPrefix)) continue;
       try {
         const parsed = JSON.parse(String(row?.value || '{}'));
-        if (parsed && typeof parsed === 'object') {
+        if (parsed && typeof parsed === 'object' && (await this.isMine(parsed))) {
           const normalizedId = this.normalizeSessionId(parsed.id || key.slice(this.keyPrefix.length));
           if (!normalizedId) continue;
           output.push({
@@ -127,7 +154,7 @@ export class AssistantSessionStore {
 
   async remove(sessionId: string): Promise<void> {
     const normalized = this.normalizeSessionId(sessionId);
-    if (!normalized) return;
+    if (!(await this.load(normalized))) return;
     await this.db.delete(SystemConstants.TABLE.META, { key: this.sessionMetaKey(normalized) });
   }
 }

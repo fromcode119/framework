@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import { headers } from 'next/headers';
 import '@/app/admin.css';
 import '@/app/settings.css';
+import '@/app/chat.css';
 import '@/app/emails/emails.css';
 import '@/app/login/login.css';
 import '@fromcode119/react/account/account-shell.css';

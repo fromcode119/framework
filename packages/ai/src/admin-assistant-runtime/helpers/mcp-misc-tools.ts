@@ -1,9 +1,10 @@
 import { McpSchema } from '@fromcode119/mcp';
 import { IMcpToolDefinition } from '@fromcode119/mcp';
 import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/interfaces/admin-assistant-runtime-options.interface';
+import { PublicNetworkFetch } from '@fromcode119/core';
 import { SearchTextHelpers } from '@ai/admin-assistant-runtime/helpers/search-text-helpers';
 
-import { ActionSafetyHelpers } from '@ai/admin-assistant-runtime/helpers/action-safety-helpers';
+import { AssistantSettingKeys } from '@ai/admin-assistant-runtime/helpers/assistant-setting-keys';
 
 /** MCP tool definitions for settings, plugins, themes, web and system operations. */
 export class McpMiscTools {
@@ -13,10 +14,11 @@ export class McpMiscTools {
       {
         tool: 'settings.get', readOnly: true,
         title: 'Read a system setting',
-        description: 'Get value of a system meta setting key.',
-        permission: 'system:view',
+        description: 'Read one setting of the site, such as its name. To change it, call settings.set.',
+        // The settings page asks for the same.
+        permission: 'system:manage',
         inputSchema: McpSchema.object({
-          key: McpSchema.string({ description: 'The system meta key, e.g. "notification_email".' }),
+          key: McpSchema.string({ description: 'The system meta key, e.g. "site_name".' }),
         }, ['key']),
         handler: async (input) => {
           const key = String(input?.key || '').trim();
@@ -28,7 +30,7 @@ export class McpMiscTools {
       {
         tool: 'settings.set', readOnly: false,
         title: 'Write a system setting',
-        description: 'Update value of a system meta setting key.',
+        description: 'Change one setting of the site, such as its name.',
         permission: 'system:manage',
         inputSchema: McpSchema.object({
           key: McpSchema.string({ description: 'The system meta key to write.' }),
@@ -38,14 +40,14 @@ export class McpMiscTools {
           const key = String(input?.key || '').trim();
           const value = String(input?.value ?? '').trim();
           if (!key) throw new Error('Missing setting key');
+          const refusal = AssistantSettingKeys.whyNotWrite(key, value);
+          if (refusal) throw new Error(refusal);
           const existing = await options.getSetting(key);
-          const keyValidationError = ActionSafetyHelpers.validateWritableSettingKey(key, existing);
-          if (keyValidationError) throw new Error(keyValidationError);
-          const group = String(existing?.group || 'ai-assistant').trim() || 'ai-assistant';
           const effectiveDryRun = context?.dryRun === true || dryRun;
-          if (effectiveDryRun) return { dryRun: true, action: { type: 'update_setting', key, value } };
-          await options.upsertSetting(key, value, group);
-          return { dryRun: false, action: { type: 'update_setting', key, value } };
+          const changedFields = [{ field: key, before: existing?.value ?? null, after: value }].filter((entry) => String(entry.before ?? '') !== value);
+          if (effectiveDryRun) return { dryRun: true, skipped: changedFields.length === 0, action: { type: 'update_setting', key, value }, changedFields };
+          await options.upsertSetting(key, value);
+          return { dryRun: false, action: { type: 'update_setting', key, value }, changedFields };
         },
       },
       {
@@ -131,7 +133,7 @@ export class McpMiscTools {
           const timer = setTimeout(() => controller.abort(), timeoutMs);
           let response: Response;
           try {
-            response = await fetch(parsedUrl.toString(), { signal: controller.signal, headers: { Accept: 'text/html,application/json,text/plain;q=0.9,*/*;q=0.5' } });
+            response = await PublicNetworkFetch.fetch(parsedUrl.toString(), { signal: controller.signal, headers: { Accept: 'text/html,application/json,text/plain;q=0.9,*/*;q=0.5' } });
           } catch (error: any) {
             if (error?.name === 'AbortError') throw new Error(`web.fetch timed out after ${timeoutMs}ms`);
             throw new Error(`web.fetch failed: ${String(error?.message || 'Request error')}`);

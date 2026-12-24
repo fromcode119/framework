@@ -7,7 +7,7 @@ export class SearchTextHelpers {
   static normalizeSearchText(value: string): string {
     return String(value || '')
       .toLowerCase()
-      .replace(/[^a-z0-9\s]+/g, ' ')
+      .replace(/[^\p{L}\p{M}\p{N}\s]+/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }

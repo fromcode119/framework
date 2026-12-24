@@ -1,10 +1,13 @@
+import { AssistantSettingKeys } from '@ai/admin-assistant-runtime/helpers/assistant-setting-keys';
 import { Request } from 'express';
 import path from 'path';
 import { PluginManager, ThemeManager } from '@fromcode119/core';
+import { AuthManager } from '@fromcode119/auth';
 import { SystemConstants } from '@fromcode119/core/client';
 import { AssistantCopyUtils } from '@ai/assistant-copy';
 import { AdminAssistantRuntimeEngine } from '@ai/admin-assistant-runtime-engine';
 import { IDatabaseManager } from '@fromcode119/database';
+import { ISystemSettingsAccess } from '@ai/api/interfaces/system-settings-access.interface';
 import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
 import { AssistantCatalogService } from '@ai/api/forge/catalog-service';
 import { AssistantRuntimeContentResolver } from '@ai/api/forge/runtime-content-resolver';
@@ -22,6 +25,8 @@ export class AssistantRuntimeFactoryService {
     private catalog: AssistantCatalogService,
     private pluginAssistantDiscovery: PluginAssistantDiscoveryService,
     private promptKeys: { basic: string; advanced: string },
+    private auth: AuthManager,
+    private settings: ISystemSettingsAccess,
   ) {}
 
   createAssistantRuntime(req: Request, aiClient?: any) {
@@ -48,6 +53,7 @@ export class AssistantRuntimeFactoryService {
 
     const runtimeOptions = {
       aiClient: aiClient || null,
+      holdsPermission: (permission: string) => this.auth.holdsPermission(req, [permission]),
       getCollections: () => this.catalog.getCollectionsContext(),
       getPlugins: () => this.manager.getSortedPlugins(this.manager.getPlugins()).map((plugin: any) => ({
         slug: String(plugin?.manifest?.slug || '').trim(),
@@ -73,20 +79,15 @@ export class AssistantRuntimeFactoryService {
       getRecordVersion: async (collection, refId, version) => content.getVersion(collection, refId, version),
       restoreRecordVersion: async (collection, refId, version) => content.restoreVersion(collection, refId, version),
       getSetting: async (key: string) => {
-        const existing = await this.db.findOne(SystemConstants.TABLE.META, { key });
-        return {
-          found: !!existing,
-          value: existing?.value ?? null,
-          group: existing?.group || null,
-        };
+        const refusal = AssistantSettingKeys.whyNotRead(key);
+        if (refusal) throw new Error(refusal);
+        const settings = await this.settings.read(req);
+        return { found: key in settings, value: settings[key] ?? null };
       },
-      upsertSetting: async (key: string, value: string, group: string) => {
-        const existing = await this.db.findOne(SystemConstants.TABLE.META, { key });
-        if (existing) {
-          await this.db.update(SystemConstants.TABLE.META, { key }, { value, group: existing.group || group });
-          return;
-        }
-        await this.db.insert(SystemConstants.TABLE.META, { key, value, group });
+      upsertSetting: async (key: string, value: string) => {
+        const refusal = AssistantSettingKeys.whyNotWrite(key, value);
+        if (refusal) throw new Error(refusal);
+        await this.settings.write(req, { [key]: value });
       },
       resolveAdditionalTools: async ({ dryRun }) => {
         const frameworkTools = this.managementTools.buildTools();

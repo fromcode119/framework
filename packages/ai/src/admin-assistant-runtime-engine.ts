@@ -5,24 +5,19 @@ import { IAssistantExecuteInput } from '@ai/admin-assistant-runtime/interfaces/a
 import { IAssistantExecuteResult } from '@ai/admin-assistant-runtime/interfaces/assistant-execute-result.interface';
 import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
 import { IAssistantToolSummary } from '@ai/admin-assistant-runtime/interfaces/assistant-tool-summary.interface';
-import { OrchestratorRunner } from '@ai/admin-assistant-runtime/runtime/orchestrator';
-import { ResponseBuilder } from '@ai/admin-assistant-runtime/runtime/response';
-import { ProviderCapabilitiesUtils } from '@ai/gateways/integration-provider';
+import { AssistantAgent } from '@ai/admin-assistant-runtime/agent/assistant-agent';
 import { AdminAssistantRuntimeSkillService } from '@ai/admin-assistant-runtime-engine/admin-assistant-runtime-skill-service';
 import { AdminAssistantRuntimeBridgeService } from '@ai/admin-assistant-runtime-engine/admin-assistant-runtime-bridge-service';
-import { AdminAssistantRuntimeArtifactService } from '@ai/admin-assistant-runtime-engine/admin-assistant-runtime-artifact-service';
 import { AdminAssistantRuntimeActionExecutor } from '@ai/admin-assistant-runtime-engine/admin-assistant-runtime-action-executor';
 
 export class AdminAssistantRuntimeEngine {
   private readonly skillService: AdminAssistantRuntimeSkillService;
   private readonly bridgeService: AdminAssistantRuntimeBridgeService;
-  private readonly artifactService: AdminAssistantRuntimeArtifactService;
   private readonly actionExecutor: AdminAssistantRuntimeActionExecutor;
 
   constructor(private readonly options: IAdminAssistantRuntimeOptions) {
     this.skillService = new AdminAssistantRuntimeSkillService(options);
     this.bridgeService = new AdminAssistantRuntimeBridgeService(options);
-    this.artifactService = new AdminAssistantRuntimeArtifactService(options.now || (() => new Date().toISOString()));
     this.actionExecutor = new AdminAssistantRuntimeActionExecutor(options);
   }
 
@@ -45,27 +40,14 @@ export class AdminAssistantRuntimeEngine {
       throw new Error('message is required');
     }
 
-    const orchestrated = await OrchestratorRunner.runOrchestrator(input, {
-      options: this.options,
-      resolveSkills: () => this.listSkills(),
-      createBridge: (dryRun: boolean) => this.bridgeService.buildBridge(dryRun),
-      listTools: (dryRun: boolean) => this.bridgeService.listTools(dryRun),
-      sanitizeMessage: (value: string) => ResponseBuilder.stripBannedOpener(value),
-      toRunMode: (value: string) => this.skillService.toRunMode(value),
-      buildPlanArtifact: (value: any) => this.artifactService.buildPlanArtifact(value),
-      buildUiHints: (value: any) => this.artifactService.buildUiHints(value),
-      resolveAgentMode: (payload: IAssistantChatInput, selectedSkill?: IAssistantSkillDefinition) =>
-        this.skillService.resolveAgentMode(payload, selectedSkill),
-      resolveSkillForInput: (payload: IAssistantChatInput, skills: IAssistantSkillDefinition[]) =>
-        this.skillService.resolveSkillForInput(payload, skills),
-      resolveProviderCapabilities: (provider: string) => ProviderCapabilitiesUtils.resolveProviderCapabilities(provider),
-    });
-
-    if (orchestrated) {
-      return orchestrated;
-    }
-
-    throw new Error('Assistant runtime engine did not produce a response.');
+    const skills = await this.listSkills();
+    return new AssistantAgent(
+      this.options,
+      { chat: aiClient.chat },
+      await this.bridgeService.buildBridge(true),
+      await this.bridgeService.buildTools(true),
+      this.skillService.resolveSkillForInput(input, skills),
+    ).answer({ ...input, message });
   }
 
   async executeActions(input: IAssistantExecuteInput): Promise<IAssistantExecuteResult> {

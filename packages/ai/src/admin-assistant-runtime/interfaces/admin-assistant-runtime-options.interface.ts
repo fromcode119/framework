@@ -60,7 +60,7 @@ export interface IAdminAssistantRuntimeOptions {
     version: number
   ) => Promise<any>;
   getSetting: (key: string) => Promise<IAssistantSettingValue>;
-  upsertSetting: (key: string, value: string, group: string) => Promise<void>;
+  upsertSetting: (key: string, value: string) => Promise<void>;
   // `Partial` because this ultimately merges in plugin-hook-supplied tools (`assistant:tools:extend`),
   // which are not guaranteed to satisfy the contract — the bridge builders validate every entry
   // (`typeof tool.handler !== 'function'`) before trusting it as a real `IMcpToolDefinition`.
@@ -85,6 +85,8 @@ export interface IAdminAssistantRuntimeOptions {
     plugins: IAssistantPluginContext[];
     tools: IAssistantToolSummary[];
   }) => Promise<IAssistantPromptCopy> | IAssistantPromptCopy;
+  /** Whether the person driving the assistant holds a platform permission, by their roles on this site. */
+  holdsPermission: (permission: string) => Promise<boolean>;
   resolveSkills?: () => Promise<IAssistantSkillDefinition[]> | IAssistantSkillDefinition[];
   now?: () => string;
 }

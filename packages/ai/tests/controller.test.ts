@@ -49,7 +49,8 @@ function createControllerHarness() {
   };
 
   const restController: any = {};
-  const controller = new AssistantController(manager, themeManager, restController);
+  const auth: any = { holdsPermission: vi.fn().mockResolvedValue(true) };
+  const controller = new AssistantController(manager, themeManager, restController, auth, { read: vi.fn().mockResolvedValue({}), write: vi.fn() });
 
   return { controller, manager, db };
 }
@@ -463,62 +464,6 @@ describe('assistant-controller modernization', () => {
     expect(toolNames).toEqual(expect.arrayContaining(['web.search', 'web.fetch']));
   });
 
-  it('lists Anthropic models', async () => {
-    const { controller } = createControllerHarness();
-    const originalFetch = (global as any).fetch;
-    try {
-      (global as any).fetch = vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          data: [{ id: 'claude-3-5-sonnet-latest' }, { id: 'claude-3-7-sonnet-latest' }],
-        }),
-      });
-
-      const req: MockReq = { body: { provider: 'anthropic', config: { apiKey: 'test-key' } }, query: {}, headers: {}, cookies: {} };
-      const res = createResponseMock();
-      await controller.assistantModels(req as any, res as any);
-
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({
-          provider: 'anthropic',
-          models: expect.arrayContaining([
-            expect.objectContaining({ value: 'claude-3-5-sonnet-latest' }),
-          ]),
-        }),
-      );
-    } finally {
-      (global as any).fetch = originalFetch;
-    }
-  });
-
-  it('lists Gemini models', async () => {
-    const { controller } = createControllerHarness();
-    const originalFetch = (global as any).fetch;
-    try {
-      (global as any).fetch = vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          models: [{ name: 'models/gemini-1.5-pro' }, { name: 'models/gemini-1.5-flash' }],
-        }),
-      });
-
-      const req: MockReq = { body: { provider: 'gemini', config: { apiKey: 'test-key' } }, query: {}, headers: {}, cookies: {} };
-      const res = createResponseMock();
-      await controller.assistantModels(req as any, res as any);
-
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({
-          provider: 'gemini',
-          models: expect.arrayContaining([
-            expect.objectContaining({ value: 'gemini-1.5-pro' }),
-          ]),
-        }),
-      );
-    } finally {
-      (global as any).fetch = originalFetch;
-    }
-  });
-
   it('lists, fetches, forks, and deletes persisted assistant sessions', async () => {
     const { controller, db } = createControllerHarness();
     const stored = {
@@ -528,6 +473,7 @@ describe('assistant-controller modernization', () => {
       provider: 'ollama',
       model: 'llama3.1:8b',
       skillId: 'general',
+      ownerId: '7',
       history: [
         { role: 'user', content: 'replace text' },
         { role: 'assistant', content: 'Plan ready' },
@@ -542,13 +488,11 @@ describe('assistant-controller modernization', () => {
         value: JSON.stringify(stored),
       },
     ]);
-    db.findOne.mockResolvedValue({
-      key: 'assistant.session.session-alpha',
-      group: 'assistant-session',
-      value: JSON.stringify(stored),
-    });
+    db.findOne.mockImplementation(async (_table: string, where: any) => (where?.key === 'assistant.session.session-alpha'
+      ? { key: where.key, group: 'assistant-session', value: JSON.stringify(stored) }
+      : null));
 
-    const listReq: MockReq = { query: {}, body: {}, headers: {}, cookies: {} };
+    const listReq: MockReq = { query: {}, body: {}, headers: {}, cookies: {}, user: { id: 7 } };
     const listRes = createResponseMock();
     await controller.assistantSessions(listReq as any, listRes as any);
     expect(listRes.json).toHaveBeenCalledWith(
@@ -563,7 +507,7 @@ describe('assistant-controller modernization', () => {
       }),
     );
 
-    const detailReq: MockReq = { params: { id: 'session-alpha' }, body: {}, headers: {}, cookies: {} };
+    const detailReq: MockReq = { params: { id: 'session-alpha' }, body: {}, headers: {}, cookies: {}, user: { id: 7 } };
     const detailRes = createResponseMock();
     await controller.assistantSession(detailReq as any, detailRes as any);
     expect(detailRes.json).toHaveBeenCalledWith(
@@ -575,20 +519,20 @@ describe('assistant-controller modernization', () => {
       }),
     );
 
-    const forkReq: MockReq = { params: { id: 'session-alpha' }, body: { fromMessageIndex: 0 }, headers: {}, cookies: {} };
+    const forkReq: MockReq = { params: { id: 'session-alpha' }, body: { fromMessageIndex: 0 }, headers: {}, cookies: {}, user: { id: 7 } };
     const forkRes = createResponseMock();
     await controller.forkAssistantSession(forkReq as any, forkRes as any);
     expect(forkRes.status).toHaveBeenCalledWith(201);
     expect(forkRes.json).toHaveBeenCalledWith(
       expect.objectContaining({
         session: expect.objectContaining({
-          id: expect.stringMatching(/^session-/),
+          id: expect.stringMatching(/^[0-9a-f-]{36}$/),
         }),
       }),
     );
     expect(db.insert.mock.calls.length + db.update.mock.calls.length).toBeGreaterThan(0);
 
-    const deleteReq: MockReq = { params: { id: 'session-alpha' }, body: {}, headers: {}, cookies: {} };
+    const deleteReq: MockReq = { params: { id: 'session-alpha' }, body: {}, headers: {}, cookies: {}, user: { id: 7 } };
     const deleteRes = createResponseMock();
     await controller.deleteAssistantSession(deleteReq as any, deleteRes as any);
     expect(db.delete).toHaveBeenCalledWith(expect.anything(), { key: 'assistant.session.session-alpha' });

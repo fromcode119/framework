@@ -1,6 +1,6 @@
+import { randomUUID } from 'node:crypto';
 import { Request, Response } from 'express';
 import { TypeUtils } from '@fromcode119/core';
-import { SystemConstants } from '@fromcode119/core/client';
 import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.interface';
 
 /** Handles session CRUD and reasoning report endpoints. */
@@ -16,7 +16,8 @@ export class SessionManagementHandlers {
         if (includeMessages) return { ...summary, messages: deps.sessions.normalizeHistory(entry?.history) };
         return summary;
       }).filter(Boolean);
-      return res.json({ sessions: summaries });
+      const { client } = await deps.resolveAssistantClientFromRequest(req);
+      return res.json({ sessions: summaries, connected: !!client, canConnect: await deps.holdsPermission(req, 'system:manage') });
     } catch (e: any) {
       return res.status(500).json({ error: e?.message || 'Failed to load assistant sessions' });
     }
@@ -47,7 +48,8 @@ export class SessionManagementHandlers {
       const hasIndex = Number.isFinite(fromIndexRaw) && fromIndexRaw >= 0;
       const sourceSlice = hasIndex ? sourceHistory.slice(0, Math.floor(fromIndexRaw) + 1) : sourceHistory;
       const history = sourceSlice.length ? sourceSlice : sourceHistory;
-      const nextSessionId = deps.sessions.normalizeSessionId(req.body?.sessionId) || `session-${Date.now()}`;
+      const nextSessionId = deps.sessions.normalizeSessionId(req.body?.sessionId) || randomUUID();
+      if (await deps.sessions.load(nextSessionId)) return res.status(409).json({ error: 'A conversation with this id already exists' });
       const titleBase = String(session?.title || '').trim() || deps.sessions.summarizeTitle(history);
       const payload = { ...session, id: nextSessionId, title: `${titleBase} (fork)`, updatedAt: Date.now(), history };
       await deps.sessions.save(nextSessionId, payload);
@@ -62,8 +64,7 @@ export class SessionManagementHandlers {
     try {
       const sessionId = deps.sessions.normalizeSessionId(req.params?.id);
       if (!sessionId) return res.status(400).json({ error: 'session id is required' });
-      const key = deps.sessions.sessionMetaKey(sessionId);
-      await deps.db.delete(SystemConstants.TABLE.META, { key });
+      await deps.sessions.remove(sessionId);
       return res.json({ success: true });
     } catch (e: any) {
       return res.status(500).json({ error: e?.message || 'Failed to delete assistant session' });
