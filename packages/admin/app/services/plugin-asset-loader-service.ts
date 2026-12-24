@@ -1,6 +1,7 @@
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { RuntimeImportMapReadiness } from '@fromcode119/core/client';
 import { IAdminPluginMetadata } from '@/app/interfaces/admin-plugin-metadata.interface';
+import { PluginEntryImporter } from '@/app/services/plugin-entry-importer';
 import { PluginEntrySettlement } from '@/app/services/plugin-entry-settlement';
 import { IPluginAssetLoaderCallbacks } from '@/app/services/interfaces/plugin-asset-loader-callbacks.interface';
 import { IPluginAssetLoaderContext } from '@/app/services/interfaces/plugin-asset-loader-context.interface';
@@ -13,8 +14,15 @@ import { IPluginAssetLoaderContext } from '@/app/services/interfaces/plugin-asse
  */
 export class PluginAssetLoaderService {
   private static loadedPluginEntryUrls = new Set<string>();
+  /** Entry address of each extension the last metadata named, and how often one that had left came back. */
+  private static namedEntries = new Map<string, string>();
+  private static returns = new Map<string, number>();
   private static loadedPluginCssUrls = new Set<string>();
   private static entrySettlements = new Map<string, PluginEntrySettlement>();
+  private static readonly importer = new PluginEntryImporter(
+    (url) => import(/* webpackIgnore: true */ url),
+    (url) => fetch(url, { cache: 'no-store', credentials: 'include' }).then((answer) => answer.ok || answer.status === 404, () => false),
+  );
 
   /**
    * Whether a plugin's admin UI has run and named every screen it brings (or failed to). Until then a
@@ -52,9 +60,30 @@ export class PluginAssetLoaderService {
     if (!Array.isArray(plugins)) return;
 
     void refreshVersion;
+    PluginAssetLoaderService.forgetEntriesOfGonePlugins(plugins);
     PluginAssetLoaderService.applyCollections(plugins, callbacks);
     PluginAssetLoaderService.injectAssetLinks(plugins);
     PluginAssetLoaderService.loadEntriesOnceMapped(plugins, callbacks);
+  }
+
+  /**
+   * An extension switched off loses what its bundle registered. A bundle registers when it is evaluated
+   * and a browser evaluates an address once, so one switched on again is imported under a new address.
+   */
+  private static forgetEntriesOfGonePlugins(plugins: IAdminPluginMetadata[]): void {
+    const named = new Map(plugins.flatMap((plugin): Array<[string, string]> =>
+      plugin?.ui?.entryUrl ? [[plugin.slug, `${AdminConstants.API_BASE_URL}${plugin.ui.entryUrl}`]] : []));
+    for (const [slug, src] of PluginAssetLoaderService.namedEntries) {
+      if (named.has(slug)) continue;
+      PluginAssetLoaderService.loadedPluginEntryUrls.delete(src);
+      PluginAssetLoaderService.returns.set(src, (PluginAssetLoaderService.returns.get(src) ?? 0) + 1);
+    }
+    PluginAssetLoaderService.namedEntries = named;
+  }
+
+  private static addressOf(src: string): string {
+    const returned = PluginAssetLoaderService.returns.get(src);
+    return returned ? `${src}${src.includes('?') ? '&' : '?'}back=${returned}` : src;
   }
 
   /**
@@ -104,7 +133,7 @@ export class PluginAssetLoaderService {
       document.querySelectorAll(`link[rel="modulepreload"][data-plugin="${plugin.slug}"]`).forEach(el => el.remove());
       const link = document.createElement('link');
       link.rel = 'modulepreload';
-      link.href = src;
+      link.href = PluginAssetLoaderService.addressOf(src);
       link.setAttribute('data-plugin', plugin.slug);
       document.head.appendChild(link);
     }
@@ -196,7 +225,7 @@ export class PluginAssetLoaderService {
       if (PluginAssetLoaderService.loadedPluginEntryUrls.has(src)) continue;
       PluginAssetLoaderService.loadedPluginEntryUrls.add(src);
 
-      import(/* webpackIgnore: true */ src).then(module => {
+      PluginAssetLoaderService.importer.import(PluginAssetLoaderService.addressOf(src)).then(module => {
         if (module.init) module.init();
         if (module.slots) {
           Object.entries(module.slots).forEach(([slotName, config]: [string, any]) => {
@@ -209,16 +238,6 @@ export class PluginAssetLoaderService {
       }).catch(err => {
         console.warn(`[Admin] Failed to dynamic import plugin ${plugin.slug}:`, err);
         PluginAssetLoaderService.settlementOf(entryUrl).settle();
-        if (!document.querySelector(`script[src="${src}"]`)) {
-          document.querySelectorAll(`script[data-plugin="${plugin.slug}"][data-type="ui-entry"]`).forEach(el => el.remove());
-          const script = document.createElement('script');
-          script.type = 'module';
-          script.src = src;
-          script.async = true;
-          script.setAttribute('data-plugin', plugin.slug);
-          script.setAttribute('data-type', 'ui-entry');
-          document.body.appendChild(script);
-        }
       });
     }
   }

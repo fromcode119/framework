@@ -731,6 +731,7 @@
       "search": "Ieškoti",
       "searchShortcut": "⌘K",
       "noMatches": "Meniu nėra nieko, kas atitiktų „{{query}}“",
+      "searchEverywhere": "Ieškoti „{{query}}“ visur",
       "updateWaits": "Laukia naujinimas"
     },
     "workspace": {

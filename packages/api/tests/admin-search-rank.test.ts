@@ -1,0 +1,33 @@
+import { AdminSearchRank } from '@api/services/admin-search-rank';
+import { AdminSearchService } from '@api/services/admin-search-service';
+
+describe('AdminSearchRank', () => {
+  it('puts the record whose number was typed before those that merely hold the digits', () => {
+    const names = ['VP-581825', 'raffle:9', 'ORD-000818', '818', '8180'];
+    const sorted = [...names].sort((a, b) => AdminSearchRank.of('818', a) - AdminSearchRank.of('818', b));
+    expect(sorted.slice(0, 3)).toEqual(['818', 'ORD-000818', '8180']);
+  });
+
+  it('prefers a word that starts with the words over one that only contains them', () => {
+    expect(AdminSearchRank.of('табло', 'Табло на мечтите')).toBeLessThan(AdminSearchRank.of('табло', 'Моето табло'));
+    expect(AdminSearchRank.of('табло', 'Моето табло')).toBeLessThan(AdminSearchRank.of('табло', 'подтабло'));
+  });
+});
+
+describe('AdminSearchService', () => {
+  it('asks every collection before cutting the list, best answer first', async () => {
+    const field = { name: 'number', type: 'text' };
+    const collections = new Map<string, any>();
+    for (let at = 0; at < 12; at += 1) collections.set(`noise${at}`, { pluginSlug: 'noise', collection: { slug: `noise${at}`, fields: [field] } });
+    collections.set('orders', { pluginSlug: 'shop', collection: { slug: 'orders', admin: { useAsTitle: 'number' }, fields: [field] } });
+    const db = {
+      find: async (table: string) => {
+        if (table === 'orders') return [{ id: 9, number: 'X-28181' }, { id: 7, number: 'ORD-000818' }];
+        return table.startsWith('noise') ? [1, 2, 3, 4, 5].map((id) => ({ id, number: `raffle ${id}818${id}` })) : [];
+      },
+    };
+    const found = await new AdminSearchService({ registeredCollections: collections } as any, db as any).search('818');
+    expect(found.results[0]).toMatchObject({ source: 'orders', id: 7 });
+    expect(found.results).toHaveLength(30);
+  });
+});

@@ -44,6 +44,8 @@ export class Sidebar extends AdminComponent {
   @state private updateWaits = false;
 
   @bound private openPalette(): void { this.setPaletteQuery(''); this.paletteOpen = true; }
+  /** What was typed in the menu's search, carried into the big one, which finds records too. */
+  @bound private searchEverywhere(): void { this.setPaletteQuery(this.query.trim()); this.paletteOpen = true; }
   @bound private closePalette(): void { this.paletteOpen = false; }
   @bound private setPaletteQuery(query: string): void {
     this.paletteQuery = query;
@@ -232,7 +234,7 @@ export class Sidebar extends AdminComponent {
         <SidebarSiteHeader isMini={isMini} onClose={this.onClose} onCollapse={this.onMiniToggle} notifications={<SidebarNotifications isMini compact />}>
           <SiteSwitcher site={this.site} isMini={isMini} />
         </SidebarSiteHeader>
-        {!isMini && <SidebarSearch query={this.query} onQuery={this.setQuery} onPalette={this.openPalette} />}
+        {!isMini && <SidebarSearch query={this.query} onQuery={this.setQuery} onPalette={this.openPalette} onSubmit={this.searchEverywhere} />}
         <CommandPalette open={this.paletteOpen} onClose={this.closePalette} query={this.paletteQuery} onQuery={this.setPaletteQuery} items={this.paletteRows}
           placeholder={AdminI18n.t('shell.nav.search')} empty={AdminI18n.t('shell.nav.noMatches', { query: this.paletteQuery })} />
 
@@ -251,6 +253,7 @@ export class Sidebar extends AdminComponent {
             normalizedActiveChildPathOverride={this.normalizedActiveChildPathOverride}
             onClose={this.onClose}
             query={isMini ? '' : this.query}
+            onSearchEverywhere={this.searchEverywhere}
             shortcuts={this.shortcuts}
             beforeSettings={!isMini ? <Slot name="admin.layout.sidebar.bottom" /> : null}
           />

@@ -1,6 +1,7 @@
 import { ICollectionRecordStep, ICollectionRecordStepCondition } from '@fromcode119/core/client';
 import { IRecordsHubItem } from '@fromcode119/react';
 import { ReadOnlyFieldValue } from '@/components/collection/view/read-only-field-value.client';
+import { TimezoneUtils } from '@/lib/timezone';
 import { RecordValue } from '@/components/collection/edit/record-value';
 import { IRecordStepView } from '@/components/collection/edit/interfaces/record-step-view.interface';
 
@@ -31,10 +32,26 @@ export class RecordSteps {
         const done = step.when ? RecordValue.holds(step.when, record) : Boolean(date) || byRecord;
         return { name: step.name, label: step.label, done, stopped: false, date: done ? String(date || (byRecord ? linked?.date : '') || '') : '', href: linked?.href || '' };
       });
-    if (!stopped || !stoppedBy) return steps;
+    const ordered = RecordSteps.byDay(steps);
+    if (!stopped || !stoppedBy) return ordered;
     const field = (collection?.fields || []).find((candidate: any) => candidate?.name === stoppedBy.field);
     const label = ReadOnlyFieldValue.describe(field, record?.[stoppedBy.field]).trim();
-    return [...steps.filter((step) => step.done), { name: RecordSteps.STOPPED, label, done: false, stopped: true, date: String(record?.[String(collection.admin.record.stoppedAt || '')] || ''), href: '' }];
+    return [...ordered.filter((step) => step.done), { name: RecordSteps.STOPPED, label, done: false, stopped: true, date: String(record?.[String(collection.admin.record.stoppedAt || '')] || ''), href: '' }];
+  }
+
+  /**
+   * The reached stages whose day is known stand in the order of those days: a parcel sent before its
+   * invoice was issued is not drawn after it. On one day, and for a stage with no day, the declared
+   * order stays.
+   */
+  private static byDay(steps: IRecordStepView[]): IRecordStepView[] {
+    const day = (step: IRecordStepView): string => {
+      const parts = step.date ? TimezoneUtils.getZonedDateParts(step.date) : null;
+      return parts ? [parts.year, parts.month, parts.day].map((part) => String(part).padStart(4, '0')).join('-') : '';
+    };
+    const dated = steps.filter((step) => day(step));
+    const sorted = [...dated].sort((a, b) => day(a).localeCompare(day(b)));
+    return steps.map((step) => (day(step) ? sorted[dated.indexOf(step)] : step));
   }
 
   private static isProvided(part: string | undefined, provided: string[]): boolean {

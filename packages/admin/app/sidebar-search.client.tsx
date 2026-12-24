@@ -16,6 +16,8 @@ export class SidebarSearch extends Reactor {
   @prop declare onQuery: (query: string) => void;
   /** Opens the big search, as ⌘K (Ctrl+K) does from anywhere in the console: the menu itself listens for that. */
   @prop declare onPalette: () => void;
+  /** Enter: the same words, looked for in the big search. */
+  @prop declare onSubmit: () => void;
   @ref declare private input: Ref<Input>;
 
   @bound private change(event: ChangeEvent<HTMLInputElement>): void {
@@ -24,6 +26,7 @@ export class SidebarSearch extends Reactor {
 
   @bound private key(event: KeyboardEvent<HTMLInputElement>): void {
     if (event.key === 'Escape') this.onQuery('');
+    if (event.key === 'Enter' && this.query.trim()) this.onSubmit();
   }
 
   render(): ReactNode {

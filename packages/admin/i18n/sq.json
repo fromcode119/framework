@@ -731,6 +731,7 @@
       "search": "Kërko",
       "searchShortcut": "⌘K",
       "noMatches": "Asgjë në menu nuk përputhet me “{{query}}”",
+      "searchEverywhere": "Kërko “{{query}}” kudo",
       "updateWaits": "Një përditësim është në pritje"
     },
     "workspace": {

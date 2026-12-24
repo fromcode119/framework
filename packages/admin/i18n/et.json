@@ -731,6 +731,7 @@
       "search": "Otsi",
       "searchShortcut": "⌘K",
       "noMatches": "Menüüs ei vasta miski päringule „{{query}}“",
+      "searchEverywhere": "Otsi „{{query}}“ kõikjalt",
       "updateWaits": "Uuendus on ootel"
     },
     "workspace": {

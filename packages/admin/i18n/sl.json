@@ -731,6 +731,7 @@
       "search": "Iskanje",
       "searchShortcut": "⌘K",
       "noMatches": "V meniju se nič ne ujema z »{{query}}«",
+      "searchEverywhere": "Išči »{{query}}« povsod",
       "updateWaits": "Čaka posodobitev"
     },
     "workspace": {

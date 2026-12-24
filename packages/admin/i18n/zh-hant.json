@@ -731,6 +731,7 @@
       "search": "搜尋",
       "searchShortcut": "⌘K",
       "noMatches": "選單中沒有符合「{{query}}」的項目",
+      "searchEverywhere": "在所有位置搜尋「{{query}}」",
       "updateWaits": "有待安裝的更新"
     },
     "workspace": {

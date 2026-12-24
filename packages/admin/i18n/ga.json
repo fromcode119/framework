@@ -731,6 +731,7 @@
       "search": "Cuardaigh",
       "searchShortcut": "⌘K",
       "noMatches": "Níl aon rud sa roghchlár ag teacht le “{{query}}”",
+      "searchEverywhere": "Cuardaigh “{{query}}” i ngach áit",
       "updateWaits": "Tá nuashonrú ag fanacht"
     },
     "workspace": {

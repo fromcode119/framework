@@ -17,8 +17,6 @@ describe('ContextProviderI18nHooks — texts that failed to load', () => {
     loadedConfigPathsRef: { current: new Set<string>() },
     setTranslations,
     setRefreshVersion: vi.fn(),
-    setSlots: vi.fn(),
-    setOverrides: vi.fn(),
     setMenuItems: vi.fn(),
     setSecondaryPanel: vi.fn(),
     setCounterpart: vi.fn(),

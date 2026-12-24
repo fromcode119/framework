@@ -731,6 +731,7 @@
       "search": "Szukaj",
       "searchShortcut": "⌘K",
       "noMatches": "Nic w menu nie pasuje do „{{query}}”",
+      "searchEverywhere": "Szukaj „{{query}}” wszędzie",
       "updateWaits": "Czeka aktualizacja"
     },
     "workspace": {

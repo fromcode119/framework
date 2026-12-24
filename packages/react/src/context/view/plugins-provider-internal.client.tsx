@@ -154,7 +154,7 @@ export class PluginsProviderInternal extends Bridge<IPluginsProviderRuntimeValue
 
     const { triggerRefresh, effectiveTranslations, t } = ContextProviderI18nHooks.useI18nRuntime({
       api, locale, translations, registeredTranslations, themeTranslations, loadedConfigPathsRef, setTranslations,
-      setRefreshVersion, setSlots, setOverrides, setMenuItems, setSecondaryPanel, setCollections,
+      setRefreshVersion, setMenuItems, setSecondaryPanel, setCollections,
       seededTranslationsLocale: seed.seededTranslationsLocale,
     });
 

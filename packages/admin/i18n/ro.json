@@ -731,6 +731,7 @@
       "search": "Caută",
       "searchShortcut": "⌘K",
       "noMatches": "Nimic din meniu nu corespunde cu „{{query}}”",
+      "searchEverywhere": "Caută „{{query}}” peste tot",
       "updateWaits": "O actualizare așteaptă"
     },
     "workspace": {
