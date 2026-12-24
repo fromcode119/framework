@@ -12,8 +12,10 @@ import { AdminNavText } from '@/lib/i18n/admin-nav-text';
 /**
  * One section of the console's menu, and — only while you are inside it — the pages under it.
  *
- * Nothing opens or closes by hand and nothing is remembered: a section's pages show, indented under
- * it, exactly while the current page is one of them, and are gone the moment you go elsewhere. The
+ * The menu follows the page: a section's pages show, indented under it, while the current page is one of
+ * them. A row with an arrow is also opened and shut by hand, without leaving the page — Settings and
+ * Platform live in separate documents, so a click meant to look inside the list used to load the whole
+ * console again, and an open list could not be shut. A choice by hand lasts until the page changes. The
  * look is `admin.css` (`fc-nav-*`), never spelled out here.
  */
 export class NavItemView extends PureReactor {
@@ -44,6 +46,9 @@ export class NavItemView extends PureReactor {
   @prop declare activePathOverride?: string;
   /** Raw pathname from `usePathname()`, supplied by the thin functional shim. */
   @prop declare rawPathname: string | null;
+
+  /** What was opened or shut by hand, by row ('' is this row, else a sub-menu's name), and on which page. */
+  @state private byHand: { page: string; open: Record<string, boolean> } = { page: '', open: {} };
 
   @ref declare private sectionRef: RefObject<HTMLDivElement | null>;
 
@@ -96,12 +101,22 @@ export class NavItemView extends PureReactor {
   /** The page the section was last revealed for, so a re-render never drags back a menu scrolled by hand. */
   private revealedFor = '';
 
+  private isOpen(row: string, byPage: boolean): boolean {
+    return this.byHand.page === (this.rawPathname || '') ? this.byHand.open[row] ?? byPage : byPage;
+  }
+
+  private toggle(row: string, open: boolean): void {
+    const page = this.rawPathname || '';
+    this.byHand = { page, open: { ...(this.byHand.page === page ? this.byHand.open : {}), [row]: open } };
+  }
+
   private revealWhenOpen(): void {
     const section = this.sectionRef.current;
-    const page = this.openPath;
+    // A list opened by hand holds no open page; it is revealed for itself.
+    const page = this.openPath || 'by-hand';
     // A long list brings only the open page's own row into view: the whole of it would push the
     // sections above it out of the menu.
-    const node = this.expands ? section?.querySelector('.fc-nav-sub__item--active') : section;
+    const node = this.expands ? section?.querySelector('.fc-nav-sub__item--active') ?? section : section;
     if (!Platform.isBrowser || !node || this.isMini || !section?.querySelector('.fc-nav-sub')) {
       this.revealedFor = '';
       return;
@@ -117,13 +132,7 @@ export class NavItemView extends PureReactor {
   }
 
   private get pages(): any[] {
-    const seen = new Set<string>();
-    return [...(this.children || []), ...(this.subItems || [])].filter((page) => {
-      const path = NavUtils.normalizePath(page?.path);
-      if (!path || seen.has(path)) return false;
-      seen.add(path);
-      return true;
-    });
+    return NavSectionPages.unique([...(this.children || []), ...(this.subItems || [])]);
   }
 
   /**
@@ -133,19 +142,6 @@ export class NavItemView extends PureReactor {
    * its pages, the override `/finance` matched first: standing on /finance/currencies the menu marked
    * "Overview" and left the sub-menu holding Currencies shut, so that sub-menu looked like it did nothing.
    */
-  /**
-   * Where the section's own row goes: its declared page, or its first one when that page is not among
-   * the pages it has. A section whose landing page is withheld in this scope — the accounts list,
-   * which belongs to the platform and is dropped inside a site — would otherwise open the one screen
-   * the menu just decided not to offer.
-   */
-  private openingHref(pages: any[]): string {
-    const declared = NavUtils.normalizePath(this.href);
-    if (!pages.length || !declared) return this.href;
-    const has = pages.some((page) => NavUtils.normalizePath(page?.path) === declared);
-    return has ? this.href : (String(pages[0]?.path || '') || this.href);
-  }
-
   private activePagePath(pages: any[]): string {
     const paths = pages.map((page) => NavUtils.normalizePath(page.path)).filter(Boolean) as string[];
     const matched = NavUtils.resolveBestMatchPath(this.openPath, paths) || '';
@@ -158,33 +154,43 @@ export class NavItemView extends PureReactor {
   render(): ReactElement {
     const { icon, label, onClick, isMini } = this;
     const pages = this.pages;
-    const href = this.openingHref(pages);
+    const href = NavSectionPages.openingHref(this.href, pages);
     const activePage = this.activePagePath(pages);
-    const open = Boolean(this.active || activePage);
+    const current = Boolean(this.active || activePage);
+    const toggles = Boolean(this.expands && !isMini);
+    const open = toggles ? this.isOpen('', current) : current;
     const nav = 'fc-nav-item';
     // Of a plain list the open page is the marked row; the row above it only says the list is open.
-    const state = open && !(this.expands && activePage && !isMini) ? ` ${nav}--active` : '';
+    const state = current && !(toggles && open && activePage) ? ` ${nav}--active` : '';
+    const row = (
+      <>
+        <span className={`${nav}__icon`}>{icon}</span>
+        {!isMini ? <span className={`${nav}__label`}>{label}</span> : null}
+        {!isMini && this.shortcut ? <Kbd className={`${nav}__kbd`}>G {this.shortcut.toUpperCase()}</Kbd> : null}
+        {this.renderTrailing(href, current, !!isMini)}
+        {this.renderEnd(open, !!isMini)}
+      </>
+    );
 
     return (
       <div className="fc-nav-section" ref={this.sectionRef}>
-        <AdminLink
-          href={href}
-          mount={this.mount}
-          onClick={onClick}
-          // Collapsed, the icon is the ONLY thing on screen, so the name lives in the tooltip and in the
-          // accessible name instead.
-          title={isMini ? label : undefined}
-          aria-label={isMini ? label : undefined}
-          aria-current={open && !activePage ? 'page' : undefined}
-          aria-expanded={this.expands && !isMini ? open : undefined}
-          className={`${nav}${isMini ? ` ${nav}--mini` : ''}${state}`}
-        >
-          <span className={`${nav}__icon`}>{icon}</span>
-          {!isMini ? <span className={`${nav}__label`}>{label}</span> : null}
-          {!isMini && this.shortcut ? <Kbd className={`${nav}__kbd`}>G {this.shortcut.toUpperCase()}</Kbd> : null}
-          {this.renderTrailing(href, open, !!isMini)}
-          {this.renderEnd(open, !!isMini)}
-        </AdminLink>
+        {toggles ? (
+          <button type="button" className={`${nav}${state}`} aria-expanded={open} onClick={() => this.toggle('', !open)}>{row}</button>
+        ) : (
+          <AdminLink
+            href={href}
+            mount={this.mount}
+            onClick={onClick}
+            // Collapsed, the icon is the ONLY thing on screen, so the name lives in the tooltip and in the
+            // accessible name instead.
+            title={isMini ? label : undefined}
+            aria-label={isMini ? label : undefined}
+            aria-current={current && !activePage ? 'page' : undefined}
+            className={`${nav}${isMini ? ` ${nav}--mini` : ''}${state}`}
+          >
+            {row}
+          </AdminLink>
+        )}
 
         {open && !isMini && pages.length > 0 ? (
           <div className="fc-nav-sub">
@@ -228,28 +234,32 @@ export class NavItemView extends PureReactor {
   }
 
   /**
-   * A sub-menu: one line whose name leads to its first page. On a desktop its pages stand in a second
-   * column beside the menu — kept while one of them is open, shown over the content while the pointer is
+   * A sub-menu: one line whose name leads to its first page and whose arrow opens and shuts it. On a
+   * desktop its pages stand in a second column beside the menu — kept while one of them is open, shown over the content while the pointer is
    * on the line. In the phone's menu the same pages sit under the line while one of them is open.
    */
   private renderGroup(entry: { name: string; pages: any[]; href?: string }, activePage: string): ReactNode {
-    const open = NavSectionPages.holds(entry, activePage);
+    const holds = NavSectionPages.holds(entry, activePage);
+    const open = this.isOpen(entry.name, holds);
     const previewing = !open && this.previewGroup === entry.name;
     const pages = (nested: boolean) => entry.pages.map((page) => this.renderPage(page, activePage, nested));
     return (
       <div key={`group:${entry.name}`} className={`fc-nav-sub__group${open ? ' fc-nav-sub__group--open' : ''}${previewing ? ' fc-nav-sub__group--preview' : ''}`}>
-        <AdminLink
-          href={entry.href || entry.pages[0].path}
-          mount={this.mount}
-          onClick={() => { this.closePreviewNow(); this.onClick?.(); }}
-          onMouseEnter={() => this.openPreview(entry.name)}
-          onMouseLeave={this.closePreview}
-          aria-expanded={open || previewing}
-          className={`fc-nav-sub__item fc-nav-sub__item--group${open ? ' fc-nav-sub__item--current' : ''}`}
-        >
-          <span className="fc-nav-sub__label">{entry.name}</span>
-          <span className="fc-nav-sub__chevron" aria-hidden="true"><FrameworkIcons.ChevronRight size={14} /></span>
-        </AdminLink>
+        <div className="fc-nav-sub__line">
+          <AdminLink
+            href={entry.href || entry.pages[0].path}
+            mount={this.mount}
+            onClick={() => { this.closePreviewNow(); this.onClick?.(); }}
+            onMouseEnter={() => this.openPreview(entry.name)}
+            onMouseLeave={this.closePreview}
+            className={`fc-nav-sub__item fc-nav-sub__item--group${holds ? ' fc-nav-sub__item--current' : ''}`}
+          >
+            <span className="fc-nav-sub__label">{entry.name}</span>
+          </AdminLink>
+          <button type="button" className="fc-nav-sub__chevron" aria-expanded={open || previewing} aria-label={entry.name} onClick={() => this.toggle(entry.name, !open)}>
+            <FrameworkIcons.ChevronRight size={14} />
+          </button>
+        </div>
         {open ? <div className="fc-nav-sub__group-pages">{pages(true)}</div> : null}
         {open || previewing ? (
           <NavGroupPanel title={entry.name} preview={previewing} onPointerEnter={this.keepPreview} onPointerLeave={this.closePreview}>

@@ -137,6 +137,15 @@ export class InstalledPluginsPageController {
     );
   }
 
+  /** The version each plugin with an available update goes to, by slug. */
+  static updateTargets(plugins: ILoadedPlugin[], marketplaceData: IInstalledPluginMarketplaceItem[]): Record<string, string> {
+    const targets: Record<string, string> = {};
+    plugins.forEach(({ manifest }) => marketplaceData.forEach((entry) => {
+      if (entry.slug === manifest.slug && VersionComparisonService.isGreater(entry.version, targets[entry.slug] || manifest.version)) targets[entry.slug] = String(entry.version);
+    }));
+    return targets;
+  }
+
   static deleteConfirmDescription(pluginToDelete: string | null, plugins: ILoadedPlugin[]): string {
     const isActive = plugins.find((plugin) => plugin.manifest.slug === pluginToDelete)?.state === PluginState.ACTIVE;
     return AdminI18n.t(isActive ? 'plugins.list.removeActive' : 'plugins.list.thisWillPermanentlyRemoveAnd', { pluginToDelete });

@@ -4,9 +4,9 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { IPluginEntry, VersionComparisonService } from '@fromcode119/core/client';
 import { PluginInstallOperationService } from '@/lib/plugin-install-operation-service';
-import { PluginBatchUpdateReport } from '@/lib/plugin-batch-update-report';
-import { PluginBatchUpdateWaitService } from '@/lib/plugin-batch-update-wait-service';
-import { IPluginBatchSettleHost } from '@/lib/interfaces/plugin-batch-settle-host.interface';
+import { PluginUpdateAll } from '@/lib/platform-work/plugin-update-all';
+import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
+import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
 import { PluginVersionWaitService } from '@/lib/plugin-version-wait-service';
 import { PlatformOnlyPanel } from '@/components/view/platform-only-panel.client';
 import { PlatformAccess } from '@/lib/tenants/platform-access';
@@ -15,7 +15,6 @@ import { PageBar } from '@/components/ui/view/page-bar.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { SearchField } from '@/components/ui/view/search-field.client';
 import { ListCard } from '@/components/ui/view/list-card.client';
-import { ProgressBar } from '@/components/ui/view/progress-bar.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { MarketplacePluginCard } from '@/app/plugins/marketplace/components/view/marketplace-plugin-card.client';
@@ -28,7 +27,7 @@ import { PluginConsentRequest } from '@/components/plugins/plugin-consent-reques
 import { PluginConsentHost } from '@/components/plugins/view/plugin-consent-host.client';
 import { MarketplacePluginCopy } from '@/app/plugins/marketplace/marketplace-plugin-copy';
 
-export class MarketplacePage extends AdminComponent implements IPluginBatchSettleHost {
+export class MarketplacePage extends AdminComponent {
   private mounted = false;
   private prevRefreshVersion: any = undefined;
 
@@ -39,14 +38,12 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
   @state catalogSource: string | null = null;
   @state installing: string | null = null;
   @state updatingAll = false;
-  @state updateAllProgress = '';
   @state searchQuery = '';
   /** Which part of the catalogue is listed: all of it, what is installed, or what has an update. */
   @state part = 'all';
   @state imageErrors: Record<string, boolean> = {};
   @state consentSlugs: string[] = [];
-  /** Updates the last batch held back for the core; they stay listed as updates until the core is newer. */
-  private heldForCoreSlugs: string[] = [];
+  private unsubscribe: (() => void) | null = null;
 
   /** Installing code onto the shared container is the platform's act, never a site's. */
   private get canManagePlatform(): boolean {
@@ -59,26 +56,28 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
       this.loading = false;
       return;
     }
+    this.updatingAll = PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL);
+    this.unsubscribe = PlatformWorkTracker.subscribe(() => { this.updatingAll = PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL); });
     void this.fetchData();
   }
 
   componentDidUpdate(): void {
     if (!this.canManagePlatform) return;
-    // During a batch update the settle loop owns all fetching — reacting to the refreshVersion bump
-    // here would flip the grid into loading skeletons (and hit a restarting api) mid-batch.
+    // Mid-batch the api may be restarting: the list is read again when the batch ends.
     if (this.updatingAll) return;
     if (this.runtime.plugins?.refreshVersion !== this.prevRefreshVersion) {
-      void this.fetchData();
+      void this.fetchData(true);
     }
   }
 
   componentWillUnmount(): void {
     this.mounted = false;
+    this.unsubscribe?.();
   }
 
-  private async fetchData(refresh = false, background = false): Promise<void> {
+  private async fetchData(refresh = false): Promise<void> {
     this.prevRefreshVersion = this.runtime.plugins?.refreshVersion;
-    if (!background) this.loading = true;
+    this.loading = true;
     try {
       // A refresh must SEE the post-update state — the short-lived GET response cache would happily
       // repaint the pre-update versions and make a finished update look like it did nothing.
@@ -101,12 +100,9 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
       this.catalogSource = marketData.source ?? null;
       this.installedPlugins = Array.isArray(instData) ? instData : [];
     } catch (err) {
-      // A background refetch runs while the api may be mid-restart — the settle loop needs to SEE
-      // the failure (it is progress, not an error), so rethrow instead of spamming the console.
-      if (background) throw err;
       console.error("Failed to fetch marketplace data", err);
     } finally {
-      if (!background && this.mounted) this.loading = false;
+      if (this.mounted) this.loading = false;
     }
   }
 
@@ -142,73 +138,17 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
     }
   }
 
-  /**
-   * Every plugin with an available update, in ONE server-side batch — the API replaces them all and
-   * restarts ONCE at the end, instead of the restart-per-plugin cost of clicking each card.
-   *
-   * The operation reports 'completed' BEFORE the scheduled restart actually fires, so "completed"
-   * here means "the batch landed on disk", NOT "the api survived the restart" — the settle wait
-   * below rides through the downtime and is the only thing allowed to declare success.
-   */
-  private async handleUpdateAll(updateCount: number): Promise<void> {
+  /** Started here, followed by the console (`PluginUpdateAll`): its progress and its ending show on every page. */
+  private async handleUpdateAll(pending: IPluginEntry[]): Promise<void> {
     if (this.updatingAll || this.installing) return;
-    const notify = this.runtime.notify.notify;
-    const triggerRefresh = this.runtime.plugins?.triggerRefresh;
+    this.updatingAll = true;
     try {
-      this.updatingAll = true;
-      this.heldForCoreSlugs = [];
-      this.updateAllProgress = AdminI18n.t('plugins.list.startingUpdates', { count: updateCount });
-      const response = await AdminApi.post(AdminConstants.ENDPOINTS.PLUGINS.UPDATE_ALL);
-      if (!response?.operationId) throw new Error(response?.error || AdminI18n.t('plugins.list.batchNotStarted'));
-      // The server leads each message with the remaining count ("6 updates remaining — ...") and
-      // ends with "restarting the API" — shown verbatim so the operator watches it count down.
-      const finished = await PluginInstallOperationService.waitForCompletion(response.operationId, (operation) => {
-        if (this.mounted && operation?.message) this.updateAllProgress = operation.message;
-      });
-      // An update held back for the core stays "available" in the catalogue until the core is updated,
-      // so the settle wait must not wait for it — it would never land and the batch would read as failed.
-      this.heldForCoreSlugs = finished.heldForCore?.slugs || [];
-      const anyUpdated = finished.phase !== 'held-for-core';
-      const settled = anyUpdated ? await PluginBatchUpdateWaitService.waitUntilSettled(this) : true;
-      if (triggerRefresh) await Promise.resolve(triggerRefresh());
-      if (!settled) {
-        if (this.mounted) notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateNotConfirmed'), AdminI18n.t('plugins.list.theUpdatesWereAppliedBut'));
-      } else if (anyUpdated && !finished.heldForCore && !finished.failedUpdates) {
-        notify(NotificationType.SUCCESS, AdminI18n.t('plugins.list.pluginsUpdated'), AdminI18n.t('plugins.list.everyAvailableUpdateIsInstalled'));
-      } else if (anyUpdated) {
-        notify(NotificationType.SUCCESS, AdminI18n.t('plugins.list.pluginsUpdated'), AdminI18n.t('plugins.list.someUpdatesInstalled', { count: updateCount - this.heldForCoreSlugs.length - (finished.failedUpdates?.length || 0) }));
-      }
-      PluginBatchUpdateReport.notifyHeldAndFailed(notify, finished, (slug) => this.pluginName(slug));
+      await PluginUpdateAll.start(Object.fromEntries(pending.map((plugin) => [plugin.slug, plugin.version])));
     } catch (err: any) {
-      console.error('[Marketplace] Batch update failed:', err);
-      notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateAllFailed'), err.message || AdminI18n.t('plugins.list.theBatchUpdateDidNot'));
+      this.runtime.notify.notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateAllFailed'), err.message || AdminI18n.t('plugins.list.theBatchUpdateDidNot'));
     } finally {
-      this.updatingAll = false;
-      this.updateAllProgress = '';
+      this.updatingAll = PlatformWorkTracker.isRunning(PlatformWorkKind.UPDATE_ALL);
     }
-  }
-
-  /** The console's name for a plugin, so the operator reads its name, not its slug. */
-  private pluginName(slug: string): string {
-    const plugin = this.plugins.find((entry) => entry.slug === slug);
-    const installed = this.installedPlugins.find((entry) => (entry.manifest?.slug || entry.slug) === slug);
-    return MarketplacePluginCopy.label(plugin || {}, installed) || slug;
-  }
-
-  async refetchCatalogInBackground(): Promise<void> {
-    return this.fetchData(true, true);
-  }
-
-  isCatalogSettled(): boolean {
-    return !this.plugins.some((p) => this.hasPendingUpdateFor(p) && !this.heldForCoreSlugs.includes(p.slug));
-  }
-
-  isStillMounted(): boolean {
-    return this.mounted;
-  }
-
-  reportSettleProgress(message: string): void {
-    if (this.mounted) this.updateAllProgress = message;
   }
 
   private hasPendingUpdateFor(plugin: IPluginEntry): boolean {
@@ -238,6 +178,8 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
     const isInstalled = (p: IPluginEntry): boolean => Boolean(installedPlugins.find((i) => (i.manifest?.slug || i.slug) === p.slug));
     const installedCount = all.filter(isInstalled).length;
     const updateCount = all.filter((p) => this.hasPendingUpdateFor(p)).length;
+    // The batch updates every plugin, whatever the search shows, so its button counts them all.
+    const pending = this.plugins.filter((p) => this.hasPendingUpdateFor(p));
     const shown = this.part === 'installed' ? all.filter(isInstalled) : this.part === 'updates' ? all.filter((p) => this.hasPendingUpdateFor(p)) : all;
 
     return (
@@ -252,14 +194,10 @@ export class MarketplacePage extends AdminComponent implements IPluginBatchSettl
             ]} />
         )}>
           <SearchField value={searchQuery} onChange={(value: string) => { this.searchQuery = value; }} placeholder={AdminI18n.t('plugins.list.searchGlobalMarketplace')} />
-          {!this.updatingAll && updateCount > 0 ? (
-            <Button variant={ButtonVariant.PRIMARY} disabled={Boolean(installing)} onClick={() => this.handleUpdateAll(updateCount)}>{AdminI18n.t('plugins.list.updateAll', { count: updateCount })}</Button>
+          {pending.length > 0 ? (
+            <Button variant={ButtonVariant.PRIMARY} disabled={Boolean(installing)} isLoading={this.updatingAll} onClick={() => this.handleUpdateAll(pending)}>{AdminI18n.t('plugins.list.updateAll', { count: pending.length })}</Button>
           ) : null}
         </PageBar>
-
-        {/* While the batch runs the button is gone — in its place, the server's own progress messages
-            counting down to the restart. */}
-        {this.updatingAll ? <ProgressBar label={this.updateAllProgress || AdminI18n.t('plugins.list.updatingPlugins')} /> : null}
 
         {loading ? (
           <ListCard><MarketplaceLoadingGrid theme={theme} /></ListCard>

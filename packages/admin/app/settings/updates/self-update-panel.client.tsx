@@ -15,6 +15,7 @@ import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { PlatformUpdateFollower } from '@/lib/platform-work/platform-update-follower';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 
 /**
@@ -75,6 +76,7 @@ export class SelfUpdatePanel extends AdminComponent {
     this.restarting = true;
     try {
       await AdminApi.post(AdminConstants.ENDPOINTS.SYSTEM.UPDATE_APPLY, { restart: true });
+      PlatformUpdateFollower.begin();
       this.confirmRestart = false;
       this.onChanged();
     } catch (error: any) {

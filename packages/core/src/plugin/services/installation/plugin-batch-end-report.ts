@@ -18,14 +18,14 @@ export class PluginBatchEndReport {
     const failedUpdates = failed.length ? failed : undefined;
     const count = updated.length;
     if (count && outcome.restarting) {
-      reporter({ phase: 'restart-required', message: `All ${count} update(s) installed — restarting the API for the plugin(s) that run inside it...`, messageKey: 'allUpdatesRestarting', messageParams: { count }, pluginSlug: 'all', heldForCore, failedUpdates });
+      reporter({ phase: 'restart-required', message: `All ${count} update(s) installed — restarting the API for the plugin(s) that run inside it...`, messageKey: 'allUpdatesRestarting', messageParams: { count }, pluginSlug: 'all', heldForCore, failedUpdates, updatedSlugs: updated });
     } else if (count) {
-      reporter({ phase: 'completed', message: `All ${count} update(s) installed; each plugin's process was replaced in place.`, messageKey: 'allUpdatesReplaced', messageParams: { count }, pluginSlug: 'all', heldForCore, failedUpdates });
+      reporter({ phase: 'completed', message: `All ${count} update(s) installed; each plugin's process was replaced in place.`, messageKey: 'allUpdatesReplaced', messageParams: { count }, pluginSlug: 'all', heldForCore, failedUpdates, updatedSlugs: updated });
     } else if (heldForCore) {
       const held = heldForCore.slugs.length;
-      reporter({ phase: 'held-for-core', message: `${held} update(s) need core ${heldForCore.required} or newer; this installation runs ${running}. Update the core first.`, messageKey: 'updatesHeldForCore', messageParams: { count: held, required: heldForCore.required, running }, pluginSlug: 'all', heldForCore, failedUpdates });
+      reporter({ phase: 'held-for-core', message: `${held} update(s) need core ${heldForCore.required} or newer; this installation runs ${running}. Update the core first.`, messageKey: 'updatesHeldForCore', messageParams: { count: held, required: heldForCore.required, running }, pluginSlug: 'all', heldForCore, failedUpdates, updatedSlugs: updated });
     } else if (!failed.length) {
-      reporter({ phase: 'completed', message: 'Every installed plugin is already at its latest marketplace version.', messageKey: 'allUpToDate', pluginSlug: 'all' });
+      reporter({ phase: 'completed', message: 'Every installed plugin is already at its latest marketplace version.', messageKey: 'allUpToDate', pluginSlug: 'all', updatedSlugs: updated });
     }
   }
 }

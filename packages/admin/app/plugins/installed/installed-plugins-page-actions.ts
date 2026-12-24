@@ -5,6 +5,7 @@ import { IPluginInstallOperation } from '@/lib/interfaces/plugin-install-operati
 import { InstalledPluginsPageController } from '@/app/plugins/installed/installed-plugins-page-controller';
 import { IInstalledPluginsPageClientState } from '@/app/plugins/installed/interfaces/installed-plugins-page-client-state.interface';
 import { IInstalledPluginsPageHost } from '@/app/plugins/installed/interfaces/installed-plugins-page-host.interface';
+import { PluginUpdateAll } from '@/lib/platform-work/plugin-update-all';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PluginConsentRequest } from '@/components/plugins/plugin-consent-request';
 
@@ -149,6 +150,15 @@ export class InstalledPluginsPageActions {
       }
     } finally {
       if (this.host.mounted) this.host.patch({ isActivating: false });
+    }
+  }
+
+  /** Every available update as one batch; the console follows it (`PluginUpdateAll`), on this page and off it. */
+  async updateAll(): Promise<void> {
+    try {
+      await PluginUpdateAll.start(InstalledPluginsPageController.updateTargets(this.host.state.plugins, this.host.state.marketplaceData));
+    } catch (error: any) {
+      this.host.notify.notify(NotificationType.ERROR, AdminI18n.t('plugins.list.updateAllFailed'), error.message || AdminI18n.t('plugins.list.theBatchUpdateDidNot'));
     }
   }
 

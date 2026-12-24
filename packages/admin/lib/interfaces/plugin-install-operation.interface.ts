@@ -16,4 +16,6 @@ export interface IPluginInstallOperation {
   heldForCore?: { slugs: string[]; required: string; running: string };
   /** A batch's updates that failed while the rest landed or were held. */
   failedUpdates?: { slug: string; error: string }[];
+  /** The plugins a batch installed a new version of. */
+  updatedSlugs?: string[];
 }

@@ -18,4 +18,6 @@ export interface IPluginInstallOperationState {
   heldForCore?: IPluginInstallProgress['heldForCore'];
   /** A batch's updates that failed while the rest landed or were held. */
   failedUpdates?: IPluginInstallProgress['failedUpdates'];
+  /** The plugins a batch installed a new version of. */
+  updatedSlugs?: IPluginInstallProgress['updatedSlugs'];
 }

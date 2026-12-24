@@ -1443,6 +1443,9 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   transition: background-color 120ms ease;
 }
 .fc-nav-item:hover { background: var(--fc-nav-hover); }
+/* A row that opens its list instead of a page. */
+button.fc-nav-item { width: 100%; border: 0; text-align: start; cursor: pointer; }
+button.fc-nav-item:not(:hover, .fc-nav-item--active) { background: none; }
 /* The open row is a RAISED surface, not heavier text: bolding it made the row jump a pixel wider as you
    moved down the menu. The consoles this one follows mark the open item the same way — a card on the wash. */
 .fc-nav-item--active, .fc-nav-item--active:hover { background: var(--fc-surface); box-shadow: var(--fc-elevation-control); color: var(--fc-text); }
@@ -1474,9 +1477,14 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 /* A sub-menu: one line for a group of pages, its pages one step further in while one of them is open. */
 .fc-nav-sub__group { display: flex; flex-direction: column; gap: 1px; }
 .fc-nav-sub__group-pages { display: flex; flex-direction: column; gap: 1px; }
-.fc-nav-sub__chevron { margin-inline-start: auto; display: inline-flex; color: var(--fc-nav-muted); }
-.fc-nav-sub__group--open .fc-nav-sub__chevron { transform: rotate(90deg); }
-.fc-nav-sub__group--open > .fc-nav-sub__item--group { color: var(--fc-nav-text); }
+/* The arrow opens and shuts the sub-menu; the name beside it leads to its page. */
+.fc-nav-sub__line { position: relative; display: flex; flex-direction: column; }
+.fc-nav-sub__item--group { padding-inline-end: 32px; }
+.fc-nav-sub__chevron { position: absolute; inset-block: 0; inset-inline-end: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; padding: 0; border: 0; background: none; color: var(--fc-nav-muted); cursor: pointer; }
+.fc-nav-sub__chevron:hover { color: var(--fc-nav-text); }
+.fc-nav-sub__chevron svg { transition: transform 120ms ease; }
+.fc-nav-sub__group--open .fc-nav-sub__chevron svg { transform: rotate(90deg); }
+.fc-nav-sub__group--open .fc-nav-sub__item--group { color: var(--fc-nav-text); }
 .fc-nav-sub__item--nested { padding-inline-start: calc(var(--fc-nav-sub-indent) + 12px); }
 
 /* The second column: a sub-menu's pages beside the menu. It exists only where the menu is a column of
@@ -1484,8 +1492,10 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 .fc-nav-second { display: none; }
 @media (min-width: 1024px) {
   .fc-nav-sub__group-pages { display: none; }
-  .fc-nav-sub__group--open .fc-nav-sub__chevron { transform: none; }
-  .fc-nav-sub__item--current, .fc-nav-sub__group--preview > .fc-nav-sub__item--group { background: var(--fc-nav-active); color: var(--fc-nav-text); }
+  /* Its pages stand in the second column here, so the arrow only points there; the whole line leads. */
+  .fc-nav-sub__chevron { pointer-events: none; }
+  .fc-nav-sub__group--open .fc-nav-sub__chevron svg { transform: none; }
+  .fc-nav-sub__item--current, .fc-nav-sub__group--preview .fc-nav-sub__item--group { background: var(--fc-nav-active); color: var(--fc-nav-text); }
   .fc-nav-second { display: block; position: sticky; top: 0; z-index: 190; flex: none; height: 100vh; }
   .fc-nav-second:empty { width: 0; }
 }
@@ -1507,7 +1517,8 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
   :root:not([data-fc-nav-column='on']) .fc-nav-second { display: none; }
   :root:not([data-fc-nav-column='on']) .fc-nav-sub__group-pages { display: flex; }
   /* The chevron turns down, because the pages it opens are the ones directly beneath it. */
-  :root:not([data-fc-nav-column='on']) .fc-nav-sub__group--open .fc-nav-sub__chevron { transform: rotate(90deg); }
+  :root:not([data-fc-nav-column='on']) .fc-nav-sub__chevron { pointer-events: auto; }
+  :root:not([data-fc-nav-column='on']) .fc-nav-sub__group--open .fc-nav-sub__chevron svg { transform: rotate(90deg); }
   /* A group's line is the heading of the pages under it, not a destination that is itself open. */
   :root:not([data-fc-nav-column='on']) .fc-nav-sub__item--current { background: transparent; }
 }
@@ -3486,6 +3497,15 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
 .fc-toast__message { font-size: var(--fc-control-text); line-height: 20px; color: var(--fc-text-muted); text-wrap: pretty; }
 .fc-toast__close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; color: var(--fc-text-muted); }
 .fc-toast__close:hover { color: var(--fc-text); }
+/* The platform's work in progress: last in the corner, so a passing toast never moves it, and one width
+   whatever its step says. */
+.fc-toast--work { order: 1; width: min(360px, calc(100vw - 32px)); }
+.fc-toast--work .fc-toast__text { gap: 4px; }
+.fc-toast--work .fc-toast__message { overflow-wrap: anywhere; }
+.fc-toast__action { align-self: flex-start; margin-top: 4px; }
+/* A phone's open menu reaches the bottom of the screen: a card that stays for minutes would cover its
+   last rows, so it waits until the menu is shut. */
+@media (max-width: 1023.98px) { body:has(.fc-nav.translate-x-0) .fc-toast--work { display: none; } }
 /* A key: 20 high, at least 20 wide, the neutral tag. */
 .fc-kbd { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 4px; border: 1px solid var(--fc-border); border-radius: var(--fc-control-radius); background: var(--fc-surface-muted); font-size: 12px; line-height: 18px; font-weight: 500; font-family: inherit; color: var(--fc-text-muted); }
 /* PartsLine: a whole told as its parts on one quiet line; parts wrap as whole units, spaced apart (a divider
@@ -3833,6 +3853,10 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
   .fc-page-bar__tools:has(> .fc-page-bar__pick) { flex-wrap: wrap; justify-content: flex-start; }
   .fc-page-bar__tools:has(> .fc-page-bar__pick) > .fc-search { flex: 1 1 100%; }
   .fc-page-bar__tools > .fc-page-bar__pick { flex: 1 1 0; width: auto; }
+  /* Two buttons leave the search no room beside them either: they share the line under it. */
+  .fc-page-bar__tools:has(> .fc-btn ~ .fc-btn) { flex-wrap: wrap; }
+  .fc-page-bar__tools:has(> .fc-btn ~ .fc-btn) > .fc-search { flex: 1 1 100%; }
+  .fc-page-bar__tools > .fc-btn ~ .fc-btn, .fc-page-bar__tools > .fc-btn:has(~ .fc-btn) { flex: 1 1 auto; }
 }
 .fc-tab__count { margin-inline-start: 6px; color: var(--fc-text-faint); font-variant-numeric: tabular-nums; }
 .fc-tab--end { margin-inline-start: auto; }
@@ -4164,7 +4188,7 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-progress { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .fc-progress__line { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: var(--fc-text-xs); line-height: 20px; font-weight: 500; color: var(--fc-text-muted); }
 .fc-progress__track { height: 6px; border-radius: 999px; background: var(--fc-surface-disabled); overflow: hidden; }
-.fc-progress__fill { height: 100%; border-radius: 999px; background: var(--fc-btn-primary); transition: width var(--fc-dur-overlay) var(--fc-ease); }
+.fc-progress__fill { height: 100%; border-radius: 999px; background: var(--fc-interactive); transition: width var(--fc-dur-overlay) var(--fc-ease); }
 .fc-progress__fill--unknown { width: 35%; animation: fc-progress-run 1.2s var(--fc-ease) infinite; }
 @keyframes fc-progress-run { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 @media (prefers-reduced-motion: reduce) { .fc-progress__fill--unknown { animation: none; width: 100%; opacity: .5; } }
@@ -4357,7 +4381,7 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-stat--way:focus-visible { outline: 2px solid var(--fc-text); outline-offset: 2px; }
 /* A handful of counts side by side, as bars. */
 .fc-bars { display: flex; align-items: flex-end; gap: 6px; height: 40px; }
-.fc-bars__bar { flex: 1 1 0; min-height: 2px; border-radius: 2px; background: var(--fc-btn-primary); }
+.fc-bars__bar { flex: 1 1 0; min-height: 2px; border-radius: 2px; background: var(--fc-interactive); }
 /* The line chart's own furniture, in the console's ink. */
 .fc-chart__grid { stroke: var(--fc-border); }
 .fc-chart__empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--fc-text-faint); }

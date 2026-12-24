@@ -13,4 +13,6 @@ export interface IPluginInstallProgress {
   heldForCore?: IPluginCoreHoldSummary;
   /** Set on a batch's last step when some updates failed while others landed or were held, so none goes unreported. */
   failedUpdates?: { slug: string; error: string }[];
+  /** Set on a batch's last step: the plugins whose new version was installed. */
+  updatedSlugs?: string[];
 }
