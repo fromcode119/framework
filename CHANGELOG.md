@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.893] - 2026-12-24
+
+### Changed
+
+- Beside the sign-up form the logo takes turns with the pictures, each on the whole panel.
+
 ## [0.2.892] - 2026-12-24
 
 ### Fixed
