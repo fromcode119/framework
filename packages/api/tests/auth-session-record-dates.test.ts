@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AuthSessionRecordService } from '../src/controllers/auth/auth-session-record-service';
+import { AuthSessionRecordService } from '@api/controllers/auth/auth-session-record-service';
 
 describe('AuthSessionRecordService dates', () => {
   it('writes the database\'s dates as ISO text, to the millisecond', () => {
