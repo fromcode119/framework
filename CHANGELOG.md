@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.899] - 2026-12-24
+
+### Added
+
+- A plugin component can wait for another plugin's client that is still loading (`whenPlugin`).
+
+### Changed
+
+- The dashboard names the next scheduled tasks in words, once per plugin, instead of showing their codes.
+- The memory a rolling deploy needs is said in the language of the console.
+- A field of tags asks to type and press Enter, short enough for a phone.
+- On a phone, the label of linked records stands above them, so a date and time stay on one line.
+
+### Fixed
+
+- A page outside the appearance of a site names the site in the text too, not the appearance.
+- The dashboard names the plugin of each widget in the language of the console.
+- A site sees all of its own scheduled tasks, however many other sites have.
+
 ## [0.2.898] - 2026-12-24
 
 ### Changed
