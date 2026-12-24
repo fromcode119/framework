@@ -50,6 +50,8 @@ export class AccountShellDefault extends Reactor {
   private boundPopState?: () => void;
   private unsubscribe?: () => void;
   private waiting?: number;
+  /** A link opened a section: once it is drawn, the page starts from its top, like any opened page. */
+  private toTop = false;
 
   /** How long an address may name a section nobody has registered yet: plugins add theirs as they load. */
   private static readonly SECTION_WAIT_MS = 6000;
@@ -79,6 +81,9 @@ export class AccountShellDefault extends Reactor {
   componentDidUpdate(): void {
     AccountTranslations.register();
     this.revealActiveLink();
+    if (!this.toTop) return;
+    this.toTop = false;
+    if (Platform.isBrowser) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /** On narrow screens the menu is one sideways-scrolling row: keep the open section's chip in view (sideways only, never the page). */
@@ -123,7 +128,8 @@ export class AccountShellDefault extends Reactor {
     if (Platform.isBrowser && window.history && typeof window.history.pushState === 'function') {
       window.history.pushState({}, '', href);
     }
-    if (sectionKey !== this.section) this.setState({ section: sectionKey });
+    this.toTop = true;
+    this.setState({ section: sectionKey });
   }
 
   /**
