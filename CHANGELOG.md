@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.903] - 2026-12-24
+
+### Added
+
+- A plugin can name the account sections its own data opens with (`ui.pagePrefetch` with `account`), read by the server with the signed-in person's session.
+
+### Changed
+
+- The customer account leaves the server with its real content in it, instead of an empty frame that waits for scripts and requests.
+- The site's words and menus are read once and shared for signed-in visitors too; nothing personal is ever shared.
+- An account page is never kept by the browser, so Back after signing out shows nothing.
+- The words "Day", "Month" and "Year" of a typed date come from the framework's own copy, so a form with one is drawn as fast as the rest.
+
+### Fixed
+
+- A page the browser rebuilds on arrival is no longer built twice, with every request asked again.
+- Counts in the account menu are asked for once each, not again when another plugin arrives.
+- The list of signed-in devices sends its dates as ISO text.
+
 ## [0.2.902] - 2026-12-24
 
 ### Added
