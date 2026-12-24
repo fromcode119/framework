@@ -1,6 +1,6 @@
 import { IPagePlace } from '@ai/chat/interfaces/page-place.interface';
 import { IPageSpot } from '@ai/chat/interfaces/page-spot.interface';
-import { PageSwap } from '@ai/chat/interfaces/page-swap.type';
+import { IPageSwap } from '@ai/chat/interfaces/page-swap.interface';
 import { ValuePairs } from '@ai/chat/site/value-pairs';
 
 /**
@@ -15,7 +15,7 @@ export class PageText {
   private static readonly NUMBER_ROOM = 24;
 
   private readonly found = new Map<number, HTMLElement[]>();
-  private readonly swaps: PageSwap[] = [];
+  private readonly swaps: IPageSwap[] = [];
 
   constructor(private readonly page: Document, places: IPagePlace[]) {
     const wanted = places.flatMap(({ number, pairs }) => pairs.map((pair) => ({ number, pair })));
@@ -65,7 +65,7 @@ export class PageText {
     return inner(body).filter((element) => element !== body);
   }
 
-  private textSwap(element: HTMLElement, wanted: string, after: string): PageSwap {
+  private textSwap(element: HTMLElement, wanted: string, after: string): IPageSwap {
     const nodes = this.textNodes(element);
     const single = nodes.find((node) => ValuePairs.flat(node.data).includes(wanted));
     if (single) {
@@ -85,7 +85,7 @@ export class PageText {
       if (ValuePairs.flat(text).length > PageText.NUMBER_ROOM || !node.parentElement) continue;
       const token = (text.match(/\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?/g) ?? []).find((entry) => PageText.numberOf(entry) === wanted);
       if (!token) continue;
-      const swap = (after: string): PageSwap => {
+      const swap = (after: string): IPageSwap => {
         const replaced = text.replace(token, PageText.saidLike(token, after));
         return (isAfter) => { node.data = isAfter ? replaced : text; };
       };
@@ -109,7 +109,7 @@ export class PageText {
       .map((image) => {
         const src = image.getAttribute('src') ?? '';
         const srcset = image.getAttribute('srcset');
-        const swap = (after: string): PageSwap => (isAfter) => {
+        const swap = (after: string): IPageSwap => (isAfter) => {
           image.setAttribute('src', isAfter ? after : src);
           if (isAfter) image.removeAttribute('srcset');
           else if (srcset !== null) image.setAttribute('srcset', srcset);

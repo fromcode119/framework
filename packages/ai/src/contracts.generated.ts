@@ -84,6 +84,8 @@ export * from '@ai/chat/interfaces/chat-overview.interface';
 export * from '@ai/chat/interfaces/chat-place.interface';
 export * from '@ai/chat/interfaces/chat-thread.interface';
 export * from '@ai/chat/interfaces/page-place.interface';
+export * from '@ai/chat/interfaces/page-spot.interface';
+export * from '@ai/chat/interfaces/page-swap.interface';
 export * from '@ai/chat/interfaces/pane-subject.interface';
 export * from '@ai/chat/interfaces/pointed-place.interface';
 export * from '@ai/chat/interfaces/shown-page.interface';
