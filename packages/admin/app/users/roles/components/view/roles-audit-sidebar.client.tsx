@@ -11,6 +11,7 @@ import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { Text } from '@/components/ui/view/text.client';
 import { Button } from '@/components/ui/view/button.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
+import { ActivityMessage } from '@/app/activity/activity-message';
 import { AdminLink } from '@/components/view/admin-link.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -27,6 +28,7 @@ export class RolesAuditSidebar extends PureReactor {
   }
 
   private static owner(log: any): string {
+    if (log.context?.email) return String(log.context.email);
     const slug = String(log.plugin_slug || '');
     return slug && slug !== 'system' ? slug.charAt(0).toUpperCase() + slug.slice(1) : AdminI18n.t('activity.system');
   }
@@ -49,8 +51,8 @@ export class RolesAuditSidebar extends PureReactor {
           ) : logs.length > 0 ? (
             <div>
               {logs.slice(0, 6).map((log, i) => (
-                <ListRow key={log.id || i} title={log.message} description={RolesAuditSidebar.owner(log)} descriptionTitle={log.message}
-                  actions={<StateBadge tone={RolesAuditSidebar.tone(log.level)}>{new Date(log.timestamp).toLocaleTimeString(AdminI18n.locale, { hour: '2-digit', minute: '2-digit' })}</StateBadge>} />
+                <ListRow key={log.id || i} title={ActivityMessage.of(log)} description={RolesAuditSidebar.owner(log)} descriptionTitle={log.message}
+                  actions={<StateBadge tone={RolesAuditSidebar.tone(log.level)}>{new Date(log.timestamp).toLocaleString(AdminI18n.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</StateBadge>} />
               ))}
             </div>
           ) : (

@@ -77,6 +77,7 @@ export class TagFieldLocal extends AdminComponent {
       // existing records: creating one from here left an empty record in another extension's list.
       allowCreate={!isRelationshipField && !field.relationToEntity && sourceCollectionSlug !== 'users' && sourceCollectionSlug !== 'media'}
       placeholder={field.admin?.placeholder || undefined}
+      options={Array.isArray(field.options) && field.options.length ? field.options : undefined}
       suggestionsLabel={field.admin?.suggestionsLabel || undefined}
     />
     );

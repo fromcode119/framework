@@ -6,6 +6,7 @@ import { PluginsProvider } from '@fromcode119/react';
 // The framework's visitor copy in every language (the barrel carries English only); the console follows its reader's language.
 import '@fromcode119/react/i18n/framework-locale-packs';
 import { AdminLocaleSync } from '@/app/components/view/admin-locale-sync.client';
+import { AuthStore } from '@/components/view/auth-store.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { ThemeProvider } from '@/components/view/theme-context.client';
 import { AdminRuntimeProvider } from '@/components/view/admin-runtime-provider.client';
@@ -46,8 +47,9 @@ export class ClientLayout extends Reactor {
 
   componentDidMount(): void {
     this.unsubscribeLocale = AdminI18n.subscribe((locale) => { this.locale = locale; });
+    // The language this browser last used, else the console's default, which the server wrote on `<html>`.
     const remembered = AdminI18n.remembered();
-    if (remembered) AdminI18n.setLocale(remembered);
+    AdminI18n.setLocale(remembered || document.documentElement.lang, Boolean(remembered));
   }
 
   componentWillUnmount(): void {
@@ -85,7 +87,8 @@ export class ClientLayout extends Reactor {
         clientType={ClientType.ADMIN_UI}
         runtimeModules={this.runtimeModules}
       >
-        <AdminLocaleSync />
+        {/* Asked again for each person: whoever signs in without a page load reads their own language at once. */}
+        <AuthStore.context.Consumer>{(auth) => <AdminLocaleSync key={String(auth?.user?.id ?? '')} />}</AuthStore.context.Consumer>
         <AppearanceRuntimeLoader>
           <ThemeProvider>
             <AdminRuntimeProvider>

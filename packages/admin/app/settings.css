@@ -20,7 +20,7 @@
   --fc-settings-text: 13px;
   --fc-settings-page-title: 18px;
   --fc-settings-control-field: 300px;
-  --fc-settings-control-narrow: 160px;
+  --fc-settings-control-narrow: 228px;  /* a stepper: its two buttons and "Default 10000" in the longest language */
   --fc-settings-icon-tile: 32px;
   --fc-settings-meta-width: 150px;
   /* The settings column: centred, no wider than a row can be read across. */
@@ -173,7 +173,9 @@
 /* A value set elsewhere is read, not typed: a short locked box on the right, whatever the field's kind. */
 .fc-settings-fields > .fc-field-row .fc-field-locked > :not(.fc-field-head) { justify-self: end; width: var(--fc-settings-control-narrow); }
 .fc-settings-fields > .fc-field-row--full { display: block; }
-.fc-settings-fields > .fc-field-row--full .fc-field-head { padding-top: 0; }
+.fc-settings-fields > .fc-field-row--full .fc-field-head { padding-top: 0; margin-block-end: 8px; }
+/* The explanation ends before "Add", which stands on the same band. */
+.fc-settings-fields > .fc-field-row--full:has(> .fc-repeat > .fc-repeat__add) > .fc-field-head { padding-inline-end: 7.5rem; }
 /* A list's "Add" sits on the title line, inside the row's padding rather than on the card's edge. */
 .fc-settings-fields > .fc-field-row:has(> .fc-field-head) .fc-repeat__add { inset-block-start: calc(var(--fc-settings-pad-y) - 3px); inset-inline-end: var(--fc-settings-pad-x); }
 /* One label style for every row, a field's and a switch's alike — the same as a framework setting row. */
@@ -245,7 +247,7 @@
 .fc-ext-row__link:hover { color: var(--fc-brand); }
 /* The name is one line of text (20px); an invisible band above and below makes it a 32px target. */
 .fc-ext-row__link::before { content: ''; position: absolute; inset: -6px 0; }
-.fc-ext-row__desc { margin: 1px 0 0; font-size: var(--fc-settings-text); color: var(--fc-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-ext-row__desc { margin: 1px 0 0; font-size: var(--fc-settings-text); line-height: 1.45; color: var(--fc-text-muted); overflow-wrap: anywhere; }
 .fc-ext-row__desc--error { color: var(--fc-danger); font-weight: 500; }
 .fc-ext-row__meta { flex: 0 1 auto; min-width: var(--fc-settings-meta-width); max-width: 45%; text-align: end; font-size: 11px; color: var(--fc-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fc-ext-row__actions { flex: none; display: flex; align-items: center; gap: 8px; }

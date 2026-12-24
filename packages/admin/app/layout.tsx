@@ -46,7 +46,9 @@ export class RootLayout {
     await connection();
     const requestHeaders = await headers();
     const mount = ConsoleMountUtils.sanitize(requestHeaders.get(ConsoleMountConstants.HEADER));
-    const brand = await AdminConsoleBrand.forHost(requestHeaders.get('x-forwarded-host') || requestHeaders.get('host') || '');
+    const host = requestHeaders.get('x-forwarded-host') || requestHeaders.get('host') || '';
+    const brand = await AdminConsoleBrand.forHost(host);
+    const locale = await AdminConsoleBrand.localeForHost(host);
     const brandIcon = brand?.icon ? ConsoleMountUtils.prefix(brand.icon, AdminScopeHeaderConstants.siteMount(mount)) : '';
     const faviconPath = brandIcon || AdminPathUtils.toSitePath('/favicon.ico', mount);
     const touchIconPath = brandIcon || AdminPathUtils.toSitePath(AppEnv.PWA_ICON_PATH, mount);
@@ -56,7 +58,7 @@ export class RootLayout {
       ...(mount ? { [ConsoleMountConstants.ATTRIBUTE]: mount } : {}),
     };
     return (
-      <html lang="en" suppressHydrationWarning {...documentAttributes}>
+      <html lang={locale || 'en'} suppressHydrationWarning {...documentAttributes}>
         <head>
           <title>{brand ? brand.name : `${AppEnv.APP_NAME} Admin`}</title>
           <meta

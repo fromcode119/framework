@@ -46,14 +46,15 @@ export class RolesPage extends AdminComponent {
       if (this.mounted) this.loading = true;
       const [rolesRes, logsRes, healthRes, scope] = await Promise.all([
         AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.ROLES),
-        AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.LOGS),
+        AdminApi.get(`${AdminConstants.ENDPOINTS.SYSTEM.LOGS}?people=1&limit=50`),
         AdminApi.get(AdminConstants.ENDPOINTS.SYSTEM.HEALTH),
         AdminApi.get(AdminConstants.ENDPOINTS.AUTH.TENANTS_AVAILABLE).catch(() => null),
       ]);
       const logs = Array.isArray(logsRes?.docs) ? logsRes.docs : Array.isArray(logsRes) ? logsRes : [];
       if (this.mounted) {
         this.roles = rolesRes || [];
-        this.logs = logs;
+        // What people did (signed in, registered): entries that name their event.
+        this.logs = logs.filter((log: any) => log?.context?.event);
         this.health = healthRes || null;
         this.canCreate = scope?.multiTenant === false || Boolean(scope?.current) || PlatformAccess.canManagePlatform(this.auth?.user);
       }
