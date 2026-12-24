@@ -18,23 +18,25 @@ export class McpMiscTools {
         // The settings page asks for the same.
         permission: 'system:manage',
         inputSchema: McpSchema.object({
-          key: McpSchema.string({ description: 'The system meta key, e.g. "site_name".' }),
+          key: McpSchema.string({ description: 'The system meta key, e.g. "platform_name", the name of the site.' }),
         }, ['key']),
         handler: async (input) => {
           const key = String(input?.key || '').trim();
           if (!key) throw new Error('Missing setting key');
           const existing = await options.getSetting(key);
-          return { key, value: existing?.value ?? null, found: !!existing?.found };
+          const value = existing?.value ?? '';
+          // "Not found" reads as a failure, and the model gives up on a setting that is only empty.
+          return String(value) ? { key, value } : { key, value: '', note: 'This setting is empty now. settings.set can fill it.' };
         },
       },
       {
         tool: 'settings.set', readOnly: false,
         title: 'Write a system setting',
-        description: 'Change one setting of the site, such as its name.',
+        description: 'Change one setting of the site, such as its name (platform_name).',
         permission: 'system:manage',
         inputSchema: McpSchema.object({
           key: McpSchema.string({ description: 'The system meta key to write.' }),
-          value: McpSchema.string({ description: 'The new value, as a string.' }),
+          value: McpSchema.string({ description: 'The new value, exactly as the person wrote it.' }),
         }, ['key', 'value']),
         handler: async (input, context) => {
           const key = String(input?.key || '').trim();
@@ -44,7 +46,7 @@ export class McpMiscTools {
           if (refusal) throw new Error(refusal);
           const existing = await options.getSetting(key);
           const effectiveDryRun = context?.dryRun === true || dryRun;
-          const changedFields = [{ field: key, before: existing?.value ?? null, after: value }].filter((entry) => String(entry.before ?? '') !== value);
+          const changedFields = [{ field: key, before: existing?.value ?? '', after: value }].filter((entry) => String(entry.before ?? '') !== value);
           if (effectiveDryRun) return { dryRun: true, skipped: changedFields.length === 0, action: { type: 'update_setting', key, value }, changedFields };
           await options.upsertSetting(key, value);
           return { dryRun: false, action: { type: 'update_setting', key, value }, changedFields };

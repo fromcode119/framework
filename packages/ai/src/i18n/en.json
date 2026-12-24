@@ -7,6 +7,7 @@
     "greeting": "What shall we change today?",
     "suggestFind": "Which pages have no description for Google?",
     "suggestCheck": "Check the home page text for mistakes",
+    "suggestSettings": "Which email gets the site's notifications?",
     "suggestWrite": "Write a “Questions and answers” page",
     "connectTitle": "Connect a model to begin",
     "connectText": "The assistant answers through OpenAI, Anthropic, Gemini or a model of your own. You need a key from the provider.",

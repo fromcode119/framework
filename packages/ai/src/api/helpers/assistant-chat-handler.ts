@@ -39,6 +39,7 @@ export class AssistantChatHandler {
         history: AssistantConversation.forModel(history),
         maxDurationMs: Number(body.maxDurationMs) || undefined,
         allowedTools: tools,
+        locale: CoercionUtils.toString(req.body?.locale),
         continueFrom: TypeUtils.parseBoolean(body.continueFrom) === true
           || checkpoint?.reason === CheckpointReason.CLARIFICATION_NEEDED || checkpoint?.reason === CheckpointReason.LOOP_RECOVERY,
       });

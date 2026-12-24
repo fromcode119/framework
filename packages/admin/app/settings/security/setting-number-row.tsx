@@ -35,7 +35,7 @@ export class SettingNumberRow extends PureReactor {
   render(): ReactNode {
     if (this.scope && !this.scope.shows(this.settingKey)) return null;
     return (
-      <SettingRow theme={this.theme} title={this.title} description={this.description}>
+      <SettingRow settingKey={this.settingKey} theme={this.theme} title={this.title} description={this.description}>
         <NumberStepper min={this.min} max={this.max} value={this.settings[this.settingKey] ?? ''} onChange={this.onChange} />
       </SettingRow>
     );

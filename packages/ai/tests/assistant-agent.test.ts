@@ -124,6 +124,17 @@ describe('the assistant at work', () => {
     expect(site.chat.mock.calls[0][0].messages.map((entry: any) => entry.content).at(-1)).toContain('already made exactly this call');
   });
 
+  it('keeps the request under the results, and does not go round in circles on an empty setting', async () => {
+    const read = { asked: 'change', message: 'Кое име?', toolCalls: [{ tool: 'settings.get', input: { key: 'platform_name' } }] };
+    const site = new Site([read, read, { asked: 'change', message: '', toolCalls: [{ tool: 'settings.set', input: { key: 'platform_name', value: 'Портал' } }] }, { message: '', toolCalls: [] }]);
+    const result = await site.engine().chat({ message: 'Смени името на „Портал“', locale: 'bg' });
+    const told = (turn: number) => site.chat.mock.calls[turn][0].messages.map((entry: any) => entry.content);
+    expect(told(1).some((text: string) => text.includes('empty now') && text.includes('the console is in Bulgarian') && text.includes('REQUEST:\nСмени името на „Портал“'))).toBe(true);
+    expect(told(2).some((text: string) => text.includes('already made exactly this call') && text.includes('call the write tool now'))).toBe(true);
+    expect(result.actions[0].preview?.rows[0]).toMatchObject({ before: '', after: 'Портал' });
+    expect(result.message).toBe('');
+  });
+
   it('says which fields there are when the model makes one up', async () => {
     const site = new Site([
       change({ 'price.0.data.value': '59' }),

@@ -76,7 +76,7 @@ export class SettingListRow extends PureReactor {
     const labels = Object.fromEntries(options.map((option) => [option.value, option.label]));
     const remaining = options.filter((option) => !entries.includes(option.value));
     return (
-      <SettingRow theme={this.theme} title={this.title} description={this.description} wide>
+      <SettingRow settingKey={this.settingKey} theme={this.theme} title={this.title} description={this.description} wide>
         <div className="space-y-2 max-w-3xl">
           {options.length ? (
             <Select

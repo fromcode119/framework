@@ -10,4 +10,6 @@ export interface IChatHost {
   collectionName: (collectionSlug: string) => string | null;
   /** What the console calls a field of a collection's records; null for one it does not show. */
   fieldName: (collectionSlug: string, field: string) => string | null;
+  /** What the console calls a setting; null for one it does not show. */
+  settingName: (key: string) => string | null;
 }

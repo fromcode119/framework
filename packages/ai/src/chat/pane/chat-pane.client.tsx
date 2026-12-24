@@ -195,7 +195,7 @@ export class ChatPane extends Reactor {
   private renderPiece(): ReactNode {
     const { Button } = this.kit;
     if (!this.shownKey) return null;
-    if (!this.page) return <Button variant="ghost" onClick={this.onExpand}>{AiText.t('ai.look')}</Button>;
+    if (!this.page) return <Button variant="ghost" className="fc-page-piece__link" onClick={this.onExpand}>{AiText.t('ai.look')}<FrameworkIcons.ArrowRight size={20} /></Button>;
     return (
       <div className="fc-page-piece">
         {this.renderPage(true)}

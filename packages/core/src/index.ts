@@ -177,6 +177,7 @@ export { SafeArchive } from '@core/security/safe-archive';
 export { MediaPathUtils } from '@core/security/media-path-utils';
 export { SystemSettingsExposureUtils } from '@core/security/system-settings-exposure-utils';
 export { SystemSettingRegistry } from '@core/settings/system-setting-registry';
+export { SettingScreens } from '@core/settings/setting-screens';
 export { SettingChangeInvalidators } from '@core/settings/setting-change-invalidators';
 export { BootstrapSecretsService } from '@core/security/bootstrap-secrets-service';
 export { DatabaseConnectionFileService } from '@core/security/database-connection-file-service';

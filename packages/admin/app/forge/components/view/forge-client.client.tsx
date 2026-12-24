@@ -1,9 +1,11 @@
 import React from 'react';
 import { Slot } from '@fromcode119/react';
+import { SettingScreens } from '@fromcode119/core/client';
 import { AppEnv } from '@/lib/env';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { FieldDisplayLabel } from '@/lib/collection/field-display-label';
 import { AdminPathUtils } from '@/lib/admin-path';
+import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminServices } from '@/lib/admin-services';
 import { ConsoleFrameName } from '@/lib/console-frame-name';
 import { SitePreviewLauncher } from '@/lib/tenants/site-preview-launcher';
@@ -24,6 +26,10 @@ export class ForgeClient extends AdminComponent {
     fieldName: (slug: string, name: string) => {
       const field = this.collection(slug)?.fields?.find((entry: any) => entry.name === name);
       return field ? ForgeClient.words(FieldDisplayLabel.of(field)) : null;
+    },
+    settingName: (key: string) => {
+      const shown = SettingScreens.of(key);
+      return shown ? AdminI18n.t(shown.nameKey) : null;
     },
   };
 

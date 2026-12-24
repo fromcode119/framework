@@ -30,7 +30,7 @@ export class ChatApi {
   }
 
   async ask(threadId: string, message: string): Promise<IChatEntry> {
-    const answer = await this.api.post(`${ChatApi.BASE}/chat`, { message, sessionId: threadId });
+    const answer = await this.api.post(`${ChatApi.BASE}/chat`, { message, sessionId: threadId, locale: document.documentElement.lang });
     return { role: AssistantRole.ASSISTANT, content: answer.message, changes: answer.changes.map(ChatApi.change), screen: answer.screen };
   }
 

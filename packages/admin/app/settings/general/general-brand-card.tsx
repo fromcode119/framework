@@ -101,6 +101,7 @@ export class GeneralBrandCard extends PureReactor {
         {this.shown('platform_name') && (
           <SettingRow
             theme={theme}
+            settingKey="platform_name"
             title={AdminI18n.t('settings.general.platformName')}
             description={AdminI18n.t('settings.general.thePublicIdentifierForYour')}
           >
@@ -213,6 +214,7 @@ export class GeneralBrandCard extends PureReactor {
         {this.shown('marketplace_url') && (
           <SettingRow
             theme={theme}
+            settingKey="marketplace_url"
             title={AdminI18n.t('settings.general.marketplaceUrl')}
             description={this.platformLocks.isSiteScope()
               ? <AdminRichText k="settings.general.marketplaceUrlSite" />
@@ -247,6 +249,7 @@ export class GeneralBrandCard extends PureReactor {
         {this.shown('domain_aliases') && (
           <SettingRow
             theme={theme}
+            settingKey="domain_aliases"
             title={AdminI18n.t('settings.general.domainAliases')}
             description={AdminI18n.t('settings.general.additionalHostnamesThatServeYour')}
           >

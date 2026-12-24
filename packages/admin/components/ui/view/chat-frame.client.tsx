@@ -38,6 +38,12 @@ export class ChatFrame extends PureReactor {
 
   componentDidMount(): void {
     this.toEnd();
+    // A picture in a message arrives after it and pushes the end down.
+    const column = this.scroller.current?.firstElementChild;
+    if (!column || typeof ResizeObserver === 'undefined') return;
+    const grown = new ResizeObserver(() => { if (this.following) this.toEnd(); });
+    grown.observe(column);
+    this.onUnmount(() => grown.disconnect());
   }
 
   componentDidUpdate(previous: { threadKey?: string }): void {

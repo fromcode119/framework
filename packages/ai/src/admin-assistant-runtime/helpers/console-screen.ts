@@ -1,3 +1,4 @@
+import { SettingScreens } from '@fromcode119/core';
 import { RecordConsolePath } from '@ai/admin-assistant-runtime/helpers/record-console-path';
 import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 import { IAssistantScreen } from '@ai/admin-assistant-runtime/interfaces/assistant-screen.interface';
@@ -5,13 +6,16 @@ import { IAssistantScreen } from '@ai/admin-assistant-runtime/interfaces/assista
 /** Which screen shows what a tool read or prepared. Nothing for a tool that has no screen of its own. */
 export class ConsoleScreen {
   private static readonly FIXED = new Map([
-    ['settings.get', '/settings/general'], ['settings.set', '/settings/general'],
     ['plugins.list', '/plugins/installed'], ['themes.list', '/themes/installed'],
   ]);
 
   static of(tool: string, input: Record<string, any>, output: any, findCollection: (slug: string) => IAssistantCollectionContext | null | undefined): IAssistantScreen | undefined {
     const fixed = ConsoleScreen.FIXED.get(tool);
     if (fixed) return { path: fixed };
+    if (tool === 'settings.get' || tool === 'settings.set') {
+      const shown = SettingScreens.of(String(input.key || '').trim());
+      return shown && { path: shown.path };
+    }
     const owner = String(input.slug || '');
     if (tool.startsWith('plugins.settings.') && owner) return { path: `/plugins/${owner}/settings` };
     if (tool.startsWith('themes.config.') && owner) return { path: `/themes/${owner}` };

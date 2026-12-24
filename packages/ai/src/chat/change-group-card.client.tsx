@@ -12,6 +12,9 @@ import { AiText } from '@ai/i18n/ai-text';
 
 /** One answer's changes on one card, with one answer to them. */
 export class ChangeGroupCard extends PureReactor {
+  /** A setting is its own name; it belongs to no record. */
+  private static readonly SETTING = 'settings.set';
+
   @prop declare kit: IChatKit;
   @prop declare host: IChatHost;
   @prop declare group: ChangeGroup;
@@ -49,8 +52,9 @@ export class ChangeGroupCard extends PureReactor {
     const { row, change, leftOut } = place;
     const { preview } = change.action;
     const still = change.state === AssistantChangeState.WAITING;
-    const label = (preview?.target && this.host.fieldName(preview.target.collectionSlug ?? '', row.field)) || row.label;
-    const name = preview?.recordName || (preview?.title === label ? undefined : preview?.title);
+    const setting = change.action.tool === ChangeGroupCard.SETTING ? this.host.settingName(row.field) : null;
+    const label = setting || (preview?.target && this.host.fieldName(preview.target.collectionSlug ?? '', row.field)) || row.label;
+    const name = setting ? undefined : preview?.recordName || (preview?.title === label ? undefined : preview?.title);
     return {
       id: place.id, number: place.number, label, place: name,
       ...(said ? {} : { before: this.isNew(place) ? undefined : this.say(place, row.before), after: this.say(place, row.after) }),

@@ -18,7 +18,7 @@ import { AiText } from '@ai/i18n/ai-text';
 export class AssistantChat extends AssistantChatState {
   /** Where a model is connected. */
   private static readonly CONNECT_PATH = '/settings/integrations?type=ai';
-  private static readonly SUGGESTIONS = ['ai.suggestCheck', 'ai.suggestFind', 'ai.suggestWrite'];
+  private static readonly SUGGESTIONS = ['ai.suggestCheck', 'ai.suggestFind', 'ai.suggestWrite', 'ai.suggestSettings'];
   /** The same width at which the kit's frame stops showing two halves. */
   private static readonly NARROW = '(max-width: 1000px)';
 
@@ -152,7 +152,12 @@ export class AssistantChat extends AssistantChatState {
     const key = `${this.threadId}-${index}`;
     const text = <ChatText text={entry.content} />;
     if (entry.role === AssistantRole.USER) return <ChatMessage key={key} mine below={entry.failure ? this.renderFailure(entry) : null}>{text}</ChatMessage>;
-    return <ChatMessage key={key} below={entry.changes?.length ? this.renderChanges(entry, index) : null}>{entry.content ? text : null}</ChatMessage>;
+    return <ChatMessage key={key} below={entry.changes?.length ? this.renderChanges(entry, index) : this.renderLook(index)}>{entry.content ? text : null}</ChatMessage>;
+  }
+
+  /** On a narrow screen: the way to what an answer with nothing to save is about. */
+  private renderLook(index: number): ReactNode {
+    return this.narrow && index === this.subjectAt ? <div className="fc-chat__look">{this.pane({ onExpand: this.openPane })}</div> : null;
   }
 
   private renderChanges(entry: IChatEntry, index: number): ReactNode {

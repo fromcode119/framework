@@ -16,6 +16,11 @@ describe('the screen an answer is about', () => {
     expect(ConsoleScreen.of('content.search_text', {}, { matches: [match(3), match(4)] }, find)?.path).toBe('/shop/orders');
   });
 
+  it('is the page a setting is on', () => {
+    const page = (key: string) => ConsoleScreen.of('settings.set', { key }, {}, find)?.path;
+    expect([page('platform_name'), page('country'), page('two_factor_enabled'), page('site_name')]).toEqual(['/settings/general', '/settings/localization', '/settings/security', undefined]);
+  });
+
   it('is nothing for a tool with no screen of its own', () => {
     expect(ConsoleScreen.of('web.search', {}, {}, find)).toBeUndefined();
   });
