@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Token wieħed għas-sorsi kollha li m’għandhomx tagħhom.",
+    "takeTokenFromSource": "Jew ħudu minn sors",
+    "useTokenForAll": "Użah għas-sorsi kollha",
+    "useTokenForAllHint": "Is-sorsi li dan it-token jista’ jaqra jċedu l-kopja tagħhom.",
+    "tokenKeptBy": "Salvat. Dawn żammew it-token tagħhom għax dan ma jistax jaqrahom: {{sources}}",
+    "usingSharedToken": "Juża t-token kondiviż ta’ GitHub",
+    "leaveBlankForSharedToken": "Ħallih vojt biex tuża t-token kondiviż ta’ GitHub.",
+    "sharedTokenSaved": "It-token ta’ GitHub ġie salvat",
+    "removeSharedTokenTitle": "Tneħħi t-token ta’ GitHub?",
+    "removeSharedTokenHint": "Is-sorsi mingħajr token tagħhom ma jkunux jistgħu jaslu aktar għar-repożitorji privati."
   },
   "certificates": {
     "couldNotLoadCertificates": "Ma setgħux jitgħabbew iċ-ċertifikati.",

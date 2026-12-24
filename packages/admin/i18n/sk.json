@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Jeden token pre všetky zdroje, ktoré nemajú vlastný.",
+    "takeTokenFromSource": "Alebo ho prevziať zo zdroja",
+    "useTokenForAll": "Použiť pre všetky zdroje",
+    "useTokenForAllHint": "Zdroje, ktoré tento token dokáže prečítať, sa vzdajú vlastnej kópie.",
+    "tokenKeptBy": "Uložené. Tieto si ponechali vlastný token, lebo tento ich nedokáže prečítať: {{sources}}",
+    "usingSharedToken": "Používa zdieľaný token GitHub",
+    "leaveBlankForSharedToken": "Nechajte prázdne, ak sa má použiť zdieľaný token GitHub.",
+    "sharedTokenSaved": "Token GitHub uložený",
+    "removeSharedTokenTitle": "Odstrániť token GitHub?",
+    "removeSharedTokenHint": "Zdroje bez vlastného tokenu už nedosiahnu na súkromné repozitáre."
   },
   "certificates": {
     "couldNotLoadCertificates": "Certifikáty sa nepodarilo načítať.",

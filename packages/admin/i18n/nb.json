@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Ett token for alle kilder som ikke har sitt eget.",
+    "takeTokenFromSource": "Eller ta det fra en kilde",
+    "useTokenForAll": "Bruk det for alle kilder",
+    "useTokenForAllHint": "Kilder som dette tokenet kan lese, gir opp sin egen kopi.",
+    "tokenKeptBy": "Lagret. Disse beholdt sitt eget token fordi dette ikke kan lese dem: {{sources}}",
+    "usingSharedToken": "Bruker det felles GitHub-tokenet",
+    "leaveBlankForSharedToken": "La stå tomt for å bruke det felles GitHub-tokenet.",
+    "sharedTokenSaved": "GitHub-token lagret",
+    "removeSharedTokenTitle": "Fjerne GitHub-tokenet?",
+    "removeSharedTokenHint": "Kilder uten eget token når ikke lenger private repositorier."
   },
   "certificates": {
     "couldNotLoadCertificates": "Kunne ikke laste inn sertifikater.",

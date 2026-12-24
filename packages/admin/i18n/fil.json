@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Isang token para sa lahat ng source na walang sarili.",
+    "takeTokenFromSource": "O kunin ito sa isang source",
+    "useTokenForAll": "Gamitin sa lahat ng source",
+    "useTokenForAllHint": "Binibitawan ng mga source na nababasa ng token na ito ang sarili nilang kopya.",
+    "tokenKeptBy": "Na-save. Pinanatili ng mga ito ang sariling token dahil hindi sila mabasa ng token na ito: {{sources}}",
+    "usingSharedToken": "Ginagamit ang shared na GitHub token",
+    "leaveBlankForSharedToken": "Iwanang blangko para gamitin ang shared na GitHub token.",
+    "sharedTokenSaved": "Na-save ang GitHub token",
+    "removeSharedTokenTitle": "Alisin ang GitHub token?",
+    "removeSharedTokenHint": "Hindi na maaabot ng mga source na walang sariling token ang mga pribadong repository."
   },
   "certificates": {
     "couldNotLoadCertificates": "Hindi ma-load ang mga certificate.",

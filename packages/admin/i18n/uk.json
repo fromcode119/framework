@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Один токен для всіх джерел, які не мають власного.",
+    "takeTokenFromSource": "Або взяти його з джерела",
+    "useTokenForAll": "Використовувати для всіх джерел",
+    "useTokenForAllHint": "Джерела, які цей токен може прочитати, відмовляються від власної копії.",
+    "tokenKeptBy": "Збережено. Ці джерела залишили власний токен, бо цей не може їх прочитати: {{sources}}",
+    "usingSharedToken": "Використовує спільний токен GitHub",
+    "leaveBlankForSharedToken": "Залиште порожнім, щоб використати спільний токен GitHub.",
+    "sharedTokenSaved": "Токен GitHub збережено",
+    "removeSharedTokenTitle": "Видалити токен GitHub?",
+    "removeSharedTokenHint": "Джерела без власного токена більше не матимуть доступу до приватних репозиторіїв."
   },
   "certificates": {
     "couldNotLoadCertificates": "Не вдалося завантажити сертифікати.",

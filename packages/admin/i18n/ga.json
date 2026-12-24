@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Comhartha amháin do gach foinse nach bhfuil a cheann féin aici.",
+    "takeTokenFromSource": "Nó tóg ó fhoinse é",
+    "useTokenForAll": "Úsáid do gach foinse é",
+    "useTokenForAllHint": "Tugann foinsí ar féidir leis an gcomhartha seo iad a léamh suas a gcóip féin.",
+    "tokenKeptBy": "Sábháilte. Choinnigh siad seo a gcomhartha féin, mar ní féidir leis an gceann seo iad a léamh: {{sources}}",
+    "usingSharedToken": "Ag úsáid an chomhartha GitHub chomhroinnte",
+    "leaveBlankForSharedToken": "Fág bán é chun an comhartha GitHub comhroinnte a úsáid.",
+    "sharedTokenSaved": "Comhartha GitHub sábháilte",
+    "removeSharedTokenTitle": "Bain an comhartha GitHub?",
+    "removeSharedTokenHint": "Ní bheidh rochtain ag foinsí gan a gcomhartha féin ar stórtha príobháideacha a thuilleadh."
   },
   "certificates": {
     "couldNotLoadCertificates": "Níorbh fhéidir na deimhnithe a lódáil.",

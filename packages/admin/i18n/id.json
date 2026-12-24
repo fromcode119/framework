@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Satu token untuk semua sumber yang tidak punya token sendiri.",
+    "takeTokenFromSource": "Atau ambil dari sebuah sumber",
+    "useTokenForAll": "Gunakan untuk semua sumber",
+    "useTokenForAllHint": "Sumber yang bisa dibaca token ini melepas salinannya sendiri.",
+    "tokenKeptBy": "Tersimpan. Sumber ini tetap memakai tokennya sendiri karena token ini tidak bisa membacanya: {{sources}}",
+    "usingSharedToken": "Memakai token GitHub bersama",
+    "leaveBlankForSharedToken": "Kosongkan untuk memakai token GitHub bersama.",
+    "sharedTokenSaved": "Token GitHub tersimpan",
+    "removeSharedTokenTitle": "Hapus token GitHub?",
+    "removeSharedTokenHint": "Sumber tanpa token sendiri tidak lagi bisa mengakses repositori privat."
   },
   "certificates": {
     "couldNotLoadCertificates": "Tidak dapat memuat sertifikat.",

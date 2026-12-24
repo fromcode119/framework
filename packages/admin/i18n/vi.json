@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Một mã truy cập cho mọi nguồn chưa có mã riêng.",
+    "takeTokenFromSource": "Hoặc lấy từ một nguồn",
+    "useTokenForAll": "Dùng cho mọi nguồn",
+    "useTokenForAllHint": "Các nguồn mà mã này đọc được sẽ bỏ bản sao riêng.",
+    "tokenKeptBy": "Đã lưu. Các nguồn này giữ mã riêng vì mã này không đọc được chúng: {{sources}}",
+    "usingSharedToken": "Đang dùng mã GitHub chung",
+    "leaveBlankForSharedToken": "Để trống để dùng mã GitHub chung.",
+    "sharedTokenSaved": "Đã lưu mã GitHub",
+    "removeSharedTokenTitle": "Xóa mã GitHub?",
+    "removeSharedTokenHint": "Các nguồn không có mã riêng sẽ không còn truy cập được kho riêng tư."
   },
   "certificates": {
     "couldNotLoadCertificates": "Không thể tải chứng chỉ.",

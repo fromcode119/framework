@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { GitBranch, Hammer, Play, RefreshCw } from 'lucide-react';
+import { GitBranch, Hammer, KeyRound, Play, RefreshCw } from 'lucide-react';
 import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
@@ -11,6 +11,7 @@ import { SourcesTable } from '@/app/sources/components/view/sources-table.client
 import { EditSheet } from '@/components/ui/view/edit-sheet.client';
 import { Hint } from '@/components/ui/view/hint.client';
 import { BuildSourceForm } from '@/app/sources/components/view/build-source-form.client';
+import { SharedTokenSheet } from '@/app/sources/components/view/shared-token-sheet.client';
 import { SourceEditorMode } from '@/app/sources/enums/source-editor-mode.enum';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { Alert } from '@/components/ui/view/alert.client';
@@ -30,14 +31,18 @@ export class BuildOverview extends SourcesPageActions {
   }
 
   /**
-   * On a phone the two secondary actions show their icon only, as the collection list's Filters
-   * button does: three labelled buttons wrapped each label onto two lines. The primary keeps its words.
+   * On a phone the three secondary actions show their icon only, as the collection list's Filters
+   * button does: labelled buttons wrapped each label onto two lines. The primary keeps its words.
    */
   private renderHeaderActions(): ReactNode {
     const checkLabel = this.checking ? AdminI18n.t('sources.checking') : AdminI18n.t('sources.checkUpdates');
+    const tokenLabel = AdminI18n.t('sources.githubToken');
     const buildLabel = this.triggering ? AdminI18n.t('sources.building2') : AdminI18n.t('sources.buildAll');
     return (
       <div className="flex items-center gap-2">
+        <Button icon={<KeyRound size={14} />} onClick={this.openSharedToken} variant={ButtonVariant.OUTLINE} title={tokenLabel} aria-label={tokenLabel} className="whitespace-nowrap">
+          <span className="hidden sm:inline">{tokenLabel}</span>
+        </Button>
         <Button isLoading={this.checking} icon={<RefreshCw size={14} />} onClick={this.checkUpdates} variant={ButtonVariant.OUTLINE} title={checkLabel} aria-label={checkLabel} className="whitespace-nowrap">
           <span className="hidden sm:inline">{checkLabel}</span>
         </Button>
@@ -67,7 +72,7 @@ export class BuildOverview extends SourcesPageActions {
       >
         <div className="fc-form-stack">
           <Hint>{editing ? AdminI18n.t('sources.updateRepositoryDetailsHereLeave') : AdminI18n.t('sources.pasteARepositoryUrl')}</Hint>
-          <BuildSourceForm ref={(form) => { this.sourceForm = form; }} build={this.editingBuild} mode={this.editorMode} onSubmit={this.saveSource} />
+          <BuildSourceForm ref={(form) => { this.sourceForm = form; }} build={this.editingBuild} mode={this.editorMode} sharedToken={this.sharedToken} onSubmit={this.saveSource} />
         </div>
       </EditSheet>
     );
@@ -119,6 +124,7 @@ export class BuildOverview extends SourcesPageActions {
           </div>
         </div>
         {this.renderEditor()}
+        <SharedTokenSheet isOpen={this.sharedTokenOpen} stored={this.sharedToken} rows={this.rows} onClose={this.closeSharedToken} onChanged={this.sharedTokenChanged} />
         {this.renderRemoveConfirm()}
       </PlatformScopeGate>
     );

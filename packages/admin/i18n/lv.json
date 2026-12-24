@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Viens marķieris visiem avotiem, kuriem nav sava.",
+    "takeTokenFromSource": "Vai paņemt to no avota",
+    "useTokenForAll": "Izmantot visiem avotiem",
+    "useTokenForAllHint": "Avoti, kurus šis marķieris var nolasīt, atsakās no savas kopijas.",
+    "tokenKeptBy": "Saglabāts. Šie paturēja savu marķieri, jo šis nevar tos nolasīt: {{sources}}",
+    "usingSharedToken": "Izmanto kopīgo GitHub marķieri",
+    "leaveBlankForSharedToken": "Atstājiet tukšu, lai izmantotu kopīgo GitHub marķieri.",
+    "sharedTokenSaved": "GitHub marķieris saglabāts",
+    "removeSharedTokenTitle": "Vai noņemt GitHub marķieri?",
+    "removeSharedTokenHint": "Avoti bez sava marķiera vairs nevarēs piekļūt privātajiem repozitorijiem."
   },
   "certificates": {
     "couldNotLoadCertificates": "Neizdevās ielādēt sertifikātus.",

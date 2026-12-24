@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Un seul jeton pour toutes les sources qui n’en ont pas.",
+    "takeTokenFromSource": "Ou le reprendre d’une source",
+    "useTokenForAll": "L’utiliser pour toutes les sources",
+    "useTokenForAllHint": "Les sources que ce jeton peut lire abandonnent leur propre copie.",
+    "tokenKeptBy": "Enregistré. Ces sources gardent leur propre jeton, car celui-ci ne peut pas les lire : {{sources}}",
+    "usingSharedToken": "Utilise le jeton GitHub partagé",
+    "leaveBlankForSharedToken": "Laissez vide pour utiliser le jeton GitHub partagé.",
+    "sharedTokenSaved": "Jeton GitHub enregistré",
+    "removeSharedTokenTitle": "Supprimer le jeton GitHub ?",
+    "removeSharedTokenHint": "Les sources sans jeton propre n’accéderont plus aux dépôts privés."
   },
   "certificates": {
     "couldNotLoadCertificates": "Impossible de charger les certificats.",

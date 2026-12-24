@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Один токен для всех источников, у которых нет своего.",
+    "takeTokenFromSource": "Или взять его из источника",
+    "useTokenForAll": "Использовать для всех источников",
+    "useTokenForAllHint": "Источники, которые этот токен может прочитать, отказываются от своей копии.",
+    "tokenKeptBy": "Сохранено. Эти источники оставили свой токен, потому что этот не может их прочитать: {{sources}}",
+    "usingSharedToken": "Использует общий токен GitHub",
+    "leaveBlankForSharedToken": "Оставьте пустым, чтобы использовать общий токен GitHub.",
+    "sharedTokenSaved": "Токен GitHub сохранён",
+    "removeSharedTokenTitle": "Удалить токен GitHub?",
+    "removeSharedTokenHint": "Источники без своего токена больше не смогут обращаться к закрытым репозиториям."
   },
   "certificates": {
     "couldNotLoadCertificates": "Не удалось загрузить сертификаты.",

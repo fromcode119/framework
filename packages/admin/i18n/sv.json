@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "En token för alla källor som saknar en egen.",
+    "takeTokenFromSource": "Eller ta den från en källa",
+    "useTokenForAll": "Använd den för alla källor",
+    "useTokenForAllHint": "Källor som den här token kan läsa ger upp sin egen kopia.",
+    "tokenKeptBy": "Sparat. Dessa behöll sin egen token eftersom den här inte kan läsa dem: {{sources}}",
+    "usingSharedToken": "Använder den delade GitHub-token",
+    "leaveBlankForSharedToken": "Lämna tomt för att använda den delade GitHub-token.",
+    "sharedTokenSaved": "GitHub-token sparad",
+    "removeSharedTokenTitle": "Ta bort GitHub-token?",
+    "removeSharedTokenHint": "Källor utan egen token når inte längre privata repositorier."
   },
   "certificates": {
     "couldNotLoadCertificates": "Det gick inte att läsa in certifikat.",

@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "Kendi anahtarı olmayan tüm kaynaklar için tek anahtar.",
+    "takeTokenFromSource": "Ya da bir kaynaktan al",
+    "useTokenForAll": "Tüm kaynaklar için kullan",
+    "useTokenForAllHint": "Bu anahtarın okuyabildiği kaynaklar kendi kopyalarını bırakır.",
+    "tokenKeptBy": "Kaydedildi. Bu anahtar okuyamadığı için şunlar kendi anahtarını korudu: {{sources}}",
+    "usingSharedToken": "Ortak GitHub anahtarını kullanıyor",
+    "leaveBlankForSharedToken": "Ortak GitHub anahtarını kullanmak için boş bırakın.",
+    "sharedTokenSaved": "GitHub anahtarı kaydedildi",
+    "removeSharedTokenTitle": "GitHub anahtarı kaldırılsın mı?",
+    "removeSharedTokenHint": "Kendi anahtarı olmayan kaynaklar artık özel depolara erişemez."
   },
   "certificates": {
     "couldNotLoadCertificates": "Sertifikalar yüklenemedi.",

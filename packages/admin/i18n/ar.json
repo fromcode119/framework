@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "رمز واحد لكل المصادر التي ليس لها رمز خاص.",
+    "takeTokenFromSource": "أو خذه من مصدر",
+    "useTokenForAll": "استخدمه لكل المصادر",
+    "useTokenForAllHint": "المصادر التي يستطيع هذا الرمز قراءتها تتخلى عن نسختها الخاصة.",
+    "tokenKeptBy": "تم الحفظ. احتفظت هذه المصادر برمزها لأن هذا الرمز لا يستطيع قراءتها: {{sources}}",
+    "usingSharedToken": "يستخدم رمز GitHub المشترك",
+    "leaveBlankForSharedToken": "اتركه فارغًا لاستخدام رمز GitHub المشترك.",
+    "sharedTokenSaved": "تم حفظ رمز GitHub",
+    "removeSharedTokenTitle": "إزالة رمز GitHub؟",
+    "removeSharedTokenHint": "المصادر التي ليس لها رمز خاص لن تصل بعد الآن إلى المستودعات الخاصة."
   },
   "certificates": {
     "couldNotLoadCertificates": "تعذّر تحميل الشهادات.",

@@ -12,6 +12,7 @@ import { SourceProviders } from '@sources/providers/source-providers';
 import { GitBranchPolicy } from '@sources/providers/git/git-branch-policy';
 import { GitUrlPolicy } from '@sources/providers/git/git-url-policy';
 import { BuildSourceMapper } from '@sources/sources/build-source-mapper';
+import { SharedGitTokenStore } from '@sources/sources/shared-git-token-store';
 
 export class BuildSourceService {
   private readonly buildsSlug = SourcesCollectionRegistry.BUILDS;
@@ -21,7 +22,8 @@ export class BuildSourceService {
 
   constructor(
     private readonly db: any,
-    private readonly secretService: BuildSourceSecretService
+    private readonly secretService: BuildSourceSecretService,
+    private readonly sharedToken: SharedGitTokenStore,
   ) {
     this.mapper = new BuildSourceMapper(secretService);
   }
@@ -63,7 +65,7 @@ export class BuildSourceService {
       throw new Error(`Failed to create build source "${identity.key}".`);
     }
 
-    return this.sanitizeSource(created);
+    return this.sanitizeSource(created, await this.sharedToken.isStored());
   }
 
   async deleteSource(identity: BuildSourceIdentity): Promise<void> {
@@ -102,12 +104,13 @@ export class BuildSourceService {
       return null;
     }
 
-    return this.hydrateSource(source);
+    const [entry] = await this.withSharedToken([this.hydrateSource(source)]);
+    return entry;
   }
 
   async getSanitizedSource(identity: BuildSourceIdentity): Promise<IBuildSourceSummary | null> {
     const source = await this.db.findOne(this.buildsSlug, identity.where);
-    return source ? this.sanitizeSource(source) : null;
+    return source ? this.sanitizeSource(source, await this.sharedToken.isStored()) : null;
   }
 
   /**
@@ -135,12 +138,31 @@ export class BuildSourceService {
 
   async listRawSources(): Promise<IBuildSourceRecord[]> {
     const sources = await this.db.find(this.buildsSlug, { orderBy: { slug: 'ASC', type: 'ASC' } });
-    return (sources as IBuildSourceRecord[]).map((source) => this.hydrateSource(source));
+    return this.withSharedToken((sources as IBuildSourceRecord[]).map((source) => this.hydrateSource(source)));
+  }
+
+  /** A source with no token of its own is read with the shared one. */
+  private async withSharedToken(entries: IBuildSourceRecord[]): Promise<IBuildSourceRecord[]> {
+    if (entries.every((entry) => entry.gitSecret)) return entries;
+    const shared = await this.sharedToken.read();
+    return shared ? entries.map((entry) => (entry.gitSecret ? entry : { ...entry, gitSecret: shared })) : entries;
+  }
+
+  /** The source's OWN token, never the shared one. Empty when it has none. */
+  async readOwnToken(identity: BuildSourceIdentity): Promise<string> {
+    const source = await this.db.findOne(this.buildsSlug, identity.where);
+    return source ? String(this.hydrateSource(source).gitSecret || '') : '';
+  }
+
+  /** Drops the source's own token, so it is read with the shared one from now on. */
+  async clearOwnToken(identity: BuildSourceIdentity): Promise<void> {
+    await this.db.update(this.buildsSlug, identity.where, { git_secret: '' });
   }
 
   async listSanitizedSources(): Promise<IBuildSourceSummary[]> {
     const sources = await this.db.find(this.buildsSlug, { orderBy: { slug: 'ASC', type: 'ASC' } });
-    return (sources as IBuildSourceRecord[]).map((source) => this.sanitizeSource(source));
+    const shared = await this.sharedToken.isStored();
+    return (sources as IBuildSourceRecord[]).map((source) => this.sanitizeSource(source, shared));
   }
 
   async syncSources(inputs: IBuildSourceInput[]): Promise<IBuildSourceSummary[]> {
@@ -214,7 +236,7 @@ export class BuildSourceService {
       throw new Error(`Build source "${identity.key}" could not be reloaded after update.`);
     }
 
-    return this.sanitizeSource(refreshed);
+    return this.sanitizeSource(refreshed, await this.sharedToken.isStored());
   }
 
   /** @see BuildSourceMapper.encryptSecret */

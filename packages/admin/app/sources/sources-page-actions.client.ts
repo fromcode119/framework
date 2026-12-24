@@ -14,6 +14,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export abstract class SourcesPageActions extends SourcesPageState {
   componentDidMount(): void {
     void this.loadBuilds();
+    void this.loadSharedToken();
     const interval = setInterval(() => { void this.loadBuilds(); }, 10000);
     this.onUnmount(() => clearInterval(interval));
   }
@@ -32,6 +33,28 @@ export abstract class SourcesPageActions extends SourcesPageState {
     } finally {
       this.loading = false;
     }
+  }
+
+  async loadSharedToken(): Promise<void> {
+    try {
+      this.sharedToken = Boolean((await SourcesApi.sharedToken())?.stored);
+    } catch (err: any) {
+      this.error = err?.message || AdminI18n.t('sources.failedToLoadBuilds');
+    }
+  }
+
+  @bound openSharedToken(): void {
+    this.sharedTokenOpen = true;
+  }
+
+  @bound closeSharedToken(): void {
+    this.sharedTokenOpen = false;
+  }
+
+  /** After the token was stored or removed: the list says which token each source uses, so it reloads. */
+  @bound async sharedTokenChanged(stored: boolean): Promise<void> {
+    this.sharedToken = stored;
+    await this.loadBuilds();
   }
 
   @bound setSearch(value: string): void {

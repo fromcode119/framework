@@ -5052,7 +5052,17 @@
     "buildingRelease": "Building {{release}}…",
     "buildReleaseHint": "Builds that release from the repository and adds it to the list above, ready to install.",
     "couldNotReadReleases": "Could not read the repository's releases.",
-    "couldNotBuildRelease": "Could not build that release."
+    "couldNotBuildRelease": "Could not build that release.",
+    "sharedTokenHint": "उन सभी स्रोतों के लिए एक टोकन जिनका अपना टोकन नहीं है।",
+    "takeTokenFromSource": "या इसे किसी स्रोत से लें",
+    "useTokenForAll": "सभी स्रोतों के लिए उपयोग करें",
+    "useTokenForAllHint": "जिन स्रोतों को यह टोकन पढ़ सकता है, वे अपनी प्रति छोड़ देते हैं।",
+    "tokenKeptBy": "सहेजा गया। इन्होंने अपना टोकन रखा, क्योंकि यह टोकन इन्हें नहीं पढ़ सकता: {{sources}}",
+    "usingSharedToken": "साझा GitHub टोकन का उपयोग",
+    "leaveBlankForSharedToken": "साझा GitHub टोकन का उपयोग करने के लिए खाली छोड़ें।",
+    "sharedTokenSaved": "GitHub टोकन सहेजा गया",
+    "removeSharedTokenTitle": "GitHub टोकन हटाएँ?",
+    "removeSharedTokenHint": "अपने टोकन के बिना वाले स्रोत अब निजी रिपॉज़िटरी तक नहीं पहुँच पाएँगे।"
   },
   "certificates": {
     "couldNotLoadCertificates": "प्रमाणपत्र लोड नहीं हो सके।",
