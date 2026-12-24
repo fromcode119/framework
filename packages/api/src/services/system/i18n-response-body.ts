@@ -1,5 +1,6 @@
 import zlib from 'zlib';
-import { LocalizationUtils, I18nManager } from '@fromcode119/core';
+import { Request, Response } from 'express';
+import { ClientRuntimeConstants, LocalizationUtils, I18nManager } from '@fromcode119/core';
 
 /**
  * The serialized `/system/i18n` body, built once per locale and set of plugins.
@@ -18,6 +19,20 @@ export class I18nResponseBody {
   private static readonly bodies = new Map<string, string>();
   private static readonly gzipped = new Map<string, Buffer>();
   private static readonly ADMIN = 'admin';
+
+  /** Only a site's own pages say they are the storefront; the console and the server render read it whole. */
+  static send(req: Request, res: Response, i18n: I18nManager, locale: string, activeSlugs: Set<string>): void {
+    const forVisitor = req.get(ClientRuntimeConstants.CLIENT_HEADER) === ClientRuntimeConstants.CLIENT_TYPES.FRONTEND_UI;
+    res.vary(ClientRuntimeConstants.CLIENT_HEADER);
+    res.vary('Accept-Encoding');
+    res.type('application/json');
+    if (!req.acceptsEncodings('gzip')) {
+      res.send(I18nResponseBody.for(i18n, locale, activeSlugs, forVisitor));
+      return;
+    }
+    res.setHeader('Content-Encoding', 'gzip');
+    res.send(I18nResponseBody.gzip(i18n, locale, activeSlugs, forVisitor));
+  }
 
   /**
    * The same body as {@link for}, gzipped once and kept with it. Safe for a signed-in reader too, unlike

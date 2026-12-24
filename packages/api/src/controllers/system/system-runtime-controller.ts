@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { I18nResponseBody } from '@api/services/system/i18n-response-body';
 import { PlatformAccessResolver } from '@api/services/request/platform-access-resolver';
 import { TenantConnectionScope } from '@fromcode119/database';
-import { ClientRuntimeConstants, ContentPreviewAccessUtils, DeploymentKind, FrameworkReleaseSource, PluginState, PluginTenantAccess, SystemUpdateService } from '@fromcode119/core';
+import { ContentPreviewAccessUtils, DeploymentKind, FrameworkReleaseSource, PluginState, PluginTenantAccess, SystemUpdateService } from '@fromcode119/core';
 import { SelfUpdateScreenService } from '@api/services/system/self-update-screen-service';
 import { ResolvedDocResponseService } from '@api/services/resolved-doc-response-service';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
@@ -162,18 +162,7 @@ export class SystemRuntimeController {
         .filter((plugin) => PluginTenantAccess.isVisibleForCurrentTenant(plugin))
         .map((plugin) => plugin.manifest.slug)
     );
-    // Only a site's own pages say they are the storefront; the console and the server render read it whole.
-    const i18n = (this.runtime.manager as any).i18n;
-    const forVisitor = req.get(ClientRuntimeConstants.CLIENT_HEADER) === ClientRuntimeConstants.CLIENT_TYPES.FRONTEND_UI;
-    res.vary(ClientRuntimeConstants.CLIENT_HEADER);
-    res.vary('Accept-Encoding');
-    res.type('application/json');
-    if (!req.acceptsEncodings('gzip')) {
-      res.send(I18nResponseBody.for(i18n, locale, activeSlugs, forVisitor));
-      return;
-    }
-    res.setHeader('Content-Encoding', 'gzip');
-    res.send(I18nResponseBody.gzip(i18n, locale, activeSlugs, forVisitor));
+    I18nResponseBody.send(req, res, (this.runtime.manager as any).i18n, locale, activeSlugs);
   }
 
   async resolveSlug(req: Request, res: Response) {
