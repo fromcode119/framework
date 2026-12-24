@@ -86,6 +86,7 @@ export class PluginGuestContextFactory {
         workspacePlan: () => remote.call('context', [{ name: 'tenants' }, { name: 'workspacePlan', args: [] }]),
         grantWorkspacePlan: (userId: string, grant: unknown) => remote.call('context', [{ name: 'tenants' }, { name: 'grantWorkspacePlan', args: PluginGuestRemote.portable([userId, grant]) }]),
         soldWorkspaceOwners: () => remote.call('context', [{ name: 'tenants' }, { name: 'soldWorkspaceOwners', args: [] }]),
+        isStillBuilding: (userId: string) => remote.call('context', [{ name: 'tenants' }, { name: 'isStillBuilding', args: [userId] }]),
         isSold: () => remote.call('context', [{ name: 'tenants' }, { name: 'isSold', args: [] }]),
         askSeller: (topic: string, payload?: unknown) => remote.call('context', [{ name: 'tenants' }, { name: 'askSeller', args: PluginGuestRemote.portable([topic, payload ?? {}]) }]),
         ownCopyExtensions: (workspaceId: string) => remote.call('context', [{ name: 'tenants' }, { name: 'ownCopyExtensions', args: [workspaceId] }]),

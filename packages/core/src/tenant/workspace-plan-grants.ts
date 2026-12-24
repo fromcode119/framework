@@ -88,6 +88,15 @@ export class WorkspacePlanGrants {
     return [...new Set([...(await this.salesBy(seller)).values()].map((sale) => sale.buyerUserId))];
   }
 
+  /** Whether this account bought from the site, and nothing it bought has been handed over yet. */
+  async building(sellerSiteId: string, buyerUserId: string): Promise<boolean> {
+    const seller = CoercionUtils.toString(sellerSiteId).trim();
+    const buyer = CoercionUtils.toString(buyerUserId).trim();
+    if (!seller || !buyer) return false;
+    const sales = [...(await this.salesBy(seller)).values()].filter((sale) => sale.buyerUserId === buyer);
+    return sales.length > 0 && sales.every((sale) => sale.held);
+  }
+
   /** Every sale this site made, by workspace. Each is read in its workspace's own scope. */
   private async salesBy(seller: string): Promise<Map<string, WorkspaceSale>> {
     const tenants = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANTS, {}));
