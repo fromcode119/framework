@@ -1478,6 +1478,7 @@
       "needsAttention": "Needs attention",
       "needsReApproval": "Needs re-approval",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Capability change since approval: {{drift}}",
       "heldPendingReApprovalOf": "Held pending re-approval of changed capabilities.",
       "approveEnable": "Approve & enable",
@@ -1763,6 +1764,10 @@
           "title": "Installs and removes extensions",
           "detail": "Changes which plugins and themes are installed."
         },
+        "sitesOwnCopy": {
+          "title": "Prepares copies of sites to take away",
+          "detail": "Lets a sold site be packed with its data and tools, and gives its administrator the download link."
+        },
         "cache": {
           "title": "Uses the cache",
           "detail": "Keeps short-lived copies of data to answer faster."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Enable public customer authentication routes such as register, verify email, forgot password and reset password.",
       "frontendRegistration": "Frontend Registration",
       "allowNewCustomerSelfRegistration": "Allow new customer self-registration at /register.",
+      "signupPagePath": "Sign-up page",
+      "signupPagePathDescription": "Where the sign-in page sends people without an account: an address on this site that starts with /. Leave empty for /register.",
       "appAuthentication": "App Authentication",
       "enableAppAuthenticationRoutes": "Let apps this site serves use sign-up, forgot password and Google/Apple sign-in, independently of the website switches above.",
       "appRegistration": "App Registration",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "set in the server environment",
       "sourceDefault": "the built-in default, nothing has been saved",
       "routeNone": "No email is sent from this site: it has no mail provider of its own, and the platform mail fallback is off.",
+      "routeSeller": "Email from this site goes out through the site that sold it.",
       "routePlatformUnavailable": "No email is sent from this site: it uses the platform mail fallback, but the platform has no mail server.",
       "routePlatform": "This site's email goes through the platform's mail server, because it has no mail provider of its own.",
       "edit": "Edit",
@@ -4198,7 +4206,7 @@
     "suspendedTheSiteAnswers503": "Suspended — the site answers 503",
     "settingsGeneralIndexPlatformHosts": "Settings → General → Index Platform Hosts",
     "visibleTo": "Visible to",
-    "nobodyYetOnlyThisSite": "Nobody yet — only this site's admins",
+    "nobodyYetOnlyThisSite": "Nobody yet: visitors see a holding page",
     "anyoneWithTheAddressNot": "Anyone with the address — not indexed",
     "everyoneIndexed": "Everyone — indexed",
     "environment": "Environment",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Export and change ID",
     "idChanged": "ID changed",
     "idChangedMessage": "{{from}} is now {{to}}. Export: {{archive}}.",
-    "idNotChanged": "ID not changed"
+    "idNotChanged": "ID not changed",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Installed",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin needs a newer platform",
           "trigger": "When a plugin needs a newer platform version than this one runs."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

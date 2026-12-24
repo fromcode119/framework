@@ -96,7 +96,7 @@ export class ThemeDataPrefetcher {
         const pluginSlug = String(entry?.pluginSlug || '').trim();
         if (!key || !pluginSlug) return;
         // Page-scoped entries need the resolved document — PageDocPrefetcher owns them.
-        if (entry?.fromPage || entry?.block || Array.isArray(entry?.pages)) return;
+        if (!ThemePrefetchApiEntry.onEveryPage(entry, theme) && (entry?.variable || ThemePrefetchApiEntry.perPage(entry))) return;
 
         const query = new URLSearchParams(
           typeof entry.query === 'object' && entry.query !== null ? entry.query : {},

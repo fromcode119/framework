@@ -1,5 +1,5 @@
 import { PublicSystemRouteUtils } from '@api/utils/public-system-route-utils';
-import { CookieConstants, PluginOpenRoutes, SitePreviewGrantService, TenantMembershipService, TenantRecord } from '@fromcode119/core';
+import { CookieConstants, PluginOpenRoutes, SitePreviewGrantService, TenantMembershipService, TenantRecord, WorkspaceSale } from '@fromcode119/core';
 import { Request } from 'express';
 
 /**
@@ -72,6 +72,9 @@ export class SiteVisibilityGate {
 
     const memberships = new TenantMembershipService(this.db as never);
     if (await memberships.isPlatformAdminAccount(userId)) return true;
+
+    // The buyer of a site still being built is its administrator, and does not look at it yet.
+    if (await WorkspaceSale.hides(this.db, tenant.id, userId)) return false;
 
     const roles = await memberships.rolesForTenant(userId, tenant.id);
     return Array.isArray(roles) && roles.includes('admin');

@@ -2,16 +2,17 @@ import { Logger } from '@core/logging';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
+import { OwnCopyRecord } from '@core/tenant/own-copy/own-copy-record';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
 export class MetaContextProxy {
   private static readonly logger = new Logger({ namespace: 'plugin-tenancy' });
   /**
-   * Rows only the platform writes: who sold a workspace and the plan it granted. Other sites' services are
+   * Rows only the platform writes: who sold a workspace, the plan it granted and the package it may take away. Other sites' services are
    * handed to a workspace on the strength of them, so a plugin running in that workspace must not be able
    * to write them.
    */
-  private static readonly PLATFORM_KEYS = new Set([WorkspaceSale.SALE_KEY, WorkspaceSale.PLAN_KEY]);
+  private static readonly PLATFORM_KEYS = new Set([WorkspaceSale.SALE_KEY, WorkspaceSale.PLAN_KEY, OwnCopyRecord.KEY]);
 
   private static writable(key: string): string {
     if (MetaContextProxy.PLATFORM_KEYS.has(key)) throw new Error(`context.meta cannot write "${key}": only the platform writes it`);

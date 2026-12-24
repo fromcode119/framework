@@ -116,6 +116,7 @@ export class IntegrationProviderEditor extends PureReactor {
   private routeText(): string {
     const route = EmailDeliveryRoute.fromValue(String(this.activeIntegration.active?.route ?? ''));
     if (route === EmailDeliveryRoute.NONE) return AdminI18n.t('settings.integrations.routeNone');
+    if (route === EmailDeliveryRoute.SELLER) return AdminI18n.t('settings.integrations.routeSeller');
     if (route === EmailDeliveryRoute.PLATFORM_UNAVAILABLE) return AdminI18n.t('settings.integrations.routePlatformUnavailable');
     if (route === EmailDeliveryRoute.PLATFORM) return AdminI18n.t('settings.integrations.routePlatform');
     return '';

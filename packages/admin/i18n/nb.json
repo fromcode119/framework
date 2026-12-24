@@ -1478,6 +1478,7 @@
       "needsAttention": "Krever oppmerksomhet",
       "needsReApproval": "Må godkjennes på nytt",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Endrede tillatelser siden godkjenning: {{drift}}",
       "heldPendingReApprovalOf": "Holdes tilbake til de endrede tillatelsene er godkjent på nytt.",
       "approveEnable": "Godkjenn og aktiver",
@@ -1763,6 +1764,10 @@
           "title": "Installerer og fjerner utvidelser",
           "detail": "Endrer hvilke programtillegg og temaer som er installert."
         },
+        "sitesOwnCopy": {
+          "title": "Klargjør kopier av nettsteder til å ta med",
+          "detail": "Lar et solgt nettsted pakkes med data og verktøy og gir administratoren nedlastingslenken."
+        },
         "cache": {
           "title": "Bruker hurtigbufferen",
           "detail": "Lagrer kortvarige kopier av data for å svare raskere."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Aktiver offentlige autentiseringsruter for kunder, som registrering, bekreftelse av e-post, glemt passord og tilbakestilling av passord.",
       "frontendRegistration": "Frontend-registrering",
       "allowNewCustomerSelfRegistration": "La nye kunder registrere seg selv på /register.",
+      "signupPagePath": "Registreringsside",
+      "signupPagePathDescription": "Hvor innloggingssiden sender personer uten konto: en adresse på dette nettstedet som begynner med /. La feltet stå tomt for /register.",
       "appAuthentication": "App-autentisering",
       "enableAppAuthenticationRoutes": "La apper som dette nettstedet betjener, bruke registrering, glemt passord og pålogging med Google/Apple, uavhengig av nettstedsbryterne ovenfor.",
       "appRegistration": "App-registrering",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "angitt i servermiljøet",
       "sourceDefault": "innebygd standard, ingenting er lagret",
       "routeNone": "Dette nettstedet sender ingen e-post: det har ingen egen e-postleverandør, og reserveløsningen for plattformens e-post er av.",
+      "routeSeller": "E-post fra dette nettstedet sendes via nettstedet som solgte det.",
       "routePlatformUnavailable": "Dette nettstedet sender ingen e-post: det bruker reserveløsningen for plattformens e-post, men plattformen har ingen e-postserver.",
       "routePlatform": "E-posten til dette nettstedet går via plattformens e-postserver, fordi det ikke har sin egen e-postleverandør.",
       "edit": "Rediger",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Eksporter og endre ID",
     "idChanged": "ID endret",
     "idChangedMessage": "{{from}} er nå {{to}}. Eksport: {{archive}}.",
-    "idNotChanged": "ID ikke endret"
+    "idNotChanged": "ID ikke endret",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Installert",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Utvidelsen trenger nyere plattform",
           "trigger": "Når en utvidelse trenger en nyere plattformversjon enn denne."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

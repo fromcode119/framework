@@ -15,6 +15,7 @@ export class PluginHealthSupport {
       state: plugin.state,
       healthStatus: plugin.healthStatus,
       heldReason: plugin.heldReason,
+      heldDetail: plugin.heldDetail,
       error: plugin.error,
       // Everything it asks for, network grants included — what its approved set is compared with.
       manifestCapabilities: PluginConsentSet.of(plugin.manifest),

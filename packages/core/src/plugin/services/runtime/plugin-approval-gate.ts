@@ -14,6 +14,8 @@ import { PluginNetworkDeclaration } from '@core/plugin/consent/plugin-network-de
 import { PluginHeldReason } from '@core/plugin/services/enums/plugin-held-reason.enum';
 import { PluginRegistryHealth } from '@core/plugin/services/enums/plugin-registry-health.enum';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
+import { IPluginRunObstacle } from '@core/plugin/services/runtime/interfaces/plugin-run-obstacle.interface';
+import { PluginRunRequirements } from '@core/plugin/services/runtime/plugin-run-requirements';
 import { PluginStateService } from '@core/plugin/services/runtime/plugin-state-service';
 import { PluginTeardownService } from '@core/plugin/services/runtime/plugin-teardown-service';
 import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
@@ -29,13 +31,14 @@ import { FrameworkAdminAlerts } from '@core/email/framework-admin-alerts';
 export class PluginApprovalGate {
   static readonly WAITING_TEMPLATE = 'plugin-approval-waiting';
   static readonly AUTO_APPROVED_TEMPLATE = 'plugin-capabilities-auto-approved';
-  static readonly CORE_TOO_OLD_TEMPLATE = 'plugin-core-too-old';
   static readonly NETWORK_NARROWED_TEMPLATE = 'plugin-network-narrowed';
   constructor(
     private readonly manager: IPluginManagerInterface,
     private readonly registry: PluginStateService,
     private readonly teardown: PluginTeardownService,
     private readonly logger: Logger,
+    /** What the installation itself must have; new files are checked for it here, like their approval. */
+    private readonly requirements?: PluginRunRequirements,
   ) {}
 
   /** What the consent dialog shows for an installed plugin; `registered` are the collections its code registered. */
@@ -83,7 +86,8 @@ export class PluginApprovalGate {
 
   /**
    * New files are in place (a hot update, a Sources build, an upload). When their manifest asks for more
-   * than was approved, the plugin is stopped and held, and its registration hooks wait for the approval.
+   * than was approved, or they need a key this installation has not got, the plugin is stopped and held,
+   * and its registration hooks wait until that is settled.
    * True when it was held.
    */
   async holdIfUnapproved(slug: string, manifest: IPluginManifest): Promise<boolean> {
@@ -91,11 +95,13 @@ export class PluginApprovalGate {
     if (!plugin) return false;
     const approved = await this.carryForward(slug, manifest, plugin.approvedCapabilities || []);
     plugin.approvedCapabilities = approved;
-    if (PluginConsentSet.covers(manifest, approved)) return false;
+    const missingKey = await this.requirements?.missingKey({ manifest }, plugin.path);
+    if (!missingKey && PluginConsentSet.covers(manifest, approved)) return false;
     const savedVersion = plugin.manifest.version;
     plugin.manifest = manifest;
     plugin.registrationDeferred ??= { isFreshInstall: false, savedVersion };
-    await this.hold(slug, approved.length ? PluginHeldReason.CAPABILITY_DRIFT : PluginHeldReason.AWAITING_APPROVAL);
+    if (missingKey) await this.hold(slug, missingKey.reason, missingKey);
+    else await this.hold(slug, approved.length ? PluginHeldReason.CAPABILITY_DRIFT : PluginHeldReason.AWAITING_APPROVAL);
     return true;
   }
 
@@ -103,19 +109,20 @@ export class PluginApprovalGate {
    * Stops a plugin that asks for more than it was approved for, and marks it held so the console shows
    * the approval it waits on. Active plugins that depend on it answer as if it were missing.
    */
-  async hold(slug: string, reason: PluginHeldReason, notice?: { template: string; data: Record<string, unknown>; logLine: string }): Promise<void> {
+  async hold(slug: string, reason: PluginHeldReason, notice?: IPluginRunObstacle): Promise<void> {
     const plugin = this.manager.plugins.get(slug);
     if (!plugin) return;
     if (plugin.state === PluginState.ACTIVE) await this.teardown.disable(slug, { ignoreDependents: true });
     plugin.state = PluginState.INACTIVE;
     plugin.heldReason = reason;
+    plugin.heldDetail = notice?.message;
     plugin.healthStatus = PluginRegistryHealth.WARNING;
     await this.registry.markPluginHeld(slug, reason);
     // A hold with a cause of its own (e.g. a too-old core) carries its own notice; the consent wording
     // below is only right for an approval hold and would mislead for anything else.
     if (notice) {
-      this.logger.warn(notice.logLine);
-      await this.notify(notice.template, notice.data);
+      this.logger.warn(`Plugin "${slug}" HELD: ${notice.message}`);
+      await this.notify(notice.template, { slug, message: notice.message });
       return;
     }
     const missing = PluginConsentSet.missing(plugin.manifest, plugin.approvedCapabilities);

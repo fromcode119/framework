@@ -1,3 +1,4 @@
+import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { FormEvent, ReactNode } from 'react';
 import { AppPathConstants, RouteConstants } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
@@ -71,7 +72,7 @@ export class AuthEmailChangeForm extends AuthFormBase<IAuthFormProps & { siteSig
     const { status, token, error } = this.state;
     if (status === AuthVerifyStatus.VERIFIED) {
       return (
-        <div className="fc-auth__card">
+        <div className="fc-auth__card" data-auth-view={AuthView.RESET.value}>
           <h1 className="fc-auth__title">{this.tr('auth.emailChange.doneTitle', 'Your email address is changed')}</h1>
           <div className="fc-auth__notice">{this.tr('auth.emailChange.doneBody', 'Sign in again with the new address.')}</div>
           {this.props.siteSignIn ? (
@@ -82,7 +83,7 @@ export class AuthEmailChangeForm extends AuthFormBase<IAuthFormProps & { siteSig
     }
     const verifying = status === AuthVerifyStatus.VERIFYING;
     return (
-      <div className="fc-auth__card">
+      <div className="fc-auth__card" data-auth-view={AuthView.RESET.value}>
         <h1 className="fc-auth__title">{this.tr('auth.emailChange.title', 'Confirm your new email address')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.emailChange.subtitle', 'Finish changing the email address of your account.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>

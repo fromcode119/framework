@@ -1478,6 +1478,7 @@
       "needsAttention": "Aird ag teastáil",
       "needsReApproval": "Athcheadú ag teastáil",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Athrú cumais ón gceadú: {{drift}}",
       "heldPendingReApprovalOf": "Coinnithe go dtí go n-athcheadófar na cumais athraithe.",
       "approveEnable": "Ceadaigh agus cumasaigh",
@@ -1763,6 +1764,10 @@
           "title": "Suiteálann agus baineann sé síntí",
           "detail": "Athraíonn sé na breiseáin agus na téamaí atá suiteáilte."
         },
+        "sitesOwnCopy": {
+          "title": "Ullmhaíonn sé cóipeanna de shuíomhanna le tabhairt leat",
+          "detail": "Ligeann sé suíomh díolta a phacáil lena shonraí agus a uirlisí, agus tugann sé an nasc íoslódála dá riarthóir."
+        },
         "cache": {
           "title": "Úsáideann sé an taisce",
           "detail": "Coinníonn sé cóipeanna gearrshaolacha de shonraí chun freagairt níos tapúla."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Cumasaigh bealaí poiblí fíordheimhnithe custaiméirí, mar shampla clárú, fíorú ríomhphoist, pasfhocal dearmadta agus athshocrú pasfhocail.",
       "frontendRegistration": "Clárú Tosaigh",
       "allowNewCustomerSelfRegistration": "Lig do chustaiméirí nua clárú iad féin ag /register.",
+      "signupPagePath": "Leathanach clárúcháin",
+      "signupPagePathDescription": "An áit a seolann an leathanach sínithe isteach daoine gan chuntas: seoladh ar an suíomh seo a thosaíonn le /. Fág folamh le haghaidh /register.",
       "appAuthentication": "Fíordheimhniú Aipe",
       "enableAppAuthenticationRoutes": "Lig d'aipeanna a fhreastalaíonn an suíomh seo clárú, pasfhocal dearmadta agus logáil isteach le Google/Apple a úsáid, go neamhspleách ar lasca an tsuímh thuas.",
       "appRegistration": "Clárú Aipe",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "socraithe i dtimpeallacht an fhreastalaí",
       "sourceDefault": "an réamhshocrú ionsuite, níor sábháladh aon rud",
       "routeNone": "Ní sheoltar aon ríomhphost ón suíomh seo: níl a sholáthraí ríomhphoist féin aige, agus tá cúltaca ríomhphoist an ardáin múchta.",
+      "routeSeller": "Seoltar ríomhphost an tsuímh seo tríd an suíomh a dhíol é.",
       "routePlatformUnavailable": "Ní sheoltar aon ríomhphost ón suíomh seo: úsáideann sé cúltaca ríomhphoist an ardáin, ach níl freastalaí ríomhphoist ag an ardán.",
       "routePlatform": "Téann ríomhphost an tsuímh seo trí fhreastalaí ríomhphoist an ardáin, mar níl a sholáthraí ríomhphoist féin aige.",
       "edit": "Cuir in eagar",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Easpórtáil agus athraigh an ID",
     "idChanged": "ID athraithe",
     "idChangedMessage": "Is é {{to}} anois {{from}}. Easpórtáil: {{archive}}.",
-    "idNotChanged": "Níor athraíodh an ID"
+    "idNotChanged": "Níor athraíodh an ID",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Suiteáilte",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Teastaíonn ardán níos nuaí ón mbreiseán",
           "trigger": "Nuair a theastaíonn leagan níos nuaí den ardán ó bhreiseán ná an ceann seo."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

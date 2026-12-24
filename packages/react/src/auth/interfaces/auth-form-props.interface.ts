@@ -14,4 +14,11 @@ export interface IAuthFormProps {
    * Given, the provider buttons are in the first paint; absent, the form asks for them after it mounts.
    */
   ssoProviders?: unknown;
+  /**
+   * The page the sign-in form's sign-up link opens, as the server resolved it for this site. Blank when the
+   * site takes no registrations, and then there is no link. Absent (a page that does not say) = `/register`.
+   */
+  signUpPath?: string;
+  /** The site's own words by translation key (`AuthWords`); a key it lacks reads the framework's copy. */
+  words?: Record<string, string>;
 }

@@ -40,6 +40,16 @@ describe('SdkBoundaryGuard and sandboxed frame scripts', () => {
     expect(SdkBoundaryGuard.run()).toBe(1);
   });
 
+  it('does not report browser state in a head script, which runs before the SDK exists', () => {
+    theme({ 'src/boot/head.ts': "export class Head { static member = () => document.cookie || localStorage.getItem('draft'); }\n" });
+    expect(SdkBoundaryGuard.run()).toBe(0);
+  });
+
+  it('still reports browser state in another file beside the head script', () => {
+    theme({ 'src/boot/menu.ts': "export class Menu { static open = () => localStorage.getItem('open'); }\n" });
+    expect(SdkBoundaryGuard.run()).toBe(1);
+  });
+
   it('still reports a forbidden framework import inside sandbox/', () => {
     theme({ 'src/lib/sandbox/frame.ts': "import { Something } from '@fromcode119/core';\nexport class Frame { static x = Something; }\n" });
     expect(SdkBoundaryGuard.run()).toBe(1);

@@ -1,4 +1,5 @@
 import { FrontendConfigCache } from '../../resolution/frontend-config-cache';
+import { HoldingPage } from '../holding-page';
 
 /**
  * Whether THIS site may be indexed, read off the payload the storefront already fetches per render.
@@ -33,6 +34,16 @@ export class SiteVisibilityVerdict {
       return site.isReadable === true || site.preview === true;
     } catch {
       return true;
+    }
+  }
+
+  /** The answer of the closed site: its operator's words and its theme's page, or the framework's own when there are none. */
+  static async holdingResponse(): Promise<Response> {
+    try {
+      const site = (await FrontendConfigCache.read() as { site?: { holdingMessage?: unknown; holdingPage?: unknown } } | null)?.site;
+      return HoldingPage.response(String(site?.holdingMessage ?? '').trim(), String(site?.holdingPage ?? ''));
+    } catch {
+      return HoldingPage.response();
     }
   }
 

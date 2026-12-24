@@ -1,7 +1,8 @@
 import path from 'path';
 import { DatabaseConnectionUrls, DatabaseFactory } from '@fromcode119/database';
 import {
-  ProjectPaths, SystemConstants, TenantArchiveReader, TenantImportExecutor, TenantImportIdentity,
+  BootstrapSecretsService, DatabaseConnectionFileService,
+  AppearanceManager, Logger, ProjectPaths, SystemConstants, TenantArchiveReader, TenantImportExecutor, TenantImportIdentity,
   TenantImportPlan, TenantImportPlanner, TenantRegistryService, TenantResolverService, TenantTableCatalog,
 } from '@fromcode119/core';
 
@@ -37,6 +38,8 @@ export class TenantImportCli {
     }
 
     const archivePath = path.resolve(TenantImportCli.required(args.archive, '--archive'));
+    BootstrapSecretsService.adopt(); // the keys and the database the setup wrote down, as the api reads them
+    DatabaseConnectionFileService.adopt();
     const platformUrl = args.platform || DatabaseConnectionUrls.migration() || DatabaseConnectionUrls.runtime();
     if (!platformUrl) throw new Error('No platform database: pass --platform or set DATABASE_MIGRATION_URL / DATABASE_URL.');
     const uploadsDir = args.uploads ? path.resolve(args.uploads) : ProjectPaths.getUploadsDir();
@@ -68,8 +71,7 @@ export class TenantImportCli {
       // policies on a platform with no sites — so it is the tables carrying the site column, as the
       // export CLI already reads them.
       const catalog = new TenantTableCatalog(db, [], installed.plugins.keys());
-      let tables = await catalog.byPolicy();
-      if (tables.length === 0) tables = await catalog.byColumn();
+      const tables = (await registry.count()) > 0 ? await catalog.byPolicy() : await catalog.byColumn();
       if (tables.length === 0) throw new Error('This platform has no tenant tables at all; boot it once so the schema exists.');
 
       const planner = new TenantImportPlanner(db, registry, tables, installed, uploadsDir, catalog.hasSchemaReferences);
@@ -97,7 +99,7 @@ export class TenantImportCli {
       }
       const result = await new TenantImportExecutor(db, registry, tables, uploadsDir, transitPassphrase).execute(reader, identity, plan);
       console.log(`[tenant-import] imported "${result.tenant.slug}": ${result.totalRows} row(s), ${result.remappedTables.length} table(s) re-numbered.`);
-      console.log(`[tenant-import] the site arrives ${identity.environment} and private — publish it from Sites when you mean to.`);
+      console.log(`[tenant-import] the site arrives ${identity.environment.value} and ${identity.visibility.value}.`);
       return 0;
     } finally {
       reader.close();
@@ -110,7 +112,7 @@ export class TenantImportCli {
    * Read from the DATABASE rather than a plugin manager: a CLI runs no plugin host, and the rows are
    * what a running server would have loaded anyway.
    */
-  private static async installed(db: any): Promise<{ plugins: Map<string, string>; themes: Map<string, string> }> {
+  private static async installed(db: any): Promise<{ plugins: Map<string, string>; themes: Map<string, string>; appearances: ReadonlySet<string> }> {
     const plugins = new Map<string, string>();
     const themes = new Map<string, string>();
     if (await db.tableExists(SystemConstants.TABLE.PLUGINS)) {
@@ -123,7 +125,8 @@ export class TenantImportCli {
         themes.set(String(row.slug), String(row.version ?? ''));
       }
     }
-    return { plugins, themes };
+    const appearances = new Set(new AppearanceManager(new Logger({ namespace: 'tenant-import' })).list().map((entry) => entry.slug));
+    return { plugins, themes, appearances };
   }
 
   /** The plan, in the terms the admin screen states it — blockers last, because they are the answer. */

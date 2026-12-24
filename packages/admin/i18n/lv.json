@@ -1478,6 +1478,7 @@
       "needsAttention": "Nepieciešama uzmanība",
       "needsReApproval": "Nepieciešama atkārtota apstiprināšana",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Iespēju izmaiņas kopš apstiprināšanas: {{drift}}",
       "heldPendingReApprovalOf": "Aizturēts, līdz tiks atkārtoti apstiprinātas mainītās iespējas.",
       "approveEnable": "Apstiprināt un iespējot",
@@ -1763,6 +1764,10 @@
           "title": "Instalē un noņem paplašinājumus",
           "detail": "Maina, kuri spraudņi un motīvi ir instalēti."
         },
+        "sitesOwnCopy": {
+          "title": "Sagatavo vietņu kopijas līdzņemšanai",
+          "detail": "Ļauj iepakot pārdotu vietni ar tās datiem un rīkiem un dod tās administratoram lejupielādes saiti."
+        },
         "cache": {
           "title": "Izmanto kešatmiņu",
           "detail": "Glabā īslaicīgas datu kopijas, lai atbildētu ātrāk."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Iespējot publiskos klientu autentifikācijas maršrutus, piemēram, reģistrāciju, e-pasta verifikāciju, aizmirstas paroles un paroles atiestatīšanu.",
       "frontendRegistration": "Priekšpuses reģistrācija",
       "allowNewCustomerSelfRegistration": "Atļaut jauniem klientiem pašiem reģistrēties vietnē /register.",
+      "signupPagePath": "Reģistrācijas lapa",
+      "signupPagePathDescription": "Kurp pieteikšanās lapa novirza cilvēkus bez konta: šīs vietnes adrese, kas sākas ar /. Tukšs nozīmē /register.",
       "appAuthentication": "Lietotņu autentifikācija",
       "enableAppAuthenticationRoutes": "Ļaut šīs vietnes apkalpotajām lietotnēm izmantot reģistrāciju, aizmirstas paroles atjaunošanu un pieteikšanos ar Google/Apple neatkarīgi no augstāk esošajiem vietnes slēdžiem.",
       "appRegistration": "Reģistrācija lietotnēs",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "iestatīts servera vidē",
       "sourceDefault": "iebūvētais noklusējums, nekas nav saglabāts",
       "routeNone": "Šī vietne nesūta e-pastus: tai nav sava pasta pakalpojumu sniedzēja, un platformas pasta rezerves variants ir izslēgts.",
+      "routeSeller": "Šīs vietnes e-pastus sūta vietne, kas to pārdeva.",
       "routePlatformUnavailable": "Šī vietne nesūta e-pastus: tā izmanto platformas pasta rezerves variantu, bet platformai nav pasta servera.",
       "routePlatform": "Šīs vietnes e-pasti iet caur platformas pasta serveri, jo tai nav sava pasta pakalpojumu sniedzēja.",
       "edit": "Rediģēt",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Eksportēt un mainīt ID",
     "idChanged": "ID mainīts",
     "idChangedMessage": "{{from}} tagad ir {{to}}. Eksports: {{archive}}.",
-    "idNotChanged": "ID nav mainīts"
+    "idNotChanged": "ID nav mainīts",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Instalētie",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Spraudnim vajag jaunāku platformu",
           "trigger": "Kad spraudnim vajag jaunāku platformas versiju nekā šī."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

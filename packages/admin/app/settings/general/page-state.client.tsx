@@ -27,6 +27,7 @@ export abstract class GeneralSettingsPageState extends AdminComponent {
     'notification_email',
     'notification_email_cc',
     'account_section_order',
+    'signup_page_path',
     'frontend_url',
     'admin_url',
     'api_url',

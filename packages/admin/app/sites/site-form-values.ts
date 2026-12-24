@@ -31,6 +31,21 @@ export class SiteFormValues {
     readonly signupDomain: string = '',
     /** Host -> the extension slug an api host answers at its root. Absent means the api itself. */
     readonly hostPlugins: Record<string, string> = {},
+    /** Site only: a sold site is built first and its buyer sees it once it is opened. */
+    readonly signupHeld: boolean = false,
+    /** What the site tells its visitors while it is not open. */
+    readonly holdingMessage: string = '',
+    /** The step of the work shown to them, and the steps this site's theme offers (read only here). */
+    readonly holdingStage: string = '',
+    readonly holdingStages: Array<{ value: string; label: string }> = [],
+    readonly holdingReadyAt: string = '',
+    /** Site only: how many hours after sign-up a sold site is promised for; 0 for no promise. */
+    readonly signupReadyHours: number = 0,
+    /** Site only: a sold site is closed when its buyer's plan ends. */
+    readonly signupCloses: boolean = false,
+    readonly closedByPlan: boolean = false,
+    /** Site only: the dates that do not count towards the promised day. */
+    readonly signupDaysOff: string[] = [],
   ) {}
 
   static empty(): SiteFormValues {
@@ -43,7 +58,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages, site.holdingReadyAt, site.signupWorkspace.readyHours, site.signupWorkspace.closes, site.closedByPlan, site.signupWorkspace.daysOff);
   }
 
   get isWorkspace(): boolean {
@@ -71,6 +86,15 @@ export class SiteFormValues {
       patch.signupPreset ?? this.signupPreset,
       patch.signupDomain ?? this.signupDomain,
       patch.hostPlugins ?? this.hostPlugins,
+      patch.signupHeld ?? this.signupHeld,
+      patch.holdingMessage ?? this.holdingMessage,
+      patch.holdingStage ?? this.holdingStage,
+      patch.holdingStages ?? this.holdingStages,
+      patch.holdingReadyAt ?? this.holdingReadyAt,
+      patch.signupReadyHours ?? this.signupReadyHours,
+      patch.signupCloses ?? this.signupCloses,
+      patch.closedByPlan ?? this.closedByPlan,
+      patch.signupDaysOff ?? this.signupDaysOff,
     );
   }
 
@@ -141,7 +165,11 @@ export class SiteFormValues {
         theme: this.theme,
         consolePath: this.consolePath.trim(),
         // Both cleared turns it off; the server refuses one without the other.
-        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim() },
+        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld, readyHours: this.signupReadyHours, closes: this.signupCloses, daysOff: this.signupDaysOff },
+        holdingMessage: this.holdingMessage,
+        holdingReadyAt: this.holdingReadyAt,
+        // Only where the theme has steps: the picker is not shown otherwise, so there is nothing to save.
+        ...(this.holdingStages.length > 0 ? { holdingStage: this.holdingStage } : {}),
       }),
     };
   }

@@ -1,4 +1,5 @@
 import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { Platform } from '@fromcode119/react-class-components';
 import { RouteConstants } from '@fromcode119/core/client';
@@ -12,7 +13,7 @@ import { IAuthResetFormState } from '@react/auth/interfaces/auth-reset-form-stat
  * shows a confirmation and sends the visitor back to sign in.
  */
 export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormState> {
-  state: IAuthResetFormState = { token: '', password: '', confirm: '', loading: false, done: false, error: '' };
+  state: IAuthResetFormState = { token: '', password: '', confirm: '', loading: false, done: false, error: '', linkSpent: false };
 
   componentDidMount(): void {
     super.componentDidMount();
@@ -23,7 +24,7 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
     event?.preventDefault();
     const { token, password, confirm } = this.state;
     if (!token) {
-      this.setState({ error: this.tr('auth.reset.missingToken', 'This reset link is invalid or has expired. Request a new one.') });
+      this.setState({ linkSpent: true, error: this.tr('auth.reset.missingToken', 'This reset link is invalid or has expired. Request a new one.') });
       return;
     }
     if (password !== confirm) {
@@ -38,7 +39,8 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
         setTimeout(() => window.location.assign(RouteConstants.SEGMENTS.LOGIN), 2500);
       }
     } catch (error: any) {
-      this.setState({ error: this.errorMessage(error, this.tr('auth.reset.failed', 'Could not reset the password. The link may have expired — request a new one.')) });
+      const body = error?.response?.data || error?.data || error?.body || error?.payload || {};
+      this.setState({ linkSpent: String(body?.code || '').startsWith('token'), error: this.errorMessage(error, this.tr('auth.reset.failed', 'Could not reset the password. The link may have expired — request a new one.')) });
     } finally {
       this.setState({ loading: false });
     }
@@ -51,10 +53,10 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
   }
 
   render(): ReactNode {
-    const { password, confirm, loading, done, error } = this.state;
+    const { password, confirm, loading, done, error, linkSpent } = this.state;
     if (done) {
       return (
-        <div className="fc-auth__card">
+        <div className="fc-auth__card" data-auth-view={AuthView.RESET_DONE.value}>
           <h1 className="fc-auth__title">{this.tr('auth.reset.doneTitle', 'Password updated')}</h1>
           <div className="fc-auth__notice">{this.tr('auth.reset.doneBody', 'Your password has been changed. Redirecting you to sign in…')}</div>
           <p className="fc-auth__switch">
@@ -66,11 +68,11 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
       );
     }
     return (
-      <div className="fc-auth__card">
+      <div className="fc-auth__card" data-auth-view={AuthView.RESET.value}>
         <h1 className="fc-auth__title">{this.tr('auth.reset.title', 'Set a new password')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.reset.subtitle', 'Choose a new password for your account.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
-          {error ? <div className="fc-auth__error">{error}</div> : null}
+          {error ? <div className="fc-auth__error" role="alert">{error}{linkSpent ? <>{' '}<a href={RouteConstants.SEGMENTS.FORGOT_PASSWORD} className="fc-auth__link">{this.tr('auth.reset.newLink', 'Send me a new link')}</a></> : null}</div> : null}
           {this.renderField(this.tr('auth.reset.newPassword', 'New password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password', placeholder: this.tr('auth.register.passwordHint', 'At least 8 characters') })}
           {this.renderField(this.tr('auth.reset.confirmPassword', 'Confirm password'), 'password', confirm, (v) => this.setState({ confirm: v }), { autoComplete: 'new-password', name: 'confirmPassword' })}
           <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">

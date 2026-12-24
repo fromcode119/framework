@@ -1478,6 +1478,7 @@
       "needsAttention": "Cần chú ý",
       "needsReApproval": "Cần phê duyệt lại",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Quyền hạn đã thay đổi kể từ khi phê duyệt: {{drift}}",
       "heldPendingReApprovalOf": "Bị tạm giữ chờ phê duyệt lại các quyền hạn đã thay đổi.",
       "approveEnable": "Phê duyệt và bật",
@@ -1763,6 +1764,10 @@
           "title": "Cài đặt và gỡ tiện ích mở rộng",
           "detail": "Thay đổi plugin và giao diện được cài đặt."
         },
+        "sitesOwnCopy": {
+          "title": "Chuẩn bị bản sao trang web để mang đi",
+          "detail": "Cho phép đóng gói một trang web đã bán cùng dữ liệu và công cụ, và đưa liên kết tải xuống cho quản trị viên của nó."
+        },
         "cache": {
           "title": "Sử dụng bộ nhớ đệm",
           "detail": "Giữ bản sao dữ liệu ngắn hạn để phản hồi nhanh hơn."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Bật các route xác thực công khai cho khách hàng như đăng ký, xác minh email, quên mật khẩu và đặt lại mật khẩu.",
       "frontendRegistration": "Đăng ký trên frontend",
       "allowNewCustomerSelfRegistration": "Cho phép khách hàng mới tự đăng ký tại /register.",
+      "signupPagePath": "Trang đăng ký",
+      "signupPagePathDescription": "Nơi trang đăng nhập đưa những người chưa có tài khoản đến: một địa chỉ trên trang web này bắt đầu bằng /. Để trống sẽ dùng /register.",
       "appAuthentication": "Xác thực ứng dụng",
       "enableAppAuthenticationRoutes": "Cho phép các ứng dụng do trang này phục vụ sử dụng đăng ký, quên mật khẩu và đăng nhập bằng Google/Apple, độc lập với các công tắc website ở trên.",
       "appRegistration": "Đăng ký trong ứng dụng",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "được đặt trong môi trường máy chủ",
       "sourceDefault": "giá trị mặc định có sẵn, chưa có gì được lưu",
       "routeNone": "Trang này không gửi email: không có nhà cung cấp email riêng, và email dự phòng của nền tảng đang tắt.",
+      "routeSeller": "Email của trang này được gửi qua trang đã bán nó.",
       "routePlatformUnavailable": "Trang này không gửi email: dùng email dự phòng của nền tảng, nhưng nền tảng không có máy chủ email.",
       "routePlatform": "Email của trang này đi qua máy chủ email của nền tảng, vì trang không có nhà cung cấp email riêng.",
       "edit": "Sửa",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Xuất và đổi ID",
     "idChanged": "Đã đổi ID",
     "idChangedMessage": "{{from}} giờ là {{to}}. Bản xuất: {{archive}}.",
-    "idNotChanged": "Chưa đổi ID"
+    "idNotChanged": "Chưa đổi ID",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Đã cài đặt",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin cần nền tảng mới hơn",
           "trigger": "Khi một plugin cần phiên bản nền tảng mới hơn bản này."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

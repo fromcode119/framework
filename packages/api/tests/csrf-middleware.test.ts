@@ -52,6 +52,26 @@ describe('CSRFMiddleware', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['a form on the site itself passes', 'same-origin', 'navigate', true],
+    ['a form on another site is refused', 'cross-site', 'navigate', false],
+    ['a form on another host of the same domain is refused', 'same-site', 'navigate', false],
+    ['a script call still needs the token', 'same-origin', 'cors', false],
+  ])('%s', async (_label, site, mode, passes) => {
+    const req: any = {
+      method: 'POST', path: '/v1/plugins/example/answer',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', 'sec-fetch-site': site, 'sec-fetch-mode': mode, cookie: `${CookieConstants.AUTH_TOKEN}=session-jwt` },
+      cookies: {}, get(name: string) { return this.headers[name.toLowerCase()]; },
+    };
+    const res: any = { cookie: vi.fn(), status: vi.fn(), json: vi.fn() };
+    res.status.mockReturnValue(res);
+    const next = vi.fn();
+
+    await new CSRFMiddleware().handle(req, res, next);
+
+    expect(next).toHaveBeenCalledTimes(passes ? 1 : 0);
+  });
+
   /** The updater service reports to `/internal/updater/status` with the deployment secret, never a cookie. */
   describe('a service of this deployment on an /internal route', () => {
     const post = (headers: Record<string, string>) => ({

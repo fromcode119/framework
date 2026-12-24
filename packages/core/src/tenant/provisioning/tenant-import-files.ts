@@ -13,6 +13,7 @@ import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-re
  */
 export class TenantImportFiles {
   private readonly renamed = new Map<string, string>();
+  private readonly written: string[] = [];
 
   constructor(private readonly uploadsDir: string) {}
 
@@ -23,10 +24,16 @@ export class TenantImportFiles {
       if (!from) continue;
       const target = this.freeName(name, tenantId);
       if (target !== name) this.renamed.set(name, target);
+      this.written.push(target);
       fs.copyFileSync(from, path.join(this.uploadsDir, target));
     }
     if (this.renamed.size > 0) warnings.push(`${this.renamed.size} file(s) were stored under a suffixed name because the original name was taken.`);
     return this;
+  }
+
+  /** Takes back every file this import put here, after the rows that would have named them were rolled back. */
+  undo(): void {
+    for (const name of this.written.splice(0)) fs.rmSync(path.join(this.uploadsDir, name), { force: true });
   }
 
   /** Rewrites `path` / `optimized_path` of a media row whose file was renamed. */

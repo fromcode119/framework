@@ -1,14 +1,18 @@
 import http from 'http';
+import { CertificateBundle } from '@fromcode119/core';
 
 /**
  * What the plain-HTTP listener does once this gateway is the thing terminating TLS.
  *
- * It stops being a way into the platform and becomes a signpost: everything is redirected to HTTPS.
+ * It stops being a way into the platform and becomes a signpost: every host is redirected to HTTPS.
  * Before TLS termination is switched on it must keep proxying exactly as it always has, because
  * something else is terminating TLS in front of it and every request arrives here over plain HTTP by
  * design — redirecting those would loop forever.
  *
- * So the whole policy is one question: is THIS process holding the certificates?
+ * The one time it still serves plainly is a new server: the api has answered that the platform holds NO
+ * certificate at all. Every HTTPS handshake would be refused then, so a redirect would lead nowhere and the
+ * server could never be set up at its IP address. From the first certificate on, every name is redirected.
+ * Not knowing (the api is down and nothing is stored) is not that: it redirects.
  *
  * TWO THINGS ARE EXEMPT, and both are load-bearing.
  *
@@ -34,8 +38,8 @@ export class GatewayPlainListenerPolicy {
    * A request with no Host cannot be redirected anywhere meaningful, so it is handled normally and
    * refused further down like any other unknown host.
    */
-  redirectFor(req: http.IncomingMessage): string | null {
-    if (!this.terminatesTls) return null;
+  redirectFor(req: http.IncomingMessage, certificates: Pick<CertificateBundle, 'size'> | null): string | null {
+    if (!this.terminatesTls || certificates?.size === 0) return null;
 
     // Already secure in front of us. Redirecting would send it back around the same loop forever.
     const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
@@ -45,9 +49,10 @@ export class GatewayPlainListenerPolicy {
     if (GatewayPlainListenerPolicy.isChallengePath(req.url || '/')) return null;
 
     const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
-    if (!host) return null;
+    const name = host.replace(/:\d+$/, '');
+    if (!name) return null;
 
-    return `https://${host.replace(/:\d+$/, '')}${req.url || '/'}`;
+    return `https://${name}${req.url || '/'}`;
   }
 
   /** Whether this is a certificate authority asking us to prove we own the host. */

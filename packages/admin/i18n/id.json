@@ -1478,6 +1478,7 @@
       "needsAttention": "Perlu perhatian",
       "needsReApproval": "Perlu persetujuan ulang",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Perubahan kapabilitas sejak disetujui: {{drift}}",
       "heldPendingReApprovalOf": "Ditahan menunggu persetujuan ulang atas kapabilitas yang berubah.",
       "approveEnable": "Setujui & aktifkan",
@@ -1763,6 +1764,10 @@
           "title": "Memasang dan menghapus ekstensi",
           "detail": "Mengubah plugin dan tema yang terpasang."
         },
+        "sitesOwnCopy": {
+          "title": "Menyiapkan salinan situs untuk dibawa",
+          "detail": "Memungkinkan situs yang terjual dikemas beserta data dan alatnya, dan memberi administratornya tautan unduhan."
+        },
         "cache": {
           "title": "Menggunakan cache",
           "detail": "Menyimpan salinan data sementara agar dapat merespons lebih cepat."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Aktifkan rute autentikasi pelanggan publik seperti pendaftaran, verifikasi email, lupa kata sandi, dan reset kata sandi.",
       "frontendRegistration": "Pendaftaran Frontend",
       "allowNewCustomerSelfRegistration": "Izinkan pelanggan baru mendaftar sendiri di /register.",
+      "signupPagePath": "Halaman pendaftaran",
+      "signupPagePathDescription": "Tujuan halaman masuk bagi orang yang belum punya akun: alamat di situs ini yang diawali dengan /. Kosongkan untuk /register.",
       "appAuthentication": "Autentikasi Aplikasi",
       "enableAppAuthenticationRoutes": "Izinkan aplikasi yang dilayani situs ini menggunakan pendaftaran, lupa kata sandi, dan masuk dengan Google/Apple, terlepas dari pengaturan situs web di atas.",
       "appRegistration": "Pendaftaran Aplikasi",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "diatur di environment server",
       "sourceDefault": "bawaan sistem, belum ada yang disimpan",
       "routeNone": "Situs ini tidak mengirim email: tidak punya penyedia email sendiri, dan cadangan email platform nonaktif.",
+      "routeSeller": "Email situs ini dikirim melalui situs yang menjualnya.",
       "routePlatformUnavailable": "Situs ini tidak mengirim email: memakai cadangan email platform, tetapi platform tidak punya server email.",
       "routePlatform": "Email situs ini dikirim lewat server email platform, karena situs ini tidak punya penyedia email sendiri.",
       "edit": "Edit",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Ekspor dan ubah ID",
     "idChanged": "ID diubah",
     "idChangedMessage": "{{from}} sekarang {{to}}. Ekspor: {{archive}}.",
-    "idNotChanged": "ID tidak diubah"
+    "idNotChanged": "ID tidak diubah",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Terpasang",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin memerlukan platform lebih baru",
           "trigger": "Saat plugin memerlukan versi platform yang lebih baru dari ini."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

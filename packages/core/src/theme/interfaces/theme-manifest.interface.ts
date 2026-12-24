@@ -67,4 +67,11 @@ export interface IThemeManifest {
    * and the plugins running there (StorefrontContentSecurityPolicy).
    */
   network?: { hosts?: string[] };
+  /**
+   * The steps of the work the theme's page for a site that is not open yet shows. Each names the theme
+   * setting that holds its words, so they are edited with the theme's other settings; the operator picks
+   * the current one in the site's record, `initialStage` until then.
+   */
+  /** `dateLocale` names the setting that says how the promised day is written (en-GB); the site's own language when it is left out. */
+  holdingPage?: { dateLocale?: string; stages: { label: string; note?: string }[]; initialStage?: string };
 }

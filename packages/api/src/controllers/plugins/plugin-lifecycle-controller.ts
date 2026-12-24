@@ -107,7 +107,7 @@ export class PluginLifecycleController extends BaseController {
       const after = this.manager.plugins.get(slug);
       if (enabled && after && after.state !== PluginState.ACTIVE) {
         const reason = after.heldReason?.value ?? after.state.value;
-        return res.status(409).json({ code: 'PLUGIN_NOT_ENABLED', heldReason: after.heldReason?.value, error: `Plugin "${slug}" was not enabled: ${reason}.` });
+        return res.status(409).json({ code: 'PLUGIN_NOT_ENABLED', heldReason: after.heldReason?.value, error: after.heldDetail || `Plugin "${slug}" was not enabled: ${reason}.` });
       }
       res.json({ success: true, state: enabled ? 'active' : 'inactive' });
     } catch (err: any) {

@@ -6,6 +6,7 @@ import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+import { SoldSiteConsole } from '@core/tenant/sold-site-console';
 import { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
@@ -73,14 +74,13 @@ export class SiteBaseUrl {
     if (!scheme) return '';
 
     try {
-      const tenant = await TenantResolverService.shared(SiteBaseUrl.database).resolveById(id);
-      const host = SiteBaseUrl.hostFor(tenant, app);
+      const resolver = TenantResolverService.shared(SiteBaseUrl.database);
+      const tenant = await resolver.resolveById(id);
+      const shared = app === ApplicationUrlUtils.ADMIN_APP ? await SoldSiteConsole.hostOf(SiteBaseUrl.database, resolver, tenant) : '';
+      const host = shared || SiteBaseUrl.hostFor(tenant, app);
       return host ? `${scheme}://${host}${SiteBaseUrl.declaredPort(app, host)}` : '';
     } catch (error: unknown) {
-      SiteBaseUrl.logger.warn(
-        `Could not resolve the base URL for site "${id}". `
-        + `${error instanceof Error ? error.message : String(error)}`,
-      );
+      SiteBaseUrl.logger.warn(`Could not resolve the base URL for site "${id}". ${error instanceof Error ? error.message : String(error)}`);
       return '';
     }
   }

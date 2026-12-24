@@ -256,6 +256,37 @@ describe('a site’s storefront host follows its declared roles', () => {
   });
 });
 
+describe('the console of a site another site sold', () => {
+  const sold = TenantRecord.from({ id: 'my-site', slug: 'my-site', primary_host: 'mine.seller.example', host_aliases: '[]', state: 'active' });
+  const seller = (roles: string) => TenantRecord.from({ id: 'seller', slug: 'seller', primary_host: 'seller.example', host_aliases: '["app.seller.example"]', host_roles: roles, state: 'active' });
+  const wireSale = (site: TenantRecord, owner: TenantRecord, sale: WorkspaceSale | null) => {
+    SiteBaseUrl.registerDatabase({} as never);
+    vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveById: async (id: string) => (id === 'seller' ? owner : site) } as never);
+    vi.spyOn(WorkspaceSale, 'read').mockResolvedValue(sale);
+  };
+  const sale = new WorkspaceSale('seller', '7');
+
+  it('is the seller\'s customers\' console, where its buyer signs in; the storefront stays its own', async () => {
+    multiTenant();
+    withUrls('https://platform.example', '');
+    wireSale(sold, seller('{"app.seller.example":"customer-console"}'), sale);
+    expect(await SiteBaseUrl.forSite('my-site', ApplicationUrlUtils.ADMIN_APP)).toBe('https://app.seller.example');
+    expect(await SiteBaseUrl.forSite('my-site', ApplicationUrlUtils.FRONTEND_APP)).toBe('https://mine.seller.example');
+  });
+
+  it('is its own host when the seller has no such console, nobody sold it, or it declares a console host', async () => {
+    multiTenant();
+    withUrls('https://platform.example', '');
+    wireSale(sold, seller('{}'), sale);
+    expect(await SiteBaseUrl.forSite('my-site', ApplicationUrlUtils.ADMIN_APP)).toBe('https://mine.seller.example');
+    wireSale(sold, seller('{"app.seller.example":"customer-console"}'), null);
+    expect(await SiteBaseUrl.forSite('my-site', ApplicationUrlUtils.ADMIN_APP)).toBe('https://mine.seller.example');
+    const own = TenantRecord.from({ id: 'my-site', slug: 'my-site', primary_host: 'mine.seller.example', host_aliases: '["backend.mine.example"]', host_roles: '{"backend.mine.example":"admin"}', state: 'active' });
+    wireSale(own, seller('{"app.seller.example":"customer-console"}'), sale);
+    expect(await SiteBaseUrl.forSite('my-site', ApplicationUrlUtils.ADMIN_APP)).toBe('https://backend.mine.example');
+  });
+});
+
 describe('the console an operator reports being on', () => {
   const hosts: Record<string, any> = {
     'shop.customer.example': { id: 'my-site', isWorkspace: false },

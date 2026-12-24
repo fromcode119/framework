@@ -1478,6 +1478,7 @@
       "needsAttention": "Потребує уваги",
       "needsReApproval": "Потребує повторного схвалення",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Зміни дозволів після схвалення: {{drift}}",
       "heldPendingReApprovalOf": "Призупинено до повторного схвалення змінених дозволів.",
       "approveEnable": "Схвалити й увімкнути",
@@ -1763,6 +1764,10 @@
           "title": "Встановлює та видаляє розширення",
           "detail": "Змінює набір встановлених плагінів і тем."
         },
+        "sitesOwnCopy": {
+          "title": "Готує копії сайтів, які можна забрати",
+          "detail": "Дозволяє запакувати проданий сайт з його даними та інструментами й дає його адміністратору посилання для завантаження."
+        },
         "cache": {
           "title": "Використовує кеш",
           "detail": "Зберігає тимчасові копії даних, щоб відповідати швидше."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Увімкнути публічні маршрути автентифікації клієнтів: реєстрація, підтвердження email, відновлення та скидання пароля.",
       "frontendRegistration": "Реєстрація на фронтенді",
       "allowNewCustomerSelfRegistration": "Дозволити новим клієнтам самостійну реєстрацію на /register.",
+      "signupPagePath": "Сторінка реєстрації",
+      "signupPagePathDescription": "Куди сторінка входу спрямовує людей без облікового запису: адреса на цьому сайті, що починається з /. Порожнє поле означає /register.",
       "appAuthentication": "Автентифікація в застосунках",
       "enableAppAuthenticationRoutes": "Дозволити застосункам цього сайту використовувати реєстрацію, відновлення пароля та вхід через Google/Apple незалежно від перемикачів вебсайту вище.",
       "appRegistration": "Реєстрація в застосунках",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "задано в середовищі сервера",
       "sourceDefault": "вбудоване значення за замовчуванням, нічого не збережено",
       "routeNone": "Цей сайт не надсилає листів: у нього немає власного поштового провайдера, а резервна пошта платформи вимкнена.",
+      "routeSeller": "Листи цього сайту надсилаються через сайт, який його продав.",
       "routePlatformUnavailable": "Цей сайт не надсилає листів: він використовує резервну пошту платформи, але в платформи немає поштового сервера.",
       "routePlatform": "Листи цього сайту йдуть через поштовий сервер платформи, бо в нього немає власного поштового провайдера.",
       "edit": "Редагувати",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Експортувати й змінити ID",
     "idChanged": "ID змінено",
     "idChangedMessage": "{{from}} тепер {{to}}. Експорт: {{archive}}.",
-    "idNotChanged": "ID не змінено"
+    "idNotChanged": "ID не змінено",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Встановлені",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Плагіну потрібна новіша платформа",
           "trigger": "Коли плагіну потрібна новіша версія платформи, ніж ця."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

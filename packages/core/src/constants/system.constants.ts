@@ -146,6 +146,8 @@ export class SystemConstants {
   /** Where tenant archives (exports, pre-delete safety copies) live under the backups root. */
   static readonly BACKUPS = {
     TENANTS_SUBDIR: 'tenants',
+    /** The packages sold sites are taken away with, one folder per workspace. */
+    OWN_COPIES_SUBDIR: 'own-copies',
   };
 
   static readonly STORAGE = StorageConstants.ALL;

@@ -2,6 +2,7 @@ import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /**
@@ -35,13 +36,12 @@ export class SelfServeWorkspaceService {
    * offers one (the operator turned it off between sign-up and verification). The full address is the
    * caller's to build: only the request knows the scheme and port the person reached the platform on.
    */
-  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string } | null> {
+  async provision(input: { siteId: string; name: string; email: string; userId: string }): Promise<{ slug: string; host: string; siteHost: string; siteHeld: boolean; readyAt: string } | null> {
     const offer = await this.offerFor(input.siteId);
     if (!offer.enabled) return null;
     const preset = this.tenants.preset(offer.preset);
     if (!preset) throw new Error(`The sign-up preset "${offer.preset}" is not installed on this platform.`);
-    const taken = await this.takenNames();
-    const slug = SelfServeWorkspaceService.freeLabel(SelfServeWorkspaceService.baseLabel(input.name, input.email), offer.domain, taken);
+    const slug = await this.freeSlug(offer, input.name, input.email);
     // A sold site is a public website, so it always has its address; it is refused here as well as when the offer is saved, because the offer may predate the preset.
     if (preset.kind.isSite && !offer.domain) throw new Error(`The "${preset.id}" preset sells sites, so the sign-up offer needs a domain.`);
     // No domain: the workspace has no address of its own and is opened in the site's console for its customers.
@@ -51,15 +51,38 @@ export class SelfServeWorkspaceService {
     const seller = await this.registry.get(input.siteId);
     const opensAt = seller?.customerConsoleHosts()[0] || host;
     if (!opensAt) throw new Error('This site gives sign-up workspaces no address and has no console for its customers to open them in.');
-    const created = await this.tenants.create(
+    const siteHeld = offer.held && preset.kind.isSite;
+    const readyAt = siteHeld ? offer.readyAt : '';
+    await this.tenants.create(
       { slug, primaryHost: host, kind: preset.kind.value, preset: offer.preset, adminEmail: input.email, ...(preset.kind.isSite ? { theme: preset.theme } : {}) },
       { id: input.userId, email: input.email, source: 'self-serve-signup', site: input.siteId },
       input.userId,
+      async (tenantId) => {
+        // Who sold it and to whom: what lets the selling site set this tenant's plan later and its console open it. The owner is the
+        // account the membership went to — the person's console account when the address has one. Written before the theme seeds
+        // the site, together with the name the person gave and the seller's country and languages, so the seed builds THIS site.
+        await new WorkspaceSale(input.siteId, await this.ownerOf(tenantId, input.userId), input.userId, siteHeld).write(this.db, tenantId);
+        if (!preset.kind.isSite) return;
+        const settings = new TenantSiteSettings(this.db);
+        await settings.inheritLocale(tenantId, input.siteId);
+        if (input.name.trim()) await settings.write(tenantId, SystemConstants.META_KEY.SITE_NAME, input.name.trim());
+        if (siteHeld) await settings.write(tenantId, SystemConstants.META_KEY.HOLDING_READY_AT, readyAt);
+      },
     );
-    // Who sold it and to whom: what lets the selling site set this tenant's plan later and its console open it. The owner is the
-    // account the membership went to — the person's console account when the address has one.
-    await new WorkspaceSale(input.siteId, await this.ownerOf(created.tenant.id, input.userId), input.userId).write(this.db, created.tenant.id);
-    return { slug, host: opensAt };
+    return { slug, host: opensAt, siteHost: preset.kind.isSite ? host : '', siteHeld, readyAt };
+  }
+
+  /**
+   * The address a sign-up under `name` gets if it is created now, or empty when the offer gives none. It is
+   * not held for anyone: somebody else confirming the same name first takes it.
+   */
+  async addressFor(siteId: string, name: string, email: string): Promise<string> {
+    const offer = await this.offerFor(siteId);
+    return offer.enabled && offer.domain ? `${await this.freeSlug(offer, name, email)}.${offer.domain}` : '';
+  }
+
+  private async freeSlug(offer: TenantSignupWorkspace, name: string, email: string): Promise<string> {
+    return SelfServeWorkspaceService.freeLabel(SelfServeWorkspaceService.baseLabel(name, email), offer.domain, await this.takenNames());
   }
 
   /** The account the new workspace's membership went to — read from the membership itself, never guessed. */

@@ -10,6 +10,8 @@ export class EmailDeliveryRoute extends Enum {
   static readonly OWN = new EmailDeliveryRoute('own');
   /** No provider of its own; it opted into the platform's mail server, which has a real one. */
   static readonly PLATFORM = new EmailDeliveryRoute('platform');
+  /** A workspace a site sold, with no provider of its own: the selling site's mail sends it. */
+  static readonly SELLER = new EmailDeliveryRoute('seller');
   /** No provider of its own and the platform's mail server is off for it: nothing is sent. */
   static readonly NONE = new EmailDeliveryRoute('none');
   /** It opted into the platform's mail server, but the platform has none (only the mock): nothing is sent. */

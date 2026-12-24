@@ -1478,6 +1478,7 @@
       "needsAttention": "Χρειάζεται προσοχή",
       "needsReApproval": "Χρειάζεται επανέγκριση",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Αλλαγή δυνατοτήτων από την έγκριση: {{drift}}",
       "heldPendingReApprovalOf": "Σε αναμονή επανέγκρισης των αλλαγμένων δυνατοτήτων.",
       "approveEnable": "Έγκριση και ενεργοποίηση",
@@ -1763,6 +1764,10 @@
           "title": "Εγκαθιστά και αφαιρεί επεκτάσεις",
           "detail": "Αλλάζει ποια πρόσθετα και θέματα είναι εγκατεστημένα."
         },
+        "sitesOwnCopy": {
+          "title": "Ετοιμάζει αντίγραφα ιστότοπων για παραλαβή",
+          "detail": "Επιτρέπει το πακετάρισμα ενός πουλημένου ιστότοπου με τα δεδομένα και τα εργαλεία του και δίνει στον διαχειριστή του τον σύνδεσμο λήψης."
+        },
         "cache": {
           "title": "Χρησιμοποιεί την κρυφή μνήμη",
           "detail": "Διατηρεί προσωρινά αντίγραφα δεδομένων για ταχύτερες απαντήσεις."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Ενεργοποίηση δημόσιων διαδρομών ταυτοποίησης πελατών, όπως εγγραφή, επαλήθευση email, ξέχασα τον κωδικό και επαναφορά κωδικού.",
       "frontendRegistration": "Εγγραφή στο frontend",
       "allowNewCustomerSelfRegistration": "Να επιτρέπεται η αυτοεγγραφή νέων πελατών στο /register.",
+      "signupPagePath": "Σελίδα εγγραφής",
+      "signupPagePathDescription": "Πού στέλνει η σελίδα σύνδεσης όσους δεν έχουν λογαριασμό: μια διεύθυνση σε αυτόν τον ιστότοπο που αρχίζει με /. Κενό σημαίνει /register.",
       "appAuthentication": "Ταυτοποίηση εφαρμογών",
       "enableAppAuthenticationRoutes": "Οι εφαρμογές που εξυπηρετεί αυτός ο ιστότοπος μπορούν να χρησιμοποιούν εγγραφή, ξέχασα τον κωδικό και σύνδεση με Google/Apple, ανεξάρτητα από τους παραπάνω διακόπτες του ιστότοπου.",
       "appRegistration": "Εγγραφή μέσω εφαρμογών",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "ορίστηκε στο περιβάλλον του διακομιστή",
       "sourceDefault": "η ενσωματωμένη προεπιλογή, δεν έχει αποθηκευτεί τίποτα",
       "routeNone": "Αυτός ο ιστότοπος δεν στέλνει email: δεν έχει δικό του πάροχο αλληλογραφίας και η εφεδρική αλληλογραφία πλατφόρμας είναι ανενεργή.",
+      "routeSeller": "Τα email αυτού του ιστότοπου στέλνονται μέσω του ιστότοπου που τον πούλησε.",
       "routePlatformUnavailable": "Αυτός ο ιστότοπος δεν στέλνει email: χρησιμοποιεί την εφεδρική αλληλογραφία πλατφόρμας, αλλά η πλατφόρμα δεν έχει διακομιστή αλληλογραφίας.",
       "routePlatform": "Τα email αυτού του ιστότοπου περνούν από τον διακομιστή αλληλογραφίας της πλατφόρμας, επειδή δεν έχει δικό του πάροχο.",
       "edit": "Επεξεργασία",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Εξαγωγή και αλλαγή ID",
     "idChanged": "Το ID άλλαξε",
     "idChangedMessage": "Το {{from}} είναι τώρα {{to}}. Εξαγωγή: {{archive}}.",
-    "idNotChanged": "Το ID δεν άλλαξε"
+    "idNotChanged": "Το ID δεν άλλαξε",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Εγκατεστημένα",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Το πρόσθετο θέλει νεότερη πλατφόρμα",
           "trigger": "Όταν ένα πρόσθετο χρειάζεται νεότερη έκδοση πλατφόρμας από αυτήν."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

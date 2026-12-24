@@ -84,16 +84,21 @@ export class ErrorResponseMiddleware {
     return status === ErrorResponseMiddleware.SERVER_STATUS ? 'Internal Server Error' : 'Request Failed';
   }
 
+  /** Without the query string: tokens, emails and download keys travel there. */
+  private static pathOf(req: Request): string {
+    return String(req.originalUrl || req.path || '').split('?')[0];
+  }
+
   private log(error: unknown, req: Request): void {
     const origin = AsyncRouteGuard.originOf(error);
     const where = origin
       ? `${origin.source} ${origin.method} ${origin.path}`
-      : `${String(req.method || '')} ${String(req.originalUrl || req.path || '')}`;
+      : `${String(req.method || '')} ${ErrorResponseMiddleware.pathOf(req)}`;
 
     this.logger.error(`Unhandled route error [${where}]: ${this.readMessage(error)}`, {
       stack: this.readStack(error),
       source: origin?.source,
-      path: String(req.originalUrl || req.path || ''),
+      path: ErrorResponseMiddleware.pathOf(req),
       status: this.readStatus(error) || undefined,
     });
   }

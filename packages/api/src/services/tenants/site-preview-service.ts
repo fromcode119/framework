@@ -1,4 +1,4 @@
-import { ApiPathUtils, SitePreviewGrantService, SystemConstants, TenantMembershipService, TenantRecord, TenantResolverService } from '@fromcode119/core';
+import { ApiPathUtils, SitePreviewGrantService, SystemConstants, TenantMembershipService, TenantRecord, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
 import { SitePreviewLandingPath } from '@api/services/tenants/site-preview-landing-path';
 
 /**
@@ -20,6 +20,7 @@ export class SitePreviewService {
     private readonly tenants: TenantResolverService,
     private readonly grants: SitePreviewGrantService,
     private readonly memberships: TenantMembershipService,
+    private readonly db: unknown,
   ) {}
 
   /**
@@ -59,7 +60,8 @@ export class SitePreviewService {
     if (!account) return false;
     if (await this.memberships.isPlatformAdminAccount(account)) return true;
     const roles = await this.memberships.rolesForTenant(account, site.id);
-    return Array.isArray(roles) && roles.includes('admin');
+    if (!Array.isArray(roles) || !roles.includes('admin')) return false;
+    return !(await WorkspaceSale.hides(this.db, site.id, account));
   }
 
   /**

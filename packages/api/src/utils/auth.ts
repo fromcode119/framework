@@ -14,7 +14,8 @@ export class AuthUtils {
       }
 
       static isValidEmail(email: string): boolean {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            // The domain is letters, digits and hyphens between dots: a comma or a stray sign there reaches nobody.
+            return /^[^\s@,;<>()[\]"]+@(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}\p{N}-]{2,}$/u.test(email);
 
       }
 

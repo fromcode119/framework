@@ -19,7 +19,7 @@ import { TenantUploadsStatic } from '@api/server/tenant-uploads-static';
  * because new uploads are not in the shared parent to be found.
  */
 
-const HOSTS: Record<string, string> = { 'a.test': 'site-a', 'b.test': 'site-b' };
+const HOSTS: Record<string, string> = { 'a.test': 'site-a', 'b.test': 'site-b', 'app.a.test': 'site-a' };
 
 vi.mock('@fromcode119/core', async () => {
   const actual = await vi.importActual<any>('@fromcode119/core');
@@ -27,7 +27,7 @@ vi.mock('@fromcode119/core', async () => {
     ...actual,
     TenantMode: { isEnabled: () => true },
     TenantResolverService: {
-      shared: () => ({ resolveByHost: async (host: string) => (HOSTS[host] ? { id: HOSTS[host] } : null) }),
+      shared: () => ({ resolveByHost: async (host: string) => (HOSTS[host] ? { id: HOSTS[host], roleFor: (at: string) => (at.startsWith('app.') ? actual.TenantHostRole.CUSTOMER_CONSOLE : actual.TenantHostRole.STOREFRONT) } : null) }),
     },
     ProjectPaths: {
       getUploadsRoot: () => (globalThis as any).__uploadsRoot,
@@ -139,6 +139,14 @@ describe('tenant-scoped uploads static', () => {
 
     expect(inSite.text).toBe('A');
     expect(noSession.status).toBe(404);
+  });
+
+  it('serves a customers’ console the file of the site the person bought, not of the site that sells', async () => {
+    const consoleApp = express();
+    consoleApp.use('/uploads', new TenantUploadsStatic({}, {}, async (req) => (req.headers.cookie ? 'site-b' : null)).middleware());
+
+    expect((await request(consoleApp).get('/uploads/own.txt').set('Host', 'app.a.test').set('Cookie', 'fc_token=x')).text).toBe('B');
+    expect((await request(consoleApp).get('/uploads/own.txt').set('Host', 'app.a.test')).text).toBe('A');
   });
 
   it('never lets a session override the site a host names', async () => {

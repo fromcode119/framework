@@ -66,6 +66,28 @@ describe('SsoOauthClient', () => {
     await expect(new SsoOauthClient(SsoOauthProvider.GITHUB, config).identify('c', 'u', 'v')).rejects.toThrow(/bad_verification_code/);
   });
 
+  it('Facebook: no PKCE or nonce is sent, and the address is never called verified', async () => {
+    const client = new SsoOauthClient(SsoOauthProvider.FACEBOOK, config);
+    const url = new URL(client.authorizationUrl('https://shop.example/cb', 'st', 'ch', 'nonce-1'));
+    expect(url.origin + url.pathname).toMatch(/^https:\/\/www\.facebook\.com\/v\d+\.0\/dialog\/oauth$/);
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      response_type: 'code', client_id: 'client-1', redirect_uri: 'https://shop.example/cb', scope: 'public_profile email', state: 'st',
+    });
+
+    const fetchMock = vi.fn(async (address: string) => ({
+      ok: true, status: 200,
+      json: async () => (String(address).includes('/oauth/access_token')
+        ? { access_token: 'at' }
+        : { id: '42', email: 'Ana@Example.com', first_name: 'Ana', last_name: 'Petrova', verified: true }),
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const identity = await client.identify('code-1', 'https://shop.example/cb', 'v');
+    expect(identity).toMatchObject({ email: 'ana@example.com', emailVerified: false, firstName: 'Ana', lastName: 'Petrova', providerUserId: 'client-1:42' });
+    const asked = new URL(String((fetchMock.mock.calls[1] as any)[0]));
+    expect(asked.searchParams.get('fields')).toBe('id,email,first_name,last_name');
+    expect(asked.searchParams.get('appsecret_proof')).toMatch(/^[0-9a-f]{64}$/);
+  });
+
   const microsoftToken = (claims: Record<string, unknown>) => jwt.sign(
     { aud: 'client-1', email: 'ana@contoso.com', name: 'Ana Petrova', ...claims },
     'irrelevant', { expiresIn: '5m' },

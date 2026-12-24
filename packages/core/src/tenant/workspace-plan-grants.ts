@@ -1,5 +1,7 @@
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
+import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
+import { TenantVisibility } from '@core/enums/tenant-visibility.enum';
 import { TenantMembership } from '@core/tenant/tenant-membership';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
@@ -29,7 +31,24 @@ export class WorkspacePlanGrants {
       if (sale.buyerUserId === buyer && (await this.soldTo(seller, sale.ownerUserId)).includes(workspaceId)) workspaces.push(workspaceId);
     }
     for (const workspaceId of workspaces) await WorkspaceSale.writePlan(this.db, workspaceId, WorkspacePlanGrants.clean(grant));
+    if (workspaces.length && await this.closes(seller)) for (const workspaceId of workspaces) await this.follow(workspaceId, Boolean(WorkspacePlanGrants.clean(grant)));
     return workspaces.length;
+  }
+
+  /** Whether the selling site closes what it sold when the plan ends (its record, "Close the site when its plan ends"). */
+  private async closes(seller: string): Promise<boolean> {
+    const row = await this.db.withTenant(seller, () => this.db.findOne(SystemConstants.TABLE.META, { key: SystemConstants.META_KEY.SIGNUP_WORKSPACE_CLOSES }));
+    return CoercionUtils.toBoolean(row?.value, false);
+  }
+
+  /** With no plan the site is closed to visitors, and what it was is remembered; with one it is that again. */
+  private async follow(workspaceId: string, paid: boolean): Promise<void> {
+    const [sale, site] = [await WorkspaceSale.read(this.db, workspaceId), await TenantResolverService.shared(this.db).resolveById(workspaceId)];
+    if (!sale || !site || paid !== Boolean(sale.closedFrom)) return;
+    const visibility = paid ? sale.closedFrom : TenantVisibility.PRIVATE.value;
+    await sale.with({ closedFrom: paid ? '' : String(site.visibility.value) }).write(this.db, workspaceId);
+    await this.db.withPlatformAdmin(() => this.db.update(SystemConstants.TABLE.TENANTS, { id: workspaceId }, { visibility, updated_at: new Date() }));
+    TenantResolverService.shared(this.db).invalidate();
   }
 
   /** The workspaces this site sold this account that the account is still an active member of. */
@@ -67,6 +86,15 @@ export class WorkspacePlanGrants {
     const seller = CoercionUtils.toString(sellerSiteId).trim();
     if (!seller) return [];
     return [...new Set([...(await this.salesBy(seller)).values()].map((sale) => sale.buyerUserId))];
+  }
+
+  /** Whether this account bought from the site, and nothing it bought has been handed over yet. */
+  async building(sellerSiteId: string, buyerUserId: string): Promise<boolean> {
+    const seller = CoercionUtils.toString(sellerSiteId).trim();
+    const buyer = CoercionUtils.toString(buyerUserId).trim();
+    if (!seller || !buyer) return false;
+    const sales = [...(await this.salesBy(seller)).values()].filter((sale) => sale.buyerUserId === buyer);
+    return sales.length > 0 && sales.every((sale) => sale.held);
   }
 
   /** Every sale this site made, by workspace. Each is read in its workspace's own scope. */

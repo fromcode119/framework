@@ -1,3 +1,4 @@
+import { LocalPathUtils } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { bound } from '@fromcode119/react-class-components';
 import { ContextBridge } from '@fromcode119/react';
@@ -85,6 +86,7 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
       notification_email: String(settings.notification_email ?? '').trim(),
       notification_email_cc: String(settings.notification_email_cc ?? '').trim(),
       account_section_order: String(settings.account_section_order ?? '').split(',').map((key) => key.trim()).filter(Boolean).join(', '),
+      signup_page_path: GeneralSettingsPageActions.sitePath(settings.signup_page_path),
       frontend_url: String(settings.frontend_url ?? '').trim(),
       admin_url: String(settings.admin_url ?? '').trim(),
       api_url: String(settings.api_url ?? '').trim(),
@@ -109,6 +111,12 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
       ...Object.fromEntries(GeneralSignupEmailCard.COPY_ROWS.map((row) => [row.key, String(settings[row.key] ?? '').trim()])),
       [GeneralSignupEmailCard.ACCENT_KEY]: String(settings[GeneralSignupEmailCard.ACCENT_KEY] ?? '').trim(),
     };
+  }
+
+  /** A page address typed without its leading slash still means that page. */
+  protected static sitePath(value: unknown): string {
+    const path = String(value ?? '').trim();
+    return !path || path.startsWith('/') || path.includes(':') ? path : `/${path}`;
   }
 
   protected static parseAliases(value: unknown): string[] {
@@ -165,6 +173,16 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
     const changed = Object.fromEntries(
       Object.entries(sendable).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(this.loadedPayload[key])),
     );
+
+    // An address the sign-in page would not follow is refused here, never stored and then ignored.
+    if (changed.signup_page_path && !LocalPathUtils.safe(changed.signup_page_path)) {
+      addNotification({
+        title: AdminI18n.t('settings.general.saveFailed'),
+        message: AdminI18n.t('settings.general.signupPagePathDescription'),
+        type: NotificationType.ERROR
+      });
+      return;
+    }
 
     this.isSaving = true;
     try {

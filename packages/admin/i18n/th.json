@@ -1478,6 +1478,7 @@
       "needsAttention": "ต้องได้รับการดูแล",
       "needsReApproval": "ต้องอนุมัติซ้ำ",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "สิทธิ์ที่เปลี่ยนไปตั้งแต่การอนุมัติ: {{drift}}",
       "heldPendingReApprovalOf": "ถูกระงับไว้ระหว่างรอการอนุมัติสิทธิ์ที่เปลี่ยนแปลงซ้ำ",
       "approveEnable": "อนุมัติและเปิดใช้งาน",
@@ -1763,6 +1764,10 @@
           "title": "ติดตั้งและลบส่วนขยาย",
           "detail": "เปลี่ยนแปลงปลั๊กอินและธีมที่ติดตั้งอยู่"
         },
+        "sitesOwnCopy": {
+          "title": "เตรียมสำเนาเว็บไซต์เพื่อนำออกไป",
+          "detail": "ให้แพ็กเว็บไซต์ที่ขายแล้วพร้อมข้อมูลและเครื่องมือ และมอบลิงก์ดาวน์โหลดให้ผู้ดูแลของเว็บไซต์นั้น"
+        },
         "cache": {
           "title": "ใช้แคช",
           "detail": "เก็บสำเนาข้อมูลชั่วคราวเพื่อตอบสนองได้เร็วขึ้น"
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "เปิดใช้เส้นทางยืนยันตัวตนสาธารณะของลูกค้า เช่น สมัครสมาชิก ยืนยันอีเมล ลืมรหัสผ่าน และรีเซ็ตรหัสผ่าน",
       "frontendRegistration": "การสมัครสมาชิกบนหน้าเว็บ",
       "allowNewCustomerSelfRegistration": "อนุญาตให้ลูกค้าใหม่สมัครสมาชิกด้วยตนเองที่ /register",
+      "signupPagePath": "หน้าสมัครสมาชิก",
+      "signupPagePathDescription": "หน้าที่หน้าเข้าสู่ระบบส่งผู้ที่ยังไม่มีบัญชีไป: ที่อยู่ในเว็บไซต์นี้ซึ่งขึ้นต้นด้วย / เว้นว่างไว้เพื่อใช้ /register",
       "appAuthentication": "การยืนยันตัวตนในแอป",
       "enableAppAuthenticationRoutes": "ให้แอปที่ไซต์นี้ให้บริการใช้การสมัครสมาชิก ลืมรหัสผ่าน และการลงชื่อเข้าใช้ด้วย Google/Apple ได้ โดยไม่ขึ้นกับสวิตช์ของเว็บไซต์ด้านบน",
       "appRegistration": "การสมัครสมาชิกในแอป",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "ตั้งค่าไว้ในสภาพแวดล้อมของเซิร์ฟเวอร์",
       "sourceDefault": "ค่าเริ่มต้นในตัว ยังไม่มีการบันทึก",
       "routeNone": "เว็บไซต์นี้ไม่ได้ส่งอีเมล: ไม่มีผู้ให้บริการอีเมลของตัวเอง และเมลสำรองของแพลตฟอร์มปิดอยู่",
+      "routeSeller": "อีเมลของเว็บไซต์นี้ส่งผ่านเว็บไซต์ที่ขายให้",
       "routePlatformUnavailable": "เว็บไซต์นี้ไม่ได้ส่งอีเมล: ใช้เมลสำรองของแพลตฟอร์ม แต่แพลตฟอร์มไม่มีเซิร์ฟเวอร์อีเมล",
       "routePlatform": "อีเมลของเว็บไซต์นี้ส่งผ่านเซิร์ฟเวอร์อีเมลของแพลตฟอร์ม เพราะไม่มีผู้ให้บริการอีเมลของตัวเอง",
       "edit": "แก้ไข",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "ส่งออกและเปลี่ยนรหัส",
     "idChanged": "เปลี่ยนรหัสแล้ว",
     "idChangedMessage": "{{from}} ตอนนี้คือ {{to}} ไฟล์ส่งออก: {{archive}}",
-    "idNotChanged": "ไม่ได้เปลี่ยนรหัส"
+    "idNotChanged": "ไม่ได้เปลี่ยนรหัส",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "ติดตั้งแล้ว",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "ปลั๊กอินต้องการแพลตฟอร์มที่ใหม่กว่า",
           "trigger": "เมื่อปลั๊กอินต้องการแพลตฟอร์มเวอร์ชันใหม่กว่านี้"
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

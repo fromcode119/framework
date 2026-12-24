@@ -1,4 +1,4 @@
-import { SystemConstants, WorkspacePlanGrants, WorkspaceSale } from '@fromcode119/core';
+import { SystemConstants, TenantRecord, TenantResolverService, WorkspacePlanGrants, WorkspaceSale } from '@fromcode119/core';
 
 /**
  * A selling site sets the plan on the workspaces it sold — and on nothing else.
@@ -134,5 +134,24 @@ describe('WorkspacePlanGrants', () => {
     meta.set('mine/workspace_sale', JSON.stringify({ sellerSiteId: 'seller', ownerUserId: '7' }));
     expect((await WorkspaceSale.read(db, 'mine'))?.buyerUserId).toBe('7');
     expect(await new WorkspacePlanGrants(db).grant('seller', '7', PRO)).toBe(1);
+  });
+
+  it('closes a sold site when its plan ends and opens it as it was, only where the seller chose so', async () => {
+    const { db, meta } = fakeDb([{ tenant_id: 'mine', user_id: '7' }]);
+    let visibility = 'public';
+    const set = db.update;
+    db.update = async (table: string, where: any, patch: any) => { if (table === SystemConstants.TABLE.TENANTS) visibility = patch.visibility; else await set(table, where, patch); };
+    vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveById: async (id: string) => TenantRecord.from({ id, slug: id, state: 'active', visibility }), invalidate: () => undefined } as any);
+    await new WorkspaceSale('seller', '7').write(db, 'mine');
+    const grants = new WorkspacePlanGrants(db);
+    await grants.grant('seller', '7', null);
+    expect(visibility).toBe('public');
+    meta.set(`seller/${SystemConstants.META_KEY.SIGNUP_WORKSPACE_CLOSES}`, 'true');
+    await grants.grant('seller', '7', null);
+    await grants.grant('seller', '7', null);
+    expect([visibility, (await WorkspaceSale.read(db, 'mine'))?.closedFrom]).toEqual(['private', 'public']);
+    await grants.grant('seller', '7', PRO);
+    expect([visibility, (await WorkspaceSale.read(db, 'mine'))?.closedFrom]).toEqual(['public', '']);
+    vi.restoreAllMocks();
   });
 });

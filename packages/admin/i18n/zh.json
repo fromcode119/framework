@@ -1478,6 +1478,7 @@
       "needsAttention": "需要处理",
       "needsReApproval": "需要重新批准",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "批准后权限发生变更：{{drift}}",
       "heldPendingReApprovalOf": "已暂停，等待重新批准变更的权限。",
       "approveEnable": "批准并启用",
@@ -1763,6 +1764,10 @@
           "title": "安装和移除扩展",
           "detail": "更改已安装的插件和主题。"
         },
+        "sitesOwnCopy": {
+          "title": "准备可带走的网站副本",
+          "detail": "允许将已售出的网站连同其数据和工具打包,并向其管理员提供下载链接。"
+        },
         "cache": {
           "title": "使用缓存",
           "detail": "保留数据的临时副本以加快响应。"
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "启用面向客户的公开认证路由，如注册、邮箱验证、忘记密码和重置密码。",
       "frontendRegistration": "前台注册",
       "allowNewCustomerSelfRegistration": "允许新客户在 /register 自行注册。",
+      "signupPagePath": "注册页面",
+      "signupPagePathDescription": "登录页面将没有账户的人引导到的位置：本网站中以 / 开头的地址。留空则使用 /register。",
       "appAuthentication": "应用身份验证",
       "enableAppAuthenticationRoutes": "允许此站点服务的应用使用注册、忘记密码以及 Google/Apple 登录，与上方的网站开关相互独立。",
       "appRegistration": "应用注册",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "在服务器环境中设置",
       "sourceDefault": "内置默认值，尚未保存任何内容",
       "routeNone": "此站点不会发送任何电子邮件：它没有自己的邮件服务商，且平台邮件备用已关闭。",
+      "routeSeller": "此站点的电子邮件通过出售它的站点发送。",
       "routePlatformUnavailable": "此站点不会发送任何电子邮件：它使用平台邮件备用，但平台没有邮件服务器。",
       "routePlatform": "此站点没有自己的邮件服务商，因此电子邮件通过平台的邮件服务器发送。",
       "edit": "编辑",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "导出并更改 ID",
     "idChanged": "ID 已更改",
     "idChangedMessage": "{{from}} 现在是 {{to}}。导出：{{archive}}。",
-    "idNotChanged": "ID 未更改"
+    "idNotChanged": "ID 未更改",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "已安装",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "插件需要更新的平台",
           "trigger": "当插件需要比当前更新的平台版本时。"
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

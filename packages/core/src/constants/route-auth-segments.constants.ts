@@ -134,9 +134,9 @@ export class RouteAuthSegments {
   SITE_PREVIEW_SESSION: '/:id/session',
   /** Spend: the browser arrives on the site's own host with the token and leaves with a cookie. */
   SITE_PREVIEW_EXCHANGE: '/exchange/:token',
-  TENANTS_ROOT: '/',
-  /** `/system/admin/certificates` — the platform-wide TLS certificate list and its uploads. */
-  ADMIN_CERTIFICATES: '/admin/certificates',
+  /** A sold site's package. The key in the query is the whole credential (`context.tenants.ownCopyLink()`). */
+  OWN_COPY: '/own-copy', OWN_COPY_FILE: '/:id',
+  TENANTS_ROOT: '/', /** The platform-wide TLS certificate list and its uploads. */ ADMIN_CERTIFICATES: '/admin/certificates',
   /** One host's certificate. A hostname is a safe path segment; the store normalises what arrives. */
   CERTIFICATES_HOST: '/:host',
   /** `/system/admin/edge-stops` — the addresses the gateway stopped as scanners, and what to do with each. */

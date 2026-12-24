@@ -45,6 +45,7 @@ export class ReactExportSourceBuilder {
     'ThemeComponent',
     'ThemeProvider',
     'ThemeLayoutShell',
+    'AuthWords',
     'ThemeEditorSession',
     'NullPluginsFacade',
     'RecordsHub',

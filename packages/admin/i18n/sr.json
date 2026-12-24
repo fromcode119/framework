@@ -1478,6 +1478,7 @@
       "needsAttention": "Потребна пажња",
       "needsReApproval": "Потребно поновно одобрење",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Промена овлашћења од одобрења: {{drift}}",
       "heldPendingReApprovalOf": "Задржан до поновног одобрења промењених овлашћења.",
       "approveEnable": "Одобри и укључи",
@@ -1763,6 +1764,10 @@
           "title": "Инсталира и уклања проширења",
           "detail": "Мења који су додаци и теме инсталирани."
         },
+        "sitesOwnCopy": {
+          "title": "Припрема копије сајтова за преузимање",
+          "detail": "Омогућава да се продати сајт спакује са подацима и алатима и даје администратору везу за преузимање."
+        },
         "cache": {
           "title": "Користи кеш",
           "detail": "Чува краткотрајне копије података ради бржег одговора."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Омогућите јавне руте за аутентификацију клијената, као што су регистрација, потврда е-адресе, заборављена лозинка и ресетовање лозинке.",
       "frontendRegistration": "Регистрација на фронтенду",
       "allowNewCustomerSelfRegistration": "Дозволите новим клијентима да се сами региструју на /register.",
+      "signupPagePath": "Страница за регистрацију",
+      "signupPagePathDescription": "Где страница за пријаву шаље особе без налога: адреса на овом сајту која почиње са /. Празно значи /register.",
       "appAuthentication": "Аутентификација у апликацијама",
       "enableAppAuthenticationRoutes": "Омогућите апликацијама које овај сајт опслужује регистрацију, заборављену лозинку и пријаву преко Google/Apple налога, независно од горњих прекидача за веб-сајт.",
       "appRegistration": "Регистрација у апликацијама",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "подешено у окружењу сервера",
       "sourceDefault": "уграђена подразумевана вредност, ништа није сачувано",
       "routeNone": "Овај сајт не шаље е-пошту: нема свог добављача поште, а резервна пошта платформе је искључена.",
+      "routeSeller": "Е-пошту са овог сајта шаље сајт који га је продао.",
       "routePlatformUnavailable": "Овај сајт не шаље е-пошту: користи резервну пошту платформе, али платформа нема сервер поште.",
       "routePlatform": "Е-пошта овог сајта иде преко сервера поште платформе, јер нема свог добављача поште.",
       "edit": "Уреди",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Извези и промени ID",
     "idChanged": "ID промењен",
     "idChangedMessage": "{{from}} је сада {{to}}. Извоз: {{archive}}.",
-    "idNotChanged": "ID није промењен"
+    "idNotChanged": "ID није промењен",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Инсталирано",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Додатку треба новија платформа",
           "trigger": "Када додатку треба новија верзија платформе од ове."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

@@ -1478,6 +1478,7 @@
       "needsAttention": "Wymaga uwagi",
       "needsReApproval": "Wymaga ponownego zatwierdzenia",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Zmiana uprawnień od zatwierdzenia: {{drift}}",
       "heldPendingReApprovalOf": "Wstrzymano do czasu ponownego zatwierdzenia zmienionych uprawnień.",
       "approveEnable": "Zatwierdź i włącz",
@@ -1763,6 +1764,10 @@
           "title": "Instaluje i usuwa rozszerzenia",
           "detail": "Zmienia zestaw zainstalowanych wtyczek i motywów."
         },
+        "sitesOwnCopy": {
+          "title": "Przygotowuje kopie witryn do zabrania",
+          "detail": "Pozwala spakować sprzedaną witrynę z danymi i narzędziami i daje jej administratorowi link do pobrania."
+        },
         "cache": {
           "title": "Korzysta z pamięci podręcznej",
           "detail": "Przechowuje tymczasowe kopie danych, aby szybciej odpowiadać."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Włącz publiczne ścieżki uwierzytelniania klientów, takie jak rejestracja, weryfikacja e-maila, przypomnienie i reset hasła.",
       "frontendRegistration": "Rejestracja we frontendzie",
       "allowNewCustomerSelfRegistration": "Zezwalaj nowym klientom na samodzielną rejestrację pod /register.",
+      "signupPagePath": "Strona rejestracji",
+      "signupPagePathDescription": "Dokąd strona logowania kieruje osoby bez konta: adres w tej witrynie zaczynający się od /. Puste pole oznacza /register.",
       "appAuthentication": "Uwierzytelnianie w aplikacjach",
       "enableAppAuthenticationRoutes": "Pozwól aplikacjom obsługiwanym przez tę witrynę korzystać z rejestracji, przypomnienia hasła i logowania przez Google/Apple, niezależnie od powyższych przełączników witryny.",
       "appRegistration": "Rejestracja w aplikacjach",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "ustawiony w środowisku serwera",
       "sourceDefault": "wbudowane ustawienie domyślne, nic nie zostało zapisane",
       "routeNone": "Ta witryna nie wysyła e-maili: nie ma własnego dostawcy poczty, a zapasowa poczta platformy jest wyłączona.",
+      "routeSeller": "E-maile z tej witryny są wysyłane przez witrynę, która ją sprzedała.",
       "routePlatformUnavailable": "Ta witryna nie wysyła e-maili: korzysta z zapasowej poczty platformy, ale platforma nie ma serwera pocztowego.",
       "routePlatform": "E-maile tej witryny wychodzą przez serwer pocztowy platformy, ponieważ nie ma ona własnego dostawcy poczty.",
       "edit": "Edytuj",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Eksportuj i zmień ID",
     "idChanged": "ID zmienione",
     "idChangedMessage": "{{from}} to teraz {{to}}. Eksport: {{archive}}.",
-    "idNotChanged": "ID nie zostało zmienione"
+    "idNotChanged": "ID nie zostało zmienione",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Zainstalowane",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Wtyczka wymaga nowszej platformy",
           "trigger": "Gdy wtyczka wymaga nowszej wersji platformy niż ta."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

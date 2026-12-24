@@ -1,0 +1,8 @@
+{{#if firstName}}Здравейте, {{firstName}},{{else}}Здравейте,{{/if}}
+
+Сайтът ви е готов. Можете да го видите тук:
+{{siteUrl}}
+{{#if freeUntil}}
+Безплатен е до {{freeUntil}}.
+{{/if}}
+{{appName}}

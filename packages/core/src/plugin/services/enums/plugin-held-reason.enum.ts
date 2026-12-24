@@ -11,9 +11,19 @@ export class PluginHeldReason extends Enum {
   static readonly AWAITING_APPROVAL = new PluginHeldReason('awaiting_approval');
   /** The build needs a newer core than this installation runs (`manifest.engines.core`); update the core first. */
   static readonly CORE_TOO_OLD = new PluginHeldReason('core_too_old');
+  /** A copy handed over to run on its owner's server, and no key here covers it (ExtensionLicenceCheck). */
+  static readonly NEEDS_KEY = new PluginHeldReason('needs_key');
 
   private constructor(value: string) {
     super(value);
+  }
+
+  /**
+   * Something about this installation is in the way, not an approval: approving changes nothing, and the
+   * plugin was on its way to being enabled, so it is tried again at every start.
+   */
+  get isInstallation(): boolean {
+    return this === PluginHeldReason.CORE_TOO_OLD || this === PluginHeldReason.NEEDS_KEY;
   }
 
   /** Resolve a persisted/raw value to a member, or `undefined` when the plugin is not held. */

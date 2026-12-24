@@ -1478,6 +1478,7 @@
       "needsAttention": "Vyžaduje pozornost",
       "needsReApproval": "Vyžaduje opětovné schválení",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Změna oprávnění od schválení: {{drift}}",
       "heldPendingReApprovalOf": "Pozastaveno do opětovného schválení změněných oprávnění.",
       "approveEnable": "Schválit a zapnout",
@@ -1763,6 +1764,10 @@
           "title": "Instaluje a odebírá rozšíření",
           "detail": "Mění, které pluginy a šablony jsou nainstalovány."
         },
+        "sitesOwnCopy": {
+          "title": "Připravuje kopie webů k odnesení",
+          "detail": "Umožní zabalit prodaný web s jeho daty a nástroji a dá jeho správci odkaz ke stažení."
+        },
         "cache": {
           "title": "Používá mezipaměť",
           "detail": "Uchovává krátkodobé kopie dat pro rychlejší odezvu."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Povolit veřejné ověřovací stránky pro zákazníky, jako je registrace, ověření e-mailu, zapomenuté heslo a obnovení hesla.",
       "frontendRegistration": "Registrace na webu",
       "allowNewCustomerSelfRegistration": "Povolit novým zákazníkům samostatnou registraci na /register.",
+      "signupPagePath": "Stránka registrace",
+      "signupPagePathDescription": "Kam přihlašovací stránka posílá lidi bez účtu: adresa na tomto webu začínající znakem /. Prázdné znamená /register.",
       "appAuthentication": "Ověřování v aplikacích",
       "enableAppAuthenticationRoutes": "Umožnit aplikacím, které tento web obsluhuje, používat registraci, zapomenuté heslo a přihlášení přes Google/Apple, nezávisle na výše uvedených přepínačích webu.",
       "appRegistration": "Registrace v aplikacích",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "nastaveno v prostředí serveru",
       "sourceDefault": "vestavěné výchozí nastavení, nic nebylo uloženo",
       "routeNone": "Tento web neodesílá žádné e-maily: nemá vlastního poskytovatele pošty a záložní pošta platformy je vypnutá.",
+      "routeSeller": "E-maily z tohoto webu odesílá web, který ho prodal.",
       "routePlatformUnavailable": "Tento web neodesílá žádné e-maily: používá záložní poštu platformy, ale platforma nemá poštovní server.",
       "routePlatform": "E-maily tohoto webu jdou přes poštovní server platformy, protože web nemá vlastního poskytovatele pošty.",
       "edit": "Upravit",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Exportovat a změnit ID",
     "idChanged": "ID změněno",
     "idChangedMessage": "{{from}} je nyní {{to}}. Export: {{archive}}.",
-    "idNotChanged": "ID nezměněno"
+    "idNotChanged": "ID nezměněno",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Nainstalované",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin potřebuje novější platformu",
           "trigger": "Když plugin potřebuje novější verzi platformy než tuto."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

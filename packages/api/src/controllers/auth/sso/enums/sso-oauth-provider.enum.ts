@@ -22,6 +22,13 @@ export class SsoOauthProvider extends Enum {
    */
   static readonly APPLE = new SsoOauthProvider('apple', 'Apple',
     'https://appleid.apple.com/auth/authorize', 'https://appleid.apple.com/auth/token', '', '', 'name email');
+  /**
+   * Facebook hands over the address on the person's profile and never says whether it was confirmed, so it
+   * names no account here by itself: the account is found by Facebook's own user ID.
+   */
+  static readonly FACEBOOK = new SsoOauthProvider('facebook', 'Facebook',
+    'https://www.facebook.com/v27.0/dialog/oauth', 'https://graph.facebook.com/v27.0/oauth/access_token',
+    'https://graph.facebook.com/v27.0/me', '', 'public_profile email');
   static readonly OPENID = new SsoOauthProvider('openid', 'OpenID Connect', '', '', '', '', 'openid email profile');
 
   /**
@@ -48,9 +55,17 @@ export class SsoOauthProvider extends Enum {
     return this === SsoOauthProvider.APPLE;
   }
 
-  /** Apple's authorize and token endpoints take no PKCE parameters; the signed client secret binds the exchange. */
+  /**
+   * Apple's endpoints take no PKCE parameters, and Facebook's take them only in its OpenID flow, which it
+   * still labels as in testing; the client secret binds the exchange for both.
+   */
   get usesPkce(): boolean {
-    return this !== SsoOauthProvider.APPLE;
+    return this !== SsoOauthProvider.APPLE && this !== SsoOauthProvider.FACEBOOK;
+  }
+
+  /** Whether the provider's id token must repeat the nonce sent with the authorization, in place of PKCE. */
+  get usesNonce(): boolean {
+    return this === SsoOauthProvider.APPLE;
   }
 
   static resolve(value: unknown): SsoOauthProvider | undefined {

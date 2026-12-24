@@ -30,16 +30,33 @@
     "forgot": {
       "invalidEmail": "Inserisci un indirizzo email valido.",
       "sentTitle": "Controlla la tua posta",
-      "sentBody": "Se esiste un account con quell'email, abbiamo inviato un link per reimpostare la password. Il link è valido per un periodo limitato.",
       "backToLogin": "Torna all'accesso",
       "title": "Reimposta la password",
       "subtitle": "Inserisci l'email del tuo account e ti invieremo un link di reimpostazione.",
       "submitting": "Invio in corso…",
-      "submit": "Invia il link"
+      "submit": "Invia il link",
+      "sentTo": "Se {{email}} ha un account qui, un link per una nuova password è in arrivo. Funziona per un tempo limitato."
     },
     "social": {
       "continueWith": "Continua con {{provider}}",
-      "or": "oppure"
+      "or": "oppure",
+      "errors": {
+        "confirm_email": "Manca un passaggio: abbiamo inviato un link al suo indirizzo email. Lo apra e poi continui qui allo stesso modo.",
+        "email_not_sent": "Non è stato possibile inviare l’email di conferma. Riprovi tra qualche minuto.",
+        "no_email": "Quell’account non ha un indirizzo email utilizzabile. Continui in un altro modo.",
+        "account_exists": "Esiste già un account con il suo indirizzo email. Acceda come ha fatto in precedenza.",
+        "unverified_email": "L’indirizzo email di quell’account non è confermato, quindi non può essere usato per accedere qui.",
+        "registration_closed": "Non esiste un account con quell’indirizzo email e qui non è possibile crearne di nuovi.",
+        "no_account": "Non esiste ancora un account con quell’indirizzo email. Registrati prima.",
+        "account_inactive": "Questo account non è attivo.",
+        "two_factor_required": "Questo account usa la verifica in due passaggi. Acceda con email e password.",
+        "workspace_denied": "Questo account non ha accesso qui.",
+        "sign_in_disabled": "L’accesso non è disponibile al momento.",
+        "not_enabled": "L’accesso con quel fornitore non è disponibile.",
+        "not_configured": "L’accesso con quel fornitore non è disponibile.",
+        "invalid_state": "L’accesso ha richiesto troppo tempo o è stato avviato altrove. Riprovi.",
+        "provider_error": "L’accesso con quell’account non è riuscito. Riprovi."
+      }
     },
     "reset": {
       "missingToken": "Questo link di reimpostazione non è valido o è scaduto. Richiedine uno nuovo.",
@@ -55,7 +72,8 @@
       "confirmPassword": "Conferma password",
       "submitting": "Salvataggio…",
       "submit": "Salva la nuova password",
-      "backToLogin": "Torna all'accesso"
+      "backToLogin": "Torna all'accesso",
+      "newLink": "Inviami un nuovo link"
     },
     "register": {
       "passwordHint": "Almeno 8 caratteri",
@@ -65,7 +83,6 @@
       "mismatch": "Le password non corrispondono.",
       "failed": "Registrazione non riuscita. Riprova.",
       "checkInboxTitle": "Controlla la tua posta",
-      "checkInboxBody": "Il tuo account è stato creato. Abbiamo inviato un link di conferma alla tua email: aprilo, poi accedi.",
       "emailNotSentTitle": "Il tuo account è stato creato",
       "emailNotSentBody": "Il tuo account è stato creato, ma non siamo riusciti a inviare l'email di conferma. Inviala di nuovo; se ancora non arriva, contattaci.",
       "resend": "Invia di nuovo l'email di conferma",
@@ -80,7 +97,8 @@
       "submit": "Crea account",
       "haveAccount": "Hai già un account?",
       "loginLink": "Accedi",
-      "workspaceName": "Nome dell'attività o del marchio"
+      "workspaceName": "Nome dell'attività o del marchio",
+      "sentTo": "Abbiamo inviato un link a {{email}}. Aprilo per confermare l'indirizzo, poi accedi."
     },
     "errors": {
       "alreadySignedIn": "Hai già effettuato l'accesso.",
@@ -125,11 +143,18 @@
       "resendTitle": "Invia un nuovo link",
       "resendSubmit": "Invia un nuovo link",
       "resending": "Invio in corso…",
-      "resent": "Se esiste un account con questa email, abbiamo inviato un nuovo link di conferma.",
       "alreadyVerified": "Questa email è già confermata. Puoi accedere.",
       "workspaceTitle": "Il tuo spazio è pronto",
       "workspaceBody": "La tua email è confermata. Accedi qui una volta e il tuo spazio si aprirà.",
-      "workspaceOpen": "Accedi e apri il tuo spazio"
+      "workspaceOpen": "Accedi e apri il tuo spazio",
+      "siteAddress": "Il tuo sito web:",
+      "siteHeldBody": "La tua email è confermata. Puoi seguire il lavoro all'indirizzo del sito:",
+      "siteHeldOpen": "Guarda a che punto siamo",
+      "sentTo": "Se {{email}} ha un account qui, un nuovo link è in arrivo. Aprilo per confermare l'indirizzo.",
+      "siteHeldReady": "Sarà pronto entro {{day}}.",
+      "siteHeldTitle": "Stiamo creando il tuo sito",
+      "spentTitle": "Questo link non funziona più",
+      "spentBody": "Un link funziona una volta e per un tempo limitato. Possiamo inviartene uno nuovo ora."
     },
     "emailChange": {
       "title": "Conferma il tuo nuovo indirizzo email",
@@ -144,6 +169,12 @@
       "doneBody": "Accedi di nuovo con il nuovo indirizzo.",
       "passwordHelp": "Serve aiuto con la password?",
       "resetPassword": "Reimposta la password"
+    },
+    "sent": {
+      "nothing": "Non trovi nulla? Guarda nello spam oppure",
+      "again": "invialo di nuovo",
+      "change": "Cambia l'indirizzo",
+      "sentAgain": "Inviato di nuovo."
     }
   }
 }

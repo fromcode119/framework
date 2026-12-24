@@ -26,6 +26,7 @@ export { ServerCoreServices } from '@core/services/server-core-services';
 export { SigningSecretService } from '@core/security/signing-secret-service';
 export { GrantTokenService } from '@core/security/grant-token-service';
 export { SystemRedirectService } from '@core/services/system-redirect-service';
+export { ThemeSiteFirstVariables } from '@core/theme/theme-site-first-variables';
 
 
 // zod, so a plugin can declare an event-contract schema (`context.events.define({ schema })`) against

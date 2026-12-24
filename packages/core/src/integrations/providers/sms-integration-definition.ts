@@ -16,6 +16,8 @@ export class SmsIntegrationDefinition {
     label: 'Text messages',
     description: 'Provider used to send text messages (SMS) to the people who agreed to receive them.',
     defaultProvider: SmsIntegrationDefinition.UNCONFIGURED,
+    // A site that sells workspaces sells their texts with the plan: a workspace with no provider of its own uses the seller's.
+    soldWorkspacesUseSeller: true,
     providers: [
       {
         key: SmsIntegrationDefinition.UNCONFIGURED,

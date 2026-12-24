@@ -1478,6 +1478,7 @@
       "needsAttention": "تحتاج إلى انتباه",
       "needsReApproval": "تحتاج إلى إعادة موافقة",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "تغيّر في الصلاحيات منذ الموافقة: {{drift}}",
       "heldPendingReApprovalOf": "معلّقة بانتظار إعادة الموافقة على الصلاحيات المتغيّرة.",
       "approveEnable": "الموافقة والتفعيل",
@@ -1763,6 +1764,10 @@
           "title": "تثبّت الامتدادات وتزيلها",
           "detail": "تغيّر الإضافات والقوالب المثبتة."
         },
+        "sitesOwnCopy": {
+          "title": "يُعدّ نسخًا من المواقع لأخذها",
+          "detail": "يتيح حزم موقع مُباع مع بياناته وأدواته، ويعطي مسؤوله رابط التنزيل."
+        },
         "cache": {
           "title": "تستخدم ذاكرة التخزين المؤقت",
           "detail": "تحتفظ بنسخ مؤقتة من البيانات للاستجابة بشكل أسرع."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "تفعيل مسارات مصادقة العملاء العامة مثل التسجيل وتأكيد البريد ونسيان كلمة المرور وإعادة تعيينها.",
       "frontendRegistration": "التسجيل في الواجهة الأمامية",
       "allowNewCustomerSelfRegistration": "السماح للعملاء الجدد بالتسجيل الذاتي عبر /register.",
+      "signupPagePath": "صفحة التسجيل",
+      "signupPagePathDescription": "الصفحة التي ترسل إليها صفحة تسجيل الدخول من ليس لديهم حساب: عنوان في هذا الموقع يبدأ بـ /. اتركه فارغًا لاستخدام /register.",
       "appAuthentication": "مصادقة التطبيقات",
       "enableAppAuthenticationRoutes": "السماح للتطبيقات التي يخدمها هذا الموقع باستخدام التسجيل ونسيان كلمة المرور وتسجيل الدخول عبر Google/Apple، بشكل مستقل عن مفاتيح الموقع أعلاه.",
       "appRegistration": "التسجيل في التطبيقات",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "مُعيَّن في بيئة الخادم",
       "sourceDefault": "الإعداد الافتراضي المدمج، ولم يُحفظ أي شيء",
       "routeNone": "لا يُرسل هذا الموقع أي بريد إلكتروني: ليس لديه مزوّد بريد خاص به، والبريد الاحتياطي للمنصة متوقف.",
+      "routeSeller": "يُرسل بريد هذا الموقع عبر الموقع الذي باعه.",
       "routePlatformUnavailable": "لا يُرسل هذا الموقع أي بريد إلكتروني: يستخدم البريد الاحتياطي للمنصة، لكن المنصة ليس لديها خادم بريد.",
       "routePlatform": "يمر بريد هذا الموقع عبر خادم بريد المنصة، لأنه ليس لديه مزوّد بريد خاص به.",
       "edit": "تعديل",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "تصدير وتغيير المعرّف",
     "idChanged": "تم تغيير المعرّف",
     "idChangedMessage": "أصبح {{from}} الآن {{to}}. التصدير: {{archive}}.",
-    "idNotChanged": "لم يتغير المعرّف"
+    "idNotChanged": "لم يتغير المعرّف",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "المثبّتة",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "الإضافة تحتاج إلى منصة أحدث",
           "trigger": "عندما تحتاج إضافة إلى إصدار من المنصة أحدث من هذا."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

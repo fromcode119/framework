@@ -1478,6 +1478,7 @@
       "needsAttention": "Perlu perhatian",
       "needsReApproval": "Perlu kelulusan semula",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Perubahan keupayaan sejak kelulusan: {{drift}}",
       "heldPendingReApprovalOf": "Ditahan sementara menunggu kelulusan semula keupayaan yang berubah.",
       "approveEnable": "Luluskan & dayakan",
@@ -1763,6 +1764,10 @@
           "title": "Memasang dan membuang sambungan",
           "detail": "Mengubah pemalam dan tema yang dipasang."
         },
+        "sitesOwnCopy": {
+          "title": "Menyediakan salinan laman untuk dibawa",
+          "detail": "Membolehkan laman yang dijual dibungkus bersama data dan alatnya, dan memberi pentadbirnya pautan muat turun."
+        },
         "cache": {
           "title": "Menggunakan cache",
           "detail": "Menyimpan salinan data jangka pendek untuk menjawab dengan lebih pantas."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Dayakan laluan pengesahan pelanggan awam seperti daftar, sahkan e-mel, lupa kata laluan dan tetapkan semula kata laluan.",
       "frontendRegistration": "Pendaftaran Bahagian Hadapan",
       "allowNewCustomerSelfRegistration": "Benarkan pelanggan baharu mendaftar sendiri di /register.",
+      "signupPagePath": "Halaman pendaftaran",
+      "signupPagePathDescription": "Ke mana halaman log masuk menghantar orang yang tiada akaun: alamat di laman ini yang bermula dengan /. Biarkan kosong untuk /register.",
       "appAuthentication": "Pengesahan Aplikasi",
       "enableAppAuthenticationRoutes": "Benarkan aplikasi yang disajikan oleh tapak ini menggunakan pendaftaran, lupa kata laluan dan log masuk Google/Apple, secara berasingan daripada suis laman web di atas.",
       "appRegistration": "Pendaftaran Aplikasi",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "ditetapkan dalam persekitaran pelayan",
       "sourceDefault": "lalai terbina dalam, tiada apa yang disimpan",
       "routeNone": "Tapak ini tidak menghantar e-mel: ia tiada penyedia mel sendiri, dan mel sandaran platform dimatikan.",
+      "routeSeller": "E-mel tapak ini dihantar melalui tapak yang menjualnya.",
       "routePlatformUnavailable": "Tapak ini tidak menghantar e-mel: ia menggunakan mel sandaran platform, tetapi platform tiada pelayan mel.",
       "routePlatform": "E-mel tapak ini dihantar melalui pelayan mel platform, kerana ia tiada penyedia mel sendiri.",
       "edit": "Edit",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Eksport dan tukar ID",
     "idChanged": "ID ditukar",
     "idChangedMessage": "{{from}} kini {{to}}. Eksport: {{archive}}.",
-    "idNotChanged": "ID tidak ditukar"
+    "idNotChanged": "ID tidak ditukar",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Dipasang",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Pemalam memerlukan platform lebih baharu",
           "trigger": "Apabila pemalam memerlukan versi platform yang lebih baharu daripada ini."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

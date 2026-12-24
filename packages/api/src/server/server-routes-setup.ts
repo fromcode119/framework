@@ -24,6 +24,7 @@ import { AppearanceRouter } from '@api/routes/appearances';
 import { SystemRouter } from '@api/routes/system-router';
 import { TenantAdminRouter } from '@api/routes/tenant-admin-router';
 import { SiteCircleRouter } from '@api/routes/site-circle-router';
+import { OwnCopyMount } from '@api/server/own-copy-mount';
 import { SitePreviewRouter } from '@api/routes/site-preview-router';
 import { SitePreviewController } from '@api/controllers/system/site-preview-controller';
 import { SitePreviewService } from '@api/services/tenants/site-preview-service';
@@ -120,12 +121,10 @@ export class ServerRoutesSetup {
     const systemRoutes = ApiConfig.getInstance().routes.system;
     this.app.get(systemRoutes.OPENAPI, (_req, res) => res.json(SwaggerGenerator.generate(this.manager.getCollections())));
     this.app.get(systemRoutes.DOCS, (_req, res) => res.type('html').send(DeveloperPortalHtml.render(systemRoutes.OPENAPI)));
-
     const { AUTH, PLUGINS, MARKETPLACE, THEMES, APPEARANCES, SOURCES, SYSTEM, MEDIA, FILES, VERSIONS } = RouteConstants.SEGMENTS;
     const vApi = express.Router();
     const pluginAssetRouter = new PluginAssetRouter(this.manager).router;
     const themeAssetRouter = new ThemeAssetRouter(this.themeManager).router;
-
     // One resolver, shared by the guards AND the list filters, so "who is a platform admin" is
     // answered in exactly one place and memoised per request.
     const platformAccess = new PlatformAccessResolver((this.manager as any).schemaDb ?? this.manager.db);
@@ -161,13 +160,14 @@ export class ServerRoutesSetup {
           new SitePreviewService(
             TenantResolverService.shared((this.manager as any).db),
             new SitePreviewGrantService((this.manager as any).db),
-            new TenantMembershipService((this.manager as any).db),
+            new TenantMembershipService((this.manager as any).db), (this.manager as any).db,
           ),
           new SitePreviewGrantService((this.manager as any).db),
         ),
         this.auth,
       ).router,
     );
+    vApi.use(`${SYSTEM}${RouteConstants.SEGMENTS.OWN_COPY}`, OwnCopyMount.router(this.manager, this.themeManager, uploadsDir));
     // TLS certificates for the hosts the platform serves. Platform admins only, like the registry
     // above: a certificate covers one site's host but lives in a table every site is served from.
     vApi.use(

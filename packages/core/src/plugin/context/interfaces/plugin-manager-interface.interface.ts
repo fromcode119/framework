@@ -1,3 +1,4 @@
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { ExtensionScope } from '@core/plugin/enums/extension-scope.enum';
 import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { PluginContext } from '@core/plugin/plugin-context';
@@ -26,7 +27,7 @@ export interface IPluginManagerInterface {
   runtime: any;
   /** Null until the API bootstrap hands the ThemeManager over; a context then reports no theme. */
   themeManager: {
-    getActiveThemeManifest(): { slug: string } | null;
+    getActiveThemeManifest(): IThemeManifest | null;
     getThemeDirectory?(slug: string): string;
     getThemeConfig(slug: string): Promise<any>;
     getActiveThemeConfig(): Promise<Record<string, any>>;

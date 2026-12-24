@@ -27,7 +27,7 @@ import { PluginRegistrationState } from '@core/plugin/services/runtime/plugin-re
 import { PluginTeardownService } from '@core/plugin/services/runtime/plugin-teardown-service';
 import { PluginApprovalGate } from '@core/plugin/services/runtime/plugin-approval-gate';
 import { PluginConsentSet } from '@core/plugin/consent/plugin-consent-set';
-import { PluginCoreCompatibility } from '@core/plugin/services/runtime/plugin-core-compatibility';
+import { PluginRunRequirements } from '@core/plugin/services/runtime/plugin-run-requirements';
 import { PluginStartViolation } from '@core/plugin/services/runtime/plugin-start-violation';
 
 export class LifecycleService {
@@ -40,8 +40,7 @@ export class LifecycleService {
   private readonly registrationState: PluginRegistrationState;
   private readonly teardown: PluginTeardownService;
   readonly approval: PluginApprovalGate;
-  /** The core version this installation runs. A thunk, resolved lazily to keep the engine out of the module graph (no cycle). */
-  private readonly coreVersion: () => string | Promise<string>;
+  private readonly requirements: PluginRunRequirements;
 
   constructor(
     private manager: IPluginManagerInterface,
@@ -50,12 +49,13 @@ export class LifecycleService {
     private schemaManager: SchemaManager,
     coreVersion?: () => string | Promise<string>,
   ) {
-    this.coreVersion = coreVersion ?? (async () => (await import('@core/management/system-update-service')).SystemUpdateService.installedVersion());
+    // Resolved lazily to keep the update engine out of the module graph (no cycle).
+    this.requirements = new PluginRunRequirements(manager.db, coreVersion ?? (async () => (await import('@core/management/system-update-service')).SystemUpdateService.installedVersion()));
     this.seeder = new Seeder(manager.db, () => manager.i18n.getDefaultLocale());
     this.failureIsolation = new PluginFailureIsolationService(manager, registry, this.logger);
     this.activation = new PluginCollectionActivationService(manager, schemaManager, this.seeder, this.logger);
     this.teardown = new PluginTeardownService(this.manager, this.registry, this.activation, this.logger);
-    this.approval = new PluginApprovalGate(this.manager, this.registry, this.teardown, this.logger);
+    this.approval = new PluginApprovalGate(this.manager, this.registry, this.teardown, this.logger, this.requirements);
     this.registrationState = new PluginRegistrationState(this.manager, this.registry, this.logger, this.approval);
     this.bootHealth = new PluginBootHealthReporter(this.manager, this.logger);
     this.seedRunner = new PluginSeedRunner(this.manager, this.activation);
@@ -126,7 +126,8 @@ export class LifecycleService {
     // writes its settings from onInit writes a row whose plugin_slug is a foreign key onto this table.
     const createdRegistryRow = await this.registry.ensurePluginRegistryRow(slug, plugin.manifest.version);
     try {
-      if (approvedToRun) await this.runRegistrationHooks(loadedPlugin, ctx, { isFreshInstall, savedVersion });
+      // Without its key a handed-over copy runs nothing either: `enable` holds it and says what is missing.
+      if (approvedToRun && !(await this.requirements.missingKey(plugin, pluginPath))) await this.runRegistrationHooks(loadedPlugin, ctx, { isFreshInstall, savedVersion });
       else loadedPlugin.registrationDeferred = { isFreshInstall, savedVersion };
     } catch (err: any) {
       this.failureIsolation.rollbackPartialRegistration(loadedPlugin);
@@ -212,24 +213,9 @@ export class LifecycleService {
       }
       return;
     }
-    // A build that needs a newer core than this installation runs must never go ACTIVE: its UI bundle
-    // would fail to import and take EVERY component of the plugin down with it (plugin auto-update
-    // outran the core). Hold it with a clear reason until the operator updates the core. Deliberately
-    // NOT bypassed by `force` — running on too-old core is the defect, not a dependency to override.
-    // The running core is resolved ONLY when a requirement is declared, so a plugin that declares none
-    // never pays the version lookup.
-    if (plugin.manifest?.engines?.core) {
-      const coreCompatibility = PluginCoreCompatibility.check(plugin.manifest, String(await this.coreVersion()));
-      if (!coreCompatibility.ok) {
-        const message = PluginCoreCompatibility.message(slug, coreCompatibility);
-        await this.approval.hold(slug, PluginHeldReason.CORE_TOO_OLD, {
-          template: PluginApprovalGate.CORE_TOO_OLD_TEMPLATE,
-          data: { slug, message },
-          logLine: `Plugin "${slug}" HELD: ${message}`,
-        });
-        return;
-      }
-    }
+    // Deliberately NOT bypassed by `force` (see PluginRunRequirements).
+    const obstacle = await this.requirements.obstacle(plugin, plugin.path);
+    if (obstacle) return this.approval.hold(slug, obstacle.reason, obstacle);
 
     if (!options.force) {
       const issues = this.discovery.checkDependencies(plugin.manifest, this.manager.plugins, { checkActive: true });
@@ -274,6 +260,7 @@ export class LifecycleService {
       // axis (in-memory + DB via clearPluginHeld) alongside the state.
       plugin.healthStatus = PluginRegistryHealth.HEALTHY;
       plugin.heldReason = undefined;
+      plugin.heldDetail = undefined;
       // What it runs with is exactly what it asks for now — ensureApproved above made sure that is approved.
       plugin.approvedCapabilities = PluginConsentSet.of(plugin.manifest);
 

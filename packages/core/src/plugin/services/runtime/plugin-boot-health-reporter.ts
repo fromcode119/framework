@@ -66,6 +66,7 @@ export class PluginBootHealthReporter {
           slug: p.manifest?.slug,
           held: !isError,
           reason: p.heldReason,
+          detail: isError ? undefined : p.heldDetail,
           coreTooOld: !isError && PluginHeldReason.resolve(p.heldReason) === PluginHeldReason.CORE_TOO_OLD,
           error: p.error,
         };

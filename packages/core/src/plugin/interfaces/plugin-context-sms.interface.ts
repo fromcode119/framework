@@ -1,8 +1,9 @@
 /**
  * The `context.sms` surface of {@link PluginContext}: for a plugin that PROVIDES text messages.
  *
- * Plugins that want to text a customer do not use this — they call `context.notifications.notifyPerson`,
- * which checks the person's consent first. This surface is for the provider (a Twilio or Vonage plugin):
+ * Plugins that text people news or offers do not use this — they call `context.notifications.notifyPerson`,
+ * which checks the person's consent first; `send` is only for a message about the recipient's own business
+ * with the site. The rest of this surface is for the provider (a Twilio or Vonage plugin):
  * it registers itself so a site can choose it under Settings → Integrations → Text messages, and it
  * reports the people who replied STOP.
  */
@@ -22,6 +23,13 @@ export interface IPluginContextSms {
 
   /** Someone at `phone` replied STOP: every agreement to text that number on this site is withdrawn. */
   optOut(phone: string): Promise<{ withdrawn: number }>;
+
+  /**
+   * One text to someone who gave this site their number to be contacted about a job, booking or bill of THEIRS —
+   * never an offer: news and offers go through `context.notifications.notifyPerson`, which checks the person's
+   * consent. `to` is international (`+44…`). `sent` is false when the number is not one or no provider is set up.
+   */
+  send(message: { to: string; body: string }): Promise<{ sent: boolean }>;
 
   /** Whether this site has a text-message provider set up. */
   status(): Promise<{ configured: boolean }>;

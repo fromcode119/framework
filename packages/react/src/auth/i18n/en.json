@@ -30,16 +30,33 @@
     "forgot": {
       "invalidEmail": "Please enter a valid email address.",
       "sentTitle": "Check your inbox",
-      "sentBody": "If an account exists for that email, we sent a link to reset your password. The link is valid for a limited time.",
       "backToLogin": "Back to sign in",
       "title": "Reset your password",
       "subtitle": "Enter your account email and we will send you a reset link.",
       "submitting": "Sending…",
-      "submit": "Send reset link"
+      "submit": "Send reset link",
+      "sentTo": "If {{email}} has an account here, a link to set a new password is on its way. It works for a limited time."
     },
     "social": {
       "continueWith": "Continue with {{provider}}",
-      "or": "or"
+      "or": "or",
+      "errors": {
+        "confirm_email": "One step left: we sent a link to your email address. Open it, then continue here the same way.",
+        "email_not_sent": "The confirmation email could not be sent. Please try again in a few minutes.",
+        "no_email": "That account has no email address we can use. Please continue another way.",
+        "account_exists": "There is already an account with your email address. Please sign in the way you did before.",
+        "unverified_email": "That account did not confirm its email address, so it cannot be used to sign in here.",
+        "registration_closed": "There is no account with that email address, and new accounts cannot be created here.",
+        "no_account": "There is no account with that email address yet. Please sign up first.",
+        "account_inactive": "This account is not active.",
+        "two_factor_required": "This account uses two-step verification. Please sign in with your email and password.",
+        "workspace_denied": "This account does not have access here.",
+        "sign_in_disabled": "Signing in is not available at the moment.",
+        "not_enabled": "Signing in with that provider is not available.",
+        "not_configured": "Signing in with that provider is not available.",
+        "invalid_state": "The sign-in took too long or was started elsewhere. Please try again.",
+        "provider_error": "Signing in with that account did not work. Please try again."
+      }
     },
     "reset": {
       "missingToken": "This reset link is invalid or has expired. Request a new one.",
@@ -55,7 +72,8 @@
       "confirmPassword": "Confirm password",
       "submitting": "Saving…",
       "submit": "Save new password",
-      "backToLogin": "Back to sign in"
+      "backToLogin": "Back to sign in",
+      "newLink": "Send me a new link"
     },
     "register": {
       "passwordHint": "At least 8 characters",
@@ -65,7 +83,6 @@
       "mismatch": "The passwords do not match.",
       "failed": "Registration failed. Please try again.",
       "checkInboxTitle": "Check your inbox",
-      "checkInboxBody": "Your account was created. We sent a confirmation link to your email — open it, then sign in.",
       "emailNotSentTitle": "Your account was created",
       "emailNotSentBody": "Your account was created, but we could not send the confirmation email. Send it again; if it still does not arrive, contact us.",
       "resend": "Send the confirmation email again",
@@ -80,7 +97,8 @@
       "submit": "Create account",
       "haveAccount": "Already have an account?",
       "loginLink": "Sign in",
-      "workspaceName": "Business or brand name"
+      "workspaceName": "Business or brand name",
+      "sentTo": "We sent a link to {{email}}. Open it to confirm the address, then sign in."
     },
     "errors": {
       "alreadySignedIn": "You are already signed in.",
@@ -125,11 +143,18 @@
       "resendTitle": "Send a new link",
       "resendSubmit": "Send a new link",
       "resending": "Sending…",
-      "resent": "If an account with this email exists, we sent a new confirmation link.",
       "alreadyVerified": "This email is already confirmed. You can sign in.",
       "workspaceTitle": "Your space is ready",
       "workspaceBody": "Your email is confirmed. Sign in here once and your space opens.",
-      "workspaceOpen": "Sign in and open your space"
+      "workspaceOpen": "Sign in and open your space",
+      "siteAddress": "Your website:",
+      "siteHeldBody": "Your email is confirmed. You can follow the work at the website's own address:",
+      "siteHeldOpen": "See how it is going",
+      "sentTo": "If {{email}} has an account here, a new link is on its way. Open it to confirm the address.",
+      "siteHeldReady": "It will be ready by {{day}}.",
+      "siteHeldTitle": "We are building your website",
+      "spentTitle": "That link no longer works",
+      "spentBody": "A link works once and for a limited time. We can send you a new one now."
     },
     "emailChange": {
       "title": "Confirm your new email address",
@@ -144,6 +169,12 @@
       "doneBody": "Sign in again with the new address.",
       "passwordHelp": "Need password help?",
       "resetPassword": "Reset password"
+    },
+    "sent": {
+      "nothing": "Nothing there? Look in spam, or",
+      "again": "send it again",
+      "change": "Change the address",
+      "sentAgain": "Sent again."
     }
   }
 }

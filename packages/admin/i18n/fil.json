@@ -1478,6 +1478,7 @@
       "needsAttention": "Kailangan ng atensyon",
       "needsReApproval": "Kailangang muling aprubahan",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Pagbabago sa kakayahan mula nang aprubahan: {{drift}}",
       "heldPendingReApprovalOf": "Naka-hold habang hinihintay ang muling pag-apruba ng mga binagong kakayahan.",
       "approveEnable": "Aprubahan at i-enable",
@@ -1763,6 +1764,10 @@
           "title": "Nag-i-install at nag-aalis ng mga extension",
           "detail": "Binabago kung aling mga plugin at theme ang naka-install."
         },
+        "sitesOwnCopy": {
+          "title": "Naghahanda ng mga kopya ng site na madadala",
+          "detail": "Hinahayaang i-pack ang nabentang site kasama ang data at mga tool nito, at ibinibigay sa administrator nito ang download link."
+        },
         "cache": {
           "title": "Gumagamit ng cache",
           "detail": "Nagtatago ng pansamantalang kopya ng data para mas mabilis sumagot."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "I-enable ang mga pampublikong route ng authentication ng customer gaya ng pag-register, pag-verify ng email, nakalimutang password at pag-reset ng password.",
       "frontendRegistration": "Frontend Registration",
       "allowNewCustomerSelfRegistration": "Payagan ang mga bagong customer na mag-register mismo sa /register.",
+      "signupPagePath": "Pahina ng pag-sign up",
+      "signupPagePathDescription": "Kung saan dinadala ng pahina ng pag-sign in ang mga taong walang account: isang address sa site na ito na nagsisimula sa /. Iwang blangko para sa /register.",
       "appAuthentication": "App Authentication",
       "enableAppAuthenticationRoutes": "Hayaang gamitin ng mga app na pinagsisilbihan ng site na ito ang sign-up, nakalimutang password at pag-sign in gamit ang Google/Apple, nang hiwalay sa mga switch ng website sa itaas.",
       "appRegistration": "App Registration",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "itinakda sa environment ng server",
       "sourceDefault": "ang built-in na default, wala pang na-save",
       "routeNone": "Walang naipapadalang email mula sa site na ito: wala itong sariling mail provider, at naka-off ang fallback na mail ng platform.",
+      "routeSeller": "Ipinapadala ang mga email ng site na ito sa pamamagitan ng site na nagbenta nito.",
       "routePlatformUnavailable": "Walang naipapadalang email mula sa site na ito: ginagamit nito ang fallback na mail ng platform, pero walang mail server ang platform.",
       "routePlatform": "Dumadaan sa mail server ng platform ang email ng site na ito, dahil wala itong sariling mail provider.",
       "edit": "I-edit",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "I-export at palitan ang ID",
     "idChanged": "Napalitan ang ID",
     "idChangedMessage": "Ang {{from}} ay {{to}} na ngayon. Export: {{archive}}.",
-    "idNotChanged": "Hindi napalitan ang ID"
+    "idNotChanged": "Hindi napalitan ang ID",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Naka-install",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Kailangan ng plugin ng mas bagong platform",
           "trigger": "Kapag kailangan ng plugin ng mas bagong bersyon ng platform kaysa rito."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

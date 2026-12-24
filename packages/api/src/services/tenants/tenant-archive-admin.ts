@@ -7,7 +7,9 @@ import { TenantPagesService } from '@api/services/tenants/tenant-pages-service';
 import { IMaterializePagesOutcome } from '@api/services/tenants/interfaces/materialize-pages-outcome.interface';
 import { TenantSummary } from '@api/services/tenants/tenant-summary';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
+import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { SiteSupport } from '@api/services/tenants/site-support';
+import { OwnCopyFolder } from '@api/services/own-copy/own-copy-folder';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
 import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
 
@@ -20,8 +22,7 @@ import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantSt
  * Import is two-phase for the same reason: a preview reports what would change so the operator sees
  * it before any row moves.
  *
- * The base of `TenantAdminService`, which keeps creating, listing and updating a site. Archive work
- * is separated because it is the half that touches the filesystem and can destroy data.
+ * The base of `TenantAdminService`; separate because it touches the filesystem and can destroy data.
  */
 export abstract class TenantArchiveAdmin extends TenantAdminState {
   /**
@@ -48,6 +49,7 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     const exported = await this.writeArchive(tenant);
     const tables = await this.tables();
     const outcome = await new TenantEraser(this.db, this.registry, tables, this.uploadsDir).erase(tenant, exported.archivePath);
+    fs.rmSync(OwnCopyFolder.of(tenant.id), { recursive: true, force: true });
     await this.record('tenant.delete', tenant.slug, actor, { id: tenant.id, archive: path.basename(exported.archivePath), ...outcome });
     await this.gateway.notify();
     return { archive: path.basename(exported.archivePath), ...outcome };
@@ -146,7 +148,7 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     const inventory = this.installed();
     return new TenantImportPlanner(this.db, this.registry, tables, {
       plugins: new Map(inventory.plugins.map((plugin) => [plugin.slug, plugin.version])),
-      themes: new Map(inventory.themes.map((theme) => [theme.slug, theme.version])),
+      themes: new Map(inventory.themes.map((theme) => [theme.slug, theme.version])), appearances: new Set(inventory.appearances.map((entry) => entry.slug)),
     }, this.uploadsDir, this.tenantTableCatalog().hasSchemaReferences);
   }
 
@@ -156,7 +158,6 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
 
   /**
    * Restores an archive into THIS deployment while it still has no sites.
-   *
    * The gap this closes: a fresh install's Sites screen offers one thing, "adopt this deployment as a
    * site", and nothing that puts a site's DATA here. So taking a site off the platform onto its own
    * box meant dropping to a shell for the one step in the middle, on a machine whose admin was
@@ -209,13 +210,13 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
       this.siteAppearance(tenant),
     ]);
     // The member LIST is deliberately not loaded here. `list()` summarizes every site, and this used
-    // to read every membership row and then issue one user lookup PER MEMBER — so a platform with eight
-    // sites and a hundred thousand members each rendered the Sites page with hundreds of thousands of
-    // queries. The count is a single COUNT; the roster is paged on demand (`members()` below).
-    // A workspace serves a console, not a storefront, so counting pages for one would be noise.
+    // to read every membership row and then issue one user lookup PER MEMBER — so eight sites with a
+    // hundred thousand members each rendered the Sites page with hundreds of thousands of queries. The count is a single COUNT; the roster is paged on demand (`members()` below).
+    // A workspace serves a console, not a storefront: it has no pages to count.
     const pageCount = tenant.isWorkspace ? 0 : await this.pagesService.countPagesFor(tenant.id);
+    const theme = this.themeManager.getThemes().find((entry) => entry.slug === choice.activeSlug) ?? null;
     const signup = tenant.isWorkspace ? TenantSignupWorkspace.none() : await TenantSignupWorkspace.read(this.db, tenant.id);
-    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant));
+    return new TenantSummary(tenant, members, plugins, choice.activeSlug, this.lastExport(tenant.slug), pageCount, this.exports(tenant.slug), appearance, signup, await TenantSummary.opensAtFor(this.db, this.registry, tenant), await SiteHoldingPage.read(this.db, tenant.id, theme, { ...theme?.variables, ...(choice.config?.variables as Record<string, unknown> | undefined) }));
   }
 
   /**
@@ -288,7 +289,6 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     if (!tenant) throw new Error(`Tenant "${id}" was not found.`);
     return tenant;
   }
-
 
   protected static slugs(value: unknown): string[] {
     return Array.isArray(value) ? [...new Set(value.map((entry) => CoercionUtils.toString(entry)).filter(Boolean))] : [];

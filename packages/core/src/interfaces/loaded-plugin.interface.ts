@@ -52,6 +52,8 @@ export interface ILoadedPlugin extends IFromcodePlugin {
   healthStatus?: PluginRegistryHealth;
   /** When health is WARNING, the machine-readable reason the plugin is held. */
   heldReason?: PluginHeldReason;
+  /** What is in the way in plain words, for a hold about this installation (PluginRunRequirements). */
+  heldDetail?: string;
   iconUrl?: string; // Resolved absolute URL for the plugin icon
   // Runtime-populated fields from API/management
   config?: Record<string, any>;

@@ -1478,6 +1478,7 @@
       "needsAttention": "דורש תשומת לב",
       "needsReApproval": "דורש אישור מחדש",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "שינוי ביכולות מאז האישור: {{drift}}",
       "heldPendingReApprovalOf": "מושהה עד לאישור מחדש של היכולות שהשתנו.",
       "approveEnable": "אישור והפעלה",
@@ -1763,6 +1764,10 @@
           "title": "מתקין ומסיר הרחבות",
           "detail": "משנה אילו תוספים וערכות עיצוב מותקנים."
         },
+        "sitesOwnCopy": {
+          "title": "מכין עותקים של אתרים לקחת",
+          "detail": "מאפשר לארוז אתר שנמכר עם הנתונים והכלים שלו, ונותן למנהל שלו את קישור ההורדה."
+        },
         "cache": {
           "title": "משתמש במטמון",
           "detail": "שומר עותקים זמניים של נתונים כדי להגיב מהר יותר."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "הפעלת נתיבי אימות ציבוריים ללקוחות, כמו הרשמה, אימות דוא\"ל, שכחתי סיסמה ואיפוס סיסמה.",
       "frontendRegistration": "הרשמה בחזית האתר",
       "allowNewCustomerSelfRegistration": "לאפשר ללקוחות חדשים להירשם בעצמם בכתובת /register.",
+      "signupPagePath": "דף ההרשמה",
+      "signupPagePathDescription": "לאן דף ההתחברות מפנה אנשים ללא חשבון: כתובת באתר זה שמתחילה ב-/. השאירו ריק עבור /register.",
       "appAuthentication": "אימות באפליקציות",
       "enableAppAuthenticationRoutes": "לאפשר לאפליקציות שהאתר משרת להשתמש בהרשמה, בשכחתי סיסמה ובכניסה עם Google/Apple, ללא תלות במתגים של האתר שלמעלה.",
       "appRegistration": "הרשמה באפליקציות",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "הוגדר בסביבת השרת",
       "sourceDefault": "ברירת המחדל המובנית, לא נשמר דבר",
       "routeNone": "האתר הזה לא שולח דוא\"ל: אין לו ספק דואר משלו, ודואר הפלטפורמה כגיבוי כבוי.",
+      "routeSeller": "הדוא\"ל של האתר הזה נשלח דרך האתר שמכר אותו.",
       "routePlatformUnavailable": "האתר הזה לא שולח דוא\"ל: הוא משתמש בדואר הפלטפורמה כגיבוי, אבל לפלטפורמה אין שרת דואר.",
       "routePlatform": "הדוא\"ל של האתר הזה עובר דרך שרת הדואר של הפלטפורמה, כי אין לו ספק דואר משלו.",
       "edit": "עריכה",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "ייצוא ושינוי מזהה",
     "idChanged": "המזהה שונה",
     "idChangedMessage": "{{from}} הוא עכשיו {{to}}. ייצוא: {{archive}}.",
-    "idNotChanged": "המזהה לא שונה"
+    "idNotChanged": "המזהה לא שונה",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "מותקנות",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "התוסף דורש פלטפורמה חדשה יותר",
           "trigger": "כשתוסף דורש גרסת פלטפורמה חדשה יותר מזו."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

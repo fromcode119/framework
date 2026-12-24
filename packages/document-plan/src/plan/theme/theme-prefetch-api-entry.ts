@@ -28,4 +28,20 @@ export class ThemePrefetchApiEntry {
    * every other page.
    */
   declare pages?: string[];
+  /**
+   * A theme variable: the entry is fetched for EVERY page of a site that has filled it in, whatever `block`
+   * or `pages` say. For data the theme's header and footer show on one kind of site and not on another.
+   */
+  declare variable?: string;
+
+  /** Whether this site's variables ask for the entry on every page. */
+  static onEveryPage(entry: ThemePrefetchApiEntry | null | undefined, theme: Record<string, any>): boolean {
+    const name = String(entry?.variable || '').trim();
+    return Boolean(name) && Boolean(String(theme?.variables?.[name] ?? '').trim());
+  }
+
+  /** Whether the entry waits for the page itself: a block on it, its slug, its record. */
+  static perPage(entry: ThemePrefetchApiEntry | null | undefined): boolean {
+    return Boolean(entry?.fromPage || entry?.block || Array.isArray(entry?.pages));
+  }
 }

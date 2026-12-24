@@ -2,8 +2,15 @@ import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { PluginSitesForEach } from '@core/plugin/tenant/plugin-sites-for-each';
 import { SiteBaseUrl } from '@core/tenant/site-base-url';
 import { RequestContextUtils } from '@core/context/request-context';
+import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
+import { SiteOpening } from '@core/tenant/site-opening';
+import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
+import { SystemConstants } from '@core/constants/system.constants';
+import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantMode } from '@core/tenant/tenant-mode';
+import { OwnCopyContextProxy } from '@core/plugin/context/own-copy';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
+import { SoldWorkspaceRequest } from '@core/tenant/sold-workspace-request';
 import { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
@@ -22,7 +29,7 @@ import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-
  * plugin should just do the work.
  */
 export class TenantsContextProxy {
-  static createTenantsProxy(manager: IPluginManagerInterface, pluginSlug: string) {
+  static createTenantsProxy(manager: IPluginManagerInterface, pluginSlug: string, security?: Parameters<typeof OwnCopyContextProxy.create>[1]) {
     return {
       /**
        * Runs `work` once for every site that has this plugin, each inside that site's own scope.
@@ -86,6 +93,17 @@ export class TenantsContextProxy {
        * a query. Scoping is the framework's job and happens whether or not a plugin asks.
        */
       isMultiSite: async (): Promise<boolean> => TenantMode.isEnabled(),
+      /** Whether visitors can open this site, and while they cannot, how far the work on it is. */
+      opening: async (): Promise<ISiteOpening> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        const site = tenantId ? await TenantResolverService.shared(manager.db).resolveById(tenantId) : null;
+        if (!site || site.visibility.isReadable) return SiteOpening.OPEN;
+        const themes = manager.themeManager;
+        return SiteOpening.read(
+          async (key) => (await manager.db.findOne(SystemConstants.TABLE.META, { key }))?.value,
+          themes?.getActiveThemeManifest() ?? null, themes ? CoercionUtils.toObject(await themes.getActiveThemeVariables()) : {},
+        );
+      },
       /**
        * The plan the site that sold THIS workspace grants it — its limits and where to upgrade — or null
        * when nobody sold it (a site, or a workspace made by hand) or its seller has granted no plan.
@@ -108,6 +126,20 @@ export class TenantsContextProxy {
         const tenantId = RequestContextUtils.getTenantId();
         return tenantId ? new WorkspacePlanGrants(manager.db).owners(tenantId) : [];
       },
+      /** Called on the SELLING site: whether everything it sold this account is still being built. */
+      isStillBuilding: async (userId: string): Promise<boolean> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? new WorkspacePlanGrants(manager.db).building(tenantId, userId) : false;
+      },
+      /** Whether another site sold this workspace, so there is somebody `askSeller` reaches. */
+      isSold: async (): Promise<boolean> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? Boolean(await WorkspaceSale.read(manager.db, tenantId)) : false;
+      },
+      /** Called in a SOLD workspace: a request to the site that sold it, answered by that site's plugins. */
+      askSeller: async (topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
+        new SoldWorkspaceRequest(manager.db, manager.hooks).ask(topic, payload),
+      ...OwnCopyContextProxy.create(manager, security),
     };
   }
 }

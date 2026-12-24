@@ -5,6 +5,7 @@ import { IntegrationCoreRefreshService } from '@core/integrations/integration-co
 import { TenantEmailPolicy } from '@core/integrations/tenant-email-policy';
 import { UnconfiguredTenantEmailDriver } from '@core/integrations/unconfigured-tenant-email-driver';
 import { PlatformMailUnavailableEmailDriver } from '@core/integrations/platform-mail-unavailable-email-driver';
+import { SellerEmailDriver } from '@core/integrations/seller-email-driver';
 import { IEmailDriver } from '@fromcode119/email';
 import { NonProductionEmailDriver } from '@core/integrations/non-production-email-driver';
 import { SiteSenderEmailDriver } from '@core/integrations/site-sender-email-driver';
@@ -88,13 +89,17 @@ export class IntegrationTenantResolver {
     const cached = this.instances.get(key) as IEmailDriver | undefined;
     if (cached) return cached;
     const { email, resolved } = await this.coreRefresh.refreshEmail(true);
-    const route = await this.emailRoute(resolved?.source);
-    const resolvedDriver = route === EmailDeliveryRoute.OWN ? email : await this.asSite(this.platformSenderOrRefusal(tenantId, route), route);
+    const route = await this.emailRoute(resolved?.source, tenantId);
+    const seller = route === EmailDeliveryRoute.SELLER ? await SellerEmailDriver.sellerOf(this.db, tenantId) : null;
+    const resolvedDriver = route === EmailDeliveryRoute.OWN ? email
+      : seller ? new SellerEmailDriver(this.db, seller, (siteId) => this.emailFor(siteId))
+        : await this.asSite(this.platformSenderOrRefusal(tenantId, route), route);
     // Wrapped, always — the wrapper decides per SEND, not here. A non-production site must stop
     // sending the moment an operator says so, and this driver is cached for the life of the tenant's
     // integrations, so a decision taken at resolve time would outlive the switch that changed it.
     const driver = new NonProductionEmailDriver(resolvedDriver, new TenantEnvironmentGate(this.db, new AuditManager(this.db)));
-    this.instances.set(key, driver);
+    // Not kept for a sold workspace: its plan can end, and nothing would tell a kept driver.
+    if (!seller) this.instances.set(key, driver);
     return driver;
   }
 
@@ -118,12 +123,16 @@ export class IntegrationTenantResolver {
    * decision both the driver above and the integrations page's status line read, so the page can never
    * say a provider is in use while the site's mail is refused.
    *
+   * The site is passed in: a request's integrations are warmed before its context names the site.
+   *
    * `source` is compared by VALUE, not identity: `Enum` has no `equals`, and `toString()` returns the
    * value, so this holds whether it is the enum member the resolver sets or a string it survived as.
    */
-  async emailRoute(source: unknown): Promise<EmailDeliveryRoute> {
+  async emailRoute(source: unknown, tenantId: string): Promise<EmailDeliveryRoute> {
     if (String(source) === String(SettingSource.STORED)) return EmailDeliveryRoute.OWN;
-    if (!(await TenantEmailPolicy.permitsPlatformSender(this.db))) return EmailDeliveryRoute.NONE;
+    if (!(await TenantEmailPolicy.permitsPlatformSender(this.db))) {
+      return (await SellerEmailDriver.sellerOf(this.db, tenantId)) ? EmailDeliveryRoute.SELLER : EmailDeliveryRoute.NONE;
+    }
     // The platform's own "server" may be the mock, which reports every send as delivered and drops it.
     const { email, resolved } = this.platformMail;
     return !email || PlatformMailUnavailableEmailDriver.isMock(resolved)
@@ -136,8 +145,8 @@ export class IntegrationTenantResolver {
    * platform's own provider IS where its mail goes.
    */
   async routeFor(type: string, source: unknown): Promise<string | null> {
-    if (type !== 'email' || !RequestContextUtils.getTenantId()) return null;
-    return String(await this.emailRoute(source));
+    const tenantId = RequestContextUtils.getTenantId();
+    return type === 'email' && tenantId ? String(await this.emailRoute(source, tenantId)) : null;
   }
 
   /** The platform's server under this site's own From, when the site names one; the driver unchanged otherwise. */

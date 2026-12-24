@@ -1478,6 +1478,7 @@
       "needsAttention": "Бара внимание",
       "needsReApproval": "Бара повторно одобрување",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Промена на можностите од одобрувањето: {{drift}}",
       "heldPendingReApprovalOf": "Задржан до повторно одобрување на променетите можности.",
       "approveEnable": "Одобри и вклучи",
@@ -1763,6 +1764,10 @@
           "title": "Инсталира и отстранува проширувања",
           "detail": "Менува кои приклучоци и теми се инсталирани."
         },
+        "sitesOwnCopy": {
+          "title": "Подготвува копии на сајтови за преземање",
+          "detail": "Овозможува продаден сајт да се спакува со податоците и алатките и му дава на администраторот врска за преземање."
+        },
         "cache": {
           "title": "Користи кеш",
           "detail": "Чува краткотрајни копии од податоци за побрз одговор."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Овозможете јавни рути за автентикација на клиенти, како регистрација, потврда на е-пошта, заборавена лозинка и ресетирање лозинка.",
       "frontendRegistration": "Регистрација на фронтенд",
       "allowNewCustomerSelfRegistration": "Дозволете самостојна регистрација на нови клиенти на /register.",
+      "signupPagePath": "Страница за регистрација",
+      "signupPagePathDescription": "Каде страницата за најава ги испраќа луѓето без сметка: адреса на овој сајт што започнува со /. Празно значи /register.",
       "appAuthentication": "Автентикација во апликации",
       "enableAppAuthenticationRoutes": "Дозволете апликациите што ги опслужува овој сајт да користат регистрација, заборавена лозинка и најава со Google/Apple, независно од погорните прекинувачи за веб-сајтот.",
       "appRegistration": "Регистрација во апликации",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "поставено во околината на серверот",
       "sourceDefault": "вградената стандардна вредност, ништо не е зачувано",
       "routeNone": "Оваа страница не испраќа е-пошта: нема свој давател на пошта, а резервната пошта на платформата е исклучена.",
+      "routeSeller": "Е-поштата од оваа страница ја испраќа страницата што ја продала.",
       "routePlatformUnavailable": "Оваа страница не испраќа е-пошта: ја користи резервната пошта на платформата, но платформата нема сервер за пошта.",
       "routePlatform": "Е-поштата на оваа страница оди преку серверот за пошта на платформата, бидејќи нема свој давател на пошта.",
       "edit": "Уреди",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Извези и промени ID",
     "idChanged": "ID е променет",
     "idChangedMessage": "{{from}} сега е {{to}}. Извоз: {{archive}}.",
-    "idNotChanged": "ID не е променет"
+    "idNotChanged": "ID не е променет",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Инсталирани",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Приклучокот бара понова платформа",
           "trigger": "Кога приклучок бара понова верзија на платформата од оваа."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

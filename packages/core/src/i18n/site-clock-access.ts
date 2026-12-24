@@ -25,6 +25,12 @@ export class SiteClockAccess {
 
   static from(settings: ISiteClockSettings): ISiteClock {
     const timeZone = String(settings.timezone || '').trim() || 'UTC';
-    return { timeZone, hourCycle: TimeFormatUtils.hourCycle(settings.timeFormat, String(settings.locale || '')) };
+    return { timeZone, hourCycle: TimeFormatUtils.hourCycle(settings.timeFormat, String(settings.locale || '')), language: SiteClockAccess.tag(String(settings.locale || '').trim(), String(settings.country || '').trim()) };
+  }
+
+  /** A language that names no country is written as the site's own country writes it. */
+  private static tag(locale: string, country: string): string {
+    if (!/^[a-z]{2,3}$/i.test(locale) || !/^[a-z]{2}$/i.test(country)) return locale.replace(/_/g, '-');
+    return `${locale.toLowerCase()}-${country.toUpperCase()}`;
   }
 }

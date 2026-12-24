@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 import { ExtensionThemeBuilder } from '@api/services/themes/extension-theme-builder';
 import { AuthManager } from '@fromcode119/auth';
-import { AppearanceManager, BootstrapSecretsService, DatabaseConnectionFileService, SetupMode, HotReloadService, ProcessSignal, ProcessSignals, LocalizationUtils, Logger, PluginManager, PlatformSettingsService, ServerCoreServices, SettingChangeInvalidators, SiteBaseUrl, SiteClockAccess, SiteContentRevision, HookEventUtils, SiteLocaleAccess, SiteMarketplaceUrl, SystemConstants, SystemRedirectService, SystemUpdateService, ThemeManager, TenantMembershipService } from '@fromcode119/core';
+import { AppearanceManager, BootstrapSecretsService, DatabaseConnectionFileService, SetupMode, HotReloadService, ProcessSignal, ProcessSignals, LocalizationUtils, Logger, OwnCopyFirstStart, PluginManager, PlatformSettingsService, ServerCoreServices, SettingChangeInvalidators, SiteBaseUrl, SiteClockAccess, SiteContentRevision, HookEventUtils, SiteLocaleAccess, SiteMarketplaceUrl, SystemConstants, SystemRedirectService, SystemUpdateService, ThemeManager, TenantMembershipService } from '@fromcode119/core';
 import { FrameworkAccountPageContractService } from '@api/services/framework-account-page-contract-service';
 import { UnconfiguredApiServer } from '@api/server/unconfigured-api-server';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';
@@ -137,17 +137,17 @@ export class ApiBootstrapService {
       if (!db || !(await db.tableExists(SystemConstants.TABLE.META))) return {};
       // The site's own row wins; the platform's (no tenant) is the fallback.
       const value = async (key: string): Promise<string> => {
-        const rows = await db.find(SystemConstants.TABLE.META, { where: { key } });
-        const list = Array.isArray(rows) ? rows : [];
-        const own = tenantId ? list.find((row: any) => String(row?.tenant_id ?? '') === tenantId) : undefined;
-        const platform = list.find((row: any) => !row?.tenant_id);
-        return String((own ?? platform)?.value ?? '').trim();
+        const list = ((await db.find(SystemConstants.TABLE.META, { where: { key } })) || []) as any[];
+        const own = tenantId ? list.find((row) => String(row?.tenant_id ?? '') === tenantId) : undefined;
+        return String((own ?? list.find((row) => !row?.tenant_id))?.value ?? '').trim();
       };
-      return {
+      const read = async () => ({
         timezone: await value(SystemConstants.META_KEY.TIMEZONE),
         timeFormat: await value(SystemConstants.META_KEY.TIME_FORMAT),
         locale: (await value(SystemConstants.META_KEY.FRONTEND_DEFAULT_LOCALE)) || (await value(SystemConstants.META_KEY.DEFAULT_LOCALE)),
-      };
+        country: await value(SystemConstants.META_KEY.COUNTRY),
+      });
+      return tenantId ? db.withTenant(tenantId, read) : read(); // bound to the site asked about, which may not be the request's
     });
     // Every cache derived from a saved setting drops exactly the copies the save made stale. The hook is
     // local to the saving process; the SIGNAL carries the save to every api process, each with its own copies.
@@ -252,6 +252,7 @@ export class ApiBootstrapService {
 
     try {
       await manager.discoverPlugins();
+      await OwnCopyFirstStart.run(manager);
       try {
         await themeManager.ensureActiveThemeDependencies();
       } catch (error: any) {
@@ -265,7 +266,6 @@ export class ApiBootstrapService {
     await NightlyBackupTask.register(manager);
     // Framework owns the /account route tree (built-in AccountShell), independent of any plugin.
     FrameworkAccountPageContractService.register();
-
     // Framework owns URL redirects (Settings → Redirects), through the registry every resolver uses.
     SystemRedirectService.register((manager as any).db);
 

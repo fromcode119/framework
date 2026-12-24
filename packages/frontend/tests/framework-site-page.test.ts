@@ -1,4 +1,4 @@
-import { FrameworkSitePage, FrontendAuthUtils, ServerApi } from '@fromcode119/document-plan';
+import { FrameworkSitePage, FrontendAuthUtils, FrontendPublicSettings, ServerApi } from '@fromcode119/document-plan';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FrameworkPageRecipe } from '@fromcode119/core/client';
 import { ServerApiUtils } from '@/lib/server-api/server-api';
@@ -16,9 +16,10 @@ describe('FrameworkSitePage', () => {
 
   const listed = { providers: [{ key: 'google', label: 'Google' }] };
 
-  function settings(auth: boolean, registration: boolean, providers: unknown = listed): void {
+  function settings(auth: boolean, registration: boolean, providers: unknown = listed, signUpPage = ''): void {
     vi.spyOn(FrontendAuthUtils, 'isFrontendAuthEnabled').mockResolvedValue(auth);
     vi.spyOn(FrontendAuthUtils, 'isFrontendRegistrationEnabled').mockResolvedValue(registration);
+    vi.spyOn(FrontendPublicSettings, 'readSettingValue').mockResolvedValue(signUpPage);
     vi.spyOn(ServerApi, 'serverFetchJson').mockResolvedValue(providers);
   }
 
@@ -36,7 +37,8 @@ describe('FrameworkSitePage', () => {
     };
     for (const [slug, [recipe, title]] of Object.entries(expected)) {
       const providers = slug === 'login' || slug === 'register' ? { ssoProviders: listed } : {};
-      expect(await FrameworkSitePage.resolve(slug, 'bg', FrontendCopy), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers });
+      const signUp = slug === 'login' ? { signUpPath: '/register' } : {};
+      expect(await FrameworkSitePage.resolve(slug, 'bg', FrontendCopy), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers, ...signUp });
     }
   });
 
@@ -73,6 +75,26 @@ describe('FrameworkSitePage', () => {
   it('leaves the providers out when the api gave no answer, so the form asks for them itself', async () => {
     settings(true, true, null);
     expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).not.toHaveProperty('ssoProviders');
+  });
+
+  it('leads the framework\'s own sign-up to the page the operator chose for it', async () => {
+    settings(true, true, listed, '/start');
+    expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.REGISTER })).toBe('/start');
+    expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.LOGIN })).toBe('');
+    vi.restoreAllMocks();
+    settings(true, true);
+    expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.REGISTER })).toBe('');
+  });
+
+  it('sends people without an account to the page the site names, and nowhere when it takes no registrations', async () => {
+    settings(true, true, listed, '/start');
+    expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).toMatchObject({ signUpPath: '/start' });
+    vi.restoreAllMocks();
+    settings(true, true, listed, '//elsewhere.example');
+    expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).toMatchObject({ signUpPath: '/register' });
+    vi.restoreAllMocks();
+    settings(true, false, listed, '/start');
+    expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).toMatchObject({ signUpPath: '' });
   });
 
   it('is not a page for any other path', async () => {

@@ -1,6 +1,7 @@
 import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants, TenantHostRole, TenantIdentity, TenantKindPresets } from '@fromcode119/core';
 import { TenantKindPreset } from '@fromcode119/core';
+import { ReadyPromise } from '@api/services/tenants/ready-promise';
 
 /**
  * Whether sign-up on a SITE also creates the new account its own workspace — and from which preset,
@@ -14,8 +15,12 @@ import { TenantKindPreset } from '@fromcode119/core';
 export class TenantSignupWorkspace {
   static readonly PRESET_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET;
   static readonly DOMAIN_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN;
+  static readonly HELD_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_HELD;
+  static readonly CLOSES_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_CLOSES;
+  static readonly HOURS_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_READY_HOURS;
+  static readonly DAYS_OFF_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_DAYS_OFF;
 
-  constructor(readonly preset: string, readonly domain: string) {}
+  constructor(readonly preset: string, readonly domain: string, readonly held: boolean = false, readonly readyHours: number = 0, readonly closes: boolean = false, readonly daysOff: readonly string[] = [], private readonly timeZone: string = '') {}
 
   static none(): TenantSignupWorkspace {
     return new TenantSignupWorkspace('', '');
@@ -48,7 +53,9 @@ export class TenantSignupWorkspace {
     if (!chosen) throw new Error(`Unknown workspace preset "${preset}".`);
     // A sold site is reached on a public address of its own, which the domain gives it; without one it would have no host at all.
     if (chosen.kind.isSite && !domainRaw) throw new Error(`The "${preset}" preset sells each customer a site, so it needs a domain for their addresses.`);
-    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '');
+    // Only a sold SITE has something to look at before it is ready.
+    const held = chosen.kind.isSite && CoercionUtils.toBoolean(input.held);
+    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '', held, held ? TenantSignupWorkspace.hours(input.readyHours) : 0, Boolean(preset) && CoercionUtils.toBoolean(input.closes, false), held ? ReadyPromise.dates(input.daysOff) : []);
   }
 
   /**
@@ -68,16 +75,26 @@ export class TenantSignupWorkspace {
     const rows = await db.withTenant(tenantId, () => Promise.all([
       db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.PRESET_KEY }).catch(() => null),
       db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.DOMAIN_KEY }).catch(() => null),
+      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.HELD_KEY }).catch(() => null),
+      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.HOURS_KEY }).catch(() => null),
+      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.CLOSES_KEY }).catch(() => null),
+      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.DAYS_OFF_KEY }).catch(() => null),
+      db.findOne(SystemConstants.TABLE.META, { key: SystemConstants.META_KEY.TIMEZONE }).catch(() => null),
     ]));
     return new TenantSignupWorkspace(
       CoercionUtils.toString((rows[0] as any)?.value).trim(),
       CoercionUtils.toString((rows[1] as any)?.value).trim(),
+      CoercionUtils.toString((rows[2] as any)?.value).trim() === 'true',
+      TenantSignupWorkspace.hours((rows[3] as any)?.value),
+      String((rows[4] as any)?.value ?? '') === 'true',
+      ReadyPromise.dates((rows[5] as any)?.value),
+      CoercionUtils.toString((rows[6] as any)?.value).trim(),
     );
   }
 
   async write(db: IDatabaseManager, tenantId: string): Promise<void> {
     await db.withTenant(tenantId, async () => {
-      for (const [key, value] of [[TenantSignupWorkspace.PRESET_KEY, this.preset], [TenantSignupWorkspace.DOMAIN_KEY, this.domain]]) {
+      for (const [key, value] of [[TenantSignupWorkspace.PRESET_KEY, this.preset], [TenantSignupWorkspace.DOMAIN_KEY, this.domain], [TenantSignupWorkspace.HELD_KEY, String(this.held)], [TenantSignupWorkspace.HOURS_KEY, this.readyHours ? String(this.readyHours) : ''], [TenantSignupWorkspace.CLOSES_KEY, String(this.closes)], [TenantSignupWorkspace.DAYS_OFF_KEY, this.daysOff.join(',')]]) {
         const existing = await db.findOne(SystemConstants.TABLE.META, { key });
         if (existing) await db.update(SystemConstants.TABLE.META, { key }, { value, updated_at: new Date() });
         else await db.insert(SystemConstants.TABLE.META, { key, value, updated_at: new Date() });
@@ -85,7 +102,16 @@ export class TenantSignupWorkspace {
     });
   }
 
-  toJSON(): Record<string, string> {
-    return { preset: this.preset, domain: this.domain };
+  /** When a site sold now is promised for; '' when the site promises no time. */
+  get readyAt(): string {
+    return new ReadyPromise(this.readyHours, this.daysOff, this.timeZone).from(Date.now());
+  }
+
+  private static hours(value: unknown): number {
+    return Math.min(Math.max(Math.round(CoercionUtils.toNumber(value, 0)), 0), 8760);
+  }
+
+  toJSON(): { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean; daysOff: readonly string[] } {
+    return { preset: this.preset, domain: this.domain, held: this.held, readyHours: this.readyHours, closes: this.closes, daysOff: this.daysOff };
   }
 }

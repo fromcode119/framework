@@ -23,6 +23,8 @@ import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-acce
  */
 export class AuthControllerSsoOauth extends AuthControllerAnonymous {
   private static readonly HANDOFF_SECONDS = 60;
+  /** What a provider answers when the visitor pressed Cancel there: they are back on the page they left, and nothing went wrong. */
+  private static readonly CANCELLED = new Set(['access_denied', 'user_cancelled_authorize']);
 
   async ssoStart(req: Request, res: Response) {
     const errorTo = SsoOauthState.localPath(CoercionUtils.toString(req.query?.errorTo)) || ApiConfig.getInstance().appRoutes.auth.LOGIN;
@@ -61,6 +63,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     }
     if (!(await this.isStorefrontSignInEnabled())) return this.refuse(res, errorTo, SsoSignInError.SIGN_IN_DISABLED);
     const code = CoercionUtils.toString(answer.code);
+    if (AuthControllerSsoOauth.CANCELLED.has(CoercionUtils.toString(answer.error))) return res.redirect(302, errorTo);
     if (answer.error || !code) return this.refuse(res, errorTo, SsoSignInError.PROVIDER);
     const client = await new SsoOauthClientFactory(this.manager).forProvider(provider);
     if (!client) return this.refuse(res, errorTo, SsoSignInError.NOT_ENABLED);

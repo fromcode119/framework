@@ -79,7 +79,7 @@ export class PluginHealthView extends PureReactor {
                 return (
                   <ListRow key={entry.slug} icon={<FrameworkIcons.Zap size={16} />} title={entry.slug}
                     badges={drift ? <Tooltip content={AdminI18n.t('plugins.list.capabilityChangeSinceApproval', { drift })}>{label}</Tooltip> : label}
-                    description={AdminI18n.t('plugins.list.heldPendingReApprovalOf')}
+                    description={entry.heldDetail || AdminI18n.t('plugins.list.heldPendingReApprovalOf')} descriptionTitle={entry.heldDetail || undefined}
                     actions={<Button variant={ButtonVariant.SECONDARY} disabled={this.isBusy} isLoading={this.isBusy && this.busySlug === entry.slug} icon={<FrameworkIcons.Shield size={15} />} onClick={() => this.onApproveEnable(entry.slug)}>{AdminI18n.t('plugins.list.approveEnable')}</Button>} />
                 );
               })}

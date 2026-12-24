@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { CookieConstants, SitePreviewGrantService, TenantMembershipService } from '@fromcode119/core';
+import { CookieConstants, SitePreviewGrantService, TenantMembershipService, WorkspaceSale } from '@fromcode119/core';
 
 /**
  * WHO is looking through a site's preview session, for reading that site's unpublished content.
@@ -32,6 +32,7 @@ export class SitePreviewViewer {
     const isPlatformAdmin = await memberships.isPlatformAdminAccount(grant.userId);
     const siteRoles = isPlatformAdmin ? null : await memberships.rolesForTenant(grant.userId, tenantId);
     if (!isPlatformAdmin && !(siteRoles ?? []).includes(SitePreviewViewer.ADMIN_ROLE)) return null;
+    if (!isPlatformAdmin && await WorkspaceSale.hides(this.db, tenantId, grant.userId)) return null;
 
     return { id: grant.userId, roles: [SitePreviewViewer.ADMIN_ROLE], permissions: [] };
   }

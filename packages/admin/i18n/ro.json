@@ -1478,6 +1478,7 @@
       "needsAttention": "Necesită atenție",
       "needsReApproval": "Necesită reaprobare",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Modificare de capabilități de la aprobare: {{drift}}",
       "heldPendingReApprovalOf": "Reținut până la reaprobarea capabilităților modificate.",
       "approveEnable": "Aprobă și activează",
@@ -1763,6 +1764,10 @@
           "title": "Instalează și elimină extensii",
           "detail": "Modifică pluginurile și temele instalate."
         },
+        "sitesOwnCopy": {
+          "title": "Pregătește copii ale site-urilor de luat",
+          "detail": "Permite împachetarea unui site vândut cu datele și instrumentele lui și îi dă administratorului linkul de descărcare."
+        },
         "cache": {
           "title": "Folosește memoria cache",
           "detail": "Păstrează copii temporare ale datelor pentru a răspunde mai rapid."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Activează rutele publice de autentificare a clienților, precum înregistrare, verificare e-mail, parolă uitată și resetare parolă.",
       "frontendRegistration": "Înregistrare frontend",
       "allowNewCustomerSelfRegistration": "Permite clienților noi să se înregistreze singuri la /register.",
+      "signupPagePath": "Pagina de înregistrare",
+      "signupPagePathDescription": "Unde trimite pagina de autentificare persoanele fără cont: o adresă de pe acest site care începe cu /. Gol înseamnă /register.",
       "appAuthentication": "Autentificare în aplicații",
       "enableAppAuthenticationRoutes": "Permite aplicațiilor deservite de acest site să folosească înregistrarea, parola uitată și conectarea cu Google/Apple, independent de comutatoarele pentru site de mai sus.",
       "appRegistration": "Înregistrare în aplicații",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "setat în mediul serverului",
       "sourceDefault": "valoarea implicită, nu s-a salvat nimic",
       "routeNone": "Acest site nu trimite e-mailuri: nu are un furnizor de e-mail propriu, iar e-mailul de rezervă al platformei este dezactivat.",
+      "routeSeller": "E-mailurile acestui site pleacă prin site-ul care l-a vândut.",
       "routePlatformUnavailable": "Acest site nu trimite e-mailuri: folosește e-mailul de rezervă al platformei, dar platforma nu are server de e-mail.",
       "routePlatform": "E-mailurile acestui site trec prin serverul de e-mail al platformei, pentru că nu are un furnizor de e-mail propriu.",
       "edit": "Editează",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Exportă și schimbă ID-ul",
     "idChanged": "ID schimbat",
     "idChangedMessage": "{{from}} este acum {{to}}. Export: {{archive}}.",
-    "idNotChanged": "ID neschimbat"
+    "idNotChanged": "ID neschimbat",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Instalate",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Pluginul cere o platformă mai nouă",
           "trigger": "Când un plugin cere o versiune a platformei mai nouă decât aceasta."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

@@ -1478,6 +1478,7 @@
       "needsAttention": "Vereist aandacht",
       "needsReApproval": "Opnieuw goedkeuren vereist",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Gewijzigde rechten sinds goedkeuring: {{drift}}",
       "heldPendingReApprovalOf": "Tegengehouden in afwachting van hergoedkeuring van gewijzigde rechten.",
       "approveEnable": "Goedkeuren en inschakelen",
@@ -1763,6 +1764,10 @@
           "title": "Installeert en verwijdert extensies",
           "detail": "Wijzigt welke plugins en thema's zijn geïnstalleerd."
         },
+        "sitesOwnCopy": {
+          "title": "Maakt kopieën van sites om mee te nemen",
+          "detail": "Laat een verkochte site met zijn gegevens en tools inpakken en geeft de beheerder de downloadlink."
+        },
         "cache": {
           "title": "Gebruikt de cache",
           "detail": "Bewaart tijdelijke kopieën van gegevens om sneller te reageren."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Openbare authenticatieroutes voor klanten inschakelen, zoals registreren, e-mail verifiëren, wachtwoord vergeten en wachtwoord opnieuw instellen.",
       "frontendRegistration": "Frontend-registratie",
       "allowNewCustomerSelfRegistration": "Nieuwe klanten toestaan zich zelf te registreren via /register.",
+      "signupPagePath": "Registratiepagina",
+      "signupPagePathDescription": "Waar de inlogpagina mensen zonder account naartoe stuurt: een adres op deze site dat begint met /. Leeg betekent /register.",
       "appAuthentication": "App-authenticatie",
       "enableAppAuthenticationRoutes": "Laat apps die deze site bedient registratie, wachtwoord vergeten en inloggen met Google/Apple gebruiken, los van de websiteschakelaars hierboven.",
       "appRegistration": "App-registratie",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "ingesteld in de serveromgeving",
       "sourceDefault": "de ingebouwde standaard, er is niets opgeslagen",
       "routeNone": "Deze site verstuurt geen e-mail: hij heeft geen eigen mailprovider en de terugvaloptie voor platformmail staat uit.",
+      "routeSeller": "E-mail van deze site gaat via de site die hem heeft verkocht.",
       "routePlatformUnavailable": "Deze site verstuurt geen e-mail: hij gebruikt de terugvaloptie voor platformmail, maar het platform heeft geen mailserver.",
       "routePlatform": "De e-mail van deze site gaat via de mailserver van het platform, omdat hij geen eigen mailprovider heeft.",
       "edit": "Bewerken",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Exporteren en ID wijzigen",
     "idChanged": "ID gewijzigd",
     "idChangedMessage": "{{from}} is nu {{to}}. Export: {{archive}}.",
-    "idNotChanged": "ID niet gewijzigd"
+    "idNotChanged": "ID niet gewijzigd",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Geïnstalleerd",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin vraagt een nieuwer platform",
           "trigger": "Wanneer een plugin een nieuwere platformversie nodig heeft dan deze."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

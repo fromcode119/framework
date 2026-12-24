@@ -71,8 +71,19 @@ export class FrameworkSitePage {
       recipe: route.recipe,
       locale,
       ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
+      ...(route.recipe === FrameworkPageRecipe.LOGIN ? { signUpPath: await FrontendAuthUtils.signUpPath() } : {}),
       ...(route.reportsSignIn ? { siteSignIn: await FrontendAuthUtils.isFrontendAuthEnabled() } : {}),
     };
+  }
+
+  /**
+   * Where a visit to the framework's own sign-up goes on a site whose operator chose another page for it, or ''
+   * when it stays: two forms that open an account differently would be two ways to end up in the wrong place.
+   */
+  static async signUpElsewhere(page: Record<string, unknown>): Promise<string> {
+    if (page.recipe !== FrameworkPageRecipe.REGISTER) return '';
+    const path = await FrontendAuthUtils.signUpPath();
+    return path && path !== RouteConstants.SEGMENTS.REGISTER ? path : '';
   }
 
   private static routeFor(path: string): IFrameworkSitePageRoute | null {

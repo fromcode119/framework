@@ -11,6 +11,7 @@ import { SecretTransitResealer } from '@core/security/secret-transit-resealer';
 import { TenantImportRowFilter } from '@core/tenant/provisioning/tenant-import-row-filter';
 import { TenantArchiveReader } from '@core/tenant/provisioning/tenant-archive-reader';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
+import { TenantImportAppearanceCheck } from '@core/tenant/provisioning/tenant-import-appearance-check';
 import { TenantImportIdBasis } from '@core/tenant/provisioning/enums/tenant-import-id-basis.enum';
 import { TenantImportIdDecision } from '@core/tenant/provisioning/tenant-import-id-decision';
 import { ITenantImportIdDecision } from '@core/tenant/provisioning/interfaces/tenant-import-id-decision.interface';
@@ -34,7 +35,7 @@ export class TenantImportPlanner {
     private readonly db: IDatabaseManager,
     private readonly registry: TenantRegistryService,
     private readonly tables: TenantTableDescriptor[],
-    private readonly installed: { plugins: Map<string, string>; themes: Map<string, string> },
+    private readonly installed: { plugins: Map<string, string>; themes: Map<string, string>; appearances: ReadonlySet<string> },
     private readonly uploadsDir: string,
     // False only for a catalog built with no collections at all (a CLI process runs no plugin host).
     // Without it every `schema` reference is invisible, so a remap-mode table's JSON columns look
@@ -124,6 +125,8 @@ export class TenantImportPlanner {
       ? { slug: reader.manifest.theme.slug, archiveVersion: reader.manifest.theme.version, installedVersion: this.installed.themes.get(reader.manifest.theme.slug) ?? null }
       : null;
     if (theme && !theme.installedVersion) warnings.push(`Theme "${theme.slug}" is not installed here; the site renders with no theme until one is activated.`);
+    const appearance = await TenantImportAppearanceCheck.warning(reader, this.installed.appearances);
+    if (appearance) warnings.push(appearance);
     const secretsArrive = await this.warnUnreadableSecrets(reader, warnings);
 
     const users = await this.planUsers(reader);

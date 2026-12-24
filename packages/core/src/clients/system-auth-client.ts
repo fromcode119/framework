@@ -29,6 +29,8 @@ export class SystemAuthClient {
       password: string;
       firstName: string;
       lastName: string;
+      /** The name of the workspace or site the sign-up also creates, where the site offers one. */
+      workspaceName?: string;
       context?: Record<string, any>;
       /** Where the person was going; the confirmation link carries it on to sign-in. */
       next?: string;
@@ -36,6 +38,11 @@ export class SystemAuthClient {
     options?: any,
   ): Promise<any> {
     return this.requester.post(SystemApiPaths.ALL.AUTH.REGISTER, payload, options);
+  }
+
+  /** The password rules sign-up enforces, so a form can state them before it is sent. */
+  getPasswordPolicy(options?: any): Promise<any> {
+    return this.requester.get(SystemApiPaths.ALL.AUTH.PASSWORD_POLICY, options);
   }
 
   /** Redeem the token from the confirmation email. */

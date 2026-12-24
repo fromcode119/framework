@@ -56,7 +56,7 @@ describe('TenantImportPlanner.plan — export warnings vs. decision warnings', (
   it('keeps a manifest export warning out of `warnings`, unprefixed, in the new `exportWarnings`', async () => {
     const manifest = manifestWith([], ['written at export time, describes the archive']);
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
-    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
+    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map(), appearances: new Set<string>() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
 
     expect(plan.exportWarnings).toEqual(['written at export time, describes the archive']);
     expect(plan.warnings.some((w) => w.startsWith('Export warning:'))).toBe(false);
@@ -69,7 +69,7 @@ describe('TenantImportPlanner.plan — pluginSlug and label pass through onto pl
     const destination = new TenantTableDescriptor('fcp_alpha_orders', { id: 'text' }, false, null, [], new Set(), 'alpha', 'Orders');
     const manifest = manifestWith([{ name: 'fcp_alpha_orders', rows: 0, columns: ['id'], hasSerialId: false }], []);
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
-    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [destination], { plugins: new Map(), themes: new Map() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
+    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [destination], { plugins: new Map(), themes: new Map(), appearances: new Set<string>() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
 
     expect(plan.tables).toHaveLength(1);
     expect(plan.tables[0].pluginSlug).toBe('alpha');
@@ -79,7 +79,7 @@ describe('TenantImportPlanner.plan — pluginSlug and label pass through onto pl
   it('recovers pluginSlug from the physical name alone for a SKIPPED table, with label left null', async () => {
     const manifest = manifestWith([{ name: 'fcp_beta_widgets', rows: 3, columns: ['id'], hasSerialId: true }], []);
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
-    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
+    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map(), appearances: new Set<string>() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
 
     expect(plan.tables).toHaveLength(1);
     expect(plan.tables[0].pluginSlug).toBe('beta');
@@ -99,7 +99,7 @@ describe('TenantImportPlanner.plan — pluginSlug and label pass through onto pl
       [{ slug: 'alpha', version: '1.0.0' }, { slug: 'alpha-beta', version: '1.0.0' }],
     );
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
-    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
+    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map(), appearances: new Set<string>() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
 
     expect(plan.tables).toHaveLength(1);
     expect(plan.tables[0].pluginSlug).toBe('alpha-beta');
@@ -112,7 +112,7 @@ describe('TenantImportPlanner.plan — pluginSlug and label pass through onto pl
       [{ slug: 'alpha', version: '1.0.0' }],
     );
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
-    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
+    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map(), appearances: new Set<string>() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
 
     expect(plan.tables[0].pluginSlug).toBeNull();
   });
@@ -143,7 +143,7 @@ describe('TenantImportPlanner.plan — runtime-only exclusions counted at plan t
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
     // "alpha" is installed per `_system_plugins` (the table the executor's rowFilter itself reads);
     // `installed.plugins` is left EMPTY on purpose, to prove the exclusion count no longer reads it.
-    const installed = { plugins: new Map(), themes: new Map() };
+    const installed = { plugins: new Map(), themes: new Map(), appearances: new Set<string>() };
     const plan = await new TenantImportPlanner(fakeDb(['alpha']), fakeRegistry(), [metaTable, pluginSettingsTable], installed, '/tmp/fc-planner-test-uploads').plan(reader, identity);
 
     expect(plan.metaRowsExcluded).toBe(1);
@@ -153,7 +153,7 @@ describe('TenantImportPlanner.plan — runtime-only exclusions counted at plan t
   it('counts nothing when the tables are absent, empty, or skipped', async () => {
     const manifest = manifestWith([], []);
     const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
-    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
+    const plan = await new TenantImportPlanner(fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map(), appearances: new Set<string>() }, '/tmp/fc-planner-test-uploads').plan(fakeReader(manifest), identity);
 
     expect(plan.metaRowsExcluded).toBe(0);
     expect(plan.pluginSettingsRowsExcluded).toBe(0);
@@ -256,5 +256,17 @@ describe('TenantImportPlanner.decideIds', () => {
     expect(decision.taken).toBe(0);
     expect(String(decision.mode.value)).toBe('preserve');
     expect(decision.basis).toBe('aboveSequence');
+  });
+});
+
+describe('TenantImportPlanner.plan — the look of the console', () => {
+  it('says when the look the site chose is not installed here, and nothing when it is', async () => {
+    const manifest = manifestWith([{ name: SystemConstants.TABLE.META, rows: 1, columns: ['key', 'value'], hasSerialId: false }], []);
+    const identity = TenantIdentity.from({ id: 'alpha-co', slug: 'alpha-co', primaryHost: 'alpha-co.test', kind: 'site' });
+    const warningsWith = async (appearances: string[]) => (await new TenantImportPlanner(
+      fakeDb(), fakeRegistry(), [], { plugins: new Map(), themes: new Map(), appearances: new Set(appearances) }, '/tmp/fc-planner-test-uploads',
+    ).plan(fakeReader(manifest, { [SystemConstants.TABLE.META]: [{ key: SystemConstants.META_KEY.ADMIN_APPEARANCE, value: 'bright' }] }), identity)).warnings.filter((line) => line.includes('appearance'));
+    expect(await warningsWith([])).toEqual([expect.stringContaining('"bright" is not installed')]);
+    expect(await warningsWith(['bright'])).toEqual([]);
   });
 });

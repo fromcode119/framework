@@ -1478,6 +1478,7 @@
       "needsAttention": "Erfordert Aufmerksamkeit",
       "needsReApproval": "Erneute Freigabe erforderlich",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Geänderte Berechtigungen seit der Freigabe: {{drift}}",
       "heldPendingReApprovalOf": "Zurückgehalten bis zur erneuten Freigabe geänderter Berechtigungen.",
       "approveEnable": "Freigeben und aktivieren",
@@ -1763,6 +1764,10 @@
           "title": "Installiert und entfernt Erweiterungen",
           "detail": "Ändert, welche Plugins und Themes installiert sind."
         },
+        "sitesOwnCopy": {
+          "title": "Erstellt Kopien von Websites zum Mitnehmen",
+          "detail": "Lässt eine verkaufte Website mit ihren Daten und Werkzeugen packen und gibt ihrem Administrator den Download-Link."
+        },
         "cache": {
           "title": "Nutzt den Cache",
           "detail": "Hält kurzlebige Datenkopien vor, um schneller zu antworten."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Öffentliche Authentifizierungsrouten für Kunden aktivieren, etwa Registrierung, E-Mail-Bestätigung, Passwort vergessen und Passwort zurücksetzen.",
       "frontendRegistration": "Frontend-Registrierung",
       "allowNewCustomerSelfRegistration": "Neuen Kunden die Selbstregistrierung unter /register erlauben.",
+      "signupPagePath": "Registrierungsseite",
+      "signupPagePathDescription": "Wohin die Anmeldeseite Personen ohne Konto führt: eine Adresse auf dieser Website, die mit / beginnt. Leer bedeutet /register.",
       "appAuthentication": "App-Authentifizierung",
       "enableAppAuthenticationRoutes": "Apps, die diese Website bedient, Registrierung, Passwort vergessen und Anmeldung mit Google/Apple erlauben – unabhängig von den Website-Schaltern oben.",
       "appRegistration": "App-Registrierung",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "in der Serverumgebung festgelegt",
       "sourceDefault": "integrierter Standard, nichts gespeichert",
       "routeNone": "Diese Website sendet keine E-Mails: Sie hat keinen eigenen Mail-Anbieter, und Plattform-Mail als Fallback ist aus.",
+      "routeSeller": "E-Mails dieser Website werden über die Website versendet, die sie verkauft hat.",
       "routePlatformUnavailable": "Diese Website sendet keine E-Mails: Sie nutzt Plattform-Mail als Fallback, aber die Plattform hat keinen Mailserver.",
       "routePlatform": "Die E-Mails dieser Website laufen über den Mailserver der Plattform, weil sie keinen eigenen Mail-Anbieter hat.",
       "edit": "Bearbeiten",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Exportieren und ID ändern",
     "idChanged": "ID geändert",
     "idChangedMessage": "{{from}} heißt jetzt {{to}}. Export: {{archive}}.",
-    "idNotChanged": "ID nicht geändert"
+    "idNotChanged": "ID nicht geändert",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Installiert",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Plugin braucht neuere Plattform",
           "trigger": "Wenn ein Plugin eine neuere Plattformversion braucht als diese."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

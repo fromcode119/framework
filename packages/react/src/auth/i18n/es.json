@@ -30,16 +30,33 @@
     "forgot": {
       "invalidEmail": "Introduce una dirección de correo electrónico válida.",
       "sentTitle": "Revisa tu bandeja de entrada",
-      "sentBody": "Si existe una cuenta con ese correo electrónico, te hemos enviado un enlace para restablecer tu contraseña. El enlace es válido durante un tiempo limitado.",
       "backToLogin": "Volver a iniciar sesión",
       "title": "Restablece tu contraseña",
       "subtitle": "Introduce el correo electrónico de tu cuenta y te enviaremos un enlace para restablecerla.",
       "submitting": "Enviando…",
-      "submit": "Enviar enlace"
+      "submit": "Enviar enlace",
+      "sentTo": "Si {{email}} tiene una cuenta aquí, el enlace para una nueva contraseña está en camino. Funciona durante un tiempo limitado."
     },
     "social": {
       "continueWith": "Continuar con {{provider}}",
-      "or": "o"
+      "or": "o",
+      "errors": {
+        "confirm_email": "Falta un paso: hemos enviado un enlace a su correo electrónico. Ábralo y continúe aquí de la misma forma.",
+        "email_not_sent": "No se pudo enviar el correo de confirmación. Inténtelo de nuevo en unos minutos.",
+        "no_email": "Esa cuenta no tiene un correo electrónico que podamos usar. Continúe de otra forma.",
+        "account_exists": "Ya existe una cuenta con su correo electrónico. Inicie sesión como lo hizo antes.",
+        "unverified_email": "El correo electrónico de esa cuenta no está confirmado, por lo que no sirve para iniciar sesión aquí.",
+        "registration_closed": "No hay ninguna cuenta con ese correo electrónico y aquí no se pueden crear cuentas nuevas.",
+        "no_account": "Todavía no hay ninguna cuenta con ese correo electrónico. Regístrese primero.",
+        "account_inactive": "Esta cuenta no está activa.",
+        "two_factor_required": "Esta cuenta usa la verificación en dos pasos. Inicie sesión con su correo y contraseña.",
+        "workspace_denied": "Esta cuenta no tiene acceso aquí.",
+        "sign_in_disabled": "El inicio de sesión no está disponible en este momento.",
+        "not_enabled": "El inicio de sesión con ese proveedor no está disponible.",
+        "not_configured": "El inicio de sesión con ese proveedor no está disponible.",
+        "invalid_state": "El inicio de sesión tardó demasiado o se inició en otro lugar. Inténtelo de nuevo.",
+        "provider_error": "No se pudo iniciar sesión con esa cuenta. Inténtelo de nuevo."
+      }
     },
     "reset": {
       "missingToken": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
@@ -55,7 +72,8 @@
       "confirmPassword": "Confirmar contraseña",
       "submitting": "Guardando…",
       "submit": "Guardar contraseña",
-      "backToLogin": "Volver a iniciar sesión"
+      "backToLogin": "Volver a iniciar sesión",
+      "newLink": "Enviarme un enlace nuevo"
     },
     "register": {
       "passwordHint": "Al menos 8 caracteres",
@@ -65,7 +83,6 @@
       "mismatch": "Las contraseñas no coinciden.",
       "failed": "No se ha podido completar el registro. Inténtalo de nuevo.",
       "checkInboxTitle": "Revisa tu bandeja de entrada",
-      "checkInboxBody": "Tu cuenta se ha creado. Hemos enviado un enlace de confirmación a tu correo electrónico: ábrelo y luego inicia sesión.",
       "emailNotSentTitle": "Tu cuenta se ha creado",
       "emailNotSentBody": "Tu cuenta se ha creado, pero no hemos podido enviar el correo de confirmación. Envíalo de nuevo; si sigue sin llegar, ponte en contacto con nosotros.",
       "resend": "Enviar el correo de confirmación de nuevo",
@@ -80,7 +97,8 @@
       "submit": "Crear cuenta",
       "haveAccount": "¿Ya tienes una cuenta?",
       "loginLink": "Iniciar sesión",
-      "workspaceName": "Nombre de tu negocio o marca"
+      "workspaceName": "Nombre de tu negocio o marca",
+      "sentTo": "Hemos enviado un enlace a {{email}}. Ábrelo para confirmar la dirección y luego inicia sesión."
     },
     "errors": {
       "alreadySignedIn": "Ya has iniciado sesión.",
@@ -125,11 +143,18 @@
       "resendTitle": "Enviar un nuevo enlace",
       "resendSubmit": "Enviar un nuevo enlace",
       "resending": "Enviando…",
-      "resent": "Si existe una cuenta con este correo electrónico, hemos enviado un nuevo enlace de confirmación.",
       "alreadyVerified": "Este correo electrónico ya está confirmado. Puedes iniciar sesión.",
       "workspaceTitle": "Tu espacio está listo",
       "workspaceBody": "Tu correo electrónico está confirmado. Inicia sesión aquí una vez y se abrirá tu espacio.",
-      "workspaceOpen": "Iniciar sesión y abrir tu espacio"
+      "workspaceOpen": "Iniciar sesión y abrir tu espacio",
+      "siteAddress": "Tu sitio web:",
+      "siteHeldBody": "Tu correo está confirmado. Puedes seguir el trabajo en la dirección del sitio:",
+      "siteHeldOpen": "Ver cómo va",
+      "sentTo": "Si {{email}} tiene una cuenta aquí, un enlace nuevo está en camino. Ábrelo para confirmar la dirección.",
+      "siteHeldReady": "Estará listo antes del {{day}}.",
+      "siteHeldTitle": "Estamos creando tu sitio web",
+      "spentTitle": "Ese enlace ya no funciona",
+      "spentBody": "Un enlace funciona una vez y durante un tiempo limitado. Podemos enviarte uno nuevo ahora."
     },
     "emailChange": {
       "title": "Confirma tu nueva dirección de correo electrónico",
@@ -144,6 +169,12 @@
       "doneBody": "Vuelve a iniciar sesión con la nueva dirección.",
       "passwordHelp": "¿Necesitas ayuda con la contraseña?",
       "resetPassword": "Restablecer contraseña"
+    },
+    "sent": {
+      "nothing": "¿No hay nada? Mira en el spam o",
+      "again": "envíalo de nuevo",
+      "change": "Cambiar la dirección",
+      "sentAgain": "Enviado de nuevo."
     }
   }
 }

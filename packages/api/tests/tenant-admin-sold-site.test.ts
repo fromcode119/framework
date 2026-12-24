@@ -1,5 +1,6 @@
-import { AppearanceManager, PluginTenantStateService, SystemConstants, TenantKind, TenantThemeStateService } from '@fromcode119/core';
+import { AppearanceManager, PlatformCountryUtils, PluginTenantStateService, SystemConstants, TenantKind, TenantThemeStateService } from '@fromcode119/core';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
+import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
 import { SiteSupport } from '@api/services/tenants/site-support';
 
 /**
@@ -11,12 +12,17 @@ import { SiteSupport } from '@api/services/tenants/site-support';
 const APPEARANCE_KEY = SystemConstants.META_KEY.ADMIN_APPEARANCE;
 
 function buildService() {
-  const meta = new Map<string, string>();
+  // Settings per site: the one being made, and the seller whose country and languages it may inherit.
+  const sites = new Map<string, Map<string, string>>();
+  let current = '';
+  const metaOf = (id: string) => { if (!sites.has(id)) sites.set(id, new Map()); return sites.get(id)!; };
+  const meta = metaOf('acme');
+  metaOf('ws');
   const db: any = {
-    withTenant: vi.fn(async (_id: string, fn: () => Promise<unknown>) => fn()),
-    findOne: vi.fn(async (_t: string, where: any) => (meta.has(where.key) ? { key: where.key, value: meta.get(where.key) } : null)),
-    update: vi.fn(async (_t: string, where: any, patch: any) => { meta.set(where.key, patch.value); return true; }),
-    insert: vi.fn(async (_t: string, row: any) => { meta.set(row.key, row.value); return true; }),
+    withTenant: vi.fn(async (id: string, fn: () => Promise<unknown>) => { const before = current; current = id; try { return await fn(); } finally { current = before; } }),
+    findOne: vi.fn(async (_t: string, where: any) => (metaOf(current).has(where.key) ? { key: where.key, value: metaOf(current).get(where.key) } : null)),
+    update: vi.fn(async (_t: string, where: any, patch: any) => { metaOf(current).set(where.key, patch.value); return true; }),
+    insert: vi.fn(async (_t: string, row: any) => { metaOf(current).set(row.key, row.value); return true; }),
     find: vi.fn(async () => []),
     dialect: 'postgres',
   };
@@ -40,12 +46,31 @@ function buildService() {
     { slug: 'shopfront', name: 'Shopfront', version: '1', builtIn: false, workspace: { plugins: ['shop-plugin'], kind: TenantKind.SITE, theme: 'bloom' } },
     { slug: 'console', name: 'Console', version: '1', builtIn: false, workspace: { plugins: ['shop-plugin'], kind: TenantKind.WORKSPACE } },
   ] as any);
-  return { service, meta, created, activate, enable, manager };
+  return { service, meta, created, activate, enable, manager, metaOf };
 }
 
 afterEach(() => vi.restoreAllMocks());
 
 describe('creating a site from a preset that sells sites', () => {
+  it('runs what the caller records once the site and its members exist, before its content is made', async () => {
+    const { service } = buildService();
+    const order: string[] = [];
+    (service as any).addMember = vi.fn(async () => { order.push('member'); });
+    (service as any).materializePages = vi.fn(async () => { order.push('content'); return {}; });
+    await service.create({ slug: 'acme', primaryHost: 'acme.example.com', kind: 'site', preset: 'shopfront', adminEmail: 'a@b.test' }, { id: 'u' }, '7', async (id) => { order.push(`record:${id}`); });
+    expect(order).toEqual(['member', 'record:acme', 'content']);
+  });
+
+  it('copies the seller\'s country and languages that are set, and nothing it left blank', async () => {
+    const { manager, metaOf } = buildService();
+    metaOf('seller').set(PlatformCountryUtils.SETTING_KEY, 'IE');
+    metaOf('seller').set(PlatformCountryUtils.LANGUAGE_KEYS[1], 'en');
+    await new TenantSiteSettings(manager.db).inheritLocale('acme', 'seller');
+    expect(metaOf('acme').get(PlatformCountryUtils.SETTING_KEY)).toBe('IE');
+    expect(metaOf('acme').get(PlatformCountryUtils.LANGUAGE_KEYS[1])).toBe('en');
+    expect(metaOf('acme').has(PlatformCountryUtils.LANGUAGE_KEYS[0])).toBe(false);
+  });
+
   it('makes a site with the preset\'s theme and plugins, and sets its console look as the per-site setting', async () => {
     const { service, meta, created, activate, enable } = buildService();
 

@@ -8,6 +8,8 @@ import { AuthForgotForm } from '@react/auth/auth-forgot-form';
 import { AuthResetForm } from '@react/auth/auth-reset-form';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
 import { AuthEmailChangeForm } from '@react/auth/auth-email-change-form';
+import { AuthView } from '@react/auth/enums/auth-view.enum';
+import { AuthWords } from '@react/auth/auth-words';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { IAuthShellProps } from '@react/auth/interfaces/auth-shell-props.interface';
 import { IAuthShellState } from '@react/auth/interfaces/auth-shell-state.interface';
@@ -122,7 +124,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
     const user = this.state.signedInUser || {};
     const name = user.firstName || user.name || user.email || '';
     return (
-      <div className="fc-auth__card">
+      <div className="fc-auth__card" data-auth-view={AuthView.SIGNED_IN.value}>
         <h1 className="fc-auth__title">{this.tr('auth.signedIn.title', "You're signed in")}</h1>
         <p className="fc-auth__subtitle">
           {name
@@ -147,20 +149,24 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
   private renderForm(): ReactNode {
     return (
       <LayoutPageContext.context.Consumer>
-        {(page) => this.renderFormFor(this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true)}
+        {(page) => (
+          <AuthWords.context.Consumer>
+            {(words) => this.renderFormFor(words, this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true, this.props.signUpPath ?? (page?.signUpPath as string | undefined))}
+          </AuthWords.context.Consumer>
+        )}
       </LayoutPageContext.context.Consumer>
     );
   }
 
-  private renderFormFor(ssoProviders: unknown, siteSignIn: boolean): ReactNode {
+  private renderFormFor(words: Record<string, string>, ssoProviders: unknown, siteSignIn: boolean, signUpPath?: string): ReactNode {
     const onSwitchMode = (mode: AuthMode) => this.switchMode(mode);
     switch (this.state.mode) {
-      case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
-      case AuthMode.FORGOT: return <AuthForgotForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
-      case AuthMode.RESET: return <AuthResetForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
-      case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} />;
-      case AuthMode.EMAIL_CHANGE: return <AuthEmailChangeForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} siteSignIn={siteSignIn} />;
-      default: return <AuthLoginForm onSwitchMode={onSwitchMode} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
+      case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
+      case AuthMode.FORGOT: return <AuthForgotForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} />;
+      case AuthMode.RESET: return <AuthResetForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} />;
+      case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} />;
+      case AuthMode.EMAIL_CHANGE: return <AuthEmailChangeForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} siteSignIn={siteSignIn} />;
+      default: return <AuthLoginForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} signUpPath={signUpPath} />;
     }
   }
 

@@ -202,7 +202,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
     const brand = this.boundBrand(appearance);
     return res.json({
       multiTenant: TenantMode.isEnabled(),
-      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (customerConsole && brand?.name) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand
+      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (customerConsole && brand?.name) || (own?.kind.isSite && ((await this.readOwnerMetaValue(SystemConstants.META_KEY.SITE_NAME, own.id, false)) || own.primaryHost)) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand, a site by its name or address
       accountHost: Boolean(customerConsole), signIn: customerConsole ? await WorkspaceHostService.signInOf(customerConsole.id) : '', // its people sign in on the selling site
       consoleLocale: await this.readOwnerMetaValue(SystemConstants.META_KEY.ADMIN_DEFAULT_LOCALE, workspace?.id ?? null), // what the sign-in page speaks
       searchIndexing: await PlatformSettingsService.readFlag(SystemConstants.META_KEY.ADMIN_SEARCH_INDEXING), // read before sign-in, as robots.txt is

@@ -178,7 +178,8 @@ export class SdkBoundaryGuard {
         }
       }
 
-      for (const candidate of isSandboxFrameFile ? [] : SdkBoundaryPatterns.BROWSER_STATE_PATTERNS) {
+      const keepsOwnState = isSandboxFrameFile || SdkBoundaryPatterns.HEAD_SCRIPT_FILE_PATTERN.test(filePath);
+      for (const candidate of keepsOwnState ? [] : SdkBoundaryPatterns.BROWSER_STATE_PATTERNS) {
         for (const match of lineText.matchAll(candidate.regex)) {
           violations.push({
             filePath,

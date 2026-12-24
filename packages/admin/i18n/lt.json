@@ -1478,6 +1478,7 @@
       "needsAttention": "Reikia dėmesio",
       "needsReApproval": "Reikia patvirtinti iš naujo",
       "needsNewerCore": "Needs a newer platform",
+      "needsKey": "Needs a key",
       "capabilityChangeSinceApproval": "Galimybių pokytis nuo patvirtinimo: {{drift}}",
       "heldPendingReApprovalOf": "Sulaikyta, kol bus iš naujo patvirtintos pakitusios galimybės.",
       "approveEnable": "Patvirtinti ir įjungti",
@@ -1763,6 +1764,10 @@
           "title": "Diegia ir šalina plėtinius",
           "detail": "Keičia, kurie įskiepiai ir temos yra įdiegti."
         },
+        "sitesOwnCopy": {
+          "title": "Parengia svetainių kopijas išsinešti",
+          "detail": "Leidžia supakuoti parduotą svetainę su jos duomenimis bei įrankiais ir pateikia jos administratoriui atsisiuntimo nuorodą."
+        },
         "cache": {
           "title": "Naudoja podėlį",
           "detail": "Laiko trumpalaikes duomenų kopijas, kad atsakytų greičiau."
@@ -1893,6 +1898,8 @@
       "enablePublicCustomerAuthenticationRoutes": "Įjungti viešus klientų autentifikavimo maršrutus, pvz., registraciją, el. pašto patvirtinimą, pamiršto slaptažodžio ir slaptažodžio atkūrimo.",
       "frontendRegistration": "Registracija svetainėje",
       "allowNewCustomerSelfRegistration": "Leisti naujiems klientams patiems registruotis adresu /register.",
+      "signupPagePath": "Registracijos puslapis",
+      "signupPagePathDescription": "Kur prisijungimo puslapis nukreipia žmones be paskyros: šios svetainės adresas, prasidedantis ženklu /. Tuščia reiškia /register.",
       "appAuthentication": "Programėlių autentifikavimas",
       "enableAppAuthenticationRoutes": "Leisti šios svetainės aptarnaujamoms programėlėms naudoti registraciją, pamiršto slaptažodžio funkciją ir prisijungimą per Google/Apple, nepriklausomai nuo aukščiau esančių svetainės jungiklių.",
       "appRegistration": "Registracija programėlėse",
@@ -2449,6 +2456,7 @@
       "sourceEnv": "nustatyta serverio aplinkoje",
       "sourceDefault": "integruota numatytoji reikšmė, nieko neišsaugota",
       "routeNone": "Ši svetainė nesiunčia el. laiškų: ji neturi savo pašto paslaugų teikėjo, o atsarginis platformos paštas išjungtas.",
+      "routeSeller": "Šios svetainės el. laiškus siunčia ją pardavusi svetainė.",
       "routePlatformUnavailable": "Ši svetainė nesiunčia el. laiškų: ji naudoja atsarginį platformos paštą, bet platforma neturi pašto serverio.",
       "routePlatform": "Šios svetainės el. laiškai siunčiami per platformos pašto serverį, nes ji neturi savo pašto paslaugų teikėjo.",
       "edit": "Redaguoti",
@@ -4434,7 +4442,21 @@
     "exportAndChangeId": "Eksportuoti ir keisti ID",
     "idChanged": "ID pakeistas",
     "idChangedMessage": "{{from}} dabar yra {{to}}. Eksportas: {{archive}}.",
-    "idNotChanged": "ID nepakeistas"
+    "idNotChanged": "ID nepakeistas",
+    "signupHeld": "Build it first",
+    "signupHeldHint": "The buyer sees the site only after you open it (set “Visible to” to anyone or everyone). They get an email then.",
+    "signupDaysOff": "Days you do not work",
+    "signupDaysOffAdd": "Add a day",
+    "signupDaysOffHint": "Each of these moves the promised day on by one.",
+    "signupDaysOffRemove": "Remove {{day}}",
+    "signupReadyHours": "Ready within (hours after sign-up)",
+    "holdingReadyAt": "Ready by",
+    "signupCloses": "Close the site when its plan ends",
+    "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
+    "holdingStage": "Where the work is now",
+    "holdingMessage": "What you are working on now",
+    "holdingMessageHint": "Visitors see this on the site’s address until it is open."
   },
   "themes": {
     "installed": "Įdiegtos",
@@ -5390,6 +5412,10 @@
         "pluginCoreTooOld": {
           "label": "Įskiepiui reikia naujesnės platformos",
           "trigger": "Kai įskiepiui reikia naujesnės platformos versijos nei ši."
+        },
+        "pluginNeedsKey": {
+          "label": "Plugin needs a key",
+          "trigger": "When a handed-over plugin has no key for this installation."
         },
         "pluginRolledBack": {
           "label": "Plugin rolled back to its previous version",

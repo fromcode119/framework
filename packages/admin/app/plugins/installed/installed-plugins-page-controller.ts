@@ -126,7 +126,7 @@ export class InstalledPluginsPageController {
   static heldSlugs(plugins: ILoadedPlugin[]): string[] {
     return plugins
       .filter((plugin) => plugin.healthStatus === PluginRegistryHealth.WARNING || Boolean(plugin.heldReason))
-      .filter((plugin) => PluginHeldReason.resolve(plugin.heldReason) !== PluginHeldReason.CORE_TOO_OLD)
+      .filter((plugin) => !PluginHeldReason.resolve(plugin.heldReason)?.isInstallation)
       .map((plugin) => plugin.manifest.slug);
   }
 

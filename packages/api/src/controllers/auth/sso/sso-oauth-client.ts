@@ -1,3 +1,4 @@
+import { createHmac } from 'crypto';
 import * as jwt from 'jsonwebtoken';
 import { SsoProviderUtils } from '@fromcode119/core';
 import { SsoOauthProvider } from '@api/controllers/auth/sso/enums/sso-oauth-provider.enum';
@@ -40,7 +41,7 @@ export class SsoOauthClient {
     if (this.provider.usesPkce) {
       url.searchParams.set('code_challenge', challenge);
       url.searchParams.set('code_challenge_method', 'S256');
-    } else {
+    } else if (this.provider.usesNonce) {
       url.searchParams.set('nonce', nonce);
     }
     return url.toString();
@@ -53,6 +54,7 @@ export class SsoOauthClient {
   async identify(code: string, redirectUri: string, verifier: string, postedName: { firstName?: string; lastName?: string } = {}, nonce = ''): Promise<SsoIdentity> {
     const tokens = await this.exchange(code, redirectUri, verifier);
     if (this.provider === SsoOauthProvider.GITHUB) return this.githubIdentity(String(tokens.access_token || ''));
+    if (this.provider === SsoOauthProvider.FACEBOOK) return this.facebookIdentity(String(tokens.access_token || ''));
     if (this.userInfoEndpoint) return this.userInfoIdentity(String(tokens.access_token || ''));
     const identity = this.idTokenIdentity(String(tokens.id_token || ''), nonce);
     if (identity.firstName || identity.lastName) return identity;
@@ -135,11 +137,25 @@ export class SsoOauthClient {
     return new SsoIdentity(String(primary?.email || '').trim().toLowerCase(), primary?.verified === true, firstName || null, rest.join(' ') || null);
   }
 
+  /**
+   * Facebook returns only the fields it is asked for. `appsecret_proof` signs the request with the app secret,
+   * which an app may require for every server call. The address is never marked verified: Facebook does not say it is.
+   */
+  private async facebookIdentity(accessToken: string): Promise<SsoIdentity> {
+    const proof = createHmac('sha256', this.clientSecret).update(accessToken).digest('hex');
+    const query = new URLSearchParams({ fields: 'id,email,first_name,last_name', appsecret_proof: proof });
+    const profile = await this.getJson(`${this.provider.userInfoUrl}?${query.toString()}`, accessToken);
+    const id = String(profile?.id || '').trim();
+    if (!id) throw new Error('The provider returned no user ID');
+    return new SsoIdentity(String(profile?.email || '').trim().toLowerCase(), false,
+      String(profile?.first_name || '').trim() || null, String(profile?.last_name || '').trim() || null, `${this.clientId}:${id}`);
+  }
+
   private idTokenIdentity(idToken: string, nonce: string): SsoIdentity {
     const claims: any = jwt.decode(idToken);
     if (!claims?.aud) throw new Error('The provider returned no id token');
     // Without PKCE the nonce is what ties the code to the browser that started the sign-in.
-    if (!this.provider.usesPkce && (!nonce || String(claims.nonce || '') !== nonce)) throw new Error('The id token does not belong to this sign-in');
+    if (this.provider.usesNonce && (!nonce || String(claims.nonce || '') !== nonce)) throw new Error('The id token does not belong to this sign-in');
     const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
     if (!audiences.includes(this.clientId)) throw new Error('The id token was issued to a different application');
     if (!claims.exp || Number(claims.exp) * 1000 < Date.now()) throw new Error('The id token has expired');
