@@ -220,7 +220,7 @@ export class DateTimePicker extends AdminComponent {
     const size = this.size ?? FieldSize.MD;
 
     return (
-    <div className={`relative w-full ${className}`} ref={this.containerRef}>
+    <div className={`fc-field-root relative w-full ${className}`} ref={this.containerRef}>
       <DateTimePickerTrigger
         granularity={this.resolvedGranularity}
         size={size}

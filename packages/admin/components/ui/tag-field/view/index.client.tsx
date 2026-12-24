@@ -150,7 +150,7 @@ export class TagField extends Reactor {
     const effectiveSuggestionsLabel = this.suggestionsLabel || AdminI18n.t('ui.tags.existing', { label: inferredFieldLabel });
 
     return (
-    <div className="relative w-full" ref={this.containerRef}>
+    <div className="fc-field-root relative w-full" ref={this.containerRef}>
       <TagFieldChips
         theme={theme}
         size={size}

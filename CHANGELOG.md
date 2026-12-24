@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.890] - 2026-12-24
+
+### Fixed
+
+- A button beside a field is as tall as the field on every screen, not only in the rows that asked for it.
+- The space between a button's icon and its words is the same on every button.
+
 ## [0.2.889] - 2026-12-24
 
 ### Added

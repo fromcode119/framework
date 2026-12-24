@@ -3373,6 +3373,17 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
 .fc-btn--icon.fc-btn--raised { background: var(--fc-surface); box-shadow: var(--fc-control-shadow); }
 .fc-btn--icon > svg { width: 15px; height: 15px; display: block; }
 
+/* Beside a field a button is as tall as the field, on every screen and whatever lays the row out: the
+   compact height is for a card's head and for read values. Each row used to ask for this itself, so a
+   row nobody had listed stood a 28px button next to a 32px box. */
+/* The second half of each list is a row whose field sits in a box of its own - for its label, or its width. */
+:has(> :is(.fc-field, .fc-field-stack, .fc-field-wrap, .fc-field-root, .fc-affix, .fc-stepper, .fc-search, .fc-color-field)) > .fc-btn:not(.fc-btn--mini, .fc-btn--glyph),
+:is(.items-center, .items-end):has(> * > :is(.fc-field, .fc-field-stack, .fc-field-wrap, .fc-field-root, .fc-affix, .fc-stepper, .fc-search, .fc-color-field), > * > * > :is(.fc-field, .fc-field-stack, .fc-field-wrap, .fc-field-root, .fc-affix, .fc-stepper, .fc-search, .fc-color-field)) > .fc-btn:not(.fc-btn--mini, .fc-btn--glyph) { height: var(--fc-field-h); flex-shrink: 0; }
+:has(> :is(.fc-field, .fc-field-stack, .fc-field-wrap, .fc-field-root, .fc-affix, .fc-stepper, .fc-search, .fc-color-field)) > .fc-btn--icon,
+:is(.items-center, .items-end):has(> * > :is(.fc-field, .fc-field-stack, .fc-field-wrap, .fc-field-root, .fc-affix, .fc-stepper, .fc-search, .fc-color-field), > * > * > :is(.fc-field, .fc-field-stack, .fc-field-wrap, .fc-field-root, .fc-affix, .fc-stepper, .fc-search, .fc-color-field)) > .fc-btn--icon { width: var(--fc-field-h); }
+/* The button's own gap is the space after an icon; an icon that also brings a margin stood twice as far. */
+.fc-btn > svg, .fc-btn > span > svg { margin-inline: 0; }
+
 /* ---------- One button, everywhere ----------
    Six classes drew a pressable thing on a single record — 20, 28 and 32px tall, two with a flat
    border, two with none, three different paddings — and that is the real reason the page read as
@@ -3415,6 +3426,8 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
 /* 32px between one field and the next, as the dialogs this follows set it. 24 put a label close
    enough to the field above it to read as that field's second line. */
 .fc-edit-fields__grid { row-gap: 32px; }
+/* A field that has nothing to ask yet draws nothing, and takes no gap of its own either. */
+.fc-edit-fields__grid > :empty { display: none; }
 
 /* One of several choices, one on at a time: flat until chosen, and then simply the surface, lifted
    by the same edge a button carries. A solid brand-coloured pill made the quietest control on the
@@ -4245,7 +4258,7 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
    other on a phone. */
 .fc-field-action { display: flex; align-items: flex-start; gap: 8px; }
 .fc-field-action > :first-child { flex: 1 1 auto; min-width: 0; }
-.fc-field-action > .fc-btn { height: var(--fc-field-h); flex: none; }
+.fc-field-action > .fc-btn { flex: none; }
 @media (max-width: 480px) { .fc-field-action { flex-direction: column; align-items: stretch; } .fc-field-action > .fc-btn { width: 100%; } }
 /* A control inside a table cell fills the cell, and the row grows to hold it. */
 .fc-dt-td > .fc-dt-cell > .fc-field-stack, .fc-dt-td > .fc-dt-cell > .fc-select { min-width: 180px; }
