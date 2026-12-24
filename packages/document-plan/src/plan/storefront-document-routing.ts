@@ -43,12 +43,17 @@ export class StorefrontDocumentRouting {
     // A path the operator publishes in the default language only has no `/<locale>/` twin: the language
     // prefix is dropped by a permanent redirect rather than serving the fallback copy under a second address.
     if (pathLocale && slug && await LocaleAlternateLinks.isDefaultLocaleOnly(`/${slug}`)) throw new DocumentRedirect(`/${slug}`, true);
-    await timing.measure('session', AccountRouteGuard.enforce(`/${slug}`, request.pathname));
     // One language for the whole document, the one its address names: `<html lang>`, the theme's render
     // and the translations must be the locale the content was resolved in.
     const locale = await timing.measure('locale', DynamicPageResolver.resolveLocale(request.searchParams, pathLocale, routingConfig.strategy));
-    // An account page's own records, asked for beside the page's content rather than after it.
-    void AccountPagePrefetcher.read(locale).catch(() => undefined);
+    const isAccount = AccountRouteGuard.covers(`/${slug}`);
+    // An account page's own records and its content are asked for while the session is confirmed, not after it. The
+    // guard still DECIDES: what it refuses leaves by its redirect and none of the answers is read.
+    if (isAccount) {
+      void AccountPagePrefetcher.ahead(`/${slug}`, locale).catch(() => undefined);
+      void DynamicPageResolver.resolveDocWithPermalinkFallbackResult(slug, request.searchParams, locale, routingConfig.strategy).catch(() => undefined);
+    }
+    await timing.measure('session', AccountRouteGuard.enforce(`/${slug}`, request.pathname));
 
     if (!slug) {
       const home = await timing.measure('resolve', HomePageResolver.resolve(request.searchParams, pathLocale));
@@ -71,7 +76,7 @@ export class StorefrontDocumentRouting {
     const resolution = await timing.measure('resolve', DynamicPageResolver.resolveDocWithPermalinkFallbackResult(contentSlug, request.searchParams, locale, routingConfig.strategy, !frameworkPage));
     if (resolution?.doc) {
       const canonicalTarget = credential ? null : CanonicalPathRedirect.resolveTarget({
-        canonicalPath: resolution.canonicalPath || await HomePageResolver.homeCanonicalPath(resolution.doc, resolution.type, locale, LocalizationUtils.normalizeLocaleCode(QueryParamUtils.readSearchValue(request.searchParams, 'fallback_locale'))), requestSlug: slug, pathLocale, strategy: routingConfig.strategy, searchParams: request.searchParams,
+        canonicalPath: resolution.canonicalPath || (isAccount ? '' : await HomePageResolver.homeCanonicalPath(resolution.doc, resolution.type, locale, LocalizationUtils.normalizeLocaleCode(QueryParamUtils.readSearchValue(request.searchParams, 'fallback_locale')))), requestSlug: slug, pathLocale, strategy: routingConfig.strategy, searchParams: request.searchParams,
       });
       if (canonicalTarget) throw new DocumentRedirect(canonicalTarget, true);
       return DocumentRoute.document({

@@ -17,6 +17,13 @@ export class ImpersonalVisitor {
     return visitor ? RequestScope.runAs(ImpersonalVisitor.of(visitor), work) : work();
   }
 
+  /** Whether this request names somebody at all: it carries a session or a preview cookie, valid or not. */
+  static async isSomebody(): Promise<boolean> {
+    const visitor = RequestScope.context();
+    if (!visitor) return false;
+    return (await Promise.all([...ImpersonalVisitor.PERSONAL_COOKIES].map((name) => visitor.cookie(name)))).some(Boolean);
+  }
+
   static of(visitor: IRequestContext): IRequestContext {
     return {
       cookie: async (name) => (ImpersonalVisitor.PERSONAL_COOKIES.has(name) ? '' : visitor.cookie(name)),

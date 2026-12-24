@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.908] - 2026-12-25
+
+### Changed
+
+- A customer account page is prepared in fewer steps: who the visitor is, the page and their records are asked for together instead of one after another.
+- What an account page shares with every visitor (its head, the records its theme and plugins declare for a page) is kept at the site's revision instead of asked for again on every visit.
+
+### Fixed
+
+- A preview of a site that is not published yet reads its menus and words as the person previewing it.
+
 ## [0.2.907] - 2026-12-24
 
 ### Added
