@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.897] - 2026-12-24
+
+### Added
+
+- The card of a running update can be closed; how the update ended is still shown.
+- System events on the dashboard say whose sign-in or account they are about.
+
+### Changed
+
+- A new record leaves out the fields only the platform fills in later.
+- The list of sites names each plugin instead of showing its code.
+
+### Fixed
+
+- A record titled by a date shows it as a date, not as stored text.
+- Long collection names in a role are shown in full on a phone.
+- A page outside a site's console names the site, not its appearance.
+
 ## [0.2.896] - 2026-12-24
 
 ### Added

@@ -7,6 +7,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 
 import { CollectionKeyUtils } from '@/components/collection/collection-key-utils';
+import { RecordTitle } from '@/components/collection/record-title';
 import { CollectionListUtils } from '@/components/collection/list/utils';
 
 export class CollectionListRelationshipCellValue extends AdminComponent {
@@ -25,9 +26,7 @@ export class CollectionListRelationshipCellValue extends AdminComponent {
   /** A related record named as its own collection names it (`admin.useAsTitle`), as the edit form's select does. */
   private labelOf(doc: any, relationSlug: string): string {
     const collection = (this.collections || []).find((entry: any) => entry.slug === relationSlug);
-    const titleField = collection?.admin?.useAsTitle;
-    const title = titleField ? String(doc?.[titleField] ?? '').trim() : '';
-    return title || CollectionListUtils.resolveRelationDisplayLabel(doc);
+    return RecordTitle.of(collection, doc) || CollectionListUtils.resolveRelationDisplayLabel(doc);
   }
 
   private getTokens(): IRelationToken[] {

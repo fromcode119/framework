@@ -14,4 +14,6 @@ export interface IPlatformWork {
   /** The operation's last answer, so a page opened later knows whether a restart was announced. */
   operation: IPluginInstallOperation | null;
   startedAt: number;
+  /** Its card was closed: the work goes on, and how it ended is still said. */
+  closed?: boolean;
 }

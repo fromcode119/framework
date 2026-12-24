@@ -6,6 +6,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { CollectionKeyUtils } from '@/components/collection/collection-key-utils';
 import { CollectionListUtils } from '@/components/collection/list/utils';
+import { RecordTitle } from '@/components/collection/record-title';
 import { RecordPartRow } from '@/components/collection/edit/view/record-part-row.client';
 import { RecordPartActionButton } from '@/components/collection/edit/view/record-part-action-button.client';
 import { CollectionBackLinksSource } from '@/components/collection/edit/view/collection-back-links-source.client';
@@ -95,9 +96,7 @@ export class CollectionBackLinks extends AdminComponent {
   }
 
   private toItem(link: IBackLink, doc: any): IRecordsHubItem {
-    const titleField = String(link.collection.admin?.useAsTitle || '');
-    const own = titleField ? doc?.[titleField] : '';
-    const title = (typeof own === 'string' || typeof own === 'number' ? String(own).trim() : '')
+    const title = RecordTitle.of(link.collection, doc)
       || CollectionListUtils.resolveRelationDisplayLabel(doc) || `#${doc?.id}`;
     const status = (link.collection.fields || []).find((field: any) => field.name === 'status');
     return {

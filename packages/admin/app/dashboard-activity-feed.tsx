@@ -32,7 +32,7 @@ export class DashboardActivityFeed extends PureReactor {
               key={item.id}
               icon={<IconBadge tone={item.level === 'ERROR' ? 'danger' : item.level === 'WARN' ? 'warning' : 'neutral'}><FrameworkIcons.Terminal size={14} /></IconBadge>}
               title={<span className="fc-ext-row__plain">{item.title}</span>}
-              description={item.plugin && item.plugin !== 'system' ? (item.plugin.charAt(0).toUpperCase() + item.plugin.slice(1)) : AdminI18n.t('dashboard.system')}
+              description={item.who ? item.who : item.plugin && item.plugin !== 'system' ? (item.plugin.charAt(0).toUpperCase() + item.plugin.slice(1)) : AdminI18n.t('dashboard.system')}
               meta={new Date(item.timestamp).toLocaleTimeString(AdminI18n.locale, { hour: '2-digit', minute: '2-digit' })}
             />
           )) : null}

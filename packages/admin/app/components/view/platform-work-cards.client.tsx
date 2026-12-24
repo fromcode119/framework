@@ -18,7 +18,7 @@ import { IPlatformWorkNotice } from '@/lib/platform-work/interfaces/platform-wor
 /**
  * What the platform is doing right now, in the corner where the toasts stand, on every page of the
  * console and in every appearance: an update of the plugins or of the platform, its step and how far it
- * is, then how it ended. An ending stays until it is closed, because the person may be elsewhere by then.
+ * is, then how it ended. A card can be put away while the work goes on. An ending stays until it is closed, because the person may be elsewhere by then.
  */
 export class PlatformWorkCards extends AdminComponent {
   @state private works: IPlatformWork[] = [];
@@ -47,7 +47,7 @@ export class PlatformWorkCards extends AdminComponent {
   }
 
   private read(): void {
-    this.works = PlatformWorkTracker.running();
+    this.works = PlatformWorkTracker.running().filter((work) => !work.closed);
     this.notices = PlatformWorkTracker.ended();
   }
 
@@ -77,6 +77,9 @@ export class PlatformWorkCards extends AdminComponent {
           {work.message ? <span className="fc-toast__message">{work.message}</span> : null}
           <ProgressBar value={work.percent} />
         </div>
+        <button type="button" className="fc-toast__close" aria-label={AdminI18n.t('common.close')} onClick={() => PlatformWorkTracker.close(work.id)}>
+          <FrameworkIcons.Close size={15} />
+        </button>
       </div>
     );
   }
