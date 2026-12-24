@@ -1,4 +1,5 @@
 import { FrontendConfigCache } from './frontend-config-cache';
+import { ImpersonalVisitor } from '../impersonal-visitor';
 import { RequestScope } from '../request-scope';
 import { PayloadFingerprint } from './payload-fingerprint';
 
@@ -19,7 +20,9 @@ import { PayloadFingerprint } from './payload-fingerprint';
  *
  * WHO IS SERVED FROM IT: only a request the document route opened as anonymous, keyed by its origin (no session or preview
  * cookie; a query string does not matter, every payload here is keyed by its own arguments), because the server fetches forward the visitor's cookies and a
- * signed-in answer may be personal. Every other request runs the fetch as before, memoised per request.
+ * signed-in answer may be personal. Every other request runs the fetch as before, memoised per request — except for a
+ * payload that is the site's own by definition (`siteWide`: its dictionary, its menus): a signed-in visitor's request asks
+ * for it as nobody (`ImpersonalVisitor`) and shares it like everyone else's.
  * A failed fetch is never kept. Bounded: least recently used first out.
  */
 export class SiteRevisionMemo {
@@ -72,12 +75,13 @@ export class SiteRevisionMemo {
     keep: (value: R) => boolean = () => true,
     /** Names this memo in the response's Server-Timing (`memo-hit-<label>` …); a fixed word, never a value. */
     label = '',
+    siteWide = false,
   ): (...args: A) => Promise<R> {
     const id = `f${++SiteRevisionMemo.nextFunctionId}`;
-    const perRequest = RequestScope.memo(fn);
+    const perRequest = RequestScope.memo(siteWide ? (...args: A): Promise<R> => ImpersonalVisitor.run(() => fn(...args)) : fn);
     const note = (outcome: string): void => { if (label) RequestScope.note(`memo-${outcome}-${label}`); };
     return async (...args: A): Promise<R> => {
-      const shareKey = RequestScope.shareKey();
+      const shareKey = siteWide ? RequestScope.siteKey() : RequestScope.shareKey();
       if (!shareKey) { note('private'); return perRequest(...args); }
       const revision = await SiteRevisionMemo.revisionKey();
       if (!revision) { note('private'); return perRequest(...args); }

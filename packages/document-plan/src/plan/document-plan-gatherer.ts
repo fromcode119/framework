@@ -10,6 +10,7 @@ import { ThemeHeadLoader } from './document/theme-head-loader';
 import { FrontendTranslationsCache } from './frontend-translations-cache';
 import { PluginInjectionRenderer } from './plugin-injection-renderer';
 import { ResolvedContentMetadata } from './resolved-content-metadata';
+import { AccountPagePrefetcher } from './theme/account-page-prefetcher';
 import { PageDocPrefetchRequestCache } from './theme/page-doc-prefetch-request-cache';
 
 /**
@@ -21,7 +22,7 @@ export class DocumentPlanGatherer {
   static async gather(args: IDocumentPlanRequest, timing: DocumentRenderTiming, assets: IDocumentAssets): Promise<IDocumentPlan> {
     const content = (args.content as Record<string, unknown> | null) || null;
     const { locale } = args;
-    const [page, site, schema, theme, headInjections, bodyStartInjections, frontend, translations, pageDocPrefetch] = await Promise.all([
+    const [page, site, schema, theme, headInjections, bodyStartInjections, frontend, translations, pageRecords, accountRecords] = await Promise.all([
       // The robots directive is the FRAMEWORK's last word, applied after whichever plugin built the
       // head. A 404 is never indexable, and neither is a site that has not been published — that is
       // a fact about the site, not about its content, so no plugin gets to contradict it and it
@@ -39,6 +40,7 @@ export class DocumentPlanGatherer {
       timing.measure('frontendConfig', FrontendConfigCache.read()),
       timing.measure('translations', FrontendTranslationsCache.read(locale)),
       timing.measure('prefetch', PageDocPrefetchRequestCache.read(args.content, args.requestSearch, args.resolutionPlugin || '', args.resolutionType || '', locale)),
+      timing.measure('account', AccountPagePrefetcher.read(locale)),
     ]);
     const publicSettings = ((frontend as Record<string, unknown> | null)?.publicSettings || {}) as Record<string, unknown>;
     return {
@@ -54,7 +56,7 @@ export class DocumentPlanGatherer {
       headInjections, bodyStartInjections,
       frontend: (frontend || {}) as Record<string, unknown>,
       translations,
-      pageDocPrefetch,
+      pageDocPrefetch: { ...pageRecords, ...accountRecords },
       // The render already got this far, so the site is either published or this caller may preview
       // it. Only the second case says so on screen.
       preview: await SiteVisibilityVerdict.isPreview(),

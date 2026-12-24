@@ -1,4 +1,5 @@
 import { IAccountSummaries } from '@react/account/interfaces/account-summaries.interface';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { IAccountSectionSummary } from '@react/account/interfaces/account-section-summary.interface';
 
 /**
@@ -7,16 +8,24 @@ import { IAccountSectionSummary } from '@react/account/interfaces/account-sectio
  * {@link AccountSummaryLoader}; read by anyone through `subscribe`.
  */
 export class AccountSummaryStore {
-  private static current: IAccountSummaries = {};
+  /** What the loader fetched in this browser. Never set on the server, where it would outlive the person it is about. */
+  private static current: IAccountSummaries | null = null;
+  /** What the page itself came with, kept per drawn page: two people's pages never share an entry. */
+  private static readonly onPage = new WeakMap<object, IAccountSummaries>();
   private static readonly listeners = new Set<() => void>();
   private static readonly reloaders = new Set<() => void>();
 
   static get(): IAccountSummaries {
-    return AccountSummaryStore.current;
+    return AccountSummaryStore.current ?? AccountSummaryStore.onPage.get(AccountPageRecords.page()) ?? {};
+  }
+
+  /** The summaries made of the page's own records, for the page's first draw. */
+  static open(parts: IAccountSummaries[]): void {
+    AccountSummaryStore.onPage.set(AccountPageRecords.page(), AccountSummaryStore.merge(parts));
   }
 
   static section(key: string): IAccountSectionSummary | undefined {
-    return AccountSummaryStore.current.sections?.[key];
+    return AccountSummaryStore.get().sections?.[key];
   }
 
   static subscribe(listener: () => void): () => void {
@@ -35,11 +44,17 @@ export class AccountSummaryStore {
    * count and the overview line follow the change instead of waiting for the next page load.
    */
   static readonly reload = (): void => {
+    AccountPageRecords.leave();
     AccountSummaryStore.reloaders.forEach((reloader) => reloader());
   };
 
-  /** Merge the answers in order; a later contributor adds to a section, it never erases one. */
   static set(parts: IAccountSummaries[]): void {
+    AccountSummaryStore.current = AccountSummaryStore.merge(parts);
+    AccountSummaryStore.listeners.forEach((listener) => listener());
+  }
+
+  /** Merge the answers in order; a later contributor adds to a section, it never erases one. */
+  private static merge(parts: IAccountSummaries[]): IAccountSummaries {
     const merged: IAccountSummaries = { sections: {} };
     for (const part of parts) {
       if (!part) continue;
@@ -48,7 +63,6 @@ export class AccountSummaryStore {
         merged.sections![key] = { ...merged.sections![key], ...summary };
       }
     }
-    AccountSummaryStore.current = merged;
-    AccountSummaryStore.listeners.forEach((listener) => listener());
+    return merged;
   }
 }

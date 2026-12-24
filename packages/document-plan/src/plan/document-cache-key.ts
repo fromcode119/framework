@@ -1,4 +1,4 @@
-import { CookieConstants } from '@fromcode119/core/client';
+import { ImpersonalVisitor } from '../impersonal-visitor';
 import { FrameworkSitePage } from '../resolution/framework-site-page';
 import { PayloadFingerprint } from '../resolution/payload-fingerprint';
 
@@ -28,8 +28,7 @@ export class DocumentCacheKey {
    */
   static impersonal(method: string, cookieNames: Iterable<string>): boolean {
     if (method !== 'GET' && method !== 'HEAD') return false;
-    const personal = new Set<string>([...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW]);
-    for (const name of cookieNames) if (personal.has(name)) return false;
+    for (const name of cookieNames) if (ImpersonalVisitor.PERSONAL_COOKIES.has(name)) return false;
     return true;
   }
 

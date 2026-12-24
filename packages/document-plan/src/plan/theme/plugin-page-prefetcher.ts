@@ -66,14 +66,38 @@ export class PluginPagePrefetcher {
         const path = applies && key ? PluginPagePrefetcher.routeFor(String(entry?.path ?? '').trim(), forCollection && !forRecipe && !forBlock && !everyPage ? record : null) : '';
         if (!path) continue;
         const query = PluginPagePrefetcher.queryOf(entry, address);
-        requests.push((async () => {
-          const apiPath = ServerApiPaths.buildPluginPath(slug, path, query);
-          const data = await ThemeDataPrefetcher.fetchEntry(`${internalBase}${ApiVersionUtils.prefix()}${apiPath}`, locale);
-          if (data !== undefined) results[`${slug}:${key}`] = { query: query.toString(), data };
-        })());
+        requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, query, internalBase, locale));
       }
     }
     await Promise.allSettled(requests);
+  }
+
+  /**
+   * The records the account section `section` opens with, from each plugin's entries that name it (`account`). Asked with
+   * the visitor's own session: called only for an account page whose session the guard confirmed (`AccountPagePrefetcher`).
+   */
+  static async prefetchAccount(plugins: unknown, section: string, internalBase: string, results: Record<string, unknown>, locale = ''): Promise<void> {
+    const requests: Array<Promise<void>> = [];
+    for (const plugin of Array.isArray(plugins) ? plugins : []) {
+      const declared = PluginPagePrefetcher.asRecord(plugin);
+      const slug = PluginPagePrefetcher.token(declared?.slug);
+      const entries = PluginPagePrefetcher.asRecord(declared?.ui)?.pagePrefetch;
+      if (!slug || !Array.isArray(entries)) continue;
+      for (const raw of entries) {
+        const entry = PluginPagePrefetcher.asRecord(raw);
+        const key = PluginPagePrefetcher.token(entry?.key);
+        if (!key || !Array.isArray(entry?.account) || !entry.account.includes(section)) continue;
+        const path = PluginPagePrefetcher.routeFor(String(entry.path ?? '').trim(), null);
+        if (path) requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, PluginPagePrefetcher.queryOf(entry, new URLSearchParams()), internalBase, locale));
+      }
+    }
+    await Promise.allSettled(requests);
+  }
+
+  private static async fetchInto(results: Record<string, unknown>, slug: string, key: string, path: string, query: URLSearchParams, internalBase: string, locale: string): Promise<void> {
+    const apiPath = ServerApiPaths.buildPluginPath(slug, path, query);
+    const data = await ThemeDataPrefetcher.fetchEntry(`${internalBase}${ApiVersionUtils.prefix()}${apiPath}`, locale);
+    if (data !== undefined) results[`${slug}:${key}`] = { query: query.toString(), data };
   }
 
   /** The entry's fixed parameters plus those it takes from the page address, sorted — the form a component compares. */

@@ -5,6 +5,7 @@ import { Platform, prop, state } from '@fromcode119/react-class-components';
 import { AccountRouteUtils, RouteConstants, SdkClient } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountTranslations } from '@react/account/account-translations';
 import { AccountShellPlaceholder } from '@react/account/account-shell-placeholder';
 import { AccountClass } from '@react/account/account-class';
@@ -18,7 +19,8 @@ import { AccountClass } from '@react/account/account-class';
  */
 export class AccountAuthGate extends PluginComponent {
   @prop declare children?: ReactNode;
-  @state status: AuthGateState = AuthGateState.CHECKING;
+  /** The server that drew the page has already confirmed the session and that the account stays here: the page then carries it. */
+  @state status: AuthGateState = AccountPageRecords.session() ? AuthGateState.AUTHED : AuthGateState.CHECKING;
   private static readonly UNAUTHORIZED = 401;
   /** Marks the account page a person was sent back to after being asked to sign in again. */
   private static readonly PROVE = 'signed-in-again';
@@ -28,7 +30,7 @@ export class AccountAuthGate extends PluginComponent {
   componentDidMount(): void {
     this.mounted = true;
     AccountTranslations.register();
-    void this.check();
+    if (this.status === AuthGateState.CHECKING) void this.check();
   }
 
   /** The runtime context can arrive after mount; the check starts the moment there is an api to ask. */
@@ -143,7 +145,7 @@ export class AccountAuthGate extends PluginComponent {
 
   render(): ReactNode {
     if (this.status === AuthGateState.AUTHED) return this.children;
-    // Still deciding — which is the state of every SERVER render and every first client paint. Showing
+    // Still deciding — a page whose server could not confirm the session, drawn the same way in the browser. Showing
     // "please sign in" here told signed-in visitors they were signed out for a beat, and rendering
     // nothing left the account URL opening to a hole. The shell's shape stands in until the answer
     // arrives; only a CONFIRMED guest sees the prompt.

@@ -2,6 +2,7 @@ import { IDocumentRenderRequest } from '../../interfaces/document-render-request
 import { FrontendConfigCache } from '../../resolution/frontend-config-cache';
 import { FrontendTranslationsCache } from '../frontend-translations-cache';
 import { ThemePrefetchRequestCache } from '../theme/theme-prefetch-request-cache';
+import { AccountPagePrefetcher } from '../theme/account-page-prefetcher';
 import { PageDocPrefetchRequestCache } from '../theme/page-doc-prefetch-request-cache';
 import { DocumentRenderTiming } from '../document/document-render-timing';
 import { IThemeRenderRequest } from '../../interfaces/theme-render-request.interface';
@@ -28,7 +29,8 @@ export class ThemeRenderInputs {
     const prefetchRequest = Promise.all([
       timing.measure('themePrefetch', ThemePrefetchRequestCache.read(locale)),
       PageDocPrefetchRequestCache.read(content, requestSearch, args.resolutionPlugin || '', args.resolutionType || '', locale),
-    ]).then(([themeWide, pageScoped]) => ({ ...themeWide, ...pageScoped }));
+      AccountPagePrefetcher.read(locale),
+    ]).then(([themeWide, pageScoped, account]) => ({ ...themeWide, ...pageScoped, ...account }));
 
     const config = (await FrontendConfigCache.read()) || {};
     const generation = ThemeSsrGeneration.from(config);

@@ -26,5 +26,17 @@
     "include": "^/.*$",
     "exclude": ["^/_next/static/", "^/fc-runtime/", "^/api/(?:v[0-9]+/)?themes/", "^/api/(?:v[0-9]+/)?plugins/[^/]+/ui/"],
     "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+  },
+  {
+    "source": "/account/:path*",
+    "include": "^/account(?:/.*)?$",
+    "exclude": [],
+    "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
+  },
+  {
+    "source": "/:locale/account/:path*",
+    "include": "^/[^/]+/account(?:/.*)?$",
+    "exclude": ["^/api/", "^/_next/", "^/fc-runtime/"],
+    "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
   }
 ]

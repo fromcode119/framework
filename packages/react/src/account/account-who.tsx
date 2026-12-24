@@ -4,6 +4,7 @@ import { RouteConstants } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountClass } from '@react/account/account-class';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountSummaryStore } from '@react/account/account-summary-store';
 
 /**
@@ -12,14 +13,14 @@ import { AccountSummaryStore } from '@react/account/account-summary-store';
  * name ever appears.
  */
 export class AccountWho extends PluginComponent {
-  @state person: Record<string, any> | null = null;
+  @state person: Record<string, any> | null = AccountPageRecords.session()?.person ?? null;
   private mounted = false;
   private unsubscribe?: () => void;
 
   componentDidMount(): void {
     this.mounted = true;
     this.unsubscribe = AccountSummaryStore.subscribe(() => this.forceUpdate());
-    void this.load();
+    if (!this.person) void this.load();
   }
 
   componentWillUnmount(): void {

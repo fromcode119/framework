@@ -27,13 +27,26 @@ export class RequestScope {
    * or preview cookie, no query beyond the locale) — the document cache's own test — and names what
    * those payloads still depend on (the origin they were requested at). Only such a request may read
    * the site-wide payloads kept across requests (`SiteRevisionMemo`).
+   *
+   * `siteKey` names the same origin for a request that DOES carry a session: such a request may share only the
+   * payloads asked for as nobody (`ImpersonalVisitor`), never one read with its own cookies.
    */
-  static run<T>(work: () => Promise<T>, options: { shareKey?: string; context?: IRequestContext } = {}): Promise<T> {
+  static run<T>(work: () => Promise<T>, options: { shareKey?: string; siteKey?: string; context?: IRequestContext } = {}): Promise<T> {
     const store = new Map<unknown, Map<string, unknown>>();
     if (options.context) store.set(RequestScope.CONTEXT, new Map([['context', options.context]]));
     if (options.shareKey) store.set(RequestScope.ANONYMOUS, new Map([['key', options.shareKey]]));
+    if (options.siteKey) store.set(RequestScope.SITE, new Map([['key', options.siteKey]]));
     return RequestScope.storage.run(store, work);
   }
+
+  /** `work` in this same request, its memos included, with `context` as the visitor the server api calls read. */
+  static runAs<T>(context: IRequestContext, work: () => Promise<T>): Promise<T> {
+    const store = new Map(RequestScope.storage.getStore() ?? []);
+    store.set(RequestScope.CONTEXT, new Map([['context', context]]));
+    return RequestScope.storage.run(store, work);
+  }
+
+  private static readonly SITE = Symbol('site');
 
   private static readonly NOTES = Symbol('notes');
   private static readonly CONTEXT = Symbol('context');
@@ -61,6 +74,11 @@ export class RequestScope {
   /** The anonymous request's share key; '' for a personal request or outside a scope. */
   static shareKey(): string {
     return String(RequestScope.storage.getStore()?.get(RequestScope.ANONYMOUS)?.get('key') ?? '');
+  }
+
+  /** The origin whose site-wide payloads this request may share when it asks for them as nobody; '' when it may not. */
+  static siteKey(): string {
+    return RequestScope.shareKey() || String(RequestScope.storage.getStore()?.get(RequestScope.SITE)?.get('key') ?? '');
   }
 
   private static outsideScopeMemo: (<A extends unknown[], R>(fn: (...args: A) => R) => (...args: A) => R) | null = null;
