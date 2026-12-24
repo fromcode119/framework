@@ -4,11 +4,10 @@ import { AuthSentView } from '@react/auth/auth-sent-view';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthBirthDateField } from '@react/auth/auth-birth-date-field';
-import { AuthAside } from '@react/auth/auth-aside';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
-import { SignupFieldMode, SignupPageMediaList, SystemConstants } from '@fromcode119/core/client';
+import { SignupFieldMode, SystemConstants } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 
 /**
@@ -30,10 +29,6 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
    */
   private get createsWorkspace(): boolean {
     return Boolean(String(this.systemSetting(SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET) ?? '').trim());
-  }
-
-  private systemSetting(key: string): unknown {
-    return ((this.globalSettings[SystemConstants.PUBLIC_SETTINGS_NAMESPACE] || {}) as Record<string, unknown>)[key];
   }
 
   private get phoneMode(): string {
@@ -197,14 +192,6 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
         </p>
       </div>
     );
-    const logo = String(this.systemSetting(SystemConstants.META_KEY.SIGNUP_PAGE_LOGO) ?? '').trim();
-    const images = SignupPageMediaList.of(this.systemSetting(SystemConstants.META_KEY.SIGNUP_PAGE_IMAGES));
-    if (!logo && images.length === 0) return card;
-    return (
-      <div className="fc-auth__split">
-        <AuthAside logo={logo} images={images} />
-        {card}
-      </div>
-    );
+    return card;
   }
 }

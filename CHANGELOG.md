@@ -6,19 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.894] - 2026-12-24
+## [0.2.895] - 2026-12-24
 
 ### Changed
 
 - The assistant is one chat on the whole screen, at `/intelligence`; the earlier address leads there.
-- A change it prepares is shown as it is now and as it would become. It is saved only when a person presses save, and can be put back.
-- The kit has the parts of a chat and a card for a change.
+- Beside the chat stands what it is about: the site's page with the changed places numbered on it, as it is now and as it will be, or the record, the list or the settings in the console.
+- All the changes of an answer are on one card with one answer to them. Any of them can be left out, nothing is saved before a person says so, and what was saved can be put back.
+- A place can be pointed at on the page instead of being described.
+- The kit has the parts of a chat, a card for changes and a pane for a page.
 
 ### Fixed
 
 - The assistant works in any language: it finds text in every alphabet, and finds a record by the name a person says.
 - A setting it changes is saved the way the settings page saves it, with the same locks and the same record of who changed it.
 - A conversation is open only to the person who had it, and the assistant reads declared settings only, never a credential.
+
+## [0.2.894] - 2026-12-24
+
+### Changed
+
+- Sign in, password reset and the other account pages show the logo and pictures the sign-up form already shows.
 
 ## [0.2.893] - 2026-12-24
 

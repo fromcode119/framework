@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { Platform, PureReactor, prop, state } from '@fromcode119/react-class-components';
 
-/** Beside the sign-up form: the logo and the pictures, one at a time, each on the whole panel. Decorative: the form says everything. */
+/** Beside an account form (sign in, sign up, password): the logo and the pictures, one at a time, each on the whole panel. Decorative: the form says everything. */
 export class AuthAside extends PureReactor {
   private static readonly SHOW_MS = 4500;
 
