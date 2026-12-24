@@ -31,9 +31,11 @@ export class SitePageAccess {
     const base = new URL(site);
     const cookie = await this.previewCookie(req);
 
-    let asked = SitePageAccess.withPreview(SitePreviewLandingPath.normalize(path));
+    let asked = SitePageAccess.on(base, new URL(SitePreviewLandingPath.normalize(path), base));
+    // A draft answers only to a page asked for as a preview.
+    asked.searchParams.set(EditorSessionParams.PREVIEW, '1');
     for (let hop = 0; hop <= SitePageAccess.MAX_HOPS; hop += 1) {
-      const response = await fetch(SitePageAccess.reachable(base, asked), {
+      const response = await fetch(SitePageAccess.on(SitePageAccess.origin(base), asked), {
         redirect: 'manual',
         signal: AbortSignal.timeout(SitePageAccess.TIMEOUT_MS),
         headers: {
@@ -44,35 +46,54 @@ export class SitePageAccess {
       const next = response.headers.get('location');
       if (response.status >= 300 && response.status < 400 && next) {
         void response.body?.cancel();
-        const target = new URL(next, new URL(asked, base));
+        const target = new URL(next, asked);
         // Off the site is somebody else's page: never followed.
         if (target.host !== base.host) return null;
-        asked = `${target.pathname}${target.search}`;
+        asked = SitePageAccess.on(base, target);
         continue;
       }
       if (!response.ok || !String(response.headers.get('content-type')).includes('text/html')) {
         void response.body?.cancel();
         return null;
       }
-      const html = await response.text();
-      if (html.length > SitePageAccess.MAX_BYTES) return null;
-      const shown = new URL(asked, base);
-      return { url: shown.href, path: shown.pathname, html };
+      const html = await SitePageAccess.text(response);
+      return html === null ? null : { url: asked.href, path: asked.pathname, html };
     }
     return null;
   }
 
-  /** A draft answers only to a page asked for as a preview. */
-  private static withPreview(path: string): string {
-    const url = new URL(path, 'http://site.invalid');
-    url.searchParams.set(EditorSessionParams.PREVIEW, '1');
-    return `${url.pathname}${url.search}`;
+  /**
+   * The same page on `origin`, whatever host `page` names.
+   *
+   * Its parts are set, never read again as an address: a path such as `/.//elsewhere.example` comes out of
+   * the parser as `//elsewhere.example`, which read once more is another host.
+   */
+  private static on(origin: URL, page: URL): URL {
+    const url = new URL(origin.origin);
+    url.pathname = page.pathname;
+    url.search = page.search;
+    return url;
   }
 
   /** The storefront inside the deployment when it says where that runs, else the site's public address. */
-  private static reachable(base: URL, path: string): string {
+  private static origin(base: URL): URL {
     const inside = ApplicationUrlUtils.readAppInternalBaseUrlFromEnvironment(ApplicationUrlUtils.FRONTEND_APP);
-    return new URL(path, inside || base).href;
+    return inside ? new URL(inside) : base;
+  }
+
+  /** The page's text, or null once it is longer than a page is: the rest is not read. */
+  private static async text(response: Response): Promise<string | null> {
+    if (!response.body) return '';
+    const decoder = new TextDecoder();
+    let size = 0;
+    let html = '';
+    // Leaving the loop closes the stream.
+    for await (const part of response.body as unknown as AsyncIterable<Uint8Array>) {
+      size += part.byteLength;
+      if (size > SitePageAccess.MAX_BYTES) return null;
+      html += decoder.decode(part, { stream: true });
+    }
+    return html + decoder.decode();
   }
 
   private async previewCookie(req: Request): Promise<string> {
