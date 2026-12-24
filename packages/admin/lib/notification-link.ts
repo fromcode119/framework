@@ -16,15 +16,21 @@ export class NotificationLink {
 
   static of(notification: Record<string, any>): NotificationLink {
     const body = CoercionUtils.toString(notification.body);
-    const declared = CoercionUtils.toString(notification.link);
+    const declared = NotificationLink.local(CoercionUtils.toString(notification.link));
     const closing = NotificationLink.CLOSING.exec(body);
     if (declared.startsWith('/')) {
       // The email's own copy of the address says the same as the button, whichever console host it names.
       const repeated = closing && NotificationLink.pathOf(closing[1]).endsWith(declared);
       return new NotificationLink(declared, repeated ? body.slice(0, closing.index).trimEnd() : body);
     }
-    const link = closing ? NotificationLink.inConsole(closing[1]) : '';
+    const link = closing ? NotificationLink.local(NotificationLink.inConsole(closing[1])) : '';
     return link ? new NotificationLink(link, body.slice(0, closing!.index).trimEnd()) : new NotificationLink('', body);
+  }
+
+  /** A path that stays on this console, or '': `//host` and `/\host` read like paths and lead to another site. */
+  private static local(path: string): string {
+    if (!path.startsWith('/')) return '';
+    try { return new URL(path, window.location.origin).origin === window.location.origin && !/^\/[\/\\]/.test(path) ? path : ''; } catch { return ''; }
   }
 
   private static pathOf(address: string): string {

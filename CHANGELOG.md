@@ -20,6 +20,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 ### Fixed
 
 - An alert whose address was written before the console's address was known opens its page instead of printing it.
+- The button of an alert stays on the console: an address that only looks like a path (`//host`) is dropped.
 
 ## [0.2.906] - 2026-12-24
 

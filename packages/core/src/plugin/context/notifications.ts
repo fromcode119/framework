@@ -60,6 +60,7 @@ export class NotificationsContextProxy {
     message: { title: string; body?: string; link?: string },
     source: string,
   ): Promise<boolean> {
+    message = { ...message, link: NotificationsContextProxy.localLink(message.link) };
     const stored = await NotificationsContextProxy.persistInApp(manager, userId, message, source);
     if (stored) {
       await new PushDelivery(manager.db, MetaContextProxy.createMetaProxy(manager))
@@ -67,6 +68,18 @@ export class NotificationsContextProxy {
         .catch(() => 0);
     }
     return stored;
+  }
+
+  /** The link, unless it is written like a path and names another host (`//host`, `/\host`), which a browser follows off this console. */
+  private static localLink(link: unknown): string {
+    const value = String(link ?? '').replace(/[\u0000-\u001f]/g, '').trim();
+    return /^\/\s*[\/\\]/.test(value) ? '' : value;
+  }
+
+  /** A page of this console (`/orders/7`), or '' for anything else. */
+  private static consolePath(link: unknown): string {
+    const value = NotificationsContextProxy.localLink(link);
+    return value.startsWith('/') ? value : '';
   }
 
   /**
@@ -190,7 +203,7 @@ export class NotificationsContextProxy {
             await NotificationsContextProxy.alert(
               manager,
               Number(adminId),
-              { title: message.subject, body: String(message.text ?? ''), link: String(message.link ?? '') },
+              { title: message.subject, body: String(message.text ?? ''), link: NotificationsContextProxy.consolePath(message.link) },
               sourceSlug,
             );
           }
