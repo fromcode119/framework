@@ -66,22 +66,31 @@ export class PathObjectHelpers {
     for (const [key, value] of Object.entries(changes)) {
       const segments = PathObjectHelpers.parsePathSegments(key);
       if (segments.some((segment) => ['__proto__', 'constructor', 'prototype'].includes(String(segment)))) throw new Error(`"${key}" is not a field.`);
-      if (segments.length < 2 || key in record) { output[key] = value; continue; }
+      if (segments.length < 2 || Object.hasOwn(record, key)) { output[key] = value; continue; }
       const root = String(segments[0]);
-      if (!(root in output)) output[root] = PathObjectHelpers.deepClone(record[root]);
-      if (output[root] === null || output[root] === undefined) throw new Error(`"${key}" does not lead to an existing value.`);
-      if (PathObjectHelpers.getBySegments(output[root], segments.slice(1, -1)) === undefined) throw new Error(`"${key}" does not lead to an existing value.`);
+      if (!Object.hasOwn(output, root) && Object.hasOwn(record, root)) output[root] = PathObjectHelpers.deepClone(record[root]);
+      if (!PathObjectHelpers.leadsToOwnHolder(output, segments.slice(0, -1))) throw new Error(`"${key}" does not lead to an existing value.`);
       PathObjectHelpers.refuseInventedKey(key, output[root], segments.slice(1));
       PathObjectHelpers.setBySegments(output[root], segments.slice(1), value);
     }
     return output;
   }
 
+  /** Every step is the value's own: a path by an inherited name (`toString.call`) would write into the language itself. */
+  private static leadsToOwnHolder(source: any, segments: Array<string | number>): boolean {
+    let cursor = source;
+    for (const segment of segments) {
+      if (cursor === null || typeof cursor !== 'object' || !Object.hasOwn(cursor, segment)) return false;
+      cursor = cursor[segment];
+    }
+    return cursor !== null && typeof cursor === 'object';
+  }
+
   /** A name nobody reads inside a row of a list (a block of a page) would be saved and change nothing on the site. */
   private static refuseInventedKey(key: string, field: any, inside: Array<string | number>): void {
     const name = inside[inside.length - 1];
     const holder = PathObjectHelpers.getBySegments(field, inside.slice(0, -1));
-    if (typeof name === 'number' || !inside.some((segment) => typeof segment === 'number') || name in Object(holder)) return;
+    if (typeof name === 'number' || !inside.some((segment) => typeof segment === 'number') || Object.hasOwn(holder, name)) return;
     throw new Error(`There is no "${name}" there. What stands there is ${JSON.stringify(holder).slice(0, 1500)}. Change one of these values: keep the rest of its text and replace only the part meant. To add something new, send the whole field.`);
   }
 
@@ -90,7 +99,7 @@ export class PathObjectHelpers {
     return Object.entries(changes)
       .map(([field, after]) => ({
         field,
-        before: field in record ? record[field] : PathObjectHelpers.getBySegments(record, PathObjectHelpers.parsePathSegments(field)),
+        before: Object.hasOwn(record, field) ? record[field] : PathObjectHelpers.getBySegments(record, PathObjectHelpers.parsePathSegments(field)),
         after,
       }))
       .filter((entry) => JSON.stringify(entry.before) !== JSON.stringify(entry.after));

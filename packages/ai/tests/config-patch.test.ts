@@ -12,6 +12,14 @@ describe('a change to a configuration', () => {
     });
   });
 
+  it.each(['hasOwnProperty.call', 'theme.toString.call', 'theme.color.x', '__proto__.x', 'theme.constructor.x'])('refuses the path %s and leaves the language alone', (path) => {
+    const { call } = Function.prototype;
+    expect(() => ConfigPatch.of(current, { config: { [path]: 'x' } })).toThrow();
+    expect(Object.prototype.hasOwnProperty.call).toBe(call);
+    expect(Object.prototype.toString.call).toBe(call);
+    expect(({} as any).x).toBeUndefined();
+  });
+
   it('refuses to replace the whole, which would drop settings nobody named', () => {
     expect(() => ConfigPatch.of(current, { config: { key: 'x' }, merge: false })).toThrow('cannot be replaced');
   });
