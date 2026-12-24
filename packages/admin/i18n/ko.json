@@ -3320,7 +3320,14 @@
         "heldFailed": "v{{version}} 업데이트를 유지할 수 없어 이전 버전이 실행 중이며, v{{version}}은(는) 자동으로 다시 시도되지 않습니다. {{error}} 다시 시도하려면 설치 버튼을 누르세요.",
         "heldRolling": "v{{version}}이(가) 대기 중입니다: 배포 모드는 rolling이지만 이번에는 rolling할 수 없었습니다({{reason}}). 아무것도 변경되지 않았고 모든 사이트가 작동 중입니다. 오늘 밤 02:00~05:00 UTC에 다시 시도하거나 지금 재시작과 함께 설치하세요.",
         "updateWithRestart": "재시작하여 v{{version}}(으)로 업데이트",
-        "updateWithRestartExplained": "앱이 제자리에서 교체됩니다: 새 버전이 시작되는 동안 모든 사이트가 약 2분간 사용할 수 없습니다."
+        "updateWithRestartExplained": "앱이 제자리에서 교체됩니다: 새 버전이 시작되는 동안 모든 사이트가 약 2분간 사용할 수 없습니다.",
+        "steps": {
+          "download": "downloading",
+          "replace": "replacing the running apps",
+          "check": "checking that the new version answers",
+          "finish": "finishing",
+          "undo": "returning to the previous version"
+        }
       },
       "pluginAuto": {
         "automatic": "마켓플레이스 플러그인 업데이트 자동 설치",
@@ -5137,9 +5144,51 @@
           "unknownUser": "No such account",
           "locked": "Locked after repeated failures",
           "suspended": "Account suspended",
-          "circle": "Signed in"
+          "circle": "Signed in",
+          "provider": "Signed in with {{provider}}",
+          "link": "Signed in with a link",
+          "workspace": "Opened the console from the selling site"
         },
-        "registered": "Account created"
+        "registered": "Account created",
+        "logout": "Signed out",
+        "setup": "The system was set up and the first administrator created",
+        "tokenCreated": "API token created",
+        "tokenRevoked": "API token revoked",
+        "guest": {
+          "started": "Guest account started in the app",
+          "linked": "Guest account saved with an email",
+          "merged": "Guest account merged into an existing one"
+        },
+        "twoFactor": {
+          "failed": "Wrong verification code",
+          "success": "Verification code accepted"
+        },
+        "email": {
+          "changeRequested": "Email change requested: {{newEmail}}",
+          "changed": "Email changed from {{oldEmail}} to {{newEmail}}",
+          "verified": "Email confirmed"
+        },
+        "password": {
+          "changed": "Password changed",
+          "resetRequested": "New password requested",
+          "resetSent": "An administrator sent a new password link",
+          "reset": "New password set"
+        },
+        "accountDeleted": "Account deleted by its owner",
+        "noticeFailed": "A security notification could not be sent",
+        "workspace": {
+          "created": "Workspace {{slug}} created",
+          "failed": "A workspace could not be created"
+        }
+      },
+      "plugin": {
+        "enabled": "Plugin turned on",
+        "disabled": "Plugin turned off",
+        "approved": "Plugin access approved",
+        "hostsApproved": "Plugin network access kept: {{hosts}}",
+        "autoApproved": "Plugin access approved automatically",
+        "failed": "Plugin stopped with an error: {{reason}}",
+        "rolledBack": "Plugin returned from {{from}} to {{to}}: {{reason}}"
       }
     },
     "entryNumber": "항목 #{{id}}",

@@ -48,6 +48,7 @@ export class EntityRecordsResolutionService {
           errors.push({
             provider: provider.canonicalKey,
             message: String(error?.message || error || 'provider failed'),
+            part: String(provider.part || '').trim() || undefined,
           });
           return { provider, result: [] as IEntityRecordItem[], offered: [] as IEntityRecordAction[] };
         }

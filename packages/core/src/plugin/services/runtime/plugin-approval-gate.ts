@@ -61,7 +61,7 @@ export class PluginApprovalGate {
     if (!tokens.length || !PluginConsentSet.predatesHostApproval(approved)) return approved;
     const next = [...new Set([...approved, ...tokens])].sort();
     await this.saveApproved(slug, next);
-    await this.registry.writeLog('INFO', `Carried "${slug}"'s network approval over to the hosts it declares: ${tokens.join(', ')}`, slug);
+    await this.registry.writeLog('INFO', `Carried "${slug}"'s network approval over to the hosts it declares: ${tokens.join(', ')}`, slug, { event: 'plugin.hostsApproved', plugin: slug, hosts: tokens.join(', ') });
     await this.notify(PluginApprovalGate.NETWORK_NARROWED_TEMPLATE, {
       slug,
       hosts: tokens.map((token) => token.replace(PluginNetworkDeclaration.HOST_TOKEN_PREFIX, '')).join(', '),
@@ -81,7 +81,7 @@ export class PluginApprovalGate {
     }
     plugin.approvedCapabilities = PluginConsentSet.of(manifest);
     await this.saveApproved(manifest.slug, plugin.approvedCapabilities);
-    await this.registry.writeLog('INFO', `Approved "${manifest.slug}": ${plugin.approvedCapabilities.join(', ')}`, manifest.slug);
+    await this.registry.writeLog('INFO', `Approved "${manifest.slug}": ${plugin.approvedCapabilities.join(', ')}`, manifest.slug, { event: 'plugin.approved', plugin: manifest.slug });
   }
 
   /**

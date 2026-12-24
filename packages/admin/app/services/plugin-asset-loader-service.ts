@@ -28,6 +28,16 @@ export class PluginAssetLoaderService {
     return plugin?.ui?.entryUrl ? PluginAssetLoaderService.settlementOf(plugin.ui.entryUrl).promise : Promise.resolve();
   }
 
+  /** Whether every admin UI this page asked for has run: only then is what none of them registered missing. */
+  static areAllSettled(): boolean {
+    return PluginAssetLoaderService.entrySettlements.size > 0
+      && [...PluginAssetLoaderService.entrySettlements.values()].every((settlement) => settlement.done);
+  }
+
+  static async whenAllSettled(): Promise<void> {
+    await Promise.all([...PluginAssetLoaderService.entrySettlements.values()].map((settlement) => settlement.promise));
+  }
+
   private static settlementOf(entryUrl: string): PluginEntrySettlement {
     let settlement = PluginAssetLoaderService.entrySettlements.get(entryUrl);
     if (!settlement) {

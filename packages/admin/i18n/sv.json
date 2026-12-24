@@ -3320,7 +3320,14 @@
         "heldFailed": "Uppdateringen till v{{version}} kunde inte behållas, så den tidigare versionen körs och v{{version}} provas inte igen automatiskt. {{error}} Tryck på knappen Installera för att försöka igen.",
         "heldRolling": "v{{version}} väntar: driftsättningsläget är rolling och rolling var inte möjligt ({{reason}}). Inget har ändrats, alla webbplatser körs. Nytt försök i natt mellan 02:00 och 05:00 UTC, eller installera nu med omstart.",
         "updateWithRestart": "Uppdatera till v{{version}} med omstart",
-        "updateWithRestartExplained": "Apparna byts ut på plats: alla webbplatser är otillgängliga i ungefär två minuter medan den nya versionen startar."
+        "updateWithRestartExplained": "Apparna byts ut på plats: alla webbplatser är otillgängliga i ungefär två minuter medan den nya versionen startar.",
+        "steps": {
+          "download": "downloading",
+          "replace": "replacing the running apps",
+          "check": "checking that the new version answers",
+          "finish": "finishing",
+          "undo": "returning to the previous version"
+        }
       },
       "pluginAuto": {
         "automatic": "Installera uppdateringar av marknadsplatstillägg automatiskt",
@@ -5137,9 +5144,51 @@
           "unknownUser": "No such account",
           "locked": "Locked after repeated failures",
           "suspended": "Account suspended",
-          "circle": "Signed in"
+          "circle": "Signed in",
+          "provider": "Signed in with {{provider}}",
+          "link": "Signed in with a link",
+          "workspace": "Opened the console from the selling site"
         },
-        "registered": "Account created"
+        "registered": "Account created",
+        "logout": "Signed out",
+        "setup": "The system was set up and the first administrator created",
+        "tokenCreated": "API token created",
+        "tokenRevoked": "API token revoked",
+        "guest": {
+          "started": "Guest account started in the app",
+          "linked": "Guest account saved with an email",
+          "merged": "Guest account merged into an existing one"
+        },
+        "twoFactor": {
+          "failed": "Wrong verification code",
+          "success": "Verification code accepted"
+        },
+        "email": {
+          "changeRequested": "Email change requested: {{newEmail}}",
+          "changed": "Email changed from {{oldEmail}} to {{newEmail}}",
+          "verified": "Email confirmed"
+        },
+        "password": {
+          "changed": "Password changed",
+          "resetRequested": "New password requested",
+          "resetSent": "An administrator sent a new password link",
+          "reset": "New password set"
+        },
+        "accountDeleted": "Account deleted by its owner",
+        "noticeFailed": "A security notification could not be sent",
+        "workspace": {
+          "created": "Workspace {{slug}} created",
+          "failed": "A workspace could not be created"
+        }
+      },
+      "plugin": {
+        "enabled": "Plugin turned on",
+        "disabled": "Plugin turned off",
+        "approved": "Plugin access approved",
+        "hostsApproved": "Plugin network access kept: {{hosts}}",
+        "autoApproved": "Plugin access approved automatically",
+        "failed": "Plugin stopped with an error: {{reason}}",
+        "rolledBack": "Plugin returned from {{from}} to {{to}}: {{reason}}"
       }
     },
     "entryNumber": "Post #{{id}}",

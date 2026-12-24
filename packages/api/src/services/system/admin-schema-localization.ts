@@ -41,6 +41,18 @@ export class AdminSchemaLocalization {
     return roles.map((role) => ({ ...role, name: word(role, role.name, 'label'), description: word(role, String(role.description ?? ''), 'description') }));
   }
 
+  /**
+   * People with the name of the plugin they came in through (`sourceLabel`). Named here and not from the
+   * console's menu: a plugin the open site does not run has no menu entry, and its bare slug was shown.
+   */
+  static async peopleSources<T extends { source?: string | null }>(manager: PluginManager, people: T[], req?: object): Promise<Array<T & { sourceLabel?: string }>> {
+    const words = AdminSchemaLocalization.lookup(manager, await AdminConsoleLocale.resolve(manager, req));
+    return people.map((person) => {
+      const manifest = manager.plugins.get(String(person.source ?? ''))?.manifest;
+      return manifest ? { ...person, sourceLabel: words(manifest.slug, 'admin.label') || manifest.name } : person;
+    });
+  }
+
   static forLocale(manager: PluginManager, locale: string): AdminSchemaLocalizer {
     return new AdminSchemaLocalizer(
       AdminSchemaLocalization.lookup(manager, locale),

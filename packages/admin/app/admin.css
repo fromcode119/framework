@@ -1360,8 +1360,9 @@ tr.fc-drop-into > td, div.fc-drop-into { box-shadow: inset 0 0 0 2px rgb(99 102 
 .fc-dt-lines { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .fc-dt-lines[data-tone="danger"] { color: var(--fc-danger); }
 /* The column that takes the width the others leave. Its text is cut with an ellipsis rather than
-   pushing the table wider than its card; with `fc-dt-wrap` it runs onto more lines instead. */
-.fc-dt-fill { width: 100%; max-width: 0; }
+   pushing the table wider than its card; with `fc-dt-wrap` it runs onto more lines instead. It keeps a
+   readable width: with every other column on one line, what was left for it could be one word. */
+.fc-dt-fill { width: 100%; min-width: 220px; max-width: 0; }
 /* A narrow-screen table card whose columns are CONTROLS (an editable registry) is not a line of facts:
    each control gets its own line, its heading on the left and the control on the right — a text field
    takes the rest of the line, a switch sits at the end, the way a setting row reads everywhere else. */
@@ -4259,6 +4260,8 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-field-action { display: flex; align-items: flex-start; gap: 8px; }
 .fc-field-action > :first-child { flex: 1 1 auto; min-width: 0; }
 .fc-field-action > .fc-btn { flex: none; }
+/* A field whose component is still being loaded keeps the place of one line. */
+.fc-field-waiting { height: var(--fc-field-h); }
 @media (max-width: 480px) { .fc-field-action { flex-direction: column; align-items: stretch; } .fc-field-action > .fc-btn { width: 100%; } }
 /* A control inside a table cell fills the cell, and the row grows to hold it. */
 .fc-dt-td > .fc-dt-cell > .fc-field-stack, .fc-dt-td > .fc-dt-cell > .fc-select { min-width: 180px; }

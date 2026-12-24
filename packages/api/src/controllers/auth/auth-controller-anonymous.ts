@@ -54,7 +54,7 @@ export class AuthControllerAnonymous extends AuthControllerSso {
     await this.upsertMeta(this.getAnonymousKey(user.id), 'true');
     await this.joinStorefrontSite(req, user.id);
     this.manager.hooks.emit('auth:user:registered', { userId: user.id, email, context: { anonymous: true } });
-    await this.manager.writeLog('INFO', 'Anonymous app account started', 'system', { userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req) }).catch(() => {});
+    await this.manager.writeLog('INFO', 'Anonymous app account started', 'system', { event: 'auth.guest.started', userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req) }).catch(() => {});
 
     const login = await this.issueLoginSession(req, res, user);
     return res.status(201).json({ token: login.token, user: login.user, credentials: { email, password } });
@@ -86,7 +86,7 @@ export class AuthControllerAnonymous extends AuthControllerSso {
     const verification = await this.issueEmailVerificationToken(userId, email);
     const verificationUrl = await this.buildEmailVerificationUrl(req, verification.token);
     const emailSent = await this.sendVerificationEmail({ to: email, verificationUrl, firstName: firstName ?? '' });
-    await this.manager.writeLog('INFO', `Anonymous app account linked to ${email}`, 'system', { userId, email, emailVerificationSent: emailSent }).catch(() => {});
+    await this.manager.writeLog('INFO', `Anonymous app account linked to ${email}`, 'system', { event: 'auth.guest.linked', userId, email, emailVerificationSent: emailSent }).catch(() => {});
     return res.json({ success: true, requiresEmailVerification: true, emailDelivery: emailSent ? 'sent' : 'failed', user: { id: String(userId), email, anonymous: false } });
   }
 
@@ -113,7 +113,7 @@ export class AuthControllerAnonymous extends AuthControllerSso {
     await this.db.update(SystemConstants.TABLE.USERS, { id: userId }, { email: identity.email, firstName: identity.firstName, lastName: identity.lastName, updatedAt: new Date() });
     await this.setEmailVerified(userId, true);
     await this.deleteMeta(this.getAnonymousKey(userId));
-    await this.manager.writeLog('INFO', `Anonymous app account linked to ${identity.email} via ${provider}`, 'system', { userId, provider }).catch(() => {});
+    await this.manager.writeLog('INFO', `Anonymous app account linked to ${identity.email} via ${provider}`, 'system', { event: 'auth.guest.linked', email: identity.email, userId, provider }).catch(() => {});
     return res.json({ success: true, requiresEmailVerification: false, user: { id: String(userId), email: identity.email, anonymous: false } });
   }
 
@@ -148,7 +148,7 @@ export class AuthControllerAnonymous extends AuthControllerSso {
     await this.deleteMeta(this.getAnonymousKey(fromUserId));
     await this.revokeAllSessionsForUser(fromUserId);
     this.manager.hooks.emit('auth:user:merged', { fromUserId, intoUserId });
-    await this.manager.writeLog('INFO', `Anonymous app account ${fromUserId} merged into ${intoUserId}`, 'system', { fromUserId, intoUserId }).catch(() => {});
+    await this.manager.writeLog('INFO', `Anonymous app account ${fromUserId} merged into ${intoUserId}`, 'system', { event: 'auth.guest.merged', fromUserId, intoUserId }).catch(() => {});
 
     const login = await this.issueLoginSession(req, res, target);
     return res.json({ success: true, merged: true, requiresEmailVerification: false, token: login.token, user: login.user });

@@ -145,6 +145,13 @@ export class PluginHost extends PluginHostSharedProcesses {
         return this.invoke({ kind: String(PluginInvocationKind.LIFECYCLE.value), name: key, args: extra, siteDataPass: PluginSiteDataContext.isSiteDataPass(ctx) }, RequestContextUtils.storage.getStore());
       };
     }
+    // Enabling starts the process and runs the `onInit` it owes BEFORE `onEnable`, so the collections that
+    // `onInit` declares have their tables by the time `onEnable` writes its first rows.
+    stubs.startBeforeEnable = async (ctx: PluginContext) => {
+      this.bindContext(ctx);
+      if (this.isRunning || this.takenOver || GuestProcessLaunchers.unavailableReason(this.pool)) return;
+      await this.resume(RequestContextUtils.storage.getStore());
+    };
     stubs.publicAPI = PluginHostPublicApi.lazy(this);
     // Carried so the resolver can tell "this peer is DOWN" from "this peer is broken" — see
     // `ILoadedPlugin.isRunning` for why it must survive the registry's spread as a function.

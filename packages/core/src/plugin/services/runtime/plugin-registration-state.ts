@@ -103,7 +103,7 @@ export class PluginRegistrationState {
         approved = PluginConsentSet.of(plugin.manifest);
         this.logger.warn(`Plugin "${slug}" AUTO-APPROVED [${missing.join(', ')}] — AUTO_APPROVE_PLUGIN_CAPABILITIES is on and the plugin is trusted.`);
         await this.registry.savePluginState(slug, PluginState.ACTIVE, approved, plugin.manifest.version);
-        await this.registry.writeLog('WARN', `Auto-approved for "${slug}": [${missing.join(', ')}]`, slug);
+        await this.registry.writeLog('WARN', `Auto-approved for "${slug}": [${missing.join(', ')}]`, slug, { event: 'plugin.autoApproved', plugin: slug });
         await this.gate.notify(PluginApprovalGate.AUTO_APPROVED_TEMPLATE, { slug, missing: missing.join(', ') });
       } else {
         // It asks for more than was approved. Do NOT silently deactivate (that looked like a deliberate

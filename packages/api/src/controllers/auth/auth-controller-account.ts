@@ -150,7 +150,7 @@ export class AuthControllerAccount extends AuthControllerSession {
       'INFO',
       `Password changed for ${user.email}`,
       'system',
-      { userId, email: user.email, ip: NetworkAddressUtils.resolveClientIp(req), revokeOtherSessions: revokeOtherSessions !== false }
+      { event: 'auth.password.changed', userId, email: user.email, ip: NetworkAddressUtils.resolveClientIp(req), revokeOtherSessions: revokeOtherSessions !== false }
     ).catch(() => {});
 
     await this.sendSecurityNotification({

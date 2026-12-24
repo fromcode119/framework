@@ -3320,7 +3320,14 @@
         "heldFailed": "未能保留更新至 v{{version}}，因此当前运行的是之前的版本，且不会再自动尝试 v{{version}}。{{error}} 点击“安装”按钮可再次尝试。",
         "heldRolling": "v{{version}} 正在等待：部署模式为 rolling，但本次无法 rolling（{{reason}}）。未做任何更改，所有站点正常运行。将于今晚 02:00 至 05:00 UTC 重试，或现在以重启方式安装。",
         "updateWithRestart": "以重启方式更新到 v{{version}}",
-        "updateWithRestartExplained": "应用将原地替换：新版本启动期间，所有站点约有两分钟无法访问。"
+        "updateWithRestartExplained": "应用将原地替换：新版本启动期间，所有站点约有两分钟无法访问。",
+        "steps": {
+          "download": "downloading",
+          "replace": "replacing the running apps",
+          "check": "checking that the new version answers",
+          "finish": "finishing",
+          "undo": "returning to the previous version"
+        }
       },
       "pluginAuto": {
         "automatic": "自动安装应用市场插件更新",
@@ -5137,9 +5144,51 @@
           "unknownUser": "No such account",
           "locked": "Locked after repeated failures",
           "suspended": "Account suspended",
-          "circle": "Signed in"
+          "circle": "Signed in",
+          "provider": "Signed in with {{provider}}",
+          "link": "Signed in with a link",
+          "workspace": "Opened the console from the selling site"
         },
-        "registered": "Account created"
+        "registered": "Account created",
+        "logout": "Signed out",
+        "setup": "The system was set up and the first administrator created",
+        "tokenCreated": "API token created",
+        "tokenRevoked": "API token revoked",
+        "guest": {
+          "started": "Guest account started in the app",
+          "linked": "Guest account saved with an email",
+          "merged": "Guest account merged into an existing one"
+        },
+        "twoFactor": {
+          "failed": "Wrong verification code",
+          "success": "Verification code accepted"
+        },
+        "email": {
+          "changeRequested": "Email change requested: {{newEmail}}",
+          "changed": "Email changed from {{oldEmail}} to {{newEmail}}",
+          "verified": "Email confirmed"
+        },
+        "password": {
+          "changed": "Password changed",
+          "resetRequested": "New password requested",
+          "resetSent": "An administrator sent a new password link",
+          "reset": "New password set"
+        },
+        "accountDeleted": "Account deleted by its owner",
+        "noticeFailed": "A security notification could not be sent",
+        "workspace": {
+          "created": "Workspace {{slug}} created",
+          "failed": "A workspace could not be created"
+        }
+      },
+      "plugin": {
+        "enabled": "Plugin turned on",
+        "disabled": "Plugin turned off",
+        "approved": "Plugin access approved",
+        "hostsApproved": "Plugin network access kept: {{hosts}}",
+        "autoApproved": "Plugin access approved automatically",
+        "failed": "Plugin stopped with an error: {{reason}}",
+        "rolledBack": "Plugin returned from {{from}} to {{to}}: {{reason}}"
       }
     },
     "entryNumber": "条目 #{{id}}",

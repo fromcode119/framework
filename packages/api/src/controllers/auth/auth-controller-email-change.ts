@@ -66,7 +66,7 @@ export class AuthControllerEmailChange extends AuthControllerAccountDeletion {
       'INFO',
       `Email change requested for ${oldEmail} -> ${newEmail}`,
       'system',
-      { userId, oldEmail, newEmail, ip: NetworkAddressUtils.resolveClientIp(req), emailSent: sent }
+      { event: 'auth.email.changeRequested', email: oldEmail, userId, oldEmail, newEmail, ip: NetworkAddressUtils.resolveClientIp(req), emailSent: sent }
     ).catch(() => {});
 
     const response: Record<string, any> = {
@@ -124,7 +124,7 @@ export class AuthControllerEmailChange extends AuthControllerAccountDeletion {
       'INFO',
       `Email changed for user ${result.userId}: ${result.oldEmail} -> ${result.newEmail}`,
       'system',
-      { userId: result.userId, oldEmail: result.oldEmail, newEmail: result.newEmail }
+      { event: 'auth.email.changed', email: result.newEmail, userId: result.userId, oldEmail: result.oldEmail, newEmail: result.newEmail }
     ).catch(() => {});
 
     return res.json({

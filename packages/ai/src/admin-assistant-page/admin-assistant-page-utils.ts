@@ -6,9 +6,9 @@ export class AdminAssistantPageUtils {
   static readonly DEFAULT_ADMIN_BASE_PATH = '/admin';
   static readonly OLLAMA_DOCKER_BASE_URL = 'http://host.docker.internal:11434';
   static readonly QUICK_PROMPTS = [
-    'Find and replace "Slow Websites" with "Better Sites" everywhere.',
-    'List installed plugins, active theme, and editable collections.',
-    'Create a homepage draft with hero, proof, CTA, and FAQ.',
+    'ai.quickPrompts.replace',
+    'ai.quickPrompts.list',
+    'ai.quickPrompts.homepage',
   ] as const;
 
   static tryParseHostname(value: string): string {

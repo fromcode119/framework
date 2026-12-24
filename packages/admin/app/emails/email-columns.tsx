@@ -10,10 +10,16 @@ export class EmailColumns {
       { header: AdminI18n.t('emails.columns.status'), id: 'status', accessor: (row) => <EmailStatusBadge status={String(row.status)} /> },
       { header: AdminI18n.t('emails.columns.sentAt'), id: 'sentAt', accessor: (row) => EmailColumns.time(row.createdAt) },
       { header: AdminI18n.t('emails.columns.to'), id: 'to', accessor: (row) => <span className="fc-dt-strong">{row.to}</span> },
-      { header: AdminI18n.t('emails.columns.subject'), id: 'subject', className: 'fc-dt-fill fc-dt-wrap', accessor: (row) => row.subject },
+      { header: AdminI18n.t('emails.columns.subject'), id: 'subject', className: 'fc-dt-fill fc-dt-wrap', accessor: (row) => EmailColumns.subject(row, names) },
       { header: AdminI18n.t('emails.columns.sender'), id: 'sender', accessor: (row) => names.sender(row.sender) },
-      { header: AdminI18n.t('emails.columns.template'), id: 'template', accessor: (row) => (row.template ? names.template(row.template) : null) || <span className="fc-dt-quiet">{AdminI18n.t('emails.noTemplate')}</span> },
     ];
+  }
+
+  /** The subject over the email it was sent from: a column of its own pushed the sender off a laptop's screen. */
+  private static subject(row: any, names: EmailNames): ReactNode {
+    const template = row.template ? names.template(row.template) : null;
+    if (!template || template === row.subject) return row.subject;
+    return <span className="fc-dt-lines"><span>{row.subject}</span><span className="fc-dt-quiet">{template}</span></span>;
   }
 
   static time(value: unknown): string {

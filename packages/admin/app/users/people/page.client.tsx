@@ -97,7 +97,7 @@ export class PeoplePage extends AdminComponent {
   }
 
   private sourceLabel(p: IPerson): string {
-    return PersonSource.label(p.source, this.runtime.plugins?.menuItems);
+    return PersonSource.label(p);
   }
 
   private get filteredPeople(): IPerson[] {

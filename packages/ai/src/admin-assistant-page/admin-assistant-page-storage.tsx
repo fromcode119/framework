@@ -136,6 +136,9 @@ export class AdminAssistantPageStorage extends AdminAssistantPageState {
       if (parsed.leftSidebarOpen !== null || parsed.rightSidebarOpen !== null) {
         this.layoutState = {
           ...this.layoutState,
+          // Measured again: this runs in the same pass as the first measure, whose answer is not readable yet,
+          // and the panels a computer left open covered the whole screen of a phone.
+          viewport: this.measuredViewport,
           leftOpen: parsed.leftSidebarOpen !== null ? parsed.leftSidebarOpen : this.layoutState.leftOpen,
           rightOpen: parsed.rightSidebarOpen !== null ? parsed.rightSidebarOpen : this.layoutState.rightOpen,
         };

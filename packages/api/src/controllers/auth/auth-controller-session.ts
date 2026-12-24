@@ -21,7 +21,7 @@ export class AuthControllerSession extends AuthControllerLifecycle {
           'INFO',
           `User logged out: ${req.user.email}`,
           'system',
-          { userId: req.user.id, email: req.user.email, jti: req.user.jti }
+          { event: 'auth.logout', userId: req.user.id, email: req.user.email, jti: req.user.jti }
         );
       } catch (error) {
         // The browser's cookie is cleared below either way, but a session that could not be revoked

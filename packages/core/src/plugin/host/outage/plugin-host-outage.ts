@@ -18,6 +18,8 @@ import { PluginGuestHttp } from '@core/plugin/host/plugin-guest-http';
  */
 export class PluginHostOutage {
   static readonly STATUS = 503;
+  /** Seconds. The process is started again by itself, so a reader may ask again (`ServerRestartWait`). */
+  static readonly RETRY_AFTER = '2';
 
   constructor(
     private readonly slug: string,
@@ -34,7 +36,7 @@ export class PluginHostOutage {
       next();
       return;
     }
-    res.status(PluginHostOutage.STATUS).json({ error: `Plugin "${this.slug}" is not running: ${this.reason()}` });
+    res.status(PluginHostOutage.STATUS).set('Retry-After', PluginHostOutage.RETRY_AFTER).json({ error: `Plugin "${this.slug}" is not running: ${this.reason()}` });
   }
 
   /** Whether `url` is one of this plugin's collections. */

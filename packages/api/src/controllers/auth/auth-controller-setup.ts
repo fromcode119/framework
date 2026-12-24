@@ -72,7 +72,7 @@ export class AuthControllerSetup extends AuthControllerCircleSignIn {
       'INFO',
       `System initialized. Admin account created: ${normalizedEmail}`,
       'system',
-      { userId: newUser.id, email: normalizedEmail, ip: NetworkAddressUtils.resolveClientIp(req) }
+      { event: 'auth.setup', userId: newUser.id, email: normalizedEmail, ip: NetworkAddressUtils.resolveClientIp(req) }
     ).catch(() => {});
 
     res.json({

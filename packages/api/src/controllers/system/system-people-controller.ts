@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { RequestParamUtils } from '@api/utils/request-param-utils';
 import { CoreServices } from '@fromcode119/core';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
+import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { CoercionUtils } from '@fromcode119/core';
 
@@ -23,7 +24,8 @@ export class SystemPeopleController {
 
   async getPeople(req: Request, res: Response) {
     try {
-      res.json({ docs: await this.runtime.people.getPeople({ q: CoercionUtils.toString(req.query?.q), limit: Number(req.query.limit) || undefined }) });
+      const people = await this.runtime.people.getPeople({ q: CoercionUtils.toString(req.query?.q), limit: Number(req.query.limit) || undefined });
+      res.json({ docs: await AdminSchemaLocalization.peopleSources(this.runtime.manager, people, req) });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
@@ -35,7 +37,8 @@ export class SystemPeopleController {
       if (id === null) return;
       const person = await this.runtime.people.getPerson(id);
       if (!person) return res.status(404).json({ error: 'Person not found' });
-      res.json({ person });
+      const [named] = await AdminSchemaLocalization.peopleSources(this.runtime.manager, [person], req);
+      res.json({ person: named });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

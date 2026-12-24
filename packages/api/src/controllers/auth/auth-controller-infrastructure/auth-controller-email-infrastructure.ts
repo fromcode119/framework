@@ -88,7 +88,7 @@ export class AuthControllerEmailInfrastructure extends AuthControllerSignupEmail
           'WARN',
           `Security notification failed: ${options.event.value}`,
           'system',
-          { userId: options.userId, email: options.to },
+          { event: 'auth.noticeFailed', userId: options.userId, email: options.to },
         ).catch(() => {});
       }
     } catch (error: any) {

@@ -5,7 +5,7 @@ import { AssistantViewport } from '@ai/enums/assistant-viewport.enum';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
 import { ModelLocation } from '@ai/api/forge/enums/model-location.enum';
 import { SetStateAction } from 'react';
-import { Reactor, state, bound, ref, Ref } from '@fromcode119/react-class-components';
+import { Platform, Reactor, state, bound, ref, Ref } from '@fromcode119/react-class-components';
 import { PluginContextRegistry } from '@fromcode119/react';
 import { AssistantConstants } from '@ai/constants/assistant.constants';
 import { AssistantProviderUtils } from '@ai/assistant-provider-utils';
@@ -126,6 +126,10 @@ export class AdminAssistantPageState extends Reactor {
   get conversationMode(): ConversationMode {
     return AssistantProviderUtils.chatModeToConversationMode(this.chatMode);
   }
+  /** What the window is now, whatever the state still says. */
+  protected get measuredViewport(): AssistantViewport {
+    return Platform.isBrowser && window.innerWidth <= 900 ? AssistantViewport.MOBILE : AssistantViewport.DESKTOP;
+  }
   get isMobileViewport(): boolean {
     return this.layoutState.viewport === AssistantViewport.MOBILE;
   }
@@ -160,7 +164,7 @@ export class AdminAssistantPageState extends Reactor {
     return this.availableTools.length;
   }
   get quickPrompts(): string[] {
-    return [...AdminAssistantPageUtils.QUICK_PROMPTS];
+    return AdminAssistantPageUtils.QUICK_PROMPTS.map((key) => AiText.t(key));
   }
 
   // --- child-facing setters (value or updater fn, mirroring React.Dispatch) ---

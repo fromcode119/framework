@@ -1,6 +1,6 @@
 /**
  * The words the email screens show for what the log stores as keys: each sending extension's name
- * (its manifest name) and each opt-out stream's label, translated. A key nothing names any more (the
+ * (as the plugin list words it) and each opt-out stream's label, translated. A key nothing names any more (the
  * extension was removed) is simply absent, and the screen shows the stored key.
  */
 export class EmailNamesService {
@@ -17,7 +17,7 @@ export class EmailNamesService {
     const plugins: any[] = this.manager.getPlugins?.() ?? [];
     const senders = Object.fromEntries(plugins
       .filter((plugin) => plugin?.manifest?.slug && plugin?.manifest?.name)
-      .map((plugin) => [String(plugin.manifest.slug), String(plugin.manifest.name)]));
+      .map((plugin) => [String(plugin.manifest.slug), this.translate(`${plugin.manifest.slug}.admin.label`, String(plugin.manifest.name))]));
     const streams: any[] = this.manager.emailCategories?.list() ?? [];
     const categories = Object.fromEntries(streams
       .filter((stream) => stream?.key)

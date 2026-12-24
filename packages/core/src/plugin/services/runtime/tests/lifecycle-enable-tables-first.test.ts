@@ -9,6 +9,8 @@ describe('turning a plugin on for the first time', () => {
     const plugin: any = {
       manifest: { slug: 'shop', version: '1.0.0' },
       state: PluginState.INACTIVE,
+      // A plugin in its own process declares its collections only once that process runs its `onInit`.
+      startBeforeEnable: async () => { order.push('onInit'); },
       onEnable: async () => { order.push('onEnable'); },
     };
     const svc: any = new LifecycleService(
@@ -26,7 +28,7 @@ describe('turning a plugin on for the first time', () => {
 
     await svc.enable('shop', { force: true });
 
-    expect(order.slice(0, 2)).toEqual(['tables', 'onEnable']);
+    expect(order.slice(0, 3)).toEqual(['onInit', 'tables', 'onEnable']);
     expect(plugin.state).toBe(PluginState.ACTIVE);
   });
 });

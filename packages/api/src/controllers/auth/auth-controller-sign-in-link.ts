@@ -46,7 +46,7 @@ export class AuthControllerSignInLink extends AuthControllerSsoOauth {
       if (error instanceof WorkspaceAccessDeniedError) return this.refuseLink(res, login, 'invalid');
       throw error;
     }
-    await this.manager.writeLog('INFO', `Sign-in link used by ${this.normalizeEmail(user.email)}`, 'system', {
+    await this.manager.writeLog('INFO', `Sign-in link used by ${this.normalizeEmail(user.email)}`, 'system', { event: 'auth.login.link', email: this.normalizeEmail(user.email),
       userId: user.id, ip: NetworkAddressUtils.resolveClientIp(req),
     }).catch(() => {});
 

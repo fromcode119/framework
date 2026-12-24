@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.892] - 2026-12-24
+
+### Fixed
+
+- The assistant page answers again: what is typed appears, its panels open and close, and on a phone they open over the page one at a time.
+- A plugin that runs in its own process has its tables before its first start-up code runs.
+- While the server restarts or a plugin is being replaced, a page waits and asks again instead of showing an error.
+- The people list names where a person came from in the console's language, also when the open site does not run that plugin.
+- The email log fits a laptop's screen: the kind of email stands under its subject, and senders are named in the console's language.
+- The steps of a platform update, sign-in events and plugin events are worded in the console's language.
+- A field whose control is still loading says so, and gets it as soon as the plugin's part arrives.
+
 ## [0.2.891] - 2026-12-24
 
 ### Added

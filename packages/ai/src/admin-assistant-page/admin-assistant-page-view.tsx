@@ -1,7 +1,7 @@
 import { ConversationMode } from '@ai/enums/conversation-mode.enum';
 import { AssistantViewport } from '@ai/enums/assistant-viewport.enum';
 import { ReactNode } from 'react';
-import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
+import { Reactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { HistoryPanel } from '@ai/panels/history-panel';
 import { ToolsOverlay } from '@ai/panels/tools-overlay';
@@ -11,13 +11,15 @@ import { AssistantFormatUtils } from '@ai/assistant-format-utils';
 import { AssistantProviderUtils } from '@ai/assistant-provider-utils';
 import { AdminAssistantPageController } from '@ai/admin-assistant-page/admin-assistant-page-controller';
 import { AiText } from '@ai/i18n/ai-text';
+import { DrawerPresentation } from '@ai/enums/drawer-presentation.enum';
 
 /**
  * Root layout for the admin assistant page (history rail, conversation, composer, settings drawer, overlays).
- * Presentational → `PureReactor`; the sole prop is the controller model (read `this.model.*`), markup split
+ * A plain `Reactor`: its one prop is the controller itself, the same object on every render, so a pure
+ * component never drew a change — not a typed letter, not an opened panel. Markup split
  * into private render methods, the single composer-mode adapter is a `@bound` method — no hooks, no raw React.
  */
-export class AdminAssistantPageView extends PureReactor {
+export class AdminAssistantPageView extends Reactor {
   private static readonly ACTION_DOCK_OFFSET = 16;
 
   @prop declare model: AdminAssistantPageController;
@@ -116,7 +118,7 @@ export class AdminAssistantPageView extends PureReactor {
   private renderSettingsDrawer(): ReactNode {
     return (
       <AssistantSettingsDrawer
-        presentation={this.isMobileViewport ? 'overlay' : 'docked'}
+        presentation={this.isMobileViewport ? DrawerPresentation.OVERLAY : DrawerPresentation.DOCKED}
         isOpen={this.model.showGateway}
         onClose={this.model.closeSettingsPanel}
         onRequestClose={this.model.closeSettingsPanel}
@@ -178,7 +180,7 @@ export class AdminAssistantPageView extends PureReactor {
         <div className="relative flex h-screen min-h-screen w-full">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.03))] dark:bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.2))]" />
           <HistoryPanel
-            presentation={this.isMobileViewport ? 'overlay' : 'docked'}
+            presentation={this.isMobileViewport ? DrawerPresentation.OVERLAY : DrawerPresentation.DOCKED}
             showHistory={this.model.showHistory}
             historySource={this.model.historySource}
             historyLoading={this.model.historyLoading}
