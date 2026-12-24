@@ -39,6 +39,8 @@ export class SidebarNavGroups extends PureReactor {
   @prop declare beforeSettings?: ReactNode;
   /** What the menu's search holds; while it holds anything the menu is the pages whose names match. */
   @prop declare query?: string;
+  /** Opens the big search with the words typed here: records are found there, never in the menu. */
+  @prop declare onSearchEverywhere?: () => void;
   /** The letter each section answers to after G, keyed by its address; drawn on the row. */
   @prop declare shortcuts?: Map<string, string>;
 
@@ -104,7 +106,8 @@ export class SidebarNavGroups extends PureReactor {
     const seen = new Set<string>();
     const site = [...(this.site?.sections || []), ...(this.site?.settings ? [this.site.settings] : []), ...(this.site?.settingsPages || [])]
       .flatMap((item) => [item, ...(item.children || []).map((child: any) => ({ ...child, icon: child.icon || item.icon, pluginSlug: child.pluginSlug || item.pluginSlug }))]);
-    const pages = [...site.map((item) => ({ item, mount: this.siteMount })), ...(this.platform || []).map((item) => ({ item, mount: this.platformMount }))]
+    const further = (this.site?.searchPages || []).map(({ page, section }: any) => ({ ...page, icon: page.icon || section?.icon }));
+    const pages = [...[...site, ...further].map((item) => ({ item, mount: this.siteMount })), ...(this.platform || []).map((item) => ({ item, mount: this.platformMount }))]
       .filter(({ item, mount }) => {
         const path = NavUtils.normalizePath(item.path);
         const key = `${mount}|${path}`;
@@ -112,13 +115,19 @@ export class SidebarNavGroups extends PureReactor {
         seen.add(key);
         return true;
       });
-    if (!pages.length) return <p className="fc-nav-empty">{AdminI18n.t('shell.nav.noMatches', { query: query.trim() })}</p>;
     return (
       <div className="fc-nav-list">
+        {pages.length ? null : <p className="fc-nav-empty">{AdminI18n.t('shell.nav.noMatches', { query: query.trim() })}</p>}
         {pages.map(({ item, mount }) => (
           <NavItem key={`${mount}|${item.path}`} icon={<Icon name={item.icon || 'Package'} size={18} />} label={AdminNavText.label(item)} href={item.path} mount={mount}
             active={(mount === this.platformMount) === this.onPlatform && NavUtils.normalizePath(this.pathname) === NavUtils.normalizePath(item.path)} onClick={this.onClose} />
         ))}
+        {this.onSearchEverywhere ? (
+          <button type="button" className="fc-nav-item" onClick={this.onSearchEverywhere}>
+            <span className="fc-nav-item__icon"><Icon name="Search" size={18} /></span>
+            <span className="fc-nav-item__label">{AdminI18n.t('shell.nav.searchEverywhere', { query: query.trim() })}</span>
+          </button>
+        ) : null}
       </div>
     );
   }

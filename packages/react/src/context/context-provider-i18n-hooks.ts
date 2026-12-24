@@ -3,7 +3,6 @@ import { SystemApiPaths } from '@fromcode119/core/client';
 import { ICollectionMetadata } from '@react/interfaces/collection-metadata.interface';
 import { IMenuItem } from '@react/interfaces/menu-item.interface';
 import { ISecondaryPanelState } from '@react/interfaces/secondary-panel-state.interface';
-import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { ContextProviderStateService } from '@react/context/context-provider-state-service';
 import { FrontendI18nService } from '@react/context/frontend-i18n-service';
 
@@ -20,8 +19,6 @@ export class ContextProviderI18nHooks {
     loadedConfigPathsRef: React.MutableRefObject<Set<string>>;
     setTranslations: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     setRefreshVersion: React.Dispatch<React.SetStateAction<number>>;
-    setSlots: React.Dispatch<React.SetStateAction<Record<string, ISlotComponent[]>>>;
-    setOverrides: React.Dispatch<React.SetStateAction<Record<string, ISlotComponent>>>;
     setMenuItems: React.Dispatch<React.SetStateAction<IMenuItem[]>>;
     setSecondaryPanel: React.Dispatch<React.SetStateAction<ISecondaryPanelState>>;
     setCollections: React.Dispatch<React.SetStateAction<ICollectionMetadata[]>>;
@@ -37,8 +34,6 @@ export class ContextProviderI18nHooks {
       loadedConfigPathsRef,
       setTranslations,
       setRefreshVersion,
-      setSlots,
-      setOverrides,
       setMenuItems,
       setSecondaryPanel,
       setCollections,
@@ -77,15 +72,16 @@ export class ContextProviderI18nHooks {
     }, [api, setTranslations]);
 
     const triggerRefresh = React.useCallback(() => {
+      // What the loaded extensions registered stays: a bundle registers once, when it is evaluated, so
+      // clearing it here left every extension's cards and screens missing until the page was reloaded.
+      // `registerPlugins` drops what belongs to an extension that is no longer active.
       setRefreshVersion((value) => value + 1);
-      setSlots({});
-      setOverrides({});
       setMenuItems([]);
       setSecondaryPanel(ContextProviderStateService.createEmptySecondaryPanelState());
       setCollections([]);
       loadedConfigPathsRef.current.delete(ContextProviderStateService.getFrontendConfigPath());
       loadTranslations(locale);
-    }, [locale, loadTranslations, loadedConfigPathsRef, setRefreshVersion, setSlots, setOverrides, setMenuItems, setSecondaryPanel, setCollections]);
+    }, [locale, loadTranslations, loadedConfigPathsRef, setRefreshVersion, setMenuItems, setSecondaryPanel, setCollections]);
 
     // Server translations (active-locale, from /system/i18n), then plugin registrations, then the
     // theme's — three layers in that fixed order, so the theme overrides a plugin default whichever

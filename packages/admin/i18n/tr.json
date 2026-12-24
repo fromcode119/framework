@@ -731,6 +731,7 @@
       "search": "Ara",
       "searchShortcut": "⌘K",
       "noMatches": "Menüde “{{query}}” ile eşleşen bir şey yok",
+      "searchEverywhere": "Her yerde “{{query}}” ara",
       "updateWaits": "Bekleyen bir güncelleme var"
     },
     "workspace": {

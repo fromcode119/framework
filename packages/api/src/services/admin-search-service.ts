@@ -1,12 +1,13 @@
 import { PluginManager } from '@fromcode119/core';
 import { IDatabaseManager, PhysicalTableNameUtils } from '@fromcode119/database';
 import { IAdminSearchResponse } from '@api/services/interfaces/admin-search-response.interface';
+import { AdminSearchRank } from '@api/services/admin-search-rank';
 import { IAdminSearchResult } from '@api/services/interfaces/admin-search-result.interface';
 
 /**
  * Global admin search — the data source behind the command palette. Fans out one LIKE query per
  * registered (non-hidden) plugin collection using the dialect-pushed `search` option, plus the
- * framework `users` and `people` tables, and returns a flat ranked result list. Appearance-agnostic:
+ * framework `users` and `people` tables, and returns a flat list, best answer first. Appearance-agnostic:
  * collections are discovered from the registry (never hardcoded), and the caller decides navigation.
  */
 export class AdminSearchService {
@@ -24,6 +25,8 @@ export class AdminSearchService {
   ];
 
   private static readonly PER_SOURCE_LIMIT = 5;
+  /** Read from each collection before the best are kept: the database answers in no order of merit. */
+  private static readonly PER_SOURCE_READ = 40;
   private static readonly TOTAL_LIMIT = 30;
   private static readonly MIN_QUERY_LENGTH = 2;
 
@@ -39,7 +42,12 @@ export class AdminSearchService {
     const results: IAdminSearchResult[] = [];
     await this.searchSystemPeople(query, results);
     await this.searchCollections(query, results);
-    return { query, results: results.slice(0, AdminSearchService.TOTAL_LIMIT) };
+    // Ranked across every source, and only then cut: the first collections asked used to fill the list, so
+    // an order looked up by its number stood under whatever happened to be registered before it.
+    const ranked = results
+      .map((result, order) => ({ result, order, rank: AdminSearchRank.of(query, result.label) }))
+      .sort((a, b) => a.rank - b.rank || a.order - b.order);
+    return { query, results: ranked.slice(0, AdminSearchService.TOTAL_LIMIT).map((entry) => entry.result) };
   }
 
   /** Framework identity tables — searched directly (this is a framework-owned service). */
@@ -77,7 +85,6 @@ export class AdminSearchService {
   /** Every registered, non-hidden plugin collection, matched on its title-ish text fields. */
   private async searchCollections(query: string, out: IAdminSearchResult[]): Promise<void> {
     for (const [, entry] of this.manager.registeredCollections) {
-      if (out.length >= AdminSearchService.TOTAL_LIMIT) return;
       const collection: any = entry.collection;
       if (collection?.admin?.hidden) continue;
       const fieldNames = this.searchableFields(collection);
@@ -85,11 +92,12 @@ export class AdminSearchService {
       try {
         const rows = await this.db.find(String(collection.slug), {
           search: { columns: fieldNames.map((f) => this.toSnake(f)), value: query },
-          limit: AdminSearchService.PER_SOURCE_LIMIT,
+          limit: AdminSearchService.PER_SOURCE_READ,
+          orderBy: { id: 'desc' },
         });
-        for (const row of rows || []) {
-          out.push(this.mapRow(collection, entry.pluginSlug, row, fieldNames));
-        }
+        const found = (rows || []).map((row: any) => this.mapRow(collection, entry.pluginSlug, row, fieldNames));
+        const rank = (result: IAdminSearchResult) => AdminSearchRank.of(query, result.label);
+        out.push(...found.sort((a: IAdminSearchResult, b: IAdminSearchResult) => rank(a) - rank(b)).slice(0, AdminSearchService.PER_SOURCE_LIMIT));
       } catch { /* a single collection failing (missing table, dialect quirk) must never break search */ }
     }
   }

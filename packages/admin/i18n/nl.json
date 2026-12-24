@@ -731,6 +731,7 @@
       "search": "Zoeken",
       "searchShortcut": "⌘K",
       "noMatches": "Niets in het menu komt overeen met ‘{{query}}’",
+      "searchEverywhere": "Overal zoeken naar ‘{{query}}’",
       "updateWaits": "Er staat een update klaar"
     },
     "workspace": {

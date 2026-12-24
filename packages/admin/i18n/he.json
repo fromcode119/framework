@@ -731,6 +731,7 @@
       "search": "חיפוש",
       "searchShortcut": "⌘K",
       "noMatches": "אין בתפריט התאמה ל„{{query}}”",
+      "searchEverywhere": "חיפוש „{{query}}” בכל מקום",
       "updateWaits": "ממתין עדכון"
     },
     "workspace": {

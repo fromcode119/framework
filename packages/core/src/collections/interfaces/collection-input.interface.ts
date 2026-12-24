@@ -64,6 +64,8 @@ export interface ICollectionInput extends Omit<
   readonly admin?: {
     readonly useAsTitle?: string;
     readonly personField?: string;
+    /** The heading of a new record ("New customer"); without it one is made from the collection's name. */
+    readonly createTitle?: string;
     readonly defaultColumns?: readonly string[];
     readonly list?: ICollectionListView;
     /** What a record page's header says besides the title. */

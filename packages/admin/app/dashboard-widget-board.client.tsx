@@ -12,6 +12,7 @@ import { DashboardLayout } from '@/lib/dashboard/dashboard-layout';
 import { DashboardLayoutStore } from '@/lib/dashboard/dashboard-layout-store';
 import { DashboardPluginWidgets } from '@/lib/dashboard/dashboard-plugin-widgets';
 import { DashboardPointerDrag } from '@/lib/dashboard/dashboard-pointer-drag';
+import { PluginAssetLoaderService } from '@/app/services/plugin-asset-loader-service';
 import { DashboardWidgetFrame } from '@/app/dashboard-widget-frame.client';
 import { DashboardWidgetPicker } from '@/app/dashboard-widget-picker.client';
 import { IDashboardLayoutEntry } from '@/lib/dashboard/interfaces/dashboard-layout-entry.interface';
@@ -53,13 +54,29 @@ export class DashboardWidgetBoard extends AdminComponent {
     this.loaded = true;
   }
 
+  componentDidUpdate(): void {
+    this.watchPluginEntries();
+  }
+
+  /** The plugins whose bundle this board still waits for: one that fails registers nothing, so nothing else redraws the card that then says so. */
+  private readonly watched = new Set<string>();
+
+  private watchPluginEntries(): void {
+    for (const plugin of this.runtime.plugins?.plugins ?? []) {
+      const entry = String(plugin?.ui?.entryUrl || '');
+      if (!entry || this.watched.has(entry)) continue;
+      this.watched.add(entry);
+      void PluginAssetLoaderService.whenSettled(plugin).then(() => { if (this.mounted) this.forceUpdate(); });
+    }
+  }
+
   componentWillUnmount(): void {
     this.mounted = false;
   }
 
   private get definitions(): IDashboardWidgetDefinition[] {
     const plugins = this.runtime.plugins;
-    return [...(this.systemWidgets || []), ...DashboardPluginWidgets.definitions(plugins?.plugins ?? [], Boolean(plugins?.isReady), this.auth.user)];
+    return [...(this.systemWidgets || []), ...DashboardPluginWidgets.definitions(plugins?.plugins ?? [], (plugin) => PluginAssetLoaderService.isSettled(plugin), this.auth.user)];
   }
 
   private get layout(): IDashboardLayoutEntry[] {

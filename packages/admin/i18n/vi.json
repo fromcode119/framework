@@ -731,6 +731,7 @@
       "search": "Tìm kiếm",
       "searchShortcut": "⌘K",
       "noMatches": "Không có mục nào trong menu khớp với “{{query}}”",
+      "searchEverywhere": "Tìm “{{query}}” ở mọi nơi",
       "updateWaits": "Có bản cập nhật đang chờ"
     },
     "workspace": {

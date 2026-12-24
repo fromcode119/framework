@@ -731,6 +731,7 @@
       "search": "Hae",
       "searchShortcut": "⌘K",
       "noMatches": "Mikään valikossa ei vastaa hakua ”{{query}}”",
+      "searchEverywhere": "Hae ”{{query}}” kaikkialta",
       "updateWaits": "Päivitys odottaa"
     },
     "workspace": {

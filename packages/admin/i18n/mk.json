@@ -731,6 +731,7 @@
       "search": "Пребарај",
       "searchShortcut": "⌘K",
       "noMatches": "Ништо во менито не одговара на „{{query}}“",
+      "searchEverywhere": "Пребарај „{{query}}“ насекаде",
       "updateWaits": "Чека ажурирање"
     },
     "workspace": {

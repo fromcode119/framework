@@ -731,6 +731,7 @@
       "search": "Fittex",
       "searchShortcut": "⌘K",
       "noMatches": "Xejn fil-menu ma jaqbel ma’ “{{query}}”",
+      "searchEverywhere": "Fittex “{{query}}” kullimkien",
       "updateWaits": "Hemm aġġornament jistenna"
     },
     "workspace": {

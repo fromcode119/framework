@@ -55,6 +55,11 @@ describe('RecordSteps', () => {
     expect(read({ delivery: 'none' }, [], []).map(([name]) => name)).toEqual(['made', 'paid']);
   });
 
+  it('puts reached stages in the order of their days, and keeps the declared order within one day', () => {
+    expect(read({ createdAt: '2026-01-02', sentAt: '2026-01-04' }, [item('payment.papers', '2026-01-05')]).map(([name]) => name)).toEqual(['made', 'paid', 'sent', 'papers']);
+    expect(read({ createdAt: '2026-01-02T10:00:00Z', sentAt: '2026-01-05T08:00:00Z' }, [item('payment.papers', '2026-01-05T09:00:00Z')]).map(([name]) => name)).toEqual(['made', 'paid', 'papers', 'sent']);
+  });
+
   it('ends a stopped record where it stopped', () => {
     expect(read({ createdAt: '2026-01-02', state: 'off' })).toEqual([['made', 'done', '2026-01-02'], ['stopped', 'stopped', '']]);
   });

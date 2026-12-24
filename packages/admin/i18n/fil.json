@@ -731,6 +731,7 @@
       "search": "Maghanap",
       "searchShortcut": "⌘K",
       "noMatches": "Walang tumutugma sa “{{query}}” sa menu",
+      "searchEverywhere": "Hanapin ang “{{query}}” saanman",
       "updateWaits": "May naghihintay na update"
     },
     "workspace": {

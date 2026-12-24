@@ -731,6 +731,7 @@
       "search": "Søg",
       "searchShortcut": "⌘K",
       "noMatches": "Intet i menuen matcher “{{query}}”",
+      "searchEverywhere": "Søg efter “{{query}}” overalt",
       "updateWaits": "En opdatering venter"
     },
     "workspace": {

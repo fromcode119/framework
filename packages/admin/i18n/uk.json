@@ -731,6 +731,7 @@
       "search": "Пошук",
       "searchShortcut": "⌘K",
       "noMatches": "У меню немає нічого за запитом «{{query}}»",
+      "searchEverywhere": "Шукати «{{query}}» всюди",
       "updateWaits": "Очікує оновлення"
     },
     "workspace": {

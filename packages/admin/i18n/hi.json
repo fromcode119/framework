@@ -731,6 +731,7 @@
       "search": "खोजें",
       "searchShortcut": "⌘K",
       "noMatches": "मेनू में “{{query}}” से कुछ मेल नहीं खाता",
+      "searchEverywhere": "“{{query}}” को हर जगह खोजें",
       "updateWaits": "एक अपडेट बाकी है"
     },
     "workspace": {

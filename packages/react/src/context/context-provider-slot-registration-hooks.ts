@@ -122,9 +122,16 @@ export class ContextProviderSlotRegistrationHooks {
       setCollections(Array.isArray(items) ? items : []);
     }, [setCollections]);
 
+    const activeSlugsRef = React.useRef<Set<string>>(new Set());
     const registerPlugins = React.useCallback((newPlugins: any[]) => {
+      const active = new Set((Array.isArray(newPlugins) ? newPlugins : []).map((plugin) => String(plugin?.slug ?? '')));
+      const gone = new Set([...activeSlugsRef.current].filter((slug) => !active.has(slug)));
+      activeSlugsRef.current = active;
       setPlugins(newPlugins);
-    }, [setPlugins]);
+      if (gone.size === 0) return;
+      setSlots((prev) => RegistrationStateReducers.withoutPluginSlots(prev, gone));
+      setOverrides((prev) => RegistrationStateReducers.withoutPluginOverrides(prev, gone));
+    }, [setOverrides, setPlugins, setSlots]);
 
     const registerSettings = React.useCallback((newSettings: Record<string, any>) => {
       setSettings((prev) => ({ ...prev, ...newSettings }));

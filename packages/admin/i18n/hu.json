@@ -731,6 +731,7 @@
       "search": "Keresés",
       "searchShortcut": "⌘K",
       "noMatches": "A menüben semmi sem felel meg ennek: „{{query}}”",
+      "searchEverywhere": "„{{query}}” keresése mindenhol",
       "updateWaits": "Frissítés vár"
     },
     "workspace": {

@@ -731,6 +731,7 @@
       "search": "Hledat",
       "searchShortcut": "⌘K",
       "noMatches": "V nabídce nic neodpovídá „{{query}}“",
+      "searchEverywhere": "Hledat „{{query}}“ všude",
       "updateWaits": "Čeká aktualizace"
     },
     "workspace": {

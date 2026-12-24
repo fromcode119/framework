@@ -731,6 +731,7 @@
       "search": "Cari",
       "searchShortcut": "⌘K",
       "noMatches": "Tidak ada di menu yang cocok dengan “{{query}}”",
+      "searchEverywhere": "Cari “{{query}}” di semua tempat",
       "updateWaits": "Ada pembaruan yang menunggu"
     },
     "workspace": {

@@ -84,6 +84,18 @@ export class RegistrationStateReducers {
     return { ...prev, [slotName]: [...existing, componentObj].sort((a, b) => a.priority - b.priority) };
   }
 
+  /** The slots without what the given extensions registered; a slot left empty goes with them. */
+  static withoutPluginSlots(prev: Record<string, ISlotComponent[]>, slugs: ReadonlySet<string>): Record<string, ISlotComponent[]> {
+    return Object.fromEntries(Object.entries(prev)
+      .map(([name, items]) => [name, items.filter((item) => !slugs.has(item.pluginSlug))] as const)
+      .filter(([, items]) => items.length > 0));
+  }
+
+  /** The overrides without the ones the given extensions registered. */
+  static withoutPluginOverrides(prev: Record<string, ISlotComponent>, slugs: ReadonlySet<string>): Record<string, ISlotComponent> {
+    return Object.fromEntries(Object.entries(prev).filter(([, item]) => !slugs.has(item?.pluginSlug)));
+  }
+
   /** Normalise a `registerOverride` payload; `null` when empty. */
   static normalizeOverride(component: any, pluginSlug?: string, priority?: number, loader?: ISlotComponent['loader']): ISlotComponent | null {
     if (!component) return null;

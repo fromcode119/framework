@@ -9,7 +9,7 @@ import { IDashboardWidgetDefinition } from '@/lib/dashboard/interfaces/dashboard
  * language — the api localizes them with the rest of the plugin's admin text).
  *
  * Each renders the slot `admin.dashboard.widget.<plugin>.<id>`, which the plugin's admin bundle fills.
- * Until the bundles have loaded the slot is empty; after that, an empty slot means the plugin declared a
+ * Until that plugin's bundle has run the slot is empty; after that, an empty slot means the plugin declared a
  * widget its bundle does not provide, and the card says so instead of standing blank.
  */
 export class DashboardPluginWidgets {
@@ -17,7 +17,7 @@ export class DashboardPluginWidgets {
     return `admin.dashboard.widget.${pluginSlug}.${widgetId}`;
   }
 
-  static definitions(plugins: any[], bundlesLoaded: boolean, user: any): IDashboardWidgetDefinition[] {
+  static definitions(plugins: any[], hasRun: (plugin: any) => boolean, user: any): IDashboardWidgetDefinition[] {
     return (Array.isArray(plugins) ? plugins : []).flatMap((plugin) => {
       const widgets: any[] = Array.isArray(plugin?.admin?.widgets) ? plugin.admin.widgets : [];
       const slug = String(plugin?.slug || '');
@@ -31,7 +31,7 @@ export class DashboardPluginWidgets {
         render: () => (
           <Slot
             name={DashboardPluginWidgets.slotName(slug, String(widget.id))}
-            fallback={DashboardPluginWidgets.placeholder(bundlesLoaded)}
+            fallback={DashboardPluginWidgets.placeholder(hasRun(plugin))}
           />
         ),
       }));
@@ -46,10 +46,10 @@ export class DashboardPluginWidgets {
     return Boolean(required) && PermissionGrants.covers(granted, required);
   }
 
-  private static placeholder(bundlesLoaded: boolean) {
+  private static placeholder(hasRun: boolean) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-[12px] text-slate-400 dark:border-slate-800">
-        {AdminI18n.t(bundlesLoaded ? 'dashboard.widgets.unavailable' : 'dashboard.widgets.loading')}
+        {AdminI18n.t(hasRun ? 'dashboard.widgets.unavailable' : 'dashboard.widgets.loading')}
       </div>
     );
   }

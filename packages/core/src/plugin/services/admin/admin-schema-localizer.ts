@@ -9,10 +9,9 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
  * conventional key in the plugin's dictionary; a key the dictionary has replaces the literal, and a key
  * it lacks leaves the literal as it is — a plugin translates as much as it has translated, never less.
  *
- *   admin.label                                        the plugin's short name (nav dropdown)
- *   admin.groups.<group-slug>                          a nav group heading
+ *   admin.label | groups.<group-slug>                 the plugin's short name (nav dropdown); a nav group heading
  *   admin.menu.<last-path-segment>                     a menu entry that is not a collection list (`overview` for the root)
- *   admin.collections.<collection>.label | description a collection's name (also its menu entry) and what fills it
+ *   admin.collections.<collection>.label | description | createTitle   its name (also its menu entry), what fills it, the whole heading of a new record
  *   admin.collections.<collection>.tabs.<name>         admin tabs / sections (`.sections.<name>.label|description`)
  *   admin.collections.<collection>.fields.<field>.label | description | placeholder | patternNote | zeroLabel
  *   admin.collections.<collection>.fields.<field>.options.<value>
@@ -42,6 +41,7 @@ export class AdminSchemaLocalizer {
     const admin = collection.admin ? {
       ...collection.admin,
       ...(collection.admin.description ? { description: this.text(pluginSlug, `${base}.description`, collection.admin.description) } : {}),
+      createTitle: this.lookup(pluginSlug, `${base}.createTitle`) || collection.admin.createTitle,
       tabs: this.labelled(pluginSlug, `${base}.tabs`, collection.admin.tabs),
       sections: this.sections(pluginSlug, `${base}.sections`, collection.admin.sections),
       ...AdminListViewLocalizer.localize(collection.admin.list, (key, value) => this.text(pluginSlug, `${base}.${key}`, value)),

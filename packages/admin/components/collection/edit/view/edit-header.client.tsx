@@ -91,6 +91,7 @@ export class EditHeader extends PureReactor {
 
   private get title(): string {
     const name = CollectionListUtils.resolveCollectionSingularLabel(this.collection, this.slug);
+    if (this.isNew && this.collection?.admin?.createTitle) return this.collection.admin.createTitle;
     if (this.isNew) return AdminI18n.t('collection.edit.createTitle', { name, label: this.collectionLabel });
     return this.resolvedTitleValue || AdminI18n.t('collection.edit.untitled', { name });
   }

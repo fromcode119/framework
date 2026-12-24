@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.906] - 2026-12-24
+
+### Added
+
+- A collection can name its new-record page in its own words (`admin.createTitle`).
+- A word typed in the menu can be looked for everywhere: the menu offers it as its last row, and Enter does the same.
+
+### Changed
+
+- The menu search also finds the further pages of a section, not only the ones the menu lists.
+- Search results put an exact and a starting match before a match somewhere inside a record.
+
+### Fixed
+
+- Updating, approving or refreshing an extension no longer empties the cards and screens of every other one until the page is reloaded; one switched off and on again brings its screens back.
+- A console opened while the platform restarts asks for the extension screens again until the server hands them over.
+- The steps of a record that were reached stand in the order of their days.
+
 ## [0.2.904] - 2026-12-24
 
 ### Changed

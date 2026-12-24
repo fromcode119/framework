@@ -25,8 +25,6 @@ describe('ContextProviderI18nHooks — answers for a locale no longer asked for'
       loadedConfigPathsRef: { current: new Set<string>() },
       setTranslations,
       setRefreshVersion: vi.fn(),
-      setSlots: vi.fn(),
-      setOverrides: vi.fn(),
       setMenuItems: vi.fn(),
       setSecondaryPanel: vi.fn(),
       setCounterpart: vi.fn(),

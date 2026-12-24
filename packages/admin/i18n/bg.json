@@ -768,6 +768,7 @@
       "search": "Търсене",
       "searchShortcut": "⌘K",
       "noMatches": "Нищо в менюто не съвпада с „{{query}}“",
+      "searchEverywhere": "Търси „{{query}}“ навсякъде",
       "updateWaits": "Има чакащо обновление"
     },
     "workspace": {

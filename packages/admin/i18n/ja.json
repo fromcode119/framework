@@ -731,6 +731,7 @@
       "search": "検索",
       "searchShortcut": "⌘K",
       "noMatches": "メニューに「{{query}}」に一致する項目はありません",
+      "searchEverywhere": "「{{query}}」をすべての場所で検索",
       "updateWaits": "更新があります"
     },
     "workspace": {
