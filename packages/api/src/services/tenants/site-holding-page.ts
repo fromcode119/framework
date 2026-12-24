@@ -36,7 +36,7 @@ export class SiteHoldingPage {
       engine.registerHelper('asset', (value: unknown) => SiteHoldingPage.asset(theme.slug, CoercionUtils.toString(value)));
       return engine.compile(template)({
         site: { host: site.primaryHost, name: await SiteHoldingPage.meta(db, SystemConstants.META_KEY.SITE_NAME) },
-        theme: variables, version: theme.version, message: page.message, closed: page.closed, accountUrl: await WorkspaceConsoleAddresses.urlFor(db, site.id), ready: await SiteHoldingPage.day(db, page.readyAt, CoercionUtils.toString(variables[theme.holdingPage?.dateLocale ?? '']).trim()), stages: page.stages, current: page.stages.find((entry) => entry.current) ?? null,
+        theme: variables, version: theme.version, message: page.message, closed: page.closed, accountUrl: await WorkspaceConsoleAddresses.urlFor(db, site.id), ready: await SiteHoldingPage.promisedDay(db, themes, page.readyAt), stages: page.stages, current: page.stages.find((entry) => entry.current) ?? null,
       });
     } catch (error: unknown) {
       SiteHoldingPage.logger.error(`Theme "${theme.slug}" could not draw the holding page of site "${site.id}"`, error);
@@ -45,8 +45,10 @@ export class SiteHoldingPage {
   }
 
   /** The promised day, written as the theme's setting says or in the site's language, in its time zone; '' when none was promised or it has passed. */
-  private static async day(db: IDatabaseManager, readyAt: string, written: string): Promise<string> {
+  static async promisedDay(db: IDatabaseManager, themes: ThemeManager | null, readyAt: string): Promise<string> {
     if (!readyAt || Date.parse(readyAt) < Date.now()) return '';
+    const setting = themes?.getActiveThemeManifest()?.holdingPage?.dateLocale;
+    const written = setting ? CoercionUtils.toString((await themes!.getActiveThemeVariables())[setting]).trim() : '';
     const [locale, timeZone] = [written || await SiteHoldingPage.meta(db, SystemConstants.META_KEY.DEFAULT_LOCALE), await SiteHoldingPage.meta(db, SystemConstants.META_KEY.TIMEZONE)];
     return new Intl.DateTimeFormat(locale || undefined, { weekday: 'long', day: 'numeric', month: 'long', timeZone: timeZone || undefined }).format(new Date(readyAt));
   }

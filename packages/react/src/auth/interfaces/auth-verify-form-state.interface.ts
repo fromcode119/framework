@@ -12,8 +12,8 @@ export interface IAuthVerifyFormState {
   /** The address of the website the sign-up created; empty when it created none. */
   siteUrl: string;
   siteHeld: boolean;
-  /** When that website is promised for, as an ISO moment; empty when no day was promised. */
-  readyAt: string;
+  /** When that website is promised for, as the site writes days; empty when no day was promised. */
+  readyDay: string;
   /** The address a new link was sent to, once one was; the page then says to look there. */
   sentTo: string;
   /** The link was used or left too long, as opposed to a confirmation that failed. */

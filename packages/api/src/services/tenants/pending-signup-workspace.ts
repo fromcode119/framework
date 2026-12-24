@@ -2,6 +2,7 @@ import { IDatabaseManager } from '@fromcode119/database';
 import { CoercionUtils, SystemConstants } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { SelfServeWorkspaceService } from '@api/services/tenants/self-serve-workspace-service';
+import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 import { IPendingWorkspaceStore } from '@api/services/tenants/interfaces/pending-workspace-store.interface';
 
@@ -19,7 +20,7 @@ export class PendingSignupWorkspace {
   constructor(
     private readonly workspaces: SelfServeWorkspaceService,
     private readonly store: IPendingWorkspaceStore,
-    private readonly manager: Pick<PluginManager, 'hooks' | 'writeLog'>,
+    private readonly manager: Pick<PluginManager, 'hooks' | 'writeLog' | 'db' | 'themeManager'>,
   ) {}
 
   static key(userId: number | string): string {
@@ -64,16 +65,16 @@ export class PendingSignupWorkspace {
 
   /**
    * Creates the owed workspace and announces it, and returns where to open it, and the website's own address when a site was
-   * sold and whether it is still closed to visitors — on the scheme and port of `request`, the one the person made. Null when none is owed, another request has it, or it failed.
+   * sold, whether it is still closed to visitors and the promised day as this site writes days — on the scheme and port of `request`, the one the person made. Null when none is owed, another request has it, or it failed.
    */
-  async settle(userId: string, email: string, request: { host: string; proto: string }): Promise<{ slug: string; host: string; url: string; siteUrl: string; siteHeld: boolean; readyAt: string } | null> {
+  async settle(userId: string, email: string, request: { host: string; proto: string }): Promise<{ slug: string; host: string; url: string; siteUrl: string; siteHeld: boolean; readyAt: string; readyDay: string } | null> {
     try {
       const created = await this.create(userId, email);
       if (!created) return null;
       this.manager.hooks.emit('auth:workspace:created', { userId, email, slug: created.slug, host: created.host });
       await this.manager.writeLog('INFO', `Workspace ${created.slug} created for ${email}`, 'system', { event: 'auth.workspace.created', userId, slug: created.slug, host: created.host }).catch(() => {});
       const { slug, host, siteHost, siteHeld, readyAt } = created;
-      return { slug, host, url: SelfServeWorkspaceService.address(host, request), siteUrl: siteHost ? SelfServeWorkspaceService.address(siteHost, request) : '', siteHeld, readyAt };
+      return { slug, host, url: SelfServeWorkspaceService.address(host, request), siteUrl: siteHost ? SelfServeWorkspaceService.address(siteHost, request) : '', siteHeld, readyAt, readyDay: await SiteHoldingPage.promisedDay(this.manager.db as IDatabaseManager, this.manager.themeManager, readyAt) };
     } catch (error) {
       await this.manager.writeLog('ERROR', `Workspace for ${email} could not be created: ${(error as Error)?.message}`, 'system', { event: 'auth.workspace.failed', userId }).catch(() => {});
       return null;

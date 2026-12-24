@@ -241,14 +241,14 @@ describe('the pending sign-up workspace is created once', () => {
   it('two requests at once create one workspace, opened on the request\'s scheme', async () => {
     const { results, provision, meta, manager } = await race(2, async () => ({ slug: 'acme', host: 'acme.example.com' }));
     expect(provision).toHaveBeenCalledTimes(1);
-    expect(results.filter(Boolean)).toEqual([{ slug: 'acme', host: 'acme.example.com', url: 'https://acme.example.com/', siteUrl: '' }]);
+    expect(results.filter(Boolean)).toEqual([{ slug: 'acme', host: 'acme.example.com', url: 'https://acme.example.com/', siteUrl: '', readyDay: '' }]);
     expect(manager.hooks.emit).toHaveBeenCalledTimes(1);
     expect(meta.size).toBe(0);
   });
 
   it('returns the sold website\'s own address beside the console it opens in', async () => {
     const { results } = await race(1, async () => ({ slug: 'acme', host: 'app.example.com', siteHost: 'acme.example.com', siteHeld: true, readyAt: '' }));
-    expect(results).toEqual([{ slug: 'acme', host: 'app.example.com', url: 'https://app.example.com/', siteUrl: 'https://acme.example.com/', siteHeld: true, readyAt: '' }]);
+    expect(results).toEqual([{ slug: 'acme', host: 'app.example.com', url: 'https://app.example.com/', siteUrl: 'https://acme.example.com/', siteHeld: true, readyAt: '', readyDay: '' }]);
   });
 
   it('a failed creation is logged and released for the next sign-in', async () => {
