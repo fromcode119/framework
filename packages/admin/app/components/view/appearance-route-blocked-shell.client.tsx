@@ -69,7 +69,7 @@ export class AppearanceRouteBlockedShell extends AdminComponent {
           </div>
           <h1 className="text-lg font-medium fc-tone-text">{AdminI18n.t('shell.blocked.title', { label: workspace })}</h1>
           <p className="mt-2 text-sm fc-tone-muted">
-            {AdminI18n.t('shell.blocked.body', { label })}
+            {AdminI18n.t('shell.blocked.body', { label: workspace })}
           </p>
           <div className="mt-6 flex flex-col gap-2">
             <Button block variant={ButtonVariant.PRIMARY} href={AppPathConstants.ADMIN.ROOT}>

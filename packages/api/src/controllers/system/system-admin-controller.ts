@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { ApplicationUrlUtils, AttentionResolutionService, CoreServices, HostResourceService, InstallationChecklistService, RecentEditsService, SystemConstants, TenantMode, PluginTenantAccess, AdminScope } from '@fromcode119/core';
 import { SecretService } from '@fromcode119/core';
+import { EmailNamesService } from '@api/services/system/email-names-service';
 import { SystemSiteOverviewController } from '@api/controllers/system/system-site-overview-controller';
 
 export class SystemAdminController {
@@ -70,6 +71,20 @@ export class SystemAdminController {
   private static readonly SCHEDULE_OUTLOOK_LIMIT = 8;
 
   /**
+   * The next run of each extension, and each of the platform's own tasks: an extension's tasks are named
+   * in code, so the dashboard names the extension, once, at its soonest run. `tasks` come soonest first.
+   */
+  private static soonestPerOwner(tasks: any[]): any[] {
+    const seen = new Set<string>();
+    return tasks.filter((task) => {
+      const owner = String(task?.plugin_slug || '') || `platform:${task?.name}`;
+      if (seen.has(owner)) return false;
+      seen.add(owner);
+      return true;
+    }).slice(0, SystemAdminController.SCHEDULE_OUTLOOK_LIMIT);
+  }
+
+  /**
    * What the scheduler will do next, and what it last did — read from the scheduler's OWN table, so
    * the dashboard cannot claim a cadence that is not the one running. A task with no `next_run` has
    * never been pulsed; that is reported as null rather than guessed from its schedule.
@@ -78,7 +93,6 @@ export class SystemAdminController {
     try {
       const tasks = await this.runtime.db.find(SystemConstants.TABLE.SCHEDULER_TASKS, {
         orderBy: { next_run: 'asc' },
-        limit: SystemAdminController.SCHEDULE_OUTLOOK_LIMIT,
       });
 
       // `_system_scheduler_tasks` is a platform table with no row-level policy, so this listing showed
@@ -95,13 +109,13 @@ export class SystemAdminController {
         })
         : (tasks || []);
 
+      const names = new EmailNamesService(this.runtime.manager, (key, fallback) => this.runtime.manager.i18n.translateOrFallback(key, fallback)).read().senders;
       res.json({
-        total: TenantMode.isEnabled() && boundTenantId
-          ? ownTasks.length
-          : await this.runtime.db.count(SystemConstants.TABLE.SCHEDULER_TASKS),
-        upcoming: ownTasks.map((task: any) => ({
+        total: ownTasks.length,
+        upcoming: SystemAdminController.soonestPerOwner(ownTasks).map((task: any) => ({
           name: task.name,
           pluginSlug: task.plugin_slug || '',
+          pluginName: names[String(task.plugin_slug || '')] || '',
           schedule: task.schedule,
           type: task.type,
           isActive: task.is_active !== false,

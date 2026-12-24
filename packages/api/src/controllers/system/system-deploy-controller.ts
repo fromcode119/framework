@@ -99,7 +99,6 @@ export class SystemDeployController extends BaseController {
       neededBytes: capacity.neededBytes,
       reserveBytes: DeployCapacity.RESERVE_BYTES,
       fits: capacity.fits,
-      summary: capacity.describe(),
     });
   }
 }

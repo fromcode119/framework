@@ -88,4 +88,26 @@ export abstract class PluginComponent<P = Record<string, unknown>, S = Record<st
     });
     return facade.namespace(namespace);
   }
+
+  /**
+   * Hands another plugin's browser client to `run`: at once when it is there, otherwise as soon as it
+   * registers. Each plugin's bundle arrives on its own, so a component that looks once while mounting can
+   * find a plugin missing that is only still loading. Returns what stops the waiting; call it on unmount.
+   */
+  protected whenPlugin(namespace: string, slug: string, run: (api: any) => void): () => void { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const registry: any = this.context?.plugins; // eslint-disable-line @typescript-eslint/no-explicit-any
+    const present = registry?.getPluginApi?.(namespace, slug);
+    if (present) {
+      run(present);
+      return () => undefined;
+    }
+    let stop: () => void = () => undefined;
+    stop = registry?.pluginApiSubscription?.subscribe(() => {
+      const api = registry.getPluginApi(namespace, slug);
+      if (!api) return;
+      stop();
+      run(api);
+    }) ?? stop;
+    return () => stop();
+  }
 }

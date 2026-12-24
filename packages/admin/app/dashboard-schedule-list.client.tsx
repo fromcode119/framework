@@ -22,6 +22,13 @@ export class DashboardScheduleList extends PureReactor {
     return Array.isArray(upcoming) ? upcoming.slice(0, DashboardScheduleList.VISIBLE) : [];
   }
 
+  /** An extension's task goes by the extension's name; the platform's own have names of their own. */
+  private nameOf(task: Record<string, any>): string {
+    const name = String(task.name || '');
+    if (task.pluginSlug) return String(task.pluginName || task.pluginSlug);
+    return AdminI18n.optional(`dashboard.platformTasks.${name.replace(/:/g, '-')}`) || name;
+  }
+
   render(): ReactNode {
     if (!this.schedule) return null;
 
@@ -33,7 +40,7 @@ export class DashboardScheduleList extends PureReactor {
         <Label optional={AdminI18n.t('dashboard.tasksCount', { count: total })}>{AdminI18n.t('dashboard.nextScheduled')}</Label>
         <AdminFactGrid facts={this.upcoming.map((task) => ({
           key: String(task.name),
-          label: `${String(task.name)}${task.pluginSlug ? ` · ${String(task.pluginSlug)}` : ''}`,
+          label: this.nameOf(task),
           value: task.isActive === false ? AdminI18n.t('dashboard.paused') : RelativeTimeFormatter.fromNow(task.nextRun),
         })) as any} />
       </div>

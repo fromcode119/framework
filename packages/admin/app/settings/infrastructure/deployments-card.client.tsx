@@ -1,3 +1,4 @@
+import { ByteSizeFormatter } from '@/lib/byte-size-formatter';
 import { PendingSave } from '@/lib/settings/pending-save';
 import { PendingSaves } from '@/lib/settings/pending-saves';
 import { ReactNode } from 'react';
@@ -28,7 +29,7 @@ export class DeploymentsCard extends AdminComponent {
   /** What the page's one save bar reads and writes for this card; made once the card is mounted. */
   private pending: PendingSave | null = null;
   @state mode = DeployMode.RESTART.value;
-  @state capacity: { fits: boolean; summary: string } | null = null;
+  @state capacity: { fits: boolean; neededBytes: number; availableBytes: number; reserveBytes: number } | null = null;
   @state loadError = '';
 
   async componentDidMount(): Promise<void> {
@@ -44,7 +45,7 @@ export class DeploymentsCard extends AdminComponent {
     try {
       const answer = await AdminDeployClient.capacity();
       this.mode = DeployMode.resolve(answer.mode).value;
-      this.capacity = { fits: answer.fits, summary: answer.summary };
+      this.capacity = answer;
       this.pending?.mark();
     } catch (err: any) {
       this.loadError = err?.message || AdminI18n.t('settings.infrastructure.theDeployCapacityCouldNot');
@@ -71,6 +72,15 @@ export class DeploymentsCard extends AdminComponent {
     }
   }
 
+  /** The memory figures in the reader's language; the api's own sentence is for the deploy command. */
+  private get measured(): string {
+    return AdminI18n.t('settings.infrastructure.measuredMemory', {
+      needed: ByteSizeFormatter.format(this.capacity?.neededBytes),
+      available: ByteSizeFormatter.format(this.capacity?.availableBytes),
+      reserve: ByteSizeFormatter.format(this.capacity?.reserveBytes),
+    });
+  }
+
   private verdict(): ReactNode {
     if (this.loadError) return <p className="text-xs text-[var(--destructive)]">{this.loadError}</p>;
     if (!this.capacity) return null;
@@ -82,7 +92,7 @@ export class DeploymentsCard extends AdminComponent {
     return (
       <div className="mt-3 space-y-1 text-xs">
         <p className={`font-medium ${tone}`}>{headline}</p>
-        <p className="fc-tone-muted">{AdminI18n.t('settings.infrastructure.measuredNow', { summary: this.capacity.summary })}</p>
+        <p className="fc-tone-muted">{AdminI18n.t('settings.infrastructure.measuredNow', { summary: this.measured })}</p>
         <p className="fc-tone-muted">
           {AdminI18n.t('settings.infrastructure.eitherModeAReleaseWith')}
         </p>

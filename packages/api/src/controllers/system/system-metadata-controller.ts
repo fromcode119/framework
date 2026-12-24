@@ -67,6 +67,7 @@ export class SystemMetadataController {
         ...plugin,
         admin: {
           ...plugin.admin,
+          label: localizer.manifest(plugin.slug, { name: plugin.admin?.label || plugin.name }).name,
           collections: (plugin.admin?.collections || []).map((collection: any) => localizer.collection(plugin.slug, collection)),
           widgets: localizer.widgets(plugin.slug, plugin.admin?.widgets),
         },
