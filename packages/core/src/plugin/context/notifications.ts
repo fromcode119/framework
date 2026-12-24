@@ -22,6 +22,9 @@ import { EmailTemplateRegistry } from '@core/email/email-template-registry';
  * A plugin supplies only the message content; the framework owns recipient resolution and delivery.
  */
 export class NotificationsContextProxy {
+  /** Only to resolve a path against; no address of anything. */
+  private static readonly ANY_ORIGIN = 'https://console.invalid';
+
   /** Sources that are the framework itself: their admin mail gets the default frame; a plugin's own html is left as designed. */
   private static readonly FRAMED_SOURCES = ['core', 'system'];
 
@@ -60,6 +63,7 @@ export class NotificationsContextProxy {
     message: { title: string; body?: string; link?: string },
     source: string,
   ): Promise<boolean> {
+    message = { ...message, link: NotificationsContextProxy.localLink(message.link) };
     const stored = await NotificationsContextProxy.persistInApp(manager, userId, message, source);
     if (stored) {
       await new PushDelivery(manager.db, MetaContextProxy.createMetaProxy(manager))
@@ -67,6 +71,23 @@ export class NotificationsContextProxy {
         .catch(() => 0);
     }
     return stored;
+  }
+
+  /** The link, unless it is written like a path and names another host (`//host`, `/\host`), which a browser follows off this console. */
+  private static localLink(link: unknown): string {
+    const value = String(link ?? '').trim();
+    if (!value.startsWith('/')) return value;
+    try {
+      // What is checked is what is stored: `/.//host` is a path here and `//host` once it is resolved.
+      const url = new URL(value, NotificationsContextProxy.ANY_ORIGIN);
+      return url.origin === NotificationsContextProxy.ANY_ORIGIN && !url.pathname.startsWith('//') ? `${url.pathname}${url.search}${url.hash}` : '';
+    } catch { return ''; }
+  }
+
+  /** A page of this console (`/orders/7`), or '' for anything else. */
+  private static consolePath(link: unknown): string {
+    const value = NotificationsContextProxy.localLink(link);
+    return value.startsWith('/') ? value : '';
   }
 
   /**
@@ -171,7 +192,7 @@ export class NotificationsContextProxy {
       },
 
       async notifyAdmins(
-        message: { subject: string; html?: string; text?: string },
+        message: { subject: string; html?: string; text?: string; link?: string },
         options: { extraRecipients?: string[]; category?: string; template?: string } = {},
       ): Promise<{ recipients: number; sent: number }> {
         // Arbitrary addresses make this a way to send the platform's mail to anyone, so they need the
@@ -190,7 +211,7 @@ export class NotificationsContextProxy {
             await NotificationsContextProxy.alert(
               manager,
               Number(adminId),
-              { title: message.subject, body: String(message.text ?? '') },
+              { title: message.subject, body: String(message.text ?? ''), link: NotificationsContextProxy.consolePath(message.link) },
               sourceSlug,
             );
           }

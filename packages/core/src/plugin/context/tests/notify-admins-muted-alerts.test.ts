@@ -16,6 +16,7 @@ function setup(muted: Record<string, string[]>) {
   ];
   const sent: Array<{ to: string; category?: string; sender?: string; template?: string }> = [];
   const inbox: number[] = [];
+  const links: string[] = [];
   const registry = new EmailCategoryRegistry();
   registry.register({ key: 'admin-low-stock', labelKey: 'a', descriptionKey: 'b', pluginSlug: 'shop', audience: EmailCategoryAudience.ADMIN });
   registry.register({ key: 'admin-certificate-expiry', labelKey: 'a', descriptionKey: 'b', pluginSlug: 'core', audience: EmailCategoryAudience.ADMIN, locked: true });
@@ -32,7 +33,7 @@ function setup(muted: Record<string, string[]>) {
       return [];
     }),
     findOne: vi.fn(async (table: string, where: any) => (table === SystemConstants.TABLE.USERS ? users.find((u) => u.id === where.id) ?? null : null)),
-    insert: vi.fn(async (table: string, row: any) => { if (table === SystemConstants.TABLE.NOTIFICATIONS) inbox.push(row.user_id); return row; }),
+    insert: vi.fn(async (table: string, row: any) => { if (table === SystemConstants.TABLE.NOTIFICATIONS) { inbox.push(row.user_id); links.push(row.link); } return row; }),
   };
   const manager = {
     db,
@@ -40,8 +41,17 @@ function setup(muted: Record<string, string[]>) {
     integrations: { email: { send: vi.fn(async (m: any) => { sent.push({ to: m.to, category: m.category, sender: m.sender, template: m.template }); }) } },
     writeLog: vi.fn(async () => undefined),
   } as any;
-  return { notifications: NotificationsContextProxy.createNotificationsProxy(manager, 'shop'), sent, inbox };
+  return { notifications: NotificationsContextProxy.createNotificationsProxy(manager, 'shop'), sent, inbox, links };
 }
+
+describe('notifyAdmins link', () => {
+  it('keeps a page of this console and drops an address of any other site', async () => {
+    const { notifications, links } = setup({});
+    for (const link of ['/orders/7', '//evil.test/x', '/\\evil.test', '/.//evil.test', '/x/..//evil.test', '/\t/evil.test', 'https://evil.test', 'javascript:alert(1)']) await notifications.notifyAdmins({ subject: 'S', link });
+    expect([...new Set(links)]).toEqual(['/orders/7', '']);
+    expect(links.filter(Boolean)).toHaveLength(2);
+  });
+});
 
 describe('notifyAdmins category', () => {
   it('files the mail under the stream so the send layer can withhold it per address', async () => {

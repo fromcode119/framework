@@ -19,4 +19,21 @@ describe('NotificationLink', () => {
     expect(NotificationLink.of({ body: 'Look: /shop' }).link).toBe('');
     expect(NotificationLink.of({ link: '/my', body: 'Text' })).toMatchObject({ link: '/my', body: 'Text' });
   });
+
+  it('leaves the address out of the words when the alert declares the same page', () => {
+    at('');
+    expect(NotificationLink.of({ link: '/orders/7', body: 'Sold\nOpen: https://other.example/orders/7' })).toMatchObject({ link: '/orders/7', body: 'Sold' });
+  });
+
+  it('never leads to another site through an address written like a path', () => {
+    at('');
+    for (const link of ['//evil.example/x', '/\\evil.example/x', '/.//evil.example/x', '/x/..//evil.example/x', '/\t/evil.example/x']) expect(NotificationLink.of({ link, body: 'Text' }).link).toBe('');
+    expect(NotificationLink.of({ body: 'Open: /admin//evil.example/x' }).link).toBe('');
+  });
+
+  it('opens a standard-mount address in a console served at the root', () => {
+    at('');
+    expect(NotificationLink.of({ body: 'New review\nOpen: /admin/social/moderation' })).toMatchObject({ link: '/social/moderation', body: 'New review' });
+    expect(NotificationLink.of({ body: 'Look: /shop' }).link).toBe('');
+  });
 });

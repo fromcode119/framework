@@ -98,6 +98,7 @@ export class SdkExportSourceBuilder {
     'PluginCapability',
     'MiddlewareStage',
     'InteractiveCanvas',
+    'UserAgentDeviceUtils',
     'LiveBlocks',
     'LocalizedField',
     'PublicSettings',

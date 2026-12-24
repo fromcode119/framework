@@ -41,6 +41,7 @@ export { BaseEntityCollection } from '@fromcode119/core/client';
 export { EntityColumn } from '@fromcode119/core/client';
 // Interactive-canvas + live-blocks: themes render these, so they belong on the theme-facing surface.
 export { InteractiveCanvas } from '@fromcode119/core/client';
+export { UserAgentDeviceUtils } from '@fromcode119/core/client';
 export { LiveBlocks } from '@fromcode119/core/client';
 
 // ── MCP tool authoring ───────────────────────────────────────────────────────
