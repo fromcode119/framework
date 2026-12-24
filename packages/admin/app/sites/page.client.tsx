@@ -184,6 +184,7 @@ export class SitesPageClient extends AdminComponent {
           <SitesList
             theme={theme}
             sites={this.sites}
+            inventory={this.inventory}
             busyId={this.busyId}
             onOpen={this.openSite}
             onExport={this.exportSite}

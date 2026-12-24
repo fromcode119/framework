@@ -45,3 +45,27 @@ describe('CollectionEditDerivations — disableEdit lock', () => {
     expect(d.locked).toBe(false);
   });
 });
+
+describe('CollectionEditDerivations — fields only the runtime writes', () => {
+  const written = [
+    { name: 'title', type: 'text', label: 'Title' },
+    { name: 'sentAt', type: 'datetime', label: 'Sent at', admin: { readOnly: true } },
+    { name: 'attempts', type: 'number', label: 'Attempts', defaultValue: 0, admin: { readOnly: true } },
+    { name: 'origin', type: 'text', label: 'Origin', required: true, admin: { readOnly: true } },
+  ];
+  const names = (id: string, formData: Record<string, unknown>) => {
+    const self = selfFor({}, id);
+    self.props.collections[0].fields = written as any;
+    self.state.formData = formData;
+    return fieldsOf(CollectionEditDerivations.build(self)).map((field: any) => field.name);
+  };
+
+  it('leaves an empty one off the new record, and keeps one that has a value or must have one', () => {
+    expect(names('new', {})).toEqual(['title', 'attempts', 'origin']);
+    expect(names('new', { sentAt: '2026-12-24T10:00:00Z' })).toEqual(['title', 'sentAt', 'attempts', 'origin']);
+  });
+
+  it('shows it on the saved record', () => {
+    expect(names('7', {})).toContain('sentAt');
+  });
+});

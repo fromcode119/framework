@@ -5,6 +5,7 @@ import { ListShell } from '@/components/ui/view/list-shell.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { SitesTable } from '@/app/sites/components/view/sites-table.client';
 import { SiteRecord } from '@/lib/tenants/site-record';
+import { SiteInventory } from '@/lib/tenants/site-inventory';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -20,6 +21,7 @@ export class SitesList extends PureReactor {
 
   @prop declare theme: ThemeMode;
   @prop declare sites: SiteRecord[];
+  @prop declare inventory: SiteInventory;
   @prop declare busyId: string | null;
   @prop declare onOpen: (site: SiteRecord) => void;
   @prop declare onExport: (site: SiteRecord) => void;
@@ -57,6 +59,7 @@ export class SitesList extends PureReactor {
         <SitesTable
           theme={this.theme}
           sites={this.showingWorkspaces ? this.workspaces : this.ownSites}
+          inventory={this.inventory}
           busyId={this.busyId}
           onOpen={this.onOpen}
           onExport={this.onExport}

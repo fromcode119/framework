@@ -61,7 +61,7 @@ export class RolePermissionGroup extends PureReactor {
       <DataTable
         cards={false}
         columns={[
-          { header: AdminI18n.t('users.collection'), id: 'collection', className: 'fc-dt-fill', accessor: (collection: any) => {
+          { header: AdminI18n.t('users.collection'), id: 'collection', className: 'fc-dt-fill fc-dt-wrap', accessor: (collection: any) => {
             const names = Object.values(collection.actions) as string[];
             const onCount = names.filter((name) => RolePermissionSelection.isOn(this.selected, name)).length;
             return (
