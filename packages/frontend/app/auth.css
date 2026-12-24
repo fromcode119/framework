@@ -88,27 +88,10 @@
 }
 
 .fc-auth__aside {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  padding: 28px;
-  background: #f1f5f9;
-}
-
-.fc-auth__aside-logo {
-  width: 240px;
-  max-width: 100%;
-  height: auto;
-}
-
-.fc-auth__aside-pictures {
   position: relative;
-  flex: 1;
-  align-self: stretch;
-  min-height: 260px;
+  min-height: 520px;
   overflow: hidden;
-  border-radius: 18px;
+  background: #f1f5f9;
 }
 
 .fc-auth__aside-picture {
@@ -118,6 +101,12 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
+}
+
+.fc-auth__aside-picture--logo {
+  box-sizing: border-box;
+  padding: 56px;
+  object-fit: contain;
 }
 
 .fc-auth__aside-picture--shown {
@@ -167,7 +156,7 @@
   order: 2;
 }
 
-/* Entrance: the card rises, the form follows line by line, the logo floats gently. */
+/* Entrance: the card rises, the form follows line by line. */
 @media (prefers-reduced-motion: no-preference) {
   .fc-auth__split {
     animation: fc-auth-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -183,22 +172,12 @@
   .fc-auth__split form > :nth-child(5) { animation-delay: 0.28s; }
   .fc-auth__split form > :nth-child(6) { animation-delay: 0.35s; }
   .fc-auth__split form > :nth-child(n + 7) { animation-delay: 0.42s; }
-
-  .fc-auth__aside-logo {
-    animation: fc-auth-float 6s ease-in-out infinite;
-  }
 }
 
 @keyframes fc-auth-rise {
   from {
     opacity: 0;
     transform: translateY(18px);
-  }
-}
-
-@keyframes fc-auth-float {
-  50% {
-    transform: translateY(-4px);
   }
 }
 

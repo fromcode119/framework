@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { Platform, PureReactor, prop, state } from '@fromcode119/react-class-components';
 
-/** The logo and the changing pictures beside the sign-up form. Decorative: the form says everything. */
+/** Beside the sign-up form: the logo and the pictures, one at a time, each on the whole panel. Decorative: the form says everything. */
 export class AuthAside extends PureReactor {
   private static readonly SHOW_MS = 4500;
 
@@ -14,7 +14,7 @@ export class AuthAside extends PureReactor {
   componentDidMount(): void {
     if (!Platform.isBrowser || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this.timer = window.setInterval(() => {
-      if (this.images.length > 1) this.setState({ shown: (this.shown + 1) % this.images.length });
+      if (this.slides.length > 1) this.setState({ shown: (this.shown + 1) % this.slides.length });
     }, AuthAside.SHOW_MS);
   }
 
@@ -22,18 +22,23 @@ export class AuthAside extends PureReactor {
     if (this.timer) window.clearInterval(this.timer);
   }
 
+  /** The logo first when the site picked one, then the pictures. */
+  private get slides(): { src: string; logo: boolean }[] {
+    const logo = this.logo ? [{ src: this.logo, logo: true }] : [];
+    return [...logo, ...this.images.map((src) => ({ src, logo: false }))];
+  }
+
   render(): ReactNode {
     return (
       <div className="fc-auth__aside" aria-hidden="true">
-        {this.logo ? <img className="fc-auth__aside-logo" src={this.logo} alt="" /> : null}
-        {this.images.length ? (
-          <div className="fc-auth__aside-pictures">
-            {this.images.map((image, index) => (
-              <img key={image} src={image} alt="" loading={index ? 'lazy' : 'eager'} className={index === this.shown ? 'fc-auth__aside-picture fc-auth__aside-picture--shown' : 'fc-auth__aside-picture'} />
-            ))}
-          </div>
-        ) : null}
+        {this.slides.map((slide, index) => (
+          <img key={slide.src} src={slide.src} alt="" loading={index ? 'lazy' : 'eager'} className={this.slideClass(slide.logo, index === this.shown)} />
+        ))}
       </div>
     );
+  }
+
+  private slideClass(logo: boolean, shown: boolean): string {
+    return ['fc-auth__aside-picture', logo ? 'fc-auth__aside-picture--logo' : '', shown ? 'fc-auth__aside-picture--shown' : ''].filter(Boolean).join(' ');
   }
 }
