@@ -15,7 +15,7 @@ export class AccountFilesPanel extends PluginComponent {
     key: 'files',
     labelKey: 'account.section.files',
     priority: 24,
-    group: 'documents',
+    group: 'services',
     descriptionKey: 'account.description.files',
   };
 

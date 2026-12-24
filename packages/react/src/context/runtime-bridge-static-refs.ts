@@ -23,6 +23,8 @@ import { AccountSectionRegistry } from '@react/account/account-section-registry'
 import { AccountSection } from '@react/account/account-section';
 import { AccountSectionIcons } from '@react/account/account-section-icons';
 import { AccountClass } from '@react/account/account-class';
+import { DateField } from '@react/controls/date-field';
+import { SelectField } from '@react/controls/select-field';
 import { SlotsContext } from '@react/context/slots-context';
 import { RootFramework } from '@react/root-framework';
 import { SystemShortcodes } from '@react/system-shortcodes';
@@ -141,6 +143,8 @@ export class RuntimeBridgeStaticRefs {
       AccountSection,
       AccountSectionIcons,
       AccountClass,
+      DateField,
+      SelectField,
       AuthMode,
       ReactPrimitives,
       Reactor,

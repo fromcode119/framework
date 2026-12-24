@@ -32,6 +32,8 @@ export class ReactExportSourceBuilder {
     'AccountShellPlaceholder',
     'PushDevice',
     'AccountClass',
+    'DateField',
+    'SelectField',
     'AuthMode',
     'AuthShell',
     'AuthSocialSignIn',

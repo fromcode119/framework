@@ -195,6 +195,7 @@
       "offersByTextDetail": "Neuigkeiten und Angebote, ab und zu. Antworte mit STOP, um sie zu beenden."
     },
     "group": {
+      "services": "Meine Leistungen",
       "profile": "Profil",
       "documents": "Dokumente"
     },

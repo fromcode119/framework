@@ -195,6 +195,7 @@
       "offersByTextDetail": "Novedades y ofertas de vez en cuando. Responde STOP para dejar de recibirlas."
     },
     "group": {
+      "services": "Mis servicios",
       "profile": "Perfil",
       "documents": "Documentos"
     },

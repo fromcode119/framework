@@ -55,6 +55,8 @@ export class BridgeObjectBuilder {
       AccountShellSkeleton: args.AccountShellSkeleton,
       AccountShellPlaceholder: args.AccountShellPlaceholder,
       AccountClass: args.AccountClass,
+      DateField: args.DateField,
+      SelectField: args.SelectField,
       TokenEmailPreferencesPanel: args.TokenEmailPreferencesPanel,
       AuthMode: args.AuthMode,
       AuthShell: args.AuthShell,

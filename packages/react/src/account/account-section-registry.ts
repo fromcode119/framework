@@ -94,22 +94,23 @@ export class AccountSectionRegistry {
       } else if (byKey.has(alias)) byKey.get(alias)!.absorb(item, priority, icon);
       else byKey.set(alias, AccountSection.from(alias, alias, priority, item, icon));
     });
-    const order = AccountSectionRegistry.operatorOrder(globalSettings);
+    const order = AccountSectionRegistry.operatorKeys(globalSettings, SystemConstants.META_KEY.ACCOUNT_SECTION_ORDER);
+    const hidden = AccountSectionRegistry.operatorKeys(globalSettings, SystemConstants.META_KEY.ACCOUNT_SECTIONS_HIDDEN);
     const rank = (s: AccountSection) => {
       const at = order.findIndex((key) => s.answers(key));
       return at < 0 ? order.length : at;
     };
-    return [...byKey.values()].sort((a, b) => rank(a) - rank(b) || a.priority - b.priority || a.key.localeCompare(b.key));
+    return [...byKey.values()].filter((s) => !hidden.includes(s.key)).sort((a, b) => rank(a) - rank(b) || a.priority - b.priority || a.key.localeCompare(b.key));
   }
 
   /**
-   * The order the operator set (Settings → General → Customer sign-in → account section order): section
-   * keys, comma separated. A listed section comes first, in that order; the rest keep their plugin's
-   * priority after it.
+   * Section keys the operator listed, comma separated (Settings → General → Customer sign-in): the
+   * order (a listed section comes first, the rest keep their plugin's priority after it) and the
+   * sections the site does not offer.
    */
-  private static operatorOrder(globalSettings: Record<string, unknown>): string[] {
+  private static operatorKeys(globalSettings: Record<string, unknown>, setting: string): string[] {
     const system = (globalSettings[SystemConstants.PUBLIC_SETTINGS_NAMESPACE] || {}) as Record<string, unknown>;
-    return String(system[SystemConstants.META_KEY.ACCOUNT_SECTION_ORDER] ?? '')
+    return String(system[setting] ?? '')
       .split(',').map((key) => key.trim()).filter(Boolean);
   }
 

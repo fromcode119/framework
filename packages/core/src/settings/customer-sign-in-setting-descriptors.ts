@@ -55,6 +55,11 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: true, exposed: true,
       seed: { value: '', description: "Order of the customer account sections (comma-separated keys).", group: "security" },
     },
+    // The sections this site leaves out of the customer account, by key. Blank offers every section.
+    [SystemConstants.META_KEY.ACCOUNT_SECTIONS_HIDDEN]: {
+      scope: SettingScope.SITE, writable: true, exposed: true,
+      seed: { value: '', description: "Customer account sections this site does not offer (comma-separated keys).", group: "security" },
+    },
     // Sign-up that also creates the person their own workspace. NOT writable by the site: creating
     // tenants is the platform's decision, so only the site's record in Platform → Sites writes these.
     [SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET]: {
