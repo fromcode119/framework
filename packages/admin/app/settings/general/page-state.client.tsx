@@ -30,6 +30,8 @@ export abstract class GeneralSettingsPageState extends AdminComponent {
     'signup_page_path',
     'signup_phone_field',
     'signup_birth_date_field',
+    'signup_page_logo',
+    'signup_page_images',
     'frontend_url',
     'admin_url',
     'api_url',

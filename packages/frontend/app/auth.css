@@ -63,6 +63,141 @@
   color: #0f172a;
 }
 
+/* The sign-up form beside its logo and pictures, when the site has picked any. */
+.fc-auth__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1040px, calc(100% - 32px));
+  margin: 64px auto;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+}
+
+.fc-auth__split > .fc-auth__card {
+  align-self: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.fc-auth__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px;
+  background: #f1f5f9;
+}
+
+.fc-auth__aside-logo {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+}
+
+.fc-auth__aside-pictures {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.fc-auth__aside-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.fc-auth__aside-picture--shown {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fc-auth__aside-picture {
+    transform: scale(1.08);
+    transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1), transform 7s linear;
+  }
+
+  .fc-auth__aside-picture--shown {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 820px) {
+  .fc-auth__split {
+    display: block;
+  }
+
+  .fc-auth__aside {
+    display: none;
+  }
+}
+
+.fc-auth__split .fc-auth__title {
+  text-align: center;
+}
+
+.fc-auth__split .fc-auth__subtitle {
+  display: none;
+}
+
+/* Entrance: the card rises, the form follows line by line, the logo floats gently. */
+@media (prefers-reduced-motion: no-preference) {
+  .fc-auth__split {
+    animation: fc-auth-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fc-auth__split form > * {
+    animation: fc-auth-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fc-auth__split form > :nth-child(2) { animation-delay: 0.07s; }
+  .fc-auth__split form > :nth-child(3) { animation-delay: 0.14s; }
+  .fc-auth__split form > :nth-child(4) { animation-delay: 0.21s; }
+  .fc-auth__split form > :nth-child(5) { animation-delay: 0.28s; }
+  .fc-auth__split form > :nth-child(6) { animation-delay: 0.35s; }
+  .fc-auth__split form > :nth-child(n + 7) { animation-delay: 0.42s; }
+
+  .fc-auth__aside-logo {
+    animation: fc-auth-float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes fc-auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes fc-auth-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.fc-auth__row {
+  display: flex;
+  gap: 12px;
+}
+
+.fc-auth__row > * {
+  flex: 1;
+  min-width: 0;
+}
+
 .fc-auth__date {
   display: flex;
   gap: 8px;

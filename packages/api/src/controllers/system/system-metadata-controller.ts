@@ -1,6 +1,6 @@
 import { PluginOwners, PluginTenantAccess, RequestContextUtils, RequestServerTiming, SiteContentRevision, StandaloneSitePolicy, TenantMode, TenantResolverService, AdminScope, CircleSignInDirectory, TenantRegistryService } from '@fromcode119/core';
 import { Request, Response } from 'express';
-import { ApplicationUrlUtils, Logger, PluginState, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
+import { ApplicationUrlUtils, Logger, PluginState, SignupPageMedia, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
 import path from 'path';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { AdminNavigationPayload } from '@api/services/system/admin-navigation-payload';
@@ -250,7 +250,8 @@ export class SystemMetadataController {
       (slug) => String((adminMetadata?.plugins || []).find((plugin: any) => plugin?.slug === slug)?.admin?.label || ''),
     );
     steps.mark('menu');
-    return { publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu };
+    const signupSettings = await SignupPageMedia.resolve(this.runtime.db, publicSettings, themeSlug);
+    return { publicSettings: signupSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu };
   }
 
   /**

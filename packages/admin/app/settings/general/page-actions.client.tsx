@@ -90,6 +90,8 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
       signup_page_path: GeneralSettingsPageActions.sitePath(settings.signup_page_path),
       signup_phone_field: SignupFieldMode.of(settings.signup_phone_field),
       signup_birth_date_field: SignupFieldMode.of(settings.signup_birth_date_field),
+      signup_page_logo: String(settings.signup_page_logo ?? '').trim(),
+      signup_page_images: String(settings.signup_page_images ?? '').trim(),
       frontend_url: String(settings.frontend_url ?? '').trim(),
       admin_url: String(settings.admin_url ?? '').trim(),
       api_url: String(settings.api_url ?? '').trim(),

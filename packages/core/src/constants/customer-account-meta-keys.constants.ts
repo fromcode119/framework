@@ -11,6 +11,9 @@ export class CustomerAccountMetaKeys {
     /** Whether the sign-up form asks for a phone number and a birth date: `off`, `optional` or `required`. */
     SIGNUP_PHONE_FIELD: 'signup_phone_field',
     SIGNUP_BIRTH_DATE_FIELD: 'signup_birth_date_field',
+    /** The logo and pictures shown beside the sign-up form; what the media picker hands back. Blank = the form alone. */
+    SIGNUP_PAGE_LOGO: 'signup_page_logo',
+    SIGNUP_PAGE_IMAGES: 'signup_page_images',
     APP_AUTH_ENABLED: 'app_auth_enabled',
     APP_REGISTRATION_ENABLED: 'app_registration_enabled',
     APP_ANONYMOUS_ENABLED: 'app_anonymous_enabled',

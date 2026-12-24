@@ -20,6 +20,8 @@ export class PublicFrontendSettingsService {
     // Which extra profile fields the sign-up form asks for.
     SystemConstants.META_KEY.SIGNUP_PHONE_FIELD,
     SystemConstants.META_KEY.SIGNUP_BIRTH_DATE_FIELD,
+    SystemConstants.META_KEY.SIGNUP_PAGE_LOGO,
+    SystemConstants.META_KEY.SIGNUP_PAGE_IMAGES,
     SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION,
     // Which renderer draws the site's pages on the server — the storefront decides per render.
     SystemConstants.META_KEY.SSR_RENDERER,

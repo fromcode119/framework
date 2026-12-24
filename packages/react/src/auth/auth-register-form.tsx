@@ -4,10 +4,11 @@ import { AuthSentView } from '@react/auth/auth-sent-view';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthBirthDateField } from '@react/auth/auth-birth-date-field';
+import { AuthAside } from '@react/auth/auth-aside';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
-import { SignupFieldMode, SystemConstants } from '@fromcode119/core/client';
+import { SignupFieldMode, SignupPageMediaList, SystemConstants } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 
 /**
@@ -17,7 +18,7 @@ import { Platform } from '@fromcode119/react-class-components';
  */
 export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegisterFormState> {
   state: IAuthRegisterFormState = {
-    workspaceName: '', firstName: '', lastName: '', email: '', password: '', confirmPassword: '', phone: '', birthDate: '',
+    workspaceName: '', firstName: '', lastName: '', email: '', password: '', phone: '', birthDate: '',
     loading: false, error: '', verificationPending: false, emailNotSent: false, resending: false, resendError: '', sentAgain: false,
   };
 
@@ -61,11 +62,10 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
   }
 
   private validate(): string {
-    const { workspaceName, firstName, email, password, confirmPassword } = this.state;
+    const { workspaceName, firstName, email, password } = this.state;
     if (this.createsWorkspace && !workspaceName.trim()) return this.tr('auth.errors.workspaceNameRequired', 'Please enter the name of your business.');
     if (!firstName.trim()) return this.tr('auth.register.firstNameRequired', 'Please enter your first name.');
     if (!/\S+@\S+\.\S+/.test(email.trim())) return this.tr('auth.register.invalidEmail', 'Please enter a valid email address.');
-    if (password !== confirmPassword) return this.tr('auth.register.mismatch', 'The passwords do not match.');
     return this.profileProblem();
   }
 
@@ -165,23 +165,24 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
 
   render(): ReactNode {
     if (this.state.verificationPending) return this.renderVerificationPending();
-    const { workspaceName, firstName, lastName, email, password, confirmPassword, phone, loading, error } = this.state;
+    const { workspaceName, firstName, lastName, email, password, phone, loading, error } = this.state;
     const createsWorkspace = this.createsWorkspace;
     // Same as the sign-in form: a signed-in visitor must not see this before "you're signed in".
-    return (
+    const card = (
       <div className="fc-auth__card" data-auth-view={AuthView.REGISTER.value} {...this.bootNowAttributes}>
         <h1 className="fc-auth__title">{this.tr('auth.register.title', 'Create your account')}</h1>
         <p className="fc-auth__subtitle">{this.tr('auth.register.subtitle', 'It only takes a moment to get started.')}</p>
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {createsWorkspace ? this.renderField(this.tr('auth.register.workspaceName', 'Business or brand name'), 'text', workspaceName, (v) => this.setState({ workspaceName: v }), { autoComplete: 'organization', name: 'workspaceName' }) : null}
-          {this.renderField(this.tr('auth.register.firstName', 'First name'), 'text', firstName, (v) => this.setState({ firstName: v }), { autoComplete: 'given-name', name: 'firstName' })}
-          {this.renderField(this.tr('auth.register.lastName', 'Last name'), 'text', lastName, (v) => this.setState({ lastName: v }), { autoComplete: 'family-name', name: 'lastName' })}
+          <div className="fc-auth__row">
+            {this.renderField(this.tr('auth.register.firstName', 'First name'), 'text', firstName, (v) => this.setState({ firstName: v }), { autoComplete: 'given-name', name: 'firstName' })}
+            {this.renderField(this.tr('auth.register.lastName', 'Last name'), 'text', lastName, (v) => this.setState({ lastName: v }), { autoComplete: 'family-name', name: 'lastName' })}
+          </div>
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
+          {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password' })}
           {this.phoneMode !== SignupFieldMode.OFF ? this.renderField(this.profileLabel('auth.register.phone', 'Phone', this.phoneMode), 'tel', phone, (v) => this.setState({ phone: v }), { autoComplete: 'tel', name: 'phone' }) : null}
           {this.birthDateMode !== SignupFieldMode.OFF ? <AuthBirthDateField label={this.profileLabel('auth.register.birthDate', 'Birth date', this.birthDateMode)} onChange={(value: string | null) => this.setState({ birthDate: value })} /> : null}
-          {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password' })}
-          {this.renderField(this.tr('auth.register.confirmPassword', 'Confirm password'), 'password', confirmPassword, (v) => this.setState({ confirmPassword: v }), { autoComplete: 'new-password', name: 'confirmPassword' })}
           <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
             {loading ? this.tr('auth.register.submitting', 'Creating account…') : this.tr('auth.register.submit', 'Create account')}
           </button>
@@ -194,6 +195,15 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
             {this.tr('auth.register.loginLink', 'Sign in')}
           </a>
         </p>
+      </div>
+    );
+    const logo = String(this.systemSetting(SystemConstants.META_KEY.SIGNUP_PAGE_LOGO) ?? '').trim();
+    const images = SignupPageMediaList.of(this.systemSetting(SystemConstants.META_KEY.SIGNUP_PAGE_IMAGES));
+    if (!logo && images.length === 0) return card;
+    return (
+      <div className="fc-auth__split">
+        <AuthAside logo={logo} images={images} />
+        {card}
       </div>
     );
   }
