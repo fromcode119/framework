@@ -767,7 +767,7 @@
       "title": "Ni del delovnega prostora {{label}}",
       "body": "Videz {{label}} prikazuje samo območja, za katera je namenjen. Ta stran je v standardni skrbniški konzoli.",
       "back": "Nazaj na {{label}}",
-      "switch": "Preklopi videz / odpri standardno skrbniško konzolo"
+      "switch": "Preklopi videz"
     },
     "forge": {
       "noExtension": "Nobena razširitev delovnega prostora z umetno inteligenco ni registrirana. Dodajte skrbniško razširitev, ki namesti <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Naslov, ki ga obiskovalci vidijo na strani preverjanja brskalnika. Velja za vsa spletna mesta.",
       "browserCheckPageMessage": "Sporočilo preverjanja brskalnika",
       "browserCheckPageMessageHelp": "Sporočilo pod naslovom na strani preverjanja brskalnika. Velja za vsa spletna mesta.",
+      "busyPageTitle": "Naslov ob preveč zahtevah",
+      "busyPageMessage": "Sporočilo ob preveč zahtevah",
+      "busyPageHelp": "Kaj vidi obiskovalec, ki je presegel omejitev zahtev na minuto. Stran se po koncu čakanja sama znova odpre. Velja za vsa spletna mesta.",
       "rateLimitWindowMilliseconds": "Časovno okno omejitve (milisekunde)",
       "everyCounterAboveResetsAfter": "Vsi zgornji števci se ponastavijo, ko to okno poteče. Primer: 60000 je ena minuta. Fiksno okno: klicatelj, ki preseže omejitev, je zaklenjen največ toliko časa, zato naj bo kratko. Sprememba ponastavi števce.",
       "pluginDatabaseCallsPerMinute": "Klici podatkovne zbirke vtičnika na minuto",

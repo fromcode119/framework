@@ -767,7 +767,7 @@
       "title": "Nuk është pjesë e hapësirës së punës {{label}}",
       "body": "Pamja {{label}} shfaq vetëm zonat për të cilat është ndërtuar. Kjo faqe ndodhet në administrimin standard.",
       "back": "Kthehu te {{label}}",
-      "switch": "Ndërro pamjen / hap administrimin standard"
+      "switch": "Ndërro pamjen"
     },
     "forge": {
       "noExtension": "Nuk është regjistruar asnjë zgjerim i hapësirës së punës me AI. Shtoni një zgjerim administrimi që montohet në <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Titulli që shohin vizitorët në faqen e kontrollit të shfletuesit. Vlen për çdo sajt.",
       "browserCheckPageMessage": "Mesazhi i kontrollit të shfletuesit",
       "browserCheckPageMessageHelp": "Mesazhi nën titull në faqen e kontrollit të shfletuesit. Vlen për çdo sajt.",
+      "busyPageTitle": "Titulli kur ka shumë kërkesa",
+      "busyPageMessage": "Mesazhi kur ka shumë kërkesa",
+      "busyPageHelp": "Çfarë sheh një vizitor që ka kaluar kufirin e kërkesave në minutë. Faqja hapet sërish vetë kur mbaron pritja. Vlen për të gjitha faqet.",
       "rateLimitWindowMilliseconds": "Dritarja e kufirit të shpejtësisë (milisekonda)",
       "everyCounterAboveResetsAfter": "Çdo numërues më sipër rivendoset pasi kalon kjo dritare. Shembull: 60000 është një minutë. Dritare fikse: një thirrës që kalon një kufi bllokohet deri në këtë kohë, ndaj mbajeni të shkurtër. Ndryshimi i saj rinis numëruesit.",
       "pluginDatabaseCallsPerMinute": "Thirrje të shtojcave në bazën e të dhënave në minutë",

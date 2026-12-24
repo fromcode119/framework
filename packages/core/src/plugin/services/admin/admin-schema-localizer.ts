@@ -17,7 +17,7 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
  *   admin.collections.<collection>.fields.<field>.label | description | placeholder | patternNote | zeroLabel
  *   admin.collections.<collection>.fields.<field>.options.<value>
  *   admin.collections.<collection>.fields.<field>.confirm.<value>         what choosing a status option does
- *   admin.collections.<collection>.fields.<field>.keyLabels.<key> | valueLabels.<value>   a structured field's key names and stored words (dictionary only)
+ *   admin.collections.<collection>.fields.<field>.keyLabels.<key> | valueLabels.<value>   a field's key names and stored words, over `admin.keyLabels|valueLabels`
  *   admin.collections.<collection>.fields.<field>.fields.<sub-field>…   group / array sub-fields
  *   admin.collections.<collection>.sections.<heading-slug>.label         a field's `admin.section` heading
  *   admin.collections.<collection>.recordLinks.title | emptyHint | parts.<term>.empty   the related-records panel's words; record.steps.<name>   a stage of the record
@@ -216,8 +216,8 @@ export class AdminSchemaLocalizer {
             ? { ...column, empty: this.text(pluginSlug, `${key}.tableEmpty.${column.key}`, column.empty) } : column)) } : {}),
         };
       }
-      // A structured field's key names and stored words are in the plugin's dictionary alone; the schema lists none.
-      const words = Object.fromEntries(['keyLabels', 'valueLabels'].map((kind) => [kind, this.block(pluginSlug, `${key}.${kind}`)]).filter(([, block]) => Object.keys(block).length));
+      // A field's key names and stored words: the plugin's dictionary, over the ones the schema declares.
+      const words = Object.fromEntries(['keyLabels', 'valueLabels'].map((kind) => [kind, { ...(field.admin?.[kind] ?? {}), ...this.block(pluginSlug, `${key}.${kind}`) }] as const).filter(([, block]) => Object.keys(block).length));
       if (Object.keys(words).length) next.admin = { ...(next.admin ?? {}), ...words };
       if (Array.isArray(field.options)) {
         next.options = field.options.map((option: any) => (option && typeof option === 'object'
@@ -294,7 +294,7 @@ export class AdminSchemaLocalizer {
     return String(text).replace(/\{\{(\w+)\}\}/g, (match, name: string) => (name in values ? String(values[name]) : match));
   }
 
-  private static collectionKey(collection: Record<string, any>): string {
+  static collectionKey(collection: Record<string, any>): string {
     return String(collection.shortSlug || collection.unprefixedSlug || collection.slug || '');
   }
 }

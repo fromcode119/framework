@@ -767,7 +767,7 @@
       "title": "{{label}} 워크스페이스에 포함되지 않음",
       "body": "{{label}} 화면 구성은 해당 용도의 영역만 표시합니다. 이 페이지는 표준 관리 화면에 있습니다.",
       "back": "{{label}}(으)로 돌아가기",
-      "switch": "화면 구성 전환 / 표준 관리 화면 열기"
+      "switch": "화면 구성 전환"
     },
     "forge": {
       "noExtension": "등록된 AI 워크스페이스 확장이 없습니다. <code>admin.minimal.root</code>를 마운트하는 관리 확장을 추가하세요."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "브라우저 확인 페이지에서 방문자에게 표시되는 제목입니다. 모든 사이트에 적용됩니다.",
       "browserCheckPageMessage": "브라우저 확인 메시지",
       "browserCheckPageMessageHelp": "브라우저 확인 페이지의 제목 아래에 표시되는 메시지입니다. 모든 사이트에 적용됩니다.",
+      "busyPageTitle": "요청이 너무 많을 때 제목",
+      "busyPageMessage": "요청이 너무 많을 때 메시지",
+      "busyPageHelp": "분당 요청 한도를 넘은 방문자에게 보이는 내용입니다. 대기 시간이 끝나면 페이지가 저절로 다시 열립니다. 모든 사이트에 적용됩니다.",
       "rateLimitWindowMilliseconds": "속도 제한 기간(밀리초)",
       "everyCounterAboveResetsAfter": "이 기간이 지나면 위의 모든 카운터가 초기화됩니다. 예: 60000은 1분입니다. 고정 기간 방식이므로 한도에 도달한 호출자는 최대 이 기간 동안 차단됩니다. 짧게 유지하세요. 값을 변경하면 카운터가 다시 시작됩니다.",
       "pluginDatabaseCallsPerMinute": "플러그인 분당 데이터베이스 호출 수",

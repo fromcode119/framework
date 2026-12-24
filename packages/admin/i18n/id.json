@@ -767,7 +767,7 @@
       "title": "Bukan bagian dari workspace {{label}}",
       "body": "Tampilan {{label}} hanya menampilkan area yang dirancang untuknya. Halaman ini ada di admin standar.",
       "back": "Kembali ke {{label}}",
-      "switch": "Ganti tampilan / buka admin standar"
+      "switch": "Ganti tampilan"
     },
     "forge": {
       "noExtension": "Belum ada ekstensi workspace AI yang terdaftar. Tambahkan ekstensi admin yang memasang <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Judul yang dilihat pengunjung di halaman pemeriksaan browser. Berlaku untuk setiap situs.",
       "browserCheckPageMessage": "Pesan Pemeriksaan Browser",
       "browserCheckPageMessageHelp": "Pesan di bawah judul pada halaman pemeriksaan browser. Berlaku untuk setiap situs.",
+      "busyPageTitle": "Judul saat terlalu banyak permintaan",
+      "busyPageMessage": "Pesan saat terlalu banyak permintaan",
+      "busyPageHelp": "Yang dilihat pengunjung setelah melewati batas permintaan per menit. Halaman terbuka lagi dengan sendirinya setelah waktu tunggu selesai. Berlaku untuk semua situs.",
       "rateLimitWindowMilliseconds": "Jendela Batas Laju (milidetik)",
       "everyCounterAboveResetsAfter": "Setiap penghitung di atas direset setelah jendela waktu ini berlalu. Contoh: 60000 sama dengan satu menit. Jendela tetap: pemanggil yang melampaui batas dikunci hingga selama ini, jadi buat tetap singkat. Mengubahnya akan memulai ulang penghitung.",
       "pluginDatabaseCallsPerMinute": "Panggilan database plugin per menit",

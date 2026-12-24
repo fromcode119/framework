@@ -767,7 +767,7 @@
       "title": "{{label}} çalışma alanının parçası değil",
       "body": "{{label}} görünümü yalnızca kendisi için tasarlanmış alanları gösterir. Bu sayfa standart yönetim panelinde yer alır.",
       "back": "{{label}} görünümüne dön",
-      "switch": "Görünümü değiştir / standart yönetim panelini aç"
+      "switch": "Görünümü değiştir"
     },
     "forge": {
       "noExtension": "Kayıtlı bir yapay zekâ çalışma alanı uzantısı yok. <code>admin.minimal.root</code> bağlayan bir yönetim uzantısı ekleyin."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Ziyaretçilerin tarayıcı denetimi sayfasında gördüğü başlık. Tüm siteler için geçerlidir.",
       "browserCheckPageMessage": "Tarayıcı Denetimi Mesajı",
       "browserCheckPageMessageHelp": "Tarayıcı denetimi sayfasında başlığın altındaki mesaj. Tüm siteler için geçerlidir.",
+      "busyPageTitle": "Çok fazla istek başlığı",
+      "busyPageMessage": "Çok fazla istek mesajı",
+      "busyPageHelp": "Dakikadaki istek sınırını aşan ziyaretçinin gördüğü sayfa. Bekleme süresi bitince sayfa kendiliğinden yeniden açılır. Tüm siteler için geçerlidir.",
       "rateLimitWindowMilliseconds": "Hız Sınırı Aralığı (milisaniye)",
       "everyCounterAboveResetsAfter": "Yukarıdaki tüm sayaçlar bu süre dolduğunda sıfırlanır. Örnek: 60000 bir dakikadır. Sabit aralık: sınırı aşan bir çağıran bu süreye kadar engellenir, bu yüzden kısa tutun. Değiştirmek sayaçları sıfırlar.",
       "pluginDatabaseCallsPerMinute": "Dakika başına eklenti veritabanı çağrısı",

@@ -767,7 +767,7 @@
       "title": "Nepriklauso {{label}} darbo sričiai",
       "body": "{{label}} išvaizda rodo tik tas sritis, kurioms ji sukurta. Šis puslapis yra standartinėje administravimo konsolėje.",
       "back": "Atgal į {{label}}",
-      "switch": "Keisti išvaizdą / atverti standartinę konsolę"
+      "switch": "Keisti išvaizdą"
     },
     "forge": {
       "noExtension": "Neužregistruotas joks DI darbo srities plėtinys. Pridėkite administravimo plėtinį, kuris prijungia <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Antraštė, kurią lankytojai mato naršyklės patikros puslapyje. Taikoma visoms svetainėms.",
       "browserCheckPageMessage": "Naršyklės patikros pranešimas",
       "browserCheckPageMessageHelp": "Pranešimas po antrašte naršyklės patikros puslapyje. Taikoma visoms svetainėms.",
+      "busyPageTitle": "Antraštė, kai užklausų per daug",
+      "busyPageMessage": "Pranešimas, kai užklausų per daug",
+      "busyPageHelp": "Ką mato lankytojas, viršijęs užklausų per minutę ribą. Pasibaigus laukimui puslapis pats atsidaro iš naujo. Taikoma visoms svetainėms.",
       "rateLimitWindowMilliseconds": "Užklausų ribos laikotarpis (ms)",
       "everyCounterAboveResetsAfter": "Visi aukščiau nurodyti skaitikliai atstatomi praėjus šiam laikotarpiui. Pavyzdžiui, 60000 – viena minutė. Fiksuotas laikotarpis: ribą viršijęs kviečiantysis užblokuojamas iki tiek laiko, todėl laikykite jį trumpą. Pakeitus skaitikliai paleidžiami iš naujo.",
       "pluginDatabaseCallsPerMinute": "Įskiepio duomenų bazės užklausos per minutę",

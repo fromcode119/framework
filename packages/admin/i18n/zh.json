@@ -767,7 +767,7 @@
       "title": "不属于 {{label}} 工作区",
       "body": "{{label}} 外观仅显示其专属的区域。此页面位于标准管理后台中。",
       "back": "返回 {{label}}",
-      "switch": "切换外观 / 打开标准管理后台"
+      "switch": "切换外观"
     },
     "forge": {
       "noExtension": "未注册 AI 工作区扩展。请添加一个挂载 <code>admin.minimal.root</code> 的管理扩展。"
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "访客在浏览器检查页面上看到的标题。适用于所有站点。",
       "browserCheckPageMessage": "浏览器检查提示信息",
       "browserCheckPageMessageHelp": "浏览器检查页面标题下方显示的信息。适用于所有站点。",
+      "busyPageTitle": "请求过多时的标题",
+      "busyPageMessage": "请求过多时的消息",
+      "busyPageHelp": "访客超过每分钟请求上限时看到的内容。等待结束后页面会自动重新打开。适用于所有网站。",
       "rateLimitWindowMilliseconds": "速率限制时段（毫秒）",
       "everyCounterAboveResetsAfter": "上述所有计数器在此时段结束后重置。例如：60000 为一分钟。采用固定时段：触发限制的调用方最多会被锁定这么长时间，因此请设置得较短。更改后计数器将重新开始。",
       "pluginDatabaseCallsPerMinute": "插件每分钟数据库调用次数",

@@ -44,7 +44,7 @@ export class ConsoleMenus {
       settings,
       settingsPages: ConsoleMenus.unique([
         ...(settings?.children || []),
-        ...ConsoleMenus.withActivity(settingsArea, user),
+        ...ConsoleMenus.withActivity(ConsoleMenus.areaPages(settingsArea), user),
         ...ClientLayoutSectionPages.of(settingsPath, state, user),
       ]),
       searchPages: ClientLayoutSectionPages.everySection(state, user),
@@ -56,6 +56,14 @@ export class ConsoleMenus {
     const updates = NavUtils.normalizePath(AdminConstants.ROUTES.SETTINGS.UPDATES);
     const first = (item: any) => (NavUtils.normalizePath(item.path) === updates ? 0 : 1);
     return [...column.settingsPages].sort((a, b) => first(a) - first(b));
+  }
+
+  /**
+   * An area plugins share is one row above Settings; inside this flat list it stands for its own pages.
+   * As a row it read "Platform" beside the menu's own Platform and opened whichever page came first.
+   */
+  private static areaPages(items: any[]): any[] {
+    return items.flatMap((item) => (item?.isArea && item.children?.length ? item.children : [item]));
   }
 
   /** Activity is the console's own page for administrators; it is added when the metadata did not list it. */

@@ -767,7 +767,7 @@
       "title": "Nu face parte din spațiul de lucru {{label}}",
       "body": "Aspectul {{label}} afișează doar zonele pentru care a fost creat. Această pagină se află în administrarea standard.",
       "back": "Înapoi la {{label}}",
-      "switch": "Schimbați aspectul / deschideți administrarea standard"
+      "switch": "Schimbați aspectul"
     },
     "forge": {
       "noExtension": "Nu este înregistrată nicio extensie de spațiu de lucru AI. Adăugați o extensie de administrare care montează <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Titlul pe care vizitatorii îl văd pe pagina de verificare a browserului. Se aplică tuturor site-urilor.",
       "browserCheckPageMessage": "Mesajul verificării browserului",
       "browserCheckPageMessageHelp": "Mesajul de sub titlu pe pagina de verificare a browserului. Se aplică tuturor site-urilor.",
+      "busyPageTitle": "Titlu la prea multe cereri",
+      "busyPageMessage": "Mesaj la prea multe cereri",
+      "busyPageHelp": "Ce vede un vizitator care a depășit limita de cereri pe minut. Pagina se redeschide singură după ce trece așteptarea. Se aplică tuturor site-urilor.",
       "rateLimitWindowMilliseconds": "Interval pentru limita de rată (milisecunde)",
       "everyCounterAboveResetsAfter": "Fiecare contor de mai sus se resetează după scurgerea acestui interval. Exemplu: 60000 înseamnă un minut. Interval fix: un apelant care depășește o limită este blocat până la această durată, așa că mențineți-o scurtă. Modificarea ei repornește contoarele.",
       "pluginDatabaseCallsPerMinute": "Apeluri la baza de date per plugin pe minut",

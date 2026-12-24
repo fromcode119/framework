@@ -767,7 +767,7 @@
       "title": "Ei kuulu tööruumi {{label}}",
       "body": "Välimus {{label}} kuvab ainult alasid, mille jaoks see on loodud. See leht asub standardses halduskonsoolis.",
       "back": "Tagasi: {{label}}",
-      "switch": "Vaheta välimust / ava standardne halduskonsool"
+      "switch": "Vaheta välimust"
     },
     "forge": {
       "noExtension": "AI-tööruumi laiendust pole registreeritud. Lisage halduslaiendus, mis paigaldab <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Pealkiri, mida külastajad brauserikontrolli lehel näevad. Kehtib kõigile saitidele.",
       "browserCheckPageMessage": "Brauserikontrolli teade",
       "browserCheckPageMessageHelp": "Teade pealkirja all brauserikontrolli lehel. Kehtib kõigile saitidele.",
+      "busyPageTitle": "Pealkiri liiga paljude päringute korral",
+      "busyPageMessage": "Teade liiga paljude päringute korral",
+      "busyPageHelp": "Mida näeb külastaja, kes on ületanud päringute piiri minutis. Leht avaneb ooteaja lõppedes ise uuesti. Kehtib kõigile saitidele.",
       "rateLimitWindowMilliseconds": "Päringupiirangu ajavahemik (millisekundites)",
       "everyCounterAboveResetsAfter": "Kõik ülaltoodud loendurid lähtestatakse selle ajavahemiku möödudes. Näide: 60000 on üks minut. Fikseeritud aken: piirangu ületanud kutsuja lukustatakse kuni nii kauaks, seega hoidke see lühike. Muutmine taaskäivitab loendurid.",
       "pluginDatabaseCallsPerMinute": "Pistikprogrammi andmebaasikutseid minutis",

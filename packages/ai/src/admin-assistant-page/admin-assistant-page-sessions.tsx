@@ -1,3 +1,4 @@
+import { AiText } from '@ai/i18n/ai-text';
 import { SidebarOverlay } from '@ai/enums/sidebar-overlay.enum';
 import { AssistantViewport } from '@ai/enums/assistant-viewport.enum';
 import { ChatMode } from '@ai/enums/chat-mode.enum';
@@ -88,7 +89,7 @@ export class AdminAssistantPageSessions extends AdminAssistantPageGateway {
       this.activeSessionId = forked.sessionId;
       this.messages = forked.messages;
       if (this.layoutState.viewport === AssistantViewport.MOBILE) this.layoutState = { ...this.layoutState, overlay: SidebarOverlay.NONE };
-      this.notice = 'Forked to a new session from this message.';
+      this.notice = AiText.t('ai.notices.forked');
       this.error = '';
     };
     if (this.historySource !== ModelLocation.SERVER || !this.activeSessionId) { localFallback(); return; }
@@ -105,7 +106,7 @@ export class AdminAssistantPageSessions extends AdminAssistantPageGateway {
         this.chatMode = forked.chatMode || ChatMode.AUTO;
         this.sandboxMode = forked.sandboxMode !== false;
         if (this.layoutState.viewport === AssistantViewport.MOBILE) this.layoutState = { ...this.layoutState, overlay: SidebarOverlay.NONE };
-        this.notice = 'Forked to a new session from this message.';
+        this.notice = AiText.t('ai.notices.forked');
         this.error = '';
       } catch { localFallback(); }
     })();

@@ -767,7 +767,7 @@
       "title": "Ne fait pas partie de l’espace de travail {{label}}",
       "body": "L’apparence {{label}} n’affiche que les sections pour lesquelles elle est conçue. Cette page se trouve dans l’administration standard.",
       "back": "Retour à {{label}}",
-      "switch": "Changer d’apparence / ouvrir l’administration standard"
+      "switch": "Changer d’apparence"
     },
     "forge": {
       "noExtension": "Aucune extension d’espace de travail IA n’est enregistrée. Ajoutez une extension d’administration qui monte <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Le titre affiché aux visiteurs sur la page de vérification du navigateur. S'applique à tous les sites.",
       "browserCheckPageMessage": "Message de la vérification du navigateur",
       "browserCheckPageMessageHelp": "Le message affiché sous le titre sur la page de vérification du navigateur. S'applique à tous les sites.",
+      "busyPageTitle": "Titre en cas de trop nombreuses requêtes",
+      "busyPageMessage": "Message en cas de trop nombreuses requêtes",
+      "busyPageHelp": "Ce que voit un visiteur qui a dépassé la limite de requêtes par minute. La page se rouvre d’elle-même une fois l’attente terminée. S’applique à tous les sites.",
       "rateLimitWindowMilliseconds": "Fenêtre de limitation de débit (millisecondes)",
       "everyCounterAboveResetsAfter": "Tous les compteurs ci-dessus sont réinitialisés à l'issue de cette fenêtre. Exemple : 60000 correspond à une minute. Fenêtre fixe : un appelant qui dépasse une limite peut être bloqué jusqu'à cette durée, gardez-la donc courte. La modifier réinitialise les compteurs.",
       "pluginDatabaseCallsPerMinute": "Appels à la base de données par plugin et par minute",

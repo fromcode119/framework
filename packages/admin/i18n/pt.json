@@ -767,7 +767,7 @@
       "title": "Não faz parte do espaço de trabalho {{label}}",
       "body": "A aparência {{label}} mostra apenas as áreas para as quais foi criada. Esta página pertence à administração padrão.",
       "back": "Voltar a {{label}}",
-      "switch": "Mudar de aparência / abrir administração padrão"
+      "switch": "Mudar de aparência"
     },
     "forge": {
       "noExtension": "Não está registada nenhuma extensão de espaço de trabalho de IA. Adicione uma extensão de administração que monte <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "O título que os visitantes veem na página de verificação do navegador. Aplica-se a todos os sites.",
       "browserCheckPageMessage": "Mensagem da verificação do navegador",
       "browserCheckPageMessageHelp": "A mensagem por baixo do título na página de verificação do navegador. Aplica-se a todos os sites.",
+      "busyPageTitle": "Título com demasiados pedidos",
+      "busyPageMessage": "Mensagem com demasiados pedidos",
+      "busyPageHelp": "O que vê um visitante que ultrapassou o limite de pedidos por minuto. A página volta a abrir sozinha quando a espera termina. Aplica-se a todos os sites.",
       "rateLimitWindowMilliseconds": "Janela do limite de taxa (milissegundos)",
       "everyCounterAboveResetsAfter": "Todos os contadores acima são reiniciados ao fim desta janela. Exemplo: 60000 corresponde a um minuto. Janela fixa: um chamador que ultrapasse um limite fica bloqueado até este tempo, por isso mantenha-a curta. Alterá-la reinicia os contadores.",
       "pluginDatabaseCallsPerMinute": "Chamadas à base de dados por plugin por minuto",

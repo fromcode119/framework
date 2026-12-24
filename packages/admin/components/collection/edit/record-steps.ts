@@ -1,6 +1,7 @@
 import { ICollectionRecordStep, ICollectionRecordStepCondition } from '@fromcode119/core/client';
 import { IRecordsHubItem } from '@fromcode119/react';
 import { ReadOnlyFieldValue } from '@/components/collection/view/read-only-field-value.client';
+import { RecordValue } from '@/components/collection/edit/record-value';
 import { IRecordStepView } from '@/components/collection/edit/interfaces/record-step-view.interface';
 
 /**
@@ -19,27 +20,21 @@ export class RecordSteps {
   /** `provided`: the parts something on this site keeps records for; a stage only such a record reaches is left out without it. */
   static of(collection: any, record: Record<string, any>, items: IRecordsHubItem[], provided: string[]): IRecordStepView[] {
     const stoppedBy = collection?.admin?.record?.stopped as ICollectionRecordStepCondition | undefined;
-    const stopped = Boolean(stoppedBy && RecordSteps.holds(stoppedBy, record));
+    const stopped = Boolean(stoppedBy && RecordValue.holds(stoppedBy, record));
     const steps = RecordSteps.declared(collection)
-      .filter((step) => !step.only || RecordSteps.holds(step.only, record))
+      .filter((step) => !step.only || RecordValue.holds(step.only, record))
       .map((step) => ({ step, linked: RecordSteps.linked(items, step) }))
       .filter(({ step, linked }) => step.field || step.when || linked || RecordSteps.isProvided(step.part, provided))
       .map(({ step, linked }): IRecordStepView => {
         const date = (step.field && record?.[step.field]) || linked?.dates?.[step.name] || '';
         const byRecord = !step.field && !step.when && Boolean(linked) && !linked?.dates;
-        const done = step.when ? RecordSteps.holds(step.when, record) : Boolean(date) || byRecord;
+        const done = step.when ? RecordValue.holds(step.when, record) : Boolean(date) || byRecord;
         return { name: step.name, label: step.label, done, stopped: false, date: done ? String(date || (byRecord ? linked?.date : '') || '') : '', href: linked?.href || '' };
       });
     if (!stopped || !stoppedBy) return steps;
     const field = (collection?.fields || []).find((candidate: any) => candidate?.name === stoppedBy.field);
     const label = ReadOnlyFieldValue.describe(field, record?.[stoppedBy.field]).trim();
     return [...steps.filter((step) => step.done), { name: RecordSteps.STOPPED, label, done: false, stopped: true, date: String(record?.[String(collection.admin.record.stoppedAt || '')] || ''), href: '' }];
-  }
-
-  private static holds(condition: ICollectionRecordStepCondition, record: Record<string, any>): boolean {
-    const value = String(record?.[condition.field] ?? '');
-    if (condition.in) return condition.in.includes(value);
-    return !(condition.notIn || []).includes(value);
   }
 
   private static isProvided(part: string | undefined, provided: string[]): boolean {

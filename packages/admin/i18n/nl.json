@@ -767,7 +767,7 @@
       "title": "Geen onderdeel van de werkruimte {{label}}",
       "body": "De weergave {{label}} toont alleen de onderdelen waarvoor ze is gemaakt. Deze pagina hoort bij de standaardbeheeromgeving.",
       "back": "Terug naar {{label}}",
-      "switch": "Andere weergave / standaardbeheer openen"
+      "switch": "Andere weergave"
     },
     "forge": {
       "noExtension": "Er is geen AI-werkruimte-extensie geregistreerd. Voeg een beheerextensie toe die <code>admin.minimal.root</code> koppelt."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "De kop die bezoekers zien op de pagina van de browsercontrole. Geldt voor elke site.",
       "browserCheckPageMessage": "Bericht browsercontrole",
       "browserCheckPageMessageHelp": "Het bericht onder de kop op de pagina van de browsercontrole. Geldt voor elke site.",
+      "busyPageTitle": "Kop bij te veel verzoeken",
+      "busyPageMessage": "Bericht bij te veel verzoeken",
+      "busyPageHelp": "Wat een bezoeker ziet die de limiet voor verzoeken per minuut heeft overschreden. De pagina opent vanzelf opnieuw als het wachten voorbij is. Geldt voor alle sites.",
       "rateLimitWindowMilliseconds": "Periode snelheidslimiet (milliseconden)",
       "everyCounterAboveResetsAfter": "Elke teller hierboven wordt na deze periode gereset. Voorbeeld: 60000 is één minuut. Vaste periode: een aanroeper die een limiet overschrijdt wordt maximaal zo lang geblokkeerd, dus houd deze kort. Wijzigen herstart de tellers.",
       "pluginDatabaseCallsPerMinute": "Database-aanroepen per plugin per minuut",

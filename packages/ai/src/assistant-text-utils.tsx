@@ -1,3 +1,4 @@
+import { AiText } from '@ai/i18n/ai-text';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { ReactNode } from 'react';
 import { IUploadedAttachment } from '@ai/interfaces/uploaded-attachment.interface';
@@ -200,9 +201,9 @@ export class AssistantTextUtils {
 
   static summarizeSessionTitle(entries: IAssistantMessage[]): string {
     const firstUser = entries.find((entry) => entry.role === AssistantRole.USER && String(entry.content || '').trim());
-    if (!firstUser) return 'Untitled session';
+    if (!firstUser) return AiText.t('ai.untitledSession');
     const text = String(firstUser.content || '').replace(/\s+/g, ' ').trim();
-    if (!text) return 'Untitled session';
+    if (!text) return AiText.t('ai.untitledSession');
     return text.length > 64 ? `${text.slice(0, 63)}...` : text;
   }
 

@@ -38,6 +38,16 @@ export class EdgeProtectionCard extends PureReactor {
     this.set(SystemConstants.META_KEY.EDGE_CHALLENGE_MESSAGE, event.target.value);
   }
 
+  @bound
+  setBusyTitle(event: ChangeEvent<HTMLInputElement>): void {
+    this.set(SystemConstants.META_KEY.EDGE_BUSY_TITLE, event.target.value);
+  }
+
+  @bound
+  setBusyMessage(event: ChangeEvent<HTMLTextAreaElement>): void {
+    this.set(SystemConstants.META_KEY.EDGE_BUSY_MESSAGE, event.target.value);
+  }
+
   private set(key: string, value: string): void {
     this.setSettings((prev) => ({ ...prev, [key]: value }));
   }
@@ -203,6 +213,23 @@ export class EdgeProtectionCard extends PureReactor {
           wide
         >
           <TextArea className="w-full max-w-3xl" size={FieldSize.MD} value={this.settings[keys.EDGE_CHALLENGE_MESSAGE] ?? ''} onChange={this.setMessage} />
+        </SettingRow>}
+
+        {(!this.scope || this.scope.shows(keys.EDGE_BUSY_TITLE)) && <SettingRow
+          theme={this.theme}
+          title={AdminI18n.t('settings.security.busyPageTitle')}
+          description={AdminI18n.t('settings.security.busyPageHelp')}
+          wide
+        >
+          <Input className="w-full max-w-3xl" value={this.settings[keys.EDGE_BUSY_TITLE] ?? ''} onChange={this.setBusyTitle} />
+        </SettingRow>}
+
+        {(!this.scope || this.scope.shows(keys.EDGE_BUSY_MESSAGE)) && <SettingRow
+          theme={this.theme}
+          title={AdminI18n.t('settings.security.busyPageMessage')}
+          wide
+        >
+          <TextArea className="w-full max-w-3xl" size={FieldSize.MD} value={this.settings[keys.EDGE_BUSY_MESSAGE] ?? ''} onChange={this.setBusyMessage} />
         </SettingRow>}
       </Card>
     );

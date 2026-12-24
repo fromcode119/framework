@@ -767,7 +767,7 @@
       "title": "Nem része a(z) {{label}} munkaterületnek",
       "body": "A(z) {{label}} megjelenés csak azokat a területeket mutatja, amelyekhez készült. Ez az oldal a normál adminisztrációs felületen található.",
       "back": "Vissza ide: {{label}}",
-      "switch": "Megjelenés váltása / normál adminisztráció megnyitása"
+      "switch": "Megjelenés váltása"
     },
     "forge": {
       "noExtension": "Nincs regisztrált AI-munkaterület-bővítmény. Adjon hozzá egy adminisztrációs bővítményt, amely a(z) <code>admin.minimal.root</code> helyre csatlakozik."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "A böngészőellenőrző oldalon a látogatók által látott címsor. Minden webhelyre vonatkozik.",
       "browserCheckPageMessage": "Böngészőellenőrzés üzenete",
       "browserCheckPageMessageHelp": "A böngészőellenőrző oldalon a címsor alatti üzenet. Minden webhelyre vonatkozik.",
+      "busyPageTitle": "Címsor túl sok kérésnél",
+      "busyPageMessage": "Üzenet túl sok kérésnél",
+      "busyPageHelp": "Amit a látogató lát, ha túllépte a percenkénti kérések korlátját. Az oldal a várakozás végén magától újra megnyílik. Minden webhelyre érvényes.",
       "rateLimitWindowMilliseconds": "Sebességkorlát időablaka (ezredmásodperc)",
       "everyCounterAboveResetsAfter": "A fenti számlálók mind lenullázódnak ennek az időablaknak a leteltével. Például: 60000 egy perc. Rögzített ablak: a korlátot túllépő hívó legfeljebb ennyi ideig ki van zárva, ezért tartsa röviden. Módosítása újraindítja a számlálókat.",
       "pluginDatabaseCallsPerMinute": "Bővítmények adatbázis-hívásai percenként",

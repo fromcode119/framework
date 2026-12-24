@@ -767,7 +767,7 @@
       "title": "Không thuộc không gian làm việc {{label}}",
       "body": "Giao diện {{label}} chỉ hiển thị các khu vực được thiết kế cho nó. Trang này nằm trong trang quản trị tiêu chuẩn.",
       "back": "Quay lại {{label}}",
-      "switch": "Đổi giao diện / mở trang quản trị tiêu chuẩn"
+      "switch": "Đổi giao diện"
     },
     "forge": {
       "noExtension": "Chưa đăng ký tiện ích mở rộng không gian AI nào. Hãy thêm một tiện ích quản trị gắn vào <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Tiêu đề khách truy cập thấy trên trang kiểm tra trình duyệt. Áp dụng cho mọi trang web.",
       "browserCheckPageMessage": "Thông điệp kiểm tra trình duyệt",
       "browserCheckPageMessageHelp": "Thông điệp bên dưới tiêu đề trên trang kiểm tra trình duyệt. Áp dụng cho mọi trang web.",
+      "busyPageTitle": "Tiêu đề khi có quá nhiều yêu cầu",
+      "busyPageMessage": "Thông báo khi có quá nhiều yêu cầu",
+      "busyPageHelp": "Nội dung khách thấy khi vượt giới hạn yêu cầu mỗi phút. Trang tự mở lại khi hết thời gian chờ. Áp dụng cho mọi trang web.",
       "rateLimitWindowMilliseconds": "Khoảng thời gian giới hạn tần suất (mili giây)",
       "everyCounterAboveResetsAfter": "Mọi bộ đếm ở trên được đặt lại sau khoảng thời gian này. Ví dụ: 60000 là một phút. Cửa sổ cố định: bên gọi vượt giới hạn sẽ bị chặn tối đa trong khoảng thời gian này, vì vậy hãy đặt ngắn. Thay đổi giá trị sẽ khởi động lại các bộ đếm.",
       "pluginDatabaseCallsPerMinute": "Số lệnh gọi cơ sở dữ liệu của plugin mỗi phút",

@@ -25,6 +25,14 @@ describe('ConsoleMenus', () => {
     expect(paths(menus.platform)).toEqual(expect.arrayContaining(['/plugins', '/settings/security']));
   });
 
+  it("lists a shared area's own pages under Settings, not the area", () => {
+    const area = { label: 'Platform', path: '/privacy', group: 'Platform', pluginSlug: 'privacy', isArea: true, isGroup: true, children: [{ label: 'Privacy', path: '/privacy', pluginSlug: 'privacy' }, { label: 'Banner', path: '/privacy/banner', pluginSlug: 'privacy' }] };
+    const menus = ConsoleMenus.of({ menuItems: [...site, area], secondaryPanel: null, counterpart: null, plugins: [] }, false, user);
+    const labels = (menus.site?.settingsPages || []).map((page) => page.label);
+    expect(labels).toEqual(expect.arrayContaining(['Privacy', 'Banner']));
+    expect(labels).not.toContain('Platform');
+  });
+
   it('keeps one whole menu when there is no other scope to show', () => {
     const menus = ConsoleMenus.of({ menuItems: site, secondaryPanel: null, counterpart: null, plugins: [] }, false, user);
     expect(menus.platform).toBeNull();

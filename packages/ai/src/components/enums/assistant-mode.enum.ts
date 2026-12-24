@@ -2,6 +2,7 @@ import { ComponentType } from 'react';
 import { Enum } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { ConversationMode } from '@ai/enums/conversation-mode.enum';
+import { AiText } from '@ai/i18n/ai-text';
 import { PhaseStep } from '@ai/components/phase-step';
 
 /**
@@ -10,34 +11,41 @@ import { PhaseStep } from '@ai/components/phase-step';
  * indicator all derive from one source instead of duplicating inline option tables.
  */
 export class AssistantMode extends Enum {
-  static readonly CHAT = new AssistantMode(ConversationMode.CHAT, FrameworkIcons.MessageSquare, 'Chat', 'Answer questions and give advice', [
-    new PhaseStep('Processing your request...', FrameworkIcons.Activity),
-    new PhaseStep('Analyzing context...', FrameworkIcons.Search),
-    new PhaseStep('Preparing response...', FrameworkIcons.File),
+  static readonly CHAT = new AssistantMode(ConversationMode.CHAT, FrameworkIcons.MessageSquare, [
+    new PhaseStep('ai.phases.processingYourRequest', FrameworkIcons.Activity),
+    new PhaseStep('ai.phases.analyzingContext', FrameworkIcons.Search),
+    new PhaseStep('ai.phases.preparingResponse', FrameworkIcons.File),
   ]);
 
-  static readonly BUILD = new AssistantMode(ConversationMode.BUILD, FrameworkIcons.Wrench, 'Build', 'Make changes to my site', [
-    new PhaseStep('Analyzing your request...', FrameworkIcons.Search),
-    new PhaseStep('Scanning workspace...', FrameworkIcons.Database),
-    new PhaseStep('Planning safe changes...', FrameworkIcons.Shield),
-    new PhaseStep('Preparing action plan...', FrameworkIcons.File),
+  static readonly BUILD = new AssistantMode(ConversationMode.BUILD, FrameworkIcons.Wrench, [
+    new PhaseStep('ai.phases.analyzingYourRequest', FrameworkIcons.Search),
+    new PhaseStep('ai.phases.scanningWorkspace', FrameworkIcons.Database),
+    new PhaseStep('ai.phases.planningSafeChanges', FrameworkIcons.Shield),
+    new PhaseStep('ai.phases.preparingActionPlan', FrameworkIcons.File),
   ]);
 
-  static readonly QUICKFIX = new AssistantMode(ConversationMode.QUICKFIX, FrameworkIcons.Zap, 'Quick Fix', 'Apply simple updates immediately', [
-    new PhaseStep('Analyzing your request...', FrameworkIcons.Zap),
-    new PhaseStep('Selecting tools...', FrameworkIcons.Wrench),
-    new PhaseStep('Running diagnostic checks...', FrameworkIcons.Settings),
-    new PhaseStep('Preparing response...', FrameworkIcons.Check),
+  static readonly QUICKFIX = new AssistantMode(ConversationMode.QUICKFIX, FrameworkIcons.Zap, [
+    new PhaseStep('ai.phases.analyzingYourRequest', FrameworkIcons.Zap),
+    new PhaseStep('ai.phases.selectingTools', FrameworkIcons.Wrench),
+    new PhaseStep('ai.phases.runningDiagnosticChecks', FrameworkIcons.Settings),
+    new PhaseStep('ai.phases.preparingResponse', FrameworkIcons.Check),
   ]);
 
   private constructor(
     value: ConversationMode,
     readonly icon: ComponentType<{ size?: number; className?: string }>,
-    readonly label: string,
-    readonly description: string,
     readonly loadingPhases: readonly PhaseStep[],
   ) {
     super(value.value);
+  }
+
+  /** Read in the console's language each time: a constant would freeze the language the page was loaded in. */
+  get label(): string {
+    return AiText.t(`ai.modes.${this.value}.label`);
+  }
+
+  get description(): string {
+    return AiText.t(`ai.modes.${this.value}.description`);
   }
 
   /** The mode value, typed as the domain union rather than the base `Enum`'s plain string. */

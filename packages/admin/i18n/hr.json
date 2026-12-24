@@ -767,7 +767,7 @@
       "title": "Nije dio radnog prostora {{label}}",
       "body": "Izgled {{label}} prikazuje samo područja za koja je izrađen. Ova se stranica nalazi u standardnoj administraciji.",
       "back": "Natrag na {{label}}",
-      "switch": "Promijeni izgled / otvori standardnu administraciju"
+      "switch": "Promijeni izgled"
     },
     "forge": {
       "noExtension": "Nije registrirano nijedno proširenje AI radnog prostora. Dodajte administratorsko proširenje koje montira <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Naslov koji posjetitelji vide na stranici provjere preglednika. Primjenjuje se na sva web-mjesta.",
       "browserCheckPageMessage": "Poruka provjere preglednika",
       "browserCheckPageMessageHelp": "Poruka ispod naslova na stranici provjere preglednika. Primjenjuje se na sva web-mjesta.",
+      "busyPageTitle": "Naslov kod previše zahtjeva",
+      "busyPageMessage": "Poruka kod previše zahtjeva",
+      "busyPageHelp": "Što vidi posjetitelj koji je premašio ograničenje zahtjeva u minuti. Stranica se sama ponovno otvara kad čekanje istekne. Vrijedi za sve stranice.",
       "rateLimitWindowMilliseconds": "Razdoblje ograničenja brzine (milisekunde)",
       "everyCounterAboveResetsAfter": "Svaki gornji brojač se poništava nakon isteka ovog razdoblja. Primjer: 60000 je jedna minuta. Fiksno razdoblje: pozivatelj koji prekorači ograničenje zaključan je do toliko vremena, stoga ga držite kratkim. Promjena ponovno pokreće brojače.",
       "pluginDatabaseCallsPerMinute": "Pozivi baze podataka dodatka u minuti",

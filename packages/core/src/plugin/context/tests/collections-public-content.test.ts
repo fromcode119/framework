@@ -22,6 +22,10 @@ function buildManager() {
     plugins,
     emit: (event: string, data: any) => hooks.emit(event, data),
     getCollection: (slug: string) => registeredCollections.get(slug),
+    i18n: {
+      getDefaultLocale: () => 'bg',
+      translateOrFallback: (key: string, fallback: string, _params: any, locale: string) => (key === 'host.admin.collections.pages.label' && locale === 'bg' ? 'Страници' : fallback),
+    },
   } as any;
 }
 
@@ -44,6 +48,14 @@ describe('context.collections.publicContent', () => {
     await expect(proxy(manager, 'other').publicContent()).resolves.toEqual([
       { plugin: 'host', namespace: 'org.example', slug: 'host-items', shortSlug: 'items', label: 'Items', entity: 'product', list: 'listPublicItems', at: 'itemAt' },
     ]);
+  });
+});
+
+describe('context.collections.publicContent labels', () => {
+  it("names a collection in the site's language, from its owner's dictionary", async () => {
+    const manager = buildManager();
+    proxy(manager, 'host').register({ slug: 'host-pages', publicContent: { list: 'listPublicPages' }, fields: [] } as any);
+    expect((await proxy(manager, 'other').publicContent()).map((source: any) => source.label)).toEqual(['Страници']);
   });
 });
 

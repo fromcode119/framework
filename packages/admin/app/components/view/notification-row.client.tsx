@@ -3,6 +3,7 @@ import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { CoercionUtils } from '@fromcode119/core/client';
 import { NotificationTime } from '@/lib/notification-time';
+import { NotificationLink } from '@/lib/notification-link';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -25,31 +26,30 @@ export class NotificationRow extends PureReactor {
   }
 
   @bound private follow(): void {
-    this.onFollow(CoercionUtils.toString(this.notification.link));
+    this.onFollow(this.said.link);
   }
 
   private get unread(): boolean {
     return !this.notification.read;
   }
 
-  private get link(): string {
-    const link = CoercionUtils.toString(this.notification.link);
-    return link.startsWith('/') ? link : '';
+  private get said(): NotificationLink {
+    return NotificationLink.of(this.notification);
   }
 
   private get detail(): ReactNode {
-    const { notification } = this;
+    const { notification, said } = this;
     const source = CoercionUtils.toString(notification.source);
     return (
       <div className="fc-notice__detail">
         <p className="fc-notice__body">
-          {CoercionUtils.toString(notification.body)}
+          {said.body}
         </p>
         <div className="fc-notice__meta">
           <p className="fc-notice__when">
             {[NotificationTime.absolute(notification.createdAt), source].filter(Boolean).join(', ')}
           </p>
-          {this.link ? (
+          {said.link ? (
             <button type="button" onClick={this.follow}
               className="fc-notice__open">
               {AdminI18n.t('shell.notifications.open')}

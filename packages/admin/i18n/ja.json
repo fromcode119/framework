@@ -767,7 +767,7 @@
       "title": "{{label}} ワークスペースに含まれていません",
       "body": "{{label}} の外観では、対応するエリアのみが表示されます。このページは標準の管理画面にあります。",
       "back": "{{label}} に戻る",
-      "switch": "外観を切り替え / 標準の管理画面を開く"
+      "switch": "外観を切り替え"
     },
     "forge": {
       "noExtension": "AI ワークスペース拡張機能が登録されていません。<code>admin.minimal.root</code> をマウントする管理拡張機能を追加してください。"
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "ブラウザチェックページで訪問者に表示される見出しです。すべてのサイトに適用されます。",
       "browserCheckPageMessage": "ブラウザチェックのメッセージ",
       "browserCheckPageMessageHelp": "ブラウザチェックページの見出しの下に表示されるメッセージです。すべてのサイトに適用されます。",
+      "busyPageTitle": "リクエスト過多時の見出し",
+      "busyPageMessage": "リクエスト過多時のメッセージ",
+      "busyPageHelp": "1 分あたりのリクエスト上限を超えた訪問者に表示されます。待ち時間が終わるとページは自動的に開き直します。すべてのサイトに適用されます。",
       "rateLimitWindowMilliseconds": "レート制限の期間（ミリ秒）",
       "everyCounterAboveResetsAfter": "上記のすべてのカウンターは、この期間が経過するとリセットされます。例: 60000 は1分です。固定期間方式のため、制限を超えた呼び出し元は最大でこの時間ロックアウトされます。短めに設定してください。変更するとカウンターがリセットされます。",
       "pluginDatabaseCallsPerMinute": "プラグインの1分あたりのデータベース呼び出し数",

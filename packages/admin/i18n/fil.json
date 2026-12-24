@@ -767,7 +767,7 @@
       "title": "Hindi bahagi ng workspace na {{label}}",
       "body": "Ipinapakita lang ng appearance na {{label}} ang mga bahaging ginawa para rito. Nasa standard admin ang page na ito.",
       "back": "Bumalik sa {{label}}",
-      "switch": "Palitan ang appearance / buksan ang standard admin"
+      "switch": "Palitan ang appearance"
     },
     "forge": {
       "noExtension": "Walang naka-register na AI workspace extension. Magdagdag ng admin extension na nagma-mount ng <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Ang heading na nakikita ng mga bisita sa page ng browser check. Para sa bawat site.",
       "browserCheckPageMessage": "Mensahe ng Browser Check",
       "browserCheckPageMessageHelp": "Ang mensahe sa ilalim ng heading sa page ng browser check. Para sa bawat site.",
+      "busyPageTitle": "Heading kapag sobra ang request",
+      "busyPageMessage": "Mensahe kapag sobra ang request",
+      "busyPageHelp": "Ang nakikita ng bisitang lumampas sa limitasyon ng request bawat minuto. Kusang magbubukas muli ang page kapag tapos na ang paghihintay. Para sa lahat ng site.",
       "rateLimitWindowMilliseconds": "Window ng Rate Limit (millisecond)",
       "everyCounterAboveResetsAfter": "Nire-reset ang bawat counter sa itaas pagkalipas ng window na ito. Halimbawa: ang 60000 ay isang minuto. Fixed-window: ang tumatawag na lumampas sa limitasyon ay naka-lock out nang hanggang ganito katagal, kaya panatilihin itong maikli. Kapag binago ito, magre-restart ang mga counter.",
       "pluginDatabaseCallsPerMinute": "Mga database call ng plugin bawat minuto",

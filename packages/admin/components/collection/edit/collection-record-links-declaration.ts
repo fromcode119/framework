@@ -1,3 +1,5 @@
+import { ICollectionRecordStepCondition } from '@fromcode119/core/client';
+import { RecordValue } from '@/components/collection/edit/record-value';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 
 /**
@@ -14,7 +16,7 @@ export class CollectionRecordLinksDeclaration {
     readonly keys: Record<string, string>,
     readonly title: string,
     readonly emptyHint: string,
-    private readonly parts: Record<string, { section: string; sectionKey?: string; after?: string; empty?: string; emptyUnless?: string[]; menu?: boolean }>,
+    private readonly parts: Record<string, { section: string; sectionKey?: string; after?: string; empty?: string; emptyUnless?: Array<string | ICollectionRecordStepCondition>; menu?: boolean }>,
     private readonly formData: Record<string, any>,
     /** How many times the record was read again after a write: what was drawn from the old one asks again. */
     readonly reads: number = 0,
@@ -29,18 +31,13 @@ export class CollectionRecordLinksDeclaration {
     // value would answer for every record there is.
     const keys: Record<string, string> = {};
     for (const [keyName, fieldName] of Object.entries(declared.keys)) {
-      const raw = CollectionRecordLinksDeclaration.valueAt(formData, String(fieldName));
+      const raw = RecordValue.at(formData, String(fieldName));
       // Only a plain value identifies anything: a relationship loaded as an object would be sent as "[object Object]".
       const value = typeof raw === 'string' || typeof raw === 'number' ? String(raw).trim() : '';
       if (value) keys[String(keyName)] = value;
     }
     if (!Object.keys(keys).length) return null;
     return new CollectionRecordLinksDeclaration(kind, recordId, keys, String(declared.title || ''), String(declared.emptyHint || ''), declared.parts || {}, formData || {}, reads);
-  }
-
-  /** The value of a field, or of one name inside a structured field (`subjectKeys.orderNumber`). */
-  private static valueAt(formData: Record<string, any>, path: string): unknown {
-    return path.split('.').reduce<any>((value, name) => (value && typeof value === 'object' ? value[name] : undefined), formData);
   }
 
   get url(): string {
@@ -89,9 +86,11 @@ export class CollectionRecordLinksDeclaration {
    * The record already states what the part's records would: one of the fields the collection named in
    * `emptyUnless` holds a value (a tracking number on a shipped order). "Nothing yet" would then
    * contradict the record on the same card, so the part says nothing until a record of it exists.
+   * A condition instead of a name asks for certain values (an order with nothing to deliver).
    */
   private isSettled(fields: unknown): boolean {
     return (Array.isArray(fields) ? fields : []).some((field) => {
+      if (field && typeof field === 'object') return RecordValue.holds(field as ICollectionRecordStepCondition, this.formData);
       const value = this.formData?.[String(field)];
       return value !== null && value !== undefined && String(value).trim() !== '';
     });
