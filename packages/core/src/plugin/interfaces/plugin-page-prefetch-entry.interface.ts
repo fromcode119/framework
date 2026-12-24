@@ -14,6 +14,10 @@
  * record's own fields as `:field` segments (`products/:slug`), filled from the resolved record.
  *
  * Only anonymous-safe routes belong here: the fetch is unauthenticated and the payload lands in shared HTML.
+ *
+ * The one exception is an `account` entry: it applies to sections of the signed-in person's account, whose page is drawn
+ * for that person alone and never kept. Its route is asked with their own session, so it must answer for whoever asks
+ * (`customers/me/…`), never for an id it is given.
  */
 export interface IPluginPagePrefetchEntry {
   /** The entry applies to every page the site renders. Keep its payload small: it is in every page's HTML. */
@@ -27,6 +31,8 @@ export interface IPluginPagePrefetchEntry {
   collection?: string;
   /** Or: a block type — the entry applies to any page whose content holds a block of this type. */
   block?: string;
+  /** Or: the account sections (`accountSection.key`) that open with these records of the signed-in person. */
+  account?: string[];
   /** Where the payload lands, after the plugin's slug: `<pluginSlug>:<key>`. */
   key: string;
   /** The plugin route, relative to its API base (`products`); on a record page `:field` takes that field of the record. */

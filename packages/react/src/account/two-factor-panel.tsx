@@ -9,9 +9,10 @@ import { AccountClass } from '@react/account/account-class';
 /** Plugin-owned default Two-Factor section for the framework AccountShell. Shows 2FA status and runs
  * the setup → verify → disable flow against the framework auth API. Registered into `account.panels`. */
 export class AccountTwoFactorPanel extends PluginComponent {
-  @state loading: boolean = true;
+  private readonly fromPage = this.accountRecord('account:two-factor');
+  @state loading: boolean = !this.fromPage;
   @state busy: boolean = false;
-  @state enabled: boolean = false;
+  @state enabled: boolean = AccountTwoFactorPanel.isOn(this.fromPage);
   @state setupSecret: string = '';
   @state qrCode: string = '';
   @state recoveryCodes: string[] = [];
@@ -24,7 +25,7 @@ export class AccountTwoFactorPanel extends PluginComponent {
   
   componentDidMount(): void {
     this.mounted = true;
-    void this.loadStatus();
+    if (this.loading) void this.loadStatus();
   }
 
   componentWillUnmount(): void {
@@ -35,10 +36,14 @@ export class AccountTwoFactorPanel extends PluginComponent {
     return AccountAuthClient.of(this.api);
   }
 
+  private static isOn(status: any): boolean {
+    return Boolean(status?.enabled ?? status?.twoFactorEnabled);
+  }
+
   private async loadStatus(): Promise<void> {
     try {
       const data = await this.auth.get(RouteConstants.SEGMENTS.TWO_FACTOR_STATUS, { silent: true });
-      if (this.mounted) this.setState({ enabled: Boolean(data?.enabled ?? data?.twoFactorEnabled), loading: false });
+      if (this.mounted) this.setState({ enabled: AccountTwoFactorPanel.isOn(data), loading: false });
     } catch {
       if (this.mounted) this.setState({ loading: false });
     }

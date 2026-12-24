@@ -87,7 +87,7 @@ export class StorefrontDocumentPlanning {
         if (error instanceof DocumentNotFound) return { answer: await VisitorAnswer.notFound(carried) };
         throw error;
       }
-    }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), context: visitor.context() });
+    }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), siteKey: StorefrontDocumentPlanning.siteKey(visitor), context: visitor.context() });
   }
 
   /**
@@ -156,6 +156,15 @@ export class StorefrontDocumentPlanning {
    */
   private static shareKey(visitor: ForwardedVisitor): string {
     if (!DocumentCacheKey.impersonal('GET', visitor.cookieNames())) return '';
+    return StorefrontDocumentRequest.originOf(visitor.headers(), visitor.url).toLowerCase();
+  }
+
+  /**
+   * The origin whose site-wide payloads this request may share, a signed-in visitor's too: they are asked for as nobody.
+   * Not on a preview, which reads a site nobody else may.
+   */
+  private static siteKey(visitor: ForwardedVisitor): string {
+    if (visitor.cookieNames().includes(CookieConstants.SITE_PREVIEW)) return '';
     return StorefrontDocumentRequest.originOf(visitor.headers(), visitor.url).toLowerCase();
   }
 

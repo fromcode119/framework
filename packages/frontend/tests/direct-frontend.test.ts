@@ -113,7 +113,11 @@ describe('the storefront without Next', () => {
     const themeAsset = Object.fromEntries(StorefrontHeaderRules.forPath('/api/v1/themes/x/ui/font.woff2').map((rule) => [rule.key, rule.value]));
     expect(themeAsset['Cache-Control']).toBeUndefined();
     expect(themeAsset['X-Content-Type-Options']).toBe('nosniff');
-    expect(StorefrontHeaderRules.forNext()).toHaveLength(4);
+    expect(StorefrontHeaderRules.forNext()).toHaveLength(6);
+    // A person's own page is never kept, not even for the browser's Back after signing out.
+    const cache = (path: string) => StorefrontHeaderRules.forPath(path).find((rule) => rule.key === 'Cache-Control')?.value;
+    expect(['/account', '/account/orders', '/en/account/orders'].map(cache)).toEqual(Array(3).fill('private, no-store'));
+    expect(cache('/accounting')).toBe('private, no-cache');
   });
 
   it('serves files under public/ only, with a type and a validator, and answers a repeat with 304', () => {

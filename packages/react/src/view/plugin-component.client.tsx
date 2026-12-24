@@ -3,6 +3,7 @@ import { PluginsFacade, RuntimeBootHintConstants } from '@fromcode119/core/clien
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
 import { PluginRuntimeValue } from '@react/plugin-runtime-value';
 import { PluginNavigation } from '@react/plugin-navigation';
+import { AccountPageRecords } from '@react/account/account-page-records';
 import { ITranslationContextValue } from '@react/context/interfaces/translation-context-value.interface';
 
 /**
@@ -58,6 +59,20 @@ export abstract class PluginComponent<P = Record<string, unknown>, S = Record<st
    */
   protected get bootNowAttributes(): Record<string, string> {
     return { [RuntimeBootHintConstants.ATTRIBUTE]: '' };
+  }
+
+  /**
+   * A record of the signed-in person's that came inside this account page (`ui.pagePrefetch` with `account`), as
+   * `<plugin>:<key>`; null when the page came without it or the person has since moved on, and then the panel loads it.
+   * For a panel's first state only.
+   */
+  protected accountRecord<T = any>(key: string): T | null { // eslint-disable-line @typescript-eslint/no-explicit-any
+    return AccountPageRecords.read<T>(key);
+  }
+
+  /** `timeZone` for the dates of an account panel: the page's first draw must read the same on the server and in the browser. */
+  protected get accountTimeZone(): string | undefined {
+    return AccountPageRecords.timeZone();
   }
 
   protected get globalSettings(): Record<string, any> {

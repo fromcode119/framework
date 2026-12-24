@@ -78,6 +78,10 @@ describe('workspaceConsole', () => {
       mock();
       await c.workspaceConsole({ user: { id: '9' } }, { setHeader: () => undefined, json, status: () => ({ json }) });
       return json.mock.calls[0][0];
+    }, stays: async () => {
+      mock();
+      await c.accountStays({ user: { id: '9' } }, { setHeader: () => undefined, json });
+      return json.mock.calls[0][0].stays;
     }, open: async (user: any = { id: '9' }) => {
       mock();
       const redirect = vi.fn();
@@ -92,6 +96,18 @@ describe('workspaceConsole', () => {
     const sold = await answer('app.example.test', 'ws-1').run();
     expect(sold.console).toBe('https://app.example.test/');
     expect(sold.url).toMatch(/^https:\/\/app\.example\.test\/.*workspace-console\/enter\?token=k$/);
+  });
+
+  it('says the account stays here only when nothing would send the person on, and makes no key to say it', async () => {
+    const plain = answer('', '');
+    expect(await plain.stays()).toBe(true);
+    expect(await answer('app.example.test', '').stays()).toBe(false);
+    expect(await answer('', 'ws-1').stays()).toBe(false);
+    expect(await answer('', '', [], true, 'ws-invited').stays()).toBe(false);
+    const owed = answer('', '');
+    owed.c.pendingWorkspaces = { offerFor: async () => ({ enabled: true }) };
+    expect(await owed.stays()).toBe(false);
+    expect(plain.issued()).toBeUndefined();
   });
 
   it("opens the workspace of the person's console account, signed in on the site with its site account", async () => {

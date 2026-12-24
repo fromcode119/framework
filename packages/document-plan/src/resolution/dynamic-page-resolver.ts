@@ -174,10 +174,15 @@ export class DynamicPageResolver {
     if (!cleanSlug) return null;
 
     const isAccountSection = DynamicPageResolver.isAccountSection(cleanSlug);
-    const doc = await DynamicPageResolver.resolveDocResult(cleanSlug, searchParams, localeOverride, strategy, reportMiss && !isAccountSection);
-    if (doc?.doc || !isAccountSection) return doc;
-
-    return DynamicPageResolver.resolveAccountSection(cleanSlug, searchParams, localeOverride, strategy);
+    const exact = DynamicPageResolver.resolveDocResult(cleanSlug, searchParams, localeOverride, strategy, reportMiss && !isAccountSection);
+    if (!isAccountSection) return exact;
+    // A section almost never has a page of its own, so the account page is asked for beside it, not after it.
+    const account = DynamicPageResolver.resolveAccountSection(cleanSlug, searchParams, localeOverride, strategy).then((result) => ({ result }), (error: unknown) => ({ error }));
+    const doc = await exact;
+    if (doc?.doc) return doc;
+    const answer = await account;
+    if ('error' in answer) throw answer.error;
+    return answer.result;
   }
 
   private static isAccountSection(cleanSlug: string): boolean {

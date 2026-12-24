@@ -22,6 +22,5 @@ describe('a typed birth date', () => {
     expect(new BirthDateParts().with('year', '19a805').year).toBe('1980');
     expect(BirthDateParts.order('bg')).toEqual(['day', 'month', 'year']);
     expect(BirthDateParts.order('en-US')).toEqual(['month', 'day', 'year']);
-    expect(BirthDateParts.label('day', 'bg')).toBe('Ден');
   });
 });

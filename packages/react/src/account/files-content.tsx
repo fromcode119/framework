@@ -5,6 +5,8 @@ import { AccountClass } from '@react/account/account-class';
 import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';
 import { AccountSectionIcons } from '@react/account/account-section-icons';
 import { FrameworkShareFileSource } from '@react/account/framework-share-file-source';
+import { IAccountFileBlock } from '@react/account/interfaces/account-file-block.interface';
+import { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
 import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
 
 /**
@@ -21,17 +23,19 @@ import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.
  */
 export class AccountFilesContent extends PluginComponent {
   @state loading: boolean = true;
-  @state blocks: Array<{ key: string; label: string; groups: IAccountFileGroup[] }> = [];
+  @state blocks: IAccountFileBlock[] = [];
   /** Sources that threw. Named, because silently showing fewer files is how a person loses one. */
   @state failedKeys: string[] = [];
 
   private mounted = false;
+  /** What the page came with, kept: the page's records are gone once something changes. */
+  private pageBlocks: IAccountFileBlock[] | null = null;
 
   @prop declare contributors?: any[];
 
   componentDidMount(): void {
     this.mounted = true;
-    void this.load();
+    if (!this.pageBlocks) void this.load();
   }
 
   componentDidUpdate(prev: any): void {
@@ -49,8 +53,25 @@ export class AccountFilesContent extends PluginComponent {
     this.mounted = false;
   }
 
+  private sourceContext(): IAccountFileSourceContext {
+    return {
+      namespace: (ns: string) => this.namespace(ns),
+      api: this.api,
+      t: (key, vars) => this.t(key, vars as any),
+      record: (key: string) => this.accountRecord(key),
+      timeZone: this.accountTimeZone,
+    };
+  }
+
+  /** The files to show: what was asked for, else what the page came with; null while there is neither. */
+  private shown(): IAccountFileBlock[] | null {
+    if (!this.loading) return this.blocks;
+    this.pageBlocks = AccountFileSourceRegistry.readAll(this.allContributors, this.sourceContext()) ?? this.pageBlocks;
+    return this.pageBlocks;
+  }
+
   private async load(): Promise<void> {
-    const { blocks, failedKeys } = await AccountFileSourceRegistry.loadAll(this.allContributors, { namespace: (ns: string) => this.namespace(ns), api: this.api, t: (key, vars) => this.t(key, vars as any) });
+    const { blocks, failedKeys } = await AccountFileSourceRegistry.loadAll(this.allContributors, this.sourceContext());
     if (this.mounted) this.setState({ blocks, failedKeys, loading: false });
   }
 
@@ -132,9 +153,10 @@ export class AccountFilesContent extends PluginComponent {
   }
 
   render(): ReactNode {
-    if (this.loading) return <div className={AccountClass.of('panel')}>{this.t('account.files.loading')}</div>;
+    const blocks = this.shown();
+    if (!blocks) return <div className={AccountClass.of('panel')}>{this.t('account.files.loading')}</div>;
 
-    if (!this.blocks.length && !this.failedKeys.length) {
+    if (!blocks.length && !this.failedKeys.length) {
       return (
         <div className={AccountClass.of('card', 'blank')}>
           <span className={AccountClass.of('blank-icon')} aria-hidden="true">{AccountSectionIcons.for('files')}</span>
@@ -151,7 +173,7 @@ export class AccountFilesContent extends PluginComponent {
           <p className={AccountClass.of('row-meta')}>{this.t('account.files.partialFailure')}</p>
         ) : null}
 
-        {this.blocks.map((block) => (
+        {blocks.map((block) => (
           <section key={block.key}>
             <h3 className={AccountClass.of('card-title')}>{block.label}</h3>
             {block.groups.map((group, index) => this.renderGroup(group, index))}

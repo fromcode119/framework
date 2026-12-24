@@ -1,4 +1,5 @@
 import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { IAccountFileBlock } from '@react/account/interfaces/account-file-block.interface';
 import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
 import { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
 import { IAccountFileSource } from '@react/account/interfaces/account-file-source.interface';
@@ -41,7 +42,7 @@ export class AccountFileSourceRegistry {
   static async loadAll(
     contributors: ISlotComponent[] | undefined,
     context: IAccountFileSourceContext,
-  ): Promise<{ blocks: Array<{ key: string; label: string; groups: IAccountFileGroup[] }>; failedKeys: string[] }> {
+  ): Promise<{ blocks: IAccountFileBlock[]; failedKeys: string[] }> {
     const sources = AccountFileSourceRegistry.sorted(contributors);
 
     const settled = await Promise.allSettled(
@@ -54,27 +55,31 @@ export class AccountFileSourceRegistry {
       }),
     );
 
-    const blocks: Array<{ key: string; label: string; groups: IAccountFileGroup[] }> = [];
-    const failedKeys: string[] = [];
+    const failedKeys = sources.filter((_entry, index) => settled[index].status === 'rejected').map((entry) => AccountFileSourceRegistry.descriptorOf(entry).key);
+    const answers = settled.map((result) => (result.status === 'fulfilled' ? result.value : []));
+    return { blocks: AccountFileSourceRegistry.blocksOf(sources, answers, context), failedKeys };
+  }
 
-    settled.forEach((result, index) => {
-      const descriptor = AccountFileSourceRegistry.descriptorOf(sources[index]);
-      if (result.status === 'rejected') {
-        failedKeys.push(descriptor.key);
-        return;
-      }
+  /** Every source's files out of what the page came with; null as soon as one source has to be asked. */
+  static readAll(contributors: ISlotComponent[] | undefined, context: IAccountFileSourceContext): IAccountFileBlock[] | null {
+    const sources = AccountFileSourceRegistry.sorted(contributors);
+    const answers: IAccountFileGroup[][] = [];
+    for (const entry of sources) {
+      const source = entry?.component as Partial<IAccountFileSource> | undefined;
+      const groups = source?.loadFiles ? source.readFiles?.(context) ?? null : [];
+      if (!groups) return null;
+      answers.push(groups);
+    }
+    return AccountFileSourceRegistry.blocksOf(sources, answers, context);
+  }
 
-      const groups = (result.value || []).filter((group) => group && (group.files || []).length > 0);
-      if (!groups.length) return;
-
-      blocks.push({
-        key: descriptor.key,
-        // The plugin's own translated heading; the framework has no copy for someone else's domain.
-        label: descriptor.labelKey ? context.t(descriptor.labelKey) : descriptor.key,
-        groups,
-      });
+  private static blocksOf(sources: ISlotComponent[], answers: IAccountFileGroup[][], context: IAccountFileSourceContext): IAccountFileBlock[] {
+    return sources.flatMap((entry, index) => {
+      const groups = (answers[index] || []).filter((group) => group && (group.files || []).length > 0);
+      if (!groups.length) return [];
+      const descriptor = AccountFileSourceRegistry.descriptorOf(entry);
+      // The plugin's own translated heading; the framework has no copy for someone else's domain.
+      return [{ key: descriptor.key, label: descriptor.labelKey ? context.t(descriptor.labelKey) : descriptor.key, groups }];
     });
-
-    return { blocks, failedKeys };
   }
 }

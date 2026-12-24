@@ -11,29 +11,34 @@ import { AccountClass } from '@react/account/account-class';
  * active sessions with device/browser, IP and start time, marks the current one, and lets them sign
  * out a single session or all the others. Registered into `account.panels`. */
 export class AccountSessionsPanel extends PluginComponent {
-  @state loading: boolean = true;
+  private readonly fromPage = this.accountRecord('account:sessions');
+  @state loading: boolean = !this.fromPage;
   @state revoking: boolean = false;
   @state revokingId: string = '';
   @state error: string = '';
-  @state sessions: any[] = [];
+  @state sessions: any[] = AccountSessionsPanel.rowsOf(this.fromPage);
   static readonly accountSection = { key: 'sessions', labelKey: 'account.section.sessions', priority: 65, mergeInto: 'security', descriptionKey: 'account.description.sessions' };
 
   private mounted = false;
   
   componentDidMount(): void {
     this.mounted = true;
-    void this.load();
+    if (this.loading) void this.load();
   }
 
   componentWillUnmount(): void {
     this.mounted = false;
   }
 
+  private static rowsOf(data: any): any[] {
+    const rows = data?.docs ?? data?.data ?? data?.sessions ?? data;
+    return Array.isArray(rows) ? rows : [];
+  }
+
   private async load(): Promise<void> {
     try {
       const data = await AccountAuthClient.of(this.api).get(RouteConstants.SEGMENTS.SESSIONS_ME, { silent: true });
-      const rows = data?.docs ?? data?.data ?? data?.sessions ?? (Array.isArray(data) ? data : []);
-      if (this.mounted) this.setState({ sessions: Array.isArray(rows) ? rows : [], loading: false });
+      if (this.mounted) this.setState({ sessions: AccountSessionsPanel.rowsOf(data), loading: false });
     } catch (error: any) {
       if (this.mounted) this.setState({ error: String(error?.message || error), loading: false });
     }
@@ -67,7 +72,10 @@ export class AccountSessionsPanel extends PluginComponent {
 
   private formatDate(value: any): string {
     const d = value ? new Date(String(value)) : null;
-    return d && !Number.isNaN(d.getTime()) ? d.toLocaleString(this.locale || 'bg-BG') : '';
+    if (!d || Number.isNaN(d.getTime())) return '';
+    // The page's first draw does not know the person's time zone yet: the day alone, never an hour that then changes.
+    const timeZone = this.accountTimeZone;
+    return timeZone ? d.toLocaleDateString(this.locale || 'bg-BG', { timeZone, day: 'numeric', month: 'numeric', year: 'numeric' }) : d.toLocaleString(this.locale || 'bg-BG');
   }
 
   private renderRow(s: any, i: number): ReactNode {

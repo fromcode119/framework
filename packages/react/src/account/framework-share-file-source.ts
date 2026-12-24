@@ -19,9 +19,17 @@ export class FrameworkShareFileSource {
 
   static async loadFiles(context: IAccountFileSourceContext): Promise<IAccountFileGroup[]> {
     const response = await new SdkClient(context.api as any).getFiles().get(FileRoutePaths.mySharesScoped(), { silent: true });
-    const shares = response?.data ?? (Array.isArray(response) ? response : []);
-    if (!Array.isArray(shares)) return [];
+    return FrameworkShareFileSource.groupsOf(response, context);
+  }
 
+  static readFiles(context: IAccountFileSourceContext): IAccountFileGroup[] | null {
+    const response = context.record('account:shares');
+    return response ? FrameworkShareFileSource.groupsOf(response, context) : null;
+  }
+
+  private static groupsOf(response: any, context: IAccountFileSourceContext): IAccountFileGroup[] {
+    const shares = response?.data ?? response;
+    if (!Array.isArray(shares)) return [];
     return shares.map((share: any) => FrameworkShareFileSource.toGroup(share, context));
   }
 

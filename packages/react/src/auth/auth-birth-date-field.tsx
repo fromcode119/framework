@@ -27,8 +27,8 @@ export class AuthBirthDateField extends PluginComponent {
                 type="text"
                 inputMode="numeric"
                 autoComplete={`bday-${name}`}
-                aria-label={BirthDateParts.label(name, this.locale)}
-                placeholder={BirthDateParts.label(name, this.locale)}
+                aria-label={this.t(`auth.date.${name}`, undefined, BirthDateParts.LABELS[name])}
+                placeholder={this.t(`auth.date.${name}`, undefined, BirthDateParts.LABELS[name])}
                 value={this.parts[name]}
                 onChange={(event) => this.type(name, event.target.value)}
               />

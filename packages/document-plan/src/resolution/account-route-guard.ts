@@ -1,5 +1,6 @@
 import { AccountRouteUtils, RouteConstants } from '@fromcode119/core/client';
 import { DocumentRedirect } from '../document-redirect';
+import { AccountPagePrefetcher } from '../plan/theme/account-page-prefetcher';
 import { ServerApi } from '../server-api/server-api';
 
 /**
@@ -44,7 +45,11 @@ export class AccountRouteGuard {
    */
   static async enforce(pathname: string, returnTo: string): Promise<void> {
     if (!AccountRouteGuard.covers(pathname)) return;
-    if (await AccountRouteGuard.hasSession()) return;
+    const session = await AccountRouteGuard.session();
+    if (session) {
+      AccountPagePrefetcher.opened(pathname, session.person);
+      return;
+    }
     // Outside any try/catch: a `DocumentRedirect` signals by throwing, and swallowing that turns the gate off.
     throw new DocumentRedirect(`${RouteConstants.SEGMENTS.LOGIN}?next=${encodeURIComponent(returnTo)}`, false);
   }
@@ -53,17 +58,17 @@ export class AccountRouteGuard {
    * Fails CLOSED. An unreachable API means the session is unknown, and "unknown" must not resolve to
    * "signed in" on the one surface whose entire job is to be private.
    */
-  private static async hasSession(): Promise<boolean> {
+  private static async session(): Promise<{ person: unknown } | null> {
     const outcome = await ServerApi.serverFetchResponseOutcome(AccountRouteGuard.SESSION_PROBE_PATH);
-    if (outcome.isUnreachable) return false;
+    if (outcome.isUnreachable) return null;
     const response = outcome.value;
     // The probe sits behind the auth guard: a guest gets 401, so a 200 IS a session. Requiring a person
     // record as well turned away every account that has none yet — an administrator created in the
     // console, on a site where the person is not made on read — and sent them back to the login page
     // after every successful sign-in. The body must still be the probe's own answer (it always carries
     // `person`, null included) — a 200 from anything else in front of the API is not a session.
-    if (!response?.ok) return false;
+    if (!response?.ok) return null;
     const body = await response.json().catch(() => null);
-    return Boolean(body && typeof body === 'object' && 'person' in body);
+    return body && typeof body === 'object' && 'person' in body ? { person: (body as { person: unknown }).person } : null;
   }
 }
