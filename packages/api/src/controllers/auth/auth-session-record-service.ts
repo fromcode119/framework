@@ -56,14 +56,19 @@ export class AuthSessionRecordService {
   }
 
   private static getExpiresAt(session: any): string {
-    return String(session?.expiresAt || session?.expires_at || '').trim();
+    return AuthSessionRecordService.moment(session?.expiresAt || session?.expires_at);
   }
 
   private static getCreatedAt(session: any): string {
-    return String(session?.createdAt || session?.created_at || '').trim();
+    return AuthSessionRecordService.moment(session?.createdAt || session?.created_at);
   }
 
   private static getUpdatedAt(session: any): string {
-    return String(session?.updatedAt || session?.updated_at || '').trim();
+    return AuthSessionRecordService.moment(session?.updatedAt || session?.updated_at);
+  }
+
+  /** A moment as ISO text: the database answers with a `Date`, whose own text no other reader is bound to understand. */
+  private static moment(value: unknown): string {
+    return value instanceof Date && !Number.isNaN(value.getTime()) ? value.toISOString() : String(value || '').trim();
   }
 }

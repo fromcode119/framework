@@ -20,11 +20,8 @@ export class BirthDateParts {
     return [...BirthDateParts.NAMES].sort((a, b) => written.indexOf(a) - written.indexOf(b));
   }
 
-  /** What this language calls the part ("Day", "Ден"), as a label. */
-  static label(name: string, locale: string): string {
-    const word = new Intl.DisplayNames([locale || 'en'], { type: 'dateTimeField' }).of(name) || name;
-    return word.charAt(0).toLocaleUpperCase(locale || undefined) + word.slice(1);
-  }
+  /** What a part is called when the page's language has no word of its own for it. */
+  static readonly LABELS: Record<string, string> = { day: 'Day', month: 'Month', year: 'Year' };
 
   with(name: string, value: string): BirthDateParts {
     const digits = value.replace(/\D/g, '').slice(0, name === 'year' ? 4 : 2);

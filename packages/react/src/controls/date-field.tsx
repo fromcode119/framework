@@ -30,7 +30,7 @@ export class DateField extends PluginComponent {
         <span className={AccountClass.of('date')}>
           {BirthDateParts.order(this.locale).map((name) => (
             <label key={name} className={AccountClass.of('date-part', name)}>
-              <small>{BirthDateParts.label(name, this.locale)}</small>
+              <small>{this.t(`account.date.${name}`, undefined, BirthDateParts.LABELS[name])}</small>
               <input
                 className={AccountClass.of('input')}
                 type="text"

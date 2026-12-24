@@ -24,10 +24,15 @@ export class AccountSummaryLoader extends PluginComponent {
   private opened = false;
   private complete = false;
   private stopReload: (() => void) | null = null;
+  /** What each contributor answered, so one that registers late does not make the others ask again. */
+  private readonly answers = new Map<unknown, Promise<IAccountSummaries | null>>();
 
   componentDidMount(): void {
     this.mounted = true;
-    this.stopReload = AccountSummaryStore.onReload(() => { void this.load(); });
+    this.stopReload = AccountSummaryStore.onReload(() => {
+      this.answers.clear();
+      void this.load();
+    });
     if (!this.complete) void this.load();
   }
 
@@ -41,8 +46,12 @@ export class AccountSummaryLoader extends PluginComponent {
     this.stopReload?.();
   }
 
-  private async attempt(fn: () => any): Promise<IAccountSummaries | null> {
-    try { return (await fn()) || null; } catch { return null; }
+  private attempt(source: unknown, fn: () => any): Promise<IAccountSummaries | null> {
+    const asked = this.answers.get(source);
+    if (asked) return asked;
+    const answer = (async () => { try { return (await fn()) || null; } catch { return null; } })();
+    this.answers.set(source, answer);
+    return answer;
   }
 
   private async security(): Promise<IAccountSummaries | null> {
@@ -62,8 +71,8 @@ export class AccountSummaryLoader extends PluginComponent {
     const context = this.summaryContext();
     const entries = this.entries();
     const parts = await Promise.all([
-      this.attempt(() => this.security()),
-      ...entries.map((entry) => this.attempt(() => (entry.component as any)?.loadSummaries?.(context))),
+      this.attempt(AccountSummaryLoader, () => this.security()),
+      ...entries.map((entry) => this.attempt(entry.component, () => (entry.component as any)?.loadSummaries?.(context))),
     ]);
     if (this.mounted) AccountSummaryStore.set(parts.filter((part): part is IAccountSummaries => part != null));
   }

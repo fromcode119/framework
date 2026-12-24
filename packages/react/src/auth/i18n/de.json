@@ -1,5 +1,10 @@
 {
   "auth": {
+    "date": {
+      "day": "Tag",
+      "month": "Monat",
+      "year": "Jahr"
+    },
     "signedIn": {
       "title": "Du bist angemeldet",
       "bodyNamed": "Angemeldet als {{name}}.",

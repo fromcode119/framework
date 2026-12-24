@@ -1,5 +1,10 @@
 {
   "auth": {
+    "date": {
+      "day": "Giorno",
+      "month": "Mese",
+      "year": "Anno"
+    },
     "signedIn": {
       "title": "Hai effettuato l'accesso",
       "bodyNamed": "Hai effettuato l'accesso come {{name}}.",
