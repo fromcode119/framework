@@ -22,6 +22,7 @@ import { ThemeAssetRouter } from '@api/routes/themes/theme-asset-router';
 import { MarketplaceRouter } from '@api/routes/marketplace';
 import { AppearanceRouter } from '@api/routes/appearances';
 import { SystemRouter } from '@api/routes/system-router';
+import { SitePageAccess } from '@api/services/tenants/site-page-access';
 import { SystemSettingsAccess } from '@api/controllers/system/system-settings-access';
 import { TenantAdminRouter } from '@api/routes/tenant-admin-router';
 import { SiteCircleRouter } from '@api/routes/site-circle-router';
@@ -148,7 +149,13 @@ export class ServerRoutesSetup {
     // Sources is framework surface, mounted like every other framework router — see SourcesModuleMount.
     vApi.use(SOURCES, await SourcesModuleMount.router(this.manager, this.auth, platformAdmin));
     const system = new SystemRouter(this.manager, this.themeManager, this.auth, this.restController, platformAdmin);
-    this.registerCoreExtensionRoutes(vApi, system.settings);
+    const previews = new SitePreviewService(
+      TenantResolverService.shared((this.manager as any).db),
+      new SitePreviewGrantService((this.manager as any).db),
+      new TenantMembershipService((this.manager as any).db), (this.manager as any).db,
+    );
+    const pages = new SitePageAccess(TenantResolverService.shared((this.manager as any).db), previews);
+    this.registerCoreExtensionRoutes(vApi, system.settings, pages);
     vApi.use(SYSTEM, system.router);
     // Sites and circles: platform admins only, under SYSTEM at their own prefix so `/:id` shadows no system route.
     vApi.use(`${SYSTEM}${RouteConstants.SEGMENTS.ADMIN_TENANTS}`, new TenantAdminRouter(this.manager, this.themeManager, uploadsDir, this.auth, platformAdmin).router);
@@ -158,14 +165,7 @@ export class ServerRoutesSetup {
     vApi.use(
       `${SYSTEM}${RouteConstants.SEGMENTS.SITE_PREVIEW}`,
       new SitePreviewRouter(
-        new SitePreviewController(
-          new SitePreviewService(
-            TenantResolverService.shared((this.manager as any).db),
-            new SitePreviewGrantService((this.manager as any).db),
-            new TenantMembershipService((this.manager as any).db), (this.manager as any).db,
-          ),
-          new SitePreviewGrantService((this.manager as any).db),
-        ),
+        new SitePreviewController(previews, new SitePreviewGrantService((this.manager as any).db)),
         this.auth,
       ).router,
     );
@@ -251,7 +251,7 @@ export class ServerRoutesSetup {
     this.app.use(ApiConfig.getInstance().routes.collections.BASE, baseCollectionRouter);
   }
 
-  private registerCoreExtensionRoutes(vApi: express.Router, settings: SystemSettingsAccess): void {
+  private registerCoreExtensionRoutes(vApi: express.Router, settings: SystemSettingsAccess, pages: SitePageAccess): void {
     const registeredRoutes = this.manager.extensions?.getRegisteredApiRoutes?.();
     if (!registeredRoutes || registeredRoutes.size === 0) {
       return;
@@ -266,6 +266,7 @@ export class ServerRoutesSetup {
         auth: this.auth,
         restController: this.restController,
         settings,
+        pages,
       });
       const basePath = String(registered?.basePath || '').trim().replace(/^\/+/, '');
       if (!basePath || !registered?.router) continue;

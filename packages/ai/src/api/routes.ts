@@ -13,9 +13,9 @@ export class AssistantRouter {
   private static readonly R = AssistantRouteConstants.SEGMENTS;
 
   static create(context: IAssistantRoutesContext): express.Router {
-  const { manager, themeManager, auth, restController, settings } = context;
+  const { manager, themeManager, auth, restController, settings, pages } = context;
   const router = express.Router();
-  const controller = new AssistantController(manager, themeManager, restController, auth, settings);
+  const controller = new AssistantController(manager, themeManager, restController, auth, settings, pages);
 
   // Push the assistant's tools into the framework MCP registry as a lazy per-request source, so the
   // token-authenticated /mcp surface lists the same tools the in-process assistant uses.
@@ -26,6 +26,7 @@ export class AssistantRouter {
   router.get(AssistantRouter.R.ADMIN_ASSISTANT_SESSIONS_ID, auth.requirePermission('content:read'), (req, res) => controller.assistantSession(req, res));
   router.post(AssistantRouter.R.ADMIN_ASSISTANT_SESSIONS_ID_FORK, auth.requirePermission('content:read'), (req, res) => controller.forkAssistantSession(req, res));
   router.delete(AssistantRouter.R.ADMIN_ASSISTANT_SESSIONS_ID, auth.requirePermission('content:write'), (req, res) => controller.deleteAssistantSession(req, res));
+  router.get(AssistantRouter.R.ADMIN_ASSISTANT_PAGE, auth.requirePermission('content:read'), (req, res) => controller.assistantPage(req, res));
   router.get(AssistantRouter.R.ADMIN_ASSISTANT_SKILLS, auth.requirePermission('content:read'), (req, res) => controller.assistantSkills(req, res));
   router.get(AssistantRouter.R.ADMIN_ASSISTANT_TOOLS, auth.requirePermission('content:read'), (req, res) => controller.assistantTools(req, res));
   router.post(AssistantRouter.R.ADMIN_ASSISTANT_SESSIONS_ID_CHANGE, auth.requirePermission('content:write'), (req, res) => controller.decideAssistantChange(req, res));

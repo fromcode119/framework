@@ -109,7 +109,7 @@ export class FieldRendererView extends FieldRendererViewLocale {
 
     if (this.isPlainBoolean) {
       return (
-        <div className={FieldRendererUtils.wrapperClassName(this.field)}>
+        <div className={FieldRendererUtils.wrapperClassName(this.field)} data-field={this.field.name}>
           <FieldBooleanRow
             label={label}
             description={resolvedFieldDescription}
@@ -135,7 +135,7 @@ export class FieldRendererView extends FieldRendererViewLocale {
 
     if (this.isLockedValue) {
       return (
-        <div className={FieldRendererUtils.wrapperClassName(this.field)}>
+        <div className={FieldRendererUtils.wrapperClassName(this.field)} data-field={this.field.name}>
           <FieldLockedRow
             label={label}
             value={this.lockedText(currentValue, resolvedCurrentText)}
@@ -159,7 +159,7 @@ export class FieldRendererView extends FieldRendererViewLocale {
     const summary = descriptionOnDemand ? this.summaryOf(resolvedFieldDescription) : undefined;
     const offersHelp = descriptionOnDemand && (!summary || this.isLongDescription(resolvedFieldDescription));
     return (
-      <div className={FieldRendererUtils.wrapperClassName(this.field)}>
+      <div className={FieldRendererUtils.wrapperClassName(this.field)} data-field={this.field.name}>
         <FieldRendererHeader
           help={offersHelp ? <FieldHelpButton label={label} open={this.helpOpen} onToggle={this.toggleHelp} text={resolvedFieldDescription} /> : undefined}
           summary={summary}

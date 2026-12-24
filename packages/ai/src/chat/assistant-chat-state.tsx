@@ -1,10 +1,14 @@
 import { PluginContextRegistry } from '@fromcode119/react';
 import { Reactor, bound, prop, state } from '@fromcode119/react-class-components';
 import { AssistantChangeDecision } from '@ai/admin-assistant-runtime/enums/assistant-change-decision.enum';
+import { ChangeGroup } from '@ai/chat/change-group';
 import { ChatApi } from '@ai/chat/chat-api';
 import { IChatChange } from '@ai/chat/interfaces/chat-change.interface';
 import { IChatEntry } from '@ai/chat/interfaces/chat-entry.interface';
 import { IChatKit } from '@ai/chat/interfaces/chat-kit.interface';
+import { IChatHost } from '@ai/chat/interfaces/chat-host.interface';
+import { IPointedPlace } from '@ai/chat/interfaces/pointed-place.interface';
+import { SitePages } from '@ai/chat/site/site-pages';
 import { IChatThread } from '@ai/chat/interfaces/chat-thread.interface';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { AiText } from '@ai/i18n/ai-text';
@@ -22,6 +26,7 @@ export class AssistantChatState extends Reactor {
   static contextType = PluginContextRegistry.Context;
 
   @prop declare kit: IChatKit;
+  @prop declare host: IChatHost;
 
   @state protected ready = false;
   @state protected connected = true;
@@ -31,6 +36,12 @@ export class AssistantChatState extends Reactor {
   @state protected entries: IChatEntry[] = [];
   @state protected draft = '';
   @state protected files: Array<{ id: string; name: string; url: string }> = [];
+  /** Places pointed at, to go with the next message. */
+  @state protected pointed: IPointedPlace[] = [];
+  /** The places taken off a proposal before saving it. */
+  @state protected unticked: ReadonlySet<string> = new Set();
+  /** The answer and the number in it that was asked to be shown; the latest answer until then. */
+  @state protected focus: { entry: number; number: number; at: number } | null = null;
   /** The conversations an answer is being written in; another can be read, or asked, meanwhile. */
   @state protected asking: string[] = [];
   @state protected sideOpen = false;
@@ -38,8 +49,15 @@ export class AssistantChatState extends Reactor {
   /** Something outside the messages did not go through: what it was, in words. */
   @state protected trouble = '';
 
+  private sitePages: SitePages | null = null;
+
   private get api(): ChatApi {
     return new ChatApi((this.context as any).api);
+  }
+
+  protected get pages(): SitePages {
+    this.sitePages ??= new SitePages(this.api);
+    return this.sitePages;
   }
 
   protected get busy(): boolean {
@@ -88,6 +106,7 @@ export class AssistantChatState extends Reactor {
     this.threadId = threadId;
     this.entries = entries;
     this.sideOpen = false;
+    this.focus = null;
     const address = new URL(window.location.href);
     if (threadId) address.searchParams.set(AssistantChatState.THREAD_PARAM, threadId);
     else address.searchParams.delete(AssistantChatState.THREAD_PARAM);
@@ -104,8 +123,8 @@ export class AssistantChatState extends Reactor {
     else void this.trying(() => this.show(threadId));
   }
 
-  @bound protected showSide(): void {
-    this.sideOpen = true;
+  @bound protected toggleSide(): void {
+    this.sideOpen = !this.sideOpen;
   }
 
   @bound protected write(text: string): void {
@@ -121,15 +140,18 @@ export class AssistantChatState extends Reactor {
     });
   }
 
-  @bound protected detach(fileId: string): void {
-    this.files = this.files.filter((file) => file.id !== fileId);
+  @bound protected detach(id: string): void {
+    this.files = this.files.filter((file) => file.id !== id);
+    this.pointed = this.pointed.filter((place) => place.id !== id);
   }
 
   @bound protected send(): void {
+    const pointed = this.pointed.map(({ text, page, path }) => `- ${AiText.t('ai.pointedAt', { text, page, path })}`).join('\n');
     const attached = this.files.map((file) => `- [${file.name}](${file.url})`).join('\n');
-    const message = attached ? `${this.draft.trim()}\n\n${AiText.t('ai.attached')}\n${attached}` : this.draft.trim();
+    const message = [this.draft.trim(), pointed && `${AiText.t('ai.pointed')}\n${pointed}`, attached && `${AiText.t('ai.attached')}\n${attached}`].filter(Boolean).join('\n\n');
     this.draft = '';
     this.files = [];
+    this.pointed = [];
     void this.ask(message);
   }
 
@@ -151,7 +173,10 @@ export class AssistantChatState extends Reactor {
     this.asking = [...this.asking, threadId];
     try {
       const answer = await this.api.ask(threadId, message);
-      if (this.threadId === threadId) this.entries = [...this.entries, answer];
+      if (this.threadId === threadId) {
+        this.entries = [...this.entries, answer];
+        this.focus = null;
+      }
       await this.trying(() => this.refresh());
     } catch (error) {
       const failure = ChatApi.failure(error);
@@ -161,15 +186,32 @@ export class AssistantChatState extends Reactor {
     }
   }
 
-  protected async decide(change: IChatChange, decision: AssistantChangeDecision): Promise<void> {
+  /** One answer to every change on the card. They go one after another: each is written into the same conversation. */
+  protected async decideAll(group: ChangeGroup, decision: AssistantChangeDecision): Promise<void> {
     const threadId = this.threadId;
-    this.replace({ ...change, deciding: decision, refusal: undefined, moved: undefined });
-    try {
-      const next = await this.api.decide(threadId, change, decision);
+    const changes = group.changes.filter((change) => change.state === decision.from && (decision !== AssistantChangeDecision.RESTORE || change.undo));
+    for (const change of changes) this.replace({ ...change, deciding: decision, refusal: undefined, moved: undefined });
+    for (const change of changes) {
+      const fields = group.ticked(change, this.unticked);
+      const saving = decision === AssistantChangeDecision.SAVE;
+      const next = await this.decide(threadId, change, saving && !fields.length ? AssistantChangeDecision.REFUSE : decision, saving ? fields : undefined);
       if (this.threadId === threadId) this.replace(next);
-    } catch (error: any) {
-      if (this.threadId === threadId) this.replace({ ...change, refusal: error.message });
     }
+    this.pages.forget();
+  }
+
+  private async decide(threadId: string, change: IChatChange, decision: AssistantChangeDecision, fields?: string[]): Promise<IChatChange> {
+    try {
+      return await this.api.decide(threadId, change, decision, fields);
+    } catch (error: any) {
+      return { ...change, refusal: error.message };
+    }
+  }
+
+  @bound protected tick(placeId: string): void {
+    const next = new Set(this.unticked);
+    if (!next.delete(placeId)) next.add(placeId);
+    this.unticked = next;
   }
 
   private replace(next: IChatChange): void {

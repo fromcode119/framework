@@ -9,9 +9,9 @@ describe('the assistant in the console language', () => {
 
   it('follows the console', () => {
     document.documentElement.lang = 'bg';
-    expect(AiText.t('ai.greeting')).toBe('С какво да помогна?');
+    expect(AiText.t('ai.state.saved')).toBe('Записано');
     document.documentElement.lang = 'en';
-    expect(AiText.t('ai.greeting')).toBe('How can I help?');
+    expect(AiText.t('ai.state.saved')).toBe('Saved');
   });
 
   it('reads a value out the way a person would, and shows tags only when they are the difference', () => {

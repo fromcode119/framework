@@ -4,7 +4,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { AdminClass } from '@/lib/admin-class';
 import { IChatThreadItem } from '@/components/ui/view/interfaces/chat-thread-item.interface';
 
-/** The conversations beside a chat, newest first as the caller gives them. Removing asks nothing: the caller does. */
+/** The conversations a chat can go back to, newest first as the caller gives them. Removing asks nothing: the caller does. */
 export class ChatThreadList extends PureReactor {
   @prop declare items: IChatThreadItem[];
   @prop declare activeId?: string;

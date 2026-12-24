@@ -8,6 +8,7 @@ import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { IMcpBridge, IMcpToolDefinition } from '@fromcode119/mcp';
 import { AgentChangePreview } from '@ai/admin-assistant-runtime/agent/agent-change-preview';
 import { AgentToolResult } from '@ai/admin-assistant-runtime/agent/agent-tool-result';
+import { ConsoleScreen } from '@ai/admin-assistant-runtime/helpers/console-screen';
 import { AgentTurnReader } from '@ai/admin-assistant-runtime/agent/agent-turn-reader';
 import { AssistantAgentPrompt } from '@ai/admin-assistant-runtime/agent/assistant-agent-prompt';
 import { IAgentToolCall } from '@ai/admin-assistant-runtime/agent/interfaces/agent-tool-call.interface';
@@ -16,6 +17,7 @@ import { IAdminAssistantRuntimeOptions } from '@ai/admin-assistant-runtime/inter
 import { IAssistantChatInput } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-input.interface';
 import { IAssistantChatResult } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-result.interface';
 import { IAssistantChatTrace } from '@ai/admin-assistant-runtime/interfaces/assistant-chat-trace.interface';
+import { IAssistantScreen } from '@ai/admin-assistant-runtime/interfaces/assistant-screen.interface';
 import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interfaces/assistant-skill-definition.interface';
 
@@ -42,6 +44,8 @@ export class AssistantAgent {
 
   private readonly actions: IAssistantRuntimeAction[] = [];
   private readonly traces: IAssistantChatTrace[] = [];
+  /** The last thing looked at: what the answer is about, when it prepares no change. */
+  private screen: IAssistantScreen | undefined;
   private model = '';
 
   constructor(
@@ -97,6 +101,7 @@ export class AssistantAgent {
     return {
       message,
       actions: this.actions,
+      screen: this.screen,
       model: this.model,
       agentMode: ContextLevel.ADVANCED,
       done: true,
@@ -133,19 +138,23 @@ export class AssistantAgent {
 
     const result = await this.bridge.call({ tool: call.tool, input: call.input, context: { dryRun: true } });
     if (!result.ok) return `ERROR: ${result.error}`;
-    if (tool.readOnly === true) return AgentToolResult.toText(result.output);
+    const screen = ConsoleScreen.of(call.tool, call.input, result.output, (slug) => this.options.findCollectionBySlug(slug));
+    if (tool.readOnly === true) {
+      this.screen = screen ?? this.screen;
+      return AgentToolResult.toText(result.output);
+    }
     if (result.output?.skipped === true) return 'Nothing to change: the site already has these values.';
 
-    this.stage(call, result.output);
+    this.stage(call, result.output, screen);
     return 'PREPARED. The person now sees the old and the new value and decides. Do not prepare it again.';
   }
 
-  private stage(call: IAgentToolCall, output: any): void {
+  private stage(call: IAgentToolCall, output: any, screen?: IAssistantScreen): void {
     // The dry run names the record it resolved; saving goes to exactly that one.
     const input = output?.action?.tool === call.tool ? output.action.input : call.input;
     const key = JSON.stringify([call.tool, input]);
     if (this.actions.some((entry) => JSON.stringify([entry.tool, entry.input]) === key)) return;
     const fields = this.options.findCollectionBySlug(String(input.collectionSlug || ''))?.raw?.fields;
-    this.actions.push({ type: AssistantActionType.MCP_CALL, tool: call.tool, input, preview: AgentChangePreview.from(call, output, Array.isArray(fields) ? fields : []) });
+    this.actions.push({ type: AssistantActionType.MCP_CALL, tool: call.tool, input, preview: AgentChangePreview.from(call, output, Array.isArray(fields) ? fields : [], screen) });
   }
 }

@@ -20,6 +20,7 @@ import { NoSiteAccess } from '@/app/components/view/no-site-access.client';
 import { WorkspaceAccessDenied } from '@/app/components/view/workspace-access-denied.client';
 import { ReadOnlyAccessNotice } from '@/app/components/view/read-only-access-notice.client';
 import { SiteChangedElsewhereBar } from '@/app/components/view/site-changed-elsewhere-bar.client';
+import { ConsoleFrameName } from '@/lib/console-frame-name';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 import { Button } from '@/components/ui/view/button.client';
@@ -134,6 +135,16 @@ export class ClientLayoutShell extends Bridge<IClientLayoutShellValues, IClientL
             />
           ) : null}
           <main className="flex min-h-screen flex-col">{this.children}</main>
+        </div>
+      );
+    }
+
+    if (ConsoleFrameName.isPageOnly()) {
+      return (
+        <div className="fc-page-only flex min-h-screen flex-col fc-canvas font-sans">
+          <PluginLoader />
+          <AdminExtensionLoader />
+          <main className="fc-shell flex min-w-0 flex-1 flex-col overflow-x-clip"><PagePermissionGate>{this.children}</PagePermissionGate></main>
         </div>
       );
     }

@@ -1,23 +1,47 @@
 import { ReactNode } from 'react';
+import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AssistantChangeDecision } from '@ai/admin-assistant-runtime/enums/assistant-change-decision.enum';
-import { AssistantChangeState } from '@ai/admin-assistant-runtime/enums/assistant-change-state.enum';
 import { AssistantFailureReason } from '@ai/admin-assistant-runtime/enums/assistant-failure-reason.enum';
 import { AssistantChatState } from '@ai/chat/assistant-chat-state';
+import { ChangeGroup } from '@ai/chat/change-group';
+import { ChangeGroupCard } from '@ai/chat/change-group-card.client';
 import { ChatWords } from '@ai/chat/chat-words';
-import { IChatChange } from '@ai/chat/interfaces/chat-change.interface';
 import { IChatEntry } from '@ai/chat/interfaces/chat-entry.interface';
+import { IPaneSubject } from '@ai/chat/interfaces/pane-subject.interface';
+import { IPointedPlace } from '@ai/chat/interfaces/pointed-place.interface';
+import { ChatPane } from '@ai/chat/pane/chat-pane.client';
 import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { AiText } from '@ai/i18n/ai-text';
 
-/** The assistant's page: one chat, drawn from the console kit. */
+/** The assistant's page: the chat, and beside it what the chat is about. */
 export class AssistantChat extends AssistantChatState {
   /** Where a model is connected. */
   private static readonly CONNECT_PATH = '/settings/integrations?type=ai';
-  private static readonly SUGGESTIONS = ['ai.suggestFind', 'ai.suggestChange', 'ai.suggestCheck', 'ai.suggestWrite'];
-  private static readonly TONES = new Map([
-    [AssistantChangeState.WAITING, 'info'], [AssistantChangeState.SAVED, 'success'], [AssistantChangeState.REFUSED, 'default'], [AssistantChangeState.RESTORED, 'default'],
-  ]);
+  private static readonly SUGGESTIONS = ['ai.suggestCheck', 'ai.suggestFind', 'ai.suggestWrite'];
+  /** The same width at which the kit's frame stops showing two halves. */
+  private static readonly NARROW = '(max-width: 1000px)';
+
+  @state private narrow = window.matchMedia(AssistantChat.NARROW).matches;
+  @state private paneOpen = false;
+  @state private picking = false;
+  /** The site answered with no page at all, so only the console's own screens can stand beside the chat. */
+  @state private siteless = false;
+  private readonly width = window.matchMedia(AssistantChat.NARROW);
+
+  componentDidMount(): void {
+    super.componentDidMount();
+    this.width.addEventListener('change', this.resized);
+  }
+
+  componentWillUnmount(): void {
+    this.width.removeEventListener('change', this.resized);
+  }
+
+  @bound private resized(): void {
+    this.narrow = this.width.matches;
+    this.paneOpen = false;
+  }
 
   render(): ReactNode {
     const { ChatFrame, ConfirmDialog } = this.kit;
@@ -31,8 +55,10 @@ export class AssistantChat extends AssistantChatState {
           head={this.renderHead()}
           threadKey={this.threadId}
           start={begun ? undefined : this.renderStart()}
-          foot={usable || begun ? this.renderComposer() : null}
-          under={usable ? this.renderSuggestions() : null}
+          foot={(usable || begun) && !this.sideOpen ? this.renderComposer() : null}
+          under={usable && !this.sideOpen ? this.renderSuggestions() : null}
+          pane={this.renderPane()}
+          paneOpen={this.paneOpen}
         >
           {this.entries.map((entry, index) => this.renderEntry(entry, index))}
           {this.busy ? <this.kit.ChatMessage pending>{AiText.t('ai.working')}</this.kit.ChatMessage> : null}
@@ -50,54 +76,43 @@ export class AssistantChat extends AssistantChatState {
     );
   }
 
-  private renderSide(): ReactNode {
-    const { Button, ChatThreadList } = this.kit;
+  private renderHead(): ReactNode {
+    const { Button } = this.kit;
+    const word = (key: string) => <span className="fc-chat__word">{AiText.t(key)}</span>;
     return (
       <>
-        <div><Button variant="ghost" href="/" icon={<FrameworkIcons.ArrowLeft size={15} />}>{AiText.t('ai.backToConsole')}</Button></div>
-        <Button block variant="secondary" onClick={this.begin} icon={<FrameworkIcons.Plus size={15} />}>{AiText.t('ai.newChat')}</Button>
-        <nav className="fc-chat__side-list" aria-label={AiText.t('ai.chats')}>
-          <ChatThreadList
-            items={this.threads.map((thread) => ({ id: thread.id, title: thread.title, note: ChatWords.when(thread.updatedAt) }))}
-            activeId={this.threadId}
-            onOpen={this.openThread}
-            onRemove={this.askToRemove}
-            removeLabel={AiText.t('ai.remove')}
-            empty={this.ready ? AiText.t('ai.noChats') : undefined}
-          />
-        </nav>
+        <Button variant="ghost" href="/" aria-label={AiText.t('ai.backToConsole')} icon={<FrameworkIcons.ArrowLeft size={20} />}>{word('ai.backToConsole')}</Button>
+        <i />
+        <Button variant="ghost" aria-pressed={this.sideOpen} onClick={this.toggleSide} icon={<FrameworkIcons.Menu size={20} />}>{AiText.t('ai.chats')}</Button>
+        <Button variant="ghost" aria-label={AiText.t('ai.newChat')} onClick={this.begin} icon={<FrameworkIcons.Plus size={20} />}>{word('ai.new')}</Button>
       </>
     );
   }
 
-  /** On a phone only: the way to the other conversations. */
-  private renderHead(): ReactNode {
-    const { Button } = this.kit;
+  private renderSide(): ReactNode {
     return (
-      <>
-        <Button variant="ghost" size="icon" aria-label={AiText.t('ai.chats')} onClick={this.showSide} icon={<FrameworkIcons.Menu size={18} />} />
-        <span className="fc-chat__head-title">{this.threadTitle || AiText.t('ai.newChat')}</span>
-        <Button variant="ghost" size="icon" aria-label={AiText.t('ai.newChat')} onClick={this.begin} icon={<FrameworkIcons.Plus size={18} />} />
-      </>
+      <nav aria-label={AiText.t('ai.chats')}>
+        <this.kit.ChatThreadList
+          items={this.threads.map((thread) => ({ id: thread.id, title: thread.title, note: ChatWords.when(thread.updatedAt) }))}
+          activeId={this.threadId}
+          onOpen={this.openThread}
+          onRemove={this.askToRemove}
+          removeLabel={AiText.t('ai.remove')}
+          empty={this.ready ? AiText.t('ai.noChats') : undefined}
+        />
+      </nav>
     );
   }
 
   private renderStart(): ReactNode {
     const { Button } = this.kit;
     if (!this.ready) return <span />;
-    if (this.connected) {
-      return (
-        <>
-          <h1 className="fc-chat__greeting">{AiText.t('ai.greeting')}</h1>
-          <p className="fc-chat__lead">{this.trouble || AiText.t('ai.lead')}</p>
-        </>
-      );
-    }
+    const lead = this.trouble || (this.connected ? '' : AiText.t(this.canConnect ? 'ai.connectText' : 'ai.connectAsk'));
     return (
       <>
-        <h1 className="fc-chat__greeting">{AiText.t('ai.connectTitle')}</h1>
-        <p className="fc-chat__lead">{this.trouble || AiText.t(this.canConnect ? 'ai.connectText' : 'ai.connectAsk')}</p>
-        {this.canConnect ? <div className="fc-chat__start-action"><Button variant="primary" href={AssistantChat.CONNECT_PATH}>{AiText.t('ai.connect')}</Button></div> : null}
+        <h1 className="fc-chat__greeting">{AiText.t(this.connected ? 'ai.greeting' : 'ai.connectTitle')}</h1>
+        {lead ? <p className="fc-chat__lead">{lead}</p> : null}
+        {!this.connected && this.canConnect ? <div className="fc-chat__start-action"><Button variant="primary" href={AssistantChat.CONNECT_PATH}>{AiText.t('ai.connect')}</Button></div> : null}
       </>
     );
   }
@@ -107,6 +122,7 @@ export class AssistantChat extends AssistantChatState {
   }
 
   private renderComposer(): ReactNode {
+    const things = [...this.files, ...this.pointed.map(({ id, text }) => ({ id, name: AiText.t('ai.quoted', { text }) }))];
     return (
       <>
         {this.trouble && this.entries.length ? <p className="fc-chat__trouble" role="status">{this.trouble}</p> : null}
@@ -116,11 +132,14 @@ export class AssistantChat extends AssistantChatState {
           onSend={this.send}
           busy={this.busy}
           maxLength={AssistantChat.MAX_LENGTH}
-          placeholder={AiText.t('ai.placeholder')}
+          placeholder={AiText.t(this.entries.length ? 'ai.placeholderMore' : 'ai.placeholder')}
           sendLabel={AiText.t('ai.send')}
           onAttach={this.attach}
           attachLabel={AiText.t('ai.attach')}
-          files={this.files}
+          onPoint={this.subject ? this.togglePicking : undefined}
+          pointLabel={AiText.t('ai.point')}
+          pointing={this.picking}
+          files={things}
           onRemoveFile={this.detach}
           removeFileLabel={AiText.t('ai.detach')}
         />
@@ -133,7 +152,32 @@ export class AssistantChat extends AssistantChatState {
     const key = `${this.threadId}-${index}`;
     const text = <ChatText text={entry.content} />;
     if (entry.role === AssistantRole.USER) return <ChatMessage key={key} mine below={entry.failure ? this.renderFailure(entry) : null}>{text}</ChatMessage>;
-    return <ChatMessage key={key} below={entry.changes?.length ? entry.changes.map((change) => this.renderChange(change)) : null}>{entry.content ? text : null}</ChatMessage>;
+    return <ChatMessage key={key} below={entry.changes?.length ? this.renderChanges(entry, index) : null}>{entry.content ? text : null}</ChatMessage>;
+  }
+
+  private renderChanges(entry: IChatEntry, index: number): ReactNode {
+    const group = new ChangeGroup(entry.changes!);
+    if (!group.places.length) return null;
+    return (
+      <ChangeGroupCard
+        kit={this.kit}
+        group={group}
+        unticked={this.unticked}
+        onTick={this.tick}
+        onShow={(number: number) => this.showPlace(index, number)}
+        onDecide={this.answer}
+        top={this.narrow && index === this.subjectAt ? this.pane({ onExpand: this.openPane }) : null}
+      />
+    );
+  }
+
+  @bound private answer(group: ChangeGroup, decision: AssistantChangeDecision): void {
+    void this.decideAll(group, decision);
+  }
+
+  private showPlace(entry: number, number: number): void {
+    this.focus = { entry, number, at: Date.now() };
+    if (this.narrow) this.paneOpen = true;
   }
 
   /** Why there is no answer, in the person's words, with what puts it right beside asking again. */
@@ -152,47 +196,71 @@ export class AssistantChat extends AssistantChatState {
     );
   }
 
-  private renderChange(change: IChatChange): ReactNode {
-    const { Badge, ChangeCard } = this.kit;
-    const { preview } = change.action;
-    if (!preview) return null;
-    const taken = change.state === AssistantChangeState.REFUSED || change.state === AssistantChangeState.RESTORED;
-    const note = change.refusal ? AiText.t('ai.changeRefused', { detail: change.refusal }) : change.moved ? AiText.t('ai.changeMoved') : null;
+  /** The answer the other half of the screen is about: the one asked to be shown, else the last that is about something. */
+  private get subjectAt(): number {
+    if (this.focus) return this.focus.entry;
+    for (let index = this.entries.length - 1; index >= 0; index -= 1) {
+      if (this.entries[index].screen || this.entries[index].changes?.length) return index;
+    }
+    return -1;
+  }
+
+  private get subject(): IPaneSubject | null {
+    const at = this.subjectAt;
+    const entry = this.entries[at];
+    const key = `${this.threadId} ${at}`;
+    const changed = entry?.changes?.length ? new ChangeGroup(entry.changes).subject(key, this.focus ?? undefined) : null;
+    const subject = changed ?? { key, screen: entry?.screen, places: [], done: false };
+    return this.siteless && !subject.screen ? null : subject;
+  }
+
+  private renderPane(): ReactNode {
+    if (!this.ready || (this.narrow && !this.paneOpen)) return null;
+    return this.pane(this.narrow ? { onClose: this.closePane } : {});
+  }
+
+  private pane(more: { onClose?: () => void; onExpand?: () => void }): ReactNode {
+    const { subject } = this;
+    if (!subject) return null;
     return (
-      <ChangeCard
-        key={change.id}
-        title={preview.title}
-        badge={<Badge variant={AssistantChat.TONES.get(change.state)}>{AiText.t(`ai.state.${change.state.value}`)}</Badge>}
-        rows={preview.rows.map((row) => {
-          const raw = ChatWords.differOnlyInTags(row.before, row.after);
-          const say = (value: unknown) => (raw ? String(value) : ChatWords.value(value));
-          return { label: row.label, before: row.before === null ? undefined : say(row.before), after: say(row.after) };
-        })}
-        beforeLabel={AiText.t(change.state === AssistantChangeState.SAVED ? 'ai.was' : 'ai.now')}
-        afterLabel={AiText.t(change.state === AssistantChangeState.SAVED ? 'ai.now' : taken ? 'ai.proposed' : 'ai.willBe')}
-        note={note}
-        quiet={taken}
-        foot={this.renderChangeFoot(change)}
+      <ChatPane
+        kit={this.kit}
+        host={this.host}
+        pages={this.pages}
+        subject={subject}
+        picking={this.picking}
+        onPoint={this.point}
+        onCancelPick={this.togglePicking}
+        onNothing={this.noSite}
+        {...more}
       />
     );
   }
 
-  private renderChangeFoot(change: IChatChange): ReactNode {
-    const { Button } = this.kit;
-    const { target } = change.action.preview!;
-    const answer = (decision: AssistantChangeDecision, variant: string) => (
-      <Button
-        variant={variant}
-        disabled={Boolean(change.deciding) && change.deciding !== decision}
-        isLoading={change.deciding === decision}
-        onClick={() => { void this.decide(change, decision); }}
-      >
-        {AiText.t(`ai.decision.${decision.value}`)}
-      </Button>
-    );
-    const open = target ? <Button variant="ghost" href={target.path}>{AiText.t('ai.openRecord')}</Button> : null;
-    if (change.state === AssistantChangeState.WAITING) return <>{open}{answer(AssistantChangeDecision.REFUSE, 'secondary')}{answer(AssistantChangeDecision.SAVE, 'primary')}</>;
-    if (change.state === AssistantChangeState.SAVED && change.undo) return <>{answer(AssistantChangeDecision.RESTORE, 'secondary')}{open}</>;
-    return open;
+  @bound private noSite(): void {
+    this.siteless = true;
+    this.paneOpen = false;
+    this.picking = false;
+  }
+
+  @bound private openPane(): void {
+    this.paneOpen = true;
+  }
+
+  @bound private closePane(): void {
+    this.paneOpen = false;
+    this.picking = false;
+  }
+
+  /** On a narrow screen the page comes over the chat for as long as a place on it is being chosen. */
+  @bound private togglePicking(): void {
+    this.picking = !this.picking;
+    if (this.narrow) this.paneOpen = this.picking;
+  }
+
+  @bound private point(place: Omit<IPointedPlace, 'id'>): void {
+    this.pointed = [...this.pointed, { ...place, id: crypto.randomUUID() }];
+    this.picking = false;
+    this.paneOpen = false;
   }
 }

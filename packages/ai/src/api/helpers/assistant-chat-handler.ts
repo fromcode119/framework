@@ -45,7 +45,7 @@ export class AssistantChatHandler {
 
       const changes = AssistantConversation.proposed(result.actions);
       if (sessionId) {
-        const next = [...history, { role: AssistantRole.USER, content: message }, { role: AssistantRole.ASSISTANT, content: result.message, changes }];
+        const next = [...history, { role: AssistantRole.USER, content: message }, { role: AssistantRole.ASSISTANT, content: result.message, changes, screen: result.screen }];
         await deps.sessions.save(sessionId, {
           id: sessionId,
           title: CoercionUtils.toString(session?.title) || deps.sessions.summarizeTitle(next),

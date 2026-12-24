@@ -56,6 +56,7 @@ export class AssistantSessionStore {
           ...(Array.isArray(entry?.changes) && entry.changes.length
             ? { changes: entry.changes.map((change: any) => ({ ...change, state: AssistantChangeState.fromValue(String(change.state)) })) }
             : {}),
+          ...(entry?.screen?.path ? { screen: entry.screen } : {}),
         };
       })
       .filter((entry) => !!entry.content || !!entry.changes);

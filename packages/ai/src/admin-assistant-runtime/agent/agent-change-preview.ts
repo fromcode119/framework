@@ -1,16 +1,18 @@
 import { IAgentToolCall } from '@ai/admin-assistant-runtime/agent/interfaces/agent-tool-call.interface';
-import { IAssistantChangeTarget } from '@ai/admin-assistant-runtime/interfaces/assistant-change-target.interface';
 import { IAssistantChangePreview } from '@ai/admin-assistant-runtime/interfaces/assistant-change-preview.interface';
+import { IAssistantScreen } from '@ai/admin-assistant-runtime/interfaces/assistant-screen.interface';
 import { IAssistantChangeRow } from '@ai/admin-assistant-runtime/interfaces/assistant-change-row.interface';
 
 /** Turns a tool's dry run into what the person is shown before anything is saved. */
 export class AgentChangePreview {
   /** @param fields the fields of the record's collection, for the ones the model gave no everyday word for. */
-  static from(call: IAgentToolCall, output: any, fields: Array<{ name: string; label?: unknown }> = []): IAssistantChangePreview {
+  static from(call: IAgentToolCall, output: any, fields: Array<{ name: string; label?: unknown }> = [], screen?: IAssistantScreen): IAssistantChangePreview {
     return {
       title: call.title || output?.visualPreview?.afterTitle || output?.visualPreview?.title || call.tool,
+      recordName: output?.visualPreview?.beforeTitle || output?.visualPreview?.title || undefined,
       rows: AgentChangePreview.rowsOf(call, output, fields),
-      target: AgentChangePreview.targetOf(output),
+      // A record that does not exist until it is saved has nothing to open yet.
+      target: AgentChangePreview.targetOf(output) ?? (Array.isArray(output?.changedFields) ? screen : undefined),
     };
   }
 
@@ -24,8 +26,8 @@ export class AgentChangePreview {
     return words.charAt(0).toUpperCase() + words.slice(1);
   }
 
-  /** Nothing to open for a setting, nor for a record that does not exist until it is saved. */
-  static targetOf(output: any): IAssistantChangeTarget | undefined {
+  /** The record a tool names as its own, when it names one. */
+  static targetOf(output: any): IAssistantScreen | undefined {
     const target = output?.target;
     return target?.path ? { collectionSlug: target.collectionSlug, id: target.id, path: target.path } : undefined;
   }

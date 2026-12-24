@@ -50,7 +50,7 @@ function createControllerHarness() {
 
   const restController: any = {};
   const auth: any = { holdsPermission: vi.fn().mockResolvedValue(true) };
-  const controller = new AssistantController(manager, themeManager, restController, auth, { read: vi.fn().mockResolvedValue({}), write: vi.fn() });
+  const controller = new AssistantController(manager, themeManager, restController, auth, { read: vi.fn().mockResolvedValue({}), write: vi.fn() }, { read: vi.fn().mockResolvedValue(null) });
 
   return { controller, manager, db };
 }

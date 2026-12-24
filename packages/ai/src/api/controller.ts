@@ -4,6 +4,8 @@ import { AuthManager } from '@fromcode119/auth';
 import { PluginManager, ThemeManager } from '@fromcode119/core';
 
 import { IRestController } from '@ai/api/interfaces/rest-controller.interface';
+import { ISitePageAccess } from '@ai/api/interfaces/site-page-access.interface';
+import { AssistantPageHandler } from '@ai/api/helpers/assistant-page-handler';
 import { ISystemSettingsAccess } from '@ai/api/interfaces/system-settings-access.interface';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
@@ -41,7 +43,7 @@ export class AssistantController {
   private toolSelector: IntelligentToolSelector;
   private activeSessions: Map<string, { context: EnhancedContextManager; reasoning: ReasoningChainTracker }> = new Map();
 
-  constructor(private manager: PluginManager, private themeManager: ThemeManager, private restController: IRestController, private auth: AuthManager, settings: ISystemSettingsAccess) {
+  constructor(private manager: PluginManager, private themeManager: ThemeManager, private restController: IRestController, private auth: AuthManager, settings: ISystemSettingsAccess, private pages: ISitePageAccess) {
     this.db = (manager as any).db;
     this.managementTools = new AssistantManagementToolsService(manager, themeManager);
     this.sessions = new AssistantSessionStore(this.db, AssistantController.ASSISTANT_SESSION_KEY_PREFIX, AssistantController.ASSISTANT_SESSION_GROUP);
@@ -218,6 +220,10 @@ export class AssistantController {
 
   async decideAssistantChange(req: Request, res: Response) {
     return AssistantChangeHandler.handle(req, res, this.depsFor(req));
+  }
+
+  async assistantPage(req: Request, res: Response) {
+    return AssistantPageHandler.handle(req, res, this.depsFor(req), this.pages);
   }
 
   async executeAssistantActions(req: Request, res: Response) {

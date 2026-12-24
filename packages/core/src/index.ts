@@ -451,6 +451,7 @@ export { BaseEntity } from '@core/base/base-entity';
 export { BaseEntityCollection } from '@core/base/base-entity-collection';
 export { EntityColumn } from '@core/entity-column';
 export { CollectionIdentityService } from '@core/services/collection-identity-service';
+export { CollectionPublicPage } from '@core/collections/collection-public-page';
 export { EntityValueParserService } from '@core/services/entity-value-parser-service';
 export { FieldCondition } from '@core/services/field-condition';
 export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';
@@ -474,6 +475,7 @@ export { ScheduleType } from '@fromcode119/scheduler/enums/schedule-type.enum';
 // bundle — see ServerServiceRegistry. `ServerCoreServices.register()` is called explicitly at API boot;
 // it is deliberately NOT a barrel side effect, which tree-shaking makes unreliable.
 export { ServerCoreServices } from '@core/services/server-core-services';
+export { PluginConfigValueService } from '@core/plugin/services/settings/plugin-config-value-service';
 export { SystemRedirectService } from '@core/services/system-redirect-service';
 export { VersionComparisonService } from '@core/services/version-comparison-service';
 export { ServerServiceRegistry } from '@core/services/server-service-registry';

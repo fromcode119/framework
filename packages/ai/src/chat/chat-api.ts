@@ -21,7 +21,7 @@ export class ChatApi {
   async open(threadId: string): Promise<IChatEntry[]> {
     const { session } = await this.api.get(ChatApi.thread(threadId));
     return session.messages.map((entry: any) => ({
-      role: AssistantRole.resolve(entry.role), content: entry.content, changes: entry.changes?.map(ChatApi.change),
+      role: AssistantRole.resolve(entry.role), content: entry.content, changes: entry.changes?.map(ChatApi.change), screen: entry.screen,
     }));
   }
 
@@ -31,12 +31,17 @@ export class ChatApi {
 
   async ask(threadId: string, message: string): Promise<IChatEntry> {
     const answer = await this.api.post(`${ChatApi.BASE}/chat`, { message, sessionId: threadId });
-    return { role: AssistantRole.ASSISTANT, content: answer.message, changes: answer.changes.map(ChatApi.change) };
+    return { role: AssistantRole.ASSISTANT, content: answer.message, changes: answer.changes.map(ChatApi.change), screen: answer.screen };
   }
 
-  async decide(threadId: string, change: IAssistantChange, decision: AssistantChangeDecision): Promise<IChatChange> {
-    const answer = await this.api.post(`${ChatApi.thread(threadId)}/changes/${change.id}`, { decision });
+  async decide(threadId: string, change: IAssistantChange, decision: AssistantChangeDecision, fields?: string[]): Promise<IChatChange> {
+    const answer = await this.api.post(`${ChatApi.thread(threadId)}/changes/${change.id}`, { decision, fields });
     return { ...ChatApi.change(answer.change), moved: answer.moved };
+  }
+
+  /** The site's page for a path or a record, as the site serves it; null when it has none. */
+  async page(query: Record<string, string>): Promise<{ url: string; path: string; html: string } | null> {
+    return (await this.api.get(`${ChatApi.BASE}/page?${new URLSearchParams(query)}`)).page;
   }
 
   /** The files go to the site's media library, so the assistant can put them in a record. */

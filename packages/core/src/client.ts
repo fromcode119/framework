@@ -145,6 +145,7 @@ export { VersionComparisonService } from '@core/services/version-comparison-serv
 export { CoreServices } from '@core/services/core-services';
 export { AutocompleteOptionService } from '@core/services/autocomplete-option-service';
 export { CollectionIdentityService } from '@core/services/collection-identity-service';
+export { CollectionPublicPage } from '@core/collections/collection-public-page';
 export { EntityValueParserService } from '@core/services/entity-value-parser-service';
 export { FieldCondition } from '@core/services/field-condition';
 export { EntityObjectMapperService } from '@core/services/entity-object-mapper-service';

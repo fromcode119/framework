@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { CoercionUtils } from '@fromcode119/core';
 import { AgentChangePreview } from '@ai/admin-assistant-runtime/agent/agent-change-preview';
 import { AssistantChangeDecision } from '@ai/admin-assistant-runtime/enums/assistant-change-decision.enum';
+import { AssistantChangePart } from '@ai/api/helpers/assistant-change-part';
 import { IAssistantChange } from '@ai/admin-assistant-runtime/interfaces/assistant-change.interface';
 import { IAssistantRuntimeAction } from '@ai/admin-assistant-runtime/interfaces/assistant-runtime-action.interface';
 import { AssistantConversation } from '@ai/api/forge/assistant-conversation';
@@ -32,6 +33,13 @@ export class AssistantChangeHandler {
     };
     if (decision === AssistantChangeDecision.REFUSE) return res.json({ change: await keep({ ...change, state: decision.to }) });
 
+    return AssistantChangeHandler.carryOut(req, res, deps, { sessionId, decision, change: AssistantChangePart.of(change, decision, req.body?.fields), keep });
+  }
+
+  private static async carryOut(req: Request, res: Response, deps: IControllerDeps, asked: {
+    sessionId: string; decision: AssistantChangeDecision; change: IAssistantChange; keep: (next: IAssistantChange) => Promise<IAssistantChange>;
+  }): Promise<Response> {
+    const { sessionId, decision, change, keep } = asked;
     const action = decision === AssistantChangeDecision.SAVE ? change.action : change.undo;
     if (!action) return res.status(409).json({ error: 'This change cannot be taken back', change });
 

@@ -1,6 +1,7 @@
 import { ChangeEvent, KeyboardEvent, ReactNode } from 'react';
 import { PureReactor, prop, ref, bound, Platform, Ref } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
+import { MousePointer2, Paperclip } from 'lucide-react';
 import { AdminClass } from '@/lib/admin-class';
 import { IChatFile } from '@/components/ui/view/interfaces/chat-file.interface';
 
@@ -21,6 +22,12 @@ export class ChatComposer extends PureReactor {
   /** Turns on the attach button; it is given the chosen files. */
   @prop declare onAttach?: (files: File[]) => void;
   @prop declare attachLabel?: string;
+  /** Turns on the button for showing a place instead of describing it. */
+  @prop declare onPoint?: () => void;
+  @prop declare pointLabel?: string;
+  /** A place is being chosen right now. */
+  @prop declare pointing?: boolean;
+  /** What goes with the message: files, and places that were pointed at. */
   @prop declare files?: IChatFile[];
   @prop declare onRemoveFile?: (id: string) => void;
   @prop declare removeFileLabel?: string;
@@ -42,8 +49,10 @@ export class ChatComposer extends PureReactor {
     if (!this.touch) this.field.current?.focus();
   }
 
-  componentDidUpdate(previous: { value: string }): void {
+  componentDidUpdate(previous: { value: string; files?: IChatFile[] }): void {
     if (previous.value !== this.value) this.fit();
+    // What was just added is about to be spoken of.
+    if ((this.files?.length ?? 0) > (previous.files?.length ?? 0)) this.field.current?.focus();
   }
 
   private fit(): void {
@@ -106,10 +115,11 @@ export class ChatComposer extends PureReactor {
           {this.onAttach ? (
             <>
               <input ref={this.picker} type="file" multiple hidden onChange={this.picked} />
-              <button type="button" className={`${name}__attach`} aria-label={this.attachLabel} title={this.attachLabel} onClick={this.pick}><FrameworkIcons.Plus size={18} /></button>
+              <button type="button" className={`${name}__attach`} aria-label={this.attachLabel} title={this.attachLabel} onClick={this.pick}><Paperclip size={20} /></button>
             </>
           ) : null}
-          <button type="button" className={`${name}__send`} aria-label={this.sendLabel} title={this.sendLabel} disabled={!this.canSend} onClick={this.send}><FrameworkIcons.ArrowUp size={18} /></button>
+          {this.onPoint ? <button type="button" className={`${name}__point`} aria-pressed={Boolean(this.pointing)} onClick={this.onPoint}><MousePointer2 size={20} />{this.pointLabel}</button> : null}
+          <button type="button" className={`${name}__send`} aria-label={this.sendLabel} title={this.sendLabel} disabled={!this.canSend} onClick={this.send}><FrameworkIcons.ArrowUp size={20} /></button>
         </div>
       </div>
     );

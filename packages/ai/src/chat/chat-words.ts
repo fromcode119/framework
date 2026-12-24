@@ -8,6 +8,8 @@ export class ChatWords {
   static value(value: unknown): string {
     if (value === null || value === undefined || value === '') return AiText.t('ai.valueEmpty');
     if (typeof value === 'boolean') return AiText.t(value ? 'ai.valueYes' : 'ai.valueNo');
+    // Not grouped: a year and a number of a record are numbers too.
+    if (typeof value === 'number') return value.toLocaleString(document.documentElement.lang || undefined, { useGrouping: false, maximumFractionDigits: 20 });
     if (typeof value === 'object') return JSON.stringify(value, null, 2);
     const text = String(value);
     return /<\/?[a-z][^>]*>/i.test(text) ? ChatWords.withoutTags(text) : text;
