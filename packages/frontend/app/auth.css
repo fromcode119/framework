@@ -149,8 +149,22 @@
   text-align: center;
 }
 
-.fc-auth__split .fc-auth__subtitle {
-  display: none;
+/* The line under the title reads as small print below the button here. */
+.fc-auth__split > .fc-auth__card {
+  display: flex;
+  flex-direction: column;
+}
+
+.fc-auth__split .fc-auth__card .fc-auth__subtitle {
+  order: 1;
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.fc-auth__split .fc-auth__card .fc-auth__switch {
+  order: 2;
 }
 
 /* Entrance: the card rises, the form follows line by line, the logo floats gently. */
