@@ -1,3 +1,5 @@
+import { RuntimeBootHintConstants } from '@fromcode119/core/client';
+
 /**
  * Defers theme/plugin runtime bundles until after the document has painted and gone quiet.
  *
@@ -10,6 +12,9 @@
  * They still load — this changes WHEN, not WHETHER — so every interactive surface arrives as before,
  * just after the paint instead of competing with it.
  *
+ * A page still showing a loading state (`RuntimeBootHintConstants.ATTRIBUTE`, e.g. the account) does not
+ * wait: its content IS these bundles, and `load` can be many seconds away behind a slow picture.
+ *
  * Falls through to running immediately when the page has already loaded (a client-side navigation, or a
  * remount), so a later mount never waits for an event that has been and gone.
  */
@@ -19,7 +24,8 @@ export class FrontendRuntimeScheduler {
   private static queued: Array<() => void> = [];
 
   static run(task: () => void): void {
-    if (FrontendRuntimeScheduler.flushed || document.readyState === 'complete') {
+    if (FrontendRuntimeScheduler.flushed || document.readyState === 'complete' || FrontendRuntimeScheduler.pageIsWaiting()) {
+      FrontendRuntimeScheduler.flush();
       FrontendRuntimeScheduler.flushed = true;
       task();
       return;
@@ -28,6 +34,10 @@ export class FrontendRuntimeScheduler {
     FrontendRuntimeScheduler.queued.push(task);
     if (FrontendRuntimeScheduler.queued.length > 1) return;
     window.addEventListener('load', FrontendRuntimeScheduler.onLoad, { once: true });
+  }
+
+  private static pageIsWaiting(): boolean {
+    return Boolean(document.querySelector(`[${RuntimeBootHintConstants.ATTRIBUTE}]`));
   }
 
   private static onLoad(): void {

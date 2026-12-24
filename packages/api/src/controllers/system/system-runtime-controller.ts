@@ -162,7 +162,7 @@ export class SystemRuntimeController {
         .filter((plugin) => PluginTenantAccess.isVisibleForCurrentTenant(plugin))
         .map((plugin) => plugin.manifest.slug)
     );
-    res.type('application/json').send(I18nResponseBody.for((this.runtime.manager as any).i18n, locale, activeSlugs));
+    I18nResponseBody.send(req, res, (this.runtime.manager as any).i18n, locale, activeSlugs);
   }
 
   async resolveSlug(req: Request, res: Response) {

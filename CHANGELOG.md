@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.898] - 2026-12-24
+
+### Changed
+
+- A page that still shows a loading state, such as the account, fetches its scripts at once instead of waiting for every picture.
+- The translations sent to a site's visitor are compressed, also for a signed-in one, and leave out the console's wording.
+
+### Fixed
+
+- A section opened from the account menu starts at its top; on a phone it used to open scrolled to the bottom.
+
 ## [0.2.897] - 2026-12-24
 
 ### Added
