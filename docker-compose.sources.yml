@@ -117,6 +117,8 @@ services:
       # frontend's public. Unmounted, the container served its BAKED copy; an image older than the file
       # answered the import with the app's HTML, and every plugin's admin bundle failed to load. Run
       # `npm run build:frontend-icons` once on a fresh checkout — mounting an empty folder hides the baked one.
+      # The code editor's files (`public/fc-runtime/editor`, `build:editor`) are here for the same reason;
+      # `npm run build:packages` writes both.
       - ./packages/admin/public:/app/packages/admin/public
     deploy:
       resources:

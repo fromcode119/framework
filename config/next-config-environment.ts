@@ -29,6 +29,15 @@ export class NextConfigEnvironment {
   }
 
   /**
+   * The version of the code editor the console serves itself, as the console's package.json names it.
+   * It is part of the address of the editor's files (`CodeEditorAssetUrl`).
+   */
+  static getCodeEditorVersion(): string {
+    const manifest = path.resolve(__dirname, '../packages/admin/package.json');
+    return JSON.parse(fs.readFileSync(manifest, 'utf8')).dependencies['monaco-editor'];
+  }
+
+  /**
    * The hosts the DEV server will serve `/_next/*` to. Next blocks every other Host outright, and the
    * failure is silent from the browser's side: the document still streams, so the page paints its
    * server-rendered shell and then never hydrates — no console error, no failed request, just a screen

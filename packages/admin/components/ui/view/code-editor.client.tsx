@@ -1,10 +1,18 @@
 import { ThemeMode } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
-import Editor from '@monaco-editor/react';
+import Editor, { loader } from '@monaco-editor/react';
 import { prop } from '@fromcode119/react-class-components';
 import { AdminComponent } from '@/components/view/admin-component.client';
+import { Loader } from '@/components/ui/view/loader.client';
+import { CodeEditorAssetUrl } from '@/lib/code-editor/code-editor-asset-url';
+import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class CodeEditor extends AdminComponent {
+  /** The editor comes from the console itself; left alone, its loader fetches it from a public CDN. */
+  static {
+    loader.config({ paths: { vs: CodeEditorAssetUrl.root() } });
+  }
+
   @prop declare value?: string;
   @prop declare onChange: (value: string) => void;
   @prop declare language?: string;
@@ -29,6 +37,7 @@ export class CodeEditor extends AdminComponent {
         height={height}
         language={language}
         value={value}
+        loading={<Loader label={AdminI18n.t('common.loading')} />}
         onChange={(val) => onChange(val || "")}
         theme={theme === ThemeMode.DARK ? 'vs-dark' : 'light'}
         options={{
