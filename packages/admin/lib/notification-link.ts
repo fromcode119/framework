@@ -30,7 +30,11 @@ export class NotificationLink {
   /** A path that stays on this console, or '': `//host` and `/\host` read like paths and lead to another site. */
   private static local(path: string): string {
     if (!path.startsWith('/')) return '';
-    try { return new URL(path, window.location.origin).origin === window.location.origin && !/^\/[\/\\]/.test(path) ? path : ''; } catch { return ''; }
+    try {
+      // What is checked is what is returned: `/.//host` is a path here and `//host` once it is resolved.
+      const url = new URL(path, window.location.origin);
+      return url.origin === window.location.origin && !url.pathname.startsWith('//') ? `${url.pathname}${url.search}${url.hash}` : '';
+    } catch { return ''; }
   }
 
   private static pathOf(address: string): string {

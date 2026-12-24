@@ -47,7 +47,7 @@ function setup(muted: Record<string, string[]>) {
 describe('notifyAdmins link', () => {
   it('keeps a page of this console and drops an address of any other site', async () => {
     const { notifications, links } = setup({});
-    for (const link of ['/orders/7', '//evil.test/x', '/\\evil.test', 'https://evil.test', 'javascript:alert(1)']) await notifications.notifyAdmins({ subject: 'S', link });
+    for (const link of ['/orders/7', '//evil.test/x', '/\\evil.test', '/.//evil.test', '/x/..//evil.test', '/\t/evil.test', 'https://evil.test', 'javascript:alert(1)']) await notifications.notifyAdmins({ subject: 'S', link });
     expect([...new Set(links)]).toEqual(['/orders/7', '']);
     expect(links.filter(Boolean)).toHaveLength(2);
   });

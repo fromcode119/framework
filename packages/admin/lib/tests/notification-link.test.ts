@@ -27,7 +27,7 @@ describe('NotificationLink', () => {
 
   it('never leads to another site through an address written like a path', () => {
     at('');
-    for (const link of ['//evil.example/x', '/\\evil.example/x']) expect(NotificationLink.of({ link, body: 'Text' }).link).toBe('');
+    for (const link of ['//evil.example/x', '/\\evil.example/x', '/.//evil.example/x', '/x/..//evil.example/x', '/\t/evil.example/x']) expect(NotificationLink.of({ link, body: 'Text' }).link).toBe('');
     expect(NotificationLink.of({ body: 'Open: /admin//evil.example/x' }).link).toBe('');
   });
 
