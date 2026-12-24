@@ -24,7 +24,8 @@ export interface IPluginContextNotifications {
    */
   registerAdminAlert(alert: { key: string; labelKey: string; descriptionKey: string; locked?: boolean }): void;
   notifyAdmins(
-    message: { subject: string; html?: string; text?: string },
+    /** `link`: the console page the bell entry opens, as a console path (`/orders/7`). The email carries its own address. */
+    message: { subject: string; html?: string; text?: string; link?: string },
     /** `template`: the key this plugin registered with `context.email.registerTemplate`, for the email log. */
     options?: { extraRecipients?: string[]; category?: string; template?: string },
   ): Promise<{ recipients: number; sent: number }>;

@@ -171,7 +171,7 @@ export class NotificationsContextProxy {
       },
 
       async notifyAdmins(
-        message: { subject: string; html?: string; text?: string },
+        message: { subject: string; html?: string; text?: string; link?: string },
         options: { extraRecipients?: string[]; category?: string; template?: string } = {},
       ): Promise<{ recipients: number; sent: number }> {
         // Arbitrary addresses make this a way to send the platform's mail to anyone, so they need the
@@ -190,7 +190,7 @@ export class NotificationsContextProxy {
             await NotificationsContextProxy.alert(
               manager,
               Number(adminId),
-              { title: message.subject, body: String(message.text ?? '') },
+              { title: message.subject, body: String(message.text ?? ''), link: String(message.link ?? '') },
               sourceSlug,
             );
           }

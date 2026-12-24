@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.907] - 2026-12-24
+
+### Added
+
+- An alert to the administrators can name the console page its bell entry opens (`notifyAdmins({ link })`).
+- Extensions can read the browser and the system out of a user agent (`UserAgentDeviceUtils` in the SDK, on the server and in the browser).
+
+### Changed
+
+- The button above a list says what it makes, in the words the new-record page uses.
+
+### Fixed
+
+- An alert whose address was written before the console's address was known opens its page instead of printing it.
+
 ## [0.2.906] - 2026-12-24
 
 ### Added

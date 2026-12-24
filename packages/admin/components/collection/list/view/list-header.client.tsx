@@ -158,7 +158,7 @@ export class CollectionListHeader extends PureReactor {
             href={`/${pluginSlug}/${slug}/new`}
             icon={<FrameworkIcons.Plus size={15} />}
           >
-            {collection.slug === 'users' ? AdminI18n.t('collection.list.createUser') : AdminI18n.t('collection.list.newRecord', { name: singular, label: this.displayName })}
+            {collection.slug === 'users' ? AdminI18n.t('collection.list.createUser') : (collection.admin?.createTitle || AdminI18n.t('collection.list.newRecord', { name: singular, label: this.displayName }))}
           </Button>
         )}
       </>
