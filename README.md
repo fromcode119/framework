@@ -5,7 +5,7 @@
   <img alt="Fromcode Framework" src="packages/frontend/public/brand/fromcode-framework-logo-dark.png" width="420">
 </picture>
 
-**Fromcode Framework** — the open-source application framework by Fromcode · codename **Atlantis**
+**Fromcode Framework** — the open-source application framework by Fromcode
 
 **[fromcodeframework.com](https://fromcodeframework.com/)** · [Documentation](docs/README.md) · [Releases](https://github.com/fromcode119/framework/releases) · [Discussions](https://github.com/fromcode119/framework/discussions)
 
