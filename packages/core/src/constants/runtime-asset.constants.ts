@@ -15,6 +15,12 @@ export class RuntimeAssetConstants {
   /** Sub-segment under {@link SEGMENT} holding the per-icon data modules, one directory per version. */
   static readonly ICONS_SEGMENT = 'icons';
 
+  /** Sub-segment under {@link SEGMENT} holding the console's code editor, one directory per version. */
+  static readonly EDITOR_SEGMENT = 'editor';
+
+  /** The directory inside a version that the editor's own loader calls its root. */
+  static readonly EDITOR_ROOT = 'vs';
+
   /**
    * Base name, beside the icon modules, of the static `lucide-react` namespace module: one named export
    * per icon, each read from the runtime host. The import map points `lucide-react` at it. The file is

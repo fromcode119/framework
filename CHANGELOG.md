@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.887] - 2026-12-24
+
+### Fixed
+
+- The code editor is served by the console itself instead of a public CDN, so a code field opens wherever the console does, and says it is loading in the console's language.
+
 ## [0.2.886] - 2026-12-24
 
 ### Fixed
