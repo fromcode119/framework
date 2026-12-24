@@ -9,13 +9,11 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
  * Makes the admin speak the reader's language: their own choice (account menu → Language), else
  * Settings → Localization → "Admin default locale".
  *
- * The root layout hardcodes `<html lang="en">` (it is a static server shell with no settings access), and
- * the i18n provider seeds its locale from that attribute — so `admin_default_locale` was a control whose
- * value only `LocalizedField` ever read: the operator could set Bulgarian and the admin kept translating
- * into English. This closes the loop: once the signed-in shell is up, read the setting and switch both
+ * The root layout writes the console's DEFAULT language on `<html>`; it does not know who is reading.
+ * Once somebody is signed in, this asks for the language of that person and switches both
  * the console's own copy (`AdminI18n`, which also sets the `lang` attribute) and the plugins' locale.
  *
- * Renders nothing. Runs once per full page load; the localization settings page continues to own writes.
+ * Renders nothing. Runs once per person (`ClientLayout` keys it by the signed-in user); the localization settings page continues to own writes.
  */
 export class AdminLocaleSync extends Reactor {
   static contextType = TranslationContext.Context;

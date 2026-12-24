@@ -9,13 +9,14 @@ import { Spinner } from '@/components/ui/view/spinner.client';
 
 export class TagFieldChips extends PureReactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<TagFieldChips, 'theme' | 'size' | 'tags' | 'labels' | 'sourceCollection' | 'hasMany' | 'isCreating' | 'inputValue' | 'effectivePlaceholder' | 'onChange' | 'onInputChange' | 'onShowSuggestions' | 'onAdd'>;
+  declare props: Pick<TagFieldChips, 'theme' | 'size' | 'tags' | 'labels' | 'namesOnly' | 'hasMany' | 'isCreating' | 'inputValue' | 'effectivePlaceholder' | 'onChange' | 'onInputChange' | 'onShowSuggestions' | 'onAdd'>;
 
   @prop declare theme: ThemeMode;
   @prop declare size: FieldSize;
   @prop declare tags: string[];
   @prop declare labels: Record<string, string>;
-  @prop declare sourceCollection?: string;
+  /** The value beside the name is left out: a record's id or a declared key says nothing to a reader. */
+  @prop declare namesOnly?: boolean;
   @prop declare hasMany: boolean;
   @prop declare isCreating: boolean;
   @prop declare inputValue: string;
@@ -29,7 +30,7 @@ export class TagFieldChips extends PureReactor {
     const {
       tags,
       labels,
-      sourceCollection,
+      namesOnly,
       hasMany,
       isCreating,
       inputValue,
@@ -58,7 +59,7 @@ export class TagFieldChips extends PureReactor {
               title={unresolved ? AdminI18n.t('ui.tags.missingRecord', { id: tag }) : undefined}
             >
               <span>{label}</span>
-              {!sourceCollection && !unresolved && label !== tag ? <span className="fc-chip__note">{tag}</span> : null}
+              {!namesOnly && !unresolved && label !== tag ? <span className="fc-chip__note">{tag}</span> : null}
               <button
                 type="button"
                 onClick={() => {

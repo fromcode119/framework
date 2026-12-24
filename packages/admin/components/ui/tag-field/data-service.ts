@@ -159,6 +159,10 @@ export class TagFieldDataService {
     const { sourceCollection, collectionSlug, sourceField, storedField, fieldName, apiOverrides } = props;
     const sourceCollectionCandidates = TagFieldDataService.resolveCollectionCandidates(sourceCollection);
 
+    if (props.options?.length) {
+      setSuggestions(TagFieldUtils.matchingOptions(props.options, inputValue, tags));
+      return;
+    }
     if (inputValue.length < 1 && !sourceCollection) {
       setSuggestions([]);
       return;

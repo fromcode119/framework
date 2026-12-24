@@ -11,7 +11,8 @@ export class TagFieldSuggestions extends PureReactor {
   @prop declare suggestions: ITagOption[];
   @prop declare showSuggestions: boolean;
   @prop declare sourceUnavailableMessage: string;
-  @prop declare sourceCollection?: string;
+  /** The value beside the name is left out: a record's id or a declared key says nothing to a reader. */
+  @prop declare namesOnly?: boolean;
   @prop declare suggestionsLabel: string;
   @prop declare createEntityLabel: string;
   @prop declare allowCreate: boolean;
@@ -23,7 +24,7 @@ export class TagFieldSuggestions extends PureReactor {
       suggestions,
       showSuggestions,
       sourceUnavailableMessage,
-      sourceCollection,
+      namesOnly,
       suggestionsLabel,
       createEntityLabel,
       allowCreate,
@@ -54,7 +55,7 @@ export class TagFieldSuggestions extends PureReactor {
                   }}
                 >
                   <span>{suggestion.label}</span>
-                  {!sourceCollection && suggestion.label !== suggestion.value ? <span className="fc-tag-menu__value">{suggestion.value}</span> : null}
+                  {!namesOnly && suggestion.label !== suggestion.value ? <span className="fc-tag-menu__value">{suggestion.value}</span> : null}
                 </button>
               ))}
             </>

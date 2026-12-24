@@ -1783,6 +1783,9 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   /* And two buttons with words beside a title on a phone: the head is as tall as one of them, and they lay over the title. */
   .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
   .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) > .fc-record-card__aside { flex-basis: 100%; justify-content: flex-start; }
+  /* A state in words beside a long title: whichever does not fit goes under the title, whole. */
+  .fc-record-card__head:has(> .fc-record-card__aside > .fc-state-badge:only-child) { flex-wrap: wrap; padding-block: 12px; row-gap: 6px; }
+  .fc-record-card__head:has(> .fc-record-card__aside > .fc-state-badge:only-child) > .fc-record-card__aside { flex: 0 0 auto; }
 }
 /* The same for a choice of periods beside a long title: it goes under the title instead of over its end. */
 .fc-record-card__head:has(.fc-tabs--segmented) { flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }

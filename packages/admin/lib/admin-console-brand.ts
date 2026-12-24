@@ -26,20 +26,29 @@ export class AdminConsoleBrand {
   private static readonly TTL_MS = 60_000;
   /** Every console page waits on this answer, so an api that hangs must cost a moment, not the page. */
   private static readonly TIMEOUT_MS = 1_500;
-  private static readonly cache = new Map<string, { at: number; brand: IAppearanceBrand | null }>();
+  private static readonly cache = new Map<string, { at: number; brand: IAppearanceBrand | null; locale: string }>();
 
   static async forHost(host: string): Promise<IAppearanceBrand | null> {
-    // A proxy chain lists every host it passed through; the first is the one the browser asked for.
-    const key = String(host || '').split(',')[0].trim().toLowerCase();
-    if (!key) return null;
-    const hit = AdminConsoleBrand.cache.get(key);
-    if (hit && Date.now() - hit.at < AdminConsoleBrand.TTL_MS) return hit.brand;
-    const brand = await AdminConsoleBrand.fetchBrand(key);
-    AdminConsoleBrand.cache.set(key, { at: Date.now(), brand });
-    return brand;
+    return (await AdminConsoleBrand.answerFor(host)).brand;
   }
 
-  private static async fetchBrand(host: string): Promise<IAppearanceBrand | null> {
+  /** The console's default language on this host ('' when none is set): what a signed-out visitor reads. */
+  static async localeForHost(host: string): Promise<string> {
+    return (await AdminConsoleBrand.answerFor(host)).locale;
+  }
+
+  private static async answerFor(host: string): Promise<{ brand: IAppearanceBrand | null; locale: string }> {
+    // A proxy chain lists every host it passed through; the first is the one the browser asked for.
+    const key = String(host || '').split(',')[0].trim().toLowerCase();
+    if (!key) return { brand: null, locale: '' };
+    const hit = AdminConsoleBrand.cache.get(key);
+    if (hit && Date.now() - hit.at < AdminConsoleBrand.TTL_MS) return hit;
+    const answer = await AdminConsoleBrand.fetchAnswer(key);
+    AdminConsoleBrand.cache.set(key, { at: Date.now(), ...answer });
+    return answer;
+  }
+
+  private static async fetchAnswer(host: string): Promise<{ brand: IAppearanceBrand | null; locale: string }> {
     try {
       const response = await fetch(AdminConsoleBrand.hostEndpoint(), {
         headers: {
@@ -49,13 +58,14 @@ export class AdminConsoleBrand {
         },
         signal: AbortSignal.timeout(AdminConsoleBrand.TIMEOUT_MS),
       });
-      if (!response.ok) return null;
-      const body = await response.json() as { workspace?: { brand?: Partial<IAppearanceBrand> | null } | null };
+      if (!response.ok) return { brand: null, locale: '' };
+      const body = await response.json() as { workspace?: { brand?: Partial<IAppearanceBrand> | null } | null; consoleLocale?: string };
+      const locale = String(body?.consoleLocale || '').trim().toLowerCase();
       const name = String(body?.workspace?.brand?.name || '').trim();
-      if (!name) return null;
-      return { name, icon: String(body?.workspace?.brand?.icon || '').trim() };
+      if (!name) return { brand: null, locale };
+      return { brand: { name, icon: String(body?.workspace?.brand?.icon || '').trim() }, locale };
     } catch {
-      return null;
+      return { brand: null, locale: '' };
     }
   }
 
