@@ -3330,7 +3330,14 @@
         "updating": "Updating to v{{to}}: {{step}}…",
         "failed": "The update to v{{to}} did not start: {{error}}",
         "rolledBack": "The update to v{{to}} was undone, the previous version is running: {{error}}",
-        "deployMode": "Apps replaced by {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} is marked breaking, so it is not installed automatically. Read its notes, then press the Install button.",
         "succeeded": "Updated to v{{to}}.",
         "ready": "The updater is running and checks for new versions every minute.",

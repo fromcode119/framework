@@ -3330,7 +3330,14 @@
         "updating": "Atjaunina uz v{{to}}: {{step}}…",
         "failed": "Atjaunināšana uz v{{to}} netika sākta: {{error}}",
         "rolledBack": "Atjaunināšana uz v{{to}} tika atsaukta, darbojas iepriekšējā versija: {{error}}",
-        "deployMode": "Lietotnes nomainītas ar {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} ir atzīmēta kā nesaderīga, tāpēc tā netiek instalēta automātiski. Izlasiet tās piezīmes un tad nospiediet pogu Instalēt.",
         "succeeded": "Atjaunināts uz v{{to}}.",
         "ready": "Atjauninātājs darbojas un ik minūti pārbauda jaunas versijas.",

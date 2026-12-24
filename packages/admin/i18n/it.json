@@ -3330,7 +3330,14 @@
         "updating": "Aggiornamento alla v{{to}}: {{step}}…",
         "failed": "L'aggiornamento alla v{{to}} non è stato avviato: {{error}}",
         "rolledBack": "L'aggiornamento alla v{{to}} è stato annullato, è in esecuzione la versione precedente: {{error}}",
-        "deployMode": "App sostituite tramite {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "La v{{version}} è contrassegnata come incompatibile, quindi non viene installata automaticamente. Leggi le note, poi premi il pulsante Installa.",
         "succeeded": "Aggiornato alla v{{to}}.",
         "ready": "Il servizio di aggiornamento è in esecuzione e verifica la presenza di nuove versioni ogni minuto.",

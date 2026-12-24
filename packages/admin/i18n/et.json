@@ -3330,7 +3330,14 @@
         "updating": "Uuendamine versioonile v{{to}}: {{step}}…",
         "failed": "Uuendamine versioonile v{{to}} ei käivitunud: {{error}}",
         "rolledBack": "Uuendus versioonile v{{to}} võeti tagasi, töötab eelmine versioon: {{error}}",
-        "deployMode": "Rakendused vahetati viisil {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} on märgitud ühilduvust rikkuvaks, seega seda automaatselt ei paigaldata. Lugege selle märkmeid ja vajutage siis nuppu Paigalda.",
         "succeeded": "Uuendatud versioonile v{{to}}.",
         "ready": "Uuendaja töötab ja kontrollib uusi versioone iga minut.",

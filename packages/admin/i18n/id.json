@@ -3330,7 +3330,14 @@
         "updating": "Memperbarui ke v{{to}}: {{step}}…",
         "failed": "Pembaruan ke v{{to}} tidak dimulai: {{error}}",
         "rolledBack": "Pembaruan ke v{{to}} dibatalkan, versi sebelumnya sedang berjalan: {{error}}",
-        "deployMode": "Aplikasi diganti dengan {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} ditandai breaking, sehingga tidak dipasang secara otomatis. Baca catatannya, lalu tekan tombol Pasang.",
         "succeeded": "Diperbarui ke v{{to}}.",
         "ready": "Pembaru sedang berjalan dan memeriksa versi baru setiap menit.",

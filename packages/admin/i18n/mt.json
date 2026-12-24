@@ -3330,7 +3330,14 @@
         "updating": "Qed jiġi aġġornat għal v{{to}}: {{step}}…",
         "failed": "L-aġġornament għal v{{to}} ma bediex: {{error}}",
         "rolledBack": "L-aġġornament għal v{{to}} tħassar u l-verżjoni ta' qabel qed taħdem: {{error}}",
-        "deployMode": "L-applikazzjonijiet inbidlu b'{{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} hija mmarkata bħala breaking, għalhekk ma tiġix installata awtomatikament. Aqra n-noti tagħha, imbagħad agħfas il-buttuna Installa.",
         "succeeded": "Ġie aġġornat għal v{{to}}.",
         "ready": "Is-servizz tal-aġġornament qed jaħdem u jfittex verżjonijiet ġodda kull minuta.",

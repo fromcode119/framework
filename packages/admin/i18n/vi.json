@@ -3330,7 +3330,14 @@
         "updating": "Đang cập nhật lên v{{to}}: {{step}}…",
         "failed": "Không thể bắt đầu cập nhật lên v{{to}}: {{error}}",
         "rolledBack": "Bản cập nhật lên v{{to}} đã được hoàn tác, phiên bản trước đang chạy: {{error}}",
-        "deployMode": "Ứng dụng được thay bằng {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "v{{version}} được đánh dấu có thay đổi phá vỡ tương thích, nên không được cài đặt tự động. Hãy đọc ghi chú, sau đó nhấn nút Cài đặt.",
         "succeeded": "Đã cập nhật lên v{{to}}.",
         "ready": "Trình cập nhật đang chạy và kiểm tra phiên bản mới mỗi phút.",

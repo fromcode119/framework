@@ -3330,7 +3330,14 @@
         "updating": "Nuashonrú go v{{to}}: {{step}}…",
         "failed": "Níor thosaigh an nuashonrú go v{{to}}: {{error}}",
         "rolledBack": "Cealaíodh an nuashonrú go v{{to}}, tá an leagan roimhe seo ag rith: {{error}}",
-        "deployMode": "Athchuireadh na feidhmchláir le {{mode}}: {{reason}}",
+        "replacedRolling": "The parts were replaced one by one, so the sites kept working.",
+        "replacedRestart": "The sites stopped for a moment while the parts were replaced: {{reason}}.",
+        "reasons": {
+          "chosen": "this is how updates are set to run",
+          "edge": "this version moves the entrance of the sites, which happens once",
+          "database": "this version changes the database",
+          "memory": "there was not enough free memory to run both versions side by side"
+        },
         "heldBreaking": "Tá v{{version}} marcáilte mar leagan briste, mar sin ní shuiteáiltear go huathoibríoch é. Léigh a nótaí, ansin brúigh an cnaipe Suiteáil.",
         "succeeded": "Nuashonraithe go v{{to}}.",
         "ready": "Tá an nuashonraitheoir ag rith agus seiceálann sé le haghaidh leaganacha nua gach nóiméad.",
