@@ -5,6 +5,7 @@ export * from '@react/account/enums/account-badge-tone.enum';
 export * from '@react/account/enums/auth-gate-state.enum';
 export * from '@react/account/enums/password-field-name.enum';
 export * from '@react/account/interfaces/account-auth-gate-state.interface';
+export * from '@react/account/interfaces/account-file-block.interface';
 export * from '@react/account/interfaces/account-file-group.interface';
 export * from '@react/account/interfaces/account-file-source-context.interface';
 export * from '@react/account/interfaces/account-file-source.interface';
