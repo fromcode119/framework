@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.888] - 2026-12-24
+
+### Added
+
+- A site can sell sites: the bought one is made in its seller's country and languages, stays closed while it is being built, says when it will be ready, and opens when the seller hands it over.
+- A sold site can close when its plan ends, and open again when it is paid.
+- A sold site can be taken to its owner's own server as one package, with a key for its own address and certificates that are obtained and renewed there by themselves.
+- Signing in with Facebook, beside the other providers.
+- A theme can draw the page shown until a site opens, and give a site its first appearance values.
+
+### Fixed
+
+- A sign-in through a provider never orders a site, and pressing Cancel there is not an error.
+- What is typed into a form before the page finishes loading reaches the form.
+- A page only an email leads to stays out of the sitemap.
+- The redirect to https is never stored by a cache.
+- Emails write times on the site's own clock and in its country's form.
+
 ## [0.2.887] - 2026-12-24
 
 ### Fixed
