@@ -63,7 +63,7 @@
   color: #0f172a;
 }
 
-/* The sign-up form beside its logo and pictures, when the site has picked any. */
+/* An account form beside the logo and pictures, when the site has picked any. */
 .fc-auth__split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -138,13 +138,13 @@
   text-align: center;
 }
 
-/* The line under the title reads as small print below the button here. */
-.fc-auth__split > .fc-auth__card {
+/* On sign-up the line under the title reads as small print below the button. */
+.fc-auth__split > .fc-auth__card[data-auth-view='register'] {
   display: flex;
   flex-direction: column;
 }
 
-.fc-auth__split .fc-auth__card .fc-auth__subtitle {
+.fc-auth__split .fc-auth__card[data-auth-view='register'] .fc-auth__subtitle {
   order: 1;
   margin: 12px 0 0;
   font-size: 0.75rem;
@@ -152,7 +152,7 @@
   text-align: center;
 }
 
-.fc-auth__split .fc-auth__card .fc-auth__switch {
+.fc-auth__split .fc-auth__card[data-auth-view='register'] .fc-auth__switch {
   order: 2;
 }
 
