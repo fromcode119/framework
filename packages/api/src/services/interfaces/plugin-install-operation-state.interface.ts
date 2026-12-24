@@ -20,4 +20,8 @@ export interface IPluginInstallOperationState {
   failedUpdates?: IPluginInstallProgress['failedUpdates'];
   /** The plugins a batch installed a new version of. */
   updatedSlugs?: IPluginInstallProgress['updatedSlugs'];
+  /** Which of a batch's plugins is being updated and how many remain. Each plugin's own steps follow at once and would hide it. */
+  batchStep?: Record<string, string | number>;
+  /** A batch's versions to end at, by plugin; absent until it is known that there is something to update. */
+  targets?: IPluginInstallProgress['targets'];
 }

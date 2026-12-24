@@ -18,4 +18,8 @@ export interface IPluginInstallOperation {
   failedUpdates?: { slug: string; error: string }[];
   /** The plugins a batch installed a new version of. */
   updatedSlugs?: string[];
+  /** Which of a batch's plugins is being updated and how many remain. Each plugin's own steps follow at once and would hide it. */
+  batchStep?: Record<string, string | number>;
+  /** The version each plugin of a batch is to end at, by slug. */
+  targets?: Record<string, string>;
 }
