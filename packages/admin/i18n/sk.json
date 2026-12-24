@@ -767,7 +767,7 @@
       "title": "Nie je súčasťou pracovného priestoru {{label}}",
       "body": "Vzhľad {{label}} zobrazuje len oblasti, pre ktoré je určený. Táto stránka patrí do štandardnej správy.",
       "back": "Späť na {{label}}",
-      "switch": "Prepnúť vzhľad / otvoriť štandardnú správu"
+      "switch": "Prepnúť vzhľad"
     },
     "forge": {
       "noExtension": "Nie je zaregistrované žiadne rozšírenie pracovného priestoru AI. Pridajte rozšírenie správy, ktoré pripája <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Poradie sekcií účtu",
       "accountSectionOrderDescription": "Poradie sekcií v ponuke zákazníckeho účtu: ich kľúče (adresa /account/<key>) oddelené čiarkami. Uvedené sekcie budú prvé v tomto poradí; ostatné za nimi zostanú v predvolenom poradí. Prázdne ponechá predvolené poradie.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Skryté sekcie účtu",
+      "accountSectionsHiddenDescription": "Sekcie vynechané z účtu zákazníka: ich kľúče (adresa /account/<key>) oddelené čiarkami. Prázdne pole ponúka všetky sekcie.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Adresa API (API URL)",
       "apiUrlDescription": "Verejná adresa API platformy. Brána posiela každú požiadavku pre tento hostiteľ do API, nie na stránku.",
       "apiUrlExplanation": "Použite jednu z vlastných adries stránky (požiadavky idú na jej cestu /api) alebo samostatný hostiteľ, napríklad api.example.com. Keď stránku presuniete na novú doménu, zmeňte aj toto: hostiteľ ponechaný tu prestane obsluhovať stránku. Prázdne použije adresu, z ktorej požiadavka prišla.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Nadpis, ktorý návštevníci vidia na stránke kontroly prehliadača. Platí pre všetky weby.",
       "browserCheckPageMessage": "Správa kontroly prehliadača",
       "browserCheckPageMessageHelp": "Správa pod nadpisom na stránke kontroly prehliadača. Platí pre všetky weby.",
+      "busyPageTitle": "Nadpis pri priveľa požiadavkách",
+      "busyPageMessage": "Správa pri priveľa požiadavkách",
+      "busyPageHelp": "Čo návštevník uvidí po prekročení limitu požiadaviek za minútu. Stránka sa po uplynutí čakania sama znova otvorí. Platí pre všetky weby.",
       "rateLimitWindowMilliseconds": "Okno limitu požiadaviek (milisekundy)",
       "everyCounterAboveResetsAfter": "Všetky počítadlá vyššie sa po uplynutí tohto okna vynulujú. Príklad: 60000 je jedna minúta. Pevné okno: volajúci, ktorý prekročí limit, je zablokovaný až na túto dobu, preto ho udržujte krátke. Zmena reštartuje počítadlá.",
       "pluginDatabaseCallsPerMinute": "Databázové volania pluginu za minútu",

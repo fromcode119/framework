@@ -767,7 +767,7 @@
       "title": "Non fa parte del workspace {{label}}",
       "body": "L’aspetto {{label}} mostra solo le aree per cui è stato progettato. Questa pagina si trova nell’amministrazione standard.",
       "back": "Torna a {{label}}",
-      "switch": "Cambia aspetto / apri amministrazione standard"
+      "switch": "Cambia aspetto"
     },
     "forge": {
       "noExtension": "Nessuna estensione del workspace AI registrata. Aggiungi un'estensione di amministrazione che monti <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Ordine delle sezioni dell'account",
       "accountSectionOrderDescription": "L'ordine delle sezioni nel menu dell'account cliente: le loro chiavi (l'indirizzo /account/<key>), separate da virgole. Le sezioni elencate vengono prima, in questo ordine; le altre seguono nel loro ordine predefinito. Lascia vuoto per mantenere l'ordine predefinito.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Sezioni nascoste dell’account",
+      "accountSectionsHiddenDescription": "Sezioni escluse dall’account del cliente: le loro chiavi (l’indirizzo /account/<key>), separate da virgole. Vuoto mostra tutte le sezioni.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Indirizzo API (API URL)",
       "apiUrlDescription": "L'indirizzo pubblico dell'API della piattaforma. Il gateway invia ogni richiesta per questo host all'API, non al sito.",
       "apiUrlExplanation": "Usa uno degli indirizzi del sito (le richieste vanno al suo percorso /api) o un host dedicato come api.example.com. Quando sposti il sito su un nuovo dominio, modifica anche questo: un host lasciato qui smette di servire il sito. Se vuoto, si usa l'indirizzo da cui proviene la richiesta.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Il titolo che i visitatori vedono nella pagina del controllo browser. Si applica a tutti i siti.",
       "browserCheckPageMessage": "Messaggio del controllo browser",
       "browserCheckPageMessageHelp": "Il messaggio sotto il titolo nella pagina del controllo browser. Si applica a tutti i siti.",
+      "busyPageTitle": "Titolo per troppe richieste",
+      "busyPageMessage": "Messaggio per troppe richieste",
+      "busyPageHelp": "Ciò che vede un visitatore che ha superato il limite di richieste al minuto. La pagina si riapre da sola al termine dell’attesa. Vale per tutti i siti.",
       "rateLimitWindowMilliseconds": "Finestra del limite di frequenza (millisecondi)",
       "everyCounterAboveResetsAfter": "Tutti i contatori sopra si azzerano allo scadere di questa finestra. Esempio: 60000 corrisponde a un minuto. Finestra fissa: un chiamante che supera un limite resta bloccato fino a questa durata, quindi mantenerla breve. Modificarla riavvia i contatori.",
       "pluginDatabaseCallsPerMinute": "Chiamate al database dei plugin al minuto",

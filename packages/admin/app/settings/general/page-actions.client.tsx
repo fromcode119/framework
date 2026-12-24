@@ -87,6 +87,7 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
       notification_email: String(settings.notification_email ?? '').trim(),
       notification_email_cc: String(settings.notification_email_cc ?? '').trim(),
       account_section_order: String(settings.account_section_order ?? '').split(',').map((key) => key.trim()).filter(Boolean).join(', '),
+      account_sections_hidden: String(settings.account_sections_hidden ?? '').split(',').map((key) => key.trim()).filter(Boolean).join(', '),
       signup_page_path: GeneralSettingsPageActions.sitePath(settings.signup_page_path),
       signup_phone_field: SignupFieldMode.of(settings.signup_phone_field),
       signup_birth_date_field: SignupFieldMode.of(settings.signup_birth_date_field),

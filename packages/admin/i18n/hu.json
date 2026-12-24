@@ -767,7 +767,7 @@
       "title": "Nem része a(z) {{label}} munkaterületnek",
       "body": "A(z) {{label}} megjelenés csak azokat a területeket mutatja, amelyekhez készült. Ez az oldal a normál adminisztrációs felületen található.",
       "back": "Vissza ide: {{label}}",
-      "switch": "Megjelenés váltása / normál adminisztráció megnyitása"
+      "switch": "Megjelenés váltása"
     },
     "forge": {
       "noExtension": "Nincs regisztrált AI-munkaterület-bővítmény. Adjon hozzá egy adminisztrációs bővítményt, amely a(z) <code>admin.minimal.root</code> helyre csatlakozik."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Fiókszakaszok sorrendje",
       "accountSectionOrderDescription": "A vásárlói fiókmenü szakaszainak sorrendje: a kulcsaik (a /account/<key> cím), vesszővel elválasztva. A felsorolt szakaszok ebben a sorrendben elöl jelennek meg; a többi utánuk, alapértelmezett sorrendben. Üresen hagyva az alapértelmezett sorrend marad.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Rejtett fiókszakaszok",
+      "accountSectionsHiddenDescription": "Az ügyfélfiókból kihagyott szakaszok: a kulcsaik (a /account/<key> cím), vesszővel elválasztva. Üresen hagyva minden szakasz megjelenik.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API-cím (API URL)",
       "apiUrlDescription": "A platform API nyilvános címe. Az átjáró minden erre a hosztra érkező kérést az API-nak küld, nem a webhelynek.",
       "apiUrlExplanation": "Használja a webhely egyik saját címét (a kérések a /api útvonalra mennek), vagy egy külön hosztot, például api.example.com. Ha a webhelyet új domainre költözteti, ezt is módosítsa: az itt hagyott hoszt már nem szolgálja ki a webhelyet. Üresen hagyva a kérés forráscíme lesz használva.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "A böngészőellenőrző oldalon a látogatók által látott címsor. Minden webhelyre vonatkozik.",
       "browserCheckPageMessage": "Böngészőellenőrzés üzenete",
       "browserCheckPageMessageHelp": "A böngészőellenőrző oldalon a címsor alatti üzenet. Minden webhelyre vonatkozik.",
+      "busyPageTitle": "Címsor túl sok kérésnél",
+      "busyPageMessage": "Üzenet túl sok kérésnél",
+      "busyPageHelp": "Amit a látogató lát, ha túllépte a percenkénti kérések korlátját. Az oldal a várakozás végén magától újra megnyílik. Minden webhelyre érvényes.",
       "rateLimitWindowMilliseconds": "Sebességkorlát időablaka (ezredmásodperc)",
       "everyCounterAboveResetsAfter": "A fenti számlálók mind lenullázódnak ennek az időablaknak a leteltével. Például: 60000 egy perc. Rögzített ablak: a korlátot túllépő hívó legfeljebb ennyi ideig ki van zárva, ezért tartsa röviden. Módosítása újraindítja a számlálókat.",
       "pluginDatabaseCallsPerMinute": "Bővítmények adatbázis-hívásai percenként",

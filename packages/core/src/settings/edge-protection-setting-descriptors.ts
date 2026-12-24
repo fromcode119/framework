@@ -67,5 +67,13 @@ export class EdgeProtectionSettingDescriptors {
       scope: SettingScope.PLATFORM, writable: true, exposed: true,
       seed: { value: 'This site is protecting itself from automated traffic. You will be taken there in a moment.', description: "Message on the browser check page.", group: "security" },
     },
+    [SystemConstants.META_KEY.EDGE_BUSY_TITLE]: {
+      scope: SettingScope.PLATFORM, writable: true, exposed: true,
+      seed: { value: 'One moment', description: "Heading of the page a visitor sees after going over the requests-per-minute limit.", group: "security" },
+    },
+    [SystemConstants.META_KEY.EDGE_BUSY_MESSAGE]: {
+      scope: SettingScope.PLATFORM, writable: true, exposed: true,
+      seed: { value: 'Many pages were opened at once. This one opens by itself in a few seconds.', description: "Message on that page. It reloads by itself when the wait is over.", group: "security" },
+    },
   };
 }

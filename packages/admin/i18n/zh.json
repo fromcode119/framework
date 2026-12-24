@@ -767,7 +767,7 @@
       "title": "不属于 {{label}} 工作区",
       "body": "{{label}} 外观仅显示其专属的区域。此页面位于标准管理后台中。",
       "back": "返回 {{label}}",
-      "switch": "切换外观 / 打开标准管理后台"
+      "switch": "切换外观"
     },
     "forge": {
       "noExtension": "未注册 AI 工作区扩展。请添加一个挂载 <code>admin.minimal.root</code> 的管理扩展。"
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "账户栏目顺序",
       "accountSectionOrderDescription": "客户账户菜单中各栏目的顺序：填写栏目键（即地址 /account/<key> 中的部分），以逗号分隔。列出的栏目按此顺序排在前面，其余栏目按默认顺序排在后面。留空则保持默认顺序。",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "隐藏的账户栏目",
+      "accountSectionsHiddenDescription": "不在客户账户中显示的栏目：其键名（地址 /account/<key>），以逗号分隔。留空则显示所有栏目。",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API 地址（API URL）",
       "apiUrlDescription": "平台 API 的公开地址。网关会将该主机的所有请求转发到 API，而不是站点。",
       "apiUrlExplanation": "可使用站点自身的某个地址（请求将发往其 /api 路径），或使用专用主机，例如 api.example.com。将站点迁移到新域名时，请同时修改此项：此处保留的主机将不再提供站点服务。留空则使用请求来源的地址。",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "访客在浏览器检查页面上看到的标题。适用于所有站点。",
       "browserCheckPageMessage": "浏览器检查提示信息",
       "browserCheckPageMessageHelp": "浏览器检查页面标题下方显示的信息。适用于所有站点。",
+      "busyPageTitle": "请求过多时的标题",
+      "busyPageMessage": "请求过多时的消息",
+      "busyPageHelp": "访客超过每分钟请求上限时看到的内容。等待结束后页面会自动重新打开。适用于所有网站。",
       "rateLimitWindowMilliseconds": "速率限制时段（毫秒）",
       "everyCounterAboveResetsAfter": "上述所有计数器在此时段结束后重置。例如：60000 为一分钟。采用固定时段：触发限制的调用方最多会被锁定这么长时间，因此请设置得较短。更改后计数器将重新开始。",
       "pluginDatabaseCallsPerMinute": "插件每分钟数据库调用次数",

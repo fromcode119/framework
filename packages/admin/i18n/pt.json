@@ -767,7 +767,7 @@
       "title": "Não faz parte do espaço de trabalho {{label}}",
       "body": "A aparência {{label}} mostra apenas as áreas para as quais foi criada. Esta página pertence à administração padrão.",
       "back": "Voltar a {{label}}",
-      "switch": "Mudar de aparência / abrir administração padrão"
+      "switch": "Mudar de aparência"
     },
     "forge": {
       "noExtension": "Não está registada nenhuma extensão de espaço de trabalho de IA. Adicione uma extensão de administração que monte <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Ordem das secções da conta",
       "accountSectionOrderDescription": "A ordem das secções no menu da conta do cliente: as respetivas chaves (o endereço /account/<key>), separadas por vírgulas. As secções indicadas aparecem primeiro, por esta ordem; as restantes mantêm a ordem predefinida a seguir. Em branco mantém a ordem predefinida.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Secções ocultas da conta",
+      "accountSectionsHiddenDescription": "Secções que não aparecem na conta do cliente: as suas chaves (o endereço /account/<key>), separadas por vírgulas. Em branco, são apresentadas todas as secções.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Endereço da API (API URL)",
       "apiUrlDescription": "O endereço público da API da plataforma. O gateway envia todos os pedidos para este host para a API, e não para o site.",
       "apiUrlExplanation": "Use um dos endereços do próprio site (os pedidos vão para o caminho /api) ou um host dedicado, como api.example.com. Ao mudar o site para um novo domínio, altere também este valor: um host deixado aqui deixa de servir o site. Em branco usa o endereço de onde veio o pedido.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "O título que os visitantes veem na página de verificação do navegador. Aplica-se a todos os sites.",
       "browserCheckPageMessage": "Mensagem da verificação do navegador",
       "browserCheckPageMessageHelp": "A mensagem por baixo do título na página de verificação do navegador. Aplica-se a todos os sites.",
+      "busyPageTitle": "Título com demasiados pedidos",
+      "busyPageMessage": "Mensagem com demasiados pedidos",
+      "busyPageHelp": "O que vê um visitante que ultrapassou o limite de pedidos por minuto. A página volta a abrir sozinha quando a espera termina. Aplica-se a todos os sites.",
       "rateLimitWindowMilliseconds": "Janela do limite de taxa (milissegundos)",
       "everyCounterAboveResetsAfter": "Todos os contadores acima são reiniciados ao fim desta janela. Exemplo: 60000 corresponde a um minuto. Janela fixa: um chamador que ultrapasse um limite fica bloqueado até este tempo, por isso mantenha-a curta. Alterá-la reinicia os contadores.",
       "pluginDatabaseCallsPerMinute": "Chamadas à base de dados por plugin por minuto",

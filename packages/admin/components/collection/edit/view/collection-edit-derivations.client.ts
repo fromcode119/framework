@@ -13,6 +13,7 @@ import { CollectionEditFieldDepth } from '@/components/collection/edit/view/coll
 import { AdminPageRegistry } from '@/lib/appearance/admin-page-registry';
 import { AdminPageKeys } from '@/lib/appearance/admin-page-keys';
 import { FieldLevel } from '@fromcode119/core/client';
+import { RecordTitle } from '@/components/collection/record-title';
 import { RecordSectionFields } from '@/components/collection/edit/record-section-fields';
 
 /**
@@ -101,7 +102,7 @@ export class CollectionEditDerivations {
     const sourceField = collection?.admin?.useAsTitle || (collection?.fields.find((f: IField) => f.name === 'name' || f.name === 'title')?.name);
     const sourceValue = sourceField ? services.localization.resolveLocalizedText(formData[sourceField], preferredLocale) : '';
     const resolvedTitleValue = (collection?.admin?.useAsTitle
-      ? services.localization.resolveLocalizedText(formData[collection.admin.useAsTitle], preferredLocale)
+      ? RecordTitle.read(collection, collection.admin.useAsTitle, services.localization.resolveLocalizedText(formData[collection.admin.useAsTitle], preferredLocale))
       : '')
       || services.localization.resolveLocalizedText(formData.title, preferredLocale)
       || services.localization.resolveLocalizedText(formData.name, preferredLocale);
@@ -125,6 +126,15 @@ export class CollectionEditDerivations {
     };
 
     /**
+     * A new record has nothing yet in a field only the runtime writes (when it was sent, what an import
+     * brought over), and the form is where a person types: such a field is on the saved record, not here.
+     * One that arrives filled, is required, or draws its own interface stays.
+     */
+    const isWrittenLater = (field: IField) => isNew && field.admin?.readOnly === true && !field.required
+      && field.defaultValue === undefined && (!field.admin?.component || RecordSectionFields.displaysOnly(field))
+      && (formData?.[field.name] === undefined || formData?.[field.name] === null || formData?.[field.name] === '');
+
+    /**
      * A field whose control is rendered by a SIBLING field's component, so the standard renderer must
      * not draw it a second time.
      *
@@ -145,12 +155,12 @@ export class CollectionEditDerivations {
     const shownData = CollectionEditDerivations.shown(collection?.fields || [], formData);
 
     const sidebarFields = (collection?.fields || []).filter((f: IField) =>
-      FieldPosition.resolve(f.admin?.position) === FieldPosition.SIDEBAR && !f.admin?.hidden && !isRenderedBySibling(f) && f.name !== 'customPermalink' &&
+      FieldPosition.resolve(f.admin?.position) === FieldPosition.SIDEBAR && !f.admin?.hidden && !isRenderedBySibling(f) && !isWrittenLater(f) && f.name !== 'customPermalink' &&
       services.validation.evaluateCondition(f.admin?.condition, shownData, f.name));
     const sidebarGrouped = CollectionEditDerivations.groupSidebar(sidebarFields.map(drawnField));
 
     const mainFields = (collection?.fields || []).filter((field: IField) => {
-      if (field.admin?.hidden || isRenderedBySibling(field) || FieldPosition.resolve(field.admin?.position) === FieldPosition.SIDEBAR) return false;
+      if (field.admin?.hidden || isRenderedBySibling(field) || isWrittenLater(field) || FieldPosition.resolve(field.admin?.position) === FieldPosition.SIDEBAR) return false;
       if (!services.validation.evaluateCondition(field.admin?.condition, shownData, field.name)) return false;
       if (collection?.admin?.tabs && collection.admin.tabs.length > 0) {
         const fieldTab = field.admin?.tab || collection.admin.tabs[0].name;

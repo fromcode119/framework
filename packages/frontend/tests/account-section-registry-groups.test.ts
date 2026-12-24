@@ -53,4 +53,11 @@ describe('AccountSectionRegistry groups and merges', () => {
     expect(AccountSectionRegistry.build(panels, order('')).map((s) => s.key))
       .toEqual(['overview', 'orders', 'wishlist', 'security']);
   });
+
+  it('leaves out the sections the operator hid', () => {
+    const panels = [panel({ key: 'overview' }), panel({ key: 'books' }), panel({ key: 'orders' })];
+    const hidden = (value: string) => ({ _system: { account_sections_hidden: value } });
+    expect(AccountSectionRegistry.build(panels, hidden('books, shipments')).map((s) => s.key)).toEqual(['orders', 'overview']);
+    expect(AccountSectionRegistry.build(panels, hidden('')).map((s) => s.key)).toHaveLength(3);
+  });
 });

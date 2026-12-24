@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
-## [0.2.895] - 2026-12-24
+## [0.2.898] - 2026-12-24
 
 ### Changed
 
@@ -20,7 +20,52 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 - The assistant works in any language: it finds text in every alphabet, and finds a record by the name a person says.
 - A setting it changes is saved the way the settings page saves it, with the same locks and the same record of who changed it.
+- It changes only settings a page of the console shows, and marks the row it means.
 - A conversation is open only to the person who had it, and the assistant reads declared settings only, never a credential.
+
+## [0.2.897] - 2026-12-24
+
+### Added
+
+- The card of a running update can be closed; how the update ended is still shown.
+- System events on the dashboard say whose sign-in or account they are about.
+
+### Changed
+
+- A new record leaves out the fields only the platform fills in later.
+- The list of sites names each plugin instead of showing its code.
+
+### Fixed
+
+- A record titled by a date shows it as a date, not as stored text.
+- Long collection names in a role are shown in full on a phone.
+- A page outside a site's console names the site, not its appearance.
+
+## [0.2.896] - 2026-12-24
+
+### Added
+
+- A site can leave sections out of the customer account from General settings.
+- Extensions can use the shared choice list and date field in the customer account.
+
+### Changed
+
+- The customer account has a new layout for its menu, cards, fields and buttons.
+
+## [0.2.895] - 2026-12-24
+
+### Changed
+
+- A visitor who goes over the requests-per-minute limit sees a page that opens the asked-for one by itself; its words are in Settings, Security.
+- The address of a plugin without a page of its own opens the first page in its menu.
+- A notification that mentions a page of the console opens it.
+- A list and a record show words instead of stored codes where a collection declares them, and a record link or step can depend on a value inside another field.
+
+### Fixed
+
+- On a phone, buttons no longer lie over the title of a card, and why a button cannot be pressed has a line of its own.
+- The assistant, the activity list and the settings menu speak the language of the console.
+- The updates page no longer calls the platform up to date while it is updating.
 
 ## [0.2.894] - 2026-12-24
 

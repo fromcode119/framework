@@ -767,7 +767,7 @@
       "title": "{{label}} 워크스페이스에 포함되지 않음",
       "body": "{{label}} 화면 구성은 해당 용도의 영역만 표시합니다. 이 페이지는 표준 관리 화면에 있습니다.",
       "back": "{{label}}(으)로 돌아가기",
-      "switch": "화면 구성 전환 / 표준 관리 화면 열기"
+      "switch": "화면 구성 전환"
     },
     "forge": {
       "noExtension": "등록된 AI 워크스페이스 확장이 없습니다. <code>admin.minimal.root</code>를 마운트하는 관리 확장을 추가하세요."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "계정 섹션 순서",
       "accountSectionOrderDescription": "고객 계정 메뉴의 섹션 순서입니다. 섹션 키(주소 /account/<key>)를 쉼표로 구분해 입력합니다. 나열한 섹션이 이 순서대로 먼저 표시되고, 나머지는 그 뒤에 기본 순서대로 표시됩니다. 비워 두면 기본 순서를 유지합니다.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "숨긴 계정 섹션",
+      "accountSectionsHiddenDescription": "고객 계정에서 제외할 섹션: 해당 키(주소 /account/<key>)를 쉼표로 구분해 입력합니다. 비워 두면 모든 섹션이 표시됩니다.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API 주소(API URL)",
       "apiUrlDescription": "플랫폼 API의 공개 주소입니다. 게이트웨이는 이 호스트로 들어오는 모든 요청을 사이트가 아닌 API로 보냅니다.",
       "apiUrlExplanation": "사이트의 자체 주소 중 하나(요청은 /api 경로로 전달됨) 또는 api.example.com 같은 전용 호스트를 사용하세요. 사이트를 새 도메인으로 옮길 때는 이 값도 변경해야 합니다. 여기에 남은 호스트는 더 이상 사이트를 제공하지 않습니다. 비워 두면 요청이 들어온 주소를 사용합니다.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "브라우저 확인 페이지에서 방문자에게 표시되는 제목입니다. 모든 사이트에 적용됩니다.",
       "browserCheckPageMessage": "브라우저 확인 메시지",
       "browserCheckPageMessageHelp": "브라우저 확인 페이지의 제목 아래에 표시되는 메시지입니다. 모든 사이트에 적용됩니다.",
+      "busyPageTitle": "요청이 너무 많을 때 제목",
+      "busyPageMessage": "요청이 너무 많을 때 메시지",
+      "busyPageHelp": "분당 요청 한도를 넘은 방문자에게 보이는 내용입니다. 대기 시간이 끝나면 페이지가 저절로 다시 열립니다. 모든 사이트에 적용됩니다.",
       "rateLimitWindowMilliseconds": "속도 제한 기간(밀리초)",
       "everyCounterAboveResetsAfter": "이 기간이 지나면 위의 모든 카운터가 초기화됩니다. 예: 60000은 1분입니다. 고정 기간 방식이므로 한도에 도달한 호출자는 최대 이 기간 동안 차단됩니다. 짧게 유지하세요. 값을 변경하면 카운터가 다시 시작됩니다.",
       "pluginDatabaseCallsPerMinute": "플러그인 분당 데이터베이스 호출 수",

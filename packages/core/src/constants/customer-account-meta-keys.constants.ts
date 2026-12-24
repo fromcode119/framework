@@ -19,6 +19,8 @@ export class CustomerAccountMetaKeys {
     APP_ANONYMOUS_ENABLED: 'app_anonymous_enabled',
     /** The customer account menu order: section keys (the `/account/<key>` address), comma separated. */
     ACCOUNT_SECTION_ORDER: 'account_section_order',
+    /** The customer account sections this site does not offer: section keys, comma separated. */
+    ACCOUNT_SECTIONS_HIDDEN: 'account_sections_hidden',
     /**
      * Sign-up on this site also creates the new account its OWN workspace, from this preset (an installed
      * appearance's `workspace` block). Blank = sign-up creates an account only. Set by a platform admin

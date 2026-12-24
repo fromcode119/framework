@@ -767,7 +767,7 @@
       "title": "{{label}} çalışma alanının parçası değil",
       "body": "{{label}} görünümü yalnızca kendisi için tasarlanmış alanları gösterir. Bu sayfa standart yönetim panelinde yer alır.",
       "back": "{{label}} görünümüne dön",
-      "switch": "Görünümü değiştir / standart yönetim panelini aç"
+      "switch": "Görünümü değiştir"
     },
     "forge": {
       "noExtension": "Kayıtlı bir yapay zekâ çalışma alanı uzantısı yok. <code>admin.minimal.root</code> bağlayan bir yönetim uzantısı ekleyin."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Hesap bölümü sırası",
       "accountSectionOrderDescription": "Müşteri hesap menüsündeki bölümlerin sırası: virgülle ayrılmış anahtarları (/account/<key> adresi). Listelenen bölümler bu sırayla önce gelir; diğerleri varsayılan sıralarıyla ardından gelir. Boş bırakılırsa varsayılan sıra korunur.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Gizli hesap bölümleri",
+      "accountSectionsHiddenDescription": "Müşteri hesabında gösterilmeyen bölümler: virgülle ayrılmış anahtarları (/account/<key> adresi). Boş bırakılırsa tüm bölümler gösterilir.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API adresi (API URL)",
       "apiUrlDescription": "Platform API'sinin herkese açık adresi. Ağ geçidi bu ana makineye gelen her isteği siteye değil API'ye gönderir.",
       "apiUrlExplanation": "Sitenin kendi adreslerinden birini (istekler /api yoluna gider) ya da api.example.com gibi ayrı bir ana makine kullanın. Siteyi yeni bir alan adına taşıdığınızda bunu da değiştirin: burada bırakılan bir ana makine siteye hizmet vermeyi durdurur. Boş bırakılırsa isteğin geldiği adres kullanılır.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Ziyaretçilerin tarayıcı denetimi sayfasında gördüğü başlık. Tüm siteler için geçerlidir.",
       "browserCheckPageMessage": "Tarayıcı Denetimi Mesajı",
       "browserCheckPageMessageHelp": "Tarayıcı denetimi sayfasında başlığın altındaki mesaj. Tüm siteler için geçerlidir.",
+      "busyPageTitle": "Çok fazla istek başlığı",
+      "busyPageMessage": "Çok fazla istek mesajı",
+      "busyPageHelp": "Dakikadaki istek sınırını aşan ziyaretçinin gördüğü sayfa. Bekleme süresi bitince sayfa kendiliğinden yeniden açılır. Tüm siteler için geçerlidir.",
       "rateLimitWindowMilliseconds": "Hız Sınırı Aralığı (milisaniye)",
       "everyCounterAboveResetsAfter": "Yukarıdaki tüm sayaçlar bu süre dolduğunda sıfırlanır. Örnek: 60000 bir dakikadır. Sabit aralık: sınırı aşan bir çağıran bu süreye kadar engellenir, bu yüzden kısa tutun. Değiştirmek sayaçları sıfırlar.",
       "pluginDatabaseCallsPerMinute": "Dakika başına eklenti veritabanı çağrısı",

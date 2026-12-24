@@ -767,7 +767,7 @@
       "title": "Not part of the {{label}} workspace",
       "body": "The {{label}} appearance only shows the areas it’s built for. This page lives in the standard admin.",
       "back": "Back to {{label}}",
-      "switch": "Switch appearance / open standard admin"
+      "switch": "Switch appearance"
     },
     "forge": {
       "noExtension": "No AI workspace extension is registered. Add an admin extension that mounts <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Account section order",
       "accountSectionOrderDescription": "The order of the sections in the customer account menu: their keys (the address /account/<key>), separated by commas. Listed sections come first in this order; the rest keep their default order after them. Blank keeps the default order.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Hidden account sections",
+      "accountSectionsHiddenDescription": "Sections left out of the customer account: their keys (the address /account/<key>), separated by commas. Blank offers every section.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API address (API URL)",
       "apiUrlDescription": "The public address of the platform API. The gateway sends every request for this host to the API, not to the site.",
       "apiUrlExplanation": "Use one of the site's own addresses (requests go to its /api path) or a dedicated host such as api.example.com. When you move the site to a new domain, change this too: a host left here stops serving the site. Blank uses the address the request came from.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "The heading visitors see on the browser check page. Applies to every site.",
       "browserCheckPageMessage": "Browser Check Message",
       "browserCheckPageMessageHelp": "The message under the heading on the browser check page. Applies to every site.",
+      "busyPageTitle": "Too Many Requests Heading",
+      "busyPageMessage": "Too Many Requests Message",
+      "busyPageHelp": "What a visitor sees after going over the requests-per-minute limit. The page opens again by itself when the wait is over. Applies to every site.",
       "rateLimitWindowMilliseconds": "Rate Limit Window (milliseconds)",
       "everyCounterAboveResetsAfter": "Every counter above resets after this window elapses. Example: 60000 is one minute. Fixed-window: a caller who trips a limit is locked out for up to this long, so keep it short. Changing it restarts the counters.",
       "pluginDatabaseCallsPerMinute": "Plugin database calls per minute",

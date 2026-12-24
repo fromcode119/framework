@@ -10,12 +10,14 @@ import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { DataTable } from '@/components/ui/view/data-table.client';
 import { Column } from '@/components/ui/column';
 import { SiteRecord } from '@/lib/tenants/site-record';
+import { SiteInventory } from '@/lib/tenants/site-inventory';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** The sites list. Presentational: every action is a callback into the page. */
 export class SitesTable extends PureReactor {
   @prop declare theme: ThemeMode;
   @prop declare sites: SiteRecord[];
+  @prop declare inventory: SiteInventory;
   @prop declare busyId: string | null;
   @prop declare onOpen: (site: SiteRecord) => void;
   @prop declare onExport: (site: SiteRecord) => void;
@@ -55,10 +57,15 @@ export class SitesTable extends PureReactor {
         <Badge variant={site.isActive ? BadgeVariant.SUCCESS : BadgeVariant.WARNING}>{AdminI18n.optional(`sites.stateValue.${site.state}`) || site.state}</Badge>
       ) },
       { id: 'members', header: AdminI18n.t('sites.members'), accessor: (site) => String(site.memberCount) },
-      { id: 'plugins', header: AdminI18n.t('sites.plugins'), accessor: (site) => (site.plugins.length ? site.plugins.join(', ') : <span className="fc-sites__none">{AdminI18n.t('sites.none')}</span>) },
+      { id: 'plugins', header: AdminI18n.t('sites.plugins'), accessor: (site) => (site.plugins.length ? site.plugins.map((slug) => this.pluginName(slug)).join(', ') : <span className="fc-sites__none">{AdminI18n.t('sites.none')}</span>) },
       { id: 'theme', header: AdminI18n.t('sites.theme'), accessor: (site) => (site.theme ? site.theme : <span className="fc-sites__none">{AdminI18n.t('sites.noThemeShort')}</span>) },
       { id: 'export', header: AdminI18n.t('sites.lastExport'), accessor: (site) => (site.lastExport ? <span className="fc-sites__export" title={site.lastExport}>{SitesTable.exportedAt(site.lastExport)}</span> : <span className="fc-sites__none">{AdminI18n.t('sites.never')}</span>) },
     ];
+  }
+
+  /** By its name; the code only of one that is no longer installed. */
+  private pluginName(slug: string): string {
+    return this.inventory.plugins.find((plugin) => plugin.slug === slug)?.name || slug;
   }
 
   /** `tenant-<slug>-2026-09-05T12-00-00-000Z.tar.gz` → `2026-09-05 12:00`. The full name is in the title. */

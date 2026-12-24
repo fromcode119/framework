@@ -90,6 +90,12 @@ export class GeneralSignInCard extends PureReactor {
     this.setSettings((prev) => ({ ...prev, account_section_order }));
   }
 
+  @bound
+  protected changeAccountSectionsHidden(e: { target: { value: string } }): void {
+    const account_sections_hidden = e.target.value;
+    this.setSettings((prev) => ({ ...prev, account_sections_hidden }));
+  }
+
   render(): ReactNode {
     const settings = this.settings;
     const theme = this.theme;
@@ -214,6 +220,21 @@ export class GeneralSignInCard extends PureReactor {
                   onChange={this.changeAccountSectionOrder}
                   className="fc-settings-short"
                   placeholder={AdminI18n.t('settings.general.accountSectionOrderPlaceholder')}
+                />
+              </SettingRow>
+            )}
+
+            {this.shown('account_sections_hidden') && (
+              <SettingRow
+                theme={theme}
+                title={AdminI18n.t('settings.general.accountSectionsHidden')}
+                description={AdminI18n.t('settings.general.accountSectionsHiddenDescription')}
+              >
+                <Input
+                  value={settings.account_sections_hidden}
+                  onChange={this.changeAccountSectionsHidden}
+                  className="fc-settings-short"
+                  placeholder={AdminI18n.t('settings.general.accountSectionsHiddenPlaceholder')}
                 />
               </SettingRow>
             )}

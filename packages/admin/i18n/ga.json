@@ -767,7 +767,7 @@
       "title": "Ní cuid de spás oibre {{label}} é",
       "body": "Ní thaispeánann cuma {{label}} ach na limistéir a ndearnadh dóibh í. Tá an leathanach seo sa riarachán caighdeánach.",
       "back": "Ar ais chuig {{label}}",
-      "switch": "Athraigh an chuma / oscail an riarachán caighdeánach"
+      "switch": "Athraigh an chuma"
     },
     "forge": {
       "noExtension": "Níl aon síneadh spáis oibre AI cláraithe. Cuir síneadh riaracháin leis a fheistíonn <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Ord rannóga an chuntais",
       "accountSectionOrderDescription": "Ord na rannóg i roghchlár chuntas an chustaiméara: a n-eochracha (an seoladh /account/<key>), scartha le camóga. Tagann na rannóga liostaithe ar dtús san ord seo; coinníonn an chuid eile a n-ord réamhshocraithe ina ndiaidh. Má fhágtar folamh é, coinnítear an t-ord réamhshocraithe.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Rannóga ceilte den chuntas",
+      "accountSectionsHiddenDescription": "Rannóga a fhágtar amach as cuntas an chustaiméara: a n-eochracha (an seoladh /account/<key>), scartha le camóga. Má fhágtar bán é, taispeántar gach rannóg.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Seoladh an API (API URL)",
       "apiUrlDescription": "Seoladh poiblí API an ardáin. Seolann an geata gach iarratas don óstach seo chuig an API, ní chuig an suíomh.",
       "apiUrlExplanation": "Úsáid ceann de sheoltaí an tsuímh féin (téann iarratais chuig a chosán /api) nó óstach tiomnaithe ar nós api.example.com. Nuair a bhogann tú an suíomh chuig fearann nua, athraigh é seo freisin: stopann óstach a fágadh anseo ag freastal ar an suíomh. Má fhágtar folamh é, úsáidtear an seoladh ónar tháinig an t-iarratas.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "An ceannteideal a fheiceann cuairteoirí ar leathanach na seiceála brabhsálaí. Bíonn feidhm aige ar gach suíomh.",
       "browserCheckPageMessage": "Teachtaireacht na Seiceála Brabhsálaí",
       "browserCheckPageMessageHelp": "An teachtaireacht faoin gceannteideal ar leathanach na seiceála brabhsálaí. Bíonn feidhm aige ar gach suíomh.",
+      "busyPageTitle": "Ceannteideal nuair atá an iomarca iarratas ann",
+      "busyPageMessage": "Teachtaireacht nuair atá an iomarca iarratas ann",
+      "busyPageHelp": "An méid a fheiceann cuairteoir a sháraigh teorainn na n-iarratas in aghaidh an nóiméid. Osclaíonn an leathanach arís uaidh féin nuair a bhíonn an fanacht thart. Baineann sé le gach suíomh.",
       "rateLimitWindowMilliseconds": "Fuinneog Teorann Ráta (milleasoicindí)",
       "everyCounterAboveResetsAfter": "Athshocraítear gach áiritheoir thuas tar éis don fhuinneog seo dul thart. Sampla: is nóiméad amháin é 60000. Fuinneog sheasta: glasáiltear glaoiteoir a sháraíonn teorainn ar feadh suas leis an achar seo, mar sin coinnigh gearr é. Má athraítear é atosaítear na háiritheoirí.",
       "pluginDatabaseCallsPerMinute": "Glaonna bunachar sonraí breiseáin in aghaidh an nóiméid",

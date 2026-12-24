@@ -767,7 +767,7 @@
       "title": "Không thuộc không gian làm việc {{label}}",
       "body": "Giao diện {{label}} chỉ hiển thị các khu vực được thiết kế cho nó. Trang này nằm trong trang quản trị tiêu chuẩn.",
       "back": "Quay lại {{label}}",
-      "switch": "Đổi giao diện / mở trang quản trị tiêu chuẩn"
+      "switch": "Đổi giao diện"
     },
     "forge": {
       "noExtension": "Chưa đăng ký tiện ích mở rộng không gian AI nào. Hãy thêm một tiện ích quản trị gắn vào <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Thứ tự mục tài khoản",
       "accountSectionOrderDescription": "Thứ tự các mục trong menu tài khoản khách hàng: khóa của chúng (địa chỉ /account/<key>), phân tách bằng dấu phẩy. Các mục được liệt kê sẽ đứng đầu theo thứ tự này; các mục còn lại giữ thứ tự mặc định phía sau. Để trống sẽ giữ thứ tự mặc định.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Các mục tài khoản bị ẩn",
+      "accountSectionsHiddenDescription": "Các mục không hiển thị trong tài khoản khách hàng: khóa của chúng (địa chỉ /account/<key>), phân tách bằng dấu phẩy. Để trống sẽ hiển thị mọi mục.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Địa chỉ API (API URL)",
       "apiUrlDescription": "Địa chỉ công khai của API nền tảng. Gateway chuyển mọi yêu cầu tới host này đến API, không đến trang.",
       "apiUrlExplanation": "Dùng một trong các địa chỉ của chính trang (yêu cầu đi tới đường dẫn /api) hoặc một host riêng như api.example.com. Khi chuyển trang sang tên miền mới, hãy đổi cả mục này: host còn để ở đây sẽ ngừng phục vụ trang. Để trống sẽ dùng địa chỉ mà yêu cầu gửi đến.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Tiêu đề khách truy cập thấy trên trang kiểm tra trình duyệt. Áp dụng cho mọi trang web.",
       "browserCheckPageMessage": "Thông điệp kiểm tra trình duyệt",
       "browserCheckPageMessageHelp": "Thông điệp bên dưới tiêu đề trên trang kiểm tra trình duyệt. Áp dụng cho mọi trang web.",
+      "busyPageTitle": "Tiêu đề khi có quá nhiều yêu cầu",
+      "busyPageMessage": "Thông báo khi có quá nhiều yêu cầu",
+      "busyPageHelp": "Nội dung khách thấy khi vượt giới hạn yêu cầu mỗi phút. Trang tự mở lại khi hết thời gian chờ. Áp dụng cho mọi trang web.",
       "rateLimitWindowMilliseconds": "Khoảng thời gian giới hạn tần suất (mili giây)",
       "everyCounterAboveResetsAfter": "Mọi bộ đếm ở trên được đặt lại sau khoảng thời gian này. Ví dụ: 60000 là một phút. Cửa sổ cố định: bên gọi vượt giới hạn sẽ bị chặn tối đa trong khoảng thời gian này, vì vậy hãy đặt ngắn. Thay đổi giá trị sẽ khởi động lại các bộ đếm.",
       "pluginDatabaseCallsPerMinute": "Số lệnh gọi cơ sở dữ liệu của plugin mỗi phút",

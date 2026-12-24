@@ -6,6 +6,7 @@ import { IField } from '@core/interfaces/field.interface';
 import { ICollectionArchive } from '@core/collections/interfaces/collection-archive.interface';
 import { ICollectionProtection } from '@core/collections/interfaces/collection-protection.interface';
 import { ICollectionListView } from '@core/collections/interfaces/collection-list-view.interface';
+import { ICollectionRecordStepCondition } from '@core/collections/interfaces/collection-record-step-condition.interface';
 import { ICollectionRecordView } from '@core/collections/interfaces/collection-record-view.interface';
 import { ICollectionPublicContent } from '@core/collections/interfaces/collection-public-content.interface';
 
@@ -150,8 +151,9 @@ export interface ICollection {
        * are (an order's payment row, and the payment record behind it). `emptyUnless` names fields of
        * this record that, once filled, already say what the part's records would (a tracking number on
        * a shipped order): the `empty` words are then not shown, since they would contradict the record.
+       * A condition there asks for certain values of a field instead of any.
        */
-      parts?: Record<string, { section: string; empty?: string; emptyUnless?: string[]; menu?: boolean }>;
+      parts?: Record<string, { section: string; empty?: string; emptyUnless?: Array<string | ICollectionRecordStepCondition>; menu?: boolean }>;
     };
     /** The operator cannot change rows here. See `disableCreate`. */
     disableEdit?: boolean;

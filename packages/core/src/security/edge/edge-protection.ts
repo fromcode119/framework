@@ -28,6 +28,9 @@ export class EdgeProtection {
     readonly scannerBanAfter: number = 0,
     /** Minutes a stopped address is refused on every site. */
     readonly scannerBanMinutes: number = 0,
+    /** The page a visitor over the request limit sees: its heading and its message. */
+    readonly busyTitle: string = '',
+    readonly busyMessage: string = '',
   ) {}
 
   /** The rules for this site: its own entry, else the platform's, else none. */
@@ -62,6 +65,8 @@ export class EdgeProtection {
       siteRules: this.siteRules.map((rules) => rules.toJSON()),
       scannerBanAfter: this.scannerBanAfter,
       scannerBanMinutes: this.scannerBanMinutes,
+      busyTitle: this.busyTitle,
+      busyMessage: this.busyMessage,
     };
   }
 
@@ -84,6 +89,8 @@ export class EdgeProtection {
       list(value.siteRules).map((rules) => EdgeSiteRules.fromJson(rules)),
       positive(value.scannerBanAfter),
       positive(value.scannerBanMinutes),
+      String(value.busyTitle ?? ''),
+      String(value.busyMessage ?? ''),
     );
   }
 }

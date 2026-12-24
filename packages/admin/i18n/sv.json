@@ -767,7 +767,7 @@
       "title": "Ingår inte i arbetsytan {{label}}",
       "body": "Utseendet {{label}} visar bara de områden det är byggt för. Den här sidan finns i standardadministrationen.",
       "back": "Tillbaka till {{label}}",
-      "switch": "Byt utseende / öppna standardadministrationen"
+      "switch": "Byt utseende"
     },
     "forge": {
       "noExtension": "Inget AI-arbetsytetillägg är registrerat. Lägg till ett administratörstillägg som monterar <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Ordning för kontosektioner",
       "accountSectionOrderDescription": "Ordningen på sektionerna i kundens kontomeny: deras nycklar (adressen /account/<key>), separerade med kommatecken. Listade sektioner visas först i denna ordning; övriga behåller sin standardordning efter dem. Tomt behåller standardordningen.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Dolda kontosektioner",
+      "accountSectionsHiddenDescription": "Sektioner som utelämnas från kundkontot: deras nycklar (adressen /account/<key>), avgränsade med kommatecken. Tomt visar alla sektioner.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API-adress (API URL)",
       "apiUrlDescription": "Plattforms-API:ts publika adress. Gatewayen skickar alla förfrågningar för denna värd till API:t, inte till webbplatsen.",
       "apiUrlExplanation": "Använd en av webbplatsens egna adresser (förfrågningar går till dess /api-sökväg) eller en dedikerad värd som api.example.com. När du flyttar webbplatsen till en ny domän ska du ändra även detta: en värd som lämnas kvar här slutar betjäna webbplatsen. Tomt använder adressen som förfrågan kom från.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Rubriken som besökare ser på sidan för webbläsarkontroll. Gäller alla webbplatser.",
       "browserCheckPageMessage": "Meddelande för webbläsarkontroll",
       "browserCheckPageMessageHelp": "Meddelandet under rubriken på sidan för webbläsarkontroll. Gäller alla webbplatser.",
+      "busyPageTitle": "Rubrik vid för många förfrågningar",
+      "busyPageMessage": "Meddelande vid för många förfrågningar",
+      "busyPageHelp": "Vad en besökare ser efter att ha överskridit gränsen för förfrågningar per minut. Sidan öppnas igen av sig själv när väntetiden är slut. Gäller alla webbplatser.",
       "rateLimitWindowMilliseconds": "Tidsfönster för hastighetsgräns (millisekunder)",
       "everyCounterAboveResetsAfter": "Alla räknare ovan nollställs när detta tidsfönster har gått. Exempel: 60000 är en minut. Fast fönster: en anropare som överskrider en gräns spärras i upp till så lång tid, så håll det kort. En ändring startar om räknarna.",
       "pluginDatabaseCallsPerMinute": "Databasanrop per minut för tillägg",

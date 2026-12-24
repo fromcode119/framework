@@ -14,6 +14,7 @@ import { AccountTranslations } from '@react/account/account-translations';
 import { AccountSectionIcons } from '@react/account/account-section-icons';
 import { AccountSectionRegistry } from '@react/account/account-section-registry';
 import { AccountClass } from '@react/account/account-class';
+import { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 import { AccountSignOut } from '@react/account/sign-out';
 import { AccountWho } from '@react/account/account-who';
 import { AccountSummaryLoader } from '@react/account/account-summary-loader';
@@ -34,6 +35,7 @@ export class AccountShellDefault extends Reactor {
   @prop declare page?: any;
   @state section: string = '';
   @state query: string = '';
+  @state waited: boolean = false;
   static contextType = TranslationContext.Context;
   declare context: ContextType<typeof TranslationContext.Context>;
 
@@ -47,10 +49,14 @@ export class AccountShellDefault extends Reactor {
 
   private boundPopState?: () => void;
   private unsubscribe?: () => void;
+  private waiting?: number;
+
+  /** How long an address may name a section nobody has registered yet: plugins add theirs as they load. */
+  private static readonly SECTION_WAIT_MS = 6000;
 
   constructor(props: { page?: any }) {
     super(props);
-    this.state = { section: AccountShellDefault.readSectionFromUrl(), query: '' };
+    this.state = { section: AccountShellDefault.readSectionFromUrl(), query: '', waited: false };
   }
 
   /** The requested section — the same answer on the server and in the browser (`RenderLocationUtils`). */
@@ -67,6 +73,7 @@ export class AccountShellDefault extends Reactor {
       window.addEventListener('popstate', this.boundPopState);
     }
     this.revealActiveLink();
+    this.waiting = Platform.isBrowser ? window.setTimeout(() => this.setState({ waited: true }), AccountShellDefault.SECTION_WAIT_MS) : undefined;
   }
 
   componentDidUpdate(): void {
@@ -85,6 +92,7 @@ export class AccountShellDefault extends Reactor {
 
   componentWillUnmount(): void {
     this.unsubscribe?.();
+    if (this.waiting) window.clearTimeout(this.waiting);
     if (Platform.isBrowser && this.boundPopState) {
       window.removeEventListener('popstate', this.boundPopState);
     }
@@ -186,6 +194,17 @@ export class AccountShellDefault extends Reactor {
     return count ? <span className={AccountClass.of('navcount')}>{count}</span> : null;
   }
 
+  /** The way back to the first page, for a theme that shows one section at a time on a phone; hidden by default. */
+  private renderBack(sections: any[], translate: (k: string, p?: any, d?: string) => string): ReactNode {
+    if (!sections.some((section) => section.key === AccountShellDefault.OVERVIEW)) return null;
+    const href = AccountRouteUtils.sectionPath(AccountShellDefault.OVERVIEW);
+    return (
+      <a className={AccountClass.of('back')} href={href} onClick={(event) => this.handleNavClick(event, AccountShellDefault.OVERVIEW, href)}>
+        {translate('account.shell.title', undefined, 'My account')}
+      </a>
+    );
+  }
+
   private renderShell(slots: Record<string, any[]>, t?: (k: string, p?: any, d?: string) => string, globalSettings?: Record<string, unknown>): ReactNode {
     const translate = typeof t === 'function' ? t : (_k: string, _p?: any, d?: string) => d || _k;
     const sections = AccountSectionRegistry.buildAll(slots[this.SLOT_NAME], globalSettings);
@@ -200,12 +219,16 @@ export class AccountShellDefault extends Reactor {
       );
     }
 
-    const active = AccountSectionRegistry.resolve(sections, this.section) || sections[0];
+    const asked = AccountSectionRegistry.resolve(sections, this.section);
+    // A section opened by its address may still be loading: keep the page's shape rather than show the
+    // overview for a moment and then swap it. A name nobody ever registers falls back to the overview.
+    if (!asked && this.section && !this.waited) return <AccountShellSkeleton />;
+    const active = asked || sections[0];
     const activeLabel = translate(active.labelKey, undefined, active.labelKey);
     const activeDescription = active.descriptionKey ? translate(active.descriptionKey, undefined, '') : '';
 
     return (
-      <div className={AccountClass.of()}>
+      <div className={AccountClass.of(undefined, active.key === AccountShellDefault.OVERVIEW ? 'home' : 'section')}>
         <div className={AccountClass.of('body')}>
           <nav className={AccountClass.of('nav')} aria-label={translate('account.shell.nav', undefined, 'Account sections')}>
             <AccountSummaryLoader contributors={slots['account.overview.stats'] || []} />
@@ -229,6 +252,7 @@ export class AccountShellDefault extends Reactor {
                 "Overview" heading above it would say the same thing twice. */}
             {active.key === AccountShellDefault.OVERVIEW ? null : (
               <header className={AccountClass.of('header')}>
+                {this.renderBack(sections, translate)}
                 <h1 className={AccountClass.of('title')}>{activeLabel}</h1>
                 {activeDescription ? <p className={AccountClass.of('lead')}>{activeDescription}</p> : null}
               </header>

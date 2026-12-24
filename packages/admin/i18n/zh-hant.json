@@ -767,7 +767,7 @@
       "title": "不屬於 {{label}} 工作區",
       "body": "{{label}} 外觀僅顯示其專屬的區域。此頁面位於標準管理介面中。",
       "back": "返回 {{label}}",
-      "switch": "切換外觀／開啟標準管理介面"
+      "switch": "切換外觀"
     },
     "forge": {
       "noExtension": "尚未註冊 AI 工作區擴充功能。請新增掛載 <code>admin.minimal.root</code> 的管理擴充功能。"
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "帳戶區段順序",
       "accountSectionOrderDescription": "客戶帳戶選單中各區段的順序：輸入區段的鍵值（即位址 /account/<key>），以逗號分隔。列出的區段會依此順序排在前面，其餘區段則依預設順序排在後面。留空則維持預設順序。",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "隱藏的帳戶區塊",
+      "accountSectionsHiddenDescription": "不在客戶帳戶中顯示的區塊：其鍵值（網址 /account/<key>），以逗號分隔。留空則顯示所有區塊。",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API 位址（API URL）",
       "apiUrlDescription": "平台 API 的公開位址。閘道會將此主機的所有請求轉送至 API，而非網站。",
       "apiUrlExplanation": "請使用網站本身的位址之一（請求會送往其 /api 路徑），或專用主機，例如 api.example.com。將網站移至新網域時，也請一併變更此設定：留在這裡的主機將不再提供網站服務。留空則使用請求來源的位址。",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "訪客在瀏覽器檢查頁面上看到的標題。套用至所有網站。",
       "browserCheckPageMessage": "瀏覽器檢查訊息",
       "browserCheckPageMessageHelp": "瀏覽器檢查頁面上標題下方的訊息。套用至所有網站。",
+      "busyPageTitle": "請求過多時的標題",
+      "busyPageMessage": "請求過多時的訊息",
+      "busyPageHelp": "訪客超過每分鐘請求上限時看到的內容。等待結束後頁面會自動重新開啟。適用於所有網站。",
       "rateLimitWindowMilliseconds": "速率限制時間範圍（毫秒）",
       "everyCounterAboveResetsAfter": "上方所有計數器會在此時間範圍結束後重設。例如：60000 為一分鐘。採固定時間範圍：觸發限制的呼叫端最多會被封鎖這麼久，因此請設短一點。變更此值會重新啟動計數器。",
       "pluginDatabaseCallsPerMinute": "外掛每分鐘資料庫呼叫數",

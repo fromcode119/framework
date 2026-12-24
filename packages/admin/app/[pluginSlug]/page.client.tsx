@@ -4,6 +4,8 @@ import { CollectionListPage } from '@/components/collection/list/view/index.clie
 import { AdminCollectionUtils } from '@/lib/collection-utils';
 import { FulfilledThenable } from '@/lib/fulfilled-thenable';
 import { PluginNotFound } from '@/components/plugins/view/plugin-not-found.client';
+import { OpenPage } from '@/components/plugins/view/open-page.client';
+import { PluginFirstPage } from '@/components/plugins/plugin-first-page';
 import { Loader } from '@/components/ui/view/loader.client';
 import { RouteParamsPage } from '@/components/view/route-params-page.client';
 import { PluginMountErrorFallback } from '@/components/view/plugin-mount-error-fallback';
@@ -32,7 +34,7 @@ export class PluginRootRoute extends RouteParamsPage<{ pluginSlug: string }> {
   }
 
   render(): ReactElement {
-    const { collections, slots, plugins, isReady } = this.runtime.plugins;
+    const { collections, slots, plugins, menuItems, isReady } = this.runtime.plugins;
 
     if (!this.resolved || !isReady) {
       return (
@@ -56,6 +58,11 @@ export class PluginRootRoute extends RouteParamsPage<{ pluginSlug: string }> {
       return <SiteScopeGate what={`/${pluginSlug}`}><PluginNotFound pluginSlug={pluginSlug} /></SiteScopeGate>;
     }
 
+    const firstPage = hasPageSlot || collection || slots?.[`admin.plugin.${pluginSlug}.content`]?.length ? '' : PluginFirstPage.of(menuItems as any, pluginSlug);
+    const plugin = plugins.find((entry: any) => entry.slug === pluginSlug) as any;
+    // Behind the gate: until the plugin's own screens have registered, it may still draw one here.
+    if (firstPage) return <PluginScreensGate plugin={plugin}><OpenPage path={firstPage} /></PluginScreensGate>;
+
     if (hasPageSlot || !collection) {
       return (
         <Slot
@@ -66,7 +73,6 @@ export class PluginRootRoute extends RouteParamsPage<{ pluginSlug: string }> {
       );
     }
 
-    const plugin = plugins.find((entry: any) => entry.slug === pluginSlug) as any;
     return <PluginScreensGate plugin={plugin}><CollectionListPage params={this.collectionParams!} /></PluginScreensGate>;
   }
 }

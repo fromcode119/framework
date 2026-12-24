@@ -27,6 +27,7 @@ export class PublicFrontendSettingsService {
     SystemConstants.META_KEY.SSR_RENDERER,
     // The customer account menu order — the account shell sorts its sections by it.
     SystemConstants.META_KEY.ACCOUNT_SECTION_ORDER,
+    SystemConstants.META_KEY.ACCOUNT_SECTIONS_HIDDEN,
     // Whether sign-up here also creates a workspace, and under which domain — the sign-up form then
     // asks for the workspace's name and shows its address.
     SystemConstants.META_KEY.SIGNUP_WORKSPACE_PRESET,

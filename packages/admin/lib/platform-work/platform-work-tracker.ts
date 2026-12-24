@@ -34,6 +34,14 @@ export class PlatformWorkTracker {
     PlatformWorkTracker.changed(false);
   }
 
+  /** Puts the card of running work away, on this page and the next ones; the work itself goes on. */
+  static close(id: string): void {
+    const work = PlatformWorkTracker.works.get(id);
+    if (!work) return;
+    PlatformWorkTracker.keep({ ...work, closed: true });
+    PlatformWorkTracker.changed(false);
+  }
+
   /** The work ended; `notices` say how, for work no page is left to speak for. */
   static finish(id: string, notices: IPlatformWorkNotice[] = []): void {
     if (!PlatformWorkTracker.works.delete(id)) return;
@@ -95,7 +103,10 @@ export class PlatformWorkTracker {
     }
   }
 
-  private static keep(work: IPlatformWork): void {
+  private static keep(next: IPlatformWork): void {
+    // Closed in another tab: this one's next report must not bring the card back.
+    const closed = next.closed || PlatformWorkTracker.read(PlatformWorkTracker.storage()?.getItem(PlatformWorkTracker.PREFIX + next.id) ?? null)?.closed;
+    const work: IPlatformWork = closed ? { ...next, closed } : next;
     PlatformWorkTracker.works.set(work.id, work);
     try {
       PlatformWorkTracker.storage()?.setItem(PlatformWorkTracker.PREFIX + work.id, JSON.stringify({ ...work, kind: work.kind.value }));

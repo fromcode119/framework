@@ -767,7 +767,7 @@
       "title": "No forma parte del espacio de trabajo {{label}}",
       "body": "La apariencia {{label}} solo muestra las áreas para las que está diseñada. Esta página pertenece a la administración estándar.",
       "back": "Volver a {{label}}",
-      "switch": "Cambiar apariencia / abrir administración estándar"
+      "switch": "Cambiar apariencia"
     },
     "forge": {
       "noExtension": "No hay ninguna extensión de espacio de trabajo de IA registrada. Añada una extensión de administración que monte <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Orden de las secciones de la cuenta",
       "accountSectionOrderDescription": "El orden de las secciones en el menú de la cuenta del cliente: sus claves (la dirección /account/<key>), separadas por comas. Las secciones indicadas aparecen primero en este orden; el resto mantiene su orden predeterminado a continuación. Si se deja en blanco, se mantiene el orden predeterminado.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Secciones ocultas de la cuenta",
+      "accountSectionsHiddenDescription": "Secciones que no aparecen en la cuenta del cliente: sus claves (la dirección /account/<key>), separadas por comas. En blanco se ofrecen todas las secciones.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Dirección de la API (URL de la API)",
       "apiUrlDescription": "La dirección pública de la API de la plataforma. La pasarela envía todas las solicitudes para este host a la API, no al sitio.",
       "apiUrlExplanation": "Use una de las direcciones del propio sitio (las solicitudes van a su ruta /api) o un host dedicado como api.example.com. Si traslada el sitio a un nuevo dominio, cambie también esto: un host que se deje aquí deja de servir el sitio. Si se deja en blanco, se usa la dirección de la que procede la solicitud.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "El título que ven los visitantes en la página de comprobación del navegador. Se aplica a todos los sitios.",
       "browserCheckPageMessage": "Mensaje de la comprobación del navegador",
       "browserCheckPageMessageHelp": "El mensaje bajo el título en la página de comprobación del navegador. Se aplica a todos los sitios.",
+      "busyPageTitle": "Título con demasiadas solicitudes",
+      "busyPageMessage": "Mensaje con demasiadas solicitudes",
+      "busyPageHelp": "Lo que ve un visitante al superar el límite de solicitudes por minuto. La página se abre de nuevo sola cuando termina la espera. Se aplica a todos los sitios.",
       "rateLimitWindowMilliseconds": "Intervalo del límite de frecuencia (milisegundos)",
       "everyCounterAboveResetsAfter": "Todos los contadores anteriores se reinician al transcurrir este intervalo. Ejemplo: 60000 es un minuto. Intervalo fijo: quien supere un límite queda bloqueado hasta este tiempo, así que manténgalo corto. Cambiarlo reinicia los contadores.",
       "pluginDatabaseCallsPerMinute": "Llamadas a la base de datos por plugin y minuto",

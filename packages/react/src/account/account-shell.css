@@ -174,6 +174,8 @@
 .fc-acct-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
 .fc-acct-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--fc-acct-border); border-radius: 12px; }
 .fc-acct-row-main { min-width: 0; }
+/* A switch stays beside its text however long the text is. */
+.fc-acct-row:has(> .fc-acct-switch) { flex-wrap: nowrap; }
 .fc-acct-row-title { font-size: 14px; font-weight: 600; }
 .fc-acct-row-meta { font-size: 12px; color: var(--fc-acct-muted); }
 .fc-acct-row-actions { display: flex; align-items: center; gap: 12px; }
@@ -283,3 +285,34 @@
 .fc-acct-signout-yes { background: var(--fc-acct-accent, #334155); color: var(--fc-acct-on-accent, #fff); }
 .fc-acct-signout-no { background: transparent; color: var(--fc-acct-accent, #334155); }
 .fc-acct-signout-yes:disabled, .fc-acct-signout-no:disabled { opacity: .55; cursor: default; }
+
+/* The way back to the account's first page. The default phone layout keeps the menu on screen, so it is
+   off here; a theme that shows one section at a time turns it on. */
+.fc-acct-back { display: none; }
+
+/* Ticks and choices, drawn here so they look the same in every browser. The control itself is untouched. */
+.fc-acct-check input, .fc-acct-choice input { appearance: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--fc-acct-muted); border-radius: 7px; background: var(--fc-acct-bg); cursor: pointer; transition: background .15s, border-color .15s; }
+.fc-acct-choice input { border-radius: 50%; }
+.fc-acct-check input::after { content: ''; width: 11px; height: 6px; margin-top: -3px; border: solid var(--fc-acct-on-accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); opacity: 0; }
+.fc-acct-choice input::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--fc-acct-on-accent); opacity: 0; }
+.fc-acct-check input:checked, .fc-acct-choice input:checked { border-color: var(--fc-acct-accent); background: var(--fc-acct-accent); }
+.fc-acct-check input:checked::after, .fc-acct-choice input:checked::after { opacity: 1; }
+.fc-acct-check input:focus-visible, .fc-acct-choice input:focus-visible { outline: 2px solid var(--fc-acct-accent); outline-offset: 2px; }
+
+/* SelectField: a list to choose from. The field takes the classes of the inputs around it. */
+.fc-select { position: relative; display: block; width: 100%; }
+.fc-select__field { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; cursor: pointer; }
+.fc-select__field:disabled { cursor: default; opacity: .6; }
+.fc-select__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-select__value--none { opacity: .65; }
+.fc-select__arrow { flex: 0 0 auto; width: 18px; height: 18px; transition: transform .15s; }
+.fc-select--open .fc-select__arrow { transform: rotate(180deg); }
+.fc-select__list { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0; max-height: 280px; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; list-style: none; border: 1px solid var(--fc-acct-border, #e4e4e7); border-radius: 12px; background: var(--fc-select-surface, var(--fc-acct-bg, #fff)); color: var(--fc-acct-fg, #18181b); box-shadow: 0 16px 40px rgba(24, 24, 27, .16); font-size: 15px; font-weight: 400; }
+.fc-select__option { padding: 11px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+.fc-select__option.is-active { background: var(--fc-acct-bg-soft, #f4f4f5); }
+.fc-select__option[aria-selected="true"] { font-weight: 600; color: var(--fc-acct-accent, #18181b); }
+
+/* On a phone the switch alone says on or off, so its text keeps the width; screen readers still hear the word. */
+@media (max-width: 560px) {
+  .fc-acct-row > .fc-acct-switch .fc-acct-switch-label { position: absolute; width: 1px; height: 1px; min-width: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

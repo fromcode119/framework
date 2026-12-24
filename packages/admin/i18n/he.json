@@ -767,7 +767,7 @@
       "title": "אינו חלק מסביבת העבודה {{label}}",
       "body": "המראה {{label}} מציג רק את האזורים שנבנו עבורו. דף זה נמצא בממשק הניהול הרגיל.",
       "back": "חזרה אל {{label}}",
-      "switch": "החלפת מראה / פתיחת ממשק הניהול הרגיל"
+      "switch": "החלפת מראה"
     },
     "forge": {
       "noExtension": "לא רשומה הרחבה לסביבת עבודת AI. הוסיפו הרחבת ניהול שטוענת את <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "סדר מקטעי החשבון",
       "accountSectionOrderDescription": "סדר המקטעים בתפריט חשבון הלקוח: המפתחות שלהם (הכתובת /account/<key>), מופרדים בפסיקים. המקטעים הרשומים מופיעים ראשונים בסדר זה; השאר שומרים על סדר ברירת המחדל אחריהם. ריק שומר על סדר ברירת המחדל.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "מדורי חשבון מוסתרים",
+      "accountSectionsHiddenDescription": "מדורים שאינם מופיעים בחשבון הלקוח: המפתחות שלהם (הכתובת /account/<key>), מופרדים בפסיקים. שדה ריק מציג את כל המדורים.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "כתובת API (API URL)",
       "apiUrlDescription": "הכתובת הציבורית של ה-API של הפלטפורמה. השער שולח כל בקשה למארח זה אל ה-API, ולא אל האתר.",
       "apiUrlExplanation": "השתמשו באחת מכתובות האתר עצמו (הבקשות מגיעות לנתיב /api שלו) או במארח ייעודי כמו api.example.com. כשמעבירים את האתר לדומיין חדש, שנו גם זאת: מארח שנשאר כאן מפסיק לשרת את האתר. ריק משתמש בכתובת שממנה הגיעה הבקשה.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "הכותרת שמבקרים רואים בדף בדיקת הדפדפן. חל על כל האתרים.",
       "browserCheckPageMessage": "הודעת בדיקת הדפדפן",
       "browserCheckPageMessageHelp": "ההודעה שמתחת לכותרת בדף בדיקת הדפדפן. חל על כל האתרים.",
+      "busyPageTitle": "כותרת בעומס בקשות",
+      "busyPageMessage": "הודעה בעומס בקשות",
+      "busyPageHelp": "מה שרואה מבקר שחרג ממגבלת הבקשות לדקה. הדף נפתח שוב מעצמו בתום ההמתנה. חל על כל האתרים.",
       "rateLimitWindowMilliseconds": "חלון הגבלת קצב (אלפיות שנייה)",
       "everyCounterAboveResetsAfter": "כל המונים שלמעלה מתאפסים בתום חלון זמן זה. לדוגמה: 60000 הוא דקה אחת. חלון קבוע: קורא שחרג ממגבלה נחסם לפרק זמן של עד חלון אחד, ולכן כדאי לשמור עליו קצר. שינוי הערך מאפס את המונים.",
       "pluginDatabaseCallsPerMinute": "קריאות מסד נתונים של תוסף בדקה",

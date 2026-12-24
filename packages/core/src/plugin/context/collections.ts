@@ -1,3 +1,5 @@
+import { RequestContextUtils } from '@core/context/request-context';
+import { AdminSchemaLocalizer } from '@core/plugin/services/admin/admin-schema-localizer';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { IField } from '@core/interfaces/field.interface';
@@ -109,7 +111,9 @@ export class CollectionsContextProxy {
               namespace: String(owner?.manifest.namespace || '').trim(),
               slug,
               shortSlug: entry.collection.shortSlug || slug,
-              label: CollectionLabelUtils.labelFor(entry.collection, slug),
+              label: manager.i18n.translateOrFallback(
+                `${entry.pluginSlug}.admin.collections.${AdminSchemaLocalizer.collectionKey(entry.collection)}.label`,
+                CollectionLabelUtils.labelFor(entry.collection, slug), {}, RequestContextUtils.getSiteLocale() || manager.i18n.getDefaultLocale()),
               entity: entry.collection.entity || '',
               list: declared.list || '',
               at: declared.at || '',

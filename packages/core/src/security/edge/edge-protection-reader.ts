@@ -59,6 +59,8 @@ export class EdgeProtectionReader {
       siteRules,
       this.count(SystemConstants.META_KEY.EDGE_SCANNER_BAN_AFTER),
       this.count(SystemConstants.META_KEY.EDGE_SCANNER_BAN_MINUTES),
+      this.platform(SystemConstants.META_KEY.EDGE_BUSY_TITLE),
+      this.platform(SystemConstants.META_KEY.EDGE_BUSY_MESSAGE),
     );
   }
 

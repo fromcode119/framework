@@ -767,7 +767,7 @@
       "title": "Bukan bagian dari workspace {{label}}",
       "body": "Tampilan {{label}} hanya menampilkan area yang dirancang untuknya. Halaman ini ada di admin standar.",
       "back": "Kembali ke {{label}}",
-      "switch": "Ganti tampilan / buka admin standar"
+      "switch": "Ganti tampilan"
     },
     "forge": {
       "noExtension": "Belum ada ekstensi workspace AI yang terdaftar. Tambahkan ekstensi admin yang memasang <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Urutan bagian akun",
       "accountSectionOrderDescription": "Urutan bagian di menu akun pelanggan: kuncinya (alamat /account/<key>), dipisahkan koma. Bagian yang dicantumkan tampil lebih dulu sesuai urutan ini; sisanya mengikuti dengan urutan bawaan. Kosongkan untuk memakai urutan bawaan.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Bagian akun yang disembunyikan",
+      "accountSectionsHiddenDescription": "Bagian yang tidak ditampilkan di akun pelanggan: kuncinya (alamat /account/<key>), dipisahkan dengan koma. Kosong berarti semua bagian ditampilkan.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "Alamat API (API URL)",
       "apiUrlDescription": "Alamat publik API platform. Gateway mengirim setiap permintaan untuk host ini ke API, bukan ke situs.",
       "apiUrlExplanation": "Gunakan salah satu alamat situs itu sendiri (permintaan diarahkan ke path /api-nya) atau host khusus seperti api.example.com. Saat Anda memindahkan situs ke domain baru, ubah juga ini: host yang tertinggal di sini tidak lagi melayani situs. Kosong berarti memakai alamat asal permintaan.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Judul yang dilihat pengunjung di halaman pemeriksaan browser. Berlaku untuk setiap situs.",
       "browserCheckPageMessage": "Pesan Pemeriksaan Browser",
       "browserCheckPageMessageHelp": "Pesan di bawah judul pada halaman pemeriksaan browser. Berlaku untuk setiap situs.",
+      "busyPageTitle": "Judul saat terlalu banyak permintaan",
+      "busyPageMessage": "Pesan saat terlalu banyak permintaan",
+      "busyPageHelp": "Yang dilihat pengunjung setelah melewati batas permintaan per menit. Halaman terbuka lagi dengan sendirinya setelah waktu tunggu selesai. Berlaku untuk semua situs.",
       "rateLimitWindowMilliseconds": "Jendela Batas Laju (milidetik)",
       "everyCounterAboveResetsAfter": "Setiap penghitung di atas direset setelah jendela waktu ini berlalu. Contoh: 60000 sama dengan satu menit. Jendela tetap: pemanggil yang melampaui batas dikunci hingga selama ini, jadi buat tetap singkat. Mengubahnya akan memulai ulang penghitung.",
       "pluginDatabaseCallsPerMinute": "Panggilan database plugin per menit",

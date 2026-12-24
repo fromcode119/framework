@@ -767,7 +767,7 @@
       "title": "Ei osa työtilaa {{label}}",
       "body": "Ulkoasu {{label}} näyttää vain sille tarkoitetut osiot. Tämä sivu kuuluu vakiohallintaan.",
       "back": "Takaisin: {{label}}",
-      "switch": "Vaihda ulkoasua / avaa vakiohallinta"
+      "switch": "Vaihda ulkoasua"
     },
     "forge": {
       "noExtension": "Tekoälytyötilan laajennusta ei ole rekisteröity. Lisää hallinnan laajennus, joka liittää <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Tiliosioiden järjestys",
       "accountSectionOrderDescription": "Asiakastilin valikon osioiden järjestys: niiden avaimet (osoite /account/<key>) pilkuilla erotettuina. Luetellut osiot tulevat ensin tässä järjestyksessä; muut säilyttävät oletusjärjestyksensä niiden jälkeen. Tyhjä säilyttää oletusjärjestyksen.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Piilotetut tilin osiot",
+      "accountSectionsHiddenDescription": "Asiakastililtä pois jätetyt osiot: niiden avaimet (osoite /account/<key>) pilkuilla erotettuina. Tyhjä näyttää kaikki osiot.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API-osoite (API URL)",
       "apiUrlDescription": "Alustan API:n julkinen osoite. Yhdyskäytävä ohjaa kaikki tämän isännän pyynnöt API:lle, ei sivustolle.",
       "apiUrlExplanation": "Käytä jotakin sivuston omista osoitteista (pyynnöt menevät sen /api-polkuun) tai erillistä isäntää, kuten api.example.com. Kun siirrät sivuston uuteen verkkotunnukseen, muuta myös tämä: tähän jätetty isäntä lakkaa palvelemasta sivustoa. Tyhjä käyttää osoitetta, josta pyyntö tuli.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Otsikko, jonka kävijät näkevät selaintarkistussivulla. Koskee kaikkia sivustoja.",
       "browserCheckPageMessage": "Selaintarkistuksen viesti",
       "browserCheckPageMessageHelp": "Viesti otsikon alla selaintarkistussivulla. Koskee kaikkia sivustoja.",
+      "busyPageTitle": "Otsikko, kun pyyntöjä on liikaa",
+      "busyPageMessage": "Viesti, kun pyyntöjä on liikaa",
+      "busyPageHelp": "Mitä kävijä näkee ylitettyään pyyntöjen minuuttirajan. Sivu avautuu itsestään uudelleen, kun odotus päättyy. Koskee kaikkia sivustoja.",
       "rateLimitWindowMilliseconds": "Pyyntörajoituksen aikaikkuna (millisekuntia)",
       "everyCounterAboveResetsAfter": "Kaikki yllä olevat laskurit nollautuvat tämän aikaikkunan kuluttua. Esimerkki: 60000 on yksi minuutti. Kiinteä ikkuna: rajan ylittänyt kutsuja on estettynä enintään tämän ajan, joten pidä se lyhyenä. Muuttaminen nollaa laskurit.",
       "pluginDatabaseCallsPerMinute": "Lisäosan tietokantakutsut minuutissa",

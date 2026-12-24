@@ -119,7 +119,9 @@ export class RecordCellRenderers {
       return chips.length === 1 ? chips[0] : React.createElement('span', { className: 'fc-chips' }, chips);
     }
 
-    return CollectionListUtils.formatCellValue(raw);
+    // A word the plugin stores and its dictionary names (`fields.<field>.valueLabels`), like "mobile".
+    const named = typeof raw === 'string' ? field?.admin?.valueLabels?.[raw] : undefined;
+    return CollectionListUtils.formatCellValue(named || raw);
   }
 
   /**

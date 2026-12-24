@@ -767,7 +767,7 @@
       "title": "Ei kuulu tööruumi {{label}}",
       "body": "Välimus {{label}} kuvab ainult alasid, mille jaoks see on loodud. See leht asub standardses halduskonsoolis.",
       "back": "Tagasi: {{label}}",
-      "switch": "Vaheta välimust / ava standardne halduskonsool"
+      "switch": "Vaheta välimust"
     },
     "forge": {
       "noExtension": "AI-tööruumi laiendust pole registreeritud. Lisage halduslaiendus, mis paigaldab <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Kontojaotiste järjekord",
       "accountSectionOrderDescription": "Kliendi kontomenüü jaotiste järjekord: nende võtmed (aadress /account/<key>) komadega eraldatult. Loetletud jaotised tulevad esimesena selles järjekorras; ülejäänud järgnevad vaikejärjekorras. Tühjaks jätmisel kehtib vaikejärjekord.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Konto peidetud jaotised",
+      "accountSectionsHiddenDescription": "Kliendikontost välja jäetud jaotised: nende võtmed (aadress /account/<key>), komadega eraldatud. Tühi väli näitab kõiki jaotisi.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API aadress (API URL)",
       "apiUrlDescription": "Platvormi API avalik aadress. Lüüs suunab kõik selle hosti päringud API-le, mitte saidile.",
       "apiUrlExplanation": "Kasutage mõnda saidi enda aadressi (päringud lähevad selle /api teele) või eraldi hosti, näiteks api.example.com. Saidi uude domeeni kolimisel muutke ka seda: siia jäetud host lakkab saiti teenindamast. Tühjaks jätmisel kasutatakse aadressi, kust päring tuli.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Pealkiri, mida külastajad brauserikontrolli lehel näevad. Kehtib kõigile saitidele.",
       "browserCheckPageMessage": "Brauserikontrolli teade",
       "browserCheckPageMessageHelp": "Teade pealkirja all brauserikontrolli lehel. Kehtib kõigile saitidele.",
+      "busyPageTitle": "Pealkiri liiga paljude päringute korral",
+      "busyPageMessage": "Teade liiga paljude päringute korral",
+      "busyPageHelp": "Mida näeb külastaja, kes on ületanud päringute piiri minutis. Leht avaneb ooteaja lõppedes ise uuesti. Kehtib kõigile saitidele.",
       "rateLimitWindowMilliseconds": "Päringupiirangu ajavahemik (millisekundites)",
       "everyCounterAboveResetsAfter": "Kõik ülaltoodud loendurid lähtestatakse selle ajavahemiku möödudes. Näide: 60000 on üks minut. Fikseeritud aken: piirangu ületanud kutsuja lukustatakse kuni nii kauaks, seega hoidke see lühike. Muutmine taaskäivitab loendurid.",
       "pluginDatabaseCallsPerMinute": "Pistikprogrammi andmebaasikutseid minutis",

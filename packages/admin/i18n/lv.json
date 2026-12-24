@@ -767,7 +767,7 @@
       "title": "Nav daļa no darbvietas {{label}}",
       "body": "Izskats {{label}} rāda tikai tam paredzētās sadaļas. Šī lapa atrodas standarta administrēšanas konsolē.",
       "back": "Atpakaļ uz {{label}}",
-      "switch": "Mainīt izskatu / atvērt standarta konsoli"
+      "switch": "Mainīt izskatu"
     },
     "forge": {
       "noExtension": "Nav reģistrēts neviens AI darbvietas paplašinājums. Pievienojiet administrēšanas paplašinājumu, kas piesaista <code>admin.minimal.root</code>."
@@ -2021,6 +2021,9 @@
       "accountSectionOrder": "Konta sadaļu secība",
       "accountSectionOrderDescription": "Sadaļu secība klienta konta izvēlnē: to atslēgas (adrese /account/<key>), atdalītas ar komatiem. Norādītās sadaļas ir pirmās šajā secībā; pārējās seko tām noklusējuma secībā. Tukšs saglabā noklusējuma secību.",
       "accountSectionOrderPlaceholder": "orders, wishlist, addresses",
+      "accountSectionsHidden": "Paslēptās konta sadaļas",
+      "accountSectionsHiddenDescription": "Sadaļas, kas nav iekļautas klienta kontā: to atslēgas (adrese /account/<key>), atdalītas ar komatiem. Tukšs lauks rāda visas sadaļas.",
+      "accountSectionsHiddenPlaceholder": "books, shipments",
       "apiUrl": "API adrese (API URL)",
       "apiUrlDescription": "Platformas API publiskā adrese. Vārteja visus pieprasījumus šim resursdatoram sūta uz API, nevis uz vietni.",
       "apiUrlExplanation": "Izmantojiet kādu no vietnes adresēm (pieprasījumi nonāk tās /api ceļā) vai atsevišķu resursdatoru, piemēram, api.example.com. Pārceļot vietni uz jaunu domēnu, mainiet arī šo: šeit atstāts resursdators pārstāj apkalpot vietni. Tukšs izmanto adresi, no kuras nāca pieprasījums.",
@@ -3130,6 +3133,9 @@
       "browserCheckPageTitleHelp": "Virsraksts, ko apmeklētāji redz pārlūka pārbaudes lapā. Attiecas uz visām vietnēm.",
       "browserCheckPageMessage": "Pārlūka pārbaudes ziņojums",
       "browserCheckPageMessageHelp": "Ziņojums zem virsraksta pārlūka pārbaudes lapā. Attiecas uz visām vietnēm.",
+      "busyPageTitle": "Virsraksts, ja pieprasījumu ir par daudz",
+      "busyPageMessage": "Ziņojums, ja pieprasījumu ir par daudz",
+      "busyPageHelp": "Ko redz apmeklētājs, kurš pārsniedzis pieprasījumu skaitu minūtē. Kad gaidīšana beigusies, lapa pati atveras vēlreiz. Attiecas uz visām vietnēm.",
       "rateLimitWindowMilliseconds": "Ātruma ierobežojuma logs (milisekundes)",
       "everyCounterAboveResetsAfter": "Katrs iepriekš minētais skaitītājs tiek atiestatīts pēc šī loga beigām. Piemērs: 60000 ir viena minūte. Fiksēts logs: izsaucējs, kas pārsniedz limitu, tiek bloķēts līdz šim laikam, tāpēc turiet to īsu. Mainot to, skaitītāji tiek restartēti.",
       "pluginDatabaseCallsPerMinute": "Spraudņa datubāzes izsaukumi minūtē",
