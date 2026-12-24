@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminApi } from '@/lib/api';
 import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
 import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
+import { PlatformWorkResumer } from '@/lib/platform-work/platform-work-resumer';
 import { PluginUpdateAll } from '@/lib/platform-work/plugin-update-all';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 
@@ -22,6 +23,7 @@ describe('updating every plugin', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => {
     PlatformWorkTracker.finish('batch');
+    window.localStorage.clear();
     PlatformWorkTracker.ended().forEach((notice) => PlatformWorkTracker.dismiss(notice));
     vi.restoreAllMocks();
     vi.useRealTimers();
@@ -59,6 +61,43 @@ describe('updating every plugin', () => {
     await vi.runAllTimersAsync();
     await done;
     expect(PlatformWorkTracker.ended().map((notice) => notice.type)).toEqual([NotificationType.SUCCESS]);
+  });
+
+  it('is followed when the platform started it by itself, once, however often it is found', async () => {
+    const steps = [operation({}), operation({ status: 'completed', phase: 'completed', updatedSlugs: ['sample-a'] })];
+    vi.spyOn(AdminApi, 'get').mockImplementation(async (path: string) => {
+      if (path.includes('running-work')) return { platform: false, plugins: { id: 'batch', targets: { 'sample-a': '1.1.0' } } };
+      if (!path.includes('operations')) return [{ manifest: { slug: 'sample-a', version: '1.1.0' } }];
+      return steps.length > 1 ? steps.shift() : steps[0];
+    });
+    await PlatformWorkResumer.detect();
+    await PlatformWorkResumer.detect();
+    expect(PlatformWorkTracker.running()).toMatchObject([{ id: 'batch', targets: { 'sample-a': '1.1.0' } }]);
+    await vi.runAllTimersAsync();
+    expect(PlatformWorkTracker.ended().map((notice) => notice.type)).toEqual([NotificationType.SUCCESS]);
+  });
+
+  it('says once what was installed while nobody looked, and not what it already followed', async () => {
+    let at = '2026-01-01T10:00:00.000Z';
+    vi.spyOn(AdminApi, 'get').mockImplementation(async (path: string) => {
+      if (path.includes('running-work')) return { platform: false, plugins: null, ended: { platform: null, plugins: { at, slugs: ['sample-a'] } } };
+      if (!path.includes('operations')) return [];
+      return operation({ status: 'completed', phase: 'completed', updatedSlugs: [], updatedAt: '2026-01-01T12:00:30.000Z' });
+    });
+    await PlatformWorkResumer.detect();
+    expect(PlatformWorkTracker.ended()).toEqual([]);
+    at = '2026-01-01T11:00:00.000Z';
+    await PlatformWorkResumer.detect();
+    await PlatformWorkResumer.detect();
+    expect(PlatformWorkTracker.ended()).toHaveLength(1);
+    expect(PlatformWorkTracker.ended()[0].message).toContain('sample-a');
+
+    const done = PluginUpdateAll.follow(begin());
+    await vi.runAllTimersAsync();
+    await done;
+    at = '2026-01-01T12:00:00.000Z';
+    await PlatformWorkResumer.detect();
+    expect(PlatformWorkTracker.ended()).toHaveLength(2);
   });
 
   it('reports a failed batch as failed, whatever words the failure uses', async () => {

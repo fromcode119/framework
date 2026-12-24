@@ -118,10 +118,10 @@ export class PluginInstallOperationService {
     throw new Error('Plugin install operation timed out.');
   }
 
-  /** How much of a batch is done, from the count of updates its step says remain. Other steps leave it as it was. */
+  /** How much of a batch is done, from the count of updates it says remain. Its last step leaves it as it was. */
   private static percentOf(operationId: string, operation: IPluginInstallOperation): { percent?: number | null } {
     const total = Object.keys(PlatformWorkTracker.find(operationId)?.targets || {}).length;
-    const remaining = operation.messageKey === 'updatingPlugin' ? Number(operation.messageParams?.remaining) : NaN;
+    const remaining = Number(operation.batchStep?.remaining ?? NaN);
     if (total < 2 || !Number.isFinite(remaining)) return {};
     // Before the first one is done the bar only says that it is going; an empty one looks stuck.
     return { percent: remaining < total ? Math.round(((total - remaining) / total) * 100) : null };

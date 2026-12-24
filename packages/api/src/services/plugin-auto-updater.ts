@@ -1,6 +1,7 @@
 import { ApiWorkers, SystemConstants, SystemSettingRegistry, PlatformSettingsService } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
-import { PluginsChangedSignal } from '@api/services/plugins-changed-signal';
+import { PluginBatchUpdateOperation } from '@api/services/plugin-batch-update-operation';
+import { PluginInstallOperationService } from '@api/services/plugin-install-operation-service';
 import { PlatformMetaStore } from '@api/services/system/platform-meta-store';
 import { IPluginAutoUpdateStatus } from '@api/services/interfaces/plugin-auto-update-status.interface';
 
@@ -24,6 +25,12 @@ export class PluginAutoUpdater {
   static for(manager: Pick<PluginManager, 'updateAllFromMarketplace'>, db: any, logger: { info(message: string): void; error(message: string, error?: unknown): void }): PluginAutoUpdater {
     PluginAutoUpdater.instance ??= new PluginAutoUpdater(manager, db, logger);
     return PluginAutoUpdater.instance;
+  }
+
+  /** The last updates the hourly check installed; empty when it has installed none yet. */
+  static async lastInstalled(db: any): Promise<{ at: string; slugs: string[] }> {
+    const { updatedAt, updated } = await PluginAutoUpdater.stored(new PlatformMetaStore(db));
+    return { at: updatedAt, slugs: updated };
   }
 
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -59,12 +66,14 @@ export class PluginAutoUpdater {
   /** One check. Never throws: a timer must not take the api down, and the report says what happened. */
   async check(): Promise<void> {
     if (this.running || !(await this.enabled()) || await this.platformUpdateRequested()) return;
+    // Somebody pressed "Update all": the same updates are being installed already.
+    if (await PluginInstallOperationService.getInstance().runningBatch()) return;
     this.running = true;
     try {
-      const previous = await this.previous();
+      const previous = await PluginAutoUpdater.stored(this.meta);
       const status: IPluginAutoUpdateStatus = { ...previous, checkedAt: new Date().toISOString(), failed: [], error: '' };
       try {
-        const result = await PluginsChangedSignal.around('', () => this.manager.updateAllFromMarketplace());
+        const result = await PluginBatchUpdateOperation.start(this.manager, 'automatic plugin update').outcome;
         status.failed = result.failed;
         if (result.updated.length) {
           status.updated = result.updated;
@@ -95,9 +104,9 @@ export class PluginAutoUpdater {
     return Boolean(await PlatformSettingsService.getSetting(SystemConstants.META_KEY.FRAMEWORK_UPDATE_REQUEST));
   }
 
-  private async previous(): Promise<IPluginAutoUpdateStatus> {
+  private static async stored(meta: PlatformMetaStore): Promise<IPluginAutoUpdateStatus> {
     try {
-      const stored = JSON.parse((await this.meta.read(SystemConstants.META_KEY.PLUGINS_AUTO_UPDATE_STATUS)) ?? '');
+      const stored = JSON.parse((await meta.read(SystemConstants.META_KEY.PLUGINS_AUTO_UPDATE_STATUS)) ?? '');
       return { checkedAt: '', updatedAt: String(stored?.updatedAt ?? ''), updated: Array.isArray(stored?.updated) ? stored.updated.map(String) : [], failed: [], error: '' };
     } catch {
       return { checkedAt: '', updatedAt: '', updated: [], failed: [], error: '' };

@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { state } from '@fromcode119/react-class-components';
+import { bound, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { NotificationProvider } from '@/components/view/notification-context.client';
@@ -25,6 +25,9 @@ export class PlatformWorkCards extends AdminComponent {
   @state private notices: IPlatformWorkNotice[] = [];
   @state private root: HTMLElement | null = null;
 
+  /** How often an open console asks whether an update started by itself. */
+  private static readonly DETECT_MS = 10_000;
+
   private unsubscribe: (() => void) | null = null;
   private resumed = false;
 
@@ -36,6 +39,12 @@ export class PlatformWorkCards extends AdminComponent {
     });
     this.read();
     this.resume();
+    const timer = window.setInterval(this.detect, PlatformWorkCards.DETECT_MS);
+    document.addEventListener('visibilitychange', this.detect);
+    this.onUnmount(() => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', this.detect);
+    });
   }
 
   componentDidUpdate(): void {
@@ -56,6 +65,11 @@ export class PlatformWorkCards extends AdminComponent {
     if (this.resumed || !PlatformAccess.canManagePlatform(this.auth.user)) return;
     this.resumed = true;
     PlatformWorkResumer.resume();
+  }
+
+  /** A console nobody looks at does not ask; it does as soon as it is looked at again. */
+  @bound private detect(): void {
+    if (this.resumed && document.visibilityState !== 'hidden') void PlatformWorkResumer.detect();
   }
 
   private static title(work: IPlatformWork): string {

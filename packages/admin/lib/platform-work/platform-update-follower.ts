@@ -5,6 +5,7 @@ import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { UpdateStepText } from '@/lib/platform-work/update-step-text';
+import { PlatformWorkSeen } from '@/lib/platform-work/platform-work-seen';
 import { PlatformWorkTracker } from '@/lib/platform-work/platform-work-tracker';
 import { PlatformWorkKind } from '@/lib/platform-work/enums/platform-work-kind.enum';
 import { IPlatformWork } from '@/lib/platform-work/interfaces/platform-work.interface';
@@ -33,6 +34,12 @@ export class PlatformUpdateFollower {
     if (update?.updaterRunning && PlatformUpdateFollower.isActive(update)) PlatformUpdateFollower.begin();
   }
 
+  /** An update that ended while nobody looked at this console. */
+  static missed(update: { at: string; state: string; to: string; error: string }): void {
+    if (PlatformWorkTracker.isRunning(PlatformWorkKind.PLATFORM) || !PlatformWorkSeen.isNews(PlatformWorkKind.PLATFORM, update.at)) return;
+    PlatformWorkTracker.tell(PlatformUpdateFollower.result({ status: update }));
+  }
+
   static async follow(work: IPlatformWork): Promise<void> {
     while (Date.now() - work.startedAt < PlatformUpdateFollower.TIMEOUT_MS) {
       const check = await PlatformUpdateFollower.read();
@@ -40,6 +47,7 @@ export class PlatformUpdateFollower {
       // An answer without the updater's side: this installation does not update itself this way.
       if (check && !update) break;
       if (update && !PlatformUpdateFollower.isActive(update)) {
+        PlatformWorkSeen.remember(PlatformWorkKind.PLATFORM, update.status?.finishedAt);
         PlatformWorkTracker.finish(work.id, PlatformUpdateFollower.result(update));
         return;
       }

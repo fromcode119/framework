@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import fs from 'fs';
 import { BaseController, PluginManager, Logger, CoercionUtils, PluginHealthReportService, PluginRegistryHealth, PluginState, PluginTenantAccess, SystemConstants, TenantMode } from '@fromcode119/core';
 import { PluginInstallOperationService } from '@api/services/plugin-install-operation-service';
+import { PluginBatchUpdateOperation } from '@api/services/plugin-batch-update-operation';
 import { PluginHealthSupport } from '@api/controllers/plugins/plugin-health-support';
 import { PluginArchiveSupport } from '@api/controllers/plugins/plugin-archive-support';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
@@ -233,12 +234,8 @@ export class PluginController extends BaseController {
    */
   async updateAll(_req: Request, res: Response) {
     try {
-      const operation = this.operations.start('all', 'marketplace update-all', async (reportProgress) => {
-        const result = await PluginsChangedSignal.around<{ updated: string[]; failed: { slug: string; error: string }[]; heldForCore?: unknown[] }>('', () => this.manager.updateAllFromMarketplace({ progressReporter: reportProgress }));
-        if (result.failed.length && !result.updated.length && !result.heldForCore?.length) { // held is not failed
-          throw new Error(`Every update failed: ${result.failed.map((f) => `${f.slug} (${f.error})`).join('; ')}`);
-        }
-      });
+      const { operation, outcome } = PluginBatchUpdateOperation.start(this.manager, 'marketplace update-all');
+      outcome.catch(() => undefined); // the operation carries the failure to the console
       res.status(202).json({ success: true, operationId: operation.id });
     } catch (err: any) {
       this.logger.error(`Failed to start batch plugin update: ${err.message}`);

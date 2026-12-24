@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.902] - 2026-12-24
+
+### Added
+
+- The console shows the plugin updates the platform installs by itself: which one is being installed, how many remain, and how it ended.
+- A console that was closed or out of sight while the platform updated by itself says what was updated when it is looked at again.
+
+### Fixed
+
+- An update that starts by itself, of the platform or of its plugins, appears in a console that is already open, without loading the page again.
+- The automatic plugin check leaves the updates alone while "Update all" is installing them.
+
 ## [0.2.901] - 2026-12-24
 
 ### Changed

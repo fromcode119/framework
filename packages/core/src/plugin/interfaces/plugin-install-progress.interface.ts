@@ -7,6 +7,8 @@ export interface IPluginInstallProgress {
   messageKey?: string;
   messageParams?: Record<string, string | number>;
   pluginSlug: string;
+  /** Set on a batch's steps: the version each plugin it updates is to end at, by slug. */
+  targets?: Record<string, string>;
   migrationName?: string;
   dependencySlug?: string;
   /** Set on a batch's last step when updates were held back for the core; the console states it once. */
