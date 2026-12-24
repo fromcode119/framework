@@ -3,7 +3,7 @@ import { IDatabaseManager, Schema } from '@fromcode119/database';
 export class SystemService {
   constructor(private db: IDatabaseManager) {}
 
-  async getLogs(params: { page?: number; limit?: number; search?: string }) {
+  async getLogs(params: { page?: number; limit?: number; search?: string; people?: boolean }) {
     const page = params.page || 1;
     const limit = params.limit || 50;
     const offset = (page - 1) * limit;
@@ -15,7 +15,8 @@ export class SystemService {
       this.db.like(Schema.systemLogs.pluginSlug, `%${params.search}%`)
     ) : undefined;
 
-    const activityFilter = or(
+    // `people` asks for the platform's own entries (sign-ins, registrations), without what plugins report.
+    const activityFilter = params.people ? eq(Schema.systemLogs.pluginSlug, 'system') : or(
       isNull(Schema.systemLogs.pluginSlug),
       eq(Schema.systemLogs.pluginSlug, 'system'),
       eq(Schema.systemPlugins.state, 'active')

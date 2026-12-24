@@ -28,6 +28,7 @@ export class RolesAuditSidebar extends PureReactor {
   }
 
   private static owner(log: any): string {
+    if (log.context?.email) return String(log.context.email);
     const slug = String(log.plugin_slug || '');
     return slug && slug !== 'system' ? slug.charAt(0).toUpperCase() + slug.slice(1) : AdminI18n.t('activity.system');
   }
@@ -51,7 +52,7 @@ export class RolesAuditSidebar extends PureReactor {
             <div>
               {logs.slice(0, 6).map((log, i) => (
                 <ListRow key={log.id || i} title={ActivityMessage.of(log)} description={RolesAuditSidebar.owner(log)} descriptionTitle={log.message}
-                  actions={<StateBadge tone={RolesAuditSidebar.tone(log.level)}>{new Date(log.timestamp).toLocaleTimeString(AdminI18n.locale, { hour: '2-digit', minute: '2-digit' })}</StateBadge>} />
+                  actions={<StateBadge tone={RolesAuditSidebar.tone(log.level)}>{new Date(log.timestamp).toLocaleString(AdminI18n.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</StateBadge>} />
               ))}
             </div>
           ) : (

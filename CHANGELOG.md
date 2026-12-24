@@ -14,7 +14,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 - Number fields in settings show their whole default, and a row's explanation is no longer cut without a way to read the rest.
 - On a phone a card's title is not cut by the state beside it, and a list's explanation stops before its "Add" button.
 - A list setting that declares its values shows them by name instead of by their stored keys.
-- Recent activity on the roles page reads in the console's language where the entry names its event.
+- Recent activity on the roles page lists who signed in or registered, in the console's language, instead of technical entries.
 
 ## [0.2.885] - 2026-12-24
 
