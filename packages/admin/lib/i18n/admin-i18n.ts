@@ -46,12 +46,13 @@ export class AdminI18n {
   /**
    * Speaks `locale` from now on. A language that is not loaded yet switches once its words arrive, so
    * no screen renders half in it; until then the console stays in the language it already shows. The
-   * last call wins when two arrive while a language is still loading.
+   * last call wins when two arrive while a language is still loading. `remember: false` is for a default
+   * nobody chose: the browser does not hold on to it, so a changed default is followed on the next load.
    */
-  static setLocale(locale: string): void {
+  static setLocale(locale: string, remember = true): void {
     const next = String(locale || '').trim().toLowerCase() || AdminDictionary.FALLBACK_LOCALE;
     try {
-      window.localStorage.setItem(AdminI18n.STORAGE_KEY, next);
+      if (remember) window.localStorage.setItem(AdminI18n.STORAGE_KEY, next);
     } catch {
       // Private window or blocked storage: the setting is re-read on the next load anyway.
     }

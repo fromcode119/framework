@@ -25,6 +25,7 @@ export class TagField extends Reactor {
   @prop declare sourceCollection?: string;
   @prop declare sourceField?: string;
   @prop declare storedField?: string;
+  @prop declare options?: ITagOption[];
   @prop declare hasMany?: boolean;
   @prop declare allowCreate?: boolean;
   @prop declare size?: FieldSize;
@@ -106,7 +107,8 @@ export class TagField extends Reactor {
     const hasMany = this.hasMany ?? true;
     const tags = this.getTags();
     if (tag === null || tag === undefined) return;
-    const strValue = String(tag).trim();
+    const typed = String(tag).trim();
+    const strValue = this.options?.find((option) => option.label.toLowerCase() === typed.toLowerCase())?.value ?? typed;
     if (!strValue) return;
 
     if (hasMany && tags.includes(strValue)) {
@@ -153,8 +155,8 @@ export class TagField extends Reactor {
         theme={theme}
         size={size}
         tags={tags}
-        labels={labels}
-        sourceCollection={sourceCollection}
+        labels={{ ...labels, ...TagFieldUtils.optionLabels(this.options) }}
+        namesOnly={Boolean(sourceCollection || this.options?.length)}
         hasMany={hasMany}
         isCreating={isCreating}
         inputValue={inputValue}
@@ -171,7 +173,7 @@ export class TagField extends Reactor {
         suggestions={suggestions}
         showSuggestions={showSuggestions}
         sourceUnavailableMessage={sourceUnavailableMessage}
-        sourceCollection={sourceCollection}
+        namesOnly={Boolean(sourceCollection || this.options?.length)}
         suggestionsLabel={effectiveSuggestionsLabel}
         createEntityLabel={inferredFieldLabel}
         allowCreate={allowCreate}

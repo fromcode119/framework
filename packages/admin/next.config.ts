@@ -45,6 +45,7 @@ class AdminNextConfig {
     // number auto-tag turns into the release tag and the image tag. It used to be a literal in
     // lib/env.ts and had been stale for months: a deployment running 0.2.3 displayed v0.1.31.
     NEXT_PUBLIC_FRAMEWORK_VERSION: require('../../package.json').version,
+    NEXT_PUBLIC_CODE_EDITOR_VERSION: NextConfigEnvironment.getCodeEditorVersion(),
   },
   // `.client` filename convention: a CLIENT route entry is `page.client.tsx` / `layout.client.tsx` (directive
   // directive stamped at build time); a SERVER route stays `page.tsx`. Listing `client.tsx`/`client.ts`
@@ -144,10 +145,9 @@ class AdminNextConfig {
   async headers() {
     return [
       {
-        // The framework's runtime assets under this app's public/ — today the per-icon Lucide data
-        // modules (`/fc-runtime/icons/<lucide version>/<name>.js`, emitted by `build:frontend-icons`).
-        // The version segment content-addresses them (a lucide upgrade mints new URLs), so they are safe
-        // to cache immutably for a year — the same rule the storefront applies to the same path.
+        // The framework's runtime assets under this app's public/: `icons/<lucide version>` (`build:frontend-icons`)
+        // and `editor/<version>` (`build:editor`). An upgrade of either mints new URLs, so they are safe to
+        // cache immutably for a year — the same rule the storefront applies to the same path.
         source: '/fc-runtime/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },

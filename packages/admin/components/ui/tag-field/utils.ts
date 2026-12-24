@@ -1,5 +1,6 @@
 import { CoreServices } from '@fromcode119/core/client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { ITagOption } from '@/components/ui/tag-field/interfaces/tag-option.interface';
 
 /**
  * Utility class for tag field operations.
@@ -54,5 +55,17 @@ export class TagFieldUtils {
     const normalized = String(fieldName || '').trim();
     if (!normalized) return AdminI18n.t('ui.tags.value');
     return TagFieldUtils.toTitleCase(normalized);
+  }
+
+  /** The declared options still to choose from, by what is typed: a name or a stored key. */
+  static matchingOptions(options: ITagOption[], typed: string, chosen: string[]): ITagOption[] {
+    const query = typed.trim().toLowerCase();
+    return options.filter((option) => !chosen.includes(option.value)
+      && (!query || option.label.toLowerCase().includes(query) || option.value.toLowerCase().includes(query)));
+  }
+
+  /** Stored key → the name the field declares for it. */
+  static optionLabels(options?: ITagOption[]): Record<string, string> {
+    return Object.fromEntries((options ?? []).map((option) => [option.value, option.label]));
   }
 }

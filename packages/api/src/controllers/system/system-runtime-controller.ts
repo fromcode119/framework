@@ -53,7 +53,7 @@ export class SystemRuntimeController {
       const query = {
         page: parseInt(req.query.page as string, 10),
         limit: parseInt(req.query.limit as string, 10),
-        search: req.query.search as string,
+        search: req.query.search as string, people: req.query.people === '1',
       };
       // Same rule as the audit trail below: the journal is tenant-scoped by policy, and only a
       // PLATFORM admin IN THE PLATFORM SCOPE asks to read across every site.

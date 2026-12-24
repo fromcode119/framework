@@ -5126,7 +5126,8 @@
           "badPassword": "Wrong password",
           "unknownUser": "No such account",
           "locked": "Locked after repeated failures",
-          "suspended": "Account suspended"
+          "suspended": "Account suspended",
+          "circle": "Signed in"
         },
         "registered": "Account created"
       }

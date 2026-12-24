@@ -32,6 +32,13 @@ describe('AdminConsoleBrand', () => {
     }));
   });
 
+  it('reads the console language of the host, with or without a brand', async () => {
+    vi.stubGlobal('fetch', answering({ workspace: null, consoleLocale: 'BG' }));
+
+    expect(await AdminConsoleBrand.localeForHost('acme.example.com')).toBe('bg');
+    expect(await AdminConsoleBrand.localeForHost('')).toBe('');
+  });
+
   it.each([
     ['no workspace', { workspace: null }],
     ['the built-in console', { workspace: { brand: null } }],

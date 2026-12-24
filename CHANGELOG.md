@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.887] - 2026-12-24
+
+### Fixed
+
+- The code editor is served by the console itself instead of a public CDN, so a code field opens wherever the console does, and says it is loading in the console's language.
+
+## [0.2.886] - 2026-12-24
+
+### Fixed
+
+- The sign-in page speaks the console's default language, and the first screen after signing in speaks the reader's own without a reload.
+- Number fields in settings show their whole default, and a row's explanation is no longer cut without a way to read the rest.
+- On a phone a card's title is not cut by the state beside it, and a list's explanation stops before its "Add" button.
+- A list setting that declares its values shows them by name instead of by their stored keys.
+- Recent activity on the roles page lists who signed in or registered, in the console's language, instead of technical entries.
+
 ## [0.2.885] - 2026-12-24
 
 ### Fixed
