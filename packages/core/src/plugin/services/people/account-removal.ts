@@ -1,5 +1,6 @@
 import { RequestContextUtils } from '@core/context/request-context';
 import { SystemConstants } from '@core/constants/system.constants';
+import { SignupFieldMode } from '@core/constants/signup-field-mode.constants';
 import { PersonalDataErasureService } from '@core/plugin/services/people/personal-data-erasure-service';
 import { AccountRemovalError } from '@core/plugin/services/people/account-removal-error';
 import { IPersonalDataErasureOutcome } from '@core/plugin/services/interfaces/personal-data-erasure-outcome.interface';
@@ -36,6 +37,7 @@ export class AccountRemoval {
     for (const tenantId of sites) await this.inSite(tenantId, run);
     if (!sites.length) await run();
     if (failed.length) throw new AccountRemovalError(failed);
+    await this.db.withPlatformAdmin(() => this.db.delete(SystemConstants.TABLE.META, { key: SignupFieldMode.pendingKey(user.id) }));
     return account;
   }
 

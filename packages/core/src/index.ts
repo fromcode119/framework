@@ -95,6 +95,9 @@ export { FileShareAccessService } from '@core/files/file-share-access-service';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 export { SystemConstants } from '@core/constants/system.constants';
+export { SignupPageMedia } from '@core/utils/signup-page-media';
+export { SignupPageMediaList } from '@core/constants/signup-page-media-list';
+export { SignupFieldMode } from '@core/constants/signup-field-mode.constants';
 export { ClientRuntimeConstants } from '@core/constants/client-runtime.constants';
 export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
 export { CookieConstants } from '@core/constants/cookie.constants';

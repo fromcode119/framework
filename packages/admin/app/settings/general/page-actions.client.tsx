@@ -1,4 +1,5 @@
 import { LocalPathUtils } from '@fromcode119/core/client';
+import { SignupFieldMode } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { bound } from '@fromcode119/react-class-components';
 import { ContextBridge } from '@fromcode119/react';
@@ -87,6 +88,10 @@ export abstract class GeneralSettingsPageActions extends GeneralSettingsPageStat
       notification_email_cc: String(settings.notification_email_cc ?? '').trim(),
       account_section_order: String(settings.account_section_order ?? '').split(',').map((key) => key.trim()).filter(Boolean).join(', '),
       signup_page_path: GeneralSettingsPageActions.sitePath(settings.signup_page_path),
+      signup_phone_field: SignupFieldMode.of(settings.signup_phone_field),
+      signup_birth_date_field: SignupFieldMode.of(settings.signup_birth_date_field),
+      signup_page_logo: String(settings.signup_page_logo ?? '').trim(),
+      signup_page_images: String(settings.signup_page_images ?? '').trim(),
       frontend_url: String(settings.frontend_url ?? '').trim(),
       admin_url: String(settings.admin_url ?? '').trim(),
       api_url: String(settings.api_url ?? '').trim(),

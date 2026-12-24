@@ -11,6 +11,10 @@ export class AuthErrorCode extends Enum {
   static readonly ALREADY_SIGNED_IN = new AuthErrorCode('alreadySignedIn');
   static readonly EMAIL_REQUIRED = new AuthErrorCode('emailRequired');
   static readonly CREDENTIALS_REQUIRED = new AuthErrorCode('credentialsRequired');
+  static readonly PHONE_INVALID = new AuthErrorCode('phoneInvalid');
+  static readonly PHONE_REQUIRED = new AuthErrorCode('phoneRequired');
+  static readonly BIRTH_DATE_INVALID = new AuthErrorCode('birthDateInvalid');
+  static readonly BIRTH_DATE_REQUIRED = new AuthErrorCode('birthDateRequired');
   static readonly EMAIL_TAKEN = new AuthErrorCode('emailTaken');
   /** The site's sign-up creates a workspace, and no name for it was given. */
   static readonly WORKSPACE_NAME_REQUIRED = new AuthErrorCode('workspaceNameRequired');

@@ -5,7 +5,9 @@ export interface IAuthRegisterFormState {
   lastName: string;
   email: string;
   password: string;
-  confirmPassword: string;
+  phone: string;
+  /** The stored form of the typed birth date; '' for none, null while what is typed is not a real date. */
+  birthDate: string | null;
   loading: boolean;
   error: string;
   verificationPending: boolean;

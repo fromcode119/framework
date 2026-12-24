@@ -98,7 +98,10 @@
       "haveAccount": "Vous avez déjà un compte ?",
       "loginLink": "Se connecter",
       "workspaceName": "Nom de l’entreprise ou de la marque",
-      "sentTo": "Nous avons envoyé un lien à {{email}}. Ouvrez-le pour confirmer l'adresse, puis connectez-vous."
+      "sentTo": "Nous avons envoyé un lien à {{email}}. Ouvrez-le pour confirmer l'adresse, puis connectez-vous.",
+      "phone": "Téléphone",
+      "birthDate": "Date de naissance",
+      "optional": "facultatif"
     },
     "errors": {
       "alreadySignedIn": "Vous êtes déjà connecté.",
@@ -128,7 +131,11 @@
       "passwordSameAsCurrent": "Choisissez un mot de passe différent de l’actuel.",
       "passwordRecentlyUsed": "Vous avez utilisé ce mot de passe récemment. Choisissez-en un nouveau.",
       "passwordBreached": "Ce mot de passe est apparu dans une fuite de données. Choisissez-en un autre.",
-      "workspaceNameRequired": "Veuillez saisir le nom de votre entreprise."
+      "workspaceNameRequired": "Veuillez saisir le nom de votre entreprise.",
+      "phoneRequired": "Saisissez votre numéro de téléphone.",
+      "phoneInvalid": "Saisissez un numéro de téléphone valide.",
+      "birthDateRequired": "Saisissez votre date de naissance.",
+      "birthDateInvalid": "Saisissez une date réelle ou laissez les trois champs vides."
     },
     "verify": {
       "title": "Confirmer votre e-mail",

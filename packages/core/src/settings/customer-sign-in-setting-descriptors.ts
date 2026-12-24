@@ -22,6 +22,14 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: true, exposed: true,
       seed: { value: '', description: "Page where customers sign up (blank = /register).", group: "security" },
     },
+    [SystemConstants.META_KEY.SIGNUP_PHONE_FIELD]: {
+      scope: SettingScope.SITE, writable: true, exposed: true,
+      seed: { value: 'off', description: "Phone number on the sign-up form: off, optional or required.", group: "security" },
+    },
+    [SystemConstants.META_KEY.SIGNUP_BIRTH_DATE_FIELD]: {
+      scope: SettingScope.SITE, writable: true, exposed: true,
+      seed: { value: 'off', description: "Birth date on the sign-up form: off, optional or required.", group: "security" },
+    },
     // The same two switches for every request that is not the site's website — a native app the site
     // serves. They are separate because a site may close its website and still sign people up in its
     // app, and they exist at all so that no client can step around the site's choice by calling itself

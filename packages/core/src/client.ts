@@ -37,6 +37,8 @@ export { ApiPermissionRequirement } from '@core/plugin/context/api-permission-re
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 export { SystemConstants } from '@core/constants/system.constants';
+export { SignupPageMediaList } from '@core/constants/signup-page-media-list';
+export { SignupFieldMode } from '@core/constants/signup-field-mode.constants';
 // The API path catalog on its own: browser code reaches paths through this, so the storefront runtime
 // does not carry every system table and settings key that `SystemConstants` also holds.
 export { SystemApiPaths } from '@core/constants/system-api-paths.constants';

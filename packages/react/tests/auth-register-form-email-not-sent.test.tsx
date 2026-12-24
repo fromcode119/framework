@@ -20,7 +20,7 @@ describe('AuthRegisterForm — the confirmation email did not leave', () => {
       </PluginRuntimeContext.context.Provider>,
     );
     const fill = (name: string, value: string) => fireEvent.change(view.container.querySelector(`input[name="${name}"]`) as HTMLInputElement, { target: { value } });
-    fill('firstName', 'Reg'); fill('email', 'reg@example.com'); fill('password', 'Long-enough-1'); fill('confirmPassword', 'Long-enough-1');
+    fill('firstName', 'Reg'); fill('email', 'reg@example.com'); fill('password', 'Long-enough-1');
     fireEvent.submit(view.container.querySelector('form') as HTMLFormElement);
   };
   const created = (emailDelivery: string) => ({ success: true, requiresEmailVerification: true, emailDelivery });

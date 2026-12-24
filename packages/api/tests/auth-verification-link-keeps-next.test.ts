@@ -38,6 +38,7 @@ describe('the confirmation link keeps where the person was going', () => {
       pushPasswordHistory: vi.fn(async () => undefined),
       upsertMeta: vi.fn(async () => undefined),
       joinStorefrontSite: vi.fn(async () => undefined),
+      getMetaValue: vi.fn(async () => null),
       issueEmailVerificationToken: vi.fn(async () => ({ token: 't', expiresAt: new Date() })),
       buildEmailVerificationUrl: build,
       sendVerificationEmail: vi.fn(async () => true),

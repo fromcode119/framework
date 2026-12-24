@@ -98,7 +98,10 @@
       "haveAccount": "¿Ya tienes una cuenta?",
       "loginLink": "Iniciar sesión",
       "workspaceName": "Nombre de tu negocio o marca",
-      "sentTo": "Hemos enviado un enlace a {{email}}. Ábrelo para confirmar la dirección y luego inicia sesión."
+      "sentTo": "Hemos enviado un enlace a {{email}}. Ábrelo para confirmar la dirección y luego inicia sesión.",
+      "phone": "Teléfono",
+      "birthDate": "Fecha de nacimiento",
+      "optional": "opcional"
     },
     "errors": {
       "alreadySignedIn": "Ya has iniciado sesión.",
@@ -128,7 +131,11 @@
       "passwordSameAsCurrent": "Elige una contraseña distinta de la actual.",
       "passwordRecentlyUsed": "Has usado esta contraseña recientemente. Elige una nueva.",
       "passwordBreached": "Esta contraseña apareció en una filtración de datos. Elige otra distinta.",
-      "workspaceNameRequired": "Introduce el nombre de tu negocio."
+      "workspaceNameRequired": "Introduce el nombre de tu negocio.",
+      "phoneRequired": "Introduce tu número de teléfono.",
+      "phoneInvalid": "Introduce un número de teléfono válido.",
+      "birthDateRequired": "Introduce tu fecha de nacimiento.",
+      "birthDateInvalid": "Introduce una fecha real o deja los tres campos vacíos."
     },
     "verify": {
       "title": "Confirma tu correo electrónico",

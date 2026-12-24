@@ -23,6 +23,7 @@ describe('sign-up when the confirmation email cannot be sent', () => {
       pushPasswordHistory: vi.fn(async () => undefined),
       upsertMeta: vi.fn(async () => undefined),
       joinStorefrontSite: vi.fn(async () => undefined),
+      getMetaValue: vi.fn(async () => null),
       issueEmailVerificationToken: vi.fn(async () => ({ token: 't', expiresAt: new Date() })),
       buildEmailVerificationUrl: vi.fn(async () => 'https://site.test/verify?token=t'),
       sendVerificationEmail: vi.fn(async () => emailSent),
