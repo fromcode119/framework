@@ -1795,6 +1795,12 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   /* And two buttons with words beside a title on a phone: the head is as tall as one of them, and they lay over the title. */
   .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
   .fc-record-card__head:has(> .fc-record-card__aside .fc-btn + .fc-btn) > .fc-record-card__aside { flex-basis: 100%; justify-content: flex-start; }
+  /* Why a button cannot be pressed goes under it, on a line of its own: beside it there was room for one word a line. */
+  .fc-record-part__empty:has(> .fc-record-part__reason) { flex-wrap: wrap; row-gap: 6px; }
+  .fc-record-part__empty > .fc-record-part__empty-text { flex: 1 1 0; }
+  .fc-record-part__empty > .fc-record-part__reason { order: 1; flex-basis: 100%; text-align: start; }
+  .fc-record-card__head:has(> .fc-record-card__aside > .fc-record-part__button + .fc-record-part__button) { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
+  .fc-record-card__head:has(> .fc-record-card__aside > .fc-record-part__button + .fc-record-part__button) > .fc-record-card__aside { flex-basis: 100%; justify-content: flex-start; }
   /* A state in words beside a long title: whichever does not fit goes under the title, whole. */
   .fc-record-card__head:has(> .fc-record-card__aside > .fc-state-badge:only-child) { flex-wrap: wrap; padding-block: 12px; row-gap: 6px; }
   .fc-record-card__head:has(> .fc-record-card__aside > .fc-state-badge:only-child) > .fc-record-card__aside { flex: 0 0 auto; }
@@ -3812,6 +3818,8 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 
 /* A button's label is one line, whatever room it is given. */
 .fc-btn { white-space: nowrap; }
+/* A button as wide as its container takes a second line when its words are longer than that. */
+.fc-btn--block { white-space: normal; height: auto; min-height: var(--fc-control-h); }
 /* Above the field whatever the field is wrapped in: under an `Input`, whose wrapper is positioned, the
    glass was painted first and the field over it. */
 .fc-search__icon { z-index: 1; }

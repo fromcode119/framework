@@ -2,6 +2,7 @@ import http from 'http';
 import { NetworkAddressUtils } from '@fromcode119/core';
 import { TenantRouteMap } from '@fromcode119/core';
 import { GatewayChallenge } from '@cli/services/gateway/challenge/gateway-challenge';
+import { GatewayBusyPage } from '@cli/services/gateway/challenge/gateway-busy-page';
 import { GatewayRateLimit } from '@cli/services/gateway/challenge/gateway-rate-limit';
 import { GatewayAttackFilter } from '@cli/services/gateway/challenge/gateway-attack-filter';
 import { GatewayVisitorRules } from '@cli/services/gateway/challenge/gateway-visitor-rules';
@@ -28,6 +29,7 @@ export class GatewayEdgeCheck {
     private readonly refusals: GatewayRefusalLog = new GatewayRefusalLog(),
     private readonly scanners: GatewayScannerBan = new GatewayScannerBan(),
     private readonly reporter: GatewayEdgeReporter = new GatewayEdgeReporter(),
+    private readonly busy: GatewayBusyPage = new GatewayBusyPage(),
   ) {}
 
   /** The map whose stops were last applied, so each fetched map is applied once. */
@@ -63,8 +65,11 @@ export class GatewayEdgeCheck {
     const wait = this.limit.retryAfter(req.socket.remoteAddress, protection.rateLimitPerMinute);
     if (wait > 0) {
       this.refusals.record(req, 'rate_limited');
-      res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': String(wait), 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify({ error: 'rate_limited', retryAfter: wait }));
+      if (GatewayBusyPage.wanted(req)) this.busy.answer(req, res, protection, wait);
+      else {
+        res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': String(wait), 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ error: 'rate_limited', retryAfter: wait }));
+      }
       return true;
     }
     return this.challenge.handle(req, res, protection, site.tenantId, visitor.action === GatewayVisitorRules.CHECK);

@@ -767,7 +767,7 @@
       "title": "Not part of the {{label}} workspace",
       "body": "The {{label}} appearance only shows the areas it’s built for. This page lives in the standard admin.",
       "back": "Back to {{label}}",
-      "switch": "Switch appearance / open standard admin"
+      "switch": "Switch appearance"
     },
     "forge": {
       "noExtension": "No AI workspace extension is registered. Add an admin extension that mounts <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "The heading visitors see on the browser check page. Applies to every site.",
       "browserCheckPageMessage": "Browser Check Message",
       "browserCheckPageMessageHelp": "The message under the heading on the browser check page. Applies to every site.",
+      "busyPageTitle": "Too Many Requests Heading",
+      "busyPageMessage": "Too Many Requests Message",
+      "busyPageHelp": "What a visitor sees after going over the requests-per-minute limit. The page opens again by itself when the wait is over. Applies to every site.",
       "rateLimitWindowMilliseconds": "Rate Limit Window (milliseconds)",
       "everyCounterAboveResetsAfter": "Every counter above resets after this window elapses. Example: 60000 is one minute. Fixed-window: a caller who trips a limit is locked out for up to this long, so keep it short. Changing it restarts the counters.",
       "pluginDatabaseCallsPerMinute": "Plugin database calls per minute",

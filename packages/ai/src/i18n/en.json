@@ -166,6 +166,51 @@
       "replace": "Find and replace \"Slow Websites\" with \"Better Sites\" everywhere.",
       "list": "List installed plugins, active theme, and editable collections.",
       "homepage": "Create a homepage draft with hero, proof, CTA, and FAQ."
+    },
+    "modes": {
+      "chat": {
+        "label": "Chat",
+        "description": "Answer questions and give advice"
+      },
+      "build": {
+        "label": "Build",
+        "description": "Make changes to my site"
+      },
+      "quickfix": {
+        "label": "Quick Fix",
+        "description": "Apply simple updates immediately"
+      }
+    },
+    "phases": {
+      "processingYourRequest": "Processing your request...",
+      "analyzingContext": "Analyzing context...",
+      "preparingResponse": "Preparing response...",
+      "analyzingYourRequest": "Analyzing your request...",
+      "scanningWorkspace": "Scanning workspace...",
+      "planningSafeChanges": "Planning safe changes...",
+      "preparingActionPlan": "Preparing action plan...",
+      "selectingTools": "Selecting tools...",
+      "runningDiagnosticChecks": "Running diagnostic checks..."
+    },
+    "notices": {
+      "modeEnabled": "{{mode}} mode enabled.",
+      "configureGatewayFirst": "Configure gateway first.",
+      "autoUsedAgent": "Auto mode used agent loop for this request.",
+      "autoUsedPlan": "Auto mode used planning for this request.",
+      "changesReady": "Changes ready for review.",
+      "needDetail": "Need one detail to finish staging safely.",
+      "draftGenerated": "Draft generated. Confirm target collection + record to stage actions.",
+      "anotherPass": "Need another planning pass before staging final actions.",
+      "noSafePlan": "No safe executable plan was generated yet. Try a more specific target (collection + id/slug + exact field).",
+      "previewed": "Previewed selected changes.",
+      "appliedSelected": "Applied selected changes.",
+      "executionFailed": "Execution failed",
+      "requestFailed": "Request failed",
+      "uploaded": "Files uploaded: {{count}}.",
+      "uploadFailed": "Failed to upload attachment.",
+      "gatewaySaved": "Gateway saved.",
+      "gatewaySaveFailed": "Failed to save gateway configuration.",
+      "forked": "Forked to a new session from this message."
     }
   }
 }

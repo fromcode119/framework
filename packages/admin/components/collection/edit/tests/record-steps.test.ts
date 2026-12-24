@@ -22,6 +22,12 @@ describe('RecordSteps', () => {
     expect(read({ createdAt: '2026-01-02', money: 'paid' })).toEqual([['made', 'done', '2026-01-02'], ['paid', 'done', ''], ['papers', 'open', ''], ['sent', 'open', '']]);
   });
 
+  it('asks every condition of a stage, inside a structured field too, however it was stored', () => {
+    const parcels = { admin: { record: { steps: [{ name: 'sent', label: 'Sent', field: 'sentAt', only: [{ field: 'delivery', notIn: ['none'] }, { field: 'address.type', notIn: ['virtual'] }] }] } } };
+    const shown = (record: any) => RecordSteps.of(parcels, record, [], []).length;
+    expect([shown({ address: { type: 'office' } }), shown({}), shown({ address: { type: 'virtual' } }), shown({ address: '{"type":"virtual"}' }), shown({ delivery: 'none' })]).toEqual([1, 1, 0, 0, 0]);
+  });
+
   it('does not call a linked record a reached stage when the stage names its own condition', () => {
     const steps = RecordSteps.of(collection, { money: 'awaiting' }, [item('payment', '2026-01-03')], ['payment']);
     expect(steps.find((step) => step.name === 'paid')).toMatchObject({ done: false, date: '', href: '/x/y/payment' });

@@ -767,7 +767,7 @@
       "title": "Non fa parte del workspace {{label}}",
       "body": "L’aspetto {{label}} mostra solo le aree per cui è stato progettato. Questa pagina si trova nell’amministrazione standard.",
       "back": "Torna a {{label}}",
-      "switch": "Cambia aspetto / apri amministrazione standard"
+      "switch": "Cambia aspetto"
     },
     "forge": {
       "noExtension": "Nessuna estensione del workspace AI registrata. Aggiungi un'estensione di amministrazione che monti <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Il titolo che i visitatori vedono nella pagina del controllo browser. Si applica a tutti i siti.",
       "browserCheckPageMessage": "Messaggio del controllo browser",
       "browserCheckPageMessageHelp": "Il messaggio sotto il titolo nella pagina del controllo browser. Si applica a tutti i siti.",
+      "busyPageTitle": "Titolo per troppe richieste",
+      "busyPageMessage": "Messaggio per troppe richieste",
+      "busyPageHelp": "Ciò che vede un visitatore che ha superato il limite di richieste al minuto. La pagina si riapre da sola al termine dell’attesa. Vale per tutti i siti.",
       "rateLimitWindowMilliseconds": "Finestra del limite di frequenza (millisecondi)",
       "everyCounterAboveResetsAfter": "Tutti i contatori sopra si azzerano allo scadere di questa finestra. Esempio: 60000 corrisponde a un minuto. Finestra fissa: un chiamante che supera un limite resta bloccato fino a questa durata, quindi mantenerla breve. Modificarla riavvia i contatori.",
       "pluginDatabaseCallsPerMinute": "Chiamate al database dei plugin al minuto",

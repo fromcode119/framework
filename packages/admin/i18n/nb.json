@@ -767,7 +767,7 @@
       "title": "Ikke en del av arbeidsområdet {{label}}",
       "body": "Utseendet {{label}} viser bare områdene det er laget for. Denne siden hører til standardadministrasjonen.",
       "back": "Tilbake til {{label}}",
-      "switch": "Bytt utseende / åpne standardadministrasjonen"
+      "switch": "Bytt utseende"
     },
     "forge": {
       "noExtension": "Ingen utvidelse for KI-arbeidsområde er registrert. Legg til en administrasjonsutvidelse som monterer <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Overskriften besøkende ser på siden for nettlesersjekk. Gjelder alle nettsteder.",
       "browserCheckPageMessage": "Melding for nettlesersjekk",
       "browserCheckPageMessageHelp": "Meldingen under overskriften på siden for nettlesersjekk. Gjelder alle nettsteder.",
+      "busyPageTitle": "Overskrift ved for mange forespørsler",
+      "busyPageMessage": "Melding ved for mange forespørsler",
+      "busyPageHelp": "Det en besøkende ser etter å ha gått over grensen for forespørsler per minutt. Siden åpnes igjen av seg selv når ventetiden er over. Gjelder alle nettsteder.",
       "rateLimitWindowMilliseconds": "Tidsvindu for hastighetsgrense (millisekunder)",
       "everyCounterAboveResetsAfter": "Alle tellerne ovenfor nullstilles når dette tidsvinduet har gått. Eksempel: 60000 er ett minutt. Fast vindu: en kaller som når en grense, stenges ute i opptil så lenge, så hold det kort. Endring starter tellerne på nytt.",
       "pluginDatabaseCallsPerMinute": "Databasekall fra utvidelser per minutt",

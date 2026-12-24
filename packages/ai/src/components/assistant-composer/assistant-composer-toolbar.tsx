@@ -13,7 +13,9 @@ import { AiText } from '@ai/i18n/ai-text';
  * callbacks by name.
  */
 export class AssistantComposerToolbar extends PureReactor {
-  private static readonly MODE_OPTIONS: SelectOption[] = AssistantMode.values().map((mode) => new SelectOption(mode.value, mode.label));
+  private static get MODE_OPTIONS(): SelectOption[] {
+    return AssistantMode.values().map((mode) => new SelectOption(mode.value, mode.label));
+  }
 
   @prop declare mode: ConversationMode;
   @prop declare onModeChange: (value: string) => void;

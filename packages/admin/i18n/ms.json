@@ -767,7 +767,7 @@
       "title": "Bukan sebahagian daripada ruang kerja {{label}}",
       "body": "Penampilan {{label}} hanya memaparkan kawasan yang dibina untuknya. Halaman ini terdapat dalam pentadbir standard.",
       "back": "Kembali ke {{label}}",
-      "switch": "Tukar penampilan / buka pentadbir standard"
+      "switch": "Tukar penampilan"
     },
     "forge": {
       "noExtension": "Tiada sambungan ruang kerja AI didaftarkan. Tambah sambungan pentadbir yang memasang <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Tajuk yang dilihat pelawat pada halaman semakan pelayar. Terpakai pada setiap tapak.",
       "browserCheckPageMessage": "Mesej Semakan Pelayar",
       "browserCheckPageMessageHelp": "Mesej di bawah tajuk pada halaman semakan pelayar. Terpakai pada setiap tapak.",
+      "busyPageTitle": "Tajuk apabila terlalu banyak permintaan",
+      "busyPageMessage": "Mesej apabila terlalu banyak permintaan",
+      "busyPageHelp": "Apa yang dilihat pelawat selepas melebihi had permintaan seminit. Halaman dibuka semula dengan sendirinya apabila masa menunggu tamat. Terpakai pada semua laman.",
       "rateLimitWindowMilliseconds": "Tempoh Had Kadar (milisaat)",
       "everyCounterAboveResetsAfter": "Setiap pembilang di atas ditetapkan semula selepas tempoh ini berlalu. Contoh: 60000 ialah satu minit. Tempoh tetap: pemanggil yang melepasi had dikunci sehingga selama tempoh ini, jadi pastikan ia singkat. Mengubahnya akan memulakan semula pembilang.",
       "pluginDatabaseCallsPerMinute": "Panggilan pangkalan data pemalam seminit",

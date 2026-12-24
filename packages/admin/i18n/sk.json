@@ -767,7 +767,7 @@
       "title": "Nie je súčasťou pracovného priestoru {{label}}",
       "body": "Vzhľad {{label}} zobrazuje len oblasti, pre ktoré je určený. Táto stránka patrí do štandardnej správy.",
       "back": "Späť na {{label}}",
-      "switch": "Prepnúť vzhľad / otvoriť štandardnú správu"
+      "switch": "Prepnúť vzhľad"
     },
     "forge": {
       "noExtension": "Nie je zaregistrované žiadne rozšírenie pracovného priestoru AI. Pridajte rozšírenie správy, ktoré pripája <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Nadpis, ktorý návštevníci vidia na stránke kontroly prehliadača. Platí pre všetky weby.",
       "browserCheckPageMessage": "Správa kontroly prehliadača",
       "browserCheckPageMessageHelp": "Správa pod nadpisom na stránke kontroly prehliadača. Platí pre všetky weby.",
+      "busyPageTitle": "Nadpis pri priveľa požiadavkách",
+      "busyPageMessage": "Správa pri priveľa požiadavkách",
+      "busyPageHelp": "Čo návštevník uvidí po prekročení limitu požiadaviek za minútu. Stránka sa po uplynutí čakania sama znova otvorí. Platí pre všetky weby.",
       "rateLimitWindowMilliseconds": "Okno limitu požiadaviek (milisekundy)",
       "everyCounterAboveResetsAfter": "Všetky počítadlá vyššie sa po uplynutí tohto okna vynulujú. Príklad: 60000 je jedna minúta. Pevné okno: volajúci, ktorý prekročí limit, je zablokovaný až na túto dobu, preto ho udržujte krátke. Zmena reštartuje počítadlá.",
       "pluginDatabaseCallsPerMinute": "Databázové volania pluginu za minútu",

@@ -767,7 +767,7 @@
       "title": "Nicht Teil des Arbeitsbereichs {{label}}",
       "body": "Die Darstellung {{label}} zeigt nur die Bereiche, für die sie gedacht ist. Diese Seite befindet sich in der Standard-Administration.",
       "back": "Zurück zu {{label}}",
-      "switch": "Darstellung wechseln / Standard-Administration öffnen"
+      "switch": "Darstellung wechseln"
     },
     "forge": {
       "noExtension": "Es ist keine KI-Arbeitsbereichserweiterung registriert. Fügen Sie eine Admin-Erweiterung hinzu, die <code>admin.minimal.root</code> einbindet."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Die Überschrift, die Besucher auf der Seite der Browserprüfung sehen. Gilt für alle Websites.",
       "browserCheckPageMessage": "Nachricht der Browserprüfung",
       "browserCheckPageMessageHelp": "Die Nachricht unter der Überschrift auf der Seite der Browserprüfung. Gilt für alle Websites.",
+      "busyPageTitle": "Überschrift bei zu vielen Anfragen",
+      "busyPageMessage": "Nachricht bei zu vielen Anfragen",
+      "busyPageHelp": "Was Besucher sehen, die das Limit an Anfragen pro Minute überschritten haben. Die Seite öffnet sich nach der Wartezeit von selbst wieder. Gilt für alle Websites.",
       "rateLimitWindowMilliseconds": "Zeitfenster für Ratenlimit (Millisekunden)",
       "everyCounterAboveResetsAfter": "Alle obigen Zähler werden nach Ablauf dieses Zeitfensters zurückgesetzt. Beispiel: 60000 entspricht einer Minute. Festes Zeitfenster: Ein Aufrufer, der ein Limit überschreitet, bleibt bis zu dieser Dauer gesperrt, halten Sie es also kurz. Eine Änderung setzt die Zähler zurück.",
       "pluginDatabaseCallsPerMinute": "Datenbankaufrufe pro Plugin und Minute",

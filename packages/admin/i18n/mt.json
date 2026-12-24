@@ -767,7 +767,7 @@
       "title": "Mhux parti mill-ispazju tax-xogħol {{label}}",
       "body": "Id-dehra {{label}} turi biss iż-żoni li nbniet għalihom. Din il-paġna tinsab fl-amministrazzjoni standard.",
       "back": "Lura għal {{label}}",
-      "switch": "Ibdel id-dehra / iftaħ l-amministrazzjoni standard"
+      "switch": "Ibdel id-dehra"
     },
     "forge": {
       "noExtension": "L-ebda estensjoni tal-ispazju tax-xogħol tal-AI mhi rreġistrata. Żid estensjoni tal-amministrazzjoni li timmonta <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "It-titlu li jaraw il-viżitaturi fil-paġna tal-verifika tal-browser. Japplika għal kull sit.",
       "browserCheckPageMessage": "Messaġġ tal-Verifika tal-Browser",
       "browserCheckPageMessageHelp": "Il-messaġġ taħt it-titlu fil-paġna tal-verifika tal-browser. Japplika għal kull sit.",
+      "busyPageTitle": "Titlu meta jkun hemm wisq talbiet",
+      "busyPageMessage": "Messaġġ meta jkun hemm wisq talbiet",
+      "busyPageHelp": "Dak li jara viżitatur li qabeż il-limitu ta’ talbiet fil-minuta. Il-paġna terġa’ tinfetaħ waħedha meta tintemm l-istennija. Japplika għas-siti kollha.",
       "rateLimitWindowMilliseconds": "Perjodu tal-Limitu tar-Rata (millisekondi)",
       "everyCounterAboveResetsAfter": "Kull counter hawn fuq jerġa' jibda wara li jgħaddi dan il-perjodu. Eżempju: 60000 hija minuta. Perjodu fiss: min jaqbeż limitu jista' jibqa' msakkar sa dan iż-żmien, għalhekk żommu qasir. Jekk tibdlu, il-counters jerġgħu jibdew.",
       "pluginDatabaseCallsPerMinute": "Sejħiet tad-database tal-plugin kull minuta",

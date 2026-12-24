@@ -1,3 +1,4 @@
+import { AssistantCopyUtils } from '@ai/assistant-copy';
 import { ApiVersionUtils } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 import { AssistantConstants } from '@ai/constants/assistant.constants';
@@ -119,13 +120,15 @@ export class AdminAssistantPageGatewayService {
   }
 
   static async fetchSkills(api: any): Promise<IAssistantSkill[]> {
+    // The api words its built-in roles in English; the console words the same ones in its own language.
+    const worded = new Map(AssistantCopyUtils.DEFAULT_SKILLS.map((entry) => [entry.id, entry]));
     const response = await api.get(AssistantConstants.ENDPOINTS.SKILLS);
     const skills = Array.isArray(response?.skills)
       ? response.skills
           .map((entry: any) => ({
             id: String(entry?.id || '').trim().toLowerCase(),
-            label: String(entry?.label || entry?.id || '').trim(),
-            description: entry?.description ? String(entry.description) : undefined,
+            label: worded.get(String(entry?.id))?.label || String(entry?.label || entry?.id || '').trim(),
+            description: worded.get(String(entry?.id))?.description || (entry?.description ? String(entry.description) : undefined),
             defaultMode: entry?.defaultMode ? String(entry.defaultMode).trim().toLowerCase() : undefined,
             riskPolicy: entry?.riskPolicy ? String(entry.riskPolicy).trim().toLowerCase() : undefined,
           }))

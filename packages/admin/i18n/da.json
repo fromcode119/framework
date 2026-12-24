@@ -767,7 +767,7 @@
       "title": "Ikke en del af arbejdsområdet {{label}}",
       "body": "Udseendet {{label}} viser kun de områder, det er bygget til. Denne side hører til standardadministrationen.",
       "back": "Tilbage til {{label}}",
-      "switch": "Skift udseende / åbn standardadministration"
+      "switch": "Skift udseende"
     },
     "forge": {
       "noExtension": "Der er ikke registreret nogen udvidelse til AI-arbejdsområdet. Tilføj en administrationsudvidelse, der monterer <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Den overskrift, besøgende ser på siden med browsertjekket. Gælder alle sites.",
       "browserCheckPageMessage": "Besked for browsertjek",
       "browserCheckPageMessageHelp": "Beskeden under overskriften på siden med browsertjekket. Gælder alle sites.",
+      "busyPageTitle": "Overskrift ved for mange anmodninger",
+      "busyPageMessage": "Besked ved for mange anmodninger",
+      "busyPageHelp": "Det, en besøgende ser efter at have overskredet grænsen for anmodninger pr. minut. Siden åbner igen af sig selv, når ventetiden er gået. Gælder for alle websteder.",
       "rateLimitWindowMilliseconds": "Tidsvindue for hastighedsgrænse (millisekunder)",
       "everyCounterAboveResetsAfter": "Alle tællere ovenfor nulstilles, når dette tidsvindue er gået. Eksempel: 60000 er ét minut. Fast vindue: en kalder, der overskrider en grænse, spærres i op til så længe, så hold det kort. En ændring genstarter tællerne.",
       "pluginDatabaseCallsPerMinute": "Databasekald fra plugins pr. minut",

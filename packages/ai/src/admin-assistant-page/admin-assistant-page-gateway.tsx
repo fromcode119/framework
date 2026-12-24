@@ -50,10 +50,10 @@ export class AdminAssistantPageGateway extends AdminAssistantPageLayout {
       this.hasSavedSecret = result.hasSavedSecret;
       this.apiKey = '';
       this.baseUrl = nextBaseUrl;
-      this.notice = 'Gateway saved.';
+      this.notice = AiText.t('ai.notices.gatewaySaved');
       this.messages = [...this.messages, { role: AssistantRole.SYSTEM, content: `Gateway updated (${this.provider}).` }];
     } catch (e: any) {
-      this.error = String(e?.message || 'Failed to save gateway configuration.');
+      this.error = String(e?.message || AiText.t('ai.notices.gatewaySaveFailed'));
     } finally {
       this.integrationSaving = false;
     }

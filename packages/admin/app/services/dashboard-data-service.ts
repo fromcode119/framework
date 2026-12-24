@@ -1,3 +1,4 @@
+import { ActivityMessage } from '@/app/activity/activity-message';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { PluginHealthPageController } from '@/app/plugins/health/plugin-health-page-controller';
@@ -48,7 +49,7 @@ export class DashboardDataService {
         // Map system logs to the UI format
         return data.map(log => ({
           id: log.id,
-          title: log.message,
+          title: ActivityMessage.of(log),
           timestamp: log.timestamp,
           plugin: log.pluginSlug,
           level: log.level

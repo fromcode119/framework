@@ -767,7 +767,7 @@
       "title": "Poza przestrzenią roboczą {{label}}",
       "body": "Wygląd {{label}} pokazuje tylko obszary, dla których został zaprojektowany. Ta strona należy do standardowego panelu administracyjnego.",
       "back": "Powrót do {{label}}",
-      "switch": "Zmień wygląd / otwórz standardowy panel"
+      "switch": "Zmień wygląd"
     },
     "forge": {
       "noExtension": "Nie zarejestrowano rozszerzenia przestrzeni roboczej AI. Dodaj rozszerzenie panelu, które montuje <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Nagłówek widoczny dla odwiedzających na stronie weryfikacji przeglądarki. Dotyczy wszystkich stron.",
       "browserCheckPageMessage": "Komunikat weryfikacji przeglądarki",
       "browserCheckPageMessageHelp": "Komunikat pod nagłówkiem na stronie weryfikacji przeglądarki. Dotyczy wszystkich stron.",
+      "busyPageTitle": "Nagłówek przy zbyt wielu żądaniach",
+      "busyPageMessage": "Komunikat przy zbyt wielu żądaniach",
+      "busyPageHelp": "Co widzi odwiedzający po przekroczeniu limitu żądań na minutę. Strona sama otworzy się ponownie po upływie oczekiwania. Dotyczy wszystkich witryn.",
       "rateLimitWindowMilliseconds": "Okno limitu żądań (milisekundy)",
       "everyCounterAboveResetsAfter": "Wszystkie powyższe liczniki są zerowane po upływie tego okna. Przykład: 60000 to jedna minuta. Okno stałe: wywołujący, który przekroczy limit, jest blokowany maksymalnie na ten czas, więc ustaw krótką wartość. Zmiana restartuje liczniki.",
       "pluginDatabaseCallsPerMinute": "Wywołania bazy danych wtyczki na minutę",

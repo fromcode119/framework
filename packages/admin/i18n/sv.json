@@ -767,7 +767,7 @@
       "title": "Ingår inte i arbetsytan {{label}}",
       "body": "Utseendet {{label}} visar bara de områden det är byggt för. Den här sidan finns i standardadministrationen.",
       "back": "Tillbaka till {{label}}",
-      "switch": "Byt utseende / öppna standardadministrationen"
+      "switch": "Byt utseende"
     },
     "forge": {
       "noExtension": "Inget AI-arbetsytetillägg är registrerat. Lägg till ett administratörstillägg som monterar <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Rubriken som besökare ser på sidan för webbläsarkontroll. Gäller alla webbplatser.",
       "browserCheckPageMessage": "Meddelande för webbläsarkontroll",
       "browserCheckPageMessageHelp": "Meddelandet under rubriken på sidan för webbläsarkontroll. Gäller alla webbplatser.",
+      "busyPageTitle": "Rubrik vid för många förfrågningar",
+      "busyPageMessage": "Meddelande vid för många förfrågningar",
+      "busyPageHelp": "Vad en besökare ser efter att ha överskridit gränsen för förfrågningar per minut. Sidan öppnas igen av sig själv när väntetiden är slut. Gäller alla webbplatser.",
       "rateLimitWindowMilliseconds": "Tidsfönster för hastighetsgräns (millisekunder)",
       "everyCounterAboveResetsAfter": "Alla räknare ovan nollställs när detta tidsfönster har gått. Exempel: 60000 är en minut. Fast fönster: en anropare som överskrider en gräns spärras i upp till så lång tid, så håll det kort. En ändring startar om räknarna.",
       "pluginDatabaseCallsPerMinute": "Databasanrop per minut för tillägg",

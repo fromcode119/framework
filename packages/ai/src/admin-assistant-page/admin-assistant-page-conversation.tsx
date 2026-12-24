@@ -1,3 +1,5 @@
+import { AssistantMode } from '@ai/components/enums/assistant-mode.enum';
+import { AiText } from '@ai/i18n/ai-text';
 import { ResponseVerbosity } from '@ai/enums/response-verbosity.enum';
 import { BatchState } from '@ai/components/enums/batch-state.enum';
 import { ConversationMode } from '@ai/enums/conversation-mode.enum';
@@ -30,15 +32,14 @@ export class AdminAssistantPageConversation extends AdminAssistantPageSessions {
     if (!content || this.loading) return;
     const modeSwitchTarget = AdminAssistantPageUtils.parseModeSwitchCommand(content);
     if (modeSwitchTarget) {
-      const label = modeSwitchTarget === ConversationMode.QUICKFIX ? 'Quick Fix' : modeSwitchTarget === ConversationMode.BUILD ? 'Build' : 'Chat';
       this.error = '';
-      this.notice = `${label} mode enabled.`;
+      this.notice = AiText.t('ai.notices.modeEnabled', { mode: AssistantMode.resolve(modeSwitchTarget.value).label });
       this.chatMode = AssistantProviderUtils.conversationModeToChatMode(modeSwitchTarget);
       this.prompt = '';
       requestAnimationFrame(() => this.textareaRef.current?.focus());
       return;
     }
-    if (!this.integrationConfigured) { this.error = 'Configure gateway first.'; return; }
+    if (!this.integrationConfigured) { this.error = AiText.t('ai.notices.configureGatewayFirst'); return; }
     if (AdminAssistantPageExecutionService.shouldAutoApprove(content, this.lastActions, this.selectedActionCount, this.executing)) {
       this.messages = [...this.messages, { role: AssistantRole.USER, content }];
       this.prompt = '';
@@ -60,15 +61,15 @@ export class AdminAssistantPageConversation extends AdminAssistantPageSessions {
       this.messages = AdminAssistantPageExecutionService.appendAssistantMessage(this.messages, assistantMessage);
       this.attachments = [];
       void this.refreshHistoryIfServer();
-      if (this.chatMode === ChatMode.AUTO && assistantMessage.ui?.suggestedMode === ChatMode.AGENT) this.notice = 'Auto mode used agent loop for this request.';
-      else if (this.chatMode === ChatMode.AUTO && assistantMessage.ui?.suggestedMode === ChatMode.PLAN) this.notice = 'Auto mode used planning for this request.';
-      else if (assistantMessage.actions?.length) this.notice = 'Changes ready for review.';
-      else if (assistantMessage.ui?.needsClarification) this.notice = String(assistantMessage.ui?.clarifyingQuestion || '').trim() || 'Need one detail to finish staging safely.';
-      else if (assistantMessage.ui?.loopRecoveryMode === ClarifyMode.BEST_EFFORT) this.notice = 'Draft generated. Confirm target collection + record to stage actions.';
-      else if (assistantMessage.ui?.canContinue) this.notice = 'Need another planning pass before staging final actions.';
-      else if (request.requestBody.agentMode === 'advanced' && assistantMessage.loopCapReached && (!assistantMessage.actions || assistantMessage.actions.length === 0)) this.notice = 'No safe executable plan was generated yet. Try a more specific target (collection + id/slug + exact field).';
+      if (this.chatMode === ChatMode.AUTO && assistantMessage.ui?.suggestedMode === ChatMode.AGENT) this.notice = AiText.t('ai.notices.autoUsedAgent');
+      else if (this.chatMode === ChatMode.AUTO && assistantMessage.ui?.suggestedMode === ChatMode.PLAN) this.notice = AiText.t('ai.notices.autoUsedPlan');
+      else if (assistantMessage.actions?.length) this.notice = AiText.t('ai.notices.changesReady');
+      else if (assistantMessage.ui?.needsClarification) this.notice = String(assistantMessage.ui?.clarifyingQuestion || '').trim() || AiText.t('ai.notices.needDetail');
+      else if (assistantMessage.ui?.loopRecoveryMode === ClarifyMode.BEST_EFFORT) this.notice = AiText.t('ai.notices.draftGenerated');
+      else if (assistantMessage.ui?.canContinue) this.notice = AiText.t('ai.notices.anotherPass');
+      else if (request.requestBody.agentMode === 'advanced' && assistantMessage.loopCapReached && (!assistantMessage.actions || assistantMessage.actions.length === 0)) this.notice = AiText.t('ai.notices.noSafePlan');
     } catch (e: any) {
-      const requestError = String(e?.message || 'Request failed');
+      const requestError = String(e?.message || AiText.t('ai.notices.requestFailed'));
       this.error = requestError;
       this.messages = [...this.messages, { role: AssistantRole.SYSTEM, content: `Request failed: ${requestError}` }];
     } finally {
@@ -99,10 +100,10 @@ export class AdminAssistantPageConversation extends AdminAssistantPageSessions {
       });
       this.messages = [...nextMessages, { role: AssistantRole.SYSTEM, content: summary.summaryText, execution: result, actionBatch: summary.batchId ? { id: summary.batchId, state: summary.batchState, createdAt: Date.now() } : nextMessages.slice().reverse().find((entry) => entry.actionBatch)?.actionBatch || undefined }];
       if (!dryRun) this.selectedActionIndexes = [];
-      this.notice = dryRun ? 'Previewed selected changes.' : 'Applied selected changes.';
+      this.notice = dryRun ? AiText.t('ai.notices.previewed') : AiText.t('ai.notices.appliedSelected');
       void this.refreshHistoryIfServer();
     } catch (e: any) {
-      this.error = String(e?.message || 'Execution failed');
+      this.error = String(e?.message || AiText.t('ai.notices.executionFailed'));
     } finally {
       this.executing = false;
     }
@@ -120,7 +121,7 @@ export class AdminAssistantPageConversation extends AdminAssistantPageSessions {
   onQuickFix(): void {
     this.error = '';
     this.chatMode = ChatMode.AGENT;
-    this.notice = 'Quick Fix enabled.';
+    this.notice = AiText.t('ai.notices.modeEnabled', { mode: AssistantMode.QUICKFIX.label });
     requestAnimationFrame(() => this.textareaRef.current?.focus());
   }
 
@@ -137,9 +138,9 @@ export class AdminAssistantPageConversation extends AdminAssistantPageSessions {
     try {
       const uploadedItems = await AdminAssistantPageExecutionService.uploadAttachments(this.api, files);
       this.attachments = [...this.attachments, ...uploadedItems];
-      this.notice = `${uploadedItems.length} asset${uploadedItems.length > 1 ? 's' : ''} uploaded.`;
+      this.notice = AiText.t('ai.notices.uploaded', { count: uploadedItems.length });
     } catch (e: any) {
-      this.error = String(e?.message || 'Failed to upload attachment.');
+      this.error = String(e?.message || AiText.t('ai.notices.uploadFailed'));
     } finally {
       this.uploadingAttachments = false;
       if (event.target) event.target.value = '';

@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.895] - 2026-12-24
+
+### Changed
+
+- A visitor who goes over the requests-per-minute limit sees a page that opens the asked-for one by itself; its words are in Settings, Security.
+- The address of a plugin without a page of its own opens the first page in its menu.
+- A notification that mentions a page of the console opens it.
+- A list and a record show words instead of stored codes where a collection declares them, and a record link or step can depend on a value inside another field.
+
+### Fixed
+
+- On a phone, buttons no longer lie over the title of a card, and why a button cannot be pressed has a line of its own.
+- The assistant, the activity list and the settings menu speak the language of the console.
+- The updates page no longer calls the platform up to date while it is updating.
+
 ## [0.2.894] - 2026-12-24
 
 ### Changed

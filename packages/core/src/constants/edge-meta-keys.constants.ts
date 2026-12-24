@@ -10,6 +10,8 @@ export class EdgeMetaKeys {
     EDGE_CHALLENGE_EXEMPT_PATHS: 'edge_challenge_exempt_paths',
     EDGE_CHALLENGE_TITLE: 'edge_challenge_title',
     EDGE_CHALLENGE_MESSAGE: 'edge_challenge_message',
+    EDGE_BUSY_TITLE: 'edge_busy_title',
+    EDGE_BUSY_MESSAGE: 'edge_busy_message',
     EDGE_RATE_LIMIT_PER_MINUTE: 'edge_rate_limit_per_minute',
     EDGE_BLOCK_ATTACK_PATTERNS: 'edge_block_attack_patterns',
     EDGE_BLOCKED_PATHS: 'edge_blocked_paths',

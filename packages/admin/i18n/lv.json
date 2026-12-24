@@ -767,7 +767,7 @@
       "title": "Nav daļa no darbvietas {{label}}",
       "body": "Izskats {{label}} rāda tikai tam paredzētās sadaļas. Šī lapa atrodas standarta administrēšanas konsolē.",
       "back": "Atpakaļ uz {{label}}",
-      "switch": "Mainīt izskatu / atvērt standarta konsoli"
+      "switch": "Mainīt izskatu"
     },
     "forge": {
       "noExtension": "Nav reģistrēts neviens AI darbvietas paplašinājums. Pievienojiet administrēšanas paplašinājumu, kas piesaista <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "Virsraksts, ko apmeklētāji redz pārlūka pārbaudes lapā. Attiecas uz visām vietnēm.",
       "browserCheckPageMessage": "Pārlūka pārbaudes ziņojums",
       "browserCheckPageMessageHelp": "Ziņojums zem virsraksta pārlūka pārbaudes lapā. Attiecas uz visām vietnēm.",
+      "busyPageTitle": "Virsraksts, ja pieprasījumu ir par daudz",
+      "busyPageMessage": "Ziņojums, ja pieprasījumu ir par daudz",
+      "busyPageHelp": "Ko redz apmeklētājs, kurš pārsniedzis pieprasījumu skaitu minūtē. Kad gaidīšana beigusies, lapa pati atveras vēlreiz. Attiecas uz visām vietnēm.",
       "rateLimitWindowMilliseconds": "Ātruma ierobežojuma logs (milisekundes)",
       "everyCounterAboveResetsAfter": "Katrs iepriekš minētais skaitītājs tiek atiestatīts pēc šī loga beigām. Piemērs: 60000 ir viena minūte. Fiksēts logs: izsaucējs, kas pārsniedz limitu, tiek bloķēts līdz šim laikam, tāpēc turiet to īsu. Mainot to, skaitītāji tiek restartēti.",
       "pluginDatabaseCallsPerMinute": "Spraudņa datubāzes izsaukumi minūtē",

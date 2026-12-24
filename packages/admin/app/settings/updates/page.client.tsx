@@ -204,8 +204,8 @@ export class UpdatesPage extends AdminComponent {
           <RecordCard
             title={AppEnv.PRODUCT_NAME}
             aside={(
-              <StateBadge tone={hasUpdate ? 'warning' : latestVersionUnknown ? 'default' : 'success'}>
-                {hasUpdate ? AdminI18n.t('settings.updates.updateAvailable') : latestVersionUnknown ? AdminI18n.t('settings.updates.updateCheckFailed') : AdminI18n.t('settings.updates.frameworkUpToDate')}
+              <StateBadge tone={this.updateInProgress || hasUpdate ? 'warning' : latestVersionUnknown ? 'default' : 'success'}>
+                {this.updateInProgress ? AdminI18n.t('settings.updates.applyingUpdate') : hasUpdate ? AdminI18n.t('settings.updates.updateAvailable') : latestVersionUnknown ? AdminI18n.t('settings.updates.updateCheckFailed') : AdminI18n.t('settings.updates.frameworkUpToDate')}
               </StateBadge>
             )}
           >

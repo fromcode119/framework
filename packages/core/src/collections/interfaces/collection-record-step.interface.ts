@@ -16,6 +16,6 @@ export interface ICollectionRecordStep {
   readonly when?: ICollectionRecordStepCondition;
   /** The part of the linked records (`admin.recordLinks`) the step is about; the step opens that record. */
   readonly part?: string;
-  /** Records the step does not apply to leave it out: an order with nothing to deliver is never shipped. */
-  readonly only?: ICollectionRecordStepCondition;
+  /** Records the step does not apply to leave it out: an order with nothing to deliver is never shipped. Several conditions must all hold. */
+  readonly only?: ICollectionRecordStepCondition | readonly ICollectionRecordStepCondition[];
 }

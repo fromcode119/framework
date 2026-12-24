@@ -58,11 +58,11 @@ export class AppearanceRouteBlockedShell extends AdminComponent {
             {AdminI18n.t('shell.blocked.body', { label })}
           </p>
           <div className="mt-6 flex flex-col gap-2">
-            <Button variant={ButtonVariant.PRIMARY} href={AppPathConstants.ADMIN.ROOT}>
+            <Button block variant={ButtonVariant.PRIMARY} href={AppPathConstants.ADMIN.ROOT}>
               {AdminI18n.t('shell.blocked.back', { label })}
             </Button>
             {this.isSuperAdmin && !WorkspaceAppearanceLock.locked && (
-              <Button variant={ButtonVariant.SECONDARY} href={AppPathConstants.ADMIN.SETTINGS.APPEARANCE}>
+              <Button block variant={ButtonVariant.SECONDARY} href={AppPathConstants.ADMIN.SETTINGS.APPEARANCE}>
                 {AdminI18n.t('shell.blocked.switch')}
               </Button>
             )}

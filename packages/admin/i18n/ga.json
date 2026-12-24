@@ -767,7 +767,7 @@
       "title": "Ní cuid de spás oibre {{label}} é",
       "body": "Ní thaispeánann cuma {{label}} ach na limistéir a ndearnadh dóibh í. Tá an leathanach seo sa riarachán caighdeánach.",
       "back": "Ar ais chuig {{label}}",
-      "switch": "Athraigh an chuma / oscail an riarachán caighdeánach"
+      "switch": "Athraigh an chuma"
     },
     "forge": {
       "noExtension": "Níl aon síneadh spáis oibre AI cláraithe. Cuir síneadh riaracháin leis a fheistíonn <code>admin.minimal.root</code>."
@@ -3130,6 +3130,9 @@
       "browserCheckPageTitleHelp": "An ceannteideal a fheiceann cuairteoirí ar leathanach na seiceála brabhsálaí. Bíonn feidhm aige ar gach suíomh.",
       "browserCheckPageMessage": "Teachtaireacht na Seiceála Brabhsálaí",
       "browserCheckPageMessageHelp": "An teachtaireacht faoin gceannteideal ar leathanach na seiceála brabhsálaí. Bíonn feidhm aige ar gach suíomh.",
+      "busyPageTitle": "Ceannteideal nuair atá an iomarca iarratas ann",
+      "busyPageMessage": "Teachtaireacht nuair atá an iomarca iarratas ann",
+      "busyPageHelp": "An méid a fheiceann cuairteoir a sháraigh teorainn na n-iarratas in aghaidh an nóiméid. Osclaíonn an leathanach arís uaidh féin nuair a bhíonn an fanacht thart. Baineann sé le gach suíomh.",
       "rateLimitWindowMilliseconds": "Fuinneog Teorann Ráta (milleasoicindí)",
       "everyCounterAboveResetsAfter": "Athshocraítear gach áiritheoir thuas tar éis don fhuinneog seo dul thart. Sampla: is nóiméad amháin é 60000. Fuinneog sheasta: glasáiltear glaoiteoir a sháraíonn teorainn ar feadh suas leis an achar seo, mar sin coinnigh gearr é. Má athraítear é atosaítear na háiritheoirí.",
       "pluginDatabaseCallsPerMinute": "Glaonna bunachar sonraí breiseáin in aghaidh an nóiméid",

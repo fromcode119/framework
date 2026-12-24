@@ -13,7 +13,7 @@ import { GatewayEdgeReporter } from '@cli/services/gateway/challenge/gateway-edg
 describe('GatewayEdgeCheck — requests per visitor', () => {
   const map = TenantRouteMap.fromJson({
     routes: [{ host: 'shop.test', target: 'frontend', tenantId: 'shop' }],
-    protection: new EdgeProtection([], 0, ['/api/'], '', '', 2, true, ['/.env'], ['sqlmap']).toJSON(),
+    protection: new EdgeProtection([], 0, ['/api/'], '', '', 2, true, ['/.env'], ['sqlmap'], [], 0, 0, 'One <moment>', 'It opens by itself.').toJSON(),
   });
   const check = new GatewayEdgeCheck(async () => map, (req) => String(req.headers.host || ''));
   let server: http.Server;
@@ -28,11 +28,12 @@ describe('GatewayEdgeCheck — requests per visitor', () => {
   });
   afterAll(() => server.close());
 
-  const get = (host: string, visitor: string, path = '/'): Promise<{ status: number; retryAfter?: string }> => new Promise((resolve, reject) => {
+  const get = (host: string, visitor: string, path = '/', accept = '*/*'): Promise<{ status: number; body: string; retryAfter?: string }> => new Promise((resolve, reject) => {
     const port = (server.address() as { port: number }).port;
-    http.get({ host: '127.0.0.1', port, path, headers: { host, 'x-test-visitor': visitor } }, (res) => {
-      res.resume();
-      res.on('end', () => resolve({ status: res.statusCode ?? 0, retryAfter: res.headers['retry-after'] as string | undefined }));
+    http.get({ host: '127.0.0.1', port, path, headers: { host, 'x-test-visitor': visitor, accept } }, (res) => {
+      let body = '';
+      res.on('data', (chunk) => { body += chunk; });
+      res.on('end', () => resolve({ status: res.statusCode ?? 0, body, retryAfter: res.headers['retry-after'] as string | undefined }));
     }).on('error', reject);
   });
 
@@ -43,6 +44,16 @@ describe('GatewayEdgeCheck — requests per visitor', () => {
     expect(third.status).toBe(429);
     expect(Number(third.retryAfter)).toBeGreaterThan(0);
     expect((await get('shop.test', '203.0.113.9')).status).toBe(200);
+  });
+
+  it('shows a person a page that opens again by itself, and a program its data', async () => {
+    for (let i = 0; i < 2; i += 1) await get('shop.test', '203.0.113.8');
+    const page = await get('shop.test', '203.0.113.8', '/orders', 'text/html,*/*');
+    expect(page.status).toBe(429);
+    expect(page.body).toContain('One &#60;moment&#62;');
+    expect(page.body).toMatch(new RegExp(`http-equiv="refresh" content="${page.retryAfter}"`));
+    expect(page.body).not.toContain('{{');
+    expect(JSON.parse((await get('shop.test', '203.0.113.8')).body)).toMatchObject({ error: 'rate_limited' });
   });
 
   it('leaves a host the routing map does not know to the gateway', async () => {
