@@ -36,15 +36,21 @@ export class IntegrationKeysValueReader {
   private locate(name: string): string {
     const file = path.resolve(this.directory, name);
     if (!fs.existsSync(file)) throw new Error(`${file} does not exist`);
-    const real = fs.realpathSync(file);
-    const root = fs.realpathSync(this.root);
-    if (root === fs.realpathSync(os.homedir()) || root === path.parse(root).root) {
+    const real = fs.realpathSync.native(file);
+    const root = fs.realpathSync.native(this.root);
+    if (IntegrationKeysValueReader.holds(root, fs.realpathSync.native(os.homedir())) || root === path.parse(root).root) {
       throw new Error(`${this.root} holds far more than keys. Put the keys in a folder of their own`);
     }
     const inside = path.relative(root, real);
-    if (inside.startsWith('..') || path.isAbsolute(inside)) throw new Error(`${file} is outside ${this.root}. For keys several sites share, name the folder holding them all and pick the site with --only`);
+    if (!IntegrationKeysValueReader.holds(root, real)) throw new Error(`${file} is outside ${this.root}. For keys several sites share, name the folder holding them all and pick the site with --only`);
     if (inside.split(path.sep).some((part) => part.startsWith('.'))) throw new Error(`${file} is a hidden file, or in a hidden folder`);
     return real;
+  }
+
+  /** Whether `target` is `folder` itself or anywhere inside it. Both are real paths. */
+  private static holds(folder: string, target: string): boolean {
+    const way = path.relative(folder, target);
+    return way !== '..' && !way.startsWith(`..${path.sep}`) && !path.isAbsolute(way);
   }
 
   private static place(file: string, place: string): string {

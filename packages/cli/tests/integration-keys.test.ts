@@ -107,9 +107,17 @@ describe('integration keys', () => {
     const at = (file: string): Promise<unknown> => sync([{ type: 'mail', provider: 'one', values: { pass: { file } } }]).plan();
     await expect(at('.ssh/id')).rejects.toThrow('hidden');
     await expect(at('one.key')).resolves.toHaveLength(1);
-    const home = vi.spyOn(os, 'homedir').mockReturnValue(folder);
+    const home = vi.spyOn(os, 'homedir');
     try {
-      expect(() => at('one.key')).toThrow('folder of their own');
+      for (const place of [folder, path.join(folder, '.ssh')]) {
+        home.mockReturnValue(place);
+        expect(() => at('one.key')).toThrow('folder of their own');
+      }
+      // A disk that ignores case answers to the same folder spelled differently.
+      if (fs.existsSync(folder.toUpperCase())) {
+        home.mockReturnValue(folder.toUpperCase());
+        expect(() => at('one.key')).toThrow('folder of their own');
+      }
     } finally {
       home.mockRestore();
     }
