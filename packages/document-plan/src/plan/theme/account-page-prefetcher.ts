@@ -1,10 +1,12 @@
 import { AccountRouteUtils, FileRoutePaths, RouteConstants, SystemConstants } from '@fromcode119/core/client';
+import { IAccountRecordRequest } from '../../interfaces/account-record-request.interface';
 import { RequestScope } from '../../request-scope';
 import { ImpersonalVisitor } from '../../impersonal-visitor';
 import { AccountPageState } from '../../resolution/account-page-state';
 import { FrontendConfigCache } from '../../resolution/frontend-config-cache';
 import { ServerApi } from '../../server-api/server-api';
 import { ServerApiHost } from '../../server-api/server-api-host';
+import { AccountPageForesight } from './account-page-foresight';
 import { PluginPagePrefetcher } from './plugin-page-prefetcher';
 
 /**
@@ -46,6 +48,13 @@ export class AccountPagePrefetcher {
     if (await ImpersonalVisitor.isSomebody()) await AccountPagePrefetcher.records(AccountPagePrefetcher.sectionOf(pathname), locale);
   }
 
+  /** The same with the request itself, before the site's settings say which language and section its address means. */
+  static async foresee(pathname: string, query: string): Promise<void> {
+    if (!(await ImpersonalVisitor.isSomebody())) return;
+    const expected = await AccountPageForesight.address(pathname, query);
+    if (expected) await AccountPagePrefetcher.ahead(expected.path, expected.locale);
+  }
+
   /** The guard confirmed this request's session: `pathname` is the account address asked for, `person` its probe's answer. */
   static opened(pathname: string, person: unknown): void {
     AccountPageState.confirm(AccountPagePrefetcher.sectionOf(pathname), person);
@@ -65,16 +74,29 @@ export class AccountPagePrefetcher {
 
   private static async gather(section: string, locale: string): Promise<Record<string, unknown> | null> {
     const results: Record<string, unknown> = {};
-    const config = await FrontendConfigCache.read();
-    const [stays] = await Promise.all([
+    const [stays, records] = await Promise.all([
       AccountPagePrefetcher.staysHere(),
+      AccountPagePrefetcher.pluginRecords(section, locale),
       ...AccountPagePrefetcher.OWN.filter((own) => own.sections.includes(section)).map(async (own) => {
         const data = await ServerApi.serverFetchJson(own.path);
         if (data) results[own.key] = { query: '', data };
       }),
-      PluginPagePrefetcher.prefetchAccount(config?.plugins, section, ServerApiHost.transport().internalBase(), results, locale),
     ]);
-    return stays ? results : null;
+    return stays ? { ...results, ...records } : null;
+  }
+
+  /**
+   * The plugins' records. Which ones a section opens with is in the site's settings, and a page used to wait for those
+   * before it asked for any of them. They seldom change, so the list this site had last is asked for at once; the
+   * page's own settings then confirm it, and when they name another list, that one is asked for and used instead.
+   */
+  private static async pluginRecords(section: string, locale: string): Promise<Record<string, unknown>> {
+    const read = (requests: readonly IAccountRecordRequest[]) => PluginPagePrefetcher.readAccount(requests, ServerApiHost.transport().internalBase(), locale);
+    const expected = AccountPageForesight.requests(section);
+    const early = expected && read(expected);
+    const requests = PluginPagePrefetcher.accountRequests((await FrontendConfigCache.read())?.plugins, section);
+    AccountPageForesight.learnRequests(section, requests);
+    return early && JSON.stringify(expected) === JSON.stringify(requests) ? early : read(requests);
   }
 
   /** Whether this person's account is on this site and not in a console the page would send them on to. */

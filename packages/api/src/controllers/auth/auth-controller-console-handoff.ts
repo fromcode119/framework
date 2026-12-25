@@ -44,10 +44,13 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const site = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
     const userId = CoercionUtils.toString((req as any).user?.id).trim();
     if (!site || !userId || (req as any).user?.isApiKey) return res.json({ stays: !site });
-    const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
+    const seller = await TenantResolverService.shared(this.db).resolveById(site);
     if (seller?.customerConsoleHosts()[0]) return res.json({ stays: false });
-    const [offer, person] = await Promise.all([this.pendingWorkspaces?.offerFor(site), this.consoleAccountOf(userId)]);
+    const [offer, elsewhere] = await Promise.all([this.pendingWorkspaces?.offerFor(site), this.worksElsewhere(site, userId)]);
     if (offer?.enabled) return res.json({ stays: false });
+    // Most people belong to this site alone, and then there is no sold workspace to look for.
+    if (!elsewhere) return res.json({ stays: true });
+    const person = await this.consoleAccountOf(userId);
     // A workspace they bought is one they are a member of, so the memberships are read once.
     const [member, held] = await Promise.all([
       new WorkspacePlanGrants(this.db).memberOfSoldBy(site, person), person === userId ? this.heldByConsoleAccount(site, userId) : false,
@@ -112,6 +115,14 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
   private async consoleAccountOf(userId: string): Promise<string> {
     const user: any = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.USERS, { id: Number(userId) }));
     return user && (await this.isEmailProven(user.id, user.email)) ? AccountDirectory.roleHolderOf(this.db, userId) : userId;
+  }
+
+  /** Whether this account, or the console account with its address, is a member of anything but this site. */
+  private worksElsewhere(site: string, userId: string): Promise<boolean> {
+    return this.db.withPlatformAdmin(async () => {
+      const holder = await AccountDirectory.roleHolderOf(this.db, userId);
+      return new WorkspacePlanGrants(this.db).worksElsewhere(site, [...new Set([userId, holder])]);
+    });
   }
 
   /** Whether the console account with this account's address holds a workspace this site sold. */

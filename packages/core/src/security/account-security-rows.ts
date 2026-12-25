@@ -27,6 +27,21 @@ export class AccountSecurityRows {
     return AccountSecurityRows.onPlatform(db, key);
   }
 
+  /**
+   * Several rows of ONE factor, as `read` gives each, asking the platform once: an account page shows whether the
+   * factor is on and how many recovery codes are left every time it opens.
+   */
+  static async readTogether(db: any, keys: string[]): Promise<Map<string, any>> {
+    const flag = AccountSecurityRows.flagOf(keys[0]);
+    const every = [...new Set([flag, ...keys])];
+    const find = () => db.find(SystemConstants.TABLE.META, { where: { key: { in: every } } });
+    const byKey = (rows: any): Map<string, any> => new Map((Array.isArray(rows) ? rows : []).map((row) => [String(row.key), row]));
+    const platform = byKey((await db.withPlatformAdmin(find) ?? []).filter((row: any) => (row?.tenant_id ?? null) === null));
+    if (platform.has(flag)) return platform;
+    const site = byKey(await find());
+    return site.has(flag) ? site : platform;
+  }
+
   static async onPlatform(db: any, key: string): Promise<any | null> {
     return db.withPlatformAdmin(async () => AccountSecurityRows.platformRow(db, key));
   }
@@ -55,9 +70,13 @@ export class AccountSecurityRows {
   /** Whether the factor `key` belongs to is one only the request's own site holds. */
   private static async heldBySite(db: any, key: string): Promise<boolean> {
     if (key.endsWith(':totp_secret_pending')) return false;
-    const flag = key.replace(/:[^:]+$/, ':2fa_enabled');
+    const flag = AccountSecurityRows.flagOf(key);
     if (await AccountSecurityRows.onPlatform(db, flag)) return false;
     return Boolean(await db.findOne(SystemConstants.TABLE.META, { key: flag }));
+  }
+
+  private static flagOf(key: string): string {
+    return key.replace(/:[^:]+$/, ':2fa_enabled');
   }
 
   private static async platformRow(db: any, key: string): Promise<any | null> {

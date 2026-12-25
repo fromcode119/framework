@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.918] - 2026-12-25
+
+### Changed
+
+- An account page asks for the person's records as soon as it is requested, not after the site's settings are read, so it opens sooner.
+- Whether an account stays on its site, and the state of its second factor, take fewer database reads.
+
 ## [0.2.917] - 2026-12-25
 
 ### Changed

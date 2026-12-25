@@ -25,15 +25,16 @@ export class ThemeSsrBundles {
   /**
    * Slugs of the plugins that ship a server bundle here, in the order the directory lists them: the order a world
    * loads them in, so each registration is placed by its plugin's rank. A plugin without one renders client-side.
+   * `wanted` names the only plugins to look at: a platform holds many more than one site runs, and every page asks.
    */
-  static pluginsWithServerBundle(): string[] {
+  static pluginsWithServerBundle(wanted?: ReadonlySet<string>): string[] {
     const pluginsDir = ThemeSsrRuntime.pluginsDir();
     if (!pluginsDir || !existsSync(pluginsDir)) return [];
     return readdirSync(pluginsDir, { withFileTypes: true })
       // A hidden directory is an install in progress (or a leftover), never an installed plugin.
       .filter((item) => item.isDirectory() && !item.name.startsWith('.'))
       .map((item) => item.name)
-      .filter((slug) => existsSync(ThemeSsrBundles.pluginEntry(slug)));
+      .filter((slug) => (!wanted || wanted.has(slug)) && existsSync(ThemeSsrBundles.pluginEntry(slug)));
   }
 
   /** A short digest of the bundle file, or `''` when it is not on disk — never an invented stamp. */
