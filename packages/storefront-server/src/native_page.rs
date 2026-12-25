@@ -192,7 +192,7 @@ impl Native {
         self.assets.overlay(&mut plan);
         // A page with a theme whose markup no host could draw is served without it, and is not kept.
         let (drawn, whole) = match render {
-            Some(render) => (self.themed(render, &plan, visit).await, false),
+            Some(render) => (self.themed(render, &plan, visit, key.is_none() && visit.headers.contains_key("cookie")).await, false),
             None => (None, true),
         };
         let (html, whole) = match drawn {
@@ -220,8 +220,9 @@ impl Native {
         answer(status, body, encoding, format, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
     }
 
-    /// The page with the theme's markup in it; None when no host could draw it.
-    async fn themed(&self, render: Render, plan: &Value, visit: &Visit<'_>) -> Option<String> {
+    /// The page with the theme's markup in it; None when no host could draw it. `personal`: no copy may answer this
+    /// visitor, so their next page is drawn as well.
+    async fn themed(&self, render: Render, plan: &Value, visit: &Visit<'_>, personal: bool) -> Option<String> {
         let site = render.site_id();
         self.programs.draws(&site, &render.generation_token);
         self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
@@ -231,7 +232,7 @@ impl Native {
         let ready = (native || compare) && matches!(self.programs.program(&render).await, Program::Ready(_));
         let mut drawn = None;
         if native && ready {
-            match draw(&self.programs, Kind::Program, &render, plan).await {
+            match draw(&self.programs, Kind::Program, &render, plan, personal).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] native page not drawn, Node draws it: {error}"),
             }
@@ -242,7 +243,7 @@ impl Native {
             false => self.programs.last_drawn.forget(&LastDrawn::name(visit.headers)),
         }
         if drawn.is_none() {
-            match draw(&self.programs, Kind::Node, &render, plan).await {
+            match draw(&self.programs, Kind::Node, &render, plan, personal).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] the Node render host did not draw the page, it is served without the theme's markup: {error}"),
             }
@@ -304,8 +305,11 @@ impl Native {
 
 /// The page's markup and document from the host of `kind` for this generation; Err (the host forgotten when it failed
 /// mid-call) when it cannot.
-async fn draw(programs: &Arc<Programs>, kind: Kind, render: &Render, plan: &Value) -> Result<(Value, String), String> {
+async fn draw(programs: &Arc<Programs>, kind: Kind, render: &Render, plan: &Value, personal: bool) -> Result<(Value, String), String> {
     let host = programs.host(render, kind).await?;
+    if personal {
+        host.visited();
+    }
     let now = now();
     let drawn = async {
         let markup = host.page(&render.request, now).await?;
