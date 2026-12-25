@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.912] - 2026-12-25
+
+### Changed
+
+- Requests of one person that arrive together share one lookup of their session and of their roles on the site. Nothing is kept after the answer: a session that was ended is refused by the next request.
+- Whether a signed-in person's account is on this site is answered in fewer steps: what does not depend on each other is asked together, and the memberships are read once.
+- What sign-up on a site offers is read in one query instead of seven.
+
 ## [0.2.911] - 2026-12-25
 
 ### Security

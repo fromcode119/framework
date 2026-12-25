@@ -70,7 +70,8 @@ describe('workspaceConsole', () => {
     const mock = () => {
       vi.spyOn(TenantResolverService.prototype, 'resolveById').mockImplementation(async (id: string) => (id === 'site-1' ? site(consoleHost) : { primaryHost: 'ws.example.test', customerConsoleHosts: () => [] }) as any);
       vi.spyOn(WorkspacePlanGrants.prototype, 'soldTo').mockImplementation(async (_site: string, person: string) => (soldWorkspace && person === owner ? [soldWorkspace] : []));
-      vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockImplementation(async (_site: string, person: string) => (invitedInto && person === owner ? [invitedInto] : []));
+      // A bought workspace is one its buyer is a member of, so it is in this list as well.
+      vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockImplementation(async (_site: string, person: string) => (person === owner ? [soldWorkspace, invitedInto].filter(Boolean) : []));
       issue = vi.spyOn(WorkspaceConsoleHandoff.prototype, 'issue').mockResolvedValue('k');
       vi.spyOn(RequestContextUtils, 'getTenantId').mockReturnValue('site-1' as any);
     };
