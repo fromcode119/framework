@@ -14,8 +14,7 @@ export class IntegrationKeysValueReader {
     if (value === null || value === undefined) throw new Error('a value is empty in the keys file');
     if (typeof value !== 'object') return value;
     if (!value.file) throw new Error('a value names no "file"');
-    const file = path.resolve(this.directory, value.file);
-    if (!fs.existsSync(file)) throw new Error(`${file} does not exist`);
+    const file = this.locate(value.file);
     if (value.env) return IntegrationKeysValueReader.present(dotenv.parse(fs.readFileSync(file))[value.env], `${value.env} in ${file}`);
     if (value.json) return IntegrationKeysValueReader.present(IntegrationKeysValueReader.place(file, value.json), `${value.json} in ${file}`);
     return IntegrationKeysValueReader.present(asBase64 ? fs.readFileSync(file).toString('base64') : fs.readFileSync(file, 'utf8').trim(), file);
@@ -23,10 +22,22 @@ export class IntegrationKeysValueReader {
 
   /** The API token opens the whole console, so a file others on this machine can read is refused. */
   readAccessKey(name: string): string {
-    const file = path.resolve(this.directory, name);
-    if (!fs.existsSync(file)) throw new Error(`${file} does not exist. Create an API token in the console and save it there.`);
+    const file = this.locate(name);
     if (process.platform !== 'win32' && (fs.statSync(file).mode & 0o077) !== 0) throw new Error(`${file} can be read by other accounts on this machine. Run: chmod 600 "${file}"`);
     return IntegrationKeysValueReader.present(fs.readFileSync(file, 'utf8').trim(), file);
+  }
+
+  /**
+   * A file of this site's folder, or of a folder beside it (keys several sites share). Nothing else on
+   * the machine, also not through a link: a keys file somebody sent must not be able to send any file out.
+   */
+  private locate(name: string): string {
+    const file = path.resolve(this.directory, name);
+    if (!fs.existsSync(file)) throw new Error(`${file} does not exist`);
+    const root = path.dirname(fs.realpathSync(this.directory));
+    const inside = path.relative(root, fs.realpathSync(file));
+    if (inside.startsWith('..') || path.isAbsolute(inside)) throw new Error(`${file} is outside ${root}, where the keys are kept`);
+    return file;
   }
 
   private static place(file: string, place: string): string {

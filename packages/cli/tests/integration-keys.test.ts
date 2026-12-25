@@ -7,6 +7,7 @@ import { IntegrationKeysSync } from '@cli/services/integration-keys/integration-
 
 /** What a keys file sends, and that a mistake in it sends nothing. */
 describe('integration keys', () => {
+  let root = '';
   let folder = '';
   let sent: { url: string; init: any }[] = [];
   const integration = {
@@ -22,7 +23,9 @@ describe('integration keys', () => {
   };
 
   beforeEach(() => {
-    folder = fs.mkdtempSync(path.join(os.tmpdir(), 'integration-keys-'));
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'integration-keys-'));
+    folder = path.join(root, 'keys', 'shop');
+    fs.mkdirpSync(folder);
     fs.writeFileSync(path.join(folder, 'access.key'), 'token\n', { mode: 0o600 });
     fs.writeFileSync(path.join(folder, 'mail.env'), 'PASS="new secret"\n');
     sent = [];
@@ -34,7 +37,7 @@ describe('integration keys', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
-    fs.removeSync(folder);
+    fs.removeSync(root);
   });
 
   it('updates the saved entry, keeps its other values and leaves it switched off', async () => {
@@ -74,6 +77,16 @@ describe('integration keys', () => {
     expect(() => at('https://console.example.test/')).not.toThrow();
     expect(() => at('https://elsewhere.example.test')).toThrow('apiKeyFile');
     vi.unstubAllEnvs();
+  });
+
+  it('reads keys of a folder beside it, and nothing outside, also through a link', async () => {
+    fs.outputFileSync(path.join(root, 'keys', 'shared', 'one.key'), 'shared');
+    fs.writeFileSync(path.join(root, 'private.key'), 'private');
+    fs.symlinkSync(path.join(root, 'private.key'), path.join(folder, 'link.key'));
+    const at = (file: string): Promise<unknown> => sync([{ type: 'mail', provider: 'one', values: { pass: { file } } }]).plan();
+    await expect(at('../shared/one.key')).resolves.toHaveLength(1);
+    await expect(at('../../private.key')).rejects.toThrow('outside');
+    await expect(at('link.key')).rejects.toThrow('outside');
   });
 
   it('does not follow a redirect with the token', async () => {
