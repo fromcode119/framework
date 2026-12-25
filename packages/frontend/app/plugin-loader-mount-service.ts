@@ -18,7 +18,7 @@ export class PluginLoaderMountService {
    * did not already inline it.
    *
    * `theme-assets.tsx` fetches `ui.css` server-side and emits it as
-   * `<style data-theme="<slug>">` to kill the render-blocking external stylesheet. The
+   * `<style data-theme="<slug>">` to kill the render-blocking external stylesheet, or (an account page) as a `<link>` of the same mark. The
    * old dedupe guard below only looked for a matching `link[href]`, which a `<style>`
    * tag never satisfies — so every inlined stylesheet was ALSO downloaded again here,
    * cross-origin from the api. That is not merely a redundant css fetch: `ui.css` may
@@ -30,7 +30,7 @@ export class PluginLoaderMountService {
    */
   static mountThemeCss(theme: any, apiUrl: string): void {
     if (!theme?.slug) return;
-    if (document.head.querySelector(`style[data-theme="${CSS.escape(String(theme.slug))}"]`)) return;
+    if (document.head.querySelector(`:is(style, link)[data-theme="${CSS.escape(String(theme.slug))}"]`)) return;
     const themeCss = Array.isArray(theme?.ui?.css) ? theme.ui.css : [];
     themeCss.forEach((style: string) => {
       const href = style.startsWith('http') ? style : ApiPathUtils.themeUiAssetUrl(apiUrl, theme.slug, style);

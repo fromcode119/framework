@@ -2,7 +2,7 @@ import { ThemeAssetScope } from '@api/controllers/themes/enums/theme-asset-scope
 import { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { BackupService, ThemeManager, SafeArchive } from '@fromcode119/core';
+import { BackupService, IThemeManifest, ThemeAssetFingerprintService, ThemeManager, SafeArchive } from '@fromcode119/core';
 import { ApplicationHostUtils } from '@fromcode119/core';
 import { ArchiveUploadRequestParser } from '@api/controllers/archive-upload-request-parser';
 import { ArchiveTreeInspector } from '@api/controllers/plugins/archive-tree-inspector';
@@ -57,7 +57,7 @@ export class ThemeArchiveSupport {
       const gzPath = absolutePath + '.gz';
       const acceptsGzip = String(req.headers['accept-encoding'] || '').includes('gzip');
 
-      const cacheHeader = AssetCacheHeaderService.resolve(absolutePath);
+      const cacheHeader = AssetCacheHeaderService.resolve(absolutePath, directory === ThemeAssetScope.UI && ThemeArchiveSupport.isCurrentStylesheet(theme, requestedPath, req.query.v));
       // Served on every host, the admin's included — a document here must not run in that origin.
       ServedFileHeaderService.apply(res, absolutePath);
 
@@ -94,6 +94,14 @@ export class ThemeArchiveSupport {
     res.status(404).end();
   }
 
+
+  /** A stylesheet the theme declares, asked for under the digest its files have now. Its entry script is left out: that one imports chunks a later build deletes. */
+  private static isCurrentStylesheet(theme: IThemeManifest, requestedPath: string, stamp: unknown): boolean {
+    const sheets: unknown[] = Array.isArray(theme.ui?.css) ? theme.ui.css : [];
+    if (!sheets.includes(requestedPath)) return false;
+    const current = ThemeAssetFingerprintService.forTheme(theme);
+    return Boolean(current) && CoercionUtils.toString(stamp) === current;
+  }
 
   private shouldDisableAssetCache(req: Request): boolean {
     if (process.env.NODE_ENV !== 'production') {

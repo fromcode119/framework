@@ -3,7 +3,7 @@ import path from 'path';
 /**
  * Decides the Cache-Control header for a served theme/plugin asset from its FILENAME.
  *
- * Never from `?v=`: that token carries the theme/plugin VERSION, not a content fingerprint. Any
+ * Never from `?v=` alone: that token carries the theme/plugin VERSION, not a content fingerprint. Any
  * rebuild of the same version changes the bytes while the URL stays identical, so pinning a `?v=`
  * URL as `immutable` serves a stale entry shim that imports an `index-<hash>.js` the next build
  * already deleted — a hard 404 for every client holding that cache entry, for the whole max-age.
@@ -39,7 +39,12 @@ export class AssetCacheHeaderService {
    */
   private static readonly REFERENCING_EXTENSIONS = new Set(['.js', '.mjs', '.css']);
 
-  static resolve(absolutePath: string): string {
+  /**
+   * `addressedByContent`: the address names the very files this process serves now (a digest of them, compared by the
+   * caller), so a changed file has another address and the browser may keep this one.
+   */
+  static resolve(absolutePath: string, addressedByContent = false): string {
+    if (addressedByContent) return AssetCacheHeaderService.PRODUCTION;
     const filename = path.basename(String(absolutePath || '')).replace(/\.gz$/i, '');
     if (AssetCacheHeaderService.isContentHashed(filename)) {
       return AssetCacheHeaderService.IMMUTABLE;

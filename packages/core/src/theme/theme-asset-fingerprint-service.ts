@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { ProjectPaths } from '@core/config/paths';
+import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 
 /**
  * A stamp for a theme's BUILT assets, derived from the files themselves.
@@ -21,6 +22,14 @@ import { ProjectPaths } from '@core/config/paths';
  * every storefront render.
  */
 export class ThemeAssetFingerprintService {
+  /** The digest of the stylesheets and the entry script a theme declares: its public `assetVersion`. */
+  static forTheme(theme: Pick<IThemeManifest, 'slug' | 'ui'>): string {
+    return ThemeAssetFingerprintService.forThemeAssets(
+      theme.slug,
+      [...(Array.isArray(theme.ui?.css) ? theme.ui.css as string[] : []), String(theme.ui?.entry || '')],
+    );
+  }
+
   /**
    * A short digest of every declared asset that exists on disk, or `''` when none can be resolved —
    * a missing themes dir or an unreadable file yields NO stamp rather than an invented one, and the

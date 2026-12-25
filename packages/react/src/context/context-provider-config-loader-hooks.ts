@@ -165,18 +165,18 @@ export class ContextProviderConfigLoaderHooks {
             setThemeVariables(data.activeTheme.variables || {});
 
             const theme = data.activeTheme;
-            // Skip entirely when the server already inlined this theme's css as
+            // Skip entirely when the server already put this theme's css in the document, inlined as
             // `<style data-theme="<slug>">` (the frontend's theme-assets.tsx does this to
-            // kill the render-blocking external stylesheet). Re-mounting it as a
+            // kill the render-blocking external stylesheet) or linked as `<link data-theme="<slug>">`. Re-mounting it as a
             // cross-origin <link> does not just re-download the css: `ui.css` may declare
             // `@font-face` with ROOT-RELATIVE `src` urls, which resolve against the
             // document origin when inlined but against the API origin over this <link> —
             // two urls for one file, so the cache can never dedupe and every face
             // downloads twice. The registry below cannot catch this: it only knows urls
             // IT mounted, and an inlined <style> has no url at all.
-            const inlinedThemeCss = Platform.isBrowser
-              && !!document.head.querySelector(`style[data-theme="${CSS.escape(String(theme.slug || ''))}"]`);
-            if (theme.ui?.css && !inlinedThemeCss) {
+            const serverThemeCss = Platform.isBrowser
+              && !!document.head.querySelector(`:is(style, link)[data-theme="${CSS.escape(String(theme.slug || ''))}"]`);
+            if (theme.ui?.css && !serverThemeCss) {
               const cssRegistry = ContextProviderConfigLoaderHooks.loadedThemeCss;
               theme.ui.css.forEach((cssPath: string) => {
                 const fullUrl = cssPath.startsWith('http')

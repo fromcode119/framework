@@ -41,4 +41,9 @@ describe('AssetCacheHeaderService.resolve', () => {
   it('is defensive about empty input rather than throwing', () => {
     expect(AssetCacheHeaderService.resolve('')).toBe(AssetCacheHeaderService.PRODUCTION);
   });
+
+  it('lets the browser keep a file whose address is a digest of what is served now', () => {
+    expect(AssetCacheHeaderService.resolve('/t/ui/acme-theme.css', true)).toBe(AssetCacheHeaderService.PRODUCTION);
+    expect(AssetCacheHeaderService.resolve('/t/ui/acme-theme.css', false)).toBe(AssetCacheHeaderService.REVALIDATE);
+  });
 });

@@ -69,8 +69,8 @@ export class DocumentHeadView {
           />
         ) : null}
         {theme.elementLinks.map((link, i) => <link key={`hl-${i}`} {...link.elementProps} />)}
-        {theme.fallbackCssHrefs.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         {theme.cssVariables ? <style id="fc-theme-variables" dangerouslySetInnerHTML={{ __html: theme.cssVariables }} /> : null}
+        {theme.fallbackCssHrefs.map((href) => <link key={href} data-theme={theme.slug} rel="stylesheet" href={href} />)}
         {theme.inlinedCss ? <style data-theme={theme.slug} dangerouslySetInnerHTML={{ __html: theme.inlinedCss }} /> : null}
         {/* The theme's boot script, inlined so it runs at FIRST PAINT rather than behind the bundle
             chain — see `ThemeHeadLoader.loadBootScript`. */}

@@ -119,10 +119,7 @@ export class ThemeConfigService {
     }
     // What the frontend should cache-bust its asset URLs with. Empty when the files cannot be read,
     // and the frontend then falls back to `version` — never to a made-up token.
-    const assetVersion = ThemeAssetFingerprintService.forThemeAssets(
-      theme.slug,
-      [...(Array.isArray(theme.ui?.css) ? theme.ui.css as string[] : []), String(theme.ui?.entry || '')]
-    );
+    const assetVersion = ThemeAssetFingerprintService.forTheme(theme);
     return {
       // `defaultLayout` is the layout a page gets when it names none — the site's choice (admin theme
       // settings), else the theme's own declaration (`resolveDefaultLayout`). Without it here the frontend and the admin both fell back to a hardcoded

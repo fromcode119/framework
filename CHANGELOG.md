@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.910] - 2026-12-25
+
+### Changed
+
+- An account page links the theme's stylesheets instead of carrying them: about half the size, and the browser keeps them from one page to the next. Every other page still carries them inline.
+- "No page of its own here" is looked up once per site for an account address, not once per visitor. A page that does exist there is still read as the visitor, and so is a preview.
+- A theme stylesheet asked for under the digest of the files served now may be kept by the browser; it was checked again on every page.
+
 ## [0.2.909] - 2026-12-25
 
 ### Added

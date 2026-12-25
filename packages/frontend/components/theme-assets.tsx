@@ -42,8 +42,8 @@ export class ThemeAssetsView {
       return (
         <>
           {model.elementLinks.map((link, i) => <link key={`hl-${i}`} {...link.elementProps} />)}
-          {model.fallbackCssHrefs.map((href) => <link key={href} rel="stylesheet" href={href} />)}
           {model.cssVariables ? <style id="fc-theme-variables" dangerouslySetInnerHTML={{ __html: model.cssVariables }} /> : null}
+          {model.fallbackCssHrefs.map((href) => <link key={href} data-theme={model.slug} rel="stylesheet" href={href} />)}
           {model.inlinedCss ? <style data-theme={model.slug} dangerouslySetInnerHTML={{ __html: model.inlinedCss }} /> : null}
           {/* The theme's boot script, inlined so it runs at FIRST PAINT rather than behind the bundle
             chain — see `ThemeHeadLoader.loadBootScript`. */}

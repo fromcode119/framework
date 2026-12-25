@@ -22,6 +22,7 @@ export { CapabilityProviderRegistry } from '@core/plugin/capabilities/capability
 export { EnvUtils } from '@core/utils/env-utils';
 export { PluginManager } from '@core/plugin/plugin-manager';
 export { ThemeManager } from '@core/theme/theme-manager';
+export { ThemeAssetFingerprintService } from '@core/theme/theme-asset-fingerprint-service';
 export { ThemeScaffold } from '@core/theme/scaffold/theme-scaffold';
 export { ThemeRequirements } from '@core/theme/theme-requirements';
 export { SiteIdentitySettings } from '@core/settings/site-identity-settings';
