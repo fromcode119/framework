@@ -3,6 +3,9 @@ import { prop, state } from '@fromcode119/react-class-components';
 import { ThemeMode } from '@fromcode119/core/client';
 import { FrameworkIcons } from '@fromcode119/react';
 
+import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
+import { FieldSize } from '@/components/ui/enums/field-size.enum';
+import { Button } from '@/components/ui/view/button.client';
 import { Select } from '@/components/ui/view/select.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminPathUtils } from '@/lib/admin-path';
@@ -60,9 +63,9 @@ export class LoginShell extends AdminComponent {
         </span>
         <div className="fc-login__tools">
           {this.helpHidden ? (
-            <button type="button" className="fc-login__tool fc-login__tool--icon fc-login__help-open" title={AdminI18n.t('login.help.show')} aria-label={AdminI18n.t('login.help.show')} onClick={() => this.setHelpHidden(false)}>
+            <Button type="button" variant={ButtonVariant.SECONDARY} size={FieldSize.ICON} className="fc-btn--raised fc-login__help-open" title={AdminI18n.t('login.help.show')} aria-label={AdminI18n.t('login.help.show')} onClick={() => this.setHelpHidden(false)}>
               <LoginShell.PanelIcon size={16} />
-            </button>
+            </Button>
           ) : null}
           <Select
             className="w-44"
@@ -72,9 +75,9 @@ export class LoginShell extends AdminComponent {
             searchable={false}
             theme={dark ? ThemeMode.DARK : ThemeMode.LIGHT}
           />
-          <button type="button" className="fc-login__tool fc-login__tool--icon" title={AdminI18n.t(dark ? 'login.themeLight' : 'login.themeDark')} aria-label={AdminI18n.t(dark ? 'login.themeLight' : 'login.themeDark')} onClick={() => this.runtime.toggleTheme()}>
+          <Button type="button" variant={ButtonVariant.SECONDARY} size={FieldSize.ICON} className="fc-btn--raised" title={AdminI18n.t(dark ? 'login.themeLight' : 'login.themeDark')} aria-label={AdminI18n.t(dark ? 'login.themeLight' : 'login.themeDark')} onClick={() => this.runtime.toggleTheme()}>
             {dark ? <FrameworkIcons.Sun size={16} /> : <FrameworkIcons.Moon size={16} />}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -85,9 +88,9 @@ export class LoginShell extends AdminComponent {
     return (
       <aside className="fc-login__side" aria-label={help.title}>
         <LoginWaves />
-        <button type="button" className="fc-login__tool fc-login__tool--icon fc-login__help-close" title={AdminI18n.t('login.help.hide')} aria-label={AdminI18n.t('login.help.hide')} onClick={() => this.setHelpHidden(true)}>
+        <Button type="button" variant={ButtonVariant.SECONDARY} size={FieldSize.ICON} className="fc-btn--raised fc-login__help-close" title={AdminI18n.t('login.help.hide')} aria-label={AdminI18n.t('login.help.hide')} onClick={() => this.setHelpHidden(true)}>
           <LoginShell.PanelIcon size={16} />
-        </button>
+        </Button>
         <div className="fc-login__help">
           <h2 className="fc-login__help-title">{help.title}</h2>
           {help.text ? <p className="fc-login__help-text">{help.text}</p> : null}

@@ -214,7 +214,7 @@ export class Select extends Reactor {
           className={`${UiFieldUtils.getFieldClasses(size, `flex items-center text-start group overflow-hidden relative ${triggerClassName}`)} ${triggerThemeClasses} ${isOpen ? 'fc-field--open' : ''} ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
         >
           <span className={`relative z-10 min-w-0 flex-1 truncate ${!selectedOption ? emptyLabelThemeClasses : ''}`}>
-             <div className="flex flex-col leading-none">
+             <div className="flex flex-col leading-5">
                 {selectedOption ? (
                   <span className="truncate">{selectedOption.label}</span>
                 ) : (

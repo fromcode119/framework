@@ -3,6 +3,8 @@ import { FormEvent, ReactElement } from 'react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
+import { Button } from '@/components/ui/view/button.client';
 import { PasswordRecoveryPage } from '@/app/login/password-recovery-page';
 import { LoginShell } from '@/app/login/login-shell';
 import { LoginPageHeader } from '@/app/login/login-page-header';
@@ -43,7 +45,7 @@ export class ForgotPasswordPage extends PasswordRecoveryPage {
           <LoginField id="fc-forgot-email" label={AdminI18n.t('login.email')} type={LoginFieldType.EMAIL} autoComplete="username" autoFocus value={this.email} onChange={(value) => { this.email = value; }} />
           <LoginSubmit label={AdminI18n.t('login.forgot.send')} isLoading={this.isLoading} />
           <div className="fc-login__links">
-            <button type="button" className="fc-login__link" onClick={() => this.backToLogin()}>{AdminI18n.t('login.backToLogin')}</button>
+            <Button type="button" variant={ButtonVariant.GHOST} onClick={() => this.backToLogin()}>{AdminI18n.t('login.backToLogin')}</Button>
           </div>
         </form>
       </LoginShell>

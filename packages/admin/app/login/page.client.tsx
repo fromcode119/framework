@@ -1,10 +1,10 @@
 import { TwoFactorMethod } from '@fromcode119/core/client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { FormEvent, ReactElement } from 'react';
-import { FrameworkIcons } from '@fromcode119/react';
 import { AdminApi } from '@/lib/api';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AuthUtils } from '@/lib/auth-utils';
+import { Spinner } from '@/components/ui/view/spinner.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { LoginForm } from '@/app/login/login-form';
 import { LoginPageHeader } from '@/app/login/login-page-header';
@@ -208,7 +208,7 @@ export class LoginPage extends AdminComponent {
     if (this.isCheckingStatus) {
       return (
         <div className="fc-login" role="status" aria-label={AdminI18n.t('login.checking')}>
-          <FrameworkIcons.Loader size={32} className="fc-login__spinner" aria-hidden="true" />
+          <Spinner />
         </div>
       );
     }

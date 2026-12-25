@@ -314,6 +314,10 @@
  */
 html.dark {
   --fc-surface-disabled: #27272a;
+  /* The light scheme's near-black is the colour of a FIELD here: a Save under a form read as one more
+     empty box. A step lighter than every surface, it is a button again. */
+  --fc-btn-primary: #52525b;
+  --fc-btn-primary-edge: #63636e;
   /* The tints, inverted: a dark wash of the same hue with light text on it. Same names, so no
      component needs a dark-mode rule of its own. */
   --fc-success-soft: #052e22;
@@ -3822,8 +3826,9 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 
 /* A button's label is one line, whatever room it is given. */
 .fc-btn { white-space: nowrap; }
-/* A button as wide as its container takes a second line when its words are longer than that. */
-.fc-btn--block { white-space: normal; height: auto; min-height: var(--fc-control-h); }
+/* A button as wide as its container takes a second line when its words are longer than that. It stands
+   under the fields of its form, so it is as tall as they are. */
+.fc-btn--block { white-space: normal; height: auto; min-height: var(--fc-field-h); }
 /* Above the field whatever the field is wrapped in: under an `Input`, whose wrapper is positioned, the
    glass was painted first and the field over it. */
 .fc-search__icon { z-index: 1; }

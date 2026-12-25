@@ -1,6 +1,8 @@
 import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
-import { FrameworkIcons } from '@fromcode119/react';
+
+import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
+import { Button } from '@/components/ui/view/button.client';
 
 /** The one primary button of a signed-out screen; while busy it keeps its words and shows a spinner. */
 export class LoginSubmit extends PureReactor {
@@ -10,11 +12,6 @@ export class LoginSubmit extends PureReactor {
   @prop declare isLoading: boolean;
 
   render(): ReactNode {
-    return (
-      <button type="submit" className="fc-login__submit" disabled={this.isLoading} aria-busy={this.isLoading}>
-        {this.isLoading ? <FrameworkIcons.Loader size={18} className="fc-login__spinner" aria-hidden="true" /> : null}
-        {this.label}
-      </button>
-    );
+    return <Button type="submit" variant={ButtonVariant.PRIMARY} block isLoading={this.isLoading}>{this.label}</Button>;
   }
 }
