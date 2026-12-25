@@ -1,4 +1,4 @@
-import { RouteConstants } from '@fromcode119/core';
+import { EnvUtils, RouteConstants } from '@fromcode119/core';
 import { RunningPlatformApi } from '@cli/services/running-platform-api';
 import { IntegrationKeysDocument } from '@cli/services/integration-keys/integration-keys-document';
 import { IntegrationKeysValueReader } from '@cli/services/integration-keys/integration-keys-value-reader';
@@ -20,7 +20,15 @@ export class IntegrationKeysSync {
   constructor(private readonly document: IntegrationKeysDocument) {
     const { api, site, apiKeyFile } = document.content;
     this.reader = new IntegrationKeysValueReader(document.directory);
+    if (!apiKeyFile) IntegrationKeysSync.requireOwnKeyFor(api);
     this.api = RunningPlatformApi.connect(api, { key: apiKeyFile ? this.reader.readAccessKey(apiKeyFile) : undefined, site });
+  }
+
+  /** The token in the environment belongs to the platform the environment names, not to any address a file states. */
+  private static requireOwnKeyFor(api: string): void {
+    const named = EnvUtils.text(RunningPlatformApi.URL_ENV);
+    if (named && URL.canParse(named) && new URL(named).origin === new URL(api).origin) return;
+    throw new Error(`Add "apiKeyFile", or set ${RunningPlatformApi.URL_ENV} to ${new URL(api).origin} to use the token in ${RunningPlatformApi.KEY_ENV} there.`);
   }
 
   async plan(): Promise<IIntegrationKeysChange[]> {
@@ -59,7 +67,7 @@ export class IntegrationKeysSync {
       provider: entry.provider,
       label: `${integration.label} / ${existing?.name || entry.name || provider.label}`,
       isNew: !existing,
-      fields: Object.keys(entry.values),
+      fields: Object.entries(entry.values).map(([name, value]) => (value && typeof value === 'object' ? `${name} from ${value.file}` : name)),
       turnsOff: others.map((candidate) => String(candidate.name || candidate.providerKey)),
       body: {
         provider: entry.provider,

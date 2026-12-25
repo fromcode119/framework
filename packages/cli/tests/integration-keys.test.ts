@@ -58,8 +58,32 @@ describe('integration keys', () => {
     expect(sent.every(({ init }) => init.method === 'GET')).toBe(true);
   });
 
-  it('refuses an address that is not https', () => {
-    fs.writeJsonSync(path.join(folder, 'integrations.json'), { api: 'http://console.example.com', integrations: [{ type: 'mail', provider: 'one', values: { host: 'h' } }] });
+  it.each(['http://console.example.com', 'http://shop.local', 'http://shop.test'])('refuses %s, which is not https', (api) => {
+    fs.writeJsonSync(path.join(folder, 'integrations.json'), { api, integrations: [{ type: 'mail', provider: 'one', values: { host: 'h' } }] });
     expect(() => IntegrationKeysDocument.find(folder)).toThrow('not https');
+  });
+
+  it('keeps the token of the environment for the platform the environment names', () => {
+    vi.stubEnv('FROMCODE_API_KEY', 'token');
+    vi.stubEnv('FROMCODE_API_URL', 'https://console.example.test');
+    const file = path.join(folder, 'integrations.json');
+    const at = (api: string): IntegrationKeysSync => {
+      fs.writeJsonSync(file, { api, integrations: [{ type: 'mail', provider: 'one', values: { host: 'h' } }] });
+      return new IntegrationKeysSync(IntegrationKeysDocument.read(file));
+    };
+    expect(() => at('https://console.example.test/')).not.toThrow();
+    expect(() => at('https://elsewhere.example.test')).toThrow('apiKeyFile');
+    vi.unstubAllEnvs();
+  });
+
+  it('does not follow a redirect with the token', async () => {
+    const keys = sync([{ type: 'mail', provider: 'one', values: { host: 'h' } }]);
+    vi.stubGlobal('fetch', async (url: string, init: any) => {
+      sent.push({ url, init });
+      return new Response(null, { status: 302, headers: { location: 'https://elsewhere.example.test' } });
+    });
+    await expect(keys.plan()).rejects.toThrow('redirect');
+    expect(sent).toHaveLength(1);
+    expect(sent[0].init.redirect).toBe('manual');
   });
 });

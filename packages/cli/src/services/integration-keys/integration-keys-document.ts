@@ -5,7 +5,7 @@ import { IIntegrationKeysFile } from '@cli/services/integration-keys/interfaces/
 /** One `integrations.json` on disk: found, read, and refused with a plain reason when it is not usable. */
 export class IntegrationKeysDocument {
   static readonly NAME = 'integrations.json';
-  private static readonly LOCAL_HOSTS = /^(localhost|127\.0\.0\.1|\[::1\]|[a-z0-9.-]+\.(localhost|local|test))$/;
+  private static readonly LOCAL_HOSTS = /^(([a-z0-9-]+\.)*localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
 
   private constructor(readonly location: string, readonly content: IIntegrationKeysFile) {}
 

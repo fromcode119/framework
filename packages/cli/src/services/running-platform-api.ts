@@ -51,11 +51,16 @@ export class RunningPlatformApi {
     try {
       response = await fetch(url, {
         method,
+        // The key travels to the address that was named and nowhere else: a redirect is not followed.
+        redirect: 'manual',
         headers: { 'x-api-key': this.key, accept: 'application/json', ...(this.site ? { [McpWirePaths.SITE_HEADER]: this.site } : {}), ...(body ? { 'content-type': 'application/json' } : {}) },
         body: body ? JSON.stringify(body) : undefined,
       });
     } catch (error) {
       throw new Error(`The platform api at ${this.base} cannot be reached (${String((error as Error)?.message ?? error)}). Pass --api <url> or set ${RunningPlatformApi.URL_ENV}.`);
+    }
+    if (response.status >= 300 && response.status < 400) {
+      throw new Error(`${this.base} answered with a redirect. Use the platform's final address.`);
     }
     const text = await response.text();
     const data = RunningPlatformApi.parse(text);

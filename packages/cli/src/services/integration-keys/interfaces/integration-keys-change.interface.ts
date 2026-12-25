@@ -1,4 +1,4 @@
-/** What one entry of the keys file will do to the site, ready to send. `fields` names, never values. */
+/** What one entry of the keys file will do to the site, ready to send. `fields` name each field and its file, never a value. */
 export interface IIntegrationKeysChange {
   type: string;
   provider: string;

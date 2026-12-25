@@ -25,7 +25,7 @@ export class IntegrationKeysCommandService {
     try {
       let failed = 0;
       for (const document of IntegrationKeysDocument.find(target)) {
-        console.log(chalk.bold(`\n${document.content.site || document.content.api}`));
+        console.log(chalk.bold(`\n${[document.content.site, document.content.api].filter(Boolean).join(' at ')}`));
         try {
           await IntegrationKeysCommandService.site(new IntegrationKeysSync(document), save);
         } catch (error) {
