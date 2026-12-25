@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.922] - 2026-12-26
+
+### Fixed
+
+- Version 0.2.921 has no images: the registry its base image comes from refused the build, and the second try asked the same one. The second try now takes every base image from another registry. This version carries everything 0.2.921 lists.
+
 ## [0.2.921] - 2026-12-26
 
 ### Fixed
