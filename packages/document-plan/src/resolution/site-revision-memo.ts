@@ -79,12 +79,14 @@ export class SiteRevisionMemo {
   ): (...args: A) => Promise<R> {
     const id = `f${++SiteRevisionMemo.nextFunctionId}`;
     const perRequest = RequestScope.memo(siteWide ? (...args: A): Promise<R> => ImpersonalVisitor.run(() => fn(...args)) : fn);
+    // Nothing to share with (a preview of a site nobody else may read): asked as the visitor, who may read it.
+    const own = siteWide ? RequestScope.memo(fn) : perRequest;
     const note = (outcome: string): void => { if (label) RequestScope.note(`memo-${outcome}-${label}`); };
     return async (...args: A): Promise<R> => {
       const shareKey = siteWide ? RequestScope.siteKey() : RequestScope.shareKey();
-      if (!shareKey) { note('private'); return perRequest(...args); }
+      if (!shareKey) { note('private'); return own(...args); }
       const revision = await SiteRevisionMemo.revisionKey();
-      if (!revision) { note('private'); return perRequest(...args); }
+      if (!revision) { note('private'); return own(...args); }
       SiteRevisionMemo.retireSuperseded(shareKey, revision);
       const key = [revision, ...args.map((arg) => `${typeof arg}:${String(arg)}`)].join('\u0000');
       const partitionKey = `${id}\u0000${shareKey}`;

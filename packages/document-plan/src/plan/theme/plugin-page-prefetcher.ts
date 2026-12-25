@@ -1,6 +1,7 @@
 import { ApiVersionUtils } from '@fromcode119/core/client';
 import { ServerApiPaths } from '../../server-api/server-api-paths';
 import { ThemeDataPrefetcher } from './theme-data-prefetcher';
+import { PageEntryFetch } from './page-entry-fetch';
 import { IResolvedDocOrigin } from '../../interfaces/resolved-doc-origin.interface';
 
 /**
@@ -66,7 +67,7 @@ export class PluginPagePrefetcher {
         const path = applies && key ? PluginPagePrefetcher.routeFor(String(entry?.path ?? '').trim(), forCollection && !forRecipe && !forBlock && !everyPage ? record : null) : '';
         if (!path) continue;
         const query = PluginPagePrefetcher.queryOf(entry, address);
-        requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, query, internalBase, locale));
+        requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, query, internalBase, locale, false));
       }
     }
     await Promise.allSettled(requests);
@@ -88,15 +89,16 @@ export class PluginPagePrefetcher {
         const key = PluginPagePrefetcher.token(entry?.key);
         if (!key || !Array.isArray(entry?.account) || !entry.account.includes(section)) continue;
         const path = PluginPagePrefetcher.routeFor(String(entry.path ?? '').trim(), null);
-        if (path) requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, PluginPagePrefetcher.queryOf(entry, new URLSearchParams()), internalBase, locale));
+        if (path) requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, PluginPagePrefetcher.queryOf(entry, new URLSearchParams()), internalBase, locale, true));
       }
     }
     await Promise.allSettled(requests);
   }
 
-  private static async fetchInto(results: Record<string, unknown>, slug: string, key: string, path: string, query: URLSearchParams, internalBase: string, locale: string): Promise<void> {
+  private static async fetchInto(results: Record<string, unknown>, slug: string, key: string, path: string, query: URLSearchParams, internalBase: string, locale: string, personal: boolean): Promise<void> {
     const apiPath = ServerApiPaths.buildPluginPath(slug, path, query);
-    const data = await ThemeDataPrefetcher.fetchEntry(`${internalBase}${ApiVersionUtils.prefix()}${apiPath}`, locale);
+    const url = `${internalBase}${ApiVersionUtils.prefix()}${apiPath}`;
+    const data = await (personal ? ThemeDataPrefetcher.fetchEntry(url, locale) : PageEntryFetch.read(url, locale));
     if (data !== undefined) results[`${slug}:${key}`] = { query: query.toString(), data };
   }
 

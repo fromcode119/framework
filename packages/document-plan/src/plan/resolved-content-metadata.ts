@@ -1,9 +1,9 @@
 import { IHeadData } from '../interfaces/head-data.interface';
 import { ServerApiPaths } from '../server-api/server-api-paths';
 import { SiteRevisionMemo } from '../resolution/site-revision-memo';
+import { AccountPageState } from '../resolution/account-page-state';
 import { FrontendConfigCache } from '../resolution/frontend-config-cache';
 import { ServerApi } from '../server-api/server-api';
-
 import { IDocumentMetadata } from '../interfaces/document-metadata.interface';
 import { LocaleAlternateLinks } from './locale-alternate-links';
 import { HeadSiteTags } from './head-site-tags';
@@ -137,21 +137,23 @@ export class ResolvedContentMetadata {
   }
 
   /**
-   * Per-request memoized head-data fetch (`RequestScope.memo`), keyed by the full
-   * query string (a primitive, so layout `fetchSite` and page `buildEnriched` dedupe
-   * whenever they build the identical query). Kept across anonymous requests while the site's
+   * Per-request memoized head-data fetch (`RequestScope.memo`), keyed by the full query string
+   * (a primitive, so `fetchSite` and `buildEnriched` dedupe on the identical query). Kept across anonymous requests while the site's
    * content revision is unchanged (`SiteRevisionMemo`), per request otherwise.
    */
-  private static readonly headDataCache = SiteRevisionMemo.memo(async (queryString: string): Promise<IHeadData | null> => {
+  private static readonly headDataCache = SiteRevisionMemo.memo((query: string) => ResolvedContentMetadata.readHeadData(query), undefined, 'headData');
+  /** The site's own head and an account page's are the same for anybody: asked for as nobody and shared. */
+  private static readonly siteHeadDataCache = SiteRevisionMemo.memo((query: string) => ResolvedContentMetadata.readHeadData(query), undefined, 'siteHeadData', true);
+
+  private static async readHeadData(queryString: string): Promise<IHeadData | null> {
     const provider = await ResolvedContentMetadata.resolveHeadDataProvider();
     if (!provider) return null;
     const path = ServerApiPaths.buildPluginPath(provider.pluginSlug, provider.headDataPath, queryString);
     // Strict: an unreachable API must NOT be read as "the provider has no head data". Doing so
     // publishes canonical/robots tags the operator never configured — a page that should be
     // noindex would quietly get indexed. Throwing turns the request into an honest 5xx instead.
-    // The provider is a PLUGIN route. An isolated plugin's process is replaced in place on update or
-    // after a crash, and for that moment its route answers 502. That is not the api being down, so it
-    // is retried briefly before it is treated as unreachable and this page becomes an honest 5xx.
+    // An isolated plugin's process is replaced in place on update or after a crash, and for that moment its route
+    // answers 502. That is not the api being down, so it is retried briefly before this page becomes an honest 5xx.
     let outcome = await ServerApi.serverFetchJsonOutcome(path);
     for (const delayMs of ResolvedContentMetadata.PLUGIN_SWAP_RETRY_DELAYS_MS) {
       if (!outcome.isUnreachable) break;
@@ -164,7 +166,7 @@ export class ResolvedContentMetadata {
     return data && typeof data === 'object' && typeof (data as { title?: unknown }).title === 'string'
       ? (data as IHeadData)
       : null;
-  }, undefined, 'headData');
+  }
 
   /** Two short waits cover a plugin process swap (~1 s); an api that is really down still fails fast. */
   private static readonly PLUGIN_SWAP_RETRY_DELAYS_MS = [400, 1200];
@@ -232,7 +234,8 @@ export class ResolvedContentMetadata {
       const value = ResolvedContentMetadata.resolveRecordField(params.record ?? null, field);
       if (value) query.set(field, value);
     }
-    return ResolvedContentMetadata.headDataCache(query.toString());
+    const shared = AccountPageState.isOpen() || (query.size === 1 && query.get('url') === '/');
+    return (shared ? ResolvedContentMetadata.siteHeadDataCache : ResolvedContentMetadata.headDataCache)(query.toString());
   }
 
   private static parseRobots(robots: string): IDocumentMetadata['robots'] {

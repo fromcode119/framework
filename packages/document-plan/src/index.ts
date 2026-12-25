@@ -27,6 +27,7 @@ export { FrontendConfigCache } from './resolution/frontend-config-cache';
 export { FrontendPublicSettings } from './resolution/frontend-public-settings';
 export { FrontendAuthUtils } from './resolution/frontend-auth-settings';
 export { FrontendLocaleService } from './resolution/frontend-locale-service';
+export { AccountPageState } from './resolution/account-page-state';
 export { SiteRevisionMemo } from './resolution/site-revision-memo';
 export { MissedResolutionFetch } from './resolution/missed-resolution-fetch';
 export { StorefrontMissRedirect } from './resolution/storefront-miss-redirect';

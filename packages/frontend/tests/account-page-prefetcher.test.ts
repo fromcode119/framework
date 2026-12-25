@@ -29,6 +29,22 @@ describe('AccountPagePrefetcher', () => {
     expect(await RequestScope.run(() => AccountPagePrefetcher.read('en'))).toEqual({});
   });
 
+  it('asks ahead of the guard only for a request with a session, and shows nothing before the guard confirms it', async () => {
+    const asked = api(true);
+    const context = (cookie: string) => ({ cookie: async () => cookie, header: async () => '' });
+    await RequestScope.run(() => AccountPagePrefetcher.ahead('/account/security', 'en'), { context: context('') });
+    expect(asked).not.toHaveBeenCalled();
+    await RequestScope.run(async () => {
+      await AccountPagePrefetcher.ahead('/account/security', 'en');
+      const calls = asked.mock.calls.length;
+      expect(calls).toBeGreaterThan(0);
+      expect(await AccountPagePrefetcher.read('en')).toEqual({});
+      AccountPagePrefetcher.opened('/account/security', { id: 1 });
+      expect((await AccountPagePrefetcher.read('en'))['account:session']).toEqual({ person: { id: 1 } });
+      expect(asked).toHaveBeenCalledTimes(calls);
+    }, { context: context('x') });
+  });
+
   it('leaves the page empty when the account lives in a console', async () => {
     api(false);
     expect(await RequestScope.run(async () => {
@@ -52,6 +68,11 @@ describe('site-wide payloads of a signed-in visitor', () => {
 
   it('are asked for without the session, once', async () => {
     expect(await asked(true, { siteKey: 'https://a' })).toEqual(['']);
+  });
+
+  it('are asked for as the visitor when there is nothing to share, as on a preview of an unpublished site', async () => {
+    const own = `${CookieConstants.CLIENT_AUTH_TOKEN}-value`;
+    expect(await asked(true, {})).toEqual([own, own]);
   });
 
   it('are the only thing shared: every other payload is asked for again with the session', async () => {

@@ -3,6 +3,7 @@ import { ApiVersionUtils, LocalizationUtils, RuntimeConstants } from '@fromcode1
 import { ServerApiPaths } from '../../server-api/server-api-paths';
 import { ServerApi } from '../../server-api/server-api';
 import { ThemeDataPrefetcher } from './theme-data-prefetcher';
+import { PageEntryFetch } from './page-entry-fetch';
 import { PluginPagePrefetcher } from './plugin-page-prefetcher';
 import { ThemeFilePrefetcher } from './theme-file-prefetcher';
 import { ThemePrefetchApiEntry } from './theme-prefetch-api-entry';
@@ -67,7 +68,7 @@ export class PageDocPrefetcher {
         }
         const apiPath = ServerApiPaths.buildPluginPath(entry.pluginSlug, entry.path || '', query);
         const url = `${internalBase}${ApiVersionUtils.prefix()}${apiPath}`;
-        const payload = await ThemeDataPrefetcher.fetchEntry(url, locale);
+        const payload = await PageEntryFetch.read(url, locale);
         if (payload !== undefined) results[String(entry.key).trim()] = payload;
       }),
     );
@@ -120,7 +121,7 @@ export class PageDocPrefetcher {
       const query = PageDocPrefetcher.datasourceQuery(data);
 
       const apiPath = ServerApiPaths.buildPluginPath(pluginSlug, datasourceKey, query);
-      const payload = await ThemeDataPrefetcher.fetchEntry(`${internalBase}${ApiVersionUtils.prefix()}${apiPath}`, locale);
+      const payload = await PageEntryFetch.read(`${internalBase}${ApiVersionUtils.prefix()}${apiPath}`, locale);
       if (payload !== undefined) results[key] = payload;
     }));
   }
