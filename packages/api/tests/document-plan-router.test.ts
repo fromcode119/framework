@@ -69,6 +69,26 @@ describe('DocumentPlanRouter', () => {
     expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'x-frame-options': 'DENY' }, markdown: false });
   });
 
+  it('begins the answer of a certain page before its plan is ready, only for a caller that asks', async () => {
+    let ready = () => {};
+    const document = { answer: { plan: { status: 200 } as never, render: null }, headers: { 'x-a': 'b' }, markdown: false };
+    const planning = vi.spyOn(StorefrontDocumentPlanning, 'keyOrPlan').mockImplementation(async (_visitor, _copy, opened) => {
+      opened?.({ 'x-a': 'b' });
+      if (opened) await new Promise<void>((resolve) => { ready = resolve; });
+      return { document };
+    });
+    const body = { kind: 'key', path: '/account', headers: { host: 'shop.test', cookie: 'a=1' } };
+    const response = await post({ ...body, opening: true });
+    expect(response.headers.get('x-fc-document-plan')).toBe('opened');
+    expect(JSON.parse(Buffer.from(response.headers.get('x-fc-document-headers')!, 'hex').toString())).toEqual({ 'x-a': 'b' });
+    ready();
+    expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'x-a': 'b' }, markdown: false });
+    expect((await post(body)).headers.get('x-fc-document-plan')).toBe('1');
+    // A plan that fails after the answer began is no plan, and never a page.
+    planning.mockImplementation(async (_visitor, _copy, opened) => { opened?.({}); throw new Error('gone'); });
+    expect(await (await post({ ...body, opening: true })).json()).toEqual({});
+  });
+
   it('sends the dictionary once to a caller that says which it holds, and the plan whole to any other', async () => {
     const plan = { status: 200, translations: { nav: { home: 'Home' } } };
     vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ document: { answer: { plan, render: null }, headers: {}, markdown: false } } as never);

@@ -7,6 +7,8 @@
 //! (`Kind::Node`): a site set to the Node renderer or to compare (whose native page is then drawn after the answer and
 //! compared), a program that could not be translated or has parts lyite.js cannot run, and a native render that failed.
 //!
+//! A page drawn for one visitor is answered in two parts when it can be (`opened_page`).
+//!
 //! The guest a page will most likely be drawn by is started while the api plans the page (`ahead`), not after.
 //!
 //! A site with no theme, and a page no host could draw, get the document alone, with no markup in it, for the browser
@@ -20,6 +22,7 @@ use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
 use crate::last_drawn::LastDrawn;
+use crate::openings::Openings;
 use crate::plan::{document_status, Dictionary, Planned, Program};
 use crate::native_report::{Check, NativeReport};
 use crate::plan::Render;
@@ -70,10 +73,22 @@ pub struct Native {
     pub api: ApiPlans,
     pub programs: Arc<Programs>,
     pub cache: DocumentCache,
+    /// What a page drawn for one visitor begins with while it is being made.
+    pub openings: Openings,
     /// This build's document assets, laid over every plan.
     pub assets: DocumentAssets,
     /// What the native renderer did for each site, for the console.
     pub report: Arc<NativeReport>,
+}
+
+/// A page as HTML, with what decides how it is answered. `whole`: not a page served without the theme's markup because no
+/// host could draw it.
+pub struct Drawn {
+    pub status: StatusCode,
+    pub html: String,
+    pub whole: bool,
+    pub headers: HeaderMap,
+    pub markdown: bool,
 }
 
 /// The visitor's request as a page takes it: what was asked, by whom, and where the header rules are looked up.
@@ -111,12 +126,12 @@ fn markdown_key(key: &str) -> String {
 
 impl Native {
     /// The visitor's answer, the site's header rules applied, a public file an answer names read from `files`.
-    pub async fn page(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Response<Body> {
+    pub async fn page(self: &Arc<Self>, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Response<Body> {
         self.answered(visit, rules, files).await.unwrap_or_else(|error| unavailable(&format!("the api did not plan this page: {error}"), visit, rules))
     }
 
     /// Err when the api could not say.
-    async fn answered(&self, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Result<Response<Body>, String> {
+    async fn answered(self: &Arc<Self>, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Result<Response<Body>, String> {
         // Negotiated once, here.
         let encoding = Encoding::negotiate(visit.accept());
         let relay = |answer: crate::visitor_answer::VisitorAnswer| answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, visit.accept(), visit.head);
@@ -128,9 +143,10 @@ impl Native {
                 self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await?.map(Keyed::Planned)
             }
             false => {
-                let asked = self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding);
+                let opening = self.opening(visit);
+                let asked = self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding, opening.is_some());
                 tokio::pin!(asked);
-                if visit.may_be_planned_at_once() {
+                let said = if visit.may_be_planned_at_once() {
                     match tokio::time::timeout(PLANNING, &mut asked).await {
                         Ok(said) => said?,
                         Err(_) => {
@@ -140,11 +156,16 @@ impl Native {
                     }
                 } else {
                     asked.await?
+                };
+                match (said, opening) {
+                    (ApiOutcome::Document(Keyed::Opened(opened)), Some(opening)) => return Ok(self.opened(opened, &opening, encoding, visit, rules)),
+                    (said, _) => said,
                 }
             }
         };
         let (key, planned) = match outcome {
             ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
+            ApiOutcome::Document(Keyed::Opened(_)) => return Err("the api opened a page nobody asked it to open".into()),
             ApiOutcome::Document(Keyed::Key { key, headers, markdown }) => {
                 // A request for Markdown is kept under a key of its own, so a page kept for a browser never answers it.
                 let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
@@ -188,19 +209,9 @@ impl Native {
 
     /// The planned page, drawn and kept under `key` when it may be.
     async fn document(&self, planned: Planned, key: Option<String>, encoding: Encoding, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
-        let Planned { mut plan, render, dictionary, headers, markdown } = planned;
-        self.assets.overlay(&mut plan);
-        // A page with a theme whose markup no host could draw is served without it, and is not kept.
-        let (drawn, whole) = match render {
-            Some(render) => (self.themed(render, &plan, dictionary.as_ref(), visit, key.is_none() && visit.headers.contains_key("cookie")).await, false),
-            None => (None, true),
-        };
-        let (html, whole) = match drawn {
-            Some(html) => (html, true),
-            None => match self.bare(&plan, dictionary.as_ref()).await {
-                Ok(html) => (html, whole),
-                Err(error) => return unavailable(&format!("the page could not be drawn: {error}"), visit, rules),
-            },
+        let Drawn { status, html, whole, headers, markdown } = match self.drawn(planned, key.is_none(), visit).await {
+            Ok(drawn) => drawn,
+            Err(error) => return unavailable(&format!("the page could not be drawn: {error}"), visit, rules),
         };
         // Markdown when the api said so (an AI agent, on a site that offers it); otherwise the page as every browser gets it.
         let format = if markdown { Format::Markdown } else { Format::Html };
@@ -209,7 +220,6 @@ impl Native {
             Format::Html => html,
         };
         let body = Bytes::from(compression::encode(text.as_bytes(), encoding));
-        let status = document_status(&plan);
         // Kept only for what a document cache keeps: a key, and no cookie set on the way.
         let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
@@ -218,6 +228,27 @@ impl Native {
             self.cache.put(&key, Stored { status, encoding, body: body.clone(), markdown: matches!(format, Format::Markdown) });
         }
         answer(status, body, encoding, format, &headers, if cacheable { "miss" } else { "bypass" }, visit, rules)
+    }
+
+    /// The planned page as HTML. `personal`: drawn for this visitor alone, so the next page there may be opened ahead.
+    pub async fn drawn(&self, planned: Planned, uncached: bool, visit: &Visit<'_>) -> Result<Drawn, String> {
+        let personal = uncached && visit.headers.contains_key("cookie");
+        let Planned { mut plan, render, dictionary, headers, markdown } = planned;
+        self.assets.overlay(&mut plan);
+        // A page with a theme whose markup no host could draw is served without it, and is not kept.
+        let (drawn, whole) = match render {
+            Some(render) => (self.themed(render, &plan, dictionary.as_ref(), visit, personal).await, false),
+            None => (None, true),
+        };
+        let (html, whole) = match drawn {
+            Some(html) => (html, true),
+            None => (self.bare(&plan, dictionary.as_ref()).await?, whole),
+        };
+        let status = document_status(&plan);
+        if personal && status == StatusCode::OK && !markdown {
+            self.openings.learn(&LastDrawn::name(visit.headers), visit.path_and_query, &html);
+        }
+        Ok(Drawn { status, html, whole, headers, markdown })
     }
 
     /// The page with the theme's markup in it; None when no host could draw it. `personal`: no copy may answer this
@@ -338,7 +369,7 @@ fn first_difference(a: &Value, b: &Value) -> Option<String> {
     }
 }
 
-fn with_rules(mut response: Response<Body>, path: &str, rules: &HeaderRules) -> Response<Body> {
+pub fn with_rules(mut response: Response<Body>, path: &str, rules: &HeaderRules) -> Response<Body> {
     for (name, value) in rules.for_path(path) {
         if let (Ok(name), Ok(value)) = (HeaderName::from_bytes(name.to_ascii_lowercase().as_bytes()), HeaderValue::from_str(&value)) {
             response.headers_mut().insert(name, value);
@@ -366,7 +397,7 @@ fn unavailable(reason: &str, visit: &Visit<'_>, rules: &HeaderRules) -> Response
 
 /// What a document is answered as.
 #[derive(Clone, Copy)]
-enum Format {
+pub enum Format {
     Html,
     Markdown,
 }
@@ -376,7 +407,15 @@ enum Format {
 /// its length included, and no body.
 #[allow(clippy::too_many_arguments)]
 fn answer(status: StatusCode, body: Bytes, encoding: Encoding, format: Format, site_headers: &HeaderMap, cache: &'static str, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
-    let mut response = Response::new(full(if visit.head { Bytes::new() } else { body.clone() }));
+    let length = body.len();
+    let mut response = headed(status, full(if visit.head { Bytes::new() } else { body }), encoding, format, site_headers, cache);
+    response.headers_mut().insert(HeaderName::from_static("content-length"), HeaderValue::from(length));
+    with_rules(response, visit.path, rules)
+}
+
+/// `body` with a document's own headers: `answer` without its length and the header rules.
+pub fn headed(status: StatusCode, body: Body, encoding: Encoding, format: Format, site_headers: &HeaderMap, cache: &'static str) -> Response<Body> {
+    let mut response = Response::new(body);
     *response.status_mut() = status;
     let carried = response.headers_mut();
     for (name, value) in site_headers.iter() {
@@ -395,7 +434,6 @@ fn answer(status: StatusCode, body: Bytes, encoding: Encoding, format: Format, s
     if let Some(value) = encoding.header_value() {
         carried.insert(HeaderName::from_static("content-encoding"), HeaderValue::from_static(value));
     }
-    carried.insert(HeaderName::from_static("content-length"), HeaderValue::from(body.len()));
     carried.insert(HeaderName::from_static("x-fc-document-cache"), HeaderValue::from_static(cache));
-    with_rules(response, visit.path, rules)
+    response
 }

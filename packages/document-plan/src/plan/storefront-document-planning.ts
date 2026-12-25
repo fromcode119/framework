@@ -17,11 +17,13 @@ import { DocumentFormat } from './document-format';
 import { DocumentRenderTiming } from './document/document-render-timing';
 import { DocumentPlanAnswer } from './document-plan-answer';
 import { DocumentResponseHeaders } from './document-response-headers';
+import { DocumentRoute } from './document-route';
 import { ForwardedVisitor } from './forwarded-visitor';
 import { SiteVisibilityVerdict } from './document/site-visibility-verdict';
 import { StorefrontDocumentRequest } from './storefront-document-request';
 import { StorefrontDocumentRouting } from './storefront-document-routing';
 import { StorefrontOwnFiles } from './storefront-own-files';
+import { AccountPagePrefetcher } from './theme/account-page-prefetcher';
 import { VisitorAnswer } from './visitor-answer';
 
 /**
@@ -60,35 +62,56 @@ export class StorefrontDocumentPlanning {
   };
 
   static async plan(visitor: ForwardedVisitor, copy: IDocumentCopy): Promise<IDocumentOutcome<IPlannedDocument> | null> {
-    const file = await StorefrontDocumentPlanning.ownFile(visitor);
-    if (file) return file;
-    const document = await StorefrontDocumentPlanning.document(visitor);
-    if (!document) return null;
-    if (document.answer) return { answer: document.answer };
-    return StorefrontDocumentPlanning.planned(visitor, document, copy);
+    return (await StorefrontDocumentPlanning.ownFile(visitor)) ?? StorefrontDocumentPlanning.decided(visitor, copy);
   }
 
-  /** The plan of a document the proxy rules rewrote to (`document`). */
-  private static async planned(visitor: ForwardedVisitor, document: { request: StorefrontDocumentRequest; policy: string | null; unrouted?: boolean }, copy: IDocumentCopy): Promise<IDocumentOutcome<IPlannedDocument>> {
+  /**
+   * The proxy rules' verdict, then the plan of the document they rewrote to. What a page waits for whatever the verdict
+   * is asked for beside it, not after: the site's settings and headers, and a signed-in visitor's own records. The
+   * verdict still decides first: for a site the visitor may not read, the api refuses its records and nothing of the
+   * rest is read.
+   */
+  private static decided(visitor: ForwardedVisitor, copy: IDocumentCopy, opened?: (headers: Record<string, string>) => void): Promise<IDocumentOutcome<IPlannedDocument> | null> {
+    return RequestScope.run(async () => {
+      void AccountPagePrefetcher.foresee(visitor.url.pathname, visitor.url.search).catch(() => undefined);
+      void StorefrontDocumentPlanning.headers(visitor, null).catch(() => undefined);
+      const document = await StorefrontDocumentPlanning.document(visitor);
+      if (!document) return null;
+      if (document.answer) return { answer: document.answer };
+      return StorefrontDocumentPlanning.planned(visitor, document, copy, opened);
+    }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), siteKey: StorefrontDocumentPlanning.siteKey(visitor), context: visitor.context() });
+  }
+
+  /** The plan of a document the proxy rules rewrote to (`document`), in the request's scope. */
+  private static async planned(visitor: ForwardedVisitor, document: { request: StorefrontDocumentRequest; policy: string | null; unrouted?: boolean }, copy: IDocumentCopy, opened?: (headers: Record<string, string>) => void): Promise<IDocumentOutcome<IPlannedDocument>> {
     const { request, policy } = document;
     const carried: Record<string, string> = policy ? { 'content-security-policy': policy } : {};
-    return RequestScope.run(async (): Promise<IDocumentOutcome<IPlannedDocument>> => {
-      const timing = new DocumentRenderTiming();
-      try {
-        const route = document.unrouted ? await StorefrontDocumentRouting.notFound(request, timing) : await StorefrontDocumentRouting.decide(request, copy, timing);
-        if (route.isHolding) return { answer: await StorefrontDocumentPlanning.holding(visitor, policy) };
-        const answer = await DocumentPlanAnswer.of(route, timing, StorefrontDocumentPlanning.NO_BUILD);
-        const plan = { ...answer.plan } as Record<string, unknown>;
-        for (const field of StorefrontDocumentPlanning.BUILD_FIELDS) delete plan[field];
-        const render = answer.render ? { ...answer.render, request: StorefrontDocumentPlanning.withoutPlanCopies(answer.render.request, plan) } : null;
-        return { document: { answer: { plan: plan as unknown as typeof answer.plan, render }, headers: await StorefrontDocumentPlanning.headers(visitor, policy), markdown: await DocumentFormat.markdown(visitor) } };
-      } catch (error) {
-        // As the storefront's route answers them: the signal escapes the document, so only the proxy's policy is carried.
-        if (error instanceof DocumentRedirect) return { answer: VisitorAnswer.redirect(error.location, error.permanent, carried) };
-        if (error instanceof DocumentNotFound) return { answer: await VisitorAnswer.notFound(carried) };
-        throw error;
-      }
-    }, { shareKey: StorefrontDocumentPlanning.shareKey(visitor), siteKey: StorefrontDocumentPlanning.siteKey(visitor), context: visitor.context() });
+    const timing = new DocumentRenderTiming();
+    try {
+      const route = document.unrouted ? await StorefrontDocumentRouting.notFound(request, timing) : await StorefrontDocumentRouting.decide(request, copy, timing);
+      if (route.isHolding) return { answer: await StorefrontDocumentPlanning.holding(visitor, policy) };
+      if (opened) void StorefrontDocumentPlanning.tellOpened(visitor, policy, route, opened).catch(() => undefined);
+      const answer = await DocumentPlanAnswer.of(route, timing, StorefrontDocumentPlanning.NO_BUILD);
+      const plan = { ...answer.plan } as Record<string, unknown>;
+      for (const field of StorefrontDocumentPlanning.BUILD_FIELDS) delete plan[field];
+      const render = answer.render ? { ...answer.render, request: StorefrontDocumentPlanning.withoutPlanCopies(answer.render.request, plan) } : null;
+      return { document: { answer: { plan: plan as unknown as typeof answer.plan, render }, headers: await StorefrontDocumentPlanning.headers(visitor, policy), markdown: await DocumentFormat.markdown(visitor) } };
+    } catch (error) {
+      // As the storefront's route answers them: the signal escapes the document, so only the proxy's policy is carried.
+      if (error instanceof DocumentRedirect) return { answer: VisitorAnswer.redirect(error.location, error.permanent, carried) };
+      if (error instanceof DocumentNotFound) return { answer: await VisitorAnswer.notFound(carried) };
+      throw error;
+    }
+  }
+
+  /**
+   * The address is decided: it is a page this visitor may read, answered 200, and nothing sends them elsewhere any more.
+   * Whoever waits for the plan may begin the answer with these headers. Not said for any other status, nor for a page
+   * that leaves as Markdown.
+   */
+  private static async tellOpened(visitor: ForwardedVisitor, policy: string | null, route: DocumentRoute, opened: (headers: Record<string, string>) => void): Promise<void> {
+    if ((route.document.status ?? 200) !== 200 || await DocumentFormat.markdown(visitor)) return;
+    opened(await StorefrontDocumentPlanning.headers(visitor, policy));
   }
 
   /**
@@ -108,15 +131,16 @@ export class StorefrontDocumentPlanning {
 
   /**
    * As `key`, except that a request no cache may serve is planned in the same call: the caller would only ask for its
-   * plan next, and asking again repeats the proxy rules and a round trip for nothing.
+   * plan next, and asking again repeats the proxy rules and a round trip for nothing. `opened` is told the headers of
+   * such a page while its plan is still being gathered (`tellOpened`).
    */
-  static async keyOrPlan(visitor: ForwardedVisitor, copy: IDocumentCopy): Promise<IDocumentOutcome<IDocumentKey | IPlannedDocument> | null> {
+  static async keyOrPlan(visitor: ForwardedVisitor, copy: IDocumentCopy, opened?: (headers: Record<string, string>) => void): Promise<IDocumentOutcome<IDocumentKey | IPlannedDocument> | null> {
     const file = await StorefrontDocumentPlanning.ownFile(visitor);
     if (file) return file;
+    if (!DocumentCacheKey.cacheable('GET', visitor.cookieNames(), visitor.url.searchParams)) return StorefrontDocumentPlanning.decided(visitor, copy, opened);
     const document = await StorefrontDocumentPlanning.document(visitor);
     if (!document) return null;
     if (document.answer) return { answer: document.answer };
-    if (!DocumentCacheKey.cacheable('GET', visitor.cookieNames(), visitor.url.searchParams)) return StorefrontDocumentPlanning.planned(visitor, document, copy);
     return StorefrontDocumentPlanning.keyed(visitor, document);
   }
 
@@ -222,9 +246,12 @@ export class StorefrontDocumentPlanning {
     return VisitorAnswer.of(page, false, { [StorefrontDocumentPlanning.CACHE_STATUS_HEADER]: 'bypass' });
   }
 
+  /** Asked for once in a request, whoever asks first. */
+  private static readonly siteHeaders = RequestScope.memo((host: string) => DocumentResponseHeaders.forSite(host));
+
   /** The site's security headers and the Content-Security-Policy the proxy verdict carries. */
   private static async headers(visitor: ForwardedVisitor, policy: string | null): Promise<Record<string, string>> {
-    const headers = { ...await DocumentResponseHeaders.forSite(visitor.header('x-forwarded-host') || visitor.header('host')) };
+    const headers = { ...await StorefrontDocumentPlanning.siteHeaders(visitor.header('x-forwarded-host') || visitor.header('host')) };
     if (policy) headers['content-security-policy'] = policy;
     return headers;
   }
