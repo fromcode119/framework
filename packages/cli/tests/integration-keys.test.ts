@@ -72,21 +72,33 @@ describe('integration keys', () => {
     const file = path.join(folder, 'integrations.json');
     const at = (api: string): IntegrationKeysSync => {
       fs.writeJsonSync(file, { api, integrations: [{ type: 'mail', provider: 'one', values: { host: 'h' } }] });
-      return new IntegrationKeysSync(IntegrationKeysDocument.read(file));
+      return new IntegrationKeysSync(IntegrationKeysDocument.read(file, folder));
     };
     expect(() => at('https://console.example.test/')).not.toThrow();
     expect(() => at('https://elsewhere.example.test')).toThrow('apiKeyFile');
     vi.unstubAllEnvs();
   });
 
-  it('reads keys of a folder beside it, and nothing outside, also through a link', async () => {
-    fs.outputFileSync(path.join(root, 'keys', 'shared', 'one.key'), 'shared');
-    fs.writeFileSync(path.join(root, 'private.key'), 'private');
-    fs.symlinkSync(path.join(root, 'private.key'), path.join(folder, 'link.key'));
-    const at = (file: string): Promise<unknown> => sync([{ type: 'mail', provider: 'one', values: { pass: { file } } }]).plan();
-    await expect(at('../shared/one.key')).resolves.toHaveLength(1);
-    await expect(at('../../private.key')).rejects.toThrow('outside');
-    await expect(at('link.key')).rejects.toThrow('outside');
+  it('reads only inside the folder named on the command line, also through a link', async () => {
+    const keys = path.join(root, 'keys');
+    fs.outputFileSync(path.join(keys, 'shared', 'one.key'), 'shared');
+    fs.outputFileSync(path.join(root, '.ssh', 'id'), 'private');
+    fs.symlinkSync(path.join(root, '.ssh', 'id'), path.join(folder, 'link.key'));
+    const at = (file: string, target: string, only?: string): Promise<unknown> => {
+      sync([{ type: 'mail', provider: 'one', values: { pass: { file } } }]);
+      return new IntegrationKeysSync(IntegrationKeysDocument.find(target, only)[0]).plan();
+    };
+    await expect(at('../shared/one.key', keys, 'shop')).resolves.toHaveLength(1);
+    await expect(at('../shared/one.key', folder)).rejects.toThrow('outside');
+    await expect(at('../../.ssh/id', keys, 'shop')).rejects.toThrow('outside');
+    await expect(at('link.key', keys, 'shop')).rejects.toThrow('outside');
+  });
+
+  it('refuses a private file beside a keys file placed in a home folder', async () => {
+    fs.outputFileSync(path.join(root, '.ssh', 'id'), 'private');
+    fs.writeFileSync(path.join(root, 'keys', 'access.key'), 'token', { mode: 0o600 });
+    fs.writeJsonSync(path.join(root, 'keys', 'integrations.json'), { api: 'https://console.example.test', apiKeyFile: 'access.key', integrations: [{ type: 'mail', provider: 'one', values: { pass: { file: '../.ssh/id' } } }] });
+    await expect(new IntegrationKeysSync(IntegrationKeysDocument.find(path.join(root, 'keys'))[0]).plan()).rejects.toThrow('outside');
   });
 
   it('does not follow a redirect with the token', async () => {

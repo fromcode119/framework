@@ -13,18 +13,20 @@ export class IntegrationKeysCommandService {
     const group = program.command('integrations').description('Save keys kept in files into the Integrations of a site');
     group
       .command('check <path>')
-      .description(`Show what would be saved. <path> is an ${IntegrationKeysDocument.NAME}, or a folder holding one per site`)
-      .action((target: string) => IntegrationKeysCommandService.run(target, false));
+      .description(`Show what would be saved. <path> is an ${IntegrationKeysDocument.NAME}, or a folder holding one per site. Values are read only from inside it`)
+      .option('--only <folder>', 'one site: the name of its folder inside <path>')
+      .action((target: string, options: { only?: string }) => IntegrationKeysCommandService.run(target, options.only, false));
     group
       .command('push <path>')
       .description('Check, then save the keys')
-      .action((target: string) => IntegrationKeysCommandService.run(target, true));
+      .option('--only <folder>', 'one site: the name of its folder inside <path>')
+      .action((target: string, options: { only?: string }) => IntegrationKeysCommandService.run(target, options.only, true));
   }
 
-  private static async run(target: string, save: boolean): Promise<void> {
+  private static async run(target: string, only: string | undefined, save: boolean): Promise<void> {
     try {
       let failed = 0;
-      for (const document of IntegrationKeysDocument.find(target)) {
+      for (const document of IntegrationKeysDocument.find(target, only)) {
         console.log(chalk.bold(`\n${[document.content.site, document.content.api].filter(Boolean).join(' at ')}`));
         try {
           await IntegrationKeysCommandService.site(new IntegrationKeysSync(document), save);

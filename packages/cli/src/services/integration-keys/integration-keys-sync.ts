@@ -19,7 +19,7 @@ export class IntegrationKeysSync {
 
   constructor(private readonly document: IntegrationKeysDocument) {
     const { api, site, apiKeyFile } = document.content;
-    this.reader = new IntegrationKeysValueReader(document.directory);
+    this.reader = new IntegrationKeysValueReader(document.directory, document.root);
     if (!apiKeyFile) IntegrationKeysSync.requireOwnKeyFor(api);
     this.api = RunningPlatformApi.connect(api, { key: apiKeyFile ? this.reader.readAccessKey(apiKeyFile) : undefined, site });
   }

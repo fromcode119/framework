@@ -7,24 +7,28 @@ export class IntegrationKeysDocument {
   static readonly NAME = 'integrations.json';
   private static readonly LOCAL_HOSTS = /^(([a-z0-9-]+\.)*localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
 
-  private constructor(readonly location: string, readonly content: IIntegrationKeysFile) {}
+  private constructor(readonly location: string, readonly content: IIntegrationKeysFile, readonly root: string) {}
 
   get directory(): string {
     return path.dirname(this.location);
   }
 
-  /** The file itself, or every keys file under a folder, one folder deep per site. */
-  static find(target: string): IntegrationKeysDocument[] {
+  /**
+   * The file itself, or every keys file under a folder, one folder deep per site; `only` picks one of
+   * those folders. The folder named here is also the only place the values may be read from.
+   */
+  static find(target: string, only = ''): IntegrationKeysDocument[] {
     const start = path.resolve(target);
     if (!fs.existsSync(start)) throw new Error(`${start} does not exist.`);
-    if (fs.statSync(start).isFile()) return [IntegrationKeysDocument.read(start)];
+    if (fs.statSync(start).isFile()) return [IntegrationKeysDocument.read(start, path.dirname(start))];
     const folders = fs.readdirSync(start, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => path.join(start, entry.name)).sort();
-    const found = [start, ...folders].map((folder) => path.join(folder, IntegrationKeysDocument.NAME)).filter((file) => fs.existsSync(file));
-    if (!found.length) throw new Error(`No ${IntegrationKeysDocument.NAME} in ${start} or in the folders directly inside it.`);
-    return found.map((file) => IntegrationKeysDocument.read(file));
+    const wanted = only ? folders.filter((folder) => path.basename(folder) === only) : [start, ...folders];
+    const found = wanted.map((folder) => path.join(folder, IntegrationKeysDocument.NAME)).filter((file) => fs.existsSync(file));
+    if (!found.length) throw new Error(`No ${IntegrationKeysDocument.NAME} in ${only ? path.join(start, only) : `${start} or in the folders directly inside it`}.`);
+    return found.map((file) => IntegrationKeysDocument.read(file, start));
   }
 
-  static read(location: string): IntegrationKeysDocument {
+  static read(location: string, root: string): IntegrationKeysDocument {
     let content: IIntegrationKeysFile;
     try {
       content = fs.readJsonSync(location);
@@ -39,7 +43,7 @@ export class IntegrationKeysDocument {
         throw new Error(`${location}: every integration needs a "type", a "provider" and "values".`);
       }
     }
-    return new IntegrationKeysDocument(location, content);
+    return new IntegrationKeysDocument(location, content, root);
   }
 
   /** Keys leave this machine only encrypted; plain http is for a platform running on it. */

@@ -8,7 +8,8 @@ import { IIntegrationKeysEntry } from '@cli/services/integration-keys/interfaces
  * was found there.
  */
 export class IntegrationKeysValueReader {
-  constructor(private readonly directory: string) {}
+  /** `root` is the folder the person named on the command line; a keys file cannot widen it. */
+  constructor(private readonly directory: string, private readonly root: string) {}
 
   read(value: IIntegrationKeysEntry['values'][string], asBase64 = false): string | number | boolean {
     if (value === null || value === undefined) throw new Error('a value is empty in the keys file');
@@ -28,16 +29,16 @@ export class IntegrationKeysValueReader {
   }
 
   /**
-   * A file of this site's folder, or of a folder beside it (keys several sites share). Nothing else on
-   * the machine, also not through a link: a keys file somebody sent must not be able to send any file out.
+   * A file inside the folder the person named. Nothing else on the machine, also not through a link: a
+   * keys file somebody sent must not be able to send any file out. The path that was checked is the one read.
    */
   private locate(name: string): string {
     const file = path.resolve(this.directory, name);
     if (!fs.existsSync(file)) throw new Error(`${file} does not exist`);
-    const root = path.dirname(fs.realpathSync(this.directory));
-    const inside = path.relative(root, fs.realpathSync(file));
-    if (inside.startsWith('..') || path.isAbsolute(inside)) throw new Error(`${file} is outside ${root}, where the keys are kept`);
-    return file;
+    const real = fs.realpathSync(file);
+    const inside = path.relative(fs.realpathSync(this.root), real);
+    if (inside.startsWith('..') || path.isAbsolute(inside)) throw new Error(`${file} is outside ${this.root}. For keys several sites share, name the folder holding them all and pick the site with --only`);
+    return real;
   }
 
   private static place(file: string, place: string): string {
