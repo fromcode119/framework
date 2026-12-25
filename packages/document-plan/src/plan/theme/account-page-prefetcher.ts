@@ -3,6 +3,7 @@ import { IAccountRecordRequest } from '../../interfaces/account-record-request.i
 import { RequestScope } from '../../request-scope';
 import { ImpersonalVisitor } from '../../impersonal-visitor';
 import { AccountPageState } from '../../resolution/account-page-state';
+import { AccountSession } from '../../resolution/account-session';
 import { FrontendConfigCache } from '../../resolution/frontend-config-cache';
 import { ServerApi } from '../../server-api/server-api';
 import { ServerApiHost } from '../../server-api/server-api-host';
@@ -52,7 +53,10 @@ export class AccountPagePrefetcher {
   static async foresee(pathname: string, query: string): Promise<void> {
     if (!(await ImpersonalVisitor.isSomebody())) return;
     const expected = await AccountPageForesight.address(pathname, query);
-    if (expected) await AccountPagePrefetcher.ahead(expected.path, expected.locale);
+    if (!expected) return;
+    // Before the records: whether there is a session at all is what the page is certain by.
+    void AccountSession.confirmed();
+    await AccountPagePrefetcher.ahead(expected.path, expected.locale);
   }
 
   /** The guard confirmed this request's session: `pathname` is the account address asked for, `person` its probe's answer. */
