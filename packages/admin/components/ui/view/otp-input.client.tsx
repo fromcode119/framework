@@ -13,6 +13,8 @@ export class OtpInput extends PureReactor {
   @prop declare length?: number;
   /** A dash after every this many boxes: 3 gives 123 – 456. */
   @prop declare groupSize?: number;
+  /** Only 0-9 is taken; anything else typed or pasted is dropped. */
+  @prop declare digitsOnly?: boolean;
   @prop declare invalid?: boolean;
   @prop declare disabled?: boolean;
   @prop declare autoFocus?: boolean;
@@ -23,6 +25,11 @@ export class OtpInput extends PureReactor {
 
   private get size(): number {
     return this.length ?? 6;
+  }
+
+  /** What of the entered text belongs to a code. */
+  private accepted(text: string): string {
+    return text.replace(this.digitsOnly ? /\D/g : /\s/g, '');
   }
 
   private focus(index: number): void {
@@ -37,10 +44,12 @@ export class OtpInput extends PureReactor {
 
   @bound private change(event: ChangeEvent<HTMLInputElement>): void {
     const index = Number(event.target.dataset.index);
-    const typed = event.target.value.replace(/\s/g, '').slice(-1);
+    const raw = this.accepted(event.target.value);
+    // A phone offering the code puts all of it into one box; a typed character lands beside the one there.
+    const typed = raw.length > 2 ? raw.slice(0, this.size - index) : raw.slice(-1);
     if (!typed) return;
     this.put(index, typed);
-    this.focus(index + 1);
+    this.focus(index + typed.length);
   }
 
   @bound private key(event: KeyboardEvent<HTMLInputElement>): void {
@@ -57,7 +66,7 @@ export class OtpInput extends PureReactor {
 
   @bound private paste(event: ClipboardEvent<HTMLInputElement>): void {
     event.preventDefault();
-    const text = event.clipboardData.getData('text').replace(/\s/g, '').slice(0, this.size);
+    const text = this.accepted(event.clipboardData.getData('text')).slice(0, this.size);
     this.put(0, text.padEnd(this.size, ' '));
     this.focus(text.length);
   }

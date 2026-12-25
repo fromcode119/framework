@@ -1,6 +1,6 @@
 import { FormEvent, ReactElement } from 'react';
 import { state } from '@fromcode119/react-class-components';
-import { FrameworkIcons } from '@fromcode119/react';
+import { Spinner } from '@/components/ui/view/spinner.client';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -102,7 +102,7 @@ export abstract class PasswordRecoveryPage extends AdminComponent {
     if (!this.hostChecked) {
       return (
         <div className="fc-login" role="status" aria-label={AdminI18n.t('login.checking')}>
-          <FrameworkIcons.Loader size={32} className="fc-login__spinner" aria-hidden="true" />
+          <Spinner />
         </div>
       );
     }

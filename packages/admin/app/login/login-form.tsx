@@ -2,11 +2,14 @@ import { TwoFactorMethod } from '@fromcode119/core/client';
 import { FormEvent, ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 
+import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
+import { Button } from '@/components/ui/view/button.client';
+import { OtpInput } from '@/components/ui/view/otp-input.client';
+import { UiFieldUtils } from '@/lib/ui';
 import { LoginField } from '@/app/login/login-field';
 import { LoginNotice } from '@/app/login/login-notice';
 import { LoginFieldType } from '@/app/login/enums/login-field-type.enum';
 import { LoginNoticeTone } from '@/app/login/enums/login-notice-tone.enum';
-import { LoginOtpInput } from '@/app/login/login-otp-input';
 import { LoginSubmit } from '@/app/login/login-submit';
 import { ILoginFieldErrors } from '@/app/login/interfaces/login-field-errors.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -62,7 +65,7 @@ export class LoginForm extends PureReactor {
           value={this.password}
           onChange={this.onPasswordChange}
           error={this.fieldErrors.password}
-          aside={<button type="button" className="fc-login__link fc-login__forgot" onClick={this.onForgotPassword}>{AdminI18n.t('login.forgotShort')}</button>}
+          aside={<Button type="button" variant={ButtonVariant.GHOST} className="fc-btn--mini fc-login__forgot" onClick={this.onForgotPassword}>{AdminI18n.t('login.forgotShort')}</Button>}
         />
         <LoginSubmit label={AdminI18n.t('login.signIn')} isLoading={this.isLoading} />
       </>
@@ -75,8 +78,8 @@ export class LoginForm extends PureReactor {
       <>
         {totp ? (
           <>
-            <LoginOtpInput label={AdminI18n.t('login.twoFactorCode')} value={this.totpToken} onChange={this.onTotpTokenChange} invalid={Boolean(this.fieldErrors.totpToken)} />
-            {this.fieldErrors.totpToken ? <span className="fc-login__field-error">{this.fieldErrors.totpToken}</span> : null}
+            <OtpInput label={AdminI18n.t('login.twoFactorCode')} digitsOnly autoFocus groupSize={3} value={this.totpToken} onChange={this.onTotpTokenChange} invalid={Boolean(this.fieldErrors.totpToken)} />
+            {this.fieldErrors.totpToken ? <span className={UiFieldUtils.TEXT.ERROR}>{this.fieldErrors.totpToken}</span> : null}
           </>
         ) : (
           <LoginField
@@ -92,10 +95,10 @@ export class LoginForm extends PureReactor {
         )}
         <LoginSubmit label={AdminI18n.t(totp ? 'login.verifyTotp' : 'login.useRecovery')} isLoading={this.isLoading} />
         <div className="fc-login__links">
-          <button type="button" className="fc-login__link" onClick={() => this.onSelectTwoFactorMethod(totp ? TwoFactorMethod.RECOVERY : TwoFactorMethod.TOTP)}>
+          <Button type="button" variant={ButtonVariant.GHOST} onClick={() => this.onSelectTwoFactorMethod(totp ? TwoFactorMethod.RECOVERY : TwoFactorMethod.TOTP)}>
             {AdminI18n.t(totp ? 'login.twoFactor.useRecovery' : 'login.twoFactor.useAuthenticator')}
-          </button>
-          <button type="button" className="fc-login__link" onClick={this.onBackToPassword}>{AdminI18n.t('login.backToLogin')}</button>
+          </Button>
+          <Button type="button" variant={ButtonVariant.GHOST} onClick={this.onBackToPassword}>{AdminI18n.t('login.backToLogin')}</Button>
         </div>
       </>
     );

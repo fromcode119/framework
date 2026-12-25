@@ -2,7 +2,11 @@ import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 
+import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
+import { Button } from '@/components/ui/view/button.client';
 import { Input } from '@/components/ui/view/input.client';
+import { Label } from '@/components/ui/view/label.client';
+import { UiFieldUtils } from '@/lib/ui';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { LoginFieldType } from '@/app/login/enums/login-field-type.enum';
 
@@ -34,13 +38,13 @@ export class LoginField extends Reactor {
     return (
       <div className="fc-login__field">
         <div className="fc-login__label-row">
-          <label className="fc-login__label" htmlFor={this.id}>{this.label}</label>
+          <Label htmlFor={this.id}>{this.label}</Label>
           {this.aside}
         </div>
-        <div className="fc-login__control">
+        <div className={`fc-login__control${isPassword ? ' fc-login__control--reveal' : ''}`}>
           <Input
             id={this.id}
-            inputClassName={`${isPassword ? 'pe-12' : ''}${this.error ? ' !border-rose-500' : ''}`}
+            inputClassName={this.error ? 'fc-field--error' : ''}
             type={isPassword && this.revealed ? LoginFieldType.TEXT.value : this.type.value}
             value={this.value}
             onChange={(event) => this.onChange(event.target.value)}
@@ -52,18 +56,19 @@ export class LoginField extends Reactor {
             aria-describedby={this.error ? errorId : undefined}
           />
           {isPassword ? (
-            <button
+            <Button
               type="button"
-              className="fc-login__reveal"
+              variant={ButtonVariant.GHOST}
+              className="fc-btn--glyph fc-login__reveal"
               aria-label={AdminI18n.t(this.revealed ? 'login.hidePassword' : 'login.showPassword')}
               aria-pressed={this.revealed}
               onClick={() => { this.revealed = !this.revealed; }}
             >
-              {this.revealed ? <LoginField.EyeOffIcon size={18} /> : <FrameworkIcons.Eye size={18} />}
-            </button>
+              {this.revealed ? <LoginField.EyeOffIcon size={15} /> : <FrameworkIcons.Eye size={15} />}
+            </Button>
           ) : null}
         </div>
-        {this.error ? <span id={errorId} className="fc-login__field-error">{this.error}</span> : null}
+        {this.error ? <span id={errorId} className={UiFieldUtils.TEXT.ERROR}>{this.error}</span> : null}
       </div>
     );
   }
