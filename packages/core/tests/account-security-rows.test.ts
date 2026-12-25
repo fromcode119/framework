@@ -8,7 +8,7 @@ describe('account second factor rows', () => {
   /** The settings table as row-level security shows it: a bound site sees its own rows, otherwise the platform's. */
   const settings = (rows: Array<{ key: string; value: string; tenant_id: string | null }>, members: Record<number, string[]> = {}, operators: number[] = []) => {
     let bound: string | null = null;
-    const visible = (where: { key?: string }) => rows.filter((row) => row.tenant_id === bound && (!where.key || row.key === where.key));
+    const visible = (where: { key?: string | { in: string[] } }) => rows.filter((row) => row.tenant_id === bound && (!where.key || (Object(where.key) === where.key ? (where.key as { in: string[] }).in.includes(row.key) : row.key === where.key)));
     const scoped = async <T>(tenantId: string | null, work: () => Promise<T>) => {
       const before = bound;
       bound = tenantId;
@@ -38,6 +38,25 @@ describe('account second factor rows', () => {
     expect(rows).toEqual([{ key: 'user:2:2fa_enabled', value: 'true', tenant_id: null }]);
     const seen: any = await db.withTenant('globex', () => AccountSecurityRows.read(db, 'user:2:2fa_enabled'));
     expect(seen?.value).toBe('true');
+  });
+
+  it('reads one factor\'s rows together exactly as it reads them one by one, never a mix of platform and site', async () => {
+    const row = (name: string, value: string, tenant_id: string | null) => ({ key: `user:2:${name}`, value, tenant_id });
+    const keys = ['user:2:2fa_enabled', 'user:2:2fa_recovery_codes'];
+    for (const rows of [
+      [],
+      [row('2fa_enabled', 'true', null), row('2fa_recovery_codes', 'p', null)],
+      [row('2fa_enabled', 'true', 'acme'), row('2fa_recovery_codes', 's', 'acme')],
+      [row('2fa_enabled', 'true', null), row('2fa_recovery_codes', 'planted', 'acme')],
+      [row('2fa_recovery_codes', 'planted', 'acme')],
+      [row('2fa_enabled', 'false', null), row('2fa_enabled', 'true', 'acme'), row('2fa_recovery_codes', 's', 'acme')],
+    ]) {
+      const { db } = settings(rows);
+      await db.withTenant('acme', async () => {
+        const together = await AccountSecurityRows.readTogether(db, keys);
+        for (const key of keys) expect(together.get(key)?.value).toBe((await AccountSecurityRows.read(db, key))?.value);
+      });
+    }
   });
 
   const enrolment = (userId: number, tenantId: string | null, secret: string) => [

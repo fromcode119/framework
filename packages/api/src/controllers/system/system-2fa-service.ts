@@ -95,10 +95,11 @@ export class SystemTwoFactorService {
   }
 
   async getStatusForUser(userId: number): Promise<{ enabled: boolean; recoveryCodesRemaining: number; enrollmentAllowed: boolean }> {
-    const enabledRow = await AccountSecurityRows.read(this.db, `user:${userId}:2fa_enabled`);
-    const recoveryCodes = await this.readRecoveryCodeRecords(userId);
+    const [enabledKey, codesKey] = [`user:${userId}:2fa_enabled`, this.recovery.getRecoveryCodesKey(userId)];
+    const rows = await AccountSecurityRows.readTogether(this.db, [enabledKey, codesKey]);
+    const recoveryCodes = this.recovery.recordsOf(rows.get(codesKey));
     return {
-      enabled: enabledRow?.value === 'true',
+      enabled: rows.get(enabledKey)?.value === 'true',
       recoveryCodesRemaining: recoveryCodes.filter((entry) => !entry.usedAt).length,
       // Said up front, so a screen does not offer a setup the next call refuses.
       enrollmentAllowed: await this.isEnrollmentAllowed(),

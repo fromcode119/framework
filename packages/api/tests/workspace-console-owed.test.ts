@@ -61,6 +61,8 @@ describe('workspaceConsole', () => {
     c.isEmailProven = async () => proven;
     c.db = {
       withPlatformAdmin: (fn: () => unknown) => fn(),
+      find: async (_table: string, { where }: any) => [{ tenant_id: 'site-1', user_id: '9', state: 'active' }, ...[soldWorkspace, invitedInto].filter(Boolean).map((tenant_id) => ({ tenant_id, user_id: owner, state: 'active' }))]
+        .filter((membership) => where.user_id.in.includes(membership.user_id)),
       findOne: async (_table: string, where: any) => accounts.find((a) => (where.id !== undefined ? a.id === where.id : a.email === where.email && a.account_scope === where.account_scope)) ?? null,
     };
     const json = vi.fn();
@@ -105,6 +107,14 @@ describe('workspaceConsole', () => {
     expect(await answer('app.example.test', '').stays()).toBe(false);
     expect(await answer('', 'ws-1').stays()).toBe(false);
     expect(await answer('', '', [], true, 'ws-invited').stays()).toBe(false);
+    const accounts = [
+      { id: 9, email: 'p@x.test', accountScope: 'site:site-1', account_scope: 'site:site-1' },
+      { id: 2, email: 'p@x.test', accountScope: 'console', account_scope: 'console' },
+    ];
+    // Held by the console account with the same address: they are sent on whether or not the address is proved.
+    expect(await answer('', 'ws-1', accounts).stays()).toBe(false);
+    expect(await answer('', 'ws-1', accounts, false).stays()).toBe(false);
+    expect(await answer('', '', accounts).stays()).toBe(true);
     const owed = answer('', '');
     owed.c.pendingWorkspaces = { offerFor: async () => ({ enabled: true }) };
     expect(await owed.stays()).toBe(false);

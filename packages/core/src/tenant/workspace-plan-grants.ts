@@ -64,6 +64,12 @@ export class WorkspacePlanGrants {
     return this.soldWorkspacesOf(sellerSiteId, userId, false);
   }
 
+  /** Whether any of these accounts is an active member anywhere but on this site: without that, nothing sold can be theirs. */
+  async worksElsewhere(siteId: string, userIds: string[]): Promise<boolean> {
+    const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: { in: userIds } } }));
+    return (rows ?? []).map((row: any) => TenantMembership.from(row)).some((membership: TenantMembership) => membership.isActive && membership.tenantId !== siteId);
+  }
+
   private async soldWorkspacesOf(sellerSiteId: string, userId: string, boughtByThem: boolean): Promise<string[]> {
     const seller = CoercionUtils.toString(sellerSiteId).trim();
     const member = CoercionUtils.toString(userId).trim();

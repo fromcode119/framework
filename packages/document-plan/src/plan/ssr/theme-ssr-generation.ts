@@ -77,7 +77,7 @@ export class ThemeSsrGeneration {
    * loads, and in which order. The native front translates the generation's program from this list.
    */
   serverPlugins(): string[] {
-    return ThemeSsrBundles.pluginsWithServerBundle().filter((slug) => this.pluginSlugs.has(slug));
+    return ThemeSsrBundles.pluginsWithServerBundle(this.pluginSlugs);
   }
 
   matches(other: ThemeSsrGeneration | null): boolean {

@@ -46,7 +46,11 @@ export class TwoFactorRecoveryCodes {
   }
 
   async readRecoveryCodeRecords(userId: number): Promise<Array<{ hash: string; usedAt: string | null; createdAt?: string }>> {
-    const row = await AccountSecurityRows.read(this.db, this.getRecoveryCodesKey(userId));
+    return this.recordsOf(await AccountSecurityRows.read(this.db, this.getRecoveryCodesKey(userId)));
+  }
+
+  /** The codes a stored row holds; none when there is no row or it does not parse. */
+  recordsOf(row: { value?: unknown } | null | undefined): Array<{ hash: string; usedAt: string | null; createdAt?: string }> {
     const raw = String(row?.value || '').trim();
     if (!raw) return [];
     try {

@@ -2,6 +2,7 @@ import { ApiVersionUtils } from '@fromcode119/core/client';
 import { ServerApiPaths } from '../../server-api/server-api-paths';
 import { ThemeDataPrefetcher } from './theme-data-prefetcher';
 import { PageEntryFetch } from './page-entry-fetch';
+import { IAccountRecordRequest } from '../../interfaces/account-record-request.interface';
 import { IResolvedDocOrigin } from '../../interfaces/resolved-doc-origin.interface';
 
 /**
@@ -74,11 +75,11 @@ export class PluginPagePrefetcher {
   }
 
   /**
-   * The records the account section `section` opens with, from each plugin's entries that name it (`account`). Asked with
-   * the visitor's own session: called only for an account page whose session the guard confirmed (`AccountPagePrefetcher`).
+   * What the account section `section` opens with: each plugin's entries that name it (`account`), as `<slug>:<key>`
+   * and the plugin's route.
    */
-  static async prefetchAccount(plugins: unknown, section: string, internalBase: string, results: Record<string, unknown>, locale = ''): Promise<void> {
-    const requests: Array<Promise<void>> = [];
+  static accountRequests(plugins: unknown, section: string): IAccountRecordRequest[] {
+    const requests: IAccountRecordRequest[] = [];
     for (const plugin of Array.isArray(plugins) ? plugins : []) {
       const declared = PluginPagePrefetcher.asRecord(plugin);
       const slug = PluginPagePrefetcher.token(declared?.slug);
@@ -89,10 +90,17 @@ export class PluginPagePrefetcher {
         const key = PluginPagePrefetcher.token(entry?.key);
         if (!key || !Array.isArray(entry?.account) || !entry.account.includes(section)) continue;
         const path = PluginPagePrefetcher.routeFor(String(entry.path ?? '').trim(), null);
-        if (path) requests.push(PluginPagePrefetcher.fetchInto(results, slug, key, path, PluginPagePrefetcher.queryOf(entry, new URLSearchParams()), internalBase, locale, true));
+        if (path) requests.push({ slug, key, path, query: PluginPagePrefetcher.queryOf(entry, new URLSearchParams()).toString() });
       }
     }
-    await Promise.allSettled(requests);
+    return requests;
+  }
+
+  /** Those records, asked with the visitor's own session: only for an account page (`AccountPagePrefetcher`). */
+  static async readAccount(requests: readonly IAccountRecordRequest[], internalBase: string, locale = ''): Promise<Record<string, unknown>> {
+    const results: Record<string, unknown> = {};
+    await Promise.allSettled(requests.map(({ slug, key, path, query }) => PluginPagePrefetcher.fetchInto(results, slug, key, path, new URLSearchParams(query), internalBase, locale, true)));
+    return results;
   }
 
   private static async fetchInto(results: Record<string, unknown>, slug: string, key: string, path: string, query: URLSearchParams, internalBase: string, locale: string, personal: boolean): Promise<void> {

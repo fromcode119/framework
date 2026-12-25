@@ -34,6 +34,7 @@ export { StorefrontMissRedirect } from './resolution/storefront-miss-redirect';
 export { CanonicalPathRedirect } from './resolution/canonical-path-redirect';
 export { DynamicPageResolver } from './resolution/dynamic-page-resolver';
 export { HomePageResolver } from './resolution/home-page-resolver';
+export { AccountPageForesight } from './plan/theme/account-page-foresight';
 export { AccountPagePrefetcher } from './plan/theme/account-page-prefetcher';
 export { AccountRouteGuard } from './resolution/account-route-guard';
 export { FrameworkSitePage } from './resolution/framework-site-page';

@@ -13,6 +13,7 @@ import { DocumentRenderTiming } from './document/document-render-timing';
 import { SiteVisibilityVerdict } from './document/site-visibility-verdict';
 import { DocumentRoute } from './document-route';
 import { LocaleAlternateLinks } from './locale-alternate-links';
+import { AccountPageForesight } from './theme/account-page-foresight';
 import { AccountPagePrefetcher } from './theme/account-page-prefetcher';
 
 /**
@@ -27,6 +28,7 @@ export class StorefrontDocumentRouting {
     // its whole round trip in front of every page. The verdict still DECIDES first: a private site gets
     // the holding page and the route's answer (or the api's 503 for its content) is discarded unseen.
     // A redirect or not-found the route throws is held as a value, so it cannot fire before the verdict.
+    void AccountPagePrefetcher.foresee(request.pathname, request.search).catch(() => undefined);
     const routed = StorefrontDocumentRouting.route(request, copy, timing).then((route) => ({ route }), (error: unknown) => ({ error }));
     if (!(await timing.measure('visibility', SiteVisibilityVerdict.isReadable()))) return DocumentRoute.holding();
     const outcome = await routed;
@@ -51,6 +53,7 @@ export class StorefrontDocumentRouting {
     // guard still DECIDES: what it refuses leaves by its redirect and none of the answers is read.
     if (isAccount) {
       void AccountPagePrefetcher.ahead(`/${slug}`, locale).catch(() => undefined);
+      void AccountPageForesight.learnAddress(request.pathname, request.search, `/${slug}`, locale).catch(() => undefined);
       void DynamicPageResolver.resolveDocWithPermalinkFallbackResult(slug, request.searchParams, locale, routingConfig.strategy).catch(() => undefined);
     }
     await timing.measure('session', AccountRouteGuard.enforce(`/${slug}`, request.pathname));

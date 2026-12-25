@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AccountPagePrefetcher, FrontendConfigCache, ImpersonalVisitor, RequestScope, ServerApi, SiteRevisionMemo } from '@fromcode119/document-plan';
+import { AccountPageForesight, AccountPagePrefetcher, FrontendConfigCache, ImpersonalVisitor, RequestScope, ServerApi, SiteRevisionMemo, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { CookieConstants } from '@fromcode119/core/client';
 import '@/lib/server-api/server-api';
 
@@ -43,6 +43,51 @@ describe('AccountPagePrefetcher', () => {
       expect((await AccountPagePrefetcher.read('en'))['account:session']).toEqual({ person: { id: 1 } });
       expect(asked).toHaveBeenCalledTimes(calls);
     }, { context: context('x') });
+  });
+
+  it('asks at once for the records the site named last, and uses only what its settings name now', async () => {
+    api(true);
+    const plugin = (path: string) => ({ plugins: [{ slug: 'shop', ui: { pagePrefetch: [{ key: 'rows', account: ['overview'], path }] } }] });
+    let settings = (_: unknown): void => undefined;
+    const config = vi.spyOn(FrontendConfigCache, 'read').mockImplementation(() => new Promise((resolve) => { settings = resolve as never; }));
+    const asked: string[] = [];
+    vi.spyOn(ThemeDataPrefetcher, 'fetchEntry').mockImplementation(async (url: string) => { asked.push(url.split('/').pop() as string); return url.split('/').pop(); });
+    const open = async (siteKey: string, path: string, before: string[]) => {
+      asked.length = 0;
+      return RequestScope.run(async () => {
+        AccountPagePrefetcher.opened('/account', { id: 1 });
+        const page = AccountPagePrefetcher.read('en');
+        await vi.waitFor(() => expect(config).toHaveBeenCalled());
+        config.mockClear();
+        expect(asked).toEqual(before);
+        settings(plugin(path));
+        return (await page)['shop:rows'];
+      }, { siteKey });
+    };
+    expect(await open('https://a', 'old', [])).toEqual({ query: '', data: 'old' });
+    expect(await open('https://a', 'old', ['old'])).toEqual({ query: '', data: 'old' });
+    expect(asked).toEqual(['old']);
+    expect(await open('https://a', 'new', ['old'])).toEqual({ query: '', data: 'new' });
+    // Another site's list says nothing about this one's.
+    expect(await open('https://b', 'new', [])).toEqual({ query: '', data: 'new' });
+  });
+
+  it('starts an address it has seen on this site with the request, for a visitor of the same language only', async () => {
+    AccountPageForesight.reset();
+    const asked = api(true);
+    const visitor = (session: string, language: string) => ({ cookie: async (name: string) => (name === CookieConstants.LOCALE ? '' : session), header: async () => language });
+    const seen = async (siteKey: string, context: ReturnType<typeof visitor>, pathname = '/bg/account/security') => {
+      asked.mockClear();
+      await RequestScope.run(() => AccountPagePrefetcher.foresee(pathname, ''), { siteKey, context });
+      return asked.mock.calls.length > 0;
+    };
+    expect(await seen('https://a', visitor('x', 'bg'))).toBe(false);
+    await RequestScope.run(() => AccountPageForesight.learnAddress('/bg/account/security', '', '/account/security', 'bg'), { siteKey: 'https://a', context: visitor('x', 'bg') });
+    expect(await seen('https://a', visitor('x', 'bg'))).toBe(true);
+    expect(await seen('https://a', visitor('', 'bg'))).toBe(false);
+    expect(await seen('https://a', visitor('x', 'en'))).toBe(false);
+    expect(await seen('https://a', visitor('x', 'bg'), '/bg/account')).toBe(false);
+    expect(await seen('https://b', visitor('x', 'bg'))).toBe(false);
   });
 
   it('leaves the page empty when the account lives in a console', async () => {
