@@ -4,12 +4,12 @@ import { ServerApiPaths } from '../server-api/server-api-paths';
 import { ServerApiUnreachableError } from '../server-api/server-api-unreachable-error';
 import { ServerApi } from '../server-api/server-api';
 
-import { AccountRouteUtils, LocalizationUtils, ResolvedContentShape } from '@fromcode119/core/client';
+import { AccountRouteUtils, LocaleUrlStrategy, LocalizationUtils, ResolvedContentShape } from '@fromcode119/core/client';
 import { FrontendPublicSettings } from './frontend-public-settings';
 import { FrontendLocaleService } from './frontend-locale-service';
 import { QueryParamUtils } from './query-param-utils';
-import { LocaleUrlStrategy } from '@fromcode119/core/client';
 import { IResolvedDocResult } from '../interfaces/resolved-doc-result.interface';
+import { AccountRouteGuard } from './account-route-guard';
 import { MissedResolutionFetch } from './missed-resolution-fetch';
 import { StorefrontMissRedirect } from './storefront-miss-redirect';
 import { IStorefrontRedirectRule } from '../interfaces/storefront-redirect-rule.interface';
@@ -29,7 +29,12 @@ export class DynamicPageResolver {
    * then answered a hard 404 for a page that exists — telling crawlers to delist it. An
    * unreachable API must surface as a 5xx, which is honest and retryable.
    */
-  private static readonly resolveFetchCache = SiteRevisionMemo.memo(async (queryString: string): Promise<Record<string, any> | null | undefined> => {
+  private static readonly resolveFetchCache = SiteRevisionMemo.memo((queryString: string) => DynamicPageResolver.fetchAnswer(queryString), (result) => result !== undefined, 'resolve');
+
+  /** The same answer asked for as nobody and shared by the whole site, visitors with a session included. */
+  private static readonly publicAnswer = SiteRevisionMemo.memo((queryString: string) => DynamicPageResolver.fetchAnswer(queryString), (result) => result !== undefined, 'resolve-public', true);
+
+  private static async fetchAnswer(queryString: string): Promise<Record<string, any> | null | undefined> {
     const path = ServerApiPaths.buildSystemResolvePath(queryString);
     // A preview navigation is the operator asking to see their own draft, so this one fetch also
     // presents their admin session — the API decides from that identity whether unpublished content
@@ -39,12 +44,20 @@ export class DynamicPageResolver {
     const forwardOperatorSession = new URLSearchParams(queryString).get('preview') === '1';
     const response = (await ServerApi.serverFetchResponseOutcome(path, undefined, { forwardOperatorSession }))
       .valueOrThrow(path);
-    // `null` is the api's answer "nothing here" (404) and is kept like any answer; any other failure is
-    // `undefined`, which callers read the same way but which is never kept for the next visitor.
+    // `null` is the api's "nothing here" (404), kept like any answer; any other failure is `undefined`, never kept.
     if (!response) return undefined;
     if (!response.ok) return response.status === 404 ? null : undefined;
     return await response.json() as Record<string, any>;
-  }, (result) => result !== undefined, 'resolve');
+  }
+
+  /**
+   * An account path is opened by people whose lookups are never shared, and a site rarely has a page of its own there.
+   * "Nothing published here" is one answer for everybody, so it is shared; a page that IS there is read as the visitor.
+   */
+  private static async answer(slug: string, queryString: string, preview: boolean): Promise<Record<string, any> | null | undefined> {
+    const shared = !preview && AccountRouteGuard.covers(`/${slug}`) ? await DynamicPageResolver.publicAnswer(queryString) : undefined;
+    return shared === null ? null : DynamicPageResolver.resolveFetchCache(queryString);
+  }
 
   /**
    * The `/system/resolve` answer for one query string, from the same memo the page resolution reads:
@@ -124,7 +137,7 @@ export class DynamicPageResolver {
 
     const result = missReported
       ? await MissedResolutionFetch.fetch(query.toString())
-      : await DynamicPageResolver.resolveFetchCache(query.toString());
+      : await DynamicPageResolver.answer(slug, query.toString(), QueryParamUtils.isPreviewMode(searchParams));
     if (!result) return missReported ? { type: '', plugin: '', doc: null, canonicalPath: '', redirect: null, missReported } : null;
 
     return {
