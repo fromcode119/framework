@@ -24,7 +24,7 @@ import { ThemeSsrMarkup } from '@/lib/ssr/theme-ssr-markup';
  *    visitor intent or after an idle fallback, the only JavaScript delivery this document has.
  */
 export class DocumentHeadView {
-  static render({ page, site, theme, markup, injections, runtimeScriptPath, layoutInlineCss, inlineScripts }: {
+  static render({ page, site, theme, markup, injections, runtimeScriptPath, layoutInlineCss, layoutCssPath, inlineScripts }: {
     page: Metadata;
     site: Metadata;
     theme: ThemeHeadModel | null;
@@ -33,6 +33,8 @@ export class DocumentHeadView {
     runtimeScriptPath: string;
     /** The framework's layout CSS, inlined; see `FrontendLayoutStylesheets`. */
     layoutInlineCss: string;
+    /** The same CSS as a file the browser keeps, for a page that links its theme's stylesheets too. */
+    layoutCssPath?: string;
     inlineScripts: IDocumentInlineScripts;
   }): ReactNode {
     return (
@@ -43,7 +45,7 @@ export class DocumentHeadView {
         <script dangerouslySetInnerHTML={{ __html: inlineScripts.session }} />
         <script dangerouslySetInnerHTML={{ __html: inlineScripts.earlyInteraction }} />
         <MetadataHeadView.render page={page} site={site} />
-        {layoutInlineCss ? <style id="fc-framework-baseline" dangerouslySetInnerHTML={{ __html: layoutInlineCss }} /> : null}
+        {DocumentHeadView.layoutCss(theme, layoutInlineCss, layoutCssPath)}
         {markup ? DocumentHeadView.pluginDefaults(markup) : null}
         {theme ? DocumentHeadView.themeHead(theme) : null}
         {markup ? DocumentHeadView.liftedHead(markup) : null}
@@ -51,6 +53,15 @@ export class DocumentHeadView {
         {runtimeScriptPath ? <script dangerouslySetInnerHTML={{ __html: inlineScripts.runtimeBoot }} /> : null}
       </head>
     );
+  }
+
+  /**
+   * Linked where the theme's own sheets are linked (a page whose visitor opens one after another: the browser keeps
+   * the file), inlined everywhere else.
+   */
+  private static layoutCss(theme: ThemeHeadModel | null, inlineCss: string, path = ''): ReactNode {
+    if (path && theme && !theme.inlinedCss && theme.fallbackCssHrefs.length) return <link id="fc-framework-baseline" rel="stylesheet" href={path} />;
+    return inlineCss ? <style id="fc-framework-baseline" dangerouslySetInnerHTML={{ __html: inlineCss }} /> : null;
   }
 
   private static themeHead(theme: ThemeHeadModel): ReactNode {

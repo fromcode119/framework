@@ -1,6 +1,7 @@
 import http, { IncomingMessage, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
 import { DirectCompression } from '@/direct/direct-compression';
+import { FrontendLayoutStylesheets } from '@/lib/document/frontend-layout-stylesheets';
 import { DirectDocumentAssets } from '@/direct/direct-document-assets';
 import { DirectRouter } from '@/direct/direct-router';
 import { DirectStaticFiles } from '@/direct/direct-static-files';
@@ -28,6 +29,7 @@ export class DirectFrontend {
    * the storefront directory, after the storefront and its runtime are built: `npm run build:frontend-assets`.
    */
   static writeDocumentAssets(frontendDirectory: string): string {
+    FrontendLayoutStylesheets.publish();
     return DirectDocumentAssets.write(frontendDirectory);
   }
 

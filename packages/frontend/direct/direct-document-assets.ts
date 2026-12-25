@@ -25,6 +25,7 @@ export class DirectDocumentAssets {
     return {
       runtimeScriptPath: assets.runtimeScriptPath(),
       layoutInlineCss: assets.layoutInlineCss(),
+      layoutCssPath: assets.layoutCssPath(),
       inlineScripts: assets.inlineScripts(),
       bannerCss: assets.bannerCss(),
     };

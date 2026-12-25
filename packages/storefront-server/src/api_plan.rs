@@ -9,7 +9,7 @@
 
 use crate::api_connections::ApiConnections;
 use crate::compression::Encoding;
-use crate::plan::{plan_parts, Planned, FORWARDED};
+use crate::plan::{plan_parts, Dictionary, Planned, FORWARDED};
 use crate::visitor_answer::VisitorAnswer;
 use bytes::Bytes;
 use http_body_util::Full;
@@ -17,10 +17,13 @@ use hyper::header::{HeaderMap, HeaderName, HeaderValue, HOST};
 use hyper::{Request, StatusCode};
 use serde_json::{Map, Value};
 use std::net::IpAddr;
+use std::sync::Mutex;
 use std::time::Duration;
 
 /// How long a plan may take before the visitor is told the site cannot be reached.
 const TIMEOUT: Duration = Duration::from_secs(10);
+/// How many dictionaries are held (one per site and language in use), the least recently used forgotten first.
+const DICTIONARIES: usize = 16;
 
 /// What the api said about an address.
 #[derive(Debug)]
@@ -59,6 +62,8 @@ pub struct ApiPlans {
     path: String,
     /// What authenticates this caller (the internal secret header).
     headers: Vec<(HeaderName, HeaderValue)>,
+    /// The dictionaries the api has sent, by name: it is told which, and sends only the name of one held here.
+    dictionaries: Mutex<Vec<Dictionary>>,
 }
 
 impl ApiPlans {
@@ -76,20 +81,21 @@ impl ApiPlans {
             let value = value.as_str().ok_or_else(|| format!("plan api: header {name} is not text"))?;
             sent.push((HeaderName::from_bytes(name.as_bytes()).map_err(|e| e.to_string())?, HeaderValue::from_str(value).map_err(|e| e.to_string())?));
         }
-        Ok(ApiPlans { connections: ApiConnections::new(authority), path: path.to_string(), headers: sent })
+        Ok(ApiPlans { connections: ApiConnections::new(authority), path: path.to_string(), headers: sent, dictionaries: Mutex::default() })
     }
 
     /// The key the document is kept under (None: never from a cache) and the headers it leaves with, or what the api
     /// answered instead.
     pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Keyed>, String> {
-        let (mark, body) = match self.ask("key", visitor_path, visitor, peer, encoding).await? {
+        let held = self.dictionaries.lock().unwrap().clone();
+        let (mark, body) = match self.ask("key", visitor_path, visitor, peer, encoding, &held).await? {
             ApiOutcome::Document(document) => document,
             ApiOutcome::Answer(answer) => return Ok(ApiOutcome::Answer(answer)),
             ApiOutcome::Declined => return Ok(ApiOutcome::Declined),
         };
         let parsed: Value = serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?;
         if mark == PLANNED {
-            return Ok(ApiOutcome::Document(Keyed::Planned(planned(parsed)?)));
+            return Ok(ApiOutcome::Document(Keyed::Planned(self.planned(parsed, &held)?)));
         }
         let key = match parsed.get("cacheKey") {
             Some(Value::Null) => None,
@@ -101,21 +107,50 @@ impl ApiPlans {
 
     /// The page's plan, or what the api answered instead.
     pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Planned>, String> {
-        let (_, body) = match self.ask("plan", visitor_path, visitor, peer, encoding).await? {
+        let held = self.dictionaries.lock().unwrap().clone();
+        let (_, body) = match self.ask("plan", visitor_path, visitor, peer, encoding, &held).await? {
             ApiOutcome::Document(document) => document,
             ApiOutcome::Answer(answer) => return Ok(ApiOutcome::Answer(answer)),
             ApiOutcome::Declined => return Ok(ApiOutcome::Declined),
         };
-        Ok(ApiOutcome::Document(planned(serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?)?))
+        Ok(ApiOutcome::Document(self.planned(serde_json::from_slice(&body).map_err(|e| format!("plan api: not JSON: {e}"))?, &held)?))
+    }
+
+    /// A plan answer, read once: its plan, its render, its dictionary and the headers the document leaves with.
+    fn planned(&self, mut parsed: Value, held: &[Dictionary]) -> Result<Planned, String> {
+        let headers = document_headers(&parsed)?;
+        let markdown = markdown(&parsed);
+        let dictionary = match parsed.get_mut("dictionary").map(Value::take) {
+            None | Some(Value::Null) => None,
+            Some(named) => Some(self.dictionary(&named, held)?),
+        };
+        let (plan, render) = plan_parts(parsed)?;
+        Ok(Planned { plan, render, dictionary, headers, markdown })
+    }
+
+    /// The dictionary an answer names: the text it carries, or the one `held` when it was asked for.
+    fn dictionary(&self, named: &Value, held: &[Dictionary]) -> Result<Dictionary, String> {
+        let name = named.get("name").and_then(Value::as_str).filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_hexdigit())).ok_or("plan api: the dictionary has no name")?;
+        let dictionary = match named.get("value") {
+            Some(value) if value.is_object() => Dictionary { name: name.into(), text: Bytes::from(serde_json::to_vec(value).map_err(|e| e.to_string())?) },
+            _ => held.iter().find(|d| d.name == name).cloned().ok_or("plan api: the answer names a dictionary it was not told of")?,
+        };
+        let mut kept = self.dictionaries.lock().unwrap();
+        kept.retain(|d| d.name != name);
+        if kept.len() >= DICTIONARIES {
+            kept.remove(0);
+        }
+        kept.push(dictionary.clone());
+        Ok(dictionary)
     }
 
     /// One call: the document's mark and body if the api answered a document (for `key`, a key or the plan itself), the
     /// answer if it gave one, a decline, or an error.
-    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<(&'static str, Bytes)>, String> {
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding, held: &[Dictionary]) -> Result<ApiOutcome<(&'static str, Bytes)>, String> {
         if !visitor.contains_key(HOST) {
             return Err("plan api: the request names no host, so no site".into());
         }
-        let body = serde_json::to_vec(&serde_json::json!({ "kind": kind, "path": visitor_path, "headers": forwarded(visitor, peer, encoding) })).map_err(|e| e.to_string())?;
+        let body = serde_json::to_vec(&serde_json::json!({ "kind": kind, "path": visitor_path, "headers": forwarded(visitor, peer, encoding), "dictionaries": held.iter().map(|d| d.name.as_str()).collect::<Vec<_>>() })).map_err(|e| e.to_string())?;
         let body = Bytes::from(body);
         let request = || {
             let mut request = Request::builder().method("POST").uri(&self.path).header(HOST, self.connections.authority()).header("content-type", "application/json");
@@ -146,14 +181,6 @@ impl ApiPlans {
 const PLANNED: &str = "1";
 /// The mark of an answer that is only a document's cache key.
 const KEYED: &str = "key";
-
-/// A plan answer, read once: its plan, its render and the headers the document leaves with.
-fn planned(parsed: Value) -> Result<Planned, String> {
-    let headers = document_headers(&parsed)?;
-    let markdown = markdown(&parsed);
-    let (plan, render) = plan_parts(parsed)?;
-    Ok(Planned { plan, render, headers, markdown })
-}
 
 /// Whether the api decided this request gets the page as Markdown; absent is the page.
 fn markdown(parsed: &Value) -> bool {
@@ -192,6 +219,7 @@ fn document_headers(parsed: &Value) -> Result<HeaderMap, String> {
 mod tests {
     use super::*;
     use http_body_util::BodyExt;
+    use serde_json::json;
     use hyper::server::conn::http1;
     use hyper_util::rt::TokioIo;
     use hyper::service::service_fn;
@@ -257,6 +285,25 @@ mod tests {
         headers
     }
 
+    #[test]
+    fn a_dictionary_is_held_by_the_name_it_came_with_and_the_least_recently_used_goes_first() {
+        let plans = ApiPlans::new("http://api:3000/plan", &Map::new()).unwrap();
+        let held = || plans.dictionaries.lock().unwrap().clone();
+        let answer = |dictionary: Value| json!({"plan": {"status": 200}, "render": null, "headers": {}, "markdown": false, "dictionary": dictionary});
+        let first = plans.planned(answer(json!({"name": "a0", "value": {"a": "b"}})), &[]).unwrap().dictionary.unwrap();
+        assert_eq!(first, Dictionary { name: "a0".into(), text: Bytes::from_static(br#"{"a":"b"}"#) });
+        assert_eq!(plans.planned(answer(json!({"name": "a0"})), &held()).unwrap().dictionary, Some(first.clone()), "named alone, the held one");
+        assert!(plans.planned(answer(json!({"name": "ff"})), &held()).is_err(), "never drawn without its words");
+        assert!(plans.planned(answer(json!({"name": "../a", "value": {}})), &[]).is_err(), "a name is never a path");
+        assert_eq!(plans.planned(answer(Value::Null), &held()).unwrap().dictionary, None, "a plan with its own translations");
+        for i in 0..DICTIONARIES - 1 {
+            plans.planned(answer(json!({"name": format!("b{i:x}"), "value": {}})), &[]).unwrap();
+        }
+        plans.planned(answer(json!({"name": "a0"})), &held()).unwrap();
+        plans.planned(answer(json!({"name": "c0", "value": {}})), &[]).unwrap();
+        assert_eq!((held().len(), held().contains(&first), held().iter().any(|d| d.name == "b0")), (DICTIONARIES, true, false));
+    }
+
     #[tokio::test]
     async fn a_document_comes_back_with_the_headers_from_the_body_and_never_the_api_s_own() {
         let (url, seen) = api().await;
@@ -268,7 +315,7 @@ mod tests {
         assert_eq!(headers.get("content-security-policy").unwrap(), "default-src 'self'");
         assert!(headers.get("set-cookie").is_none(), "the api's own cookie is never the page's");
         match client.fetch("/", &visitor(), peer, Encoding::Gzip).await.unwrap() {
-            ApiOutcome::Document(Planned { plan, render, headers, markdown }) => {
+            ApiOutcome::Document(Planned { plan, render, headers, markdown, .. }) => {
                 assert!(!markdown, "an answer that names no format is the page");
                 assert_eq!(plan["status"], 200);
                 assert!(render.is_none());

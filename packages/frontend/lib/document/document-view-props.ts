@@ -36,7 +36,7 @@ export class DocumentViewProps {
       bodyStartInjections: InjectionElements.elementsOf(plan.bodyStartInjections),
       schema: plan.schema, pageDocPrefetch: plan.pageDocPrefetch, runtimeConfig,
       preview: plan.preview, contentPreview: plan.contentPreview, nonProduction: plan.nonProduction,
-      runtimeScriptPath: plan.runtimeScriptPath, layoutInlineCss: plan.layoutInlineCss, inlineScripts: plan.inlineScripts, bannerCss: plan.bannerCss, status: plan.status,
+      runtimeScriptPath: plan.runtimeScriptPath, layoutInlineCss: plan.layoutInlineCss, layoutCssPath: plan.layoutCssPath, inlineScripts: plan.inlineScripts, bannerCss: plan.bannerCss, status: plan.status,
     };
   }
 

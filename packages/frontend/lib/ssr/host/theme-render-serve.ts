@@ -80,7 +80,7 @@ export class ThemeRenderServe {
   private async logic(route: string, argument: Record<string, unknown>): Promise<unknown> {
     switch (route) {
       case 'page': return this.page(argument as unknown as IThemeRenderRequest);
-      case 'document': return this.document(argument as { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null });
+      case 'document': return this.document(argument as { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null; translations?: Record<string, unknown> });
       case 'probe': return this.probe(argument as unknown as IThemeRenderRequest);
       default: throw new Error(`render-serve: no logic "${route}"`);
     }
@@ -106,8 +106,9 @@ export class ThemeRenderServe {
     return this.booting;
   }
 
-  private document(request: { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null }): string {
-    return StorefrontDocumentPlan.assemble(request.plan, request.markup ? ThemeSsrMarkup.fromParts(request.markup) : null, new DocumentRenderTiming());
+  private document(request: { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null; translations?: Record<string, unknown> }): string {
+    const plan = request.translations ? { ...request.plan, translations: request.translations } : request.plan;
+    return StorefrontDocumentPlan.assemble(plan, request.markup ? ThemeSsrMarkup.fromParts(request.markup) : null, new DocumentRenderTiming());
   }
 
   private probe(request: IThemeRenderRequest): Promise<unknown> {

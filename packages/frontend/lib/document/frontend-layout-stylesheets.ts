@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -25,6 +26,30 @@ export class FrontendLayoutStylesheets {
   static inlineCss(): string {
     if (FrontendLayoutStylesheets.cachedCss === null) FrontendLayoutStylesheets.cachedCss = FrontendLayoutStylesheets.readCss();
     return FrontendLayoutStylesheets.cachedCss;
+  }
+
+  /**
+   * The same bytes under a name of their own content beside the runtime (`/fc-runtime/`, kept by the browser for good),
+   * for the documents that link their stylesheets. '' when the build published none, and the document inlines them.
+   */
+  static publishedPath(): string {
+    const css = FrontendLayoutStylesheets.inlineCss();
+    if (!css) return '';
+    const name = FrontendLayoutStylesheets.publishedName(css);
+    return existsSync(join(process.cwd(), 'public', 'fc-runtime', name)) ? `/fc-runtime/${name}` : '';
+  }
+
+  /** Writes that file; run once at build time from the storefront directory. */
+  static publish(): void {
+    const css = FrontendLayoutStylesheets.inlineCss();
+    if (!css) return;
+    const directory = join(process.cwd(), 'public', 'fc-runtime');
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(join(directory, FrontendLayoutStylesheets.publishedName(css)), css);
+  }
+
+  private static publishedName(css: string): string {
+    return `layout-${createHash('sha256').update(css).digest('hex').slice(0, 12)}.css`;
   }
 
   private static chunkPaths(): string[] {

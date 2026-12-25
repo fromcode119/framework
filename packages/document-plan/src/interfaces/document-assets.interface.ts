@@ -8,6 +8,8 @@ import { IDocumentInlineScripts } from './document-inline-scripts.interface';
 export interface IDocumentAssets {
   runtimeScriptPath(): string;
   layoutInlineCss(): string;
+  /** The same CSS as a file of the build the browser keeps; '' when the build published none. */
+  layoutCssPath(): string;
   inlineScripts(): IDocumentInlineScripts;
   bannerCss(): string;
 }

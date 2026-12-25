@@ -69,6 +69,18 @@ describe('DocumentPlanRouter', () => {
     expect(await response.json()).toEqual({ plan: { status: 200 }, render: null, headers: { 'x-frame-options': 'DENY' }, markdown: false });
   });
 
+  it('sends the dictionary once to a caller that says which it holds, and the plan whole to any other', async () => {
+    const plan = { status: 200, translations: { nav: { home: 'Home' } } };
+    vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ document: { answer: { plan, render: null }, headers: {}, markdown: false } } as never);
+    const ask = async (dictionaries?: string[]) => (await post({ path: '/', headers: { host: 'shop.test' }, dictionaries })).json();
+    expect((await ask()).plan).toEqual(plan);
+    const first = await ask([]);
+    expect([first.plan, first.dictionary.value]).toEqual([{ status: 200 }, plan.translations]);
+    expect(first.dictionary.name).toMatch(/^[0-9a-f]{40}$/);
+    expect((await ask([first.dictionary.name])).dictionary).toEqual({ name: first.dictionary.name });
+    expect((await ask(['00'])).dictionary).toEqual(first.dictionary);
+  });
+
   it('answers what the visitor is to get as it stands, for a plan and for a key alike', async () => {
     const answer = { status: 308, headers: { location: '/new' }, body: '', ownHeadersWin: false };
     vi.spyOn(StorefrontDocumentPlanning, 'plan').mockResolvedValue({ answer });

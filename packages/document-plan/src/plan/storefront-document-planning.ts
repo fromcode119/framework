@@ -45,7 +45,7 @@ export class StorefrontDocumentPlanning {
   private static readonly DOCUMENT_SEGMENT = StorefrontDocumentProxyRules.DOCUMENT_PREFIX.slice(1);
 
   /** The plan fields that come from the storefront's build, never from here. */
-  static readonly BUILD_FIELDS = ['runtimeScriptPath', 'layoutInlineCss', 'inlineScripts', 'bannerCss'] as const;
+  static readonly BUILD_FIELDS = ['runtimeScriptPath', 'layoutInlineCss', 'layoutCssPath', 'inlineScripts', 'bannerCss'] as const;
 
   /** Render request fields the plan carries too, and the plan's name for each: sent once, in the plan. */
   static readonly PLAN_COPIES = [['serverTranslations', 'translations'], ['config', 'frontend']] as const;
@@ -54,6 +54,7 @@ export class StorefrontDocumentPlanning {
   private static readonly NO_BUILD: IDocumentAssets = {
     runtimeScriptPath: () => '',
     layoutInlineCss: () => '',
+    layoutCssPath: () => '',
     inlineScripts: () => ({ colorScheme: '', session: '', earlyInteraction: '', runtimeBoot: '' }),
     bannerCss: () => '',
   };
