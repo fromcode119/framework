@@ -46,13 +46,13 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     if (!site || !userId || (req as any).user?.isApiKey) return res.json({ stays: !site });
     const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
     if (seller?.customerConsoleHosts()[0]) return res.json({ stays: false });
-    if (this.pendingWorkspaces && (await this.pendingWorkspaces.offerFor(site)).enabled) return res.json({ stays: false });
-    const grants = new WorkspacePlanGrants(this.db);
-    const person = await this.consoleAccountOf(userId);
-    const [sold, member, held] = await Promise.all([
-      grants.soldTo(site, person), grants.memberOfSoldBy(site, person), person === userId ? this.heldByConsoleAccount(site, userId) : false,
+    const [offer, person] = await Promise.all([this.pendingWorkspaces?.offerFor(site), this.consoleAccountOf(userId)]);
+    if (offer?.enabled) return res.json({ stays: false });
+    // A workspace they bought is one they are a member of, so the memberships are read once.
+    const [member, held] = await Promise.all([
+      new WorkspacePlanGrants(this.db).memberOfSoldBy(site, person), person === userId ? this.heldByConsoleAccount(site, userId) : false,
     ]);
-    return res.json({ stays: !sold.length && !member.length && !held });
+    return res.json({ stays: !member.length && !held });
   }
 
   /**

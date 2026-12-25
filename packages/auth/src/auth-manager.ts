@@ -10,6 +10,7 @@ import { IApiKeyValidator } from '@auth/interfaces/api-key-validator.interface';
 
 import { AuthTokenService } from '@auth/auth-token-service';
 import { AuthRequestGate } from '@auth/auth-request-gate';
+import { SharedLookup } from '@auth/shared-lookup';
 
 export class AuthManager {
   private secret: string;
@@ -21,6 +22,8 @@ export class AuthManager {
   private readonly tokens: AuthTokenService;
 
   private readonly gate: AuthRequestGate;
+  private readonly sessions = new SharedLookup<boolean>();
+  private readonly siteRoles = new SharedLookup<string[] | null>();
 
   constructor(secret: string = process.env.JWT_SECRET || '') {
     if (!secret) {
@@ -46,7 +49,7 @@ export class AuthManager {
    * what the account carries globally, which is the behaviour that existed before tenancy.
    */
   useTenantRoles(resolver: (userId: string, tenantId: string) => Promise<string[] | null>): void {
-    this.tenantRoleResolver = resolver;
+    this.tenantRoleResolver = (userId, tenantId) => this.siteRoles.ask([userId, tenantId], () => resolver(userId, tenantId));
   }
 
   /**
@@ -76,7 +79,7 @@ export class AuthManager {
   }
 
   setSessionValidator(validator: ISessionValidator) {
-    this.sessionValidator = validator;
+    this.sessionValidator = (jti) => this.sessions.ask([jti], () => validator(jti));
   }
 
   setApiKeyValidator(validator: IApiKeyValidator) {

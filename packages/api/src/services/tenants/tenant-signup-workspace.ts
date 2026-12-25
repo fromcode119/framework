@@ -72,23 +72,18 @@ export class TenantSignupWorkspace {
   }
 
   static async read(db: IDatabaseManager, tenantId: string): Promise<TenantSignupWorkspace> {
-    const rows = await db.withTenant(tenantId, () => Promise.all([
-      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.PRESET_KEY }).catch(() => null),
-      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.DOMAIN_KEY }).catch(() => null),
-      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.HELD_KEY }).catch(() => null),
-      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.HOURS_KEY }).catch(() => null),
-      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.CLOSES_KEY }).catch(() => null),
-      db.findOne(SystemConstants.TABLE.META, { key: TenantSignupWorkspace.DAYS_OFF_KEY }).catch(() => null),
-      db.findOne(SystemConstants.TABLE.META, { key: SystemConstants.META_KEY.TIMEZONE }).catch(() => null),
-    ]));
+    const keys = [TenantSignupWorkspace.PRESET_KEY, TenantSignupWorkspace.DOMAIN_KEY, TenantSignupWorkspace.HELD_KEY, TenantSignupWorkspace.HOURS_KEY,
+      TenantSignupWorkspace.CLOSES_KEY, TenantSignupWorkspace.DAYS_OFF_KEY, SystemConstants.META_KEY.TIMEZONE];
+    const rows: any[] = await db.withTenant(tenantId, () => db.find(SystemConstants.TABLE.META, { where: { key: { in: keys } } }).catch(() => []));
+    const value = (key: string): string => CoercionUtils.toString((rows ?? []).find((row) => row?.key === key)?.value).trim();
     return new TenantSignupWorkspace(
-      CoercionUtils.toString((rows[0] as any)?.value).trim(),
-      CoercionUtils.toString((rows[1] as any)?.value).trim(),
-      CoercionUtils.toString((rows[2] as any)?.value).trim() === 'true',
-      TenantSignupWorkspace.hours((rows[3] as any)?.value),
-      String((rows[4] as any)?.value ?? '') === 'true',
-      ReadyPromise.dates((rows[5] as any)?.value),
-      CoercionUtils.toString((rows[6] as any)?.value).trim(),
+      value(TenantSignupWorkspace.PRESET_KEY),
+      value(TenantSignupWorkspace.DOMAIN_KEY),
+      value(TenantSignupWorkspace.HELD_KEY) === 'true',
+      TenantSignupWorkspace.hours(value(TenantSignupWorkspace.HOURS_KEY)),
+      value(TenantSignupWorkspace.CLOSES_KEY) === 'true',
+      ReadyPromise.dates(value(TenantSignupWorkspace.DAYS_OFF_KEY)),
+      value(SystemConstants.META_KEY.TIMEZONE),
     );
   }
 

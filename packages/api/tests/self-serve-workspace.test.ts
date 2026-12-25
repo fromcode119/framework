@@ -71,6 +71,7 @@ describe('TenantSignupWorkspace.parse', () => {
     const db: any = {
       withTenant: async (id: string, fn: () => Promise<unknown>) => { scopes.push(id); return fn(); },
       findOne: async (_t: string, where: any) => (meta.has(where.key) ? { key: where.key, value: meta.get(where.key) } : null),
+      find: async (_t: string, options: any) => options.where.key.in.filter((key: string) => meta.has(key)).map((key: string) => ({ key, value: meta.get(key) })),
       update: async (_t: string, where: any, patch: any) => { meta.set(where.key, patch.value); },
       insert: async (_t: string, row: any) => { meta.set(row.key, row.value); },
     };

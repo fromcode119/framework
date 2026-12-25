@@ -20,9 +20,10 @@ class MetaStub {
 
   async withPlatformAdmin<T>(fn: () => Promise<T>): Promise<T> { return fn(); }
 
-  async find(_table: string, options: { where: { key: string } }): Promise<Array<{ key: string; value: string; tenant_id: string | null }>> {
-    const row = await this.findOne(_table, options.where);
-    return row ? [{ ...row, tenant_id: this.boundTo }] : [];
+  async find(_table: string, options: { where: { key: string | { in: string[] } } }): Promise<Array<{ key: string; value: string; tenant_id: string | null }>> {
+    const { key } = options.where;
+    const rows = await Promise.all((typeof key === 'string' ? [key] : key.in).map((one) => this.findOne(_table, { key: one })));
+    return rows.flatMap((row) => (row ? [{ ...row, tenant_id: this.boundTo }] : []));
   }
 
   async findOne(_table: string, where: { key: string }): Promise<{ key: string; value: string } | null> {
