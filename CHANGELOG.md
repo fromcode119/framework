@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.913] - 2026-12-25
+
+### Changed
+
+- The program that draws a site's pages stays ready for ten minutes while a signed-in visitor is on the site, not one: no kept copy may answer them, so each of their pages after a minute's reading waited for it to start again.
+
 ## [0.2.912] - 2026-12-25
 
 ### Changed

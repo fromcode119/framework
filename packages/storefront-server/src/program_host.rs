@@ -68,6 +68,9 @@ const NODE_BOOT_TIMEOUT: Duration = Duration::from_secs(120);
 pub const NODE_IDLE: Duration = Duration::from_secs(10 * 60);
 /// How long a program guest may go unused before it is stopped.
 const PROGRAM_IDLE: Duration = Duration::from_secs(60);
+/// The same while somebody whose pages no copy may answer (a signed-in visitor) is on the site: every page of theirs
+/// is drawn by it, and reading one page often takes longer than `PROGRAM_IDLE`.
+const PROGRAM_VISITED_IDLE: Duration = Duration::from_secs(10 * 60);
 /// How much more memory of its own (`RssAnon`) a resting program guest may hold than the least a guest of its
 /// generation held at rest before it is stopped, for the next page to start a new one; at least this, and a quarter of
 /// that least for a large site: what it holds after one page or another differs by megabytes, and a new guest for each
@@ -167,6 +170,8 @@ pub struct Host {
     drew: std::sync::atomic::AtomicBool,
     /// When a page last used it, for retiring a host no page needs.
     used: Mutex<std::time::Instant>,
+    /// When it last drew a page only its visitor may see; None when it never did.
+    visited: Mutex<Option<std::time::Instant>>,
     /// Its process, and how many calls to it are under way.
     pid: u32,
     calls: std::sync::atomic::AtomicUsize,
@@ -197,9 +202,11 @@ fn own_kb(pid: u32) -> Option<u64> {
     status.lines().find_map(|line| line.strip_prefix("RssAnon:")).and_then(|v| v.split_whitespace().next()).and_then(|v| v.parse().ok())
 }
 
-/// Why a host of `kind` unused for `unused` is stopped now, or None while it is kept.
-fn retirement(kind: Kind, unused: Duration, superseded: bool, node_idle: Duration) -> Option<String> {
+/// Why a host of `kind` unused for `unused` is stopped now, or None while it is kept. `visited`: how long ago it drew a
+/// page only its visitor may see.
+fn retirement(kind: Kind, unused: Duration, visited: Option<Duration>, superseded: bool, node_idle: Duration) -> Option<String> {
     let idle = match kind {
+        Kind::Program if visited.is_some_and(|ago| ago < PROGRAM_VISITED_IDLE) => PROGRAM_VISITED_IDLE,
         Kind::Program => PROGRAM_IDLE,
         Kind::Node => node_idle,
     };
@@ -246,7 +253,8 @@ impl Programs {
                 .iter()
                 .filter_map(|((kind, token), host)| {
                     let unused = host.used.lock().unwrap().elapsed();
-                    let why = retirement(*kind, unused, generations.superseded(token), idle).or_else(|| {
+                    let visited = host.visited.lock().unwrap().map(|at| at.elapsed());
+                    let why = retirement(*kind, unused, visited, generations.superseded(token), idle).or_else(|| {
                         let now = host.resting_kb(unused)?;
                         let mut rested = self.rested.lock().unwrap();
                         let (least, why) = renewal(rested.get(token).copied(), now);
@@ -485,6 +493,7 @@ impl Programs {
                 booted: std::sync::atomic::AtomicBool::new(kind == Kind::Program),
                 drew: std::sync::atomic::AtomicBool::new(false),
                 used: Mutex::new(std::time::Instant::now()),
+                visited: Mutex::new(None),
                 pid,
                 calls: std::sync::atomic::AtomicUsize::new(0),
                 provisions,
@@ -547,6 +556,11 @@ fn install(from: &Path, to: &Path) -> Result<(), String> {
 }
 
 impl Host {
+    /// It drew a page only its visitor may see: the next one of theirs is drawn by it too.
+    pub fn visited(&self) {
+        *self.visited.lock().unwrap() = Some(std::time::Instant::now());
+    }
+
     /// The memory of its own this program guest holds, in kB, when it rests: no call under way and none for `RENEW_REST`.
     /// None while it draws, before it has drawn, or when it is not a program guest.
     fn resting_kb(&self, unused: Duration) -> Option<u64> {
@@ -712,12 +726,22 @@ mod tests {
     #[test]
     fn an_unused_host_is_stopped_and_a_used_one_kept() {
         let (now, idle, long) = (Duration::from_secs(1), PROGRAM_IDLE, Duration::from_secs(3600));
-        assert!(retirement(Kind::Program, now, false, NODE_IDLE).is_none());
-        assert!(retirement(Kind::Program, idle, false, NODE_IDLE).is_some());
-        assert!(retirement(Kind::Node, idle, false, NODE_IDLE).is_none());
-        assert!(retirement(Kind::Node, long, false, NODE_IDLE).is_some());
-        assert!(retirement(Kind::Node, SUPERSEDED_IDLE, true, NODE_IDLE).is_some());
-        assert!(retirement(Kind::Program, now, true, NODE_IDLE).is_none());
+        assert!(retirement(Kind::Program, now, None, false, NODE_IDLE).is_none());
+        assert!(retirement(Kind::Program, idle, None, false, NODE_IDLE).is_some());
+        assert!(retirement(Kind::Node, idle, None, false, NODE_IDLE).is_none());
+        assert!(retirement(Kind::Node, long, None, false, NODE_IDLE).is_some());
+        assert!(retirement(Kind::Node, SUPERSEDED_IDLE, None, true, NODE_IDLE).is_some());
+        assert!(retirement(Kind::Program, now, None, true, NODE_IDLE).is_none());
+    }
+
+    #[test]
+    fn a_program_a_signed_in_visitor_uses_waits_longer_for_their_next_page() {
+        let (reading, gone) = (Duration::from_secs(5 * 60), PROGRAM_VISITED_IDLE);
+        assert!(retirement(Kind::Program, reading, Some(reading), false, NODE_IDLE).is_none());
+        assert!(retirement(Kind::Program, reading, None, false, NODE_IDLE).is_some(), "nobody signed in");
+        assert!(retirement(Kind::Program, gone, Some(gone), false, NODE_IDLE).is_some(), "they are gone");
+        assert!(retirement(Kind::Program, reading, Some(reading), true, NODE_IDLE).is_some(), "superseded");
+        assert!(retirement(Kind::Program, reading, Some(PROGRAM_VISITED_IDLE * 2), false, NODE_IDLE).is_some());
     }
 
     #[test]
