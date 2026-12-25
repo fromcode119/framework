@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.916] - 2026-12-25
+
+### Fixed
+
+- Signing in holds when it switches the console to the reader's language; it could send the person back to sign in.
+- Signing out no longer reads as an expired session.
+- A notification says who sent it by name, not by its code.
+
 ## [0.2.915] - 2026-12-25
 
 ### Changed
