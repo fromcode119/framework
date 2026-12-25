@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF 문서",
+          "description": "플러그인이 만드는 문서(소책자, 분석, 인증서)를 인쇄하는 브라우저입니다.",
+          "providers": {
+            "none": {
+              "label": "설정 안 됨",
+              "description": "디자인된 PDF는 만들어지지 않습니다. 가능한 플러그인은 더 간단한 자체 버전을 인쇄합니다."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "browserless처럼 별도 서비스로 실행되는 Chromium입니다.",
+              "fields": {
+                "url": {
+                  "label": "주소"
+                },
+                "token": {
+                  "label": "토큰"
+                },
+                "hosts": {
+                  "label": "문서가 불러올 수 있는 사이트",
+                  "description": "쉼표로 구분한 호스트 이름: 문서가 글꼴과 그림을 가져올 수 있는 곳입니다. 그 밖의 모든 것은 차단됩니다."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "파일 저장소",
           "description": "업로드된 미디어와 파일을 저장하고 가져오는 데 사용하는 공급자입니다.",

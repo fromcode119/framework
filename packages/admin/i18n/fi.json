@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-asiakirjat",
+          "description": "Selain, joka tulostaa lisäosien tekemät asiakirjat: vihkoset, analyysit, todistukset.",
+          "providers": {
+            "none": {
+              "label": "Ei määritetty",
+              "description": "Muotoiltua PDF:ää ei tehdä. Lisäosa, joka osaa, tulostaa oman yksinkertaisemman version."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Omana palvelunaan toimiva Chromium, esimerkiksi browserless.",
+              "fields": {
+                "url": {
+                  "label": "Osoite"
+                },
+                "token": {
+                  "label": "Tunniste"
+                },
+                "hosts": {
+                  "label": "Sivustot, joilta asiakirja saa ladata",
+                  "description": "Isäntänimet pilkuilla erotettuina: mistä asiakirja saa ottaa fontteja ja kuvia. Kaikki muu on estetty."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Tiedostojen tallennus",
           "description": "Palveluntarjoaja ladattujen mediatiedostojen ja tiedostojen tallentamiseen ja hakemiseen.",

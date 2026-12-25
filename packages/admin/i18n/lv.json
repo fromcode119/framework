@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF dokumenti",
+          "description": "Pārlūks, kas drukā spraudņu veidotos dokumentus: bukletus, analīzes, sertifikātus.",
+          "providers": {
+            "none": {
+              "label": "Nav iestatīts",
+              "description": "Noformēts PDF netiek veidots. Spraudnis, kas to spēj, drukā savu vienkāršāku versiju."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium, kas darbojas kā atsevišķs pakalpojums, piemēram, browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adrese"
+                },
+                "token": {
+                  "label": "Pilnvara"
+                },
+                "hosts": {
+                  "label": "Vietnes, no kurām dokuments drīkst ielādēt",
+                  "description": "Resursdatoru nosaukumi, atdalīti ar komatiem: no kurienes dokuments drīkst ņemt fontus un attēlus. Viss pārējais ir bloķēts."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Failu krātuve",
           "description": "Pakalpojumu sniedzējs augšupielādētās multivides un failu glabāšanai un izgūšanai.",

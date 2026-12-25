@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Documentos PDF",
+          "description": "El navegador que imprime los documentos que crean los plugins: folletos, análisis, certificados.",
+          "providers": {
+            "none": {
+              "label": "Sin configurar",
+              "description": "No se crea ningún PDF con diseño. Un plugin que pueda imprime una versión propia más sencilla."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Un Chromium que funciona como servicio propio, por ejemplo browserless.",
+              "fields": {
+                "url": {
+                  "label": "Dirección"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Sitios desde los que puede cargar un documento",
+                  "description": "Nombres de host separados por comas: de dónde puede tomar un documento fuentes e imágenes. Todo lo demás está bloqueado."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Almacenamiento de archivos",
           "description": "Proveedor para almacenar y recuperar los archivos y medios subidos.",

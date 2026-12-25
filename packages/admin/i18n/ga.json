@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Doiciméid PDF",
+          "description": "An brabhsálaí a phriontálann na doiciméid a dhéanann breiseáin: leabhráin, anailísí, teastais.",
+          "providers": {
+            "none": {
+              "label": "Gan socrú",
+              "description": "Ní dhéantar aon PDF deartha. Priontálann breiseán atá in ann a leagan féin atá níos simplí."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium a ritheann mar sheirbhís dá chuid féin, browserless mar shampla.",
+              "fields": {
+                "url": {
+                  "label": "Seoladh"
+                },
+                "token": {
+                  "label": "Ceadchomhartha"
+                },
+                "hosts": {
+                  "label": "Suíomhanna ar féidir le doiciméad lódáil uathu",
+                  "description": "Óstainmneacha scartha le camóga: cá háit ar féidir le doiciméad clónna agus pictiúir a fháil. Tá gach rud eile blocáilte."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Stóráil Comhad",
           "description": "Soláthraí a úsáidtear chun meáin agus comhaid uaslódáilte a stóráil agus a aisghabháil.",

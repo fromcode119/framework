@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF dokumenti",
+          "description": "Preglednik koji ispisuje dokumente koje izrađuju dodaci: knjižice, analize, certifikate.",
+          "providers": {
+            "none": {
+              "label": "Nije postavljeno",
+              "description": "Ne izrađuje se dizajnirani PDF. Dodatak koji to može ispisuje vlastitu jednostavniju verziju."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium koji radi kao zasebna usluga, primjerice browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresa"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Stranice s kojih dokument smije učitavati",
+                  "description": "Nazivi poslužitelja odvojeni zarezima: odakle dokument smije uzimati fontove i slike. Sve ostalo je blokirano."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Pohrana datoteka",
           "description": "Pružatelj za pohranu i dohvaćanje prenesenih medija i datoteka.",

@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF documents",
+          "description": "The browser that prints the documents plugins make: booklets, analyses, certificates.",
+          "providers": {
+            "none": {
+              "label": "Not set up",
+              "description": "No designed PDF is made. A plugin that can prints a simpler one of its own."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "A Chromium that runs as its own service, such as browserless.",
+              "fields": {
+                "url": {
+                  "label": "Address"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Sites a document may load from",
+                  "description": "Host names, separated by commas: where a document may take fonts and pictures from. Everything else is blocked."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "File Storage",
           "description": "Provider used for storing and retrieving uploaded media and files.",

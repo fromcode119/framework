@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.909] - 2026-12-25
+
+### Added
+
+- Extensions print a page they made as a PDF through the platform (`context.documents`), without network access or a browser of their own.
+- Settings, Integrations, PDF documents: the address and the token of the browser that prints, and the hosts a document may take fonts and pictures from. `PDF_RENDERER_URL` and `PDF_RENDERER_TOKEN` set it from the environment.
+
+### Changed
+
+- The PDF overlay (`deploy/docker-compose.pdf.yml`) hands the address and the token to the api by itself.
+
+### Security
+
+- A printed document runs no scripts and reads nothing from outside except the hosts the operator listed.
+
 ## [0.2.908] - 2026-12-25
 
 ### Changed

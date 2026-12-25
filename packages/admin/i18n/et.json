@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-dokumendid",
+          "description": "Brauser, mis prindib pluginate loodud dokumente: brošüüre, analüüse, tunnistusi.",
+          "providers": {
+            "none": {
+              "label": "Seadistamata",
+              "description": "Kujundatud PDF-i ei tehta. Plugin, mis oskab, prindib oma lihtsama versiooni."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Eraldi teenusena töötav Chromium, näiteks browserless.",
+              "fields": {
+                "url": {
+                  "label": "Aadress"
+                },
+                "token": {
+                  "label": "Tunnus"
+                },
+                "hosts": {
+                  "label": "Saidid, kust dokument võib laadida",
+                  "description": "Hostinimed komadega eraldatult: kust dokument võib võtta fonte ja pilte. Kõik muu on blokeeritud."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Failide salvestus",
           "description": "Teenusepakkuja üleslaaditud meedia ja failide salvestamiseks ning hankimiseks.",

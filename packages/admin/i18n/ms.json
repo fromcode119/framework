@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumen PDF",
+          "description": "Pelayar yang mencetak dokumen buatan pemalam: buku kecil, analisis, sijil.",
+          "providers": {
+            "none": {
+              "label": "Belum disediakan",
+              "description": "Tiada PDF berreka bentuk dibuat. Pemalam yang mampu mencetak versinya sendiri yang lebih ringkas."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium yang berjalan sebagai perkhidmatan tersendiri, seperti browserless.",
+              "fields": {
+                "url": {
+                  "label": "Alamat"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Tapak yang boleh dimuatkan oleh dokumen",
+                  "description": "Nama hos, dipisahkan dengan koma: dari mana dokumen boleh mengambil fon dan gambar. Selain itu disekat."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Storan Fail",
           "description": "Penyedia yang digunakan untuk menyimpan dan mendapatkan semula media dan fail yang dimuat naik.",

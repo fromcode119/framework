@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Tài liệu PDF",
+          "description": "Trình duyệt in các tài liệu do plugin tạo: sách nhỏ, bài phân tích, chứng chỉ.",
+          "providers": {
+            "none": {
+              "label": "Chưa thiết lập",
+              "description": "Không tạo PDF có thiết kế. Plugin có khả năng sẽ in phiên bản đơn giản hơn của riêng nó."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium chạy như một dịch vụ riêng, chẳng hạn browserless.",
+              "fields": {
+                "url": {
+                  "label": "Địa chỉ"
+                },
+                "token": {
+                  "label": "Mã thông báo"
+                },
+                "hosts": {
+                  "label": "Trang web mà tài liệu được phép tải từ đó",
+                  "description": "Tên máy chủ, cách nhau bằng dấu phẩy: nơi tài liệu được phép lấy phông chữ và hình ảnh. Mọi thứ khác đều bị chặn."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Lưu trữ tệp",
           "description": "Nhà cung cấp dùng để lưu trữ và truy xuất media và tệp đã tải lên.",

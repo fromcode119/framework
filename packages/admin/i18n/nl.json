@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-documenten",
+          "description": "De browser die de documenten van plugins afdrukt: boekjes, analyses, certificaten.",
+          "providers": {
+            "none": {
+              "label": "Niet ingesteld",
+              "description": "Er wordt geen vormgegeven PDF gemaakt. Een plugin die dat kan, drukt een eigen eenvoudigere versie af."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Een Chromium die als eigen dienst draait, zoals browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adres"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Sites waarvan een document mag laden",
+                  "description": "Hostnamen, gescheiden door komma’s: waar een document lettertypen en afbeeldingen vandaan mag halen. Al het andere is geblokkeerd."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Bestandsopslag",
           "description": "Provider voor het opslaan en ophalen van geüploade media en bestanden.",

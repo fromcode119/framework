@@ -118,6 +118,8 @@ export * from '@core/default-page-contract/interfaces/plugin-default-page-contra
 export * from '@core/default-page-contract/interfaces/registered-plugin-default-page-contract.interface';
 export * from '@core/default-page-contract/interfaces/resolved-plugin-default-page-contract.interface';
 export * from '@core/default-page-contract/interfaces/theme-default-page-contract-override.interface';
+export * from '@core/documents/interfaces/document-pdf-input.interface';
+export * from '@core/documents/interfaces/document-renderer.interface';
 export * from '@core/email/enums/email-category-audience.enum';
 export * from '@core/email/enums/email-log-status.enum';
 export * from '@core/email/interfaces/email-category.interface';
@@ -363,6 +365,7 @@ export * from '@core/plugin/interfaces/plugin-context-capabilities.interface';
 export * from '@core/plugin/interfaces/plugin-context-collections.interface';
 export * from '@core/plugin/interfaces/plugin-context-db.interface';
 export * from '@core/plugin/interfaces/plugin-context-dependencies.interface';
+export * from '@core/plugin/interfaces/plugin-context-documents.interface';
 export * from '@core/plugin/interfaces/plugin-context-email-inbox.interface';
 export * from '@core/plugin/interfaces/plugin-context-email.interface';
 export * from '@core/plugin/interfaces/plugin-context-entities.interface';

@@ -6,6 +6,7 @@ import { CacheIntegrationDefinition } from '@core/integrations/providers/cache-p
 import { QueueIntegrationDefinition } from '@core/integrations/providers/queue-provider';
 import { McpIntegrationDefinition } from '@core/integrations/providers/mcp-integration-definition';
 import { SsoIntegrationDefinition } from '@core/integrations/providers/sso-provider';
+import { DocumentsIntegrationDefinition } from '@core/integrations/providers/documents-integration-definition';
 import { MonitoringIntegrationDefinition } from '@core/monitoring/monitoring-integration-definition';
 
 /**
@@ -29,5 +30,6 @@ export class CoreIntegrationRegistration {
     registry.registerType(SsoIntegrationDefinition.definition);
     registry.registerType(McpIntegrationDefinition.definition);
     registry.registerType(MonitoringIntegrationDefinition.definition);
+    registry.registerType(DocumentsIntegrationDefinition.definition);
   }
 }

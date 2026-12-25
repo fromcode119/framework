@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumenti PDF",
+          "description": "Brskalnik, ki tiska dokumente, ki jih ustvarijo vtičniki: knjižice, analize, potrdila.",
+          "providers": {
+            "none": {
+              "label": "Ni nastavljeno",
+              "description": "Oblikovan PDF se ne ustvari. Vtičnik, ki to zmore, natisne svojo preprostejšo različico."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium, ki deluje kot samostojna storitev, na primer browserless.",
+              "fields": {
+                "url": {
+                  "label": "Naslov"
+                },
+                "token": {
+                  "label": "Žeton"
+                },
+                "hosts": {
+                  "label": "Spletna mesta, s katerih sme dokument nalagati",
+                  "description": "Imena gostiteljev, ločena z vejicami: od kod sme dokument jemati pisave in slike. Vse drugo je blokirano."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Shramba datotek",
           "description": "Ponudnik za shranjevanje in pridobivanje naloženih medijev in datotek.",

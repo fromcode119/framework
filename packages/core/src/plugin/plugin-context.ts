@@ -48,6 +48,7 @@ import { IPluginContextSigning } from '@core/plugin/interfaces/plugin-context-si
 import { IPluginContextRealtime } from '@core/plugin/interfaces/plugin-context-realtime.interface';
 import { IPluginContextSms } from '@core/plugin/interfaces/plugin-context-sms.interface';
 import { IPluginContextPlatform } from '@core/plugin/interfaces/plugin-context-platform.interface';
+import { IPluginContextDocuments } from '@core/plugin/interfaces/plugin-context-documents.interface';
 import { IPluginContextGeo } from '@core/plugin/interfaces/plugin-context-geo.interface';
 import { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
 import { IPluginContextMedia } from '@core/plugin/interfaces/plugin-context-media.interface';
@@ -182,6 +183,8 @@ export class PluginContext {
   declare readonly sms: IPluginContextSms;
   declare readonly platform: IPluginContextPlatform;
   declare readonly geo: IPluginContextGeo;
+  /** A page this plugin wrote, printed as a PDF. See {@link IPluginContextDocuments}. */
+  declare readonly documents: IPluginContextDocuments;
   /**
    * Run this plugin's schema migrations on the FRAMEWORK's DDL connection.
    *

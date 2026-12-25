@@ -132,6 +132,26 @@ replaced — applied to every declaring collection now and to each one that regi
 
 ---
 
+## PDF documents
+
+`context.documents` prints a page the plugin wrote as a PDF. The platform talks to the browser that prints,
+so a plugin needs neither network access nor a browser of its own.
+
+```ts
+const { configured } = await context.documents.status();
+if (configured) {
+  const pdf = await context.documents.pdf({ html });
+}
+```
+
+- The operator sets the service up in Settings, Integrations, PDF documents. `configured` is false until then,
+  and `pdf()` rejects.
+- Paper size and margins come from the page's own `@page` rule; without one it is A4 with no margins.
+- Scripts in the page do not run. Pictures and fonts are best carried as `data:` addresses; from outside only
+  the hosts the operator listed are read.
+- `arrange` is the source text of one function that receives the page's `body` before printing, for a layout
+  that has to be measured first: `arrange: '(body) => { … }'`.
+
 ## Hooks
 The framework provides lifecycle hooks for collections.
 

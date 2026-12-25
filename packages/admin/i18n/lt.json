@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF dokumentai",
+          "description": "Naršyklė, kuri spausdina papildinių kuriamus dokumentus: knygeles, analizes, sertifikatus.",
+          "providers": {
+            "none": {
+              "label": "Nenustatyta",
+              "description": "Apipavidalintas PDF nekuriamas. Papildinys, kuris gali, spausdina savo paprastesnę versiją."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium, veikianti kaip atskira paslauga, pavyzdžiui, browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresas"
+                },
+                "token": {
+                  "label": "Prieigos raktas"
+                },
+                "hosts": {
+                  "label": "Svetainės, iš kurių dokumentas gali įkelti",
+                  "description": "Prieglobos vardai, atskirti kableliais: iš kur dokumentas gali imti šriftus ir paveikslėlius. Visa kita blokuojama."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Failų saugykla",
           "description": "Teikėjas, naudojamas įkeltai medijai ir failams saugoti bei gauti.",

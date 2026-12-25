@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-dokument",
+          "description": "Webbläsaren som skriver ut dokumenten som tillägg skapar: häften, analyser, certifikat.",
+          "providers": {
+            "none": {
+              "label": "Inte konfigurerad",
+              "description": "Ingen formgiven PDF skapas. Ett tillägg som kan skriver ut en egen enklare version."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "En Chromium som körs som egen tjänst, till exempel browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adress"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Webbplatser ett dokument får läsa in från",
+                  "description": "Värdnamn avgränsade med kommatecken: varifrån ett dokument får hämta typsnitt och bilder. Allt annat blockeras."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Fillagring",
           "description": "Leverantör för lagring och hämtning av uppladdad media och filer.",

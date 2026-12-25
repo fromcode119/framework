@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-dokumenter",
+          "description": "Browseren, der udskriver de dokumenter, plugins laver: hæfter, analyser, certifikater.",
+          "providers": {
+            "none": {
+              "label": "Ikke konfigureret",
+              "description": "Der laves ingen designet PDF. Et plugin, der kan, udskriver sin egen enklere udgave."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "En Chromium, der kører som sin egen tjeneste, for eksempel browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresse"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Websteder, et dokument må hente fra",
+                  "description": "Værtsnavne adskilt af kommaer: hvor et dokument må hente skrifttyper og billeder. Alt andet er blokeret."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Fillagring",
           "description": "Udbyder til lagring og hentning af uploadede medier og filer.",

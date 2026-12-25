@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumenty PDF",
+          "description": "Przeglądarka, która drukuje dokumenty tworzone przez wtyczki: broszury, analizy, certyfikaty.",
+          "providers": {
+            "none": {
+              "label": "Nieskonfigurowane",
+              "description": "Nie powstaje zaprojektowany PDF. Wtyczka, która to potrafi, drukuje własną, prostszą wersję."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium działające jako osobna usługa, na przykład browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adres"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Witryny, z których dokument może wczytywać",
+                  "description": "Nazwy hostów rozdzielone przecinkami: skąd dokument może pobierać czcionki i obrazy. Wszystko inne jest zablokowane."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Przechowywanie plików",
           "description": "Dostawca używany do przechowywania i pobierania przesłanych multimediów i plików.",

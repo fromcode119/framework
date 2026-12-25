@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumen PDF",
+          "description": "Peramban yang mencetak dokumen buatan plugin: buklet, analisis, sertifikat.",
+          "providers": {
+            "none": {
+              "label": "Belum diatur",
+              "description": "Tidak ada PDF berdesain yang dibuat. Plugin yang mampu mencetak versinya sendiri yang lebih sederhana."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium yang berjalan sebagai layanan tersendiri, seperti browserless.",
+              "fields": {
+                "url": {
+                  "label": "Alamat"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Situs yang boleh dimuat oleh dokumen",
+                  "description": "Nama host, dipisahkan koma: dari mana dokumen boleh mengambil font dan gambar. Selain itu diblokir."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Penyimpanan File",
           "description": "Penyedia untuk menyimpan dan mengambil media serta file yang diunggah.",
