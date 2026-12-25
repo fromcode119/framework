@@ -8,7 +8,8 @@ import { ResponseDrain } from '../../server-api/response-drain';
  * an RSC render, and the storefront document is a route handler, so each visitor paid two API round
  * trips for files that had not changed. A URL that carries the theme's asset stamp (a digest of its
  * built files) names immutable content, so it is kept in process memory; a rebuild changes the stamp
- * and therefore the key. An unstamped URL is fetched every time, as before.
+ * and therefore the key. "There is no such file" is such an answer too (most themes have no head script, and
+ * every page asked for one). An unstamped URL is fetched every time, as before.
  */
 export class ThemeAssetTextCache {
   private static readonly LIMIT = 32;
@@ -16,12 +17,12 @@ export class ThemeAssetTextCache {
 
   /** The body of `url`, or null when it did not answer 200. */
   static async read(url: string, immutable: boolean): Promise<string | null> {
-    if (!immutable) return ThemeAssetTextCache.fetchText(url);
+    if (!immutable) return (await ThemeAssetTextCache.fetchText(url)).text;
     const cached = ThemeAssetTextCache.entries.get(url);
     if (cached) return cached;
-    const pending = ThemeAssetTextCache.fetchText(url).then((text) => {
+    const pending = ThemeAssetTextCache.fetchText(url).then(({ text, missing }) => {
       // A failed fetch is not remembered: the next page asks again.
-      if (text === null) ThemeAssetTextCache.entries.delete(url);
+      if (text === null && !missing) ThemeAssetTextCache.entries.delete(url);
       return text;
     }, (error) => {
       ThemeAssetTextCache.entries.delete(url);
@@ -38,12 +39,12 @@ export class ThemeAssetTextCache {
     ThemeAssetTextCache.entries.clear();
   }
 
-  private static async fetchText(url: string): Promise<string | null> {
+  private static async fetchText(url: string): Promise<{ text: string | null; missing: boolean }> {
     const response = await ServerApiHost.transport().fetch(url, { cache: 'no-store' });
     if (!response.ok) {
       ResponseDrain.discard(response);
-      return null;
+      return { text: null, missing: response.status === 404 };
     }
-    return response.text();
+    return { text: await response.text(), missing: false };
   }
 }

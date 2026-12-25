@@ -6,6 +6,7 @@ import { TenantScopeStore } from '@database/tenant/tenant-scope-store';
 import { LazyTenantClient } from '@database/tenant/lazy-tenant-client';
 import { OneShotTenantClient } from '@database/tenant/one-shot-tenant-client';
 import { TenantClientParking } from '@database/tenant/tenant-client-parking';
+import { IdleTenantClient } from '@database/tenant/idle-tenant-client';
 
 /**
  * Holds ONE pooled client for the duration of a request, with `app.tenant_id` set on it.
@@ -28,6 +29,11 @@ import { TenantClientParking } from '@database/tenant/tenant-client-parking';
  * arrives — an audit write after the response, a handler the client aborted — runs on a
  * OneShotTenantClient: taken, tenanted, used and released within that one statement. Re-acquiring
  * into the closed store was a leak nothing could ever release (see that class).
+ *
+ * A scope opened INSIDE another on the same pool is lent the outer one's client and gives it back when it
+ * ends (IdleTenantClient). Going through the pool instead cost four bindings, each a round trip: clear, bind
+ * for the inner scope, clear, bind again. Lent, it is bound once each way, and only if a statement needs it.
+ * The client never leaves the request that way; whatever goes back to the pool is still cleared first.
  *
  * The client is cleared with `set_config(..., '', false)` before release. That is safe ONLY because
  * every policy compares through `nullif(..., '')`, so an empty setting matches nothing. With a bare
@@ -58,6 +64,7 @@ export class TenantConnectionScope {
     return new LazyTenantClient(
       () => (store.closed ? Promise.resolve(new OneShotTenantClient(store)) : TenantConnectionScope.acquire(store)),
       (open) => { store.inTransaction = open; },
+      (client) => client instanceof OneShotTenantClient || store.client === client,
     );
   }
 
@@ -66,7 +73,7 @@ export class TenantConnectionScope {
     if (!tenant) {
       throw new Error('TenantConnectionScope.run: empty tenant id; refusing to open an untenanted scope.');
     }
-    return TenantConnectionScope.open(new TenantScopeStore(pool, tenant, false), fn);
+    return TenantConnectionScope.open(TenantConnectionScope.store(pool, tenant, false), fn);
   }
 
   /**
@@ -75,7 +82,7 @@ export class TenantConnectionScope {
    * platform's row from a request that is otherwise bound to a site. Cleared on release like the tenant.
    */
   static async runAsPlatformAdmin<T>(pool: Pool, fn: () => Promise<T>): Promise<T> {
-    return TenantConnectionScope.open(new TenantScopeStore(pool, null, true), fn);
+    return TenantConnectionScope.open(TenantConnectionScope.store(pool, null, true), fn);
   }
 
   /**
@@ -85,6 +92,7 @@ export class TenantConnectionScope {
   static async releaseCurrent(): Promise<void> {
     const store = TenantConnectionScope.storage.getStore();
     if (!store) return;
+    store.releases += 1;
     if (store.pending) await store.pending.catch(() => undefined);
     // Mid-transaction the client IS the transaction: giving it back would commit nothing and run the
     // rest of the work on another connection that cannot see what was written (a tenant import inserts
@@ -102,7 +110,7 @@ export class TenantConnectionScope {
    * trails the run takes a one-shot client — it can never land on a client the next run is using.
    */
   static async runParked<T>(parking: TenantClientParking, fn: () => Promise<T>): Promise<T> {
-    const store = new TenantScopeStore(parking.pool, parking.tenantId, false);
+    const store = TenantConnectionScope.store(parking.pool, parking.tenantId, false);
     store.client = parking.take();
     try {
       return await TenantConnectionScope.storage.run(store, fn);
@@ -111,7 +119,7 @@ export class TenantConnectionScope {
       store.closed = true;
       const client = store.client;
       if (client && !store.inTransaction && parking.park(client)) store.client = null;
-      else await TenantConnectionScope.release(store);
+      await TenantConnectionScope.release(store);
     }
   }
 
@@ -135,33 +143,58 @@ export class TenantConnectionScope {
     // waits for one of its own. Under concurrency that is the whole pool held and every request
     // queued for a second client — a deadlock until something times out (a site's page data read the
     // platform's sign-in switches this way, and every storefront stalled in 12 s steps). The outer
-    // scope gives its client back first and takes a fresh one, still bound, on its next statement.
-    await TenantConnectionScope.releaseOuter(store.pool);
+    // scope lends its client instead, and is given it back when this one ends.
+    await TenantConnectionScope.borrow(store);
+    const releases = store.outer?.releases;
     try {
       return await TenantConnectionScope.storage.run(store, fn);
     } finally {
       if (store.pending) await store.pending.catch(() => undefined);
       store.closed = true;
+      if (store.outer?.releases === releases) TenantConnectionScope.giveToOuter(store);
       await TenantConnectionScope.release(store);
     }
   }
 
-  /** Hands back the enclosing scope's client on `pool` — never mid-transaction (see releaseCurrent). */
-  private static async releaseOuter(pool: Pool): Promise<void> {
-    const outer = TenantConnectionScope.storage.getStore();
-    if (!outer || outer.pool !== pool || outer.closed) return;
+  /** A store opened from here: inside the current scope when that one is on the same pool and still open. */
+  private static store(pool: Pool, tenantId: string | null, platformAdmin: boolean): TenantScopeStore {
+    const current = TenantConnectionScope.storage.getStore();
+    const outer = current && current.pool === pool && !current.closed ? current : null;
+    return new TenantScopeStore(pool, tenantId, platformAdmin, new IdleTenantClient((client) => TenantConnectionScope.handBack(pool, client)), outer);
+  }
+
+  /** Takes the enclosing scope's client for `store` — never mid-transaction (see releaseCurrent). */
+  private static async borrow(store: TenantScopeStore): Promise<void> {
+    const outer = store.outer;
+    if (!outer) return;
     if (outer.pending) await outer.pending.catch(() => undefined);
     if (outer.inTransaction) return;
-    await TenantConnectionScope.release(outer);
+    const client = outer.client;
+    const lent = client ? { client, binding: outer.binding } : outer.idle.take();
+    outer.client = null;
+    if (lent) store.idle.keep(lent.client, lent.binding);
+  }
+
+  /** Hands an ending scope's client to the one around it, unless it is mid-transaction or somebody waits for the pool. */
+  private static giveToOuter(store: TenantScopeStore): void {
+    const outer = store.outer;
+    if (!outer || outer.closed || outer.client || outer.pending || store.inTransaction) return;
+    if ((store.pool as { waitingCount?: number }).waitingCount) return;
+    const held = store.client ? { client: store.client, binding: store.binding } : store.idle.take();
+    if (!held) return;
+    if (outer.idle.keep(held.client, held.binding)) store.client = null;
+    else if (!store.client) store.idle.keep(held.client, held.binding);
   }
 
   private static acquire(store: TenantScopeStore): Promise<PoolClient> {
     if (store.client) return Promise.resolve(store.client);
     if (store.pending) return store.pending;
     store.pending = (async () => {
-      const client = await store.pool.connect();
+      // One this scope was lent, or one the scope around it is not using, before asking the pool for another.
+      const idle = store.idle.take() ?? store.outer?.idle.take() ?? null;
+      const client = idle?.client ?? await store.pool.connect();
       try {
-        await PostgresTenantSession.bind(client, { tenantId: store.tenantId, platformAdmin: store.platformAdmin });
+        if (idle?.binding !== store.binding) await PostgresTenantSession.bind(client, { tenantId: store.tenantId, platformAdmin: store.platformAdmin });
       } catch (error) {
         client.release(error as Error);
         throw error;
@@ -177,6 +210,7 @@ export class TenantConnectionScope {
     const client = store.client;
     store.client = null;
     store.inTransaction = false;
+    await store.idle.giveBack();
     if (!client) return;
     await TenantConnectionScope.handBack(store.pool, client);
   }

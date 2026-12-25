@@ -26,6 +26,13 @@ describe('ThemeAssetTextCache', () => {
     expect(fetch).toHaveBeenCalledTimes(4);
   });
 
+  it('remembers that a stamped theme has no such file', async () => {
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('', { status: 404 }));
+    expect(await ThemeAssetTextCache.read('http://api/head.js?v=1', true)).toBeNull();
+    expect(await ThemeAssetTextCache.read('http://api/head.js?v=1', true)).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
   it('does not remember a failed fetch', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response('', { status: 503 }))

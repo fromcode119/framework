@@ -64,7 +64,7 @@ export class ThemePackageLayout {
    * own, and that stays a visible, declared value rather than something the framework guesses over.
    * First-party themes declare nothing. The cost of deriving rather than declaring is that a theme
    * with no head script is asked for one: the frontend fetches `ui/head.js`, gets a 404 and inlines
-   * nothing. That fetch is internal and cached for an hour, so it is one miss per theme per hour —
+   * nothing. That answer is kept until the theme's files change (its asset stamp covers this file) —
    * cheaper than a declaration every theme has to keep true.
    */
   static headScriptArtifact(theme: Record<string, unknown>): string {

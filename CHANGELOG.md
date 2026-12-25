@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.917] - 2026-12-25
+
+### Changed
+
+- A request that reads both a site's rows and the platform's keeps one database connection for all of it, instead of returning it and taking another at every step. A page drawn for one visitor is ready sooner.
+- A theme without a head script is asked for one once, not on every page, and a theme whose head script alone changed is seen as changed.
+
 ## [0.2.916] - 2026-12-25
 
 ### Fixed
