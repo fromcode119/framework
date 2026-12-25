@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.914] - 2026-12-25
+
+### Changed
+
+- The signed-out screens (sign-in, two-step code, forgot and reset password, an outside app asking for access) use the console kit's own buttons, notices, labels and code boxes, so a button is as tall as the fields above it.
+
+### Fixed
+
+- A field refused on sign-in shows its red ring.
+- A code a phone offers fills every box, not only the first.
+- The words in a closed select are no longer cut at the bottom.
+- In the dark scheme the primary button no longer has the colour of a field.
+
 ## [0.2.913] - 2026-12-25
 
 ### Changed
