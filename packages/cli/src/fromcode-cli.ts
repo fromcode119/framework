@@ -8,6 +8,7 @@ import { QualityCommands } from '@cli/commands/quality';
 import { AuthCommands } from '@cli/commands/auth';
 import { ExtensionBuildCommandService } from '@cli/commands/extension-build-command-service';
 import { DeployCommandService } from '@cli/commands/deploy-command-service';
+import { IntegrationKeysCommandService } from '@cli/commands/integration-keys-command-service';
 import { StackCommandService } from '@cli/commands/stack-command-service';
 import { ExtensionCliRegistry } from '@cli/services/extension-cli/extension-cli-registry';
 import { CliUtils } from '@cli/utils';
@@ -58,6 +59,7 @@ export class FromcodeCli {
     AuthCommands.registerAuthCommands(program);
     DeployCommandService.register(program);
     StackCommandService.register(program);
+    IntegrationKeysCommandService.register(program);
     // Last: an extension's declared commands never replace a built-in one, so the built-ins must already be there.
     ExtensionCliRegistry.register(program, FromcodeCli.extensionRoots(), argv);
 

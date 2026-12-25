@@ -10,6 +10,7 @@
     { "path": "../core" },
     { "path": "../database" },
     { "path": "../api" },
-    { "path": "../marketplace-client" }
+    { "path": "../marketplace-client" },
+    { "path": "../mcp" }
   ]
 }
