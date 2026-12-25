@@ -2,6 +2,7 @@
 # Based on framework-plan.md Section 12.1
 
 ARG NODE_BASE_IMAGE=public.ecr.aws/docker/library/node:22-bookworm-slim
+ARG RUST_BASE_IMAGE=public.ecr.aws/docker/library/rust:1-bookworm
 FROM ${NODE_BASE_IMAGE} AS base
 
 # System packages. `better-sqlite3` is the ONLY native module in the tree; everything else ships
@@ -134,7 +135,7 @@ ENV MALLOC_ARENA_MAX=2
 # (`ssr_renderer`). Built from a pinned commit, on the same Debian release as the runtime image so it links
 # against the same glibc. Its translator (TypeScript, run by Node) ships beside it. A theme without
 # templates on a site that renders with Node never starts it.
-FROM public.ecr.aws/docker/library/rust:1-bookworm AS template-renderer
+FROM ${RUST_BASE_IMAGE} AS template-renderer
 ARG TEMPLATE_RENDERER_REPO=https://github.com/fromcode119/lyitejs.git
 ARG TEMPLATE_RENDERER_REF=c92328bf72540b1bb679dbbdd2734025c0739097
 ARG TEMPLATE_RENDERER_BIN=lyite
@@ -148,7 +149,7 @@ RUN git init -q . && git remote add origin "$TEMPLATE_RENDERER_REPO" && \
 # The storefront server (`FRONTEND_SERVER=front`): a native HTTP server that serves the files and draws every
 # page itself from the api's plan, with no Node process unless a site needs a Node render host. It is also the
 # frontend container's command: with any other setting it replaces itself with the Next launcher.
-FROM public.ecr.aws/docker/library/rust:1-bookworm AS storefront-front
+FROM ${RUST_BASE_IMAGE} AS storefront-front
 WORKDIR /src
 COPY config/header-rules.json config/header-rules.json
 COPY packages/storefront-server packages/storefront-server
@@ -157,7 +158,7 @@ RUN cd packages/storefront-server && cargo build --release --locked && \
 
 # One function for the plugin processes: give the C allocator's free memory back (`packages/core/native`).
 # Built on the runtime image's Debian release, like the two above; it links against that glibc.
-FROM public.ecr.aws/docker/library/rust:1-bookworm AS memory-release
+FROM ${RUST_BASE_IMAGE} AS memory-release
 WORKDIR /src
 COPY packages/core/native/memory-release ./
 RUN cargo build --release --locked && install -D -m 0644 target/release/libmemory_release.so /out/memory-release.node
