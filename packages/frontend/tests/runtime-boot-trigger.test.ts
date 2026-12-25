@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CookieConstants, RuntimeBootHintConstants } from '@fromcode119/core/client';
+import { ClientRuntimeConstants, CookieConstants, RuntimeBootHintConstants } from '@fromcode119/core/client';
+import { ColorSchemeBootScript } from '@/lib/color-scheme-boot-script';
 import { RuntimeBootTrigger } from '@/lib/document/runtime-boot-trigger';
 
 /**
@@ -67,6 +68,20 @@ describe('RuntimeBootTrigger', () => {
     install();
     expect(runtimeScripts()).toBe(1);
     window.history.replaceState(null, '', '/');
+  });
+
+  it('boots at once for a visitor who chose the dark scheme, and waits for one with the light', () => {
+    const { STORAGE_KEYS, ATTRIBUTES } = ClientRuntimeConstants.FRONTEND;
+    const open = (scheme: string): number => {
+      window.localStorage.setItem(STORAGE_KEYS.COLOR_SCHEME, scheme);
+      new Function(ColorSchemeBootScript.inlineScript())();
+      install();
+      return runtimeScripts();
+    };
+    expect(open('light')).toBe(0);
+    expect(open('dark')).toBe(1);
+    window.localStorage.clear();
+    document.documentElement.removeAttribute(ATTRIBUTES.COLOR_SCHEME);
   });
 
   it('boots at once when the server rendered nothing, and waits when it rendered the page', () => {

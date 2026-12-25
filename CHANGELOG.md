@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.921] - 2026-12-26
+
+### Fixed
+
+- A visitor who chose the dark scheme no longer sees a page half in light colours until they move the pointer or five seconds pass: their page starts its scripts at once.
+
+### Changed
+
+- The first visit to a personal page after a release begins as early as the later ones, with the stylesheets and fonts the site's last page asked for.
+
 ## [0.2.920] - 2026-12-26
 
 ### Changed

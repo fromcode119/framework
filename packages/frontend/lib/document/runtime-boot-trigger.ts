@@ -1,4 +1,4 @@
-import { CookieConstants, RuntimeBootHintConstants } from '@fromcode119/core/client';
+import { ClientRuntimeConstants, CookieConstants, RuntimeBootHintConstants } from '@fromcode119/core/client';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
 
 /**
@@ -19,7 +19,9 @@ import { StorefrontDocumentContract } from '@/lib/document/storefront-document-c
  * soon as the document has parsed instead: there, waiting only keeps the visitor on a loading state. So does a
  * page a social sign-in has just returned to: only the runtime can show that it worked, or why it did not. And so
  * does a document whose root came back EMPTY (a theme with no server render, or a render that failed): its visitor
- * looked at a blank page for the whole idle wait. A tap that arrives before the runtime is ready is held and replayed by
+ * looked at a blank page for the whole idle wait. And so does the page of a visitor who chose the dark scheme
+ * (`ColorSchemeBootScript` has marked it before the first paint): the server draws a page without knowing the choice, so
+ * whatever a theme colours in its components stays in the light colours, on a dark page, until the runtime runs. A tap that arrives before the runtime is ready is held and replayed by
  * `EarlyInteractionBuffer`, so nothing the visitor does is lost.
  *
  * {@link bootstrap} is serialised with `Function.prototype.toString()`, like `EarlyInteractionBuffer`:
@@ -34,6 +36,13 @@ export class RuntimeBootTrigger {
 
   /** The idle slice the fallback then waits for, at most. */
   static readonly IDLE_TIMEOUT_MS = 2000;
+
+  /** What a document has in it, once parsed, when waiting would leave the visitor looking at something unfinished. */
+  private static readonly BOOT_NOW = [
+    `[${RuntimeBootHintConstants.ATTRIBUTE}]`,
+    `#${StorefrontDocumentContract.ROOT_ID}:empty`,
+    `[${ClientRuntimeConstants.FRONTEND.ATTRIBUTES.COLOR_SCHEME}="dark"]`,
+  ].join(',');
 
   static bootstrap(scriptPath: string, events: readonly string[], fallbackMs: number, idleTimeoutMs: number, bootNowSelector: string, signedInCookie: string): void {
     let booted = false;
@@ -65,7 +74,7 @@ export class RuntimeBootTrigger {
 
   /** The IIFE for the inline `<script>`. */
   static inlineScript(scriptPath: string): string {
-    const args = [scriptPath, RuntimeBootTrigger.INTENT_EVENTS, RuntimeBootTrigger.IDLE_FALLBACK_MS, RuntimeBootTrigger.IDLE_TIMEOUT_MS, `[${RuntimeBootHintConstants.ATTRIBUTE}],#${StorefrontDocumentContract.ROOT_ID}:empty`, CookieConstants.SSO_HANDOFF]
+    const args = [scriptPath, RuntimeBootTrigger.INTENT_EVENTS, RuntimeBootTrigger.IDLE_FALLBACK_MS, RuntimeBootTrigger.IDLE_TIMEOUT_MS, RuntimeBootTrigger.BOOT_NOW, CookieConstants.SSO_HANDOFF]
       .map((value) => JSON.stringify(value)).join(',');
     return `(function ${RuntimeBootTrigger.bootstrap.toString()})(${args});`;
   }
