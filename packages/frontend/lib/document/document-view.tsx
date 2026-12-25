@@ -22,7 +22,7 @@ import { SiteEnvironmentBannerView } from '@/lib/document/site-environment-banne
  * content can never close the script element.
  */
 export class DocumentView {
-  static render({ lang, page, site, theme, markup, headInjections, bodyStartInjections, preview, contentPreview, nonProduction, schema, pageDocPrefetch, runtimeConfig, runtimeScriptPath, layoutInlineCss, inlineScripts, bannerCss }: {
+  static render({ lang, page, site, theme, markup, headInjections, bodyStartInjections, preview, contentPreview, nonProduction, schema, pageDocPrefetch, runtimeConfig, runtimeScriptPath, layoutInlineCss, layoutCssPath, inlineScripts, bannerCss }: {
     lang: string;
     page: Metadata;
     site: Metadata;
@@ -41,6 +41,7 @@ export class DocumentView {
     runtimeConfig: Record<string, unknown>;
     runtimeScriptPath: string;
     layoutInlineCss: string;
+    layoutCssPath?: string;
     inlineScripts: IDocumentInlineScripts;
     /** The status bars' stylesheet, as text. */
     bannerCss: string;
@@ -48,7 +49,7 @@ export class DocumentView {
   }): ReactNode {
     return (
       <html lang={lang} dir={LocalizationUtils.textDirection(lang).value}>
-        <DocumentHeadView.render page={page} site={site} theme={theme} markup={markup} injections={headInjections} runtimeScriptPath={runtimeScriptPath} layoutInlineCss={layoutInlineCss} inlineScripts={inlineScripts} />
+        <DocumentHeadView.render page={page} site={site} theme={theme} markup={markup} injections={headInjections} runtimeScriptPath={runtimeScriptPath} layoutInlineCss={layoutInlineCss} layoutCssPath={layoutCssPath} inlineScripts={inlineScripts} />
         <body>
           {/* FIRST in the body, ahead of the theme and ahead of any plugin injection, so nothing a
               theme renders can sit above it or paint over it. */}

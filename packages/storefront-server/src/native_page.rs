@@ -20,7 +20,7 @@ use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
 use crate::last_drawn::LastDrawn;
-use crate::plan::{document_status, Planned, Program};
+use crate::plan::{document_status, Dictionary, Planned, Program};
 use crate::native_report::{Check, NativeReport};
 use crate::plan::Render;
 use crate::program_host::{Kind, Programs};
@@ -188,16 +188,16 @@ impl Native {
 
     /// The planned page, drawn and kept under `key` when it may be.
     async fn document(&self, planned: Planned, key: Option<String>, encoding: Encoding, visit: &Visit<'_>, rules: &HeaderRules) -> Response<Body> {
-        let Planned { mut plan, render, headers, markdown } = planned;
+        let Planned { mut plan, render, dictionary, headers, markdown } = planned;
         self.assets.overlay(&mut plan);
         // A page with a theme whose markup no host could draw is served without it, and is not kept.
         let (drawn, whole) = match render {
-            Some(render) => (self.themed(render, &plan, visit, key.is_none() && visit.headers.contains_key("cookie")).await, false),
+            Some(render) => (self.themed(render, &plan, dictionary.as_ref(), visit, key.is_none() && visit.headers.contains_key("cookie")).await, false),
             None => (None, true),
         };
         let (html, whole) = match drawn {
             Some(html) => (html, true),
-            None => match self.bare(&plan).await {
+            None => match self.bare(&plan, dictionary.as_ref()).await {
                 Ok(html) => (html, whole),
                 Err(error) => return unavailable(&format!("the page could not be drawn: {error}"), visit, rules),
             },
@@ -222,7 +222,7 @@ impl Native {
 
     /// The page with the theme's markup in it; None when no host could draw it. `personal`: no copy may answer this
     /// visitor, so their next page is drawn as well.
-    async fn themed(&self, render: Render, plan: &Value, visit: &Visit<'_>, personal: bool) -> Option<String> {
+    async fn themed(&self, render: Render, plan: &Value, dictionary: Option<&Dictionary>, visit: &Visit<'_>, personal: bool) -> Option<String> {
         let site = render.site_id();
         self.programs.draws(&site, &render.generation_token);
         self.report.page(&site, &render.renderer, self.programs.translates(), &render.generation_token, &render.generation_signature);
@@ -232,7 +232,7 @@ impl Native {
         let ready = (native || compare) && matches!(self.programs.program(&render).await, Program::Ready(_));
         let mut drawn = None;
         if native && ready {
-            match draw(&self.programs, Kind::Program, &render, plan, personal).await {
+            match draw(&self.programs, Kind::Program, &render, plan, dictionary, personal).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] native page not drawn, Node draws it: {error}"),
             }
@@ -243,7 +243,7 @@ impl Native {
             false => self.programs.last_drawn.forget(&LastDrawn::name(visit.headers)),
         }
         if drawn.is_none() {
-            match draw(&self.programs, Kind::Node, &render, plan, personal).await {
+            match draw(&self.programs, Kind::Node, &render, plan, dictionary, personal).await {
                 Ok(page) => drawn = Some(page),
                 Err(error) => eprintln!("[storefront-server] the Node render host did not draw the page, it is served without the theme's markup: {error}"),
             }
@@ -253,15 +253,15 @@ impl Native {
         }
         let (markup, html) = drawn?;
         if compare {
-            self.check(render, ready, markup, site, visit.path.to_string());
+            self.check(render, dictionary.cloned(), ready, markup, site, visit.path.to_string());
         }
         Some(html)
     }
 
     /// The document alone, with no theme's markup in it.
-    async fn bare(&self, plan: &Value) -> Result<String, String> {
+    async fn bare(&self, plan: &Value, dictionary: Option<&Dictionary>) -> Result<String, String> {
         let (render, host) = self.programs.document_host().await?;
-        let html = host.document(plan, &Value::Null, now()).await;
+        let html = host.document(plan, &Value::Null, dictionary, now()).await;
         if html.is_err() {
             self.programs.lost(&render, &host).await;
         }
@@ -272,7 +272,7 @@ impl Native {
 impl Native {
     /// In compare mode, the native program's page for the same request is drawn after the visitor's answer and compared
     /// with the page Node drew, as the storefront checks it (`ProgramRenderCheck`); the console reads the counts.
-    fn check(&self, mut render: Render, ready: bool, served: Value, site: String, path: String) {
+    fn check(&self, mut render: Render, dictionary: Option<Dictionary>, ready: bool, served: Value, site: String, path: String) {
         let (programs, report) = (self.programs.clone(), self.report.clone());
         tokio::spawn(async move {
             if !ready {
@@ -284,7 +284,7 @@ impl Native {
                     if let Some(request) = render.request.as_object_mut() {
                         request.insert("provisions".into(), host.provisions.clone());
                     }
-                    match host.page(&render.request, now()).await {
+                    match host.page(&render.request, dictionary.as_ref(), now()).await {
                         Ok(markup) if markup.is_null() => (Check::NotRendered, String::new()),
                         Ok(markup) => match first_difference(&served, &markup) {
                             None => (Check::Identical, String::new()),
@@ -305,15 +305,15 @@ impl Native {
 
 /// The page's markup and document from the host of `kind` for this generation; Err (the host forgotten when it failed
 /// mid-call) when it cannot.
-async fn draw(programs: &Arc<Programs>, kind: Kind, render: &Render, plan: &Value, personal: bool) -> Result<(Value, String), String> {
+async fn draw(programs: &Arc<Programs>, kind: Kind, render: &Render, plan: &Value, dictionary: Option<&Dictionary>, personal: bool) -> Result<(Value, String), String> {
     let host = programs.host(render, kind).await?;
     if personal {
         host.visited();
     }
     let now = now();
     let drawn = async {
-        let markup = host.page(&render.request, now).await?;
-        let html = host.document(plan, &markup, now).await?;
+        let markup = host.page(&render.request, dictionary, now).await?;
+        let html = host.document(plan, &markup, dictionary, now).await?;
         Ok::<_, String>((markup, html))
     }
     .await;

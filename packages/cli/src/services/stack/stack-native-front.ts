@@ -77,7 +77,7 @@ export class StackNativeFront {
     execFileSync('docker', [
       'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'node', '-w', app,
       ...new StackPackageMounts(framework, StackLayout.of(framework)).mounts().flatMap((mount) => ['-v', mount]),
-      '-v', `${path.join(frontend, 'dist-direct')}:${app}/dist-direct`, '-v', `${path.join(frontend, 'public')}:${app}/public:ro`,
+      '-v', `${path.join(frontend, 'dist-direct')}:${app}/dist-direct`, '-v', `${path.join(frontend, 'public')}:${app}/public`,
       ...(fs.existsSync(nextBuild) ? ['-v', `${next}:${app}/.next:ro`] : []),
       image, '-e', write,
     ], { stdio: ['ignore', 'inherit', 'inherit'] });

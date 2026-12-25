@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.915] - 2026-12-25
+
+### Changed
+
+- A page that is drawn for one visitor opens faster: the site's dictionary of translations is sent once and named after that, instead of being written, sent and read again for every page.
+- The storefront's common stylesheet is a file the browser keeps, where a page used to carry it inside, on themes that link their stylesheets.
+
 ## [0.2.914] - 2026-12-25
 
 ### Changed

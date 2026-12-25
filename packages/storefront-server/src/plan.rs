@@ -2,6 +2,7 @@
 //! (`IDocumentPlan`), plus the theme render's inputs (`render`: null when the site has no theme). The api does the
 //! resolution (which page, which site, redirects, the unpublished holding page); this side only reads the answer.
 
+use bytes::Bytes;
 use hyper::header::HeaderMap;
 use hyper::StatusCode;
 use serde_json::Value;
@@ -122,12 +123,22 @@ pub const FORWARDED: [&str; 11] = [
     "sec-fetch-mode", "sec-fetch-dest", "sec-purpose", "purpose", "user-agent", "accept",
 ];
 
+/// The site's dictionary of translations, about a megabyte that seldom changes: its text under the name the api gave it,
+/// made of its content, so one name is always one text.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Dictionary {
+    pub name: String,
+    pub text: Bytes,
+}
+
 /// A page to be drawn: its plan, the theme render's inputs, and the headers the document leaves with (the site's
 /// security headers).
 #[derive(Debug)]
 pub struct Planned {
     pub plan: Value,
     pub render: Option<Render>,
+    /// The translations of a plan that names them instead of carrying them; None when the plan carries its own.
+    pub dictionary: Option<Dictionary>,
     pub headers: HeaderMap,
     /// The api decided this request gets the page as Markdown (`DocumentFormat`): an AI agent, on a site that offers it.
     pub markdown: bool,

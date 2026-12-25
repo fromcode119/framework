@@ -2,6 +2,7 @@
 //! page (translations, config, what the plugins provide) are not sent with it: the host keeps them under a name made of
 //! their content, and the name and text of a part seen before are reused, not written and hashed again for every page.
 
+use crate::plan::Dictionary;
 use bytes::Bytes;
 use serde_json::Value;
 use sha1::{Digest, Sha1};
@@ -9,7 +10,9 @@ use std::io::{self, Write};
 use std::sync::Mutex;
 
 /// The keys of a page's request that a host keeps.
-const KEPT: [&str; 3] = ["serverTranslations", "config", "provisions"];
+/// The name a page's request has for its translations.
+const PAGE_DICTIONARY: &str = "serverTranslations";
+const KEPT: [&str; 3] = [PAGE_DICTIONARY, "config", "provisions"];
 /// How many different values of one key are remembered (one per site that shares the host), as many as a host keeps.
 const REMEMBERED: usize = 16;
 
@@ -29,8 +32,9 @@ pub struct RenderBody {
 
 impl RenderBody {
     /// A call over a page's `request` (its markup, or the probe of what the plugins provide) and the parts the host
-    /// must hold for it. `provisions`, when given, takes the place of whatever the request says the plugins provide.
-    pub fn page(&self, request: &Value, provisions: Option<&Value>, now: u64) -> Result<(Bytes, Vec<Part>), String> {
+    /// must hold for it. `provisions`, when given, takes the place of whatever the request says the plugins provide;
+    /// `dictionary` is the translations of a request that carries none.
+    pub fn page(&self, request: &Value, provisions: Option<&Value>, dictionary: Option<&Dictionary>, now: u64) -> Result<(Bytes, Vec<Part>), String> {
         let Some(object) = request.as_object() else { return Err("a page's request is not an object".into()) };
         let mut parts = Vec::new();
         let mut out = br#"{"args":[{"#.to_vec();
@@ -49,30 +53,26 @@ impl RenderBody {
             out.push(b':');
             write(&mut out, value)?;
         }
-        out.extend_from_slice(format!(r#"}}],"now":{now},"shared":["#).as_bytes());
-        for (index, part) in parts.iter().enumerate() {
-            if index > 0 {
-                out.push(b',');
-            }
-            out.extend_from_slice(br#"{"arg":0,"key":"#);
-            write(&mut out, &part.key)?;
-            out.extend_from_slice(br#","name":"#);
-            write(&mut out, &part.name)?;
-            out.push(b'}');
-        }
-        out.extend_from_slice(b"]}");
+        parts.extend(dictionary.filter(|_| !object.contains_key(PAGE_DICTIONARY)).map(|dictionary| named(PAGE_DICTIONARY, dictionary)));
+        out.extend_from_slice(format!(r#"}}],"now":{now},"shared":"#).as_bytes());
+        shared(&mut out, &parts)?;
+        out.push(b'}');
         Ok((Bytes::from(out), parts))
     }
 
-    /// The call that draws the document around a page's markup.
-    pub fn document(plan: &Value, markup: &Value, now: u64) -> Result<Bytes, String> {
+    /// The call that draws the document around a page's markup, and the dictionary the host must hold for it, the same
+    /// one (by name) its page was drawn with.
+    pub fn document(plan: &Value, markup: &Value, dictionary: Option<&Dictionary>, now: u64) -> Result<(Bytes, Vec<Part>), String> {
+        let parts: Vec<Part> = dictionary.map(|dictionary| named("translations", dictionary)).into_iter().collect();
         let mut out = Vec::with_capacity(256 * 1024);
         out.extend_from_slice(br#"{"args":[{"plan":"#);
         write(&mut out, plan)?;
         out.extend_from_slice(br#","markup":"#);
         write(&mut out, markup)?;
-        out.extend_from_slice(format!(r#"}}],"now":{now},"shared":[]}}"#).as_bytes());
-        Ok(Bytes::from(out))
+        out.extend_from_slice(format!(r#"}}],"now":{now},"shared":"#).as_bytes());
+        shared(&mut out, &parts)?;
+        out.push(b'}');
+        Ok((Bytes::from(out), parts))
     }
 
     fn part(&self, key: &'static str, value: &Value) -> Result<Part, String> {
@@ -90,6 +90,28 @@ impl RenderBody {
         seen.push(part.clone());
         Ok(part)
     }
+}
+
+/// A dictionary as the part `key` of a call. The host keeps it once, whichever call names it.
+fn named(key: &'static str, dictionary: &Dictionary) -> Part {
+    Part { key, name: format!("{PAGE_DICTIONARY}-{}", dictionary.name), text: dictionary.text.clone() }
+}
+
+/// The list of parts a call names.
+fn shared(out: &mut Vec<u8>, parts: &[Part]) -> Result<(), String> {
+    out.push(b'[');
+    for (index, part) in parts.iter().enumerate() {
+        if index > 0 {
+            out.push(b',');
+        }
+        out.extend_from_slice(br#"{"arg":0,"key":"#);
+        write(out, &part.key)?;
+        out.extend_from_slice(br#","name":"#);
+        write(out, &part.name)?;
+        out.push(b'}');
+    }
+    out.push(b']');
+    Ok(())
 }
 
 fn write<T: serde::Serialize + ?Sized>(out: &mut Vec<u8>, value: &T) -> Result<(), String> {
@@ -135,7 +157,7 @@ mod tests {
     fn a_page_call_names_the_kept_parts_and_carries_the_rest() {
         let bodies = RenderBody::default();
         let request = json!({"path": "/a \"quoted\"", "config": {"site": 1}, "serverTranslations": null, "provisions": {"stale": true}});
-        let (body, parts) = bodies.page(&request, Some(&json!({"p": []})), 7).unwrap();
+        let (body, parts) = bodies.page(&request, Some(&json!({"p": []})), None, 7).unwrap();
         let sent = parsed(&body);
         assert_eq!(sent["args"], json!([{"path": "/a \"quoted\"", "serverTranslations": null}]));
         assert_eq!(sent["now"], 7);
@@ -146,17 +168,17 @@ mod tests {
 
     #[test]
     fn provisions_that_could_not_be_measured_are_sent_as_null() {
-        let (body, parts) = RenderBody::default().page(&json!({}), Some(&Value::Null), 1).unwrap();
+        let (body, parts) = RenderBody::default().page(&json!({}), Some(&Value::Null), None, 1).unwrap();
         assert_eq!(parsed(&body)["args"], json!([{"provisions": null}]));
         assert!(parts.is_empty());
-        let (body, _) = RenderBody::default().page(&json!({"provisions": 1}), None, 1).unwrap();
+        let (body, _) = RenderBody::default().page(&json!({"provisions": 1}), None, None, 1).unwrap();
         assert_eq!(parsed(&body)["args"], json!([{"provisions": 1}]), "none given: the request's own");
     }
 
     #[test]
     fn a_part_keeps_its_name_while_it_is_written_the_same_and_changes_it_with_its_order() {
         let bodies = RenderBody::default();
-        let name = |config: &str| bodies.page(&json!({"config": serde_json::from_str::<Value>(config).unwrap()}), None, 1).unwrap().1[0].name.clone();
+        let name = |config: &str| bodies.page(&json!({"config": serde_json::from_str::<Value>(config).unwrap()}), None, None, 1).unwrap().1[0].name.clone();
         let first = name(r#"{"a":1,"b":[2]}"#);
         assert_eq!(name(r#"{"a":1,"b":[2]}"#), first);
         assert_ne!(name(r#"{"b":[2],"a":1}"#), first, "the same content in another order is another text");
@@ -180,7 +202,21 @@ mod tests {
 
     #[test]
     fn a_document_call_carries_the_plan_and_the_markup() {
-        let body = RenderBody::document(&json!({"title": "t"}), &Value::Null, 3).unwrap();
+        let (body, parts) = RenderBody::document(&json!({"title": "t"}), &Value::Null, None, 3).unwrap();
         assert_eq!(parsed(&body), json!({"args": [{"plan": {"title": "t"}, "markup": null}], "now": 3, "shared": []}));
+        assert!(parts.is_empty());
+    }
+
+    #[test]
+    fn a_page_and_its_document_name_one_dictionary_and_neither_carries_it() {
+        let dictionary = Dictionary { name: "ab12".into(), text: Bytes::from_static(br#"{"a":"word"}"#) };
+        let (page, page_parts) = RenderBody::default().page(&json!({"path": "/"}), None, Some(&dictionary), 1).unwrap();
+        let (document, document_parts) = RenderBody::document(&json!({"title": "t"}), &Value::Null, Some(&dictionary), 1).unwrap();
+        assert_eq!(parsed(&page)["shared"], json!([{"arg": 0, "key": "serverTranslations", "name": "serverTranslations-ab12"}]));
+        assert_eq!(parsed(&document)["shared"], json!([{"arg": 0, "key": "translations", "name": "serverTranslations-ab12"}]));
+        assert_eq!((&page_parts[0].name, &page_parts[0].text), (&document_parts[0].name, &document_parts[0].text));
+        assert!(![page, document].iter().any(|body| String::from_utf8_lossy(body).contains("word")));
+        let (own, parts) = RenderBody::default().page(&json!({"serverTranslations": {"b": 1}}), None, Some(&dictionary), 1).unwrap();
+        assert_eq!((parsed(&own)["shared"].as_array().unwrap().len(), parts.len()), (1, 1), "a request's own translations stay its own");
     }
 }

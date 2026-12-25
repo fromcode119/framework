@@ -19,6 +19,10 @@ export class StorefrontDocumentAssets implements IDocumentAssets {
     return FrontendLayoutStylesheets.inlineCss();
   }
 
+  layoutCssPath(): string {
+    return FrontendLayoutStylesheets.publishedPath();
+  }
+
   inlineScripts(): IDocumentInlineScripts {
     const runtime = this.runtimeScriptPath();
     return {

@@ -2,7 +2,7 @@ import path from 'node:path';
 import { RequestListener } from 'node:http';
 import express from 'express';
 import { InternalServiceAuth, Logger, NetworkAddressUtils, RouteConstants } from '@fromcode119/core';
-import { ForwardedVisitor, IDocumentKey, InProcessApiTransport, IPlannedDocument, IRequestContext, LocalePackCopy, RequestScope, ServerApiHost, StorefrontDocumentPlanning } from '@fromcode119/document-plan';
+import { ForwardedVisitor, IDocumentKey, InProcessApiTransport, IPlannedDocument, IRequestContext, LocalePackCopy, PayloadFingerprint, RequestScope, ServerApiHost, StorefrontDocumentPlanning } from '@fromcode119/document-plan';
 
 /**
  * `POST /internal/document-plan` — a storefront page's plan, decided here instead of in the storefront: the body
@@ -75,11 +75,25 @@ export class DocumentPlanRouter {
         return;
       }
       res.setHeader('X-Fc-Document-Plan', '1');
-      DocumentPlanRouter.reply(res, { ...document.answer, headers: document.headers, markdown: document.markdown });
+      DocumentPlanRouter.reply(res, DocumentPlanRouter.planned(document, req.body?.dictionaries));
     } catch (error) {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });
     }
+  }
+
+  /**
+   * The plan as the caller takes it. A caller that says which dictionaries it holds (`dictionaries`, by name) gets the
+   * site's translations beside the plan, under a name made of their content, and their text only when it does not hold
+   * them: about a megabyte that seldom changes, otherwise written and read again for every page. Any other caller gets
+   * the plan whole.
+   */
+  private static planned(document: IPlannedDocument, held: unknown): Record<string, unknown> {
+    const answer = { ...document.answer, headers: document.headers, markdown: document.markdown };
+    const { translations, ...plan } = document.answer.plan;
+    if (!Array.isArray(held) || !translations || typeof translations !== 'object') return answer;
+    const name = Buffer.from(PayloadFingerprint.of(translations), 'base64url').toString('hex');
+    return { ...answer, plan, dictionary: held.includes(name) ? { name } : { name, value: translations } };
   }
 
   /** `res.end`, not `res.send`, which hashes the whole plan into an ETag that nobody asks for again. */

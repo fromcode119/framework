@@ -65,6 +65,7 @@ export class DocumentPlanGatherer {
       nonProduction: await SiteVisibilityVerdict.isNonProduction(),
       runtimeScriptPath: assets.runtimeScriptPath(),
       layoutInlineCss: assets.layoutInlineCss(),
+      layoutCssPath: assets.layoutCssPath(),
       inlineScripts: assets.inlineScripts(),
       bannerCss: assets.bannerCss(),
       // The site's "Hide email addresses and phone numbers from harvesters" (Settings → Security). Only 'true'

@@ -14,12 +14,14 @@ import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-part
  * it reads nothing: everything it needs is in the plan.
  */
 export class ProgramDocument {
-  static render(request: { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null }): string {
+  /** `translations`: the site's dictionary, when the plan leaves it to the renderer that already holds it. */
+  static render(request: { plan: IDocumentPlan; markup: IThemeSsrMarkupParts | null; translations?: Record<string, unknown> }): string {
+    const plan = request.translations ? { ...request.plan, translations: request.translations } : request.plan;
     // Every language of the storefront copy: the browser runtime carries English only.
     FrontendCopyLocales.register();
     const markup = request.markup ? ThemeSsrMarkup.fromParts(request.markup) : null;
-    const html = ProgramDocument.hoistedInsideHead(renderToString(createElement(DocumentView.render as never, DocumentViewProps.of(request.plan, markup) as never)));
-    return `<!DOCTYPE html>${request.plan.protectContacts ? DocumentContactProtection.protect(html) : html}`;
+    const html = ProgramDocument.hoistedInsideHead(renderToString(createElement(DocumentView.render as never, DocumentViewProps.of(plan, markup) as never)));
+    return `<!DOCTYPE html>${plan.protectContacts ? DocumentContactProtection.protect(html) : html}`;
   }
 
   /**

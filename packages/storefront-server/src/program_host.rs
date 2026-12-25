@@ -41,7 +41,7 @@
 use crate::generations::Generations;
 use crate::last_drawn::LastDrawn;
 use crate::render_body::{Part, RenderBody};
-use crate::plan::{Program, Render};
+use crate::plan::{Dictionary, Program, Render};
 use crate::translate::Translation;
 use crate::service::{Client, SpawnOrder};
 use crate::unix_http;
@@ -376,7 +376,7 @@ impl Programs {
             let answer = async {
                 guest.wait_ready().await?;
                 let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-                let (body, parts) = guest.bodies.page(&render.request, None, now)?;
+                let (body, parts) = guest.bodies.page(&render.request, None, None, now)?;
                 let bytes = guest.call("/logic/probe", body, &parts).await?;
                 json_or_null("/logic/probe", &bytes)
             }
@@ -588,8 +588,8 @@ impl Host {
     }
 
     /// The page's theme markup parts as the program draws them for `request` (null when the page has none).
-    pub async fn page(&self, request: &Value, now: u64) -> Result<Value, String> {
-        let (body, parts) = self.bodies.page(request, Some(&self.provisions), now)?;
+    pub async fn page(&self, request: &Value, dictionary: Option<&Dictionary>, now: u64) -> Result<Value, String> {
+        let (body, parts) = self.bodies.page(request, Some(&self.provisions), dictionary, now)?;
         let answer = self.call("/logic/page", body, &parts).await?;
         self.drew.store(true, std::sync::atomic::Ordering::SeqCst);
         json_or_null("/logic/page", &answer)
@@ -597,14 +597,15 @@ impl Host {
 
     /// Builds the world the generation's pages are drawn in, with no page drawn; `request` names the generation.
     async fn boot(&self, request: &Value, now: u64) -> Result<(), String> {
-        let (body, parts) = self.bodies.page(request, Some(&self.provisions), now)?;
+        let (body, parts) = self.bodies.page(request, Some(&self.provisions), None, now)?;
         self.call("/logic/boot", body, &parts).await.map(|_| ())
     }
 
     /// The document's HTML for a plan and the page's markup parts.
-    pub async fn document(&self, plan: &Value, markup: &Value, now: u64) -> Result<String, String> {
+    pub async fn document(&self, plan: &Value, markup: &Value, dictionary: Option<&Dictionary>, now: u64) -> Result<String, String> {
+        let (body, parts) = RenderBody::document(plan, markup, dictionary, now)?;
         // A string a program returns is sent as it is, not as a JSON string.
-        let html = self.call("/logic/document", RenderBody::document(plan, markup, now)?, &[]).await?;
+        let html = self.call("/logic/document", body, &parts).await?;
         String::from_utf8(html.to_vec()).map_err(|e| format!("/logic/document: not text: {e}"))
     }
 

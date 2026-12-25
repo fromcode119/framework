@@ -33,6 +33,7 @@ export interface IDocumentPlan {
   nonProduction: boolean;
   runtimeScriptPath: string;
   layoutInlineCss: string;
+  layoutCssPath: string;
   inlineScripts: IDocumentInlineScripts;
   bannerCss: string;
   protectContacts: boolean;
