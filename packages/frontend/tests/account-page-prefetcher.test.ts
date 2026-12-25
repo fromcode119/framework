@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AccountPageForesight, AccountPagePrefetcher, FrontendConfigCache, ImpersonalVisitor, RequestScope, ServerApi, SiteRevisionMemo, ThemeDataPrefetcher } from '@fromcode119/document-plan';
+import { AccountPageForesight, AccountPagePrefetcher, AccountRouteGuard, FrontendConfigCache, ImpersonalVisitor, RequestScope, ServerApi, SiteRevisionMemo, ThemeDataPrefetcher } from '@fromcode119/document-plan';
 import { CookieConstants } from '@fromcode119/core/client';
 import '@/lib/server-api/server-api';
 
@@ -43,6 +43,26 @@ describe('AccountPagePrefetcher', () => {
       expect((await AccountPagePrefetcher.read('en'))['account:session']).toEqual({ person: { id: 1 } });
       expect(asked).toHaveBeenCalledTimes(calls);
     }, { context: context('x') });
+  });
+
+  it('confirms the session once, with the request, and a refused one still sends the visitor to sign in', async () => {
+    api(true);
+    vi.spyOn(AccountPageForesight, 'address').mockResolvedValue({ path: '/account', locale: 'en' } as never);
+    const probe = vi.spyOn(ServerApi, 'serverFetchResponseOutcome').mockImplementation(async () => ({ isUnreachable: false, value: Response.json({ person: { id: 1 } }) }) as never);
+    const context = { cookie: async () => 'x', header: async () => '' };
+    await RequestScope.run(async () => {
+      await AccountPagePrefetcher.foresee('/account', '');
+      expect(probe).toHaveBeenCalledTimes(1);
+      await AccountRouteGuard.enforce('/account', '/account');
+      expect((await AccountPagePrefetcher.read('en'))['account:session']).toEqual({ person: { id: 1 } });
+    }, { context });
+    expect(probe).toHaveBeenCalledTimes(1);
+    probe.mockImplementation(async () => ({ isUnreachable: false, value: new Response(null, { status: 401 }) }) as never);
+    await RequestScope.run(async () => {
+      await AccountPagePrefetcher.foresee('/account', '');
+      await expect(AccountRouteGuard.enforce('/account', '/account')).rejects.toThrow();
+      expect(await AccountPagePrefetcher.read('en')).toEqual({});
+    }, { context });
   });
 
   it('asks at once for the records the site named last, and uses only what its settings name now', async () => {
