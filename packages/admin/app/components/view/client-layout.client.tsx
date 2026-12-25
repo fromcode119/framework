@@ -88,8 +88,9 @@ export class ClientLayout extends Reactor {
         clientType={ClientType.ADMIN_UI}
         runtimeModules={this.runtimeModules}
       >
-        {/* Asked again for each person: whoever signs in without a page load reads their own language at once. */}
-        <AuthStore.context.Consumer>{(auth) => <AdminLocaleSync key={String(auth?.user?.id ?? '')} />}</AuthStore.context.Consumer>
+        {/* Asked again for each person: whoever signs in without a page load reads their own language at once.
+            Nobody signed in, nobody to ask for: the refusal read as an expired session right after signing out. */}
+        <AuthStore.context.Consumer>{(auth) => (auth?.user ? <AdminLocaleSync key={String(auth.user.id ?? '')} /> : null)}</AuthStore.context.Consumer>
         <AppearanceRuntimeLoader>
           <ThemeProvider>
             <AdminRuntimeProvider>

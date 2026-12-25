@@ -52,11 +52,7 @@ export class LoginPage extends AdminComponent {
     if (!this.mounted) return;
     this.returnTo = AdminReturnPath.safe(searchParams?.[AdminReturnPath.PARAM]);
 
-    if (searchParams?.reason === 'session_expired') {
-      // SELF-HEALING: Purge conflicting auth cookies only after an explicit
-      // session-expired redirect instead of on every login-page visit.
-      AuthUtils.purgeAuth();
-    }
+    this.clearExpiredSession();
 
     try {
       const data = await AdminApi.get(AdminConstants.ENDPOINTS.AUTH.STATUS);
@@ -72,6 +68,20 @@ export class LoginPage extends AdminComponent {
 
   componentWillUnmount(): void {
     this.mounted = false;
+  }
+
+  /**
+   * SELF-HEALING: purge conflicting auth cookies only after an explicit session-expired redirect, and
+   * only once. The reason leaves the address with them: signing in may switch the console's language,
+   * which mounts this page again before the next one opens, and a reason still standing there purged
+   * the session that had just been made and sent the person back to sign in.
+   */
+  private clearExpiredSession(): void {
+    const address = new URL(window.location.href);
+    if (address.searchParams.get('reason') !== 'session_expired') return;
+    AuthUtils.purgeAuth();
+    address.searchParams.delete('reason');
+    window.history.replaceState(window.history.state, '', `${address.pathname}${address.search}${address.hash}`);
   }
 
   private handleForgotPassword(): void {

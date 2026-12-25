@@ -37,9 +37,15 @@ export class NotificationRow extends PureReactor {
     return NotificationLink.of(this.notification);
   }
 
+  /** Who sent it, by name. The stored key stands only for an extension that is no longer installed. */
+  private get sender(): string {
+    const source = CoercionUtils.toString(this.notification.source);
+    if (source === 'system' || source === 'core') return AdminI18n.t('activity.system');
+    return CoercionUtils.toString(this.notification.sourceName) || source;
+  }
+
   private get detail(): ReactNode {
     const { notification, said } = this;
-    const source = CoercionUtils.toString(notification.source);
     return (
       <div className="fc-notice__detail">
         <p className="fc-notice__body">
@@ -47,7 +53,7 @@ export class NotificationRow extends PureReactor {
         </p>
         <div className="fc-notice__meta">
           <p className="fc-notice__when">
-            {[NotificationTime.absolute(notification.createdAt), source].filter(Boolean).join(', ')}
+            {[NotificationTime.absolute(notification.createdAt), this.sender].filter(Boolean).join(', ')}
           </p>
           {said.link ? (
             <button type="button" onClick={this.follow}
