@@ -12,7 +12,7 @@ describe('DocumentResources', () => {
 
   const ask = async (url: string, method = 'GET', hosts = ['fonts.example.com']) => {
     const send = vi.fn(async () => ({}));
-    await new DocumentResources('<p>Здравей</p>', new Set(hosts)).answer({ send } as never, 's1', { requestId: 'r1', request: { url, method, headers: {} } });
+    await new DocumentResources('<p>Здравей</p>', new Set(hosts), new AbortController().signal).answer({ send } as never, 's1', { requestId: 'r1', request: { url, method, headers: {} } });
     return send.mock.calls[0] as unknown as [string, any]; // eslint-disable-line @typescript-eslint/no-explicit-any
   };
 
@@ -38,6 +38,14 @@ describe('DocumentResources', () => {
     expect(reply.responseHeaders).toEqual([{ name: 'content-type', value: 'font/woff2' }]);
     const allow = fetched.mock.calls[0]![2]!;
     expect([allow('fonts.example.com'), allow('elsewhere.example.com')]).toEqual([true, false]);
+  });
+
+  it('refuses a file past the size limit without reading all of it', async () => {
+    let sent = 0;
+    const endless = new ReadableStream({ pull: (stream) => { sent += 1; stream.enqueue(new Uint8Array(1024 * 1024)); } });
+    vi.spyOn(PublicNetworkFetch, 'fetch').mockResolvedValue(new Response(endless));
+    expect((await ask('https://fonts.example.com/a.woff2'))[0]).toBe('Fetch.failRequest');
+    expect(sent).toBeLessThan(25);
   });
 
   it('is set up from the environment only when an address is stated there', () => {

@@ -9,11 +9,12 @@ import { DevtoolsConnection } from '@core/documents/devtools-connection';
 export class DocumentResources {
   /** Reserved name (RFC 2606): it can never resolve, so nothing but this class can answer for it. */
   static readonly PAGE = 'http://document.invalid/';
-  /** Also for what no request handler sees: a socket, a worker, a frame. */
-  private static readonly POLICY = "default-src 'none'; style-src 'unsafe-inline' https:; font-src data: https:; img-src data: https:";
+  /** Also for what no request handler sees: a socket, a worker, a frame, another window. */
+  private static readonly POLICY = "default-src 'none'; style-src 'unsafe-inline' https:; font-src data: https:; img-src data: https:; form-action 'none'; sandbox";
+  private static readonly LARGEST = 20 * 1024 * 1024;
   private static readonly PASSED = ['content-type', 'access-control-allow-origin'];
 
-  constructor(private readonly html: string, private readonly hosts: ReadonlySet<string>) {}
+  constructor(private readonly html: string, private readonly hosts: ReadonlySet<string>, private readonly signal: AbortSignal) {}
 
   async answer(connection: DevtoolsConnection, sessionId: string, paused: { requestId: string; request: { url: string; method: string; headers: Record<string, string> } }): Promise<void> {
     const { requestId, request } = paused;
@@ -35,12 +36,28 @@ export class DocumentResources {
     if (request.method !== 'GET' || !request.url.startsWith('https://') || !this.permits(new URL(request.url).hostname)) return null;
     // The browser's own name: a font service answers it with the format that browser reads.
     const headers = { 'user-agent': String(request.headers['User-Agent'] ?? '') };
-    const response = await PublicNetworkFetch.fetch(request.url, { headers }, (host) => this.permits(host));
+    const response = await PublicNetworkFetch.fetch(request.url, { headers, signal: this.signal }, (host) => this.permits(host));
     if (!response.ok) return null;
     return {
       headers: DocumentResources.PASSED.flatMap((name) => (response.headers.get(name) ? [{ name, value: String(response.headers.get(name)) }] : [])),
-      body: Buffer.from(await response.arrayBuffer()),
+      body: await this.read(response),
     };
+  }
+
+  /** Stops at the limit instead of trusting the length the other side states. */
+  private async read(response: Response): Promise<Buffer> {
+    const parts: Uint8Array[] = [];
+    let size = 0;
+    const reader = response.body?.getReader();
+    for (let part = await reader?.read(); part?.value; part = await reader?.read()) {
+      size += part.value.byteLength;
+      if (size > DocumentResources.LARGEST) {
+        await reader?.cancel();
+        throw new Error('A file of the document is too large');
+      }
+      parts.push(part.value);
+    }
+    return Buffer.concat(parts);
   }
 
   private permits(host: string): boolean {

@@ -12,6 +12,12 @@ export class ChromiumDocumentRenderer implements IDocumentRenderer {
   /** A4 in inches, for a page whose own styles state no size. */
   private static readonly PAPER = { paperWidth: 8.27, paperHeight: 11.69, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 };
 
+  /**
+   * A peer connection obeys neither the page's policy nor the request handler, so the page has none when `arrange` runs.
+   * The policy's sandbox keeps a frame from handing over its own.
+   */
+  private static readonly NO_PEERS = "for (const name of Object.getOwnPropertyNames(window)) if (/^(webkit)?RTC/.test(name)) delete window[name]";
+
   readonly configured = true;
   private readonly address: string;
   private readonly hosts: ReadonlySet<string>;
@@ -26,23 +32,28 @@ export class ChromiumDocumentRenderer implements IDocumentRenderer {
 
   async pdf(input: IDocumentPdfInput): Promise<Buffer> {
     const connection = await DevtoolsConnection.open(this.address, ChromiumDocumentRenderer.TIMEOUT_MS);
+    const ended = new AbortController();
     const timer = setTimeout(() => connection.close(new Error('The document took too long to print')), ChromiumDocumentRenderer.TIMEOUT_MS);
     try {
-      return await this.print(connection, input);
+      return await this.print(connection, input, ended.signal);
     } finally {
       clearTimeout(timer);
+      ended.abort();
       connection.close();
     }
   }
 
-  private async print(connection: DevtoolsConnection, input: IDocumentPdfInput): Promise<Buffer> {
+  private async print(connection: DevtoolsConnection, input: IDocumentPdfInput, signal: AbortSignal): Promise<Buffer> {
     const { browserContextId } = await connection.send('Target.createBrowserContext', { disposeOnDetach: true });
     try {
       const { targetId } = await connection.send('Target.createTarget', { url: 'about:blank', browserContextId, width: 794, height: 1123 });
       const { sessionId } = await connection.send('Target.attachToTarget', { targetId, flatten: true });
-      await this.load(connection, sessionId, input.html);
+      await this.load(connection, sessionId, input.html, signal);
       await this.run(connection, sessionId, 'document.fonts.ready.then(() => undefined)');
-      if (input.arrange) await this.run(connection, sessionId, `(${input.arrange})(document.body)`);
+      if (input.arrange) {
+        await this.run(connection, sessionId, ChromiumDocumentRenderer.NO_PEERS);
+        await this.run(connection, sessionId, `(${input.arrange})(document.body)`);
+      }
       const { data } = await connection.send('Page.printToPDF', { ...ChromiumDocumentRenderer.PAPER, printBackground: true, preferCSSPageSize: true }, sessionId);
       return Buffer.from(data, 'base64');
     } finally {
@@ -50,8 +61,8 @@ export class ChromiumDocumentRenderer implements IDocumentRenderer {
     }
   }
 
-  private async load(connection: DevtoolsConnection, sessionId: string, html: string): Promise<void> {
-    const resources = new DocumentResources(html, this.hosts);
+  private async load(connection: DevtoolsConnection, sessionId: string, html: string, signal: AbortSignal): Promise<void> {
+    const resources = new DocumentResources(html, this.hosts, signal);
     connection.on('Fetch.requestPaused', (paused) => { resources.answer(connection, sessionId, paused).catch(() => undefined); });
     const loaded = new Promise<void>((resolve) => { connection.on('Page.loadEventFired', () => resolve()); });
     await connection.send('Emulation.setScriptExecutionDisabled', { value: true }, sessionId);

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.911] - 2026-12-25
+
+### Security
+
+- A document being printed can open no peer connection, no other window and no form, also from the code that lays it out.
+- A picture or a font of a document is read up to 20 MB, and its download stops when the printing does.
+
 ## [0.2.910] - 2026-12-25
 
 ### Changed
