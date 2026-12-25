@@ -390,12 +390,11 @@ opt-in, so there is no profile to remember and no copy of the service in each mo
 PDF_RENDERER_TOKEN=... docker compose -f docker-compose.full-stack.yml -f docker-compose.pdf.yml --project-directory . up -d
 ```
 
-Then set the address in admin — **that plugin's Settings → PDF renderer URL**:
+The file also tells the api where the renderer is, so there is nothing to type. **Settings → Integrations →
+PDF documents** shows it; a choice saved there is used instead of the environment, and it lists the sites a
+document may load fonts and pictures from.
 
-```
-ws://pdf-renderer:3000/chromium/playwright?token=<PDF_RENDERER_TOKEN>
-```
-
-Nothing is discovered automatically: with that setting empty, booklet exports fall back to the
-plugin's built-in PDFKit layout instead. The service is deliberately not published and not on the
+Plugins have no network of their own, so they never reach the renderer: the api prints for them
+(`context.documents.pdf`), and the browser itself loads nothing — the api answers every request the document
+makes. Without a renderer no designed PDF is made. The service is deliberately not published and not on the
 proxy network — it renders arbitrary HTML, so only this stack may reach it.

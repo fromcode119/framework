@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF 文書",
+          "description": "プラグインが作る文書(冊子、分析、証明書)を印刷するブラウザーです。",
+          "providers": {
+            "none": {
+              "label": "未設定",
+              "description": "デザイン済みの PDF は作成されません。対応するプラグインは独自の簡易版を印刷します。"
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "browserless など、独立したサービスとして動作する Chromium。",
+              "fields": {
+                "url": {
+                  "label": "アドレス"
+                },
+                "token": {
+                  "label": "トークン"
+                },
+                "hosts": {
+                  "label": "文書が読み込めるサイト",
+                  "description": "ホスト名をカンマ区切りで指定します。文書がフォントや画像を取得できる場所です。それ以外はすべてブロックされます。"
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "ファイルストレージ",
           "description": "アップロードされたメディアやファイルの保存と取得に使用するプロバイダーです。",

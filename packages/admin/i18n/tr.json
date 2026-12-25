@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF belgeleri",
+          "description": "Eklentilerin oluşturduğu belgeleri yazdıran tarayıcı: kitapçıklar, analizler, sertifikalar.",
+          "providers": {
+            "none": {
+              "label": "Ayarlanmadı",
+              "description": "Tasarımlı PDF oluşturulmaz. Bunu yapabilen eklenti kendi daha sade sürümünü yazdırır."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "browserless gibi ayrı bir hizmet olarak çalışan Chromium.",
+              "fields": {
+                "url": {
+                  "label": "Adres"
+                },
+                "token": {
+                  "label": "Belirteç"
+                },
+                "hosts": {
+                  "label": "Bir belgenin yükleme yapabileceği siteler",
+                  "description": "Virgülle ayrılmış ana makine adları: belgenin yazı tipi ve resim alabileceği yerler. Diğer her şey engellenir."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Dosya Depolama",
           "description": "Yüklenen medya ve dosyaları depolamak ve almak için kullanılan sağlayıcı.",

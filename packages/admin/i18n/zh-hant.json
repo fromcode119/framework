@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF 文件",
+          "description": "列印外掛所製作文件的瀏覽器:小冊子、分析、證書。",
+          "providers": {
+            "none": {
+              "label": "未設定",
+              "description": "不會製作有版面設計的 PDF。具備此能力的外掛會列印自己的簡易版本。"
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "以獨立服務執行的 Chromium,例如 browserless。",
+              "fields": {
+                "url": {
+                  "label": "位址"
+                },
+                "token": {
+                  "label": "權杖"
+                },
+                "hosts": {
+                  "label": "文件可載入內容的網站",
+                  "description": "以逗號分隔的主機名稱:文件可從哪些地方取得字型和圖片。其他一律封鎖。"
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "檔案儲存",
           "description": "用於儲存與擷取上傳媒體及檔案的供應商。",

@@ -1,3 +1,4 @@
+import { IDocumentRenderer } from '@core/documents/interfaces/document-renderer.interface';
 import { EmailSendingMeter } from '@core/email/email-sending-meter';
 import { IIntegrationResolved } from '@core/integrations/interfaces/integration-resolved.interface';
 import { IntegrationRegistry } from '@core/integrations/integration-registry';
@@ -56,6 +57,8 @@ export class IntegrationManager {
   public storage!: MediaManager;
   public cache!: CacheManager;
   public queue!: QueueManager;
+  /** One for the whole platform, whichever site asks. */
+  public documents!: IDocumentRenderer;
 
   /** The instances resolved with no tenant in scope: framework work, and the fallback for each field. */
   private platformStorage!: MediaManager;
@@ -95,18 +98,12 @@ export class IntegrationManager {
     );
   }
 
-  /**
-   * Register a new integration type
-   */
   /** `owner` is the registering plugin's slug and `ownerLabel` its name; omitted, the framework registers it. */
   public registerType(definition: IIntegrationTypeDefinition, owner?: string, ownerLabel?: string) {
     this.registry.registerType(definition, owner, ownerLabel);
     this.logger.info(`Registered integration type: ${definition.key}`);
   }
 
-  /**
-   * Unregister an integration type
-   */
   public unregisterType(typeKey: string): boolean {
     const result = this.registry.unregisterType(typeKey);
     if (result) {
@@ -189,6 +186,7 @@ export class IntegrationManager {
     await this.refreshStorage(preferStored);
     await this.refreshCache(preferStored);
     await this.refreshQueue(preferStored);
+    this.documents = await this.coreRefresh.refreshDocuments();
     // Clear dynamic instances so they are re-instantiated on next get()
     this.instances.clear();
   }
@@ -293,8 +291,8 @@ export class IntegrationManager {
     // A site's write changes only that site, and the line above dropped its copy. Re-resolving would run on
     // the SITE's connection and install the result as the PLATFORM's — its mail server for every untenanted send.
     if (RequestContextUtils.getTenantId()) return;
-    const refresh = { email: () => this.refreshEmail(true), storage: () => this.refreshStorage(true), cache: () => this.refreshCache(true) }[normalizedType];
+    const refresh = { email: () => this.refreshEmail(true), storage: () => this.refreshStorage(true), cache: () => this.refreshCache(true),
+      documents: async () => { this.documents = await this.coreRefresh.refreshDocuments(); } }[normalizedType];
     if (refresh) await refresh();
   }
-
 }

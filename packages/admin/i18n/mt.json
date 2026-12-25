@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumenti PDF",
+          "description": "Il-browser li jistampa d-dokumenti li jagħmlu l-plugins: kotba żgħar, analiżijiet, ċertifikati.",
+          "providers": {
+            "none": {
+              "label": "Mhux issettjat",
+              "description": "Ma jsir l-ebda PDF iddisinjat. Plugin li jista’ jistampa verżjoni tiegħu aktar sempliċi."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium li jaħdem bħala servizz għalih, bħal browserless.",
+              "fields": {
+                "url": {
+                  "label": "Indirizz"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Siti li minnhom dokument jista’ jtella’",
+                  "description": "Ismijiet tal-hosts, separati b’virgoli: minn fejn dokument jista’ jieħu fonts u stampi. Kull ħaġa oħra hija mblukkata."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Ħażna tal-fajls",
           "description": "Fornitur użat biex jaħżen u jirkupra l-midja u l-fajls imtella'.",

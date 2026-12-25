@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-dokumenter",
+          "description": "Nettleseren som skriver ut dokumentene programtillegg lager: hefter, analyser, sertifikater.",
+          "providers": {
+            "none": {
+              "label": "Ikke konfigurert",
+              "description": "Det lages ingen designet PDF. Et tillegg som kan, skriver ut sin egen enklere versjon."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "En Chromium som kjører som egen tjeneste, for eksempel browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresse"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Nettsteder et dokument kan laste fra",
+                  "description": "Vertsnavn adskilt med komma: hvor et dokument kan hente skrifter og bilder. Alt annet er blokkert."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Fillagring",
           "description": "Leverandør for lagring og henting av opplastede medier og filer.",

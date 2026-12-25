@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumenty PDF",
+          "description": "Prehliadač, ktorý tlačí dokumenty vytvorené pluginmi: brožúry, analýzy, certifikáty.",
+          "providers": {
+            "none": {
+              "label": "Nenastavené",
+              "description": "Nevytvára sa žiadne graficky upravené PDF. Plugin, ktorý to vie, vytlačí vlastnú jednoduchšiu verziu."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Chromium bežiaci ako samostatná služba, napríklad browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresa"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Weby, z ktorých smie dokument načítavať",
+                  "description": "Názvy hostiteľov oddelené čiarkami: odkiaľ smie dokument brať písma a obrázky. Všetko ostatné je blokované."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Úložisko súborov",
           "description": "Poskytovateľ na ukladanie a načítavanie nahraných médií a súborov.",

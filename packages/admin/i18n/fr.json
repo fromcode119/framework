@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Documents PDF",
+          "description": "Le navigateur qui imprime les documents créés par les extensions : livrets, analyses, certificats.",
+          "providers": {
+            "none": {
+              "label": "Non configuré",
+              "description": "Aucun PDF mis en page n’est créé. Une extension qui le peut imprime sa propre version, plus simple."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Un Chromium qui fonctionne comme un service à part, par exemple browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresse"
+                },
+                "token": {
+                  "label": "Jeton"
+                },
+                "hosts": {
+                  "label": "Sites depuis lesquels un document peut charger",
+                  "description": "Noms d’hôtes séparés par des virgules : d’où un document peut prendre des polices et des images. Tout le reste est bloqué."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Stockage de fichiers",
           "description": "Fournisseur utilisé pour stocker et récupérer les médias et fichiers envoyés.",

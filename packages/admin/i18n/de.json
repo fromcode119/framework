@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-Dokumente",
+          "description": "Der Browser, der die von Plugins erstellten Dokumente druckt: Broschüren, Analysen, Zertifikate.",
+          "providers": {
+            "none": {
+              "label": "Nicht eingerichtet",
+              "description": "Es wird kein gestaltetes PDF erstellt. Ein Plugin, das es kann, druckt eine eigene einfachere Fassung."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Ein Chromium, das als eigener Dienst läuft, zum Beispiel browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresse"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Websites, von denen ein Dokument laden darf",
+                  "description": "Hostnamen, durch Kommas getrennt: woher ein Dokument Schriften und Bilder nehmen darf. Alles andere ist gesperrt."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Dateispeicher",
           "description": "Anbieter zum Speichern und Abrufen hochgeladener Medien und Dateien.",

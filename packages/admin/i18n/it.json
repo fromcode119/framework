@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Documenti PDF",
+          "description": "Il browser che stampa i documenti creati dai plugin: opuscoli, analisi, certificati.",
+          "providers": {
+            "none": {
+              "label": "Non configurato",
+              "description": "Non viene creato alcun PDF impaginato. Un plugin che ne è capace stampa una propria versione più semplice."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Un Chromium che funziona come servizio a sé, ad esempio browserless.",
+              "fields": {
+                "url": {
+                  "label": "Indirizzo"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Siti da cui un documento può caricare",
+                  "description": "Nomi host separati da virgole: da dove un documento può prendere caratteri e immagini. Tutto il resto è bloccato."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Archiviazione file",
           "description": "Provider usato per archiviare e recuperare media e file caricati.",

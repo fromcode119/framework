@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Dokumente PDF",
+          "description": "Shfletuesi që printon dokumentet e krijuara nga shtojcat: broshura, analiza, certifikata.",
+          "providers": {
+            "none": {
+              "label": "Pa konfiguruar",
+              "description": "Nuk krijohet asnjë PDF me dizajn. Një shtojcë që mundet printon një version të vetin më të thjeshtë."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Një Chromium që punon si shërbim më vete, si browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresa"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Sajte nga të cilat mund të ngarkojë një dokument",
+                  "description": "Emra hostesh të ndarë me presje: nga ku një dokument mund të marrë shkronja dhe figura. Gjithçka tjetër bllokohet."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Ruajtja e skedarëve",
           "description": "Ofruesi që përdoret për ruajtjen dhe marrjen e medias dhe skedarëve të ngarkuar.",

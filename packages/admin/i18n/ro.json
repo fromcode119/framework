@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Documente PDF",
+          "description": "Browserul care tipărește documentele create de pluginuri: broșuri, analize, certificate.",
+          "providers": {
+            "none": {
+              "label": "Neconfigurat",
+              "description": "Nu se creează niciun PDF cu design. Un plugin care poate tipărește o versiune proprie, mai simplă."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Un Chromium care rulează ca serviciu separat, de exemplu browserless.",
+              "fields": {
+                "url": {
+                  "label": "Adresă"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Site-uri de pe care poate încărca un document",
+                  "description": "Nume de gazde separate prin virgule: de unde poate lua un document fonturi și imagini. Orice altceva este blocat."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Stocare fișiere",
           "description": "Furnizorul folosit pentru stocarea și preluarea fișierelor media și a celorlalte fișiere încărcate.",

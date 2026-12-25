@@ -105,7 +105,7 @@ export class PluginGuestContextFactory {
       i18n: locals.i18n,
       paths: locals.paths,
     };
-    for (const name of ['collections', 'settings', 'meta', 'signing', 'realtime', 'sms', 'platform', 'geo', 'users', 'people', 'roles', 'notifications', 'email', 'media', 'redirects', 'recordVersions', 'secrets',
+    for (const name of ['collections', 'settings', 'meta', 'signing', 'realtime', 'sms', 'platform', 'geo', 'documents', 'users', 'people', 'roles', 'notifications', 'email', 'media', 'redirects', 'recordVersions', 'secrets',
       'entityRecords', 'entityFacts', 'entities', 'theme', 'ui', 'integrations', 'storage', 'cache', 'redis', 'extensions']) {
       context[name] = ctx(name);
     }

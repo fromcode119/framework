@@ -1,3 +1,6 @@
+import { IDocumentRenderer } from '@core/documents/interfaces/document-renderer.interface';
+import { UnconfiguredDocumentRenderer } from '@core/documents/unconfigured-document-renderer';
+import { DocumentsIntegrationDefinition } from '@core/integrations/providers/documents-integration-definition';
 import { ProjectPaths } from '@core/config/paths';
 import path from 'path';
 import { EmailFactory, EmailManager } from '@fromcode119/email';
@@ -116,6 +119,17 @@ export class IntegrationCoreRefreshService {
     } catch (error: any) {
       this.logger.error(`Failed to initialize cache integration: ${error.message}. Falling back to memory driver.`);
       return { cache: new CacheManager(CacheFactory.create('memory', {})), resolved: null };
+    }
+  }
+
+  /** Without its browser the platform prints nothing and says so; it never stops the server booting. */
+  async refreshDocuments(): Promise<IDocumentRenderer> {
+    try {
+      const context = { projectRoot: this.projectRoot, logger: this.logger };
+      return (await this.registry.instantiate<IDocumentRenderer>(DocumentsIntegrationDefinition.KEY, { preferStored: true, context })).instance;
+    } catch (error: any) {
+      this.logger.error(`Failed to initialize PDF documents: ${error.message}. None are printed until it is corrected.`);
+      return new UnconfiguredDocumentRenderer();
     }
   }
 }

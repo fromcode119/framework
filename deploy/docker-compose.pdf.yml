@@ -9,23 +9,26 @@
 #
 #   docker compose -f docker-compose.full-stack.yml -f docker-compose.pdf.yml --project-directory . up -d
 #
-# Then point the plugin at it in admin (the plugin's Settings -> PDF renderer URL). Nothing is
-# discovered automatically:
-#
-#   ws://pdf-renderer:3000/chromium/playwright?token=<PDF_RENDERER_TOKEN>
-#
-# Leave that setting empty and booklet exports fall back to the plugin's built-in PDFKit layout.
+# It also tells the api where the renderer is, so nothing has to be typed: Settings -> Integrations -> PDF
+# documents shows it, and a choice saved there is used instead. Without a renderer no designed PDF is made,
+# and a plugin that can prints a simpler one of its own.
 #
 # Not published and not on the proxy network: it renders arbitrary HTML on request, so only the
 # services in this stack may reach it.
 
 services:
+  api:
+    environment:
+      # The DevTools address of the browser below (`context.documents`); the token is added to it by the api.
+      - PDF_RENDERER_URL=ws://pdf-renderer:3000/chromium
+      - PDF_RENDERER_TOKEN=${PDF_RENDERER_TOKEN:?Set PDF_RENDERER_TOKEN — any long random value}
+
   pdf-renderer:
     image: ghcr.io/browserless/chromium:latest
     environment:
       # Required, and it can be: unlike a profile, this file is only read when you asked for the
       # renderer, so a missing token fails the deployments that want one and no others.
-      - TOKEN=${PDF_RENDERER_TOKEN:?Set PDF_RENDERER_TOKEN — it also goes in the plugin's renderer URL}
+      - TOKEN=${PDF_RENDERER_TOKEN:?Set PDF_RENDERER_TOKEN — any long random value}
       - CONCURRENT=${PDF_RENDERER_CONCURRENT:-2}
       - TIMEOUT=${PDF_RENDERER_TIMEOUT:-60000}
     networks:

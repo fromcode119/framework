@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "Mga dokumentong PDF",
+          "description": "Ang browser na nagpi-print ng mga dokumentong gawa ng mga plugin: booklet, pagsusuri, sertipiko.",
+          "providers": {
+            "none": {
+              "label": "Hindi naka-set up",
+              "description": "Walang ginagawang PDF na may disenyo. Ang plugin na may kakayahan ay nagpi-print ng sarili nitong mas simpleng bersyon."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Isang Chromium na tumatakbo bilang sariling serbisyo, tulad ng browserless.",
+              "fields": {
+                "url": {
+                  "label": "Address"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Mga site na maaaring pagkunan ng dokumento",
+                  "description": "Mga pangalan ng host na pinaghihiwalay ng kuwit: kung saan maaaring kumuha ng mga font at larawan ang dokumento. Naka-block ang lahat ng iba pa."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Imbakan ng File",
           "description": "Provider na ginagamit sa pag-iimbak at pagkuha ng mga na-upload na media at file.",

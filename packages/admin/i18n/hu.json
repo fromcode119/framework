@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF-dokumentumok",
+          "description": "A böngésző, amely a bővítmények által készített dokumentumokat nyomtatja: füzeteket, elemzéseket, tanúsítványokat.",
+          "providers": {
+            "none": {
+              "label": "Nincs beállítva",
+              "description": "Nem készül megtervezett PDF. Az a bővítmény, amelyik tud, saját egyszerűbb változatot nyomtat."
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "Önálló szolgáltatásként futó Chromium, például browserless.",
+              "fields": {
+                "url": {
+                  "label": "Cím"
+                },
+                "token": {
+                  "label": "Token"
+                },
+                "hosts": {
+                  "label": "Webhelyek, ahonnan a dokumentum betölthet",
+                  "description": "Gazdagépnevek vesszővel elválasztva: honnan vehet a dokumentum betűtípusokat és képeket. Minden más le van tiltva."
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "Fájltárolás",
           "description": "A feltöltött médiafájlok és fájlok tárolására és lekérésére használt szolgáltató.",

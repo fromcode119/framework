@@ -2560,6 +2560,32 @@
             }
           }
         },
+        "documents": {
+          "label": "PDF 文档",
+          "description": "打印插件所生成文档的浏览器:小册子、分析、证书。",
+          "providers": {
+            "none": {
+              "label": "未设置",
+              "description": "不会生成带版面设计的 PDF。具备此能力的插件会打印自己的简化版本。"
+            },
+            "chromium": {
+              "label": "Chromium",
+              "description": "作为独立服务运行的 Chromium,例如 browserless。",
+              "fields": {
+                "url": {
+                  "label": "地址"
+                },
+                "token": {
+                  "label": "令牌"
+                },
+                "hosts": {
+                  "label": "文档可加载内容的网站",
+                  "description": "以逗号分隔的主机名:文档可以从哪些地方获取字体和图片。其他一律阻止。"
+                }
+              }
+            }
+          }
+        },
         "storage": {
           "label": "文件存储",
           "description": "用于存储和读取上传的媒体与文件的服务提供商。",
