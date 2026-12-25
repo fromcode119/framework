@@ -28,7 +28,6 @@ export class StorefrontDocumentRouting {
     // its whole round trip in front of every page. The verdict still DECIDES first: a private site gets
     // the holding page and the route's answer (or the api's 503 for its content) is discarded unseen.
     // A redirect or not-found the route throws is held as a value, so it cannot fire before the verdict.
-    void AccountPagePrefetcher.foresee(request.pathname, request.search).catch(() => undefined);
     const routed = StorefrontDocumentRouting.route(request, copy, timing).then((route) => ({ route }), (error: unknown) => ({ error }));
     if (!(await timing.measure('visibility', SiteVisibilityVerdict.isReadable()))) return DocumentRoute.holding();
     const outcome = await routed;

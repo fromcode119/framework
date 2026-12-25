@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.919] - 2026-12-25
+
+### Changed
+
+- A signed-in visitor's page begins as soon as it is certain, with the addresses of the site's stylesheets and fonts, and the page itself follows when it is made. The browser reads them meanwhile, so the page is painted sooner.
+- After a quiet moment a page no longer waits for the site's visibility check before it asks for anything else. The check still decides first.
+
 ## [0.2.918] - 2026-12-25
 
 ### Changed

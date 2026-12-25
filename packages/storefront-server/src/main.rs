@@ -67,6 +67,10 @@ mod service;
 mod build;
 #[cfg(target_os = "linux")]
 mod last_drawn;
+#[cfg(target_os = "linux")]
+mod openings;
+#[cfg(target_os = "linux")]
+mod opened_page;
 mod static_files;
 mod trailing_slash;
 #[cfg(target_os = "linux")]
@@ -93,7 +97,7 @@ pub struct Front {
     pub internal: internal::Internal,
     /// Draws the pages and sends what the api answers for every other address.
     #[cfg(target_os = "linux")]
-    pub native: native_page::Native,
+    pub native: Arc<native_page::Native>,
 }
 
 pub fn full(bytes: Bytes) -> Body {
@@ -251,7 +255,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
     let mut auth = serde_json::Map::new();
     auth.insert(internal::HEADER.into(), serde_json::Value::String(secret.clone()));
     let plan_url = config.url(config::PLAN_PATH);
-    let native = native_page::Native {
+    let native = Arc::new(native_page::Native {
         api: api_plan::ApiPlans::new(&plan_url, &auth).unwrap_or_else(|e| exit(&e)),
         programs: Arc::new(program_host::Programs::new(
             client,
@@ -266,9 +270,10 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
                 .ok(),
         )),
         cache: document_cache::DocumentCache::default(),
+        openings: openings::Openings::default(),
         assets: assets.clone(),
         report: report.clone(),
-    };
+    });
     let internal = internal::Internal::new(internal::InternalConfig {
         secret: Some(secret),
         secret_file: Some(config.secret_file.clone()),

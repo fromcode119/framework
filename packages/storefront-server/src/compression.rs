@@ -61,10 +61,7 @@ pub fn encode(body: &[u8], encoding: Encoding) -> Vec<u8> {
     match encoding {
         Encoding::Brotli => {
             let mut out = Vec::new();
-            let mut params = BrotliEncoderParams::default();
-            params.quality = BROTLI_QUALITY;
-            params.mode = BrotliEncoderMode::BROTLI_MODE_TEXT;
-            params.size_hint = body.len();
+            let params = brotli_params(body.len());
             {
                 let mut writer = brotli::CompressorWriter::with_params(&mut out, 4096, &params);
                 writer.write_all(body).expect("writing to memory");
@@ -80,6 +77,58 @@ pub fn encode(body: &[u8], encoding: Encoding) -> Vec<u8> {
     }
 }
 
+/// A body compressed in two parts, the first readable by the visitor before the second is there.
+pub enum Parted {
+    Brotli(Box<brotli::CompressorWriter<Vec<u8>>>),
+    Gzip(GzEncoder<Vec<u8>>),
+    Identity,
+}
+
+impl Parted {
+    /// `size_hint`: about how long the whole body will be.
+    pub fn new(encoding: Encoding, size_hint: usize) -> Parted {
+        match encoding {
+            Encoding::Brotli => Parted::Brotli(Box::new(brotli::CompressorWriter::with_params(Vec::new(), 4096, &brotli_params(size_hint)))),
+            Encoding::Gzip => Parted::Gzip(GzEncoder::new(Vec::new(), Compression::default())),
+            Encoding::Identity => Parted::Identity,
+        }
+    }
+
+    /// The bytes that let the visitor read all of `first` now.
+    pub fn first(&mut self, first: &[u8]) -> Vec<u8> {
+        match self {
+            Parted::Brotli(writer) => {
+                writer.write_all(first).and_then(|()| writer.flush()).expect("writing to memory");
+                std::mem::take(writer.get_mut())
+            }
+            Parted::Gzip(writer) => {
+                writer.write_all(first).and_then(|()| writer.flush()).expect("writing to memory");
+                std::mem::take(writer.get_mut())
+            }
+            Parted::Identity => first.to_vec(),
+        }
+    }
+
+    /// The rest of the body, and its end.
+    pub fn rest(self, rest: &[u8]) -> Vec<u8> {
+        match self {
+            Parted::Brotli(mut writer) => {
+                writer.write_all(rest).expect("writing to memory");
+                writer.into_inner()
+            }
+            Parted::Gzip(mut writer) => {
+                writer.write_all(rest).expect("writing to memory");
+                writer.finish().expect("writing to memory")
+            }
+            Parted::Identity => rest.to_vec(),
+        }
+    }
+}
+
+fn brotli_params(size_hint: usize) -> BrotliEncoderParams {
+    BrotliEncoderParams { quality: BROTLI_QUALITY, mode: BrotliEncoderMode::BROTLI_MODE_TEXT, size_hint, ..Default::default() }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -93,6 +142,28 @@ mod tests {
         assert_eq!(Encoding::negotiate(""), Encoding::Identity);
         assert_eq!(Encoding::negotiate("BR"), Encoding::Brotli);
         assert_eq!(Encoding::negotiate("brx, xgzip"), Encoding::Identity);
+    }
+
+    #[test]
+    fn the_first_part_is_read_before_the_second_is_there() {
+        let (first, rest) = ("<!DOCTYPE html><link href=\"/a.css\"/>", "<html><body>".to_string() + &"a paragraph of text ".repeat(500) + "</body></html>");
+        for encoding in [Encoding::Brotli, Encoding::Gzip, Encoding::Identity] {
+            let read = |bytes: &[u8]| {
+                let mut out = Vec::new();
+                // A body cut off after its first part is an error at the end, with what could be read before it.
+                let _ = match encoding {
+                    Encoding::Brotli => brotli::Decompressor::new(bytes, 4096).read_to_end(&mut out),
+                    Encoding::Gzip => flate2::read::GzDecoder::new(bytes).read_to_end(&mut out),
+                    Encoding::Identity => { out = bytes.to_vec(); Ok(0) }
+                };
+                String::from_utf8(out).unwrap()
+            };
+            let mut parted = Parted::new(encoding, 10_000);
+            let mut sent = parted.first(first.as_bytes());
+            assert_eq!(read(&sent), first, "{encoding:?}");
+            sent.extend(parted.rest(rest.as_bytes()));
+            assert_eq!(read(&sent), format!("{first}{rest}"), "{encoding:?}");
+        }
     }
 
     #[test]

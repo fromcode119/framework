@@ -33,6 +33,10 @@ export class DocumentPlanRouter {
   /** The mark on an answer the visitor gets as it stands. */
   static readonly ANSWER = 'answer';
 
+  /** The mark on an answer begun before its plan was ready, and the document's headers on it (their JSON, in hex). */
+  static readonly OPENED = 'opened';
+  static readonly OPENED_HEADERS = 'X-Fc-Document-Headers';
+
   private readonly logger = new Logger({ namespace: 'document-plan' });
   private copy: LocalePackCopy | null = null;
 
@@ -57,29 +61,40 @@ export class DocumentPlanRouter {
     }
     try {
       const outcome = req.body?.kind === 'key'
-        ? await StorefrontDocumentPlanning.keyOrPlan(visitor, this.storefrontCopy())
+        ? await StorefrontDocumentPlanning.keyOrPlan(visitor, this.storefrontCopy(), req.body?.opening === true ? (headers) => DocumentPlanRouter.open(res, headers) : undefined)
         : await StorefrontDocumentPlanning.plan(visitor, this.storefrontCopy());
       if (!outcome) {
         res.status(204).end();
         return;
       }
       if (outcome.answer) {
-        res.setHeader('X-Fc-Document-Plan', DocumentPlanRouter.ANSWER);
-        DocumentPlanRouter.reply(res, { answer: outcome.answer });
+        DocumentPlanRouter.reply(res, { answer: outcome.answer }, DocumentPlanRouter.ANSWER);
         return;
       }
       const document = outcome.document as IDocumentKey | IPlannedDocument;
       if ('cacheKey' in document) {
-        res.setHeader('X-Fc-Document-Plan', 'key');
-        DocumentPlanRouter.reply(res, document);
+        DocumentPlanRouter.reply(res, document, 'key');
         return;
       }
-      res.setHeader('X-Fc-Document-Plan', '1');
       DocumentPlanRouter.reply(res, DocumentPlanRouter.planned(document, req.body?.dictionaries));
     } catch (error) {
       this.logger.error(`planning ${visitor.url.pathname} failed: ${String((error as Error)?.message || error)}`);
       if (!res.headersSent) res.status(500).json({ error: 'plan_failed' });
+      // Already opened: an answer that is no plan tells the caller the rest is not coming.
+      else res.end('{}');
     }
+  }
+
+  /**
+   * The page is certain and its plan is not ready yet: this answer begins, with the headers the document is to leave
+   * with, so the caller can begin the visitor's (`opening: true` in the body asks for it). The plan follows as the body.
+   */
+  private static open(res: express.Response, headers: Record<string, string>): void {
+    if (res.headersSent) return;
+    res.setHeader('X-Fc-Document-Plan', DocumentPlanRouter.OPENED);
+    res.setHeader(DocumentPlanRouter.OPENED_HEADERS, Buffer.from(JSON.stringify(headers)).toString('hex'));
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.flushHeaders();
   }
 
   /**
@@ -97,8 +112,11 @@ export class DocumentPlanRouter {
   }
 
   /** `res.end`, not `res.send`, which hashes the whole plan into an ETag that nobody asks for again. */
-  private static reply(res: express.Response, body: unknown): void {
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  private static reply(res: express.Response, body: unknown, mark = '1'): void {
+    if (!res.headersSent) {
+      res.setHeader('X-Fc-Document-Plan', mark);
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    }
     res.end(JSON.stringify(body));
   }
 

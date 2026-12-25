@@ -43,6 +43,40 @@ describe('StorefrontDocumentPlanning', () => {
     expect(seen).toBe('x y');
   });
 
+  it('says a page no copy may serve is certain before its plan is gathered, and only a 200 page', async () => {
+    const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide').mockResolvedValue(ProxyDecision.rewrite('/fc-document/account', "default-src 'self'"));
+    const routed = vi.spyOn(StorefrontDocumentRouting, 'decide').mockResolvedValue(page);
+    vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({ 'x-a': 'b' });
+    let gathered = () => {};
+    vi.spyOn(DocumentPlanAnswer, 'of').mockImplementation(() => new Promise((resolve) => { gathered = () => resolve({ plan, render: null }); }));
+    const told: Array<Record<string, string>> = [];
+    const ask = (known = 'fc_token=x') => StorefrontDocumentPlanning.keyOrPlan(visitor('/account', { host: 'shop.test', cookie: known }), copy, (headers) => { told.push(headers); });
+    const settled = () => new Promise((resolve) => { setTimeout(resolve, 5); });
+
+    const asked = ask();
+    await settled();
+    expect(told).toEqual([{ 'x-a': 'b', 'content-security-policy': "default-src 'self'" }]);
+    gathered();
+    expect((await asked)?.document).toBeDefined();
+
+    // Not a page that is missing, one that sends the visitor on, one that leaves as Markdown, or one of a closed site.
+    routed.mockResolvedValueOnce(DocumentRoute.document({ status: 404 } as never));
+    const missing = ask();
+    await settled();
+    gathered();
+    await missing;
+    routed.mockRejectedValueOnce(new DocumentRedirect('/login', false));
+    expect((await ask())?.answer?.status).toBe(307);
+    vi.spyOn(DocumentFormat, 'markdown').mockResolvedValueOnce(true);
+    const markdown = ask();
+    await settled();
+    gathered();
+    await markdown;
+    decide.mockResolvedValueOnce(ProxyDecision.respond(new Response('closed', { status: 503 })));
+    expect((await ask())?.answer?.status).toBe(503);
+    expect(told).toHaveLength(1);
+  });
+
   it('declines only the site api and a trailing slash', async () => {
     const decide = vi.spyOn(StorefrontDocumentProxyRules, 'decide');
     expect(await StorefrontDocumentPlanning.plan(visitor('/api/v1/x'), copy)).toBeNull();
