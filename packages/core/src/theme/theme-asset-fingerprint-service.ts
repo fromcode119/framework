@@ -3,6 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { ProjectPaths } from '@core/config/paths';
 import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
+import { ThemePackageLayout } from '@core/theme/theme-package-layout';
 
 /**
  * A stamp for a theme's BUILT assets, derived from the files themselves.
@@ -22,11 +23,11 @@ import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface'
  * every storefront render.
  */
 export class ThemeAssetFingerprintService {
-  /** The digest of the stylesheets and the entry script a theme declares: its public `assetVersion`. */
+  /** The digest of the stylesheets, the entry script and the head script (if it has one) of a theme: its public `assetVersion`. */
   static forTheme(theme: Pick<IThemeManifest, 'slug' | 'ui'>): string {
     return ThemeAssetFingerprintService.forThemeAssets(
       theme.slug,
-      [...(Array.isArray(theme.ui?.css) ? theme.ui.css as string[] : []), String(theme.ui?.entry || '')],
+      [...(Array.isArray(theme.ui?.css) ? theme.ui.css as string[] : []), String(theme.ui?.entry || ''), ThemePackageLayout.headScriptArtifact(theme as unknown as Record<string, unknown>)],
     );
   }
 
