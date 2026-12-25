@@ -101,6 +101,20 @@ describe('integration keys', () => {
     await expect(new IntegrationKeysSync(IntegrationKeysDocument.find(path.join(root, 'keys'))[0]).plan()).rejects.toThrow('outside');
   });
 
+  it('refuses hidden files, and a home folder as the place keys are kept', async () => {
+    fs.outputFileSync(path.join(folder, '.ssh', 'id'), 'private');
+    fs.writeFileSync(path.join(folder, 'one.key'), 'one');
+    const at = (file: string): Promise<unknown> => sync([{ type: 'mail', provider: 'one', values: { pass: { file } } }]).plan();
+    await expect(at('.ssh/id')).rejects.toThrow('hidden');
+    await expect(at('one.key')).resolves.toHaveLength(1);
+    const home = vi.spyOn(os, 'homedir').mockReturnValue(folder);
+    try {
+      expect(() => at('one.key')).toThrow('folder of their own');
+    } finally {
+      home.mockRestore();
+    }
+  });
+
   it('does not follow a redirect with the token', async () => {
     const keys = sync([{ type: 'mail', provider: 'one', values: { host: 'h' } }]);
     vi.stubGlobal('fetch', async (url: string, init: any) => {

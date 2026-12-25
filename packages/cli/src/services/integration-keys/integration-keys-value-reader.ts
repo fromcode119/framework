@@ -1,3 +1,4 @@
+import os from 'os';
 import path from 'path';
 import dotenv from 'dotenv';
 import fs from 'fs-extra';
@@ -36,8 +37,13 @@ export class IntegrationKeysValueReader {
     const file = path.resolve(this.directory, name);
     if (!fs.existsSync(file)) throw new Error(`${file} does not exist`);
     const real = fs.realpathSync(file);
-    const inside = path.relative(fs.realpathSync(this.root), real);
+    const root = fs.realpathSync(this.root);
+    if (root === fs.realpathSync(os.homedir()) || root === path.parse(root).root) {
+      throw new Error(`${this.root} holds far more than keys. Put the keys in a folder of their own`);
+    }
+    const inside = path.relative(root, real);
     if (inside.startsWith('..') || path.isAbsolute(inside)) throw new Error(`${file} is outside ${this.root}. For keys several sites share, name the folder holding them all and pick the site with --only`);
+    if (inside.split(path.sep).some((part) => part.startsWith('.'))) throw new Error(`${file} is a hidden file, or in a hidden folder`);
     return real;
   }
 
