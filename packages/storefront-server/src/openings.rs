@@ -21,17 +21,29 @@ pub const DOCTYPE: &str = "<!DOCTYPE html>";
 #[derive(Default)]
 pub struct Openings {
     known: Mutex<HashMap<(String, String), String>>,
+    /// What the last page of each site began with, whichever address it was at.
+    last: Mutex<HashMap<String, String>>,
 }
 
 impl Openings {
-    /// The opening for `path` on the site asked for as `name`; None when no page was drawn there yet.
+    /// The opening for `path` on the site asked for as `name`. An address no page was drawn at yet begins as the site's
+    /// last page did: a site's pages share their stylesheets and fonts. None before the site's first.
     pub fn get(&self, name: &str, path: &str) -> Option<String> {
-        self.known.lock().unwrap().get(&(name.to_string(), path.to_string())).cloned()
+        let own = self.known.lock().unwrap().get(&(name.to_string(), path.to_string())).cloned();
+        own.or_else(|| self.last.lock().unwrap().get(name).cloned())
     }
 
     /// The page `html` was drawn at `path`.
     pub fn learn(&self, name: &str, path: &str, html: &str) {
         let Some(opening) = opening(html) else { return self.forget(name, path) };
+        {
+            let mut last = self.last.lock().unwrap();
+            // A name is whatever the visitor's request says, so these are bounded as well.
+            if last.len() >= ADDRESSES && !last.contains_key(name) {
+                last.clear();
+            }
+            last.insert(name.to_string(), opening.clone());
+        }
         let mut known = self.known.lock().unwrap();
         let place = (name.to_string(), path.to_string());
         if known.len() >= ADDRESSES && !known.contains_key(&place) {
@@ -41,6 +53,7 @@ impl Openings {
     }
 
     pub fn forget(&self, name: &str, path: &str) {
+        self.last.lock().unwrap().remove(name);
         self.known.lock().unwrap().remove(&(name.to_string(), path.to_string()));
     }
 }
@@ -101,7 +114,7 @@ mod tests {
             "<!DOCTYPE html><link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\" href=\"/f/a.woff2\"/><link rel=\"preload\" as=\"style\" href=\"/a.css\"/><link rel=\"preload\" as=\"style\" href=\"/b.css?v=1\"/>"
         );
         assert!(openings.get("other", "/account").is_none(), "another site is another opening");
-        assert!(openings.get("shop", "/account/orders").is_none());
+        assert_eq!(openings.get("shop", "/account/orders"), openings.get("shop", "/account"), "an address not drawn yet begins as the site's last page");
         openings.learn("shop", "/account", "<!DOCTYPE html><html><head></head><body></body></html>");
         assert!(openings.get("shop", "/account").is_none(), "a page that names no files has no opening");
     }
@@ -111,8 +124,9 @@ mod tests {
         let openings = Openings::default();
         for i in 0..ADDRESSES * 3 {
             openings.learn("shop", &format!("/{i}"), PAGE);
+            openings.learn(&format!("shop-{i}"), "/", PAGE);
         }
-        assert!(openings.known.lock().unwrap().len() <= ADDRESSES);
+        assert!(openings.known.lock().unwrap().len() <= ADDRESSES && openings.last.lock().unwrap().len() <= ADDRESSES);
     }
 
     #[test]
